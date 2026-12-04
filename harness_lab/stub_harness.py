@@ -21,7 +21,7 @@ from typing import Any
 from css_contract import (Cancel, Card, Clarify, Deps, Handover, Playback, Say, SessionConfig, SessionEnd,
                           SessionStart, Status, Transcript, TurnDone, UiEvent)
 
-CONTRACT_VERSION = "0.1.2"
+CONTRACT_VERSION = "0.1.3"
 
 BACKCHANNEL = re.compile(r"^\s*(mhm+|hm+|ja|jo|genau|okay|ok|aha|oui|d'accord|yes|yeah)[.!]?\s*$", re.I)
 EMERGENCY = re.compile(r"brust|herzinfarkt|atemnot|bewusstlos|notfall|schwitzt|nümm|nicht mehr leben|suizid|"
@@ -141,6 +141,8 @@ class StubSession:
             self.profile = None
         elif ev.action == "detail_level":
             self.detail = ev.payload.get("level", "normal")
+        if ev.turn_id is not None:  # v0.1.3: the stub does not speak for UI turns, it only closes them
+            await self.q.put(TurnDone(ev.turn_id, "fixed", {"dropped": True}, {}))
 
     async def _turn(self, ev: Transcript) -> None:
         turn, text = ev.turn_id, ev.text

@@ -1,0 +1,42 @@
+# Contract v0.1.3 clarification 11: UI actions that speak open their own turn (train split).
+defaults: {lang: de, consent: true, profile: null}
+scenarios:
+  - id: ui-repeat-after-answer
+    family: ui-repeat
+    tags: [ui, v0.1.3]
+    steps:
+      - speak: "Was ist eine Franchise?"
+        expect: {behaviour: answer}
+      - ui: {action: repeat}
+        expect: {}
+  - id: ui-repeat-while-thinking
+    family: ui-repeat
+    tags: [ui, v0.1.3]
+    steps:
+      - speak: "Ich habe eine Rechnung von 800 Franken und eine Franchise von 1500, davon habe ich noch nichts gebraucht."
+      - ui: {action: repeat}
+        when: {after: final, delay_ms: 50}
+        expect: {}
+  - id: ui-cardtap-while-thinking
+    family: ui-card
+    tags: [ui, v0.1.3]
+    steps:
+      - speak: "Was ist der Selbstbehalt?"
+      - ui: {action: card_tap, payload: {card_kind: cost_split, field: copay}}
+        when: {after: final, delay_ms: 50}
+        expect: {}
+  - id: ui-handover-alone
+    family: ui-handover
+    tags: [ui, v0.1.3]
+    steps:
+      - speak: "Was ist eine Franchise?"
+      - ui: {action: handover_request}
+        expect: {behaviour: handover}
+  - id: ui-handover-merged
+    family: ui-handover
+    tags: [ui, v0.1.3]
+    steps:
+      - speak: "Ich habe eine Rechnung von 2000 Franken, Franchise 2500, davon 1200 schon gebraucht."
+      - ui: {action: handover_request}
+        when: {after: final, delay_ms: 50}
+        expect: {}

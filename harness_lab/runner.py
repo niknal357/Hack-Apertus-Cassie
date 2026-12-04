@@ -40,6 +40,9 @@ def load_factory(spec: str):
     return factory, declared
 
 
+UI_TURN_ACTIONS = ("repeat", "card_tap", "handover_request")
+
+
 @dataclass
 class TurnRec:
     turn_id: int
@@ -55,6 +58,8 @@ class TurnRec:
     speech_ms: int = 0
     expect: dict[str, Any] = field(default_factory=dict)
     timed_out: bool = False
+    ui_action: str | None = None  # v0.1.3: repeat / card_tap / handover_request open their own turn
+    open_turn_at_ui: int | None = None  # the turn that was still open when the UI turn started
 
 
 @dataclass
@@ -301,11 +306,18 @@ class SessionRun:
                     await self._wait_done(prev.turn_id)
                 elif prev is not None:
                     await self._wait_trigger(step.when, prev)
-                self.log("caller", "ui", **step.ui)
-                await self.feed(UiEvent(step.ui["action"], dict(step.ui.get("payload", {}))))
-                if step.ui["action"] in ("repeat", "card_tap", "handover_request"):
-                    # these may start a bot turn; give the harness a moment
-                    await asyncio.sleep(0.05)
+                action = step.ui["action"]
+                if action in UI_TURN_ACTIONS:
+                    rec = TurnRec(len(self.turns) + 1, idx, f"[ui:{action}]", expect=step.expect, ui_action=action)
+                    rec.open_turn_at_ui = next((t.turn_id for t in reversed(self.turns)
+                                                if not self._turn_event(t.turn_id, self.done).is_set()), None)
+                    self.turns.append(rec)
+                    self.log("caller", "ui", turn_id=rec.turn_id, **step.ui)
+                    await self.feed(UiEvent(action, dict(step.ui.get("payload", {})), turn_id=rec.turn_id))
+                    prev = rec
+                else:
+                    self.log("caller", "ui", **step.ui)
+                    await self.feed(UiEvent(action, dict(step.ui.get("payload", {}))))
             elif step.kind == "wait":
                 if prev is not None:
                     await self._wait_done(prev.turn_id)

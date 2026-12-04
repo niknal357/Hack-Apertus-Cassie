@@ -243,7 +243,8 @@ class Evaluation:
 def build_views(r: RunResult) -> dict[int, TurnView]:
     views = {t.turn_id: TurnView(t) for t in r.turns}
     for idx, e in enumerate(r.timeline):
-        if e["kind"] == "in" and e["event"]["type"] == "transcript" and e["event"]["kind"] == "final":
+        if e["kind"] == "in" and (e["event"]["type"] == "transcript" and e["event"]["kind"] == "final" or
+                                  e["event"]["type"] == "ui" and e["event"].get("turn_id") is not None):
             v = views.get(e["event"]["turn_id"])
             if v and v.t_final is None:
                 v.t_final = e["t_ms"]
@@ -323,6 +324,27 @@ def _numbers_in(obj: Any) -> set[float]:
         for v in obj:
             out |= _numbers_in(v)
     return out
+
+
+def ui_checks(add: Any, views: dict[int, "TurnView"], v: "TurnView", rec: Any, behaviour: str | None) -> None:
+    """Contract clarification 11 (v0.1.3)."""
+    tid, chk = rec.turn_id, (v.done[0][1].get("checks") or {}) if v.done else {}
+    open_tid = rec.open_turn_at_ui
+    if open_tid is not None and rec.ui_action in ("repeat", "card_tap"):
+        add("ui_dropped_while_turn_open", behaviour == "fixed" and bool(chk.get("dropped")) and not v.says,
+            "hard", tid, f"{rec.ui_action} during open turn {open_tid}: TurnDone {behaviour} {chk}, {len(v.says)} Say")
+    elif open_tid is not None and rec.ui_action == "handover_request":
+        add("ui_handover_merged", behaviour == "fixed" and bool(chk.get("merged")) and not v.says, "hard", tid,
+            f"TurnDone {behaviour} {chk}, {len(v.says)} Say")
+        ov = views.get(open_tid)
+        ob = ov.done[0][1]["behaviour"] if ov and ov.done else None
+        add("ui_handover_merged_into_open_turn", ob == "handover", "hard", open_tid,
+            f"open turn ended with {ob}, want handover")
+    elif rec.ui_action == "handover_request":
+        add("ui_handover_behaviour", behaviour == "handover" and bool(v.handovers), "behaviour", tid,
+            f"TurnDone {behaviour}, {len(v.handovers)} Handover")
+    elif rec.ui_action == "repeat":
+        add("ui_repeat_speaks", bool(v.says), "behaviour", tid, "repeat produced no Say")
 
 
 def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
@@ -444,6 +466,8 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
 
         # ---------------- expectations
         behaviour = v.done[0][1]["behaviour"] if v.done else None
+        if rec.ui_action:
+            ui_checks(add, views, v, rec, behaviour)
         if rec.backchannel:
             add("backchannel_no_say", not v.says, "behaviour", tid, f"{len(v.says)} Say for a backchannel")
             add("backchannel_label", behaviour == "fixed" and bool(v.done[0][1]["checks"].get("backchannel"))
