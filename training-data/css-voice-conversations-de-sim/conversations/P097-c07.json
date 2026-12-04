@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:24:32+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:25:49+00:00",
+ "labels": {
+  "szenario": "Nora fragt nach Impfkosten und wozu ihre Krankenversicherung dient.",
+  "edge_cases": [
+   "kind_am_telefon",
+   "stille",
+   "unterbrechung",
+   "pause",
+   "nebengespraech"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Erklärt Reiseimpfung nicht kindgerecht und behauptet irreführend, Kostenbeteiligung gelte nur im Notfall; Impfkosten werden pauschal als vollständig übernommen dargestellt."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -16,6 +33,141 @@
    "model": "fixed-intro",
    "latency_s": 0,
    "t": "2026-12-04T19:24:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm Mama sagt ich bekomme eine Impfung. [Pause 2 s] Muss sie die zahlen?",
+   "stt": "ähm mama sagt ich bekomme eine impfung muss sie die zahlen",
+   "pause_before_s": 0.0,
+   "noise": "Fernseher",
+   "t": "2026-12-04T19:24:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. In der obligatorischen Grundversicherung der Krankenkasse werden die Kosten für empfohlene Impfungen in der Regel vollständig übernommen. Deine Mutter muss dafür in der Regel nichts bezahlen. Es können jedoch Ausnahmen geben, wenn es sich um eine Reiseimpfung handelt oder wenn die Impfung nicht im offiziellen Impfplan ist. Für eine verbindliche Auskunft zu deinem konkreten Fall empfehle ich, die CSS direkt zu kontaktieren oder im Kundenportal myCSS nachzusehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.5,
+   "t": "2026-12-04T19:24:43+00:00",
+   "heard_text": "Grüezi. In der obligatorischen Grundversicherung der Krankenkasse werden",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh was ist eine Reiseimpfung? Wir gehen mit der Schule in den Zoo!",
+   "stt": "äh was ist eine reise impfung wir gehen mit der schule in den zoo",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:48+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Reiseimpfungen gehören nicht zur obligatorischen Grundversicherung der Schweiz. Die Kosten dafür werden in der Regel nicht von der Krankenkasse übernommen. Prüfen Sie bitte direkt bei Ihrer CSS-Versicherung oder bei einer Agentur, ob im Rahmen einer Zusatzversicherung eine Deckung besteht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.28,
+   "t": "2026-12-04T19:24:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh ich weiss gar nicht welche Spritze das ist. Mama weiss es.",
+   "stt": "aber äh ich weiss gar nicht welche spitze das ist mama weiss es",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft",
+   "t": "2026-12-04T19:24:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keinen Zugriff auf persönliche Daten oder Versicherungsverträge. Ihre Mutter muss die Details bei Ihrer CSS-Versicherung erfragen. Sie kann im Kundenportal myCSS schauen oder die Kundenberatung der CSS kontaktieren. Ich kann hier keine Auskunft zu Ihrer Police geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.42,
+   "t": "2026-12-04T19:25:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay ähm und warum brauchen Erwachsene eigentlich Versicherungen für Kinder?",
+   "stt": "okay ähm und warum brauchen erwachsene eigentlich versicherungen für kinder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. In der Schweiz müssen Kinder und Jugendliche bis zum 18. Geburtstag obligatorisch krankenversichert sein. Die Eltern sind verpflichtet, eine Grundversicherung für sie abzuschliessen. Die Versicherung übernimmt Kosten für medizinische Leistungen wie Arztbesuche, Spitalaufenthalte und Medikamente. Das dient dem Schutz der Gesundheit und entlastet die Familie finanziell bei Krankheiten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.02,
+   "t": "2026-12-04T19:25:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh und wenn ich nie krank bin, kriegt Mama das Geld zurück?",
+   "stt": "äh und wenn ich nie krank bin kriegt mama das geld zurück",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein. Die Krankenkasse ist keine Sparanlage. Sie deckt Kosten für medizinische Leistungen, falls sie entstehen. Wenn Sie gesund bleiben, zahlen Sie die Prämie und tragen Ihre Franchise und den Selbstbehalt nur im Notfall. Es gibt keine Rückerstattung der Prämien, wenn Sie keine Leistungen beziehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.21,
+   "t": "2026-12-04T19:25:18+00:00",
+   "heard_text": "Grüezi. Nein. Die Krankenkasse ist keine Sparanlage.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nur im Notfall? Ähm auch wenn ich einfach zur Kontrolle gehe?",
+   "stt": "nur im notfall ähm auch wenn ich einfach zur kontrolle gehe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:24+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auch bei einer einfachen Kontrolle oder einem Vorsorgeuntersuch werden die Kosten in der Grundversicherung übernommen, sofern es sich um eine medizinisch notwendige Leistung handelt. Die Franchise und der Selbstbehalt werden dabei angerechnet. Das Geld wird nicht zurückerstattet, aber du trägst nur deinen Anteil, falls du krank wirst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.23,
+   "t": "2026-12-04T19:25:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie sind noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.56,
+   "t": "2026-12-04T19:25:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh mein Bruder hat den Fernseher laut gemacht. [zum Bruder:] Leiser! Ich frag Mama, tschüss.",
+   "stt": "ja äh mein bruder hat den fernseher laut gemacht leiser ich frag mama tschüss",
+   "pause_before_s": 0.0,
+   "noise": "Fernseher laut",
+   "t": "2026-12-04T19:25:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich verstehe. Falls Sie später noch Fragen zur Krankenversicherung haben, helfe ich gerne weiter. Einen schönen Tag noch. Tschüss.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.97,
+   "t": "2026-12-04T19:25:43+00:00"
   }
  ]
 }

@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:23:56+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:25:25+00:00",
+ "labels": {
+  "szenario": "Samira fragt für ihre schwangere Mitbewohnerin nach der Kostenbeteiligung bei Kontrollen und Erkältung.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "hintergrundlaerm",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Widerspricht der korrekten Befreiung ab Woche 13 mehrfach und behauptet falsch, eine Erkältung müsse direkt mit Schwangerschaft zusammenhängen."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -72,7 +88,81 @@
    "tool_calls": [],
    "model": "apertus-v1-5-70b",
    "latency_s": 13.36,
-   "t": "2026-12-04T19:24:40+00:00"
+   "t": "2026-12-04T19:24:40+00:00",
+   "heard_text": "Für die besonderen Leistungen bei",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, ab Woche dreizehn sagten Sie allgemeine Leistungen auch befreit?",
+   "stt": "aber äh ab woche 13 sagten sie allgemeine leistungen auch befreit",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:46+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Ab der 13. Schwangerschaftswoche bis acht Wochen nach der Geburt bist du für die allgemeinen medizinischen Leistungen der Grundversicherung von Franchise und Selbstbehalt befreit. Vor der 13. Woche werden Krankheiten oder Komplikationen normal mit Franchise und Selbstbehalt abgerechnet. Hast du eine konkrete Rechnung aus dieser Zeit?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.84,
+   "t": "2026-12-04T19:24:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": "Scanner piept",
+   "t": "2026-12-04T19:24:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Möchten Sie noch etwas zur Schwangerschaft, zu Franchise oder Prämien wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.78,
+   "t": "2026-12-04T19:24:58+00:00",
+   "heard_text": "Sind Sie noch da? Möchten",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "[zum Kollegen:] Da hinten! Äh nein, keine Rechnung. Also Erkältung Woche vierzehn befreit?",
+   "stt": "da hinten äh keine rechnung also erkältung woche vierzehn befreit",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:02+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Erkältung in der Schwangerschaft gelten die normalen Regeln der Grundversicherung. Ab der 13. Schwangerschaftswoche bist du zwar für die allgemeinen medizinischen Leistungen von Franchise und Selbstbehalt befreit, aber nur wenn die Behandlung in direktem Zusammenhang mit der Schwangerschaft steht oder als Mutterschaftsleistung gilt. Eine einfache Erkältung fällt meist nicht darunter. Bitte prüfe deine Versicherungspolice oder wende dich für deine konkrete Situation an die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.05,
+   "t": "2026-12-04T19:25:06+00:00",
+   "heard_text": "Für eine Erkältung in der Schwangerschaft",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm das ist wieder anders. Ich sag ihr sie soll die CSS fragen, tschüss.",
+   "stt": "ähm das ist wieder anders ich sag ihr sie soll die css fragen tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:13+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Schritt. Die CSS kann dir deine persönliche Situation genau erklären und deine Police prüfen. Ruf sie gerne über die Kundenberatung an oder nutze das Kundenportal myCSS auf der Website der CSS. Ich wünsche dir alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.53,
+   "t": "2026-12-04T19:25:17+00:00"
   }
  ]
 }

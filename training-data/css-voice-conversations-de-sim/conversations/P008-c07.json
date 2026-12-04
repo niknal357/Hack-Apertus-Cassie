@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:24:11+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:25:51+00:00",
+ "labels": {
+  "szenario": "Noémie erkundigt sich für eine Freundin nach Kostenbeteiligung bei Mutterschaft.",
+  "edge_cases": [
+   "sprachbarriere",
+   "stt_zahlenfehler",
+   "stille",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Widerspricht sich und behauptet falsch, reguläre Mutterschaftskontrollen vor der 13. Woche unterlägen der Kostenbeteiligung; versteht Frage zu CSS als BAG-Frage."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -51,6 +68,103 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 14.12,
    "t": "2026-12-04T19:24:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah ähm [Pause 3 s] und Kontrolle vor dreizehn, auch ohne Kosten?",
+   "stt": "ah ähm und kontrolle vor dreissig auch ohne kosten",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Vor der 13. Schwangerschaftswoche gilt die normale Kostenbeteiligung. Das heisst, du bezahlst die Franchise und den Selbstbehalt für medizinische Leistungen wie Kontrolluntersuchungen, es sei denn, es handelt sich um eine Komplikation, die als Mutterschaftsleistung gilt. Für eine genaue Einschätzung deiner Situation empfiehlt sich eine Beratung bei deiner CSS-Versicherung oder im medizinischen Fachpersonal.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.63,
+   "t": "2026-12-04T19:24:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, Sie haben gesagt Kontrollen ohne Franchise. Auch am Anfang nicht?",
+   "stt": "aber äh sie haben gesagt kontrollen ohne franchise auch am anfang nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Ärztin oder der Arzt vor der 13. Schwangerschaftswoche eine Kontrolle macht und es sich um eine normale Vorsorgeuntersuchung handelt, wird diese normal mit Franchise und Selbstbehalt abgerechnet. Die Befreiung von Franchise und Selbstbehalt gilt erst ab der 13. Schwangerschaftswoche für die Mutterschaftsleistungen. Falls ihr eine andere Abmachung gemacht habt oder es um eine spezifische medizinische Indikation geht, bitte ich dich, die Details nochmals mit der CSS-Kundenberatung oder deiner Ärztin zu klären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.74,
+   "t": "2026-12-04T19:25:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt oder zur Schwangerschaftsversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.95,
+   "t": "2026-12-04T19:25:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, ich bin verwirrt. Gibt es ein Dokument zum Lesen auf Französisch?",
+   "stt": "ja ähm ich bin verwirrt gibt es ein dokument zum lesen auf französisch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das Bundesamt für Gesundheit (BAG) bietet viele Informationen auf Französisch an. Du findest die offiziellen Details zu Franchise, Selbstbehalt und Mutterschaft unter bag.admin.ch, dort gibt es eine Sprachauswahl auf Französisch. Für deine persönliche Situation und deine CSS-Police wende dich am besten an die Kundenberatung der CSS oder nutze das Portal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.64,
+   "t": "2026-12-04T19:25:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay ähm, BAG. Sie kann auch CSS anrufen und Rechnung zeigen?",
+   "stt": "okay ähm bag sie kann auch ces es anrufen und rechnung zeigen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das BAG ist eine Behörde und kein Kundendienst. Man kann dort nicht anrufen, um eine persönliche Rechnung einzusehen oder zu prüfen. Für deine eigene Leistungsabrechnung, deine Franchise und deine Prämien bist du bei deiner Krankenversicherung, also bei der CSS, an der richtigen Adresse. Dort kannst du dich telefonisch oder über myCSS informieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.44,
+   "t": "2026-12-04T19:25:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, CSS habe ich gesagt. Ähm, danke. Ich sage ihr das. Tschüss.",
+   "stt": "ja css habe ich gesagt ähm danke ich sage ihr das tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss und auf Wiederhören! Wenn Sie später noch Fragen zur CSS haben, sind wir für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.75,
+   "t": "2026-12-04T19:25:42+00:00"
   }
  ]
 }

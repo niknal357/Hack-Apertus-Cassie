@@ -1,0 +1,173 @@
+{
+ "conv_id": "P054-c07",
+ "persona_id": "P054",
+ "scenario": "Busfahrplan und Kosten für eine Laborrechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:28:27+00:00",
+ "ended": "2026-12-04T19:30:59+00:00",
+ "labels": {
+  "szenario": "Samira fragt an der Haltestelle nach einer Laborrechnung und dem Jahreswechsel.",
+  "edge_cases": [
+   "off_topic",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Behandelt Laborrechnung ohne Deckungsprüfung pauschal als Grundversicherungsleistung und behauptet zum Schluss unbegründet, der Bus komme sicher."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:28:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, fährt der Bus nach Lausanne noch? [Pause 2 s] Ich warte hier.",
+   "stt": "äh fährt der buss nach los an noch ich warte hier",
+   "pause_before_s": 0.0,
+   "noise": "Bus fährt ein",
+   "t": "2026-12-04T19:28:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich habe Sie nicht verstanden. Können Sie bitte wiederholen, was Sie meinen? Ich helfe Ihnen gerne mit Fragen zur Krankenversicherung, Franchise, Prämien oder Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.29,
+   "t": "2026-12-04T19:28:38+00:00",
+   "heard_text": "Entschuldigung, ich habe Sie nicht verstanden. Können Sie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, Bus. Egal äh, ich habe Laborrechnung. Zählt das zu meiner Franchise?",
+   "stt": "nein bus egal äh ich habe labor rechnung zählt das zu meiner frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:28:49+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Laborrechnung zählt zu deinen medizinischen Kosten der Grundversicherung. Ob sie auf deine Franchise angerechnet wird, hängt von deiner gewählten Franchise ab. Zuerst zahlst du die Franchise selbst, erst danach kommt der Selbstbehalt von 10 Prozent. Für eine konkrete Berechnung brauche ich den Rechnungsbetrag und deine gewählte Franchise. Können Sie mir diese beiden Zahlen nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.19,
+   "t": "2026-12-04T19:28:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, hundertachtzig Franken. Franchise tausendfünfhundert. Sonst keine Rechnung.",
+   "stt": "äh 180 franken frankreich 1000 500 sonst keine rechnung",
+   "pause_before_s": 0.0,
+   "noise": "Verkehr",
+   "t": "2026-12-04T19:29:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Laborrechnung von CHF 180 wird auf deine Franchise angerechnet. Da du eine Franchise von CHF 1000 gewählt hast, wird der gesamte Betrag von CHF 180 zuerst von deiner Franchise abgezogen. Du zahlst also die vollen CHF 180 selbst, solange deine Franchise im Jahr noch nicht erreicht ist. Es fällt kein Selbstbehalt an, da die Franchise noch nicht überschritten wurde. Die CSS übernimmt nichts davon.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.96,
+   "t": "2026-12-04T19:29:13+00:00",
+   "heard_text": "Eine Laborrechnung von CHF 180 wird auf deine Franchise",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, tausendfünfhundert, äh, nicht tausend. Ist das Ergebnis gleich?",
+   "stt": "nein 1500 äh nicht 1000 ist das ergebnis gleich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:29:24+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 1500 und einer Rechnung von CHF 180 zahlst du die ersten CHF 1500 deiner Franchise selbst. Da die Rechnung nur CHF 180 beträgt, ist deine Franchise noch nicht erreicht. Du zahlst also CHF 180 ganz selbst. Es fällt noch kein Selbstbehalt von 10 Prozent an, weil die Franchise noch nicht überschritten ist.\n\nQuelle: BAG / KVV, Kostenbeteiligung in der Grundversicherung (Reihenfolge Franchise zuerst, dann Selbstbehalt).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.24,
+   "t": "2026-12-04T19:29:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Äh, wenn später noch eine Rechnung kommt, wird die dazugezählt?",
+   "stt": "gut äh wenn später noch eine rechnung kommt wird die dazu gezählt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:29:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Franchise und Selbstbehalt werden pro Kalenderjahr zusammengezählt. Sobald du im laufenden Jahr die Franchise erreicht hast, zahlst du für jede weitere Rechnung noch 10 Prozent Selbstbehalt, bis maximal CHF 700 erreicht sind. Der Betrag, den du bereits bezahlt hast, wird in der Reihenfolge der Rechnungen angerechnet.\n\nWenn du später noch eine Rechnung bekommst, wird sie also zum bereits verbrauchten Teil deiner Franchise dazugezählt. Für eine genaue Berechnung einer zukünftigen Rechnung brauche ich den neuen Betrag und den bereits verbrauchten Teil deiner Franchise.\n\nHaben Sie den bereits bezahlten Betrag im aktuellen Jahr bereits im Blick?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.4,
+   "t": "2026-12-04T19:29:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, nur die 180 bisher. [Pause 3 s] Äh, und nächstes Jahr beginnt es neu?",
+   "stt": "ja nur die 180 bisher äh und nächstes jahr beginnt es neu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:30:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Da das Kalenderjahr am 31. Dezember endet, beginnt am 1. Januar alles wieder bei null. Deine bisher bezahlten CHF 180 werden nicht ins neue Jahr übertragen. Im neuen Jahr musst du deine Franchise also wieder von vorne aufbrauchen.\n\nWenn im neuen Jahr eine neue Rechnung kommt, wird sie also auf deine neue Franchise angerechnet, bis diese erreicht ist. Danach kommt der Selbstbehalt von 10 Prozent zum Tragen.\n\nQuelle: KVV Art. 103 Abs. 3 (Behandlungsdatum zählt für das Jahr, Franchise beginnt am 1. Januar neu).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.3,
+   "t": "2026-12-04T19:30:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:30:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.31,
+   "t": "2026-12-04T19:30:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, Bus kommt. Danke, tschüss.",
+   "stt": "ja äh bus kommt danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:30:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag! Gerne. Der Bus kommt sicher noch. Einen schönen Tag noch und auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.9,
+   "t": "2026-12-04T19:30:41+00:00"
+  }
+ ]
+}

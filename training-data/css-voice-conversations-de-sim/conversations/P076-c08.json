@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:23:02+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:25:55+00:00",
+ "labels": {
+  "szenario": "Lukas prüft im Verkehr den verbleibenden Selbstbehalt und den Jahreswechsel.",
+  "edge_cases": [
+   "fahrlaerm",
+   "stt_fehler",
+   "unterbrechung",
+   "pause",
+   "stille",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Berechnet verbleibenden Selbstbehalt erst als 20, dann 0 statt 10 Franken, korrigiert erst nach Hinweis; behauptet später Franchise müsse unabhängig von Leistungen bezahlt werden."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -116,6 +132,73 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 1.25,
    "t": "2026-12-04T19:24:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, bin an der Ampel. Also zehn statt zwanzig, richtig?",
+   "stt": "ja äh bin an ampel also zehn statt zwanzig richtig",
+   "pause_before_s": 0.0,
+   "noise": "Umgebungslärm",
+   "t": "2026-12-04T19:24:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Wenn du noch CHF 10 Selbstbehalt offen hast, zahlst du bei einer Rechnung von CHF 200 nur diese CHF 10 selbst. Der Rest wird von der Grundversicherung übernommen.\n\nDer jährliche Höchstbetrag von CHF 700 ist dann erreicht und du zahlst bis Ende Jahr keinen Selbstbehalt mehr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.97,
+   "t": "2026-12-04T19:24:42+00:00",
+   "heard_text": "Ja, genau. Wenn du noch CHF 10 Selbstbehalt offen hast,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Und äh, im Januar fängt alles wieder bei null an, auch die siebenhundert?",
+   "stt": "und äh im januar fängt alles wieder bei null an auch die 700",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen und Lärm",
+   "t": "2026-12-04T19:24:54+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Am 1. Januar beginnt ein neues Kalenderjahr. Die Franchise und der Selbstbehalt werden wieder auf null gesetzt. Du musst dann im neuen Jahr wieder zuerst deine Franchise bezahlen, bevor die Versicherung Leistungen übernimmt, und danach den Selbstbehalt bis maximal CHF 700 pro Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.84,
+   "t": "2026-12-04T19:24:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, nicht die ganze Franchise einfach so zahlen, nur wenn Kosten entstehen, oder?",
+   "stt": "äh nicht ganze frankreich einfach so zahlen nur wenn kosten entstehen oder",
+   "pause_before_s": 0.0,
+   "noise": "Umgebungslärm",
+   "t": "2026-12-04T19:25:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht korrekt.\n\nDie Franchise ist ein fester Betrag pro Kalenderjahr, den du **selbst bezahlst**, egal ob du im Januar, im März oder im Dezember medizinische Leistungen brauchst.\n\nErst wenn deine Kosten in einem Jahr die Höhe deiner gewählten Franchise überschreiten, beginnt die Versicherung, Leistungen zu übernehmen.\n\nDer Selbstbehalt von 10 Prozent wird erst fällig, nachdem die Franchise erreicht ist, und zwar bei jeder weiteren Rechnung bis zum jährlichen Höchstbetrag.\n\nIm Januar startest du also nicht bei null, sondern die Franchise beginnt wieder bei dem Betrag, den du gewählt hast (z. B. CHF 300 oder CHF 500).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.96,
+   "t": "2026-12-04T19:25:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das klingt wieder falsch, äh. Ich frage die CSS direkt. Tschüss.",
+   "stt": "das klingt wieder falsch äh ich frage css direkt tschüss",
+   "pause_before_s": 0.0,
+   "noise": "Umgebungslärm",
+   "t": "2026-12-04T19:25:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen. Wenn Sie später noch Fragen haben, bin ich für allgemeine Informationen da. Für Details zu Ihrer Police wenden Sie sich bitte direkt an die CSS, zum Beispiel über myCSS oder die Kundenberatung. Gute Besserung!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.78,
+   "t": "2026-12-04T19:25:31+00:00"
   }
  ]
 }

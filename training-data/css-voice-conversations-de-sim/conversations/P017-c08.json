@@ -1,0 +1,171 @@
+{
+ "conv_id": "P017-c08",
+ "persona_id": "P017",
+ "scenario": "Walter will die Frist für einen Wechsel des Versicherungsmodells wissen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:27:21+00:00",
+ "ended": "2026-12-04T19:29:07+00:00",
+ "labels": {
+  "szenario": "Walter erkundigt sich nach Modellwechsel und Regeln für Überweisungen im Hausarztmodell.",
+  "edge_cases": [
+   "stt_fachwortfehler",
+   "unterbrechung",
+   "stille",
+   "lange_pausen",
+   "wiederholung"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Geht wiederholt auf Franchise statt Modell ein, nennt eine ungeprüfte pauschale Modellwechselfrist und ein nicht genanntes Jahr; vereinfacht Regeln und Ausnahmen des Modells."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:27:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, ich habe das Standardmodell. [Pause 3 s] Wann kann ich das Modell wechseln?",
+   "stt": "also ich habe das standard modell wann kann ich das modell wechseln",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:27:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie können die Franchise jährlich wechseln. Eine tiefere Franchise (zum Beispiel CHF 300 statt CHF 500) können Sie bis spätestens 30. November bei der CSS anmelden. Eine höhere Franchise können Sie jederzeit bis zum 31. Dezember wählen. Prüfen Sie die genauen Fristen und Bedingungen in Ihrer Police oder auf myCSS. Für eine persönliche Beratung zu Ihrem Modell und den Prämienunterschieden kontaktieren Sie die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.37,
+   "t": "2026-12-04T19:27:39+00:00",
+   "heard_text": "Sie können die Franchise jährlich wechseln. Eine tiefere Franchise (zum",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, also nicht die Franchise. Das Modell. Hausarzt statt Standard.",
+   "stt": "nein also nicht die frankreich das modell haus art statt standard",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:27:44+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Sie können Ihr Versicherungsmodell jährlich ändern. Für eine Franchise-Erhöhung gilt die Frist bis zum 31. Dezember. Für eine Senkung muss die Mitteilung bis zum 30. November bei der CSS eingehen. Prüfen Sie die genauen Bedingungen und Prämienunterschiede in Ihrer Police oder auf priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.11,
+   "t": "2026-12-04T19:27:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also jetzt reden Sie schon wieder von der Franchise. Bis wann fürs Modell?",
+   "stt": "also jetzt reden sie schon wieder von der franchise bis wann fürs modell",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:27:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe die Frist für die Franchise genannt. Für den Wechsel des Versicherungsmodells (z. B. von Standard zu Hausarztmodell) gelten dieselben Jahresfristen: Sie können das Modell bis zum 31. Dezember ändern. Eine Senkung der Franchise muss bis zum 30. November bei der CSS vorliegen. Prüfen Sie die genauen Bedingungen in Ihrer Police oder auf priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.0,
+   "t": "2026-12-04T19:28:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:28:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu den Wechselmöglichkeiten oder zu den Prämienunterschieden?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.94,
+   "t": "2026-12-04T19:28:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. Also, muss ich beim Hausarztmodell vor jedem Spezialisten erst zum Hausarzt?",
+   "stt": "ja also muss ich beim haus art modell vor jedem spezialisten erst zum haus arzt",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:28:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Im Hausarztmodell (auch Hausarztversicherung genannt) müssen Sie vor einem Facharzt- oder Spitalbesuch zuerst einen Termin bei Ihrem gewählten Hausarzt vereinbaren. Dieser koordiniert die weitere Versorgung. Ausnahmen gelten nur in Notfällen oder für bestimmte Leistungen wie Gynäkologie und Zahnmedizin. Prüfen Sie die Details in Ihrer Police oder auf der Website der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.0,
+   "t": "2026-12-04T19:28:30+00:00",
+   "heard_text": "Ja. Im Hausarztmodell (auch Hausarztversicherung genannt) müssen Sie vor einem Facharzt- oder Spitalbesuch zuerst",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also wenn ich schon eine Überweisung habe, muss ich vor jedem Folgetermin nochmals hin?",
+   "stt": "also wenn ich schon eine überweisung habe muss ich vor jedem folge termin nochmals hin",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:28:36+00:00",
+   "interrupted_cassie_after_words": 14
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Eine einmal ausgestellte Überweisung gilt in der Regel für alle vereinbarten Folgetermine bei den genannten Fachpersonen. Sie müssen nicht vor jedem einzelnen Folgetermin erneut zum Hausarzt, solange die Überweisung gültig ist und die Fachpersonen untereinander koordinieren. Prüfen Sie jedoch in Ihrer Police, ob für das Hausarztmodell spezielle Bestimmungen bei wiederholten Konsultationen gelten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.23,
+   "t": "2026-12-04T19:28:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also gut. Ich frage beim Kundendienst nach der Frist, ehe ich mich entscheide.",
+   "stt": "also gut ich frage beim kundendienst nach der frist ehe ich mich entscheide",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:28:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Der Kundendienst der CSS kann Ihnen die genauen Fristen für das Jahr 2025 nennen und die Prämienunterschiede für Ihr konkretes Modell vergleichen. Sie erreichen die CSS unter der Telefonnummer 058 860 86 86 oder via myCSS. Ich habe keinen Zugriff auf Ihre persönlichen Daten und kann keine verbindlichen Auskünfte geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.63,
+   "t": "2026-12-04T19:28:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also danke. Auf Wiederhören.",
+   "stt": "also danke auf wiederhören",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:28:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag und auf Wiederhören! Wenn Sie später noch Fragen zu Franchise, Prämien oder Abrechnungen haben, melden Sie sich jederzeit. Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.59,
+   "t": "2026-12-04T19:29:01+00:00"
+  }
+ ]
+}

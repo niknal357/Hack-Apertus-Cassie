@@ -6,8 +6,26 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:23:35+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:25:13+00:00",
+ "labels": {
+  "szenario": "Nora fragt nach dem Spitalbeitrag und klärt eine falsch erkannte Tageszahl.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stt_fehler",
+   "unterbrechung",
+   "stille",
+   "pause",
+   "kind_im_hintergrund"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Einleitendes Ja auf die Frage, ob Beitrag Franchise ist, widerspricht der Erklärung; Formulierung voller Kalendertag ist bei Teil-Tagen widersprüchlich."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -135,6 +153,54 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 6.36,
    "t": "2026-12-04T19:24:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja ähm, mein Sohn hat gerufen. Gilt das auch bei ambulanter Behandlung?",
+   "stt": "ja mein sohn hat gerufen gilt das auch bei ambulanter behandlung",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft laut",
+   "t": "2026-12-04T19:24:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der Spitalbeitrag von CHF 15 pro Tag gilt nur bei stationären Aufenthalten im Spital. Bei ambulanten Behandlungen, Arztbesuchen oder in der Apotheke fällt dieser Beitrag nicht an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.17,
+   "t": "2026-12-04T19:24:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und ähm, mein Sohn ist sieben. Wenn er über Nacht bleibt, bezahlt er das auch?",
+   "stt": "und äh mein sohn ist sieben wenn er über nacht bleibt bezahlt er auch",
+   "pause_before_s": 0.0,
+   "noise": "Baulärm",
+   "t": "2026-12-04T19:24:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Kinder bis 18 Jahre bezahlen keinen Spitalbeitrag. Auch junge Erwachsene bis 25 Jahre in Ausbildung und Frauen für Leistungen bei Mutterschaft sind davon befreit.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.79,
+   "t": "2026-12-04T19:24:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, die fünfzehn extra für mich also. Ich prüfe die Tage auf der Rechnung. Merci.",
+   "stt": "gut die fünfzehn extra für mich also ich prüfe tage auf rechnung merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist korrekt. Prüfen Sie auf der Rechnung die Anzahl der stationären Tage. Für jeden vollen Tag wird CHF 15 Spitalbeitrag fällig. Wenn Sie unsicher sind, können Sie die Abrechnung mit Ihrer CSS-Agentur oder im myCSS-Portal besprechen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.94,
+   "t": "2026-12-04T19:25:04+00:00"
   }
  ]
 }

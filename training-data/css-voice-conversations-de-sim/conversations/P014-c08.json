@@ -1,0 +1,140 @@
+{
+ "conv_id": "P014-c08",
+ "persona_id": "P014",
+ "scenario": "Rückerstattung einer bereits bezahlten Apothekenrechnung und fehlender Beleg",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:30:05+00:00",
+ "ended": null,
+ "labels": null,
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:30:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh hallo, ich habe in Apotheke bezahlt, für Baby. Wie bekomme ich Geld zurück?",
+   "stt": "äh hallo ich habe in apotheke bezahlt baby wie bekomme ich geld zurück",
+   "pause_before_s": 0.0,
+   "noise": "Zwilling weint im Hintergrund",
+   "t": "2026-12-04T19:30:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Hallo. Die Rückerstattung hängt vom System ab: Tiers garant bedeutet, Sie bezahlen zuerst und reichen die Rechnung bei Ihrer CSS ein. Tiers payant bedeutet, die Apotheke schickt die Rechnung direkt an die CSS, die Ihnen dann Ihre Kostenbeteiligung in Rechnung stellt.\n\nIch kann keine Rückerstattung auslösen oder Ihre Versichertennummer verarbeiten. Prüfen Sie bitte in myCSS oder kontaktieren Sie die CSS-Kundenberatung für Ihre konkrete Rechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.76,
+   "t": "2026-12-04T19:30:17+00:00",
+   "heard_text": "Hallo. Die Rückerstattung hängt vom System ab: Tiers garant bedeutet, Sie bezahlen zuerst und reichen die Rechnung bei Ihrer",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, Rechnung oder Kassenbon? Ich habe nur kleinen Zettel.",
+   "stt": "äh rechnung oder kasse ich habe nur kleinen zettel",
+   "pause_before_s": 0.0,
+   "noise": "Baby schreit",
+   "t": "2026-12-04T19:30:25+00:00",
+   "interrupted_cassie_after_words": 19
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, Sie haben mich unterbrochen. Ich habe nicht verstanden, was Sie mit dem Zettel genau meinen.\n\nMöchten Sie die Rechnung einreichen, um Geld zurück zu bekommen? Dann benötige ich den Rechnungsbetrag und Ihre Franchise, damit ich den Anteil der CSS berechnen kann.\n\nOder möchten Sie wissen, ob Sie überhaupt Anspruch auf Rückerstattung haben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.69,
+   "t": "2026-12-04T19:30:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich möchte wissen ob dieser Zettel genügt zum Einreichen.",
+   "stt": "nein äh ich möchte wissen ob dieser zettel genügt zum einreichen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:30:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der kleine Zettel allein genügt meist nicht für eine Rückerstattung. Für die Kostenbeteiligung braucht die CSS eine detaillierte Rechnung mit folgenden Angaben: Name und Adresse des Leistungserbringers, Ihre Versichertennummer, Datum der Leistung, Art der Medikamente, Menge und Preis pro Einheit sowie den Gesamtbetrag.\n\nOhne diese Details kann die Abrechnung nicht geprüft werden. Bewahren Sie den Zettel auf und bitten Sie die Apotheke um eine korrekte Rechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.37,
+   "t": "2026-12-04T19:30:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ist auf Name von Kind, nicht mein Name? [Pause 3 s] Entschuldigung, Baby weint.",
+   "stt": "ähm ist auf name vom kind nicht mein baby weint",
+   "pause_before_s": 2.0,
+   "noise": "lautes Babyweinen",
+   "t": "2026-12-04T19:30:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist kein Problem. Die Rechnung muss auf den Namen der versicherten Person lauten – das ist Ihr Kind. Wenn der Name auf der Rechnung nicht stimmt, bitten Sie die Apotheke um eine korrigierte Rechnung. Ohne den richtigen Namen auf der Rechnung kann die CSS die Kostenbeteiligung nicht zuordnen.\n\nMöchten Sie wissen, wie die Kostenbeteiligung bei einer korrekten Rechnung berechnet wird, sobald Sie den Betrag und die Franchise kennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.65,
+   "t": "2026-12-04T19:30:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": "Baby weint und Wasser läuft",
+   "t": "2026-12-04T19:31:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder wie Sie die Rechnung korrekt einreichen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.51,
+   "t": "2026-12-04T19:31:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, bin wieder da. Es war nicht mit Rezept, zahlt Versicherung trotzdem?",
+   "stt": "ja äh bin wieder da es war nicht mit rezept zahlt versicherung trotzdem",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist leider falsch. Ohne ärztliches Rezept bezahlen Sie Medikamente in der Apotheke grundsätzlich selbst. Die Grundversicherung übernimmt nur Arzneimittel, die auf einem gültigen Rezept einer Ärztin oder eines Arztes stehen.\n\nWenn Sie bereits bezahlt haben, obwohl kein Rezept vorlag, können Sie die Apotheke bitten, eine korrekte Rechnung mit dem Rezept auszustellen. Ohne Rezept und ohne medizinische Indikation erstattet die CSS keine Kosten.\n\nMöchten Sie wissen, welche Medikamente die Grundversicherung mit Rezept übernimmt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.63,
+   "t": "2026-12-04T19:31:21+00:00",
+   "heard_text": "Nein, das ist leider falsch. Ohne ärztliches Rezept bezahlen Sie Medikamente in der Apotheke grundsätzlich selbst.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, ich habe doch kein Rezept. Kann Apotheke eins machen?",
+   "stt": "aber äh ich habe kein rezept kann apotheke eins machen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:28+00:00",
+   "interrupted_cassie_after_words": 16
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht möglich. Ein Rezept muss von einer Ärztin oder einem Arzt ausgestellt werden. Die Apotheke darf ohne gültiges Rezept keine Medikamente der Grundversicherung abgeben oder erstatten.\n\nWenn Sie Medikamente brauchen, vereinbaren Sie bitte einen Termin bei einer Ärztin oder einem Arzt. Die CSS erstattet nur Kosten für Leistungen, die medizinisch notwendig sind und ein Rezept vorliegen haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.32,
+   "t": "2026-12-04T19:31:34+00:00"
+  }
+ ]
+}

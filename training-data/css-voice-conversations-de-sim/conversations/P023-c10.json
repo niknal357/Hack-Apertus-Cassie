@@ -1,0 +1,205 @@
+{
+ "conv_id": "P023-c10",
+ "persona_id": "P023",
+ "scenario": "Kostenübernahme bei Auslandsaufenthalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:25:23+00:00",
+ "ended": "2026-12-04T19:28:44+00:00",
+ "labels": {
+  "szenario": "Tharshini fragt nach Notfalldeckung und Kostenbeteiligung während einer Reise nach Indien.",
+  "edge_cases": [
+   "stt_fehler",
+   "pause",
+   "stille",
+   "unterbrechung",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet zuerst keine Deckung in Indien, widerspricht sich zur Franchise und verneint fälschlich die grundsätzliche Begrenzung auf doppelte Schweizer Kosten."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:25:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich gehe Ferien nach Indien. [Pause 3 s] Zahlt Grundversicherung wenn ich dort krank?",
+   "stt": "ähm ich gehe ferien nach indien zahlt grund versicherung wenn ich dort kranke",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung der Schweiz deckt nur Leistungen in der Schweiz und im grenznahen Ausland, wenn sie medizinisch notwendig und unaufschiebbar sind. In Indien gilt das nicht. Für eine Reise nach Indien brauchen Sie eine separate Reiseversicherung oder eine Ergänzungsversicherung. Fragen Sie Ihre CSS-Agentur oder schauen Sie auf myCSS nach passenden Zusatzversicherungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.68,
+   "t": "2026-12-04T19:25:39+00:00",
+   "heard_text": "Grüezi. Die Grundversicherung der Schweiz deckt nur Leistungen in",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gar keine Notfallkosten in Indien? Auch nicht ein Teil?",
+   "stt": "äh gar keine not fall kosten in indien auch nicht ein teil",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:53+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung der Schweiz gilt nur in der Schweiz und im Fürstentum Liechtenstein. Im Ausland sind die Leistungen stark eingeschränkt: Notfallbehandlungen werden nur übernommen, wenn es medizinisch notwendig und unaufschiebbar ist. Kostenbeteiligung wie Franchise und Selbstbehalt fallen trotzdem an. Für umfassenden Auslandsschutz müssen Sie eine Zusatzversicherung abschliessen. Prüfen Sie das in Ihrem Kundenportal myCSS oder bei Ihrer Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.28,
+   "t": "2026-12-04T19:26:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Sie sagten Indien gar nicht. Jetzt Notfall doch?",
+   "stt": "äh sie sagten indien gar nicht jetzt not fall doch",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung der Schweiz deckt Notfälle im Ausland nur, wenn die Behandlung medizinisch notwendig und unaufschiebbar ist. Die Kostenbeteiligung (Franchise und Selbstbehalt) bleibt trotzdem bestehen. Für umfassenden Schutz empfehle ich eine private Auslandskrankenversicherung. Welche Versicherung haben Sie bei der CSS? Dann kann ich Ihnen die konkreten Leistungen nennen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.27,
+   "t": "2026-12-04T19:26:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Prämien oder Auslandsschutz? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.3,
+   "t": "2026-12-04T19:26:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, ich habe Franchise dreihundert. Gilt die auch im Ausland?",
+   "stt": "ja ich habe frankreich 300 gilt die auch im aus land",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise gilt pro Kalenderjahr und nur für Leistungen in der Schweiz oder im Fürstentum Liechtenstein. Im Ausland greift sie nicht. Für medizinische Kosten in Frankreich benötigen Sie eine Zusatzversicherung. Prüfen Sie das in Ihrem Kundenportal myCSS oder fragen Sie Ihre Versicherung direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.18,
+   "t": "2026-12-04T19:26:45+00:00",
+   "heard_text": "Grüezi. Die Franchise gilt pro Kalenderjahr und nur",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, ich sagte Franchise, nicht Frankreich. Ausland Behandlung zählt?",
+   "stt": "nein ich sagte frankreich nicht frank reich aus land behandlung zählt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:57+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise gilt pro Kalenderjahr und nur in der Schweiz sowie im Fürstentum Liechtenstein. Im Ausland wird sie nicht angerechnet. Für eine Behandlung in einem anderen Land müssen Sie meist selbst zahlen, auch wenn Sie eine Franchise von 300 Franken haben. Die Grundversicherung übernimmt nur Notfälle unter strengen Bedingungen, und die Franchise sowie der Selbstbehalt fallen trotzdem an. Für umfassenden Auslandsschutz ist eine Zusatzversicherung nötig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.95,
+   "t": "2026-12-04T19:27:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, widersprüchlich. Bei gedecktem Notfall wird Selbstbehalt berechnet, ja?",
+   "stt": "äh wider sprüchlich bei gedecktem notfall wird selbst behalten berechnet ja",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:27:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist korrekt. Auch bei einem gedeckten Notfall im Ausland wird die Franchise und der Selbstbehalt wie in der Schweiz berechnet. Die Grundversicherung übernimmt ihren Anteil erst nach Abzug dieser Kostenbeteiligung. Wenn Sie beispielsweise eine Behandlung im Ausland haben, die die Grundversicherung deckt, zahlen Sie zuerst Ihre Franchise und dann 10 Prozent Selbstbehalt auf den Restbetrag, bis das Jahresmaximum erreicht ist. Für Notfälle im Ausland ist zusätzlich eine Zusatzversicherung empfehlenswert.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.05,
+   "t": "2026-12-04T19:27:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gibt es Grenze wie viel CSS im Ausland zahlt?",
+   "stt": "äh gibt es grenze wie viel ces es im ausland zahlt",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:27:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Es gibt keine pauschale Obergrenze, wie viel die Grundversicherung im Ausland zahlt. Die Leistung wird nach medizinischer Notwendigkeit und Wirtschaftlichkeit beurteilt. Die Versicherung übernimmt nur, was in der Schweiz auch übernommen würde. Zudem müssen Sie Ihre Franchise und den Selbstbehalt zuerst selbst tragen. Für eine Behandlung im Ausland ist eine Zusatzversicherung oft sinnvoll, da die Grundversicherung nur sehr eingeschränkt und nach strengen Kriterien aufkommt. Prüfen Sie die Details in Ihrem Vertrag oder im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.07,
+   "t": "2026-12-04T19:27:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich dachte doppelte Schweizer Kosten als Grenze. Nicht so?",
+   "stt": "äh ich dachte doppelte schweizer kosten als grenze nicht so",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:28:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein weit verbreiteter Irrtum. Es gibt keine Obergrenze von «doppelten Schweizer Kosten». Die Grundversicherung im Ausland zahlt nur, wenn die Behandlung medizinisch notwendig und unaufschiebbar ist und den schweizerischen Standards entspricht. Sie gilt nicht als «Reiseversicherung» für alles. Zudem müssen Sie Ihre Franchise und den Selbstbehalt zuerst selbst bezahlen. Für umfassenden Schutz im Ausland ist eine private Zusatzversicherung notwendig. Möchten Sie wissen, wie Sie eine Auslandskrankenversicherung bei der CSS prüfen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.33,
+   "t": "2026-12-04T19:28:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich prüfe beim Versicherer vor Reise. Danke, auf Wiederhören.",
+   "stt": "äh ich prüfe beim versicherer vor reise danke auf wieder hören",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:28:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine sehr gute Idee. Prüfen Sie vor der Reise genau, was Ihre Police im Ausland abdeckt. Die Grundversicherung ist nur eine Notfallgrunddeckung. Für eine Zusatzversicherung oder die genauen Leistungen wenden Sie sich direkt an Ihre CSS-Agentur oder nutzen Sie das Kundenportal myCSS. Ich wünsche Ihnen eine gute und gesunde Reise. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.33,
+   "t": "2026-12-04T19:28:30+00:00"
+  }
+ ]
+}

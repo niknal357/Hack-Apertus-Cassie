@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:23:56+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:25:13+00:00",
+ "labels": {
+  "szenario": "Sabrina klärt zwei Kopien einer Praxisrechnung und fragt, wie sie eine Doppelzahlung vermeidet.",
+  "edge_cases": [
+   "stt_wortverlust",
+   "radio",
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Anfangs spekulierte Cassie ohne Beleg auf Kostenbeteiligung und empfahl zunächst zu bezahlen, ohne den Status zu kennen; später verwies sie zutreffend an die Praxis, missverstand jedoch die anschließende Frage als Nachfrage bei CSS."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -83,6 +100,55 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 12.04,
    "t": "2026-12-04T19:24:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.85,
+   "t": "2026-12-04T19:24:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, ich suche gerade die Nummer. Reicht die Rechnungsnummer für die Nachfrage?",
+   "stt": "ja ähm ich suche die nummer reicht rechnungsnummer für die nachfrage",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Nachfrage bei der CSS benötigen Sie Ihre Versichertennummer und die Rechnungsnummer. Ich habe keinen Zugriff auf Ihre persönlichen Daten. Bitte geben Sie hier keine Versichertennummern oder sensible Informationen preis. Nutzen Sie das Kundenportal myCSS oder rufen Sie die CSS-Kundenberatung an – dort helfen Ihnen die Mitarbeitenden mit Ihrer Nummer und der Rechnungsnummer weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.73,
+   "t": "2026-12-04T19:24:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich meinte die Praxis. Ähm, schon gut, ich rufe dort an. Merci.",
+   "stt": "ich meinte die praxis ähm schon gut ich rufe dort an merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist der beste Weg. Die Arztpraxis kann Ihnen genau sagen, ob die Rechnung bereits bezahlt wurde oder noch offen ist. Vielen Dank für das Gespräch, und melden Sie sich gerne wieder, falls Sie weitere Fragen zur Krankenversicherung haben. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.83,
+   "t": "2026-12-04T19:25:04+00:00"
   }
  ]
 }

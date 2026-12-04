@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:23:31+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:27:37+00:00",
+ "labels": {
+  "szenario": "Marianne rechnet zwei Rechnungen und den bisherigen Jahresanteil zusammen.",
+  "edge_cases": [
+   "arithmetik_pruefen",
+   "unterbrechung",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet zunächst null Eigenanteil, vergisst zweiten Selbstbehalt und zählt eine Rechnung doppelt; nach Hinweisen stimmt 332 insgesamt."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -67,6 +81,122 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 17.67,
    "t": "2026-12-04T19:24:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also insgesamt hundertzweiundachtzig plus dreissig sind zweihundertzwölf. Stimmt das?",
+   "stt": "also insgesamt hundertzweiundachtzig plus dreissig sind zweihundertzwölf stimmt das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. CHF 182 für die erste Rechnung plus CHF 30 Selbstbehalt für die zweite Rechnung ergeben CHF 212. Quelle: KVV Art. 103. Für deine persönliche Abrechnung und den aktuellen Stand deiner Franchise verwende bitte das Kundenportal myCSS oder kontaktiere eine CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.14,
+   "t": "2026-12-04T19:25:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Selbstbehalt oder Prämien? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.78,
+   "t": "2026-12-04T19:25:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ich suche den Beleg. Ähm, wie viel Selbstbehalt habe ich nach beiden Rechnungen gezahlt?",
+   "stt": "ja ich suche den beleg ähm wie viel selbstbehalt habe ich nach beiden rechnungen gezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nach den beiden Rechnungen hast du CHF 2 Selbstbehalt gezahlt (bei der zweiten Rechnung). Der maximale jährliche Selbstbehalt beträgt CHF 700 für Erwachsene. Deinen aktuellen Stand siehst du am genauesten in deinem Kundenportal myCSS oder auf deiner Leistungsabrechnung. Ich habe keinen Zugriff auf deine persönlichen Daten oder Abrechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.68,
+   "t": "2026-12-04T19:25:31+00:00",
+   "heard_text": "Nach den beiden Rechnungen hast du CHF",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, zwei bei der ersten und dreissig bei der zweiten, das sind zweiunddreissig.",
+   "stt": "nein ähm zwei bei der ersten und dreissig bei der zweiten das sind zweiunddreissig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:47+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Insgesamt hast du CHF 32 Selbstbehalt gezahlt. Der maximale jährliche Selbstbehalt liegt bei CHF 700 für Erwachsene. Quelle: BAG, KVV Art. 103. Für deine persönliche Situation prüfe bitte im Kundenportal myCSS oder wende dich an eine CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.26,
+   "t": "2026-12-04T19:25:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Ähm, und die hundertzwanzig von vorher kommen zu den zweihundertzwölf noch dazu, wenn ich das ganze Jahr zusammenzähle?",
+   "stt": "gut ähm und die hundertzwanzig von vorher kommen zu den zweihundertzwölf noch dazu wenn ich das ganze jahr zusammenzähle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du alle Kostenbeteiligung des Jahres zusammenzählst, gehören die CHF 182 für die erste Rechnung und die CHF 212 für die zweite Rechnung dazu. Das macht also insgesamt CHF 394 an Franchise und Selbstbehalt für dieses Jahr. Quelle: KVV Art. 103. Der maximale jährliche Selbstbehalt beträgt CHF 700 für Erwachsene. Deine konkrete Abrechnung findest du im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.61,
+   "t": "2026-12-04T19:26:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, zweihundertzwölf enthält die erste schon. Mit den hundertzwanzig sind es dreihundertzweiunddreissig.",
+   "stt": "nein ähm zweihundertzwölf enthält die erste schon mit den hundertzwanzig sind es dreihundertzweiunddreissig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist korrekt. Wenn du die beiden Beträge addierst, ergibt sich ein Total von CHF 332 an Franchise und Selbstbehalt für dieses Jahr. Quelle: KVV Art. 103. Bitte prüfe den aktuellen Stand deiner Franchise und deines Selbstbehalts für das laufende Jahr im Kundenportal myCSS oder bei deiner Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.54,
+   "t": "2026-12-04T19:26:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, das ist jetzt nachvollziehbar. Ich prüfe den Bescheid, danke.",
+   "stt": "gut ähm das ist jetzt nachvollziehbar ich prüfe den bescheid danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:27:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Prüfen Sie den Bescheid im Kundenportal myCSS oder bei Ihrer CSS-Agentur. Wenn Sie Fragen zur Abrechnung haben, helfe ich gerne weiter. Alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.22,
+   "t": "2026-12-04T19:27:15+00:00"
   }
  ]
 }

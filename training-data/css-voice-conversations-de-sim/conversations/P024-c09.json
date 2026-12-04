@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:23:19+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:25:13+00:00",
+ "labels": {
+  "szenario": "Olena fragt bei Teilzeitarbeit nach Unfallversicherung für einen Velounfall.",
+  "edge_cases": [
+   "stt_fehler",
+   "pause",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verneint die Achtstundenregel und behauptet wiederholt falsch, medizinische Unfallkosten liefen bei UVG stets über die Krankenkasse."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -84,6 +100,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 1.69,
    "t": "2026-12-04T19:24:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, ich frage Bäckerei wegen Unfallversicherung. Danke.",
+   "stt": "ja ich frage bäckerei wegen unfall versicherung danke",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die obligatorische Krankenversicherung deckt Unfälle in der Bäckerei am Arbeitsplatz und auf dem Arbeitsweg. Für die medizinische Behandlung und die Kostenbeteiligung (Franchise und Selbstbehalt) ist Ihre Krankenkasse (CSS) zuständig. Der Arbeitgeber ist für Berufsunfälle versicherungstechnisch verantwortlich, aber die medizinische Versorgung läuft über Ihre Grundversicherung.\n\nFalls Sie wissen möchten, wie sich Franchise und Selbstbehalt bei einer Behandlung konkret auswirken, nennen Sie mir bitte den ungefähren Rechnungsbetrag und Ihre gewählte Franchise. Ich kann Ihnen dann die Kostenbeteiligung berechnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.63,
+   "t": "2026-12-04T19:24:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nein. Ich frage Arbeitgeber. Auf Wiederhören.",
+   "stt": "äh nein ich frage arbeit geber auf wieder hören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Arbeitgeber ist für Berufsunfälle versicherungstechnisch zuständig. Das bedeutet: Er meldet den Unfall der zuständigen Unfallversicherung (Suva oder eine andere anerkannte Versicherung) und diese übernimmt die Kosten für Heilbehandlungen und allenfalls Lohnfortzahlung. Die obligatorische Krankenversicherung (CSS) kommt dennoch zum Zug, wenn es um die Kostenbeteiligung (Franchise und Selbstbehalt) geht. Für die medizinische Behandlung selbst ist also Ihre Grundversicherung zuständig, die Kostenbeteiligung wird aber nach den Regeln Ihrer Police berechnet.\n\nWenn Sie wissen möchten, wie sich das konkret auf eine Rechnung auswirkt, nennen Sie mir bitte den Rechnungsbetrag und Ihre Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.32,
+   "t": "2026-12-04T19:24:59+00:00"
   }
  ]
 }

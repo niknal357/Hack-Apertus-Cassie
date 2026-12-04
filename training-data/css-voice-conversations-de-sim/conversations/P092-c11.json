@@ -6,8 +6,26 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:24:33+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:25:48+00:00",
+ "labels": {
+  "szenario": "Murat fragt wegen eines Spitalbeitrags und unklarer Tageszahl nach, während die Lüftung Zahlen verschluckt.",
+  "edge_cases": [
+   "stille",
+   "stt_zahlenfehler",
+   "stt_wortfehler",
+   "unterbrechung",
+   "pause",
+   "nebengeraeusch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Setzt zunächst Nächte und Tage in ihrer Rechnung gleich, ohne den Widerspruch zu klären; geht auf die vermeintlichen 14 Tage bei drei Nächten nicht kritisch ein und formuliert das Montag-bis-Freitag-Beispiel verwirrend."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -16,6 +34,125 @@
    "model": "fixed-intro",
    "latency_s": 0,
    "t": "2026-12-04T19:24:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, auf meiner Spitalrechnung steht ein Beitrag pro Tag. Was ist das denn?",
+   "stt": "äh auf meiner spital rechnung steht ein betrieb pro tag was ist das",
+   "pause_before_s": 3.0,
+   "noise": "Lautes Lüftungsgeräusch und Geschirr",
+   "t": "2026-12-04T19:24:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist der Spitalbeitrag. Er beträgt CHF 15 pro Tag für Erwachsene. Er wird zusätzlich zur Franchise und zum Selbstbehalt fällig, hat aber keine Obergrenze pro Jahr. Kinder, junge Erwachsene in Ausbildung und Frauen bei Mutterschaft bezahlen ihn nicht. Details zu Ihrer Rechnung finden Sie in der Leistungsabrechnung. Für Fragen zu Ihrer konkreten Abrechnung kontaktieren Sie bitte die CSS-Kundenberatung oder das Portal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.32,
+   "t": "2026-12-04T19:24:44+00:00",
+   "heard_text": "Das ist der Spitalbeitrag. Er beträgt CHF 15 pro Tag für Erwachsene. Er wird zusätzlich zur",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich war drei Nächte dort. Sind es dann automatisch fünfundvierzig Franken?",
+   "stt": "äh ich war zwei nächte dort sind es dann automatisch 45 franken",
+   "pause_before_s": 3.0,
+   "noise": "Tür knallt und Lüftung",
+   "t": "2026-12-04T19:24:48+00:00",
+   "interrupted_cassie_after_words": 16
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für jeden vollen Tag im Spital zahlst du CHF 15. Bei zwei Nächten sind das also CHF 30. Er wird nicht pro Nacht, sondern pro Kalendertag berechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.47,
+   "t": "2026-12-04T19:24:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein äh, drei Nächte. [Pause 3 s] Ich verstehe Tage und Nächte nicht.",
+   "stt": "nein äh drei nächte ich verstehe tage nächte nicht",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei drei vollen Tagen im Spital zahlst du CHF 15 pro Tag. Das macht also CHF 45. Der Spitalbeitrag wird pro Kalendertag berechnet, nicht pro Nacht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.49,
+   "t": "2026-12-04T19:24:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Ihrer Rechnung oder zur Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.58,
+   "t": "2026-12-04T19:25:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, ist das zusätzlich, selbst wenn die Franchise schon voll ist?",
+   "stt": "ja äh ist das zusätzlich selbst wenn frankreich schon voll ist",
+   "pause_before_s": 3.0,
+   "noise": "Geschirr klappert",
+   "t": "2026-12-04T19:25:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, der Spitalbeitrag wird unabhängig von Franchise und Selbstbehalt fällig. Er wird nicht an die Franchise angerechnet und hat keine Obergrenze pro Jahr. Du zahlst ihn pro Kalendertag eines stationären Spitalsaufenthalts.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.81,
+   "t": "2026-12-04T19:25:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, auf der Abrechnung sind vier Tage, obwohl ich drei Nächte dort war.",
+   "stt": "äh auf der abrechnung sind 14 tage obwohl ich drei nächte dort war",
+   "pause_before_s": 2.0,
+   "noise": "Lüftung",
+   "t": "2026-12-04T19:25:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist möglich. Der Spitalbeitrag wird pro Kalendertag berechnet, nicht pro Übernachtung. Wenn Sie zum Beispiel am Montag eingetreten und am Freitag entlassen wurden, zählt das als vier Tage (Montag bis Freitag). Prüfen Sie das Ein- und Austrittsdatum auf Ihrer Rechnung. Wenn Sie den Betrag nicht verstehen, fragen Sie Ihre CSS Versicherung nach oder nutzen Sie myCSS für eine genaue Aufschlüsselung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.31,
+   "t": "2026-12-04T19:25:30+00:00",
+   "heard_text": "Das ist möglich. Der Spitalbeitrag wird pro Kalendertag berechnet, nicht",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, vier Tage, nicht vierzehn. Ich frage die CSS wegen der genauen Anzahl. Danke.",
+   "stt": "äh vier tage nicht vierzehn ich frage die css wegen der genauen anzahl danke",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:36+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Das ist korrekt: Pro Kalendertag eines stationären Aufenthalts zahlst du CHF 15 Spitalbeitrag. Fragen Sie die CSS direkt nach der genauen Anzahl Tage auf Ihrer Rechnung, denn ich habe keinen Zugriff auf Ihre persönlichen Versicherungsdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.5,
+   "t": "2026-12-04T19:25:41+00:00"
   }
  ]
 }

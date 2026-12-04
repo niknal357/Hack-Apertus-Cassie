@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:24:20+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:25:44+00:00",
+ "labels": {
+  "szenario": "Walter unterscheidet den Spitalbeitrag von der übrigen Kostenbeteiligung und fragt nach ambulanter Behandlung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "stille",
+   "lange_pausen",
+   "schwerhoerig"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Duzt zunächst und missversteht die Bitte um Siezen; über Nacht allein ist eine vereinfachte Umschreibung von stationär."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -31,7 +46,123 @@
    "tool_calls": [],
    "model": "apertus-v1-5-70b",
    "latency_s": 13.61,
-   "t": "2026-12-04T19:24:40+00:00"
+   "t": "2026-12-04T19:24:40+00:00",
+   "heard_text": "Nein. Der Spitalbeitrag ist etwas anderes als der Selbstbehalt. Er beträgt CHF 15",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also fünfzehn pro Tag zusätzlich? Auch wenn die dreihundert schon bezahlt sind?",
+   "stt": "also 50 pro tag zusätzlich auch wenn die 300 schon bezahlt sind",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:45+00:00",
+   "interrupted_cassie_after_words": 13
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Der Spitalbeitrag von CHF 15 pro Tag wird zusätzlich zur Franchise und zum Selbstbehalt fällig. Er gilt unabhängig davon, ob du deine Franchise bereits erreicht hast oder nicht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.48,
+   "t": "2026-12-04T19:24:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also duzen müssen Sie mich nicht. Und wie viel bei vier Tagen?",
+   "stt": "also duzen müssen sie mich nicht und wie viel bei vier tagen",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie müssen mich nicht duzen. Ich bleibe beim „Sie“.\n\nBei vier Tagen Spitalaufenthalt kommen zusätzlich CHF 60 an Spitalbeitrag hinzu.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.33,
+   "t": "2026-12-04T19:24:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Spitalbeitrag?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.52,
+   "t": "2026-12-04T19:25:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, also, muss ich das bei einem ambulanten Termin auch zahlen?",
+   "stt": "ja also muss ich das bei einem ambulanten termin auch zahlen",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Den Spitalbeitrag von CHF 15 pro Tag zahlen Sie nur bei einem stationären Spitalaufenthalt. Bei ambulanten Terminen wie beim Arzt oder in der Apotheke fällt kein zusätzlicher Spitalbeitrag an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.73,
+   "t": "2026-12-04T19:25:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also auch ambulant im Spital nicht? Ich gehe dort zur Kontrolle.",
+   "stt": "also auch ambulant im spital nicht ich gehe dort zur kontrolle",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Für eine ambulante Behandlung im Spital zahlen Sie keinen Spitalbeitrag. Der CHF 15 pro Tag gilt nur bei einem stationären Aufenthalt, also wenn Sie über Nacht im Spital bleiben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.17,
+   "t": "2026-12-04T19:25:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Ähm, die normalen zehn Prozent können aber trotzdem kommen?",
+   "stt": "gut ähm die normalen zehn prozent können aber trotzdem kommen",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Die 10 Prozent Selbstbehalt kommen zusätzlich zur Franchise. Sobald Ihre Franchise im Kalenderjahr erreicht ist, zahlen Sie bei jeder weiteren Rechnung weiterhin 10 Prozent Selbstbehalt – bis maximal CHF 700 pro Jahr (Erwachsene) – egal ob die Behandlung ambulant oder stationär ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.37,
+   "t": "2026-12-04T19:25:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also gut, das reicht. Auf Wiederhören.",
+   "stt": "also gut das reicht auf wiederhören",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Auf Wiederhören. Wenn Sie später noch Fragen zu Prämien, Franchise oder Abrechnungen haben, stehe ich gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.96,
+   "t": "2026-12-04T19:25:37+00:00"
   }
  ]
 }

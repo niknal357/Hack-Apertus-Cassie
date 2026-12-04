@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:22:56+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:24:48+00:00",
+ "labels": {
+  "szenario": "Nadine erkundigt sich nach Prämienverbilligung in Luzern und Möglichkeiten bei Zahlungsschwierigkeiten.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "pause",
+   "finanzielle_sorgen"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Die erste Antwort ignoriert die Frage nach finanzieller Hilfe. Cassie macht ungesicherte pauschale Aussagen zu Antrag und Berechnungsgrundlage und widerspricht sich, ob CSS beim Antrag helfen kann."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -167,6 +183,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 7.98,
    "t": "2026-12-04T19:24:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm. Dann rufe ich dort an und wegen der Zahlung bei der CSS. Merci.",
+   "stt": "gut ähm dann rufe ich dort an und wegen der zahlung bei der css merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Wenn Sie Fragen zu Ihrer CSS-Prämie, der Kostenbeteiligung oder Ihrer Police haben, bin ich für Sie da. Rufen Sie bei der CSS unter der Nummer 058 860 00 00 an oder nutzen Sie das Kundenportal myCSS. Ich wünsche Ihnen viel Erfolg beim Gespräch mit der Ausgleichskasse Luzern.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.78,
+   "t": "2026-12-04T19:24:42+00:00"
   }
  ]
 }

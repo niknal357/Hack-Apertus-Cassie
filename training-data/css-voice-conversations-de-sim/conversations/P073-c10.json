@@ -6,8 +6,26 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:23:07+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:25:07+00:00",
+ "labels": {
+  "szenario": "Ana fragt nach Fristen zur Senkung ihrer Franchise und versucht widersprüchliche Erklärungen zur Prämie zu verstehen.",
+  "edge_cases": [
+   "sprachbarriere",
+   "stt_fehler",
+   "unterbrechung",
+   "stille",
+   "pause",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet mehrfach falsch, tiefere Franchise senke Prämie, widerspricht Schwester trotz Übereinstimmung und nennt Senkung jederzeit möglich, bevor sie Frist wiederholt."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -169,7 +187,42 @@
    "tool_calls": [],
    "model": "apertus-v1-5-70b",
    "latency_s": 15.36,
-   "t": "2026-12-04T19:24:39+00:00"
+   "t": "2026-12-04T19:24:39+00:00",
+   "heard_text": "Eine Senkung der Franchise auf CHF 300 ist",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Jederzeit? Äh vorher sagten Sie November. Ich bin verwirrt.",
+   "stt": "jederzeit vorher sagten sie november ich bin verwirrt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:44+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Senkung auf CHF 300 muss deine Mitteilung bis spätestens am 30. November bei der CSS eingehen. Änderungen sind nur per 1. Januar gültig. Wenn der 30. November bereits verstrichen ist, gilt die neue Franchise erst im nächsten Jahr. Für deine aktuelle Situation und eine Bestätigung wende dich an die Kundenberatung der CSS oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.09,
+   "t": "2026-12-04T19:24:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut äh, ich frage Beratung, ich verstehe noch nicht alles. Danke.",
+   "stt": "gut ich frage beratung ich verstehe noch nicht alles danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Wenn Sie Fragen zur persönlichen Abrechnung, zu Ihrer Police oder zu konkreten Rechnungen haben, hat dieser Assistent keinen Zugriff auf Ihre Daten. Für eine verbindliche Auskunft und Beratung wenden Sie sich bitte direkt an die CSS-Kundenberatung (Telefon oder myCSS). Ich bin hier für allgemeine Fragen. Haben Sie noch etwas anderes zur Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.72,
+   "t": "2026-12-04T19:25:00+00:00"
   }
  ]
 }

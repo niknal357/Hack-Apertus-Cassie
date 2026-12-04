@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:24:37+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:25:48+00:00",
+ "labels": {
+  "szenario": "Jonas fragt nach Einzelzimmer und einer möglichen Spitalzusatzversicherung; leise Sprache wird mehrfach falsch erkannt.",
+  "edge_cases": [
+   "stt_wortverlust",
+   "stt_verwechslung",
+   "stille",
+   "unterbrechung",
+   "lange_pausen"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Antwortete wegen STT-Verlust zunächst zur Versicherungspflicht, ignorierte teilweise Zusatzfrage und verstand Police als Polizei; die Zusatzdeckung hängt vom konkreten Vertrag ab."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -16,6 +33,125 @@
    "model": "fixed-intro",
    "latency_s": 0,
    "t": "2026-12-04T19:24:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich verstehe nicht, ob meine Grundversicherung ein Einzelzimmer im Spital bezahlt.",
+   "stt": "ähm ich verstehe nicht ob versicherung ein einzelzimmer bezahlt",
+   "pause_before_s": 6.0,
+   "noise": "Heizung rauscht am alten Telefon",
+   "t": "2026-12-04T19:24:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung übernimmt die Kosten für ein Spitalbett im Rahmen der allgemeinen Abteilung. Ein Einzelzimmer wird in der Regel nur aus medizinischen Gründen übernommen. Ob und wie viel die Versicherung an ein Einzelzimmer bezahlt, hängt von der medizinischen Indikation ab. Details zu Ihrer konkreten Situation finden Sie in Ihrer Police oder erfahren Sie bei Ihrer CSS-Agentur oder im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.97,
+   "t": "2026-12-04T19:24:46+00:00",
+   "heard_text": "Die Grundversicherung übernimmt die Kosten für ein Spitalbett im Rahmen der allgemeinen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und wenn es nur mein Wunsch ist? [Pause 4 s] Brauche ich dann eine Zusatzversicherung?",
+   "stt": "ähm wenn nur mein wunsch ist brauche ich eine versicherung",
+   "pause_before_s": 6.0,
+   "noise": "Heizung rauscht",
+   "t": "2026-12-04T19:24:51+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, in der Schweiz ist eine Krankenversicherung gesetzlich vorgeschrieben. Jeder Bewohner muss sich obligatorisch versichern, um die Kosten der medizinischen Versorgung abzudecken. Ohne Versicherung dürfen Sie keine Leistungen der Grundversicherung in Anspruch nehmen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.25,
+   "t": "2026-12-04T19:24:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Versicherungspflicht oder zu den Leistungen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.69,
+   "t": "2026-12-04T19:25:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nein, die Zusatzversicherung für das Einzelzimmer meine ich.",
+   "stt": "ähm nein zusatz für das einzelzimmer meine ich",
+   "pause_before_s": 5.0,
+   "noise": "Heizung rauscht",
+   "t": "2026-12-04T19:25:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für ein Einzelzimmer im Spital gilt: Die Grundversicherung übernimmt die Kosten für ein Einzelzimmer nur aus medizinischen Gründen. Ohne medizinische Notwendigkeit müssen Sie die Mehrkosten für ein Einzelzimmer selbst tragen – die Versicherung zahlt dann nur den Tarif für ein Mehrbettzimmer. Ob ein Einzelzimmer medizinisch notwendig ist, entscheidet die Klinik oder der behandelnde Arzt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.62,
+   "t": "2026-12-04T19:25:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn ich privat zusatzversichert wäre, würde die denn etwas übernehmen?",
+   "stt": "ähm wenn ich privat wäre würde die denn was übernehmen",
+   "pause_before_s": 4.0,
+   "noise": "Heizung rauscht",
+   "t": "2026-12-04T19:25:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Als Privatpatient gelten andere Regeln. Die Grundversicherung (obligatorisch) übernimmt dann nur Leistungen, die auch in der allgemeinen Abteilung angeboten werden. Für ein Einzelzimmer, Komfortleistungen oder spezielle Wünsche muss ein Zusatzvertrag abgeschlossen werden. Die obligatorische Versicherung zahlt nur den Anteil, der auch für eine Behandlung in der allgemeinen Abteilung anfallen würde.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.94,
+   "t": "2026-12-04T19:25:24+00:00",
+   "heard_text": "Als Privatpatient gelten andere Regeln. Die Grundversicherung (obligatorisch) übernimmt dann nur",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich weiss gar nicht, ob ich so einen Vertrag habe. Wo steht das?",
+   "stt": "ähm ich weiss gar nicht ob ich so vertrag habe wo steht das",
+   "pause_before_s": 6.0,
+   "noise": "Heizung rauscht",
+   "t": "2026-12-04T19:25:29+00:00",
+   "interrupted_cassie_after_words": 11
+  },
+  {
+   "role": "cassie",
+   "text": "Ihr Versicherungsmodell und die Details zu Zusatzleistungen wie Einzelzimmer stehen in Ihrer Versicherungspolice oder im Vertrag. Diese erhalten Sie meist per Post oder über Ihr Kundenportal myCSS. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Verträge. Prüfen Sie bitte dort oder rufen Sie Ihre CSS-Agentur an, um zu erfahren, welche Leistungen in Ihrem konkreten Fall übernommen werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.05,
+   "t": "2026-12-04T19:25:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm gut, ich suche die Police. Danke für Ihre Geduld.",
+   "stt": "ähm gut ich suche die polizei danke für geduld",
+   "pause_before_s": 5.0,
+   "noise": "Heizung rauscht",
+   "t": "2026-12-04T19:25:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, ich wünsche Ihnen alles Gute. Bitte beachten Sie: Ich bin ein KI-Assistent der CSS für Fragen zur Krankenversicherung. Für Anliegen der Polizei wenden Sie sich bitte direkt an die Notrufnummer 117 oder Ihre lokale Polizeistelle. Ich kann Sie nicht weiterleiten. Haben Sie noch Fragen zur Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.78,
+   "t": "2026-12-04T19:25:41+00:00"
   }
  ]
 }

@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:24:32+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:25:48+00:00",
+ "labels": {
+  "szenario": "Luca fragt bei lautem Soundcheck nach dem täglichen Spitalbeitrag auf einer Abrechnung.",
+  "edge_cases": [
+   "stt_fehler",
+   "hintergrundlaerm",
+   "unterbrechung",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Erklärte den separaten Beitrag, machte jedoch ohne Einschränkung eine konkrete Aussage zur Zählung des Austrittstags und nannte eine nicht verifizierte Telefonnummer."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -16,6 +33,128 @@
    "model": "fixed-intro",
    "latency_s": 0,
    "t": "2026-12-04T19:24:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich habe einen Spitalaufenthalt auf der Abrechnung, was ist dieser Beitrag pro Tag?",
+   "stt": "äh ich habe spital aufenthalt auf rechnung was ist dieser betrag pro tag",
+   "pause_before_s": 0.0,
+   "noise": "lauter Soundcheck und Funk",
+   "t": "2026-12-04T19:24:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einem stationären Spitalaufenthalt zahlst du pro Tag einen Spitalbeitrag von 15 Franken. Dieser Beitrag wird zusätzlich zur Franchise und zum Selbstbehalt fällig und ist unabhängig von der Franchise. Er wird nicht an die Franchise angerechnet und hat keine Obergrenze pro Jahr. Kinder bis 18 Jahre, junge Erwachsene bis 25 Jahre in Ausbildung sowie Frauen für Leistungen bei Mutterschaft bezahlen diesen Beitrag nicht.\n\nFür deine konkrete Rechnung prüfe bitte die Leistungsabrechnung deiner CSS genau, um zu sehen, ob und wie dieser Beitrag dort ausgewiesen ist. Falls du Fragen zu deiner persönlichen Abrechnung hast, nutze das Kundenportal myCSS oder kontaktiere die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.78,
+   "t": "2026-12-04T19:24:48+00:00",
+   "heard_text": "Bei einem stationären Spitalaufenthalt zahlst du pro Tag einen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Fünfzehn Franken, zusätzlich? Äh, zählt der nicht zum Selbstbehalt?",
+   "stt": "15 franken zusätzlich zählt der nicht zum selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": "Funk und Musik",
+   "t": "2026-12-04T19:24:52+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, der Spitalbeitrag von CHF 15 pro Tag wird nicht an die Franchise oder den Selbstbehalt angerechnet. Er ist eine separate, fixe Tagespauschale, die du direkt selbst bezahlst, unabhängig davon, ob du deine Franchise oder den maximalen Selbstbehalt bereits erreicht hast.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.25,
+   "t": "2026-12-04T19:24:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, auch wenn ich schon siebenhundert Selbstbehalt erreicht habe?",
+   "stt": "auch wenn ich schon 700 selbst behalten erreicht habe",
+   "pause_before_s": 0.0,
+   "noise": "Musik lauter",
+   "t": "2026-12-04T19:25:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Auch wenn du den jährlichen Höchstbetrag des Selbstbehalts von CHF 700 bereits erreicht hast, musst du den Spitalbeitrag von CHF 15 pro Tag trotzdem selbst bezahlen. Er zählt nicht dazu.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.65,
+   "t": "2026-12-04T19:25:04+00:00",
+   "heard_text": "Genau. Auch wenn du den jährlichen Höchstbetrag",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, [Pause 3 s] zählt der Tag vom Austritt auch?",
+   "stt": "okay zählt der tag vom austritt",
+   "pause_before_s": 0.0,
+   "noise": "Schlagzeug",
+   "t": "2026-12-04T19:25:10+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Der Spitalbeitrag von CHF 15 pro Tag wird pro Tag des stationären Aufenthalts berechnet. Das gilt auch für den Tag deines Austritts. Du zahlst die Pauschale für jeden vollen oder begonnenen Tag, den du im Spital verbringst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.61,
+   "t": "2026-12-04T19:25:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Ihrer Rechnung oder zu den Kostenbeteiligungen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.93,
+   "t": "2026-12-04T19:25:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ja, es ist wahnsinnig laut hier. Kann ich das auf meiner Abrechnung einzeln sehen?",
+   "stt": "ja wahnsinnig laut hier kann ich auf abrechnung einzeln sehen",
+   "pause_before_s": 0.0,
+   "noise": "Bass und Funkgerät",
+   "t": "2026-12-04T19:25:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf Ihre persönlichen Versicherungsdaten oder Abrechnungen. Dieser Assistent kann keine Einsicht in Ihre Police oder Rechnungen geben.\n\nUm Ihre Abrechnung einzeln zu prüfen, loggen Sie sich am besten in Ihr Kundenportal myCSS ein oder rufen Sie die Kundenberatung der CSS unter der Nummer 058 800 1000 an. Dort erhalten Sie eine genaue Aufschlüsselung der Kostenbeteiligung, inklusive Franchise, Selbstbehalt und Spitalbeitrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.69,
+   "t": "2026-12-04T19:25:32+00:00",
+   "heard_text": "Ich habe keinen Zugriff auf Ihre persönlichen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Alles klar, äh, ich schaue nach. Muss jetzt weiter, danke.",
+   "stt": "alles klar ich schaue nach muss weiter danke",
+   "pause_before_s": 0.0,
+   "noise": "Musik",
+   "t": "2026-12-04T19:25:36+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Schauen Sie auf Ihrer Leistungsabrechnung nach den Positionen «Franchise», «Selbstbehalt» und «Spitalbeitrag». Wenn Sie danach noch Unklarheiten haben oder vergleichen möchten, nutzen Sie das offizielle Portal priminfo.admin.ch oder kontaktieren Sie die Kundenberatung der CSS. Alles Gute für Ihre Gesundheit.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.74,
+   "t": "2026-12-04T19:25:41+00:00"
   }
  ]
 }

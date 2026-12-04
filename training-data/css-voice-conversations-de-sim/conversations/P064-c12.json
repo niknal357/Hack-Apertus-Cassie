@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:24:27+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:26:19+00:00",
+ "labels": {
+  "szenario": "Peter fragt nach den Regeln eines möglichen Telmed-Wechsels für wiederkehrende Dialyse und wird durch Missverständnisse frustriert.",
+  "edge_cases": [
+   "stt_fehler",
+   "laerm",
+   "stille",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt die Frage nach telefonischer Erstkontaktpflicht mehrfach mit Terminvereinbarung und beantwortet sie nicht; STT hat einmal Dialyse als Analyse erkannt."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -16,6 +33,141 @@
    "model": "fixed-intro",
    "latency_s": 0,
    "t": "2026-12-04T19:24:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, meine Frau fragt, ob Telmed günstiger ist als mein Hausarztmodell.",
+   "stt": "hm meine frau fragt ob tell met günstiger ist als mein haus art modell",
+   "pause_before_s": 2.0,
+   "noise": "Gerätepiepen und Gespräche",
+   "t": "2026-12-04T19:24:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine konkrete Empfehlung geben, da die Prämie von vielen Faktoren abhängt: Franchise, Ihr Wohnort, Ihr Alter und das gewünschte Modell. Um einen echten Vergleich zu machen, gehen Sie auf priminfo.admin.ch, das offizielle Portal des Bundesamts für Gesundheit. Dort können Sie die Prämien aller Versicherer für Ihre persönlichen Daten vergleichen. Ich habe keinen Zugriff auf Ihre Versicherungsdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.44,
+   "t": "2026-12-04T19:24:43+00:00",
+   "heard_text": "Ich kann keine konkrete Empfehlung geben, da die Prämie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich will nicht wechseln, bevor ich verstehe, wen ich zuerst anrufen muss.",
+   "stt": "hm ich will nicht wechseln bevor ich verstehe wen ich anrufen muss",
+   "pause_before_s": 0.0,
+   "noise": "Gerätepiepen",
+   "t": "2026-12-04T19:24:51+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Für Fragen zu Ihrer persönlichen Situation und Ihrer Police wenden Sie sich am besten direkt an die CSS. Sie erreichen die Kundenberatung telefonisch unter der Nummer 058 860 00 00 oder über das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.09,
+   "t": "2026-12-04T19:24:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, hm, wenn ich krank bin: rufe ich bei Telmed immer zuerst die Nummer an?",
+   "stt": "nein hm wenn ich krank bin rufe ich bei tell met immer die nummer an",
+   "pause_before_s": 2.0,
+   "noise": "Stimmen im Hintergrund",
+   "t": "2026-12-04T19:25:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie bei Tellmed krankenversichert sind, rufen Sie für medizinische Fragen und Terminabsprachen die Nummer Ihrer Krankenkasse an, die auf Ihrer Versicherungskarte steht. Für dringende medizinische Notfälle wählen Sie immer die Notrufnummer 144.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.51,
+   "t": "2026-12-04T19:25:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, [Pause 3 s] und bei den immer gleichen Dialyseterminen? Jedes Mal anrufen?",
+   "stt": "hm und bei den gleichen dialyse terminen jedes mal anrufen",
+   "pause_before_s": 2.0,
+   "noise": "Stimmen und Piepen",
+   "t": "2026-12-04T19:25:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die gleichen Dialyse-Termine rufen Sie am besten direkt die Nummer der Klinik oder des Dialysezentrums an, wo Sie behandelt werden. Dort ist Ihr Behandlungsplan bekannt und Sie können Termine bestätigen oder Änderungen besprechen. Für administrative Fragen zur Kostenübernahme wenden Sie sich an Ihre Krankenkasse.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.93,
+   "t": "2026-12-04T19:25:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Kostenbeteiligung, zur Franchise oder zur Prämie?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.76,
+   "t": "2026-12-04T19:25:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, hm. Ich meine, muss ich die Telmed-Stelle vor jeder Dialyse anrufen?",
+   "stt": "ja hm ich meine muss ich die tell met stelle vor jeder analyse anrufen",
+   "pause_before_s": 2.0,
+   "noise": "Gespräche und Piepen",
+   "t": "2026-12-04T19:25:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für jede einzelne Analyse muss nicht zwingend angerufen werden. Das hängt vom Vorgehen des Leistungserbringers ab. Oft reicht eine Anmeldung oder ein Terminbestätigungsschreiben. Wenn Sie sich unsicher sind, fragen Sie direkt beim Dialysezentrum nach, wie sie die Terminbestätigung handhaben. Für die Kostenübernahme durch die Versicherung ist das Anmelden meist nicht nötig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.53,
+   "t": "2026-12-04T19:25:41+00:00",
+   "heard_text": "Für jede einzelne Analyse muss nicht zwingend angerufen werden. Das",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, Dialyse, hm, nicht Analyse! Ich frage die CSS, bevor ich was ändere.",
+   "stt": "nein dialyse hm nicht analyse ich frage die ces es bevor ich was ändere",
+   "pause_before_s": 0.0,
+   "noise": "Gerät piept",
+   "t": "2026-12-04T19:25:49+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Für Ihre Dialyse-Termine rufen Sie die Klinik oder das Dialysezentrum direkt an, wo Sie behandelt werden. Das ist der schnellste Weg, um Termine zu bestätigen oder zu verschieben. Für Fragen zur Kostenübernahme durch die CSS wenden Sie sich an Ihre Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.97,
+   "t": "2026-12-04T19:25:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, Sie verstehen mich nicht. Ich rufe selber bei der Beratung an. Wiederhören.",
+   "stt": "hm sie verstehen mich nicht ich rufe selber bei der beratung an wiederhören",
+   "pause_before_s": 2.0,
+   "noise": "Gerätepiepen",
+   "t": "2026-12-04T19:26:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe Sie verstanden. Wenn Sie sich direkt an die Beratung der CSS wenden möchten, ist das der beste Weg für eine persönliche Antwort. Sie erreichen die Kundenberatung unter der Nummer 058 860 00 00 oder über das Portal myCSS. Ich bin hier, falls Sie später noch Fragen zur Reihenfolge von Franchise und Selbstbehalt haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.76,
+   "t": "2026-12-04T19:26:10+00:00"
   }
  ]
 }

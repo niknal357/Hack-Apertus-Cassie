@@ -1,0 +1,154 @@
+{
+ "conv_id": "P002-c07",
+ "persona_id": "P002",
+ "scenario": "Alina fragt nach Kosten einer Notfallbehandlung im Ausland",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:25:15+00:00",
+ "ended": "2026-12-04T19:26:42+00:00",
+ "labels": {
+  "szenario": "Alina fragt vor einer Italienreise nach medizinischer Versorgung und der europäischen Karte.",
+  "edge_cases": [
+   "laerm",
+   "stt_fehler",
+   "unterbrechung",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Fälschlich zuerst keine Grundversicherungsdeckung in Italien behauptet; Schweizer Kostenbeteiligung statt grundsätzlich lokaler Regeln pauschal angegeben."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:25:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich fahre nach Italien, zahlt die Grundversicherung wenn ich dort krank werde?",
+   "stt": "äh ich fahre nach italien zahlt die versicherung wenn ich dort krank werde",
+   "pause_before_s": 0.0,
+   "noise": "Busmotor",
+   "t": "2026-12-04T19:25:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung der Schweiz gilt in der Regel nur in der Schweiz und im Fürstentum Liechtenstein. In Italien greift sie nicht. Für Auslandsreisen brauchst du eine separate Reiseversicherung oder eine Zusatzversicherung für Ausland. Diese musst du selbst abschliessen, bevor du reist. Ich habe keinen Zugriff auf deine Police, um zu prüfen, was bei dir versichert ist. Für eine konkrete Lösung kontaktiere bitte deine CSS-Agentur oder nutze myCSS, um deine bestehenden Zusatzversicherungen zu prüfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.98,
+   "t": "2026-12-04T19:25:29+00:00",
+   "heard_text": "Die Grundversicherung der Schweiz gilt in der Regel nur in der Schweiz",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hä, ähm und wozu ist dann diese europäische Karte auf der Rückseite?",
+   "stt": "hä äh und wozu ist dann diese europäische karte auf der rückseite",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:32+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Die Europäische Krankenversicherungskarte (EHIC) deckt nur Notfälle und notwendige medizinische Behandlungen während eines vorübergehenden Aufenthalts in einem EU/EWR-Staat oder der Schweiz. Sie ersetzt nicht die Grundversicherung. Sie zahlt nicht alles, und sie gilt nicht für geplante Behandlungen oder Rücktransporte. Für eine umfassende Absicherung im Ausland empfiehlt sich eine zusätzliche Reiseversicherung. Prüfen Sie die Bedingungen auf der Karte oder auf der Website des BAG.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.46,
+   "t": "2026-12-04T19:25:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also doch Hilfe in Italien? Du hast gerade das Gegenteil gesagt, mega verwirrend.",
+   "stt": "also doch hilfe in italien du hast gerade das gegenteil gesagt mega verwirrend",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war missverständlich. Die Europäische Krankenversicherungskarte gewährt Ihnen in Italien Zugang zu medizinisch notwendigen Leistungen unter denselben Bedingungen wie Personen mit einer italienischen Versicherung. Sie ersetzt jedoch nicht die Schweizer Grundversicherung und deckt nicht alles ab. Für umfassenden Schutz empfiehlt sich eine zusätzliche Reiseversicherung. Möchten Sie wissen, welche Leistungen konkret abgedeckt sind?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.06,
+   "t": "2026-12-04T19:25:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ja, wenn ich zum privaten Arzt gehe, ist das auch so?",
+   "stt": "äh ja wenn ich zum arzt gehe ist das auch so",
+   "pause_before_s": 0.0,
+   "noise": "Bus fährt an",
+   "t": "2026-12-04T19:25:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, mit der Europäischen Krankenversicherungskarte (EHIC) haben Sie in Italien Anspruch auf Notfallbehandlungen und notwendige medizinische Versorgung unter denselben Bedingungen wie Personen mit einer italienischen Versicherung. Das bedeutet, Sie müssen nicht alles selbst bezahlen, aber die Kostenbeteiligung nach Schweizer KVG (Franchise und Selbstbehalt) bleibt bestehen. Zudem übernimmt die Karte nicht alle Kosten – etwa für Rücktransporte oder nicht dringende Behandlungen. Für einen lückenlosen Schutz empfiehlt sich eine zusätzliche Reiseversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.45,
+   "t": "2026-12-04T19:26:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein ähm, ich meinte einen privaten Arzt. [Pause 3 s] Zählt das auch?",
+   "stt": "nein äh ich meinte einen privaten arzt zählt das auch",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Europäische Krankenversicherungskarte gilt in Italien für zugelassene Leistungserbringer im öffentlichen oder privaten Sektor, die am nationalen Gesundheitssystem teilnehmen. Das umfasst viele private Praxen und Kliniken, die mit dem italienischen System zusammenarbeiten. Sie erhalten medizinisch notwendige Leistungen unter denselben Bedingungen wie Versicherte vor Ort. Dennoch bleiben Ihre Franchise und Ihr Selbstbehalt aus der Schweizer Grundversicherung bestehen, und die Karte deckt nicht alle Kosten (z. B. keine Rücktransporte). Für umfassende Absicherung empfiehlt sich eine zusätzliche Reiseversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.04,
+   "t": "2026-12-04T19:26:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Ihrer Versicherung oder der Karte?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.41,
+   "t": "2026-12-04T19:26:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja ähm sorry, Bus. Ich frage lieber nochmal die CSS, danke tschüss.",
+   "stt": "ja äh sorry bus ich frage lieber noch mal die css danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen und viel Erfolg! Wenn Sie später noch Fragen zur CSS haben, melden Sie sich jederzeit.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.84,
+   "t": "2026-12-04T19:26:37+00:00"
+  }
+ ]
+}

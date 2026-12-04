@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:23:31+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:27:37+00:00",
+ "labels": {
+  "szenario": "Tobias korrigiert eine falsch erkannte Franchise und prüft zwei Rechnungen und CSS-Anteil.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "laerm",
+   "unterbrechung",
+   "stille",
+   "pause",
+   "arithmetik_pruefen"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Erst Selbstbehalt übersehen, dann vorherige Rechnung vergessen und zuletzt CSS-Anteil widersprüchlich falsch mit 990 statt 630 beziffert."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -67,6 +83,122 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 16.59,
    "t": "2026-12-04T19:24:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. [Pause 3 s] Dann kommt noch eine Rechnung über vierhundert im gleichen Jahr.",
+   "stt": "gut dann kommt noch eine rechnung über 400 im gleichen jahr",
+   "pause_before_s": 0.0,
+   "noise": "Baustelle",
+   "t": "2026-12-04T19:24:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Dann wird zuerst die Franchise weiter aufgebraucht. Da du noch CHF 600 Franchise offen hast (CHF 2'500 minus bereits bezahlte CHF 1'900), werden CHF 400 davon abgezogen. Es verbleiben noch CHF 200 Franchise für das Jahr. Den Rest der Rechnung von CHF 0 übernimmt die CSS. Es fällt aktuell noch kein Selbstbehalt an, da die Franchise noch nicht erreicht ist. Quelle: BAG / KVV.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.96,
+   "t": "2026-12-04T19:25:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Franchise, zum Selbstbehalt oder zu einer Rechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.58,
+   "t": "2026-12-04T19:25:15+00:00",
+   "heard_text": "Sind Sie noch da? Haben Sie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, die neunhundert vorher haben die Franchise bereits voll gemacht. Vierzig Selbstbehalt bei den vierhundert?",
+   "stt": "ja äh die 900 vorher haben die franchise bereits voll gemacht 40 selbst behalten bei den 400",
+   "pause_before_s": 0.0,
+   "noise": "Baulärm",
+   "t": "2026-12-04T19:25:26+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die CHF 900 die Franchise bereits voll ausgeschöpft haben (bei CHF 2'500 Franchise), zahlst du bei der neuen Rechnung von CHF 400 nur noch den Selbstbehalt von 10 Prozent. Das sind CHF 40. Zusammen zahlst du also CHF 40 selbst. Die CSS übernimmt den Rest der Rechnung, sofern sie gedeckt ist. Quelle: BAG (Selbstbehalt 10 Prozent nach erreichtem Franchise).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.34,
+   "t": "2026-12-04T19:25:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, insgesamt für beide Rechnungen sechshundertdreissig plus vierzig, also sechshundertsiebzig?",
+   "stt": "äh insgesamt für beide rechnungen 630 plus 40 also 670",
+   "pause_before_s": 0.0,
+   "noise": "Bagger",
+   "t": "2026-12-04T19:25:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Zusammen zahlst du für beide Rechnungen CHF 670 selbst: CHF 630 bei der ersten Rechnung und CHF 40 bei der zweiten Rechnung. Die CSS übernimmt den Rest, sofern die Leistungen gedeckt sind. Quelle: BAG / KVV (Kostenbeteiligung Reihenfolge Franchise zuerst, dann Selbstbehalt).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.4,
+   "t": "2026-12-04T19:25:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und CSS zahlt dann äh vierhundertfünfzig plus dreihundertsechzig, also achthundertzehn?",
+   "stt": "und css zahlt dann äh 450 plus 360 also 810",
+   "pause_before_s": 0.0,
+   "noise": "Baustelle",
+   "t": "2026-12-04T19:26:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist korrekt, wenn die Rechnungen zusammen CHF 1'300 betrugen (CHF 900 + CHF 400). Nach Abzug von Franchise (CHF 2'500 – CHF 1'900 = CHF 600 verbraucht, CHF 400 Rechnung → Franchise aufgebraucht) und dem Selbstbehalt (CHF 40 bei der zweiten Rechnung) zahlst du CHF 670 selbst. Die CSS übernimmt also den Restbetrag von CHF 810. Quelle: BAG / KVV (Kostenbeteiligung).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.94,
+   "t": "2026-12-04T19:26:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, neunhundert minus sechshundertdreissig sind zweihundertsiebzig, plus dreihundertsechzig gibt sechshundertdreissig.",
+   "stt": "nein äh 900 minus 630 sind 270 plus 360 gibt 630",
+   "pause_before_s": 0.0,
+   "noise": "Baulärm",
+   "t": "2026-12-04T19:26:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist rechnerisch nicht korrekt. Die Franchise wird zuerst abgezogen. Bei der ersten Rechnung von CHF 900 zahlst du CHF 630 selbst (CHF 600 Franchise + CHF 30 Selbstbehalt). Deine Franchise ist damit aufgebraucht. Bei der zweiten Rechnung von CHF 400 zahlst du nur noch den Selbstbehalt von 10 Prozent, also CHF 40. Insgesamt zahlst du CHF 670 selbst. Die CSS übernimmt CHF 630 (erste Rechnung) + CHF 360 (zweite Rechnung) = CHF 990? Nein, bei der zweiten Rechnung sind CHF 360 die Versicherungsleistung, also CHF 400 minus CHF 40 Selbstbehalt. Die CSS zahlt CHF 360. Zusammen CHF 990. Du CHF 670. Quelle: BAG / KVV.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.84,
+   "t": "2026-12-04T19:26:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, das ergibt mehr als beide Rechnungen zusammen. Ich muss los und rechne selbst. Tschüss.",
+   "stt": "äh das ergibt mehr als beide rechnungen zusammen ich muss los und rechne selbst tschüss",
+   "pause_before_s": 0.0,
+   "noise": "Baustelle",
+   "t": "2026-12-04T19:27:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss! Wenn du unsicher bist, nutze priminfo.admin.ch für den offiziellen Prämienvergleich oder kontaktiere deine CSS-Agentur für eine Prüfung deiner konkreten Abrechnung. Ich habe keine Einsicht in deine persönlichen Daten oder Verträge.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.53,
+   "t": "2026-12-04T19:27:16+00:00"
   }
  ]
 }
