@@ -38,14 +38,15 @@ npm start          # builds everything, then serves http://127.0.0.1:4300/
 
 Add `?lang=de`, `fr`, `it` or `en` to choose the language. `npm run build` only builds (`dist/site`); `npm run serve` only serves; `npm test` runs the tests of the orb's figure library and of the welcome (`scripts/test-orb.mjs`) and of the generative UI logic (`scripts/test-genui.mjs`): the sums, spoken numbers, the UIDL reader, the conversation logic, the recorded answers, and that the showcase voice names the same amounts as the logic.
 
-| Script                       | What it does                                                                                         |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `scripts/build-site.mjs`     | `npm run build`: builds the three projects and puts the site together in `dist/site`                 |
-| `scripts/serve-site.mjs`     | `npm run serve`: serves `dist/site`, and forwards `/api/*` to the generative UI backend              |
-| `scripts/make-orb-icons.mjs` | `npm run icons`: regenerates the pictogram data from the installed Ionicons package                  |
-| `scripts/make-welcome.py`    | Records Cassie's welcome with Piper (see [the welcome](#cassies-welcome-voice-captions-and-figures)) |
-| `scripts/make-showcase.py`   | Records Cassie's voice for the showcase with Piper                                                   |
-| `scripts/record-genui.mjs`   | Records Apertus's answers to the showcase's questions from a running backend                         |
+| Script                       | What it does                                                                                                             |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `scripts/build-site.mjs`     | `npm run build`: builds the three projects and puts the site together in `dist/site`                                     |
+| `scripts/serve-site.mjs`     | `npm run serve`: serves `dist/site`, forwards `/api/*` to the generative UI backend and `/api/say` to the speech service |
+| `scripts/say-server.py`      | The speech service of the showcase: reads an answer with Piper and tells when each word is said                          |
+| `scripts/make-orb-icons.mjs` | `npm run icons`: regenerates the pictogram data from the installed Ionicons package                                      |
+| `scripts/make-welcome.py`    | Records Cassie's welcome with Piper (see [the welcome](#cassies-welcome-voice-captions-and-figures))                     |
+| `scripts/make-showcase.py`   | Records Cassie's voice for the showcase with Piper                                                                       |
+| `scripts/record-genui.mjs`   | Records Apertus's answers to the showcase's questions from a running backend                                             |
 
 ## Use the element in another page
 
@@ -62,10 +63,12 @@ Add `?lang=de`, `fr`, `it` or `en` to choose the language. `npm run build` only 
 | `demo`            | Name of a built-in example story, played in a loop. For demonstrations only.                             | none    |
 | `welcome`         | `on`, `off`: `off` keeps Cassie from saying its welcome when the element appears                         | `on`    |
 | `assistant-url`   | Address of the backend that asks the language model, such as `/`. See Generative UI below.               | none    |
+| `voice-url`       | Address of the speech service that reads the answers. Without one an answer is shown in captions alone.  | none    |
 
 | Property or method    | What it does                                                                                                                                                            |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `assistant`           | An object with `answer(request, signal)` and `panel(request, signal)`, for a host that reaches the model another way. Used instead of `assistant-url`.                  |
+| `speaker`             | An object with `say(text, lang, signal)` that gives the voice of an answer, for a host that reaches a voice another way. Used instead of `voice-url`.                   |
 | `ask(text, options?)` | Takes what the customer said, as text. Cassie answers and the orb shows the case. Resolves with the turn, or `null` if a newer question or the close button came first. |
 | `speak(voice)`        | Says a recorded line that answers nothing, such as an introduction.                                                                                                     |
 | `reset()`             | Forgets the conversation; the orb is the orb again.                                                                                                                     |
@@ -102,7 +105,7 @@ Then the orb returns to the middle of the screen. The welcome is there to show h
 
 - **Orb.** It follows the loudness of the sound as it plays, measured about 60 times a second: it throws its dots out on loud syllables and settles in the pauses.
 - **Captions.** Below the orb, in the CSS type, only the two or three words being said right now are shown, never a whole sentence. Screen readers get the whole line once instead.
-- **Layout.** While the assistant only listens the orb is all there is, and rests in the exact middle of the screen, in the app and on the web. Just before it answers, the orb moves a third of the way down the screen and the captions appear below it. It flows there like a drop of something thick, in a good half second: its leading end sets off first, the rest is drawn out long and thin behind it, and it gathers itself round again as its trailing end comes in. Nothing swings or bounces. When the answer is over it flows back to the middle the same way.
+- **Layout.** While the assistant only listens the orb is all there is, and rests in the exact middle of the screen, in the app and on the web. Just before it answers, the orb moves a third of the way down the screen and the captions appear below it. It flows there like a drop of something thick, in a little under a second: its leading end sets off first, the rest is drawn out long and thin behind it, and it gathers itself round again as its trailing end comes in. Nothing swings or bounces. When the answer is over it flows back to the middle the same way.
 - **Sound needs one press.** Browsers allow sound only after the visitor has pressed or typed something on the page. Opening the assistant from the help panel is such a press, in the app and on the web. Only the voice agent page opened directly by its address is a fresh page: there Safari and Firefox start the welcome with the first press or key. With an iPhone's ring switch on silent, the element asks iOS to play the voice anyway (Safari 16.4 and later; not yet tried on a device). If no sound comes, the orb and the captions still run.
 
 The recording is made with [Piper](https://github.com/OHF-Voice/piper1-gpl) and the SwissDial voice for Zurich German (there is no Zug voice), see [`NOTICE.md`](NOTICE.md). The script writes the sound, the caption timings and the moment each figure is due; the timings come from the voice itself:
@@ -130,16 +133,23 @@ agent.figure = { kind: 'amount', text: 'CHF 300', icon: 'health', caption: 'Your
 agent.figure = null; // back to the orb
 ```
 
-| `kind`   | Shows                                                        | Main fields                                         |
-| -------- | ------------------------------------------------------------ | --------------------------------------------------- |
-| `icon`   | One pictogram, optionally with an amount below               | `name`, `amount`                                    |
-| `amount` | A number or short text written large, optionally a pictogram | `text` (up to 12 signs), `icon`                     |
-| `row`    | Up to four pictograms side by side: choices, or a sequence   | `items: [{ icon, label }]`, `arrows`, `highlight`   |
-| `bars`   | Up to eight bars to compare amounts                          | `bars: [{ value, label, valueLabel }]`, `highlight` |
-| `line`   | A development over time                                      | `values`, `labels: [first, last]`, `endLabel`       |
-| `donut`  | Shares of a whole as a ring                                  | `parts: [{ value, label }]`, `centre`, `highlight`  |
-| `split`  | One bar divided into parts: who pays what                    | `parts: [{ value, label, emphasis }]`, `highlight`  |
-| `meter`  | Progress towards a limit as a ring                           | `value`, `max`, `centre`                            |
+| `kind`      | Shows                                                        | Main fields                                                                    |
+| ----------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `icon`      | One pictogram, optionally with an amount and a status mark   | `name`, `amount`, `mark`                                                       |
+| `amount`    | A number or short text written large, optionally a pictogram | `text` (up to 12 signs), `icon`                                                |
+| `row`       | Up to four pictograms side by side: choices, or a sequence   | `items: [{ icon, label, mark, amount }]`, `arrows`, `arrowLabels`, `highlight` |
+| `bars`      | Up to eight bars to compare amounts                          | `bars: [{ value, label, valueLabel }]`, `highlight`                            |
+| `line`      | A development over time                                      | `values`, `labels: [first, last]`, `endLabel`                                  |
+| `donut`     | Shares of a whole as a ring                                  | `parts: [{ value, label }]`, `centre`, `highlight`                             |
+| `split`     | One bar divided into parts: who pays what                    | `parts: [{ value, label, emphasis }]`, `highlight`                             |
+| `meter`     | Progress towards a limit as a ring                           | `value`, `max`, `centre`                                                       |
+| `timeline`  | 2–6 dates, ages or stages                                    | `points`, `highlight` or inclusive `span`                                      |
+| `checklist` | Up to four labelled status marks                             | `items: [{ mark, label }]`                                                     |
+| `layers`    | Up to four levels of cover, base first                       | `layers`, `highlight`                                                          |
+| `units`     | Up to ten copies of a pictogram, some pointed out            | `icon`, `total`, `active`                                                      |
+
+Marks on icons, row items and checklists use `yes`, `no`, `partly` or `question`.
+Row amounts use the same stroke alphabet as the large numbers. Arrow labels sit between the items.
 
 During the welcome the recording decides which figure is shown when, and during an answer the generative UI does. A cue set by the host takes the place of both.
 
@@ -149,10 +159,18 @@ Rules of the format:
 
 - **The figure library does no insurance maths and knows no prices.** The cue carries finished numbers and finished texts in the customer's language. The library only draws them. The sums are done one layer up, in `genui/maths.ts`, and never by the language model.
 - **A cue is checked before it is drawn.** Unknown kinds or pictograms, missing numbers and oversized lists are refused or cut to the limits; a cue that cannot be shown is ignored and the orb stays.
-- **Three tones only:** the logo blue, the dark blue for the part that matters, and a pale blue for the rest. Pictograms come from Ionicons, the icon set of Ionic ([57 of them](docs/screenshots/orb-pictograms.png), under insurance names such as `insurance`, `health`, `hospital`, `bill`, `family`).
+- **Three tones only:** the logo blue, the dark blue for the part that matters, and a pale blue for the rest. Pictograms come from Ionicons, the icon set of Ionic (116 in the gallery, under insurance names such as `insurance`, `health`, `hospital`, `bill`, `family`).
+- **Pace.** Every change (orb to figure, figure to figure, figure back to the orb) starts slowly, is fastest half-way and ends slowly, and so does each single blob on its own flight. The curve is `changeEase` in `orb/orb-field.ts` (6s⁵ − 15s⁴ + 10s³ over the 1.3 seconds of a change). Before a change begins the element goes through it once as a coarse picture, adds up how much of the picture differs from one moment to the next, and paces the change so that what is seen follows the curve, whatever the two pictures are. It follows it to within about a tenth of the change; it is kept from following it more closely, because single blobs would then have to race where little is to be seen. Where only a part of a figure changes, that part takes the whole time. A change that is cut short by the next one does not stop: the blobs carry on at the speed they have and turn towards their new places. The orb's move between its two places, the captions and the texts of a figure follow the same curve. `npm test` measures all of this on the pictures drawn.
+- **What stays.** Once an answer is said, its last figure stays only if it is worth looking at: a graph, an amount, the timeline, the case so far. A pictogram that only went with the words (a question, a handover) does not stay: the orb is the orb again. A scene step says so with `passing` (`genui/scenes.ts`).
 - **Reduced motion:** the figure appears as a still picture without the flight.
 
 The library is plain TypeScript in [`projects/voicebot-element/src/app/orb/figures/`](projects/voicebot-element/src/app/orb/figures/) and has no dependencies besides Angular for the component around it. `examples.ts` holds eight example stories in four languages (`bill`, `copayment`, `deductibles`, `year`, `hospital`, `models`, `cover`, `advice`); they use only amounts fixed by law or a named worked example, and recommend nothing. `npm run icons` regenerates the pictogram data from the installed Ionicons package.
+
+The gallery also loads a separate `element/orb-faq.js` module with 100 localized questions
+in ten topic files. Select a question to loop through its steps, or open
+`/figures/?lang=fr#faq=costshare-03` directly. The bill and switching deadline are the two
+reference stories. The remaining 98 questions have placeholders for authors to fill.
+[Writing an FAQ story](docs/orb-faq-authoring.md) covers cues, pictograms, tests and recording.
 
 ![The example stories as figures](docs/screenshots/orb-figures.png)
 
@@ -181,8 +199,9 @@ Rules, enforced in the element and not only asked of the model:
 - **One main graphic per answer.** If the model writes several, dates come first, then the comparison, then a bill or a year, then the question for numbers.
 - **The comparison never points one side out**, and it appears only when the customer asks which deductible to choose. Otherwise the question is treated as one about their own bill.
 - **The spoken answer is short.** It is cut after its second sentence, and sentences about "the graphic" are dropped.
+- **A result is said by the sums, not by the model.** Once a bill or a year is complete, Cassie explains it in fixed sentences built from the same sums as the figure: the bill, the deductible, the co-payment, what CSS pays, what the customer pays. Each sentence names its figure step, so the figure changes with the sentence. The model's own sentence is said only while no result is shown (a general explanation, dates, the comparison, a handover).
 
-How a host uses it: name the backend with `assistant-url` (or pass an `assistant` object), and give the element what the customer said with `ask()`. Every answer also comes out as the event `voicebot-turn`; its `detail` is the turn: `say` (what Cassie says), `question` (what she asks next), `scene` (the figures, step by step), `chips` (answers to press), `sources`, `lang`, and `local` (true if worked out without the model).
+How a host uses it: name the backend with `assistant-url` (or pass an `assistant` object), and give the element what the customer said with `ask()`. Every answer also comes out as the event `voicebot-turn`; its `detail` is the turn: `say` (what Cassie says), `question` (what she asks next), `scene` (the figures, step by step), `marks` (where in `say` each figure step is spoken of), `chips` (answers to press), `sources`, `note`, `lang`, and `local` (true if worked out without the model).
 
 ```html
 <script type="module" src="css-voicebot.js"></script>
@@ -200,6 +219,8 @@ How a host uses it: name the backend with `assistant-url` (or pass an `assistant
 
 The backend offers two addresses, `POST {assistant-url}api/answer` and `POST {assistant-url}api/panel`. Both take `{ text, lang, history }` and answer with newline-delimited JSON: `{"t":"d","c":"…"}` for a piece of text, `{"t":"done"}` at the end, `{"t":"err","msg":"…"}` for a failure ([`assistant.ts`](projects/voicebot-element/src/app/genui/assistant.ts)). If the panel fails, the answer is still said; if the answer fails, Cassie says that it did not work. In the hackathon the backend is the gen-ui demo server (below). In production a Java backend would offer the same two addresses and hold the prompts.
 
+**The voice of an answer.** With `voice-url` (or a `speaker` object) the element asks for the voice of what it is about to say: `POST {voice-url}api/say` with `{ text, lang }`, answered with `{ lang, text, seconds, words, audio }`, where `words` holds the start and end second of every word and `audio` is the sound in base64 ([`live-voice.ts`](projects/voicebot-element/src/app/speech/live-voice.ts)). `204` means no voice for this language. The captions and the figures then follow the voice as they do for a recording. If the service does not answer within 8 seconds, the answer is shown in captions alone.
+
 The logic is a TypeScript port of the team's generative UI demo by niknal, on the branch `gen-ui-demo` in the folder `gen-ui/`: its UIDL, its prompts, its server, and a benchmark of Apertus 8B and 70B on UIDL (`gen-ui/bench/REPORT.md`). New here is how it is shown: instead of a panel of boxes, each graphic is drawn by the orb's own figures ([`scenes.ts`](projects/voicebot-element/src/app/genui/scenes.ts)).
 
 ## Showcase: a conversation with Cassie
@@ -216,6 +237,14 @@ cd src/mycss-mock && npm start
 ```
 
 **Recorded.** Without the server the showcase plays the recorded answers and still reads short replies itself. Only the recorded questions get an answer from the model that way.
+
+**A voice for typed questions.** Start the speech service next to it. `scripts/serve-site.mjs` forwards `/api/say` to `SAY_URL` (default `http://127.0.0.1:8791`), and the showcase then reads every German answer aloud with the Piper voice, also the recorded ones:
+
+```bash
+python scripts/say-server.py   # needs piper-tts and huggingface_hub; listens on 127.0.0.1:8791
+```
+
+The voice is the Zurich German one and reads the answer as it is written, in Standard German: amounts and a few words are respelled for it (`translation/runtime/dialect_voice/guard.py`), nothing is translated into dialect yet. That is the job of the team's dialect translator once its trained adapter is there. French, Italian and English answers have no voice.
 
 **Regenerate the voice.** Same needs as the welcome (Piper with alignments, `huggingface_hub`, ffmpeg). Change `REEL` at the top of the script to change what is said. The amounts Cassie names are written out as words; `npm test` checks them against what the element works out.
 
@@ -236,7 +265,7 @@ node scripts/record-genui.mjs [http://127.0.0.1:8790]   # writes site/showcase/r
 - The app's "Login" and "Register" buttons and its loading screen are our estimate: the real ones were not visible in our reference.
 - The welcome and the example stories are fixed examples. Answers to questions come from Apertus through the gen-ui demo server, or from its recorded answers in the showcase; the figures and amounts of an answer are worked out by the element.
 - Speech recognition is not part of the prototype: the customer's words are typed. The microphone is not used.
-- Answers to typed questions have no voice: their captions run by the clock. Only the welcome and the showcase are recordings, made with Piper.
+- Answers to typed questions are read by Piper only where the speech service runs (`scripts/say-server.py`), and only in German: the Zurich German voice reads Standard German text. Without it their captions run by the clock. The welcome and the showcase are recordings, made with Piper.
 - The model does not always pass on a number the customer said in a long sentence. Cassie then asks for it again.
 - The yearly limit on the co-payment is the adult one, CHF 700. The children's limit of CHF 350 is not handled.
 - Amounts are rounded to the Rappen, not to 5 Rappen.

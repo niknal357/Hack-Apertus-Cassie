@@ -170,6 +170,8 @@ export function say(sound: Uint8Array, options: SayOptions = {}): Voice | undefi
   let meter: AnalyserNode | undefined;
   let startedAt = Number.NaN;
   let over = false;
+  /** Where the sound was when it ended by itself, and when that was by the page's clock. */
+  let ended: { position: number; at: number } | undefined;
   const samples = new Float32Array(WINDOW);
 
   let buffer = decoded.get(sound);
@@ -215,7 +217,12 @@ export function say(sound: Uint8Array, options: SayOptions = {}): Voice | undefi
       source = audio.createBufferSource();
       source.buffer = sounds;
       source.connect(meter).connect(audio.destination);
-      source.onended = release;
+      source.onended = () => {
+        // The output is switched off a while after the sound: from here the page's clock
+        // counts on, so that a line that lasts longer than its sound still comes to its end.
+        ended = { position: audio.currentTime - startedAt, at: performance.now() };
+        release();
+      };
       source.start();
       startedAt = audio.currentTime;
       options.onStart?.();
@@ -240,10 +247,10 @@ export function say(sound: Uint8Array, options: SayOptions = {}): Voice | undefi
       return Math.min(1, Math.sqrt(sum / WINDOW) * GAIN);
     },
     position() {
+      if (Number.isNaN(startedAt)) return -1;
+      if (ended) return ended.position + (performance.now() - ended.at) / 1000;
       // What is heard lags what is played by the time the sound takes to reach the speaker.
-      return Number.isNaN(startedAt)
-        ? -1
-        : audio.currentTime - startedAt - (audio.outputLatency || 0);
+      return audio.currentTime - startedAt - (audio.outputLatency || 0);
     },
     stop() {
       off.abort();

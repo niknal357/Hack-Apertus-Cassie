@@ -10,8 +10,8 @@
  *   without the model: `fromReply`.
  *
  * The model never calculates and never asks for numbers. Every amount comes from
- * maths.ts, every question for a number is a fixed sentence, and a number counts as the
- * customer's only if it was said in the conversation.
+ * maths.ts, every question for a number and every sentence that names a result is a fixed
+ * one, and a number counts as the customer's only if the customer said it.
  *
  * Ported from the generative UI demo (gen-ui/demo/index.html on the branch gen-ui-demo).
  */
@@ -30,7 +30,15 @@ import {
   yearScene,
 } from './scenes';
 import { digitize, numbersIn, saidNumbers } from './spoken-numbers';
-import { type AskedSlot, type Lang, type Texts, SOURCES, TEXTS, guessLang } from './texts';
+import {
+  type AskedSlot,
+  type Lang,
+  type Part,
+  type Texts,
+  SOURCES,
+  TEXTS,
+  guessLang,
+} from './texts';
 import { type UidlNode, collect, parseUidl } from './uidl';
 
 /** One thing said in the conversation, by the customer or by the assistant. */
@@ -47,6 +55,11 @@ export interface Turn {
   scene: Scene | null;
   /** Answers offered for a question of the model's, to press instead of saying them. */
   chips?: { question: string; options: string[] };
+  /**
+   * Where in `say` each figure step is spoken of: the step's name and the place of its
+   * sentence, counted in characters. None: the steps follow each other at an even pace.
+   */
+  marks?: { step: string; at: number }[];
   /** Names of the sources the answer rests on. */
   sources: string[];
   /** What the amounts shown rest on where the customer has not said it, in a few words. */
@@ -110,6 +123,35 @@ function label(text: string | null, limit = 60): string | null {
 }
 
 const words = (text: string): number => text.trim().split(/\s+/).filter(Boolean).length;
+
+/** A bill or a year as far as it is known. */
+interface Case {
+  mode: Mode;
+  numbers: Numbers;
+  missing: AskedSlot[];
+}
+
+const SLOTS: readonly Slot[] = ['bill', 'franchise', 'used', 'spent'];
+const sameCase = (one: Case, other: Case): boolean =>
+  one.mode === other.mode && SLOTS.every((slot) => one.numbers[slot] === other.numbers[slot]);
+
+/**
+ * The result of a complete case as the assistant says it: sentence by sentence, built from
+ * the same sums as the figure, each sentence with the figure step it speaks of.
+ */
+function explained(mode: Mode, numbers: Numbers, t: Texts): { say: string; marks: Turn['marks'] } {
+  const year = mode === 'year' ? yearSoFar(numbers) : null;
+  const split = mode === 'split' ? splitBill(numbers) : null;
+  const parts: Part[] = year ? t.explainYear(year) : split ? t.explainSplit(split) : [];
+  const marks: NonNullable<Turn['marks']> = [];
+  let say = '';
+  for (const [step, text] of parts) {
+    if (say) say += ' ';
+    if (step) marks.push({ step, at: say.length });
+    say += text;
+  }
+  return { say, marks };
+}
 
 /** A question for the language model. */
 export interface ModelRequest {
@@ -224,7 +266,7 @@ export class GenUi {
       main[0];
 
     let scene: Scene = [];
-    let found: { mode: Mode; numbers: Numbers; missing: AskedSlot[] } | null = null;
+    let found: Case | null = null;
     /** A bill or a year: drawn when its numbers are complete, else shown as far as known. */
     const caseOf = (mode: Mode, node: UidlNode | null, slots: readonly Slot[]): Scene => {
       const earlier: Numbers = {};
@@ -233,6 +275,8 @@ export class GenUi {
       if (mode === 'split' && this.conv.numbers.used !== undefined) {
         earlier.used = this.conv.numbers.used;
       }
+      // The costs of the year tell what is paid already, also for the bill that comes next.
+      if (this.conv.numbers.spent !== undefined) earlier.spent = this.conv.numbers.spent;
       const numbers: Numbers = { ...earlier };
       for (const slot of slots) {
         const value = node && Object.hasOwn(node.props, slot) ? own(node.props[slot]) : undefined;
@@ -305,7 +349,11 @@ export class GenUi {
     const conv = this.conv;
     conv.lang = lang;
     let question: string | undefined;
-    const settled = found as { mode: Mode; numbers: Numbers; missing: AskedSlot[] } | null;
+    const settled = found as Case | null;
+    const before: Case = { mode: conv.mode ?? 'split', numbers: { ...conv.numbers }, missing: [] };
+    /** The case was complete, and so was explained, before this turn. */
+    const shownBefore =
+      conv.mode !== null && NEEDS[conv.mode].every((slot) => conv.numbers[slot] !== undefined);
     if (settled) {
       conv.mode = settled.mode;
       conv.numbers = { ...settled.numbers };
@@ -331,7 +379,27 @@ export class GenUi {
       settled && settled.mode === 'split' && !settled.missing.length
         ? this.assumed(settled.numbers, t)
         : undefined;
-    const turn: Turn = { lang, say: spoken, question, scene, chips, sources, note, local: false };
+    // Once the case is complete the assistant says its result, in a fixed sentence built from
+    // the same sums as the figure. The model's own sentence stays general, or names amounts
+    // of its own that the figure would contradict.
+    // A question about the case already on the screen is answered by the model: the
+    // explanation is not said a second time.
+    const again = !!settled && shownBefore && sameCase(settled, before) && !!spoken;
+    const result =
+      settled && !settled.missing.length && !again
+        ? explained(settled.mode, settled.numbers, t)
+        : null;
+    const turn: Turn = {
+      lang,
+      say: result?.say ?? spoken,
+      ...(result ? { marks: result.marks } : {}),
+      question,
+      scene,
+      chips,
+      sources,
+      note,
+      local: false,
+    };
     this.remember(said, turn);
     return turn;
   }
@@ -412,15 +480,13 @@ export class GenUi {
       });
     }
     if (mode === 'year') {
-      const year = yearSoFar(conv.numbers);
       conv.asking = null;
       return this.turn({
-        say: year ? t.sayYear(year) : '',
+        ...explained('year', conv.numbers, t),
         scene: yearScene(conv.numbers, t),
         sources: [SOURCES['S1']],
       });
     }
-    const split = splitBill(conv.numbers);
     let question: string | undefined;
     // Asked only where it changes the bill: while part of it falls into the deductible.
     if (!conv.usedAsked && this.assumed(conv.numbers, t)) {
@@ -431,7 +497,7 @@ export class GenUi {
       conv.asking = null;
     }
     return this.turn({
-      say: split ? t.saySplit(split) : '',
+      ...explained('split', conv.numbers, t),
       question,
       scene: billScene(conv.numbers, t),
       sources: [SOURCES['S1']],
@@ -442,7 +508,12 @@ export class GenUi {
   /** The note for a bill whose deductible part rests on nothing having been paid before. */
   private assumed(numbers: Numbers, t: Texts): string | undefined {
     const split = splitBill(numbers);
-    return split && numbers.used === undefined && split.deductible > 0 ? t.assume : undefined;
+    return split &&
+      numbers.used === undefined &&
+      numbers.spent === undefined &&
+      split.deductible > 0
+      ? t.assume
+      : undefined;
   }
 
   private turn(part: Partial<Turn>): Turn {

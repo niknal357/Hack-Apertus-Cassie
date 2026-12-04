@@ -19,6 +19,7 @@ await build({
     contents: `
       export * from './genui/index';
       export * from './speech/paced';
+      export * from './speech/live-voice';
       export { readFigureSpec, figureFromCue, LIMITS } from './orb/figures/index';
     `,
     resolveDir: app,
@@ -38,6 +39,7 @@ const {
   SOURCES,
   STEP_SECONDS,
   TEXTS,
+  askStep,
   billScene,
   caseScene,
   collect,
@@ -47,6 +49,7 @@ const {
   guessLang,
   handoverStep,
   httpAssistant,
+  lastingStep,
   money,
   num,
   numbersIn,
@@ -56,6 +59,10 @@ const {
   readFigureSpec,
   splitBill,
   timelineScene,
+  said,
+  timedLine,
+  readSpoken,
+  fitting,
   twoSentences,
   wordNumber,
   yearScene,
@@ -620,8 +627,20 @@ test('conversation: missing numbers are asked for one at a time, then the bill i
   const third = genui.fromReply('drühundert');
   assert.equal(
     third.say,
-    'Von Ihrer Rechnung über CHF 850 zahlen Sie CHF 355, die Versicherung CHF 495. ' +
-      'Zuerst kommt Ihre Franchise, danach zahlen Sie 10 % vom Rest.',
+    'Ihre Rechnung beträgt CHF 850. Zuerst zahlen Sie Ihre Franchise, CHF 300. ' +
+      'Vom Rest zahlen Sie 10 % Selbstbehalt, das sind CHF 55. ' +
+      'CHF 495 übernimmt die CSS. Sie zahlen also CHF 355.',
+  );
+  // Each sentence names the figure step it speaks of, at the place where it starts.
+  assert.deepEqual(
+    third.marks.map((mark) => [mark.step, third.say.slice(mark.at, mark.at + 12)]),
+    [
+      ['bill', 'Ihre Rechnun'],
+      ['first', 'Zuerst zahle'],
+      ['second', 'Vom Rest zah'],
+      ['third', 'CHF 495 über'],
+      ['total', 'Sie zahlen a'],
+    ],
   );
   assert.equal(third.question, t.usedSoft);
   assert.deepEqual(names(third.scene).slice(0, 5), ['bill', 'first', 'second', 'third', 'total']);
@@ -640,7 +659,7 @@ test('conversation: missing numbers are asked for one at a time, then the bill i
   );
 
   const fourth = genui.fromReply('ja, zweihundert Franke');
-  assert.match(fourth.say, /zahlen Sie CHF 175, die Versicherung CHF 675/);
+  assert.match(fourth.say, /CHF 675 übernimmt die CSS\. Sie zahlen also CHF 175\./);
   assert.equal(fourth.question, undefined);
   const parts = fourth.scene.find((step) => step.name === 'third').cue.parts;
   assert.deepEqual(
@@ -764,7 +783,7 @@ test('conversation: a reply with a word for each number, and a long reply goes t
   const genui = new GenUi('de');
   genui.fromModel(genui.request('Was zahle ich bei einer Rechnung?'), '', 'need bill franchise');
   const turn = genui.fromReply('Franchise 300, Rechnung 1000');
-  assert.match(turn.say, /CHF 1’000 zahlen Sie CHF 370, die Versicherung CHF 630/);
+  assert.match(turn.say, /CHF 1’000\..*CHF 630 übernimmt die CSS\. Sie zahlen also CHF 370\./);
   // More than eight words is a new question.
   const other = new GenUi('de');
   other.fromModel(other.request('Was zahle ich bei einer Rechnung?'), '', 'need bill franchise');
@@ -922,7 +941,11 @@ test('conversation: one main graphic, the comparison only for choosing a deducti
     'handover "Anrufen" channel=phone\nhandover "Chat" channel=chat',
   );
   assert.deepEqual(handovers.scene, [
-    { name: 'handover', cue: { kind: 'row', items: [{ icon: 'phone', label: 'Anrufen' }] } },
+    {
+      name: 'handover',
+      cue: { kind: 'row', items: [{ icon: 'phone', label: 'Anrufen' }] },
+      passing: true,
+    },
   ]);
 });
 
@@ -1484,7 +1507,7 @@ test('review: what the reviewers found stays fixed', () => {
   const capped = splitBill({ bill: 12000, franchise: 2500 });
   assert.equal(capped.you, 3200);
   for (const lang of LANGS) {
-    const say = TEXTS[lang].saySplit(capped);
+    const say = said(TEXTS[lang].explainSplit(capped));
     assert.ok(say.includes(money(CAP)) && !say.includes('10 %'), say);
   }
   assert.ok(names(billScene({ bill: 12000, franchise: 2500 }, t)).includes('limit'));
@@ -1541,4 +1564,218 @@ test('review: what the reviewers found stays fixed', () => {
     new Set([31, 2025]),
   );
   assert.ok(!/31|März/.test(feb[0].cue.items[0].label), feb[0].cue.items[0].label);
+});
+
+test('voice: a result is said by the sums, and the figures follow its sentences', () => {
+  // A complete case from the model is said in the fixed sentences, not in the model's own.
+  const genui = new GenUi('de');
+  const turn = genui.fromModel(
+    genui.request('Meine Rechnung ist 1000 Franken, die Franchise 300.'),
+    'Den Rest von CHF 700 übernimmt die Versicherung abzüglich 10 % Selbstbehalt.',
+    'split bill=1000 franchise=300',
+  );
+  assert.ok(!turn.say.includes('abzüglich'), turn.say);
+  assert.ok(turn.say.endsWith('Sie zahlen also CHF 370.'), turn.say);
+  // Every step a sentence names is one the scene shows, in the same order.
+  for (const [numbers, mode] of [
+    [{ bill: 1000, franchise: 300 }, 'split'],
+    [{ bill: 200, franchise: 300 }, 'split'],
+    [{ bill: 500, franchise: 0 }, 'split'],
+    [{ bill: 850, franchise: 300, used: 300 }, 'split'],
+    [{ bill: 12000, franchise: 2500 }, 'split'],
+    [{ franchise: 300, spent: 4200 }, 'year'],
+    [{ franchise: 0, spent: 100 }, 'year'],
+  ]) {
+    for (const lang of LANGS) {
+      const t = TEXTS[lang];
+      const parts =
+        mode === 'year' ? t.explainYear(yearSoFar(numbers)) : t.explainSplit(splitBill(numbers));
+      const scene = mode === 'year' ? yearScene(numbers, t) : billScene(numbers, t);
+      const shown = names(scene);
+      const named = parts.map((part) => part[0]).filter(Boolean);
+      assert.deepEqual(
+        named,
+        shown.filter((name) => named.includes(name)),
+        `${lang} ${JSON.stringify(numbers)}`,
+      );
+      for (const name of named) assert.ok(shown.includes(name), `${lang} ${name}`);
+    }
+  }
+
+  // Without a voice the figures come up just before their sentence, never two at once.
+  const line = pacedLine(turn.say, 'de', [], turn.say.length, turn.marks);
+  assert.deepEqual(
+    line.marks.map((mark) => mark.figure),
+    ['bill', 'first', 'second', 'third', 'total'],
+  );
+  for (let i = 1; i < line.marks.length; i++) {
+    assert.ok(line.marks[i].at >= line.marks[i - 1].at + 1.2 - 0.001, JSON.stringify(line.marks));
+  }
+  assert.ok(line.seconds >= line.marks.at(-1).at + 1.2 - 0.001);
+
+  // With a voice they follow the second its words are said.
+  const text = 'Ihre Rechnung beträgt CHF 850. Sie zahlen also CHF 355.';
+  const words = text.split(' ').map((_, i) => [i * 0.5, i * 0.5 + 0.4]);
+  const spoken = { lang: 'de-CH', text, seconds: 5, words, sound: new Uint8Array(1) };
+  const timed = timedLine(spoken, [], words.length, [
+    { step: 'bill', at: 0 },
+    { step: 'total', at: text.indexOf('Sie zahlen') },
+  ]);
+  assert.deepEqual(timed.marks, [
+    { at: 0, figure: 'bill' },
+    { at: 2.15, figure: 'total' },
+  ]);
+  assert.deepEqual(
+    timed.cues.map((cue) => cue.text),
+    ['Ihre Rechnung beträgt', 'CHF 850.', 'Sie zahlen also', 'CHF 355.'],
+  );
+  assert.equal(timed.cues[2].at, 2.5);
+
+  // An answer of the speech service is played only if it fits the answer it was asked for.
+  const audio = Buffer.from([1, 2, 3]).toString('base64');
+  const answer = (over = {}) => ({
+    lang: 'de-CH',
+    text: 'Guten Tag.',
+    seconds: 1,
+    words: [
+      [0, 0.4],
+      [0.5, 0.9],
+    ],
+    audio,
+    ...over,
+  });
+  assert.deepEqual([...readSpoken(answer()).sound], [1, 2, 3]);
+  assert.equal(readSpoken(answer({ words: 'x' })), null);
+  assert.equal(readSpoken(answer({ seconds: 0 })), null);
+  assert.equal(readSpoken(null), null);
+  const fits = (over, text = 'Guten Tag.', lang = 'de') =>
+    fitting(readSpoken(answer(over)), text, lang);
+  assert.equal(fits({}).text, 'Guten Tag.');
+  // Other words, another language, a word without its time, or times that cannot be.
+  assert.equal(fits({ text: 'Guten Abend.' }), null);
+  assert.equal(fits({}, 'Guten Tag.', 'fr'), null);
+  assert.equal(fits({ words: [[0, 0.4]] }), null);
+  assert.equal(
+    fits({
+      words: [
+        [0.5, 0.9],
+        [0, 0.4],
+      ],
+    }),
+    null,
+  );
+  assert.equal(
+    fits({
+      words: [
+        [0, 0.4],
+        [500, 501],
+      ],
+    }),
+    null,
+  );
+  assert.equal(fitting(null, 'Guten Tag.', 'de'), null);
+});
+
+test('voice: what the second review found stays fixed', () => {
+  const t = TEXTS.de;
+  // A bill after the year was told: what is paid of the co-payment this year counts.
+  const genui = new GenUi('de');
+  genui.fromModel(
+    genui.request('Ich hatte dieses Jahr schon 7300 Franken Arztkosten, meine Franchise ist 300.'),
+    '',
+    'year franchise=300 spent=7300',
+  );
+  const bill = genui.fromModel(
+    genui.request('Jetzt kam noch eine Rechnung über 1000 Franken.'),
+    '',
+    'split bill=1000 franchise=300',
+  );
+  assert.ok(bill.say.endsWith('Sie zahlen also nichts.'), bill.say);
+  assert.ok(bill.say.includes('schon erreicht'), bill.say);
+  assert.equal(bill.note, undefined);
+  assert.equal(bill.question, undefined);
+  // Part of the limit left: only that part is paid, and the meter shows the year.
+  const part = splitBill({ bill: 1000, franchise: 300, spent: 6300 });
+  assert.deepEqual(
+    [part.copaymentBefore, part.copayment, part.capped, part.you],
+    [600, 100, false, 100],
+  );
+  const cut = splitBill({ bill: 3000, franchise: 300, spent: 6300 });
+  assert.deepEqual([cut.copayment, cut.capped, cut.insurer], [100, true, 2900]);
+  assert.equal(
+    billScene({ bill: 3000, franchise: 300, spent: 6300 }, t).find((s) => s.name === 'limit').cue
+      .value,
+    700,
+  );
+
+  // No part of the bill in the deductible: the co-payment is on the whole bill, not "the rest".
+  for (const lang of LANGS) {
+    const none = said(TEXTS[lang].explainSplit(splitBill({ bill: 850, franchise: 0 })));
+    assert.ok(!/Rest|reste|resto|the rest/.test(none), none);
+  }
+  // A co-payment rounded to nothing is not spoken of.
+  const tiny = TEXTS.en.explainSplit(splitBill({ bill: 300.01, franchise: 300 }));
+  assert.ok(!tiny.some((part) => part[0] === 'second'), JSON.stringify(tiny));
+  assert.ok(!/CHF 0(?![.\d])|CHF 0\.(?!\d)/.test(said(tiny)), said(tiny));
+
+  // A question about the case on the screen gets the model's answer, not the explanation again.
+  const same = new GenUi('de');
+  const first = same.fromModel(
+    same.request('Rechnung 850 Franken, Franchise 300'),
+    'Zuerst die Franchise.',
+    'split bill=850 franchise=300',
+  );
+  assert.ok(first.say.startsWith('Ihre Rechnung beträgt CHF 850.'));
+  const why = same.fromModel(
+    same.request('Warum zahle ich überhaupt zehn Prozent davon? Das verstehe ich wirklich nicht.'),
+    'Der Selbstbehalt ist gesetzlich vorgesehen.',
+    'split bill=850 franchise=300',
+  );
+  assert.equal(why.say, 'Der Selbstbehalt ist gesetzlich vorgesehen.');
+  assert.equal(why.marks, undefined);
+
+  // A step no sentence speaks of comes up after the answer, not never.
+  const text = 'Ihre Rechnung beträgt CHF 850. Sie zahlen also CHF 355.';
+  const line = pacedLine(text, 'de', [], text.length, [
+    { step: 'bill', at: 0 },
+    { step: 'total', at: text.indexOf('Sie zahlen') },
+    { step: 'handover', at: text.length },
+  ]);
+  assert.deepEqual(
+    line.marks.map((mark) => mark.figure),
+    ['bill', 'total', 'handover'],
+  );
+  assert.ok(line.marks[2].at >= line.marks[1].at + 1.2 - 0.001);
+  assert.ok(line.seconds >= line.marks[2].at + 1.2 - 0.001);
+});
+
+test('scenes: once an answer is said, only a figure worth looking at stays', () => {
+  const t = TEXTS.de;
+  const bill = billScene({ bill: 850, franchise: 300 }, t);
+  const shown = (scene) => scene.filter((step) => !step.extra).map((step) => step.name);
+  // A graph stays: the last step of a bill. Where a handover came after it, the orb returns.
+  const last = shown(bill).at(-1);
+  assert.equal(lastingStep(bill, shown(bill)), last);
+  const handed = [...bill, handoverStep(t.inMyCss, 'mycss')];
+  assert.equal(shown(handed).at(-1), 'handover');
+  assert.equal(lastingStep(handed, shown(handed)), null);
+  // Cut short while the graph was still up, the graph stays.
+  assert.equal(lastingStep(handed, shown(bill)), last);
+  // The case so far stays while a number is asked for.
+  const asking = caseScene('split', { bill: 850 }, 'franchise', t);
+  assert.equal(lastingStep(asking, shown(asking)), 'case');
+  // A pictogram alone only goes with the words: the orb returns.
+  const alone = [handoverStep('Kundendienst', 'phone')];
+  assert.equal(lastingStep(alone, shown(alone)), null);
+  assert.equal(lastingStep([], []), null);
+  // Cut short before the graph was up: nothing of it stays.
+  assert.equal(lastingStep(handed, []), null);
+  assert.equal(lastingStep(handed, shown(bill).slice(0, 1)), shown(bill)[0]);
+  // Every scene of the generative UI names what does not stay, and nothing else does so.
+  for (const scene of [bill, caseScene('year', {}, 'franchise', t), factorsScene(t)]) {
+    assert.ok(scene.every((step) => !step.passing));
+  }
+  // A question back to the customer is such a pictogram.
+  assert.equal(askStep().passing, true);
+  assert.equal(lastingStep([askStep()], ['ask']), null);
 });

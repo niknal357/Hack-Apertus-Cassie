@@ -1,5 +1,6 @@
 // Builds the custom element first, then the two host mockups, and assembles one static
 // site in dist/site:  /  (index with links),  /web/,  /web/voice-agent/,  /mobile/,  /element/.
+import { build as bundle } from 'esbuild';
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -55,6 +56,15 @@ for (const folder of ['element', 'web', 'web/voice-agent', 'mobile']) {
   );
 }
 cpSync(join(root, 'site'), site, { recursive: true });
+// Only the figures gallery imports the FAQ stories.
+await bundle({
+  entryPoints: [join(root, 'projects/voicebot-element/src/app/orb/figures/faq/index.ts')],
+  outfile: join(site, 'element', 'orb-faq.js'),
+  bundle: true,
+  format: 'esm',
+  minify: true,
+  target: 'es2022',
+});
 // The notice on trademarks, the font, the pictograms and the test voice goes with the site.
 cpSync(join(root, 'NOTICE.md'), join(site, 'NOTICE.md'));
 

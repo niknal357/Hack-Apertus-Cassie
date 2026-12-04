@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 
 import { CAPTION_Y, type FigureLabel, type OrbFigure } from './figures';
+import { Glide } from './glide';
 import { ORB_BUILD_SECONDS, ORB_STILL_TIME, OrbField } from './orb-field';
 
 /** Share of the host box (its shorter side) that the orb's body spans when idle. */
@@ -24,14 +25,18 @@ const BODY = 0.9;
 const MARGIN = 0.45;
 /**
  * Moving between the resting and the raised place, the way a drop of something thick is
- * drawn across. The end that leads sets off first, the end that trails follows in its own
- * time, and between them the orb is drawn out long and thin, then gathers itself round
- * again as the trailing end comes in. Each end eases out and in and never passes its
- * place, so nothing swings or bounces. LEAD and TRAIL are how fast each end follows (1/s):
- * the whole move takes a good half second.
+ * drawn across. The end that leads sets off first, the end that trails follows a moment
+ * later, and between them the orb is drawn out long and thin, then gathers itself round
+ * again as the trailing end comes in. Each end starts slowly, is fastest half-way and
+ * arrives slowly (see Glide), and so does the orb as a whole: nothing swings or bounces.
+ * MOVE_SECONDS is how long each end takes, TRAIL_SECONDS how much later the trailing end
+ * sets off: the whole move takes ORB_MOVE_SECONDS, a little under a second. Sent back on
+ * the way, an end turns from where it is and never passes the place it was heading for.
  */
-const LEAD = 12;
-const TRAIL = 5.5;
+const MOVE_SECONDS = 0.7;
+const TRAIL_SECONDS = 0.15;
+/** Seconds from the orb setting off for its other place until all of it is there. */
+export const ORB_MOVE_SECONDS = MOVE_SECONDS + TRAIL_SECONDS;
 /** How much thinner the trailing end is drawn than the leading one, per added orb height. */
 const TAPER = 0.9;
 /** Seconds to blend between idle and speaking. */
@@ -83,6 +88,7 @@ interface ShownLabel extends FigureLabel {
             class="label"
             [class]="'label--' + item.look + ' label--' + item.align + ' label--' + item.edge"
             [style.left]="place(item.x)"
+            [style.max-width]="item.width ? 'calc(var(--orb-unit, 100px) * ' + item.width + ')' : null"
             [style.top]="place(item.y)"
             animate.enter="text-in"
             animate.leave="text-out"
@@ -143,12 +149,13 @@ interface ShownLabel extends FigureLabel {
     .label {
       /* Its own width, not what is left of the box to the right of where it stands. */
       width: max-content;
+      overflow-wrap: anywhere;
       max-width: calc(var(--orb-unit, 100px) * 1.9);
       translate: var(--shift-x, -50%) var(--shift-y, 0);
       text-align: center;
       transition:
-        color 0.4s ease,
-        opacity 0.4s ease;
+        color 0.4s var(--_ease, ease-in-out),
+        opacity 0.4s var(--_ease, ease-in-out);
     }
 
     .label--left {
@@ -194,13 +201,13 @@ interface ShownLabel extends FigureLabel {
       text-wrap: balance;
     }
 
-    /* A text arrives once the shape it belongs to has formed, and leaves at once. */
+    /* A text arrives once the shape it belongs to has formed, and leaves quickly. */
     .text-in {
-      animation: text-in 0.45s ease 0.8s both;
+      animation: text-in 0.45s var(--_ease, ease-in-out) 0.8s both;
     }
 
     .text-out {
-      animation: text-out 0.2s ease both;
+      animation: text-out 0.2s var(--_ease, ease-in-out) both;
     }
 
     @keyframes text-in {
@@ -316,10 +323,8 @@ export class VoicebotOrb {
     let blend = 0; // 0 silent .. 1 loud: follows the voice, moved a little every frame
     let lively = this.speaking() ? 1 : 0; // 0 idle .. 1 speaking, for when there is no voice to follow
     // Where the two ends of the orb are on the way: 0 resting .. 1 raised.
-    let lead = this.raised() ? 1 : 0;
-    let leadSpeed = 0;
-    let trail = lead;
-    let trailSpeed = 0;
+    const lead = new Glide(this.raised() ? 1 : 0);
+    const trail = new Glide(lead.place);
     let centreX = 0;
     let raisedY = 0; // the orb's centre at the top of the box
     let restingY = 0; // and at the bottom
@@ -366,7 +371,8 @@ export class VoicebotOrb {
     const follow = () => {
       const ratio = canvas.width / (canvas.clientWidth || 1);
       const y = Math.round(
-        (restingY + (raisedY - restingY) * ((lead + trail) / 2)) / ratio - canvas.clientHeight / 2,
+        (restingY + (raisedY - restingY) * ((lead.place + trail.place) / 2)) / ratio -
+          canvas.clientHeight / 2,
       );
       if (y !== textsAt) {
         textsAt = y;
@@ -381,8 +387,8 @@ export class VoicebotOrb {
       const wanted = this.figure();
       if (reducedMotion.matches) {
         // One complete still picture: no build-up, no delay, no outbursts, no travelling, no flight.
-        lead = trail = goal;
-        leadSpeed = trailSpeed = 0;
+        lead.set(goal);
+        trail.set(goal);
         if (field.figure !== wanted) field.show(wanted, ORB_STILL_TIME, 0);
         field.settle();
         follow();
@@ -411,39 +417,27 @@ export class VoicebotOrb {
       const travel = raisedY - restingY;
       if (Math.abs(travel) < 1) {
         // The two places are one.
-        lead = trail = goal;
-        leadSpeed = trailSpeed = 0;
-      } else if (lead !== goal || trail !== goal) {
-        // Small steps keep the two ends steady whatever the frame rate.
-        for (let left = elapsed; left > 0; left -= 0.004) {
-          const step = Math.min(0.004, left);
-          leadSpeed += (LEAD * LEAD * (goal - lead) - 2 * LEAD * leadSpeed) * step;
-          lead += leadSpeed * step;
-          trailSpeed += (TRAIL * TRAIL * (goal - trail) - 2 * TRAIL * trailSpeed) * step;
-          trail += trailSpeed * step;
+        lead.set(goal);
+        trail.set(goal);
+      } else {
+        if (lead.goal !== goal) {
+          lead.go(goal, now / 1000, MOVE_SECONDS);
+          trail.go(goal, now / 1000, MOVE_SECONDS, TRAIL_SECONDS);
         }
-        // Arrived and still: stop exactly there.
-        if (
-          Math.abs(goal - lead) < 0.0005 &&
-          Math.abs(goal - trail) < 0.0005 &&
-          Math.abs(leadSpeed) < 0.005 &&
-          Math.abs(trailSpeed) < 0.005
-        ) {
-          lead = trail = goal;
-          leadSpeed = trailSpeed = 0;
-        }
+        lead.at(now / 1000);
+        trail.at(now / 1000);
       }
       // The orb reaches from one end to the other: as long as they are apart, and round
       // when they meet. Its trailing end is the thinner one. Turned round on the way, the
       // ends pass each other and it goes through round, so nothing here jumps.
-      const apart = (lead - trail) * travel; // below 0: the leading end is the upper one
+      const apart = (lead.place - trail.place) * travel; // below 0: the leading end is the upper one
       const added = Math.abs(apart) / (2 * bodyRadius);
       if (field.figure !== wanted) field.show(wanted, time);
       follow();
       field.draw(
         ctx,
         centreX,
-        restingY + travel * ((lead + trail) / 2),
+        restingY + travel * ((lead.place + trail.place) / 2),
         bodyRadius,
         time,
         built,

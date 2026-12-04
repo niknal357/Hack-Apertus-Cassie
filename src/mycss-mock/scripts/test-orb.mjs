@@ -18,10 +18,13 @@ await build({
   stdin: {
     contents: `
       export * from './figures/index';
+      export * from './figures/faq/index';
+      export const loadTopicFile = name => import('./figures/faq/' + name + '.ts');
       export * from './figures/path';
       export * from './figures/glyphs';
       export { thinDots } from './figures/ink';
       export * from './orb-field';
+      export * from './glide';
       export * from './fluid';
       export * from '../speech/spoken-line';
       export * from '../speech/welcome';
@@ -38,6 +41,8 @@ await build({
 const lib = await import(pathToFileURL(bundle).href);
 const {
   FIGURE_BUDGET,
+  Glide,
+  MORPH_SECONDS,
   FIGURE_REACH,
   ICON_NAMES,
   LIMITS,
@@ -49,9 +54,11 @@ const {
   Ink,
   OrbField,
   buildFigure,
+  changeEase,
   cueAt,
   exampleStory,
   figureFromCue,
+  keepTogether,
   insidePolygons,
   markAt,
   pathLines,
@@ -268,24 +275,27 @@ test('cues: a clean copy of what is valid, null for what is not', () => {
   assert.equal(figureFromCue({ kind: 'pie' }), null);
 });
 
+function assertFigureFits(figure, context) {
+  assert.ok(figure.dots.length > 0 && figure.dots.length <= FIGURE_BUDGET, context);
+  for (const dot of figure.dots) {
+    for (const value of [dot.x, dot.y, dot.r, dot.mass, dot.spread, dot.order])
+      assert.ok(Number.isFinite(value), context);
+    assert.ok(Math.hypot(dot.x, dot.y) < FIGURE_REACH * Math.SQRT2, context);
+    assert.ok(Math.abs(dot.x) <= 1.62 && Math.abs(dot.y) <= 1.62, `${context} ${dot.x} ${dot.y}`);
+    assert.ok(dot.mass > 0 && dot.spread > 0 && dot.order >= 0 && dot.order <= 1, context);
+    assert.ok([0, 1, 2].includes(dot.tone), context);
+  }
+  assert.equal(typeof figure.alt, 'string');
+  for (const label of figure.labels)
+    assert.ok(Math.abs(label.x) <= 1.62 && Math.abs(label.y) <= 1.62, context);
+}
+
 test('figures: every kind stays within its dots and its box', () => {
   for (const cue of SAMPLE_CUES) {
     const spec = readFigureSpec(cue);
     assert.ok(spec, JSON.stringify(cue));
     const figure = buildFigure(spec);
-    assert.ok(figure.dots.length > 0 && figure.dots.length <= FIGURE_BUDGET, cue.kind);
-    for (const dot of figure.dots) {
-      for (const value of [dot.x, dot.y, dot.r, dot.mass, dot.spread, dot.order])
-        assert.ok(Number.isFinite(value), cue.kind);
-      assert.ok(Math.hypot(dot.x, dot.y) < FIGURE_REACH * Math.SQRT2, cue.kind);
-      assert.ok(
-        Math.abs(dot.x) <= 1.62 && Math.abs(dot.y) <= 1.62,
-        `${cue.kind} ${dot.x} ${dot.y}`,
-      );
-      assert.ok(dot.mass > 0 && dot.spread > 0 && dot.order >= 0 && dot.order <= 1, cue.kind);
-      assert.ok([0, 1, 2].includes(dot.tone), cue.kind);
-    }
-    assert.equal(typeof figure.alt, 'string');
+    assertFigureFits(figure, cue.kind);
   }
   // A small budget is respected too.
   assert.ok(buildFigure(readFigureSpec(SAMPLE_CUES[0]), 80).dots.length <= 80);
@@ -331,6 +341,57 @@ test('figures: a split bar keeps its dots when only the emphasis changes', () =>
   // The smallest part is still there.
   const tiny = buildFigure({ kind: 'split', parts: [{ value: 1 }, { value: 100000 }] });
   assert.ok(tiny.dots.some((dot) => dot.x < -1.4));
+});
+
+test('figures: an amount is shown whole or not at all, never cut short', () => {
+  const row = (amount) => ({ kind: 'row', items: [{ icon: 'home', amount }] });
+  assert.equal(readFigureSpec(row('123' + ' '.repeat(157) + '4')), null);
+  assert.equal(readFigureSpec(row(Number.NaN)), null);
+  assert.equal(readFigureSpec(row(Number.POSITIVE_INFINITY)), null);
+  assert.equal(readFigureSpec({ kind: 'amount', text: Number.NaN }), null);
+  assert.equal(readFigureSpec(row('CHF 20')).items[0].amount, 'CHF 20');
+});
+
+test('figures: checklist entries, layers and points in time stay on one line', () => {
+  const many = 'A\nB\nC\nD\nE\nF\nG\nH';
+  const list = readFigureSpec({ kind: 'checklist', items: [{ mark: 'yes', label: many }] });
+  assert.equal(list.items[0].label, 'A B C D E F G H');
+  const layers = readFigureSpec({ kind: 'layers', layers: [many] });
+  assert.equal(layers.layers[0], 'A B C D E F G H');
+});
+
+test('figures: an amount in a caption is never split over two lines', () => {
+  assert.equal(
+    keepTogether('Sie zahlen CHF 1’000 und 10 %.'),
+    'Sie zahlen CHF\u00a01’000 und 10\u00a0%.',
+  );
+  assert.equal(keepTogether('CHF 15 par jour'), 'CHF\u00a015 par jour');
+  assert.equal(keepTogether('Die CHF sind'), 'Die CHF sind');
+  assert.equal(
+    keepTogether('2’500 Franken, 300 francs, CHF –.50'),
+    '2’500\u00a0Franken, 300\u00a0francs, CHF\u00a0–.50',
+  );
+  assert.equal(keepTogether('Die Frankenstein'), 'Die Frankenstein');
+  assert.equal(
+    keepTogether('la 36e séance, alla 13ª settimana'),
+    'la 36e\u00a0séance, alla 13ª\u00a0settimana',
+  );
+  assert.equal(
+    keepTogether('CHF −12.50 für 100 Tage, CHF 1’000 und'),
+    'CHF\u00a0−12.50 für 100\u00a0Tage, CHF\u00a01’000 und',
+  );
+  assert.equal(
+    keepTogether('bis 30. November, dès le 1er janvier, 3 Monate'),
+    'bis 30.\u00a0November, dès le 1er\u00a0janvier, 3\u00a0Monate',
+  );
+  assert.equal(
+    keepTogether('Rubrique « Documents » : ici ?'),
+    'Rubrique «\u202fDocuments\u202f»\u202f: ici\u202f?',
+  );
+  assert.equal(
+    figureFromCue({ kind: 'icon', name: 'home', caption: 'Beispiel: CHF 300' }).caption,
+    'Beispiel: CHF\u00a0300',
+  );
 });
 
 test('figures: the description names what is shown', () => {
@@ -693,4 +754,483 @@ test('orb: back from a figure at once, it is the whole orb again', () => {
   plain.draw(expected, 200, 200, 100, 8);
   assert.equal(ctx.fills.length, 1);
   assert.equal(ctx.fills[0].pieces.length, expected.fills[0].pieces.length);
+});
+
+/** How much a change of each colour is seen on white: the brand colour, the accent, the pale one. */
+const SEEN = [1, 1.5, 0.35];
+
+/**
+ * The picture as it is drawn, as a grid of points per colour: 1 where there is shape or a
+ * drop, 0 where there is none, in between on an edge. The shapes are read from the fluid
+ * that `draw` has just filled, on its own grid.
+ */
+function pictureOf(field, time) {
+  field.draw(recorder(), 0, 0, 1, time);
+  const fluid = field.fluid;
+  const points = Math.round(Math.sqrt(fluid.height[0].length));
+  const cell = (2 * fluid.reach) / (points - 1);
+  const layer = points * points;
+  const grid = new Float32Array(layer * fluid.height.length);
+  for (let tone = 0; tone < fluid.height.length; tone++) {
+    if (!fluid.has(tone)) continue;
+    const height = fluid.height[tone];
+    for (let p = 0; p < layer; p++) {
+      grid[tone * layer + p] = Math.min(1, Math.max(0, (height[p] - 1) * 4 + 0.5));
+    }
+  }
+  for (let i = 0; i < field.count; i++) {
+    const r = field.radius[i] / cell;
+    if (!(r > 0)) continue;
+    const cx = (field.x[i] + fluid.reach) / cell,
+      cy = (field.y[i] + fluid.reach) / cell;
+    for (let y = Math.max(0, Math.floor(cy - r - 1)); y <= Math.min(points - 1, cy + r + 1); y++) {
+      for (
+        let x = Math.max(0, Math.floor(cx - r - 1));
+        x <= Math.min(points - 1, cx + r + 1);
+        x++
+      ) {
+        const cover = Math.min(1, Math.max(0, r - Math.hypot(x - cx, y - cy) + 0.5));
+        const at = field.tone[i] * layer + y * points + x;
+        if (cover > grid[at]) grid[at] = cover;
+      }
+    }
+  }
+  return { grid, layer };
+}
+
+/**
+ * How much of a change has been seen after each share of its time: how much of the picture
+ * differs from one moment to the next, added up. The orb's own flowing is held still, so
+ * that only the change is measured.
+ */
+function seenOf(from, to, steps = 50, flowing = false) {
+  const field = new OrbField();
+  const place = field.place.bind(field);
+  if (!flowing) field.place = (time, ...rest) => place(10, ...rest);
+  field.update(10);
+  if (from) {
+    field.show(from, 10, 0);
+    field.update(10);
+  }
+  field.show(to, 10);
+  const rate = [];
+  let before = pictureOf(field, 10);
+  for (let n = 1; n <= steps; n++) {
+    // Not quite to the end: once a change to the orb is over, the fluid is no longer filled.
+    const now = pictureOf(field, 10 + (n / steps) * MORPH_SECONDS * 0.99999);
+    let change = 0;
+    for (let p = 0; p < now.grid.length; p++) {
+      change += Math.abs(now.grid[p] - before.grid[p]) * SEEN[Math.floor(p / now.layer)];
+    }
+    rate.push(change);
+    before = now;
+  }
+  const all = rate.reduce((sum, value) => sum + value, 0);
+  const seen = [0];
+  for (const value of rate) seen.push(seen.at(-1) + value / all);
+  return { rate, seen: (share) => seen[Math.round(share * steps)] };
+}
+
+test('orb: every change is slowest at its start and end and fastest in the middle', () => {
+  const [home, health, thousand, ten, row, chat, bars, line, ring, split, meter] = SAMPLE_CUES.map(
+    (cue) => figureFromCue(cue),
+  );
+  const changes = {
+    'orb to bars': [null, bars],
+    'orb to an icon with an amount': [null, health],
+    'bars to a ring': [bars, ring],
+    'ring to an amount': [ring, ten],
+    'amount to an icon': [ten, home],
+    'line to a split bar': [line, split],
+    'a sequence to an amount': [chat, ten],
+    'a row to a meter': [row, meter],
+    'amount to a split bar': [thousand, split],
+    'bars to the orb': [bars, null],
+    'amount to the orb': [ten, null],
+    'line to the orb': [line, null],
+  };
+  let offs = 0;
+  for (const [name, [from, to]] of Object.entries(changes)) {
+    const { rate, seen } = seenOf(from, to);
+    // The share seen follows the curve, whatever the two pictures are.
+    let worst = 0;
+    for (const share of [0.1, 0.25, 0.4, 0.5, 0.6, 0.75, 0.9]) {
+      const off = Math.abs(seen(share) - changeEase(share));
+      assert.ok(off < 0.16, `${name}: ${seen(share).toFixed(3)} seen after ${share} of the time`);
+      worst = Math.max(worst, off);
+    }
+    offs += worst;
+    // Hardly anything in the first and the last tenth, most of it in the middle.
+    assert.ok(seen(0.1) < 0.04 && 1 - seen(0.9) < 0.04, `${name}: slow at both ends`);
+    assert.ok(seen(0.3) < 0.3 && seen(0.7) > 0.7, `${name}: most of it in the middle`);
+    const fifths = [0, 1, 2, 3, 4].map((k) => seen((k + 1) / 5) - seen(k / 5));
+    assert.ok(fifths[0] < fifths[1] && fifths[1] < fifths[2], `${name}: speeds up to the middle`);
+    assert.ok(fifths[2] > fifths[3] && fifths[3] > fifths[4], `${name}: slows down from it`);
+    // Fluid: in between, the change never falls to half of what it is before and after.
+    for (let n = Math.round(rate.length * 0.2); n < rate.length * 0.8; n++) {
+      const around = Math.min(Math.max(...rate.slice(0, n)), Math.max(...rate.slice(n + 1)));
+      assert.ok(rate[n] > 0.5 * around, `${name}: a lull after ${n / rate.length} of the time`);
+    }
+  }
+  assert.ok(offs / Object.keys(changes).length < 0.08, 'close to the curve on the whole');
+  // With the orb flowing as it does, the change still has its middle in the middle.
+  const flowing = seenOf(null, bars, 50, true).seen;
+  assert.ok(flowing(0.3) < 0.35 && flowing(0.7) > 0.65);
+  // The curve itself: still at both ends, the same in both halves, steepest half-way.
+  assert.equal(changeEase(0), 0);
+  assert.equal(changeEase(1), 1);
+  assert.equal(changeEase(0.5), 0.5);
+  for (const p of [0.05, 0.2, 0.35]) {
+    assert.ok(Math.abs(changeEase(p) + changeEase(1 - p) - 1) < 1e-12);
+    assert.ok(changeEase(p + 0.01) - changeEase(p) < changeEase(0.51) - changeEase(0.5));
+  }
+});
+
+test('orb: no single blob races, also where only a part of a figure changes', () => {
+  const frames = 78;
+  let steps = 0;
+  for (const name of STORY_NAMES) {
+    const figures = [
+      null,
+      ...exampleStory(name, 'en').map((step) => figureFromCue(step.cue)),
+      null,
+    ];
+    for (let k = 1; k < figures.length; k++) {
+      const field = new OrbField();
+      const place = field.place.bind(field);
+      field.place = (time, ...rest) => place(10, ...rest);
+      field.update(10);
+      if (figures[k - 1]) {
+        field.show(figures[k - 1], 10, 0);
+        field.update(10);
+      }
+      field.show(figures[k], 10);
+      const title = `${name}, step ${k}`;
+      // The course of the change: from 0 to 1, never back, and nowhere steep.
+      const pace = Array.from(field.pace);
+      assert.equal(pace[0], 0);
+      assert.equal(pace.at(-1), 1);
+      for (let n = 1; n < pace.length; n++) {
+        const step = (pace[n] - pace[n - 1]) * (pace.length - 1);
+        assert.ok(step >= 0 && step <= 1.5 + 1e-4, `${title}: the course at ${n}`);
+      }
+      // The fastest blob that is to be seen, in every tenth of the time.
+      const fastest = new Array(10).fill(0);
+      let x = Float32Array.from(field.x),
+        y = Float32Array.from(field.y);
+      for (let n = 1; n <= frames; n++) {
+        field.update(10 + (n / frames) * MORPH_SECONDS * 0.99999);
+        const tenth = Math.min(9, Math.floor(((n - 0.5) / frames) * 10));
+        for (let i = 0; i < field.count; i++) {
+          if (!(field.radius[i] > 0.004 || field.mass[i] > 0)) continue;
+          const speed = Math.hypot(field.x[i] - x[i], field.y[i] - y[i]);
+          if (speed > fastest[tenth]) fastest[tenth] = speed;
+        }
+        x = Float32Array.from(field.x);
+        y = Float32Array.from(field.y);
+      }
+      const middle = Math.max(...fastest.slice(3, 7));
+      if (middle * frames < 0.1) continue; // nothing moves: only colours change
+      steps++;
+      const shown = fastest.map((speed) => (speed / middle).toFixed(2)).join(' ');
+      assert.ok(Math.max(fastest[0], fastest[9]) < 0.8 * middle, `${title}: ends ${shown}`);
+      assert.ok(Math.max(fastest[1], fastest[8]) < middle, `${title}: near the ends ${shown}`);
+    }
+  }
+  assert.ok(steps >= 15);
+});
+
+test('orb: a change cut short carries on without a stop and ends as the new picture', () => {
+  const frame = 1 / 60;
+  for (const cut of [0.3, 0.6, 0.9]) {
+    const field = new OrbField();
+    const still = new OrbField();
+    field.update(10);
+    field.show(figureFromCue(SAMPLE_CUES[1]), 10);
+    // How far the blobs that are to be seen move in one frame, on average.
+    let x = Float32Array.from(field.x),
+      y = Float32Array.from(field.y);
+    const moved = () => {
+      let sum = 0,
+        blobs = 0;
+      for (let i = 0; i < field.count; i++) {
+        if (!(field.radius[i] > 0.004 || field.mass[i] > 0)) continue;
+        sum += Math.hypot(field.x[i] - x[i], field.y[i] - y[i]);
+        blobs++;
+      }
+      x = Float32Array.from(field.x);
+      y = Float32Array.from(field.y);
+      return sum / blobs;
+    };
+    let time = 10;
+    let before = 0;
+    while (time < 10 + cut - 1e-9) {
+      time += frame;
+      field.update(time);
+      before = moved();
+    }
+    const [atX, atRadius, atMass] = [field.x, field.radius, field.mass].map((a) => Array.from(a));
+    field.show(null, time);
+    // Nothing jumps at the moment of turning round.
+    const same = (now, then) => now.every((value, i) => Math.abs(value - then[i]) < 1e-6);
+    assert.ok(same(field.x, atX) && same(field.radius, atRadius) && same(field.mass, atMass));
+    // The next frames move about as much as the last one did, and then less and less.
+    field.update((time += frame));
+    const after = moved();
+    assert.ok(after > 0.75 * before && after < 1.25 * before, `cut at ${cut}: ${before} ${after}`);
+    field.update((time += frame));
+    const later = moved();
+    assert.ok(later > 0.6 * after && later < 1.15 * after, `cut at ${cut}: ${after} ${later}`);
+    // And it ends exactly as the orb it would have been anyway.
+    field.update(time + MORPH_SECONDS + 0.1);
+    still.update(time + MORPH_SECONDS + 0.1);
+    assert.deepEqual(Array.from(field.x), Array.from(still.x));
+    assert.deepEqual(Array.from(field.y), Array.from(still.y));
+    assert.deepEqual(Array.from(field.radius), Array.from(still.radius));
+    assert.ok(field.mass.every((value) => value === 0) && field.tone.every((value) => value === 0));
+  }
+});
+
+test('glide: a move starts slowly, is fastest half-way and arrives slowly', () => {
+  const glide = new Glide(0);
+  assert.equal(glide.at(5), 0);
+  glide.go(1, 10, 0.8);
+  assert.equal(glide.goal, 1);
+  let last = 0;
+  let fastest = 0;
+  let fastestAt = 0;
+  for (let n = 1; n <= 80; n++) {
+    const s = n / 80;
+    const place = glide.at(10 + 0.8 * s);
+    assert.ok(Math.abs(place - changeEase(s)) < 1e-9, `the curve at ${s}`);
+    assert.ok(place >= last, 'never back');
+    if (place - last > fastest) {
+      fastest = place - last;
+      fastestAt = s;
+    }
+    last = place;
+  }
+  assert.ok(Math.abs(fastestAt - 0.5) < 0.02);
+  assert.equal(glide.at(10.8), 1);
+  assert.equal(glide.speed, 0);
+  assert.equal(glide.at(99), 1);
+  // One that waits sets off later, and is where it began if asked about a moment before.
+  const trail = new Glide(0);
+  trail.go(1, 10, 0.8, 0.2);
+  assert.equal(trail.at(10.19), 0);
+  assert.ok(Math.abs(trail.at(10.3) - changeEase(0.125)) < 1e-9);
+  assert.equal(trail.at(10.1), 0);
+  assert.equal(trail.speed, 0);
+  assert.equal(trail.at(11), 1);
+  // No time at all, or none that can be counted: it is simply there.
+  for (const seconds of [0, -1, Number.NaN, Number.POSITIVE_INFINITY]) {
+    const now = new Glide(0);
+    now.go(1, 2, seconds);
+    assert.equal(now.at(2), 1);
+  }
+  const odd = new Glide(0);
+  odd.go(1, 0, 1, Number.NaN);
+  assert.equal(odd.at(1), 1);
+});
+
+test('glide: sent back at any moment, it turns without a jump and stays between its places', () => {
+  // The two ends of the orb, as orb.ts moves them.
+  const MOVE = 0.7,
+    TRAIL = 0.15;
+  const ends = (from) => [new Glide(from), new Glide(from)];
+  const send = (pair, to, now) => pair.forEach((end, i) => end.go(to, now, MOVE, i ? TRAIL : 0));
+  for (const [from, to] of [
+    [0, 1],
+    [1, 0],
+  ]) {
+    for (let turn = 0.05; turn < 0.86; turn += 0.02) {
+      for (const again of [0, 0.05, 0.2, 0.5]) {
+        const pair = ends(from);
+        send(pair, to, 0);
+        const turns = again ? [turn, turn + again] : [turn];
+        let goal = to;
+        for (const moment of turns) {
+          goal = goal === to ? from : to;
+          for (const end of pair) {
+            const place = end.at(moment);
+            const speed = end.speed;
+            end.go(goal, moment, MOVE, end === pair[1] ? TRAIL : 0);
+            // It is where it was, as fast as it was.
+            assert.ok(Math.abs(end.at(moment + 1e-7) - place) < 1e-5);
+            assert.ok(Math.abs(end.speed - speed) < 1e-3, `speed carries on at ${moment}`);
+          }
+        }
+        const last = turns.at(-1);
+        for (let time = turns[0]; time < last + 1; time += 0.004) {
+          if (turns.some((moment) => moment > time)) continue;
+          for (const end of pair) {
+            const place = end.at(time);
+            assert.ok(place > -1e-9 && place < 1 + 1e-9, `at ${place} after turning at ${turns}`);
+          }
+        }
+        for (const end of pair) {
+          assert.equal(end.at(last + MOVE + TRAIL + 0.001), goal);
+          assert.equal(end.speed, 0);
+        }
+      }
+    }
+  }
+});
+
+test('FAQ cues: validate counts, clean lists and keep meanings after filtering', () => {
+  for (const cue of [
+    { kind: 'units', total: 11, active: 2, icon: 'person' },
+    { kind: 'units', total: 2, active: 3, icon: 'person' },
+    { kind: 'units', total: 0, active: 0, icon: 'person' },
+    { kind: 'units', total: 2, active: 0.5, icon: 'person' },
+    { kind: 'units', total: 2, active: 1, icon: 'missing' },
+    { kind: 'timeline', points: ['', 'only'] },
+    { kind: 'checklist', items: [{ mark: 'maybe', label: 'Missing' }, { mark: 'yes' }] },
+    { kind: 'layers', layers: [null, ''] },
+    { kind: 'row', items: [{ icon: 'bill', amount: 'CHF 🙂' }] },
+  ])
+    assert.equal(readFigureSpec(cue), null, JSON.stringify(cue));
+
+  assert.deepEqual(readFigureSpec({ kind: 'icon', name: 'camera', mark: 'bad' }), {
+    kind: 'icon',
+    name: 'camera',
+  });
+  const timeline = { kind: 'timeline', points: ['A', 'B', 'C'] };
+  assert.deepEqual(readFigureSpec({ ...timeline, span: [2, 0] }), timeline);
+  assert.deepEqual(readFigureSpec({ ...timeline, points: ['A', null, 'B', 'C'], span: [2, 3] }), {
+    ...timeline,
+    span: [1, 2],
+  });
+  assert.deepEqual(
+    readFigureSpec({
+      kind: 'row',
+      arrows: true,
+      items: [{ icon: 'camera' }, {}, { icon: 'app' }, { icon: 'bill' }],
+      arrowLabels: ['take', 'send', 'read'],
+      highlight: 3,
+    }),
+    {
+      kind: 'row',
+      arrows: true,
+      items: [{ icon: 'camera' }, { icon: 'app' }, { icon: 'bill' }],
+      arrowLabels: ['', 'read'],
+      highlight: 2,
+    },
+  );
+  assert.deepEqual(readFigureSpec({ kind: 'layers', layers: ['A', {}, 'B'], highlight: 2 }), {
+    kind: 'layers',
+    layers: ['A', 'B'],
+    highlight: 1,
+  });
+  for (const [kind, key, limit, entry] of [
+    ['timeline', 'points', LIMITS.timelinePoints, 'November'],
+    ['layers', 'layers', LIMITS.layers, 'Level'],
+    ['checklist', 'items', LIMITS.items, { mark: 'yes', label: 'Done' }],
+  ])
+    assert.equal(readFigureSpec({ kind, [key]: Array(20).fill(entry) })[key].length, limit);
+});
+
+test('FAQ figures: smallest and largest layouts keep their dots and label anchors in the box, including every mark', () => {
+  const cues = [];
+  for (const mark of ['yes', 'no', 'partly', 'question']) {
+    cues.push(
+      { kind: 'icon', name: 'id-card', mark },
+      { kind: 'icon', name: 'person', mark, amount: 'CHF 1’000' },
+    );
+  }
+  for (let n = 1; n <= LIMITS.items; n++) {
+    const marks = ['yes', 'no', 'partly', 'question'];
+    const items = Array.from({ length: n }, (_, i) => ({
+      mark: marks[i],
+      label: 'L'.repeat(LIMITS.label),
+    }));
+    const maxAmount = '8'.repeat(LIMITS.rowAmount[n - 1]);
+    const maxRow = {
+      kind: 'row',
+      items: items.map((i) => ({ ...i, icon: 'wallet', amount: maxAmount })),
+    };
+    cues.push(maxRow);
+    assert.equal(
+      readFigureSpec({
+        ...maxRow,
+        items: items.map((i) => ({ ...i, icon: 'wallet', amount: maxAmount + '8' })),
+      }),
+      null,
+    );
+    cues.push(
+      { kind: 'checklist', items },
+      { kind: 'layers', layers: items.map((i) => i.label), highlight: n - 1 },
+      {
+        kind: 'row',
+        items: items.map((i) => ({ ...i, icon: 'person', amount: '300' })),
+        arrows: true,
+        ...(n > 1 ? { arrowLabels: Array(n - 1).fill('Pays') } : {}),
+      },
+    );
+  }
+  for (let n = 2; n <= LIMITS.timelinePoints; n++) {
+    const points = Array(n).fill('30 November');
+    cues.push(
+      { kind: 'timeline', points, span: [0, n - 1] },
+      { kind: 'timeline', points, highlight: n - 1 },
+    );
+  }
+  for (let total = 1; total <= LIMITS.units; total++)
+    for (const active of [0, total]) cues.push({ kind: 'units', total, active, icon: 'person' });
+  for (const cue of cues) {
+    assert.deepEqual(readFigureSpec(cue), cue);
+    const figure = buildFigure(cue);
+    assertFigureFits(figure, JSON.stringify(cue));
+    assert.ok(figure.alt.trim());
+  }
+});
+
+test('all 100 FAQ stories: exact topic ids, four languages and drawable cues as authored', async () => {
+  const { FAQ_TOPICS, FAQ_IDS, findFaq } = lib;
+  const expected = [
+    'deductible',
+    'costshare',
+    'premiums',
+    'switching',
+    'models',
+    'coverage',
+    'supplementary',
+    'bills',
+    'life',
+    'travel',
+  ];
+  assert.deepEqual(
+    FAQ_TOPICS.map((t) => t.id),
+    expected,
+  );
+  const ids = [];
+  for (const topic of FAQ_TOPICS) {
+    const topicFile = await lib.loadTopicFile(topic.id);
+    assert.equal(topicFile[topic.id], topic.entries);
+    assert.equal(topic.entries.length, 10);
+    topic.entries.forEach((entry, i) => {
+      assert.equal(entry.id, topic.id + '-' + String(i + 1).padStart(2, '0'));
+      assert.equal(findFaq(entry.id), entry);
+      ids.push(entry.id);
+      for (const locale of ['de', 'fr', 'it', 'en']) {
+        const context = entry.id + ' ' + locale;
+        assert.ok(topic.title[locale]?.trim() && entry.question[locale]?.trim(), context);
+        const steps = entry.steps(locale);
+        assert.ok(steps.length >= 1 && steps.length <= 8, context);
+        for (const { cue, seconds } of steps) {
+          assert.ok(Number.isFinite(seconds) && seconds >= 2 && seconds <= 8, context);
+          if (cue === null) continue;
+          assert.deepEqual(readFigureSpec(cue), cue, context);
+          assert.ok(
+            cue.caption?.trim() && Array.from(cue.caption).length <= LIMITS.caption,
+            context,
+          );
+          assertFigureFits(buildFigure(cue), context);
+        }
+      }
+    });
+  }
+  assert.equal(new Set(ids).size, 100);
+  assert.deepEqual(FAQ_IDS, ids);
+  assert.equal(findFaq('constructor'), undefined);
 });

@@ -3,7 +3,9 @@
  * panel of the gen-ui demo, drawn with the orb's figures instead of a panel of boxes.
  *
  * A scene is a short series of figures, shown one after the other while the answer is
- * spoken; the last one stays. Every amount in a scene comes from maths.ts.
+ * spoken. Once it is said, its last figure stays if it is worth looking at (a graph, an
+ * amount, the case so far); one that only goes with the words does not, and the orb is the
+ * orb again (see `lastingStep`). Every amount in a scene comes from maths.ts.
  */
 import type { Emphasis, IconName, OrbFigureSpec } from '../orb/figures';
 import {
@@ -24,8 +26,20 @@ export interface SceneStep {
   cue: OrbFigureSpec;
   /** Shown only where a recorded line names it; left out when the steps simply follow each other. */
   extra?: true;
+  /** Only goes with the words, such as a pictogram for a question: it does not stay once they are said. */
+  passing?: true;
 }
 export type Scene = SceneStep[];
+
+/**
+ * What stays on the screen once an answer is said: the last of the steps that were shown, in
+ * their order, if it is worth looking at. `null`: it is not, and the orb returns.
+ */
+export function lastingStep(scene: Scene, shown: readonly string[]): string | null {
+  const last = shown.at(-1);
+  if (last === undefined) return null;
+  return scene.some((step) => step.name === last && step.passing) ? null : last;
+}
 
 /** A line of text on a figure is short (see LIMITS.label in orb/figures/spec.ts). */
 const LABEL = 28;
@@ -132,11 +146,13 @@ export function billSteps(split: BillSplit, t: Texts): Record<string, OrbFigureS
         }
       : amount(split.you, 'wallet');
   if (split.copayment > 0) {
+    // The limit is for the year: what was paid of it before this bill counts too.
+    const paid = split.copaymentBefore + split.copayment;
     steps['limit'] = {
       kind: 'meter',
-      value: split.copayment,
+      value: paid,
       max: CAP,
-      centre: `${money(split.copayment)}\n${t.of} ${plain(CAP)}`,
+      centre: `${money(paid)}\n${t.of} ${plain(CAP)}`,
     };
   }
   return steps;
@@ -151,7 +167,7 @@ export function billScene(numbers: Numbers, t: Texts): Scene {
   const steps = billSteps(split, t);
   // A co-payment cut short by the yearly limit is shown with that limit, or it has no reason.
   const order = split.capped
-    ? BILL_ORDER.flatMap((name) => (name === 'total' ? ['limit', name] : [name]))
+    ? BILL_ORDER.flatMap((name) => (name === 'second' ? [name, 'limit'] : [name]))
     : BILL_ORDER;
   return [
     ...order.filter((name) => steps[name]).map((name) => ({ name, cue: steps[name] })),
@@ -333,10 +349,11 @@ export function handoverStep(label: string | null, channel: string | undefined):
   return {
     name: 'handover',
     cue: label ? { kind: 'row', items: [{ icon, label }] } : { kind: 'icon', name: icon },
+    passing: true,
   };
 }
 
 /** A question back to the customer, whose answers are offered as chips below. */
 export function askStep(): SceneStep {
-  return { name: 'ask', cue: { kind: 'icon', name: 'question' } };
+  return { name: 'ask', cue: { kind: 'icon', name: 'question' }, passing: true };
 }
