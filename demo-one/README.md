@@ -1,10 +1,12 @@
-# demo-one: mobile voice-to-voice demo
+# demo-one: the pipeline of the prototype
 
 A hands-free voice assistant for questions about Franchise (deductible) and Selbstbehalt (co-payment) in Swiss health insurance. You talk, it answers by voice, and when a picture helps it draws one on the screen: who pays which part of a bill, or which franchise is cheapest at which yearly health costs.
 
 Built on 4 Dec 2026 during Hack Apertus Basel for the CSS challenge.
 
-> **Status: demo, not the submission.** To move fast it uses closed cloud APIs for the voice (ElevenLabs text-to-speech) and, in one of its two modes, for the language model (Claude). Both are development stand-ins. Speech-to-text is an open model that runs locally by default. The hackathon rules allow only Apertus plus open-weights helper models at runtime; see [What has to change for the submission](#what-has-to-change-for-the-submission).
+> **Status.** This service is the Python pipeline of the team's prototype. [`./start.sh`](../start.sh) at the repo root starts it behind the Java backend ([`src/voicebot-api`](../src/voicebot-api/README.md)), which serves the myCSS voice agent (`src/mycss-mock`) and passes the WebSocket on to it; the pipeline then listens on this computer only and serves no page (`FRONTEND=none`). It answers through the **harness engine**: local speech-to-text, `css_harness` with Apertus, the dialect translator and an open dialect voice. No closed API is used on that path.
+>
+> It began as a demo of its own, and that demo is still here: the **legacy engine** (`ENGINE=legacy`) and the older screen (`FRONTEND=demo-one`). The legacy engine uses closed cloud APIs as development stand-ins (ElevenLabs text-to-speech and, in one of its two modes, Claude). Most of this README below "What it does" describes that first demo; where the two differ, it says so. See [Engines](#engines) and [What has to change for the submission](#what-has-to-change-for-the-submission).
 
 ## What it does
 
@@ -14,7 +16,7 @@ Built on 4 Dec 2026 during Hack Apertus Basel for the CSS challenge.
 - **Pictures on request or when they help.** Bill split, payment order, key figures, and a line chart that compares franchise levels.
 - **You can talk over it.** The assistant mutes at once, checks that it really was you, and remembers which of its words you had heard.
 - **It says what it is.** After the start it says and shows that it is an AI assistant giving general information; the notice stays on screen.
-- **Two engines** (DEV button): `Claude + ElevenLabs` or `Apertus + ElevenLabs`. ElevenLabs is the voice in both; speech-to-text is set on the server (see [Speech-to-text](#speech-to-text)).
+- **Two engines** (DEV button): `Claude + ElevenLabs` or `Apertus + ElevenLabs`. ElevenLabs is the voice in both with `TTS=elevenlabs`, otherwise css-tts; speech-to-text is set on the server (see [Speech-to-text](#speech-to-text)).
 
 Things to say:
 
@@ -31,22 +33,32 @@ It understands Swiss German, German, French, Italian and English, and answers in
 
 ## Quick start
 
-Requirements: Python (speech-to-text was tested with 3.12), a current Node.js with npm (built with Node 26 and Angular 22), an NVIDIA GPU for fast speech-to-text (see [Speech-to-text](#speech-to-text)), and keys for ElevenLabs and at least one language model (see [Configuration](#configuration)).
+From the repo root, one command builds what is missing and serves everything on http://127.0.0.1:8787:
+
+```bash
+./start.sh            # then, in a second terminal: ./start.sh --verify
+```
+
+Requirements: Python 3.12, Node.js 22 or newer with npm, and a key for an Apertus endpoint in `demo-one/.env` (see [Configuration](#configuration)). Speech-to-text runs on the Mac GPU (Apple Silicon) or an NVIDIA GPU (see [Speech-to-text](#speech-to-text)). ElevenLabs and Claude keys are only for the legacy engine.
+
+`./start.sh --verify` asks the running prototype a calculation, an emergency and a question from the sources (with `--wav question.wav` also a recorded one) and checks the pictures, the amounts, the dialect and the voice ([`backend/check_prototype.py`](backend/check_prototype.py)). `./start.sh --test` runs the test suites of the parts (the harness ones need `uv`; it says so when they were left out).
+
+The same by hand:
 
 ```bash
 # 1. backend: API, WebSocket and the built frontend on http://127.0.0.1:8787
 cd demo-one/backend
 python -m venv .venv
-./.venv/Scripts/python -m pip install -r requirements.txt     # Linux/macOS: ./.venv/bin/python
+./.venv/Scripts/python -m pip install -r requirements.txt -r requirements-harness.txt    # Linux/macOS: ./.venv/bin/python
 ./.venv/Scripts/python -m uvicorn main:app --host 127.0.0.1 --port 8787
 
-# 2. frontend: build once, and again after every frontend change
-cd demo-one/frontend
-npm install
+# 2. frontend: the myCSS voice agent <css-voicebot> (src/mycss-mock); build once, and again after every change
+cd src/mycss-mock
+npm ci
 npm run build
 ```
 
-Open http://127.0.0.1:8787 in Chrome and allow the microphone.
+Open http://127.0.0.1:8787 in Chrome. The backend serves the myCSS site of `src/mycss-mock` (`dist/site`): the voice agent is at `/element/` (or `/web/voice-agent/`, or in the app mockup at `/mobile/` under "?"). Served by this backend, the element finds the service (`live="auto"`) and talks for real: tap the screen once, allow the microphone, and speak. Its orb, captions and figures replace the screen of `demo-one/frontend`; the backend's pictures (`ui` cards) become figures of the orb (`src/mycss-mock/projects/voicebot-element/src/app/live/cards.ts`). The older screen in `demo-one/frontend` is still there: build it and start the backend with `FRONTEND=demo-one`.
 
 **On a phone** the microphone needs HTTPS. With Tailscale on both devices:
 
@@ -60,12 +72,40 @@ On Windows with Git Bash, `bash backend/restart.sh` restarts the backend and wri
 
 ## Speech-to-text
 
-By default the backend runs the open Whisper model [`gcoli/whisper-large-v3-swiss-german-mit`](https://huggingface.co/gcoli/whisper-large-v3-swiss-german-mit) on this PC. It turns Swiss German speech into Standard German text; It also accepts French, Italian and English; spoken Italian and English have not been tested yet.
+The backend runs an open Whisper model locally (`backend/stt_local.py`). It turns Swiss German speech into Standard German text and also accepts French, Italian and English. Each utterance costs one encoder pass: the language comes from one decoder step on the same encoder output (kept to de/fr/it/en), then a greedy decode (beam 1, no VAD filter). Silence and noise give no text (level gate plus Whisper's no-speech rule).
 
-- **GPU:** an NVIDIA GPU with about 4.3 GB free memory, about 1.2 s per question. Without one it falls back to the CPU, which is slow. On Linux the pip CUDA libraries must be on `LD_LIBRARY_PATH` (see the faster-whisper README); only Windows was tested.
-- **First start:** downloads about 3 GB from Hugging Face. The server answers only after the model is loaded.
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `LOCAL_STT_MODEL` | `Flix-AI/flix-swissgerman-full` (Apache-2.0) | Hugging Face repo or local folder. `gcoli/whisper-large-v3-turbo-swiss-german-mit` is faster but turned 1000 into "einhausend" in our test |
+| `STT_BACKEND` | `mlx` on Apple Silicon, else `faster-whisper` | `mlx`: mlx-whisper on the Mac GPU (a plain Hugging Face checkpoint is converted once into `~/.cache/demo-one-stt/`). `faster-whisper`: NVIDIA GPU, else CPU (uses the repo's `ct2/` folder, or converts once with `transformers` + `torch`) |
+
+Measured on the shared M4 (16 GB, other jobs running), 2 to 5 s Piper dialect questions, warm: Flix on MLX 1.7 to 2.3 s per question, every amount right; gcoli turbo on MLX 1.3 to 2.1 s; gcoli turbo with transformers on MPS 1.7 to 2.1 s. `backend/bench_stt.py clip.wav …` measures it.
+
+- **First start:** downloads the model (3 GB for Flix). The server answers only after the model is loaded and warmed up.
 - **Cloud instead:** `STT=elevenlabs` sends the recorded audio to ElevenLabs (closed API, development only). It is never used unless you set it.
 - **Privacy:** either way the server writes no audio and no transcripts to disk or to the log. The routing line in the log (`plan {…}`) can contain amounts from the question.
+
+## Engines
+
+The **harness engine** is the default: it answers with Samuel's `css_harness` through `backend/bridge.py`, in the caller's dialect (`DIALECT`, default `be`, or `?dialect=zh` in the address, or the dialect chips in the DEV sheet of the older screen). `ENGINE=legacy` (or `?engine=legacy`) is the first demo's own engine described above; it also steps in, with a notice, when the harness cannot start. See [docs/protocol.md](docs/protocol.md#engines).
+
+What the harness engine uses, and its switches:
+
+- **Apertus:** the endpoint named by `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_NAME` / `LLM_FAST_NAME` answers first. If the team's Infomaniak key is found (`INFOMANIAK_API_KEY`, `INFOMANIAK_PRODUCT_ID` in a `.env`), Infomaniak is the failover; `BRIDGE_GATEWAY=infomaniak` puts it first instead.
+- **Medical-advice guard (`BRIDGE_GUARD=1`, off by default):** the team's `css_guard` reads every sentence the 70B wrote, while it is translated and voiced, so it adds no wait. A sentence it counts as medical advice is not spoken, nor what the model wrote after it; the harness's fixed "Das kann ich medizinisch nicht beurteilen …" takes its place, once, with the handover card. Its reading of the question (about someone's health, or only about insurance) goes to the log; what is answered is still decided by the harness's own request check, which also catches emergencies. Fixed texts are not put to the guard. It costs one 70B call per written sentence and one per question.
+- **Dialect text:** a sentence prepared in advance (137 per dialect, `translation/runtime`), else the translator: the local Apertus 1.5B with the team's LoRA when its weights are on the machine (`~/apertus-data/adapters/1.5b-mix`, or the folder named by `BRIDGE_ADAPTER`; Apple Silicon), else Apertus 70B over the `LLM_*` endpoint and Infomaniak, in the order above. A number guard checks every translation.
+- **Voice:** the team's css-tts service (`css-tts/`, Qwen3-TTS voice clone on an NVIDIA GPU, `TTS_URL`) speaks the answers, the prepared sentences and the fillers. Start it separately, see [`css-tts/README.md`](../css-tts/README.md#run). Piper dialect voices step in while it does not answer; `TTS=piper` uses them alone.
+- **Customer:** callers are anonymous. `PROFILE=lea` (or `?profile=lea` in the address) logs every caller in as a synthetic myCSS customer from `css_deps/profiles.json`; then "Wie viel von meiner Franchise habe ich schon bezahlt?" is answered from that profile.
+
+**Dialect voice for the legacy engine.** The legacy engine speaks through the same css-tts service, without a fallback voice. German answers are still shown in Standard German. For the voice, Apertus translates each sentence into the dialect chosen for the connection (ag be bs gr lu sg vs zh: `backend/dialect.py`, one file per dialect in `backend/dialects/`). A guard falls back to the Standard German sentence when the translation changes a number or a negation, fails or takes longer than 4 s. `dialect.for_voice` respells "ch" for the voice only ("Chind" as "chind", "ich" with a Cyrillic "х"), because the voice reads dialect spelling by Standard German and English rules. Nobody sees that spelling. French, Italian and English answers have captions but no voice in this mode. `TTS=elevenlabs` gives it the ElevenLabs voice instead, in all four languages.
+
+## Fixed replies and personal numbers
+
+**Personal numbers:** `backend/privacy.py` removes AHV, insurance, phone and other long numbers and email addresses from the recognised text before any language model, the screen or the conversation history gets it. The assistant then says so in a fixed sentence and still answers the question. It works by rules, so names, birth dates and health details are **not** removed, and the audio itself still reaches the speech-to-text.
+
+**Emergencies:** before anything else, the small model checks every turn for an acute emergency and the large one confirms an alarm (`Session.alarm`). Then the assistant says 144 first, or 144 and 143 in a crisis, and nothing about costs. Keywords in `backend/replies.py` are the safety net when the models miss one or do not answer. This adds one short model call per turn.
+
+**Fixed replies:** `backend/replies.py` recognises questions about changing the franchise (what is still possible today, from the server's date) and about franchise and co-payment during a pregnancy, and it holds the reply to "Which franchise should I take?". `backend/calc_speech.py` speaks the result of a calculation or a franchise comparison. These are finished sentences in German, French, Italian or English without the large model, because it got them wrong. The recognition works by keywords: wordings it does not know go to the model as before.
 
 ## Configuration
 
@@ -73,28 +113,48 @@ Keys and settings go into `demo-one/.env` (git-ignored, never commit it). The ba
 
 | Variable | Needed | Default | Meaning |
 | --- | --- | --- | --- |
-| `ELEVENLABS_API_KEY` | for the voice | | Text-to-speech, and speech-to-text with `STT=elevenlabs`. Without it there are captions but no voice |
+| `ENGINE` | no | `harness` | `legacy` picks the first demo's own engine |
+| `DIALECT` | no | `be` | The dialect Cassie speaks: `ag be bs gr lu sg vs zh` |
+| `PROFILE` | no | | A synthetic myCSS customer every caller is logged in as (`lea`, `anna`, … in `css_deps/profiles.json`). Harness engine |
+| `BRIDGE_GATEWAY` | no | `env` | `infomaniak` lets the Infomaniak endpoint answer before the `LLM_*` one. Harness engine |
+| `BRIDGE_GUARD` | no | off | `1` turns on the medical-advice guard (`css_guard`) for the sentences the model writes. Harness engine |
+| `BRIDGE_ADAPTER` | no | `~/apertus-data/adapters/1.5b-mix` | Folder with the local translator's LoRA weights. Harness engine |
+| `ELEVENLABS_API_KEY` | legacy engine: for the voice | | Text-to-speech, and speech-to-text with `STT=elevenlabs`. Without it the legacy engine has captions but no voice |
 | `STT` | no | local Whisper | `elevenlabs` switches speech-to-text to the ElevenLabs cloud |
-| `LLM_BASE_URL` | for Apertus mode | `http://127.0.0.1:18173/v1` | OpenAI-compatible endpoint that serves Apertus |
-| `LLM_API_KEY` | for Apertus mode | `local` | Key for that endpoint |
+| `LLM_BASE_URL` | for `ENGINE=legacy` | `http://127.0.0.1:18173/v1` (legacy only) | OpenAI-compatible endpoint that serves Apertus. The harness engine uses it only when it is set together with `LLM_API_KEY`; without it, it asks Infomaniak and the team gateways it finds |
+| `LLM_API_KEY` | yes | `local` | Key for that endpoint |
 | `LLM_NAME` | no | `apertus-v1-5-70b` | Large model (answers, pictures) |
 | `LLM_FAST_NAME` | no | `apertus-v1-5-8b` | Small model (instant phrase, routing) |
 | `ANTHROPIC_API_KEY` | for Claude mode | | Without it only Apertus mode is offered |
 | `CLAUDE_FAST_MODEL`, `CLAUDE_DEEP_MODEL` | no | `claude-haiku-5-5`, `claude-sonnet-5-5` | Models of Claude mode |
 | `ELEVENLABS_VOICE_ID` | no | `rf6om1hG105SScFBBLVW` | Voice |
 | `ELEVENLABS_TTS_MODEL`, `ELEVENLABS_STT_MODEL` | no | `eleven_flash_v2_5`, `scribe_v1` | Speech models |
+| `TTS` | no | `css-tts` | Both engines speak through the css-tts service in the connection's dialect. Any other value turns it off: Piper for the harness engine (`piper`), ElevenLabs for the legacy engine (`elevenlabs`) |
+| `TTS_URL` | no | `http://127.0.0.1:8020` | Address of the css-tts service |
 | `TTS_SPEED` | no | `1.2` | Speaking rate, 0.7 to 1.2 (1.2 is the fastest ElevenLabs allows) |
 
 `LLM_NAME`, `LLM_BASE_URL` and `LLM_API_KEY` are the names the hackathon template asks for.
 
 ## Models
 
+Harness engine (the prototype):
+
+| Role | Model |
+| --- | --- |
+| Reading the question, writing, request check | Apertus v1.5 70B (and 8B for the fast request check where the endpoint has one) |
+| Speech-to-text | Flix-AI/flix-swissgerman-full (open weights, Apache-2.0, local) |
+| Dialect translation | prepared sentences; Apertus v1.1 1.5B + LoRA locally when its weights are there, else Apertus v1.5 70B |
+| Text-to-speech | Qwen3-TTS 1.7B voice clone through css-tts (open weights, Apache-2.0); Piper SwissDial dialect voices (open weights, CC BY-NC 4.0) while it does not answer |
+| Speech detection in the browser | Silero VAD v5 (open weights) |
+
+Legacy engine:
+
 | Role | Claude mode | Apertus mode |
 | --- | --- | --- |
 | Instant phrase and routing | claude-haiku-5-5 | apertus-v1-5-8b |
 | Answer and pictures | claude-sonnet-5-5 | apertus-v1-5-70b |
-| Speech-to-text | gcoli/whisper-large-v3-swiss-german-mit (open weights, MIT, local with faster-whisper) | same |
-| Text-to-speech | ElevenLabs eleven_flash_v2_5 | ElevenLabs eleven_flash_v2_5 |
+| Speech-to-text | Flix-AI/flix-swissgerman-full (open weights, Apache-2.0, local) | same |
+| Text-to-speech | Qwen3-TTS 1.7B through css-tts; ElevenLabs eleven_flash_v2_5 with `TTS=elevenlabs` | same |
 | Speech detection in the browser | Silero VAD v5 (open weights) | Silero VAD v5 (open weights) |
 
 Claude and ElevenLabs are closed cloud APIs and are used for development only. With `STT=elevenlabs` speech-to-text is ElevenLabs scribe_v1 instead. The DEV sheet names the engine and the speech service that are active.
@@ -115,9 +175,18 @@ demo-one/
   .env                      keys (git-ignored)
   backend/
     main.py                 the whole backend: models, speech, routing, calculations, pictures, WebSocket
-    knowledge/passages.json 27 short passages from public sources (BAG, CSS, ch.ch, FMH, Fedlex) with links
+    knowledge/passages.json 28 short passages from public sources (BAG, CSS, ch.ch, FMH, Fedlex) with links
     wstest.py               sends one question over the WebSocket and prints the replies
+    privacy.py              removes insurance, phone and other personal numbers before any model sees them
+    replies.py              fixed replies: emergencies, changing the franchise, pregnancy
+    calc_speech.py          the spoken sentences for a calculation or a franchise comparison
     test_stt.py             self-check of the speech-to-text
+    dialect.py, dialects/   Standard German to Swiss German for the css-tts voice, one file per dialect
+    test_tts.py             self-check of the css-tts voice path, no model needed
+    try_dialects.py         sample clips of every dialect from the css-tts voice, written down by the speech-to-text
+    reference_speech.py     scores real speakers of every dialect the same way, to compare with
+    test_privacy.py, test_replies.py, test_calc_speech.py   self-checks of the three files above, no model needed
+    eval/                   answer test: the 10 official and 24 own questions against the live models (see its README)
     restart.sh              restarts the backend (Git Bash on Windows)
   frontend/                 Ionic Angular app (standalone components)
     src/app/services/       voice session, audio playback, echo detector
@@ -152,15 +221,17 @@ The only automated test is the speech-to-text self-check. The other checks were 
 | Only Apertus mode is offered | `ANTHROPIC_API_KEY` is missing. |
 | The server takes long to start, or stops at once | It loads the speech-to-text model first (the first start downloads it). If loading fails, the log names the cause. |
 | Transcription takes several seconds | `STT WARNING: running on CPU` in the log: no usable NVIDIA GPU. Otherwise another program is using the GPU. |
-| Captions but no voice | The ElevenLabs call failed (`TTS failed` in the log): key or quota. |
+| Captions but no voice | Legacy engine: `TTS failed` in the log. css-tts is not running (`TTS_URL`), or with `TTS=elevenlabs` the key or quota. French, Italian and English have no css-tts voice. |
+| Another voice than expected | `css-tts did not answer` in the log: Piper steps in. Start css-tts or check `TTS_URL`. |
 
 ## Known limits
 
 - Tested on one Android phone (Samsung S25 Ultra, Chrome) and in headless Chrome. Talking over the assistant in loudspeaker mode was tuned with a simulated echo and a few runs on that phone, not measured across devices.
-- Swiss German is understood, but the answer is in Standard German. CSS asked for answers in the customer's own dialect; the team's dialect translator lives in [`translation/`](../translation/README.md) and is not wired in here.
-- The knowledge base is 27 hand-written passages that are all given to the model on every turn. There is no retrieval step and no check that the spoken sentence matches the sources beyond the rules in [docs/architecture.md](docs/architecture.md#rules-enforced-in-code).
+- The legacy engine answers in Standard German. The harness engine answers in the caller's dialect (the team's translator and voice from [`translation/`](../translation/README.md)); French and English answers have captions but no voice there, and the dialect texts are not reviewed by native speakers.
+- The dialect is a setting (`DIALECT`, `?dialect=`), not heard from the caller's speech.
+- The legacy engine's knowledge base is 28 hand-written passages that are all given to the model on every turn, with no retrieval step and no check that the spoken sentence matches the sources beyond the rules in [docs/architecture.md](docs/architecture.md#rules-enforced-in-code). The harness engine retrieves from the 99 source cards in `knowledge/` and checks every sentence.
 - Answers can exceed the 50-word limit they are asked to keep, more often in Apertus mode.
-- The browser talks to the Python service directly. The CSS stack puts a Java backend in between; this demo leaves that hop out.
+- Started on its own (`uvicorn main:app`, `restart.sh`, or `DIRECT=1 ./start.sh`), the Python service serves the page itself and the browser talks to it directly. That is the way of the first demo and of a computer without a JDK; the prototype (`./start.sh`) puts the Java backend of the CSS stack in between.
 - The franchise comparison covers adults and assumes the legal maximum premium discount unless the customer names their own premium difference.
 - Conversations are kept in memory per connection and are gone on reload. Nothing is stored.
 
@@ -168,7 +239,7 @@ The only automated test is the speech-to-text self-check. The other checks were 
 
 - Text-to-speech must become an open-weights model, and the `STT=elevenlabs` option must go (the team's tests and choices are in `hackathon/partners/css/rules-and-voice-stack.md` and `hackathon/partners/css/speech-benchmark/`).
 - Claude mode must be removed or disabled; Apertus does the core task.
-- The Java backend of the CSS stack belongs between browser and Python service, with the deterministic calculations (`calculate`, `compare_franchises`) and the answer rules moved into it.
+- Done: the Java backend of the CSS stack is between browser and Python service ([`src/voicebot-api`](../src/voicebot-api/README.md)). The calculations and the answer rules stay in the pipeline, next to the model steps they run between (in the harness engine: `css_harness/calc.py`); the reasons are in the technical report, ADR-5.
 - Every model used has to be listed with version and role in the technical report.
 
 ## Data and trademarks

@@ -1,0 +1,119 @@
+# css-tts: Swiss German read-aloud service
+
+Reads the voicebot's answers aloud in Zurich German. The voice service of the prototype uses it by default (set `TTS_URL` if it runs on another machine), for both of its engines: see [`demo-one/README.md`](../demo-one/README.md#engines). The open model [Qwen3-TTS-12Hz-1.7B-Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) copies voice and accent from an 8-second recording plus its exact transcript. `dialect_text.py` turns text into something safe to speak (numbers to words) and holds the fixed bot sentences.
+
+**Licence:** the model is Apache 2.0. The voice is a teammate's own recording, made with consent on the demo page (`voices/<name>/consent.txt` holds the date and wording).
+**`voices/dev-*` is an ETH research sample for local testing only. Never publish it or audio made with it.** `.gitignore` excludes everything in `voices/` (recorded teammates too), `.venv/` and `cache/`.
+
+## Setup (Windows, NVIDIA GPU with about 6 GB free, Python 3.12, [uv](https://docs.astral.sh/uv/))
+
+```
+cd css-tts
+uv venv --python 3.12 .venv
+uv pip install --python .venv -r requirements.txt --index-strategy unsafe-best-match
+```
+
+The first start downloads the model, about 4.5 GB. If the download stalls, set `HF_HUB_DISABLE_XET=1` and `HF_HUB_DOWNLOAD_TIMEOUT=30`, then try again. Once the model is cached, `HF_HUB_OFFLINE=1` skips the network. Keep `transformers==5.15.1`, because 5.24.1 crashes while loading. You can ignore the "SoX could not be found" warning.
+
+## Run
+
+```
+.venv\Scripts\python server.py                   # http://127.0.0.1:8020, model ready after ~25 s
+set CSS_TTS_FAKE=1 & .venv\Scripts\python server.py   # no GPU: plays a tone instead of a voice
+.venv\Scripts\python smoke_test.py http://127.0.0.1:8020
+```
+
+Open http://127.0.0.1:8020 for the demo page. On it you can play a fixed sentence or free text, and record a new voice. The microphone only works on `localhost` or over https.
+
+Environment variables:
+
+| Variable | Effect |
+|---|---|
+| `CSS_TTS_VOICE` | Default voice. Without it: the first recorded voice, then `dev-*`. |
+| `CSS_TTS_CORS` | Allowed browser origins, e.g. `http://localhost:4200`. Off by default. |
+| `CSS_TTS_HOST`, `CSS_TTS_PORT` | Address and port. Default `127.0.0.1:8020`. |
+| `CSS_TTS_WAIT` | Seconds a request waits for the GPU before it gets a 503. Default 30. |
+| `CSS_TTS_CACHE=0` | Turns off the on-disk audio cache. |
+| `CSS_TTS_MODEL` | Swap the model, e.g. `Qwen/Qwen3-TTS-12Hz-0.6B-Base`. |
+
+## API
+
+| Call | What it does |
+|---|---|
+| `GET /health` | `status` (`loading`, `ready` or `error`), voices, whether the GPU is busy |
+| `GET /voices` | Voices, the default voice, the sentence to read, the consent text |
+| `GET /sentences` | Fixed sentences from `dialect_text.SENTENCES`, each with its `placeholders` |
+| `POST /speak` | Returns `audio/wav` (24 kHz, 16-bit mono), streamed. See the body below. |
+| `POST /voices` | Multipart form: `name`, `transcript`, `consent=true`, `audio` (wav, webm, ogg or mp4, 3-15 s of speech) |
+| `DELETE /voices/{name}` | Deletes a voice |
+
+The `/speak` body has either `{"text": "..."}` or `{"sentence": "calculation", "values": {"bill": 1000, ...}}`. Optional fields:
+
+- `voice`
+- `raw: true` skips `prepare()`
+- `dialect: false` for Standard German text, so numbers and dates are spoken in Standard German instead of Zurich German
+- `seed` (int) gives the same audio for the same seed. Fixed sentences use seed 0 unless you send another; free text without a seed differs each time and is not cached
+- `stream: false` returns the whole file with exact sizes in the header
+
+Response headers:
+
+- `X-Spoken-Text`: the text that was actually spoken, percent-encoded
+- `X-Display-Text`: the Standard German text for the screen (fixed sentences only)
+
+Errors are JSON `{"detail": "..."}` with status 400, 404, 409, 413 or 503. 503 means the model is still loading or busy, and comes with a `Retry-After` header.
+
+A streamed WAV header gives the length as "unknown" (`0xFFFFFFFF`). Browsers and Python's `wave` module play it. If a client needs exact sizes, send `"stream": false`.
+
+```
+curl -o answer.wav -H "Content-Type: application/json" --data-binary @body.json http://127.0.0.1:8020/speak
+# body.json (UTF-8): {"sentence": "franchise_used_up", "values": {"deductible": 300}}
+```
+
+On Windows, put text with umlauts in a UTF-8 file as above. `curl -d '...'` sends it in the wrong encoding and gets a 400.
+
+Java backend (Java 11+). The backend can pass the stream on to Angular unchanged:
+
+```java
+var client = HttpClient.newHttpClient();
+var req = HttpRequest.newBuilder(URI.create("http://127.0.0.1:8020/speak"))
+    .header("Content-Type", "application/json")
+    .POST(HttpRequest.BodyPublishers.ofString("{\"sentence\":\"franchise_used_up\",\"values\":{\"deductible\":300}}"))
+    .build();
+HttpResponse<InputStream> res = client.send(req, HttpResponse.BodyHandlers.ofInputStream());
+if (res.statusCode() != 200) { /* JSON {"detail": ...}; on 503 retry after Retry-After seconds */ }
+res.body().transferTo(servletResponse.getOutputStream());  // audio/wav, plays while it arrives
+```
+
+Use Jackson to build the JSON when the values come from the user.
+
+## How it works
+
+- `engine.py` loads the model once and runs all GPU work on one thread. Each voice's clone prompt is computed once.
+- Long text is split into sentences, with 0.3 s of silence between them. Each sentence has a length cap (at most 33 s), so a runaway generation stops.
+- Only one answer is generated at a time. Further requests wait up to `CSS_TTS_WAIT` seconds and then get a 503.
+- If the client hangs up, generation stops within about a second.
+- Complete answers are cached in `cache/`, keyed by model, voice recording, text, seed and settings, so fixed sentences play instantly the second time. Requests without a seed are not cached. Deleting a voice deletes its cached clips.
+
+## Measured (RTX 5070 Ti, 1.7B model, dev voice)
+
+| | Result |
+|---|---|
+| Cold start | Server start to ready: 17-31 s. This includes the first generation, which captures the CUDA graphs. |
+| GPU memory | 4.9 GB allocated by PyTorch, 5.4 GB reserved |
+| Short sentence (2.1-2.3 s of audio) | First audio after 0.35-0.41 s, done after 0.8 s |
+| 5 sentences (13.4-13.7 s of audio) | First audio after 0.34-0.51 s, done after 4.3-4.4 s (about 3x real time) |
+| Streaming | Yes. 1 s chunks arrive every ~0.3 s. In the 5-sentence answer, 4.6 s of audio had arrived after 1.5 s, while generation took 4.3 s in total. |
+| Two requests at once | The second waits: first audio after 1.1 s instead of 0.36 s |
+| Cache hit | Under 10 ms |
+| Same seed | Same audio, byte for byte |
+
+A Swiss German Whisper model heard the 5-sentence test answer correctly, word for word (translated to Standard German), with no repeated parts.
+
+## Limits
+
+- **Nobody has listened yet.** Whether it sounds like Zurich German is unknown. A native speaker must check every fixed sentence. Pin a good take with `seed`: the cache then keeps that take.
+- Needs an NVIDIA GPU. The fast library uses CUDA graphs and has no CPU mode.
+- Mid-sentence pronunciation varies from take to take unless you pin a `seed`.
+- No login. The service binds to 127.0.0.1, so keep it behind the Java backend. `POST /voices` and `DELETE /voices` must not be reachable from outside.
+- The cache grows without limit. Delete `cache/` when it gets big.
+- Server error messages are in English, the page is in German.

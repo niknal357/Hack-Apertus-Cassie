@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS Vorlese-Stimme</title>
+<style>
+  :root { --fg: #1a1a1a; --bg: #fff; --muted: #555; --line: #c8c8c8; --accent: #0b5cad; --bad: #a40000; --ok: #1d6b2f; --box: #f3f5f8; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #eee; --bg: #161616; --muted: #b0b0b0; --line: #555; --accent: #7cb7ff; --bad: #ff8a8a; --ok: #8fd99f; --box: #23262b; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 44rem; margin: 0 auto; padding: 1rem 16px 3rem; }
+  h1 { font-size: 1.5rem; margin: .5rem 0; } h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
+  label { display: block; font-weight: 600; margin: .9rem 0 .25rem; }
+  select, input[type=text], input[type=number], textarea { width: 100%; font: inherit; padding: .5rem; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+  textarea { min-height: 5rem; resize: vertical; }
+  button { font: inherit; font-weight: 600; padding: .6rem 1.1rem; margin: .9rem .5rem 0 0; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); cursor: pointer; }
+  button.secondary { background: transparent; color: var(--accent); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  fieldset { border: 1px solid var(--line); border-radius: 8px; padding: .5rem 1rem 1rem; margin: 1rem 0 0; }
+  legend { font-weight: 600; padding: 0 .3rem; }
+  .radio label, .check label { display: inline; font-weight: normal; margin: 0 1rem 0 .3rem; }
+  .hint, .muted { color: var(--muted); font-size: .92rem; margin: .2rem 0; }
+  .box { background: var(--box); border-radius: 8px; padding: .75rem 1rem; margin: .75rem 0; }
+  .badge { display: inline-block; font-size: .85rem; border: 1px solid var(--line); border-radius: 99px; padding: .1rem .6rem; }
+  #status.ready { color: var(--ok); } #status.loading { color: var(--muted); } #status.error, .error { color: var(--bad); font-weight: 600; }
+  .ok { color: var(--ok); font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0 1rem; }
+  audio { width: 100%; margin-top: .75rem; }
+  .read { font-size: 1.25rem; line-height: 1.6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>CSS Vorlese-Stimme (Schweizerdeutsch)</h1>
+  <p><span class="badge">Computergenerierte Stimme</span> Eine KI spricht diese Sätze mit einer nachgebildeten Stimme. Es spricht kein Mensch.</p>
+  <p id="status" class="loading" role="status" aria-live="polite">Verbinde mit dem Dienst …</p>
+
+  <section aria-labelledby="h-speak">
+    <h2 id="h-speak">Vorlesen</h2>
+    <fieldset class="radio">
+      <legend>Was soll gesprochen werden?</legend>
+      <input type="radio" name="mode" id="m-sentence" value="sentence" checked><label for="m-sentence">Fester Satz</label>
+      <input type="radio" name="mode" id="m-text" value="text"><label for="m-text">Freier Text</label>
+    </fieldset>
+
+    <div id="sentence-part">
+      <label for="sentence">Satz</label>
+      <select id="sentence"></select>
+      <div id="values" class="grid"></div>
+      <p class="hint">Bildschirmtext: <span id="display-text"></span></p>
+    </div>
+    <div id="text-part" hidden>
+      <label for="text">Text (Mundart oder Hochdeutsch, höchstens 1000 Zeichen)</label>
+      <textarea id="text" maxlength="1000">Ihri Franchise isch 300 Franke. De Sälbschtbehalt isch 10 Prozänt vo de Chöschte über de Franchise, höchschtens 700 Franke im Jahr.</textarea>
+      <div class="check"><input type="checkbox" id="raw"><label for="raw">Text unverändert sprechen (Zahlen nicht in Wörter umwandeln)</label></div>
+    </div>
+
+    <label for="voice">Stimme</label>
+    <select id="voice"></select>
+    <label for="seed">Seed (optional, gleiche Zahl = gleiche Aufnahme)</label>
+    <input type="number" id="seed" inputmode="numeric" placeholder="leer = freier Text jedes Mal etwas anders">
+
+    <button id="speak" type="button">Sprechen</button>
+    <button id="stop" type="button" class="secondary" disabled>Stopp</button>
+    <button id="delete-voice" type="button" class="secondary">Stimme löschen</button>
+    <p id="speak-msg" role="alert"></p>
+    <div class="box" id="spoken-box" hidden>
+      <p class="muted">Gesprochen wurde (computergenerierte Stimme):</p>
+      <p id="spoken" lang="gsw"></p>
+      <audio id="player" controls aria-label="Letzte Aufnahme nochmals anhören"></audio>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-rec">
+    <h2 id="h-rec">Eine Stimme aufnehmen</h2>
+    <p>Lesen Sie den Satz einmal in Ihrem Zürichdeutsch vor, ruhig und natürlich, etwa 8 Sekunden. Nehmen Sie in einem leisen Raum auf.</p>
+    <p class="box read" id="read-sentence" lang="gsw"></p>
+    <button id="rec" type="button" aria-pressed="false">Aufnahme starten</button>
+    <span id="rec-time" aria-live="off"></span>
+    <p id="rec-msg" role="alert"></p>
+    <audio id="rec-player" controls hidden aria-label="Ihre Aufnahme anhören"></audio>
+
+    <label for="transcript">Was Sie genau gesagt haben</label>
+    <p class="hint" id="transcript-hint">Korrigieren Sie den Text Wort für Wort so, wie Sie ihn gesprochen haben. Stimmt er nicht genau, wiederholt das Modell später Teile der Aufnahme.</p>
+    <textarea id="transcript" aria-describedby="transcript-hint"></textarea>
+    <label for="vname">Name der Stimme</label>
+    <input type="text" id="vname" placeholder="z. B. anna-zh" autocomplete="off" pattern="[a-z0-9][a-z0-9\-]{1,31}" aria-describedby="vname-hint">
+    <p class="hint" id="vname-hint">2 bis 32 Zeichen: Kleinbuchstaben, Ziffern und Bindestrich.</p>
+    <div class="check box"><input type="checkbox" id="consent"><label for="consent" id="consent-text"></label></div>
+    <button id="save" type="button" disabled>Stimme speichern</button>
+    <p id="save-msg" role="alert"></p>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let sentences = {}, ready = false, ctx = null, sources = [], abort = null, recBlob = null;
+
+async function errorText(r) {
+  try { const j = await r.json(); return typeof j.detail === 'string' ? j.detail : j.detail.map(d => `${d.loc.at(-1)}: ${d.msg}`).join('; '); }
+  catch { return `Fehler ${r.status}`; }
+}
+function say(el, text, cls = 'error') { el.textContent = text; el.className = text ? cls : ''; }
+
+async function health() {
+  try {
+    const h = await (await fetch('/health')).json();
+    ready = h.status === 'ready';
+    const s = $('status');
+    s.className = h.status;
+    s.textContent = h.status === 'ready' ? `Bereit${h.fake ? ' (Testmodus: Ton statt Stimme)' : ''}. Modell geladen in ${h.load_seconds} s.`
+      : h.status === 'loading' ? 'Das Sprachmodell lädt noch (etwa 30 Sekunden). Sie können schon alles ausfüllen.'
+      : `Das Sprachmodell konnte nicht geladen werden: ${h.error}`;
+    if (h.status === 'loading') setTimeout(health, 3000);
+  } catch { say($('status'), 'Der Dienst ist nicht erreichbar. Läuft server.py?'); setTimeout(health, 5000); }
+}
+
+async function loadVoices(select) {
+  const v = await (await fetch('/voices')).json();
+  $('voice').replaceChildren(...v.voices.map(n => new Option(n, n, false, n === (select || v.default_voice))));
+  $('delete-voice').disabled = !v.voices.length;
+  return v;
+}
+
+function showSentence() {
+  const s = sentences[$('sentence').value]; if (!s) return;
+  $('values').replaceChildren(...s.placeholders.map(p => {
+    const d = document.createElement('div');
+    const start = { bill: 1000, deductible: 300, deductible_part: 300, copay: 70, you_pay: 370, insurer_pays: 630, year: 2026, next_year: 2027 }[p] ?? 300;
+    d.innerHTML = `<label for="v-${p}">${p} (ganze Zahl)</label><input type="number" id="v-${p}" min="0" max="9999" step="1" value="${start}" required>`;
+    return d;
+  }));
+  updateDisplay();
+}
+function values() { return Object.fromEntries(sentences[$('sentence').value].placeholders.map(p => [p, parseInt($('v-' + p).value, 10)])); }
+function updateDisplay() {
+  const s = sentences[$('sentence').value], v = values();
+  $('display-text').textContent = s.display.replace(/\{(\w+)\}/g, (_, k) => Number.isFinite(v[k]) ? v[k] : '…');
+}
+
+function stopAudio() { sources.forEach(s => { s.onended = null; try { s.stop(); } catch {} }); sources = []; $('player').pause(); $('stop').disabled = true; if (abort) abort.abort(); }
+
+async function speak() {
+  const msg = $('speak-msg'); say(msg, '');
+  const mode = document.querySelector('input[name=mode]:checked').value;
+  const body = { voice: $('voice').value || undefined };
+  if (mode === 'sentence') {
+    body.sentence = $('sentence').value; body.values = values();
+    if (Object.values(body.values).some(x => !Number.isInteger(x) || x < 0 || x > 9999)) return say(msg, 'Bitte alle Beträge als ganze Zahl von 0 bis 9999 eingeben.');
+  } else {
+    body.text = $('text').value; body.raw = $('raw').checked;
+    if (!body.text.trim()) return say(msg, 'Bitte einen Text eingeben.');
+  }
+  if ($('seed').value !== '') body.seed = parseInt($('seed').value, 10);
+  if (!ready) say(msg, 'Das Modell lädt noch; die Anfrage wird trotzdem versucht.', 'muted');
+  stopAudio();
+  ctx = ctx || new AudioContext(); await ctx.resume();  // created on the click: browsers only allow sound after a user action
+  abort = new AbortController();
+  $('speak').disabled = true; $('stop').disabled = false;
+  say(msg, 'Wird erzeugt …', 'muted');
+  try {
+    const r = await fetch('/speak', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: abort.signal });
+    if (!r.ok) return say(msg, (r.status === 503 ? 'Bitte gleich nochmals versuchen. ' : '') + await errorText(r));
+    $('spoken').textContent = decodeURIComponent(r.headers.get('X-Spoken-Text') || '');
+    $('spoken-box').hidden = false; $('player').removeAttribute('src');
+    const wav = await playStream(r);
+    say(msg, `Fertig: ${((wav.length - 44) / 2 / new DataView(wav.buffer).getUint32(24, true)).toFixed(1)} s Audio.`, 'ok');
+    $('player').src = URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
+  } catch (e) {
+    say(msg, e.name === 'AbortError' ? 'Gestoppt.' : 'Verbindung unterbrochen: ' + e.message, e.name === 'AbortError' ? 'muted' : 'error');
+  } finally { $('speak').disabled = false; $('stop').disabled = !sources.length; abort = null; }  // Stopp stays on while sound is still playing
+}
+
+// Plays 16-bit PCM as it arrives, so the first sentence sounds before the rest is generated. Returns the whole wav.
+async function playStream(r) {
+  const reader = r.body.getReader(), parts = [];
+  let pending = new Uint8Array(0), rate = 0, at = 0, total = 0;
+  for (;;) {
+    const { done, value } = await reader.read(); if (done) break;
+    parts.push(value); total += value.length;
+    let b = new Uint8Array(pending.length + value.length); b.set(pending); b.set(value, pending.length);
+    if (!rate) { if (b.length < 44) { pending = b; continue; } rate = new DataView(b.buffer).getUint32(24, true); b = b.subarray(44); }
+    const n = b.length >> 1; pending = b.slice(n * 2); if (!n) continue;
+    const dv = new DataView(b.buffer, b.byteOffset, n * 2), f = new Float32Array(n);
+    for (let i = 0; i < n; i++) f[i] = dv.getInt16(i * 2, true) / 32768;
+    const buf = ctx.createBuffer(1, n, rate); buf.copyToChannel(f, 0);
+    const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
+    at = Math.max(at, ctx.currentTime + 0.05); src.start(at); at += buf.duration; sources.push(src);
+    src.onended = () => { sources = sources.filter(x => x !== src); if (!sources.length && !abort) $('stop').disabled = true; };
+  }
+  const wav = new Uint8Array(total); let o = 0; for (const p of parts) { wav.set(p, o); o += p.length; }
+  const dv = new DataView(wav.buffer); dv.setUint32(4, total - 8, true); dv.setUint32(40, total - 44, true);  // real sizes for the replay player
+  return wav;
+}
+
+async function deleteVoice() {
+  const name = $('voice').value; if (!name || !confirm(`Stimme „${name}“ endgültig löschen?`)) return;
+  const r = await fetch('/voices/' + encodeURIComponent(name), { method: 'DELETE' });
+  if (!r.ok) return say($('speak-msg'), await errorText(r));
+  say($('speak-msg'), `Stimme „${name}“ gelöscht.`, 'ok'); loadVoices();
+}
+
+// --- recording
+let rec = null, timer = null, maxSec = 15;
+async function toggleRec() {
+  const msg = $('rec-msg'); say(msg, '');
+  if (rec) { rec.stop(); return; }
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder)
+    return say(msg, 'Dieser Browser kann hier nicht aufnehmen. Mikrofone gehen nur über https oder auf http://localhost.');
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }); }
+  catch (e) { return say(msg, 'Kein Zugriff aufs Mikrofon: ' + (e.name === 'NotAllowedError' ? 'bitte im Browser erlauben.' : e.message)); }
+  const chunks = []; rec = new MediaRecorder(stream);
+  rec.ondataavailable = e => chunks.push(e.data);
+  rec.onstop = () => {
+    stream.getTracks().forEach(t => t.stop()); clearInterval(timer);
+    recBlob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' }); rec = null;
+    $('rec').textContent = 'Nochmals aufnehmen'; $('rec').setAttribute('aria-pressed', 'false');
+    $('rec-player').src = URL.createObjectURL(recBlob); $('rec-player').hidden = false;
+    say(msg, 'Aufnahme fertig. Anhören, Text unten genau korrigieren, dann speichern.', 'ok'); checkSave();
+  };
+  rec.start(); const t0 = Date.now();
+  $('rec').textContent = 'Aufnahme beenden'; $('rec').setAttribute('aria-pressed', 'true');
+  say(msg, 'Aufnahme läuft. Lesen Sie jetzt den Satz vor.', 'muted');
+  timer = setInterval(() => {
+    const s = (Date.now() - t0) / 1000; $('rec-time').textContent = s.toFixed(0) + ' s';
+    if (s >= maxSec - 0.5) { clearInterval(timer); rec.stop(); }  // the server rejects more than maxSec of speech
+  }, 250);
+}
+function checkSave() { $('save').disabled = !(recBlob && $('consent').checked && $('transcript').value.trim() && $('vname').value.trim()); }
+async function save() {
+  const msg = $('save-msg'), name = $('vname').value.trim();
+  if (!/^[a-z0-9][a-z0-9-]{1,31}$/.test(name)) return say(msg, 'Name: 2 bis 32 Zeichen, nur Kleinbuchstaben, Ziffern und Bindestrich.');
+  const f = new FormData();
+  f.append('name', name); f.append('transcript', $('transcript').value); f.append('consent', $('consent').checked);
+  f.append('audio', recBlob, 'recording');
+  $('save').disabled = true; say(msg, 'Wird gespeichert …', 'muted');
+  try {
+    const r = await fetch('/voices', { method: 'POST', body: f });
+    if (!r.ok) return say(msg, await errorText(r));
+    const j = await r.json();
+    say(msg, `Gespeichert: „${j.name}“, ${j.seconds} s Sprache. Wählen Sie oben die Stimme und testen Sie sie.`, 'ok');
+    loadVoices(j.name);
+  } catch (e) { say(msg, 'Verbindung unterbrochen: ' + e.message); }
+  finally { checkSave(); }
+}
+
+// --- wiring
+document.querySelectorAll('input[name=mode]').forEach(r => r.onchange = () => {
+  const s = $('m-sentence').checked; $('sentence-part').hidden = !s; $('text-part').hidden = s;
+});
+$('sentence').onchange = showSentence; $('values').oninput = updateDisplay;
+$('speak').onclick = speak; $('stop').onclick = stopAudio; $('delete-voice').onclick = deleteVoice;
+$('rec').onclick = toggleRec; $('save').onclick = save;
+['consent', 'transcript', 'vname'].forEach(id => $(id).oninput = checkSave);
+
+(async () => {
+  health();
+  try {
+    const v = await loadVoices();
+    $('read-sentence').textContent = v.read_sentence; $('transcript').value = v.read_sentence;
+    $('consent-text').textContent = v.consent_text; maxSec = v.max_seconds;
+    sentences = await (await fetch('/sentences')).json();
+    $('sentence').replaceChildren(...Object.entries(sentences).map(([k, s]) => new Option(`${k}: ${s.display.slice(0, 60)}…`, k)));
+    showSentence();
+  } catch (e) { say($('speak-msg'), 'Konnte Stimmen oder Sätze nicht laden: ' + e.message); }
+})();
+</script>
+</body>
+</html>

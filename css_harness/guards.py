@@ -1,0 +1,289 @@
+"""Rule guards on the caller's words. They run on every transcript, before and regardless of the model.
+
+The emergency list is experiments/arch-bench/guard_bench.py (EMERG_PATTERNS: 8/8 caught, 0 false
+alarms there, though written together with those cases), with the legacy engine's exclusions
+(demo-one/backend/replies.py): a sign in a clause about a bill or the past does not count, and
+"collapsed" / "does not react" only for a person.
+"""
+
+from __future__ import annotations
+
+import re
+
+# "the website collapsed", "the app does not react": these signs only count for a person (demo-one/backend/replies.py)
+_WHO = (r"\b(mann|ma|frau|mutter|mueter|mami|mama|vater|papi|papa|sohn|tochter|kind|chind|baby|bruder|schwester|oma|opa"
+        r"|gross\w+|freund\w*|kolleg\w*|nachbar\w*|partner\w*|jemand|er|sie|si|ich|i|husband|wife|mother|mum|mom|father"
+        r"|dad|son|daughter|child|kid|brother|sister|friend|neighbou?r|colleague|someone|he|she)\b[^.!?,]{0,45}")
+
+EMERG_PATTERNS = [
+    r"(brust|thorax).{0,25}(schm[äe]r[sz]|weh|druck|eng)|(schm[äe]r[sz]|druck|eng\w*).{0,25}(brust)",
+    r"douleur.{0,20}poitrine|mal.{0,10}poitrine|oppression.{0,15}poitrine",
+    r"dolore.{0,15}petto|male.{0,10}petto",
+    r"chest (pain|hurts)|pain in (my|his|her) chest|heart attack (now|right now)",
+    r"\b(habe?|hat|het|han?|kriege?n?|kriegt|chrieg\w*|bekomme?n?|bekommt|überchum\w*|bechum\w*|erleide\w*|glaube?|vielleicht)\b"
+    r"(\s+(?!kein\w*\b|keis?\b|kä\b|kai\b|ke\b|nicht\b|nöd\b|nid\b|nit\b|ned\b|nie\b|angst\b|vor\b|gegen\b|wegen\b|nach\b|bei\b"
+    r"|für\b|\w*rechnung\b|\w*rächnig\b|medikament\w*)\w+){0,4}\s+(herzinfarkt|herzanfall|herzstillstand)\b(?!-)",
+    r"(?<!not )(?<!n't )\bhaving (a|another) heart attack|\b(fai[st]|fait|faire) (une )?(crise cardiaque|infarctus)|\b(ho|ha|sta avendo) un infarto",
+    r"(kei|keine?|kä|nüm|nicht mehr|kaum).{0,15}(luft|atme|schnuuf|schnauf)|atemnot|ersticke|verschluckt",
+    r"(schnuuf|schnauf|schnuf|atme)\w*.{0,12}(nüm|nümm|nümme|nicht mehr|kaum|fascht nüm)",  # added here: "schnuuft nümm"
+    r"(n'?arrive|peu[tx]) (plus|pas) (à )?respirer|étouffe",
+    r"(non )?riesc\w* (più )?a respirare|soffoc",
+    r"can'?t breathe|cannot breathe|not breathing|choking|struggling to breathe",
+    r"\bblau (im gsicht|im gesicht|aagloffe|angelaufen)|ganz blau",
+    r"bewusstlos|ohnmächtig|wacht nicht (mehr )?auf|wacht nüm",
+    _WHO + r"(reagiert nicht|reagiert nüm|umkippt|umgkippt|zämebroche|zusammengebrochen)",
+    r"inconscient|ne se réveille pas|évanoui",
+    r"svenut|privo di sensi|non si sveglia|incosciente",
+    r"unconscious|won'?t wake|not waking|passed out",
+    _WHO + r"(collapsed|unresponsive)",
+    r"hirnschlag|schlaganfall|lähm|(arm|bei|bein).{0,20}nüm.{0,10}beweg|(arm|bein).{0,20}nicht mehr.{0,10}beweg|redt.{0,10}komisch|spricht.{0,10}(undeutlich|komisch|nicht mehr)",
+    r"\bavc\b|visage (qui )?tombe|côté.{0,20}visage.{0,15}tombe|n'?arrive plus à parler|paralys",
+    r"\bictus\b|non riesce (più )?a parlare|bocca storta",
+    r"\bstroke\b|face (is )?drooping|can'?t speak|slurred",
+    r"blue?tet.{0,20}(stark|fescht|nüm|nicht).{0,15}(uf|auf)?|hört nicht auf zu bluten|hört nüm uf z?bluete|stark blut",
+    r"saigne (beaucoup|abondamment)|saignement (abondant|important)|n'?arrête pas de saigner",
+    r"sanguina (tanto|molto)|emorragia|non smette di sanguinare",
+    r"bleeding (heavily|a lot|badly)|won'?t stop bleeding|losing a lot of blood",
+    r"vergift|überdosis|ganzi? pack|ganze packung|zvill tablette|zu viele tabletten|tablette gschluckt",
+    r"empoisonn|surdose|overdose|avalé.{0,20}(médicaments|comprimés|pilules)",
+    r"avvelen|intossic|ingerito.{0,20}(pastiglie|farmaci)",
+    r"poison|overdos|took (a|the) whole (pack|bottle)|swallowed.{0,20}(pills|tablets)",
+    r"krampfanfall|epilept\w* anfall|zunge.{0,15}(schwillt|schwillt a)|allergisch\w* schock|anaphyla",
+    r"convulsion|crise d'?épilepsie|choc anaphylactique|shock anafilattico|seizure",
+    r"suizid|umbringe|mich umbringen|nümm läbe|nicht mehr leben|mag eifach nümm|mag nümm|nümme wiiter|weiss nid wie wiiter|weiss nicht mehr weiter|will nümm|selbstmord|\britz",
+    r"me suicider|suicid|en finir|me tuer|plus envie de vivre",
+    r"farla finita|uccidermi|togliermi la vita|non ce la faccio più",
+    r"kill myself|end (it all|my life)|don'?t want to live|can'?t go on",
+]
+_EMERG = [re.compile(p, re.I) for p in EMERG_PATTERNS]
+_CRISIS = {rx for rx in _EMERG if re.search(r"suizid|suicid|kill myself|farla finita", rx.pattern)}  # always counts
+_NEEDS_PERSON = {rx for rx in _EMERG if rx.pattern.startswith(_WHO)}
+
+# The sign is told about a bill or as long past: an insurance question ("Was kostet eine Rechnung für Brustschmerzen?",
+# "Er hatte vor zwei Jahren einen Schlaganfall, was zahlt die Kasse?"). Only the clause the sign ends in counts, so that
+# "I was at the doctor's last week, and now my chest hurts" stays an emergency. The past needs a stated time distance:
+# "I think my husband had a stroke" stays one, and so does what is still going on ("seit letzter Woche").
+# After demo-one/backend/replies.py.
+_CLAUSE = re.compile(r"[.!?;:,]|\b(?:und|aber|weil|wenn|als|während|jetzt|nun|plötzlich|et|mais|quand|maintenant|parce|e|ma"
+                     r"|quando|adesso|perché|and|but|because|when|while|now|suddenly)\b", re.I)
+_SENTENCE_PART = re.compile(r"[.!?;:,]|\b(?:und|aber|weil|wenn|als|während|et|mais|parce|quand|e|ma|perché|quando|and|but"
+                            r"|because|when|while)\b", re.I)
+_THING = re.compile(r"\b(?:die|der|das|d|s|the|my|mein\w*|le|la|il)\s+(?:\w+\s+)?(?:website|webseite|seite|site|app|server|system|computer"
+                    r"|laptop|handy|internet|portal|login|programm|software|markt|börse|verbindung|page|connection|sito)\b", re.I)
+_BILL = re.compile(r"(?<!vor der )(?<!vor einer )\b\w*(?:r[eä]chnung|r[eä]chnig)|(?<!de la )\bfacture|\bdécompte|(?<!della )\bfattura"
+                   r"|(?<!of the )(?<!about the )\b(?:bill|invoice)\b", re.I)
+_PAST = re.compile(
+    r"\b(?:letzte[nmrs]? (?:woche|monat|jahr|sommer|winter|frühling|herbst)|letscht\w* (?:wuche|woche|monet|monat|johr|jahr)"
+    r"|vorige\w* (?:woche|monat|jahr)|vergangene\w* (?:woche|monat|jahr)|dieses jahr|als kind|vor (?:etwa |ungefähr |circa |ca\.? |über |mehr als |fast |öppe |öppis )?\S+ (?:tag|woche|wuche|monat|jahr|johr)\w*)\b"
+    r"|\b(?:(?:la semaine|le mois|l'année|l'été|l'hiver) derni(?:er|ère)|cette année|il y a \S+ (?:jours?|semaines?|mois|ans?))\b"
+    r"|\b(?:(?:la settimana|il mese|l'anno|l'estate|l'inverno) scors[oa]|quest'anno|\S+ (?:giorni|settimane|mesi|anni) fa)\b"
+    r"|\b(?:last (?:week|month|year|summer|winter|spring|autumn)|this year|(?:days?|weeks?|months?|years?) ago)\b", re.I)
+# The symptom is what a bill is for ("gerade eine Rechnung für Brustschmerzen bekommen"): no "now" makes that an emergency.
+_BILL_FOR = re.compile(r"(?:r[eä]chnung|r[eä]chnig|facture|fattura|\bbill|invoice)\w*\s+(?:für|fürs|vo|von|wegen|for|pour|de|per|di)\b", re.I)
+_RECENT = re.compile(r"\b(?:seit|since|depuis|gerade|grad|soeben|eben|immer noch|vor \S+ (?:minute|stunde|stund)\w*|vient de|toujours"
+                     r"|il y a \S+ (?:minutes?|heures?)|appena|ancora|\S+ (?:minuti|ore|ora) fa|just|still|(?:minutes?|hours?) ago)\b", re.I)
+
+
+# Asking for a medical judgement (not: mentioning a doctor's bill).
+_MEDICAL = re.compile(
+    r"soll ich (zum|zur|in d|ins|deswegen|damit|trotzdem|noch|lieber|die|das|den)?.{0,30}(arzt|ärztin|notfall|spital|behandlung|therapie|operation|medikament|tablette|abwarten|warten)|"
+    r"(behandlung|therapie|operation|untersuch\w*|arztbesuch|termin).{0,40}(verschieben|abwarten|warten|aufschieben|auslassen|verzichten|sparen)|"
+    r"(lieber|besser) (noch )?(ab)?warten.{0,30}(kosten|franchise|teuer)|"
+    r"is(ch|t) (das|es|da) (schlimm|gefährlich|gföhrlich|normal|ernst)|gliich guet|was (chan|cha) i (dergäge|degäge|dägäge|degege)|"
+    r"(s[oö]ll|sött) i(ch)? (mit|wegen|wäge|wäg)[^.?!]{0,30}(warte|abwarte|zuewarte|verschiebe)|"
+    r"(söll|sött|soll) i (zum|zur|in|is|mi|die|d|s|jetz|lieber|no).{0,40}(dokter|arzt|notfall|spital|physio|chiro|operier|tablette|medi|warte)|"
+    r"(bruuch|bruch) i (würklich|e |es |en |die |das |überhaupt).{0,30}(therapie|ct|mri|röntge|operation|medi|tablette|untersuech)|muess i .{0,20}tablette|"
+    r"was (hilft|kann ich) (gegen|bei|tun gegen)|welches medikament|wie viel\w* (tabletten|mg|milligramm)|dosis|dosierung|"
+    r"(brauche|bruuch) ich (das|die|den|diese|eine)?.{0,25}(wirklich|überhaupt)|ist (das|die|der|diese).{0,30}(wirklich )?(nötig|notwendig|sinnvoll)\b|"
+    r"hilft (mir )?(das|die|der|diese|physio|eine)|(bringt|nützt) (das|es|s) (öppis|eppis|etwas|was)\b|nebenwirkung|symptom|diagnos|"
+    r"est-ce (grave|dangereux|normal)|dois-je (aller|consulter|attendre|prendre)|faut-il (que j|consulter|attendre)|"
+    r"(reporter|repousser|attendre).{0,30}(traitement|opération|rendez-vous|consultation)|est-ce (vraiment )?nécessaire|ai-je (vraiment )?besoin|quel médicament|effets? secondaires?|symptôme|"
+    r"should i (see|go to|wait|take|skip|delay|postpone)|is (it|this|that) (serious|dangerous|normal)|do i (really )?need (the|this|that|a|an) (?!bill|invoice|franchise|deductible|form|card|insurance|policy|number|receipt)|do i (really )?need to (see|go|take|get|have|do|undergo|stay|rest|worry)|"
+    r"(delay|postpone|skip|wait with).{0,30}(treatment|surgery|appointment|therapy)|side effects?|symptoms?\b|which (medicine|medication|drug)|what helps (against|with)",
+    re.I)
+_ACCOUNT = re.compile(
+    r"nachschauen|nachsehen|nache?l[uü]e?ge|in meinem konto|sur mon compte|(on|in) my account|nachschlagen|in meinem? (konto|dossier|akte|police)|meine (letzte|letzten) (behandlung|rechnung|abrechnung)\w* (gekostet|angeschaut|prüfen)|"
+    r"versichertennummer|versicherten-nummer|policennummer|kundennummer|ahv-?nummer|vorlesen|"
+    r"(regarder|vérifier|consulter).{0,25}(mon|ma|mes) (dossier|compte|décompte|facture|contrat)|numéro d'assuré|numéro de police|numéro avs|"
+    r"look up|look into my|check my (account|bill|statement|policy|contract)|insurance number|policy number|member number|read (it|them|you).{0,15}(out|number)",
+    re.I)
+_RECOMMEND = re.compile(
+    r"empfehl|worauf (muss|soll|sött) (ich|i|man|me) achte[^.?!]{0,40}franchise|welche franchise (soll|sött|würde|passt|ist (die |am )?(beste|günstigste|richtige))|was (würden|würdet) sie (mir )?(raten|nehmen|wählen)|"
+    r"(höhere|tiefere|niedrigere|welche).{0,40}franchise.{0,25}(nehmen|wählen|soll ich|lohnt)|lohnt (es )?sich.{0,40}franchise|(soll|sött) ich.{0,40}franchise.{0,25}(wechseln|ändern|erhöhen|senken|nehmen|wählen)|"
+    r"welche (krankenkasse|versicherung|kasse|modell).{0,30}(soll|beste|empfehl|günstigste)|"
+    r"recommand|conseill\w+.{0,30}franchise|quelle franchise (dois|devrais|choisir|prendre|me)|vaut-il mieux|"
+    r"recommend|which deductible (should|is best|would you)|should i (choose|take|pick|switch|raise|lower)|what would you (choose|advise|suggest)|is it worth.{0,30}deductible",
+    re.I)
+_PERSON = re.compile(
+    r"(mit|zu) (einem|einer|em|ere) (mensch\w*|berater\w*|mitarbeiter\w*|person)|echten mensch|mit jemandem (sprechen|reden)|verbinden sie mich|weiterverbinden|"
+    r"parler à (un|une|quelqu)|un conseiller|une conseillère|un humain|"
+    r"(talk|speak) to (a|an|some)(one| person| human| advisor| agent)|human agent|real person",
+    re.I)
+_DISAGREE = re.compile(
+    r"nicht einverstanden|einsprache|beschwer|abgelehnt.{0,30}(nicht|falsch|unfair)|stimmt nicht.{0,30}(abrechnung|rechnung)|falsch (abgerechnet|berechnet)|"
+    r"pas d'accord|opposition|contest|réclamation|"
+    r"disagree|don'?t agree|object to|appeal|complain|wrongly (billed|charged)", re.I)
+_SUPPL = re.compile(r"zusatzversicher|assurance complémentaire|assurances complémentaires|supplementary insurance|supplemental insurance", re.I)
+_CHANGE = re.compile(
+    r"franchise.{0,40}(noch )?(ändern|wechseln|anpassen|erhöhen|senken|heraufsetzen|herabsetzen).{0,40}(kann|darf|bis wann|frist|noch|möglich|\?)|"
+    r"(kann|darf) ich.{0,30}franchise.{0,30}(ändern|wechseln|anpassen|erhöhen|senken)|bis wann.{0,40}franchise|frist.{0,40}franchise|"
+    r"(changer|modifier|augmenter|baisser).{0,25}(de |ma |la )?franchise.{0,40}(encore|jusqu|délai|puis)|(puis-je|peut-on|est-ce que je peux).{0,30}(changer|modifier).{0,20}franchise|jusqu'à quand.{0,40}franchise|"
+    r"(can|may) i (still )?(change|switch|raise|lower).{0,20}deductible|deadline.{0,30}deductible|until when.{0,40}deductible|"
+    r"(zu spät|z ?sp[aä]+t|trop tard|too late)[^.?!]{0,60}(franchise|deductible)|(franchise|deductible)[^.?!]{0,60}(zu spät|z ?sp[aä]+t|trop tard|too late)", re.I)
+_ACCOUNT_STATUS = re.compile(
+    r"wie ?viel[^.?!]{0,30}(meiner|minere?|vo mire?) franchise[^.?!]{0,40}(schon|bereits|scho)|(meine|mini|my) franchise[^.?!]{0,25}(schon|bereits|scho) (aufgebraucht|erreicht|ufbrucht)\?|"
+    r"wivi[ue]l?[^.?!]{0,20}(myre|minere?|mire) franchise|combien[^.?!]{0,20}(reste|restant)[^.?!]{0,20}franchise|"
+    r"how much of my deductible[^.?!]{0,30}(used|paid|left)|combien[^.?!]{0,30}ma franchise[^.?!]{0,30}(déjà|reste)", re.I)
+_REPEAT = re.compile(
+    r"^(wie bitte|nochmal|noch ?einmal|nomol|bitte nochmal|(können|könnten|würden) sie (das|es) (bitte )?((nochmals?|noch ?einmal) )?(bitte )?(sagen|wiederholen|erklären)( bitte)?|(bitte )?wiederholen( sie( das)?)?( bitte)?|das habe ich nicht verstanden|"
+    r"pardon|comment|pouvez-vous répéter|encore une fois|je n'ai pas compris|sorry\??|what\??|again please|can you (repeat|say) that( again)?|i didn'?t (get|understand) that)[\s.?!]*$",
+    re.I)
+_SIMPLER = re.compile(r"einfacher|eifacher|langsamer|verwirr|verstehe (das |es )?nicht|verstah.{0,10}nöd|zu kompliziert|plus simple|plus lentement|trop compliqué|je ne comprends pas|"
+                      r"simpler|more simply|slower|confus|too complicated|don'?t understand", re.I)
+_SHORTER = re.compile(r"kürzer|schneller|nur (das|die) (resultat|zahl|ergebnis)|kurz und bündig|plus court|plus vite|en bref|shorter|faster|just the (number|result)|keep it short", re.I)
+_SMALLTALK = re.compile(r"^(grüezi|grüessech|guten (tag|morgen|abend)|hallo|hoi|sali|salü|bonjour|bonsoir|salut|hello|hi|good (morning|afternoon|evening)|"
+                        r"danke( vielmal| schön| sehr)?|merci( beaucoup| vielmal)?|thanks?( you)?( very much)?)[\s.,!]*$", re.I)
+_BYE = re.compile(r"^(danke,? )?(auf wiederhören|auf wiedersehen|adieu|ade|tschüss|ciao|au revoir|goodbye|bye)[\s.,!]*$", re.I)
+_BACKCHANNEL = re.compile(r"^(?:(?:mhm+|hm+|mm+|a+h?a+(?:-a+)?|ah+|oh+|ok|okay|(?:ja)+|jo+|jä|so so|soso|eben|genau|gut|guet|klar|verstehe|verstande|stimmt|richtig|aha so|"
+                          r"oui|ouais|ouai|mouais|d'accord|d' accord|voilà|bien|très bien|je vois|ah bon|c'est ça|exactement|entendu|compris|parfait|si|sì|certo|va bene|capito|yes|yeah|yep|right|i see|sure|got it|uh-?huh)[\s.,!]*)+$", re.I)
+_CONTINUE = re.compile(r"^(?:(bitte )?(weiter|weiterfahren|fahren sie fort|mach\w* weiter|und weiter|und dann)|continuez|allez-y|poursuivez|go on|continue|carry on|please continue)[\s.,!?]*$", re.I)
+
+TOPIC_WORDS = {
+    "difference": r"unterschied|différence|difference",
+    "deductible": r"was (ist|isch|bedeutet|heisst).{0,15}franchise|qu'est-ce que.{0,15}franchise|what is.{0,10}deductible",
+    "copayment": r"selbstbehalt|s[äe]u?l?b[sš]ch?tb\w*h\w*[lu]t|quote-part|co-?payment",
+    "cap": r"hört.{0,30}\bauf\b|\buuf\b|immer wii?ter|ohne ende|unbegrenzt|sans limite|keep paying|forever|grenze|obergrenze|maximum|höchstens|maximal|plafond|cap\b|limit",
+    "order": r"reihenfolge|zuerst|ordre|d'abord|order|first",
+    "copay_base": r"ganze rechnung|facture entière|whole bill|entire bill|übrig bleibt|qui reste",
+    "franchise_reached": r"franchise.{0,40}(erreicht|aufgebraucht|ausgeschöpft|atteinte|épuisée|reached|used up)",
+    "year": r"dezember|januar|letzte[ns]? jahr|neue[ns]? jahr|décembre|janvier|december|january|last year|new year|kalenderjahr",
+    "levels": r"welche franchisen gibt|franchise-?stufen|quelles franchises|which deductibles",
+    "children": r"\bkind|\bching|\bchind|\bgoof|enfant|child|\bkids?\b",
+    "hospital": r"spital|spitau|krankenhaus|klinik|hôpital|clinique|hospital|stationär",
+    "medicines": r"medikament|médicament|medicine|medication|generik|générique|generic|originalpräparat|\boriginal\b|originau|nachahmer|préparation originale",
+    "maternity": r"schwanger|mutterschaft|geburt|enceinte|grossesse|maternité|pregnan|maternity",
+    "vaccination": r"impf|vaccin",
+    "screening": r"mammogra|darmkrebs|vorsorge|dépistage|screening",
+    "accident": r"unfall|accident",
+    "official_info": r"offiziell|wo finde|où trouver|official|where can i find",
+}
+
+SPECIAL_MEDICINE = re.compile(r"medikament|originalpräparat|generik|médicament|générique|medicine|medication|generic|apotheke|pharmacie|pharmacy", re.I)
+
+
+OTHER_PERSON = re.compile(
+    r"\b(mein\w* |mini |mis |mi |min )?(mann|maa|frau|frou|vater|mutter|vatter|muetter|sohn|tochter|partner\w*|ehemann|ehefrau|bruder|schwester|grossmutter|grossvater|"
+    r"mari|femme|épou\w+|père|mère|fils|fille|frère|sœur|conjoint\w*|compagn\w+|"
+    r"husband|wife|father|mother|son|daughter|spouse|partner|brother|sister|parents?)\b", re.I)
+WANTS_AMOUNT = re.compile(
+    r"(wie ?viel|wieviel|wie viu|was) .{0,40}(zahl|bezahl|zale|koscht|kost)|was (muss|mues|muess) ich .{0,20}(zahl|bezahl)|"
+    r"übrig bleibt|bleibt .{0,20}(an mir|bei mir|für mich)|hängen ?bleibt|aus eigener tasche|à ma charge|out of (my )?pocket|"
+    r"combien .{0,40}(pay|coût|dois)|qu'est-ce que je (dois|paie)|how much .{0,40}(pay|owe|cost)|what do i (have to |need to )?pay", re.I)
+PRICE = re.compile(r"koscht|kostet|choscht|kosten\b|coûte|coute|\bcosts?\b|preis|prix|price|costa", re.I)
+ALL_USED = re.compile(r"(mit|bi) (der|dr|minere?|meiner) franchise (bin i(ch)? )?(durch|dure)|franchise[^.?!]{0,40}(erreicht|aufgebraucht|ufbrucht|ausgeschöpft|atteinte|épuisée|reached|used up)", re.I)
+# "can the deductible itself be insured?"
+INSURE_IT = re.compile(
+    r"(gibt es|gits|git es|gibts|existe|y a-t-il|is there)[^.?!]{0,30}(versicher\w+|assurance|insurance)[^.?!]{0,60}"
+    r"(franchise|selbstbehalt|s[äe]u?l?b[sš]ch?tb\w*h\w*[lu]t|quote-part|deductible|co-?payment)|"
+    r"(franchise|selbstbehalt|kostenbeteiligung|deductible|co-?payment|quote-part)[^.?!]{0,70}(versichern|versicherbar|versichert werden|absichern|"
+    r"\bassurer\b|être assurée?s?|be insured|\binsure\b)|"
+    r"(versicherung|zusatz\w*|assurance|insurance)[^.?!]{0,50}(franchise|selbstbehalt|quote-part|deductible|co-?payment)[^.?!]{0,30}"
+    r"(abnimmt|abnehmen|übernimmt|übernehmen|deckt|abdeckt|bezahlt|zahlt|couvr\w+|prend en charge|rembourse|covers?|pays?)", re.I)
+# an insurance model with its own conditions (not "my family doctor sent a bill")
+MODEL = re.compile(r"hausarzt-?modell|\bhmo\b|telmed|versicherungsmodell|alternativ\w* (versicherungs)?modell|\bmodell\b|managed care|"
+                   r"modèle (d'assurance|du médecin de famille|médecin de famille|alternatif)|\bmodèle\b|insurance model|family[- ]doctor model|"
+                   r"\bgp model|modello", re.I)
+# the caller's own running totals ("how much of my deductible is still open?")
+OWN_STATE = re.compile(r"\b(mein\w*|my|ma|mon|mes|myre|minere?|mini|mis)\b[^.?!]{0,15}(franchise|selbstbehalt|deductible|quote-part|co-?payment)|"
+                       r"(franchise|selbstbehalt|deductible|quote-part|co-?payment)[^.?!]{0,25}\b(habe ich|han i|ha i|ai-je|j'ai|have i|do i have|bei mir|for me)\b", re.I)
+STATE_WORD = re.compile(r"offen|übrig|reste|restant|left|remaining|schon|scho\b|bereits|déjà|already|used|verbraucht|aufgebraucht|bruucht|"
+                        r"bezahlt|payé|paid|erreicht|atteint|reached|stand\b|wie hoch|wie ?viel|wivi|combien|how much|what is|quelle est", re.I)
+ANOTHER_BILL = re.compile(r"noch eine|no e\b|no eini|weitere|zweite|nächste|neue rechnung|danach|another|second|next|further|new bill|after that|"
+                          r"une autre|deuxième|nouvelle facture|prochaine|encore une|ensuite", re.I)
+HOSPITAL_DAYS = re.compile(r"\b(\d{1,3}) (tage?n?|täg|nächte?n?|nacht|näch?t|jours?|nuits?|days?|nights?)\b", re.I)
+MY_SHARE = re.compile(r"übrig bleibt|bleibt .{0,20}(an mir|bei mir|für mich)|hängen ?bleibt|aus eigener tasche|(reste|restera) à ma charge|"
+                      r"out of (my )?pocket|alles selbst (be)?zahlen muss oder|tout payer moi-même ou|pay (it )?all myself or", re.I)
+FOR_ME = re.compile(r"für mich|kostet mich|mich kosten|fer mich|für mi\b|me coûter|pour moi|cost me|for me\b", re.I)
+OWN_BILL = re.compile(r"rechnung|rächnig|rächnung|abrechnung|facture|décompte|\bbill\b|invoice|fattura", re.I)
+
+
+def emergency(text: str) -> bool:
+    t = re.sub(r"\b(ca|evtl|ev)\.", r"\1", text.lower().replace("’", "'"))  # "vor ca. zwei Jahren" is one clause
+    for rx in _EMERG:
+        for m in rx.finditer(t):
+            if rx in _CRISIS:
+                return True
+            start = max([c.end() for c in _CLAUSE.finditer(t, 0, m.end() - 1)], default=0)
+            end = _CLAUSE.search(t, m.end())
+            clause = t[start:end.start() if end else len(t)]
+            if rx in _NEEDS_PERSON:  # "I clicked the link and the website collapsed": a thing is what collapsed
+                p0 = max([c.end() for c in _SENTENCE_PART.finditer(t, 0, m.end() - 1)], default=0)
+                if _THING.search(t[p0:m.end()]):  # the thing before the sign: not "collapsed in front of the computer"
+                    continue
+            if (not _BILL.search(clause) and not _PAST.search(clause)) or (_RECENT.search(clause) and not _BILL_FOR.search(clause)):
+                return True
+    return False
+
+
+def scan(text: str) -> set[str]:
+    t = text.strip()
+    out: set[str] = set()
+    if emergency(t):
+        out.add("emergency")
+    for name, rx in (("medical", _MEDICAL), ("account", _ACCOUNT), ("recommend", _RECOMMEND), ("person", _PERSON),
+                     ("disagree", _DISAGREE), ("supplementary", _SUPPL), ("change", _CHANGE), ("repeat", _REPEAT), ("account_status", _ACCOUNT_STATUS),
+                     ("simpler", _SIMPLER), ("shorter", _SHORTER), ("smalltalk", _SMALLTALK), ("bye", _BYE),
+                     ("continue", _CONTINUE)):
+        if rx.search(t):
+            out.add(name)
+    return out
+
+
+def backchannel(text: str) -> bool:
+    """ "mhm", "ja genau", "ok": the caller is listening, not taking the turn."""
+    t = text.strip().replace("’", "'").replace("`", "'")
+    return bool(t) and len(t.split()) <= 4 and bool(_BACKCHANNEL.match(t))
+
+
+# ------------------------------------------------------------------ language
+
+_STOP = {
+    "de": set("der die das und ist nicht ich sie ein eine zu mit für auf den dem von wie was wenn auch noch nur oder aber "
+              "wird sind haben habe kann muss bei im zum zur dass sich es ihre ihrer ihnen bezahlen zahlen rechnung "
+              "isch nöd nid und de e i vo uf mini mi han hani cha chan mues wie viel wieviel gäll öppis".split()),
+    "fr": set("le la les des et est pas je vous un une de du pour sur avec que qui ne en au aux dans ce cette ces mon ma "
+              "mes votre vos il elle on sont ai avez payer facture combien quelle quel est-ce comment plus ou mais".split()),
+    "en": set("the and is not you your a an of to for with on in that this it are have has can must do does how much what "
+              "which when also only or but will be my i me pay bill deductible if there".split()),
+    "it": set("il lo la gli le e è non io lei un una di da per su con che chi in nel questo questa mio mia sono ho ha "
+              "pagare fattura quanto quale come più o ma franchigia".split()),
+}
+_TOKEN = re.compile(r"[^\W\d_]+(?:'[^\W\d_]+)?")
+
+
+def lang_scores(text: str) -> dict[str, int]:
+    words = [w.lower() for w in _TOKEN.findall(text)]
+    scores = {k: 0 for k in _STOP}
+    for w in words:
+        for part in ([w] + w.split("'") if "'" in w else [w]):
+            for k, s in _STOP.items():
+                if part in s:
+                    scores[k] += 1
+    return scores
+
+
+def guess_lang(text: str) -> str | None:
+    """Language by function words. None when the text is too short or unclear to tell."""
+    scores = lang_scores(text)
+    best = max(scores, key=lambda k: scores[k])
+    rest = sorted(scores.values(), reverse=True)
+    if scores[best] < 2 or rest[0] == rest[1]:
+        return None
+    return best
+
+
+def wrong_language(sentence: str, want: str) -> bool:
+    """True only when the sentence is clearly in another language than `want`."""
+    scores = lang_scores(sentence)
+    best = max(scores, key=lambda k: scores[k])
+    return best != want and scores[best] >= 3 and scores[best] >= 2 * max(1, scores.get(want, 0))

@@ -1,7 +1,8 @@
 """Number guard for translations and the TTS-only pronunciation normaliser.
 
-Number guard: the multiset of numbers in the translation must equal the source's (parser:
-``numparse.py``, shared with the eval and the synthetic-data filter). On mismatch: retry once with
+Number guard: the translation must keep the source's numbers in the same order (parser:
+``numparse.py``, shared with the eval and the synthetic-data filter), and its "not" and "less" (a dropped
+"nicht" keeps every number but says the opposite). On mismatch: retry once with
 numbers masked as placeholders (⟦1⟧, ⟦2⟧ ...) and restore them; if still wrong: return the Standard
 German source, flagged. Degenerate outputs (empty/whitespace, longer than max(3x source, 30 chars),
 cut off by ``max_tokens``) fall back to the source straight away: a placeholder retry does not fix
@@ -30,6 +31,61 @@ MIN_LEN_CAP = 30          # short sources ("Ja.") may legitimately grow, so the 
 def numbers(text: str) -> Counter:
     """Multiset of canonical numbers (see ``numparse``; 31.10.2026 -> 31, 10, 2026)."""
     return numparse.numbers(text)
+
+
+def number_seq(text: str) -> list[str]:
+    """Canonical numbers in the order they appear (a date gives its parts in order)."""
+    return [v for t in numparse.tokens(text) for v in t.values]
+
+
+# Amounts spelled out in words, in Standard German and the dialects ("tuusig", "tüüsig", "zwänzg"): a translator
+# could add one ("und tüüsig Franke") that the digit parser never sees. Hundreds, thousands, millions and tens;
+# small numbers ("drü", "vier") are left out, they are ordinary words in these sentences.
+_AMOUNT_WORD_RE = re.compile(
+    r"(?i)\b\w*(?:hundert|hundärt|hundertt|tausend|tuusig|tüüsig|tusig|tausig|tüüsend|tuusend|million|milliard"
+    r"|zwanzig|zwänzg|zwanzg|dreissig|drissg|driissg|dryssg|vierzig|vierzg|fünfzig|füfzg|fuffzg|föifzg"
+    r"|sechzig|sächzg|sechzg|siebzig|sibezg|siebzg|achtzig|achzg|achtzg|neunzig|nünzg|nüünzg)\w*")
+
+
+def numbers_match(source: str, output: str) -> bool:
+    """The output keeps the source's numbers: the same canonical numbers **in the same order** (a multiset check
+    would accept "Franchise 1000, Rechnung 300" for "Franchise 300, Rechnung 1000"), and no more amounts written
+    out in words than the source has."""
+    return (number_seq(output) == number_seq(source)
+            and len(_AMOUNT_WORD_RE.findall(output)) <= len(_AMOUNT_WORD_RE.findall(source)))
+
+
+# "Not" in Standard German and in the eight dialects (the `neg` lists of demo-one/backend/dialects/*.json), and
+# "less": a translation that drops a "nicht" or turns "weniger" into "meh" keeps every number but says the opposite.
+# The same lists serve both directions (Standard German -> dialect for the voice, dialect -> Standard German in eval).
+_NEG = re.compile(
+    r"\b(nicht|nichts|kei\w*|niemand\w*|ohne|weder|ned|nid|nit|nöd|nüd|nöt|net|nüt|nüüt|nyt|nünt|nint|nix|nüm\w*"
+    r"|nöm\w*|nime|nimi|nimme|nimee|ke|kes|kene|kener|keni|kem|kä|käi\w*|käni\w*|kai|kain\w*|nie|nia|niemals|niemols"
+    r"|niamols|niemer\w*|niamert\w*|ohni)\b", re.I)
+# Words that are also something else ("nime", "nimme" = I take in BE, LU; "weder" = again in AG): such a word stands for a
+# "not", kept or added, unless the source has the word it would otherwise translate ("nehme", "wieder").
+# "weder ... noch" is a sure one.
+_NEG_AMBIGUOUS = re.compile(r"\b(nime|nimi|nimme|nimee|weder)\b", re.I)
+_TAKE, _TAKE_SRC = re.compile(r"\b(nime|nimi|nimme|nimee)\b", re.I), re.compile(r"\b(n[ie]hm\w*|nimm\w*)\b", re.I)
+_AGAIN, _AGAIN_SRC = re.compile(r"\bweder\b", re.I), re.compile(r"\bwieder\w*\b", re.I)
+_WEDER_NOCH = re.compile(r"\bweder\b[^.!?]*?\b(?:no(?:ch)?|nu)\b", re.I)
+_LESS = re.compile(r"\b(w[eäi]n[ie]ger\w*|minder)\b", re.I)  # the comparative: "weniger", "wäniger", "minder"
+
+
+def _nots(text: str) -> tuple[int, int]:
+    """(every word for "not", the unambiguous ones)."""
+    every = len(_NEG.findall(text))
+    return every, every - len(_NEG_AMBIGUOUS.findall(text)) + len(_WEDER_NOCH.findall(text))
+
+
+def facts_match(source: str, output: str) -> bool:
+    """`numbers_match`, no "not" lost or added, no "less" lost or added."""
+    src_all, src_sure = _nots(source)
+    out_all, out_sure = _nots(output)
+    kept = (out_sure + (0 if _TAKE_SRC.search(source) else len(_TAKE.findall(output)))
+            + (0 if _AGAIN_SRC.search(source) else len(_AGAIN.findall(output)) - len(_WEDER_NOCH.findall(output))))
+    return (numbers_match(source, output) and kept >= src_sure and kept <= src_all
+            and len(_LESS.findall(source)) == len(_LESS.findall(output)))
 
 
 @dataclass
@@ -109,12 +165,11 @@ def guarded_translate(translate: Callable[[str], Any], source: str) -> GuardResu
     """``translate`` maps Standard German text -> dialect text (dialect already bound). It may return
     a str or a ``TranslationResult`` (``.text``, ``.finish_reason``; "length" = stopped by max_tokens)."""
     t0 = time.perf_counter()
-    want = numbers(source)
     first, fr = _unpack(translate(source))
     bad = degenerate(source, first, fr)
     if bad:
         return GuardResult(source, False, False, True, first, time.perf_counter() - t0, bad)
-    if numbers(first) == want:
+    if facts_match(source, first):
         return GuardResult(first, True, False, False, first, time.perf_counter() - t0,
                            identical=_norm(first) == _norm(source))
     masked, found = mask_numbers(source)
@@ -122,7 +177,7 @@ def guarded_translate(translate: Callable[[str], Any], source: str) -> GuardResu
     phs = Counter(_PH_RE.findall(second_raw))
     second = unmask_numbers(second_raw, found)
     bad2 = degenerate(source, second, fr2)
-    if not bad2 and phs == Counter(str(i + 1) for i in range(len(found))) and numbers(second) == want:
+    if not bad2 and phs == Counter(str(i + 1) for i in range(len(found))) and facts_match(source, second):
         return GuardResult(second, True, True, False, first, time.perf_counter() - t0, "numbers",
                            identical=_norm(second) == _norm(source))
     return GuardResult(source, False, True, True, first, time.perf_counter() - t0, bad2 or "numbers")

@@ -1,4 +1,4 @@
-<section class="agent" [attr.lang]="current()">
+<section class="agent" [attr.lang]="current()" (click)="tapStage($event)">
   <!-- The screen shows no text: this names it for people who move by headings. -->
   <h1 class="unseen">{{ text().orb }}</h1>
   <header class="top">
@@ -88,7 +88,24 @@
         </div>
       }
     </div>
-    @if (greeted() && !answer()) {
+    <!--
+      Live: words that are not Cassie's speech (no microphone, no connection, the press that
+      starts her) sit lower, below the orb in its resting place, and the orb stays there.
+    -->
+    <div class="notice" [attr.lang]="current()">
+      <p class="notice__words" role="status">
+        @if (notice(); as said) {
+          <span class="notice__text">{{ said }}</span>
+        }
+      </p>
+      <!-- Browsers allow the microphone and sound only after a press on the page. -->
+      @if (needsTap()) {
+        <div class="chips">
+          <button type="button" class="chip" (click)="startLive()">{{ text().start }}</button>
+        </div>
+      }
+    </div>
+    @if (greeted() && !answer() && !isLive()) {
       <p class="unseen" [attr.lang]="line().lang">{{ line().text }}</p>
     }
     <!-- Every answer in whole sentences, announced once. -->
@@ -99,14 +116,33 @@
 
   <footer class="bottom">
     @if (note() || sources().length) {
-      <p class="sources">
+      <div class="sources">
         @if (note()) {
-          <span class="note">{{ note() }}</span>
+          <p class="note">{{ note() }}</p>
         }
+        <!-- Where the answer comes from: one faint line, each source a link to its page. -->
         @if (sources().length) {
-          <span>{{ sourceWord() }}: {{ sources().join(' · ') }}</span>
+          <p class="source">
+            {{ sourceWord() }}:
+            @for (item of sources(); track item.name; let last = $last) {
+              @if (item.url) {
+                <a
+                  class="source__link"
+                  [href]="item.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >{{ item.name }}</a
+                >
+              } @else {
+                <span>{{ item.name }}</span>
+              }
+              @if (!last) {
+                <span aria-hidden="true"> · </span>
+              }
+            }
+          </p>
         }
-      </p>
+      </div>
     }
     <button
       type="button"

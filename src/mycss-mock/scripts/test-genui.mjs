@@ -37,6 +37,7 @@ const {
   LANGS,
   LIMITS,
   SOURCES,
+  SOURCE_LINKS,
   STEP_SECONDS,
   TEXTS,
   askStep,
@@ -589,6 +590,12 @@ test('texts: the language of a question', () => {
     }
   }
   assert.deepEqual(Object.keys(SOURCES), ['S1', 'S2', 'S3', 'S4']);
+  // Every source can be opened: its name leads to a page on the web.
+  assert.deepEqual(Object.keys(SOURCE_LINKS).sort(), Object.values(SOURCES).sort());
+  for (const link of Object.values(SOURCE_LINKS)) {
+    assert.equal(new URL(link).protocol, 'https:');
+    assert.match(new URL(link).hostname, /(^|\.)(admin\.ch|css\.ch)$/);
+  }
 });
 
 // ---------------------------------------------------------------- the conversation

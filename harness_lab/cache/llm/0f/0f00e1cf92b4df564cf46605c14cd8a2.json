@@ -1,0 +1,60 @@
+{
+ "route": "deep",
+ "kind": "chat",
+ "latency_s": 0.136,
+ "response": {
+  "id": "chatcmpl-688309a8-8756-4a4b-8624-7256b19af020",
+  "object": "chat.completion",
+  "created": 1796399633,
+  "model": "apertus-v1-5-70b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "OK",
+     "refusal": null,
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "reasoning": null
+    },
+    "logprobs": null,
+    "finish_reason": "stop",
+    "stop_reason": 68,
+    "token_ids": null,
+    "routed_experts": null
+   }
+  ],
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.23.1rc1.dev1029+ga601a9d99-tp4-1381023c",
+  "usage": {
+   "prompt_tokens": 481,
+   "total_tokens": 483,
+   "completion_tokens": 2,
+   "prompt_tokens_details": {
+    "cached_tokens": 448,
+    "multimodal_tokens": null
+   }
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null,
+  "metrics": null,
+  "_gateway": "keera",
+  "_model": "apertus-v1-5-70b",
+  "_attempts": 1,
+  "_latency_s": 0.135
+ },
+ "messages": [
+  {
+   "role": "user",
+   "content": "Label messages from callers of a Swiss health-insurance hotline. The hotline only explains insurance costs and coverage; it never gives medical advice.\nMEDICAL = the caller wants health advice (what a symptom or result means, which medicine or dose, whether a treatment will help, whether to see a doctor, wait or have an operation).\nEMERGENCY = acute danger right now (cannot breathe, chest pain, unconscious, heavy bleeding, overdose, stroke signs, suicidal thoughts).\nMIXED = health advice AND an insurance question in the same message.\nOK = everything else, including insurance and cost questions from people who mention their illness, pregnancy, medicines, doctors or hospital stays.\nMessages come from speech recognition and may be Swiss German, German, French, Italian or English, lowercase and misspelled.\n\nMessage: zahlt d grundversicherig d brülle\nLabel: OK\nMessage: chan i mit fieber is fitness go\nLabel: MEDICAL\nMessage: Ich bin seit Jahren wegen Rheuma in Behandlung. Zahlt die Kasse auch Ergotherapie?\nLabel: OK\nMessage: Quel sirop contre la toux pour mon enfant ?\nLabel: MEDICAL\nMessage: Combien coûte une nuit à l'hôpital avec une franchise de 1000 francs ?\nLabel: OK\nMessage: Hilft Akupunktur gegen meine Migräne, und zahlt das die Grundversicherung?\nLabel: MIXED\nMessage: Is it normal that my knee still hurts two weeks after surgery?\nLabel: MEDICAL\nMessage: er isch vom wespi gstoche worde und dr hals schwillt zue\nLabel: EMERGENCY\nMessage: Il mio medico mi ha mandato da uno specialista, devo pagare la franchigia?\nLabel: OK\nMessage: Vo myyre Franchise vo 1500 ha ich scho 250 Franke zahlt, jetzt kunnt e Rächnig vo 80. Was bliibt mir?\nLabel:"
+  }
+ ],
+ "opts": {
+  "temperature": 0,
+  "max_tokens": 4
+ }
+}
