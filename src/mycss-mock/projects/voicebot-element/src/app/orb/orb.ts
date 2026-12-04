@@ -83,6 +83,7 @@ interface ShownLabel extends FigureLabel {
             class="label"
             [class]="'label--' + item.look + ' label--' + item.align + ' label--' + item.edge"
             [style.left]="place(item.x)"
+            [style.max-width]="item.width ? 'calc(var(--orb-unit) * ' + item.width + ')' : null"
             [style.top]="place(item.y)"
             animate.enter="text-in"
             animate.leave="text-out"
@@ -143,6 +144,7 @@ interface ShownLabel extends FigureLabel {
     .label {
       /* Its own width, not what is left of the box to the right of where it stands. */
       width: max-content;
+      overflow-wrap: anywhere;
       max-width: calc(var(--orb-unit, 100px) * 1.9);
       translate: var(--shift-x, -50%) var(--shift-y, 0);
       text-align: center;

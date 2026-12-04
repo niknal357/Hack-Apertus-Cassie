@@ -42,7 +42,11 @@ export interface FigureBar extends FigurePart {
   valueLabel?: string;
 }
 
+export type FigureMark = 'yes' | 'no' | 'partly' | 'question';
+
 export interface FigureItem {
+  mark?: FigureMark;
+  amount?: string;
   icon: IconName;
   label?: string;
   emphasis?: Emphasis;
@@ -52,6 +56,7 @@ export interface FigureItem {
 export interface IconSpec extends Common {
   kind: 'icon';
   name: IconName;
+  mark?: FigureMark;
   amount?: string;
 }
 /** A number or short word written by the orb ("CHF 300"), optionally under a pictogram. */
@@ -65,6 +70,8 @@ export interface RowSpec extends Common {
   kind: 'row';
   items: FigureItem[];
   arrows?: boolean;
+  /** Text above each arrow; an empty string leaves that arrow unlabelled. */
+  arrowLabels?: string[];
   /** Index of the one item to point out; the others are held back. */
   highlight?: number;
 }
@@ -103,7 +110,31 @@ export interface MeterSpec extends Common {
   max: number;
   centre?: string;
 }
+export interface TimelineSpec extends Common {
+  kind: 'timeline';
+  points: string[];
+  highlight?: number;
+  /** Inclusive range. Use either span or highlight. */
+  span?: [number, number];
+}
+export interface ChecklistSpec extends Common {
+  kind: 'checklist';
+  items: { mark: FigureMark; label: string }[];
+}
+export interface LayersSpec extends Common {
+  kind: 'layers';
+  /** Labels in bottom-to-top order. */
+  layers: string[];
+  highlight?: number;
+}
+export interface UnitsSpec extends Common {
+  kind: 'units';
+  icon: IconName;
+  total: number;
+  active: number;
+}
 export type OrbFigureSpec =
+  | TimelineSpec | ChecklistSpec | LayersSpec | UnitsSpec |
   IconSpec | AmountSpec | RowSpec | BarsSpec | LineSpec | DonutSpec | SplitSpec | MeterSpec;
 
 export type FigureKind = OrbFigureSpec['kind'];
@@ -115,6 +146,11 @@ export const LIMITS = {
   alt: 400,
   amount: 12,
   items: 4,
+  arrowLabel: 10,
+  timelinePoints: 6,
+  pointLabel: 12,
+  layers: 4,
+  units: 10,
   bars: 8,
   parts: 6,
   splitParts: 4,
@@ -184,6 +220,11 @@ function emphasis(value: unknown): Emphasis | undefined {
   return value === 'accent' || value === 'normal' || value === 'faint' ? value : undefined;
 }
 
+function mark(value: unknown): FigureMark | undefined {
+  return value === 'yes' || value === 'no' || value === 'partly' || value === 'question'
+    ? value : undefined;
+}
+
 function icon(value: unknown): IconName | undefined {
   return typeof value === 'string' && Object.hasOwn(ICON_SHAPES, value)
     ? (value as IconName)
@@ -251,7 +292,7 @@ export function readFigureSpec(input: unknown): OrbFigureSpec | null {
       const shown = written(sum);
       // An amount that cannot be written is no reason to show the pictogram without it.
       if (sum !== undefined && sum !== null && sum !== '' && !shown) return null;
-      return tidy({ kind: 'icon', name, amount: shown, ...common });
+      return tidy({ kind: 'icon', name, mark: mark(cue['mark']), amount: shown, ...common });
     }
     case 'amount': {
       const shown = written(cue['text']);
@@ -265,23 +306,75 @@ export function readFigureSpec(input: unknown): OrbFigureSpec | null {
         if (!isObject(entry)) continue;
         const name = icon(entry['icon']);
         if (!name) continue;
+        const raw = entry['amount'];
+        const sum = written(raw);
+        if (raw != null && raw !== '' && !sum) return null;
         kept.push(at);
         items.push(
           tidy({
             icon: name,
+            amount: sum,
+            mark: mark(entry['mark']),
             label: text(entry['label'], LIMITS.label),
             emphasis: emphasis(entry['emphasis']),
           }),
         );
       }
       if (!items.length) return null;
+      const arrows = cue['arrows'] === true;
+      const rawLabels = list(cue['arrowLabels'], LIMITS.items - 1);
+      // An arrow across a removed item must not inherit a different transaction's label.
+      const arrowLabels = kept.slice(0, -1).map((at, i) =>
+        kept[i + 1] === at + 1 ? text(rawLabels[at], LIMITS.arrowLabel) ?? '' : '');
+      while (arrowLabels.length && !arrowLabels.at(-1)) arrowLabels.pop();
       return tidy({
         kind: 'row',
         items,
-        arrows: cue['arrows'] === true ? true : undefined,
+        arrows: arrows || undefined,
+        arrowLabels: arrows && arrowLabels.length ? arrowLabels : undefined,
         highlight: pointed(cue['highlight'], kept),
         ...common,
       });
+    }
+    case 'timeline':
+    case 'layers': {
+      const timeline = cue['kind'] === 'timeline';
+      const entries: string[] = [];
+      const kept: number[] = [];
+      const raw = list(timeline ? cue['points'] : cue['layers'], timeline ? LIMITS.timelinePoints : LIMITS.layers);
+      for (const [at, entry] of raw.entries()) {
+        const label = text(entry, timeline ? LIMITS.pointLabel : LIMITS.label);
+        if (label) { entries.push(label); kept.push(at); }
+      }
+      if (entries.length < (timeline ? 2 : 1)) return null;
+      const highlight = pointed(cue['highlight'], kept);
+      if (!timeline) return tidy({ kind: 'layers', layers: entries, highlight, ...common });
+      const rawSpan = cue['span'];
+      let span: [number, number] | undefined;
+      if (highlight === undefined && Array.isArray(rawSpan) && rawSpan.length === 2) {
+        const from = pointed(rawSpan[0], kept);
+        const to = pointed(rawSpan[1], kept);
+        if (from !== undefined && to !== undefined && from <= to) span = [from, to];
+      }
+      return tidy({ kind: 'timeline', points: entries, highlight, span, ...common });
+    }
+    case 'checklist': {
+      const items: ChecklistSpec['items'] = [];
+      for (const entry of list(cue['items'], LIMITS.items)) {
+        if (!isObject(entry)) continue;
+        const status = mark(entry['mark']);
+        const label = text(entry['label'], LIMITS.label);
+        if (status && label) items.push({ mark: status, label });
+      }
+      return items.length ? { kind: 'checklist', items, ...common } : null;
+    }
+    case 'units': {
+      const name = icon(cue['icon']);
+      const total = amount(cue['total']);
+      const active = amount(cue['active']);
+      if (!name || !total || !Number.isInteger(total) || total > LIMITS.units ||
+          active === undefined || !Number.isInteger(active) || active > total) return null;
+      return { kind: 'units', icon: name, total, active, ...common };
     }
     case 'bars': {
       const bars: FigureBar[] = [];

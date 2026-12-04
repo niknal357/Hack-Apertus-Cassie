@@ -17,6 +17,11 @@ import { type Polygon, pathOutlines } from './path';
 import type {
   AmountSpec,
   BarsSpec,
+  ChecklistSpec,
+  FigureMark,
+  LayersSpec,
+  TimelineSpec,
+  UnitsSpec,
   DonutSpec,
   Emphasis,
   IconName,
@@ -32,6 +37,8 @@ export interface FigureLabel {
   x: number;
   y: number;
   text: string;
+  /** Optional width of the label's slot, in body radii. */
+  width?: number;
   align: 'left' | 'center' | 'right';
   /** Which edge of the text sits on `y`. */
   edge: 'top' | 'middle' | 'bottom';
@@ -67,13 +74,14 @@ function label(
   text: string | undefined,
   x: number,
   y: number,
-  options: Partial<Pick<FigureLabel, 'align' | 'edge' | 'look'>> = {},
+  options: Partial<Pick<FigureLabel, 'align' | 'edge' | 'look' | 'width'>> = {},
 ): void {
   if (!text) return;
   labels.push({
     x,
     y,
     text,
+    width: options.width,
     align: options.align ?? 'center',
     edge: options.edge ?? 'top',
     look: options.look ?? 'normal',
@@ -149,13 +157,35 @@ function drawText(
   ink.sweep = sweep;
 }
 
+const markIcons: Record<FigureMark, IconName> = {
+  yes: 'yes', no: 'cancel', partly: 'partial', question: 'question',
+};
+
+/** The badge has its own fine grid so the cut-out sign survives beside a coarser silhouette. */
+function drawMark(ink: Ink, mark: FigureMark, x: number, y: number, size: number, beat: number) {
+  const badge = new Ink(ink.step * Math.min(1, size / 0.75));
+  drawIcon(badge, markIcons[mark], x, y, size);
+  ink.tone = 1;
+  ink.sweep = undefined;
+  ink.beat(beat, 0.2);
+  for (const dot of badge.finish()) ink.dot(dot.x, dot.y, dot.mass, dot.order, dot.spread);
+}
+
 function pictogram(spec: IconSpec | AmountSpec) {
   const name = spec.kind === 'icon' ? spec.name : spec.icon;
   const amount = spec.kind === 'icon' ? spec.amount : spec.text;
   return {
     step: 0.07,
     draw(ink: Ink) {
-      if (name && amount) {
+      const mark = spec.kind === 'icon' ? spec.mark : undefined;
+      if (name && mark) {
+        const y = amount ? -0.52 : -0.12;
+        const size = amount ? 1.62 : 2.04;
+        ink.sweep = (x, py) => Math.hypot(x + 0.28, py - y) / size;
+        drawIcon(ink, name, -0.28, y, size);
+        drawMark(ink, mark, size / 2 + 0.07, y - size * 0.29, 0.64, 0.8);
+        if (amount) drawText(ink, amount, 0, 1, 2 * HALF, 0.6, 1.1, 0.8);
+      } else if (name && amount) {
         // The pictogram forms from its middle, then the amount is written below it.
         ink.sweep = (x, y) => Math.hypot(x, y + 0.5) / 1.3;
         drawIcon(ink, name, 0, -0.5, 1.7);
@@ -178,12 +208,20 @@ function row(spec: RowSpec, labels: Labels) {
   const arrows = spec.arrows === true && count > 1;
   const slot = (2 * HALF + 0.2) / count;
   const size = Math.min(1.9, slot * (arrows ? 0.68 : 0.84));
-  const centreY = -0.15;
+  const hasAmounts = spec.items.some(item => item.amount);
+  const hasMarks = spec.items.some(item => item.mark);
+  const centreY = hasAmounts ? -0.44 : -0.15;
+  const iconSize = hasMarks ? size * 0.78 : size;
+  const amountY = centreY + size / 2 + 0.22;
   const xOf = (i: number) => -HALF - 0.1 + slot * (i + 0.5);
   spec.items.forEach((item, i) => {
-    label(labels, item.label, xOf(i), centreY + size / 2 + 0.16, {
+    label(labels, item.label, xOf(i), hasAmounts ? amountY + 0.26 : centreY + size / 2 + 0.16, {
+      width: slot - 0.05,
       look: lookOf(emphasisOf(item.emphasis, i, spec.highlight)),
     });
+    if (arrows && i < count - 1)
+      label(labels, spec.arrowLabels?.[i], xOf(i) + slot / 2, centreY - size / 2 - 0.1,
+        { edge: 'bottom', width: slot - 0.04 });
   });
   return {
     // Small pictograms need fine dots to stay readable.
@@ -194,7 +232,12 @@ function row(spec: RowSpec, labels: Labels) {
         ink.tone = toneOf(emphasisOf(item.emphasis, i, spec.highlight));
         // One pictogram after the other, each from its middle.
         ink.sweep = (px, py) => i + (0.8 * Math.hypot(px - x, py - centreY)) / size;
-        drawIcon(ink, item.icon, x, centreY, size);
+        drawIcon(ink, item.icon, x - (hasMarks ? size * 0.11 : 0), centreY, iconSize);
+        if (item.mark) drawMark(ink, item.mark, x + size * 0.35, centreY - size * 0.36, size * 0.44, i + 0.5);
+        if (item.amount) {
+          ink.tone = toneOf(emphasisOf(item.emphasis ?? 'accent', i, spec.highlight));
+          drawText(ink, item.amount, x, amountY, slot - 0.13, 0.32, i + 0.55, 0.18);
+        }
         ink.sweep = undefined;
         if (arrows && i < count - 1) {
           // A short arrow in the space before the next pictogram.
@@ -220,6 +263,72 @@ function row(spec: RowSpec, labels: Labels) {
       });
     },
   };
+}
+
+function timeline(spec: TimelineSpec, labels: Labels) {
+  const last = spec.points.length - 1;
+  const x = (i: number) => -1.25 + 2.5 * i / last;
+  const from = spec.highlight ?? spec.span?.[0];
+  const to = spec.highlight ?? spec.span?.[1];
+  const emphasis = (i: number): Emphasis => from === undefined || to === undefined ? 'normal'
+    : i >= from && i <= to ? 'accent' : 'faint';
+  const width = Math.min(1.38, 4.8 / last);
+  spec.points.forEach((point, i) => {
+    // Stagger neighbours so six dates still have space on a phone.
+    const above = i % 2 === 1;
+    const labelX = Math.min(HALF - width / 2, Math.max(-HALF + width / 2, x(i)));
+    label(labels, point, labelX, above ? -0.28 : 0.28,
+      { edge: above ? 'bottom' : 'top', width, look: lookOf(emphasis(i)) });
+  });
+  return { step: 0.045, draw(ink: Ink) {
+    for (let i = 0; i <= last; i++) {
+      if (i < last) {
+        ink.tone = from === undefined ? 0 : spec.span && i >= from && i < to! ? 1 : 2;
+        ink.beat(2*i + 1).stroke([x(i) + 0.09, 0, x(i+1) - 0.09, 0], 0.06);
+      }
+      ink.tone = toneOf(emphasis(i));
+      ink.beat(2*i, 0.6).stroke([x(i), 0], 0.18);
+    }
+  }};
+}
+
+function checklist(spec: ChecklistSpec, labels: Labels) {
+  const y = (i: number) => (i - (spec.items.length - 1) / 2) * 0.72;
+  spec.items.forEach((item, i) => label(labels, item.label, -0.78, y(i),
+    { align: 'left', edge: 'middle', width: 2.25 }));
+  return { step: 0.04, draw(ink: Ink) {
+    spec.items.forEach((item, i) => drawMark(ink, item.mark, -1.18, y(i), 0.53, i));
+  }};
+}
+
+function layers(spec: LayersSpec, labels: Labels) {
+  const y = (i: number) => ( (spec.layers.length - 1) / 2 - i) * 0.61;
+  spec.layers.forEach((name, i) => label(labels, name, -0.12, y(i),
+    { align: 'left', edge: 'middle', width: 1.67, look: lookOf(emphasisOf(undefined, i, spec.highlight)) }));
+  return { step: 0.058, draw(ink: Ink) {
+    spec.layers.forEach((_, i) => {
+      const width = 1.23 - i * 0.16;
+      ink.tone = toneOf(emphasisOf(undefined, i, spec.highlight));
+      ink.beat(i).rect(-0.87 - width / 2, y(i) - 0.22, width, 0.44);
+    });
+  }};
+}
+
+function units(spec: UnitsSpec) {
+  const columns = Math.ceil(spec.total / (spec.total > 5 ? 2 : 1));
+  const rows = Math.ceil(spec.total / columns);
+  const slot = Math.min(1.36, 3.1 / columns);
+  return { step: 0.048, draw(ink: Ink) {
+    for (let i = 0; i < spec.total; i++) {
+      const row = Math.floor(i / columns);
+      const inRow = Math.min(columns, spec.total - row * columns);
+      const x = (i % columns - (inRow - 1) / 2) * slot;
+      const y = (row - (rows - 1) / 2) * slot;
+      ink.tone = i < spec.active ? 1 : 2;
+      ink.sweep = (px, py) => i + Math.hypot(px - x, py - y) / slot;
+      drawIcon(ink, spec.icon, x, y, slot * 0.85);
+    }
+  }};
 }
 
 // Charts
@@ -445,13 +554,26 @@ function describe(spec: OrbFigureSpec): string {
   switch (spec.kind) {
     case 'icon':
       // With no words at all, the pictogram's name says at least what it is.
-      texts.push(spec.amount ?? (spec.caption ? undefined : spec.name));
+      texts.push(spec.amount ?? (spec.caption && !spec.mark ? undefined : spec.name), spec.mark);
       break;
     case 'amount':
       texts.push(spec.text);
       break;
     case 'row':
-      texts.push(...spec.items.map((item) => item.label ?? item.icon));
+      spec.items.forEach((item, i) => texts.push(item.label ?? item.icon, item.amount, item.mark, spec.arrowLabels?.[i]));
+      break;
+    case 'timeline':
+      texts.push(...spec.points, spec.highlight !== undefined ? spec.points[spec.highlight] : spec.span?.map(i => spec.points[i]).join(' – '));
+      break;
+    case 'checklist':
+      texts.push(...spec.items.map(item => item.label + ' (' + item.mark + ')'));
+      break;
+    case 'layers':
+      texts.push(...spec.layers);
+      if (spec.highlight !== undefined) texts.push(spec.layers[spec.highlight]);
+      break;
+    case 'units':
+      texts.push(spec.icon, spec.active + ' / ' + spec.total);
       break;
     case 'bars':
       texts.push(...spec.bars.map((bar) => [bar.label, bar.valueLabel].filter(Boolean).join(' ')));
@@ -475,26 +597,30 @@ function describe(spec: OrbFigureSpec): string {
     .join(', ');
 }
 
+function figurePlan(spec: OrbFigureSpec, labels: Labels) {
+  switch (spec.kind) {
+    case 'icon':
+    case 'amount': return pictogram(spec);
+    case 'row': return row(spec, labels);
+    case 'bars': return bars(spec, labels);
+    case 'line': return line(spec, labels);
+    case 'donut': return donut(spec, labels);
+    case 'split': return split(spec, labels);
+    case 'meter': return meter(spec, labels);
+    case 'timeline': return timeline(spec, labels);
+    case 'checklist': return checklist(spec, labels);
+    case 'layers': return layers(spec, labels);
+    case 'units': return units(spec);
+  }
+}
+
 /**
  * Lays out a cue as a figure. `budget` is the number of dots it may use; the
  * drawing gets coarser until it fits.
  */
 export function buildFigure(spec: OrbFigureSpec, budget = FIGURE_BUDGET): OrbFigure {
   const labels: Labels = [];
-  const plan =
-    spec.kind === 'icon' || spec.kind === 'amount'
-      ? pictogram(spec)
-      : spec.kind === 'row'
-        ? row(spec, labels)
-        : spec.kind === 'bars'
-          ? bars(spec, labels)
-          : spec.kind === 'line'
-            ? line(spec, labels)
-            : spec.kind === 'donut'
-              ? donut(spec, labels)
-              : spec.kind === 'split'
-                ? split(spec, labels)
-                : meter(spec, labels);
+  const plan = figurePlan(spec, labels);
   const dots = drawDots(plan.draw, Math.max(1, Math.floor(budget)), plan.step);
   return {
     kind: spec.kind,
