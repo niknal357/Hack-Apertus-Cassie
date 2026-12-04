@@ -72,6 +72,8 @@ const VOICE_PERIODS = [0.87, 1.13, 1.49, 1.93, 2.57];
 /** How far an outburst pushes the rim out, in body radii, and the furthest any blob may go. */
 const BURST_PUSH = 0.3,
   FURTHEST = 1.34;
+/** How much the whole ball swells at full speaking energy, in body radii. */
+const VOICE_SWELL = 0.03;
 /** Corners of a blob outline. */
 const CORNERS = 7;
 
@@ -197,16 +199,22 @@ export class OrbField {
    * `energy` (0..1) is how much the orb is speaking: 0 is the calm idle orb, 1
    * adds irregular outbursts that push out past the outline and fall back.
    * Change it gradually; the picture follows it without a jump.
+   *
+   * `tall` and `taper` draw the ball out of shape, for when it is moved. `tall` is its
+   * height as a factor of the round ball (above 1 drawn out long, below 1 pressed flat);
+   * its width changes the other way. `taper` makes its lower end thinner and its upper end
+   * fuller (negative: the other way round), the shape of a drop that is drawn upward.
    */
-  update(time: number, build = Number.POSITIVE_INFINITY, energy = 0): void {
+  update(time: number, build = Number.POSITIVE_INFINITY, energy = 0, tall = 1, taper = 0): void {
     const lively = Math.min(1, Math.max(0, energy));
+    const height = Math.min(2.4, Math.max(0.5, tall));
     if (build >= ORB_BUILD_SECONDS) {
-      this.place(time, 1, lively);
+      this.place(time, 1, lively, height, taper);
     } else {
       // Blobs appear in an order fixed at the moment the build-up began.
       const start = time - build;
       if (!(Math.abs(start - this.orderedFor) < 0.001)) this.arrange(start);
-      this.place(time, Math.max(0, build) / ORB_BUILD_SECONDS, lively);
+      this.place(time, Math.max(0, build) / ORB_BUILD_SECONDS, lively, height, taper);
     }
     this.separate();
   }
@@ -225,8 +233,12 @@ export class OrbField {
   }
 
   /** Positions and wished-for sizes, before neighbours are taken into account. */
-  private place(time: number, built: number, energy: number): void {
+  private place(time: number, built: number, energy: number, tall = 1, taper = 0): void {
     const t = time;
+    // A ball that grows taller grows thinner, and by a little more than would keep its
+    // area: drawn out long it reads as squeezed from the sides.
+    const wide = Math.pow(tall, -1.1);
+    const bent = tall !== 1 || taper !== 0;
     // Speaking: each voice fires short outbursts at its own pace, in a new
     // direction and strength every time, and sometimes stays silent.
     let bursts = 0,
@@ -266,7 +278,13 @@ export class OrbField {
     const bend = 0.3 + 0.08 * Math.sin(0.131 * t);
     const wander = 0.12 * Math.sin(0.149 * t) + 0.06 * Math.sin(0.283 * t + 1);
     const slide = 0.42 * t;
-    const breath = 1 + 0.016 * Math.sin(0.83 * t) + 0.01 * Math.sin(0.37 * t + 1.7) + 0.025 * loud;
+    // The ball breathes, and swells a little with the voice.
+    const breath =
+      1 +
+      0.016 * Math.sin(0.83 * t) +
+      0.01 * Math.sin(0.37 * t + 1.7) +
+      0.025 * loud +
+      VOICE_SWELL * energy;
     // While the orb builds up, the wave rises with it.
     const rise = 0.2 + 0.8 * smooth(0.3, 1, built);
     const grow = 1 - BUILD_GROW;
@@ -355,6 +373,11 @@ export class OrbField {
         lift = 1.16 + (FURTHEST - 1.16) * Math.tanh((lift - 1.16) / (FURTHEST - 1.16));
       x[i] = px * spread * lift;
       y[i] = -py * spread * lift;
+      if (bent) {
+        // Thinner toward one end, fuller toward the other, and never turned inside out.
+        x[i] *= wide * Math.min(1.5, Math.max(0.3, 1 - taper * y[i]));
+        y[i] *= tall;
+      }
 
       // Blobs get smaller toward the rim and come out of nothing right at it.
       const emerge = smooth(0.02, 0.16, pz);
@@ -431,7 +454,7 @@ export class OrbField {
   /**
    * Draws the orb for the moment `time` (seconds). `centreX`, `centreY` and
    * `bodyRadius` are in the canvas's own units; the caller clears the canvas.
-   * `build` and `energy` are as for `update`.
+   * `build`, `energy`, `tall` and `taper` are as for `update`.
    */
   draw(
     ctx: OrbCanvas,
@@ -441,8 +464,10 @@ export class OrbField {
     time: number,
     build = Number.POSITIVE_INFINITY,
     energy = 0,
+    tall = 1,
+    taper = 0,
   ): void {
-    this.update(time, build, energy);
+    this.update(time, build, energy, tall, taper);
     const { x, y, radius, lobes, corners } = this;
     ctx.fillStyle = this.color;
     // One path for all blobs: a single flat fill, like the logo.

@@ -1,6 +1,6 @@
 /*
  * Theming contract of <css-voicebot>. A host page may set any of the public custom
- * properties --css-voicebot-brand, -navy, -background, -font and -orb-size
+ * properties --css-voicebot-brand, -navy, -background, -font, -orb-size and -caption-size
  * on the element or on any ancestor; the defaults follow the CSS look.
  */
 :host {
@@ -9,6 +9,7 @@
   --_navy: var(--css-voicebot-navy, #00327d);
   --_background: var(--css-voicebot-background, #ffffff);
   --_orb-size: var(--css-voicebot-orb-size, clamp(150px, 40vmin, 260px));
+  --_caption-size: var(--css-voicebot-caption-size, clamp(20px, 4.2cqi, 28px));
   --_font: var(
     --css-voicebot-font,
     'Museo Sans',
@@ -29,12 +30,15 @@
   --_surface: #f2f5f9;
   --_surface-strong: #e6ebf2;
   --_ease: cubic-bezier(0.39, 0.575, 0.565, 1);
+  /* Layout: where the top bar ends, and the space between the orb and the caption. */
+  --_bar: 88px;
+  --_caption-gap: 36px;
+  --_side: 32px;
 
   display: block;
   box-sizing: border-box;
   width: 100%;
   height: 100%;
-  min-height: 320px;
   overflow: auto;
   background: var(--_background);
   color: var(--_navy);
@@ -49,13 +53,15 @@
   box-sizing: border-box;
   display: grid;
   grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
   width: 100%;
   height: 100%;
-  min-height: inherit;
+  /* Lower than this the host scrolls. */
+  min-height: 320px;
 }
 
 /* Read out, not shown. */
-.title {
+.unseen {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -79,11 +85,17 @@ a:focus-visible {
 
 /* Top bar: logo on the left, languages and close on the right */
 .top {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: calc(env(safe-area-inset-top, 0px) + 48px) 32px 0;
+  /* The sides keep clear of a phone's rounded corners and camera when it is held sideways. */
+  padding: calc(env(safe-area-inset-top, 0px) + 48px)
+    max(var(--_side), env(safe-area-inset-right, 0px)) 0
+    max(var(--_side), env(safe-area-inset-left, 0px));
 }
 
 .logo {
@@ -197,30 +209,95 @@ a:focus-visible {
   stroke-linecap: round;
 }
 
-/* Middle: the orb */
+/*
+ * The stage lies behind the two bars and is as tall as the whole screen. Two lines divide
+ * it: one a third of the way down, one in the exact middle. The orb has a place on each.
+ * While the assistant only listens the orb is all there is, and rests in the middle. While
+ * it answers the orb is on the upper line and the captions follow below it. On a low
+ * screen the upper line stays just far enough down to keep the orb clear of the top bar;
+ * the middle line never moves.
+ */
 .stage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 48px;
+  grid-area: 1 / 1 / -1 / -1;
+  display: grid;
+  grid-template-rows:
+    minmax(calc(env(safe-area-inset-top, 0px) + var(--_bar) + var(--_orb-size) * 0.62), 2fr)
+    minmax(0, 1fr)
+    50%;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
   min-height: 0;
-  padding: 32px 24px;
-  text-align: center;
+  /* Presses fall through to whatever is beneath: nothing on the stage is a control. */
+  pointer-events: none;
 }
 
-.orb {
+/*
+ * The orb's box reaches from half an orb above the upper line to half an orb below the
+ * middle one, so it holds both places: the orb draws itself at the top or the bottom of it
+ * (see orb.ts). Not named .orb: the orb's own inner element has that name, and these rules
+ * reach it too.
+ */
+.orb-place {
   position: relative;
-  flex: none;
+  grid-area: 2 / 1;
   width: var(--_orb-size);
-  height: var(--_orb-size);
+  margin: calc(var(--_orb-size) / -2) 0;
+}
+
+/* Captions: a few words at a time, in the CSS type, where the eye already is. */
+.caption {
+  grid-area: 2 / 1 / -1 / -1;
+  align-self: start;
+  display: grid;
+  justify-items: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 1.3em;
+  margin-top: calc(var(--_orb-size) / 2 + var(--_caption-gap));
+  padding: 0 24px;
+  font-size: var(--_caption-size);
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/*
+ * New words take the place of the old ones, in the same spot: the old ones are all but
+ * gone before the new ones show, so the two never read as one jumble.
+ */
+.caption__words {
+  grid-area: 1 / 1;
+  margin: 0;
+  animation: caption-in 0.18s var(--_ease) 0.07s both;
+}
+
+.caption__words--out {
+  animation: caption-out 0.09s ease both;
+}
+
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.3em);
+  }
+}
+
+@keyframes caption-out {
+  to {
+    opacity: 0;
+    transform: translateY(-0.2em);
+  }
 }
 
 /* Bottom bar: the microphone's mute button, in the right corner below the close button */
 .bottom {
+  position: relative;
+  z-index: 1;
+  grid-area: 3 / 1;
   display: flex;
   justify-content: flex-end;
-  padding: 0 32px calc(env(safe-area-inset-bottom, 0px) + 32px);
+  padding: 0 max(var(--_side), env(safe-area-inset-right, 0px))
+    calc(env(safe-area-inset-bottom, 0px) + 32px) max(var(--_side), env(safe-area-inset-left, 0px));
   animation: fade-in 0.4s ease 0.5s both;
 }
 
@@ -271,8 +348,14 @@ a:focus-visible {
 
 /* Narrow hosts, such as the app or a phone browser */
 @container (max-width: 640px) {
+  .agent {
+    --_bar: 60px;
+    --_caption-gap: 28px;
+    --_side: 16px;
+  }
+
   .top {
-    padding: calc(env(safe-area-inset-top, 0px) + 20px) 16px 0;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 20px);
   }
 
   .logo {
@@ -299,12 +382,8 @@ a:focus-visible {
     height: 36px;
   }
 
-  .stage {
-    gap: 36px;
-  }
-
   .bottom {
-    padding: 0 16px calc(env(safe-area-inset-bottom, 0px) + 20px);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
   }
 }
 
@@ -312,15 +391,16 @@ a:focus-visible {
 @media (max-height: 520px) {
   :host {
     --_orb-size: var(--css-voicebot-orb-size, 110px);
+    --_caption-size: var(--css-voicebot-caption-size, 20px);
+  }
+
+  .agent {
+    --_bar: 56px;
+    --_caption-gap: 14px;
   }
 
   .top {
     padding-top: calc(env(safe-area-inset-top, 0px) + 16px);
-  }
-
-  .stage {
-    gap: 20px;
-    padding: 16px 24px;
   }
 
   .bottom {
@@ -337,7 +417,9 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .logo__pen,
   .tools,
-  .bottom {
+  .bottom,
+  .caption__words,
+  .caption__words--out {
     animation: none;
   }
 

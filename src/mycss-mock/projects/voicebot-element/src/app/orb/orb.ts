@@ -4,6 +4,7 @@ import {
   DestroyRef,
   ElementRef,
   afterNextRender,
+  effect,
   inject,
   input,
   viewChild,
@@ -13,17 +14,40 @@ import { ORB_BUILD_SECONDS, ORB_REACH, ORB_STILL_TIME, OrbField } from './orb-fi
 
 /** Share of the host box (its shorter side) that the orb's body spans when idle. */
 const BODY = 0.9;
-/** The canvas is larger than the host so that outbursts and stray blobs are not cut off. */
-const CANVAS = Math.ceil(BODY * ORB_REACH * 100) + 1; // percent of the host
+/**
+ * The canvas is larger than the host on every side, by this share of the orb's size. That
+ * leaves room for outbursts and stray blobs, and for the long shape the orb takes while
+ * it is moved.
+ */
+const MARGIN = 0.45;
+/**
+ * Moving between the resting and the raised place, the way a drop of something thick is
+ * drawn across. The end that leads sets off first, the end that trails follows in its own
+ * time, and between them the orb is drawn out long and thin, then gathers itself round
+ * again as the trailing end comes in. Each end eases out and in and never passes its
+ * place, so nothing swings or bounces. LEAD and TRAIL are how fast each end follows (1/s):
+ * the whole move takes a good half second.
+ */
+const LEAD = 12;
+const TRAIL = 5.5;
+/** How much thinner the trailing end is drawn than the leading one, per added orb height. */
+const TAPER = 0.9;
 /** Seconds to blend between idle and speaking. */
 const BLEND_SECONDS = 0.5;
+/** Following a real voice: how fast the orb rises to a louder sound and settles after it, in seconds. */
+const VOICE_RISE_SECONDS = 0.05;
+const VOICE_FALL_SECONDS = 0.22;
 /** Sharper than this is not visible at orb size and only costs fill time. */
 const MAX_PIXEL_RATIO = 3;
 
 /**
  * The voice assistant's orb, drawn live on a canvas (see orb-field.ts for the
- * picture itself). It fills its parent box; a few blobs may reach slightly
+ * picture itself). It is as wide as its parent box; a few blobs may reach slightly
  * outside it, more so while speaking.
+ *
+ * A box that is taller than it is wide gives the orb two places: resting at the
+ * bottom of the box, and `raised` at the top. It flows from one to the other like a
+ * drop: drawn out long on the way, round again on arrival.
  *
  * It starts empty, stays empty for `startDelay` ms, then builds up blob by blob
  * in about 1.4 s while already flowing. With "reduce motion" switched on it
@@ -55,16 +79,14 @@ const MAX_PIXEL_RATIO = 3;
       height: 100%;
     }
 
+    /* Placed and sized from the script, in whole pixels: see fit(). */
     canvas {
       position: absolute;
-      left: calc(50% - var(--orb-canvas) / 2);
-      top: calc(50% - var(--orb-canvas) / 2);
-      width: var(--orb-canvas);
-      height: var(--orb-canvas);
+      left: 0;
+      top: 0;
       pointer-events: none;
     }
   `,
-  host: { '[style.--orb-canvas]': 'canvasSize' },
 })
 export class VoicebotOrb {
   /** Accessible name of the orb. Without one the orb is hidden from assistive technology. */
@@ -73,15 +95,30 @@ export class VoicebotOrb {
   readonly startDelay = input<number>(0);
   /** While true the orb is livelier and throws outbursts past its outline, like a voice. */
   readonly speaking = input<boolean>(false);
-
-  protected readonly canvasSize = `${CANVAS}%`;
+  /**
+   * A real voice to move to: a function that gives its loudness right now, 0..1. It is asked
+   * every frame. While one is set the orb follows it syllable by syllable and `speaking` is ignored.
+   */
+  readonly level = input<(() => number) | null>(null);
+  /**
+   * In a box taller than wide: true puts the orb at the top of the box, false at the bottom.
+   * A change moves it there.
+   */
+  readonly raised = input<boolean>(false);
 
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private field = new OrbField();
+  /** Draws the orb again if it is not being drawn all the time anyway. Set once drawing has begun. */
+  private redraw = () => {};
 
   constructor() {
     const destroyRef = inject(DestroyRef);
+    // A still orb (reduced motion, or out of sight) has to be told that its place changed.
+    effect(() => {
+      this.raised();
+      this.redraw();
+    });
     // Browser only, after the canvas exists. Nothing here needs change detection:
     // the canvas is painted directly from requestAnimationFrame.
     afterNextRender(() => {
@@ -107,20 +144,41 @@ export class VoicebotOrb {
     let stopped = false;
     let lastDraw = 0;
     let blend = this.speaking() ? 1 : 0; // 0 idle .. 1 speaking, moved a little every frame
-    let centre = 0;
+    // Where the two ends of the orb are on the way: 0 resting .. 1 raised.
+    let lead = this.raised() ? 1 : 0;
+    let leadSpeed = 0;
+    let trail = lead;
+    let trailSpeed = 0;
+    let centreX = 0;
+    let raisedY = 0; // the orb's centre at the top of the box
+    let restingY = 0; // and at the bottom
     let bodyRadius = 0;
+    let fitted = '';
 
-    /** Matches the canvas bitmap to its size on screen. Returns false while there is nothing to draw on. */
+    /**
+     * Lays the canvas over the host with a margin all round and matches its bitmap to its
+     * size on screen. Returns false while there is nothing to draw on.
+     */
     const fit = (): boolean => {
-      const box = Math.min(host.clientWidth, host.clientHeight);
+      const width = host.clientWidth;
+      const height = host.clientHeight;
+      const box = Math.min(width, height);
+      if (box <= 0) return false;
       const ratio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
-      const pixels = Math.round(canvas.clientWidth * ratio);
-      if (box <= 0 || pixels <= 0) return false;
-      if (canvas.width !== pixels || canvas.height !== pixels) {
-        canvas.width = pixels;
-        canvas.height = pixels;
+      const margin = Math.ceil(box * MARGIN);
+      const size = `${width}x${height}x${ratio}`;
+      if (size !== fitted) {
+        fitted = size;
+        canvas.style.left = `${-margin}px`;
+        canvas.style.top = `${-margin}px`;
+        canvas.style.width = `${width + 2 * margin}px`;
+        canvas.style.height = `${height + 2 * margin}px`;
+        canvas.width = Math.round((width + 2 * margin) * ratio);
+        canvas.height = Math.round((height + 2 * margin) * ratio);
       }
-      centre = pixels / 2;
+      centreX = canvas.width / 2;
+      raisedY = (margin + box / 2) * ratio;
+      restingY = (margin + height - box / 2) * ratio;
       bodyRadius = (box * BODY * ratio) / 2;
       return true;
     };
@@ -128,29 +186,76 @@ export class VoicebotOrb {
     const paint = (now: number) => {
       if (!fit()) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const goal = this.raised() ? 1 : 0;
       if (reducedMotion.matches) {
-        // One complete still picture: no build-up, no delay, no outbursts.
-        this.field.draw(ctx, centre, centre, bodyRadius, ORB_STILL_TIME);
+        // One complete still picture: no build-up, no delay, no outbursts, and no travelling.
+        lead = trail = goal;
+        leadSpeed = trailSpeed = 0;
+        this.field.draw(ctx, centreX, goal ? raisedY : restingY, bodyRadius, ORB_STILL_TIME);
         return;
       }
       const elapsed = Math.min(0.1, Math.max(0, (now - lastDraw) / 1000));
       lastDraw = now;
-      const target = this.speaking() ? 1 : 0;
-      blend =
-        target > blend
-          ? Math.min(target, blend + elapsed / BLEND_SECONDS)
-          : Math.max(target, blend - elapsed / BLEND_SECONDS);
-      const energy = blend * blend * (3 - 2 * blend);
+      const voice = this.level();
+      let energy: number;
+      if (voice) {
+        // Quick to rise with a syllable, slower to settle, so the orb does not flicker.
+        const target = Math.min(1, Math.max(0, voice() || 0));
+        const seconds = target > blend ? VOICE_RISE_SECONDS : VOICE_FALL_SECONDS;
+        blend += (target - blend) * (1 - Math.exp(-elapsed / seconds));
+        energy = blend;
+      } else {
+        const target = this.speaking() ? 1 : 0;
+        blend =
+          target > blend
+            ? Math.min(target, blend + elapsed / BLEND_SECONDS)
+            : Math.max(target, blend - elapsed / BLEND_SECONDS);
+        energy = blend * blend * (3 - 2 * blend);
+      }
       const sinceFirstRender = (now - firstRender) / 1000;
       const build = sinceFirstRender - Math.max(0, this.startDelay()) / 1000;
+      const time = ORB_STILL_TIME + sinceFirstRender;
+      const built = build >= ORB_BUILD_SECONDS ? Infinity : build;
+      const travel = raisedY - restingY;
+      if (Math.abs(travel) < 1) {
+        // The two places are one.
+        lead = trail = goal;
+        leadSpeed = trailSpeed = 0;
+      } else if (lead !== goal || trail !== goal) {
+        // Small steps keep the two ends steady whatever the frame rate.
+        for (let left = elapsed; left > 0; left -= 0.004) {
+          const step = Math.min(0.004, left);
+          leadSpeed += (LEAD * LEAD * (goal - lead) - 2 * LEAD * leadSpeed) * step;
+          lead += leadSpeed * step;
+          trailSpeed += (TRAIL * TRAIL * (goal - trail) - 2 * TRAIL * trailSpeed) * step;
+          trail += trailSpeed * step;
+        }
+        // Arrived and still: stop exactly there.
+        if (
+          Math.abs(goal - lead) < 0.0005 &&
+          Math.abs(goal - trail) < 0.0005 &&
+          Math.abs(leadSpeed) < 0.005 &&
+          Math.abs(trailSpeed) < 0.005
+        ) {
+          lead = trail = goal;
+          leadSpeed = trailSpeed = 0;
+        }
+      }
+      // The orb reaches from one end to the other: as long as they are apart, and round
+      // when they meet. Its trailing end is the thinner one. Turned round on the way, the
+      // ends pass each other and it goes through round, so nothing here jumps.
+      const apart = (lead - trail) * travel; // below 0: the leading end is the upper one
+      const added = Math.abs(apart) / (2 * bodyRadius);
       this.field.draw(
         ctx,
-        centre,
-        centre,
+        centreX,
+        restingY + travel * ((lead + trail) / 2),
         bodyRadius,
-        ORB_STILL_TIME + sinceFirstRender,
-        build >= ORB_BUILD_SECONDS ? Infinity : build,
+        time,
+        built,
         energy,
+        1 + added,
+        TAPER * added * -Math.sign(apart),
       );
     };
 
@@ -196,10 +301,12 @@ export class VoicebotOrb {
     reducedMotion.addEventListener('change', onMotionChange);
 
     lastDraw = firstRender;
+    this.redraw = wake;
     wake();
 
     return () => {
       stopped = true;
+      this.redraw = () => {};
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
       resizes.disconnect();

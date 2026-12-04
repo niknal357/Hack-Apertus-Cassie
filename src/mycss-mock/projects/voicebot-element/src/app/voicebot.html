@@ -1,6 +1,6 @@
 <section class="agent" [attr.lang]="current()">
   <!-- The screen shows no text: this names it for people who move by headings. -->
-  <h1 class="title">{{ text().orb }}</h1>
+  <h1 class="unseen">{{ text().orb }}</h1>
   <header class="top">
     <!--
       The logo is revealed by two pen strokes that follow the middle of its letters:
@@ -51,7 +51,7 @@
         class="close"
         [attr.aria-label]="text().close"
         [attr.title]="text().close"
-        (click)="closed.emit()"
+        (click)="close()"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
       </button>
@@ -59,9 +59,26 @@
   </header>
 
   <div class="stage">
-    <div class="orb">
-      <voicebot-orb [label]="text().orb" [startDelay]="orbDelayMs" [speaking]="speaking()" />
+    <div class="orb-place">
+      <voicebot-orb
+        [label]="text().orb"
+        [startDelay]="orbDelayMs"
+        [level]="loudness"
+        [raised]="answering()"
+      />
     </div>
+    <!--
+      Captions: only the two or three words being said right now, never a whole sentence.
+      Screen readers get the whole line once instead of the pieces.
+    -->
+    <div class="caption" aria-hidden="true" [attr.lang]="line.lang">
+      @for (item of captions(); track item.at) {
+        <p class="caption__words" animate.leave="caption__words--out">{{ item.text }}</p>
+      }
+    </div>
+    @if (greeted()) {
+      <p class="unseen" [attr.lang]="line.lang">{{ line.text }}</p>
+    }
   </div>
 
   <footer class="bottom">

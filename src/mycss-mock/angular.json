@@ -51,7 +51,10 @@
                 "output": "brand"
               }
             ],
-            "styles": ["projects/voicebot-element/src/styles.css"]
+            "styles": ["projects/voicebot-element/src/styles.css"],
+            "loader": {
+              ".mp3": "binary"
+            }
           },
           "configurations": {
             "production": {
@@ -222,6 +225,11 @@
                 "glob": "**/*",
                 "input": "projects/shared/brand",
                 "output": "brand"
+              },
+              {
+                "glob": "css-voicebot.js",
+                "input": "dist/voicebot-element",
+                "output": "/"
               }
             ],
             "styles": ["projects/mycss-web/src/styles.css"]

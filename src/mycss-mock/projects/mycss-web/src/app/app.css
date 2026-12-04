@@ -284,6 +284,20 @@ dialog::backdrop {
   overflow: visible;
 }
 
+/* The voice agent takes the whole screen; the panel that led to it is out of the way. */
+.help--agent .help__card {
+  visibility: hidden;
+}
+
+css-voicebot.agent {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--css-background);
+}
+
 .help__card {
   border: 1px solid var(--css-divider);
   border-radius: var(--css-card-radius);
