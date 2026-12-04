@@ -22,6 +22,7 @@ export {
   FIGURE_BUDGET,
   FIGURE_REACH,
   buildFigure,
+  keepTogether,
 } from './figure';
 export { type FigureDot, type Tone, Ink, SPREAD } from './ink';
 export {

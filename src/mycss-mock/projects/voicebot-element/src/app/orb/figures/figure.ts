@@ -60,6 +60,14 @@ export interface OrbFigure {
 export const FIGURE_REACH = 1.7;
 /** Dots a figure may use at most. The orb has a few more blobs, which then rest. */
 export const FIGURE_BUDGET = 560;
+/**
+ * The caption with no line break inside an amount: "CHF 1’000" and "10 %" stay on one
+ * line, as in print. Normal spaces after "CHF" and before "%" become non-breaking ones.
+ */
+export function keepTogether(text: string): string {
+  return text.replace(/\b(CHF|Fr\.) (?=[\d’'.,-])/g, '$1\u00a0').replace(/(\d) %/g, '$1\u00a0%');
+}
+
 /** Top edge of the caption. */
 export const CAPTION_Y = 1.66;
 
@@ -691,7 +699,7 @@ export function buildFigure(spec: OrbFigureSpec, budget = FIGURE_BUDGET): OrbFig
     kind: spec.kind,
     dots,
     labels,
-    caption: spec.caption ?? '',
+    caption: keepTogether(spec.caption ?? ''),
     alt: spec.alt ?? describe(spec),
   };
 }

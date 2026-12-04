@@ -54,6 +54,7 @@ const {
   cueAt,
   exampleStory,
   figureFromCue,
+  keepTogether,
   insidePolygons,
   markAt,
   pathLines,
@@ -336,6 +337,19 @@ test('figures: a split bar keeps its dots when only the emphasis changes', () =>
   // The smallest part is still there.
   const tiny = buildFigure({ kind: 'split', parts: [{ value: 1 }, { value: 100000 }] });
   assert.ok(tiny.dots.some((dot) => dot.x < -1.4));
+});
+
+test('figures: an amount in a caption is never split over two lines', () => {
+  assert.equal(
+    keepTogether('Sie zahlen CHF 1’000 und 10 %.'),
+    'Sie zahlen CHF\u00a01’000 und 10\u00a0%.',
+  );
+  assert.equal(keepTogether('CHF 15 par jour'), 'CHF\u00a015 par jour');
+  assert.equal(keepTogether('Die CHF sind'), 'Die CHF sind');
+  assert.equal(
+    figureFromCue({ kind: 'icon', name: 'home', caption: 'Beispiel: CHF 300' }).caption,
+    'Beispiel: CHF\u00a0300',
+  );
 });
 
 test('figures: the description names what is shown', () => {
