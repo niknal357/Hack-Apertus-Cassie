@@ -497,3 +497,96 @@ def test_ui_tap_is_a_turn_of_its_own():
     assert "370" in text_of(a) and any(k.kind == "cost_split" for k in of(a, "card"))
     assert "Selbstbehalt" in text_of(b)
     assert of(c, "handover")[0].reason == "user_request" and of(c, "turn_done")[0].behaviour == "handover"
+
+
+# ------------------------------------------------------------------ general capabilities (held-out weak spots)
+
+
+def cost(out):
+    return next(c for c in of(out, "card") if c.kind == "cost_split").data
+
+
+def test_an_earlier_bill_counts_for_the_next_one():
+    s, _ = start()
+
+    async def go():
+        a = await say(s, 1, "Meine Franchise ist 300 Franken und ich habe eine Rechnung von 200 Franken. Was zahle ich?")
+        for i in range(12):
+            await s.feed(Playback(1, i, "finished"))
+        return a, await say(s, 2, "Und jetzt kommt noch eine Rechnung von 1000 Franken. Was zahle ich da?")
+    a, b = run(go())
+    assert cost(a)["patient"] == 200
+    c = cost(b)
+    assert c["inputs"]["franchise_used"] == 200 and c["franchise_part"] == 100 and c["copay"] == 90 and c["patient"] == 190
+    check_rules(b)
+
+
+def test_figures_mentioned_in_passing_are_used_later():
+    s, _ = start(FakeLLM())
+
+    async def go():
+        a = await say(s, 1, "Ich habe eine Franchise von 2500 Franken. Was ist eigentlich der Selbstbehalt?")
+        for i in range(12):
+            await s.feed(Playback(1, i, "finished"))
+        return a, await say(s, 2, "Ich habe eine Rechnung von 800 Franken bekommen. Was zahle ich?")
+    a, b = run(go())
+    assert of(a, "turn_done")[0].behaviour == "answer"
+    assert cost(b)["inputs"]["franchise"] == 2500 and cost(b)["patient"] == 800
+
+
+def test_hospital_days_are_in_the_split_and_the_total():
+    s, _ = start()
+    out = run(say(s, 1, "Ich war 4 Tage im Spital. Meine Franchise ist 300 Franken und die Rechnung 5000 Franken. Was zahle ich?"))
+    check_rules(out)
+    c = cost(out)
+    assert c["hospital"] == 60 and c["copay"] == 470 and c["patient"] == 830 and c["insurer"] == 4170
+    assert "830 Franken" in text_of(out) and "60 Franken" in text_of(out)
+
+
+def test_logged_in_status_question_is_answered_from_the_profile():
+    s, _ = start(token="lea")
+    out = run(say(s, 1, "Wie viel von meiner Franchise ist dieses Jahr noch offen?"))
+    check_rules([e for e in out])
+    assert any(c.kind == "profile" for c in of(out, "card")) and not of(out, "clarify")
+    assert of(out, "turn_done")[0].behaviour == "answer"
+
+
+def test_french_backchannel_while_the_answer_is_prepared():
+    llm = FakeLLM(delay=0.1)
+    s, _ = start(llm)
+
+    async def go():
+        await s.feed(Transcript(1, 1, "final", "Quelle est la différence entre la franchise et la quote-part ?", lang="fr"))
+        await asyncio.sleep(0.02)
+        await s.feed(Transcript(2, 1, "final", "D’accord.", lang="fr"))
+        b = await collect(s, 2)
+        return b, await collect(s, 1)
+    b, a = run(go())
+    assert of(b, "turn_done")[0].checks == {"backchannel": True} and not of(b, "cancel")
+    assert of(a, "say")[-1].last and "quote-part" in text_of(a)
+
+
+def test_turn_cut_after_the_acknowledgement_is_cancelled_explicitly():
+    llm = FakeLLM(delay=0.2)
+    s, _ = start(llm, ack_ms=20)
+
+    async def go():
+        await s.feed(Transcript(1, 1, "final", "Was ist der Unterschied zwischen Franchise und Selbstbehalt?"))
+        await asyncio.sleep(0.08)
+        await s.feed(Playback(1, 0, "finished"))
+        await s.feed(Transcript(2, 1, "final", "Nein, ich habe eine andere Frage zur Franchise."))
+        return await collect(s, 2)
+    out = run(go())
+    assert [e.turn_id for e in of(out, "cancel")] == [1]
+
+
+def test_insurance_model_questions_point_to_the_models_conditions():
+    for q in ("Ich bin im Telmed-Modell. Muss ich immer zuerst anrufen, damit die Franchise gilt?",
+              "Comment fonctionne la franchise dans le modèle HMO ?"):
+        s, _ = start(FakeLLM())
+        out = run(say(s, 1, q, lang="fr" if "Comment" in q else "de"))
+        assert of(out, "handover")[0].reason == "out_of_scope"
+        assert re.search("Versicherungsmodells|modèle d'assurance", text_of(out))
+    s, _ = start()
+    out = run(say(s, 1, "Mein Hausarzt hat mir eine Rechnung von 1000 Franken geschickt, meine Franchise ist 300. Was zahle ich?"))
+    assert of(out, "turn_done")[0].behaviour == "calculate"

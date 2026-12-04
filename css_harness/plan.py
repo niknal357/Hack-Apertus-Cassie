@@ -36,6 +36,7 @@ class Plan:
     explained: tuple[str, ...] = ()
     detail: str | None = None
     resumed: bool = False
+    after_bill: dict | None = None
 
 
 @dataclass
@@ -117,10 +118,11 @@ def merge_figures(st: State, r: Reading, text: str = "") -> Figures:
             r, what_if = replace(r, franchise=new, bill=None if r.bill == new else r.bill), True
         elif was == old.bill and new != old.bill:
             r, what_if = replace(r, bill=new, franchise=None if r.franchise == new else r.franchise), True
-    keep_old = bool(st.open_question) or r.intent in ("calc", "repeat", "continue") or r.example == old.example
-    if (r.example != old.example and (r.bill is not None or r.franchise is not None) and not st.open_question
-            and not what_if):
-        keep_old = False  # a made-up example and the caller's own bill do not mix
+    # What the caller said in earlier turns stays valid until they give a complete new case.
+    fresh = r.bill is not None and r.franchise is not None
+    keep_old = not fresh or bool(st.open_question) or what_if
+    if old.example and not r.example and r.bill is not None and not st.open_question and not what_if:
+        keep_old = False  # their own bill after a made-up example: the example's figures are not theirs
     if what_if and old.example:
         r = _as_example(r)
     base = old if keep_old else Figures()
@@ -138,6 +140,13 @@ def merge_figures(st: State, r: Reading, text: str = "") -> Figures:
     if r.franchise is not None and r.franchise_used is None and not r.franchise_all_used and r.franchise != base.franchise:
         if not st.open_question:
             f.franchise_used, f.franchise_left, f.franchise_all_used = None, r.franchise_left, False
+    # a further bill in the same year: the bill calculated before has used up deductible and co-payment
+    a = st.after_bill
+    if (a and keep_old and not what_if and r.bill is not None and old.bill is not None and r.franchise_used is None
+            and r.franchise_left is None and not r.franchise_all_used and r.copay_used is None
+            and (r.franchise is None or r.franchise == a["franchise"]) and guards.ANOTHER_BILL.search(text)):
+        f.franchise, f.franchise_used, f.copay_used = a["franchise"], a["franchise_used"], a["copay_used"]
+        f.franchise_left, f.franchise_all_used, f.example = None, False, old.example
     return f
 
 
@@ -256,25 +265,25 @@ def _calculate(args: dict, f: Figures, st: State, ctx: Ctx, detail: str, used_pr
     if rule is not None:
         cards.append(_sources_card([rule]))
     allowed = {checker.norm(v) for v in s.amounts().values()} | {"15"}
-    return Plan("calculate", sentences, cards=cards, allowed=allowed, route=route, figures=f)
+    card = cards[0][1]
+    after = {"franchise": card["inputs"]["franchise"],
+             "franchise_used": card["inputs"]["franchise_used"] + card["franchise_part"],
+             "copay_used": card["inputs"]["copay_used"] + card["copay"]}
+    return Plan("calculate", sentences, cards=cards, allowed=allowed, route=route, figures=f, after_bill=after)
 
 
 def _clarify(f: Figures, missing: list[str], st: State, ctx: Ctx, r: Reading) -> Plan:
     lang = ctx.lang
     out: list[Sentence] = []
     rule = ctx.sources.support((texts._SB, texts._P10), lang)
-    if f.bill is not None and "franchise_used" in missing:
-        out += _sents(_t(texts.CLARIFY, "depends", lang), kind="clarify.depends")
-    if rule is not None and st.detail != "fast" and "franchise" in missing:
+    # Short enough to follow by ear: one sentence of rule, then ONE question (the other figures are asked
+    # in the next turn; Clarify.missing still lists all of them for the screen).
+    if rule is not None and st.detail != "fast":
         out += _sents(_t(texts.CLARIFY, "rule", lang), source_ids=(rule.id,), kind="clarify.rule")
-    key = {("bill",): "ask_bill", ("franchise",): "ask_franchise", ("franchise_used",): "ask_used",
-           ("bill", "franchise"): "ask_bill_franchise", ("franchise", "franchise_used"): "ask_franchise_used",
-           ("bill", "franchise", "franchise_used"): "ask_all", ("bill", "franchise_used"): "ask_bill"}.get(
-               tuple(missing), "ask_all")
+    first = next(k for k in ("bill", "franchise", "franchise_used") if k in missing)
+    key = {"bill": "ask_bill", "franchise": "ask_franchise", "franchise_used": "ask_used"}[first]
     out += _sents(_t(texts.CLARIFY, key, lang), kind=f"clarify.{key}")
-    if "franchise_used" in missing:
-        out += _sents(_t(texts.CLARIFY, "where", lang), kind="clarify.where")
-    if st.detail != "fast":
+    if st.detail != "fast" and len(missing) > 1 and "bill" in missing:
         out += _sents(_t(texts.CLARIFY, "offer_example", lang), kind="clarify.offer_example")
     cards = [_sources_card([rule])] if rule is not None else []
     return Plan("clarify", out, cards=cards, clarify=tuple(missing), route="clarify", figures=f,
@@ -418,6 +427,9 @@ def make_plan(r: Reading, st: State, ctx: Ctx) -> Plan:
         detail = new_detail = "fast"
     p = _route(r, st, ctx, detail)
     p.detail = new_detail
+    if (p.figures is None and not r.example and p.behaviour in ("answer", "factors")
+            and any(v is not None for v in (r.franchise, r.franchise_used, r.franchise_left, r.copay_used, r.bill))):
+        p.figures = merge_figures(st, r, ctx.text)  # figures mentioned in passing are remembered for a later bill
     if ctx.had_id and p.route not in ("account", "emergency"):
         p.sentences = _fixed("id_notice", lang) + p.sentences
     return p
@@ -486,6 +498,15 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
                                                   + guards.TOPIC_WORDS["copayment"], ctx.text, re.I):
         i = "explain"  # "do I pay the deductible for X" is a cost-sharing rule, not a coverage decision  # a price question, not a bill to split
 
+    # logged in: questions about the caller's own running totals are answered from the profile
+    if (st.profile is not None and i in ("calc", "explain", "account") and r.bill is None and not st.open_question
+            and guards.OWN_STATE.search(ctx.text) and guards.STATE_WORD.search(ctx.text) and not _BILL_Q.search(ctx.text)):
+        return _profile_status(st, ctx)
+    # insurance models have their own conditions: no general explanation fits
+    if guards.MODEL.search(ctx.text) and (i in ("explain", "coverage", "special", "unknown_fact")
+                                          or (i == "calc" and r.bill is None)):
+        return _handover(_fixed("model", lang), "out_of_scope", "model", "the conditions of an insurance model")
+
     # the caller takes up an offer ("ja, bitte")
     if st.offer and (_YES.match(ctx.text.strip()) or (i == "continue" and not st.unheard)):
         if st.offer == "example":
@@ -514,7 +535,7 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
             p.cards.append(_sources_card(cards))
         return p
     if i == "change":
-        if _MODEL_Q.search(ctx.text):
+        if guards.MODEL.search(ctx.text):
             return _handover(_fixed("handover_special", lang), "out_of_scope", "change.model", "change of insurance model")
         return _deadline(ctx)
     if i == "coverage":
@@ -559,15 +580,6 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
         f = merge_figures(st, r, ctx.text)
         if not f.example and guards.SPECIAL_MEDICINE.search(ctx.text):
             return _handover(_fixed("medicine_no_calc", lang), "out_of_scope", "calc.medicine", "a bill with medicines")
-        if f.hospital_days and not f.example:
-            # legal-rules.md: the hospital contribution is explained; it is calculated only for an example
-            extra, cards, _ = topic_sentences(["hospital"], ctx, 2)
-            p = _handover(extra + _fixed("handover_special", lang), "out_of_scope", "calc.hospital", "a hospital bill")
-            for c in cards:
-                p.allowed |= checker.numbers(f"{c.title}\n{c.text}")
-            if cards:
-                p.cards.append(_sources_card(cards))
-            return p
         if f.bill is None and f.franchise_all_used and r.topics:
             return _explain(r, st, ctx, detail)  # "franchise reached, do I still pay?" is a rule question
         args, missing, used_profile = _calc_inputs(f, st)
@@ -609,6 +621,8 @@ def commit(st: State, p: Plan) -> None:
         st.detail = p.detail
     if p.figures is not None:
         st.figures = p.figures
+    if p.after_bill is not None:
+        st.after_bill = p.after_bill
     st.open_question = p.open_question
     st.offer = p.offer
     if p.asked_used:

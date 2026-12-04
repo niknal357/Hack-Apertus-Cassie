@@ -74,6 +74,7 @@ class Turn:
     interrupts: int | None = None  # the turn this one may be barging into
     barged: bool = False
     ui: bool = False  # caused by a tap, not by speech
+    said_last: bool = False
 
 
 class HarnessSession:
@@ -319,6 +320,8 @@ class HarnessSession:
             self._cancel_spec(old)
             if pending:
                 self._emit(Cancel(old.turn_id, pending[0].seq))
+            elif old.record.says and not old.said_last:
+                self._emit(Cancel(old.turn_id, old.next_seq))  # cut after "one moment": nothing more will come
             old.record.cancelled = True
             if not old.record.done:
                 self._turn_done(old, completed=False)
@@ -635,6 +638,7 @@ class HarnessSession:
             turn.t_first_deep = now
         seq = turn.next_seq
         turn.next_seq += 1
+        turn.said_last = last
         turn.record.says.append(Spoken(seq, s, now))
         self._emit(Say(turn.turn_id, seq, s.text, lang=lang, numbers=checker.amounts(s.text),  # type: ignore[arg-type]
                        source_ids=s.source_ids, fixed=s.fixed, layer=s.layer, last=last))  # type: ignore[arg-type]

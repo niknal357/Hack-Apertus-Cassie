@@ -88,6 +88,11 @@ FIXED: dict[str, dict[str, str]] = {
         "fr": "Je vous mets volontiers en relation avec une conseillère ou un conseiller de la CSS.",
         "en": "I'm happy to connect you with a CSS advisor.",
     },
+    "model": {
+        "de": "Das hängt von den Bedingungen Ihres Versicherungsmodells ab. Für Hausarzt-, HMO- und Telmed-Modelle gelten eigene Regeln, die in Ihren Versicherungsbedingungen stehen. Bitte fragen Sie dazu die CSS.",
+        "fr": "Cela dépend des conditions de votre modèle d'assurance. Les modèles médecin de famille, HMO et Telmed ont leurs propres règles, qui figurent dans vos conditions d'assurance. Veuillez demander à la CSS.",
+        "en": "That depends on the conditions of your insurance model. Family-doctor, HMO and Telmed models have their own rules, which are in your insurance conditions. Please ask CSS.",
+    },
     "handover_special": {
         "de": "Für diesen Fall gelten besondere Regeln, die ich nicht verlässlich berechnen kann. Bitte fragen Sie die CSS.",
         "fr": "Des règles particulières s'appliquent à ce cas, et je ne peux pas le calculer de manière fiable. Veuillez demander à la CSS.",

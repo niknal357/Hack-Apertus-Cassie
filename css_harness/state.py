@@ -71,6 +71,7 @@ class State:
     last_answer: list[Sentence] = field(default_factory=list)  # last substantive answer, for "repeat"
     last_cards: list = field(default_factory=list)  # its cards: a repeated amount needs its card again
     last_behaviour: str = ""
+    after_bill: dict | None = None  # deductible and co-payment used once the last calculated bill is counted
     unheard: list[Sentence] = field(default_factory=list)  # cut off by a barge-in, not yet said again
     heard_of_cut: str = ""  # the words of the interrupted sentence the caller did hear
     had_id: bool = False  # the previous turn contained an identification number

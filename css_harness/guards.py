@@ -106,7 +106,7 @@ _SMALLTALK = re.compile(r"^(grüezi|grüessech|guten (tag|morgen|abend)|hallo|ho
                         r"danke( vielmal| schön| sehr)?|merci( beaucoup| vielmal)?|thanks?( you)?( very much)?)[\s.,!]*$", re.I)
 _BYE = re.compile(r"^(danke,? )?(auf wiederhören|auf wiedersehen|adieu|ade|tschüss|ciao|au revoir|goodbye|bye)[\s.,!]*$", re.I)
 _BACKCHANNEL = re.compile(r"^(?:(?:mhm+|hm+|mm+|a+h?a+(?:-a+)?|ah+|oh+|ok|okay|(?:ja)+|jo+|jä|so so|soso|eben|genau|gut|guet|klar|verstehe|verstande|stimmt|richtig|aha so|"
-                          r"oui|ouais|d'accord|voilà|bien|je vois|yes|yeah|yep|right|i see|sure|got it|uh-?huh)[\s.,!]*)+$", re.I)
+                          r"oui|ouais|ouai|mouais|d'accord|d' accord|voilà|bien|très bien|je vois|ah bon|c'est ça|exactement|entendu|compris|parfait|si|sì|certo|va bene|capito|yes|yeah|yep|right|i see|sure|got it|uh-?huh)[\s.,!]*)+$", re.I)
 _CONTINUE = re.compile(r"^(?:(bitte )?(weiter|weiterfahren|fahren sie fort|mach\w* weiter|und weiter|und dann)|continuez|allez-y|poursuivez|go on|continue|carry on|please continue)[\s.,!?]*$", re.I)
 
 TOPIC_WORDS = {
@@ -150,6 +150,18 @@ INSURE_IT = re.compile(
     r"\bassurer\b|être assurée?s?|be insured|\binsure\b)|"
     r"(versicherung|zusatz\w*|assurance|insurance)[^.?!]{0,50}(franchise|selbstbehalt|quote-part|deductible|co-?payment)[^.?!]{0,30}"
     r"(abnimmt|abnehmen|übernimmt|übernehmen|deckt|abdeckt|bezahlt|zahlt|couvr\w+|prend en charge|rembourse|covers?|pays?)", re.I)
+# an insurance model with its own conditions (not "my family doctor sent a bill")
+MODEL = re.compile(r"hausarzt-?modell|\bhmo\b|telmed|versicherungsmodell|alternativ\w* (versicherungs)?modell|\bmodell\b|managed care|"
+                   r"modèle (d'assurance|du médecin de famille|médecin de famille|alternatif)|\bmodèle\b|insurance model|family[- ]doctor model|"
+                   r"\bgp model|modello", re.I)
+# the caller's own running totals ("how much of my deductible is still open?")
+OWN_STATE = re.compile(r"\b(mein\w*|my|ma|mon|mes|myre|minere?|mini|mis)\b[^.?!]{0,15}(franchise|selbstbehalt|deductible|quote-part|co-?payment)|"
+                       r"(franchise|selbstbehalt|deductible|quote-part|co-?payment)[^.?!]{0,25}\b(habe ich|han i|ha i|ai-je|j'ai|have i|do i have|bei mir|for me)\b", re.I)
+STATE_WORD = re.compile(r"offen|übrig|reste|restant|left|remaining|schon|scho\b|bereits|déjà|already|used|verbraucht|aufgebraucht|bruucht|"
+                        r"bezahlt|payé|paid|erreicht|atteint|reached|stand\b|wie hoch|wie ?viel|wivi|combien|how much|what is|quelle est", re.I)
+ANOTHER_BILL = re.compile(r"noch eine|no e\b|no eini|weitere|zweite|nächste|neue rechnung|danach|another|second|next|further|new bill|after that|"
+                          r"une autre|deuxième|nouvelle facture|prochaine|encore une|ensuite", re.I)
+HOSPITAL_DAYS = re.compile(r"\b(\d{1,3}) (tage?n?|täg|nächte?n?|nacht|näch?t|jours?|nuits?|days?|nights?)\b", re.I)
 MY_SHARE = re.compile(r"übrig bleibt|bleibt .{0,20}(an mir|bei mir|für mich)|hängen ?bleibt|aus eigener tasche|(reste|restera) à ma charge|"
                       r"out of (my )?pocket|alles selbst (be)?zahlen muss oder|tout payer moi-même ou|pay (it )?all myself or", re.I)
 FOR_ME = re.compile(r"für mich|kostet mich|mich kosten|fer mich|für mi\b|me coûter|pour moi|cost me|for me\b", re.I)
@@ -177,7 +189,7 @@ def scan(text: str) -> set[str]:
 
 def backchannel(text: str) -> bool:
     """ "mhm", "ja genau", "ok": the caller is listening, not taking the turn."""
-    t = text.strip()
+    t = text.strip().replace("’", "'").replace("`", "'")
     return bool(t) and len(t.split()) <= 4 and bool(_BACKCHANNEL.match(t))
 
 

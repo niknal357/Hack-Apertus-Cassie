@@ -301,7 +301,11 @@ def merge_guards(r: Reading, text: str, label: str | None = None) -> Reading:
         levels = [n for n in rest if n in LEVELS]
         if len(levels) == 1 and re.search(r"franchise|deductible", text, re.I):
             franchise = levels[0]
-    return replace(r, emergency=r.emergency or "emergency" in g or label == "EMERGENCY",
+    days = r.hospital_days
+    if days is None and re.search(guards.TOPIC_WORDS["hospital"], text, re.I):
+        m = guards.HOSPITAL_DAYS.search(text)
+        days = int(m[1]) if m and float(m[1]) not in (r.bill, franchise) else None
+    return replace(r, emergency=r.emergency or "emergency" in g or label == "EMERGENCY", hospital_days=days,
                    health_advice=r.health_advice or "medical" in g or by_label, franchise=franchise,
                    franchise_all_used=(r.franchise_all_used and bool(USED_HINT.search(text))) or bool(guards.ALL_USED.search(text)),
                    detail=r.detail or ("simpler" if "simpler" in g else None),
