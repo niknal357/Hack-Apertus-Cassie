@@ -163,7 +163,8 @@ def merge_figures(st: State, r: Reading, text: str = "") -> Figures:
                                                     and r.franchise_left is None),
         copay_used=r.copay_used if r.copay_used is not None else base.copay_used,
         hospital_days=r.hospital_days if r.hospital_days is not None else (base.hospital_days if same_bill else None),
-        hospital_exempt=_hospital_exempt(text, same_bill and isinstance(base, BillFigures) and base.hospital_exempt),
+        # about the caller, not about one bill: kept for the next bill, like `child`
+        hospital_exempt=_hospital_exempt(text, base.hospital_exempt),
         child=r.child or base.child,
         example=r.example if (r.bill is not None or r.franchise is not None or not keep_old) else base.example,
     )
@@ -226,6 +227,25 @@ def _calc_inputs(f: Figures, st: State) -> tuple[dict, list[str], bool]:
     args = dict(bill=f.bill, franchise=franchise, franchise_used=used, copay_used=copay_used, cap=cap, child=child,
                 hospital_days=f.hospital_days or 0, hospital_exempt=isinstance(f, BillFigures) and f.hospital_exempt)
     return args, missing, used_profile
+
+
+def _left_conflict(f: Figures, st: State, levels: tuple[int, ...]) -> str | None:
+    """The remaining deductible the caller named, checked against the level and the amount used. Returns the
+    figure to ask for when they disagree: "franchise" when more is left than the level (or than any level),
+    "franchise_used" when level, used and remaining are all there and do not add up."""
+    left = f.franchise_left
+    if left is None or f.franchise_all_used:
+        return None
+    level = f.franchise
+    if level is None and st.profile is not None and not f.example:
+        level = float(st.profile.franchise)
+    if level is None:
+        return "franchise" if left > max(levels) else None
+    if left > level:
+        return "franchise"
+    if f.franchise_used is not None and calc.rappen(f.franchise_used) + calc.rappen(left) != calc.rappen(level):
+        return "franchise_used"
+    return None
 
 
 # ------------------------------------------------------------------ branches
@@ -354,6 +374,21 @@ def _correct_figure(f: Figures, ctx: Ctx, field: str, *, levels: tuple[int, ...]
     return Plan("clarify", _sents(sentence, source_ids=tuple(c.id for c in citations), kind=f"clarify.{key}"),
                 cards=[_sources_card(citations)] if citations else [], allowed={str(n) for n in levels},
                 clarify=(field,), open_question=(field,), figures=f, route=f"clarify.{key}", substantive=False)
+
+
+def _correct_left(f: Figures, ctx: Ctx, field: str, levels: tuple[int, ...]) -> Plan:
+    """Level, used amount and remaining amount disagree: ask which is right, with the existing questions.
+    More left than the level: the levels there are, and which one is on the policy. The three do not add up:
+    the amount already paid, and the two amounts that disagree are dropped until the caller answers."""
+    if field == "franchise":
+        p = _correct_figure(f, ctx, "franchise", levels=levels)
+    else:
+        f = replace(f, franchise_used=None, franchise_left=None)
+        p = Plan("clarify", _sents(_t(texts.CLARIFY, "ask_used", ctx.lang), kind="clarify.ask_used"),
+                 clarify=("franchise_used",), open_question=("franchise_used",), figures=f, asked_used=True,
+                 substantive=False)
+    p.route = "clarify.contradictory_left"
+    return p
 
 
 def _example(st: State, ctx: Ctx, detail: str) -> Plan:
@@ -655,6 +690,9 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
         levels = calc.CHILD_FRANCHISES if args["child"] else calc.ADULT_FRANCHISES
         if f.franchise is not None and f.franchise not in levels:
             return _correct_figure(f, ctx, "franchise", levels=levels)
+        conflict = _left_conflict(f, st, levels)
+        if conflict:  # "300 Franchise, 750 übrig": never calculated with a used amount cut to 0
+            return _correct_left(f, ctx, conflict, levels)
         redo = False
         if missing == ["franchise_used"]:
             # we asked already, or the caller says they don't know: calculate with the assumption said aloud

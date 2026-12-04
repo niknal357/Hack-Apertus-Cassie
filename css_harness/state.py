@@ -116,7 +116,7 @@ class State:
         for k in ("franchise_all_used", "child", "example", "hospital_exempt"):
             if isinstance(f.get(k), bool):
                 setattr(st.figures, k, f[k])
-        keys = ("bill", "franchise", "franchise_used")
+        keys = ("bill", "franchise", "franchise_used", "copay_used")  # every figure the router can ask for
         if isinstance(d.get("open_question"), list):
             st.open_question = tuple(k for k in d["open_question"] if k in keys)
         if d.get("offer") in ("example", "compare"):
