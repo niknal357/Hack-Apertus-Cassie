@@ -1,0 +1,1970 @@
+import { computed, inject, Injectable, OnDestroy, signal } from '@angular/core';
+import type { MicVAD } from '@ricky0123/vad-web';
+import {
+  AssistantMode,
+  CaptionStripState,
+  CaptionWord,
+  Dialect,
+  DIALECTS,
+  EngineName,
+  IntroPhase,
+  ReadyMessage,
+  ServerMessage,
+  StageCard,
+  VoiceOrbState,
+} from './protocol';
+import { arrayBufferToBase64, encodeWav16kMono } from './audio-wav';
+import { AudioPlaybackService } from './audio-playback.service';
+import { EchoDetector } from './echo-detector';
+
+const MODE_STORAGE_KEY = 'css_voice_demo_mode';
+const ENGINE_STORAGE_KEY = 'css_voice_demo_engine';
+const DIALECT_STORAGE_KEY = 'css_voice_demo_dialect';
+const AUDIO_STORAGE_KEY = 'css_voice_demo_audio';
+const MIN_UTTERANCE_SAMPLES = 4800; // 300 ms at 16 kHz
+const VAD_FRAME_SAMPLES = 512; // one Silero v5 frame = 32 ms at 16 kHz
+const ECHO_CLEAN_FRAMES = 3; // ~100 ms of clear speech in a pause counts as the user
+const ECHO_PRE_ROLL_FRAMES = 6; // ~190 ms kept before that point
+// Talking over the assistant in 'speaker' mode (see EchoDetector and trackTalkOver).
+const TALK_OVER_MIN_BANDS = 8; // frequency bands that neither echo nor room noise explain
+const TALK_OVER_FRAMES = 3; // ~100 ms of that before the output is muted
+const DETECTOR_TICK_MS = 32;
+const VERIFY_MIN_BANDS = 6; // bands above echo and noise that count as the caller's voice during the check
+// Barge-in that feels human: on a suspicion the answer is turned down, not stopped. It is cut only after
+// CUT_VOICE_MS of the caller's voice (about two words), so a "mhm" or "ja" never cuts it.
+const DUCK_LEVEL = 0.3;
+const CUT_VOICE_MS = 600;
+const VERIFY_QUIET_MS = 400; // no voice this long during the check: echo or a backchannel, back to full volume
+const ECHO_ONLY_VOICE_MS = 100; // less voice than this during a check: it was our own echo (detector gets stricter)
+const REWIND_AFTER_DUCK_MS = 300; // ducked at least this long: repeat a little, the caller may have missed words
+const RESUME_BACKOFF_MS = 250; // repeated after a wrong suspicion so no syllable is lost
+const TALK_OVER_GAP_MS = 120; // pause between sentences once talking over works
+// Turn-taking (protocol v2): think at the first pause, talk only once the turn is confirmed.
+const VAD_REDEMPTION_MS = 1100; // the VAD's own end of speech; always after our commit (max 1000 ms)
+const SNAPSHOT_SILENCE_MS = 300; // silence after which the utterance so far is sent as a snapshot (final: false)
+const DEFAULT_HOLD_MS = 550; // commit after this much silence unless the server suggested a hold (`endpoint`)
+const MIN_HOLD_MS = 300;
+const MAX_HOLD_MS = 1000;
+const RESUME_SPEECH_FRAMES = 3; // ~100 ms of speech after a snapshot: the caller goes on (`resume`)
+const MIN_SPEECH_FRAMES = 9; // ~280 ms, as the VAD's minSpeechMs: shorter is a misfire
+const PRE_ROLL_KEEP_FRAMES = 10; // ~300 ms kept before the first word (the VAD's preSpeechPadMs)
+const ACK_WAIT_MS = 0; // at commit: one short dialect "mhm" unless a `say` is already there (first sound ~0.55 s: commit hold 550 ms). The answer comes >= 1 s after commit (STT of the last piece + harness), so waiting longer only adds silence
+const FILLER_NO_REPEAT = 3; // a filler clip id is not used again within this many fillers
+
+/** One utterance of the caller, from the first speech frame on (see trackTurnTaking). */
+interface Utterance {
+  frames: Float32Array[]; // 16 kHz, 512-sample frames, pre-roll included
+  speechFrames: number;
+  silentFrames: number;
+  realStarted: boolean; // ~280 ms of speech: it counts (else a misfire)
+  phase: 'speaking' | 'held' | 'committed';
+  turn: number | null; // set at the first snapshot
+  speechSinceSnap: number;
+  ignored: boolean; // e.g. a backchannel ("mhm") during the answer
+}
+
+interface FillerClipBuffer {
+  id: string;
+  text: string;
+  buffer: AudioBuffer;
+}
+
+/** What the user had heard of the assistant's answer when it was cut off. */
+interface HeardSnapshot {
+  turn: number | null;
+  text: string;
+  spokenMs: number;
+}
+
+/** 'speaker' = normal media playback on the loudspeaker; 'call' = phone call mode with echo cancellation. */
+export type AudioMode = 'speaker' | 'call';
+const FALLBACK_INTRO_TEXT =
+  'Sie sprechen mit einem KI-Assistenten der CSS, nicht mit einem Menschen. Allgemeine Informationen, keine verbindliche Auskunft.';
+const INTRO_FALLBACK_TIMEOUT_MS = 3000;
+const INTRO_NO_AUDIO_DURATION_MS = 5000;
+const RENDERABLE_CARD_TYPES = new Set([
+  'cost_split',
+  'progress',
+  'key_facts',
+  'flow',
+  'sources',
+  'line_chart',
+]);
+
+@Injectable({ providedIn: 'root' })
+export class VoiceSessionService implements OnDestroy {
+  private readonly playback = inject(AudioPlaybackService);
+
+  readonly started = signal(false);
+  readonly starting = signal(false);
+  readonly connected = signal(false);
+  readonly muted = signal(false);
+  readonly micAvailable = signal(false);
+
+  readonly mode = signal<AssistantMode>(this.loadSavedMode());
+  readonly engine = signal<EngineName>(this.loadEngine());
+  readonly dialect = signal<Dialect>(this.loadDialect());
+  /** Standard German of the sentence being spoken (harness engine sends it as `text_de`); captions show the dialect. */
+  readonly captionTextDe = signal<string | null>(null);
+  readonly audioMode = signal<AudioMode>(this.loadAudioMode());
+  readonly readyInfo = signal<ReadyMessage | null>(null);
+  readonly lastError = signal<string | null>(null);
+
+  readonly cards = signal<StageCard[]>([]);
+  readonly visibleCards = computed(() =>
+    this.cards().filter((c) => RENDERABLE_CARD_TYPES.has(c.type))
+  );
+  readonly statusText = signal<string | null>(null);
+  readonly captionState = signal<CaptionStripState>({
+    resetKey: 0,
+    role: 'empty',
+    userText: '',
+    words: [],
+    activeWordId: null,
+  });
+
+  readonly introPhase = signal<IntroPhase>('idle');
+  readonly introText = signal<string>('');
+  /** Length of the spoken intro, set when it starts playing (null before that). */
+  readonly introAudioMs = signal<number | null>(null);
+  readonly isIntroActive = signal(false);
+
+  readonly isUserSpeaking = signal(false);
+  readonly isThinking = signal(false);
+
+  readonly orbState = computed<VoiceOrbState>(() => {
+    if (this.playback.isSpeaking()) {
+      return 'speaking';
+    }
+    if (this.isUserSpeaking()) {
+      return 'listening';
+    }
+    if (this.isThinking()) {
+      return 'thinking';
+    }
+    return 'idle';
+  });
+
+  readonly hasCards = computed(() => this.visibleCards().length > 0);
+
+  private ws: WebSocket | null = null;
+  private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+  private shouldReconnect = false;
+
+  private vad: MicVAD | null = null;
+  /** The microphone being set up, so that only one is (see ensureVad). */
+  private vadInit: Promise<void> | null = null;
+  /** Counts sessions: work of a session that was stopped meanwhile is dropped (see stopSession). */
+  private sessionGen = 0;
+  /** `lastError` holds the error of a turn (not of the microphone or the link). */
+  private turnError = false;
+  private micLevelSmoothed = 0;
+
+  private helloSent = false;
+  private introStarted = false;
+  private introFallbackTimer: ReturnType<typeof setTimeout> | null = null;
+  private pendingIntro: { text: string; audio: string | null } | null = null;
+  private utteranceStartedDuringIntro = false;
+  private micDescription = '';
+  private micStat = { frames: 0, maxProb: 0, maxRms: 0, speechFrames: 0 };
+  private micStatLines = 0;
+
+  // Echo guard state ('speaker' mode), see trackEchoGuard.
+  private segmentSuspect = false;
+  private cleanSpeechFrames = 0;
+  private framesSinceClean: number | null = null;
+
+  // Talk-over state ('speaker' mode), see trackTalkOver.
+  private detector: EchoDetector | null = null;
+  private micNodes: AudioNode[] = [];
+  private talkOverStreak = 0;
+  /** A talk-over check in progress: the answer is ducked; `heard` = what was played at full volume. */
+  private verify: { startedAt: number; voiceMs: number; lastVoiceAt: number; heard: HeardSnapshot } | null = null;
+  private detectorTimer: ReturnType<typeof setInterval> | null = null;
+  private lastSpeechProb = 0;
+  private gapReduced = false;
+  private peakExcess = 0;
+
+  // Turn-taking state (protocol v2), see trackTurnTaking.
+  private utterance: Utterance | null = null;
+  private preRoll: Float32Array[] = [];
+  private holdMs = new Map<number, number>(); // turn -> hold suggested by the server (`endpoint`)
+  private sayTurns = new Set<number>(); // turns for which a `say` has arrived
+  private cancelledTurns = new Set<number>(); // `cancel` without reason: later `say`s of the turn are dropped
+  private committedUtterance: { turn: number; frames: Float32Array[] } | null = null; // until its first `say`
+  private fillers: Record<string, FillerClipBuffer[]> = {};
+  private fillerPackSeq = 0; // packs decode asynchronously: only the newest one (the current dialect) is kept
+  private recentFillerIds: string[] = [];
+  private fillerTurn: number | null = null; // the turn that already got its one ack
+  private ackTimer: ReturnType<typeof setTimeout> | null = null;
+
+  private playingSay: { turn: number; seq: number } | null = null; // for `playback` reports to the engine
+
+  private turnCounter = 0;
+  private activeTurn: number | null = null;
+  private serverDoneForTurn = true;
+  private cardsTurn: number | null = null;
+  private typedCaptionTurn: number | null = null;
+
+  private captionResetSeq = 0;
+  private captionWordIdSeq = 0;
+  private assistantCaptionTurn: number | null = null;
+  private wordTimers: ReturnType<typeof setTimeout>[] = [];
+  private pendingChunkWords: { word: CaptionWord; turn: number; atMs: number }[] = [];
+  private chunkStartedAt = 0;
+  private karaokePausedElapsed: number | null = null;
+
+  constructor() {
+    this.playback.onQueueIdle(() => {
+      if (this.serverDoneForTurn) {
+        this.isThinking.set(false);
+      }
+    });
+    this.playback.onStop(() => {
+      this.clearWordTimers(false);
+      this.verify = null;
+      this.talkOverStreak = 0;
+      this.karaokePausedElapsed = null;
+    });
+  }
+
+  getAudioLevel(): number {
+    const state = this.orbState();
+    if (state === 'speaking') {
+      return this.playback.getOutputLevel();
+    }
+    if (state === 'listening' || (!this.muted() && this.micAvailable())) {
+      return this.micLevelSmoothed;
+    }
+    return 0;
+  }
+
+  async startSession(): Promise<void> {
+    if (this.started() || this.starting()) {
+      return;
+    }
+    // stopSession() during the start (permission prompt, model loading) ends this start.
+    const session = this.sessionGen;
+    this.starting.set(true);
+    this.lastError.set(null);
+
+    // 1. Synchronously create/resume AudioContext inside user gesture
+    const ctx = this.playback.ensureContext();
+
+    // 2. Open WebSocket
+    this.shouldReconnect = true;
+    this.connectWebSocket();
+
+    // 3. Request mic & initialize VAD
+    let failure: unknown = null;
+    try {
+      await this.ensureVad(ctx);
+    } catch (err) {
+      failure = err;
+    }
+    if (session !== this.sessionGen) {
+      return; // stopped meanwhile: stopSession() has reset everything
+    }
+    if (failure) {
+      this.reportMicError(failure);
+      this.micAvailable.set(false);
+      this.muted.set(true);
+    } else {
+      this.micAvailable.set(true);
+      this.muted.set(false);
+    }
+    this.started.set(true);
+    this.starting.set(false);
+    this.flushPendingIntro();
+  }
+
+  /** One microphone at a time: a second call while one is being set up waits for that one. */
+  private ensureVad(ctx: AudioContext): Promise<void> {
+    if (this.vad) {
+      return Promise.resolve();
+    }
+    if (!this.vadInit) {
+      this.vadInit = this.initVad(ctx).finally(() => {
+        this.vadInit = null;
+      });
+    }
+    return this.vadInit;
+  }
+
+  async toggleMute(): Promise<void> {
+    if (!this.started()) {
+      return; // before the session runs (start prompt, startup) the microphone is not touched
+    }
+    if (!this.vad) {
+      const session = this.sessionGen;
+      const ctx = this.playback.ensureContext();
+      try {
+        await this.ensureVad(ctx);
+        if (session !== this.sessionGen) {
+          return;
+        }
+        this.micAvailable.set(true);
+        this.muted.set(false);
+        this.lastError.set(null);
+      } catch (err) {
+        if (session !== this.sessionGen) {
+          return;
+        }
+        this.reportMicError(err);
+        this.muted.set(true);
+      }
+      return;
+    }
+
+    if (this.muted()) {
+      try {
+        await this.vad.start();
+        this.muted.set(false);
+      } catch (err) {
+        this.reportMicError(err);
+      }
+    } else {
+      try {
+        await this.vad.pause();
+      } catch {
+        // Ignore pause errors
+      }
+      this.muted.set(true);
+      this.isUserSpeaking.set(false);
+      this.micLevelSmoothed = 0;
+    }
+  }
+
+  setMode(newMode: AssistantMode): void {
+    if (this.mode() === newMode) {
+      return;
+    }
+    this.mode.set(newMode);
+    try {
+      localStorage.setItem(MODE_STORAGE_KEY, newMode);
+    } catch {
+      // Ignore storage errors
+    }
+    this.sendConfig();
+  }
+
+  /** DEV / dialect chip: engine and caller dialect for this connection (protocol v2 `config`). */
+  setEngine(engine: EngineName): void {
+    if (this.engine() === engine) {
+      return;
+    }
+    this.engine.set(engine);
+    this.store(ENGINE_STORAGE_KEY, engine);
+    this.sendConfig();
+  }
+
+  setDialect(dialect: Dialect): void {
+    if (this.dialect() === dialect) {
+      return;
+    }
+    this.dialect.set(dialect);
+    this.store(DIALECT_STORAGE_KEY, dialect);
+    this.sendConfig();
+  }
+
+  /**
+   * Engine and dialect are sent only when chosen in this browser (address, saved choice or chip); otherwise the
+   * server's ENGINE / DIALECT settings apply and `ready` tells us which (a fresh browser must not switch a
+   * server started with ENGINE=harness back to legacy).
+   */
+  private sendConfig(): void {
+    const msg: Record<string, string> = { type: 'config', mode: this.mode() };
+    if (this.chosen('engine', ENGINE_STORAGE_KEY)) {
+      msg['engine'] = this.engine();
+    }
+    if (this.chosen('dialect', DIALECT_STORAGE_KEY)) {
+      msg['dialect'] = this.dialect();
+    }
+    this.sendJson(msg);
+  }
+
+  /** True if `?param=` is in the address or a choice is saved under `key`. */
+  private chosen(param: string, key: string): boolean {
+    if (new URLSearchParams(location.search).get(param)) {
+      return true;
+    }
+    try {
+      return localStorage.getItem(key) !== null;
+    } catch {
+      return false;
+    }
+  }
+
+  private store(key: string, value: string): void {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  sendTypedMessage(rawText: string): void {
+    const text = rawText.trim();
+    if (!text) {
+      return;
+    }
+
+    if (!this.started()) {
+      this.playback.ensureContext();
+      this.shouldReconnect = true;
+      if (!this.ws) {
+        this.connectWebSocket();
+      }
+      this.started.set(true);
+    }
+
+    if (this.isIntroActive()) {
+      this.playback.stopAll();
+      this.finishIntro();
+    } else if (this.isTurnRunning()) {
+      this.triggerBargeIn();
+    }
+
+    const turn = ++this.turnCounter;
+    this.playback.resetSpoken();
+    this.activeTurn = turn;
+    this.serverDoneForTurn = false;
+    this.typedCaptionTurn = turn;
+    this.cards.set([]);
+    this.cardsTurn = null;
+    this.statusText.set(null);
+    this.isThinking.set(true);
+
+    this.setUserCaption(text);
+    this.sendJson({ type: 'text', turn, text });
+  }
+
+  resetConversation(): void {
+    this.playback.stopAll();
+    if (this.isIntroActive()) {
+      this.finishIntro();
+    }
+    this.activeTurn = null;
+    this.serverDoneForTurn = true;
+    this.cardsTurn = null;
+    this.typedCaptionTurn = null;
+    this.cards.set([]);
+    this.clearCaptions();
+    this.statusText.set(null);
+    this.isThinking.set(false);
+    this.lastError.set(null);
+    this.sendJson({ type: 'reset' });
+  }
+
+  /**
+   * Whether sound can start without a press on the page now. Safari keeps an AudioContext made
+   * outside a press suspended even after earlier presses; then the element asks for one.
+   */
+  canStartWithoutTap(): boolean {
+    return this.playback.ensureContext().state === 'running';
+  }
+
+  /**
+   * Ends the session: the microphone, the link to the server and every sound stop, and the
+   * next startSession() begins afresh (the element calls this when it is closed).
+   */
+  stopSession(): void {
+    // A start still waiting for the microphone or the detector ends without taking them.
+    this.sessionGen++;
+    this.ngOnDestroy();
+    // Nothing of this conversation may reach the next one (a reopened element sends anew).
+    this.clearAckTimer();
+    this.activeTurn = null;
+    this.serverDoneForTurn = true;
+    this.cardsTurn = null;
+    this.typedCaptionTurn = null;
+    this.committedUtterance = null;
+    this.utterance = null;
+    this.preRoll = [];
+    this.holdMs.clear();
+    this.sayTurns.clear();
+    this.cancelledTurns.clear();
+    this.fillerTurn = null;
+    this.playingSay = null;
+    this.verify = null;
+    this.talkOverStreak = 0;
+    this.utteranceStartedDuringIntro = false;
+    this.segmentSuspect = false;
+    this.lastError.set(null);
+    this.turnError = false;
+    for (const node of this.micNodes) {
+      try {
+        node.disconnect();
+      } catch {
+        // Ignore
+      }
+    }
+    this.micNodes = [];
+    this.detector = null;
+    this.gapReduced = false;
+    this.muted.set(false);
+    this.introAudioMs.set(null);
+    this.micAvailable.set(false);
+    this.isUserSpeaking.set(false);
+    this.isThinking.set(false);
+    this.connected.set(false);
+    this.cards.set([]);
+    this.clearCaptions();
+    this.statusText.set(null);
+    this.introPhase.set('idle');
+    this.isIntroActive.set(false);
+    this.helloSent = false;
+    this.introStarted = false;
+    this.pendingIntro = null;
+    this.micLevelSmoothed = 0;
+    this.started.set(false);
+    this.starting.set(false);
+  }
+
+  ngOnDestroy(): void {
+    this.shouldReconnect = false;
+    this.clearIntroFallbackTimer();
+    this.clearWordTimers(false);
+    if (this.reconnectTimer !== null) {
+      clearTimeout(this.reconnectTimer);
+      this.reconnectTimer = null;
+    }
+    this.playback.stopAll();
+    if (this.ws) {
+      this.ws.close();
+      this.ws = null;
+    }
+    if (this.vad) {
+      void this.vad.destroy();
+      this.vad = null;
+    }
+    if (this.detectorTimer !== null) {
+      clearInterval(this.detectorTimer);
+      this.detectorTimer = null;
+    }
+  }
+
+  private async initVad(ctx: AudioContext): Promise<void> {
+    const session = this.sessionGen;
+    const callMode = this.audioMode() === 'call';
+    const requestMic = async (): Promise<MediaStream> => {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw new Error(
+          'Dieser Browser gibt kein Mikrofon frei. Bitte die Seite über https in Chrome oder Samsung Internet öffnen (nicht in einer In-App-Ansicht).'
+        );
+      }
+      // 'speaker' (default): ask for the raw microphone. With every voice-processing effect off,
+      // Android keeps the phone in normal media mode: playback on the regular loudspeaker at media
+      // volume. Asking for echo cancellation switches Android into call mode (earpiece, call volume).
+      // The price is that the phone no longer removes the assistant's own voice from the microphone;
+      // see the echo guard below.
+      // 'call': the phone's echo cancellation, for comparison (DEV sheet).
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: callMode,
+          noiseSuppression: callMode,
+          autoGainControl: callMode,
+        },
+      });
+      if (!callMode) {
+        return stream;
+      }
+      // In call mode Chrome on Android offers the loudspeaker as the input device "Speakerphone".
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const speakerphone = devices.find(
+          (d) => d.kind === 'audioinput' && /speakerphone|lautsprecher/i.test(d.label)
+        );
+        const current = stream.getAudioTracks()[0]?.getSettings().deviceId;
+        if (speakerphone && speakerphone.deviceId !== current) {
+          const routed = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              deviceId: { exact: speakerphone.deviceId },
+              echoCancellation: true,
+              noiseSuppression: true,
+              autoGainControl: true,
+            },
+          });
+          stream.getTracks().forEach((track) => track.stop());
+          return routed;
+        }
+      } catch {
+        // Keep the default call-mode stream.
+      }
+      return stream;
+    };
+
+    // Pauses between spoken sentences are the listening windows of the echo guard.
+    this.playback.setChunkGapMs(callMode ? 0 : this.echoMarginMs() + 200);
+
+    // Ask for the microphone first, right after the tap, so the permission prompt
+    // appears immediately and a refusal is not mistaken for a model loading problem.
+    let pendingStream: MediaStream | null = await requestMic();
+    try {
+      const track = pendingStream.getAudioTracks()[0];
+      const st = track?.getSettings();
+      this.micDescription =
+        `${track?.label ?? 'unknown'}; echoFilter=${st?.echoCancellation} noiseFilter=${st?.noiseSuppression} ` +
+        `gain=${st?.autoGainControl} ${st?.sampleRate ?? '?'}Hz${track?.muted ? ' TRACK MUTED' : ''}`;
+    } catch {
+      // diagnosis only
+    }
+    const getMicStream = async (): Promise<MediaStream> => {
+      const stream = pendingStream ?? (await requestMic());
+      pendingStream = null;
+      return callMode ? stream : this.attachEchoDetector(ctx, stream);
+    };
+
+    // vad-web is a CommonJS package: depending on the bundler the class sits on the
+    // module itself or on its default export.
+    const vadModule = (await import('@ricky0123/vad-web')) as unknown as {
+      MicVAD?: typeof MicVAD;
+      default?: { MicVAD?: typeof MicVAD };
+    };
+    const MicVADClass = vadModule.MicVAD ?? vadModule.default?.MicVAD;
+    if (!MicVADClass) {
+      pendingStream?.getTracks().forEach((track) => track.stop());
+      throw new Error('Spracherkennung (VAD) konnte nicht geladen werden.');
+    }
+
+    let vad: MicVAD;
+    try {
+      vad = await this.newVad(MicVADClass, ctx, getMicStream);
+    } catch (err) {
+      // The microphone was granted but the detector failed: let the microphone go.
+      pendingStream?.getTracks().forEach((track) => track.stop());
+      throw err;
+    }
+    if (session !== this.sessionGen) {
+      // The session was stopped while the detector loaded: it must not keep the microphone.
+      void vad.destroy();
+      pendingStream?.getTracks().forEach((track) => track.stop());
+      throw new Error('session stopped');
+    }
+    this.vad = vad;
+    if (new URLSearchParams(location.search).has('debug')) {
+      // test hook: lets an automated browser test trigger a talk-over check by hand
+      (window as unknown as { __voice?: VoiceSessionService }).__voice = this;
+    }
+    this.debugLog(
+      `audio: mode=${this.audioMode()} echoMargin=${Math.round(this.echoMarginMs())}ms ` +
+        `outputLatency=${Math.round(this.playback.outputLatencySec() * 1000)}ms mic="${this.micDescription}"`
+    );
+  }
+
+  /** The speech detector on the microphone, with the settings of this session. */
+  private newVad(
+    MicVADClass: typeof MicVAD,
+    ctx: AudioContext,
+    getMicStream: () => Promise<MediaStream>
+  ): Promise<MicVAD> {
+    return MicVADClass.new({
+      model: 'v5',
+      // Absolute: the element is shown on pages at several depths (/element/, /web/voice-agent/, /mobile/).
+      baseAssetPath: '/assets/vad/',
+      onnxWASMBasePath: '/assets/onnx/',
+      audioContext: ctx,
+      startOnLoad: true,
+      positiveSpeechThreshold: 0.52,
+      negativeSpeechThreshold: 0.35,
+      minSpeechMs: 280,
+      redemptionMs: VAD_REDEMPTION_MS, // our own end of turn (snapshot, commit) runs earlier, see trackTurnTaking
+      preSpeechPadMs: 300,
+      submitUserSpeechOnPause: false,
+      ortConfig: (ort) => {
+        ort.env.logLevel = 'error';
+        ort.env.wasm.numThreads = 1;
+      },
+      getStream: getMicStream,
+      resumeStream: getMicStream,
+      onFrameProcessed: (probs, frame) => {
+        this.lastSpeechProb = probs.isSpeech;
+        let sumSq = 0;
+        for (let i = 0; i < frame.length; i++) {
+          sumSq += frame[i] * frame[i];
+        }
+        const rms = Math.sqrt(sumSq / Math.max(1, frame.length));
+        this.noteMicFrame(probs.isSpeech, rms);
+        const copy = frame.slice();
+        this.preRoll.push(copy);
+        if (this.preRoll.length > PRE_ROLL_KEEP_FRAMES) {
+          this.preRoll.shift();
+        }
+        if (this.muted()) {
+          this.micLevelSmoothed = 0;
+          return;
+        }
+        this.utterance?.frames.push(copy);
+        if (this.isIntroActive()) {
+          this.micLevelSmoothed = 0;
+          return;
+        }
+        this.trackEchoGuard(probs.isSpeech);
+        if (this.verify && !this.detector) {
+          this.updateVerify(probs.isSpeech >= 0.6); // call mode: the browser removes the echo, speech is the caller
+        }
+        this.trackTurnTaking(probs.isSpeech);
+        const normalized = Math.min(1, rms * 5.2);
+        this.micLevelSmoothed = this.micLevelSmoothed * 0.65 + normalized * 0.35;
+      },
+      onSpeechStart: () => {
+        if (this.muted()) {
+          return;
+        }
+        this.beginUtterance();
+        if (this.isIntroActive()) {
+          this.utteranceStartedDuringIntro = true;
+          return;
+        }
+        this.utteranceStartedDuringIntro = false;
+        // Echo guard: speech that starts while the assistant is audible is most likely the
+        // assistant itself coming back through the loudspeaker.
+        this.cleanSpeechFrames = 0;
+        this.framesSinceClean = null;
+        this.segmentSuspect =
+          this.audioMode() === 'speaker' && this.playback.quietForMs() < this.echoMarginMs();
+        // Only show listening immediately when assistant isn't actively talking/working.
+        // While assistant is speaking or running, wait for confirmed onSpeechRealStart
+        // to avoid loudspeaker self-interruption.
+        if (!this.segmentSuspect && !this.isTurnRunning()) {
+          this.isUserSpeaking.set(true);
+        }
+        if (!this.segmentSuspect && this.playback.isFillerPlaying()) {
+          this.playback.stopFiller(); // the caller speaks: a filler stops at once
+        }
+      },
+      onSpeechRealStart: () => {
+        // Decided by the utterance itself (see trackTurnTaking -> realStart), also for an utterance that
+        // begins inside a VAD segment after a commit.
+      },
+      onVADMisfire: () => {
+        if (this.utterance?.phase === 'held') {
+          // a snapshot of it was sent already: the server holds the turn open until a commit
+          this.endUtterance();
+          return;
+        }
+        this.utterance = null;
+        this.utteranceStartedDuringIntro = false;
+        this.segmentSuspect = false;
+        this.framesSinceClean = null;
+        this.isUserSpeaking.set(false);
+      },
+      onSpeechEnd: () => this.endUtterance(),
+    });
+  }
+
+  /** ~280 ms of speech in the current utterance (what the VAD's onSpeechRealStart used to signal). */
+  private realStart(): void {
+    if (this.muted()) {
+      return;
+    }
+    if (this.isIntroActive() || this.utteranceStartedDuringIntro) {
+      this.utteranceStartedDuringIntro = true;
+      return;
+    }
+    if (this.segmentSuspect) {
+      return; // decided frame by frame in trackEchoGuard
+    }
+    this.isUserSpeaking.set(true);
+    this.mergeCommitted();
+    this.bargeInOrCheck();
+  }
+
+  /**
+   * The caller goes on after a commit, before any answer was spoken ("Mini Franchise isch 300 … und d Rächnig
+   * 1000"): drop the early work and treat everything as one utterance (one new turn).
+   */
+  private mergeCommitted(): void {
+    const pending = this.committedUtterance;
+    this.committedUtterance = null;
+    const u = this.utterance;
+    if (!u || !pending || pending.turn !== this.activeTurn || this.sayTurns.has(pending.turn)) {
+      return;
+    }
+    u.frames = [...pending.frames, ...u.frames];
+    this.debugLog(`turn: caller went on after the commit of turn ${pending.turn}, one utterance`);
+    this.triggerBargeIn({ turn: pending.turn, text: '', spokenMs: 0 });
+  }
+
+  /**
+   * Diagnosis: for the first minute, one line every 10 s with what the microphone delivered and
+   * what the speech detector made of it; later only when a speech segment does not end.
+   */
+  private noteMicFrame(speechProb: number, rms: number): void {
+    this.micStat.frames++;
+    this.micStat.maxProb = Math.max(this.micStat.maxProb, speechProb);
+    this.micStat.maxRms = Math.max(this.micStat.maxRms, rms);
+    this.micStat.speechFrames += speechProb >= 0.52 ? 1 : 0;
+    if (this.micStat.frames < 312) {
+      return; // ~10 s of 32 ms frames
+    }
+    const s = this.micStat;
+    const stuck = s.speechFrames > 280; // speech almost the whole time: room noise or echo
+    if (this.micStatLines < 6 || stuck) {
+      this.micStatLines++;
+      this.debugLog(
+        `mic: 10 s peak level=${(20 * Math.log10(s.maxRms + 1e-9)).toFixed(0)}dBFS ` +
+          `max speech=${s.maxProb.toFixed(2)} speech frames=${s.speechFrames}/${s.frames}` +
+          `${stuck ? ' (speech never pauses)' : ''}${this.muted() ? ' muted' : ''}`
+      );
+    }
+    this.micStat = { frames: 0, maxProb: 0, maxRms: 0, speechFrames: 0 };
+  }
+
+  /**
+   * How long after the last sound left the app the microphone may still hear it:
+   * output latency of the device plus input latency, VAD framing and room tail.
+   */
+  private echoMarginMs(): number {
+    const latencySec = this.playback.outputLatencySec();
+    const latencyMs = latencySec > 0 ? latencySec * 1000 : 120;
+    return Math.min(400, Math.max(40, latencyMs)) + 300;
+  }
+
+  /**
+   * Echo guard for 'speaker' mode, called for every 32 ms microphone frame.
+   * A speech segment that began while the assistant was audible stays "suspect". It is accepted
+   * as the user's voice only when clear speech continues after the assistant has been silent for
+   * longer than the echo margin, i.e. in a pause between sentences or after the answer.
+   */
+  private trackEchoGuard(speechProb: number): void {
+    if (this.framesSinceClean !== null) {
+      this.framesSinceClean++;
+    }
+    if (!this.segmentSuspect) {
+      return;
+    }
+    if (speechProb >= 0.6 && this.playback.quietForMs() > this.echoMarginMs()) {
+      if (++this.cleanSpeechFrames >= ECHO_CLEAN_FRAMES) {
+        this.segmentSuspect = false;
+        this.cleanSpeechFrames = 0;
+        this.framesSinceClean = ECHO_CLEAN_FRAMES;
+        this.isUserSpeaking.set(true);
+        this.debugLog(
+          `echo-guard: user speech accepted ${Math.round(this.playback.quietForMs())} ms after output` +
+            (this.isTurnRunning() ? ' -> barge-in check' : '')
+        );
+        this.bargeInOrCheck();
+      }
+    } else if (speechProb < 0.35 || this.playback.quietForMs() === 0) {
+      this.cleanSpeechFrames = 0;
+    }
+  }
+
+  /**
+   * Hooks the echo detector to the microphone. With ?echosim=<gain> in the address the assistant's
+   * own output is mixed into the microphone (150 ms late), to test without a real loudspeaker.
+   */
+  private attachEchoDetector(ctx: AudioContext, stream: MediaStream): MediaStream {
+    for (const node of this.micNodes) {
+      try {
+        node.disconnect();
+      } catch {
+        // Ignore
+      }
+    }
+    this.micNodes = [];
+    let micStream = stream;
+    try {
+      const simGain = Number(new URLSearchParams(location.search).get('echosim') ?? 0);
+      const tap = this.playback.getOutputTap();
+      if (simGain > 0 && tap) {
+        const mix = ctx.createMediaStreamDestination();
+        const rawMic = ctx.createMediaStreamSource(stream);
+        const delay = ctx.createDelay(1);
+        delay.delayTime.value = 0.15;
+        const gain = ctx.createGain();
+        gain.gain.value = simGain;
+        rawMic.connect(mix);
+        tap.connect(delay);
+        delay.connect(gain);
+        gain.connect(mix);
+        this.micNodes.push(mix, rawMic, delay, gain);
+        micStream = mix.stream;
+      }
+      const ref = this.playback.getReferenceAnalyser();
+      if (ref) {
+        const source = ctx.createMediaStreamSource(micStream);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = ref.fftSize;
+        analyser.smoothingTimeConstant = 0;
+        source.connect(analyser);
+        this.micNodes.push(source, analyser);
+        if (this.detector) {
+          this.detector.setMicAnalyser(analyser);
+        } else {
+          this.detector = new EchoDetector(ref, analyser, ctx.sampleRate);
+        }
+        // Own clock: microphone frames arrive in bursts on a busy phone, the comparison must not.
+        if (this.detectorTimer === null) {
+          this.detectorTimer = setInterval(() => this.detectorTick(), DETECTOR_TICK_MS);
+        }
+      }
+    } catch (err) {
+      console.warn('echo detector unavailable', err);
+      this.detector = null;
+    }
+    return micStream;
+  }
+
+  private detectorTick(): void {
+    const speechProb = this.muted() ? 0 : this.lastSpeechProb;
+    const excess = this.runDetector(speechProb);
+    if (this.muted() || this.isIntroActive()) {
+      return;
+    }
+    this.trackTalkOver(speechProb, excess);
+  }
+
+  /** Runs the echo detector once; returns the bands only a voice in the room explains. */
+  private runDetector(speechProb: number): number {
+    if (!this.detector) {
+      return 0;
+    }
+    const quiet = this.playback.quietForMs();
+    const learn =
+      quiet < 500 && !this.playback.isPaused() && this.verify === null && !this.isUserSpeaking();
+    const roomQuiet = quiet > 800 && speechProb < 0.2 && !this.isUserSpeaking();
+    const excess = this.detector.process(learn, roomQuiet);
+    if (!this.gapReduced && this.detector.calibrated()) {
+      this.gapReduced = true;
+      this.playback.setChunkGapMs(TALK_OVER_GAP_MS);
+      this.debugLog(`talk-over: ready (${this.detector.describe()})`);
+    }
+    return excess;
+  }
+
+  /**
+   * Talking over the assistant in 'speaker' mode, called for every 32 ms microphone frame.
+   * 1. While the assistant is audible, the echo detector reports sound that is neither our own
+   *    echo nor room noise. After ~100 ms of that plus speech, the output is muted at once.
+   * 2. In the silence that follows, the voice must go on. Then the answer is cut for good and the
+   *    server is told what had been heard up to the mute. If the voice does not go on, it was our
+   *    own echo: the answer resumes and the detector gets stricter.
+   */
+  private trackTalkOver(speechProb: number, excess: number): void {
+    const detector = this.detector;
+    if (this.verify) {
+      // The voice is still playing (ducked): count only bands that neither its echo nor the room explain.
+      // Before calibration (no coupling learned yet) the check was started by speech that began in a pause, so
+      // the speech detector alone decides.
+      const calibrated = !!detector && detector.calibrated();
+      this.updateVerify(speechProb >= 0.6 && (!calibrated || excess >= VERIFY_MIN_BANDS));
+      return;
+    }
+    if (!detector || !detector.calibrated()) {
+      return;
+    }
+    const audible = this.playback.quietForMs() < this.echoMarginMs();
+    if (!audible || this.playback.isPaused() || !this.isTurnRunning()) {
+      this.talkOverStreak = 0;
+      return;
+    }
+    this.peakExcess = Math.max(this.peakExcess, excess);
+    if (excess >= TALK_OVER_MIN_BANDS && speechProb >= 0.5) {
+      this.talkOverStreak++;
+    } else {
+      this.talkOverStreak = 0;
+    }
+    if (this.talkOverStreak >= TALK_OVER_FRAMES) {
+      this.beginTalkOverCheck(excess);
+    }
+  }
+
+  /**
+   * Talk-over suspected: turn the answer down to DUCK_LEVEL (the caller still hears it), remember what was heard
+   * at full volume, then let updateVerify decide. Speaker mode: raised by trackTalkOver from the echo detector.
+   * Every mode: the caller's speech starts while the answer is playing (see bargeInOrCheck).
+   */
+  private beginTalkOverCheck(excess: number): void {
+    if (this.verify) {
+      return;
+    }
+    this.talkOverStreak = 0;
+    const heard = this.heardSnapshot();
+    this.playback.duck(DUCK_LEVEL);
+    this.detector?.markSuspicion();
+    const now = performance.now();
+    this.verify = { startedAt: now, voiceMs: 0, lastVoiceAt: now, heard };
+    this.debugLog(`talk-over: ducked after ${heard.spokenMs} ms (${excess} bands), checking`);
+  }
+
+  /** One ~32 ms step of a talk-over check. `voice`: this frame holds the caller's voice. */
+  private updateVerify(voice: boolean): void {
+    const v = this.verify;
+    if (!v) {
+      return;
+    }
+    const now = performance.now();
+    if (!this.playback.isBusy()) {
+      // The answer ended during the check: nothing left to cut; the caller's speech is an ordinary utterance.
+      this.verify = null;
+      this.playback.duck(1);
+      return;
+    }
+    if (voice) {
+      v.voiceMs += DETECTOR_TICK_MS;
+      v.lastVoiceAt = now;
+    }
+    if (v.voiceMs >= CUT_VOICE_MS) {
+      // Real speech (about two words): cut the answer; the server learns what had been heard before the duck.
+      if (this.segmentSuspect) {
+        // keep the caller's part of the running speech segment, from the suspicion onwards
+        this.segmentSuspect = false;
+        this.framesSinceClean = Math.round((now - v.startedAt) / 32) + TALK_OVER_FRAMES;
+      }
+      this.cleanSpeechFrames = 0;
+      this.isUserSpeaking.set(true);
+      this.debugLog(`talk-over: confirmed (${v.voiceMs} ms of voice), answer cut after ${v.heard.spokenMs} ms`);
+      this.triggerBargeIn(v.heard);
+      return;
+    }
+    if (now - v.lastVoiceAt < VERIFY_QUIET_MS) {
+      return;
+    }
+    // No more voice: our own echo (no voice at all) or a short "mhm" / "ja" (some voice). The answer goes on.
+    this.verify = null;
+    const echo = v.voiceMs < ECHO_ONLY_VOICE_MS;
+    if (echo) {
+      this.detector?.falseAlarm();
+    } else if (this.utterance) {
+      this.utterance.ignored = true; // a backchannel is not a turn
+    }
+    this.isUserSpeaking.set(false);
+    this.playback.duck(1);
+    if (now - v.startedAt >= REWIND_AFTER_DUCK_MS && this.playback.isSpeaking()) {
+      this.playback.pause();
+      this.pauseKaraoke();
+      this.playback.resume(RESUME_BACKOFF_MS / 1000); // repeat a little: words under the duck may be missed
+      this.resumeKaraoke(RESUME_BACKOFF_MS);
+    }
+    this.debugLog(
+      `talk-over: ${echo ? 'own voice' : `backchannel (${v.voiceMs} ms)`}, back to full volume` +
+        (this.detector ? ` (${this.detector.describe()})` : '')
+    );
+  }
+
+  /**
+   * The caller's speech counts (not echo). If the answer is playing, check first (duck, cut only on real speech);
+   * if the turn is running but nothing plays (the server is still working), the caller goes on: cut at once.
+   */
+  private bargeInOrCheck(): void {
+    if (!this.isTurnRunning() || this.verify) {
+      return;
+    }
+    if (this.playback.isSpeaking() && !this.playback.isFillerPlaying()) {
+      this.beginTalkOverCheck(0);
+    } else {
+      this.triggerBargeIn();
+    }
+  }
+
+  /** The assistant's words the user has heard in the running turn (the word being spoken does not count). */
+  private heardSnapshot(): HeardSnapshot {
+    const state = this.captionState();
+    const own = state.role === 'assistant' && this.assistantCaptionTurn === this.activeTurn;
+    const words = own ? state.words.map((w) => w.text) : [];
+    if (words.length > 0 && this.pendingChunkWords.length > 0) {
+      words.pop();
+    }
+    return { turn: this.activeTurn, text: words.join(' '), spokenMs: this.playback.spokenMs() };
+  }
+
+  /** Console plus server log, so behaviour on a phone can be read in backend/server.log. */
+  private debugLog(message: string): void {
+    console.log(message);
+    this.sendJson({ type: 'client_log', message });
+  }
+
+  /** Tapping the stage always interrupts the assistant (works in every audio mode). */
+  interruptByTap(): void {
+    if (this.isIntroActive() || !this.isTurnRunning()) {
+      return;
+    }
+    this.triggerBargeIn();
+  }
+
+  /** DEV: switch between normal loudspeaker and call mode. Needs a fresh microphone, so reload. */
+  setAudioMode(mode: AudioMode): void {
+    if (this.audioMode() === mode) {
+      return;
+    }
+    try {
+      localStorage.setItem(AUDIO_STORAGE_KEY, mode);
+    } catch {
+      // Ignore storage errors
+    }
+    location.reload();
+  }
+
+  private loadAudioMode(): AudioMode {
+    // The raw microphone ('speaker') exists only because phones switch to call routing when the
+    // browser's echo filter is on. A laptop or PC has no call routing, and its far-field microphone
+    // needs the browser's echo filter, noise suppression and gain control, so it starts in 'call'.
+    const fallback: AudioMode = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'speaker' : 'call';
+    try {
+      const saved = localStorage.getItem(AUDIO_STORAGE_KEY);
+      return saved === 'call' || saved === 'speaker' ? saved : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  private isTurnRunning(): boolean {
+    return (
+      this.playback.hasActiveOrQueued() ||
+      (this.activeTurn !== null && !this.serverDoneForTurn)
+    );
+  }
+
+  /**
+   * Stops the answer. The server gets the words heard so far and the time of the cut,
+   * so the assistant knows that everything after that point was never heard.
+   */
+  private triggerBargeIn(heard?: HeardSnapshot): void {
+    const snap = heard ?? this.heardSnapshot(); // before stopAll, which clears the captions' timers
+    this.clearAckTimer();
+    if (this.playingSay && this.playingSay.turn === snap.turn) {
+      this.sendJson({ type: 'playback', turn: snap.turn, seq: this.playingSay.seq, kind: 'interrupted', heard: snap.text });
+    }
+    this.playingSay = null;
+    this.playback.stopAll();
+    this.activeTurn = null;
+    this.serverDoneForTurn = true;
+    this.statusText.set(null);
+    this.isThinking.set(false);
+    this.sendJson({ type: 'interrupt', turn: snap.turn, heard: snap.text, spoken_ms: snap.spokenMs });
+  }
+
+  // ------------------------------------------------------------------ turn-taking (protocol v2)
+  //
+  //   speech ──300 ms silence──▶ snapshot (audio final:false) ──hold──▶ commit
+  //                                   │                                  (or audio final:true if the caller
+  //                                   └─ caller goes on ─▶ resume          spoke a little after the snapshot)
+  //
+  // The server transcribes the snapshot and lets the engine start reading; nothing is spoken before the commit.
+  // The hold is the server's `endpoint.hold_ms` if it has arrived, else 550 ms (at most 1000 ms).
+
+  /** A new utterance starts (VAD speech start, or speech again inside a VAD segment after a commit). */
+  private beginUtterance(): void {
+    this.utterance = {
+      frames: [...this.preRoll],
+      speechFrames: 0,
+      silentFrames: 0,
+      realStarted: false,
+      phase: 'speaking',
+      turn: null,
+      speechSinceSnap: 0,
+      ignored: false,
+    };
+  }
+
+  /** Called for every microphone frame (after the echo guard). */
+  private trackTurnTaking(prob: number): void {
+    const u = this.utterance;
+    if (!u) {
+      return;
+    }
+    const speech = prob >= 0.52;
+    const silence = prob < 0.35;
+    if (u.phase === 'committed' || u.ignored) {
+      // Speech again inside the same VAD segment: a new utterance (merged if nothing was answered yet).
+      u.speechSinceSnap = speech ? u.speechSinceSnap + 1 : silence ? 0 : u.speechSinceSnap;
+      if (u.speechSinceSnap >= RESUME_SPEECH_FRAMES) {
+        const n = u.speechSinceSnap;
+        this.beginUtterance();
+        this.cleanSpeechFrames = 0;
+        this.framesSinceClean = null;
+        this.segmentSuspect = this.audioMode() === 'speaker' && this.playback.quietForMs() < this.echoMarginMs();
+        this.utterance!.speechFrames = n;
+      }
+      return;
+    }
+    if (speech) {
+      u.speechFrames++;
+      u.silentFrames = 0;
+      if (!u.realStarted && u.speechFrames >= MIN_SPEECH_FRAMES) {
+        u.realStarted = true;
+        this.realStart();
+      }
+      if (u.phase === 'held' && ++u.speechSinceSnap >= RESUME_SPEECH_FRAMES) {
+        u.phase = 'speaking'; // the caller goes on: drop the early work, a new snapshot follows at the next pause
+        this.sendJson({ type: 'resume', turn: u.turn });
+      }
+    } else if (silence) {
+      u.silentFrames++;
+    }
+    if (!this.utteranceEligible(u)) {
+      return;
+    }
+    const silentMs = u.silentFrames * (VAD_FRAME_SAMPLES / 16);
+    if (u.phase === 'speaking' && silentMs >= SNAPSHOT_SILENCE_MS) {
+      this.sendSnapshot(u);
+    } else if (u.phase === 'held' && silentMs >= this.commitHoldMs(u.turn)) {
+      this.commitUtterance(u);
+    }
+  }
+
+  /** The utterance is the caller's (not echo, not intro, not muted, not a talk-over check in progress). */
+  private utteranceEligible(u: Utterance): boolean {
+    return (
+      u.realStarted &&
+      !u.ignored &&
+      !this.segmentSuspect &&
+      !this.utteranceStartedDuringIntro &&
+      !this.isIntroActive() &&
+      !this.muted() &&
+      this.verify === null
+    );
+  }
+
+  private commitHoldMs(turn: number | null): number {
+    const hint = turn !== null ? this.holdMs.get(turn) : undefined;
+    return Math.min(MAX_HOLD_MS, Math.max(MIN_HOLD_MS, hint ?? DEFAULT_HOLD_MS));
+  }
+
+  /** The caller's audio of the utterance; with the echo guard, only the part after the caller took over. */
+  private utteranceAudio(u: Utterance): Float32Array {
+    let frames = u.frames;
+    if (this.framesSinceClean !== null) {
+      frames = frames.slice(-Math.min(frames.length, this.framesSinceClean + ECHO_PRE_ROLL_FRAMES));
+    }
+    const out = new Float32Array(frames.reduce((n, f) => n + f.length, 0));
+    let i = 0;
+    for (const f of frames) {
+      out.set(f, i);
+      i += f.length;
+    }
+    return out;
+  }
+
+  private sendSnapshot(u: Utterance): void {
+    const audio = this.utteranceAudio(u);
+    if (audio.length < MIN_UTTERANCE_SAMPLES) {
+      return;
+    }
+    if (u.turn === null) {
+      u.turn = this.openTurn();
+    }
+    u.phase = 'held';
+    u.speechSinceSnap = 0;
+    this.sendJson({ type: 'audio', turn: u.turn, mime: 'audio/wav', data: arrayBufferToBase64(encodeWav16kMono(audio, 16000)), final: false });
+  }
+
+  private commitUtterance(u: Utterance): void {
+    const turn = u.turn!;
+    // The caller said a little more after the snapshot (too short for `resume`): send the whole utterance instead.
+    const spokeAfterSnapshot = u.speechSinceSnap > 0;
+    u.phase = 'committed';
+    u.speechSinceSnap = 0;
+    this.isUserSpeaking.set(false);
+    this.isThinking.set(true); // the orb thinks the moment the turn is confirmed
+    this.committedUtterance = { turn, frames: [...u.frames] };
+    this.debugLog(`vad: ${Math.round(this.utteranceAudio(u).length / 16)} ms turn ${turn} committed after ${this.commitHoldMs(turn)} ms`);
+    if (spokeAfterSnapshot) {
+      const data = arrayBufferToBase64(encodeWav16kMono(this.utteranceAudio(u), 16000));
+      this.sendJson({ type: 'audio', turn, mime: 'audio/wav', data, final: true });
+    } else {
+      this.sendJson({ type: 'commit', turn });
+    }
+    this.scheduleAck(turn);
+  }
+
+  /** The VAD ended the segment (silence for VAD_REDEMPTION_MS). */
+  private endUtterance(): void {
+    const u = this.utterance;
+    this.utterance = null;
+    this.isUserSpeaking.set(false);
+    const startedDuringIntro = this.utteranceStartedDuringIntro;
+    const suspect = this.segmentSuspect;
+    this.utteranceStartedDuringIntro = false;
+    this.segmentSuspect = false;
+    this.cleanSpeechFrames = 0;
+    if (!u || u.ignored || u.phase === 'committed') {
+      this.framesSinceClean = null;
+      return;
+    }
+    const ms = Math.round((u.frames.length * VAD_FRAME_SAMPLES) / 16);
+    if (this.muted() || this.isIntroActive() || startedDuringIntro) {
+      this.framesSinceClean = null;
+      if (u.phase === 'held') {
+        // said before the mute, and the server has its snapshot: close the turn, the server answers or ends it
+        this.commitUtterance(u);
+        return;
+      }
+      this.debugLog(
+        `vad: ${ms} ms segment ignored (${this.muted() ? 'muted' : this.isIntroActive() ? 'intro still playing' : 'began during the intro'})`
+      );
+      return;
+    }
+    if (suspect) {
+      this.framesSinceClean = null;
+      this.debugLog(`echo-guard: dropped own-voice segment (${ms} ms)`); // only the assistant's own voice
+      return;
+    }
+    if (u.phase === 'held') {
+      this.framesSinceClean = null;
+      this.commitUtterance(u); // silence went on long enough anyway
+      return;
+    }
+    // Never snapshotted (e.g. decided by the echo guard only now): send it whole, as before protocol v2.
+    const audio = this.utteranceAudio(u);
+    this.framesSinceClean = null;
+    if (!u.realStarted || audio.length < MIN_UTTERANCE_SAMPLES) {
+      this.debugLog(`vad: ${ms} ms segment too short, ignored`);
+      return;
+    }
+    this.debugLog(`vad: ${Math.round(audio.length / 16)} ms segment sent`);
+    this.sendAudioUtterance(audio);
+  }
+
+  /** A new turn number for the caller's utterance; an answer still running is cut first. */
+  private openTurn(): number {
+    if (this.isTurnRunning()) {
+      this.triggerBargeIn();
+    }
+    const turn = ++this.turnCounter;
+    this.playback.resetSpoken();
+    if (this.detector && this.audioMode() === 'speaker') {
+      this.debugLog(`talk-over: last answer peak ${this.peakExcess} bands (${this.detector.describe()})`);
+      this.peakExcess = 0;
+    }
+    this.activeTurn = turn;
+    this.serverDoneForTurn = false;
+    this.typedCaptionTurn = null;
+    this.cards.set([]);
+    this.cardsTurn = null;
+    this.statusText.set(null);
+    return turn;
+  }
+
+  // ------------------------------------------------------------------ fillers
+  /** At commit: if no `say` arrives within ACK_WAIT_MS, one short dialect acknowledgement ("mhm", "jo"). */
+  private scheduleAck(turn: number): void {
+    this.clearAckTimer();
+    this.ackTimer = setTimeout(() => {
+      this.ackTimer = null;
+      if (this.fillerTurn !== turn) {
+        this.playFiller('ack', turn);
+      }
+    }, ACK_WAIT_MS);
+  }
+
+  private clearAckTimer(): void {
+    if (this.ackTimer !== null) {
+      clearTimeout(this.ackTimer);
+      this.ackTimer = null;
+    }
+  }
+
+  /** Play one clip of `kind` if the turn is current, nothing is playing and no `say` of the turn has arrived. */
+  private playFiller(kind: string, turn: number): void {
+    const clips = this.fillers[kind] ?? [];
+    if (!clips.length || turn !== this.activeTurn || this.sayTurns.has(turn) || this.playback.isBusy() || this.isUserSpeaking()) {
+      return;
+    }
+    // never the same clip within FILLER_NO_REPEAT fillers; if all were used, the one used longest ago
+    const clip =
+      clips.find((c) => !this.recentFillerIds.includes(c.id)) ??
+      [...clips].sort((a, b) => this.recentFillerIds.indexOf(a.id) - this.recentFillerIds.indexOf(b.id))[0];
+    this.recentFillerIds = [...this.recentFillerIds.filter((id) => id !== clip.id), clip.id].slice(-FILLER_NO_REPEAT);
+    this.fillerTurn = turn;
+    this.debugLog(`filler: ${kind} ${clip.id} for turn ${turn}`);
+    this.playback.enqueue({ text: clip.text, audioBase64: null, audioBuffer: clip.buffer, filler: true, onStart: () => undefined });
+  }
+
+  /** The server's filler pack: decoded once, kept until the next pack (dialect change). */
+  private async loadFillers(clips: Record<string, { id: string; text: string; audio: string }[]>): Promise<void> {
+    const seq = ++this.fillerPackSeq;
+    const decoded: Record<string, FillerClipBuffer[]> = {};
+    for (const [kind, list] of Object.entries(clips ?? {})) {
+      for (const c of list ?? []) {
+        const buffer = c.audio ? await this.playback.decodeClip(c.audio) : null;
+        if (buffer) {
+          (decoded[kind] ??= []).push({ id: c.id, text: c.text, buffer });
+        }
+      }
+    }
+    if (seq !== this.fillerPackSeq) {
+      return; // a newer pack (another dialect) arrived while this one was decoding
+    }
+    this.fillers = decoded;
+    this.debugLog(`fillers: ${Object.entries(decoded).map(([k, v]) => `${k}=${v.length}`).join(' ') || 'none'}`);
+  }
+
+  /** One whole utterance as a final `audio` (no snapshot was taken). */
+  private sendAudioUtterance(samples: Float32Array): void {
+    const data = arrayBufferToBase64(encodeWav16kMono(samples, 16000));
+    const turn = this.openTurn();
+    this.isThinking.set(true);
+    this.sendJson({ type: 'audio', turn, mime: 'audio/wav', data, final: true });
+    this.scheduleAck(turn);
+  }
+
+  private connectWebSocket(): void {
+    if (this.reconnectTimer !== null) {
+      clearTimeout(this.reconnectTimer);
+      this.reconnectTimer = null;
+    }
+    if (
+      this.ws &&
+      (this.ws.readyState === WebSocket.OPEN || this.ws.readyState === WebSocket.CONNECTING)
+    ) {
+      return;
+    }
+
+    const protocol = location.protocol === 'https:' ? 'wss://' : 'ws://';
+    const url = `${protocol}${location.host}/ws`;
+
+    try {
+      const socket = new WebSocket(url);
+      this.ws = socket;
+
+      socket.onopen = () => {
+        if (this.ws !== socket) {
+          return;
+        }
+        this.connected.set(true);
+        this.sendConfig();
+        if (!this.helloSent) {
+          this.helloSent = true;
+          this.sendJson({ type: 'hello' });
+          this.scheduleIntroFallback();
+        }
+        this.flushClientLog();
+      };
+
+      socket.onmessage = (event) => {
+        if (this.ws !== socket || typeof event.data !== 'string') {
+          return;
+        }
+        this.handleServerRawMessage(event.data);
+      };
+
+      socket.onerror = () => {
+        // onclose handles reconnect
+      };
+
+      socket.onclose = () => {
+        if (this.ws !== socket) {
+          return;
+        }
+        this.ws = null;
+        this.connected.set(false);
+        this.scheduleReconnect();
+      };
+    } catch (err) {
+      this.connected.set(false);
+      this.lastError.set(err instanceof Error ? err.message : String(err));
+      this.scheduleReconnect();
+    }
+  }
+
+  private scheduleReconnect(): void {
+    if (!this.shouldReconnect || this.reconnectTimer !== null) {
+      return;
+    }
+    this.reconnectTimer = setTimeout(() => {
+      this.reconnectTimer = null;
+      this.connectWebSocket();
+    }, 1000);
+  }
+
+  private reportMicError(err: unknown): void {
+    const name = err instanceof Error ? err.name : '';
+    const detail = err instanceof Error ? err.message : String(err);
+    if (/dynamically imported module|module script failed/i.test(detail)) {
+      // The page is older than the server's build (a file it wants no longer exists): load the new build once.
+      try {
+        if (!sessionStorage.getItem('css_voice_demo_reloaded')) {
+          sessionStorage.setItem('css_voice_demo_reloaded', '1');
+          location.reload();
+          return;
+        }
+      } catch {
+        // Fall through to the visible error
+      }
+    }
+    let hint = `Mikrofon nicht verfügbar: ${detail}`;
+    if (name === 'NotAllowedError' || name === 'SecurityError') {
+      hint =
+        'Mikrofon blockiert. Bitte in den Website-Einstellungen des Browsers (Schloss-Symbol) und in den Android-App-Berechtigungen das Mikrofon erlauben, dann hier tippen.';
+    } else if (name === 'NotFoundError' || name === 'NotReadableError') {
+      hint = 'Kein Mikrofon gefunden oder es wird von einer anderen App benutzt. Dann hier tippen.';
+    }
+    console.error('mic error', err);
+    this.lastError.set(hint);
+    this.pendingClientLog = `mic error: ${name} ${detail} | ${navigator.userAgent}`;
+    this.flushClientLog();
+  }
+
+  private pendingClientLog: string | null = null;
+
+  private flushClientLog(): void {
+    if (this.pendingClientLog && this.ws && this.ws.readyState === WebSocket.OPEN) {
+      this.sendJson({ type: 'client_log', message: this.pendingClientLog });
+      this.pendingClientLog = null;
+    }
+  }
+
+  private sendJson(payload: Record<string, unknown>): void {
+    if (!this.ws || this.ws.readyState !== WebSocket.OPEN) {
+      return;
+    }
+    try {
+      this.ws.send(JSON.stringify(payload));
+    } catch (err) {
+      console.warn('WebSocket send failed:', err);
+    }
+  }
+
+  private handleServerRawMessage(raw: string): void {
+    let msg: ServerMessage;
+    try {
+      msg = JSON.parse(raw) as ServerMessage;
+    } catch {
+      return;
+    }
+    if (!msg || typeof msg.type !== 'string') {
+      return;
+    }
+
+    if (msg.type === 'ready') {
+      this.readyInfo.set(msg);
+      // nothing chosen here: show what the server runs
+      if (!this.chosen('engine', ENGINE_STORAGE_KEY) && (msg.engine === 'harness' || msg.engine === 'legacy')) {
+        this.engine.set(msg.engine);
+      }
+      const serverDialect = msg.dialect;
+      if (!this.chosen('dialect', DIALECT_STORAGE_KEY) && serverDialect && DIALECTS.includes(serverDialect)) {
+        this.dialect.set(serverDialect);
+      }
+      return;
+    }
+
+    if (msg.type === 'fillers') {
+      void this.loadFillers(msg.clips);
+      return;
+    }
+
+    if (msg.type === 'intro') {
+      this.handleIntroMessage(msg.text, msg.audio ?? null);
+      return;
+    }
+
+    if (msg.type === 'error') {
+      if (msg.turn !== null && msg.turn !== this.activeTurn) {
+        return;
+      }
+      this.lastError.set(msg.message || 'Unbekannter Fehler');
+      this.turnError = msg.turn !== null;
+      if (msg.turn !== null && msg.turn === this.activeTurn) {
+        this.statusText.set(null);
+        this.serverDoneForTurn = true;
+        if (!this.playback.hasActiveOrQueued()) {
+          this.isThinking.set(false);
+        }
+      }
+      return;
+    }
+
+    // All remaining messages are turn-scoped: drop anything not matching activeTurn
+    if (this.activeTurn === null || msg.turn !== this.activeTurn) {
+      return;
+    }
+    // The error of an earlier turn is over once a later one is understood or answered.
+    if (this.turnError && (msg.type === 'transcript' || msg.type === 'say')) {
+      this.turnError = false;
+      this.lastError.set(null);
+    }
+
+    switch (msg.type) {
+      case 'transcript': {
+        const text = (msg.text || '').trim();
+        if (!text) {
+          break;
+        }
+        if (this.typedCaptionTurn === msg.turn) {
+          // Already displayed when user submitted typed text; avoid duplicate
+          this.typedCaptionTurn = null;
+        } else {
+          this.setUserCaption(text);
+        }
+        break;
+      }
+
+      case 'status': {
+        const statusLine = (msg.text || '').trim();
+        this.statusText.set(statusLine || null);
+        break;
+      }
+
+      case 'endpoint': {
+        this.holdMs.set(msg.turn, Number(msg.hold_ms) || DEFAULT_HOLD_MS);
+        break;
+      }
+
+      case 'filler': {
+        this.playFiller(msg.kind, msg.turn); // only if nothing plays and no `say` of the turn has arrived
+        break;
+      }
+
+      case 'cancel': {
+        // The server withdrew the turn's audio (harness Cancel).
+        //   reason "late_guard": a late safety flag. Stop now, drop queued sentences with seq >= from_seq; the
+        //                        handover sentences that follow still play.
+        //   no reason:           drop everything of the turn, also what arrives later.
+        this.clearAckTimer();
+        this.playingSay = null;
+        if (msg.reason === 'late_guard') {
+          this.playback.cancelFrom(msg.turn, msg.from_seq ?? 0);
+          // the withdrawn answer leaves the screen; the handover sentences that follow start a fresh caption
+          this.clearCaptions();
+          this.captionTextDe.set(null);
+        } else {
+          this.cancelledTurns.add(msg.turn);
+          this.playback.stopAll();
+        }
+        break;
+      }
+
+      case 'say': {
+        const turnAtEnqueue = msg.turn;
+        // `text` is what is spoken (dialect with the harness engine); `text_de` the Standard German behind it.
+        const text = (msg.text || '').trim();
+        const textDe = (msg.text_de || '').trim() || null;
+        const layer = msg.layer;
+        const seq = msg.seq ?? 0;
+        // caption-only sentence (no dialect text and no audio, e.g. the translator failed twice): show text_de
+        if ((!text && !msg.audio && !textDe) || this.cancelledTurns.has(turnAtEnqueue)) {
+          break;
+        }
+        this.sayTurns.add(turnAtEnqueue);
+        this.clearAckTimer();
+        if (this.committedUtterance?.turn === turnAtEnqueue) {
+          this.committedUtterance = null; // the answer has begun: the caller going on is a new turn
+        }
+        this.playback.enqueue({
+          text,
+          layer,
+          audioBase64: msg.audio ?? null, // WAV (dialect voice) or MP3; queued behind a playing filler
+          // no audio: keep the caption up for a reading time of the text shown
+          noAudioDurationMs: msg.audio ? undefined : Math.max(1500, (text || textDe || '').length * 60),
+          tag: { turn: turnAtEnqueue, seq },
+          onStart: (durationSec) => {
+            if (this.activeTurn !== turnAtEnqueue) {
+              return;
+            }
+            this.playingSay = { turn: turnAtEnqueue, seq };
+            this.sendJson({ type: 'playback', turn: turnAtEnqueue, seq, kind: 'started' });
+            this.captionTextDe.set(textDe);
+            // Without a dialect text (its translation failed) the Standard German is shown.
+            const shown = text || textDe;
+            if (shown) {
+              this.startAssistantChunkKaraoke(turnAtEnqueue, shown, layer, durationSec);
+            }
+          },
+          onEnd: () => {
+            const playing = this.playingSay;
+            if (this.activeTurn === turnAtEnqueue && playing?.turn === turnAtEnqueue && playing.seq === seq) {
+              this.playingSay = null; // (null after a cancel: a cut sentence is not reported as finished)
+              this.sendJson({ type: 'playback', turn: turnAtEnqueue, seq, kind: 'finished' });
+            }
+            if (this.activeTurn === turnAtEnqueue && this.assistantCaptionTurn === turnAtEnqueue) {
+              this.clearWordTimers(true);
+            }
+          },
+        });
+        break;
+      }
+
+      case 'ui': {
+        const incoming = Array.isArray(msg.cards) ? msg.cards : [];
+        if (msg.replace === true || msg.turn !== this.cardsTurn) {
+          this.cards.set(incoming);
+        } else {
+          this.cards.update((prev) => [...prev, ...incoming]);
+        }
+        this.cardsTurn = msg.turn;
+        break;
+      }
+
+      case 'done': {
+        this.statusText.set(null);
+        this.serverDoneForTurn = true;
+        if (!this.playback.hasActiveOrQueued()) {
+          this.isThinking.set(false);
+        }
+        break;
+      }
+    }
+  }
+
+  private scheduleIntroFallback(): void {
+    this.clearIntroFallbackTimer();
+    this.introFallbackTimer = setTimeout(() => {
+      this.introFallbackTimer = null;
+      if (!this.introStarted && !this.pendingIntro) {
+        this.handleIntroMessage(FALLBACK_INTRO_TEXT, null);
+      }
+    }, INTRO_FALLBACK_TIMEOUT_MS);
+  }
+
+  private clearIntroFallbackTimer(): void {
+    if (this.introFallbackTimer !== null) {
+      clearTimeout(this.introFallbackTimer);
+      this.introFallbackTimer = null;
+    }
+  }
+
+  private handleIntroMessage(rawText: string, audio: string | null): void {
+    if (this.introStarted || this.pendingIntro !== null) {
+      return;
+    }
+    this.clearIntroFallbackTimer();
+    const text = (rawText || '').trim() || FALLBACK_INTRO_TEXT;
+    if (!this.started()) {
+      this.pendingIntro = { text, audio };
+      return;
+    }
+    this.beginIntro(text, audio);
+  }
+
+  private flushPendingIntro(): void {
+    if (!this.pendingIntro || this.introStarted) {
+      return;
+    }
+    const { text, audio } = this.pendingIntro;
+    this.pendingIntro = null;
+    this.beginIntro(text, audio);
+  }
+
+  private beginIntro(text: string, audioBase64: string | null): void {
+    if (this.introStarted) {
+      return;
+    }
+    this.introStarted = true;
+    this.clearIntroFallbackTimer();
+    this.introAudioMs.set(null); // set again when its sound starts, which anchors the captions
+    this.introText.set(text);
+    this.introPhase.set('centered');
+    this.isIntroActive.set(true);
+    if (this.isUserSpeaking()) {
+      this.utteranceStartedDuringIntro = true;
+      this.isUserSpeaking.set(false);
+    }
+
+    this.playback.enqueue({
+      text,
+      audioBase64,
+      noAudioDurationMs: INTRO_NO_AUDIO_DURATION_MS,
+      onStart: (durationSec) => {
+        // Caption strip stays empty during the intro; the UI times the intro text with this
+        this.introAudioMs.set(durationSec ? durationSec * 1000 : INTRO_NO_AUDIO_DURATION_MS);
+      },
+      onEnd: () => {
+        this.finishIntro();
+      },
+    });
+  }
+
+  private finishIntro(): void {
+    this.isIntroActive.set(false);
+    if (this.utteranceStartedDuringIntro) {
+      // A speech segment is running: usually the intro's own echo, but the user may be answering
+      // already. Do not throw the whole segment away; let the echo guard keep the part in which
+      // clear speech goes on after the intro has died away.
+      this.utteranceStartedDuringIntro = false;
+      this.segmentSuspect = true;
+      this.cleanSpeechFrames = 0;
+      this.framesSinceClean = null;
+    }
+    if (this.introPhase() === 'centered') {
+      this.introPhase.set('docked');
+    }
+  }
+
+  private setUserCaption(text: string): void {
+    this.clearWordTimers(false);
+    this.assistantCaptionTurn = null;
+    this.captionState.set({
+      resetKey: ++this.captionResetSeq,
+      role: 'user',
+      userText: text,
+      words: [],
+      activeWordId: null,
+    });
+  }
+
+  private clearCaptions(): void {
+    this.clearWordTimers(false);
+    this.assistantCaptionTurn = null;
+    this.captionState.set({
+      resetKey: ++this.captionResetSeq,
+      role: 'empty',
+      userText: '',
+      words: [],
+      activeWordId: null,
+    });
+  }
+
+  private startAssistantChunkKaraoke(
+    turn: number,
+    text: string,
+    layer: string | undefined,
+    durationSec: number | null
+  ): void {
+    // Flush any remaining words from an earlier chunk of the same turn
+    this.clearWordTimers(this.assistantCaptionTurn === turn);
+
+    const rawWords = text.split(/\s+/).filter(Boolean);
+    if (rawWords.length === 0) {
+      return;
+    }
+
+    if (this.assistantCaptionTurn !== turn) {
+      this.assistantCaptionTurn = turn;
+      this.captionState.set({
+        resetKey: ++this.captionResetSeq,
+        role: 'assistant',
+        userText: '',
+        words: [],
+        activeWordId: null,
+      });
+    }
+
+    const wordObjs: CaptionWord[] = rawWords.map((w) => ({
+      id: ++this.captionWordIdSeq,
+      text: w,
+      layer,
+    }));
+
+    const totalMs =
+      durationSec !== null && durationSec > 0
+        ? durationSec * 1000
+        : Math.max(400, text.length * 60);
+
+    const weights = wordObjs.map((w) => w.text.length + 1);
+    const totalWeight = weights.reduce((acc, v) => acc + v, 0) || 1;
+
+    // Show first word immediately
+    this.revealAssistantWord(wordObjs[0]);
+    this.chunkStartedAt = performance.now();
+    this.karaokePausedElapsed = null;
+
+    let cumWeight = weights[0];
+    for (let i = 1; i < wordObjs.length; i++) {
+      const pending = {
+        word: wordObjs[i],
+        turn,
+        atMs: Math.round((cumWeight / totalWeight) * totalMs),
+      };
+      cumWeight += weights[i];
+      this.pendingChunkWords.push(pending);
+      this.scheduleWord(pending, pending.atMs);
+    }
+  }
+
+  private scheduleWord(pending: { word: CaptionWord; turn: number; atMs: number }, delayMs: number): void {
+    const { word, turn } = pending;
+    const timer = setTimeout(() => {
+      this.wordTimers = this.wordTimers.filter((t) => t !== timer);
+      this.pendingChunkWords = this.pendingChunkWords.filter((p) => p.word.id !== word.id);
+      if (this.activeTurn !== turn || this.assistantCaptionTurn !== turn) {
+        return;
+      }
+      this.revealAssistantWord(word);
+    }, delayMs);
+    this.wordTimers.push(timer);
+  }
+
+  /** Freeze the word highlight together with the muted audio. */
+  private pauseKaraoke(): void {
+    for (const t of this.wordTimers) {
+      clearTimeout(t);
+    }
+    this.wordTimers = [];
+    this.karaokePausedElapsed = performance.now() - this.chunkStartedAt;
+  }
+
+  private resumeKaraoke(backoffMs: number): void {
+    if (this.karaokePausedElapsed === null) {
+      return;
+    }
+    const elapsed = Math.max(0, this.karaokePausedElapsed - backoffMs);
+    this.karaokePausedElapsed = null;
+    this.chunkStartedAt = performance.now() - elapsed;
+    for (const pending of [...this.pendingChunkWords]) {
+      this.scheduleWord(pending, Math.max(0, pending.atMs - elapsed));
+    }
+  }
+
+  private revealAssistantWord(word: CaptionWord): void {
+    this.captionState.update((state) => ({
+      ...state,
+      role: 'assistant',
+      words: [...state.words, word],
+      activeWordId: word.id,
+    }));
+  }
+
+  private clearWordTimers(flushRemaining: boolean): void {
+    for (const t of this.wordTimers) {
+      clearTimeout(t);
+    }
+    this.wordTimers = [];
+
+    if (flushRemaining && this.pendingChunkWords.length > 0) {
+      const toFlush = this.pendingChunkWords.filter(
+        (p) => p.turn === this.activeTurn && p.turn === this.assistantCaptionTurn
+      );
+      if (toFlush.length > 0) {
+        this.captionState.update((state) => ({
+          ...state,
+          role: 'assistant',
+          words: [...state.words, ...toFlush.map((p) => p.word)],
+          activeWordId: toFlush[toFlush.length - 1].word.id,
+        }));
+      }
+    }
+    this.pendingChunkWords = [];
+  }
+
+  /** ?engine=harness in the address wins over the saved choice (handy for a demo link). */
+  private loadEngine(): EngineName {
+    const fromUrl = new URLSearchParams(location.search).get('engine');
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(ENGINE_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    const v = fromUrl ?? saved;
+    return v === 'harness' || v === 'legacy' ? v : 'legacy';
+  }
+
+  /** ?dialect=zh in the address wins over the saved choice. */
+  private loadDialect(): Dialect {
+    const fromUrl = new URLSearchParams(location.search).get('dialect');
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(DIALECT_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    const v = (fromUrl ?? saved ?? '') as Dialect;
+    return DIALECTS.includes(v) ? v : 'be';
+  }
+
+  private loadSavedMode(): AssistantMode {
+    try {
+      const stored = localStorage.getItem(MODE_STORAGE_KEY);
+      if (stored === 'claude' || stored === 'apertus') {
+        return stored;
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return 'claude';
+  }
+}

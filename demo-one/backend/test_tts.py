@@ -1,0 +1,66 @@
+"""Self-check of the css-tts voice (TTS=css-tts) with stand-ins for css-tts and Apertus (no GPU, no network). Run: ./.venv/Scripts/python test_tts.py"""
+import asyncio
+import json
+import os
+
+os.environ["TTS"] = "css-tts"  # before main: its start then checks every dialect file
+import httpx  # noqa: E402
+
+import main  # noqa: E402
+
+sent: list[httpx.Request] = []
+reply = ""  # what the stand-in for Apertus answers; empty = a rate limit
+
+
+async def llm_text(mode, tier, system, messages, max_tokens=400):
+    if not reply:
+        raise RuntimeError("429")
+    return reply
+
+
+async def answer(req: httpx.Request) -> httpx.Response:
+    sent.append(req)
+    return httpx.Response(200, content=b"RIFFwav")
+
+
+async def check() -> None:
+    global reply
+    main.http = httpx.AsyncClient(transport=httpx.MockTransport(answer))
+    main.llm_text = llm_text
+    body = lambda: json.loads(sent[-1].content)
+    de = "Das zahlt die CSS nicht für Kinder, Sie zahlen 370 Franken."
+
+    # Bern: its word for "not", its number words, and the voice-only spelling of "Chind"
+    reply = "Das zahlt d CSS nid für Chind, Dir zahlet 370 Franke."
+    assert await main.to_dialect(de, "be") == "Das zahlt d CSS nid für Chind, Dir zahlet drühundertsibezg Franke."
+    assert await main.tts(de, "de", "be")
+    assert str(sent[-1].url) == f"{main.TTS_URL}/speak"
+    assert body() == {"text": "Das zahlt d CSS nid für chind, Dir zahlet drühundertsibezg Franke.", "dialect": True, "stream": False}, body()
+
+    # a changed number, a lost "not", a rate limit: Standard German instead
+    for reply in ("Das zahlt d CSS nid für Chind, Dir zahlet 730 Franke.", "Das zahlt d CSS für Chind, Dir zahlet 370 Franke.", ""):
+        assert await main.tts(de, "de", "be")
+        assert body() == {"text": de, "dialect": False, "stream": False}, reply
+
+    # the legal notice needs no model
+    assert (await main.to_dialect(main.INTRO_SPOKEN, "be")).startswith("Grüessech")
+    assert await main.speak(main.INTRO_SPOKEN, "de", "be") and body()["text"].startswith("Grüessehх")  # х: for_voice's back ch
+
+    # captions only in other languages
+    sent.clear()
+    assert await main.tts("Vous payez 370 francs.", "fr", "be") is None and not sent
+
+    # the legacy engine learns its dialect from make_engine, sends WAV, and the page names the voice
+    assert main.make_engine("legacy", None, "apertus", "vs").dialect == "vs" and main.MIME == "audio/wav"
+    c = main.Connection(None)
+    c.engine_name, c.dialect = "legacy", "be"
+    assert c.ready()["tts"] == "css-tts Qwen3-TTS 1.7B (local, Berndeutsch)", c.ready()["tts"]
+
+    # without TTS=css-tts nothing goes to css-tts
+    main.TTS = ""
+    assert await main.speak("Hallo.", "de", "be") and sent[-1].url.host == "api.elevenlabs.io"
+    assert not any(str(r.url).startswith(main.TTS_URL) for r in sent)
+
+
+asyncio.run(check())
+print("css-tts voice path: ok")

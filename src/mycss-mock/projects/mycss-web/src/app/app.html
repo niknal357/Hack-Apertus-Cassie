@@ -90,9 +90,11 @@
 <dialog
   #helpDialog
   class="help"
-  aria-labelledby="help-title"
+  [class.help--agent]="agentOpen()"
+  [attr.aria-labelledby]="agentOpen() ? null : 'help-title'"
+  [attr.aria-label]="agentOpen() ? t().assistantTitle : null"
   (click)="closeOnBackdrop($event)"
-  (close)="cancelOpening()"
+  (close)="helpClosed()"
 >
   <div class="help__card">
     <h2 id="help-title" class="help__title">{{ t().webHelpTitle }}</h2>
@@ -120,7 +122,10 @@
       </svg>
     </a>
 
-    <!-- The one addition of this prototype: a link to the voice agent page. -->
+    <!--
+      The one addition of this prototype. The link leads to the voice agent's own page; a
+      plain click opens the agent right here instead (see openAgent).
+    -->
     <a class="help__row" [href]="'voice-agent/?lang=' + locale()" (click)="openAgent($event)">
       <span class="help__text">
         <span class="help__name">{{ t().assistantTitle }}</span>
@@ -131,6 +136,19 @@
       </svg>
     </a>
   </div>
+  <!--
+    The voice agent, full screen. It lives in the dialog, so the keyboard stays inside it
+    and Escape closes it. The element brings its own logo, languages and buttons.
+  -->
+  @if (agentOpen()) {
+    <css-voicebot
+      class="agent"
+      live="auto"
+      [attr.locale]="locale()"
+      (voicebot-close)="closeAgent()"
+      (voicebot-locale)="setLocale($any($event).detail)"
+    ></css-voicebot>
+  }
   <!-- Inside the dialog, so it also covers the dialog itself. -->
   <div #bubble class="bubble" aria-hidden="true"></div>
 </dialog>

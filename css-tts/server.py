@@ -1,0 +1,151 @@
+"""HTTP service for the Swiss German read-aloud voice. Run: python server.py  (http://127.0.0.1:8020)"""
+import itertools, os, re
+from pathlib import Path
+from typing import Optional
+from urllib.parse import quote
+
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, Response, StreamingResponse
+from pydantic import BaseModel
+
+import dialect_text
+import engine as eng
+
+HERE = Path(__file__).parent
+MAX_TEXT = 1000                  # characters a client may send
+MAX_UPLOAD = 5 * 1024 * 1024     # bytes; 15 s of browser audio is far below this
+NAME_RE = re.compile(r'^[a-z0-9][a-z0-9-]{1,31}$')
+READ_SENTENCE = ('Grüezi mitenand. Ich bi de digitali Assistänt vo de CSS '
+                 'und erchläre Ihne gärn d Franchise und de Sälbschtbehalt.')
+CONSENT = ('Ich bin die Person auf dieser Aufnahme. Ich bin einverstanden, dass eine KI meine Stimme für den '
+           'CSS-Hackathon-Prototyp nachbildet und damit Sätze spricht, die ich nie gesagt habe. '
+           'Die Aufnahme bleibt lokal auf diesem Rechner, wird nicht veröffentlicht und kann auf dieser Seite '
+           'über «Stimme löschen» jederzeit samt allen damit erzeugten Clips entfernt werden.')
+
+engine = eng.Engine()
+app = FastAPI(title='CSS Swiss German read-aloud')
+if os.environ.get('CSS_TTS_CORS'):  # e.g. http://localhost:4200 for the Angular dev server; off by default
+    app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in os.environ['CSS_TTS_CORS'].split(',') if o.strip()], allow_methods=['GET', 'POST', 'DELETE'],
+                       allow_headers=['Content-Type'], expose_headers=['X-Spoken-Text', 'X-Display-Text'])
+
+
+def default_voice():
+    vs = engine.voices()
+    if os.environ.get('CSS_TTS_VOICE') in vs: return os.environ['CSS_TTS_VOICE']
+    own = [v for v in vs if not v.startswith('dev-')]  # a recorded teammate beats the dev sample
+    return (own or vs or [None])[0]
+
+
+@app.get('/', include_in_schema=False)
+def page():
+    return FileResponse(HERE / 'static' / 'index.html')
+
+
+@app.get('/health')
+def health():
+    return {'status': engine.status, 'error': engine.error, 'model': eng.MODEL, 'fake': eng.FAKE, 'load_seconds': engine.load_seconds,
+            'busy': engine.gpu.locked(), 'voices': engine.voices(), 'default_voice': default_voice()}
+
+
+@app.get('/voices')
+def voices():
+    return {'voices': engine.voices(), 'default_voice': default_voice(), 'read_sentence': READ_SENTENCE, 'consent_text': CONSENT,
+            'max_seconds': eng.MAX_REF_S}
+
+
+@app.get('/sentences')
+def sentences():
+    return {k: {**s, 'placeholders': sorted(set(re.findall(r'\{(\w+)\}', s['display'])))} for k, s in dialect_text.SENTENCES.items()}
+
+
+class SpeakRequest(BaseModel):
+    text: Optional[str] = None
+    sentence: Optional[str] = None
+    values: dict[str, int] = {}
+    voice: Optional[str] = None
+    raw: bool = False
+    dialect: bool = True  # false: the text is Standard German, so numbers and dates are spoken in Standard German
+    seed: Optional[int] = None
+    stream: bool = True  # false: whole file with exact sizes in the header (simplest for clients that buffer anyway)
+
+
+@app.post('/speak')
+def speak(req: SpeakRequest):
+    if (req.text is None) == (req.sentence is None):
+        raise HTTPException(400, 'Send either "text" or "sentence" (with "values"), not both.')
+    display = None
+    if req.sentence is not None:
+        if req.sentence not in dialect_text.SENTENCES: raise HTTPException(404, f'Unknown sentence "{req.sentence}". See GET /sentences.')
+        try:
+            r = dialect_text.render(req.sentence, **req.values)
+        except ValueError as e:
+            raise HTTPException(400, str(e))
+        display, spoken = r['display'], r['spoken']
+    else:
+        if not req.text.strip(): raise HTTPException(400, 'The text is empty.')
+        if len(req.text) > MAX_TEXT: raise HTTPException(413, f'The text has {len(req.text)} characters; at most {MAX_TEXT} are allowed. Split it.')
+        spoken = req.text.strip() if req.raw else dialect_text.prepare(req.text, req.dialect)
+    voice = req.voice or default_voice()
+    if voice is None: raise HTTPException(404, 'No voice installed. Record one on the page or add voices/<name>/ref.wav + ref.txt.')
+    if voice not in engine.voices(): raise HTTPException(404, f'Unknown voice "{voice}". See GET /voices.')
+    # fixed sentences: same take every time, so it can be checked and cached; a sentence may name its checked take
+    seed = req.seed if req.seed is not None or req.sentence is None else dialect_text.SENTENCES[req.sentence].get('seed', 0)
+    try:
+        chunks, n = engine.speak(spoken, voice, seed)
+        first = next(chunks, b'')  # surfaces model errors as a 500 before the 200 header goes out; costs nothing, the client waits for it anyway
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    except eng.NotReady as e:
+        raise HTTPException(503, f'The voice model is not ready: {e}', headers={'Retry-After': '10'})
+    except eng.Busy:
+        raise HTTPException(503, f'The voice is busy with another answer for more than {eng.WAIT:.0f} s. Try again shortly.', headers={'Retry-After': '5'})
+    except Exception as e:
+        raise HTTPException(500, f'Speech generation failed: {e.__class__.__name__}: {e}')
+    # percent-encoded: HTTP headers are not UTF-8; cut so that header limits (8 KB) hold even for the longest text
+    headers = {'X-Spoken-Text': quote(spoken if len(spoken) <= 600 else spoken[:600] + '…'), 'Cache-Control': 'no-store'}
+    if display: headers['X-Display-Text'] = quote(display)
+    if req.stream and n is None:
+        return StreamingResponse(itertools.chain([eng.wav_header(engine.sr), first], chunks), media_type='audio/wav', headers=headers)
+    try:
+        pcm = first + b''.join(chunks)
+    except Exception as e:
+        raise HTTPException(500, f'Speech generation failed: {e.__class__.__name__}: {e}')
+    return Response(eng.wav_header(engine.sr, len(pcm)) + pcm, media_type='audio/wav', headers=headers)
+
+
+@app.post('/voices', status_code=201)
+def add_voice(name: str = Form(...), transcript: str = Form(''), consent: bool = Form(False), audio: UploadFile = File(...)):
+    if not NAME_RE.fullmatch(name): raise HTTPException(400, 'Name: 2-32 characters, lowercase letters, digits and "-", e.g. "anna-zh".')
+    if name.startswith('dev-'): raise HTTPException(400, 'Names starting with "dev-" are reserved for local research samples.')
+    if not consent: raise HTTPException(400, 'The speaker must agree to the consent statement before the voice can be saved.')
+    transcript = ' '.join(transcript.split())
+    if not 10 <= len(transcript) <= 400: raise HTTPException(400, 'Write down exactly what was said in the recording (10-400 characters).')
+    data = audio.file.read(MAX_UPLOAD + 1)
+    if len(data) > MAX_UPLOAD: raise HTTPException(413, f'The audio file is larger than {MAX_UPLOAD // 2**20} MB. Record about 8 seconds.')
+    try:
+        seconds = engine.add_voice(name, data, transcript, CONSENT)
+    except FileExistsError as e:
+        raise HTTPException(409, str(e))
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    return {'name': name, 'seconds': seconds, 'transcript': transcript}
+
+
+@app.delete('/voices/{name}')
+def delete_voice(name: str):
+    if not NAME_RE.fullmatch(name): raise HTTPException(400, 'Invalid voice name.')
+    try:
+        engine.delete_voice(name)
+    except KeyError:
+        raise HTTPException(404, f'Unknown voice "{name}".')
+    except (eng.Busy, eng.NotReady):
+        raise HTTPException(503, 'The voice is in use or the model is still loading. Try again shortly.', headers={'Retry-After': '5'})
+    except OSError as e:
+        raise HTTPException(500, f'Could not delete the voice files ({e.__class__.__name__}). Close programs that have them open and try again.')
+    return {'deleted': name}
+
+
+if __name__ == '__main__':
+    import uvicorn
+    uvicorn.run(app, host=os.environ.get('CSS_TTS_HOST', '127.0.0.1'), port=int(os.environ.get('CSS_TTS_PORT', '8020')))

@@ -1,4 +1,12 @@
-import { Component, ElementRef, afterNextRender, computed, signal, viewChild } from '@angular/core';
+import {
+  CUSTOM_ELEMENTS_SCHEMA,
+  Component,
+  ElementRef,
+  afterNextRender,
+  computed,
+  signal,
+  viewChild,
+} from '@angular/core';
 import {
   LOCALES,
   Locale,
@@ -7,12 +15,25 @@ import {
   TEXTS,
   initialLocale,
 } from '../../../shared/i18n';
-import { expandBubble, prefersReducedMotion, resetBubble } from '../../../shared/bubble';
+import {
+  clearBubbleDisc,
+  expandBubble,
+  prefersReducedMotion,
+  resetBubble,
+} from '../../../shared/bubble';
 import { hideSplash } from '../../../shared/splash';
+
+/** Marks the address while the voice agent is open, so the browser's "back" closes it. */
+const AGENT_HASH = '#voice-agent';
 
 /**
  * Mockup of the public myCSS web login page with one addition: a third entry in the
- * "Get help" panel that leads to the voice agent, a page of its own at voice-agent/.
+ * "Get help" panel that leads to the voice agent.
+ *
+ * The voice agent is a page of its own at voice-agent/, and that is where the entry
+ * links to. A plain click opens the same <css-voicebot> element right here instead,
+ * full screen: the assistant greets aloud, and browsers such as Safari and Firefox
+ * only let a page make sound if the visitor pressed something on that very page.
  *
  * Nothing on this page accepts or sends data. The e-mail and password boxes are
  * drawn, not real inputs.
@@ -21,6 +42,7 @@ import { hideSplash } from '../../../shared/splash';
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.css',
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class App {
   protected readonly locales = LOCALES;
@@ -30,6 +52,7 @@ export class App {
   protected readonly locale = signal<Locale>(initialLocale('de'));
   protected readonly t = computed(() => TEXTS[this.locale()]);
   protected readonly noticeVisible = signal(false);
+  protected readonly agentOpen = signal(false);
 
   private readonly helpDialog = viewChild.required<ElementRef<HTMLDialogElement>>('helpDialog');
   private readonly bubble = viewChild.required<ElementRef<HTMLElement>>('bubble');
@@ -48,6 +71,21 @@ export class App {
         this.cancelOpening();
       }
     });
+    addEventListener('popstate', () => {
+      if (location.hash !== AGENT_HASH) {
+        // "Back" while the voice agent is open closes it.
+        if (this.agentOpen()) {
+          this.helpDialog().nativeElement.close();
+        }
+      } else if (!this.agentOpen()) {
+        // "Forward" to where the agent was open: it stays closed, so the mark goes.
+        this.dropMark();
+      }
+    });
+    // A reload with the mark still in the address shows the plain login page.
+    if (location.hash === AGENT_HASH) {
+      this.dropMark();
+    }
   }
 
   protected setLocale(value: string): void {
@@ -62,30 +100,74 @@ export class App {
   }
 
   /**
-   * Leads to the voice agent page: white spreads over the screen and lights up its edges
-   * first, then the browser follows the link. Clicks that open a new tab are left to the
-   * browser.
+   * Opens the voice agent: white spreads over the screen and lights up its edges, then the
+   * agent is simply there behind it. Clicks that open a new tab are left to the browser,
+   * which then follows the link to the voice agent's own page.
    */
   protected async openAgent(event: MouseEvent): Promise<void> {
-    const link = event.currentTarget as HTMLAnchorElement;
     const plainClick =
       event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
-    if (!plainClick || prefersReducedMotion()) {
+    // Without the element (its file did not load) the link's own page is the better try.
+    if (!plainClick || !customElements.get('css-voicebot')) {
       return;
     }
     event.preventDefault();
-    if (this.opening) {
-      return; // already on the way
+    if (this.opening || this.agentOpen()) {
+      return; // already on the way, or there
     }
-    const attempt = ++this.attempts;
-    this.opening = true;
-    await expandBubble(this.bubble().nativeElement, event).done;
-    // Closing the panel or leaving and returning to the page calls the opening off.
-    if (attempt === this.attempts && this.helpDialog().nativeElement.open) {
-      location.assign(link.href);
-      // If the visitor stops the page load, the login page must not stay white.
-      setTimeout(() => attempt === this.attempts && this.cancelOpening(), 5000);
+    if (!prefersReducedMotion()) {
+      const layer = this.bubble().nativeElement;
+      const attempt = ++this.attempts;
+      this.opening = true;
+      const bubble = expandBubble(layer, event);
+      // The lights at the edges may still be fading when the agent is already there.
+      void bubble.done.then(() => attempt === this.attempts && resetBubble(layer));
+      await bubble.covered;
+      this.opening = false;
+      // Closing the panel on the way calls the opening off.
+      if (attempt !== this.attempts || !this.helpDialog().nativeElement.open) {
+        return;
+      }
+      this.agentOpen.set(true);
+      // One frame later the agent is on screen and the white has done its job.
+      requestAnimationFrame(() => attempt === this.attempts && clearBubbleDisc(layer));
+    } else {
+      this.agentOpen.set(true);
     }
+    // The whole address, not just the mark: a bare "#…" would be read against the page's
+    // <base> and lose the language in the query.
+    history.pushState({ voiceAgent: true }, '', location.pathname + location.search + AGENT_HASH);
+    // The entry that had the focus is hidden now: hand the focus to the agent's close button.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() =>
+        this.helpDialog()
+          .nativeElement.querySelector('css-voicebot')
+          ?.shadowRoot?.querySelector<HTMLElement>('button.close')
+          ?.focus(),
+      ),
+    );
+  }
+
+  /** The help panel was closed, and the voice agent with it if it was open. */
+  protected helpClosed(): void {
+    this.cancelOpening();
+    if (this.agentOpen()) {
+      this.agentOpen.set(false);
+      // Take the mark out of the address again, unless "back" already did.
+      if (location.hash === AGENT_HASH) {
+        history.back();
+      }
+    }
+  }
+
+  /** Takes the voice agent's mark out of the address without adding a step to the history. */
+  private dropMark(): void {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+
+  /** The voice agent's own close button. */
+  protected closeAgent(): void {
+    this.helpDialog().nativeElement.close();
   }
 
   /** Calls off an opening that is on its way and takes the white away. */

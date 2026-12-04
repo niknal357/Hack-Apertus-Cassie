@@ -1,6 +1,6 @@
-<section class="agent" [attr.lang]="current()">
+<section class="agent" [attr.lang]="current()" (click)="tapStage($event)">
   <!-- The screen shows no text: this names it for people who move by headings. -->
-  <h1 class="title">{{ text().orb }}</h1>
+  <h1 class="unseen">{{ text().orb }}</h1>
   <header class="top">
     <!--
       The logo is revealed by two pen strokes that follow the middle of its letters:
@@ -51,20 +51,69 @@
         class="close"
         [attr.aria-label]="text().close"
         [attr.title]="text().close"
-        (click)="closed.emit()"
+        (click)="close()"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
       </button>
     </div>
   </header>
 
-  <div class="stage">
-    <div class="orb">
-      <voicebot-orb [label]="text().orb" [startDelay]="orbDelayMs" [speaking]="speaking()" />
+  <div class="stage" [class.stage--figure]="figured()">
+    <div class="orb-place">
+      <voicebot-orb
+        [label]="text().orb"
+        [startDelay]="orbDelayMs"
+        [level]="loudness"
+        [raised]="answering()"
+        [speaking]="speaking()"
+        [figure]="shown()"
+      />
     </div>
+    <!--
+      Captions: only the two or three words being said right now, never a whole sentence.
+      Screen readers get the whole line once instead of the pieces.
+    -->
+    <div class="caption" #words tabindex="-1" [attr.lang]="captionLang()">
+      @for (item of captions(); track item.at) {
+        <p class="caption__words" aria-hidden="true" animate.leave="caption__words--out">
+          {{ item.text }}
+        </p>
+      }
+      <!-- Live: browsers allow the microphone and sound only after a press on the page. -->
+      @if (needsTap()) {
+        <div class="chips">
+          <button type="button" class="chip" (click)="startLive()">{{ text().start }}</button>
+        </div>
+      }
+      <!-- Answers to the assistant's question, to press instead of saying them. -->
+      @if (chips(); as offered) {
+        <div class="chips" role="group" [attr.aria-label]="offered.question">
+          @for (option of offered.options; track option) {
+            <button type="button" class="chip" (click)="pickChip(option)">{{ option }}</button>
+          }
+        </div>
+      }
+    </div>
+    @if (greeted() && !answer() && !isLive()) {
+      <p class="unseen" [attr.lang]="line().lang">{{ line().text }}</p>
+    }
+    <!-- Every answer in whole sentences, announced once. -->
+    <p class="unseen" aria-live="polite" [attr.lang]="answer()?.lang">
+      {{ answer()?.text }}{{ answer()?.again ? '\u00a0' : '' }}
+    </p>
   </div>
 
   <footer class="bottom">
+    @if (note() || sources().length) {
+      <p class="sources">
+        @if (note()) {
+          <span class="note">{{ note() }}</span>
+        }
+        @if (sources().length) {
+          <span>{{ sourceWord() }}: {{ sources().join(' · ') }}</span>
+        }
+      </p>
+    }
     <button
       type="button"
       class="mute"

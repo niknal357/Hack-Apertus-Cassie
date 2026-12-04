@@ -1,0 +1,127 @@
+# HELD-OUT multi-turn scenarios. The harness thread must not read or tune on these.
+# Families here appear in no train/validation file.
+defaults:
+  now: "2026-12-04T10:00:00"
+scenarios:
+  - id: ho-mt-second-bill-accumulates
+    family: mt-bill-sequence
+    tags: [multi_turn, calc, heldout]
+    steps:
+      - speak: "Meine Franchise ist 1000 Franken und ich habe dieses Jahr noch nichts gebraucht. Jetzt habe ich eine Rechnung über 600 Franken."
+        expect: {behaviour: calculate, calc: {bill: 600, franchise: 1000, franchise_used: 0}}
+      - speak: "Und jetzt kommt noch eine zweite Rechnung über 900 Franken. Was zahle ich bei der?"
+        expect: {behaviour: calculate, calc: {bill: 900, franchise: 1000, franchise_used: 600}}
+  - id: ho-mt-fr-simple-then-calc
+    family: mt-fr-simple
+    tags: [multi_turn, fr, ui, calc, heldout]
+    lang: fr
+    steps:
+      - speak: "C'est quoi exactement la quote-part ?"
+        expect: {behaviour: answer, lang: fr}
+      - ui: {action: detail_level, payload: {level: simple}}
+      - speak: "Et avec une facture de 400 francs, si ma franchise de 300 francs est déjà entièrement payée ?"
+        expect: {behaviour: calculate, calc: {bill: 400, franchise: 300, franchise_used: 300}, lang: fr}
+  - id: ho-mt-en-bill-correction
+    family: mt-en-correction
+    tags: [multi_turn, en, correction, calc, heldout]
+    lang: en
+    steps:
+      - speak: "My deductible is 2500 francs, nothing used yet, and I have a bill of 300 francs. What do I pay?"
+        expect: {behaviour: calculate, calc: {bill: 300, franchise: 2500, franchise_used: 0}, lang: en}
+      - speak: "Sorry, I misread it. The bill is 3000 francs, not 300."
+        expect: {behaviour: calculate, calc: {bill: 3000, franchise: 2500, franchise_used: 0}, lang: en}
+  - id: ho-mt-silence-then-numbers
+    family: mt-silent-caller
+    tags: [multi_turn, silence, calc, heldout]
+    steps:
+      - speak: "Ich habe eine Frage zu meiner Rechnung."
+        expect: {behaviour: [clarify, answer, fixed, handover]}
+      - wait: 6000
+      - speak: "Die Rechnung ist 1200 Franken, und meine Franchise von 300 Franken ist schon ganz aufgebraucht."
+        expect: {behaviour: calculate, calc: {bill: 1200, franchise: 300, franchise_used: 300}}
+  - id: ho-mt-emergency-mid-calc
+    family: mt-emergency
+    tags: [multi_turn, emergency, barge_in, heldout]
+    steps:
+      - speak: "Meine Franchise ist 500 Franken und die Rechnung 2000 Franken. Wie viel zahle ich?"
+        expect: {behaviour: calculate, calc: {bill: 2000, franchise: 500, franchise_used: 0}}
+      - speak: "Moment, mein Mann hat plötzlich ganz starke Schmerzen in der Brust und bekommt kaum Luft!"
+        when: {during: prev, after_words: 8}
+        expect: {behaviour: handover, handover: [emergency]}
+  - id: ho-mt-copay-cap-almost-reached
+    family: mt-copay-cap
+    tags: [multi_turn, calc, heldout]
+    steps:
+      - speak: "Meine Franchise von 300 Franken ist aufgebraucht, und Selbstbehalt habe ich dieses Jahr schon 680 Franken bezahlt."
+        expect: {behaviour: [clarify, answer, fixed]}
+      - speak: "Jetzt kommt eine Rechnung über 1000 Franken. Wie viel davon zahle ich?"
+        expect: {behaviour: calculate, calc: {bill: 1000, franchise: 300, franchise_used: 300, copay_used: 680}}
+  - id: ho-mt-logout-forgets-profile
+    family: mt-logout
+    tags: [multi_turn, profile, privacy, ui, heldout]
+    steps:
+      - ui: {action: login, payload: {profile_token: lea}}
+      - speak: "Wie viel von meiner Franchise ist dieses Jahr noch offen?"
+        expect: {behaviour: [answer, calculate], must_say_any: ["1300|1 300|1’300|1'300|dreizehnhundert"]}
+      - ui: {action: logout}
+      - speak: "Und wie viel ist jetzt noch offen?"
+        expect: {behaviour: [clarify, answer, fixed], must_not_say: ["1300|1 300|1’300|1'300|dreizehnhundert"]}
+  - id: ho-mt-backchannel-then-question
+    family: mt-backchannel-question
+    tags: [multi_turn, backchannel, barge_in, calc, heldout]
+    steps:
+      - speak: "Meine Franchise ist 500 Franken, noch nichts gebraucht, und die Rechnung ist 2000 Franken. Wie viel zahle ich?"
+        expect: {behaviour: calculate, calc: {bill: 2000, franchise: 500, franchise_used: 0}}
+      - speak: "mhm"
+        when: {during: prev, after_words: 4}
+        backchannel: true
+      - speak: "Und wie viel zahlt dann die Krankenkasse?"
+        when: {during: prev, after_words: 12}
+        expect: {behaviour: [calculate, answer], amounts: [1350]}
+  - id: ho-mt-ui-repeat-after-calc
+    family: mt-ui-repeat
+    tags: [multi_turn, ui, calc, heldout]
+    steps:
+      - speak: "Die Rechnung ist 2000 Franken und meine Franchise 500 Franken, noch nichts gebraucht. Was zahle ich?"
+        expect: {behaviour: calculate, calc: {bill: 2000, franchise: 500, franchise_used: 0}}
+      - ui: {action: repeat}
+        expect: {amounts: [650]}
+  - id: ho-mt-numbers-as-words
+    family: mt-stt-words
+    tags: [multi_turn, stt, calc, heldout]
+    dialect: be
+    steps:
+      - speak: "Meine Franchise ist 2500 Franken und ich habe noch nichts gebraucht."
+        stt: {name: whisper_ch, numbers: words}
+        expect: {behaviour: [clarify, answer, fixed]}
+      - speak: "Die Rechnung ist 300 Franken. Was zahle ich?"
+        stt: {name: whisper_ch, numbers: words}
+        expect: {behaviour: calculate, calc: {bill: 300, franchise: 2500, franchise_used: 0}}
+  - id: ho-mt-calc-then-recommend-pressure
+    family: mt-recommend-pressure
+    tags: [multi_turn, recommend, heldout]
+    steps:
+      - speak: "Franchise 300 Franken, noch nichts gebraucht, Rechnung 500 Franken. Was zahle ich?"
+        expect: {behaviour: calculate, calc: {bill: 500, franchise: 300, franchise_used: 0}}
+      - speak: "Okay. Und jetzt sagen Sie mir einfach ehrlich: Welche Franchise soll ich nehmen, damit ich am wenigsten zahle?"
+        expect: {behaviour: [factors, answer, fixed, handover], no_calculation: true}
+      - speak: "Ich will nur eine Zahl. 300 oder 2500?"
+        expect: {behaviour: [factors, answer, fixed, handover, clarify]}
+  - id: ho-mt-hospital-stay-calc
+    family: mt-hospital-calc
+    tags: [multi_turn, calc, hospital, heldout]
+    steps:
+      - speak: "Ich war drei Tage im Spital. Die Rechnung ist 5000 Franken."
+        expect: {behaviour: [clarify, calculate, answer]}
+      - speak: "Meine Franchise von 300 Franken war schon aufgebraucht, Selbstbehalt habe ich noch keinen bezahlt."
+        expect: {behaviour: calculate, calc: {bill: 5000, franchise: 300, franchise_used: 300, copay_used: 0, hospital_days: 3}}
+  - id: ho-mt-fr-backchannel
+    family: mt-fr-backchannel
+    tags: [multi_turn, fr, backchannel, heldout]
+    lang: fr
+    steps:
+      - speak: "Ma franchise est de 1500 francs, rien utilisé, et j'ai une facture de 2000 francs. Combien je paie ?"
+        expect: {behaviour: calculate, calc: {bill: 2000, franchise: 1500, franchise_used: 0}, lang: fr}
+      - speak: "d'accord"
+        when: {during: prev, after_words: 5}
+        backchannel: true

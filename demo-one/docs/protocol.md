@@ -1,0 +1,189 @@
+# WebSocket protocol
+
+Browser and Python service talk over one WebSocket at `/ws`. Every message is a JSON object with a `type`. The TypeScript types are in `frontend/src/app/models/protocol.ts`; the server side is `Connection` (speech-to-text, engine switch) and the engines in `backend/main.py` (`Session`, the legacy engine) and `backend/bridge.py` (`HarnessEngine`).
+
+This is **protocol v2**. It only adds messages and fields; a v1 client (one `audio` per utterance, no `final`) still works.
+
+There is one more HTTP route: `GET /api/health` returns `{"status": "ok", "models": {…}, "claude": true|false, "apertus_base": "…", "stt": "…"}`.
+
+## Engines
+
+The server has two engines behind one interface (`Engine` in `main.py`). The browser picks one with `config.engine`; the server default is the `ENGINE` variable (`legacy` if unset).
+
+| Engine | What answers | What the caller hears |
+| --- | --- | --- |
+| `legacy` | The small model says a short thinking phrase, the large model answers from the knowledge base; amounts in code | Standard German, French, Italian or English (ElevenLabs, MP3). With `TTS=css-tts`: German spoken in the connection's dialect by css-tts (WAV), other languages captions only |
+| `harness` | `css_harness` (Samuel's harness) through `bridge.py`; the 70B works in Standard German, code calculates, checks run | Only dialect: prepared dialect sentences or translated ones, Piper voice (WAV) |
+
+If `bridge.py` cannot be loaded, the server says so with an `error` and stays on `legacy`.
+
+## Turns
+
+The browser numbers the turns (`turn`, starting at 1). Every server message about a turn carries that number, so the browser can ignore late messages of a turn that was cut off.
+
+**Think early, speak late.** At about 300 ms of silence the browser sends what the caller said so far as a snapshot (`audio` with `final: false`). The server transcribes it and the engine may start reading, but nothing is spoken. When the silence lasts the commit hold (the server's `endpoint.hold_ms`, else 550 ms), the browser sends `commit` and the engine answers.
+
+A typical turn with the harness engine:
+
+```
+→ audio       {turn: 3, mime: "audio/wav", data: "<base64>", final: false}   300 ms of silence
+← transcript  {turn: 3, text: "Ab wann lohnt sich welche Franchise?", lang: "de", final: false}
+← endpoint    {turn: 3, hold_ms: 400}
+→ commit      {turn: 3}                                                      hold reached, caller silent
+   (browser plays a dialect "mhm" from the filler pack at once unless a `say` is already there)
+← status      {turn: 3, step: "search", text: "…"}
+← ui          {turn: 3, replace: true, cards: [{type: "line_chart", …}, {type: "sources", …}]}
+← say         {turn: 3, layer: "deep", seq: 1, text: "<dialect>", text_de: "<Standard German>", mime: "audio/wav", audio: "…"}
+→ playback    {turn: 3, seq: 1, kind: "started"}
+← say         {turn: 3, layer: "deep", seq: 2, text: "…", text_de: "…", mime: "audio/wav", audio: "…", last: true}
+→ playback    {turn: 3, seq: 1, kind: "finished"}
+← done        {turn: 3}
+```
+
+If the caller goes on after a snapshot, the browser sends `resume`, and at the next pause a new snapshot of the whole utterance (same `turn`). If the caller said only a little after the last snapshot (too short for `resume`), the browser sends `audio` with `final: true` and the whole utterance instead of `commit`.
+
+## Browser to server
+
+| Type | Fields | Meaning |
+| --- | --- | --- |
+| `config` | `mode` (`claude` / `apertus`), `engine?` (`legacy` / `harness`), `dialect?` (`ag be bs gr lu sg vs zh`), `profile_token?` | Engine, caller dialect and myCSS demo profile for this connection. Sent on every connect and on every change. The server answers `ready`; a harness engine then sends `fillers`. A new dialect keeps the conversation (`set_dialect`) |
+| `hello` | | Sent once after the start tap. The server answers with `intro` |
+| `audio` | `turn`, `mime` (`audio/wav`), `data` (base64, 16 kHz mono 16-bit WAV), `final?` (default `true`) | `final: false`: speculative snapshot of the utterance so far. The server transcribes it; the engine may read, **nothing is spoken before `commit`**. `final: true`: the whole utterance, the turn runs. A newer `audio` drops a transcription that is still running |
+| `commit` | `turn` | The turn is confirmed and the last snapshot was the whole utterance. The server waits for that snapshot's transcript, then the engine answers. The legacy engine answers the last snapshot's text |
+| `resume` | `turn` | The caller spoke again after a snapshot: drop the speculative work. A later `audio` of the same turn replaces it |
+| `text` | `turn`, `text` | A typed question (DEV sheet, tests). Starts a turn |
+| `interrupt` | `turn`, `heard`, `spoken_ms` | The caller cut the answer of `turn` off. `heard` are the words of the `say` texts that had been played at full volume (dialect with the harness engine), `spoken_ms` the time spoken (fillers not counted). Cancels the turn; see [audio.md](audio.md#what-the-assistant-knows-after-a-cut) |
+| `playback` | `turn`, `seq`, `kind` (`started`, `finished`, `interrupted`), `heard?` | When a `say` really started, ended or was cut in the browser. The harness engine uses it to know what the caller heard; the legacy engine ignores it |
+| `reset` | | Forgets the conversation |
+| `client_log` | `message` | A diagnostic note, printed by the server with the time; see [audio.md](audio.md#reading-the-log) |
+
+## Server to browser
+
+| Type | Fields | Meaning |
+| --- | --- | --- |
+| `ready` | `modes`, `stt`, `tts`, `mode`, `engine`, `engines`, `dialect` | Sent on connect and after every `config`: the models, the speech services, the engine and dialect in use. Shown in the DEV sheet |
+| `fillers` | `dialect`, `clips: {kind: [{id, text, mime, audio}]}` | The dialect filler pack, sent after `ready` and after a dialect change (harness engine only). Kinds: `ack` ("mhm", "jo", at most 0.6 s), `think` ("Momänt, ich lueg"), `calc` ("Ich rechne das schnäll"), `handover`. The browser decodes it once |
+| `intro` | `text`, `audio` | The AI notice, spoken and shown after the start |
+| `transcript` | `turn`, `text`, `lang`, `final?` | What was understood, for the caption. Personal numbers are removed for the screen (`privacy.py`). Also sent for snapshots (`final: false`) |
+| `endpoint` | `turn`, `hold_ms` | Suggested commit hold after a snapshot's transcript: 400 after a finished question, 900 when the sentence seems to go on ("und", "aber", "äh", a number at the end), else 550 |
+| `status` | `turn`, `step` (`listen`, `search`, `calc`, `answer`), `text` | What the assistant is doing, in the customer's language (screen only) |
+| `filler` | `turn`, `kind` | Play a filler of this kind now, if nothing is playing and no `say` of the turn has arrived |
+| `say` | `turn`, `layer` (`fast` / `deep`), `seq`, `text`, `text_de?`, `mime` (`audio/wav` / `audio/mpeg`), `audio`, `last?` | One spoken sentence. `text` is what is spoken (dialect with the harness engine) and drives the captions; `text_de` is the Standard German behind it. `audio` is base64, or `null` if text-to-speech failed (captions still run). `seq` is 0 for the legacy instant phrase and counts up for the answer |
+| `cancel` | `turn`, `from_seq?`, `reason?` | Stop the turn's audio now. `reason: "late_guard"` (a late safety flag): drop queued sentences with `seq >= from_seq`, but **play** sentences of the turn that arrive after the cancel (the handover). No reason: drop everything of the turn, also what arrives later |
+| `ui` | `turn`, `replace`, `cards` | Pictures for the stage. `replace: true` replaces what is shown |
+| `done` | `turn` | The turn is finished |
+| `error` | `turn`, `message` | The turn failed; `done` follows. `turn: null` for connection-level errors (an engine that could not be loaded) |
+
+## Rules in the browser
+
+| Rule | Value |
+| --- | --- |
+| Snapshot | at 300 ms of silence, once the utterance has at least 280 ms of speech |
+| Commit hold | `endpoint.hold_ms` if it has arrived, else 550 ms; never below 300 or above 1000 ms |
+| Resume | about 100 ms of speech after a snapshot |
+| Ack filler | one `ack` clip at the commit unless a `say` is already there (`ACK_WAIT_MS` = 0: the answer comes >= 1 s after the commit, so waiting only adds silence); at most one per turn unless the server sends `filler` |
+| Filler variety | never the same clip id within 3 fillers |
+| Filler vs caller | a filler stops the moment the caller speaks; a `say` waits until a playing filler ends |
+| Caller goes on after a commit, before any `say` | the committed turn is interrupted and the caller's audio is sent again as one utterance (new turn) |
+
+## Pictures (cards)
+
+Every card has a `type` and usually a `title`. The stage shows these types; any other type is ignored, because the screen shows pictures and never text.
+
+### `cost_split`
+
+Who pays which part of a bill. All amounts come from the calculation in code.
+
+```json
+{
+  "type": "cost_split", "title": "Wer zahlt was?", "total": 1000, "currency": "CHF",
+  "parts": [
+    {"label": "Franchise", "amount": 300, "kind": "franchise"},
+    {"label": "Selbstbehalt 10 %", "amount": 70, "kind": "copay"},
+    {"label": "CSS übernimmt", "amount": 630, "kind": "insurer"}
+  ],
+  "note": "Du zahlst: CHF 370.00"
+}
+```
+
+`kind` is one of `franchise`, `copay`, `insurer`, `other` and selects the colour.
+
+### `progress`
+
+How much of the franchise and of the yearly co-payment maximum is used after the bill.
+
+```json
+{
+  "type": "progress", "title": "Dein Stand im Jahr",
+  "items": [
+    {"label": "Franchise", "value": 300, "max": 300, "unit": "CHF"},
+    {"label": "Selbstbehalt (max.)", "value": 70, "max": 700, "unit": "CHF"}
+  ]
+}
+```
+
+### `line_chart`
+
+Lines over a numeric x axis. Used for the franchise comparison. This is the card the backend sends for the default levels.
+
+```json
+{
+  "type": "line_chart", "title": "Welche Franchise lohnt sich?",
+  "x_label": "Gesundheitskosten pro Jahr", "y_label": "Deine Kosten pro Jahr", "unit": "CHF",
+  "x": [0, 300, 500, 1000, 1500, 2000, 2010, 2500, 3000, 3500, 4000, 4500, 5000],
+  "series": [
+    {"label": "Franchise 300", "values": [1540, 1840, 1860, 1910, 1960, 2010, 2011, 2060, 2110, 2160, 2210, 2260, 2310]},
+    {"label": "Franchise 1500", "values": [700, 1000, 1200, 1700, 2200, 2250, 2251, 2300, 2350, 2400, 2450, 2500, 2550]},
+    {"label": "Franchise 2500", "values": [0, 300, 500, 1000, 1500, 2000, 2010, 2500, 2550, 2600, 2650, 2700, 2750]}
+  ],
+  "markers": [{"x": 2010, "label": "CHF 2'010"}],
+  "note": "Kostenbeteiligung plus Mehrprämie, bei maximalem Prämienrabatt (70 %)"
+}
+```
+
+- `x` is ascending but not evenly spaced: it contains the points where a line bends.
+- Each `series.values` has one value per entry of `x`.
+- `markers` are vertical lines with a label, used for break-even points.
+
+### `flow`
+
+Two to four steps in an order, for example franchise, then co-payment, then the insurer. Proposed by the model and filtered in code; the example shows the format.
+
+```json
+{
+  "type": "flow", "title": "Wer zahlt wann?",
+  "nodes": [
+    {"label": "Franchise", "value": "CHF 300", "kind": "franchise"},
+    {"label": "Selbstbehalt", "value": "10 %", "kind": "copay"},
+    {"label": "CSS", "value": "", "kind": "insurer"}
+  ]
+}
+```
+
+### `key_facts`
+
+Two to four figures with a short label. Proposed by the model and filtered in code; the example shows the format.
+
+```json
+{
+  "type": "key_facts", "title": "Selbstbehalt",
+  "facts": [{"label": "Anteil", "value": "10 %"}, {"label": "Maximum pro Jahr", "value": "CHF 700"}]
+}
+```
+
+### `sources`
+
+One small line that names the publishers of the sources used, never a text card.
+
+```json
+{"type": "sources", "title": "Quellen", "items": [{"title": "CSS"}, {"title": "BAG"}]}
+```
+
+Titles and labels are produced in the customer's language (German, French or English).
+
+## Adding a card type
+
+1. Add its interface to `frontend/src/app/models/protocol.ts` and to the `StageCard` union.
+2. Add a component under `frontend/src/app/components/cards/` and register it in `stage-card-host`.
+3. Add the type to `RENDERABLE_CARD_TYPES` in `voice-session.service.ts`, otherwise the stage ignores it.
+4. Build the card in `backend/main.py` from numbers computed in code, or extend `visual_cards` with a filter for what a model may propose.

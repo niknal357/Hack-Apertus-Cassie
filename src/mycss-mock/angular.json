@@ -44,6 +44,7 @@
           "options": {
             "browser": "projects/voicebot-element/src/main.ts",
             "tsConfig": "projects/voicebot-element/tsconfig.app.json",
+            "allowedCommonJsDependencies": ["@ricky0123/vad-web", "onnxruntime-web", "onnxruntime-web/wasm"],
             "assets": [
               {
                 "glob": "**/*",
@@ -51,7 +52,10 @@
                 "output": "brand"
               }
             ],
-            "styles": ["projects/voicebot-element/src/styles.css"]
+            "styles": ["projects/voicebot-element/src/styles.css"],
+            "loader": {
+              ".mp3": "binary"
+            }
           },
           "configurations": {
             "production": {
@@ -138,6 +142,11 @@
                 "glob": "css-voicebot.js",
                 "input": "dist/voicebot-element",
                 "output": "/"
+              },
+              {
+                "glob": "chunk-*.js",
+                "input": "dist/voicebot-element/browser",
+                "output": "/"
               }
             ],
             "styles": ["projects/mycss-mobile/src/styles.css"]
@@ -222,6 +231,16 @@
                 "glob": "**/*",
                 "input": "projects/shared/brand",
                 "output": "brand"
+              },
+              {
+                "glob": "css-voicebot.js",
+                "input": "dist/voicebot-element",
+                "output": "/"
+              },
+              {
+                "glob": "chunk-*.js",
+                "input": "dist/voicebot-element/browser",
+                "output": "/"
               }
             ],
             "styles": ["projects/mycss-web/src/styles.css"]

@@ -1,0 +1,133 @@
+/**
+ * The pictures the voice backend sends (`ui` cards, see demo-one/docs/protocol.md) as figures
+ * of the orb. The backend works out every amount; this only picks the figure that shows it.
+ * A card the orb has no figure for is left out: the screen shows pictures, never text.
+ */
+import { type IconName, type OrbFigureSpec, readFigureSpec } from '../orb/figures';
+import type {
+  CostSplitCard,
+  FlowCard,
+  KeyFactsCard,
+  LineChartCard,
+  ProgressCard,
+  SourcesCard,
+  StageCard,
+} from './protocol';
+
+/** "CHF 1'000": Swiss grouping, no decimals for whole francs. */
+export function money(value: number, currency = 'CHF'): string {
+  const whole = Math.round(value * 100) % 100 === 0;
+  const text = value.toLocaleString('de-CH', {
+    minimumFractionDigits: whole ? 0 : 2,
+    maximumFractionDigits: 2,
+  });
+  return `${currency} ${text.replace(/[’’]/g, "'")}`;
+}
+
+const KIND_ICON: Record<string, IconName> = {
+  franchise: 'wallet',
+  copay: 'calculator',
+  insurer: 'shield',
+  other: 'bill',
+};
+
+/** The figure for one card, or `null` where the orb has none for it. */
+export function figureForCard(any: StageCard): OrbFigureSpec | null {
+  // The union has a catch-all member, so each case names its own type.
+  switch (any.type) {
+    case 'cost_split': {
+      const card = any as CostSplitCard;
+      const parts = (Array.isArray(card.parts) ? card.parts : [])
+        .filter((part) => Number.isFinite(part?.amount) && part.amount > 0)
+        .slice(0, 4);
+      if (!parts.length) return null;
+      // Amounts only above and below the bar: with words they run into each other on a phone.
+      // What the customer pays is dark, what the insurer pays pale; the caption says the total.
+      return {
+        kind: 'split',
+        parts: parts.map((part) => ({
+          value: part.amount,
+          label: money(part.amount, card.currency),
+          emphasis: part.kind === 'insurer' ? 'faint' : 'accent',
+        })),
+        caption: card.note ?? card.title,
+      };
+    }
+    case 'progress': {
+      const card = any as ProgressCard;
+      const item = Array.isArray(card.items) ? card.items[0] : undefined;
+      if (!item || !Number.isFinite(item.value) || !(item.max > 0)) return null;
+      const unit = item.unit ?? 'CHF';
+      return {
+        kind: 'meter',
+        value: Math.min(item.value, item.max),
+        max: item.max,
+        centre: unit === 'CHF' ? money(item.value) : `${item.value} ${unit}`,
+        caption: `${item.label}: ${unit === 'CHF' ? money(item.max) : `${item.max} ${unit}`}`,
+      };
+    }
+    case 'key_facts': {
+      const card = any as KeyFactsCard;
+      // The first fact the orb can write.
+      for (const fact of Array.isArray(card.facts) ? card.facts : []) {
+        const spec: OrbFigureSpec = { kind: 'amount', text: String(fact.value), caption: fact.label };
+        if (readFigureSpec(spec)) return spec;
+      }
+      return null;
+    }
+    case 'flow': {
+      const card = any as FlowCard;
+      const nodes = (Array.isArray(card.nodes) ? card.nodes : []).slice(0, 4);
+      if (nodes.length < 2) return null;
+      const row = (amounts: boolean): OrbFigureSpec => ({
+        kind: 'row',
+        arrows: true,
+        items: nodes.map((node) => ({
+          icon: KIND_ICON[node.kind ?? 'other'] ?? 'bill',
+          label: amounts ? node.label : [node.label, node.value].filter(Boolean).join(' '),
+          amount: (amounts && node.value) || undefined,
+        })),
+        caption: card.title,
+      });
+      // The orb writes only short amounts under a row of pictograms; longer ones go into the labels.
+      return readFigureSpec(row(true)) ? row(true) : row(false);
+    }
+    case 'line_chart': {
+      const card = any as LineChartCard;
+      // The orb draws one line at most. A comparison of franchises is told by where it tips.
+      const marker = card.markers?.[0];
+      if (marker && Number.isFinite(marker.x)) {
+        const amount = card.unit && card.unit !== 'CHF' ? `${marker.x} ${card.unit}` : money(marker.x);
+        const label = marker.label && readFigureSpec({ kind: 'amount', text: marker.label }) ? marker.label : amount;
+        return {
+          kind: 'amount',
+          text: label,
+          icon: 'statistics',
+          // The amount is a point on the x axis: say what it measures.
+          caption: card.x_label ? `${card.x_label}: ${card.title ?? ''}`.replace(/: $/, '') : card.title,
+        };
+      }
+      // Without a point where it tips, the orb's single line or bars would tell only part of the
+      // comparison (and not which franchise): the orb stays the orb.
+      return null;
+    }
+    default:
+      return null;
+  }
+}
+
+/** The figure for a set of cards: that of the first card the orb can show. */
+export function figureForCards(cards: readonly StageCard[]): OrbFigureSpec | null {
+  for (const card of cards) {
+    const figure = figureForCard(card);
+    if (figure && readFigureSpec(figure)) return figure;
+  }
+  return null;
+}
+
+/** The publishers named by a `sources` card. */
+export function sourcesOf(cards: readonly StageCard[]): string[] {
+  const card = cards.find((item) => item.type === 'sources') as SourcesCard | undefined;
+  if (!card) return [];
+  return (card.items ?? []).map((item) => item.title).filter(Boolean);
+}
