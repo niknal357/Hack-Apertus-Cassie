@@ -184,11 +184,13 @@ def calc_sentences(c: dict, plan: dict, lang: str, lea: bool = False, on_screen:
     f_part, c_part, franchise = c["franchise_part"], c["copay_part"], c["franchise"]
     paid_before = c["copay_used_before"]
     over = c["bill"] > f_part
-    fresh = not c["franchise_used_before"]  # nothing of the franchise was used before this bill
+    rest_only = plan.get("rest_only")  # only the open part of the franchise was said: "franchise" holds that part
+    fresh = not c["franchise_used_before"] and not rest_only  # nothing of the franchise was used before this bill
     capped = c_part < round((c["bill"] - f_part) * 0.10, 2)
     keys = []
     if f_part:
-        keys.append("part_used" if not fresh else "assume_unused" if plan.get("franchise_used") is None else "unused")
+        if not rest_only:
+            keys.append("part_used" if not fresh else "assume_unused" if plan.get("franchise_used") is None else "unused")
         if over:
             keys.append("first" if fresh else "first_rest")
         else:
@@ -209,3 +211,42 @@ def calc_sentences(c: dict, plan: dict, lang: str, lea: bool = False, on_screen:
     words |= dict(pay=WHO[lang][lea], child=t["child"] if c["copay_cap"] == 350 else "", screen=t["screen"] if on_screen else "")
     said = [t[k].format(**words) for k in [*keys, "note"]]
     return [s[0].upper() + s[1:] for s in said]
+
+
+COMPARE = {  # top: the highest franchise, risk: what it can cost in a bad year
+    "de": dict(also="und", intro="Ich vergleiche als allgemeines Beispiel die Franchisen {levels}, das ist keine Empfehlung.",
+               always="Bei allen Gesundheitskosten ist hier die Franchise von {f} am günstigsten.",
+               low="Bei Gesundheitskosten bis etwa {to} im Jahr ist die Franchise von {f} am günstigsten", mid=", von dort bis etwa {to} die von {f}", high=", darüber die von {f}.",
+               risk="Mit der Franchise von {top} zahlen Sie in einem teuren Jahr aber bis zu {risk} selbst.",
+               own="Gerechnet ist das mit dem Prämienunterschied, den Sie genannt haben.",
+               legal="Gerechnet ist das mit dem höchsten erlaubten Prämienrabatt gemäss Bundesamt für Gesundheit, Ihre eigenen Prämien finden Sie auf priminfo.admin.ch."),
+    "fr": dict(also="et", intro="Je compare les franchises de {levels} comme exemple général, ce n'est pas une recommandation.",
+               always="Quels que soient les frais de santé, la franchise de {f} est ici la plus avantageuse.",
+               low="Jusqu'à environ {to} de frais de santé par an, la franchise de {f} est la plus avantageuse", mid=", de là jusqu'à environ {to} celle de {f}", high=", au-delà celle de {f}.",
+               risk="Mais avec la franchise de {top}, vous payez jusqu'à {risk} vous-même lors d'une année chère.",
+               own="Ce calcul utilise la différence de prime que vous avez indiquée.",
+               legal="Ce calcul suppose le rabais de prime maximal autorisé selon l'Office fédéral de la santé publique, vous trouvez vos propres primes sur priminfo.admin.ch."),
+    "it": dict(also="e", intro="Confronto le franchigie di {levels} come esempio generale, non è una raccomandazione.",
+               always="Con qualsiasi spesa sanitaria, qui la franchigia di {f} è la più conveniente.",
+               low="Fino a circa {to} di spese sanitarie all'anno, la franchigia di {f} è la più conveniente", mid=", da lì fino a circa {to} quella di {f}", high=", oltre quella di {f}.",
+               risk="Ma con la franchigia di {top}, in un anno costoso Lei paga fino a {risk} di tasca propria.",
+               own="Il calcolo usa la differenza di premio che ha indicato.",
+               legal="Il calcolo suppone lo sconto massimo consentito sul premio secondo l'Ufficio federale della sanità pubblica, trova i Suoi premi su priminfo.admin.ch."),
+    "en": dict(also="and", intro="I am comparing the deductibles of {levels} as a general example, this is not a recommendation.",
+               always="Whatever the health costs, the deductible of {f} is the cheapest here.",
+               low="With health costs of up to about {to} a year, the deductible of {f} is the cheapest", mid=", from there up to about {to} the one of {f}", high=", above that the one of {f}.",
+               risk="But with the deductible of {top}, you pay up to {risk} yourself in an expensive year.",
+               own="This uses the premium difference you named.",
+               legal="This assumes the highest premium discount allowed, according to the Federal Office of Public Health. You can find your own premiums on priminfo.admin.ch."),
+}
+
+
+def compare_sentences(c: dict, lang: str) -> list[str]:
+    """The result of compare_franchises() as finished sentences."""
+    t = COMPARE.get(lang, COMPARE["de"])
+    *first, last = c["levels"]
+    ranges = c["cheapest_by_yearly_health_costs"]
+    parts = [t["low" if i == 0 else "high" if r["to"] is None else "mid"].format(f=r["franchise"], to=money(r["to"] or 0, lang))
+             for i, r in enumerate(ranges)] if len(ranges) > 1 else [t["always"].format(f=ranges[0]["franchise"])]
+    return [t["intro"].format(levels=f"{', '.join(map(str, first))} {t['also']} {last}"), "".join(parts),
+            t["risk"].format(top=last, risk=money(last + 700, lang)), t["own" if c["own_premium"] else "legal"]]

@@ -67,6 +67,12 @@ By default the backend runs the open Whisper model [`gcoli/whisper-large-v3-swis
 - **Cloud instead:** `STT=elevenlabs` sends the recorded audio to ElevenLabs (closed API, development only). It is never used unless you set it.
 - **Privacy:** either way the server writes no audio and no transcripts to disk or to the log. The routing line in the log (`plan {…}`) can contain amounts from the question.
 
+## Fixed replies and personal numbers
+
+**Personal numbers:** `backend/privacy.py` removes AHV, insurance, phone and other long numbers and email addresses from the recognised text before any language model, the screen or the conversation history gets it. The assistant then says so in a fixed sentence and still answers the question. It works by rules, so names, birth dates and health details are **not** removed, and the audio itself still reaches the speech-to-text.
+
+**Fixed replies:** `backend/replies.py` recognises acute emergencies (144, or 143 in a crisis), questions about changing the franchise (what is still possible today, from the server's date) and about franchise and co-payment during a pregnancy. `backend/calc_speech.py` speaks the result of a calculation or a franchise comparison. These are finished sentences in German, French, Italian or English without the large model, because it got them wrong. The recognition works by keywords: wordings it does not know go to the model as before.
+
 ## Configuration
 
 Keys and settings go into `demo-one/.env` (git-ignored, never commit it). The backend reads it at start.
@@ -115,9 +121,14 @@ demo-one/
   .env                      keys (git-ignored)
   backend/
     main.py                 the whole backend: models, speech, routing, calculations, pictures, WebSocket
-    knowledge/passages.json 27 short passages from public sources (BAG, CSS, ch.ch, FMH, Fedlex) with links
+    knowledge/passages.json 28 short passages from public sources (BAG, CSS, ch.ch, FMH, Fedlex) with links
     wstest.py               sends one question over the WebSocket and prints the replies
+    privacy.py              removes insurance, phone and other personal numbers before any model sees them
+    replies.py              fixed replies: emergencies, changing the franchise, pregnancy
+    calc_speech.py          the spoken sentences for a calculation or a franchise comparison
     test_stt.py             self-check of the speech-to-text
+    test_privacy.py, test_replies.py, test_calc_speech.py   self-checks of the three files above, no model needed
+    eval/                   answer test: the 10 official and 24 own questions against the live models (see its README)
     restart.sh              restarts the backend (Git Bash on Windows)
   frontend/                 Ionic Angular app (standalone components)
     src/app/services/       voice session, audio playback, echo detector
@@ -158,7 +169,7 @@ The only automated test is the speech-to-text self-check. The other checks were 
 
 - Tested on one Android phone (Samsung S25 Ultra, Chrome) and in headless Chrome. Talking over the assistant in loudspeaker mode was tuned with a simulated echo and a few runs on that phone, not measured across devices.
 - Swiss German is understood, but the answer is in Standard German. CSS asked for answers in the customer's own dialect; the team's dialect translator lives in [`translation/`](../translation/README.md) and is not wired in here.
-- The knowledge base is 27 hand-written passages that are all given to the model on every turn. There is no retrieval step and no check that the spoken sentence matches the sources beyond the rules in [docs/architecture.md](docs/architecture.md#rules-enforced-in-code).
+- The knowledge base is 28 hand-written passages that are all given to the model on every turn. There is no retrieval step and no check that the spoken sentence matches the sources beyond the rules in [docs/architecture.md](docs/architecture.md#rules-enforced-in-code).
 - Answers can exceed the 50-word limit they are asked to keep, more often in Apertus mode.
 - The browser talks to the Python service directly. The CSS stack puts a Java backend in between; this demo leaves that hop out.
 - The franchise comparison covers adults and assumes the legal maximum premium discount unless the customer names their own premium difference.

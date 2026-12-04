@@ -5,7 +5,7 @@ import json
 import re
 
 import main
-from calc_speech import MONEY, calc_sentences, money, year_so_far
+from calc_speech import MONEY, calc_sentences, compare_sentences, money, year_so_far
 
 LANGS = ("de", "fr", "it", "en")
 
@@ -155,6 +155,21 @@ async def sessions() -> None:
         said, tiers, sent = await turns((text, dict(action="answer")))
         assert "1200" not in said[0] and "deep" in tiers, (text, said)
 
+    # the comparison: "am günstigsten" belongs to the high franchise at low costs, and no large model retells it
+    said, tiers, sent = await turns(("Lohnt sich 2500 oder 300, wenn ich wenig zum Arzt gehe?", dict(action="compare", levels=[2500, 300])))
+    assert "bis etwa 2010 Franken im Jahr ist die Franchise von 2500 am günstigsten, darüber die von 300." in said[0] and "deep" not in tiers, said
+    assert "line_chart" in [c["type"] for m in sent if m["type"] == "ui" for c in m["cards"]]
+
+    said, tiers, _ = await turns(("Mir bleiben von der Franchise noch 50 Franken offen, die Rechnung ist 200.", dict(action="clarify", bill=200, franchise=50)))
+    assert "restliche Franchise von 50 Franken" in said[0] and "insgesamt 65 Franken" in said[0] and "noch nichts" not in said[0], said
+
+
+for lang in ("de", "fr", "it", "en"):
+    for levels, saving in ((None, None), ([300, 2500], 1500), ([500, 1000, 2500], 900), ([300, 2500], 3000)):
+        c = main.compare_franchises(levels, saving)
+        text = " ".join(compare_sentences(c, lang))
+        allowed = {*c["levels"], *c["break_even_yearly_health_costs"], c["levels"][-1] + 700}
+        assert {int(x) for x in re.findall(r"\d+", text)} <= allowed and "{" not in text, text
 
 asyncio.run(sessions())
 print(f"spoken calculations: ok ({n} texts)")

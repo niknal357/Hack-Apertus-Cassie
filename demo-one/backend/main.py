@@ -38,7 +38,7 @@ import numpy as np
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
 
-from calc_speech import calc_sentences, year_so_far
+from calc_speech import calc_sentences, compare_sentences, year_so_far
 from privacy import NOTICE, redact
 from replies import OPEN_PART, change_reply, deadlines, emergency, open_part, open_part_unknown, pregnancy_reply
 
@@ -100,7 +100,7 @@ the yearly maximum, and where to find official information. You are warm, kind a
 Always answer in the language the customer speaks (Swiss German dialect input -> answer in Standard German; French -> French; English -> English).
 Hard rules:
 - Use only facts from SOURCES. If it is not in there, say so honestly and offer to hand over to a CSS advisor.
-- Never do arithmetic yourself. Use only the numbers given under CALCULATION.
+- Never do arithmetic yourself and never give an example with amounts you worked out.
 - Never recommend a specific franchise. Explain the factors neutrally and name a next step (priminfo.admin.ch, personal advice).
 - If somebody's life or health may be in acute danger, say first of all: call 144 now. Then nothing about costs or CSS.
 - No medical advice. No binding statement about an individual bill.
@@ -180,14 +180,8 @@ ACTION_GUIDE = {
     "handover": ("If somebody may be in acute danger, say only that they should call 144 now and not wait because of the costs. Otherwise: Say kindly that you cannot see personal bills or data and must not take an insured number. "
                  "Point to myCSS or CSS customer service, where a person helps. Do NOT explain the rules. Three sentences at most."),
     "recommendation": ("Do NOT recommend a franchise. Name two or three neutral factors and one next step "
-                       "(priminfo.admin.ch or personal advice from CSS). If CALCULATION holds a comparison, you may add in one sentence, "
-                       "as a general example, up to which yearly health costs which franchise comes out cheapest."),
-    "compare": ("CALCULATION holds a general comparison computed in code, and the chart on the screen shows it. "
-                "Pass on its 'facts' exactly as stated (which franchise is cheapest in which range of yearly health costs): "
-                "never swap the franchises or the ranges. "
-                "Say once what the example assumes about the premium discount and that the real discount depends on insurer, canton and model "
-                "(priminfo.admin.ch shows it). Name the worst case of the lowest and the highest franchise in one clause if there is room. "
-                "This is a general example and NOT a recommendation: do not tell the customer which franchise to choose. Up to 65 words."),
+                       "(priminfo.admin.ch or personal advice from CSS). Never say or hint which franchise is cheaper, pays off or fits, "
+                       "not even as a general example or for low or high health costs: the chart on the screen shows that."),
 }
 
 INTRO_TEXT ="Ich bin ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft."
@@ -300,23 +294,6 @@ def compare_franchises(levels=None, premium_saving: float | None = None) -> dict
         break_even_yearly_health_costs=breakevens,
         worst_case_per_year={f: extra_premium[f] + f + 700 for f in levels},
         own_premium=own, x=xs, series={f: [round(cost(x, f)) for x in xs] for f in levels})
-
-
-def spoken_compare(c: dict) -> dict:
-    """The comparison as plain statements for the speaking model, so it cannot read a table the wrong way round."""
-    facts = []
-    for r in c["cheapest_by_yearly_health_costs"]:
-        if r["to"] is None:
-            span = f"above about {r['from']} francs"
-        elif r["from"] == 0:
-            span = f"from 0 up to about {r['to']} francs"
-        else:
-            span = f"between about {r['from']} and {r['to']} francs"
-        facts.append(f"With yearly health costs {span}, the franchise of {r['franchise']} francs is the cheapest of the compared levels.")
-    worst = c["worst_case_per_year"]
-    facts.append("Worst case per year (cost sharing plus extra premium): "
-                 + ", ".join(f"{v} francs with the franchise of {f} francs" for f, v in worst.items()) + ".")
-    return {"compared_franchise_levels": c["levels"], "premium_assumption": c["premium_assumption"], "facts": facts}
 
 
 def compare_cards(c: dict, lang: str) -> list[dict]:
@@ -684,6 +661,9 @@ THINKING = {
 }
 
 
+GERMAN = re.compile(r"\b(ich|muss|kurz|lassen|sie|und|augenblick|frage|überlege\w*|nachdenken)\b", re.I)
+
+
 def guess_lang(text: str) -> str:
     if re.search(r"\b(je|vous|une|les|pas|est-ce|facture)\b", text, re.I):
         return "fr"
@@ -798,6 +778,8 @@ class Session:
             # the instant voice started answering: keep only its thinking phrase, facts are the deep layer's job
             first = SENT_END.split(said)[0].strip()
             said = first if len(first.split()) <= 10 and not re.search(r"[0-9]", first) else fresh
+        if said and self.lang in ("fr", "it", "en") and GERMAN.search(said):
+            said = fresh  # the small model falls back to the German of its examples
         if said and len(said.split()) <= 9 and said.lower() in used:
             said = fresh  # small models repeat their favourite filler: take the next unused one instead
         if said:
@@ -843,11 +825,13 @@ class Session:
             if action == "clarify" and plan["used_up"]:
                 action = "calculate"
             left = open_part(text)
-            if left is not None and left < (plan["franchise"] or 0):
+            if left is not None and plan["franchise"] in (None, left):  # "il me reste 50 francs": the split needs no more than that
+                plan.update(franchise=left, rest_only=True)
+            elif left is not None and left < plan["franchise"]:
                 plan["franchise_used"] = plan["franchise"] - left  # the planner takes "200 are still open" for "200 are used"
             if action in ("clarify", "calculate") and plan["franchise_used"] is None and open_part_unknown(text):
                 action = "clarify"
-            elif (action == "clarify" and plan["bill"] and plan["franchise"] in FRANCHISE_LEVELS and plan["bill"] != plan["franchise"]
+            elif (action == "clarify" and plan["bill"] and (plan.get("rest_only") or plan["franchise"] in FRANCHISE_LEVELS) and plan["bill"] != plan["franchise"]
                   and {plan["bill"], plan["franchise"], left} & spoken_numbers(text)):
                 action = "calculate"  # both amounts were said, one of them just now: nothing is missing
         lang = self.lang if self.lang in L10N else (plan.get("lang") if plan.get("lang") in L10N else "de")
@@ -891,8 +875,9 @@ class Session:
             await asyncio.wait_for(asyncio.shield(fast_task), 4)
         except Exception:
             pass
-        if calc:  # a model that retells the result recomputes it, and wrongly
-            await self.say_fixed(turn, calc_sentences(calc, plan, lang, lea, visual_ask), lang, out)
+        if calc or action == "compare":  # a model that retells the result recomputes it or swaps the franchises
+            sentences = calc_sentences(calc, plan, lang, lea, visual_ask) if calc else compare_sentences(cmp, lang)
+            await self.say_fixed(turn, sentences, lang, out)
             print(f"[turn {turn}] deep done in {time.time() - t0:.1f}s")
             return
         if action == "clarify" and not visual_ask and open_part_unknown(text):  # asked to ask back, the model calculated anyway, and wrongly
@@ -903,8 +888,8 @@ class Session:
         about_sample = SAMPLE_REF.search(text) or any(SAMPLE_REF.search(h["content"]) for h in self.history[-6:])
         dates = " ".join(s for part in deadlines(date.today(), lang).values() for s in part)
         context = (f"SOURCES:\n{KB_TEXT}\n\n{SAMPLE_BILL if about_sample else ''}\n\n"
-                   f"TODAY (authoritative, computed in code; overrides every date in SOURCES): {dates}\n\nACTION: {action}\nANSWER LANGUAGE: {LANG_NAME[lang]} (write everything in this language)\n"
-                   f"CALCULATION (authoritative, computed in code): {json.dumps(spoken_compare(cmp)) if cmp else 'none'}\n")
+                   f"TODAY (authoritative, computed in code; overrides every date in SOURCES): {dates}\n\n"
+                   f"ACTION: {action}\nANSWER LANGUAGE: {LANG_NAME[lang]} (write everything in this language)\n")
         speak_system = (PERSONA + "\n" + context +
                         f"\nYou are SPEAKING on the phone. Your colleague already said to the customer: \"{out.get('fast', '')}\". "
                         "Continue directly from there, do not greet, do not repeat it. "
