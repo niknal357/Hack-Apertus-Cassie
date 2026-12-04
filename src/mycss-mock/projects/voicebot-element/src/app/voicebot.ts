@@ -71,6 +71,10 @@ interface Texts {
   noMic: string;
   /** Live: something went wrong with an answer. */
   failed: string;
+  /** Live: said below the orb once it is the customer's turn for the first time. */
+  invite: string;
+  /** Live: first questions to press instead of saying one. Each can be answered as it stands. */
+  starters: readonly string[];
 }
 
 /** Live: the most words of a caption, as with the recorded voice. */
@@ -134,6 +138,12 @@ const TEXTS: Record<Locale, Texts> = {
     offline: 'Reconnecting…',
     noMic: 'No microphone. Tap to try again',
     failed: 'That did not work. Please ask again',
+    invite: 'Just ask, in your own words',
+    starters: [
+      'What is the deductible?',
+      'Deductible 300, a bill of 850 francs: what do I pay?',
+      'What is the co-payment?',
+    ],
   },
   de: {
     orb: 'Cassie, die KI-Assistentin der CSS',
@@ -143,6 +153,12 @@ const TEXTS: Record<Locale, Texts> = {
     offline: 'Verbindung wird wiederhergestellt…',
     noMic: 'Kein Mikrofon. Zum Wiederholen tippen',
     failed: 'Das hat nicht geklappt. Bitte nochmals fragen',
+    invite: 'Fragen Sie einfach, so wie Sie reden',
+    starters: [
+      'Was ist die Franchise?',
+      'Franchise 300, Rechnung 850 Franken: Was zahle ich?',
+      'Was ist der Selbstbehalt?',
+    ],
   },
   fr: {
     orb: 'Cassie, l’assistante IA de la CSS',
@@ -152,6 +168,12 @@ const TEXTS: Record<Locale, Texts> = {
     offline: 'Reconnexion…',
     noMic: 'Pas de micro. Touchez pour réessayer',
     failed: 'Cela n’a pas marché. Veuillez redemander',
+    invite: 'Posez votre question, tout simplement',
+    starters: [
+      'C’est quoi, la franchise\u202f?',
+      'Franchise 300, facture de 850 francs\u202f: combien je paie\u202f?',
+      'C’est quoi, la quote-part\u202f?',
+    ],
   },
   it: {
     orb: 'Cassie, l’assistente IA della CSS',
@@ -161,6 +183,12 @@ const TEXTS: Record<Locale, Texts> = {
     offline: 'Riconnessione…',
     noMic: 'Nessun microfono. Tocca per riprovare',
     failed: 'Non ha funzionato. Chiedi di nuovo',
+    invite: 'Chieda pure, con parole sue',
+    starters: [
+      'Che cos’è la franchigia?',
+      'Franchigia 300, fattura di 850 franchi: quanto pago?',
+      'Che cos’è l’aliquota percentuale?',
+    ],
   },
 };
 
@@ -354,6 +382,30 @@ export class Voicebot {
   private readonly probing = new AbortController();
   /** Live: the browser wants a press before the microphone and sound may start. */
   protected readonly needsTap = signal(false);
+  /** Live: the customer has asked something in this conversation, by voice or by a press. */
+  private readonly conversed = signal(false);
+  /** Live: the microphone hears the customer right now. The mute button shows it. */
+  protected readonly hearing = computed(
+    () => this.isLive() && !this.muted() && this.session.isUserSpeaking(),
+  );
+  /**
+   * Live: it is the customer's turn for the first time. The notice is over, nothing has been
+   * asked and nothing is on the screen: a line says that one can just talk, and a few first
+   * questions can be pressed. Gone for good with the first question.
+   */
+  protected readonly invites = computed(
+    () =>
+      this.isLive() &&
+      !this.needsTap() &&
+      !this.conversed() &&
+      this.session.started() &&
+      this.session.connected() &&
+      this.session.introPhase() === 'docked' &&
+      this.session.orbState() === 'idle' &&
+      !this.session.lastError() &&
+      this.liveFigure() === null &&
+      this.liveCaptions().length === 0,
+  );
   /** Live: the figure for the pictures of the answer, `null` for the orb. */
   private readonly liveFigure = computed<OrbFigure | null>(() => {
     const spec = figureForCards(this.session.visibleCards());
@@ -443,9 +495,17 @@ export class Voicebot {
         state === 'speaking' ||
           this.liveFigure() !== null ||
           this.liveCaptions().length > 0 ||
-          this.needsTap(),
+          this.needsTap() ||
+          this.invites(),
       );
       this.muted.set(this.session.muted());
+    });
+    // Live: once something was understood or is being answered, the first questions are not offered again.
+    effect(() => {
+      if (!this.isLive()) return;
+      if (this.session.captionState().role !== 'empty' || this.session.isThinking()) {
+        this.conversed.set(true);
+      }
     });
     // Live: the captions of the service's greeting are paced by its sound, frame by frame.
     effect((onCleanup) => {
@@ -531,6 +591,7 @@ export class Voicebot {
     this.silence();
     this.settle();
     this.isLive.set(true);
+    this.conversed.set(false);
     this.greeted.set(true);
     // Browsers let a page use sound only after a press on it. Opening the element was one
     // where a host opened it from a button; a page opened directly asks for a press first.
@@ -874,6 +935,13 @@ export class Voicebot {
     return figure;
   }
 
+  /** Live: a first question was pressed. It is asked as if it had been said. */
+  protected pickStarter(option: string): void {
+    this.words()?.nativeElement.focus({ preventScroll: true });
+    this.conversed.set(true);
+    void this.ask(option);
+  }
+
   /** A chip was pressed: it answers the assistant's question as if it had been said. */
   protected pickChip(option: string): void {
     const chips = this.chips();
@@ -898,6 +966,7 @@ export class Voicebot {
       this.session.stopSession();
       // A host that keeps the element: a tap starts a new conversation.
       this.needsTap.set(true);
+      this.conversed.set(false);
     }
     this.reset();
     this.closed.emit();

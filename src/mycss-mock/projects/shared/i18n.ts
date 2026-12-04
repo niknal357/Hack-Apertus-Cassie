@@ -28,6 +28,8 @@ export interface Texts {
   // Added by this prototype
   assistantTitle: string;
   assistantHint: string;
+  /** Marks the assistant's entry as the new one among the ways to get help. */
+  assistantNew: string;
   close: string;
   mockNotice: string;
   mockAction: string;
@@ -57,6 +59,7 @@ export const TEXTS: Record<Locale, Texts> = {
     help: 'Help',
     assistantTitle: 'Cassie, your AI assistant',
     assistantHint: 'Ask your insurance questions, 24/7',
+    assistantNew: 'New',
     close: 'Close',
     mockNotice: 'Hackathon design mockup. Not an official CSS service.',
     mockAction: 'This is a design mockup. Login is not part of the prototype.',
@@ -84,6 +87,7 @@ export const TEXTS: Record<Locale, Texts> = {
     help: 'Hilfe',
     assistantTitle: 'Cassie, Ihre KI-Assistentin',
     assistantHint: 'Fragen zur Versicherung, 24/7',
+    assistantNew: 'Neu',
     close: 'Schliessen',
     mockNotice: 'Hackathon-Designmockup. Kein offizieller Service der CSS.',
     mockAction: 'Dies ist ein Designmockup. Das Login gehört nicht zum Prototyp.',
@@ -111,6 +115,7 @@ export const TEXTS: Record<Locale, Texts> = {
     help: 'Aide',
     assistantTitle: 'Cassie, votre assistante IA',
     assistantHint: 'Vos questions d’assurance, 24h/24',
+    assistantNew: 'Nouveau',
     close: 'Fermer',
     mockNotice: 'Maquette de hackathon. Ce n’est pas un service officiel de la CSS.',
     mockAction: 'Ceci est une maquette. Le login ne fait pas partie du prototype.',
@@ -138,6 +143,7 @@ export const TEXTS: Record<Locale, Texts> = {
     help: 'Aiuto',
     assistantTitle: 'Cassie, la sua assistente IA',
     assistantHint: 'Domande assicurative, 24 ore su 24',
+    assistantNew: 'Novità',
     close: 'Chiudi',
     mockNotice: 'Mockup per hackathon. Non è un servizio ufficiale della CSS.',
     mockAction: 'Questo è un mockup. Il login non fa parte del prototipo.',
