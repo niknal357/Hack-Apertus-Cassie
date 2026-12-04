@@ -16,7 +16,7 @@ import re
 from collections.abc import AsyncIterator, Awaitable, Callable
 from typing import Any
 
-from . import checker, guards
+from . import checker, guards, sanitize
 from .state import Sentence
 
 LANG_NAME = {"de": "Standard German (Hochdeutsch, Sie-form, Swiss spelling with ss instead of ß)", "fr": "French (vous)",
@@ -89,7 +89,7 @@ def check_written(text: str, card: Any | None, lang: str) -> dict[str, bool]:
     if card is None:
         return {"source": False}
     body = f"{card.title}\n{card.text}"
-    res = {"source": True}
+    res = {"source": True, "digits": sanitize.number_words(text) == text}  # amounts must be digits, never words
     res.update(checker.check_sentence(text, lang, checker.numbers(body), all_numbers=True,
                                       wrong_language=guards.wrong_language))
     res["length"] = len(text.split()) <= 40

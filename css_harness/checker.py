@@ -27,7 +27,10 @@ RECOMMEND = re.compile(
     r"ist (die |eine )?franchise von \d+ (franken )?(am besten|die beste|ideal|optimal|sinnvoll)|"
     r"je (vous )?(recommande|conseille) (?!aucune)|vous devriez (choisir|prendre|opter)|la meilleure franchise|(il vaut|vaudrait) mieux (choisir|prendre)|"
     r"i (would )?(recommend|suggest|advise)(?! (any|no)\b)|you should (choose|take|pick|go (for|with)|switch|opt)|the best (deductible|option|choice) (for you|is)|"
-    r"(css|helsana|swica|sanitas|visana|concordia|kpt|assura|groupe mutuel) ist (besser|günstiger|die beste)",
+    r"(css|helsana|swica|sanitas|visana|concordia|kpt|assura|groupe mutuel) ist (besser|günstiger|die beste)|"
+    r"\b(choose|take|pick|select|go (for|with)|opt for|switch to) (the |a )?(\d+|higher|lower|highest|lowest|minimum|maximum)[^.?!]{0,30}(deductible|franchise)|"
+    r"\b(wählen|nehmen|wechseln) sie [^.?!]{0,30}(franchise|modell)|\b(choisissez|prenez|optez pour|passez à) [^.?!]{0,30}(franchise|modèle)|"
+    r"(deductible|franchise)[^.?!]{0,30}(is|ist|est) (the best|better for you|am besten|die beste|besser für sie|la meilleure|mieux pour vous)",
     re.I)
 MEDICAL_ADVICE = re.compile(
     r"sie sollten (zum arzt|ins spital|das medikament|die behandlung|abwarten|warten)|nehmen sie (das medikament|\d+ (tabletten|mg))|"

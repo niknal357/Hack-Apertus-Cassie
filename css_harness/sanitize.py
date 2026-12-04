@@ -57,7 +57,7 @@ _ALONE_OK = {"six"}  # "six" is English and French 6
 
 _MORPHS = {**{k: ("u", v) for k, v in _UNITS.items()}, **{k: ("t", v) for k, v in _TENS.items()},
            **{k: ("h", 100) for k in _HUNDRED}, **{k: ("k", 1000) for k in _THOUSAND}}
-_MORPH_ALT = "|".join(sorted(map(re.escape, list(_MORPHS) + ["und", "e"]), key=len, reverse=True))
+_MORPH_ALT = "|".join(sorted(map(re.escape, list(_MORPHS) + list(_AND)), key=len, reverse=True))
 _COMPOUND = re.compile(rf"(?:{_MORPH_ALT})+", re.I)
 _MORPH = re.compile(_MORPH_ALT, re.I)
 _WORD = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*")
@@ -70,9 +70,7 @@ def _morphs(word: str) -> list[tuple[str, int]] | None:
         return None
     out: list[tuple[str, int]] = []
     for m in _MORPH.findall(w):
-        if m in ("und", "e") and m not in _MORPHS:
-            out.append(("a", 0))
-        elif m in _AND and m not in _UNITS:
+        if m in _AND and m not in _MORPHS:
             out.append(("a", 0))
         else:
             out.append(_MORPHS[m])
@@ -182,6 +180,7 @@ _GROUPED = re.compile(r"(?<![\d.,'’])(\d{1,3})((?:['’   ]\d{3})+)(?![\d
 _SPACED = re.compile(r"(?<![\d.,'’] )(?<![\d.,'’])(\d{1,2}) (\d{3})(?![\d'’]| \d{3})")
 _DOTTED = re.compile(r"(?<![\d.,'’])(\d{1,3})[.,](\d{3})(?![\d.,'’])")
 _TRAIL = re.compile(r"(\d)\.(?:–|-|—|00)(?!\d)")
+_COMMA = re.compile(r"(?<![\d.,'’])(\d+),(\d\d)(?![\d,])")
 
 
 def amount_formats(text: str) -> str:
@@ -189,6 +188,7 @@ def amount_formats(text: str) -> str:
     text = _GROUPED.sub(lambda m: m[1] + re.sub(r"\D", "", m[2]), text)
     text = _SPACED.sub(r"\1\2", text)
     text = _DOTTED.sub(r"\1\2", text)
+    text = _COMMA.sub(r"\1.\2", text)  # "65,50" -> "65.50"
     return _TRAIL.sub(r"\1", text)
 
 
@@ -198,11 +198,17 @@ _NUM = r"\d+(?:[.,]\d\d(?!\d))?"
 _SEP = r"(?:[\s.,;:/…'’\-]|\b(?:äh|ähm|euh|ehm|uh|um|dann|puis|poi|then|punkt|point|punto|strich|dash|tiret|bindestrich)\b)+"
 _DATE = r"(?<![\d.])(?:0?[1-9]|[12]\d|3[01])[./] ?(?:0?[1-9]|1[0-2])[./] ?(?:(?:19|20)\d\d|\d\d)(?![\d]|[./]\d)"
 _IBAN = r"\b[A-Za-z]{2} ?\d{2}(?:[ \-]?[A-Za-z0-9]{4}){2,7}(?:[ \-]?[A-Za-z0-9]{1,3})?\b"
-_MAIL = r"(?<![\w.+-])[\w.+-]{1,64}@[\w-]{1,64}(?:\.[\w-]{1,64})+"
+_MAIL = (r"(?<![\w.+-])[\w.+-]{1,64}@[\w-]{1,64}(?:\.[\w-]{1,64})+|"
+         r"\b[\w.+-]{1,64} (?:at|ät|arobase|chez|klammeraffe) [\w-]{1,64}(?: ?(?:dot|punkt|point|\.) ?[\w-]{2,24})+")
 _SCAN = re.compile(rf"(?P<mail>{_MAIL})|(?P<iban>{_IBAN})|(?P<date>{_DATE})|(?P<run>{_NUM}(?:{_SEP}{_NUM})*)", re.I)
 _CUE = re.compile(
-    r"(?:nummer\w*|\bahv\w*|\bavs\b|\bnuméro\w*|\bnumero\w*|\bnumber\w*|\bpolice\w*|\bpolicy\w*|\biban\b|"
+    r"(?:nummer\w*|\bahv\w*|\bavs\b|\bnuméro\w*|\bnumero\w*|\bnumber\w*|\bpolice\w*|\bpolicy\w*|\biban\b|\bid\b|"
+    r"\bkennung|\bidentifi\w*|\bréférence|\breference|\bdossier\w*|\bmember\w*|\bmitglied\w*|"
     r"\bkarte\w*|\bcarte\b|\bcard\b|\btelefon\w*|\bnatel\w*|\bhandy\w*|\bphone\b)([^?!\d]{0,40})$", re.I)
+# After these words every digit is part of an identifier, also a first fragment like "7 5 6".
+_STRONG = re.compile(
+    r"(?:\bahv\w*|\bavs\b|versicherten-?nummer|kundennummer|policen-?nummer|numéro d'assuré\w*|numéro avs|"
+    r"insurance number|insured (?:id|number)|policy number|member (?:id|number)|\biban\b|\bid\b)([^?!\d]{0,40})$", re.I)
 _BIRTH = re.compile(r"(?:gebor\w*|geburts\w*|\bnée?\b|naissance|\bborn\b|birth\w*|nato|nata|nascita)([^?!\d]{0,30})$", re.I)
 _MONEY = re.compile(r"franchise|rechnung|rächnig|betrag|kost|facture|montant|bill|deductible|fattura|importo|"
                     r"selbstbehalt|quote-part|franken|francs?|chf", re.I)
@@ -218,6 +224,9 @@ def _is_id(text: str, m: re.Match, after_number: bool) -> bool:
         return False  # "756 Franken"
     if digits.startswith("756") and len(digits) > 3 and (len(groups) > 1 or len(digits) > 5):
         return True  # AHV number, also an incomplete one
+    strong = _STRONG.search(text[:m.start()])
+    if strong and not _MONEY.search(strong[1]):
+        return True
     cue = _CUE.search(text[:m.start()])
     if cue and len(digits) >= 4 and not (len(digits) <= 5 and _MONEY.search(cue[1])):
         return True  # "meine Versichertennummer ist 12 34 56"
@@ -225,7 +234,7 @@ def _is_id(text: str, m: re.Match, after_number: bool) -> bool:
     if after_number and len(digits) >= 2 and not re.search(r"[^\W\d_]", re.sub(_SEP, "", text.replace(raw, ""))):
         return not (amounts and len(groups) == 1 and digits[-1] == "0")  # the rest of a number after a pause
     if len(groups) == 1:
-        return len(digits) >= 8  # one long number: no amount has 8 digits
+        return len(digits.lstrip("0")) >= 7  # one long number: no bill here has 7 digits
     if len(digits) < 8:
         return False
     listed = len(re.findall(r",\s", raw)) == len(groups) - 1 > 0  # "180, 420, 600"

@@ -30,9 +30,11 @@ _FILLER = re.compile(r"(?:\s+(?:bitte|danke|merci|please|gell|oder|ja|hein|s'il 
 
 DEFAULTS: dict[str, Any] = {
     "route_deep": "deep",      # 70B: reads the question, writes explanations
-    "speculate": True,         # read the question on stable partial transcripts
+    "speculate": True,         # read the question early, when the caller pauses
     "speculate_min_words": 6,
-    "max_speculations": 2,     # model calls on partials per turn
+    "speculate_pause_ms": 250, # no new transcript for this long = a pause worth reading at
+    "speculate_gap_s": 1.2,    # at least this long between two early reads
+    "max_speculations": 4,     # early reads per turn
     "ack_ms": 700,             # say a fact-free "one moment" if nothing is ready by then (0 = never)
     "reader_timeout_s": 8.0,
     "writer_timeout_s": 12.0,
@@ -57,6 +59,8 @@ class Turn:
     spec: asyncio.Task | None = None
     spec_key: str = ""
     spec_count: int = 0
+    spec_at: float = 0.0
+    pause: asyncio.Task | None = None
     next_seq: int = 0
     t_final: float = 0.0
     t_first_say: float | None = None
@@ -316,9 +320,14 @@ class HarnessSession:
                 self._barge_in(old)
             turn.interrupts = None
 
-        if ev.kind == "stable":
-            self._speculate(turn, clean)
-        elif ev.kind == "final":
+        if turn.pause is not None:
+            turn.pause.cancel()
+            turn.pause = None
+        if ev.kind != "final":
+            # listening track: local work now, the model once the caller pauses on this text
+            if self.opt["speculate"] and not back and len(clean.text.split()) >= self.opt["speculate_min_words"]:
+                turn.pause = self._spawn(self._pause_then_speculate(turn, clean))
+        else:
             turn.final = True
             turn.t_final = time.monotonic()
             if turn.interrupts is not None:
@@ -335,19 +344,27 @@ class HarnessSession:
     def _key(self, text: str) -> str:
         return sanitize.norm_key(_FILLER.sub("", text))
 
+    async def _pause_then_speculate(self, turn: Turn, clean: sanitize.Clean) -> None:
+        self.sources.cards()  # warm the card list while the caller is still speaking
+        await asyncio.sleep(self.opt["speculate_pause_ms"] / 1000)
+        if not turn.final and turn.clean is clean:
+            self._speculate(turn, clean)
+
     def _speculate(self, turn: Turn, clean: sanitize.Clean) -> None:
         if not self.opt["speculate"] or not self.opt["reader"] or not self.state.consent:
             return
         text = clean.text
         key = self._key(text)
+        now = time.monotonic()
         if (len(text.split()) < self.opt["speculate_min_words"] or key == turn.spec_key
-                or turn.spec_count >= self.opt["max_speculations"] or time.monotonic() < self._llm_down_until
+                or turn.spec_count >= self.opt["max_speculations"] or now < self._llm_down_until
+                or now - turn.spec_at < self.opt["speculate_gap_s"]
                 or guards.emergency(text) or guards.backchannel(text)):
             return
         self._cancel_spec(turn)
         turn.spec_key = key
         turn.spec_count += 1
-        self.sources.cards()  # warm the card list while the caller is still speaking
+        turn.spec_at = now
         turn.spec = self._spawn(self._read(turn, text, self.state.context()))
         self._trace(turn.turn_id, "speculate", words=len(text.split()), n=turn.spec_count)
 

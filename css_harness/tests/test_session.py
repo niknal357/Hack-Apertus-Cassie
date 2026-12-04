@@ -133,7 +133,7 @@ def test_nothing_before_final_and_speculation_reused():
         text = "Meine Franchise ist 500 Franken und die Rechnung ist 800 Franken, was zahle ich?"
         await s.feed(Transcript(1, 0, "partial", "Meine Franchise"))
         await s.feed(Transcript(1, 1, "stable", text))
-        await asyncio.sleep(0.2)
+        await asyncio.sleep(0.45)  # the pause that starts the early read, then the read itself
         early = []
         while not s._out.empty():
             early.append(s._out.get_nowait())

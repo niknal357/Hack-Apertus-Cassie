@@ -180,7 +180,9 @@ def from_json(d: dict, said: set[float]) -> Reading:
     """Validated reading. Figures that the caller never said are dropped."""
     def fig(key: str) -> float | None:
         v = _num(d.get(key))
-        return v if v is not None and (v in said or (v == 0 and key.endswith("used"))) else None
+        if v is None or v > 999_999:  # no bill or deductible is that large: never carry a long number along
+            return None
+        return v if v in said or (v == 0 and key.endswith("used")) else None
 
     all_used = str(d.get("franchise_used")).strip().lower() == "all"
     unsure = any(isinstance(d.get(k), str) and re.search(r"unsure|unknown|not sure|\?", d[k]) for k in

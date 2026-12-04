@@ -410,10 +410,10 @@ def make_plan(r: Reading, st: State, ctx: Ctx) -> Plan:
 
 def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
     lang = ctx.lang
+    if r.emergency:  # before everything, also before consent
+        return _handover(_fixed("emergency", lang), "emergency", "emergency")
     if not st.consent:
         return Plan("fixed", _fixed("consent", lang), route="consent", substantive=False)
-    if r.emergency:
-        return _handover(_fixed("emergency", lang), "emergency", "emergency")
     if r.health_advice or r.intent == "health":
         out = _fixed("medical", lang)
         if r.intent == "coverage":
@@ -502,6 +502,15 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
         f = merge_figures(st, r, ctx.text)
         if not f.example and guards.SPECIAL_MEDICINE.search(ctx.text):
             return _handover(_fixed("medicine_no_calc", lang), "out_of_scope", "calc.medicine", "a bill with medicines")
+        if f.hospital_days and not f.example:
+            # legal-rules.md: the hospital contribution is explained; it is calculated only for an example
+            extra, cards, _ = topic_sentences(["hospital"], ctx, 2)
+            p = _handover(extra + _fixed("handover_special", lang), "out_of_scope", "calc.hospital", "a hospital bill")
+            for c in cards:
+                p.allowed |= checker.numbers(f"{c.title}\n{c.text}")
+            if cards:
+                p.cards.append(_sources_card(cards))
+            return p
         if f.bill is None and f.franchise_all_used and r.topics:
             return _explain(r, st, ctx, detail)  # "franchise reached, do I still pay?" is a rule question
         args, missing, used_profile = _calc_inputs(f, st)
