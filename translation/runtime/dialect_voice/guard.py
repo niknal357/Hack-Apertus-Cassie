@@ -4,7 +4,8 @@ Number guard: the multiset of numbers in the translation must equal the source's
 ``numparse.py``, shared with the eval and the synthetic-data filter). On mismatch: retry once with
 numbers masked as placeholders (⟦1⟧, ⟦2⟧ ...) and restore them; if still wrong: return the Standard
 German source, flagged. Negation guard: the translation must keep the source's number of negations ("nicht",
-"kein" -> "nöd", "kei"); a lost or added "not" flips the meaning while every number still matches. It shares the
+"kein" -> "nöd", "kei"), per clause when both have the same clauses; a lost, added or moved "not" flips the
+meaning while every number still matches. It shares the
 retry and the fallback (``reason`` "negation"). Degenerate outputs (empty/whitespace, longer than max(3x source, 30 chars),
 cut off by ``max_tokens``) fall back to the source straight away: a placeholder retry does not fix
 those. An output identical to the source is accepted but flagged (``identical``): for de2gsw it
@@ -61,7 +62,7 @@ def numbers_match(source: str, output: str) -> bool:
 # means "than" in Swiss German ("meh weder 300 Franke"), so in the output it only counts with a "noch"/"no" after it.
 # Checked against every reviewed prepared sentence (143 x 8 dialects, tests/test_guard.py): no false rejection.
 _NEG_DE = (r"nicht|nichts|kein\w*|nie|niemals|niemand\w*|nirgends|nirgendwo|ohne|weder")
-_NEG_GSW = (r"nid|nöd|ned|nit|nüd|nöt|nüt|nüüt|nünt|nüüd|nix|nüme|nümm|nümme|nümmä|nümä|nümmi|ke|kes|kei\w*|käi\w*"
+_NEG_GSW = (r"nid|nöd|ned|net|nit|nüd|nöt|nüt|nüüt|nünt|nüüd|nix|nüm|nüme|nümm|nümme|nümmä|nümä|nümmi|ke|kes|kei\w*|käi\w*"
             r"|kä|kän|käs|käni|nie|niemer\w*|niemert|niemmer|nieme|niemals|niene|nienet|ohni|ohnä")
 _NEG_DE_RE = re.compile(rf"(?i)(?<!\w)(?:{_NEG_DE})(?!\w)")
 _NEG_OUT_RE = re.compile(rf"(?i)(?<!\w)(?:{_NEG_GSW}|nicht|nichts|kein\w*|niemand\w*|nirgends|nirgendwo|ohne"
@@ -73,11 +74,40 @@ def negation_count(text: str, dialect_side: bool = False) -> int:
     return len((_NEG_OUT_RE if dialect_side else _NEG_DE_RE).findall(text or ""))
 
 
+# Clause borders for the negation check: "," and ";" (not a decimal comma) and "aber" / "mais" / "but". Not "und":
+# its dialect forms ("u", "ond", "un") are too short to find reliably.
+_CLAUSE_RE = re.compile(r"(?i)[,;](?!\d)|(?<!\w)(?:aber|abr|abär|mais|but)(?!\w)")
+
+
+def clause_negations(text: str, dialect_side: bool = False) -> list[int]:
+    """Negations per clause. The words are found in the whole text and then counted in the clause they start in,
+    so "weder ..., noch ..." still counts once."""
+    text = text or ""
+    spans, last = [], 0
+    for m in _CLAUSE_RE.finditer(text):
+        spans.append((last, m.start()))
+        last = m.end()
+    spans.append((last, len(text)))
+    spans = [(a, b) for a, b in spans if re.search(r"\w", text[a:b])]
+    counts = [0] * len(spans)
+    for m in (_NEG_OUT_RE if dialect_side else _NEG_DE_RE).finditer(text):
+        for i, (a, b) in enumerate(spans):
+            if a <= m.start() < b:
+                counts[i] += 1
+                break
+    return counts
+
+
 def negations_match(source: str, output: str) -> bool:
     """The output has as many negations as the Standard German source: "Sie müssen nicht 300 Franken zahlen" ->
     "Sie müend 300 Franke zahle" (lost) or an added "nöd" both fail. Same idea as demo-one/backend/dialect.py
-    same_facts, but strict: an extra negation can flip a clause just as a lost one does."""
-    return negation_count(source) == negation_count(output, dialect_side=True)
+    same_facts, but strict: an extra negation can flip a clause just as a lost one does. When source and output
+    have the same number of clauses, each clause must keep its own count: "Sie zahlen keine Franchise, aber den
+    Selbstbehalt" -> "Si zahle d Franchise, aber kei Sälbschtbehalt" fails. Otherwise only the totals count."""
+    src, out = clause_negations(source), clause_negations(output, dialect_side=True)
+    if sum(src) != sum(out):
+        return False
+    return len(src) != len(out) or src == out
 
 
 @dataclass

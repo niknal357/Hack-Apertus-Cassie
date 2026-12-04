@@ -184,6 +184,32 @@ def test_negations_match_words():
     assert negation_count("Weder d Franchise no de Sälbschtbehalt.", dialect_side=True) == 1
 
 
+def test_negation_words_nuem_and_net():
+    assert negation_count("Das gilt nüm.", dialect_side=True) == 1
+    assert negation_count("Das zahlt d CSS net.", dialect_side=True) == 1
+    assert negations_match("Das zahlt die CSS nicht.", "Das zahlt d CSS net.")
+    assert negation_count("S Internet und d Nümmere.", dialect_side=True) == 0   # whole words only
+
+
+def test_negation_moved_to_the_other_clause_falls_back():
+    src = "Sie zahlen keine Franchise, aber den Selbstbehalt."
+    assert not negations_match(src, "Si zahle d Franchise, aber kei Sälbschtbehalt.")
+    assert not negations_match(src, "Si zahle d Franchise; kei Sälbschtbehalt.")
+    assert negations_match(src, "Si zahle kei Franchise, aber de Sälbschtbehalt.")
+    r = guarded_translate(lambda s: "Si zahle d Franchise, aber kei Sälbschtbehalt.", src)
+    assert r.fallback and r.reason == "negation" and r.text == src
+
+
+def test_negation_clauses_that_do_not_line_up_use_the_total():
+    # the output joins two clauses into one: only the total is compared
+    assert negations_match("Das zahlt die CSS nicht, und auch keine Prämie.", "Das zahlt d CSS nöd und au kei Prämie.")
+    assert not negations_match("Das zahlt die CSS nicht, und auch keine Prämie.", "Das zahlt d CSS und au kei Prämie.")
+    # "weder ... noch" across a comma is still one negation, in its own clause
+    assert negations_match("Weder die Franchise, noch der Selbstbehalt.", "Weder d Franchise, no de Sälbschtbehalt.")
+    # a decimal comma is not a clause border
+    assert negations_match("Es sind nicht 1,5 Prozent, aber 2 Prozent.", "Es sind nöd 1,5 Prozänt, aber 2 Prozänt.")
+
+
 def test_prepared_sentences_pass_negation_guard():
     """No reviewed prepared sentence (all dialects) would be rejected by the negation check."""
     data = Path(__file__).resolve().parents[1] / "dialect_voice" / "prepared_data"
