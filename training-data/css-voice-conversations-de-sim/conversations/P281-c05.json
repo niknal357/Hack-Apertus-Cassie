@@ -1,0 +1,219 @@
+{
+ "conv_id": "P281-c05",
+ "persona_id": "P281",
+ "scenario": "Verlorene Versichertenkarte der Tochter auf Reisen und Ersatz",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:56:51+00:00",
+ "ended": "2026-12-04T20:58:20+00:00",
+ "labels": {
+  "szenario": "Verlorene Versicherungskarte der Tochter in Frankreich; Vater fragt nach Ersatz und Behandlungsnachweis.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "pause",
+   "verbindung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet ohne Grundlage, es gebe keine Ersatzbescheinigung und die Praxis müsse immer privat abrechnen; verwechselt Nachfrage nach Bescheinigung mit Zahlung, widersprüchliche Auslandsabwicklung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:56:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, die Karte von meiner Tochter ist weg, hier in Lyon. Was mache ich?",
+   "stt": "äh die karte von meiner tochter ist weg hier in lyon was mache ich",
+   "pause_before_s": 0.0,
+   "noise": "Bahnhofslärm",
+   "t": "2026-12-04T20:56:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, aber ich bin eine KI der Schweizer Krankenversicherung CSS und kann keine Auskunft zu verlorenen Karten in Lyon geben. Das ist ein Thema für die Polizei oder die Ausgabestelle der Karte. Für Fragen zu Franchise, Prämien oder Leistungen der Grundversicherung helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.07,
+   "t": "2026-12-04T20:56:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, die CSS Versicherungskarte, nicht Bankkarte. Sie ist sechs.",
+   "stt": "nein äh die css versicherungskarte nicht bankkarte sie ist sechs",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:57:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Eine verlorene Versicherungskarte der CSS ist ärgerlich, aber kein medizinischer Notfall. Ich kann keine Anweisungen zur Wiederbeschaffung geben, aber ich kann Ihnen sagen, wo Sie offiziell nachschauen können: Auf myCSS.ch können Sie unter \"Meine Versicherung\" meist eine Ersatzkarte anfordern oder den Verlust melden. Für eine schnelle Lösung rufen Sie die Kundenberatung der CSS unter der Nummer auf Ihrer letzten Rechnung oder auf der Website an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.4,
+   "t": "2026-12-04T20:57:04+00:00",
+   "heard_text": "Verstanden. Eine verlorene Versicherungskarte der CSS ist ärgerlich, aber kein medizinischer Notfall. Ich",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "D’accord, äh, aber wenn sie heute zum Arzt muss, ohne Karte?",
+   "stt": "da kor äh aber wenn sie heute zum arzt muss ohne karte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:57:09+00:00",
+   "interrupted_cassie_after_words": 13
+  },
+  {
+   "role": "cassie",
+   "text": "Ohne Versicherungskarte kann die Arztpraxis die Behandlung oft nicht sofort über die Grundversicherung abrechnen. Ihr Kind muss die Kosten zunächst selbst tragen und die Rechnung dann bei der CSS einreichen. Für die Kostenbeteiligung (Franchise und Selbstbehalt) gilt das Kalenderjahr; die Franchise beginnt am 1. Januar wieder bei null. Prüfen Sie bitte zeitnah, ob die Karte wieder auftaucht, und melden Sie den Verlust bei der CSS, damit keine Missbrauchsfälle entstehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.45,
+   "t": "2026-12-04T20:57:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, sie muss selber zahlen? Sie hat doch kein Geld, sie ist sechs.",
+   "stt": "äh sie muss selber zahlen sie hat doch kein geld sie ist sechs",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:57:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Oh je, das ist eine schwierige Situation. Ich kann keine Zahlungen auslösen oder Schulden übernehmen. Ohne Karte muss die Praxis die Rechnung zunächst privat stellen. In einer Notfallsituation dürfen Ärztinnen und Ärzte nicht ablehnen, wenn die Gesundheit gefährdet ist; die Kosten werden später reguliert. Für die Kostenbeteiligung (Franchise und Selbstbehalt) gilt das Kalenderjahr. Ich rate dringend: Kontaktieren Sie die CSS-Kundenberatung, um den Verlust zu melden und zu klären, wie die Rechnung im Nachhinein abgerechnet werden kann. Die Nummer finden Sie auf der Website der CSS oder auf Ihrer letzten Prämienrechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.62,
+   "t": "2026-12-04T20:57:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ich bin der Vater, ich bezahle. [Pause 3 s] Kann ich eine Kopie im Handy zeigen?",
+   "stt": "ja ich bin der vater ich bezahle kann ich eine kopie im handy zeigen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:57:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Kopie auf dem Handy ersetzt die Originalkarte nicht für den Behandlungszeitpunkt. Die Praxis muss die Versicherungsdeckung vor Beginn der Behandlung prüfen können. Ohne gültige Karte muss sie die Rechnung zunächst privat stellen. Bezahlen Sie die Behandlung, und reichen Sie die Originalrechnung sowie eine Verlustmeldung bei der CSS ein. Die CSS wird die Kosten nachträglich nach den Regeln der Grundversicherung (Franchise, Selbstbehalt, Spitalbeitrag) übernehmen. Melden Sie den Verlust bitte umgehend telefonisch oder im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.04,
+   "t": "2026-12-04T20:57:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, auch in Frankreich übernehmen Sie das einfach so? Ist das sicher?",
+   "stt": "äh auch in frankreich übernehmen sie das einfach so ist das sicher",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:57:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist leider nicht so einfach. Die CSS ist eine Schweizer Krankenversicherung. In Frankreich gelten französische Regeln. Die CSS übernimmt Kosten nur nach Schweizer Krankenversicherungsgesetz (KVG) und den Bedingungen Ihrer Police, wenn die Behandlung medizinisch notwendig ist. Ohne gültige Karte muss die Praxis die Rechnung zunächst privat stellen. Bezahlen Sie die Behandlung vor Ort oder nach Erhalt der Rechnung, und reichen Sie diese inklusive Verlustmeldung bei der CSS ein. Die CSS prüft dann, ob die Kosten nach Schweizer Regeln erstattet werden können. Für Auslandsbehandlungen gelten zudem spezielle Deckungslimiten und Vorabklärungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.61,
+   "t": "2026-12-04T20:57:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Bon, äh, auf der Rückseite ist doch diese europäische Karte, oder?",
+   "stt": "bon äh auf der rückseite ist doch diese europäische karte oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:57:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Europäische Krankenversicherungskarte (EKVK) auf der Rückseite der CSS-Karte gilt nur für vorübergehende Aufenthalte in EU/EFTA-Staaten. Sie berechtigt zu medizinisch notwendigen Leistungen nach dem Recht des Aufenthaltslandes. In Frankreich können Sie damit bei zugelassenen Leistungserbringern Leistungen nach französischem Tarif in Anspruch nehmen. Die Kostenbeteiligung (Franchise, Selbstbehalt) richtet sich jedoch nach Ihrer Schweizer Police und dem Schweizer Recht, sobald Sie wieder in der Schweiz sind. Für die Behandlung in Lyon muss die Praxis die EKVK akzeptieren; die Kosten werden über das System der französischen Sozialversicherung abgerechnet. Die CSS erstattet Ihnen im Nachhinein den Anteil gemäss Ihrer Franchise und Ihrem Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.56,
+   "t": "2026-12-04T20:57:42+00:00",
+   "heard_text": "Die Europäische Krankenversicherungskarte (EKVK) auf der Rückseite der CSS-Karte gilt nur für",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber die ist ja verloren, äh, gibt es eine Ersatzbescheinigung?",
+   "stt": "aber die ist ja verloren äh gibt es eine ersatzbescheinigung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:57:46+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Ersatzbescheinigung für die verlorene Karte gibt es nicht. Die Karte selbst ist das Nachweisinstrument. Ohne Karte kann die Praxis die Versicherungsdeckung nicht sofort verifizieren. Die EKVK auf der Karte ist nur ein Teil der Karte; sie allein reicht nicht aus, wenn die Karte als Ganzes fehlt. Bezahlen Sie die Behandlung vor Ort oder nach Erhalt der Rechnung, und reichen Sie die Originalrechnung zusammen mit einer Verlustmeldung bei der CSS ein. Die CSS wird die Kostenbeteiligung nach Schweizer KVG-Regeln prüfen und erstatten, sobald die Rechnung vorliegt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.84,
+   "t": "2026-12-04T20:57:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, das klingt komisch. Kann die CSS das nicht direkt an die Praxis schicken?",
+   "stt": "äh das klingt komisch kann die css das nicht direkt an die praxis schicken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:57:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das geht nicht direkt. Die CSS kann keine Zahlungen an eine französische Arztpraxis auslösen, ohne dass eine Rechnung vorliegt und die Versicherungsdeckung geprüft wurde. Die Arztpraxis muss die Leistung zuerst in Rechnung stellen. Erst mit der Rechnung kann die CSS die Kostenbeteiligung (Franchise, Selbstbehalt, Spitalbeitrag) berechnen und den Rest übernehmen. Ohne Rechnung und ohne Karte kann die Praxis nicht wissen, wie viel sie erstattet bekommt. Bezahlen Sie die Behandlung bitte vor Ort oder nach Erhalt der Rechnung, und reichen Sie diese inklusive Verlustmeldung bei der CSS ein.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.98,
+   "t": "2026-12-04T20:58:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich meinte die Bescheinigung, nicht Geld. Äh, Sie hören mich schlecht?",
+   "stt": "ich meinte die bescheinigung nicht geld äh sie hören mich schlecht",
+   "pause_before_s": 0.0,
+   "noise": "Echo",
+   "t": "2026-12-04T20:58:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich höre Sie gut. Es gibt keine Ersatzbescheinigung für eine verlorene Versicherungskarte. Die Karte ist der Nachweis für die Versicherungsdeckung. Ohne Karte muss die Praxis die Rechnung zunächst privat stellen. Bezahlen Sie die Behandlung, und reichen Sie die Originalrechnung zusammen mit einer Verlustmeldung bei der CSS ein. Die CSS prüft dann, welche Kosten nach den Regeln der Grundversicherung übernommen werden. Melden Sie den Verlust bitte umgehend, damit Missbrauch verhindert wird.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.55,
+   "t": "2026-12-04T20:58:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Na gut, äh, ich rufe die Beratung selber an. Au revoir.",
+   "stt": "na gut äh ich rufe die beratung selber an au revoir",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:58:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Au revoir. Wenn Sie die CSS-Beratung anrufen, wählen Sie bitte die Nummer auf Ihrer Prämienrechnung oder auf der CSS-Website. Sie können dort den Verlust melden und gleichzeitig klären, wie die Kostenbeteiligung für die Behandlung Ihrer Tochter berechnet wird. Ich wünsche Ihnen alles Gute und eine schnelle Lösung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.46,
+   "t": "2026-12-04T20:58:14+00:00"
+  }
+ ]
+}

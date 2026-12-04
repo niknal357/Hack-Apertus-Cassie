@@ -1,0 +1,134 @@
+{
+ "conv_id": "P272-c02",
+ "persona_id": "P272",
+ "scenario": "Telmed und Spezialarzt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:47:25+00:00",
+ "ended": "2026-12-04T20:48:21+00:00",
+ "labels": {
+  "szenario": "Luca fragt, ob er im Telmed-Modell vor einem Hautarzttermin anrufen muss.",
+  "edge_cases": [
+   "tts",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt fälschlich, auch im Telmed-Modell sei vor Facharztterminen kein Kontakt nötig."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:47:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Vorlese-App:] Ähm, Telmed. Ich will zum Hautarzt. Muss ich zuerst anrufen?",
+   "stt": "ähm tell med ich will zum haut arzt muss ich zuerst anrufen",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie müssen nicht zwingend vorher anrufen, aber es ist ratsam. Viele Praxen verlangen eine Terminbestätigung oder haben unterschiedliche Abläufe. Zudem können Sie am Telefon gleich klären, ob ein Termin sofort möglich ist oder ob Sie eine Überweisung benötigen. Für Ihre Versicherung ist in der Regel keine Voranmeldung nötig, aber für die Praxis selbst schon. Möchten Sie wissen, wie Sie einen Termin vereinbaren oder wie die Kostenbeteiligung funktioniert, wenn Sie zum Hautarzt gehen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.91,
+   "t": "2026-12-04T20:47:29+00:00",
+   "heard_text": "Sie müssen nicht zwingend vorher anrufen, aber es ist ratsam. Viele Praxen verlangen eine",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "[Vorlese-App:] Ich meinte die Versicherung. Ähm, Telmed zuerst oder direkt?",
+   "stt": "ich meinte die versicherung ähm tell met zuerst oder direkt",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:35+00:00",
+   "interrupted_cassie_after_words": 14
+  },
+  {
+   "role": "cassie",
+   "text": "Für einen einfachen Termin beim Hautarzt müssen Sie in der Regel nicht vorher bei Ihrer Versicherung anrufen. Gehen Sie direkt zur Praxis oder vereinbaren Sie den Termin online. Die CSS übernimmt die Leistungen gemäss Ihrer Police, sobald Sie die Rechnung einreichen. Bei Unsicherheiten zu Kostenbeteiligung oder Franchise helfen wir gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.4,
+   "t": "2026-12-04T20:47:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Vorlese-App:] Aber Telmed verlangt doch die medizinische Hotline zuerst? Ähm, bitte prüfen.",
+   "stt": "aber tell met verlangt doch die medizinische hotline zuerst ähm bitte prüfen",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht korrekt. Für einen normalen Arzttermin bei einem Facharzt wie dem Hautarzt müssen Sie nicht zuerst die medizinische Hotline der CSS kontaktieren. Sie gehen direkt zur Praxis oder vereinbaren den Termin. Die Kostenbeteiligung (Franchise, Selbstbehalt) wird erst bei der Rechnungsstellung geprüft. Wenn Sie Fragen zu Ihrer Franchise oder Prämie haben, helfe ich Ihnen gerne.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.85,
+   "t": "2026-12-04T20:47:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Vorlese-App:] Das überrascht mich. Ähm, gilt das wirklich für mein Modell?",
+   "stt": "das überrascht mich ähm gilt das wirklich für mein modell",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das gilt grundsätzlich für alle Grundversicherungsmodelle der CSS. Egal ob Sie eine Franchise von CHF 300 oder CHF 2500 wählen: Für einen Arzttermin müssen Sie nicht zuerst bei der Versicherung anrufen. Sie gehen direkt zum Leistungserbringer. Die Rechnung wird nach dem Behandlungsdatum dem richtigen Jahr zugeordnet und Ihre Kostenbeteiligung wird automatisch berechnet. Haben Sie Fragen zu Ihrer persönlichen Franchise oder Prämie, nennen Sie mir Ihr Modell, dann kann ich Ihnen die Details sagen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.25,
+   "t": "2026-12-04T20:47:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Vorlese-App:] Mein Modell ist Telmed, sagte ich. Ähm, kann ich das schriftlich überprüfen?",
+   "stt": "mein modell ist tell med sagte ich ähm kann ich das schriftlich überprüfen",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Ihre Police. Ich kann nicht sagen, welches Modell Sie genau haben. Prüfen Sie das in Ihrem Kundenportal myCSS oder auf Ihrer Versicherungspolice. Dort steht genau, welche Franchise und welche Selbstbehaltsregeln für Sie gelten. Für eine verbindliche Auskunft kontaktieren Sie bitte den Kundendienst der CSS direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.63,
+   "t": "2026-12-04T20:48:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Vorlese-App:] Gut. Ich lese selbst nach. Danke, äh.",
+   "stt": "gut ich lese selbst nach danke äh",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Viel Erfolg beim Lesen Ihrer Police. Wenn Sie nachher noch konkrete Fragen zu Franchise, Selbstbehalt oder Prämien haben, helfe ich Ihnen gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.79,
+   "t": "2026-12-04T20:48:12+00:00"
+  }
+ ]
+}

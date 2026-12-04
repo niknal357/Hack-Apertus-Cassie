@@ -1,0 +1,152 @@
+{
+ "conv_id": "P272-c03",
+ "persona_id": "P272",
+ "scenario": "Franchisewechsel und Fristen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:48:27+00:00",
+ "ended": "2026-12-04T20:49:35+00:00",
+ "labels": {
+  "szenario": "Luca klärt Fristen und Kostenrisiko beim Franchisewechsel.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "stt_zahlenfehler",
+   "tts"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Nennt zuerst auch für Erhöhung Novemberfrist; missversteht 2500 als zwei Beträge. Nennt 3200 pauschal maximales Risiko ohne mögliche weitere Kosten zu erwähnen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:48:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Vorlese-App:] Ähm, Franchise wechseln. Wann muss ich das melden?",
+   "stt": "ähm frankreich wechseln wann muss ich das melden",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Um die Franchise zu erhöhen oder zu senken, müssen Sie das bis spätestens 30. November melden, damit es ab dem 1. Januar gilt. Für eine Senkung ist der 30. November die Frist. Prüfen Sie die genauen Bedingungen bitte bei Ihrer CSS-Versicherung oder im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.64,
+   "t": "2026-12-04T20:48:29+00:00",
+   "heard_text": "Um die Franchise zu erhöhen oder zu senken, müssen Sie das bis",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "[Vorlese-App:] Auch für Erhöhung? Ähm, ich dachte Ende Dezember.",
+   "stt": "auch für erhöhung ähm ich dachte ende dezember",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:36+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Erhöhung der Franchise ist bis zum 31. Dezember möglich, unabhängig von Ihrem Gesundheitszustand. Eine Senkung muss hingegen bis zum 30. November bei Ihrer Versicherung eingehen. Prüfen Sie die genauen Fristen und Bedingungen in Ihrer Police oder fragen Sie direkt bei Ihrer CSS-Agentur nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.15,
+   "t": "2026-12-04T20:48:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Vorlese-App:] Danke. Ähm, zählt Poststempel oder Eingang bei CSS?",
+   "stt": "danke ähm zählt post stempel oder eingang bei css",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für den Wechsel der Franchise zählt der Eingang bei Ihrer Versicherung, nicht der Poststempel. Damit die Änderung ab dem 1. Januar gültig ist, muss die Mitteilung fristgerecht bei der CSS eingetroffen sein. Senden Sie Ihre Anfrage daher frühzeitig per Post oder über das Kundenportal myCSS, damit es rechtzeitig vor dem Jahreswechsel verarbeitet wird.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.09,
+   "t": "2026-12-04T20:48:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Vorlese-App:] Ähm, se aumento la franchigia, rischio massimo quanto?",
+   "stt": "ähm se aumento la frank schigia risiko massimo quanto",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine höhere Franchise reduziert Ihre Prämie, erhöht aber Ihr eigenes Risiko. Der maximale Selbstbehalt pro Jahr beträgt CHF 700 für Erwachsene (CHF 350 für Kinder). Wenn Sie also mehr selbst tragen wollen, zahlen Sie im Krankheitsfall bis zu diesem Betrag selbst – zusätzlich zur Franchise, die Sie am Anfang des Jahres zahlen. Vergleichen Sie den Prämienunterschied auf priminfo.admin.ch, um zu sehen, ob sich die Ersparnis für Sie lohnt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.16,
+   "t": "2026-12-04T20:48:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Vorlese-App:] Also zweitausendfünfhundert plus siebenhundert, maximal? Ähm, ohne Prämien?",
+   "stt": "also 2000 500 plus sieben hundert maximal ähm ohne prämien",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine Prämien berechnen, da diese von vielen Faktoren abhängen und sich ändern. Eine Franchise von CHF 2'000 kostet Sie im schlimmsten Fall CHF 2'000 Franchise plus maximal CHF 700 Selbstbehalt pro Jahr – also maximal CHF 2'700 selbst zu tragende Kosten. Eine Franchise von CHF 500 plus CHF 700 Selbstbehalt ergibt maximal CHF 1'200. Der Unterschied liegt also bei CHF 1'500 pro Jahr. Ob sich die tiefere Prämie für diese Ersparnis lohnt, hängt von Ihrer Situation ab. Nutzen Sie priminfo.admin.ch, um die konkreten Prämien bei der CSS für Ihre Region zu vergleichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.46,
+   "t": "2026-12-04T20:49:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Vorlese-App:] Nein, ein Betrag: zweitausendfünfhundert. Ähm, nicht zwei verschiedene.",
+   "stt": "nein ein betrag zweitausend fünf hundert ähm nicht zwei verschiedene",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Bei einer Jahresfranchise von CHF 2'500 tragen Sie im schlimmsten Fall CHF 2'500 Franchise plus maximal CHF 700 Selbstbehalt pro Jahr selbst – also maximal CHF 3'200. Das ist Ihr maximales eigenes Risiko für das Jahr. Prämienrabatte hängen von Versicherer, Kanton und Modell ab; vergleichen Sie die konkreten Werte auf priminfo.admin.ch oder fragen Sie Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.32,
+   "t": "2026-12-04T20:49:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Vorlese-App:] Gut, verstanden. Grazie, äh, tschüss.",
+   "stt": "gut verstanden gratsie äh tschüss",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören! Wenn Sie später noch Fragen zur Franchise, Prämie oder einer Abrechnung haben, sind Sie bei der CSS jederzeit willkommen. Tschüss!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.04,
+   "t": "2026-12-04T20:49:24+00:00"
+  }
+ ]
+}

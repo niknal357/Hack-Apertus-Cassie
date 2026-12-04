@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:45:51+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:46:47+00:00",
+ "labels": {
+  "szenario": "Matthias rechnet bei Radiolärm eine Rechnung durch und korrigiert Cassies Addition.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Rechnet zunächst 300 plus 100 falsch als 310; korrigiert sich nach Hinweis."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -67,6 +83,71 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.48,
    "t": "2026-12-04T20:46:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, dreihundert plus hundert ist doch vierhundert, nicht dreihundertzehn. Wie kommen Sie darauf?",
+   "stt": "äh drei hundert plus hundert ist doch vier hundert nicht drei hundert zehn wie kommen sie darauf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war ein Fehler von mir. Wenn du CHF 1'300 Rechnung hast und CHF 300 Franchise, dann zahlst du die CHF 300 Franchise zuerst. Vom Rest von CHF 1'000 zahlst du 10 Prozent Selbstbehalt, also CHF 100. Zusammen sind das CHF 300 + CHF 100 = CHF 400, die du selbst trägst. Vielen Dank für die Korrektur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.44,
+   "t": "2026-12-04T20:46:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, und wenn später noch eine Rechnung über zweihundert kommt, zahle ich dann zwanzig zusätzlich?",
+   "stt": "gut äh und wenn später noch eine rechnung über zwei hundert kommt zahle ich dann zwanzig zusätzlich",
+   "pause_before_s": 0.0,
+   "noise": "Radio läuft",
+   "t": "2026-12-04T20:46:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Wenn deine Franchise bereits erreicht ist, zahlst du nur noch den 10-Prozent-Selbstbehalt. Bei CHF 200 Rechnung wären das CHF 20 Selbstbehalt. Das geht so lange, bis du den jährlichen Höchstbetrag von CHF 700 (Erwachsene) erreicht hast. Danach zahlst du für gedeckte Leistungen keinen Selbstbehalt mehr bis Ende Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.65,
+   "t": "2026-12-04T20:46:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zur Franchise oder zum Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.97,
+   "t": "2026-12-04T20:46:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach so, ähm, nur gedeckte Leistungen. Ich prüfe die Rechnung dann. Danke Ihnen.",
+   "stt": "ach so ähm nur gedeckte leistungen ich prüfe die rechnung dann danke ihnen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Für Leistungen, die von der Grundversicherung gedeckt sind, gilt nach Erreichen der Franchise der 10-Prozent-Selbstbehalt, bis du den jährlichen Höchstbetrag erreicht hast. Prüfen Sie auf der Rechnung, ob die Kostenpositionen eindeutig sind und ob Spitalbeiträge (CHF 15 pro Tag) separat ausgewiesen sind. Für Ihre persönliche Situation und die genaue Abrechnung empfiehlt sich ein Blick auf myCSS oder ein kurzer Anruf bei der CSS-Beratung. Alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.16,
+   "t": "2026-12-04T20:46:47+00:00"
   }
  ]
 }

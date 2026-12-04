@@ -1,0 +1,217 @@
+{
+ "conv_id": "P266-c05",
+ "persona_id": "P266",
+ "scenario": "Unfallrechnung und Franchise, Werkstattlärm",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:49:04+00:00",
+ "ended": "2026-12-04T20:50:45+00:00",
+ "labels": {
+  "szenario": "Martin fragt nach Kostenbeteiligung bei einem Freizeitunfall und Zuständigkeit der Unfallversicherung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Zuerst falsche Rechnung, danach widersprüchliche und wiederholt falsche Aussagen: Bei Vollzeit besteht grundsätzlich auch Deckung für Nichtberufsunfälle über den Arbeitgeber; KVG-Unfalldeckung hat grundsätzlich Kostenbeteiligung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:49:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Servus, äh, ich hab nach dem Sturz eine Rechnung über eintausendzweihundert und eine Franchise von fünfhundert.",
+   "stt": "servus äh ich habe nach dem sturz eine rechnung über hundert zwei hundert und eine frankreich von fünf hundert",
+   "pause_before_s": 0.0,
+   "noise": "Werkstattmaschine",
+   "t": "2026-12-04T20:49:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Servus. Ich bin Cassie von der CSS. Ich höre, dass Sie eine Rechnung über CHF 1'200 haben und Ihre Franchise beträgt CHF 500. Da die Franchise höher ist als die Rechnung, müssen Sie die Kostenbeteiligung selbst tragen. Das bedeutet: Sie bezahlen die gesamten CHF 1'200, da die Franchise zuerst anfällt und die Versicherung erst nach Erreichen der Franchise beiträgt. Das ist der normale Ablauf.\n\nMöchten Sie wissen, wie sich Franchise und Selbstbehalt genau auf eine Rechnung aufteilen, wenn die Franchise bereits erreicht ist, oder haben Sie eine andere Frage zu Ihrer Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.56,
+   "t": "2026-12-04T20:49:09+00:00",
+   "heard_text": "Servus. Ich bin Cassie von der CSS. Ich höre, dass Sie eine Rechnung über CHF",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, Moment, zwölfhundert ist doch mehr als fünfhundert. Wie rechnen Sie denn?",
+   "stt": "äh moment zwölf hundert ist doch mehr als fünf hundert wie rechnen sie denn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:15+00:00",
+   "interrupted_cassie_after_words": 15
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe den genauen Betrag nicht verstanden. Könnten Sie die Rechnungssumme bitte nochmals nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.94,
+   "t": "2026-12-04T20:49:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, eintausendzweihundert Franken Rechnung, Franchise fünfhundert, noch nichts vorher gezahlt.",
+   "stt": "ähm ein tausend zwei hundert franken rechnung frankreich fünf hundert noch nichts vorher gezahlt",
+   "pause_before_s": 0.0,
+   "noise": "Motor",
+   "t": "2026-12-04T20:49:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 1'200 und einer Franchise von CHF 500 gilt: Sie zahlen zuerst die Franchise von CHF 500 selbst. Vom Rest von CHF 700 zahlen Sie 10 Prozent, also CHF 70 Selbstbehalt. Ihr Anteil beträgt also CHF 570. Die Versicherung übernimmt CHF 630. Bitte prüfen Sie Ihre Leistungsabrechnung auf die exakte Berechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.22,
+   "t": "2026-12-04T20:49:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, äh, also fünfhundertsiebzig. [Pause 3 s] Zählt das überhaupt, wenn es ein Unfall war?",
+   "stt": "aha äh also fünf hundert siebzig zählt das überhaupt wenn es ein unfall war",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einem Unfall gilt in der Grundversicherung: Sie zahlen keine Franchise und keinen Selbstbehalt für die Unfallbehandlung. Die Kostenbeteiligung entfällt. Das bedeutet, die CHF 500 Franchise und der Selbstbehalt werden bei einer Unfallbehandlung nicht von der Rechnung abgezogen. Bitte reichen Sie die Rechnung trotzdem bei Ihrer CSS ein, damit wir sie als Unfall prüfen und übernehmen können.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.62,
+   "t": "2026-12-04T20:49:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Echt? Ich arbeite Vollzeit, äh, dann ist vielleicht die Unfallversicherung vom Arbeitgeber zuständig?",
+   "stt": "echt ich arbeite vollzeit äh dann ist vielleicht die unfallversicherung vom arbeitgeber zuständig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Wenn Sie Vollzeit arbeiten, ist Ihr Arbeitgeber verpflichtet, Sie bei der obligatorischen Unfallversicherung (Suva oder Privatversicherer) zu versichern. Die Kosten für Unfälle am Arbeitsplatz oder auf dem Arbeitsweg werden von der Unfallversicherung übernommen. Die Krankenversicherung greift hier nicht. Ich empfehle Ihnen, die Rechnung mit dem Unfallschein und einer kurzen Beschreibung des Vorfalls direkt bei Ihrer Unfallversicherung einzureichen. Für Fragen zu Ihrer Krankenversicherung stehe ich Ihnen gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.08,
+   "t": "2026-12-04T20:49:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das war am Sonntag beim Wandern, äh, nicht am Arbeitsweg. Gilt das dann auch?",
+   "stt": "das war am sonntag beim wandern äh nicht am arbeitsweg gilt das dann auch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie am Sonntag beim Wandern verunfallt sind, handelt es sich um einen Nichtberufsunfall. Die obligatorische Unfallversicherung Ihres Arbeitgebers greift dann nicht. Für Nichtberufsunfälle ist die Krankenversicherung zuständig. Das bedeutet: Sie zahlen die Kostenbeteiligung (Franchise und Selbstbehalt), sofern Sie diese nicht freiwillig erhöht haben. Reichen Sie die Rechnung inklusive Unfallschein bei Ihrer Krankenversicherung (CSS) ein.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.18,
+   "t": "2026-12-04T20:49:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, ich dachte bei Vollzeit sind Freizeitunfälle auch versichert? Das passt doch nicht zusammen.",
+   "stt": "aber äh ich dachte bei vollzeit sind freizeit unfälle auch versichert das passt doch nicht zusammen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein verbreitetes Missverständnis. Die Unfallversicherung des Arbeitgebers versichert Sie nur bei Unfällen am Arbeitsplatz und auf dem direkten Arbeitsweg. Alles andere, also auch Unfälle in der Freizeit, sind über die Krankenversicherung abgedeckt – und dort zahlen Sie Franchise und Selbstbehalt. Es gibt keine Versicherung, die alle Freizeitunfälle bei Vollzeitbeschäftigten automatisch übernimmt. Für Ihre Wanderung gilt die Grundversicherung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.4,
+   "t": "2026-12-04T20:50:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das glaube ich nicht, ähm. Mein Kollege hat was von acht Stunden pro Woche gesagt.",
+   "stt": "das glaube ich nicht ähm mein kollege hat was von acht stunden pro woche gesagt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein Irrtum. Die obligatorische Unfallversicherung des Arbeitgebers gilt nur für Unfälle, die in direktem Zusammenhang mit der Arbeit stehen (z. B. auf dem Weg zur Arbeit oder während der Arbeitszeit). Für Freizeitaktivitäten, egal ob Sie Vollzeit arbeiten oder nicht, ist die Krankenversicherung zuständig. Ihr Kollege hat Sie wahrscheinlich falsch informiert. Für Ihren Wanderunfall müssen Sie die Kostenbeteiligung (Franchise und Selbstbehalt) bei Ihrer CSS übernehmen, sofern Sie keine höhere Franchise gewählt haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.34,
+   "t": "2026-12-04T20:50:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder der Abwicklung Ihrer Rechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.47,
+   "t": "2026-12-04T20:50:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ich such grad den Unfallzettel. Ähm, an wen meld ich das denn jetzt zuerst?",
+   "stt": "ja ich suche gerade den unfall zettel ähm an wen melde ich das denn jetzt zuerst",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Melden Sie den Unfall zuerst bei Ihrer Krankenversicherung, also der CSS. Reichen Sie die Rechnung und den Unfallschein ein. Die CSS prüft, ob alles korrekt ist und berechnet Ihren Anteil (Franchise und Selbstbehalt). Falls Sie unsicher sind, ob es ein Unfall war, können Sie auch eine kurze E-Mail an Ihre CSS-Agentur schreiben oder den Kundendienst anrufen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.96,
+   "t": "2026-12-04T20:50:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Na gut, äh, ich frag zuerst meinen Arbeitgeber, das ist mir zu widersprüchlich. Servus.",
+   "stt": "na gut äh ich frage zuerst meinen arbeitgeber das ist mir zu widersprüchlich servus",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie unsicher sind, ist es gut, nachzufragen. Aber für Unfälle in der Freizeit ist Ihr Arbeitgeber nicht zuständig. Die Unfallversicherung des Arbeitgebers deckt nur Unfälle am Arbeitsplatz und auf dem Arbeitsweg ab. Für Ihre Wanderung ist die Krankenversicherung (CSS) der richtige Ansprechpartner. Ihr Arbeitgeber kann Ihnen vielleicht helfen, den Unfallschein auszufüllen oder eine Bestätigung zu geben, aber die Kostenübernahme läuft über die CSS. Lassen Sie sich nicht verwirren: Arbeitgeber = Unfallversicherung nur für Arbeit; CSS = Krankenversicherung für alles andere.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.22,
+   "t": "2026-12-04T20:50:45+00:00"
+  }
+ ]
+}

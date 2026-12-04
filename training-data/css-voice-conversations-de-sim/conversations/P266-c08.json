@@ -1,0 +1,151 @@
+{
+ "conv_id": "P266-c08",
+ "persona_id": "P266",
+ "scenario": "Spitalaufenthalt und seltsame Frage zum Essen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:53:46+00:00",
+ "ended": "2026-12-04T20:54:52+00:00",
+ "labels": {
+  "szenario": "Martin fragt nach dem Spitalbeitrag und scherzt über ein schlechtes Schnitzel.",
+  "edge_cases": [
+   "absurd",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Sagt zunächst immer, nennt aber Ausnahmen; Berechnung der Aufenthaltstage und Altersgrenzen sollten anhand konkreter Regeln geprüft werden."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:53:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Servus, äh, ich war drei Nächte im Spital. Was ist dieser tägliche Beitrag auf meiner Rechnung?",
+   "stt": "servus äh ich war drei nächte im spital was ist dieser tägliche beitrag auf meiner rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:53:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Servus. Ich bin Cassie von der CSS. Der tägliche Spitalbeitrag von 15 Franken pro Tag ist gesetzlich festgelegt (Art. 104 KVV) und wird zusätzlich zur Franchise und zum Selbstbehalt fällig, wenn du stationär im Spital bist. Kinder bis 18 Jahre und junge Erwachsene bis 25 Jahre in Ausbildung zahlen ihn nicht. Er wird nicht an die Franchise oder den maximalen Selbstbehalt angerechnet. Für deine konkrete Rechnung schau bitte auf die Leistungsabrechnung deiner CSS oder kontaktiere uns persönlich.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.06,
+   "t": "2026-12-04T20:53:49+00:00",
+   "heard_text": "Servus. Ich bin Cassie von der CSS. Der tägliche Spitalbeitrag von 15 Franken",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zahle ich das auch wenn das Essen ungeniessbar war? Kann ich dem Schnitzel die Franchise verrechnen?",
+   "stt": "ähm zahle ich das auch wenn das essen ungeniessbar war kann ich dem schnitzel die franchise verrechnen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:53:57+00:00",
+   "interrupted_cassie_after_words": 13
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Den Spitalbeitrag von 15 Franken pro Tag zahlst du immer, wenn du stationär im Spital bist – egal, ob das Essen gut war oder nicht. Er wird nicht an die Franchise angerechnet. Die Franchise gilt für Arzt- und Therapiekosten. Für Fragen zu deiner konkreten Rechnung wende dich bitte an den Kundendienst der CSS oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.28,
+   "t": "2026-12-04T20:53:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Na gut, äh, [Pause 3 s] drei Nächte, sind das automatisch drei Tage oder zählt der Austritt auch?",
+   "stt": "na gut äh drei nächte sind das automatisch drei tage oder zählt der austritt auch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:54:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Es zählen die Tage, an denen du stationär im Spital warst. Wenn du zum Beispiel am Montag eintrittst und am Mittwoch austritt, zahlst du den Spitalbeitrag für Montag und Dienstag – also zwei Tage. Der Austrittstag wird nicht mitgezählt, sofern du den Tag nicht mehr stationär verbringst. Für deine konkrete Abrechnung schau bitte in die Leistungsabrechnung oder kontaktiere die CSS direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.68,
+   "t": "2026-12-04T20:54:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, äh, und die fünfzehn kommen noch zusätzlich zu den zehn Prozent Selbstbehalt?",
+   "stt": "aha äh und die fünfzehn kommen noch zusätzlich zu den zehn prozent selbstbehalt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:54:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Genau. Der Spitalbeitrag von 15 Franken pro Tag wird zusätzlich zur Kostenbeteiligung bezahlt. Das heisst: Erst zahlst du deine Franchise, dann kommt der Selbstbehalt von 10 Prozent auf den Restbetrag, und zusätzlich kommen 15 Franken pro Tag für den Spitalaufenthalt dazu. Er wird nicht an die Franchise oder den maximalen Selbstbehalt von 700 Franken angerechnet. Für deine persönliche Rechnung empfehle ich das Kundenportal myCSS oder die Beratung bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.45,
+   "t": "2026-12-04T20:54:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, wenn ich schon siebenhundert Selbstbehalt voll hab, bleibt der Spitalbeitrag trotzdem?",
+   "stt": "und äh wenn ich schon sieben hundert selbstbehalt voll habe bleibt der spitalbeitrag trotzdem",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:54:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja. Der Spitalbeitrag von 15 Franken pro Tag wird unabhängig vom Selbstbehalt fällig. Er zählt nicht zum maximalen Selbstbehalt von 700 Franken pro Jahr. Sobald du diesen Betrag erreicht hast, zahlst du für weitere Leistungen der Grundversicherung keinen Selbstbehalt mehr – den Spitalbeitrag musst du jedoch weiterhin pro Tag bezahlen, solange du stationär im Spital bist. Für Details zu deiner konkreten Abrechnung wende dich bitte an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.97,
+   "t": "2026-12-04T20:54:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, in Österreich hatte ich auch einen Tagessatz. Sind Kinder hier davon ausgenommen?",
+   "stt": "äh in österreich hatte ich auch einen tagessatz sind kinder hier davon ausgenommen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:54:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. In der Schweiz gilt der Spitalbeitrag von 15 Franken pro Tag für alle Erwachsene und Jugendliche ab 19 Jahren. Kinder bis 18 Jahre sowie junge Erwachsene bis 25 Jahre in Ausbildung zahlen keinen Spitalbeitrag. Das ist anders als in Österreich. Für deine persönliche Situation und deine Rechnung empfehle ich, den Kundendienst der CSS zu kontaktieren oder myCSS zu nutzen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.63,
+   "t": "2026-12-04T20:54:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Passt, äh, ich schau die Rechnung noch einmal an. Danke, servus.",
+   "stt": "passt äh ich schaue die rechnung noch einmal an danke servus",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:54:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Schauen Sie die Rechnung ruhig nochmals genau an. Wenn Sie Fragen zu einzelnen Positionen haben oder unsicher sind, wie Franchise, Selbstbehalt und Spitalbeitrag angerechnet wurden, helfen wir Ihnen gerne weiter – entweder hier oder über den Kundendienst der CSS. Servus!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.97,
+   "t": "2026-12-04T20:54:52+00:00"
+  }
+ ]
+}

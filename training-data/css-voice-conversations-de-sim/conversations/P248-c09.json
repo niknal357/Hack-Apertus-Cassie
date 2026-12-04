@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:44:41+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:46:24+00:00",
+ "labels": {
+  "szenario": "Arjun hinterfragt den Spitalbeitrag und eine abweichende Aufenthaltsdauer auf seiner Abrechnung.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Cassie widerspricht sich zu Rechnungskopie und Ausnahmen beim Spitalbeitrag; sie verneint zuletzt fälschlich die Ausnahme bei Mutterschaft."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -195,6 +210,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.13,
    "t": "2026-12-04T20:46:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sie widersprechen sich gerade wieder. Ich kläre das bei der CSS. Danke, auf Wiederhören.",
+   "stt": "sie widersprechen sich gerade wieder ich kläre das bei der ces es danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es tut mir leid, wenn das so wirkt. Das ist kein Widerspruch: Der Spitalbeitrag von CHF 15 pro Tag gilt grundsätzlich für alle Erwachsenen, die nicht unter die Ausnahmen fallen. Leistungen bei Mutterschaft sind eine Ausnahme bei der **Kostenbeteiligung (Franchise und Selbstbehalt)**, nicht beim Spitalbeitrag. Der Spitalbeitrag wird immer zusätzlich erhoben, ausser bei den genannten Gruppen. Ich hoffe, das klärt es für dich. Ich bin hier, wenn du noch Fragen hast. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.88,
+   "t": "2026-12-04T20:46:19+00:00"
   }
  ]
 }

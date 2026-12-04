@@ -1,0 +1,157 @@
+{
+ "conv_id": "P284-c02",
+ "persona_id": "P284",
+ "scenario": "Unfall und Kostenbeteiligung beim Studentenjob",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:54:47+00:00",
+ "ended": "2026-12-04T20:55:42+00:00",
+ "labels": {
+  "szenario": "Luca fragt nach Unfallversicherung und der Acht-Stunden-Grenze, während der Zug durch einen Tunnel fährt.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "stille",
+   "inline_pause",
+   "stt_zahlenfehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Erklärt die Acht-Stunden-Grenze falsch und behauptet pauschal, Nichtberufsunfälle seien über die Krankenversicherung gedeckt; widerspricht sich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:54:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin beim Velo gestürzt, und ich arbeite nur sechs Stunden pro Woche. Wer zahlt?",
+   "stt": "ähm ich bin beim velo gestürzt und ich arbeite nur sechzehn stunden pro woche wer zahlt",
+   "pause_before_s": 0.0,
+   "noise": "Zug rattert",
+   "t": "2026-12-04T20:54:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin keine Ärztin und habe keine Details zu Ihrem Vertrag. Nach der Grundversicherung (KVG) bezahlen Sie zuerst Ihre Franchise, dann 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Ihr Pensum von 16 Stunden pro Woche hat keinen Einfluss auf die Kostenbeteiligung. Für Ihre konkrete Abrechnung und die Höhe Ihrer Franchise schauen Sie in Ihre Police oder nutzen Sie das Kundenportal myCSS. Für Fragen zur eigenen Rechnung rufen Sie die CSS-Kundenberatung an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.94,
+   "t": "2026-12-04T20:54:52+00:00",
+   "heard_text": "Ich bin keine Ärztin und habe keine Details",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, sei ore, sechs Stunden! Ähm, ist das ein Unfall über meinen Arbeitgeber?",
+   "stt": "nein sei ohre sechs stunden ähm ist das ein unfall über meinen arbeit geber",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:54:57+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keine Details zu Ihrem Arbeitsvertrag oder Unfallversicherungsschutz. Ob und wie viel Ihr Arbeitgeber zahlt, hängt vom Unfallversicherungsgesetz (UVG) ab. Für Nichtberufsunfälle übernimmt die Krankenversicherung die medizinischen Kosten nach Franchise und Selbstbehalt. Für Berufsunfälle zahlt die Unfallversicherung. Fragen Sie Ihren Arbeitgeber oder die Unfallversicherung direkt nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.97,
+   "t": "2026-12-04T20:54:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und wenn ich, äh, mehr als acht Stunden arbeite? Ich verstehe die Grenze nicht.",
+   "stt": "und wenn ich äh mehr als acht stunden arbeite ich verstehe die grenze nicht",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:55:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grenze liegt bei acht Stunden pro Woche. Arbeiten Sie mehr als acht Stunden pro Woche bei einem Arbeitgeber, gilt das gemäss Unfallversicherungsgesetz (UVG) als Berufsunfall. In diesem Fall übernimmt die Unfallversicherung die Kosten der medizinischen Behandlung. Arbeiten Sie weniger als acht Stunden pro Woche, gilt ein Unfall als Nichtberufsunfall. Dann kommt die Krankenversicherung nach Franchise und Selbstbehalt für die Kosten auf.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.15,
+   "t": "2026-12-04T20:55:09+00:00",
+   "heard_text": "Die Grenze liegt bei acht Stunden pro Woche. Arbeiten",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, ein Velosturz wird ein Berufsunfall nur weil ich mehr arbeite? Davvero?",
+   "stt": "moment äh ein velosturz wird ein berufs unfall nur weil ich mehr arbeite da wäre wo",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:55:13+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Ein Velosturz ist kein Berufsunfall, nur weil Sie mehr als acht Stunden arbeiten. Ein Berufsunfall liegt vor, wenn der Unfall während der Arbeit, auf dem direkten Arbeitsweg oder bei dienstlichen Aufträgen passiert. Ein Sturz auf dem Weg nach Hause nach der Arbeit ist in der Regel ein Nichtberufsunfall. Für Nichtberufsunfälle übernimmt die Krankenversicherung die Kosten nach Franchise und Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.14,
+   "t": "2026-12-04T20:55:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": "Tunnel, Verbindung knackt",
+   "t": "2026-12-04T20:55:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.94,
+   "t": "2026-12-04T20:55:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, Tunnel. [Pause 3 s] Also, muss ich dem Arbeitgeber den Unfall melden?",
+   "stt": "ja tunnel also muss ich dem arbeit geber den unfall melden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:55:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, melden Sie den Sturz unbedingt Ihrem Arbeitgeber. Er muss den Vorfall der Unfallversicherung melden. Die Unfallversicherung prüft dann, ob es sich um einen Berufsunfall oder Nichtberufsunfall handelt. Für die medizinische Versorgung gehen Sie zuerst zum Arzt oder ins Spital. Die Kostenbeteiligung (Franchise, Selbstbehalt) hängt vom Versicherungsstatus ab und wird Ihnen auf der Leistungsabrechnung ausgewiesen. Haben Sie noch Fragen dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.19,
+   "t": "2026-12-04T20:55:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich frage dort nach. Das war gerade ziemlich verwirrend. Ciao.",
+   "stt": "okay äh ich frage dort nach das war gerade ziemlich verwirrend ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:55:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag, ciao! Wenn Sie Fragen zu Franchise, Selbstbehalt oder Prämien haben, helfe ich gerne weiter. Melden Sie sich einfach wieder. Alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.47,
+   "t": "2026-12-04T20:55:35+00:00"
+  }
+ ]
+}

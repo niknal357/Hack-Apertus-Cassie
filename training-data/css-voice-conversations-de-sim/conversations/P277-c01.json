@@ -1,0 +1,86 @@
+{
+ "conv_id": "P277-c01",
+ "persona_id": "P277",
+ "scenario": "Erste Hausarztrechnung und Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:47:45+00:00",
+ "ended": "2026-12-04T20:48:17+00:00",
+ "labels": {
+  "szenario": "Ardit klärt seine erste Hausarztrechnung bei hoher Franchise.",
+  "edge_cases": [
+   "unterbrechung",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Zunächst falsches Beispiel: Bei 450 Franken und 300 Franchise sind nicht die gesamten restlichen 150 Franken Selbstbehalt; danach korrekt für 2500 erklärt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:47:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm bro, ich habe eine Rechnung über dreihundert Franken, warum zahle ich das selber?",
+   "stt": "ähm bro ich habe eine rechnung über drei hundert franken warum zahle ich das selber",
+   "pause_before_s": 0.0,
+   "noise": "Busmotor",
+   "t": "2026-12-04T20:47:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Rechnung von CHF 300 kommt es darauf an, ob du deine Franchise für dieses Jahr bereits erreicht hast. Die Franchise ist der Betrag, den du jedes Jahr selbst bezahlst, bevor die Versicherung einspringt. Die ordentliche Franchise beträgt CHF 300 pro Jahr.\n\nZahlt du CHF 300 oder weniger pro Jahr an Gesundheitskosten selbst, musst du diese Rechnung also vollumfänglich selbst tragen. Erst wenn deine Kosten im laufenden Jahr die Franchise übersteigen, übernimmt die Versicherung ihren Anteil nach Abzug des Selbstbehalts.\n\nFalls die Rechnung CHF 300 oder mehr beträgt und du deine Franchise noch nicht erreicht hast, würde die Versicherung nach Abzug der Franchise noch einen Anteil übernehmen (z.B. bei CHF 450 Rechnung minus CHF 300 Franchise = CHF 150 Selbstbehalt von dir, Rest von der CSS).\n\nPrüfe in deinem Kundenportal myCSS oder kontaktiere die CSS-Beratung, um zu sehen, wie viel deiner Franchise im aktuellen Jahr bereits verbraucht ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.07,
+   "t": "2026-12-04T20:47:54+00:00",
+   "heard_text": "Grüezi. Bei einer Rechnung von CHF 300 kommt es darauf an, ob du deine Franchise für dieses Jahr bereits erreicht hast. Die Franchise ist der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh warte, ich glaube meine Franchise ist zweitausendfünfhundert, gilt das dann anders?",
+   "stt": "äh warte ich glaube meine frankreich ist zwei tausend fünfhundert gilt das dann anders",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:03+00:00",
+   "interrupted_cassie_after_words": 25
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn du eine Franchise von CHF 2'500 gewählt hast, trägst du die ersten CHF 2'500 der Kosten in diesem Jahr selbst. Erst wenn deine Kosten über CHF 2'500 liegen, kommt die Versicherung für den Rest auf. Bei CHF 300 zahlst du also die gesamten CHF 300 selbst, sofern deine Franchise noch nicht erreicht ist. Für eine genaue Berechnung benötige ich den Betrag, den du dieses Jahr bereits an Franchise bezahlt hast.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.07,
+   "t": "2026-12-04T20:48:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah okay, das war meine erste Rechnung. Merci, ciao.",
+   "stt": "ah okay das war meine erste rechnung merci ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das heisst, bei deiner ersten Rechnung im Jahr zahlst du die Kosten bis zur Höhe deiner Franchise selbst. Bei CHF 2'500 Franchise sind es also die ersten CHF 2'500, die du trägst. Für CHF 300 zahlst du also die ganzen CHF 300 selbst. Sobald du mehr als CHF 2'500 im Jahr für die Grundversicherung ausgibst, übernimmt die CSS den Rest der Kosten nach Abzug des Selbstbehalts. Möchtest du wissen, wie der Selbstbehalt funktioniert, sobald die Franchise erreicht ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.4,
+   "t": "2026-12-04T20:48:17+00:00"
+  }
+ ]
+}
