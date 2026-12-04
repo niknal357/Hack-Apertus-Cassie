@@ -60,26 +60,27 @@ def numbers_match(source: str, output: str) -> bool:
 # The same lists serve both directions (Standard German -> dialect for the voice, dialect -> Standard German in eval).
 _NEG = re.compile(
     r"\b(nicht|nichts|kei\w*|niemand\w*|ohne|weder|ned|nid|nit|nöd|nüd|nöt|net|nüt|nüüt|nyt|nünt|nint|nix|nüm\w*"
-    r"|nöm\w*|nim\w*|ke|kes|kene|kener|keni|kem|kä|käi\w*|käni\w*|kai|kain\w*|nie|nia|niemals|niemols|niamols"
-    r"|niemer\w*|niamert\w*|ohni)\b", re.I)
-# Words that are also something else ("nime"/"nimm"/"nimmt" = take, "weder" = again in AG): they may stand for a
-# kept "not", but never count as one that has to be kept or as an added one.
-_NEG_AMBIGUOUS = re.compile(r"\b(nim\w*|weder)\b", re.I)
-_LESS = re.compile(r"\b(w[eäi]n[ie]g\w*|minder)\b", re.I)
+    r"|nöm\w*|nime|nimi|nimme|nimee|ke|kes|kene|kener|keni|kem|kä|käi\w*|käni\w*|kai|kain\w*|nie|nia|niemals|niemols"
+    r"|niamols|niemer\w*|niamert\w*|ohni)\b", re.I)
+# Words that are also something else ("nime" = I take in BE, "weder" = again in AG): they may stand for a kept "not",
+# but never count as one that has to be kept or as an added one. "weder ... noch" is a sure one.
+_NEG_AMBIGUOUS = re.compile(r"\b(nime|nimi|nimme|nimee|weder)\b", re.I)
+_WEDER_NOCH = re.compile(r"\bweder\b[^.!?]*?\bno(?:ch)?\b", re.I)
+_LESS = re.compile(r"\b(w[eäi]n[ie]ger\w*|minder)\b", re.I)  # the comparative: "weniger", "wäniger", "minder"
 
 
 def _nots(text: str) -> tuple[int, int]:
     """(every word for "not", the unambiguous ones)."""
     every = len(_NEG.findall(text))
-    return every, every - len(_NEG_AMBIGUOUS.findall(text))
+    return every, every - len(_NEG_AMBIGUOUS.findall(text)) + len(_WEDER_NOCH.findall(text))
 
 
 def facts_match(source: str, output: str) -> bool:
-    """`numbers_match`, no "not" lost or added, no "less" lost."""
+    """`numbers_match`, no "not" lost or added, no "less" lost or added."""
     src_all, src_sure = _nots(source)
     out_all, out_sure = _nots(output)
     return (numbers_match(source, output) and out_all >= src_sure and out_sure <= src_all
-            and bool(_LESS.search(source)) <= bool(_LESS.search(output)))
+            and bool(_LESS.search(source)) == bool(_LESS.search(output)))
 
 
 @dataclass

@@ -80,6 +80,16 @@ def test_emergency_keywords():
     assert guards.emergency("Ich glaube, ich kriege einen Herzinfarkt")
     assert not guards.emergency("I clicked the link and the website collapsed")
     assert not guards.emergency("Ich habe keinen Herzinfarkt")
+    assert guards.emergency("Mein Mann ist plötzlich zusammengebrochen")
+    assert guards.emergency("Mein Mann liegt am Boden und reagiert nicht mehr!")
+    assert guards.emergency("Min Vater isch umgkippt und reagiert nüm") and guards.emergency("My wife fell and is unresponsive")
+    assert not guards.emergency("I ha kä Herzinfarkt")
+    assert guards.emergency("Ich erleide gerade einen Herzinfarkt") and guards.emergency("I chrieg en Herzinfarkt")
+    assert guards.emergency("I'm having a heart attack")
+    assert not guards.emergency("Ich habe Angst vor einem Herzinfarkt")
+    assert not guards.emergency("Er hat Medikamente gegen Herzinfarkt")
+    assert not guards.emergency("Vor etwa zwei Jahren hatte mein Vater einen Schlaganfall, was zahlt die Kasse?")
+    assert not guards.emergency("Was kostet eine Rächnung für Brustschmerzen?")
     assert not guards.emergency("mi vater isch mit emne herzinfarkt im spital gsi wie viel muess er sälber zahle")
 
 

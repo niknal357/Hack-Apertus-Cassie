@@ -1483,8 +1483,8 @@ export class VoiceSessionService implements OnDestroy {
     if (/dynamically imported module|module script failed/i.test(detail)) {
       // The page is older than the server's build (a file it wants no longer exists): load the new build once.
       try {
-        if (!sessionStorage.getItem('css_voice_demo_reloaded')) {
-          sessionStorage.setItem('css_voice_demo_reloaded', '1');
+        if (!sessionStorage.getItem('mycss_voice_reloaded')) {
+          sessionStorage.setItem('mycss_voice_reloaded', '1');
           location.reload();
           return;
         }
