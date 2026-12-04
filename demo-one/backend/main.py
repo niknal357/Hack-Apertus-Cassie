@@ -534,6 +534,9 @@ def parse_json(s: str) -> dict:
 
 
 LANGS = ("de", "fr", "it", "en")  # the languages the app answers in
+# French only: on the 10 CSS clips they fix "quote-part" (heard as "clôture de part"). A German list fixed nothing
+# and turned "ich rufe an" into "ich lüge an". An initial_prompt made the model drop a spoken sentence.
+HOTWORDS = {"fr": "franchise quote-part facture médecin assurance prime"}
 whisper: tuple | None = None  # (WhisperModel, device), loaded at startup in local mode
 whisper_lock = threading.Lock()  # one transcription at a time: a cancelled turn's thread keeps running
 
@@ -601,7 +604,8 @@ def transcribe(x: np.ndarray, dropped: threading.Event) -> tuple[str, str]:
         lang = pick_lang(probs)
         if dropped.is_set():
             return "", ""
-        segs, _ = model.transcribe(x, language=lang, beam_size=5, condition_on_previous_text=False, vad_filter=True)
+        segs, _ = model.transcribe(x, language=lang, beam_size=5, condition_on_previous_text=False, vad_filter=True,
+                                   hotwords=HOTWORDS.get(lang))
         parts = []
         for s in segs:  # a lazy generator: each step decodes
             if dropped.is_set():
