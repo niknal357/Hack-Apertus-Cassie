@@ -68,22 +68,35 @@ site_is_stale() {
 
 case "${1:-}" in
   --test)
+    failed=0
+    suite() {  # suite <folder> <command...>: the last line when it passes, the end of the output when it fails
+      local dir="$1" out
+      shift
+      if out="$(cd "$dir" && "$@" 2>&1)"; then
+        printf '%s\n' "$out" | tail -1
+      else
+        printf '%s\n' "$out" | tail -40
+        echo "FAILED: $* (in $dir)"
+        failed=1
+      fi
+    }
     say "Backend: bridge, WebSocket protocol, voice path, fixed replies"
-    (cd "$BACKEND" && for t in test_bridge test_ws_v2 test_tts test_privacy test_replies test_calc_speech test_stt_incremental; do
-      "$PY" "$t.py" | tail -1
-    done)
+    for t in test_bridge test_ws_v2 test_tts test_privacy test_replies test_calc_speech test_stt_incremental; do
+      suite "$BACKEND" "$PY" "$t.py"
+    done
     say "Dialect voice runtime (translation/runtime)"
-    (cd "$ROOT/translation/runtime" && "$PY" -m pytest -q tests | tail -1)
+    suite "$ROOT/translation/runtime" "$PY" -m pytest -q tests
     say "Harness, its dependencies and the test lab"
     if command -v uv >/dev/null 2>&1; then
-      (cd "$ROOT" && uv run --group dev pytest -q | tail -1)
+      suite "$ROOT" uv run --group dev pytest -q
     else
       echo "skipped: needs uv (https://docs.astral.sh/uv/)"
     fi
     say "myCSS site: orb figures, generative UI logic, live cards"
     [ -d "$SITE/node_modules" ] || (cd "$SITE" && npm ci --no-audit --no-fund)
-    (cd "$SITE" && npm test 2>&1 | grep -E '^ℹ (tests|pass|fail)')
-    exit 0
+    suite "$SITE" npm test
+    [ "$failed" = 0 ] && say "All suites pass" || say "Some suites failed (see above)"
+    exit "$failed"
     ;;
   --verify)
     shift
@@ -112,6 +125,12 @@ PORT="${PORT:-8787}"
 
 if [ ! -f "$ROOT/demo-one/.env" ] && [ -z "${LLM_API_KEY:-}" ]; then
   echo "Note: no demo-one/.env and no LLM_API_KEY. Without a key for Apertus only the prepared answers work." >&2
+fi
+
+# A busy port would only show after the speech model has loaded: say so now.
+if ! "$PY" -c "import socket,sys; s=socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind((sys.argv[1], int(sys.argv[2])))" "$HOST" "$PORT" 2>/dev/null; then
+  echo "Port $PORT on $HOST is in use. Stop what runs there, or choose another: PORT=8788 ./start.sh" >&2
+  exit 1
 fi
 
 say "Cassie prototype on http://$HOST:$PORT"

@@ -370,7 +370,8 @@ export class VoiceSessionService implements OnDestroy {
   /**
    * Engine and dialect are sent only when chosen in this browser (address, saved choice or chip); otherwise the
    * server's ENGINE / DIALECT settings apply and `ready` tells us which (a fresh browser must not switch a
-   * server started with ENGINE=harness back to legacy).
+   * server started with ENGINE=harness back to legacy). `?profile=lea` in the address logs a synthetic myCSS
+   * customer in for this page (for a demo of the logged-in case); without it the server's PROFILE setting applies.
    */
   private sendConfig(): void {
     const msg: Record<string, string> = { type: 'config', mode: this.mode() };
@@ -379,6 +380,10 @@ export class VoiceSessionService implements OnDestroy {
     }
     if (this.chosen('dialect', DIALECT_STORAGE_KEY)) {
       msg['dialect'] = this.dialect();
+    }
+    const profile = new URLSearchParams(location.search).get('profile')?.trim();
+    if (profile) {
+      msg['profile_token'] = profile;
     }
     this.sendJson(msg);
   }

@@ -2,10 +2,44 @@
 
 Our team's work on the **CSS challenge** at [Hack Apertus Basel](https://hackapertus.ch/) (4–5 Dec 2026): a voicebot that helps Swiss health insurance customers understand the deductible (Franchise), co-payment (Selbstbehalt) and annual cap, with sources and clarifying questions, in Swiss German and French. Built on the Apertus v1.5 model family. The repo follows the [HackApertus/basel-css](https://github.com/HackApertus/basel-css) template layout: `README.md`, `technical_report.md`, `challenge_description.md`, `LICENSE`, `src/`.
 
+## Run the prototype
+
+One command starts everything behind one address:
+
+```sh
+./start.sh            # builds the myCSS site if needed, then serves http://127.0.0.1:8787
+./start.sh --verify   # in a second terminal: asks the running prototype and checks the answers
+./start.sh --test     # every test suite of the parts, starts nothing
+```
+
+Open `http://127.0.0.1:8787/mobile/` (the myCSS app, "?" opens Cassie), `/web/` (the myCSS web login, help panel, third entry) or `/element/` (the voice agent alone) in Chrome, tap the screen once, allow the microphone and speak Swiss German. Cassie answers by voice in dialect, and the orb turns into the figure of what she says.
+
+It needs Python 3.12, Node.js 22 or newer and a key for an Apertus v1.5 endpoint in `demo-one/.env` (`LLM_BASE_URL`, `LLM_API_KEY`, `LLM_NAME`, `LLM_FAST_NAME`; never commit it). The first start installs the Python packages into `demo-one/backend/.venv` and downloads the speech-to-text model (3 GB) and the dialect voices. Developed on a MacBook M4 with 16 GB; no NVIDIA GPU is needed. Settings such as `DIALECT=zh` or `PROFILE=lea` are listed at the top of [`start.sh`](start.sh) and in [`demo-one/README.md`](demo-one/README.md#configuration).
+
+What runs in one turn, and where it lives:
+
+| Step | Part | Where |
+| --- | --- | --- |
+| Screen: myCSS app and web mockups, the voice agent with orb, captions and figures | `<css-voicebot>` | `src/mycss-mock/` |
+| Microphone, speech detection, talking over the assistant | the element's live session | `src/mycss-mock/projects/voicebot-element/src/app/live/` |
+| One address for the site, `/api/health` and the WebSocket `/ws` | FastAPI service | `demo-one/backend/main.py` |
+| Swiss German speech to Standard German text, locally | Whisper (Flix) on MLX or faster-whisper | `demo-one/backend/stt_local.py` |
+| Personal numbers removed, emergency and medical questions caught, question read, routed, calculated, written and checked sentence by sentence | the harness with Apertus v1.5 70B (and 8B for the request check) | `css_harness/`, `css_contract/`, `css_deps/` |
+| Sources | 99 dated source cards | `knowledge/` |
+| Harness events to spoken dialect sentences and pictures | the bridge | `demo-one/backend/bridge.py` |
+| Standard German to the caller's dialect, numbers checked | prepared sentences, else the translator (local Apertus 1.5B + LoRA once its weights are there, else Apertus 70B over the gateway) | `translation/runtime/` |
+| Voice | Piper dialect voices; with `TTS=css-tts` the css-tts voice clone on an NVIDIA machine | `translation/runtime/`, `css-tts/` |
+| Pictures to orb figures | card mapping | `src/mycss-mock/projects/voicebot-element/src/app/live/cards.ts` |
+
+Not part of a running turn, by design: the test lab (`harness_lab/`), the benchmarks (`experiments/`), the training kit and data (`translation/train_gpu/`, `translation/data_gen/`, `training-data/`), the standalone harness (`harness/`) and the first demo's own screen and engine (`demo-one/frontend`, `ENGINE=legacy`), which stay available behind their switches.
+
+## What is in this repository
+
 | Path | What it is |
 | --- | --- |
-| `src/mycss-mock/` | **myCSS integration mockups** (Angular + Ionic): where the voice assistant lives in the myCSS app and web portal, and the `<css-voicebot>` custom element. Static design prototype. Run: `cd src/mycss-mock && npm ci && npm start`. |
-| `demo-one/` | **Mobile voice-to-voice demo** (Ionic Angular + Python): hands-free conversation, instant first reply plus researched answer, amounts calculated in code, pictures such as the franchise comparison chart, talking over the assistant. Development demo with closed stand-ins for speech (ElevenLabs) and optionally Claude; not the submission. Start at [`demo-one/README.md`](demo-one/README.md). |
+| `start.sh` | **Starts the prototype** (see above). |
+| `src/mycss-mock/` | **myCSS integration mockups** (Angular + Ionic): where the voice assistant lives in the myCSS app and web portal, and the `<css-voicebot>` custom element. It is the prototype's screen; on its own (`cd src/mycss-mock && npm ci && npm start`) it is a static design prototype with a recorded welcome. |
+| `demo-one/` | **The voice service** (Python) behind the prototype: speech-to-text, the WebSocket, the bridge to the harness and the dialect voice. It began as a mobile voice-to-voice demo with its own screen (`demo-one/frontend`) and its own engine with closed stand-ins (ElevenLabs, optionally Claude); both are still there behind `FRONTEND=demo-one` and `ENGINE=legacy` and are not the submission. Start at [`demo-one/README.md`](demo-one/README.md). |
 | `technical_report.md` | Technical report in arc42 format (sections 1–12). |
 | `challenge_description.md` | The CSS challenge description incl. deliverables (from the [template](https://github.com/HackApertus/basel-css)). |
 | `LICENSE` | Apache-2.0. |

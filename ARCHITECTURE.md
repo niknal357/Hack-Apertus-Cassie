@@ -1,6 +1,6 @@
 # Architecture
 
-How Cassie, the CSS voicebot, turns a caller's Swiss German question into a spoken answer in the caller's own dialect. This is the team layout agreed on 4 Dec 2026 ([original whiteboard](hackathon/ideation/realtime/whiteboard.jpg)).
+How Cassie, the CSS voicebot, turns a caller's Swiss German question into a spoken answer in the caller's own dialect. This is the team layout agreed on 4 Dec 2026 ([original whiteboard](hackathon/ideation/realtime/whiteboard.jpg)). The parts run together as one prototype: `./start.sh` at the repo root ([README](README.md#run-the-prototype) lists which file fills which box).
 
 ![Cassie voice pipeline](docs/architecture.svg)
 
@@ -26,7 +26,7 @@ The dialect probabilities feed both the translator (which dialect to write) and 
 
 | Part | Owner | Where | Status |
 |---|---|---|---|
-| Browser audio (speech detection, echo guard, talk-over), STT, TTS | Sy101 | branch `demo-one-local-stt`: `demo-one/backend/main.py`, `demo-one/docs/{architecture,audio,protocol}.md` | working demo. `ENGINE=harness` answers through `bridge.py` in the caller's dialect (Piper); the legacy engine keeps ElevenLabs |
+| Browser audio (speech detection, echo guard, talk-over), STT, TTS | Sy101 | branch `demo-one-local-stt`: `demo-one/backend/main.py`, `demo-one/docs/{architecture,audio,protocol}.md` | working. The harness engine is the default: it answers through `bridge.py` in the caller's dialect (Piper, or css-tts with `TTS=css-tts`); the legacy engine (`ENGINE=legacy`) keeps ElevenLabs |
 | Backend: transcript in, checked sentences and cards out (reader, router, calculator, writer, per-sentence checker, RAG over source cards) | Samuel | branch `css-harness`: `css_contract/`, `css_harness/`, `css_deps/`, `harness_lab/` | working, with a test lab |
 | Dialect / language detection | Samuel | branch `t3/c29d9263`: `experiments/dialect-id/README.md` | in progress. Apertus cannot classify dialect from audio. Plan: profile canton + UI picker, then a small classifier on the Whisper encoder |
 | Request and response checks (emergency, medical advice) | niknal | `experiments/arch-bench/` (main), `results/guard_REPORT.md` | measured. The input check runs in parallel with the answer; the output check runs per sentence |
@@ -67,7 +67,7 @@ The first sound is a prepared dialect "mhm" the browser plays at the commit. All
 | 2 | Warm gateway connection and models at call start | Samuel, Sy101, Benaja | done: `GatewayLLM.warm()`, keep-alive, Piper and STT warm-up |
 | 3 | One STT pass, greedy, warm on the GPU | Sy101 | done: one encoder pass, Silero noise gate, Flix on MLX |
 | 3b | STT piece by piece + 10 s encoder window for short pieces (`STT_WINDOW_S`) | Benaja | done: first word 4.8 → 1.9 s. The window costs ~2.6 points WER on the bench tails; `STT_WINDOW_S=30` turns it off |
-| 4 | `bridge.py`: demo-one audio → harness → dialect voice → player | Benaja | done: `ENGINE=harness` |
+| 4 | `bridge.py`: demo-one audio → harness → dialect voice → player | Benaja | done: the default engine, started with `./start.sh` |
 | 5 | Adaptive end of speech (400–900 ms) + early `stable` transcript | Sy101 | done, but the hint arrives after STT, so the commit is usually the 550 ms default |
 | 6 | Stream the 70B writer sentence by sentence | Samuel | done (`stream_writer`), not yet measured end to end |
 | 7 | Prepared sentences translated and voiced per dialect in advance | Benaja, Samuel | done: 137 sentences × 8 dialects + fillers, **native review pending** |

@@ -8,14 +8,14 @@ There is one more HTTP route: `GET /api/health` returns `{"status": "ok", "model
 
 ## Engines
 
-The server has two engines behind one interface (`Engine` in `main.py`). The browser picks one with `config.engine`; the server default is the `ENGINE` variable (`legacy` if unset).
+The server has two engines behind one interface (`Engine` in `main.py`). The browser picks one with `config.engine`; the server default is the `ENGINE` variable (`harness` if unset).
 
 | Engine | What answers | What the caller hears |
 | --- | --- | --- |
 | `legacy` | The small model says a short thinking phrase, the large model answers from the knowledge base; amounts in code | Standard German, French, Italian or English (ElevenLabs, MP3). With `TTS=css-tts`: German spoken in the connection's dialect by css-tts (WAV), other languages captions only |
 | `harness` | `css_harness` (Samuel's harness) through `bridge.py`; the 70B works in Standard German, code calculates, checks run | Only dialect: prepared dialect sentences or translated ones, Piper voice (WAV) |
 
-If `bridge.py` cannot be loaded, the server says so with an `error` and stays on `legacy`.
+If `bridge.py` cannot be loaded or the harness engine cannot start, the server says so with an `error` and answers with `legacy`.
 
 ## Turns
 
@@ -46,7 +46,7 @@ If the caller goes on after a snapshot, the browser sends `resume`, and at the n
 
 | Type | Fields | Meaning |
 | --- | --- | --- |
-| `config` | `mode` (`claude` / `apertus`), `engine?` (`legacy` / `harness`), `dialect?` (`ag be bs gr lu sg vs zh`), `profile_token?` | Engine, caller dialect and myCSS demo profile for this connection. Sent on every connect and on every change. The server answers `ready`; a harness engine then sends `fillers`. A new dialect keeps the conversation (`set_dialect`) |
+| `config` | `mode` (`claude` / `apertus`), `engine?` (`legacy` / `harness`), `dialect?` (`ag be bs gr lu sg vs zh`), `profile_token?` | Engine, caller dialect and myCSS demo profile for this connection (`profile_token`: the name of a synthetic customer logs them in, `null` logs out, and either starts the conversation anew; left out, the server's `PROFILE` applies). Sent on every connect and on every change. The server answers `ready`; a harness engine then sends `fillers`. A new dialect keeps the conversation (`set_dialect`) |
 | `hello` | | Sent once after the start tap. The server answers with `intro` |
 | `audio` | `turn`, `mime` (`audio/wav`), `data` (base64, 16 kHz mono 16-bit WAV), `final?` (default `true`) | `final: false`: speculative snapshot of the utterance so far. The server transcribes it; the engine may read, **nothing is spoken before `commit`**. `final: true`: the whole utterance, the turn runs. A newer `audio` drops a transcription that is still running |
 | `commit` | `turn` | The turn is confirmed and the last snapshot was the whole utterance. The server waits for that snapshot's transcript, then the engine answers. The legacy engine answers the last snapshot's text |
