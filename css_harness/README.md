@@ -54,13 +54,13 @@ Card … Say … Clarify / Handover … TurnDone
 
 ### Listening while the caller speaks
 
-On a `stable` transcript of six words or more the reader and the guard call start early (at most two such starts per turn). The result is tagged with the cleaned text it was based on. At `final`, the same text (trailing "bitte", "merci" ignored) reuses it; a changed text is read again. Nothing is spoken before `final`. If the model fails, speculation pauses for 20 s and the rules-only reader takes over.
+When the caller pauses (no new transcript for 250 ms) on a text of six words or more, the reader and the guard call start early: at most four such starts per turn, at least 1.2 s apart. The result is tagged with the cleaned text it was based on. At `final`, the same text (trailing "bitte", "merci" ignored) reuses it; a changed text is read again. A `stable` that is only a prefix of a partial already seen changes nothing. Nothing is spoken before `final`. A cut turn cancels its early read. If the model fails, early reads stop for 20 s and the rules-only reader takes over.
 
 ### Barge-in and backchannels
 
 - A new turn with real words while the previous turn is thinking or speaking cancels that turn: `Cancel` from the first sentence not fully played, and `TurnDone(checks={"completed": False})` if it had not ended.
 - The unheard sentences and the heard part of the cut sentence stay in the state. "Weiter" resumes them; a new question is answered with the figures kept ("und wenn die Rechnung 2000 ist?").
-- "mhm", "ja", "genau" while the bot speaks end with `TurnDone(behaviour="fixed", checks={"backchannel": True})`, no `Cancel`, no `Say`.
+- "mhm", "ja", "genau" while the bot speaks end with `TurnDone(behaviour="fixed", checks={"backchannel": True})`, no `Cancel`, no `Say`, also several in a row. A real interruption after them still cancels the turn that is playing.
 - If the player sends no `Playback` events at all, playback is estimated from sentence length.
 
 ### Conversation state (`state.py`)
@@ -75,8 +75,9 @@ With `profile_token`, franchise and amounts used come from the synthetic profile
 
 | Option | Default | Meaning |
 |---|---|---|
-| `speculate` | `True` | read on stable partial transcripts |
-| `max_speculations` | `2` | early reads per turn |
+| `speculate` | `True` | read early when the caller pauses |
+| `speculate_pause_ms` | `250` | silence that counts as a pause |
+| `max_speculations` | `4` | early reads per turn |
 | `guard_call` | `True` | second 70B call for the medical/emergency label |
 | `ack_ms` | `700` | say "Einen Moment bitte." if nothing is ready by then; `0` = never |
 | `ask_used` | `"assume"` | own bill, amount already used unknown: calculate with "nothing used yet" said aloud, or `"ask"` first |
@@ -124,6 +125,6 @@ From **this repo**: the reader prompt, number-word list and reply templates star
 - **Italian** is understood but answered in German. French and English replies are our own translations of the German prepared texts and need a native check.
 - **Keyword lists** (emergency, medical advice, backchannel) were written with the dev cases in view.
 - **The writer path is rarely used** and has only unit tests: prepared sentences cover the dev cases.
-- **UI events** (`repeat`, `card_tap`, `handover_request`) speak in the latest turn and add no `TurnDone`.
+- **UI events:** while a turn is open, a tap never speaks; `handover_request` joins that turn's answer, `repeat` and `card_tap` are dropped. With no turn open they speak in the last turn and add no `TurnDone` (the contract does not say which turn they belong to).
 - **Managed-care models, 40 % medicines, part-year cover, EU residents:** the bot explains or hands over; it does not calculate them.
 - **What goes to the gateway:** the cleaned transcript of the turn, the last three cleaned turns, known figures and, for written answers, the source cards. No identification numbers. Symptoms a caller mentions are not removed.
