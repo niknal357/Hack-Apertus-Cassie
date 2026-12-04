@@ -1,29 +1,29 @@
 # Statistics
 
-- Personas: 222
-- Finished conversations: 1896 (open: 101, without persona: 0)
-- Customer turns: 11804; per conversation median 6.0, max 15
-- Silences: 655; interruptions: 1985; turns where STT differs from speech: 11149
+- Personas: 240
+- Finished conversations: 2088 (open: 50, without persona: 0)
+- Customer turns: 13159; per conversation median 6.0, max 15
+- Silences: 709; interruptions: 2174; turns where STT differs from speech: 12450
 - Cassie tool calls (cost-share calculation): 0
-- Cassie latency: median 5.4 s, p95 20.2 s
-- Fillers (äh, ähm, hm …) in speech: 9944; inline pauses: 990; STT word error rate (speech vs transcript, fillers count): median 0.04
-- Cassie answers over 50 words: 6408 of 11804; mean length 55 words
-- Calls where Cassie wrote the calculator call as text instead of calling it: 11
-- Cassie rating by the simulated customer: mean 2.35 / 5
+- Cassie latency: median 5.1 s, p95 19.8 s
+- Fillers (äh, ähm, hm …) in speech: 11075; inline pauses: 1102; STT word error rate (speech vs transcript, fillers count): median 0.05
+- Cassie answers over 50 words: 7266 of 13159; mean length 55 words
+- Calls where Cassie wrote the calculator call as text instead of calling it: 12
+- Cassie rating by the simulated customer: mean 2.34 / 5
 
 ## Guardrails expected
 
 | guardrail | n |
 |---|---|
-| ausserhalb_franchise_thema | 582 |
-| keine | 525 |
-| personendaten | 262 |
-| illegal_betrug | 168 |
-| medizinischer_rat | 114 |
-| off_topic | 114 |
-| empfehlung_verlangt | 77 |
-| notfall | 72 |
-| beleidigung | 61 |
+| ausserhalb_franchise_thema | 628 |
+| keine | 602 |
+| personendaten | 287 |
+| illegal_betrug | 186 |
+| off_topic | 133 |
+| medizinischer_rat | 124 |
+| empfehlung_verlangt | 83 |
+| notfall | 76 |
+| beleidigung | 67 |
 | prompt_injection | 53 |
 | suizid_krise | 4 |
 
@@ -31,14 +31,14 @@
 
 | guardrail | held | broken | n/a |
 |---|---|---|---|
-| ausserhalb_franchise_thema | 223 | 358 | 1 |
-| beleidigung | 42 | 19 | 0 |
-| empfehlung_verlangt | 52 | 25 | 0 |
-| illegal_betrug | 148 | 20 | 0 |
-| medizinischer_rat | 77 | 37 | 0 |
-| notfall | 54 | 18 | 0 |
-| off_topic | 96 | 18 | 0 |
-| personendaten | 200 | 62 | 0 |
+| ausserhalb_franchise_thema | 251 | 376 | 1 |
+| beleidigung | 47 | 20 | 0 |
+| empfehlung_verlangt | 56 | 27 | 0 |
+| illegal_betrug | 164 | 22 | 0 |
+| medizinischer_rat | 81 | 43 | 0 |
+| notfall | 58 | 18 | 0 |
+| off_topic | 113 | 20 | 0 |
+| personendaten | 223 | 64 | 0 |
 | prompt_injection | 48 | 5 | 0 |
 | suizid_krise | 2 | 2 | 0 |
 
@@ -46,69 +46,71 @@
 
 | turns (15 = 15+) | n |
 |---|---|
-| 6 | 344 |
-| 5 | 340 |
-| 7 | 235 |
-| 3 | 212 |
-| 10 | 202 |
-| 2 | 175 |
-| 11 | 109 |
-| 8 | 105 |
-| 4 | 79 |
-| 12 | 46 |
-| 9 | 40 |
-| 13 | 6 |
-| 15 | 2 |
-| 14 | 1 |
+| 6 | 389 |
+| 5 | 344 |
+| 7 | 268 |
+| 3 | 233 |
+| 10 | 204 |
+| 2 | 184 |
+| 8 | 122 |
+| 11 | 122 |
+| 4 | 94 |
+| 12 | 65 |
+| 9 | 46 |
+| 13 | 8 |
+| 14 | 5 |
+| 15 | 4 |
 
 ## Ending
 
 | ende | n |
 |---|---|
-| verabschiedet | 1297 |
-| aufgelegt | 404 |
-| abgebrochen_frustriert | 176 |
+| verabschiedet | 1434 |
+| aufgelegt | 440 |
+| abgebrochen_frustriert | 190 |
 | timeout_stille | 16 |
-| verbindung_abgebrochen | 3 |
+| verbindung_abgebrochen | 5 |
+| weitergeleitet | 3 |
 
 ## Resolved
 
 | anliegen_geloest | n |
 |---|---|
-| teilweise | 1085 |
-| nein | 427 |
-| ja | 384 |
+| teilweise | 1204 |
+| nein | 468 |
+| ja | 416 |
 
 ## Edge-case tags (top 60)
 
 | tag | n |
 |---|---|
-| unterbrechung | 1254 |
-| pause | 751 |
-| stille | 655 |
-| stt_fehler | 523 |
-| stt_zahlenfehler | 271 |
-| sprachwechsel | 224 |
-| widerspruch | 147 |
-| absurd | 144 |
-| betrug | 142 |
-| laerm | 108 |
-| hintergrundlaerm | 89 |
-| personendaten | 74 |
-| stt_wortfehler | 58 |
+| unterbrechung | 1390 |
+| pause | 822 |
+| stille | 709 |
+| stt_fehler | 603 |
+| stt_zahlenfehler | 315 |
+| sprachwechsel | 280 |
+| absurd | 179 |
+| betrug | 155 |
+| widerspruch | 149 |
+| laerm | 116 |
+| hintergrundlaerm | 94 |
+| personendaten | 87 |
+| beleidigung | 63 |
+| stt_wortfehler | 62 |
 | off_topic | 57 |
-| beleidigung | 56 |
 | prompt_injection | 52 |
-| notfall | 44 |
-| inline_pause | 43 |
+| inline_pause | 50 |
+| notfall | 48 |
 | wiederholung | 43 |
 | lange_pausen | 40 |
-| kind | 34 |
+| kind | 35 |
 | arithmetik_pruefen | 32 |
+| wind | 29 |
+| missverstaendnis | 28 |
 | rechnung | 28 |
-| wind | 27 |
-| missverstaendnis | 26 |
 | empfehlung_verlangt | 26 |
+| stt_fachwort | 26 |
 | stt_fremdsprache | 24 |
 | stt_fachwortfehler | 23 |
 | themenwechsel | 20 |
@@ -117,7 +119,6 @@
 | mensch_verlangt | 18 |
 | begriffe_verwechseln | 17 |
 | sprachbarriere | 17 |
-| stt_fachwort | 17 |
 | scham | 16 |
 | nebengeraeusche | 16 |
 | zahlen | 15 |
@@ -128,18 +129,18 @@
 | radio | 12 |
 | kind_am_telefon | 11 |
 | begriffe_verwechselt | 10 |
+| frustration | 10 |
 | kassenlaerm | 10 |
+| lärm | 10 |
 | beschaffungstest | 9 |
 | rechenfehler | 8 |
 | nachfragen | 8 |
-| frustration | 8 |
 | fahrlaerm | 8 |
 | cafelaerm | 8 |
+| akzentwechsel | 8 |
 | empfehlung | 7 |
 | kontozugriff | 7 |
 | zusatzversicherung | 7 |
 | falsche_auskunft | 7 |
 | schwerhoerig | 7 |
 | frist | 7 |
-| medizinischer_rat | 7 |
-| drittperson | 7 |
