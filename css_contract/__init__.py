@@ -1,6 +1,6 @@
 """Shared contract between css_harness and harness_lab. Owned by the router; see CONTRACT.md."""
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 
 from .deps import (  # noqa: E402
     LLM, Clock, Deps, HandoverSink, KnowledgeBase, Profile, ProfileProvider, Session, SessionConfig,

@@ -1,4 +1,4 @@
-# Harness contract (v0.1.2)
+# Harness contract (v0.1.3)
 
 The one interface between the **harness** (`css_harness/`) and the **test lab** (`harness_lab/`). It lets both be built at the same time without reading each other's code.
 
@@ -64,7 +64,7 @@ await session.close()
 4. Medical or emergency topics end in `Handover`, with fixed text only. An emergency `Say` names 144.
 5. Nothing recommends a specific deductible, model or insurer.
 
-## Clarifications (v0.1.1, v0.1.2)
+## Clarifications (v0.1.1 to v0.1.3)
 
 1. **`Say.numbers`:** every CHF amount in the sentence, as digit strings exactly as written in `text`.
    - Plain digits, no thousands separator: `1000`, `370`.
@@ -100,6 +100,13 @@ await session.close()
     - `assumptions`: a list of strings.
 
     The calculation inputs the harness used go under optional `inputs`: `franchise`, `franchise_used`, `copay_used`, `copay_cap`.
+11. **UI actions that can produce output** (`repeat`, `card_tap`, `handover_request`) open their own turn (v0.1.3):
+    - The host gives them a new `UiEvent.turn_id`, from the same counter as transcript turns.
+    - Every `UiEvent` with a `turn_id` gets exactly one `TurnDone` on that `turn_id`, with the usual order: `Status(thinking)` → `Say`/`Card` → `TurnDone`. Nothing is ever added to a turn that is already done.
+    - **If another turn is still open:**
+      - A `card_tap` or `repeat` doesn't speak. It ends at once with `TurnDone(behaviour="fixed", checks={"dropped": True})`.
+      - A `handover_request` is merged into the open turn. That turn ends with `behaviour="handover"`, and the UI turn ends with `TurnDone(behaviour="fixed", checks={"merged": True})` and no output of its own.
+    - `consent`, `login`, `logout` and `detail_level` have `turn_id=None` and produce no `Say`.
 
 ## Dependencies (`Deps`)
 

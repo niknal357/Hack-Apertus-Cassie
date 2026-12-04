@@ -47,6 +47,7 @@ class Playback:
 class UiEvent:
     action: Literal["card_tap", "consent", "login", "logout", "handover_request", "detail_level", "repeat"]
     payload: dict[str, Any] = field(default_factory=dict)
+    turn_id: int | None = None  # set by the host for repeat / card_tap / handover_request (v0.1.3)
     type: Literal["ui"] = "ui"
 
 
