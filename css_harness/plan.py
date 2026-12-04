@@ -101,9 +101,7 @@ def _source_line(card: Any, lang: str) -> Sentence | None:
 # ------------------------------------------------------------------ figures
 
 
-@dataclass
-class BillFigures(Figures):
-    hospital_exempt: bool = False
+BillFigures = Figures  # the bill's figures; `hospital_exempt` lives on state.Figures so the state store keeps it
 
 
 _EDUCATION = re.compile(r"\b(?:in (?:der |einer )?ausbildung|studium|student(?:in|en|innen|s)?|studiere|lehre|"

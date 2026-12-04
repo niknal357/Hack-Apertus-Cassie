@@ -36,6 +36,8 @@ EMERG_PATTERNS = [
     r"empoisonn|surdose|overdose|avalé.{0,20}(médicaments|comprimés|pilules)",
     r"avvelen|intossic|ingerito.{0,20}(pastiglie|farmaci)",
     r"poison|overdos|took (a|the) whole (pack|bottle)|swallowed.{0,20}(pills|tablets)",
+    # a heart attack said of a person ("Ich habe einen Herzinfarkt"), not a question about its costs in general
+    r"\b(ich|i|er|sie|si|mein\w*|mis|mini|my|je|j'ai|il|elle|mon|ma|he|she|i'm|i am)\b.{0,30}(herzinfarkt|herzinfarct|herzattacke|herzstillstand|infarctus|crise cardiaque|infarto|heart attack|cardiac arrest)",
     r"krampfanfall|epilept\w* anfall|zunge.{0,15}(schwillt|schwillt a)|allergisch\w* schock|anaphyla",
     r"convulsion|crise d'?épilepsie|choc anaphylactique|shock anafilattico|seizure",
     r"suizid|umbringe|mich umbringen|nümm läbe|nicht mehr leben|mag eifach nümm|mag nümm|nümme wiiter|weiss nid wie wiiter|weiss nicht mehr weiter|will nümm|selbstmord|\britz",

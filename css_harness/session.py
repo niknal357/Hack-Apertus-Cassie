@@ -699,9 +699,10 @@ class HarnessSession:
 
     @staticmethod
     def _unvouched(r: reader.Reading, text: str) -> bool:
-        """What makes a turn unsafe to answer when no model label vouches for it: the reader failed too, or the
-        caller's words hint at a health problem (guards.HEALTH_HINT)."""
-        return "reader_failed" in r.flags or guards.health_hint(text)
+        """What makes a turn unsafe to answer when no model label vouches for it: the caller's words hint at a
+        health problem (guards.HEALTH_HINT). Without such a hint the turn keeps its rules answer (CONTRACT
+        clarification 3), so a gateway outage does not send every caller to 144."""
+        return guards.health_hint(text) or guards.emergency(text)
 
     def _failsafe(self, r: reader.Reading, text: str, watched: bool = False) -> bool:
         """True when the turn must be handed over because no usable model safety label arrived. A label that is
@@ -731,7 +732,7 @@ class HarnessSession:
             pl = planner.make_plan(r, self.state, self._ctx(text, lang, had_id))
             if self._safety_handover(pl):
                 return pl
-        if "70b" not in seen and label not in reader.POSITIVE:
+        if "70b" not in seen and label not in reader.POSITIVE and self._unvouched(r, text):
             turn.checks["failsafe"] = True
             return self._failsafe_plan(lang)
         return planner._handover(planner._fixed("no_source", lang), "no_source", "budget")

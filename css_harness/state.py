@@ -29,6 +29,7 @@ class Figures:
     hospital_days: int | None = None
     child: bool = False
     example: bool = False
+    hospital_exempt: bool = False  # young adult in education: no hospital contribution (plan._hospital_exempt)
 
     def as_dict(self) -> dict[str, Any]:
         return {k: v for k, v in self.__dict__.items() if v not in (None, False)}
@@ -112,7 +113,7 @@ class State:
                 setattr(st.figures, k, float(f[k]))
         if isinstance(f.get("hospital_days"), int) and not isinstance(f.get("hospital_days"), bool):
             st.figures.hospital_days = f["hospital_days"]
-        for k in ("franchise_all_used", "child", "example"):
+        for k in ("franchise_all_used", "child", "example", "hospital_exempt"):
             if isinstance(f.get(k), bool):
                 setattr(st.figures, k, f[k])
         keys = ("bill", "franchise", "franchise_used")

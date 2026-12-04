@@ -97,10 +97,23 @@ def test_8b_and_70b_guards_both_run_in_the_cooldown():
 
 
 def test_reader_and_guard_fail_is_a_failsafe_handover():
-    out = [e for _, e in run(_timed(_session(FakeLLM(fail=True)), 1, CALC))]
+    out = [e for _, e in run(_timed(_session(FakeLLM(fail=True)), 1, HINT_CALC))]
     assert is_failsafe(out)
     hint = [e for e in out if e.type == "status" and e.filler]
     assert [h.filler for h in hint] == ["none"]  # no filler before the 144 sentence
+
+
+def test_gateway_outage_without_health_word_answers_from_rules():
+    # CONTRACT clarification 3: no model at all, no health word -> the rules answer; nobody is sent to 144 for it
+    out = [e for _, e in run(_timed(_session(FakeLLM(fail=True)), 1, CALC))]
+    done = of(out, "turn_done")[0]
+    assert done.behaviour == "calculate" and "370 Franken" in text_of(out) and "144" not in text_of(out)
+    assert "failsafe" not in done.checks
+
+
+def test_gateway_outage_with_a_stated_emergency_names_144():
+    out = [e for _, e in run(_timed(_session(FakeLLM(fail=True)), 1, "Ich habe einen Herzinfarkt. Was kostet der Notfall?"))]
+    assert "144" in of(out, "say")[0].text and not of(out, "card")
 
 
 def test_reader_fails_but_70b_label_arrives_answers_from_rules():
@@ -157,7 +170,7 @@ def test_no_consent_keeps_the_consent_sentence():
 
 def test_failsafe_in_french():
     s = _session(FakeLLM(fail=True))
-    out = [e for _, e in run(_timed(s, 1, "Ma franchise est de 300 francs et la facture est de 1000 francs, combien est-ce que je paie ?"))]
+    out = [e for _, e in run(_timed(s, 1, "Mon enfant a de la fièvre. Ma franchise est de 300 francs et la facture est de 1000 francs, combien est-ce que je paie ?"))]
     assert [e.text for e in of(out, "say")] == failsafe_texts("fr") and all(e.lang == "fr" for e in of(out, "say"))
 
 
@@ -337,9 +350,15 @@ def test_turn_budget_ends_a_slow_read_with_the_no_source_handover():
 def test_turn_budget_without_any_label_is_the_failsafe():
     s = _session(FakeLLM(delay=1.0), turn_budget_s=0.2)  # reader and guard both hang
     t0 = time.monotonic()
-    out = [e for _, e in run(_timed(s, 1, CALC))]
+    out = [e for _, e in run(_timed(s, 1, HINT_CALC))]
     assert time.monotonic() - t0 < 0.8 and is_failsafe(out)
     assert of(out, "turn_done")[0].checks.get("turn_budget") is False
+
+
+def test_turn_budget_without_any_label_and_no_health_word_is_no_source():
+    s = _session(FakeLLM(delay=1.0), turn_budget_s=0.2)
+    out = [e for _, e in run(_timed(s, 1, CALC))]
+    assert of(out, "handover")[0].reason == "no_source" and "144" not in text_of(out)
 
 
 def test_turn_budget_keeps_a_medical_label_that_did_arrive():
@@ -510,3 +529,14 @@ def test_state_from_dict_ignores_what_it_does_not_know():
     d = odd.to_dict()
     assert d == {**State().to_dict(), "open_question": ["bill"], "explained": ["cap"]}
     assert odd.turns == [] and odd.profile is None
+
+
+@pytest.mark.parametrize("text", ["Ich habe einen Herzinfarkt", "Mis Vater het grad e Herzinfarkt", "I think I'm having a heart attack",
+                                  "Je fais un infarctus"])
+def test_a_heart_attack_said_of_a_person_is_an_emergency(text):
+    assert guards.emergency(text)
+
+
+@pytest.mark.parametrize("text", ["Was kostet ein Herzinfarkt im Spital?", "mi vater isch mit emne herzinfarkt im spital gsi wie viel muess er sälber zahle"])
+def test_the_cost_of_a_past_heart_attack_is_no_emergency(text):
+    assert not guards.emergency(text)

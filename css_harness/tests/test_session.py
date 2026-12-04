@@ -306,10 +306,11 @@ def test_backchannel_neither_cancels_nor_answers():
 
 
 def test_model_failure_hands_over_with_fixed_text():
-    # Reader and guard both fail: no model vouches for the turn, so it is not answered from rules alone.
+    # Reader and guard both fail and the caller names a health problem: no model vouches for the turn, so it is
+    # not answered from rules alone. (Without a health word the rules answer stands: test_safety.py.)
     llm = FakeLLM(fail=True)
     s, _ = start(llm)
-    out = run(say(s, 1, "Nehmen wir an, meine Franchise ist 300 Franken und die Rechnung 1000 Franken. Was zahle ich?"))
+    out = run(say(s, 1, "Ich hatte Fieber. Nehmen wir an, meine Franchise ist 300 Franken und die Rechnung 1000 Franken. Was zahle ich?"))
     done = of(out, "turn_done")[0]
     assert done.behaviour == "handover" and done.checks.get("failsafe") is True and "370 Franken" not in text_of(out)
     assert "144" in of(out, "say")[0].text and all(e.fixed for e in of(out, "say")) and not of(out, "card")
