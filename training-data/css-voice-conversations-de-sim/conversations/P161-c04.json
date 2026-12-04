@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:51:28+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:55:53+00:00",
+ "labels": {
+  "szenario": "Die Kundin vergleicht Chatbots und englische Versicherungsbegriffe.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Übernimmt eine falsch erkannte Franchise und erkennt englische Begriffe erst teilweise."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -151,6 +168,70 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.38,
    "t": "2026-12-04T19:54:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, was heisst denn eigentlich deductible auf Deutsch?",
+   "stt": "ähm was heisst denn eigentlich die daktibel auf deutsch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt den Begriff «Daktybel» nicht im deutschen Sprachgebrauch. Wahrscheinlich meinen Sie die **Franchise**.\n\nFranchise ist der Betrag, den Sie pro Kalenderjahr selbst an Ihre Gesundheitskosten bezahlen, bevor die Krankenversicherung beginnt, Leistungen zu übernehmen.\n\nHaben Sie noch eine Frage dazu, zum Beispiel zur Höhe, zum Wechsel oder zur Wirkung auf die Prämie?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.96,
+   "t": "2026-12-04T19:54:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, das meinte ich. Und was ist coinsurance?",
+   "stt": "ja ähm das meinte ich und was ist koin schurens",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es scheint, als ob Sie Begriffe vermischt haben.\n\nEs gibt keine gängigen Versicherungsbegriffe namens «Koin Schurens».\n\nMöchten Sie wissen, was die **Kostenbeteiligung** (bestehend aus Franchise und Selbstbehalt) genau bedeutet, oder haben Sie eine Frage zu einem anderen Begriff der Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.23,
+   "t": "2026-12-04T19:54:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Coinsurance, also Selbstbehalt. [Pause 2 s] Du verstehst mein Englisch schlecht.",
+   "stt": "koin schurens also selbst behalten du verstehst mein englisch schlecht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe Sie gut, aber es gibt keinen Versicherungsbegriff namens «Koin Schurens».\n\nVermutlich meinen Sie den **Selbstbehalt**.\n\nDer Selbstbehalt ist der Anteil Ihrer Gesundheitskosten, den Sie nach Erreichen der Franchise selbst tragen müssen. Er beträgt 10 Prozent der Kosten, die über der Franchise liegen, und ist pro Kalenderjahr auf CHF 700 (Erwachsene) bzw. CHF 350 (Kinder) begrenzt.\n\nHaben Sie eine konkrete Rechnung oder eine Situation, bei der ich Ihnen den Selbstbehalt anhand eines Beispiels erklären soll?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.4,
+   "t": "2026-12-04T19:55:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, ähm, ich prüfe die Begriffe selber. Tschüss.",
+   "stt": "nein danke ähm ich prüfe die begriffe selber tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Ich wünsche Ihnen eine erfolgreiche Prüfung. Wenn Sie später noch Fragen zur Franchise, zum Selbstbehalt oder zu anderen Themen der Krankenversicherung haben, bin ich gerne für Sie da.\n\nAuf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.09,
+   "t": "2026-12-04T19:55:38+00:00"
   }
  ]
 }

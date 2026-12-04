@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:54:07+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:55:06+00:00",
+ "labels": {
+  "szenario": "Nora prüft eine Spitalrechnung und bemerkt widersprüchliche Kassenanteile.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Erst falscher Kassenanteil 430, dann 630, nach Spitalbeitrag 585 ohne ausreichende Klärung der Rechnung; verweist für Abrechnung auf Police."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -83,6 +98,57 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.18,
    "t": "2026-12-04T19:54:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich war drei Tage stationär. Kommt das extra dazu?",
+   "stt": "ähm ich war drei tage stationär kommt das extra dazu",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, bei einem stationären Spitalaufenthalt fällt zusätzlich zum Franchise und Selbstbehalt ein Spitalbeitrag von CHF 15 pro Tag an. Das wird nicht an die Franchise oder den Selbstbehalt angerechnet.\n\nBei drei Tagen sind das CHF 45 zusätzlich zu Ihren CHF 570 (Franchise + Selbstbehalt).\n\nIhr Gesamtanteil beträgt somit CHF 615, die Versicherung übernimmt CHF 585.\n\nHinweis: Kinder bis 18 Jahre und junge Erwachsene bis 25 Jahre in Ausbildung zahlen keinen Spitalbeitrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.54,
+   "t": "2026-12-04T19:54:37+00:00",
+   "heard_text": "Ja, bei einem stationären Spitalaufenthalt fällt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, vorhin waren es sechshundertdreissig für die Kasse. Jetzt weniger?",
+   "stt": "moment äh vorhin waren es 630 für die kasse jetzt weniger",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:44+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keine neue Berechnung durchgeführt. Wenn Sie drei Tage stationär waren, kommt pro Tag ein Spitalbeitrag von CHF 15 hinzu. Dieser wird zusätzlich zu Franchise und Selbstbehalt fällig und wird nicht an die Franchise angerechnet.\n\nWenn wir die bisherigen Zahlen nehmen: Ihr Anteil bleibt CHF 570 (Franchise CHF 500 + Selbstbehalt CHF 70). Dazu kommen noch CHF 45 für die drei Tage Spitalbeitrag.\n\nIhr Gesamtbetrag beträgt dann CHF 615, die Kasse übernimmt CHF 585.\n\nBitte prüfen Sie Ihre Leistungsabrechnung genau, da ich keine persönlichen Daten habe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.16,
+   "t": "2026-12-04T19:54:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. [Pause 3 s] Kann ich die genaue Abrechnung irgendwo sehen?",
+   "stt": "okay kann ich die genaue abrechnung irgendwo sehen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Sie finden die genaue Abrechnung im Kundenportal myCSS oder in Ihrer Versicherungspolice. Die CSS stellt Ihnen eine Leistungsabrechnung zu, auf der exakt aufgelistet ist, wie viel Franchise angerechnet wurde, wie viel Selbstbehalt anfällt und ob Spitalbeiträge hinzukommen.\n\nFalls Sie unsicher sind, ob die Abrechnung korrekt ist, können Sie sich auch direkt an die Kundenberatung der CSS wenden oder eine Agentur in Ihrer Nähe besuchen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.86,
+   "t": "2026-12-04T19:54:58+00:00"
   }
  ]
 }

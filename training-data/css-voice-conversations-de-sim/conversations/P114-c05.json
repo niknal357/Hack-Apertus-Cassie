@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:53:37+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:55:34+00:00",
+ "labels": {
+  "szenario": "Ein getrennter Vater fragt nach Prämien und rechnet seine eigene Kostenbeteiligung sowie die seiner Tochter durch.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stille",
+   "pause",
+   "unterbrechung",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Misst 2000 statt 2500 und behauptet zunächst Versicherung zahle unter Franchise; erfindet später 15 Franken und vergisst vorausbezahlte 2000, erst nach Korrektur richtig."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -134,6 +151,87 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.2,
    "t": "2026-12-04T19:54:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin immer noch für Sie da. Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.85,
+   "t": "2026-12-04T19:54:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ich suche die Rechnung. Ähm, meine Tochter hat null, ist ihr Maximum auch siebenhundert?",
+   "stt": "ja ich suche die rechnung ähm meine tochter hat null ist ihr maximum auch 700",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Kinder liegt der jährliche Selbstbehalt bei maximal CHF 350. Das ist deutlich weniger als bei Erwachsenen. Ihre Tochter mit Franchise CHF 0 zahlt also höchstens CHF 350 Selbstbehalt pro Kalenderjahr.\n\nMöchten Sie wissen, welche Franchisestufen für Kinder bei der CSS möglich sind, oder wie Sie eine Leistungsabrechnung für Ihr Kind nachvollziehen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.96,
+   "t": "2026-12-04T19:54:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, zählt mein Selbstbehalt zu ihrem dazu?",
+   "stt": "und äh zählt mein selbst behalten zu ihrem dazu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der Selbstbehalt ist immer personenbezogen. Jede versicherte Person hat ihr eigenes Konto für Franchise und Selbstbehalt im Kalenderjahr. Ihre Tochter hat ihr eigenes Maximum von CHF 350, Ihr Selbstbehalt läuft separat auf Ihr eigenes Konto. Die Beträge werden nicht zusammengezählt.\n\nMöchten Sie wissen, wie Sie auf myCSS nachsehen können, wie viel Franchise oder Selbstbehalt Sie bzw. Ihre Tochter bereits im aktuellen Jahr verbraucht haben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.68,
+   "t": "2026-12-04T19:54:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, wo sehe ich das?",
+   "stt": "ja ähm wo sehe ich das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie finden den aktuellen Stand Ihrer Franchise und des Selbstbehalts im Kundenportal myCSS. Melden Sie sich mit Ihrer Versichertennummer und dem Passwort an. Gehen Sie im Menü zu «Meine Versicherung» oder «Leistungen & Kosten». Dort sehen Sie, wie viel Franchise und Selbstbehalt Sie bereits im laufenden Jahr verbraucht haben.\n\nMöchten Sie wissen, wie Sie sich bei Problemen mit der Anmeldung an den Kundendienst der CSS wenden können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.76,
+   "t": "2026-12-04T19:55:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, ich prüfe es. Auf Wiederhören.",
+   "stt": "nein danke ich prüfe es auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag und auf Wiederhören. Ich bin für Sie da, wenn Sie Fragen zur Krankenversicherung haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.69,
+   "t": "2026-12-04T19:55:28+00:00"
   }
  ]
 }

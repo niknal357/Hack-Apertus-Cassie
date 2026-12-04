@@ -1,0 +1,174 @@
+{
+ "conv_id": "P181-c06",
+ "persona_id": "P181",
+ "scenario": "Versicherung für Tochter und Sprachwechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:09:31+00:00",
+ "ended": "2026-12-04T20:11:42+00:00",
+ "labels": {
+  "szenario": "Samira fragt auf Deutsch und Englisch nach der Kinderfranchise und dem Selbstbehalt ihrer Tochter.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "pause",
+   "stille",
+   "unterbrechung",
+   "kind"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Interpretiert den STT-Fehler anfangs als Rechnung aus Frankreich und erklärt unnötig ausführlich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:09:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm meine Tochter, acht Jahre, sie hat Rechnung. [Pause 3 s] Auch Franchise?",
+   "stt": "äh meine tochter acht jahre sie hat rechnung auch frankreich",
+   "pause_before_s": 2.0,
+   "noise": "Kind spricht",
+   "t": "2026-12-04T20:09:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, Sprachassistentin der CSS. Ich habe keinen Zugriff auf persönliche Daten oder Rechnungen. Für Fragen zu Ihrer Tochter und einer Rechnung aus Frankreich kann ich keine Details prüfen.\n\nFalls es um Leistungen der schweizerischen Grundversicherung geht, gilt: Leistungen im Ausland werden nur übernommen, wenn es medizinisch notwendig und unaufschiebbar war. Die Kostenbeteiligung (Franchise und Selbstbehalt) richtet sich nach dem schweizerischen System.\n\nFür eine konkrete Abrechnung wenden Sie sich bitte an den Kundendienst der CSS oder nutzen Sie myCSS. Haben Sie eine Frage zu den Grundlagen von Franchise und Selbstbehalt, die ich Ihnen erklären kann?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 29.27,
+   "t": "2026-12-04T20:10:00+00:00",
+   "heard_text": "Grüezi. Ich bin Cassie, Sprachassistentin der CSS. Ich",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, nicht Frankreich. Äh Franchise für Kind, null?",
+   "stt": "nein nicht frankreich äh franchise für kind null",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:10:05+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für Kinder bis 18 Jahre beträgt die ordentliche Franchise CHF 0. Bei der CSS kann man für Kinder trotzdem eine Wahlfranchise wählen, zum Beispiel CHF 100, 200, 300, 400 oder 600 pro Jahr. Je höher die Franchise, desto tiefer ist die Prämie, aber desto mehr trägst du selbst, wenn medizinische Leistungen nötig sind. Welche Franchise für deine Tochter am besten passt, hängt von den erwarteten Kosten und eurer finanziellen Situation ab. Für eine persönliche Beratung wende dich an die CSS-Kundenberatung oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 20.69,
+   "t": "2026-12-04T20:10:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh Selbstbehalt, what is that? Ich verstehe Wort nicht.",
+   "stt": "äh selbst behalten watt ist dat ich verstehe wort nicht",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:10:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Der Selbstbehalt ist der Anteil, den du selbst bezahlst, wenn die Franchise bereits erreicht ist. Er beträgt 10 Prozent der Kosten, die über der Franchise liegen. Im Jahr sind maximal CHF 700 für Erwachsene und CHF 350 für Kinder gedeckelt. Sobald du diesen Betrag erreicht hast, übernimmt die Versicherung den Rest der Kosten für das Jahr. Beispiel: Nach einer Franchise von CHF 300 zahlst du bei einer Rechnung von CHF 1'500 zunächst die CHF 300 Franchise selbst. Von den restlichen CHF 1'200 zahlst du 10 Prozent, also CHF 120 Selbstbehalt. Die Versicherung übernimmt CHF 1'080.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 21.76,
+   "t": "2026-12-04T20:10:48+00:00",
+   "heard_text": "Grüezi. Der Selbstbehalt ist der Anteil, den du selbst",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh wenn null und Rechnung hundert, wie viel für Kind?",
+   "stt": "äh wenn null und rechnung hundert wie viel für kind",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:10:53+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Franchise von CHF 0 und einer Rechnung von CHF 100 bezahlst du als Kind den Selbstbehalt von 10 Prozent auf den Betrag über der Franchise. Da die Franchise CHF 0 beträgt, zahlst du also CHF 10 selbst. Die Versicherung übernimmt den Rest nach Abzug dieses Selbstbehalts. Die genauen Beträge hängen von der konkreten Rechnung und den Leistungen ab. Für deine Situation wende dich am besten an die CSS-Kundenberatung oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.62,
+   "t": "2026-12-04T20:11:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Hallo. Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.16,
+   "t": "2026-12-04T20:11:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, meine Tochter fragt [zum Kind:] einen Moment. Äh zehn Franken, okay.",
+   "stt": "ja meine tochter fragt einen moment äh zehn franken okay",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, bei CHF 100 Rechnung und CHF 0 Franchise bezahlst du als Kind 10 Prozent Selbstbehalt. Das sind CHF 10. Den Rest übernimmt die Versicherung. Wenn du noch eine konkrete Rechnung hast, kann ich dir gerne im Detail zeigen, wie sich Franchise und Selbstbehalt darauf verteilen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.06,
+   "t": "2026-12-04T20:11:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh und meine Franchise ist nicht ihre, richtig?",
+   "stt": "äh und meine frankreich ist nicht ihre richtig",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Meine Antwort bezog sich auf die Franchise deiner Tochter. Du hast nicht gesagt, welche Franchise du selbst wählst. Die Franchise ist pro Person unterschiedlich und hängt von deinem gewählten Modell ab. Für deine eigene Franchise gilt dasselbe Prinzip: Erst Franchise, dann 10 Prozent Selbstbehalt auf den Rest. Hast du eine Franchise für dich selbst im Kopf oder möchtest du wissen, welche Möglichkeiten es für dich gibt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.06,
+   "t": "2026-12-04T20:11:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh ich suche ihre Police. Danke, tschüss.",
+   "stt": "gut äh ich suche ihre polizei danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keinen Zugriff auf persönliche Daten wie Versicherungsnummern, Policen oder Rechnungen. Ich kann keine Dokumente suchen oder weitergeben. Für deine Police wende dich bitte direkt an die CSS: per Telefon, im myCSS-Portal oder in einer Agentur. Ich helfe gerne weiter mit allgemeinen Fragen zur Krankenversicherung. Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.13,
+   "t": "2026-12-04T20:11:42+00:00"
+  }
+ ]
+}

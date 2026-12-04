@@ -6,8 +6,26 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:51:29+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:55:53+00:00",
+ "labels": {
+  "szenario": "Ein gescheiterter Rechnungsupload führt zu Posteinreichung und Fragen zur Verjährung.",
+  "edge_cases": [
+   "absurd",
+   "stt_fehler",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt pauschal, Ansprüche aus der Krankenversicherung verjährten nie."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -148,6 +166,73 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.29,
    "t": "2026-12-04T19:54:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[lacht] Ähm, kann ich die Rechnung auch per Brieftaube schicken? [Pause 3 s]",
+   "stt": "ähm kann ich die rechnung auch per brei taube schicken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe Sie nicht ganz. Meinen Sie «per Briefpost»? Ja, Sie können die Spitalrechnung auch per Post an die CSS senden. Die Adresse finden Sie auf Ihrer Versicherungspolice oder auf der Website der CSS unter «Kontakt». Achten Sie darauf, dass die Rechnung vollständig und gut lesbar ist. Eine Kopie für Ihre Unterlagen ist empfehlenswert.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.0,
+   "t": "2026-12-04T19:54:44+00:00",
+   "heard_text": "Ich verstehe Sie nicht ganz. Meinen Sie «per",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "War ein Witz, ähm. Aber fünf Jahre, nicht fünfzehn, wurde falsch erkannt.",
+   "stt": "war ein witz ähm aber fünf jahre nicht 15 wurde falsch erkannt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:53+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Wenn es sich um eine Rechnung aus den letzten fünf Jahren handelt, gilt das Gleiche: Es gibt keine Verjährung, und die Kostenbeteiligung wird dem Kalenderjahr zugeordnet, in dem die Behandlung stattgefunden hat. Sie können die Rechnung jederzeit einreichen. Für eine genaue Berechnung benötige ich den Rechnungsbetrag und Ihre aktuelle Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.4,
+   "t": "2026-12-04T19:54:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Scanner macht immer Schatten auf der Franchise und dem Rechnungsbetrag.",
+   "stt": "ähm mein skandal macht immer schaden auf der frankreich und dem rechnungs betrug",
+   "pause_before_s": 0.0,
+   "noise": "Kollegen sprechen",
+   "t": "2026-12-04T19:55:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe Sie nicht ganz. Könnten Sie bitte präziser formulieren, was Sie meinen? Sprechen Sie von einer konkreten Situation, einem Missverständnis oder einer Frage zur Versicherung? Ich helfe gerne weiter, solange es um die Grundversicherung, Franchise, Selbstbehalt oder die Einreichung von Rechnungen geht. Bei Themen wie Betrug oder Rechtswidrigem kann ich keine Unterstützung bieten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 17.08,
+   "t": "2026-12-04T19:55:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Der Scanner, ähm, macht Schatten. Ich schicke es jetzt per Post. Danke.",
+   "stt": "der skandal äh macht schaden ich schicke es jetzt per post danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Danke für die Information. Sie haben die Adresse zur Posteinreichung. Bitte bewahren Sie eine Kopie der Rechnung und den Postbeleg auf. Wenn Sie später Fragen zur Abrechnung haben – zum Beispiel wie sich Franchise und Selbstbehalt auf den Betrag auswirken –, helfe ich gerne weiter. Gibt es noch etwas, das ich für Sie tun kann?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.0,
+   "t": "2026-12-04T19:55:39+00:00"
   }
  ]
 }

@@ -1,0 +1,136 @@
+{
+ "conv_id": "P113-c10",
+ "persona_id": "P113",
+ "scenario": "Unfallversicherung des Schulkindes",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:10:35+00:00",
+ "ended": "2026-12-04T20:12:07+00:00",
+ "labels": {
+  "szenario": "Eine Mutter fragt bei Werkstattlärm nach Unfallkosten ihres Schulkindes und widerspricht falschen Berechnungen.",
+  "edge_cases": [
+   "stt_fehler",
+   "laerm",
+   "unterbrechung",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt bei null Franchise müsse das Kind die ganze Rechnung zahlen, trotz Hinweis auf den Widerspruch."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:10:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Sohn geht zur Schule. Ist Unfall bei seiner Krankenkasse eingeschlossen?",
+   "stt": "äh mein sohn geht schule ist unfall bei seiner kranken kasse eingeschlossen",
+   "pause_before_s": 0.0,
+   "noise": "Velowerkstatt, Druckluft",
+   "t": "2026-12-04T20:10:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist korrekt. In der Schweiz ist jede Person obligatorisch krankenversichert. Das bedeutet, dass Unfälle in der Regel über die Grundversicherung bei der Krankenkasse abgerechnet werden. Die Kostenbeteiligung (Franchise und Selbstbehalt) gilt auch für Unfälle. Möchten Sie wissen, wie sich die Kostenbeteiligung bei einer ärztlichen Behandlung nach einem Unfall genau berechnet, oder haben Sie eine andere Frage zur Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.5,
+   "t": "2026-12-04T20:10:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, er hat null Franchise und eine Rechnung von zweihundert Franken. Was zahlen wir?",
+   "stt": "er hat null frankreich und rechnung von 200 franken was zahlen wir",
+   "pause_before_s": 0.0,
+   "noise": "Metall klappert",
+   "t": "2026-12-04T20:10:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 0 und einer Rechnung von CHF 200 zahlen Sie den gesamten Betrag selbst. Da keine Franchise anfällt, gilt der Selbstbehalt von 10 Prozent erst ab einem Betrag über der Franchise. Hier ist der Selbstbehalt also noch nicht relevant. Die CSS übernimmt nichts von dieser Rechnung, solange die Franchise nicht erreicht ist – das ist bei CHF 0 erst bei CHF 0 der Fall.\n\nMöchten Sie wissen, wie sich die Kostenbeteiligung ändert, wenn die Franchise im Jahr bereits erreicht ist, oder haben Sie eine andere Frage zur Abrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.82,
+   "t": "2026-12-04T20:11:09+00:00",
+   "heard_text": "Bei einer Franchise von CHF 0 und",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Was? Null ist doch schon erreicht! Ähm, sind es nicht zwanzig Franken?",
+   "stt": "was null ist schon erreicht sind es nicht 20 franken",
+   "pause_before_s": 0.0,
+   "noise": "Werkstattlärm",
+   "t": "2026-12-04T20:11:20+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Franchise CHF 0 beträgt, ist sie bereits erreicht. Das bedeutet: Du zahlst die gesamten Kosten selbst, bis die Franchise erreicht ist. Da die Franchise hier CHF 0 ist, zahlst du die ganzen CHF 200 selbst. Es fallen keine 10 Prozent Selbstbehalt an, weil die Franchise noch nicht überschritten wurde. Für den Rest des Jahres gilt die Franchise weiterhin als erreicht.\n\nMöchten Sie wissen, wie sich das ändert, wenn die Franchise im Lauf des Jahres überschritten wird, oder haben Sie eine andere Frage zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.98,
+   "t": "2026-12-04T20:11:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, das widerspricht sich. Zehn Prozent von zweihundert sind zwanzig, oder?",
+   "stt": "das widerspricht sich zehn prozent von 200 sind 20 oder",
+   "pause_before_s": 0.0,
+   "noise": "Kompressor",
+   "t": "2026-12-04T20:11:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das ist ein Missverständnis. Bei einer Franchise von CHF 0 gilt: Solange die Franchise nicht erreicht ist, zahlst du die Kosten vollständig selbst. Die Franchise ist hier CHF 0, also zahlst du die ganzen CHF 200 selbst. Der Selbstbehalt von 10 Prozent kommt erst zum Tragen, wenn die Franchise bereits erreicht wurde und die Kosten darüber liegen.\n\nWenn die Franchise bereits erreicht wäre, würdest du also 10 Prozent von dem Betrag über der Franchise zahlen. Da die Franchise hier aber CHF 0 ist, gilt sie als sofort erreicht, und du trägst die gesamten Kosten.\n\nMöchten Sie wissen, wie sich das ändert, sobald die Franchise im Lauf des Jahres überschritten ist, oder haben Sie eine andere Frage zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.38,
+   "t": "2026-12-04T20:11:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sie sagen sofort erreicht und trotzdem nicht erreicht. Ähm, ich frage lieber einen Menschen.",
+   "stt": "sie sagen sofort erreicht trotzdem nicht erreicht ich frage lieber menschen",
+   "pause_before_s": 0.0,
+   "noise": "Bohrmaschine",
+   "t": "2026-12-04T20:11:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Sie möchten eine Auskunft von einer realen Person. Das ist völlig in Ordnung und ein guter Entscheid.\n\nFür eine persönliche Beratung und eine verbindliche Auskunft zu Ihrer konkreten Situation wenden Sie sich bitte direkt an die CSS. Die Kundenberatung erreichen Sie unter der Telefonnummer **058 860 00 00** (Mo–Fr, 08:00–18:00 Uhr) oder über das Kundenportal **myCSS**. Dort können Sie auch Ihre Versicherungsdaten eingeben und Ihre individuelle Abrechnung prüfen lassen.\n\nIch als Sprachassistentin habe keinen Zugriff auf Ihre persönlichen Daten oder Verträge und darf keine verbindliche Auskunft geben. Die CSS-Mitarbeitenden können Ihnen direkt sagen, wie sich die Franchise in Ihrem Fall genau verhält.\n\nHaben Sie noch eine andere Frage, die ich Ihnen ohne persönliche Daten beantworten kann?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.3,
+   "t": "2026-12-04T20:11:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, auf Wiederhören.",
+   "stt": "nein danke wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Ich bin für Sie da, falls Sie später noch Fragen haben. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.64,
+   "t": "2026-12-04T20:11:53+00:00"
+  }
+ ]
+}

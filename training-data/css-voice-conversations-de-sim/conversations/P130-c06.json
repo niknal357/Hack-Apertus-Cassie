@@ -1,0 +1,202 @@
+{
+ "conv_id": "P130-c06",
+ "persona_id": "P130",
+ "scenario": "Abrechnung nach Fehlgeburt und Spitalaufenthalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:54:59+00:00",
+ "ended": "2026-12-04T19:57:30+00:00",
+ "labels": {
+  "szenario": "Elena fragt nach Kosten und Spitalbeitrag nach einer Fehlgeburt in der 15. Woche.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fremdsprache",
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Widerspricht sich mehrfach zur Kostenbefreiung und zum Spitalbeitrag, trotz direkter Nachfrage; schriftlicher Kontakt wird hilfreich erklärt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:54:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nach einer Fehlgeburt kam eine Rechnung fürs Spital. [Pause 3 s] Ich verstehe sie nicht.",
+   "stt": "ähm nach einer fehlgeburt kam eine rechnung fürs spital ich verstehe sie nicht",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine persönlichen Rechnungen einsehen oder interpretieren, da ich keinen Zugriff auf Ihre Daten habe. Das ist vertraulich und liegt in der Verantwortung der CSS.\n\nIch kann Ihnen aber erklären, wie die Abrechnung funktioniert: Zuerst wird Ihre Franchise abgezogen, dann zahlen Sie 10 Prozent Selbstbehalt auf den Rest, bis ein Jahresmaximum erreicht ist. Bei stationären Spitalaufenthalten kommt zusätzlich ein Spitalbeitrag von CHF 15 pro Tag dazu.\n\nWenn Sie uns die Rechnung zeigen, kann unser Kundendienst sie prüfen. Nutzen Sie dafür das Kundenportal myCSS oder kontaktieren Sie uns telefonisch. Möchten Sie eine Beratung vereinbaren?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.3,
+   "t": "2026-12-04T19:55:04+00:00",
+   "heard_text": "Ich kann keine persönlichen Rechnungen einsehen oder interpretieren, da ich keinen Zugriff auf Ihre Daten habe. Das ist",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Das war in der fünfzehnten Woche. Gilt da nicht eine Ausnahme?",
+   "stt": "das war in der fünfzehnten woche gilt da nicht eine ausnahme",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:08+00:00",
+   "interrupted_cassie_after_words": 18
+  },
+  {
+   "role": "cassie",
+   "text": "Nach einer Fehlgeburt bis zur 12. Schwangerschaftswoche zahlst du für die Leistungen der Grundversicherung keine Franchise und keinen Selbstbehalt. Ab der 13. Woche bis 8 Wochen nach der Geburt bist du für alle Leistungen der Grundversicherung von der Kostenbeteiligung befreit. Leistungen vor der 13. Woche werden normal mit Franchise und Selbstbehalt abgerechnet.\n\nFür Ihre konkrete Rechnung aus der 15. Woche gilt also die normale Kostenbeteiligung. Prüfen Sie auf der Rechnung den Rechnungsbetrag, Ihre gewählte Franchise und den bereits verbrauchten Anteil. Wenn Sie möchten, nennen Sie mir den Rechnungsbetrag und Ihre Franchise, dann zeige ich Ihnen die Reihenfolge der Kostenbeteiligung anhand eines Beispiels.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.75,
+   "t": "2026-12-04T19:55:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber fünfzehn ist nach dreizehn. Warum sagen Sie normal?",
+   "stt": "ähm aber 15 ist nach 13 warum sagen sie normal",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, die 15. Woche liegt nach der 13. Woche. Für die Mutterschaftsleistungen gilt jedoch eine klare Grenze: Die Befreiung von Franchise und Selbstbehalt beginnt erst ab der 13. Schwangerschaftswoche und dauert bis 8 Wochen nach der Geburt.\n\nDa Ihre Behandlung in der 15. Woche stattfand, fällt diese in den Zeitraum der Befreiung. Leistungen ab der 13. Woche sind von der Kostenbeteiligung befreit. Wenn Sie eine Rechnung erhalten haben, die Franchise oder Selbstbehalt enthält, könnte dies ein Fehler sein oder es handelt sich um eine andere Leistung, die nicht unter die Mutterschaftsleistungen fällt.\n\nPrüfen Sie bitte die Rechnung genau: Handelt es sich wirklich um Leistungen rund um die Schwangerschaft (z.B. Kontrolluntersuchungen, Geburtsvorbereitung)? Falls nicht, oder wenn Sie unsicher sind, empfehle ich Ihnen, die Rechnung direkt mit Ihrer CSS Versicherung zu besprechen. Diese kann die Abrechnung prüfen und Ihnen erklären, warum Kostenbeteiligung verrechnet wurde.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.83,
+   "t": "2026-12-04T19:55:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und ähm, der Spitalbeitrag, muss ich den trotzdem zahlen?",
+   "stt": "und ähm der spital beitrag muss ich den trotzdem zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, den Spitalbeitrag von CHF 15 pro Tag müssen Sie trotzdem bezahlen. Er wird nicht an die Franchise oder den Selbstbehalt angerechnet und fällt auch während der Befreiung von Franchise und Selbstbehalt an.\n\nEr gilt für jeden stationären Spitalaufenthalt und ist unabhängig davon zu entrichten. Kinder bis 18 Jahre, junge Erwachsene bis 25 Jahre in Ausbildung sowie Frauen für Leistungen bei Mutterschaft sind davon befreit – für Sie gilt diese Ausnahme jedoch nicht mehr, da die Behandlung in der 15. Woche stattfand.\n\nWenn Sie unsicher sind, wie viele Tage genau abgerechnet wurden oder ob der Beitrag korrekt ist, kontaktieren Sie bitte direkt Ihre CSS Versicherung mit Ihrer Versichertennummer. Ich kann keine persönlichen Abrechnungen einsehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.35,
+   "t": "2026-12-04T19:55:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber Sie sagten doch Frauen bei Mutterschaft sind befreit. Das war doch genau deswegen.",
+   "stt": "aber sie sagten doch frauen bei mutterschaft sind befreit das war doch genau deswegen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe das so formuliert: «Für Leistungen bei Mutterschaft zahlst du weder Franchise noch Selbstbehalt.» Das gilt ab der 13. Schwangerschaftswoche bis 8 Wochen nach der Geburt für die medizinischen Leistungen der Grundversicherung.\n\nDer Spitalbeitrag ist eine separate Regelung: Er gilt für jeden stationären Aufenthalt und ist **nicht** von dieser Befreiung erfasst. Kinder bis 18 Jahre, junge Erwachsene bis 25 Jahre in Ausbildung und **Frauen für Leistungen bei Mutterschaft** sind davon befreit.\n\nDa Ihre Behandlung in der 15. Woche stattfand, sind Franchise und Selbstbehalt tatsächlich befreit. Der Spitalbeitrag bleibt jedoch anfallen. Das ist ein häufiger Punkt der Verwirrung.\n\nWenn Sie möchten, nennen Sie mir den Rechnungsbetrag und die Anzahl Tage des Spitalaufenthalts, dann zeige ich Ihnen, wie sich der Spitalbeitrag berechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.77,
+   "t": "2026-12-04T19:56:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin immer noch da. Haben Sie noch eine Frage zu Ihrer Rechnung oder zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.26,
+   "t": "2026-12-04T19:56:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. Scusi, non capisco. Äh, ich rufe lieber einen Menschen an.",
+   "stt": "ja skusi non kapisko äh ich rufe lieber einen menschen an",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Entscheidung. Ich bin eine KI und kann keine persönlichen Daten einsehen oder verbindliche Auskunft zu Ihrer konkreten Abrechnung geben.\n\nRufen Sie die CSS Kundenberatung an. Die Telefonnummer finden Sie auf Ihrer Versicherungspolice oder auf der Website der CSS unter «Kontakt». Die Beraterinnen und Berater haben Zugriff auf Ihre Daten und können die Rechnung genau prüfen.\n\nFalls Sie den Telefoncode nicht finden, können Sie auch die allgemeine Nummer der CSS wählen, dort werden Sie weitervermittelt. Ich wünsche Ihnen viel Kraft und hoffe, dass alles geklärt wird.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.39,
+   "t": "2026-12-04T19:56:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich alles erzählen? Ich möchte nicht nochmal darüber reden.",
+   "stt": "ähm muss ich alles erzählen ich möchte nicht nochmal darüber reden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie müssen nichts erzählen, was Sie nicht möchten. Für die Prüfung der Rechnung braucht die CSS nur wenige Angaben: Ihre Versichertennummer, das Rechnungsdatum und den Rechnungsbetrag.\n\nSie können sagen: «Ich habe eine Rechnung aus der 15. Schwangerschaftswoche erhalten. Ich möchte wissen, ob die Kostenbeteiligung korrekt abgerechnet wurde.» Mehr brauchen sie nicht zu wissen.\n\nWenn Sie möchten, gebe ich Ihnen den Ablauf nochmals kurz auf Deutsch: «Ich rufe an, sage Versichertennummer, Datum der Rechnung und Betrag, und frage nach der Abrechnung.» So können Sie die Situation kurz und präzise klären, ohne Details zu nennen, die Sie nicht teilen wollen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 22.83,
+   "t": "2026-12-04T19:56:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Ähm, kann ich stattdessen auch schreiben?",
+   "stt": "gut ähm kann ich stattdessen auch schreiben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie können die CSS auch schriftlich kontaktieren. Das ist oft genauso gut wie ein Telefonat.\n\nSie können eine E-Mail an die CSS schreiben oder über das Kundenportal myCSS eine Nachricht hinterlassen. Geben Sie dort einfach an:\n- Ihre Versichertennummer\n- das Datum der Rechnung\n- den ungefähren Betrag\n- und die Frage zur Abrechnung (z.B. «Ich habe eine Rechnung aus der 15. Woche erhalten und verstehe die Kostenbeteiligung nicht»).\n\nSie müssen nicht Ihre ganze Geschichte erzählen. Die CSS benötigt diese Angaben, um die Rechnung zu prüfen.\n\nFalls Sie die E-Mail-Adresse oder den Link zu myCSS nicht finden, schauen Sie auf der Website css.ch unter «Kontakt» oder auf Ihrer Versicherungspolice.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 22.25,
+   "t": "2026-12-04T19:57:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke, ich schreibe. Auf Wiederhören.",
+   "stt": "danke ich schreibe auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:57:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag noch, und alles Gute Ihnen. Schreiben Sie gerne Ihre Nachricht – ich wünsche Ihnen eine schnelle Klärung. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.25,
+   "t": "2026-12-04T19:57:30+00:00"
+  }
+ ]
+}

@@ -1,0 +1,234 @@
+{
+ "conv_id": "P174-c07",
+ "persona_id": "P174",
+ "scenario": "Franchisenwechsel und Sprachwechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:04:41+00:00",
+ "ended": "2026-12-04T20:10:45+00:00",
+ "labels": {
+  "szenario": "Nora erkundigt sich nach Franchisewechsel und Prämienvergleich und wechselt kurz ins Englische.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Behauptet widersprüchlich, eine Erhöhung habe keine Frist; missversteht Zahlen und eine Frage zum Hausarztmodell."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:04:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, deductible, die Franchise. Wann kann ich wechseln?",
+   "stt": "äh dedaktibel die frankreich wann kann ich wechseln",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:04:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie können die Franchise jährlich wechseln. Für eine Senkung muss die Mitteilung bei Ihrer Versicherung bis zum 30. November eingehen. Für eine Erhöhung ist das bis zum 31. Dezember möglich. Prüfen Sie die genauen Fristen und Bedingungen in Ihrer Police oder bei der CSS. Möchten Sie wissen, welche Franchisestufen bei der CSS angeboten werden?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.31,
+   "t": "2026-12-04T20:04:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich möchte von dreihundert auf zweitausendfünfhundert erhöhen. Geht das sofort?",
+   "stt": "äh ich möchte von 300 auf 2000 500 erhöhen geht das sofort",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:05:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Erhöhung der Franchise ist jederzeit möglich, aber erst ab dem 1. Januar des nächsten Kalenderjahres wirksam. Ein Wechsel von 300 auf 2000 Franken ist zulässig. Für eine Erhöhung müssen Sie keine Frist einhalten, aber die Änderung gilt erst auf das neue Jahr. Möchten Sie wissen, wie sich das auf Ihre Prämie auswirkt oder welche Franchisestufen die CSS genau anbietet?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.7,
+   "t": "2026-12-04T20:05:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, zweitausendfünfhundert, nicht zweitausend. Ähm, welche Stufen gibt es?",
+   "stt": "nein 2500 nicht 2000 äh welche stufen gibt es",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:05:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei der CSS können Erwachsene eine Franchise von CHF 300, 500, 1000, 1500, 2000 oder 2500 wählen. Kinder haben andere Stufen: CHF 0, 100, 200, 300, 400 oder 600. Je höher die Franchise, desto tiefer die Prämie, aber desto mehr tragen Sie selbst, wenn Sie Leistungen brauchen. Möchten Sie wissen, wie sich eine bestimmte Stufe auf die Prämie auswirkt oder welche Stufen für Kinder gelten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 24.38,
+   "t": "2026-12-04T20:05:55+00:00",
+   "heard_text": "Bei der CSS können Erwachsene eine Franchise von CHF 300, 500, 1000,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, dann ist zweitausendfünfhundert möglich. Aber wie vergleiche ich Prämien?",
+   "stt": "äh dann ist 2500 möglich aber wie vergleiche ich premieren",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:06:11+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Prämien vergleichen Sie offiziell auf priminfo.admin.ch, dem Prämienrechner des Bundesamts für Gesundheit. Dort geben Sie Ihre Region, Ihr Alter, die gewünschte Franchise und Ihr Versicherungsmodell ein. Sie sehen die Prämien aller Versicherer und können direkt die Ersparnis durch eine höhere Franchise ablesen. Für eine persönliche Beratung zu Ihrer Situation können Sie sich auch an die CSS-Kundenberatung wenden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 32.46,
+   "t": "2026-12-04T20:06:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, kostet die Seite etwas? Ich will nur vergleichen.",
+   "stt": "äh kostet die seite etwas ich will nur vergleichen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:06:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, priminfo.admin.ch ist kostenlos. Der Prämienrechner ist ein Service des Bundes und verlangt keine Gebühr. Sie können die Prämien aller Versicherer in der Schweiz unverbindlich und ohne Registrierung vergleichen. Möchten Sie wissen, wie Sie den Rechner genau bedienen oder welche Angaben Sie benötigen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.79,
+   "t": "2026-12-04T20:07:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. Ähm, brauche ich meine Police für den Vergleich?",
+   "stt": "ja äh brauche ich meine police für den vergleich",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, Sie brauchen keine Police für den Vergleich auf priminfo.admin.ch. Der Rechner fragt lediglich nach Ihrer Region, Ihrem Alter und der gewünschten Franchise. Er zeigt Ihnen die offiziellen Prämien aller Versicherer an. Ihre aktuelle Police benötigen Sie erst, wenn Sie sich für ein Modell entscheiden und die Versicherung wechseln möchten. Möchten Sie wissen, welche Franchisestufen bei der CSS konkret angeboten werden?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.95,
+   "t": "2026-12-04T20:07:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin neunundzwanzig. Spielt mein Geburtstag beim Vergleich eine Rolle?",
+   "stt": "äh ich bin 29 spielt mein geburtstag beim vergleich eine rolle",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für den Prämienvergleich auf priminfo.admin.ch ist Ihr Alter ein wichtiger Faktor, weil die Prämien je nach Altersgruppe variieren. Sie geben Ihr Geburtsdatum ein, um die korrekten Prämien für Ihr Alter zu erhalten. Ein Geburtstag ändert also nichts am Prinzip, aber Sie müssen Ihr aktuelles Alter korrekt angeben, damit die Zahlen stimmen. Möchten Sie wissen, wie genau Sie Ihr Alter auf priminfo.admin.ch eingeben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.69,
+   "t": "2026-12-04T20:08:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, danke. Ähm, kann ich auch das Hausarztmodell vergleichen?",
+   "stt": "nein danke äh kann ich auch das haus art modell vergleichen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, auf priminfo.admin.ch können Sie auch das Versicherungsmodell vergleichen. Neben der Franchise und Ihrer Region wählen Sie das gewünschte Modell aus (zum Beispiel Standard, Hausarztmodell, HMO oder Telmed). Der Rechner zeigt Ihnen dann die Prämien aller Versicherer für diese Kombination an. So sehen Sie direkt, wie sich ein Modellwechsel zusammen mit einer höheren Franchise auf Ihre Prämie auswirkt. Möchten Sie wissen, was die Unterschiede zwischen den Modellen konkret bedeuten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 17.0,
+   "t": "2026-12-04T20:08:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Hausarzt zuerst, oder? Ich glaube das kenne ich schon.",
+   "stt": "äh haus art zuerst oder ich glaube das kenne ich schon",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das entscheiden Sie. Auf priminfo.admin.ch können Sie zuerst die Franchise und Ihr Alter eingeben. Danach wählen Sie das Modell aus. Oder Sie wählen zuerst das Modell und sehen dann, wie sich die Franchise darauf auswirkt. Beide Wege führen zum gleichen Ergebnis. Möchten Sie wissen, was das Hausarztmodell konkret bedeutet?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.37,
+   "t": "2026-12-04T20:08:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:09:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zum Prämienvergleich, zur Franchise oder zu den Versicherungsmodellen? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.63,
+   "t": "2026-12-04T20:09:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm. [Pause 3 s] Can you repeat the website? Ich habe es nicht verstanden.",
+   "stt": "ja äh kann ju repet se web seit ich habe es nicht verstanden",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:09:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem. priminfo.admin.ch ist eine einfache Webseite des Bundesamts für Gesundheit. Sie geben dort Ihre Postleitzahl, Ihr Alter und die gewünschte Franchise ein. Dann wählen Sie Ihr Versicherungsmodell aus und klicken auf \"Berechnen\". Sie sehen eine Tabelle mit allen Versicherern in Ihrer Region und den entsprechenden Prämien. So können Sie direkt sehen, wie viel Sie sparen, wenn Sie die Franchise erhöhen. Möchten Sie wissen, wie Sie die Webseite aufrufen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 23.16,
+   "t": "2026-12-04T20:10:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke, ich probiere es mit meiner Schwester. Tschüss.",
+   "stt": "danke ich probiere es mit meiner schwester tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:10:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag, ich habe Sie verstanden. Ich wünsche Ihrer Schwester viel Erfolg beim Prämienvergleich. Falls sie Fragen hat, kann sie sich jederzeit wieder melden oder den Kundendienst der CSS kontaktieren. Einen schönen Tag noch!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.32,
+   "t": "2026-12-04T20:10:28+00:00"
+  }
+ ]
+}

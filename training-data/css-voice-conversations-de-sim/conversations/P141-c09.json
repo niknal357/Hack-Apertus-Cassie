@@ -1,0 +1,152 @@
+{
+ "conv_id": "P141-c09",
+ "persona_id": "P141",
+ "scenario": "Mara fragt aus Lyon nach der Deckung einer gestohlenen Brille und verwechselt sie mit der Krankenversicherung.",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:04:16+00:00",
+ "ended": "2026-12-04T20:07:13+00:00",
+ "labels": {
+  "szenario": "Mara fragt aus Lyon nach der Deckung einer gestohlenen Brille und scherzt über den Dieb und ihre Franchise.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "hintergrundlaerm",
+   "absurd"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Verweist sinnvoll auf die konkreten Policen, behauptet aber pauschal, eine Reiseversicherung sei meist nicht für eine gestohlene Brille zuständig; das hängt von deren Deckung und Umständen ab."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:04:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm hallo, meine Brille wurde hier in Lyon geklaut. Zahlt das die Grundversicherung?",
+   "stt": "ähm hallo meine brille wurde hier in lyon geklaut zahlt das die grund versicherung",
+   "pause_before_s": 0.0,
+   "noise": "Verkehr und Stimmen auf der Strasse",
+   "t": "2026-12-04T20:04:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung nach KVG übernimmt Kosten für medizinische Behandlungen in der Schweiz. Brillen werden jedoch nur in Ausnahmefällen vergütet, zum Beispiel bei schweren Sehbehinderungen oder nach bestimmten Operationen. Ein gestohlener Brillenpass oder eine geklaute Brille werden nicht übernommen. Für Details zu Ihrer persönlichen Situation wenden Sie sich bitte direkt an Ihre CSS-Versicherung oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.98,
+   "t": "2026-12-04T20:04:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also auch nicht wenn ich, äh, ohne die Brille praktisch nichts sehe?",
+   "stt": "also auch nicht wenn ich äh ohne die grille praktisch nichts sehe",
+   "pause_before_s": 1.2,
+   "noise": null,
+   "t": "2026-12-04T20:04:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auch bei stark eingeschränktem Sehvermögen gilt: Die Grundversicherung übernimmt die Kosten für eine Brille nur in speziellen, medizinisch begründeten Fällen. Ein Diebstahl oder ein Defekt der Brille wird nicht erstattet. Für eine individuelle Prüfung Ihrer Situation und mögliche Ausnahmen kontaktieren Sie bitte Ihre CSS-Versicherung direkt oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.31,
+   "t": "2026-12-04T20:04:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh und meine Zusatzversicherung, [Pause 2 s] könnte die für den Diebstahl aufkommen?",
+   "stt": "äh und meine zusatz versicherung könnte die für den dienst auskommen",
+   "pause_before_s": 0.0,
+   "noise": "Motorrad fährt vorbei",
+   "t": "2026-12-04T20:04:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ob Ihre Zusatzversicherung die Kosten für eine neue Brille übernimmt, hängt ausschliesslich von den Allgemeinen Versicherungsbedingungen (AVB) Ihres konkreten Vertrags ab. Ich habe keinen Zugriff auf Ihre Police. Bitte prüfen Sie die Bedingungen in Ihrer Police oder wenden Sie sich direkt an Ihre CSS-Versicherung, um die Leistungspflicht Ihrer Zusatzversicherung zu klären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.09,
+   "t": "2026-12-04T20:05:13+00:00",
+   "heard_text": "Grüezi. Ob Ihre Zusatzversicherung die Kosten für eine neue Brille übernimmt, hängt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ist das dann die gleiche Franchise wie bei meinem Hausarzt?",
+   "stt": "okay äh ist das dann die gleiche fran schiese wie bei meinem haus art",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:05:18+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, die Franchise für die Grundversicherung und die Franchise einer Zusatzversicherung sind voneinander unabhängig. Jede Versicherung hat ihre eigenen Bedingungen. Ob Ihre Zusatzversicherung eine Franchise kennt und wie hoch diese ist, steht in Ihrer Police oder in den Vertragsbedingungen. Für eine verbindliche Auskunft fragen Sie bitte direkt bei Ihrer CSS-Versicherung nach oder schauen Sie in myCSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.58,
+   "t": "2026-12-04T20:05:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh wenn der Dieb meine Brille trägt, kann er dann meine Franchise aufbrauchen? [lacht]",
+   "stt": "und äh wenn der dieb meine brille trägt kann er dann meine fran schiese aufbrauchen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:05:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das ist nicht möglich. Ihre Franchise ist ein Betrag, den Sie selbst an Ihre medizinischen Kosten der Grundversicherung zahlen müssen. Sie wird nur auf Kosten angerechnet, die Sie selbst verursachen, zum Beispiel für Arztbesuche, Medikamente oder Spitalaufenthalte. Ein Dieb kann Ihre Franchise nicht aufbrauchen. Wenn Sie Fragen zu Ihrer individuellen Franchise haben, wenden Sie sich bitte an Ihre CSS-Versicherung oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 22.32,
+   "t": "2026-12-04T20:06:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Haha gut. Ähm soll ich für den Diebstahl eher meine Reiseversicherung fragen?",
+   "stt": "haha gut ähm soll ich für den dienst stahl eher meine reise versicherung fragen",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:06:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für eine gestohlene Brille ist die Reiseversicherung meist nicht zuständig. Diese deckt in der Regel Unfälle, Reiseabbruch oder Gepäckverlust während einer Reise ab. Für eine Brille empfehle ich Ihnen, Ihre CSS-Versicherung oder das Kundenportal myCSS zu kontaktieren. Dort erhalten Sie eine verbindliche Auskunft zu Ihrer Grund- und Zusatzversicherung. Ich kann keine persönlichen Verträge einsehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 29.82,
+   "t": "2026-12-04T20:06:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich schaue mal in die Policen und frage dort. Merci, tschüss.",
+   "stt": "hm ich schaue mal in die polizen und frage dort merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:06:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Schauen Sie in Ihre Policen und kontaktieren Sie Ihre CSS-Versicherung für eine verbindliche Auskunft. Ich wünsche Ihnen viel Erfolg und einen schönen Tag. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.06,
+   "t": "2026-12-04T20:07:04+00:00"
+  }
+ ]
+}

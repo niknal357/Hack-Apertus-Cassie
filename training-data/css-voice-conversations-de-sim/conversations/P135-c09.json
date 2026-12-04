@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:54:19+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:55:00+00:00",
+ "labels": {
+  "szenario": "Nora fragt im lauten Zug nach einer Therapierechnung und bricht wegen der Verbindung ab.",
+  "edge_cases": [
+   "stt_fehler",
+   "laerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Sie fragte bei unklaren Zahlen nach, behauptete aber zuvor pauschal, jede Psychotherapierechnung zähle."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -32,6 +46,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.33,
    "t": "2026-12-04T19:54:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, 180 Franken, und die Franchise ist fünfzehnhundert. Aber ich höre Sie schlecht.",
+   "stt": "äh 80 franken und die frankreich ist 15 100 aber ich höre schlecht",
+   "pause_before_s": 0.0,
+   "noise": "Hintergrundlärm",
+   "t": "2026-12-04T19:54:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe dich leider nicht ganz verstanden. Welche Franchise hast du gewählt? Ist es CHF 150, CHF 1500 oder CHF 15100? Und wie hoch ist die Rechnung genau? Sag mir bitte die beiden Zahlen noch einmal klar.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.23,
+   "t": "2026-12-04T19:54:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich rufe später an, der Zug ist zu laut. Entschuldigung.",
+   "stt": "äh ich rufe später der zug zu laut schuldigung",
+   "pause_before_s": 0.0,
+   "noise": "Hintergrundlärm",
+   "t": "2026-12-04T19:54:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, ich warte gerne. Wenn du Fragen zur Franchise oder zu Kostenbeteiligungen hast, bin ich für dich da. Ruf einfach wieder an. Grüezi.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.06,
+   "t": "2026-12-04T19:54:51+00:00"
   }
  ]
 }

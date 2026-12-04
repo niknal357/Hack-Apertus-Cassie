@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:54:19+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:55:00+00:00",
+ "labels": {
+  "szenario": "Marco klärt, welche Versicherung eine Suchtberatung oder Psychotherapie abdecken kann.",
+  "edge_cases": [
+   "stt_fehler",
+   "laerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Sie behauptete pauschal, Suchtberatung benötige eine Zusatzversicherung; spätere Antwort zu Psychotherapie differenziert nicht ausreichend."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -32,6 +46,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.07,
    "t": "2026-12-04T19:54:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, gilt das auch für eine ärztlich angeordnete Psychotherapie?",
+   "stt": "äh gilt das für ärztlich geordnete psychotherapie",
+   "pause_before_s": 0.0,
+   "noise": "Hintergrundlärm",
+   "t": "2026-12-04T19:54:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Für ärztlich angeordnete Psychotherapie übernimmt die Grundversicherung einen Teil der Kosten. Die Franchise und der Selbstbehalt gelten dabei. Die Zusatzversicherung zahlt meist einen zusätzlichen Beitrag für die Psychotherapie oder deckt Leistungen ab, die in der Grundversicherung nicht oder nur eingeschränkt enthalten sind. Prüfen Sie in Ihrer Police, was bei Ihnen gilt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.89,
+   "t": "2026-12-04T19:54:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh, ich frage bei der Stelle und CSS nach. Danke.",
+   "stt": "ah äh ich frage bei der stelle css nach danke",
+   "pause_before_s": 0.0,
+   "noise": "Hintergrundlärm",
+   "t": "2026-12-04T19:54:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Wenn Sie bei der CSS nachfragen, erhalten Sie eine Antwort, die direkt auf Ihren Vertrag und Ihre persönlichen Daten zugeschnitten ist. Ich kann allgemeine Regeln erklären, aber für Ihre konkrete Situation ist der Kundendienst der CSS die verlässliche Quelle. Lassen Sie es mich wissen, wenn Sie Fragen zu Franchise, Selbstbehalt oder Prämienmodellen haben, sobald Sie die Infos von der CSS haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.18,
+   "t": "2026-12-04T19:54:52+00:00"
   }
  ]
 }

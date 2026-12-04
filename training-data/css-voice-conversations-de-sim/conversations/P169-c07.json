@@ -1,0 +1,151 @@
+{
+ "conv_id": "P169-c07",
+ "persona_id": "P169",
+ "scenario": "Portugiesischer Sprachwechsel und Rechnungsdatum",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:01:48+00:00",
+ "ended": "2026-12-04T20:05:14+00:00",
+ "labels": {
+  "szenario": "Mutter fragt mit portugiesischem Sprachwechsel nach der Franchise ihrer Tochter.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "unterbrechung",
+   "stille"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Behauptet pauschal einen Spitalbeitrag für Kinder; bei mehreren Kindern können besondere Familienhöchstgrenzen gelten."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:01:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, minha filha, ela precisa de médico. Zählt ihre Rechnung auf meine Franchise?",
+   "stt": "ähm meine filla ella präzise medico zählt ihre rechnung auf meine frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Maschinenlärm",
+   "t": "2026-12-04T20:01:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe Sie nicht ganz. Könnten Sie bitte wiederholen, was Sie meinen? Welche Rechnung oder welchen Betrag meinen Sie genau? Ich habe keinen Zugriff auf persönliche Daten oder Rechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.67,
+   "t": "2026-12-04T20:01:50+00:00",
+   "heard_text": "Ich verstehe Sie nicht ganz. Könnten Sie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Meine Tochter, ähm, ihre Arztrechnung. Hat sie ihre eigene Franchise?",
+   "stt": "meine tochter ähm ihre arztrechnung hat sie ihre eigene franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:17+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Kinder haben eine eigene Franchise. Bis zum vollendeten 18. Lebensjahr gilt eine separate Franchise pro Kind. Die ordentliche Franchise für Kinder beträgt CHF 0, es gibt aber auch Wahlfranchisen bis CHF 600. Je höher die Franchise, desto tiefer ist die Prämie, aber desto mehr zahlen Sie selbst bei einer Behandlung. Für Details zu den Stufen und der aktuellen Police wenden Sie sich bitte an die CSS oder schauen Sie in das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.47,
+   "t": "2026-12-04T20:02:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sie ist zwölf. Ähm, null Franchise heisst alles gratis?",
+   "stt": "sie ist zwölf ähm null frankreich heisst alles gratis",
+   "pause_before_s": 0.0,
+   "noise": "Föhn",
+   "t": "2026-12-04T20:02:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist ein weit verbreiteter Irrtum. Eine Franchise von CHF 0 bedeutet nicht, dass alles gratis ist. Sie bezahlen bei jeder medizinischen Leistung den Selbstbehalt von 10 Prozent auf die Kosten über der Franchise – und dieser Selbstbehalt ist pro Kalenderjahr auf maximal CHF 350 für Kinder begrenzt. Zudem fallen Spitalbeiträge von CHF 15 pro Tag an, die nicht an die Franchise angerechnet werden. Wenn Sie wissen möchten, wie sich das konkret auf eine Rechnung auswirkt, nennen Sie mir bitte den Rechnungsbetrag und die gewählte Franchise Ihrer Tochter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 24.77,
+   "t": "2026-12-04T20:03:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, sie war nicht im Spital. Rechnung zweihundert, bei null Franchise, wie viel?",
+   "stt": "ähm sie war nicht im spital rechnung 200 bei null franchise wie viel",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:03:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 200 und einer Franchise von CHF 0 zahlen Sie den Selbstbehalt von 10 Prozent auf den Betrag über der Franchise. Da die Franchise CHF 0 beträgt, gilt der ganze Betrag von CHF 200 für den Selbstbehalt.\n\nDas bedeutet: Sie zahlen CHF 20 von der Rechnung selbst (10 Prozent von CHF 200).\nDie Krankenversicherung übernimmt den restlichen Betrag von CHF 180.\n\nBitte beachten Sie, dass kein Spitalbeitrag anfällt, da kein Spitalaufenthalt stattfand.\nFür Ihre persönliche Situation wenden Sie sich bei Unsicherheiten an die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 32.67,
+   "t": "2026-12-04T20:03:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:04:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt oder zu Ihrer Rechnung? Ich helfe gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.95,
+   "t": "2026-12-04T20:04:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, Entschuldigung, die Kundin. Gilt die Grenze von 350 für jedes Kind einzeln?",
+   "stt": "ja ähm entschuldigung die kundin gilt die grenze von 350 für jedes kind einzeln",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:04:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Pro Kind gilt eine eigene Franchise und ein eigener Selbstbehalt pro Kalenderjahr. Die Grenze von CHF 350 für den Selbstbehalt ist pro Kind separat zu verstehen. Wenn also Ihr zweites Kind eine Behandlung hat, wird dessen Selbstbehalt ebenfalls separat auf CHF 350 pro Jahr angerechnet – die Grenze teilt sich nicht zwischen den Geschwistern auf.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.62,
+   "t": "2026-12-04T20:04:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Alles klar, ähm, danke. Ich schaue ihre Police an. Ade.",
+   "stt": "alles klar ähm danke ich schaue ihre police an ade",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:05:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Vielen Dank, dass Sie sich informiert haben. Wenn Sie später noch Fragen zu Ihrer Police oder einer konkreten Abrechnung haben, sind Sie bei der CSS Beratung oder im Kundenportal myCSS gut aufgehoben. Einen schönen Tag noch, ade.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.22,
+   "t": "2026-12-04T20:05:13+00:00"
+  }
+ ]
+}

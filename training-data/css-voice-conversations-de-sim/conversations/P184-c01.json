@@ -1,0 +1,120 @@
+{
+ "conv_id": "P184-c01",
+ "persona_id": "P184",
+ "scenario": "Velounfall und Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:57:25+00:00",
+ "ended": "2026-12-04T19:58:54+00:00",
+ "labels": {
+  "szenario": "Dawit fragt nach Kosten nach einem Velounfall und der Versicherung seines Arbeitgebers.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet pauschal eine KVG-Franchise bei Unfall und verkennt die Zuständigkeit der obligatorischen Unfallversicherung; wiederholt die Frage nach der Rechnung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:57:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich Velo Unfall, Arzt Rechnung. Muss ich Franchise zahlen?",
+   "stt": "äh ich velo unfall arzt rechnung muss ich frankreich zahlen",
+   "pause_before_s": 2.0,
+   "noise": "Strassenlärm",
+   "t": "2026-12-04T19:57:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise ist ein fester Betrag pro Jahr, den Sie selbst tragen, bevor die Versicherung bezahlt. Ob und wie viel Sie bei dieser Rechnung bezahlen, hängt von Ihrer gewählten Franchise ab.\n\nIch kann nicht berechnen, wie viel genau anfallen würde, ohne den Rechnungsbetrag und Ihre persönliche Franchise zu kennen. Könnten Sie mir bitte den Betrag der Arztrechnung nennen und sagen, welche Franchise Sie gewählt haben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.11,
+   "t": "2026-12-04T19:57:44+00:00",
+   "heard_text": "Grüezi. Die Franchise ist ein fester Betrag pro Jahr, den Sie selbst tragen, bevor",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm zweihundert Rechnung. Aber Unfall, Arbeitgeber Versicherung? Ich arbeite Teilzeit.",
+   "stt": "äh 200 rechnung aber unfall arbeit geber versicherung ich arbeite teil zeit",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:57:48+00:00",
+   "interrupted_cassie_after_words": 14
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise der Grundversicherung hängt von Ihrer gewählten Franchise ab (bei Erwachsenen üblich CHF 300 pro Jahr). Sie zahlen die Franchise selbst, egal ob Unfall auf dem Arbeitsweg oder privat. Der Arbeitgeber zahlt Lohnfortzahlung, nicht die Franchise. Für eine genaue Berechnung benötige ich den Rechnungsbetrag und Ihre aktuelle Franchise. Welcher Betrag steht auf der Rechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 21.23,
+   "t": "2026-12-04T19:58:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Zweihundert! Äh meine Kollegin sagt Unfallversicherung bezahlt alles. Stimmt nicht?",
+   "stt": "200 meine kollegin sagt unfall versicherung bezahlt alles stimmt nicht",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:58:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das stimmt so nicht. Die Unfallversicherung übernimmt Leistungen bei Unfällen am Arbeitsplatz, aber nur für Leistungen, die in der obligatorischen Unfallversicherung (UVG) versichert sind. Für die Grundversicherung (KVG) gilt Ihre Franchise und Ihr Selbstbehalt nach KVG, auch bei einem Unfall. Die UVG-Leistungen sind zusätzlich und ersetzen nicht die KVG-Kostenbeteiligung. Für Ihre Arztrechnung von CHF 200 gilt Ihre Franchise. Welche Franchise haben Sie gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 18.8,
+   "t": "2026-12-04T19:58:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:58:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.6,
+   "t": "2026-12-04T19:58:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich frage meinen Chef. Danke, tschüss.",
+   "stt": "äh ich frage meinen chef danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:58:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Sie Fragen haben oder etwas unklar ist, sind wir jederzeit für Sie da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.01,
+   "t": "2026-12-04T19:58:54+00:00"
+  }
+ ]
+}

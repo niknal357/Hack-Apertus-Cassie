@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:53:21+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:54:52+00:00",
+ "labels": {
+  "szenario": "Nora prüft einen Kostenvoranschlag für eine freiwillige Sterilisation und verlangt menschliche Beratung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause",
+   "stille",
+   "mensch_verlangt"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet trotz ausdrücklicher Freiwilligkeit eine Grundversicherungsdeckung und berechnet daraus verbindlich wirkende Anteile; verneint auch die korrekte Hypothese bei fehlender Deckung."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -151,6 +168,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 0.94,
    "t": "2026-12-04T19:54:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich schreibe die Nummer auf. Ähm, acht sechs acht sechs am Schluss?",
+   "stt": "ich schreibe die nummer auf ähm acht sechs acht sechs am schluss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Nummer ist korrekt: **058 860 86 86**.\n\nBitte beachte, dass die Kundenberatung der CSS montags bis freitags von 08:00 bis 18:00 Uhr erreichbar ist. Ausserhalb dieser Zeiten oder bei dringenden medizinischen Notfällen wende dich bitte an die Notrufnummern **144** (ärztliche Notfallhilfe) oder **112** (europaweite Notrufnummer).\n\nHaben Sie noch eine andere Frage, bevor Sie anrufen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.76,
+   "t": "2026-12-04T19:54:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein. Ich kläre das direkt, äh, danke.",
+   "stt": "nein ich kläre das direkt äh danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Ich wünsche Ihnen eine erfolgreiche Klärung Ihrer Fragen bei der CSS-Kundenberatung.\n\nFalls Sie später noch etwas zur Franchise, zum Selbstbehalt oder zu anderen Themen rund um die Grundversicherung wissen möchten, bin ich für Sie da.\n\nAuf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.5,
+   "t": "2026-12-04T19:54:51+00:00"
   }
  ]
 }

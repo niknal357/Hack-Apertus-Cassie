@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:54:35+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:55:26+00:00",
+ "labels": {
+  "szenario": "Nora fragt nach einem Schwangerschaftstest aus der Apotheke und macht einen Witz.",
+  "edge_cases": [
+   "absurd",
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verfehlt aufgrund der Erkennung die Frage und antwortet zunächst allgemein über Medikamente."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -16,6 +31,73 @@
    "model": "fixed-intro",
    "latency_s": 0,
    "t": "2026-12-04T19:54:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zahlt die Grundversicherung einen Schwangerschaftstest aus der Apotheke?",
+   "stt": "ähm zahlt die grundversicherung einen schwangerschafts rest aus der apotheke",
+   "pause_before_s": 0.0,
+   "noise": "Strassenbahn",
+   "t": "2026-12-04T19:54:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung übernimmt die Kosten für verschriebene Arzneimittel nach dem Tarifvertrag. Bei einer Schwangerschaft sind die Kosten für verschriebene Medikamente grundsätzlich gedeckt. \n\nAllerdings zahlst du zuerst deine Franchise (bei Erwachsenen CHF 300 pro Jahr, bei Kindern CHF 0 bis CHF 600 je nach Wahl) und dann 10 Prozent Selbstbehalt auf den Restbetrag, bis maximal CHF 700 pro Jahr erreicht sind. \n\nSpitalbeiträge CHF 15 pro Tag werden nicht angerechnet. Leistungen bei Mutterschaft sind generell von der Kostenbeteiligung befreit, sobald du in der 13. Schwangerschaftswoche bist bis 8 Wochen nach der Geburt. Vor der 13. Woche gelten Franchise und Selbstbehalt normal.\n\nFür deine konkrete Rechnung kann ich den Anteil nicht berechnen, da ich den Rechnungsbetrag und deine Franchise nicht kenne. Hast du die Franchise und den Betrag der Apothekenrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.94,
+   "t": "2026-12-04T19:54:44+00:00",
+   "heard_text": "Die Grundversicherung übernimmt die Kosten für verschriebene",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ein Test! Ähm, nicht Medikamente. Aus der Apotheke.",
+   "stt": "nein ein rest nicht medikamente aus der apotheke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:01+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe Ihre Frage nicht vollständig verstanden. Könnten Sie bitte wiederholen, was genau Sie meinen? Handelt es sich um eine Rechnung für einen bestimmten Artikel oder um eine allgemeine Frage zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.21,
+   "t": "2026-12-04T19:55:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Vielleicht kann mein Toaster den Test bezahlen. [lacht] Im Ernst, muss ich selber zahlen?",
+   "stt": "vielleicht kann mein toaster den rest bezahlen im ernst muss ich selber zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Im Ernst: Nein, Ihr Toaster kann keine Arztrechnungen bezahlen.\n\nFür Leistungen der Grundversicherung (wie Medikamente auf ärztliche Verschreibung) gilt die Kostenbeteiligung: Zuerst bezahlen Sie die Franchise pro Jahr (bei Erwachsenen CHF 300, bei Kindern CHF 0), dann 10 Prozent Selbstbehalt pro Rechnung bis maximal CHF 700 pro Jahr. Erst danach übernimmt die Versicherung den Rest.\n\nDer Toaster ist dafür nicht zuständig. Für Fragen zu Ihrer individuellen Abrechnung nutzen Sie am besten myCSS oder kontaktieren Sie den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 21.0,
+   "t": "2026-12-04T19:55:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, danke. Auf Wiederhören.",
+   "stt": "gut danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag und auf Wiederhören! Wenn Sie später noch Fragen zur Franchise, zum Selbstbehalt oder zu Ihrer Versicherung haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.2,
+   "t": "2026-12-04T19:55:26+00:00"
   }
  ]
 }

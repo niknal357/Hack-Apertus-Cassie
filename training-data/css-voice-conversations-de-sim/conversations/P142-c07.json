@@ -1,0 +1,217 @@
+{
+ "conv_id": "P142-c07",
+ "persona_id": "P142",
+ "scenario": "Franchise und Selbstbehalt nach Rückkehr aus Entsendung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:57:49+00:00",
+ "ended": "2026-12-04T20:01:21+00:00",
+ "labels": {
+  "szenario": "Daniel rechnet nach seiner Rückkehr eine Schweizer Rechnung durch und fragt nach weiteren Rechnungen.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Zunächst ignorierte Franchise und Betrag, später korrekt gerechnet, aber missverständlich behauptet, die Franchise werde bei späterer Rechnung erneut bezahlt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:57:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin zurück aus Stuttgart und habe eine Schweizer Rechnung über achtzehnhundert Franken.",
+   "stt": "äh ich bin zurück aus stuttgart und habe eine schweizer rechnung über acht hundert franken",
+   "pause_before_s": 0.0,
+   "noise": "Maschinen",
+   "t": "2026-12-04T19:57:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe verstanden: Sie sind aus Stuttgart zurückgekommen und haben eine Schweizer Rechnung über CHF 800 erhalten. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Versicherungsunterlagen. Um zu wissen, wie viel Sie selbst bezahlen müssen, brauche ich Ihre gewählte Franchise. Kennen Sie Ihre aktuelle Jahresfranchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 18.75,
+   "t": "2026-12-04T19:58:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Tausend. Und achtzehnhundert, nicht achthundert! [Pause 3 s] Ich hab noch nichts bezahlt dieses Jahr.",
+   "stt": "tausend und acht hundert nicht acht hundert ich habe noch nichts bezahlt dieses jahr",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:58:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden: Sie meinen CHF 1'800 und haben dieses Jahr noch nichts bezahlt. Damit ich die Kostenbeteiligung berechnen kann, benötige ich Ihre gewählte Franchise. Welche Franchise haben Sie für dieses Jahr gewählt? (Zum Beispiel CHF 300, CHF 500, CHF 1000 usw.)",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.29,
+   "t": "2026-12-04T19:58:21+00:00",
+   "heard_text": "Verstanden: Sie meinen CHF 1'800 und haben dieses Jahr",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Wie viel wäre das ungefähr, wenn alles gedeckt ist?",
+   "stt": "wie viel wäre das ungefähr wenn alles gedeckt ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:58:21+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn alles gedeckt ist, zahlen Sie bei einer Rechnung von CHF 1'800 nur die Franchise. Da Sie noch nichts bezahlt haben, wären das CHF 1'800, bis diese erreicht ist. Danach zahlen Sie nur noch 10 Prozent Selbstbehalt auf den Restbetrag, bis maximal CHF 700 pro Jahr erreicht sind. Für eine genaue Berechnung benötige ich Ihre gewählte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 21.87,
+   "t": "2026-12-04T19:58:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Tausend Franchise, zum dritten Mal! Äh, hören Sie mich?",
+   "stt": "tausend frankreich zum dritten mal hören sie mich",
+   "pause_before_s": 0.0,
+   "noise": "Werkhalle",
+   "t": "2026-12-04T19:58:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden: Sie haben CHF 1'000 gemeint und wiederholen Ihre Franchise. Sie haben noch nichts bezahlt dieses Jahr und wählen eine Franchise von CHF 1'000. Bei einer Rechnung von CHF 1'800 zahlen Sie zuerst die ganze Franchise von CHF 1'000 selbst. Auf den Rest von CHF 800 zahlen Sie 10 Prozent Selbstbehalt, also CHF 80. Sie tragen somit CHF 1'080 selbst. Der Rest wird von der Versicherung übernommen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 22.51,
+   "t": "2026-12-04T19:59:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also tausend plus zehn Prozent von achthundert, wären das tausendachtzig?",
+   "stt": "also tausend plus zehn prozent von achthundert wären das tausend achtzig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:59:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Bei einer Rechnung von CHF 1'800 und einer Franchise von CHF 1'000 zahlen Sie die Franchise von CHF 1'000 plus 10 Prozent vom Restbetrag von CHF 800. Das sind CHF 80 Selbstbehalt. Zusammen sind das CHF 1'080, die Sie selbst übernehmen. Die Versicherung übernimmt den Rest.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.34,
+   "t": "2026-12-04T19:59:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Und die monatliche Prämie kommt noch obendrauf?",
+   "stt": "gut und die monatliche premiere kommt noch obendrauf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:59:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Die monatliche Prämie ist zusätzlich zu den Kostenbeteiligungen wie Franchise und Selbstbehalt zu bezahlen. Sie wird unabhängig davon fällig, ob Sie im Monat Leistungen in Anspruch nehmen oder nicht. Die Höhe der Prämie hängt von Ihrer gewählten Franchise, Ihrem Wohnort, Ihrem Alter und dem gewählten Versicherungsmodell ab. Eine genaue Prämienhöhe können Sie auf priminfo.admin.ch oder in Ihrem Kundenportal myCSS einsehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.81,
+   "t": "2026-12-04T19:59:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:59:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Prämien oder Abrechnungen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.33,
+   "t": "2026-12-04T19:59:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, wenn später noch eine Rechnung kommt, zahle ich die tausend nochmal?",
+   "stt": "ja äh wenn später noch eine rechnung kommt zahle ich die tausend nochmal",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:00:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Die Franchise von CHF 1'000 gilt für ein Kalenderjahr und wird jedes Jahr am 1. Januar wieder auf null gesetzt. Wenn Sie später im selben Jahr eine weitere Rechnung erhalten, zahlen Sie die Franchise von CHF 1'000 erneut, bis diese im laufenden Jahr erreicht ist. Danach zahlen Sie nur noch den 10-Prozent-Selbstbehalt, bis maximal CHF 700 erreicht sind. Möchten Sie wissen, wie sich das auf eine konkrete spätere Rechnung auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.13,
+   "t": "2026-12-04T20:00:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und nächstes Jahr fängt das wieder bei null an?",
+   "stt": "und nächstes jahr fängt das wieder bei null an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:00:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Am 1. Januar beginnt das neue Kalenderjahr. Ihre Franchise und der Selbstbehalt werden auf null zurückgesetzt. Sie müssen dann im neuen Jahr wieder von vorne beginnen, bis die Franchise von CHF 1'000 erreicht ist. Möchten Sie wissen, wie Sie die Franchise wechseln oder wie Sie die Prämien für das nächste Jahr vergleichen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.75,
+   "t": "2026-12-04T20:00:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, die tausend sind doch schon erreicht bei der ersten Rechnung? Nicht nochmal, oder?",
+   "stt": "moment die tausend sind doch schon erreicht bei der ersten rechnung nicht nochmal oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:00:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht. Die Franchise von CHF 1'000 wird nur einmal pro Kalenderjahr fällig und ist bei der ersten Rechnung von CHF 1'800 bereits erreicht. Für alle weiteren Rechnungen im selben Jahr zahlen Sie nur noch den 10-Prozent-Selbstbehalt, bis maximal CHF 700 erreicht sind. Danach übernimmt die Versicherung die Kosten vollständig. Möchten Sie wissen, wie Sie den aktuellen Stand Ihrer Franchise in myCSS nachvollziehen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 22.08,
+   "t": "2026-12-04T20:01:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, danke. Ich prüf die Abrechnung.",
+   "stt": "gut danke ich prüfe die abrechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:01:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sehr gut. Prüfen Sie genau, ob die CHF 1'000 Franchise bereits abgezogen wurden und wie viel Selbstbehalt noch auf den Restbetrag von CHF 800 angerechnet wurde. Sollte etwas nicht stimmen oder Sie Fragen zur Leistungsabrechnung haben, nutzen Sie das Kundenportal myCSS oder rufen Sie die CSS-Kundenberatung an. Ich wünsche Ihnen alles Gute.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 20.69,
+   "t": "2026-12-04T20:01:21+00:00"
+  }
+ ]
+}

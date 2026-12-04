@@ -1,0 +1,102 @@
+{
+ "conv_id": "P180-c02",
+ "persona_id": "P180",
+ "scenario": "Umgeknickt beim Fussball: Unfallversicherung und Rechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:58:24+00:00",
+ "ended": "2026-12-04T20:00:06+00:00",
+ "labels": {
+  "szenario": "Lernender fragt nach Unfallversicherung für eine Fussballverletzung am Wochenende.",
+  "edge_cases": [
+   "unterbrechung",
+   "falsche_auskunft"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verneint wiederholt die Nichtberufsunfallversicherung über den Arbeitgeber und verwirft den zutreffenden Hinweis auf acht Wochenstunden."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:58:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin beim Fussball umgeknickt. Zahlt das die Krankenkasse oder mein Lehrbetrieb?",
+   "stt": "ähm ich bin beim fussball umgeknickt zahlt das die krankenkasse oder mein lehrbetrieb",
+   "pause_before_s": 0.0,
+   "noise": "Halle mit Stimmen",
+   "t": "2026-12-04T19:58:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einem Unfall beim Fussball gilt in der Schweiz das Unfallversicherungsgesetz. Wenn Sie in der Lehre sind und den Unfall während der Arbeitszeit oder auf dem direkten Weg zur Arbeit passiert ist, übernimmt in der Regel die obligatorische Unfallversicherung (Suva oder die Versicherung Ihres Lehrbetriebs). Die Krankenkasse bezahlt dann nur Leistungen, die über die Unfallversicherung hinausgehen oder wenn kein Unfall vorliegt (zum Beispiel bei einer rein sportbedingten Verletzung ohne Unfallereignis).\n\nFür eine genaue Antwort sollten Sie die Details prüfen: War es ein Unfall (plötzlich, unvorhergesehen, durch äussere Einwirkung)? Wenn ja, melden Sie den Vorfall sofort Ihrem Lehrbetrieb und lassen Sie sich ein Unfallprotokoll geben. Für eine persönliche Prüfung Ihrer Situation wenden Sie sich an Ihren Lehrbetrieb oder die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 31.31,
+   "t": "2026-12-04T19:58:55+00:00",
+   "heard_text": "Bei einem Unfall beim Fussball gilt in der Schweiz das Unfallversicherungsgesetz. Wenn",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, das war am Samstag, ich arbeite aber vier Tage pro Woche. Gilt das dann auch?",
+   "stt": "äh das war am samstag ich arbeite aber vier tage pro woche gilt das dann auch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:59:00+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du für deinen Lehrbetrieb arbeitest, bist du über die obligatorische Unfallversicherung (UVG) deines Arbeitgebers versichert. Diese übernimmt die Kosten für Unfallfolgen am Arbeitsplatz und auf dem Arbeitsweg. Für den Fussballunfall am Samstag kommt in der Regel deine Krankenversicherung (Grundversicherung) zum Tragen, weil es sich nicht um einen Arbeitsunfall handelt. Dein Lehrbetrieb zahlt nur, wenn du während der Arbeitszeit oder auf dem direkten Arbeitsweg verletzt wurdest. Für Details prüfe deine Police oder frage deine Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 24.34,
+   "t": "2026-12-04T19:59:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh ein Kollege sagt ab acht Stunden bin ich auch in der Freizeit versichert?",
+   "stt": "aber äh ein kollege sagt ab acht stunden bin ich auch in der freizeit versichert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:59:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das stimmt nicht. Die obligatorische Unfallversicherung (UVG) deines Arbeitgebers versichert dich nur während der Arbeitszeit und auf dem direkten Arbeitsweg. In der Freizeit, auch nach acht Stunden Arbeit, bist du über deine Krankenversicherung (Grundversicherung) versichert. Dein Kollege hat sich wahrscheinlich vertan. Für Unfälle in der Freizeit zahlt deine Krankenkasse die Kostenbeteiligung (Franchise und Selbstbehalt), sofern kein Unfallversicherer anderer Art (z. B. Sportverein) einspringt. Prüfe deine Police oder kontaktiere deine Versicherung für eine Bestätigung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 20.16,
+   "t": "2026-12-04T19:59:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das kommt mir komisch vor. Ähm, ich melde es meinem Betrieb. Tschüss.",
+   "stt": "das kommt mir komisch vor ähm ich melde es meinem betrieb tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:59:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da und höre zu. Möchten Sie noch etwas klären, bevor Sie gehen? Ich kann Ihnen zum Beispiel erklären, wie die Kostenbeteiligung bei Ihrer Krankenkasse funktioniert oder wo Sie offizielle Infos finden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.97,
+   "t": "2026-12-04T20:00:06+00:00"
+  }
+ ]
+}

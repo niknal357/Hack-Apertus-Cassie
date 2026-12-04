@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:51:18+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:55:49+00:00",
+ "labels": {
+  "szenario": "Prüft Franchise anhand zweier Rechnungen",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Mehrere widersprüchliche und falsche Rechnungen; korrigiert sich erst nach wiederholtem Hinweis."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -96,6 +110,54 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 9.7,
    "t": "2026-12-04T19:54:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, also neunhundert selbst. Ähm, und wenn danach noch tausend kommen?",
+   "stt": "aha also 900 selbst ähm und wenn danach noch 1000 kommen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn nach dieser Rechnung von CHF 900 noch eine weitere Rechnung von CHF 1000 kommt:\n\n1. Die Franchise von CHF 2500 wurde bereits durch die erste Rechnung von CHF 900 vollständig erreicht.\n2. Für die zweite Rechnung von CHF 1000 wird daher kein Teil der Franchise mehr abgezogen.\n3. Sie zahlen den Selbstbehalt von 10 Prozent auf den gesamten Betrag von CHF 1000.\n4. Das ergibt CHF 100 Selbstbehalt.\n5. Die Versicherung übernimmt den Restbetrag von CHF 900.\n\nIhr Anteil an der zweiten Rechnung beträgt also CHF 100.\n\nDer Betrag von CHF 900 aus der ersten Rechnung ist bereits vollständig durch Ihre Franchise abgedeckt und beeinflusst die zweite Rechnung nicht mehr.\n\nHinweis: Dies gilt für die Grundversicherung. Bei Sondermodellen oder Spitalaufenthalten können andere Regeln gelten.\n\nHilft das weiter?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.9,
+   "t": "2026-12-04T19:54:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, neunhundert plus tausend ist weniger als zweitausendfünfhundert!",
+   "stt": "nein äh 900 plus 1000 ist weniger als 2500",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie haben recht, CHF 900 plus CHF 1000 ergibt CHF 1900, was weniger ist als Ihre gewählte Franchise von CHF 2500.\n\nDas bedeutet: Die Franchise von CHF 2500 ist mit diesen beiden Rechnungen noch nicht vollständig aufgebraucht. Sie zahlen also nicht die ganzen CHF 2500, sondern nur die Franchise, die tatsächlich benötigt wird, um die Rechnungen zu decken.\n\nFür die beiden Rechnungen gilt daher:\n- Für die erste Rechnung von CHF 900 zahlen Sie die gesamten CHF 900 als Franchise.\n- Für die zweite Rechnung von CHF 1000 zahlen Sie ebenfalls die gesamten CHF 1000 als Franchise.\n- Ihr Franchisekontingent ist nach diesen beiden Rechnungen aufgebraucht (CHF 900 + CHF 1000 = CHF 1900).\n\nFür alle weiteren Rechnungen in diesem Kalenderjahr zahlen Sie dann nur noch den Selbstbehalt von 10 Prozent auf den jeweiligen Betrag, bis maximal CHF 700 erreicht sind.\n\nHaben Sie noch Fragen dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.99,
+   "t": "2026-12-04T19:55:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Jetzt sagst du wieder aufgebraucht. Ähm, es fehlen doch sechshundert!",
+   "stt": "jetzt sagst du wieder aufgebraucht äh es fehlen doch 600",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie haben recht, ich habe mich verrechnet.\n\nWenn Sie CHF 900 und CHF 1000 bezahlen, ergibt das CHF 1900. Ihre Franchise beträgt CHF 2500.\n\nDas bedeutet: Die Franchise ist **nicht** aufgebraucht. Es fehlen CHF 600 der Franchise für dieses Jahr.\n\nFür weitere Rechnungen in diesem Jahr zahlen Sie weiterhin die Franchise, bis CHF 2500 erreicht sind. Erst dann zahlen Sie nur noch den Selbstbehalt von 10 Prozent auf den Restbetrag.\n\nEntschuldigung für die Verwirrung. Haben Sie noch Fragen zur Reihenfolge Franchise zuerst, dann Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.85,
+   "t": "2026-12-04T19:55:27+00:00"
   }
  ]
 }

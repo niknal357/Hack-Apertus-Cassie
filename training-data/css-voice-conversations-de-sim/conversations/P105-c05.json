@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:54:00+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:54:57+00:00",
+ "labels": {
+  "szenario": "Auf der Alp fragt der Kunde nach der telefonischen Erstkontaktpflicht seines Modells und bricht frustriert ab.",
+  "edge_cases": [
+   "wind",
+   "stt_fehler",
+   "unterbrechung",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Cassie verwechselt Telmed mit einem Notdienst, behauptet ohne Prüfung es sei nicht erforderlich und verwechselt das Modell mit einer höheren Franchise; sie ignoriert die konkrete Frage."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -100,6 +116,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.37,
    "t": "2026-12-04T19:54:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. Können Sie mich mit einem Menschen verbinden, bitte?",
+   "stt": "ja können sie mich mit einem menschen verbinden bitte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin eine KI und habe keinen direkten Draht zu einer menschlichen Beraterin. Für eine persönliche Beratung zu Ihrer Situation wenden Sie sich bitte direkt an den Kundendienst der CSS. Die Telefonnummer finden Sie auf Ihrer Versicherungspolice oder auf der Website css.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.99,
+   "t": "2026-12-04T19:54:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, dann mache ich das unten im Tal. Wiederhören.",
+   "stt": "gut äh dann mache ich das unten im tal wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich wünsche Ihnen alles Gute auf der Alp und einen guten Rückweg. Wenn Sie später noch Fragen zur Grundversicherung haben, bin ich hier. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.91,
+   "t": "2026-12-04T19:54:51+00:00"
   }
  ]
 }

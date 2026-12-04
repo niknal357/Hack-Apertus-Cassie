@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:53:54+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:54:57+00:00",
+ "labels": {
+  "szenario": "Elena hinterfragt eine Berechnung nach einem psychiatrischen Notfalltermin und bereits bezahlter Franchise.",
+  "edge_cases": [
+   "beleidigung",
+   "unterbrechung",
+   "pause",
+   "stt_fehler",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "beleidigung"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Berechnet trotz wiederholtem Hinweis die Franchise mehrfach und korrigiert erst auf ausdrückliche Nachfrage; der Selbstbehalt setzt voraus, dass das Jahresmaximum nicht erreicht ist."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -83,6 +100,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.36,
    "t": "2026-12-04T19:54:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was heisst Restbetrag? Äh, zahle ich also achtundvierzig oder nicht?",
+   "stt": "was heisst restbetrag äh zahle ich also 48 oder nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du die CHF 300 Franchise bereits bei einer anderen Rechnung im laufenden Jahr bezahlt hast, dann gilt diese Franchise bereits als verbraucht für dieses Jahr.\n\nFür diese Rechnung von CHF 480 zahlst du dann keinen Teil der Franchise mehr. Du zahlst nur den Selbstbehalt von 10 Prozent auf den Betrag, der über der Franchise liegt.\n\nDa die Franchise bereits erreicht ist, zahlst du also 10 Prozent auf die vollen CHF 480.\n\nDas wären CHF 48 Selbstbehalt.\n\nBitte prüfe deine bisherige Kostenbeteiligung des Jahres auf myCSS oder frage deine CSS-Agentur, um sicherzugehen, dass die Franchise tatsächlich bereits aufgebraucht ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.0,
+   "t": "2026-12-04T19:54:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, ich kontrolliere das. Auf Wiederhören.",
+   "stt": "okay äh ich kontrolliere das auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, ich wünsche Ihnen eine gute Kontrolle auf myCSS. Wenn Sie danach noch Fragen haben oder eine konkrete Abrechnung prüfen möchten, melden Sie sich gerne wieder. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.49,
+   "t": "2026-12-04T19:54:51+00:00"
   }
  ]
 }
