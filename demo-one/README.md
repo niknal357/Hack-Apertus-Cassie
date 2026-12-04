@@ -12,7 +12,7 @@ A quick demo (built 4 Dec 2026, during the event) of a hands-free voice assistan
   - `Anrufmodus`: the phone's echo filter is on, so you can talk over the assistant mid-sentence, but Android switches to call mode (call volume, call audio routing). Default on laptops and PCs, which have no call routing and need the browser's echo filter, noise suppression and gain control for their far-field microphone.
 - **Two layers per turn:**
   1. *Fast layer* (small model): answers at once with one kind sentence, no facts.
-  2. *Deep layer* (large model): reads the knowledge base (`backend/knowledge/passages.json`, 27 BAG/CSS passages), routes the request (answer, calculate, clarify, recommendation, handover), does the arithmetic **in code**, generates the UI cards and speaks the answer sentence by sentence.
+  2. *Deep layer* (large model): reads the knowledge base (`backend/knowledge/passages.json`, 28 BAG/CSS passages), routes the request (answer, calculate, clarify, recommendation, handover), does the arithmetic **in code**, generates the UI cards and speaks the answer sentence by sentence.
 - **Dev toggle** (DEV button): `Claude + ElevenLabs` or `Apertus + ElevenLabs` (ElevenLabs is the voice in both; speech-to-text is set on the server, see "Run").
 
 ## Look
@@ -43,6 +43,7 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/Scripts/python.exe 
 #   (plain `python -m venv .venv && ./.venv/Scripts/python -m pip install -r requirements.txt` works too)
 ./.venv/Scripts/python test_stt.py   # self-check of the speech-to-text setup
 ./.venv/Scripts/python test_privacy.py   # self-check of the removal of personal numbers (no model needed)
+./.venv/Scripts/python test_replies.py   # self-check of the fixed replies (no model needed)
 bash restart.sh            # or: ./.venv/Scripts/python -m uvicorn main:app --port 8787
 
 # frontend (Ionic Angular), only needed after UI changes
@@ -51,6 +52,8 @@ cd demo-one/frontend && npm install && npm run build
 **Speech-to-text:** by default the server runs the Whisper model on this PC. It needs an NVIDIA GPU with about 4.3 GB free memory (about 1.2 s per question). The first start downloads the model (about 3 GB) from Hugging Face; it is loaded and warmed up when the server starts. Without a usable NVIDIA GPU it falls back to the CPU, which is slow (on Linux the pip CUDA libraries must be on `LD_LIBRARY_PATH`, see the faster-whisper README; only Windows was tested). Without a GPU you can set `STT=elevenlabs`: then the recorded audio is sent to ElevenLabs' cloud for transcription (closed API, development only). It is never used unless you set it. Either way the server writes no audio and no transcripts to disk or to the log.
 
 **Personal numbers:** `backend/privacy.py` removes AHV, insurance, phone and other long numbers and email addresses from the recognised text before any language model, the screen or the conversation history gets it. The assistant then says so in a fixed sentence and still answers the question. It works by rules, so names, birth dates and health details are **not** removed, and the audio itself still reaches the speech-to-text.
+
+**Fixed replies:** `backend/replies.py` recognises acute emergencies (144, or 143 in a crisis), questions about changing the franchise (what is still possible today, from the server's date) and about franchise and co-payment during a pregnancy. These get finished sentences in German, French, Italian or English and no model is called, because the models got them wrong. It works by keywords: wordings it does not know go to the model as before.
 
 Keys and settings go into `demo-one/.env` (git-ignored) or the process environment: `ANTHROPIC_API_KEY`, `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, `LLM_BASE_URL`, `LLM_API_KEY`, optional `LLM_NAME` (deep), `LLM_FAST_NAME` and `STT` (`elevenlabs` for cloud speech-to-text; unset = local Whisper).
 
