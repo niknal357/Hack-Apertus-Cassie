@@ -51,6 +51,7 @@ import {
   CAPTION_LINGER_SECONDS,
 } from './speech/spoken-line';
 import { LIVE_CAPTION_WORDS, spokenCaption } from './live/captions';
+import { wordAt } from './live/word-times';
 import { type ShownSource, figureForCards, sourcesOf, sourcesWord } from './live/cards';
 import { VoiceSessionService } from './live/voice-session.service';
 import { serviceAddress } from './live/service-address';
@@ -416,8 +417,8 @@ export class Voicebot implements OnInit {
     const spec = figureForCards(this.session.visibleCards());
     return spec ? figureFromCue(spec) : null;
   });
-  /** Live: which three words of the service's greeting are being said. */
-  private readonly introChunk = signal(0);
+  /** Live: which word of the service's greeting is being said; -1 before its first. */
+  private readonly introWord = signal(-1);
   /**
    * Live: the assistant's words being said right now, at most three. Never what the customer
    * said, and never a word about the connection or the microphone (see `notice`).
@@ -431,12 +432,12 @@ export class Voicebot implements OnInit {
     // Her greeting, once its sound has started.
     if (this.session.introPhase() === 'centered' && this.session.introAudioMs() !== null) {
       const words = this.session.introText().split(/\s+/).filter(Boolean);
-      if (words.length) {
-        const chunk = Math.min(this.introChunk(), Math.ceil(words.length / LIVE_CAPTION_WORDS) - 1);
+      const said = Math.min(this.introWord(), words.length - 1);
+      if (said >= 0) {
+        // As with an answer: three words at a time, each as it is said.
+        const chunk = Math.floor(said / LIVE_CAPTION_WORDS);
         const start = chunk * LIVE_CAPTION_WORDS;
-        return [
-          { at: 1e6 + chunk, text: words.slice(start, start + LIVE_CAPTION_WORDS).join(' ') },
-        ];
+        return [{ at: 1e6 + chunk, text: words.slice(start, said + 1).join(' ') }];
       }
     }
     return [];
@@ -534,20 +535,19 @@ export class Voicebot implements OnInit {
       if (!this.isLive() || this.session.introPhase() !== 'centered') return;
       const ms = this.session.introAudioMs();
       if (ms === null) return;
-      const words = untracked(this.session.introText).split(/\s+/).filter(Boolean).length;
+      const times = untracked(this.session.introWordTimes);
       const began = performance.now();
       let frame = 0;
-      // Only the step to the next three words changes the screen, not every frame.
+      // Only the step to the next word changes the screen, not every frame.
       const tick = () => {
-        const said = ((performance.now() - began) / ms) * words;
-        this.introChunk.set(Math.floor(said / LIVE_CAPTION_WORDS));
+        this.introWord.set(wordAt(times, performance.now() - began));
         frame = requestAnimationFrame(tick);
       };
       tick();
       onCleanup(() => {
         cancelAnimationFrame(frame);
-        // The next greeting starts at its first words.
-        this.introChunk.set(0);
+        // The next greeting starts before its first word.
+        this.introWord.set(-1);
       });
     });
 

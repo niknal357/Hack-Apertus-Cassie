@@ -25,62 +25,10 @@
   z-index: 100002;
 }
 
-/*
- * The light at one edge of the screen: a fine line of light right at the edge and a soft
- * glow that reaches a little into the screen; it fades out towards both ends. bubble.ts
- * places it and makes it swell at the point of impact, run along the edge and fade.
- */
-.bubble__glow {
-  --bubble-rim: color-mix(in srgb, var(--css-blue) 60%, transparent);
-  --bubble-core: color-mix(in srgb, var(--css-blue) 36%, transparent);
-  --bubble-mid: color-mix(in srgb, var(--css-blue) 14%, transparent);
-  --bubble-haze: color-mix(in srgb, var(--css-blue) 4%, transparent);
-  --bubble-ends: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
-
+/* The light of the frame: a canvas on which bubble.ts draws it, frame by frame. */
+.bubble__lights {
   position: absolute;
-  opacity: 0;
-  background: linear-gradient(
-    var(--bubble-inward),
-    var(--bubble-rim) 0%,
-    var(--bubble-core) 7%,
-    var(--bubble-mid) 30%,
-    var(--bubble-haze) 64%,
-    transparent 100%
-  );
-  -webkit-mask-image: var(--bubble-ends);
-  mask-image: var(--bubble-ends);
-  will-change: transform, opacity;
-}
-
-.bubble__glow--top {
-  --bubble-inward: to bottom;
-
-  top: 0;
-  transform-origin: 50% 0%;
-}
-
-.bubble__glow--bottom {
-  --bubble-inward: to top;
-
-  bottom: 0;
-  transform-origin: 50% 100%;
-}
-
-.bubble__glow--left,
-.bubble__glow--right {
-  --bubble-ends: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
-}
-
-.bubble__glow--left {
-  --bubble-inward: to right;
-
-  left: 0;
-  transform-origin: 0% 50%;
-}
-
-.bubble__glow--right {
-  --bubble-inward: to left;
-
-  right: 0;
-  transform-origin: 100% 50%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }

@@ -29,7 +29,7 @@ await build({
       export * from '../speech/spoken-line';
       export * from '../speech/welcome';
       export * from '../speech/welcome-figures';
-      export { timeOfProgress, progressAt, frontReach } from '../../../../shared/bubble';
+      export { timeOfProgress, progressAt, frontReach, frameLight } from '../../../../shared/bubble';
     `,
     resolveDir: orb,
     loader: 'ts',
@@ -1296,5 +1296,20 @@ test('the white flows like a liquid: it creeps ahead along an edge and never fal
   const swaying = { ...front, sway: 12, phase: 2 };
   for (let angle = -2.0; angle < -1.1; angle += 0.05) {
     assert.ok(Math.abs(frontReach(swaying, angle) - 240) <= 12.5);
+  }
+});
+
+test('the frame lights up where the white touches it: dark before, a flare, then a steady light', () => {
+  const { frameLight } = lib;
+  assert.equal(frameLight(-50), 0);
+  assert.equal(frameLight(0), 0);
+  // It comes up within a tenth of a second, brightest soon after, and settles lower.
+  const flare = Math.max(...[60, 90, 110, 140, 180].map(frameLight));
+  assert.ok(flare > 0.8 && flare <= 1);
+  const steady = frameLight(2000);
+  assert.ok(steady > 0.5 && steady < flare - 0.15);
+  // No jumps on the way.
+  for (let since = 0; since < 1500; since += 10) {
+    assert.ok(Math.abs(frameLight(since + 10) - frameLight(since)) < 0.2);
   }
 });

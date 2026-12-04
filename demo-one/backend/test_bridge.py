@@ -1032,6 +1032,7 @@ def test_intro_in_dialect_or_text_only():
         eng2, h2, b2, _ = make(answer_script(), translator=Echo(), tts=tts)
         await eng2.start()
         assert await eng2.intro_audio("Wie kann ich Ihnen helfen?") is None  # no dialect: text only, no audio
+        assert eng2.intro_said("Wie kann ich Ihnen helfen?") is None  # no sound, so no spoken words either
         assert "Wie kann ich Ihnen helfen?" not in tts.texts
         await eng2.close()
         bridge._INTRO.clear()
@@ -1054,6 +1055,9 @@ def test_the_legal_notice_is_spoken_from_the_dialect_files_without_a_model():
                                 voice=voice)
             audio = await eng.intro_audio(notice)
             assert audio and base64.b64decode(audio)[:4] == b"RIFF", d
+            # The captions show the words that are heard: the dialect text of the files, not the Standard German.
+            said = eng.intro_said(notice)
+            assert said and said != notice and len(said.split()) >= 8, (d, said)
         assert not tr.calls  # no translator was asked
         assert len(tts.texts) == 3 * len(bridge.DIALECTS) and "Ich bi en KI-Assischtänt vo de CSS, kei Mänsch." in tts.texts
         assert not any(t.startswith(("Grüezi", "Grüessech")) for t in tts.texts)  # the notice as main.py asks for it, no greeting added

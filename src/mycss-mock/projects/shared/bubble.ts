@@ -4,31 +4,32 @@
  * again at the end. It moves like a liquid, not like a growing circle: its front is
  * never quite round and sways a little, and where it meets an edge of the screen it
  * creeps ahead along that edge in a meniscus, the way water climbs the wall of a glass.
- * The white itself carries no colour. Where and when it reaches an edge of the screen,
- * that edge lights up softly in the logo blue, like the frame of a phone
- * when its voice assistant wakes up: it swells at the point of impact, runs along the
- * edge, settles, and then the whole frame fades together. The nearest edge goes first.
+ * The white itself is plain: no rim, no shadow, no colour. It sets off the light of the
+ * frame: each point of an edge of the screen lights up in the logo blue the moment the
+ * white touches it, so the light starts where the white first hits and runs along the
+ * frame with it, like a wave, the way the frame of a phone lights up when its voice
+ * assistant wakes up. It flares where it is new, settles, and at the end the whole frame
+ * fades together.
  *
  * The voice agent does not wait for the white to finish. It is there from the start and
  * is shown through the white (`reveal`): whatever the white has reached can be seen, so
  * the orb forms as soon as its place is white (`reaches` says when that is).
  *
  * `layer` is a full-screen element with the class `bubble` (see bubble.css) that lies
- * below the voice agent; `lights` is a second one above it, for the edges. The white is
- * drawn on a canvas, frame by frame; the lights only change their scale and opacity.
+ * below the voice agent; `lights` is a second one above it, for the edges. Both are
+ * drawn on a canvas, frame by frame.
  */
 const DURATION_MS = 850;
 /** Slow, fast, slow: the control points of the cubic-bezier easing of the white. */
 const EASE = [0.76, 0, 0.24, 1] as const;
 /** The whole frame has faded this long after the white covered the screen. */
-const AFTERGLOW_MS = 620;
-/** One edge: time to swell and settle after the impact, and time to fade at the end. */
-const SETTLE_MS = 520;
-const FADE_MS = 420;
+const AFTERGLOW_MS = 700;
+/** The frame takes this long to fade at the end. */
+const FADE_MS = 460;
+/** The light of an edge is worked out at this many points along it. */
+const LIGHT_POINTS = 48;
 /** The front is drawn through this many points around the point that was pressed. */
 const FRONT_POINTS = 420;
-/** The shadow at the front of the white: the dark blue of the text, very faint. */
-const SHADE = '#00327d';
 /** Sharper than this is not visible on a front that moves, and only costs fill time. */
 const MAX_PIXEL_RATIO = 2;
 
@@ -93,21 +94,13 @@ export function frontReach(front: Front, angle: number): number {
   const edge = toEdge(front, Math.cos(angle), Math.sin(angle));
   const gap = edge - reach;
   // At the edge the outline leaves the screen, further the further the white is past it,
-  // so its shadow is not drawn along an edge that is already white. No jump where they meet.
+  // and there is no jump where the two meet.
   if (gap <= 0) return edge + 3 * front.meniscus * (1 - Math.exp(gap / (0.4 * front.meniscus)));
   return reach + gap * Math.exp(-gap / front.meniscus);
 }
 
-/**
- * Draws the white. Its front carries no colour: only a faint shadow, so that it can be
- * told from a white page. The blue comes where the white reaches the frame of the screen.
- */
-function drawFront(
-  ctx: CanvasRenderingContext2D,
-  front: Front,
-  white: string,
-  shade: number,
-): void {
+/** Draws the white: plain white, with no rim, no shadow and no colour at its front. */
+function drawFront(ctx: CanvasRenderingContext2D, front: Front, white: string): void {
   ctx.clearRect(0, 0, front.width, front.height);
   ctx.beginPath();
   let before = { x: 0, y: 0 };
@@ -123,20 +116,6 @@ function drawFront(
     before = point;
   }
   ctx.closePath();
-  if (shade > 0) {
-    ctx.strokeStyle = SHADE;
-    ctx.lineJoin = 'round';
-    for (const [width, alpha] of [
-      [26, 0.035],
-      [12, 0.05],
-      [4, 0.07],
-    ]) {
-      ctx.lineWidth = width;
-      ctx.globalAlpha = alpha * shade;
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-  }
   ctx.fillStyle = white;
   ctx.fill();
 }
@@ -179,11 +158,6 @@ export function progressAt(time: number): number {
     }
   }
   return bezier(EASE[1], EASE[3], (low + high) / 2);
-}
-
-async function settled(animations: Animation[]): Promise<void> {
-  // A removed bubble cancels its animations; the caller carries on without them.
-  await Promise.allSettled(animations.map((animation) => animation.finished));
 }
 
 /** Starts the transition from the point of the click. */
@@ -248,8 +222,6 @@ export function expandBubble(
           meniscus,
         },
         white,
-        // The shadow fades as the white fills the last corner.
-        Math.min(1, (1 - progress) * 6),
       );
     }
     if (parts.reveal) {
@@ -290,58 +262,132 @@ export function expandBubble(
     },
   });
 
-  // One light per edge. `distance` is how far the white travels before it gets there;
-  // `along` is how far the light then has to run to reach the further end of that edge.
-  // The light stays close to the edge: this is how far its faintest part reaches in.
+  // The light of the frame. The white sets it off: each point of an edge lights up the
+  // moment the white reaches it, so the light runs along the frame with the white, from
+  // where it first touches to the last corner. It stays close to the edge: `depth` is how
+  // far its faintest part reaches in.
   const depth = Math.max(28, Math.min(60, size * 0.055));
   const end = DURATION_MS + AFTERGLOW_MS;
+  const glow = document.createElement('canvas');
+  glow.className = 'bubble__lights';
+  glow.width = canvas.width;
+  glow.height = canvas.height;
+  lights.append(glow);
+  const gctx = glow.getContext('2d');
+  // One edge is drawn on a strip of its own and then laid along its side of the screen.
+  const strip = document.createElement('canvas');
+  strip.width = Math.ceil(Math.max(width, height) * ratio);
+  strip.height = Math.ceil(depth * ratio);
+  const sctx = strip.getContext('2d');
+  sctx?.scale(ratio, ratio);
+  // Bright right at the edge, soft further in.
+  const inward = sctx?.createLinearGradient(0, 0, 0, depth);
+  for (const [at, alpha] of [
+    [0, 0.62],
+    [0.07, 0.36],
+    [0.3, 0.14],
+    [0.64, 0.04],
+    [1, 0],
+  ]) {
+    inward?.addColorStop(at, `rgba(0, 0, 0, ${alpha})`);
+  }
+  const blue = rgbOf(colours.getPropertyValue('--css-blue')) ?? [0, 164, 224];
+  // Each edge: its length, where a point `along` it lies on the screen, and how the strip
+  // is laid on the screen (a canvas transform: the strip's top is the edge of the screen).
   const edges = [
-    { side: 'top', distance: y, along: Math.max(x, width - x) },
-    { side: 'bottom', distance: height - y, along: Math.max(x, width - x) },
-    { side: 'left', distance: x, along: Math.max(y, height - y) },
-    { side: 'right', distance: width - x, along: Math.max(y, height - y) },
-  ] as const;
-  const glows = edges.map(({ side, distance, along }) => {
-    const glow = document.createElement('div');
-    glow.className = `bubble__glow bubble__glow--${side}`;
-    // Long enough that its evenly lit middle covers the whole edge once it has run out;
-    // only the soft ends lie beyond the corners. Together the four make one even frame.
-    const length = along * 3.6;
-    const horizontal = side === 'top' || side === 'bottom';
-    glow.style.cssText = horizontal
-      ? `left:${x - length / 2}px;width:${length}px;height:${depth}px`
-      : `top:${y - length / 2}px;height:${length}px;width:${depth}px`;
-    lights.append(glow);
-    // Scale along the edge first, into the screen second.
-    const scale = (run: number, press: number) =>
-      horizontal ? `scale(${run}, ${press})` : `scale(${press}, ${run})`;
-    const delay = DURATION_MS * timeOfProgress(Math.min(1, distance / reach));
-    const life = end - delay;
-    // An edge that is reached late has less time: it settles faster, never fades later.
-    const settle = Math.min(SETTLE_MS, life * 0.5) / life;
-    const fade = Math.max(settle + 0.02, 1 - FADE_MS / life);
-    // Each step starts slowly, is fastest half-way and arrives slowly.
-    const step = 'ease-in-out';
-    return glow.animate(
-      [
-        { offset: 0, opacity: 0, transform: scale(0.05, 0.6), easing: 'ease-out' },
-        { offset: settle * 0.3, opacity: 1, transform: scale(0.5, 1.9), easing: step }, // impact
-        { offset: settle * 0.7, opacity: 1, transform: scale(0.9, 0.85), easing: step }, // springs back
-        { offset: settle, opacity: 1, transform: scale(1, 1), easing: step },
-        { offset: fade, opacity: 1, transform: scale(1, 1), easing: step },
-        { offset: 1, opacity: 0, transform: scale(1, 0.7) },
-      ],
-      { delay, duration: life, fill: 'both' },
-    );
-  });
+    { length: width, point: (along: number) => [along, 0], lay: [1, 0, 0, 1, 0, 0] },
+    { length: width, point: (along: number) => [along, height], lay: [1, 0, 0, -1, 0, height] },
+    { length: height, point: (along: number) => [0, along], lay: [0, 1, 1, 0, 0, 0] },
+    { length: height, point: (along: number) => [width, along], lay: [0, 1, -1, 0, width, 0] },
+  ].map((edge) => ({
+    ...edge,
+    // When the white touches each of a row of points along the edge. Its meniscus is a
+    // little ahead of its front.
+    touched: Array.from({ length: LIGHT_POINTS + 1 }, (_, n) => {
+      const [px, py] = edge.point((n / LIGHT_POINTS) * edge.length);
+      const far = Math.max(0, Math.hypot(px - x, py - y) - meniscus * 0.5);
+      return DURATION_MS * timeOfProgress(Math.min(1, far / reach));
+    }),
+  }));
+  let lit = 0;
+  let dark = false;
+  let whenDone = () => {};
+  const done = new Promise<void>((resolve) => (whenDone = resolve));
+  const shine = (now: number) => {
+    if (dark) return;
+    const elapsed = now - began;
+    gctx?.setTransform(1, 0, 0, 1, 0, 0);
+    gctx?.clearRect(0, 0, glow.width, glow.height);
+    if (elapsed >= end) {
+      dark = true;
+      clearTimeout(lateDark);
+      whenDone();
+      return;
+    }
+    // At the end the whole frame fades together: slowly, fast, slowly.
+    const left = Math.min(1, (end - elapsed) / FADE_MS);
+    const fading = left * left * (3 - 2 * left);
+    if (gctx && sctx && inward) {
+      for (const edge of edges) {
+        if (elapsed <= Math.min(...edge.touched)) continue; // the white is not there yet
+        const along = sctx.createLinearGradient(0, 0, edge.length, 0);
+        edge.touched.forEach((at, n) => {
+          const light = frameLight(elapsed - at) * fading;
+          along.addColorStop(n / LIGHT_POINTS, `rgba(${blue.join(', ')}, ${light.toFixed(3)})`);
+        });
+        sctx.globalCompositeOperation = 'source-over';
+        sctx.clearRect(0, 0, edge.length, depth);
+        sctx.fillStyle = along;
+        sctx.fillRect(0, 0, edge.length, depth);
+        sctx.globalCompositeOperation = 'destination-in';
+        sctx.fillStyle = inward;
+        sctx.fillRect(0, 0, edge.length, depth);
+        const [a, b, c, d, e, f] = edge.lay;
+        gctx.setTransform(a * ratio, b * ratio, c * ratio, d * ratio, e * ratio, f * ratio);
+        gctx.drawImage(strip, 0, 0, edge.length * ratio, depth * ratio, 0, 0, edge.length, depth);
+      }
+    }
+    lit = requestAnimationFrame(shine);
+  };
+  // As with the white: a page that draws no frames is not left with a lit frame.
+  const lateDark = setTimeout(() => shine(began + end), end + 400);
+  lit = requestAnimationFrame(shine);
+  const whole = running.get(layer);
+  if (whole) {
+    const stopWhite = whole.stop;
+    whole.stop = () => {
+      stopWhite();
+      dark = true;
+      cancelAnimationFrame(lit);
+      clearTimeout(lateDark);
+      whenDone();
+    };
+  }
 
   return {
     covered,
-    done: Promise.all([covered, settled(glows)]).then(() => undefined),
+    done: Promise.all([covered, done]).then(() => undefined),
     reaches: (px, py, radius = 0) =>
       DURATION_MS *
       timeOfProgress(Math.min(1, (Math.hypot(px - x, py - y) + radius + inside) / reach)),
   };
+}
+
+/**
+ * How brightly a point of the frame is lit, 0..1, `since` milliseconds after the white
+ * touched it: it flares up at once and settles to a steady light.
+ */
+export function frameLight(since: number): number {
+  if (since <= 0) return 0;
+  const rise = Math.min(1, since / 110);
+  return rise * rise * (3 - 2 * rise) * (0.58 + 0.42 * Math.exp(-since / 260));
+}
+
+/** The three numbers of a colour written as "#rrggbb", or nothing. */
+function rgbOf(colour: string): [number, number, number] | undefined {
+  const hex = /^#([0-9a-f]{6})$/i.exec(colour.trim())?.[1];
+  if (!hex) return undefined;
+  return [0, 2, 4].map((at) => parseInt(hex.slice(at, at + 2), 16)) as [number, number, number];
 }
 
 /**
