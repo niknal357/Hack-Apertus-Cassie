@@ -1,0 +1,43 @@
+# demo-one: mobile voice-to-voice demo
+
+A quick demo (built 4 Dec 2026, during the event) of a hands-free voice assistant for Franchise and Selbstbehalt questions. Mobile only. **Not the submission**: it uses closed APIs for speed (see "Models").
+
+## What it does
+- **Screen:** upper two-thirds = stage (an orb, or generated UI cards when they help); lower third = live captions.
+- **Hands-free:** voice activity detection in the browser, no push-to-talk. You can interrupt the assistant at any time (barge-in); it stops talking and listens.
+- **Two layers per turn:**
+  1. *Fast layer* (small model): answers at once with one kind sentence, no facts.
+  2. *Deep layer* (large model): reads the knowledge base (`backend/knowledge/passages.json`, 27 BAG/CSS passages), routes the request (answer, calculate, clarify, recommendation, handover), does the arithmetic **in code**, generates the UI cards and speaks the answer sentence by sentence.
+- **Dev toggle** (DEV button): `Claude + ElevenLabs` or `Apertus + ElevenLabs`.
+
+## Models
+| Role | Claude mode | Apertus mode |
+| --- | --- | --- |
+| Fast layer + routing | claude-haiku-5-5 | apertus-v1-5-8b (Keera gateway) |
+| Deep layer (answer, UI cards) | claude-sonnet-5-5 | apertus-v1-5-70b (Keera gateway) |
+| Speech-to-text | ElevenLabs scribe_v1 | ElevenLabs scribe_v1 |
+| Text-to-speech | ElevenLabs eleven_flash_v2_5 | ElevenLabs eleven_flash_v2_5 |
+| Voice activity detection | Silero VAD (open weights, in the browser) | same |
+
+Claude and ElevenLabs are closed cloud APIs: **development only**. The submission must run Apertus plus open-weights STT/TTS.
+
+## Run
+```bash
+# backend (Python 3.11): serves the API, the WebSocket and the built frontend on 127.0.0.1:8787
+cd demo-one/backend
+python -m venv .venv && ./.venv/Scripts/python -m pip install -r requirements.txt
+bash restart.sh            # or: ./.venv/Scripts/python -m uvicorn main:app --port 8787
+
+# frontend (Ionic Angular), only needed after UI changes
+cd demo-one/frontend && npm install && npm run build
+```
+Keys go into `demo-one/.env` (git-ignored): `ANTHROPIC_API_KEY`, `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, `LLM_BASE_URL`, `LLM_API_KEY`, optional `LLM_NAME` (deep) and `LLM_FAST_NAME`.
+
+Open http://127.0.0.1:8787 on the PC. On a phone the microphone needs HTTPS: `tailscale serve --bg --https=8787 http://127.0.0.1:8787`, then open `https://<machine>.<tailnet>.ts.net:8787` with Tailscale on.
+
+Test without a microphone: `./.venv/Scripts/python wstest.py apertus "Meine Franchise ist 300, die Rechnung 1000. Was zahle ich?"`
+
+## WebSocket protocol (`/ws`, JSON)
+Client: `config {mode}`, `audio {turn, mime, data(base64 wav)}`, `text {turn, text}`, `interrupt`, `reset`.
+Server: `ready`, `transcript`, `status`, `say {layer: fast|deep, text, audio(base64 mp3)}`, `ui {replace, cards[]}`, `done`, `error`.
+Cards: `cost_split`, `progress`, `key_facts`, `steps`, `comparison`, `info`, `sources`.

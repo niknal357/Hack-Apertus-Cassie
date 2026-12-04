@@ -1,0 +1,63 @@
+@use '@ionic/angular/css/core.css';
+@use '@ionic/angular/css/normalize.css';
+@use '@ionic/angular/css/structure.css';
+@use '@ionic/angular/css/typography.css';
+
+:root {
+  color-scheme: dark;
+  --ion-background-color: #050c17;
+  --ion-text-color: #f1f5f9;
+  --ion-color-primary: #f59e0b;
+  --ion-color-primary-contrast: #07111f;
+  --ion-color-secondary: #38bdf8;
+  --ion-font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, sans-serif;
+
+  --stage-bg: #07111f;
+  --stage-surface: #0d1c31;
+  --assistant-accent: #f59e0b;
+  --user-accent: #38bdf8;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #040911;
+  color: #f1f5f9;
+  font-family: var(--ion-font-family);
+  -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+}
+
+ion-app {
+  background: #040911;
+}
+
+ion-modal.dev-modal {
+  --background: #0b182b;
+  --border-radius: 24px 24px 0 0;
+  --box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.6);
+  --max-width: 430px;
+}
+
+ion-modal.dev-modal::part(backdrop) {
+  background: rgba(2, 6, 14, 0.72);
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.stage-card {
+  animation: cardEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}

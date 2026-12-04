@@ -1,0 +1,126 @@
+<ion-app>
+  <div class="phone-shell">
+    <!-- Small top bar over the stage -->
+    <header class="top-bar">
+      <div class="top-left">
+        <span class="mode-badge" [class.apertus]="session.mode() === 'apertus'">
+          <span class="mode-dot"></span>
+          {{ modeLabel() }}
+        </span>
+        @if (session.started() && !session.connected()) {
+          <span class="offline-hint">offline</span>
+        }
+      </div>
+
+      <button type="button" class="dev-btn" (click)="openDev()">
+        DEV
+      </button>
+    </header>
+
+    <!-- Upper two-thirds: Stage -->
+    <main class="stage" [class.has-cards]="session.hasCards()">
+      <div class="orb-zone" [class.compact]="session.hasCards()">
+        <app-voice-orb
+          [state]="session.orbState()"
+          [compact]="session.hasCards()"
+          [muted]="session.muted()"
+          [getLevel]="levelProvider"
+        />
+
+        @if (session.statusText(); as status) {
+          <div class="status-chip" role="status" aria-live="polite">
+            <ion-spinner name="crescent" class="status-spinner"></ion-spinner>
+            <span class="status-text">{{ status }}</span>
+          </div>
+        } @else if (!session.hasCards()) {
+          <div class="state-hint">{{ stateHint() }}</div>
+        }
+      </div>
+
+      @if (session.hasCards()) {
+        <div class="cards-scroll">
+          @for (card of session.cards(); track $index) {
+            <app-stage-card-host [card]="card" />
+          }
+        </div>
+      }
+
+      <!-- Small mute/unmute mic button in bottom corner of stage -->
+      <button
+        type="button"
+        class="mute-fab"
+        [class.is-muted]="session.muted()"
+        [attr.aria-label]="session.muted() ? 'Mikrofon einschalten' : 'Mikrofon stummschalten'"
+        (click)="onToggleMute()"
+      >
+        <ion-icon [name]="session.muted() ? 'mic-off-outline' : 'mic-outline'"></ion-icon>
+      </button>
+    </main>
+
+    <!-- Lower third: Live captions -->
+    <section class="captions-panel" aria-label="Untertitel">
+      <div #captionsList class="captions-scroll">
+        @if (session.captions().length === 0) {
+          <div class="captions-empty">
+            Stell einfach eine Frage — z. B. zu Franchise, Selbstbehalt oder einer Arztrechnung.
+          </div>
+        } @else {
+          @for (line of session.captions(); track line.id) {
+            <div
+              class="caption-line"
+              [class.user]="line.role === 'user'"
+              [class.assistant]="line.role === 'assistant'"
+              [class.layer-fast]="line.role === 'assistant' && line.layer === 'fast'"
+              [class.layer-deep]="line.role === 'assistant' && line.layer === 'deep'"
+            >
+              {{ line.text }}
+            </div>
+          }
+        }
+      </div>
+
+      <footer class="disclosure-bar">
+        Voice &amp; transcription: ElevenLabs (closed cloud API, development only)
+      </footer>
+    </section>
+
+    <!-- First-visit full-screen Tap to start overlay -->
+    @if (!session.started()) {
+      <div
+        class="start-overlay"
+        role="button"
+        tabindex="0"
+        (click)="onTapStart()"
+        (keydown.enter)="onTapStart()"
+        (keydown.space)="onTapStart()"
+      >
+        <div class="start-content">
+          <div class="start-orb-ring">
+            <div class="start-orb-core"></div>
+          </div>
+
+          <h1 class="start-title">CSS Sprachassistent</h1>
+          <p class="start-subtitle">
+            Freihändiger Assistent für Fragen zu Franchise, Selbstbehalt und Leistungen.
+          </p>
+
+          <div class="start-cta">
+            @if (session.starting()) {
+              <ion-spinner name="crescent" class="start-spinner"></ion-spinner>
+              <span>Startet Mikrofon…</span>
+            } @else {
+              <span>Tap to start</span>
+            }
+          </div>
+        </div>
+
+        <div class="start-disclosure">
+          Voice &amp; transcription: ElevenLabs (closed cloud API, development only)
+        </div>
+      </div>
+    }
+
+    <!-- DEV bottom sheet -->
+    <app-dev-sheet [isOpen]="devOpen()" (closed)="closeDev()" />
+  </div>
+</ion-app>
