@@ -17,10 +17,10 @@ export const travel: FaqEntry[] = [
           icon: 'phone',
           text: '144',
           caption: localized(
-            'Bei Lebensgefahr in der Schweiz sofort 144 anrufen. Im Ausland den lokalen Notruf wählen.',
-            'Danger vital en Suisse ? Appelez le 144. À l’étranger, appelez les secours locaux.',
-            'In pericolo di vita chiami il 144 in Svizzera. All’estero chiami subito i soccorsi locali.',
-            'If a life is in danger, call 144 in Switzerland. Abroad, call the local emergency number.',
+            'Bei Lebensgefahr: Schweiz 144, EU 112, sonst den lokalen Notruf wählen.',
+            'Danger vital : appelez le 144 en Suisse, le 112 dans l’UE, sinon les secours locaux.',
+            'In pericolo di vita: 144 in Svizzera, 112 nell’UE, altrove il numero locale di emergenza.',
+            'Life in danger? Call 144 in Switzerland, 112 in the EU or the local number elsewhere.',
           )[l],
         },
       },
@@ -37,23 +37,42 @@ export const travel: FaqEntry[] = [
           ],
           arrows: true,
           caption: localized(
-            'Nennen Sie zuerst den genauen Ort. Sagen Sie, was passiert ist und wie es der Person geht.',
-            'Donnez le lieu exact, puis décrivez ce qui s’est passé et l’état de la personne.',
-            'Indichi il luogo esatto, poi spieghi che cosa è successo e come sta la persona.',
-            'Give the exact location, then explain what happened and how the person is doing.',
+            'Nennen Sie den genauen Ort und was passiert ist. Folgen Sie den Anweisungen am Telefon.',
+            'Donnez le lieu exact et décrivez la situation. Suivez les consignes au téléphone.',
+            'Indichi il luogo esatto e cosa è successo. Segua le istruzioni al telefono.',
+            'Give the exact location and say what happened. Follow the dispatcher’s instructions.',
           )[l],
         },
       },
       {
-        seconds: 5,
+        seconds: 6,
         cue: {
           kind: 'icon',
-          name: 'phone',
+          name: 'app',
           caption: localized(
-            'Bleiben Sie am Telefon und folgen Sie den Anweisungen der Notrufzentrale.',
-            'Restez en ligne et suivez les instructions de la centrale d’urgence.',
-            'Resti in linea e segua le istruzioni della centrale di emergenza.',
-            'Stay on the line and follow the dispatcher’s instructions.',
+            'Bei Lebensgefahr braucht es keine Zuweisung. Melden Sie den Fall danach z. B. über myCSS.',
+            'Danger vital : appelez sans attendre d’accord. Signalez ensuite le cas, p. ex. via myCSS.',
+            'In pericolo di vita chiami senza attendere conferme. Poi segnali il caso, ad es. in myCSS.',
+            'If life is at risk, get help without a referral. Report it afterwards, e.g. in myCSS.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'row',
+          items: [
+            { icon: 'doctor', label: localized('Hausarzt', 'Médecin', 'Medico', 'GP')[l] },
+            {
+              icon: 'video',
+              label: localized('Telemedizin', 'Télémédecine', 'Telemedicina', 'Telemedicine')[l],
+            },
+          ],
+          caption: localized(
+            'Keine Lebensgefahr? Rufen Sie Ihre Anlaufstelle oder den ärztlichen Notfalldienst an.',
+            'Sans danger vital, appelez le premier contact de votre modèle ou le médecin de garde.',
+            'Senza pericolo di vita, chiami il primo contatto del modello o il medico di guardia.',
+            'If life is not at risk, call your plan’s first contact or the out-of-hours doctor.',
           )[l],
         },
       },
@@ -74,9 +93,9 @@ export const travel: FaqEntry[] = [
           kind: 'icon',
           name: 'id-card',
           caption: localized(
-            'In EU, EFTA und UK gilt die europäische Karte auf der Rückseite Ihrer Versicherungskarte.',
-            'Dans l’UE, l’AELE et au Royaume-Uni, utilisez la carte européenne au dos de votre carte.',
-            'Nell’UE, nell’AELS e nel Regno Unito usi la tessera europea sul retro di quella svizzera.',
+            'Für EU, EFTA und UK: Europäische Krankenversicherungskarte (EKVK) auf der Kartenrückseite.',
+            'UE, AELE, Royaume-Uni : la carte européenne d’assurance maladie est au dos de votre carte.',
+            'UE, AELS e Regno Unito: la tessera europea d’assicurazione malattia (TEAM) è sul retro.',
             'In the EU, EFTA and UK, use the European Health Insurance Card on the back of your card.',
           )[l],
         },
@@ -105,10 +124,10 @@ export const travel: FaqEntry[] = [
           name: 'wallet',
           mark: 'partly',
           caption: localized(
-            'Sie zahlen den örtlichen Eigenanteil. Er zählt nicht zur Schweizer Franchise.',
-            'Vous payez la participation locale. Elle ne compte pas pour votre franchise suisse.',
-            'Paga la partecipazione ai costi locale, che non conta per la franchigia svizzera.',
-            'You pay the local patient charge. It does not count towards your Swiss deductible.',
+            'Es gilt der örtliche statt des Schweizer Eigenanteils. Er zählt nicht zur Franchise.',
+            'La part locale remplace la part suisse. Elle ne compte pas pour votre franchise suisse.',
+            'Paga la quota locale anziché quella svizzera. Non conta per la franchigia svizzera.',
+            'Local charges replace Swiss cost sharing. They do not count towards your deductible.',
           )[l],
         },
       },
@@ -129,6 +148,34 @@ export const travel: FaqEntry[] = [
             'Carte oubliée ? Demandez un certificat provisoire de remplacement à votre caisse.',
             'Ha dimenticato la tessera? Chieda alla cassa un certificato sostitutivo provvisorio.',
             'Forgot your card? Ask your insurer for a provisional replacement certificate.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'icon',
+          name: 'bill',
+          mark: 'question',
+          caption: localized(
+            'Privat behandelt? Die Karte gilt nur im öffentlichen System. Eine Rechnung ist möglich.',
+            'Hors du système public, la carte ne s’applique pas. Vous risquez de recevoir la facture.',
+            'Fuori dal sistema pubblico la tessera non vale. Potrebbe ricevere lei la fattura.',
+            'The card covers public-system care. A private provider outside that system can bill you.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'row',
+          items: [{ icon: 'bill' }, { icon: 'app', label: 'myCSS' }],
+          arrows: true,
+          caption: localized(
+            'Selbst bezahlt? Reichen Sie die detaillierte Rechnung und den Zahlungsbeleg bei CSS ein.',
+            'Vous avez payé ? Envoyez la facture détaillée et la preuve de paiement à la CSS.',
+            'Ha pagato lei? Invii alla CSS la fattura dettagliata e la prova del pagamento.',
+            'Paid for care yourself? Send CSS the itemised bill and proof of payment.',
           )[l],
         },
       },
@@ -160,35 +207,26 @@ export const travel: FaqEntry[] = [
       {
         seconds: 6,
         cue: {
-          kind: 'amount',
-          icon: 'insurance',
-          text: '2×',
-          caption: localized(
-            'Die Grenze liegt beim Doppelten des Kassenanteils für dieselbe Behandlung in der Schweiz.',
-            'Le plafond est le double de ce que la caisse paierait pour le même soin en Suisse.',
-            'Il limite è il doppio di quanto pagherebbe la cassa per la stessa cura in Svizzera.',
-            'The limit is twice what your insurer would pay for the same treatment in Switzerland.',
-          )[l],
-        },
-      },
-      {
-        seconds: 6,
-        cue: {
           kind: 'bars',
           bars: [
             { value: 200, label: 'CH', valueLabel: 'CHF 200' },
             {
               value: 400,
-              label: localized('Limite', 'Plafond', 'Limite', 'Limit')[l],
+              label: localized('Grenze (2×)', 'Plafond (2×)', 'Limite (2×)', 'Limit (2×)')[l],
               valueLabel: 'CHF 400',
             },
+            {
+              value: 1000,
+              label: localized('Rechnung', 'Facture', 'Fattura', 'Bill')[l],
+              valueLabel: 'CHF 1’000',
+            },
           ],
-          highlight: 1,
+          highlight: 2,
           caption: localized(
-            'Beispiel ambulant: Zahlt die Kasse hier CHF 200, liegt die Grenze dort bei CHF 400.',
-            'Exemple ambulatoire : si la caisse paie CHF 200 en Suisse, le plafond est de CHF 400.',
-            'Esempio ambulatoriale: se in Svizzera la cassa paga CHF 200, il limite è CHF 400.',
-            'Outpatient example: if your insurer would pay CHF 200 in Switzerland, the cap is CHF 400.',
+            'Beispiel ambulant: CHF 1’000. Vor Kostenbeteiligung zahlt CSS CHF 400, Sie CHF 600.',
+            'Exemple ambulatoire : CHF 1’000. Avant participation, CSS paie CHF 400 et vous CHF 600.',
+            'Esempio: fattura di CHF 1’000. Prima della partecipazione, CSS paga CHF 400 e lei CHF 600.',
+            'Outpatient example: CHF 1’000. Before cost sharing, CSS pays CHF 400 and you pay CHF 600.',
           )[l],
         },
       },
@@ -200,10 +238,10 @@ export const travel: FaqEntry[] = [
           max: 100,
           centre: '90%',
           caption: localized(
-            'Stationär sind höchstens 90 % der Kosten für denselben Aufenthalt in der Schweiz gedeckt.',
-            'Pour un séjour hospitalier, le plafond est de 90 % du coût du même séjour en Suisse.',
-            'Per un ricovero il limite è il 90% di quanto costerebbe lo stesso ricovero in Svizzera.',
-            'For inpatient care, the ceiling is 90% of what the same hospital stay would cost at home.',
+            'Spital: Kanton mindestens 55 %, CSS bis 45 %. Im Ausland bis 90 % der Schweizer Kosten.',
+            'Hôpital : CSS jusqu’à 45 %, le canton le reste. À l’étranger, jusqu’à 90 % du coût suisse.',
+            'Ricovero: Cantone almeno 55%, CSS fino al 45%. All’estero fino al 90% del costo svizzero.',
+            'Inpatient: canton at least 55%, CSS up to 45%. Abroad: at most 90% of the Swiss cost.',
           )[l],
         },
       },
@@ -215,10 +253,10 @@ export const travel: FaqEntry[] = [
           max: 100,
           centre: '2%',
           caption: localized(
-            'Im Kanton Zug versichert? 2026 und 2027 liegt diese Grenze bei 2 % der Schweizer Kosten.',
-            'Assuré dans le canton de Zoug ? En 2026 et 2027, ce plafond est de 2 % du coût suisse.',
-            'Nel 2026 e 2027, per gli assicurati nel Canton Zugo il limite è il 2% del costo svizzero.',
-            'Insured in canton Zug? In 2026 and 2027 this ceiling is 2% of the comparable Swiss cost.',
+            'Wohnen Sie im Kanton Zug? 2026 und 2027 liegt diese Grenze bei 2 % der Schweizer Kosten.',
+            'Domicilié dans le canton de Zoug ? En 2026 et 2027, ce plafond est de 2 % du coût suisse.',
+            'Abita nel Canton Zugo? Nel 2026 e 2027 il limite è il 2% del costo svizzero.',
+            'Live in canton Zug? In 2026 and 2027 this ceiling is 2% of the comparable Swiss cost.',
           )[l],
         },
       },
@@ -229,10 +267,10 @@ export const travel: FaqEntry[] = [
           name: 'bag',
           mark: 'question',
           caption: localized(
-            'Was über der Grenze liegt, zahlen Sie selbst. Prüfen Sie vor der Reise Ihre Zusatzdeckung.',
-            'Au-delà du plafond, vous payez la différence. Vérifiez votre couverture avant de partir.',
-            'Oltre il limite paga lei. Verifichi la copertura supplementare prima di partire.',
-            'You pay costs above the limit. Check your additional cover before you travel.',
+            'Die Grenze ist das Doppelte des Schweizer Kassenanteils. Prüfen Sie Ihre Zusatzdeckung.',
+            'Plafond : le double de la part de la CSS en Suisse. Vérifiez votre complémentaire.',
+            'Il limite è il doppio della quota CSS in Svizzera. Verifichi la sua copertura.',
+            'The limit is twice what CSS would pay in Switzerland. Check your cover before you travel.',
           )[l],
         },
       },
@@ -252,23 +290,21 @@ export const travel: FaqEntry[] = [
         cue: {
           kind: 'row',
           items: [
-            { icon: 'work', label: localized('Betrieb', 'Employeur', 'Datore', 'Employer')[l] },
+            {
+              icon: 'work',
+              label: localized('Betrieb', 'Employeur', 'Datore di lavoro', 'Employer')[l],
+            },
             {
               icon: 'insurance',
-              label: localized(
-                'Unfallschutz',
-                'Assurance-accidents',
-                'Assicurazione',
-                'Accident cover',
-              )[l],
+              label: localized('UVG', 'LAA', 'Ass. infortuni', 'Accident insurer')[l],
             },
           ],
           arrows: true,
           caption: localized(
-            'Melden Sie einen Arbeitsunfall Ihrem Arbeitgeber. Seine Unfallversicherung zahlt.',
-            'En cas d’accident au travail, prévenez votre employeur. Son assurance-accidents paie.',
-            'Per un infortunio sul lavoro avvisi il datore di lavoro. Paga il suo assicuratore LAINF.',
-            'Report a work accident to your employer. Their accident insurer covers the treatment.',
+            'Melden Sie Unfälle Ihrem Arbeitgeber. Bei UVG-Deckung zahlen Sie keine Franchise.',
+            'Signalez tout accident à votre employeur. La LAA couvre les soins sans franchise.',
+            'Segnali gli infortuni al datore di lavoro. Se interviene la LAINF, non paga la franchigia.',
+            'Report accidents to your employer. Their accident cover has no deductible.',
           )[l],
         },
       },
@@ -277,11 +313,11 @@ export const travel: FaqEntry[] = [
         cue: {
           kind: 'amount',
           icon: 'time',
-          text: '8 h',
+          text: '8',
           caption: localized(
             'Ab 8 Stunden pro Woche beim selben Arbeitgeber sind auch Freizeitunfälle versichert.',
             'Dès 8 heures par semaine chez le même employeur, les accidents de loisirs sont couverts.',
-            'Da 8 ore a settimana con lo stesso datore è coperto anche il tempo libero.',
+            'Da 8 ore settimanali con lo stesso datore è assicurato anche il tempo libero.',
             'At least 8 hours a week with the same employer? Their policy covers leisure accidents too.',
           )[l],
         },
@@ -304,13 +340,27 @@ export const travel: FaqEntry[] = [
         seconds: 6,
         cue: {
           kind: 'icon',
-          name: 'insurance',
+          name: 'health',
           mark: 'partly',
           caption: localized(
             'Ohne UVG-Schutz zahlt die Grundversicherung mit Unfalldeckung. Die Kostenbeteiligung gilt.',
             'Sans couverture LAA, la base avec risque accident paie. Vous participez aux coûts.',
-            'Senza copertura LAINF paga la base con rischio infortuni. Si partecipa ai costi.',
+            'Senza LAINF paga la base con rischio infortuni, con la consueta partecipazione ai costi.',
             'If accident insurance does not apply, basic accident cover pays, with normal cost sharing.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'icon',
+          name: 'document',
+          mark: 'question',
+          caption: localized(
+            'Voll nach UVG versichert? Mit Nachweis können Sie bei CSS die Unfalldeckung sistieren.',
+            'Entièrement couvert par la LAA ? Demandez la suspension à la CSS avec un justificatif.',
+            'Con prova della copertura LAINF completa può sospendere il rischio infortuni alla CSS.',
+            'Covered at work and at leisure? With proof, ask CSS to suspend your basic accident cover.',
           )[l],
         },
       },
@@ -345,10 +395,10 @@ export const travel: FaqEntry[] = [
             },
           ],
           caption: localized(
-            'Listet Ihr Wohnkanton das Spital für Ihre Behandlung, ist der volle Tarif gedeckt.',
-            'Si votre canton de domicile liste l’hôpital pour ce soin, le tarif entier est couvert.',
-            'Se l’ospedale è nell’elenco del suo Cantone per quella cura, è coperta la tariffa intera.',
-            'If your home canton lists the hospital for your treatment, its full tariff is covered.',
+            'Listet Ihr Kanton das Spital für die Behandlung, ist die allgemeine Abteilung gedeckt.',
+            'Si votre canton liste l’hôpital pour ce soin, la division commune est couverte.',
+            'Se il suo Cantone elenca l’ospedale per quella cura, è coperto il reparto comune.',
+            'If your home canton lists the hospital for your treatment, the general ward is covered.',
           )[l],
         },
       },
@@ -370,10 +420,35 @@ export const travel: FaqEntry[] = [
           ],
           arrows: true,
           caption: localized(
-            'Nur im Standortkanton gelistet? Bei freier Wahl gilt der Tarif des Wohnkantons als Grenze.',
-            'Si seul son canton le liste et que vous le choisissez, le surcoût est à votre charge.',
+            'Nur im Standortkanton gelistet? Bei freier Wahl zahlen Sie den Aufpreis zum Heimtarif.',
+            'Seul le canton de l’hôpital le liste ? Si vous le choisissez, le surcoût vous revient.',
             'In elenco solo nel Cantone dell’ospedale? Se lo sceglie, paga la differenza tariffaria.',
             'Listed only in its own canton? If you choose it, you pay any excess over your home tariff.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'split',
+          parts: [
+            {
+              value: 10000,
+              label: localized('Tarif 10’000', 'Tarif 10’000', 'Tariffa 10’000', 'Tariff 10’000')[
+                l
+              ],
+            },
+            {
+              value: 2000,
+              label: localized('Sie 2’000', 'Vous 2’000', 'Lei 2’000', 'You 2’000')[l],
+            },
+          ],
+          highlight: 1,
+          caption: localized(
+            'Beispiel: Tarif zu Hause CHF 10’000, gewähltes Spital CHF 12’000. Ihr Aufpreis: CHF 2’000.',
+            'Exemple : tarif cantonal CHF 10’000, hôpital choisi CHF 12’000. Différence : CHF 2’000.',
+            'Esempio: tariffa cantonale CHF 10’000, ospedale scelto CHF 12’000. Differenza: CHF 2’000.',
+            'Example: home tariff CHF 10’000, chosen hospital CHF 12’000. Your extra cost is CHF 2’000.',
           )[l],
         },
       },
@@ -394,14 +469,37 @@ export const travel: FaqEntry[] = [
       {
         seconds: 6,
         cue: {
-          kind: 'icon',
-          name: 'document',
-          mark: 'partly',
+          kind: 'row',
+          items: [
+            { icon: 'insurance', label: 'CSS', mark: 'partly' },
+            {
+              icon: 'map',
+              label: localized('Kanton', 'Canton', 'Cantone', 'Canton')[l],
+              mark: 'no',
+            },
+          ],
           caption: localized(
             'Beim Vertragsspital ohne Listeneintrag fehlt der Kantonsanteil. Klären Sie die Kosten.',
             'Pour un hôpital conventionné hors liste, le canton ne contribue pas. Vérifiez les frais.',
             'Per un ospedale convenzionato fuori elenco manca la quota cantonale. Verifichi i costi.',
             'At an unlisted hospital with an insurer contract, the canton pays no share. Check costs.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'layers',
+          layers: [
+            localized('Grundversicherung', 'Base', 'Base', 'Basic')[l],
+            localized('Zusatzversicherung', 'Complémentaire', 'Complementare', 'Supplementary')[l],
+          ],
+          highlight: 1,
+          caption: localized(
+            'Privat, halbprivat oder Tarifdifferenz? Prüfen Sie den Vertrag Ihrer Zusatzversicherung.',
+            'Privé, mi-privé ou écart de tarif ? Vérifiez les prestations de votre complémentaire.',
+            'Reparto privato, semiprivato o differenza tariffaria? Verifichi il contratto integrativo.',
+            'Private or semi-private ward, or a tariff gap? Check your supplementary policy.',
           )[l],
         },
       },
@@ -421,14 +519,8 @@ export const travel: FaqEntry[] = [
         cue: {
           kind: 'row',
           items: [
-            {
-              icon: 'phone',
-              label: localized('Erstkontakt', 'Contact', 'Contatto', 'First contact')[l],
-            },
-            {
-              icon: 'doctor',
-              label: localized('Zuweisung', 'Orientation', 'Invio', 'Referral')[l],
-            },
+            { icon: 'doctor', label: localized('Zuweisung', 'Médecin', 'Invio', 'Referral')[l] },
+            { icon: 'hospital', label: localized('Spital', 'Hôpital', 'Ospedale', 'Hospital')[l] },
           ],
           arrows: true,
           caption: localized(
@@ -474,10 +566,37 @@ export const travel: FaqEntry[] = [
           name: 'approval',
           mark: 'question',
           caption: localized(
-            'Kein Spital auf Ihrer kantonalen Liste bietet die Behandlung? Kostengutsprache einholen.',
-            'Soin indisponible dans les hôpitaux de votre liste cantonale ? Demandez la garantie avant.',
-            'Cura non disponibile negli ospedali del suo elenco cantonale? Chieda prima la garanzia.',
-            'Care unavailable at hospitals on your home canton’s list? Obtain a cost guarantee first.',
+            'Das Spital holt meist die Kostengutsprache ein. Fragen Sie vor dem Eintritt nach.',
+            'L’hôpital demande en général la garantie. Avant l’entrée, vérifiez si elle a été accordée.',
+            'Di solito l’ospedale chiede la garanzia. Prima del ricovero verifichi se è stata concessa.',
+            'The hospital usually asks for a cost guarantee. Check for approval before admission.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'amount',
+          icon: 'hospital',
+          text: 'CHF 15',
+          caption: localized(
+            'Meist zahlen Sie Franchise, Selbstbehalt und CHF 15 Spitalbeitrag pro Tag.',
+            'En général : franchise, quote-part et contribution hospitalière de CHF 15 par jour.',
+            'Di regola paga franchigia, aliquota percentuale e CHF 15 al giorno per la degenza.',
+            'You usually pay your deductible, co-payment and a hospital contribution of CHF 15 a day.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'icon',
+          name: 'family',
+          caption: localized(
+            'Kein Tagesbeitrag: unter 18, in Ausbildung bis 25 oder für Leistungen bei Mutterschaft.',
+            'Exemptions : moins de 18 ans, formation jusqu’à 25 ans et prestations de maternité.',
+            'Nessuna quota giornaliera: minori di 18 anni, in formazione fino a 25 anni e maternità.',
+            'No daily charge for under-18s, students and trainees up to 25, or maternity care.',
           )[l],
         },
       },
@@ -537,24 +656,24 @@ export const travel: FaqEntry[] = [
             },
           ],
           caption: localized(
-            'Die Klinik muss für Ihre Reha zugelassen sein. Das Team beantragt die Kostengutsprache.',
-            'La clinique doit être admise pour ces soins. L’équipe demande l’accord de la caisse.',
-            'Serve una clinica autorizzata per queste cure. L’équipe chiede la garanzia alla cassa.',
-            'The clinic must be approved for your rehab. Your care team asks the insurer for approval.',
+            'Reha in einer gelisteten Klinik: Das Behandlungsteam holt vorab die Kostengutsprache ein.',
+            'La clinique doit être listée pour ces soins. L’équipe demande la garantie avant le séjour.',
+            'La clinica deve essere in elenco per la sua riabilitazione. L’équipe chiede la garanzia.',
+            'Your clinic must be listed for this rehab. Your care team seeks approval in advance.',
           )[l],
         },
       },
       {
         seconds: 6,
         cue: {
-          kind: 'icon',
-          name: 'bill',
-          mark: 'partly',
+          kind: 'amount',
+          icon: 'hospital',
+          text: 'CHF 15',
           caption: localized(
-            'Bei genehmigter Reha zahlen Sie die gleiche Kostenbeteiligung wie im Spital.',
-            'Si le séjour est accepté, vous payez la participation habituelle d’une hospitalisation.',
-            'Se il ricovero è approvato, paga la consueta partecipazione ai costi ospedalieri.',
-            'Once approved, your usual hospital cost sharing applies.',
+            'Bei genehmigter Reha gelten in der Regel Franchise, Selbstbehalt und CHF 15 pro Spitaltag.',
+            'Séjour accepté : en général, franchise, quote-part et CHF 15 par jour d’hospitalisation.',
+            'Ricovero approvato: di regola franchigia, aliquota percentuale e CHF 15 al giorno.',
+            'Approved rehab usually means a deductible, co-payment and CHF 15 per hospital day.',
           )[l],
         },
       },
@@ -569,6 +688,20 @@ export const travel: FaqEntry[] = [
             'Un simple séjour de repos n’est pas couvert par l’assurance de base.',
             'Un soggiorno di solo riposo non è coperto dall’assicurazione di base.',
             'Basic insurance does not cover a stay purely for rest and recovery.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'amount',
+          icon: 'water',
+          text: 'CHF 10',
+          caption: localized(
+            'Verordnete Badekur im anerkannten Heilbad: CHF 10 pro Tag, höchstens 21 Tage pro Jahr.',
+            'Cure prescrite en station thermale admise : CHF 10 par jour, jusqu’à 21 jours par an.',
+            'Cura prescritta in un centro termale ammesso: CHF 10 al giorno, fino a 21 giorni l’anno.',
+            'Prescribed spa treatment at an approved centre: CHF 10 a day for up to 21 days per year.',
           )[l],
         },
       },
@@ -630,7 +763,7 @@ export const travel: FaqEntry[] = [
           kind: 'row',
           items: [
             { icon: 'doctor', label: localized('Arztpraxis', 'Médecin', 'Medico', 'Doctor')[l] },
-            { icon: 'insurance', label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l] },
+            { icon: 'insurance', label: 'CSS' },
           ],
           arrows: true,
           caption: localized(
@@ -655,6 +788,23 @@ export const travel: FaqEntry[] = [
           )[l],
         },
       },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'layers',
+          layers: [
+            localized('Grundversicherung', 'Base', 'Base', 'Basic')[l],
+            localized('Zusatzversicherung', 'Complémentaire', 'Complementare', 'Supplementary')[l],
+          ],
+          highlight: 1,
+          caption: localized(
+            'Manche Zusatzpolicen zahlen an geplante Behandlungen im Ausland. Prüfen Sie Ihren Vertrag.',
+            'Des complémentaires couvrent des soins planifiés à l’étranger. Vérifiez votre contrat.',
+            'Alcune polizze integrative coprono cure programmate all’estero. Verifichi il contratto.',
+            'Some supplementary policies help pay for planned care abroad. Check your contract.',
+          )[l],
+        },
+      },
     ],
   },
   {
@@ -667,31 +817,16 @@ export const travel: FaqEntry[] = [
     ),
     steps: (l) => [
       {
-        seconds: 6,
-        cue: {
-          kind: 'donut',
-          parts: [{ value: 1 }, { value: 1 }],
-          highlight: 0,
-          centre: '50%',
-          caption: localized(
-            'Rettung in der Schweiz bei ernster Gefahr: Die Grundversicherung übernimmt die Hälfte.',
-            'Pour un sauvetage en Suisse en cas de danger grave, l’assurance de base paie la moitié.',
-            'Per un salvataggio in Svizzera in caso di grave pericolo, la base paga la metà.',
-            'For a rescue from serious danger in Switzerland, basic insurance covers half the cost.',
-          )[l],
-        },
-      },
-      {
         seconds: 5,
         cue: {
           kind: 'amount',
           icon: 'shield',
           text: 'CHF 5’000',
           caption: localized(
-            'Für solche Rettungen zahlt die Kasse höchstens CHF 5’000 pro Kalenderjahr.',
-            'Pour ces sauvetages, la caisse verse au maximum CHF 5’000 par année civile.',
-            'Per questi salvataggi la cassa paga al massimo CHF 5’000 per anno civile.',
-            'For these rescues, the insurer pays up to CHF 5’000 per calendar year.',
+            'Rettung in der Schweiz bei ernster Gefahr: 50 % der Kosten, höchstens CHF 5’000 pro Jahr.',
+            'Sauvetage en Suisse en cas de danger grave : 50 % des frais, au plus CHF 5’000 par an.',
+            'Salvataggio in Svizzera per grave pericolo: 50% dei costi, fino a CHF 5’000 l’anno.',
+            'Rescue from serious danger in Switzerland: 50% of the cost, up to CHF 5’000 a year.',
           )[l],
         },
       },
@@ -700,15 +835,18 @@ export const travel: FaqEntry[] = [
         cue: {
           kind: 'split',
           parts: [
-            { value: 1000, label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l] },
-            { value: 1000, label: localized('Rest', 'Solde', 'Resto', 'Balance')[l] },
+            { value: 1000, label: 'CSS 1’000' },
+            {
+              value: 1000,
+              label: localized('Sie 1’000', 'Vous 1’000', 'Lei 1’000', 'You 1’000')[l],
+            },
           ],
           highlight: 0,
           caption: localized(
-            'Beispiel: Erste Rettung, CHF 2’000. Vor Kostenbeteiligung zahlt die Kasse CHF 1’000.',
-            'Exemple : premier sauvetage, CHF 2’000. La moitié fait CHF 1’000 avant participation.',
-            'Esempio: primo salvataggio, CHF 2’000. La metà è CHF 1’000 prima della partecipazione.',
-            'Example: first rescue, CHF 2’000. Before cost sharing, the insurer pays CHF 1’000.',
+            'Beispiel: Erste Rettung im Jahr, CHF 2’000. CSS übernimmt 50 % vor Kostenbeteiligung.',
+            'Exemple : premier sauvetage de l’année, CHF 2’000. CSS paie 50 % avant participation.',
+            'Esempio: primo salvataggio annuo, CHF 2’000. CSS paga il 50% prima della partecipazione.',
+            'Example: first rescue this year, CHF 2’000. CSS covers 50% before cost sharing.',
           )[l],
         },
       },
@@ -719,10 +857,10 @@ export const travel: FaqEntry[] = [
           icon: 'medical',
           text: 'CHF 500',
           caption: localized(
-            'Medizinisch nötiger Spezialtransport zur Behandlung: 50 %, höchstens CHF 500 pro Jahr.',
-            'Transport spécial nécessaire pour se faire soigner : 50 %, au plus CHF 500 par an.',
-            'Trasporto speciale necessario per le cure: 50%, al massimo CHF 500 l’anno.',
-            'For medically necessary special transport to treatment: 50%, up to CHF 500 a year.',
+            'Medizinisch nötiger Krankentransport, etwa per Ambulanz: 50 %, bis CHF 500 pro Jahr.',
+            'Transport médicalement nécessaire, p. ex. en ambulance : 50 %, au plus CHF 500 par an.',
+            'Trasporto medicalmente necessario, ad es. in ambulanza: 50%, al massimo CHF 500 l’anno.',
+            'Medically necessary patient transport, such as an ambulance: 50%, up to CHF 500 a year.',
           )[l],
         },
       },
@@ -737,6 +875,20 @@ export const travel: FaqEntry[] = [
             'Le rapatriement n’est pas couvert par la base. Vérifiez votre assurance voyages.',
             'Il rimpatrio non è coperto dalla base. Verifichi la sua assicurazione viaggi.',
             'Basic insurance does not cover repatriation from abroad. Check your travel policy.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'icon',
+          name: 'accident',
+          mark: 'yes',
+          caption: localized(
+            'Bei UVG-Schutz sind nötige Rettungen und Krankentransporte in der Schweiz gedeckt.',
+            'Si la LAA s’applique, elle couvre les sauvetages et transports nécessaires en Suisse.',
+            'Se si applica la LAINF, questa copre i salvataggi e i trasporti necessari in Svizzera.',
+            'If accident insurance applies, it covers necessary rescue and transport in Switzerland.',
           )[l],
         },
       },
@@ -789,15 +941,39 @@ export const travel: FaqEntry[] = [
         cue: {
           kind: 'row',
           items: [
-            { icon: 'insurance', label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l] },
+            {
+              icon: 'home',
+              label: localized('Spitex', 'Domicile', 'A domicilio', 'At home')[l],
+              amount: '15.35',
+            },
+            {
+              icon: 'clinic',
+              label: localized('Pflegeheim', 'EMS', 'Casa di cura', 'Care home')[l],
+              amount: '23',
+            },
+          ],
+          caption: localized(
+            'Ihr Pflegebeitrag pro Tag: zu Hause höchstens CHF 15.35, im Heim höchstens CHF 23.',
+            'Votre part des soins par jour : au plus CHF 15.35 à domicile ou CHF 23 en EMS.',
+            'Quota giornaliera per le cure: al massimo CHF 15.35 a domicilio o CHF 23 in casa di cura.',
+            'Daily care contribution: up to CHF 15.35 at home or CHF 23 in a nursing home.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'row',
+          items: [
+            { icon: 'insurance', label: 'CSS' },
             { icon: 'person', label: localized('Sie', 'Vous', 'Lei', 'You')[l] },
             { icon: 'map', label: localized('Kanton', 'Canton', 'Cantone', 'Canton')[l] },
           ],
           caption: localized(
-            'Ihr Pflegebeitrag ist begrenzt. Die Restkosten tragen Kanton oder Gemeinde.',
-            'Votre contribution aux soins est plafonnée. Le canton ou la commune finance le solde.',
-            'La sua quota per le cure ha un limite. Il Cantone o il Comune copre i costi residui.',
-            'Your care contribution is capped. The canton or municipality covers the remaining costs.',
+            'Franchise und Selbstbehalt auf dem CSS-Anteil. Kanton oder Gemeinde zahlen den Rest.',
+            'Franchise et quote-part sur la part de la CSS. Le canton ou la commune finance le solde.',
+            'Franchigia e aliquota percentuale sulla quota CSS. Cantone o Comune pagano il residuo.',
+            'Deductible and co-payment apply to CSS’s share. The canton or municipality funds the rest.',
           )[l],
         },
       },
@@ -808,9 +984,12 @@ export const travel: FaqEntry[] = [
           items: [
             {
               mark: 'no',
-              label: localized('Haushaltshilfe', 'Aide ménagère', 'Aiuto domestico', 'Housework')[
-                l
-              ],
+              label: localized(
+                'Haushaltshilfe',
+                'Aide ménagère',
+                'Aiuto domestico',
+                'Housekeeping help',
+              )[l],
             },
             {
               mark: 'no',
@@ -827,6 +1006,20 @@ export const travel: FaqEntry[] = [
             'L’aide ménagère ainsi que les repas et le logement en EMS sont en général à votre charge.',
             'L’aiuto domestico e il vitto e alloggio in casa di cura sono di regola a suo carico.',
             'You generally pay for help with housework and for room and meals in a nursing home.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'icon',
+          name: 'wallet',
+          mark: 'question',
+          caption: localized(
+            'Kost und Logis zu teuer? Prüfen Sie Ihren Anspruch auf Ergänzungsleistungen.',
+            'Repas et logement trop chers ? Vérifiez votre droit aux prestations complémentaires.',
+            'Vitto e alloggio troppo cari? Verifichi il diritto alle prestazioni complementari.',
+            'If you cannot afford room and meals, check whether you qualify for supplementary benefits.',
           )[l],
         },
       },
