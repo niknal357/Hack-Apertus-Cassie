@@ -37,6 +37,7 @@ flowchart LR
 
 - **Browser:** captures the microphone, decides when an utterance starts and ends, sends it as a 16 kHz mono WAV, plays the answer sentence by sentence and draws the pictures. It never calls a model or a speech service itself.
 - **Python service:** one file, `backend/main.py`. It also serves the built frontend, so one address is enough.
+- **Text-to-speech:** the legacy engine uses ElevenLabs by default. `TTS=css-tts` makes it the local css-tts voice (Qwen3-TTS), which speaks German answers in the connection's dialect (`dialect.py`).
 - **Speech-to-text:** an open Whisper model that runs inside the Python service by default. `STT=elevenlabs` uses the ElevenLabs cloud instead.
 - **Outside services:** text-to-speech and the language model. Only the Python service talks to them.
 

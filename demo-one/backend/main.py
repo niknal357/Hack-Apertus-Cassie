@@ -12,7 +12,9 @@ Speech-to-text runs locally with open weights (stt_local.py): Flix-AI/flix-swiss
 Swiss German audio in, Standard German text out, one encoder pass per utterance; mlx-whisper on a Mac, faster-whisper
 elsewhere (GPU, else CPU). Loaded and warmed up at server start.
 STT=elevenlabs switches it to the ElevenLabs cloud API instead (explicit opt-in, e.g. without a GPU).
-Text-to-speech is still ElevenLabs (closed cloud API, development stand-in).
+Text-to-speech of the legacy engine is ElevenLabs (closed cloud API, development stand-in) by default. TTS=css-tts makes it
+the team's local css-tts service (Qwen3-TTS, open weights) on TTS_URL: German answers are shown in Standard German and
+spoken in the caller's Swiss German dialect (dialect.py); other languages then have captions only.
 Audio and transcripts are never written to disk or to the log.
 """
 from __future__ import annotations
@@ -39,6 +41,7 @@ import numpy as np
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
 
+import dialect
 import stt_local
 from calc_speech import calc_sentences, compare_sentences, year_so_far
 from privacy import NOTICE, redact
@@ -64,6 +67,9 @@ ELEVEN_VOICE = os.environ.get("ELEVENLABS_VOICE_ID", "rf6om1hG105SScFBBLVW")
 TTS_MODEL = os.environ.get("ELEVENLABS_TTS_MODEL", "eleven_flash_v2_5")
 STT_MODEL = os.environ.get("ELEVENLABS_STT_MODEL", "scribe_v1")
 STT = os.environ.get("STT", "").strip().lower()  # "elevenlabs" = cloud STT (opt-in); anything else = local Whisper
+TTS = os.environ.get("TTS", "").strip().lower()  # "css-tts" = local dialect voice for the legacy engine (opt-in); anything else = ElevenLabs
+TTS_URL = os.environ.get("TTS_URL", "http://127.0.0.1:8020").rstrip("/")
+MIME = "audio/wav" if TTS == "css-tts" else "audio/mpeg"  # what the legacy engine's `say` carries
 TTS_SPEED = min(1.2, max(0.7, float(os.environ.get("TTS_SPEED", "1.2"))))  # ElevenLabs allows 0.7 to 1.2
 LLM_BASE_URL = os.environ.get("LLM_BASE_URL", "http://127.0.0.1:18173/v1").rstrip("/")
 LLM_API_KEY = os.environ.get("LLM_API_KEY", "local")
@@ -711,13 +717,55 @@ async def stt_elevenlabs(audio: bytes, mime: str) -> tuple[str, str]:
     return (d.get("text") or "").strip(), ISO3.get(code, code if len(code) == 2 else "")
 
 
-async def tts(text: str, lang: str = "") -> str | None:
+tts_lock = asyncio.Lock()  # one sentence at a time, in order: css-tts finishes whatever it was sent, even for a cancelled turn
+
+
+async def to_dialect(text: str, d: str) -> str | None:
+    """None = say it in Standard German: the translation failed, took too long or changed a fact."""
+    fixed = dialect.spec(d)["phrases"]  # the legal notice must not depend on a model, and the fillers save a request each
+    if text in fixed:
+        return fixed[text]
+    try:
+        out = await asyncio.wait_for(llm_text("apertus", "fast", dialect.system(d), dialect.messages(text, d), 250), 4)
+        if not dialect.same_facts(text, out, d):
+            print("dialect dropped: the translation changed a number, a negation or the length")
+            return None
+        return dialect.spell_numbers(dialect.swap_leftovers(out, d), d)
+    except Exception as e:
+        print("dialect failed:", repr(e)[:200])
+        return None
+
+
+def speak(text: str, lang: str, d: str) -> Awaitable[str | None]:
+    """tts with the dialect only in css-tts mode, so stand-ins of tts(text, lang) in the tests keep working."""
+    return tts(text, lang, d) if TTS == "css-tts" else tts(text, lang)
+
+
+async def tts(text: str, lang: str = "", d: str = "be") -> str | None:
+    if TTS == "css-tts":
+        return await tts_css(text, lang, d)
     body = {"text": text, "model_id": TTS_MODEL, "voice_settings": {"speed": TTS_SPEED}}
     if lang in ("de", "fr", "it", "en"):
         body["language_code"] = lang
     try:
         r = await http.post(f"https://api.elevenlabs.io/v1/text-to-speech/{ELEVEN_VOICE}",
                             params={"output_format": "mp3_44100_64"}, headers={"xi-api-key": ELEVEN_KEY}, json=body)
+        r.raise_for_status()
+        return base64.b64encode(r.content).decode()
+    except Exception as e:  # captions still work without audio
+        print("TTS failed:", repr(e)[:200])
+        return None
+
+
+async def tts_css(text: str, lang: str, d: str) -> str | None:
+    if (lang or guess_lang(text)) != "de":
+        return None  # shortcut: captions only, css-tts would say German numbers in fr/it/en; lift when it speaks them
+    try:
+        spoken = await to_dialect(text, d)
+        async with tts_lock:
+            # "dialect" decides how css-tts says numbers. No seed: it then writes no answer to its disk cache.
+            r = await http.post(f"{TTS_URL}/speak", json={"text": dialect.for_voice(spoken) if spoken else text,
+                                                         "dialect": bool(spoken), "stream": False})
         r.raise_for_status()
         return base64.b64encode(r.content).decode()
     except Exception as e:  # captions still work without audio
@@ -811,6 +859,7 @@ class Session:
     """The legacy engine. Speculative snapshots (`final: false`) are only stored; nothing runs before commit."""
     name = "legacy"
     sends_transcript = True  # run_turn sends the redacted transcript itself
+    dialect = "be"  # set by make_engine; only the css-tts voice uses it
 
     def __init__(self, send):
         """send: an async `send(**msg)`, or (older tests) a WebSocket-like object with `send_text`."""
@@ -940,11 +989,11 @@ class Session:
 
     async def say_fast(self, turn: int, said: str, out: dict) -> None:
         """The instant phrase, unless the answer is already speaking (the deep layer no longer waits for it)."""
-        audio = await tts(said, self.lang)
+        audio = await speak(said, self.lang, self.dialect)
         if out.get("deep_spoken"):
             return  # too late: a thinking phrase after the first answer sentence would sound wrong
         out["fast"] = said
-        await self.send(type="say", turn=turn, layer="fast", seq=0, text=said, mime="audio/mpeg", audio=audio)
+        await self.send(type="say", turn=turn, layer="fast", seq=0, text=said, mime=MIME, audio=audio)
 
     @staticmethod
     async def before_deep_say(out: dict, fast_task: asyncio.Task | None) -> None:
@@ -956,13 +1005,13 @@ class Session:
     async def say_fixed(self, turn: int, sentences: list[str], lang: str, out: dict, fast_task: asyncio.Task | None = None) -> None:
         """Speak finished sentences, no model involved: for what must be exactly right."""
         self.cut = None
-        audio = [asyncio.create_task(tts(s, lang)) for s in sentences]
+        audio = [asyncio.create_task(speak(s, lang, self.dialect)) for s in sentences]
         try:
             for seq, (sentence, task) in enumerate(zip(sentences, audio), 1):
                 voice = await task
                 await self.before_deep_say(out, fast_task)
                 out["deep"] = (out.get("deep", "") + " " + sentence).strip()
-                await self.send(type="say", turn=turn, layer="deep", seq=seq, text=sentence, mime="audio/mpeg", audio=voice)
+                await self.send(type="say", turn=turn, layer="deep", seq=seq, text=sentence, mime=MIME, audio=voice)
         finally:
             for task in audio:
                 task.cancel()
@@ -1135,7 +1184,7 @@ class Session:
                 sentence, audio_task = item
                 audio = await audio_task
                 await self.before_deep_say(out, fast_task)
-                await self.send(type="say", turn=turn, layer="deep", seq=seq, text=sentence, mime="audio/mpeg", audio=audio)
+                await self.send(type="say", turn=turn, layer="deep", seq=seq, text=sentence, mime=MIME, audio=audio)
                 seq += 1
 
         emit_task = asyncio.create_task(emitter())
@@ -1147,10 +1196,10 @@ class Session:
                 while m := next((x for x in SENT_END.finditer(buf) if x.start() >= 20), None):
                     sentence, buf = buf[: m.start()].strip(), buf[m.end():]
                     out["deep"] = (out.get("deep", "") + " " + sentence).strip()
-                    queue.put_nowait((sentence, asyncio.create_task(tts(sentence, lang))))
+                    queue.put_nowait((sentence, asyncio.create_task(speak(sentence, lang, self.dialect))))
             if buf.strip():
                 out["deep"] = (out.get("deep", "") + " " + buf.strip()).strip()
-                queue.put_nowait((buf.strip(), asyncio.create_task(tts(buf.strip(), lang))))
+                queue.put_nowait((buf.strip(), asyncio.create_task(speak(buf.strip(), lang, self.dialect))))
             queue.put_nowait(None)
             await emit_task
             await ui_task
@@ -1255,6 +1304,9 @@ ENGINES = ("legacy", "harness")
 DEFAULT_ENGINE = os.environ.get("ENGINE", "legacy").strip().lower()
 DIALECTS = ("ag", "be", "bs", "gr", "lu", "sg", "vs", "zh")
 DEFAULT_DIALECT = os.environ.get("DIALECT", "be").strip().lower()
+if TTS == "css-tts":
+    for _d in DIALECTS:
+        dialect.check(_d)  # a broken dialect file stops the start instead of failing mid-answer
 # The caller has paused but probably goes on: "und", "aber", "äh", a number at the end ("die Rechnung ist 300 ...").
 GOES_ON = re.compile(r"(\b(und|aber|oder|also|dass|wenn|weil|ob|mit|von|für|plus|äh|ähm|eh|hm|et|mais|ou|euh|e|ma|o|and|but|or|uh|um)|\d|,)\W*$", re.I)
 
@@ -1276,7 +1328,7 @@ def make_engine(name: str, send, mode: str, dialect: str, profile_token: str | N
         import bridge  # worker C's module, next to this file
         return bridge.create_engine(send, {"dialect": dialect, "profile_token": profile_token})
     s = Session(send)
-    s.mode = mode
+    s.mode, s.dialect = mode, dialect
     return s
 
 
@@ -1302,6 +1354,8 @@ class Connection:
 
     def ready(self) -> dict:
         tts_name = f"ElevenLabs {TTS_MODEL}" if self.engine_name == "legacy" else "dialect voice (Piper)"
+        if self.engine_name == "legacy" and TTS == "css-tts":
+            tts_name = f"css-tts Qwen3-TTS 1.7B (local, {dialect.spec(self.dialect)['name']})"
         return dict(type="ready", modes=MODELS, stt=stt_name(), tts=tts_name, mode=self.mode,
                     engine=self.engine_name, engines=list(ENGINES), dialect=self.dialect)
 
@@ -1419,9 +1473,10 @@ class Connection:
                 # dialect engine: the disclosure in the caller's dialect, or the text alone; never Standard German audio
                 audio = await self.engine.intro_audio(INTRO_TEXT + " Wie kann ich Ihnen helfen?")
             else:
-                if "de" not in _intro_audio:
-                    _intro_audio["de"] = await tts(INTRO_SPOKEN, "de")
-                audio = _intro_audio["de"]
+                key = self.dialect if TTS == "css-tts" else "de"  # css-tts says it in the caller's dialect
+                if key not in _intro_audio or (TTS == "css-tts" and not _intro_audio[key]):  # the local voice may still be loading
+                    _intro_audio[key] = await speak(INTRO_SPOKEN, "de", self.dialect)
+                audio = _intro_audio[key]
             await self.send(type="intro", text=INTRO_TEXT, audio=audio)
         elif kind == "client_log":
             print(time.strftime("%H:%M:%S"), "client:", str(msg.get("message"))[:500])

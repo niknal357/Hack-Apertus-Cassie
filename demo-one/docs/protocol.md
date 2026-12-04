@@ -12,7 +12,7 @@ The server has two engines behind one interface (`Engine` in `main.py`). The bro
 
 | Engine | What answers | What the caller hears |
 | --- | --- | --- |
-| `legacy` | The small model says a short thinking phrase, the large model answers from the knowledge base; amounts in code | Standard German, French, Italian or English (ElevenLabs, MP3) |
+| `legacy` | The small model says a short thinking phrase, the large model answers from the knowledge base; amounts in code | Standard German, French, Italian or English (ElevenLabs, MP3). With `TTS=css-tts`: German spoken in the connection's dialect by css-tts (WAV), other languages captions only |
 | `harness` | `css_harness` (Samuel's harness) through `bridge.py`; the 70B works in Standard German, code calculates, checks run | Only dialect: prepared dialect sentences or translated ones, Piper voice (WAV) |
 
 If `bridge.py` cannot be loaded, the server says so with an `error` and stays on `legacy`.

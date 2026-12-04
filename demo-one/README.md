@@ -77,6 +77,8 @@ Measured on the shared M4 (16 GB, other jobs running), 2 to 5 s Piper dialect qu
 
 `ENGINE=harness` (or the DEV sheet, or `?engine=harness` in the address) answers with Samuel's `css_harness` through `backend/bridge.py`, in the caller's dialect (`DIALECT`, default `be`, or the dialect chips in the DEV sheet). `ENGINE=legacy` (default) is the engine described above. See [docs/protocol.md](docs/protocol.md#engines).
 
+**Dialect voice for the legacy engine (opt-in).** With `TTS=css-tts` the legacy engine speaks through the team's local css-tts service (`css-tts/`, Qwen3-TTS voice clone, `TTS_URL`) instead of ElevenLabs. German answers are still shown in Standard German. For the voice, Apertus translates each sentence into the dialect chosen for the connection (ag be bs gr lu sg vs zh: `backend/dialect.py`, one file per dialect in `backend/dialects/`). A guard falls back to the Standard German sentence when the translation changes a number or a negation, fails or takes longer than 4 s. `dialect.for_voice` respells "ch" for the voice only ("Chind" as "chind", "ich" with a Cyrillic "х"), because the voice reads dialect spelling by Standard German and English rules. Nobody sees that spelling. French, Italian and English answers have captions but no voice in this mode. Without `TTS=css-tts` nothing changes.
+
 ## Fixed replies and personal numbers
 
 **Personal numbers:** `backend/privacy.py` removes AHV, insurance, phone and other long numbers and email addresses from the recognised text before any language model, the screen or the conversation history gets it. The assistant then says so in a fixed sentence and still answers the question. It works by rules, so names, birth dates and health details are **not** removed, and the audio itself still reaches the speech-to-text.
@@ -101,6 +103,8 @@ Keys and settings go into `demo-one/.env` (git-ignored, never commit it). The ba
 | `CLAUDE_FAST_MODEL`, `CLAUDE_DEEP_MODEL` | no | `claude-haiku-5-5`, `claude-sonnet-5-5` | Models of Claude mode |
 | `ELEVENLABS_VOICE_ID` | no | `rf6om1hG105SScFBBLVW` | Voice |
 | `ELEVENLABS_TTS_MODEL`, `ELEVENLABS_STT_MODEL` | no | `eleven_flash_v2_5`, `scribe_v1` | Speech models |
+| `TTS` | no | ElevenLabs | `css-tts` makes the legacy engine speak through the local css-tts service in the connection's dialect |
+| `TTS_URL` | no | `http://127.0.0.1:8020` | Address of the css-tts service (with `TTS=css-tts`) |
 | `TTS_SPEED` | no | `1.2` | Speaking rate, 0.7 to 1.2 (1.2 is the fastest ElevenLabs allows) |
 
 `LLM_NAME`, `LLM_BASE_URL` and `LLM_API_KEY` are the names the hackathon template asks for.
@@ -139,6 +143,10 @@ demo-one/
     replies.py              fixed replies: emergencies, changing the franchise, pregnancy
     calc_speech.py          the spoken sentences for a calculation or a franchise comparison
     test_stt.py             self-check of the speech-to-text
+    dialect.py, dialects/   Standard German to Swiss German for the css-tts voice (TTS=css-tts), one file per dialect
+    test_tts.py             self-check of the css-tts voice path, no model needed
+    try_dialects.py         sample clips of every dialect from the css-tts voice, written down by the speech-to-text
+    reference_speech.py     scores real speakers of every dialect the same way, to compare with
     test_privacy.py, test_replies.py, test_calc_speech.py   self-checks of the three files above, no model needed
     eval/                   answer test: the 10 official and 24 own questions against the live models (see its README)
     restart.sh              restarts the backend (Git Bash on Windows)
