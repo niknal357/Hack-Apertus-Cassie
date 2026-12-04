@@ -1,3 +1,4 @@
+<!-- Verbatim copy of https://github.com/HackApertus/basel-css/blob/e1cdcaea533198d7b47ff3116fff620ac8f510e7/README.md (fetched 2026-12-04). Do not edit; see README.md in this folder. -->
 # Hack Apertus Basel — Challenge Partner: CSS
 
 `team name`
