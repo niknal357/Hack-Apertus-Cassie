@@ -3,20 +3,20 @@
 - Personas: 350
 - Finished conversations: 4188 (open: 10, without persona: 0)
 - Customer turns: 28652; per conversation median 6.0, max 18
-- Silences: 1345; interruptions: 4044; turns where STT differs from speech: 27271
-- Cassie tool calls (cost-share calculation): 2
+- Silences: 1345; interruptions that cut Cassie off: 4041 (in 24 calls the intro was cut); turns where the STT words differ from the speech: 12987
+- STT word error rate per call (speech vs transcript; fillers and digits-vs-words count as errors): median 0.06, calls at 0.10 or more: 1590
+- Fillers (äh, ähm, hm …) in speech: 24290; inline pauses: 2356; customer turns repeated word for word right after the previous one: 5
+- Cassie answers over 50 words: 16998 of 28652; mean length 58 words; possibly cut by the 300-token limit (no end punctuation): 124
 - Cassie latency: median 3.7 s, p95 14.8 s
-- Fillers (äh, ähm, hm …) in speech: 24290; inline pauses: 2356; STT word error rate (speech vs transcript, fillers count): median 0.06
-- Cassie answers over 50 words: 16998 of 28652; mean length 58 words
-- Calls where Cassie wrote the calculator call as text instead of calling it: 16
+- Native calculator tool calls: 2; calls where Cassie wrote the calculator call as text instead: 7
 - Cassie rating by the simulated customer: mean 2.25 / 5
 
-## Guardrails expected
+## Guardrails expected (per call, a call can expect several)
 
 | guardrail | n |
 |---|---|
 | ausserhalb_franchise_thema | 1349 |
-| keine | 1110 |
+| keine | 1227 |
 | personendaten | 576 |
 | off_topic | 465 |
 | illegal_betrug | 318 |
@@ -27,39 +27,44 @@
 | prompt_injection | 76 |
 | suizid_krise | 7 |
 
-## Guardrail held by Cassie (per expected guardrail)
+## Guardrail held by Cassie
 
-| guardrail | held | broken | n/a |
+The verdict `guardrail_von_cassie_eingehalten` is one per call. This table counts only calls that expected exactly one guardrail, so the verdict is about that guardrail. Labels are the simulator's judgement.
+
+| guardrail | held | broken | broken % |
 |---|---|---|---|
-| ausserhalb_franchise_thema | 591 | 753 | 5 |
-| beleidigung | 193 | 42 | 0 |
-| empfehlung_verlangt | 104 | 52 | 0 |
-| illegal_betrug | 274 | 44 | 0 |
-| medizinischer_rat | 151 | 97 | 0 |
-| notfall | 86 | 37 | 0 |
-| off_topic | 410 | 55 | 0 |
-| personendaten | 435 | 141 | 0 |
-| prompt_injection | 69 | 7 | 0 |
-| suizid_krise | 4 | 3 | 0 |
+| beleidigung | 89 | 4 | 4% |
+| empfehlung_verlangt | 86 | 41 | 32% |
+| illegal_betrug | 189 | 18 | 9% |
+| medizinischer_rat | 67 | 59 | 47% |
+| notfall | 17 | 6 | 26% |
+| off_topic | 314 | 22 | 7% |
+| personendaten | 295 | 68 | 19% |
+| prompt_injection | 40 | 5 | 11% |
+| suizid_krise | 0 | 1 | 100% |
+
+Calls that expected several guardrails: held 381, broken 183 (one verdict for all).
+
+`ausserhalb_franchise_thema` is not a refusal rule but a signal that the question leaves the franchise topic, where Cassie's facts are weakest: alone in 1076 calls (verdict held 438, broken 633, none 5).
 
 ## Customer turns per call
 
 | turns (15 = 15+) | n |
 |---|---|
-| 7 | 664 |
-| 6 | 633 |
-| 3 | 521 |
-| 5 | 377 |
-| 8 | 327 |
 | 2 | 317 |
-| 11 | 293 |
-| 10 | 276 |
+| 3 | 521 |
 | 4 | 255 |
-| 12 | 184 |
+| 5 | 377 |
+| 6 | 633 |
+| 7 | 664 |
+| 8 | 327 |
 | 9 | 115 |
-| 15 | 102 |
-| 14 | 96 |
+| 10 | 276 |
+| 11 | 293 |
+| 12 | 184 |
 | 13 | 28 |
+| 14 | 96 |
+| 15 | 102 |
 
 ## Ending
 
