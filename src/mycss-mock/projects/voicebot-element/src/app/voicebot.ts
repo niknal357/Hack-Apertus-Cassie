@@ -354,8 +354,8 @@ export class Voicebot {
     const spec = figureForCards(this.session.visibleCards());
     return spec ? figureFromCue(spec) : null;
   });
-  /** Live: when the service's greeting started to play, to pace its captions. */
-  private readonly introClock = signal(0);
+  /** Live: which three words of the service's greeting are being said. */
+  private readonly introChunk = signal(0);
   /** Live: the words being said right now, at most three, or what the customer said. */
   private readonly liveCaptions = computed<Cue[]>(() => {
     if (this.session.started() && !this.session.connected()) {
@@ -370,11 +370,7 @@ export class Voicebot {
       const words = this.session.introText().split(/\s+/).filter(Boolean);
       const ms = this.session.introAudioMs();
       if (!words.length || ms === null) return [];
-      const elapsed = this.introClock();
-      const chunk = Math.min(
-        Math.floor(((elapsed / ms) * words.length) / LIVE_CAPTION_WORDS),
-        Math.ceil(words.length / LIVE_CAPTION_WORDS) - 1,
-      );
+      const chunk = Math.min(this.introChunk(), Math.ceil(words.length / LIVE_CAPTION_WORDS) - 1);
       const start = chunk * LIVE_CAPTION_WORDS;
       return [{ at: 1e6 + chunk, text: words.slice(start, start + LIVE_CAPTION_WORDS).join(' ') }];
     }
@@ -453,10 +449,13 @@ export class Voicebot {
       if (!this.isLive() || this.session.introPhase() !== 'centered') return;
       const ms = this.session.introAudioMs();
       if (ms === null) return;
+      const words = untracked(this.session.introText).split(/\s+/).filter(Boolean).length;
       const began = performance.now();
       let frame = 0;
+      // Only the step to the next three words changes the screen, not every frame.
       const tick = () => {
-        this.introClock.set(performance.now() - began);
+        const said = ((performance.now() - began) / ms) * words;
+        this.introChunk.set(Math.floor(said / LIVE_CAPTION_WORDS));
         frame = requestAnimationFrame(tick);
       };
       tick();
@@ -469,7 +468,7 @@ export class Voicebot {
     // Plays the example story named by `demo`, in the current language, over and over.
     effect((onCleanup) => {
       const steps = exampleStory((this.demo() ?? '').trim(), this.current());
-      if (!steps) return;
+      if (!steps || this.isLive()) return;
       let timer: ReturnType<typeof setTimeout>;
       let at = -1;
       const next = () => {
@@ -529,7 +528,7 @@ export class Voicebot {
     // where a host opened it from a button; a page opened directly asks for a press first.
     const pressed = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } })
       .userActivation?.hasBeenActive;
-    if (pressed === false) {
+    if (pressed === false || !this.session.canStartWithoutTap()) {
       this.needsTap.set(true);
       return;
     }
@@ -658,6 +657,7 @@ export class Voicebot {
   reset(): void {
     this.silence();
     ++this.question;
+    if (this.isLive() && this.session.started()) this.session.resetConversation();
     this.genui.reset(this.current());
     this.settle();
   }

@@ -457,6 +457,14 @@ export class VoiceSessionService implements OnDestroy {
   }
 
   /**
+   * Whether sound can start without a press on the page now. Safari keeps an AudioContext made
+   * outside a press suspended even after earlier presses; then the element asks for one.
+   */
+  canStartWithoutTap(): boolean {
+    return this.playback.ensureContext().state === 'running';
+  }
+
+  /**
    * Ends the session: the microphone, the link to the server and every sound stop, and the
    * next startSession() begins afresh (the element calls this when it is closed).
    */
@@ -493,6 +501,8 @@ export class VoiceSessionService implements OnDestroy {
     }
     this.micNodes = [];
     this.detector = null;
+    this.gapReduced = false;
+    this.muted.set(false);
     this.introAudioMs.set(null);
     this.micAvailable.set(false);
     this.isUserSpeaking.set(false);

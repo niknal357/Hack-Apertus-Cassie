@@ -133,6 +133,13 @@ test('broken cards are left out instead of failing', () => {
   assert.equal(figureForCard({ type: 'line_chart', x: [], series: [] }), null);
 });
 
+test('cards with missing numbers give no figure instead of an error', () => {
+  assert.equal(figureForCard({ type: 'progress', items: [{ label: 'x', max: 300 }] }), null);
+  assert.equal(figureForCard({ type: 'cost_split', parts: [{ label: 'x' }] }), null);
+  assert.equal(figureForCard({ type: 'key_facts', facts: [] }), null);
+  assert.equal(figureForCard({ type: 'line_chart', markers: [{ label: 'x' }] }), null);
+});
+
 test('amounts are written the Swiss way', () => {
   assert.equal(money(1000), "CHF 1'000");
   assert.equal(money(70), 'CHF 70');

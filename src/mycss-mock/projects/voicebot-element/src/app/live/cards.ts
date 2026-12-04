@@ -37,7 +37,9 @@ export function figureForCard(any: StageCard): OrbFigureSpec | null {
   switch (any.type) {
     case 'cost_split': {
       const card = any as CostSplitCard;
-      const parts = (card.parts ?? []).filter((part) => part.amount > 0).slice(0, 4);
+      const parts = (Array.isArray(card.parts) ? card.parts : [])
+        .filter((part) => Number.isFinite(part?.amount) && part.amount > 0)
+        .slice(0, 4);
       if (!parts.length) return null;
       // Amounts only above and below the bar: with words they run into each other on a phone.
       // What the customer pays is dark, what the insurer pays pale; the caption says the total.
@@ -53,8 +55,8 @@ export function figureForCard(any: StageCard): OrbFigureSpec | null {
     }
     case 'progress': {
       const card = any as ProgressCard;
-      const item = card.items?.[0];
-      if (!item || !(item.max > 0)) return null;
+      const item = Array.isArray(card.items) ? card.items[0] : undefined;
+      if (!item || !Number.isFinite(item.value) || !(item.max > 0)) return null;
       const unit = item.unit ?? 'CHF';
       return {
         kind: 'meter',
@@ -66,13 +68,16 @@ export function figureForCard(any: StageCard): OrbFigureSpec | null {
     }
     case 'key_facts': {
       const card = any as KeyFactsCard;
-      const fact = card.facts?.[0];
-      if (!fact) return null;
-      return { kind: 'amount', text: String(fact.value), caption: fact.label };
+      // The first fact the orb can write.
+      for (const fact of Array.isArray(card.facts) ? card.facts : []) {
+        const spec: OrbFigureSpec = { kind: 'amount', text: String(fact.value), caption: fact.label };
+        if (readFigureSpec(spec)) return spec;
+      }
+      return null;
     }
     case 'flow': {
       const card = any as FlowCard;
-      const nodes = (card.nodes ?? []).slice(0, 4);
+      const nodes = (Array.isArray(card.nodes) ? card.nodes : []).slice(0, 4);
       if (nodes.length < 2) return null;
       const row = (amounts: boolean): OrbFigureSpec => ({
         kind: 'row',
@@ -91,10 +96,12 @@ export function figureForCard(any: StageCard): OrbFigureSpec | null {
       const card = any as LineChartCard;
       // The orb draws one line at most. A comparison of franchises is told by where it tips.
       const marker = card.markers?.[0];
-      if (marker) {
+      if (marker && Number.isFinite(marker.x)) {
+        const amount = card.unit && card.unit !== 'CHF' ? `${marker.x} ${card.unit}` : money(marker.x);
+        const label = marker.label && readFigureSpec({ kind: 'amount', text: marker.label }) ? marker.label : amount;
         return {
           kind: 'amount',
-          text: marker.label || money(marker.x),
+          text: label,
           icon: 'statistics',
           // The amount is a point on the x axis: say what it measures.
           caption: card.x_label ? `${card.x_label}: ${card.title ?? ''}`.replace(/: $/, '') : card.title,

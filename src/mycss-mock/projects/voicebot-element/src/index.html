@@ -41,6 +41,8 @@
       // Then the figures are the show: the spoken welcome stays away.
       if (query.get('demo') || query.get('figure') || query.get('welcome') === 'off')
         agent.setAttribute('welcome', 'off');
+      // A demonstration of figures does not talk for real.
+      if (query.get('demo') || query.get('figure')) agent.setAttribute('live', 'off');
       agent.addEventListener('voicebot-locale', (event) => show(event.detail));
       // Closing leaves the agent and returns to the page above it. The agent's own entry in
       // the history is replaced, so "back" does not open it again.
