@@ -104,14 +104,9 @@
   </div>
 
   <footer class="bottom">
-    @if (note() || sources().length) {
+    @if (note()) {
       <p class="sources">
-        @if (note()) {
-          <span class="note">{{ note() }}</span>
-        }
-        @if (sources().length) {
-          <span>{{ sourceWord() }}: {{ sources().join(' · ') }}</span>
-        }
+        <span class="note">{{ note() }}</span>
       </p>
     }
     <button

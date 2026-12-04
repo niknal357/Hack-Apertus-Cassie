@@ -48,7 +48,7 @@ import {
   markAt,
   CAPTION_LINGER_SECONDS,
 } from './speech/spoken-line';
-import { figureForCards, sourcesOf } from './live/cards';
+import { figureForCards } from './live/cards';
 import { VoiceSessionService } from './live/voice-session.service';
 import { WELCOME } from './speech/welcome';
 import welcomeSound from './speech/welcome.mp3';
@@ -324,11 +324,8 @@ export class Voicebot {
   });
   /** Answers to press for a question of the assistant's. */
   protected readonly chips = signal<{ question: string; options: string[] } | null>(null);
-  /** Where the answer on the screen comes from. */
-  protected readonly sources = signal<string[]>([]);
   /** What the amounts on the screen assume, where the customer has not said it. */
   protected readonly note = signal('');
-  protected readonly sourceWord = computed(() => SAID[this.current()].source);
   /** The whole answer in words, announced to screen readers. */
   protected readonly answer = signal<{ text: string; lang: string; again?: boolean } | null>(null);
   /** Where the words are shown: the focus goes here when the button that had it is taken away. */
@@ -427,7 +424,7 @@ export class Voicebot {
       void this.liveOrWelcome();
     });
 
-    // Live: the orb, the figures and the sources follow the conversation with the voice service.
+    // Live: the orb and the figures follow the conversation with the voice service.
     effect(() => {
       if (!this.isLive()) return;
       const state = this.session.orbState();
@@ -441,8 +438,6 @@ export class Voicebot {
           this.needsTap(),
       );
       this.muted.set(this.session.muted());
-      const cards = this.session.visibleCards();
-      this.sources.set(sourcesOf(cards));
     });
     // Live: the captions of the service's greeting are paced by its sound, frame by frame.
     effect((onCleanup) => {
@@ -719,7 +714,6 @@ export class Voicebot {
         ? timedLine(spoken, steps, turn.say.split(/\s+/).filter(Boolean).length, anchors)
         : pacedLine(words, turn.lang, steps, turn.say.length, anchors));
     this.chips.set(null);
-    this.sources.set(turn.sources);
     this.note.set(turn.note ?? '');
     // Announced is what is said: the recording's words where a recording speaks.
     if (voice) this.announce(voice.line.text, voice.line.lang);
@@ -849,7 +843,6 @@ export class Voicebot {
     this.held.set(null);
     this.asked.set('');
     this.chips.set(null);
-    this.sources.set([]);
     this.note.set('');
     this.answer.set(null);
     this.answering.set(false);
