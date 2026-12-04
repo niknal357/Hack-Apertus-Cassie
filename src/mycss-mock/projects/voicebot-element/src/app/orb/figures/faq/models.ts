@@ -8,8 +8,17 @@ const phone = localized('Telefon', 'Téléphone', 'Telefono', 'Phone');
 const visit = localized('Termin', 'Consultation', 'Visita', 'Visit');
 const advice = localized('Beratung', 'Conseil', 'Consulenza', 'Advice');
 const home = localized('Zu Hause', 'À domicile', 'A casa', 'At home');
-const treatment = localized('Notfall', 'Soins', 'Cure', 'Care');
+const emergency = localized('Notfall', 'Urgence', 'Urgenza', 'Emergency');
 const reportingDeadline = localized('10 Tage', '10 jours', '10 giorni', '10 days');
+
+const practiceListed = localized(
+  'Praxis auf der Liste?',
+  'Cabinet sur la liste ?',
+  'Studio in elenco?',
+  'Practice listed?',
+);
+const gynaecologist = localized('Frauenarzt', 'Gynécologue', 'Ginecologo', 'Gynaecologist');
+const eyeDoctor = localized('Augenarzt', 'Ophtalmologue', 'Oculista', 'Eye doctor');
 
 export const models: FaqEntry[] = [
   {
@@ -42,11 +51,11 @@ export const models: FaqEntry[] = [
           arrows: true,
           items: [
             { icon: 'person', label: you[l] },
-            { icon: 'doctor', label: specialist[l] },
+            { icon: 'medical', label: specialist[l] },
           ],
           caption: localized(
-            'Im Standardmodell wählen Sie die Arztpraxis selbst, auch für den direkten Facharztbesuch.',
-            'Avec le modèle standard, vous choisissez votre médecin et pouvez consulter un spécialiste.',
+            'Im Standardmodell wählen Sie Ihre Ärztin frei und können direkt zum Facharzt.',
+            'En modèle standard, vous choisissez votre médecin et consultez directement un spécialiste.',
             'Nel modello standard sceglie il medico e può rivolgersi direttamente a uno specialista.',
             'With the standard model you choose your doctor and can go straight to a specialist.',
           )[l],
@@ -79,9 +88,35 @@ export const models: FaqEntry[] = [
           ],
           caption: localized(
             'Es gibt auch Mischmodelle. Bei CSS Multimed etwa können Sie Praxis oder Telmed wählen.',
-            'CSS Multimed combine ces options. Vous pouvez choisir le cabinet ou la télémédecine.',
+            'Avec un modèle mixte comme CSS Multimed, vous choisissez entre cabinet et télémédecine.',
             'Esistono anche modelli misti. Con CSS Multimed può scegliere tra studio e telemedicina.',
             'Some models mix options. With CSS Multimed you can start with a practice or telemedicine.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'icon',
+          name: 'discounts',
+          caption: localized(
+            'Mit einer festen ersten Anlaufstelle zahlen Sie meist eine tiefere Prämie.',
+            'Avec un premier contact défini, la prime est en général plus basse.',
+            'Con un primo contatto prestabilito, il premio è di solito più basso.',
+            'You usually pay a lower premium when you agree to use a designated first contact.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'icon',
+          name: 'document',
+          caption: localized(
+            'Ihre Police nennt Ihr Modell. Die genauen Regeln stehen im Modellreglement.',
+            'Votre police indique le modèle choisi. Son règlement précise les règles à suivre.',
+            'La polizza indica il modello scelto. Il suo regolamento spiega le regole da seguire.',
+            'Your policy names your model. Its regulations explain which rules apply.',
           )[l],
         },
       },
@@ -99,8 +134,8 @@ export const models: FaqEntry[] = [
       {
         seconds: 6,
         cue: {
-          kind: 'icon',
-          name: 'document',
+          kind: 'checklist',
+          items: [{ mark: 'question', label: practiceListed[l] }],
           caption: localized(
             'Prüfen Sie auf der Liste des Modells, ob Ihre Hausarztpraxis dabei ist.',
             'Vérifiez si votre cabinet de médecine de famille figure sur la liste du modèle.',
@@ -143,6 +178,36 @@ export const models: FaqEntry[] = [
           )[l],
         },
       },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'checklist',
+          items: [
+            { mark: 'yes', label: emergency[l] },
+            { mark: 'yes', label: eyeDoctor[l] },
+            { mark: 'yes', label: gynaecologist[l] },
+          ],
+          caption: localized(
+            'Bei CSS Profit brauchen Sie hier keine Überweisung. Details im Reglement Ihres Modells.',
+            'Avec CSS Profit, ces soins sont en accès direct. Voir le règlement de votre modèle.',
+            'Con CSS Profit può accedere direttamente a queste cure. I dettagli sono nel regolamento.',
+            'With CSS Profit you can seek this care directly. Check your model’s rules for details.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'icon',
+          name: 'discounts',
+          caption: localized(
+            'Weil die Hausarztpraxis Ihre Behandlung koordiniert, ist die Prämie meist tiefer.',
+            'Quand le cabinet de famille coordonne vos soins, la prime est généralement plus basse.',
+            'Se il medico di famiglia coordina le cure, il premio è in genere più basso.',
+            'You usually pay a lower premium when your family practice coordinates your care.',
+          )[l],
+        },
+      },
     ],
   },
   {
@@ -157,16 +222,29 @@ export const models: FaqEntry[] = [
       {
         seconds: 6,
         cue: {
+          kind: 'icon',
+          name: 'phone',
+          caption: localized(
+            'Bei Telmed beginnt die Beratung vor dem Arztbesuch meist am Telefon oder online.',
+            'En télémédecine, le premier avis se donne par téléphone ou en ligne avant le rendez-vous.',
+            'Con la telemedicina il primo consulto avviene per telefono o online prima della visita.',
+            'With telemedicine, you usually get advice by phone or online before booking a visit.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
           kind: 'row',
           items: [
             { icon: 'phone', label: phone[l] },
-            { icon: 'app', label: localized('App', 'Appli', 'App', 'App')[l] },
+            { icon: 'app', label: 'Well' },
           ],
           caption: localized(
-            'Bei CSS Telmed nutzen Sie vor dem Arztbesuch die Telefonberatung oder die Well-App.',
-            'Avec CSS Telmed, appelez le centre ou utilisez l’outil de tri Well avant la consultation.',
-            'Con CSS Telmed, prima della visita chiami il centro o usi la verifica dei sintomi di Well.',
-            'With CSS Telmed, call the advice centre or use the Well symptom checker before a visit.',
+            'Bei CSS Telmed zuerst anrufen oder die Symptome in der Well-App prüfen.',
+            'Avec CSS Telmed, appelez le centre ou vérifiez vos symptômes dans l’appli Well.',
+            'Con CSS Telmed chiami il centro o verifichi i sintomi nell’app Well prima della visita.',
+            'With CSS Telmed, call the advice centre or check your symptoms in the Well app first.',
           )[l],
         },
       },
@@ -208,10 +286,23 @@ export const models: FaqEntry[] = [
           name: 'app',
           mark: 'yes',
           caption: localized(
-            'In myCSS sehen Sie, wie lange Ihr Behandlungszeitfenster bei CSS Telmed gilt.',
-            'Dans myCSS, vous voyez la date de fin de votre période de traitement CSS Telmed.',
-            'In myCSS può vedere fino a quando è valido il periodo di trattamento di CSS Telmed.',
-            'In myCSS you can see when your CSS Telmed treatment period ends.',
+            'In myCSS können Sie Ihr Behandlungszeitfenster bei CSS Telmed einsehen und verlängern.',
+            'Dans myCSS, vous pouvez consulter et prolonger votre période de traitement CSS Telmed.',
+            'In myCSS può consultare e prolungare il periodo di trattamento di CSS Telmed.',
+            'In myCSS you can view and extend your CSS Telmed treatment period.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'icon',
+          name: 'document',
+          caption: localized(
+            'Die Ausnahmen vom Erstkontakt stehen im Reglement Ihres Modells.',
+            'Le règlement de votre modèle indique quand un accès direct est possible.',
+            'Il regolamento del suo modello indica quando è possibile l’accesso diretto.',
+            'Your model’s rules explain when you can book care directly.',
           )[l],
         },
       },
@@ -229,8 +320,11 @@ export const models: FaqEntry[] = [
       {
         seconds: 6,
         cue: {
-          kind: 'icon',
-          name: 'map',
+          kind: 'row',
+          items: [
+            { icon: 'clinic', label: centre[l] },
+            { icon: 'doctor', label: localized('Praxis', 'Cabinet', 'Studio', 'Practice')[l] },
+          ],
           caption: localized(
             'Beim HMO-Modell wählen Sie ein Gesundheitszentrum oder eine Praxis im Ärztenetz.',
             'Avec le modèle HMO, vous choisissez un centre de santé ou un cabinet du réseau.',
@@ -273,6 +367,64 @@ export const models: FaqEntry[] = [
           )[l],
         },
       },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'checklist',
+          items: [
+            {
+              mark: 'yes',
+              label: localized(
+                'Brillenrezept',
+                'Ordonnance de lunettes',
+                'Ricetta per occhiali',
+                'Glasses prescription',
+              )[l],
+            },
+            {
+              mark: 'yes',
+              label: localized(
+                'Gynäkologische Vorsorge',
+                'Contrôle gynécologique',
+                'Controllo ginecologico',
+                'Gynaecological check-up',
+              )[l],
+            },
+          ],
+          caption: localized(
+            'Bei CSS HMO gehen Sie dafür direkt zum Augenarzt oder zur Frauenärztin.',
+            'Avec le modèle HMO de CSS, ces visites se font directement chez le spécialiste.',
+            'Con il modello HMO della CSS, per queste visite può andare direttamente dallo specialista.',
+            'With the CSS HMO model you can book these visits directly with the specialist.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'icon',
+          name: 'phone',
+          caption: localized(
+            'Bei Lebensgefahr sofort 144 rufen. In anderen dringenden Fällen hilft Ihre HMO-Praxis.',
+            'Si une vie est en danger, appelez le 144. Pour les autres urgences, contactez le cabinet.',
+            'In pericolo di vita chiami il 144. Per altri casi urgenti contatti lo studio HMO.',
+            'Call 144 if a life is in danger. For other urgent problems, contact your HMO practice.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'icon',
+          name: 'discounts',
+          caption: localized(
+            'Mit HMO sparen Sie Prämien. Weitere Ausnahmen stehen im Reglement Ihres Modells.',
+            'Avec le HMO, votre prime baisse. Les exceptions figurent dans le règlement du modèle.',
+            'Con HMO risparmia sul premio. Trova le eccezioni nel regolamento del suo modello.',
+            'The HMO model lowers your premium. Check your model’s rules for other exceptions.',
+          )[l],
+        },
+      },
     ],
   },
   {
@@ -290,10 +442,10 @@ export const models: FaqEntry[] = [
           kind: 'icon',
           name: 'discounts',
           caption: localized(
-            'Der Rabatt hängt von Wohnort, Kasse und Modell ab. Vergleichen Sie bei gleicher Franchise.',
-            'Le rabais dépend du domicile, de la caisse et du modèle. Comparez à franchise égale.',
-            'Lo sconto varia per domicilio, cassa e modello. Confronti i premi a parità di franchigia.',
-            'Savings vary by location, insurer and model. Compare premiums with the same deductible.',
+            'Sie wählen eine erste Anlaufstelle. Der Rabatt hängt von Wohnort, Kasse und Modell ab.',
+            'Le premier contact est défini. Le rabais varie selon le domicile, la caisse et le modèle.',
+            'Sceglie un primo contatto. Lo sconto sul premio varia per domicilio, cassa e modello.',
+            'You agree to a first contact. The discount varies by location, insurer and model.',
           )[l],
         },
       },
@@ -302,15 +454,15 @@ export const models: FaqEntry[] = [
         cue: {
           kind: 'bars',
           bars: [
-            { value: 400, valueLabel: '400', label: 'Standard' },
-            { value: 360, valueLabel: '360', label: 'Telmed' },
+            { value: 400, valueLabel: 'CHF 400', label: 'Standard' },
+            { value: 360, valueLabel: 'CHF 360', label: 'Telmed' },
           ],
           highlight: 1,
           caption: localized(
-            'Beispiel mit gleicher Unfalldeckung. Pro Monat kostet Standard CHF 400, Telmed CHF 360.',
-            'Exemple à couverture accidents égale. Par mois, CHF 400 en standard et CHF 360 en Telmed.',
-            'Esempio con la stessa copertura infortuni. Al mese, standard CHF 400 e Telmed CHF 360.',
-            'Example with the same accident cover. Standard costs CHF 400 a month and Telmed CHF 360.',
+            'Beispiel bei gleicher Franchise und Unfalldeckung. Die Balken zeigen die Monatsprämien.',
+            'Exemple à franchise et couverture accidents identiques. Comparez les primes mensuelles.',
+            'Esempio a parità di franchigia e copertura infortuni. Confronti i premi mensili.',
+            'Example with the same deductible and accident cover. The bars show the monthly premiums.',
           )[l],
         },
       },
@@ -334,10 +486,10 @@ export const models: FaqEntry[] = [
           kind: 'icon',
           name: 'calculator',
           caption: localized(
-            'Auf Priminfo können Sie die Prämien für Ihren Wohnort vergleichen.',
-            'Sur Priminfo, comparez les primes proposées pour votre lieu de domicile.',
-            'Su Priminfo può confrontare i premi disponibili nel suo comune di domicilio.',
-            'Use Priminfo to compare actual premiums where you live.',
+            'Auf priminfo.ch können Sie die Prämien für Ihren Wohnort vergleichen.',
+            'Sur priminfo.ch, comparez les primes proposées pour votre lieu de domicile.',
+            'Su priminfo.ch può confrontare i premi disponibili nel suo comune di domicilio.',
+            'Use priminfo.ch to compare actual premiums where you live.',
           )[l],
         },
       },
@@ -375,10 +527,24 @@ export const models: FaqEntry[] = [
           kind: 'icon',
           name: 'letter',
           caption: localized(
-            'Bei CSS Profit erhalten Sie beim ersten Verstoss eine schriftliche Erinnerung.',
-            'Avec CSS Profit, le premier manquement entraîne un rappel écrit.',
-            'Con CSS Profit, alla prima violazione riceve un richiamo scritto.',
-            'With CSS Profit, you receive a written reminder the first time you break this rule.',
+            'Beim ersten Verstoss schickt Ihnen CSS Profit eine schriftliche Verwarnung.',
+            'Au premier manquement, CSS Profit vous adresse un avertissement écrit.',
+            'Alla prima violazione CSS Profit le invia un ammonimento scritto.',
+            'For a first breach of the referral rule, CSS Profit sends you a written warning.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'amount',
+          icon: 'bill',
+          text: 'CHF 500',
+          caption: localized(
+            'Bei CSS Profit zahlen Sie ab dem zweiten Verstoss bis zu CHF 500 pro Rechnung selbst.',
+            'Avec CSS Profit, dès le deuxième manquement, vous payez jusqu’à CHF 500 par facture.',
+            'Con CSS Profit dalla seconda violazione paga di tasca propria fino a CHF 500 per fattura.',
+            'With CSS Profit, from the second breach you pay up to CHF 500 per bill yourself.',
           )[l],
         },
       },
@@ -386,13 +552,25 @@ export const models: FaqEntry[] = [
         seconds: 6,
         cue: {
           kind: 'icon',
-          name: 'bill',
-          mark: 'partly',
+          name: 'wallet',
           caption: localized(
-            'Bei weiteren Verstössen können Kosten zusätzlich zu Franchise und Selbstbehalt anfallen.',
-            'En cas de récidive, des frais peuvent s’ajouter à votre franchise et à votre quote-part.',
-            'Se ricapita, può dover pagare costi oltre alla franchigia e all’aliquota percentuale.',
-            'If it happens again, you may owe extra on top of your deductible and co-payment.',
+            'Dieser Betrag zählt weder zur Franchise noch zum Selbstbehalt.',
+            'Ce montant ne compte ni pour la franchise ni pour la quote-part.',
+            'Questo importo non è conteggiato nella franchigia né nell’aliquota percentuale.',
+            'This payment does not count towards your deductible or co-payment.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'icon',
+          name: 'change',
+          caption: localized(
+            'CSS kann Sie ab dem zweiten Verstoss auch ins Standardmodell umteilen.',
+            'Dès le deuxième manquement, CSS peut aussi vous transférer au modèle standard.',
+            'Dalla seconda violazione la CSS può anche trasferirla al modello standard.',
+            'From the second breach, CSS may also move you to the standard model.',
           )[l],
         },
       },
@@ -403,10 +581,10 @@ export const models: FaqEntry[] = [
           arrows: true,
           items: [{ icon: 'bill' }, { icon: 'chat', label: advice[l] }],
           caption: localized(
-            'Schon beim Spezialisten gewesen? Der Kundendienst prüft, ob eine Ausnahme gilt.',
-            'Vous avez déjà consulté ? Le service clientèle peut vérifier si une exception s’applique.',
-            'Ha già consultato lo specialista? Il servizio clienti può verificare se vale un’eccezione.',
-            'Already seen the specialist? Customer service can check whether an exception applies.',
+            'Der Kundendienst klärt Ausnahmen. Details finden Sie im Reglement Ihres Modells.',
+            'Le service clientèle précise les exceptions. Consultez le règlement de votre modèle.',
+            'Il servizio clienti chiarisce le eccezioni. Trova i dettagli nel regolamento del modello.',
+            'Customer service can clarify exceptions. Check your model’s rules for details.',
           )[l],
         },
       },
@@ -427,24 +605,10 @@ export const models: FaqEntry[] = [
           kind: 'icon',
           name: 'document',
           caption: localized(
-            'Im Standardmodell geht beides direkt. Andere Modelle haben eigene Ausnahmen.',
-            'Avec le modèle standard, les deux sont possibles en accès direct. Les exceptions varient.',
-            'Con il modello standard può andare direttamente da entrambi. Altrove valgono altre regole.',
-            'The standard model allows direct access to both. Other models have their own exceptions.',
-          )[l],
-        },
-      },
-      {
-        seconds: 6,
-        cue: {
-          kind: 'icon',
-          name: 'checkup',
-          mark: 'yes',
-          caption: localized(
-            'Bei CSS Profit ist für die gynäkologische Vorsorge keine Überweisung nötig.',
-            'Avec CSS Profit, un contrôle gynécologique préventif est possible sans accord préalable.',
-            'Con CSS Profit, per un controllo ginecologico preventivo non serve un invio.',
-            'With CSS Profit, you can book a preventive gynaecological check-up directly.',
+            'Beides geht direkt im Standardmodell und bei CSS Profit, Multimed und Telmed.',
+            'Les deux sont en accès direct en modèle standard et avec CSS Profit, Multimed et Telmed.',
+            'L’accesso diretto a entrambi vale nel modello standard e in CSS Profit, Multimed e Telmed.',
+            'You can see both directly with the standard model and with CSS Profit, Multimed or Telmed.',
           )[l],
         },
       },
@@ -453,23 +617,32 @@ export const models: FaqEntry[] = [
         cue: {
           kind: 'row',
           items: [
-            {
-              icon: 'checkup',
-              mark: 'yes',
-              label: localized('Vorsorge', 'Dépistage', 'Controllo', 'Check-up')[l],
-            },
-            {
-              icon: 'eye',
-              mark: 'yes',
-              label: localized('Augenarzt', 'Ophtalmo', 'Oculista', 'Eye doctor')[l],
-            },
+            { icon: 'adult-woman', mark: 'yes', label: gynaecologist[l] },
+            { icon: 'eye', mark: 'yes', label: eyeDoctor[l] },
+          ],
+          highlight: 0,
+          caption: localized(
+            'Das gilt für gynäkologische Vorsorge, Behandlungen und Schwangerschaftskontrollen.',
+            'Cela inclut les contrôles et soins gynécologiques ainsi que les contrôles de grossesse.',
+            'L’accesso diretto vale per controlli e cure ginecologiche e per i controlli in gravidanza.',
+            'This includes gynaecological check-ups and treatment, as well as pregnancy check-ups.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'row',
+          items: [
+            { icon: 'adult-woman', mark: 'yes', label: gynaecologist[l] },
+            { icon: 'eye', mark: 'yes', label: eyeDoctor[l] },
           ],
           highlight: 1,
           caption: localized(
-            'Bei CSS Profit können Sie auch direkt zur augenärztlichen Untersuchung oder Behandlung.',
-            'Avec CSS Profit, l’accès direct vaut aussi pour les examens et soins chez l’ophtalmologue.',
-            'Con CSS Profit può anche rivolgersi direttamente all’oculista per esami e cure.',
-            'CSS Profit also allows direct access to an eye doctor for examinations and treatment.',
+            'Auch für augenärztliche Untersuchungen und Behandlungen brauchen Sie keine Überweisung.',
+            'Les examens et les traitements chez l’ophtalmologue sont aussi en accès direct.',
+            'Può andare direttamente anche dall’oculista per esami e cure.',
+            'You can also book eye examinations and treatment directly with an eye doctor.',
           )[l],
         },
       },
@@ -479,10 +652,10 @@ export const models: FaqEntry[] = [
           kind: 'icon',
           name: 'phone',
           caption: localized(
-            'Fragen Sie im Zweifel vor dem Termin bei der Anlaufstelle Ihres Modells nach.',
-            'En cas de doute, contactez le point de contact de votre modèle avant le rendez-vous.',
-            'Se ha dubbi, chieda al punto di riferimento del suo modello prima dell’appuntamento.',
-            'If unsure about a visit, check with your model’s contact point before booking.',
+            'Anderes Modell? Prüfen Sie das Reglement oder fragen Sie vor dem Termin Ihre Anlaufstelle.',
+            'Autre modèle ? Consultez son règlement ou demandez à votre interlocuteur avant la visite.',
+            'Ha un altro modello? Consulti il regolamento o chieda al suo referente prima della visita.',
+            'With another model, check its rules or ask your designated contact before booking.',
           )[l],
         },
       },
@@ -518,10 +691,10 @@ export const models: FaqEntry[] = [
           name: 'hospital',
           mark: 'yes',
           caption: localized(
-            'Im medizinischen Notfall können Sie ohne vorherige Überweisung Hilfe holen.',
-            'En cas d’urgence médicale, vous pouvez obtenir de l’aide sans accord préalable.',
-            'In caso di emergenza medica può chiedere aiuto senza attendere un’autorizzazione.',
-            'In a medical emergency you can get help without waiting for a referral.',
+            'Brauchen Sie sofort medizinische Hilfe, warten Sie nicht auf eine Überweisung.',
+            'Si votre état exige des soins immédiats, demandez de l’aide sans attendre un accord.',
+            'Se ha bisogno di cure immediate, chieda aiuto senza aspettare un’autorizzazione.',
+            'If you need immediate medical care, get help without waiting for a referral.',
           )[l],
         },
       },
@@ -529,13 +702,13 @@ export const models: FaqEntry[] = [
         seconds: 6,
         cue: {
           kind: 'timeline',
-          points: [treatment[l], reportingDeadline[l]],
+          points: [emergency[l], reportingDeadline[l]],
           span: [0, 1],
           caption: localized(
-            'Bei CSS Profit melden Sie die Notfallbehandlung so bald wie möglich, innert 10 Tagen.',
-            'Avec CSS Profit, annoncez les soins urgents au plus vite, au plus tard dans les 10 jours.',
-            'Con CSS Profit segnali le cure d’urgenza appena possibile, al più tardi entro 10 giorni.',
-            'With CSS Profit, report emergency treatment as soon as possible and within 10 days.',
+            'Bei CSS Profit, Multimed und Telmed den Notfall rasch melden, spätestens innert 10 Tagen.',
+            'CSS Profit, Multimed et Telmed : signalez vite l’urgence, au plus tard dans les 10 jours.',
+            'Con CSS Profit, Multimed e Telmed segnali l’urgenza appena possibile, entro 10 giorni.',
+            'With CSS Profit, Multimed or Telmed, report the emergency promptly and within 10 days.',
           )[l],
         },
       },
@@ -543,13 +716,31 @@ export const models: FaqEntry[] = [
         seconds: 6,
         cue: {
           kind: 'row',
-          arrows: true,
-          items: [{ icon: 'phone' }, { icon: 'doctor', label: gp[l] }],
+          items: [
+            { icon: 'app', label: 'myCSS' },
+            {
+              icon: 'chat',
+              label: localized('Anlaufstelle', 'Interlocuteur', 'Referente', 'Contact point')[l],
+            },
+          ],
           caption: localized(
-            'Melden Sie sich bei Ihrer Anlaufstelle und klären Sie dort auch die Nachkontrolle.',
-            'Prévenez votre point de contact et convenez avec lui de la suite des soins.',
-            'Informi il suo punto di riferimento e concordi con esso anche i controlli successivi.',
-            'Notify your designated contact and agree on any follow-up care with them.',
+            'Melden Sie den Notfall in myCSS oder bei Ihrer Anlaufstelle. Besprechen Sie die Nachsorge.',
+            'Signalez l’urgence dans myCSS ou à votre interlocuteur. Convenez avec lui du suivi.',
+            'Segnali l’urgenza in myCSS o al suo referente. Concordi con lui i controlli successivi.',
+            'Report it in myCSS or to your designated contact. Ask your contact about follow-up care.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'icon',
+          name: 'doctor',
+          caption: localized(
+            'Bei CSS HMO informieren Sie Ihren HMO-Arzt möglichst früh. Details im Modellreglement.',
+            'Avec le HMO de CSS, prévenez vite votre médecin HMO. Voir le règlement de votre modèle.',
+            'Con HMO della CSS informi appena possibile il medico HMO. I dettagli sono nel regolamento.',
+            'With CSS HMO, notify your HMO doctor as soon as possible. See your model’s rules.',
           )[l],
         },
       },
@@ -568,8 +759,9 @@ export const models: FaqEntry[] = [
         seconds: 6,
         cue: {
           kind: 'row',
+          arrows: true,
           items: [
-            { icon: 'doctor', label: gp[l] },
+            { icon: 'person', label: you[l] },
             { icon: 'medical', label: specialist[l] },
           ],
           caption: localized(
@@ -604,20 +796,15 @@ export const models: FaqEntry[] = [
           items: [
             {
               mark: 'question',
-              label: localized(
-                'Praxis auf der Liste?',
-                'Cabinet sur la liste ?',
-                'Studio in elenco?',
-                'Practice listed?',
-              )[l],
+              label: practiceListed[l],
             },
             {
               mark: 'question',
               label: localized(
-                'Prämie passend?',
-                'Prime abordable ?',
-                'Premio sostenibile?',
-                'Premium affordable?',
+                'Prämien verglichen?',
+                'Primes comparées ?',
+                'Premi confrontati?',
+                'Premiums compared?',
               )[l],
             },
           ],
@@ -694,10 +881,23 @@ export const models: FaqEntry[] = [
           name: 'insurance',
           mark: 'yes',
           caption: localized(
-            'Die gesetzlichen Leistungen sind gleich. Für freie Arztwahl ist die Prämie meist höher.',
-            'Mêmes prestations légales. En modèle standard, la prime est souvent plus élevée.',
-            'Le prestazioni di legge sono le stesse. Con la libera scelta il premio è spesso più alto.',
-            'The statutory benefits are the same. You generally pay a higher premium for free choice.',
+            'Alle Modelle der Grundversicherung decken dieselben gesetzlichen Leistungen.',
+            'Tous les modèles de l’assurance de base couvrent les mêmes prestations légales.',
+            'Tutti i modelli dell’assicurazione di base coprono le stesse prestazioni di legge.',
+            'All basic insurance models cover the same benefits under Swiss law.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'icon',
+          name: 'up',
+          caption: localized(
+            'Für freie Arztwahl zahlen Sie meist mehr Prämie als mit einer festen ersten Anlaufstelle.',
+            'Le libre choix du médecin coûte généralement plus cher qu’un modèle avec premier contact.',
+            'Con la libera scelta del medico il premio è di solito più alto che con un referente fisso.',
+            'Free choice of doctor usually costs more than a model with a designated first contact.',
           )[l],
         },
       },
