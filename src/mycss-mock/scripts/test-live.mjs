@@ -18,6 +18,7 @@ await build({
     contents: `
       export * from './live/cards';
       export * from './live/captions';
+      export * from './live/word-times';
       export * from './live/service-address';
       export { readFigureSpec } from './orb/figures/index';
     `,
@@ -29,6 +30,7 @@ await build({
   outfile: bundle,
   logLevel: 'warning',
 });
+const lib = await import(pathToFileURL(bundle).href);
 const {
   LIVE_CAPTION_WORDS,
   figureForCard,
@@ -40,7 +42,7 @@ const {
   sourcesWord,
   spokenCaption,
   webLink,
-} = await import(pathToFileURL(bundle).href);
+} = lib;
 
 // The examples of demo-one/docs/protocol.md.
 const COST_SPLIT = {
@@ -327,4 +329,85 @@ test("an address that is none falls back to the page's own site", () => {
     vad: 'https://my.css.example/voicebot/assets/vad/',
     onnx: 'https://my.css.example/voicebot/assets/onnx/',
   });
+});
+
+// A clip at 16 kHz: silence, then a tone for each [from, to] in seconds.
+function clip(seconds, voiced) {
+  const rate = 16000;
+  const samples = new Float32Array(Math.round(seconds * rate));
+  for (const [from, to] of voiced) {
+    for (let i = Math.round(from * rate); i < Math.round(to * rate); i++) {
+      samples[i] = 0.4 * Math.sin((2 * Math.PI * 180 * i) / rate);
+    }
+  }
+  return { samples, rate };
+}
+
+test('the voice is found in a clip: where it starts and stops, and where it pauses', () => {
+  const { findSpeech } = lib;
+  const { samples, rate } = clip(3, [
+    [0.3, 1.2],
+    [1.6, 2.5],
+  ]);
+  const speech = findSpeech(samples, rate);
+  assert.ok(Math.abs(speech.from - 0.3) < 0.03 && Math.abs(speech.to - 2.5) < 0.03);
+  assert.equal(speech.pauses.length, 1);
+  assert.ok(
+    Math.abs(speech.pauses[0].from - 1.2) < 0.03 && Math.abs(speech.pauses[0].to - 1.6) < 0.03,
+  );
+  // A short gap is part of speaking, not a pause; a clip without sound has no voice.
+  assert.equal(
+    findSpeech(
+      clip(2, [
+        [0.1, 0.9],
+        [1.0, 1.8],
+      ]).samples,
+      rate,
+    ).pauses.length,
+    0,
+  );
+  assert.equal(findSpeech(new Float32Array(16000), rate), null);
+});
+
+test('captions keep step with the voice: no word during the silence, phrases at the pauses', () => {
+  const { findSpeech, wordTimes, wordAt } = lib;
+  const words = 'Der Selbstbehalt ist 10 Prozent, höchstens 700 Franken pro Jahr.'.split(' ');
+  // The voice starts after 0.4 s, pauses at the comma from 1.6 to 2.1 s and ends at 3.6 s of 4 s.
+  const { samples, rate } = clip(4, [
+    [0.4, 1.6],
+    [2.1, 3.6],
+  ]);
+  const times = wordTimes(words, 4, findSpeech(samples, rate));
+  assert.equal(times.length, words.length);
+  // The first word waits for the voice (shown a touch early), and the times only go forward.
+  assert.ok(times[0] >= 300 && times[0] <= 420);
+  for (let i = 1; i < times.length; i++) assert.ok(times[i] > times[i - 1]);
+  // "höchstens" comes after the pause, the word before it before the pause.
+  const after = words.indexOf('höchstens');
+  assert.ok(times[after] >= 2000 && times[after] <= 2110);
+  assert.ok(times[after - 1] < 1600);
+  // The last word starts before the voice ends, not at the end of the clip.
+  assert.ok(times.at(-1) < 3600);
+  // A number takes longer to say than its two or three digits are wide.
+  assert.ok(times[4] - times[3] > times[1] - times[0]);
+  // Which word is being said at a moment.
+  assert.equal(wordAt(times, 0), -1);
+  assert.equal(wordAt(times, times[2] + 1), 2);
+  assert.equal(wordAt(times, 99999), words.length - 1);
+});
+
+test('captions without a readable sound, or with pauses that do not fit the text, share the time', () => {
+  const { wordTimes, spokenLength } = lib;
+  const words = ['Guten', 'Tag,', 'wie', 'geht', 'es?'];
+  const plain = wordTimes(words, 2);
+  assert.equal(plain[0], 0);
+  assert.ok(plain.at(-1) < 2000);
+  // One long pause in the middle of the first phrase is not the comma's: the words share the voice's time.
+  const odd = wordTimes(words, 3, { from: 0, to: 3, pauses: [{ from: 0.05, to: 0.4 }] });
+  for (let i = 1; i < odd.length; i++) assert.ok(odd[i] > odd[i - 1]);
+  assert.ok(odd[2] > 600);
+  assert.deepEqual(wordTimes([], 2), []);
+  // Letters count, digits and spelled-out capitals count for more.
+  assert.ok(spokenLength('700') > spokenLength('Jahr'));
+  assert.ok(spokenLength('CSS') > spokenLength('Css'));
 });

@@ -1504,11 +1504,13 @@ class Connection:
             else:
                 await self.use_engine(name, dialect)
         elif kind == "hello":  # first start: say and show that this is an AI (legal notice)
-            # `text` is the notice alone; `spoken` is every sentence the sound says, for captions that keep step with it.
+            # `text` is the notice alone; `spoken` is the very words the sound says (in dialect, where the voice
+            # speaks dialect), for captions that show what is heard.
             if hasattr(self.engine, "intro_audio"):
                 # dialect engine: the disclosure in the caller's dialect, or the text alone; never Standard German audio
                 said = INTRO_TEXT + " Wie kann ich Ihnen helfen?"
                 audio = await self.engine.intro_audio(said)
+                said = (self.engine.intro_said(said) if hasattr(self.engine, "intro_said") else None) or said
             else:
                 said = INTRO_SPOKEN
                 key = self.dialect if TTS == "css-tts" else "de"  # css-tts says it in the caller's dialect

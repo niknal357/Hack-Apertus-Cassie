@@ -153,13 +153,14 @@ a:focus-visible {
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1 3;
-  animation: logo-pen 0.5s cubic-bezier(0.45, 0, 0.3, 1) 0.1s both;
+  /* A host that uncovers the screen bit by bit says when the top bar can be seen (--_reveal-edges). */
+  animation: logo-pen 0.5s cubic-bezier(0.45, 0, 0.3, 1) var(--_reveal-edges, 0s) both;
 }
 
 /* The second stroke sets off while the first is still on its way: one fluent movement. */
 .logo__pen--second {
   animation-duration: 0.55s;
-  animation-delay: 0.3s;
+  animation-delay: calc(var(--_reveal-edges, 0s) + 0.2s);
 }
 
 /* Starts a little before the path, so the round pen tip is hidden too. */
@@ -176,7 +177,7 @@ a:focus-visible {
   display: flex;
   align-items: center;
   gap: 16px;
-  animation: fade-in 0.4s var(--_ease) 0.5s both;
+  animation: fade-in 0.4s var(--_ease) calc(var(--_reveal-edges, 0s) + 0.05s) both;
 }
 
 @keyframes fade-in {
@@ -458,7 +459,8 @@ a:focus-visible {
   gap: 16px;
   padding: 0 max(var(--_side), env(safe-area-inset-right, 0px))
     calc(env(safe-area-inset-bottom, 0px) + 32px) max(var(--_side), env(safe-area-inset-left, 0px));
-  animation: fade-in 0.4s var(--_ease) 0.5s both;
+  /* The bottom bar comes with the orb. */
+  animation: fade-in 0.4s var(--_ease) calc(var(--_reveal-orb, 0s) + 0.1s) both;
 }
 
 /* Bottom left: what the amounts on the screen assume, and below it where the answer comes from. */

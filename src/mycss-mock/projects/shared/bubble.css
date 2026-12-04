@@ -12,77 +12,23 @@
   display: block;
 }
 
-/*
- * One white disc, centred on the point that was pressed and large enough to cover the
- * screen.
- */
+/* The white itself: a canvas on which bubble.ts draws the liquid, frame by frame. */
 .bubble__disc {
   position: absolute;
-  width: calc(var(--bubble-reach) * 2);
-  height: calc(var(--bubble-reach) * 2);
-  margin: calc(var(--bubble-reach) * -1) 0 0 calc(var(--bubble-reach) * -1);
-  border-radius: 50%;
-  background: var(--css-background);
-  /* Plain white. A faint shadow gives the edge some depth; the blue comes when it lands. */
-  box-shadow: 0 0 calc(var(--bubble-reach) * 0.05) rgba(0, 50, 125, 0.12);
-  transform: scale(0.001);
-  will-change: transform;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-/*
- * The light at one edge of the screen: a thin, soft glow that hugs the edge and fades
- * out towards both ends. No line, and it does not reach far into the screen. bubble.ts
- * places it and makes it swell at the point of impact, run along the edge and fade.
- */
-.bubble__glow {
-  --bubble-core: color-mix(in srgb, var(--css-blue) 46%, transparent);
-  --bubble-mid: color-mix(in srgb, var(--css-blue) 16%, transparent);
-  --bubble-haze: color-mix(in srgb, var(--css-blue) 5%, transparent);
-  --bubble-ends: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+/* The lights at the edges lie above the voice agent, which lies above the white. */
+.bubble--lights {
+  z-index: 100002;
+}
 
+/* The light of the frame: a canvas on which bubble.ts draws it, frame by frame. */
+.bubble__lights {
   position: absolute;
-  opacity: 0;
-  background: linear-gradient(
-    var(--bubble-inward),
-    var(--bubble-core) 0%,
-    var(--bubble-mid) 28%,
-    var(--bubble-haze) 62%,
-    transparent 100%
-  );
-  -webkit-mask-image: var(--bubble-ends);
-  mask-image: var(--bubble-ends);
-  will-change: transform, opacity;
-}
-
-.bubble__glow--top {
-  --bubble-inward: to bottom;
-
-  top: 0;
-  transform-origin: 50% 0%;
-}
-
-.bubble__glow--bottom {
-  --bubble-inward: to top;
-
-  bottom: 0;
-  transform-origin: 50% 100%;
-}
-
-.bubble__glow--left,
-.bubble__glow--right {
-  --bubble-ends: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
-}
-
-.bubble__glow--left {
-  --bubble-inward: to right;
-
-  left: 0;
-  transform-origin: 0% 50%;
-}
-
-.bubble__glow--right {
-  --bubble-inward: to left;
-
-  right: 0;
-  transform-origin: 100% 50%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }

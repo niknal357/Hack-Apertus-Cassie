@@ -90,7 +90,7 @@
 <dialog
   #helpDialog
   class="help"
-  [class.help--agent]="agentOpen()"
+  [class.help--agent]="agentCovers()"
   [attr.aria-labelledby]="agentOpen() ? null : 'help-title'"
   [attr.aria-label]="agentOpen() ? t().assistantTitle : null"
   (click)="closeOnBackdrop($event)"
@@ -142,17 +142,25 @@
     The voice agent, full screen. It lives in the dialog, so the keyboard stays inside it
     and Escape closes it. The element brings its own logo, languages and buttons.
   -->
-  @if (agentOpen()) {
-    <css-voicebot
-      class="agent"
-      live="auto"
-      [attr.locale]="locale()"
-      (voicebot-close)="closeAgent()"
-      (voicebot-locale)="setLocale($any($event).detail)"
-    ></css-voicebot>
-  }
-  <!-- Inside the dialog, so it also covers the dialog itself. -->
+  <div #agentBox class="agent-box" [class.agent-box--on]="agentOpen()">
+    @if (agentOpen()) {
+      <css-voicebot
+        class="agent"
+        live="auto"
+        [attr.locale]="locale()"
+        [attr.reveal-orb-at]="reveal()?.orb"
+        [attr.reveal-edges-at]="reveal()?.edges"
+        (voicebot-close)="closeAgent()"
+        (voicebot-locale)="setLocale($any($event).detail)"
+      ></css-voicebot>
+    }
+  </div>
+  <!--
+    Inside the dialog, so they also cover the dialog itself: the white lies below the
+    agent, the lights at the edges above it (see bubble.ts).
+  -->
   <div #bubble class="bubble" aria-hidden="true"></div>
+  <div #lights class="bubble bubble--lights" aria-hidden="true"></div>
 </dialog>
 
 <p class="notice" role="status" [class.notice--visible]="noticeVisible()">

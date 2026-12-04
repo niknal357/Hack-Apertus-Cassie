@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  type OnInit,
   ElementRef,
   ViewEncapsulation,
   afterNextRender,
@@ -50,6 +51,7 @@ import {
   CAPTION_LINGER_SECONDS,
 } from './speech/spoken-line';
 import { LIVE_CAPTION_WORDS, spokenCaption } from './live/captions';
+import { wordAt } from './live/word-times';
 import { type ShownSource, figureForCards, sourcesOf, sourcesWord } from './live/cards';
 import { VoiceSessionService } from './live/voice-session.service';
 import { serviceAddress } from './live/service-address';
@@ -82,12 +84,26 @@ interface Texts {
 /** Live: how long the check for a voice service may take before the recorded welcome plays instead. */
 const LIVE_PROBE_MS = 1200;
 
-/** Intro timing, in step with the CSS animations in voicebot.css. */
-const ORB_DELAY_MS = 350;
-/** The assistant greets as the orb's last dots fall into place. */
-const GREETS_AT_MS = 1500;
+/**
+ * The assistant greets this long after the orb began to form: most of it is there, and
+ * its last blobs fall into place during her first words.
+ */
+const GREETS_AT_MS = 1100;
 /** Seconds the orb has to get to its upper place before the first word (see orb.ts). */
 const RISE_SECONDS = ORB_MOVE_SECONDS;
+/** A greeting that has not come by then is not waited for: the orb goes to its resting place. */
+const GREETING_WAIT_MS = 6000;
+/** A host uncovers the screen in at most this long. */
+const MOST_REVEAL_MS = 3000;
+
+/**
+ * Milliseconds from `from` until a moment on the page's clock, as an attribute such as
+ * `reveal-orb-at="5230.5"` names it; a moment before `from`, or none: 0.
+ */
+function millisecondsUntil(value: string | number | null | undefined, from: number): number {
+  const at = value === '' || value === null || value === undefined ? NaN : Number(value);
+  return Number.isFinite(at) ? Math.round(Math.min(MOST_REVEAL_MS, Math.max(0, at - from))) : 0;
+}
 /** An example story waits this long as the plain orb before it starts again. */
 const STORY_PAUSE_MS = 2400;
 /** Longer than this, what the customer said is cut. */
@@ -265,7 +281,7 @@ function toLocale(value: string | null | undefined): Locale {
   encapsulation: ViewEncapsulation.ShadowDom,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Voicebot {
+export class Voicebot implements OnInit {
   readonly locale = input<string>('en');
   /** Attribute `language-switch`: "off" hides the language buttons, for hosts with their own. */
   readonly languageSwitch = input<string>('on');
@@ -293,6 +309,15 @@ export class Voicebot {
    * the service's own site (the myCSS app). Without it: the page's own site.
    */
   readonly serviceUrl = input<string>('', { alias: 'service-url' });
+  /**
+   * Attributes `reveal-orb-at` and `reveal-edges-at`, for a host that uncovers the element bit
+   * by bit (the mockups do, with white that spreads from the point that was pressed): the
+   * moment, on the page's clock (`performance.now()`), from which the orb's upper place can
+   * be seen, and from which the bars at the top and bottom can. The orb and the greeting,
+   * and the logo and the buttons, start then and not before.
+   */
+  readonly revealOrbAt = input<string | number>('', { alias: 'reveal-orb-at' });
+  readonly revealEdgesAt = input<string | number>('', { alias: 'reveal-edges-at' });
   readonly closed = output<void>({ alias: 'voicebot-close' });
   readonly localePicked = output<Locale>({ alias: 'voicebot-locale' });
   readonly muteChanged = output<boolean>({ alias: 'voicebot-mute' });
@@ -303,7 +328,15 @@ export class Voicebot {
   protected readonly current = linkedSignal(() => toLocale(this.locale()));
   protected readonly text = computed(() => TEXTS[this.current()]);
   protected readonly showLanguages = computed(() => !isOff(this.languageSwitch()));
-  protected readonly orbDelayMs = ORB_DELAY_MS;
+  /** When the element appeared, on the page's clock. */
+  private readonly bornAt = performance.now();
+  /** Milliseconds from then until the host has uncovered the orb's place, and the bars. */
+  protected readonly orbDelayMs = computed(() =>
+    millisecondsUntil(this.revealOrbAt(), this.bornAt),
+  );
+  protected readonly edgesDelay = computed(
+    () => `${millisecondsUntil(this.revealEdgesAt(), this.bornAt)}ms`,
+  );
   protected readonly muted = signal(false);
   /** The orb is lively without a voice to follow: during an example story, an answer without a recording, and while the answer is fetched. */
   protected readonly speaking = signal(false);
@@ -349,6 +382,15 @@ export class Voicebot {
    * the middle of the screen and is higher up for this time, to make room for the captions.
    */
   protected readonly answering = signal(false);
+  /**
+   * True from the start until the greeting begins: the orb forms where it will be while she
+   * greets, in its upper place, so it does not have to move for her first words. Without a
+   * greeting to come (see `ngOnInit`) the orb forms in the middle.
+   */
+  private readonly greetingAhead = signal(true);
+  private greetingWait?: ReturnType<typeof setTimeout>;
+  /** The orb is in its upper place: for an answer, and for the greeting that is about to come. */
+  protected readonly raised = computed(() => this.answering() || this.greetingAhead());
   /** The words being said right now, as a list of none or one so the template can swap them. */
   private readonly cue = signal<Cue | null>(null);
   /** The question that stays below the figure once it has been asked. */
@@ -427,8 +469,8 @@ export class Voicebot {
     const spec = figureForCards(this.session.visibleCards());
     return spec ? figureFromCue(spec) : null;
   });
-  /** Live: which three words of the service's greeting are being said. */
-  private readonly introChunk = signal(0);
+  /** Live: which word of the service's greeting is being said; -1 before its first. */
+  private readonly introWord = signal(-1);
   /**
    * Live: the assistant's words being said right now, at most three. Never what the customer
    * said, and never a word about the connection or the microphone (see `notice`).
@@ -442,12 +484,12 @@ export class Voicebot {
     // Her greeting, once its sound has started.
     if (this.session.introPhase() === 'centered' && this.session.introAudioMs() !== null) {
       const words = this.session.introText().split(/\s+/).filter(Boolean);
-      if (words.length) {
-        const chunk = Math.min(this.introChunk(), Math.ceil(words.length / LIVE_CAPTION_WORDS) - 1);
+      const said = Math.min(this.introWord(), words.length - 1);
+      if (said >= 0) {
+        // As with an answer: three words at a time, each as it is said.
+        const chunk = Math.floor(said / LIVE_CAPTION_WORDS);
         const start = chunk * LIVE_CAPTION_WORDS;
-        return [
-          { at: 1e6 + chunk, text: words.slice(start, start + LIVE_CAPTION_WORDS).join(' ') },
-        ];
+        return [{ at: 1e6 + chunk, text: words.slice(start, said + 1).join(' ') }];
       }
     }
     return [];
@@ -481,6 +523,7 @@ export class Voicebot {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => {
+      clearTimeout(this.greetingWait);
       // An answer still on its way is not shown once the element has gone.
       ++this.question;
       this.probing.abort();
@@ -519,6 +562,27 @@ export class Voicebot {
       );
       this.muted.set(this.session.muted());
     });
+    // Live: the greeting waits for the orb to be in its upper place. Formed up there, the orb
+    // has no way to go; from the middle it moves up first. The service reads this the moment
+    // it announces the greeting, so it is right however late the greeting comes.
+    effect(() => {
+      this.session.introLeadMs = this.raised() ? 0 : RISE_SECONDS * 1000;
+    });
+    // Live: the wait for the greeting is over once it begins, and also when it cannot come
+    // yet (a press is needed, something failed) or the customer was faster.
+    effect(() => {
+      if (!this.isLive() || !this.greetingAhead()) return;
+      const state = this.session.orbState();
+      if (
+        this.needsTap() ||
+        this.session.lastError() ||
+        this.session.introPhase() !== 'idle' ||
+        state === 'thinking' ||
+        state === 'speaking'
+      ) {
+        this.greetingAhead.set(false);
+      }
+    });
     // Live: once something was understood or is being answered, the first questions are not offered again.
     effect(() => {
       if (!this.isLive()) return;
@@ -531,20 +595,19 @@ export class Voicebot {
       if (!this.isLive() || this.session.introPhase() !== 'centered') return;
       const ms = this.session.introAudioMs();
       if (ms === null) return;
-      const words = untracked(this.session.introText).split(/\s+/).filter(Boolean).length;
+      const times = untracked(this.session.introWordTimes);
       const began = performance.now();
       let frame = 0;
-      // Only the step to the next three words changes the screen, not every frame.
+      // Only the step to the next word changes the screen, not every frame.
       const tick = () => {
-        const said = ((performance.now() - began) / ms) * words;
-        this.introChunk.set(Math.floor(said / LIVE_CAPTION_WORDS));
+        this.introWord.set(wordAt(times, performance.now() - began));
         frame = requestAnimationFrame(tick);
       };
       tick();
       onCleanup(() => {
         cancelAnimationFrame(frame);
-        // The next greeting starts at its first words.
-        this.introChunk.set(0);
+        // The next greeting starts before its first word.
+        this.introWord.set(-1);
       });
     });
 
@@ -574,13 +637,38 @@ export class Voicebot {
     });
   }
 
+  ngOnInit(): void {
+    this.greetingAhead.set(this.expectsGreeting());
+  }
+
+  /** Is there a greeting to come, for which the orb forms higher up? */
+  private expectsGreeting(): boolean {
+    const mode = (this.live() ?? '').trim().toLowerCase();
+    const wantsLive = mode === 'on' || mode === 'auto';
+    const pressed = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } })
+      .userActivation?.hasBeenActive;
+    const welcomes = !isOff(this.welcome()) && !(this.demo() ?? '').trim();
+    // Live on a page that was opened directly, a press has to come first: the orb waits in the middle.
+    return pressed === false ? !wantsLive && welcomes : wantsLive || welcomes;
+  }
+
   /**
    * Live where the site has a voice service and `live` asks for it, else the recorded
    * welcome after its usual pause.
    */
   private async liveOrWelcome(): Promise<void> {
     const mode = (this.live() ?? '').trim().toLowerCase();
-    const began = performance.now();
+    const began = this.bornAt;
+    // A host may set its attributes a moment after the element appeared: they are known now.
+    this.greetingAhead.set(this.expectsGreeting());
+    // The orb starts to form once the host has uncovered its place; she greets soon after.
+    // (Read when it is needed: a host may name the moment a little after the element appeared.)
+    const greetsAt = () => untracked(this.orbDelayMs) + GREETS_AT_MS;
+    // No greeting after all: the orb is not left waiting in its upper place.
+    this.greetingWait = setTimeout(
+      () => this.greetingAhead.set(false),
+      MOST_REVEAL_MS + GREETS_AT_MS + GREETING_WAIT_MS,
+    );
     // Closing, a reset or a question while the check runs: this opening is over.
     const opening = this.question;
     const service = serviceAddress(this.serviceUrl(), location);
@@ -590,17 +678,19 @@ export class Voicebot {
     ) {
       if (opening !== this.question || this.probing.signal.aborted) return;
       this.session.serviceUrl = this.serviceUrl();
-      // As with the recorded welcome: the orb forms, moves up, and only then Cassie greets.
-      this.session.introNotBefore = began + GREETS_AT_MS;
-      this.session.introLeadMs = RISE_SECONDS * 1000;
+      // As with the recorded welcome: the orb forms, and only then Cassie greets.
+      this.session.introNotBefore = began + greetsAt();
       this.goLive();
       return;
     }
     if (this.probing.signal.aborted) return;
-    const wait = Math.max(0, GREETS_AT_MS - (performance.now() - began));
+    const wait = Math.max(0, greetsAt() - (performance.now() - began));
     this.timer = setTimeout(() => {
       // A host that asked or spoke first is not talked over by the welcome.
-      if (isOff(this.welcome()) || this.question > 0) return;
+      if (isOff(this.welcome()) || this.question > 0) {
+        this.greetingAhead.set(false);
+        return;
+      }
       // The words are there to be read from now on, also where no sound can be made.
       this.greeted.set(true);
       this.perform({
@@ -764,6 +854,7 @@ export class Voicebot {
   /** Forgets the conversation and returns to the orb. */
   reset(): void {
     this.silence();
+    this.greetingAhead.set(false);
     ++this.question;
     if (this.isLive() && this.session.started()) this.session.resetConversation();
     this.genui.reset(this.current());
@@ -901,8 +992,12 @@ export class Voicebot {
     let soundless = !act.sound;
     // Where the browser still holds the sound back, this waits for the first press or key.
     const options: SayOptions = {
-      lead: RISE_SECONDS,
-      onSoon: () => this.answering.set(true),
+      // The orb that formed in its upper place for the greeting has no way to go.
+      lead: untracked(this.greetingAhead) ? 0 : RISE_SECONDS,
+      onSoon: () => {
+        this.answering.set(true);
+        this.greetingAhead.set(false);
+      },
       onStart: () => {
         // Without a voice to follow, the orb is lively by itself.
         if (soundless) this.speaking.set(true);

@@ -963,6 +963,7 @@ INTRO_DE = ("Ich bin ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine 
             "Auskunft. Wie kann ich Ihnen helfen?")
 _INTRO: dict[tuple[str, str], str | None] = {}
 _INTRO_LOCKS: dict[tuple[str, str], asyncio.Lock] = {}
+_INTRO_SAID: dict[tuple[str, str], str] = {}  # the dialect words of that sound, for the captions
 
 
 def join_wavs(wavs: list[bytes], pause_s: float = 0.25) -> bytes | None:
@@ -1190,7 +1191,7 @@ class HarnessEngine:
                 self.voice = get_voice()
             sentences = re.split(r"(?<=[.?!])\s+", text_de.strip())
             fixed = fixed_intro(sentences, dialect)
-            wavs = []
+            wavs, said = [], []
             for i, sentence in enumerate(sentences):
                 try:
                     if fixed is not None:  # the legal notice as written per dialect: no model in between
@@ -1205,11 +1206,18 @@ class HarnessEngine:
                         _INTRO[key] = None  # no dialect text for it: asking again would not help
                     return None  # the voice failed: not kept, it may be back for the next caller
                 wavs.append(r.wav)
+                said.append(r.text.strip())
             joined = join_wavs(wavs)
             if joined is None:  # two voices in one notice (css-tts went away half-way): text only, and try again later
                 return None
             _INTRO[key] = base64.b64encode(joined).decode()
+            _INTRO_SAID[key] = " ".join(said)
             return _INTRO[key]
+
+    def intro_said(self, text_de: str = INTRO_DE) -> str | None:
+        """The words `intro_audio` speaks for this text, in the session's dialect, for the captions; None before
+        it has been made or where there is no sound."""
+        return _INTRO_SAID.get((self.dialect, text_de)) if _INTRO.get((self.dialect, text_de)) else None
 
     async def _keepalive(self, every_s: float = 20.0) -> None:
         """Keeps the translator's gateway connection open between questions (a cold TLS setup costs ~1 s)."""

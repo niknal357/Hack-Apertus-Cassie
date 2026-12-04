@@ -17,6 +17,7 @@ import { arrayBufferToBase64, encodeWav16kMono } from './audio-wav';
 import { AudioPlaybackService } from './audio-playback.service';
 import { EchoDetector } from './echo-detector';
 import { serviceAddress } from './service-address';
+import { findSpeech, wordTimes } from './word-times';
 
 // Not the keys of demo-one/frontend, which can be served from the same address: a mode, engine, dialect or audio
 // mode picked in that screen's DEV sheet must not follow the visitor into this one, which has no control to change it back.
@@ -129,6 +130,8 @@ export class VoiceSessionService implements OnDestroy {
   readonly introText = signal<string>('');
   /** Length of the spoken intro, set when it starts playing (null before that). */
   readonly introAudioMs = signal<number | null>(null);
+  /** When each word of the greeting is said, in milliseconds from the start of its sound. */
+  readonly introWordTimes = signal<number[]>([]);
   readonly isIntroActive = signal(false);
 
   readonly isUserSpeaking = signal(false);
@@ -526,6 +529,7 @@ export class VoiceSessionService implements OnDestroy {
     this.detector = null;
     this.gapReduced = false;
     this.muted.set(false);
+    this.introWordTimes.set([]);
     this.introAudioMs.set(null);
     this.micAvailable.set(false);
     this.isUserSpeaking.set(false);
@@ -1740,7 +1744,7 @@ export class VoiceSessionService implements OnDestroy {
             ? undefined
             : Math.max(1500, (text || textDe || '').length * 60),
           tag: { turn: turnAtEnqueue, seq },
-          onStart: (durationSec) => {
+          onStart: (durationSec, sound) => {
             if (this.activeTurn !== turnAtEnqueue) {
               return;
             }
@@ -1750,7 +1754,7 @@ export class VoiceSessionService implements OnDestroy {
             // Without a dialect text (its translation failed) the Standard German is shown.
             const shown = text || textDe;
             if (shown) {
-              this.startAssistantChunkKaraoke(turnAtEnqueue, shown, layer, durationSec);
+              this.startAssistantChunkKaraoke(turnAtEnqueue, shown, layer, durationSec, sound);
             }
           },
           onEnd: () => {
@@ -1838,6 +1842,7 @@ export class VoiceSessionService implements OnDestroy {
     }
     this.introStarted = true;
     this.clearIntroFallbackTimer();
+    this.introWordTimes.set([]);
     this.introAudioMs.set(null); // set again when its sound starts, which anchors the captions
     this.introText.set(text);
     this.isIntroActive.set(true);
@@ -1852,9 +1857,13 @@ export class VoiceSessionService implements OnDestroy {
         text,
         audioBase64,
         noAudioDurationMs: INTRO_NO_AUDIO_DURATION_MS,
-        onStart: (durationSec) => {
+        onStart: (durationSec, sound) => {
           // Caption strip stays empty during the intro; the UI times the intro text with this
-          this.introAudioMs.set(durationSec ? durationSec * 1000 : INTRO_NO_AUDIO_DURATION_MS);
+          const ms = durationSec ? durationSec * 1000 : INTRO_NO_AUDIO_DURATION_MS;
+          this.introWordTimes.set(
+            this.timesOf(text.split(/\s+/).filter(Boolean), ms / 1000, sound),
+          );
+          this.introAudioMs.set(ms);
         },
         onEnd: () => {
           this.finishIntro();
@@ -1918,6 +1927,7 @@ export class VoiceSessionService implements OnDestroy {
     text: string,
     layer: string | undefined,
     durationSec: number | null,
+    sound?: AudioBuffer | null,
   ): void {
     // Flush any remaining words from an earlier chunk of the same turn
     this.clearWordTimers(this.assistantCaptionTurn === turn);
@@ -1948,25 +1958,30 @@ export class VoiceSessionService implements OnDestroy {
         ? durationSec * 1000
         : Math.max(400, text.length * 60);
 
-    const weights = wordObjs.map((w) => w.text.length + 1);
-    const totalWeight = weights.reduce((acc, v) => acc + v, 0) || 1;
-
-    // Show first word immediately
-    this.revealAssistantWord(wordObjs[0]);
+    // Each word appears when it is said: by where the voice is in the clip, not by the clip's length.
+    const times = this.timesOf(rawWords, totalMs / 1000, sound);
     this.chunkStartedAt = performance.now();
     this.karaokePausedElapsed = null;
-
-    let cumWeight = weights[0];
-    for (let i = 1; i < wordObjs.length; i++) {
-      const pending = {
-        word: wordObjs[i],
-        turn,
-        atMs: Math.round((cumWeight / totalWeight) * totalMs),
-      };
-      cumWeight += weights[i];
+    wordObjs.forEach((word, i) => {
+      if (i === 0 && times[0] <= 80) {
+        this.revealAssistantWord(word); // said at once
+        return;
+      }
+      const pending = { word, turn, atMs: times[i] };
       this.pendingChunkWords.push(pending);
       this.scheduleWord(pending, pending.atMs);
+    });
+  }
+
+  /** When each word of a clip is said (see word-times.ts). Without the sound: shared over its length. */
+  private timesOf(words: string[], seconds: number, sound?: AudioBuffer | null): number[] {
+    let speech = null;
+    try {
+      speech = sound ? findSpeech(sound.getChannelData(0), sound.sampleRate) : null;
+    } catch {
+      speech = null; // a clip that cannot be read is timed by its length
     }
+    return wordTimes(words, seconds, speech);
   }
 
   private scheduleWord(

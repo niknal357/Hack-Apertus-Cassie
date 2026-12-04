@@ -289,6 +289,21 @@ dialog::backdrop {
   visibility: hidden;
 }
 
+/*
+ * The box the voice agent is in: above the white that spreads when it opens, below the
+ * lights at the edges (bubble.css). While the white spreads, the box is cut to its circle.
+ */
+.agent-box {
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  display: none;
+}
+
+.agent-box--on {
+  display: block;
+}
+
 css-voicebot.agent {
   position: fixed;
   inset: 0;
