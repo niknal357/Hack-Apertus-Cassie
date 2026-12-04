@@ -22,7 +22,7 @@ import org.springframework.test.context.DynamicPropertySource;
 
 /** The backend as the browser sees it, with a stand-in for the Python pipeline behind it. */
 @SpringBootTest(classes = VoicebotApiApplication.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        properties = {"server.address=127.0.0.1", "voicebot.max-message-bytes=8000000"})
+        properties = {"server.address=127.0.0.1", "voicebot.max-message-bytes=8000000", "voicebot.ping-interval=150ms"})
 class VoicebotApiTests {
 
     private static ConfigurableApplicationContext pipeline;
@@ -84,6 +84,11 @@ class VoicebotApiTests {
         assertThat(type(health)).startsWith("application/json");
         assertThat(health.body()).contains("\"status\":\"ok\"", "\"engine\":\"harness\"", "\"backend\":\"java\"");
         assertThat(cache(health)).isNull();
+        assertThat(health.body()).contains("\"stt\"");
+        // a page of another site learns that it can talk, nothing about this computer
+        HttpResponse<String> elsewhere = get("/api/health", "Origin", "capacitor://localhost");
+        assertThat(elsewhere.statusCode()).isEqualTo(200);
+        assertThat(elsewhere.body()).contains("\"status\":\"ok\"", "\"backend\":\"java\"").doesNotContain("stt");
     }
 
     @Test
@@ -142,6 +147,43 @@ class VoicebotApiTests {
         HttpResponse<String> answer = get("/mobile?dialect=zh");
         assertThat(answer.statusCode()).isEqualTo(307);
         assertThat(answer.headers().firstValue("Location")).hasValue("/mobile/?dialect=zh");
+        // never to another host: "//mobile" names a host called "mobile" when copied into a redirect
+        for (String path : new String[] {"//mobile", "///mobile?x=1", "//mobile/../mobile"}) {
+            HttpResponse<String> again = get(path);
+            if (again.statusCode() == 307) {
+                assertThat(again.headers().firstValue("Location").orElseThrow()).as(path).startsWith("/mobile/");
+            } else {
+                assertThat(again.statusCode()).as(path).isIn(400, 404);
+            }
+        }
+    }
+
+    @Test
+    void theSiteIsReadOnly() throws Exception {
+        for (String path : new String[] {"/mobile", "/mobile/", "/mobile/main.js", "/nope"}) {
+            HttpResponse<String> answer = http.send(HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path))
+                    .POST(HttpRequest.BodyPublishers.ofString("x")).build(), HttpResponse.BodyHandlers.ofString());
+            assertThat(answer.statusCode()).as(path).isEqualTo(405);
+        }
+    }
+
+    @Test
+    void anotherSitesPageMayLoadTheElementsFiles() throws Exception {
+        HttpResponse<String> model = get("/assets/model.onnx", "Origin", "capacitor://localhost");
+        assertThat(model.statusCode()).isEqualTo(200);
+        assertThat(model.headers().firstValue("Access-Control-Allow-Origin")).isPresent();
+        assertThat(get("/assets/model.onnx").headers().firstValue("Access-Control-Allow-Origin")).isEmpty();
+    }
+
+    @Test
+    void aSilentCallStaysOpen() throws Exception {
+        TestBrowser browser = TestBrowser.open("ws://127.0.0.1:" + port + "/ws");
+        browser.next();
+        Thread.sleep(1200);  // eight ping intervals, each answered by the client
+        assertThat(browser.closed).isNotDone();
+        browser.send("{\"type\":\"client_log\",\"message\":\"still here\"}");
+        assertThat(browser.next()).contains("still here");
+        browser.close();
     }
 
     @Test
@@ -180,6 +222,10 @@ class VoicebotApiTests {
         String audio = "{\"type\":\"audio\",\"data\":\"" + "QUJDRMOkw7bDvA".repeat(300_000) + "é\"}";
         browser.send(audio);
         assertThat(browser.next()).isEqualTo(audio);
+        // letters of two, three and four bytes across the borders of the pieces a message is passed on in
+        String words = "{\"type\":\"client_log\",\"message\":\"" + "Grüezi 👋 € ".repeat(150_000) + "\"}";
+        browser.send(words);
+        assertThat(browser.next()).isEqualTo(words);
         browser.close();
     }
 

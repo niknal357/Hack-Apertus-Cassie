@@ -31,7 +31,7 @@ public record VoicebotProperties(
     /** The address of a path of the pipeline, e.g. {@code pipeline("ws", "/ws")}. */
     URI pipeline(String scheme, String path) {
         String base = pipelineUrl.getRawPath() == null ? "" : pipelineUrl.getRawPath().replaceAll("/+$", "");
-        boolean tls = "https".equalsIgnoreCase(pipelineUrl.getScheme());
+        boolean tls = "https".equalsIgnoreCase(pipelineUrl.getScheme()) || "wss".equalsIgnoreCase(pipelineUrl.getScheme());
         return URI.create((tls ? scheme + "s" : scheme) + "://" + pipelineUrl.getRawAuthority() + base + path);
     }
 }

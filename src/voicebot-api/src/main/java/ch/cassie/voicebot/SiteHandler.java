@@ -1,5 +1,6 @@
 package ch.cassie.voicebot;
 
+import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -66,12 +67,22 @@ class SiteHandler extends ResourceHttpRequestHandler {
     @Override
     public void handleRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        if (!"GET".equals(request.getMethod()) && !"HEAD".equals(request.getMethod())) {
+            response.setStatus(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
+            response.setHeader("Allow", "GET, HEAD");
+            return;
+        }
         Path found = find(request);
         if (found != null && Files.isDirectory(found)) {
             if (Files.isRegularFile(found.resolve("index.html")) && !request.getRequestURI().endsWith("/")) {
+                // The address is written anew from the folder that was found, never copied from the request:
+                // "//mobile" would otherwise send the browser to a host called "mobile".
+                String folder = site.relativize(found).toString().replace(File.separatorChar, '/');
                 String query = request.getQueryString();
                 response.setStatus(HttpServletResponse.SC_TEMPORARY_REDIRECT);
-                response.setHeader("Location", request.getRequestURI() + "/" + (query == null ? "" : "?" + query));
+                response.setContentLength(0);
+                response.setHeader("Location", "/" + UriUtils.encodePath(folder, StandardCharsets.UTF_8) + "/"
+                        + (query == null ? "" : "?" + query));
                 return;
             }
         }
@@ -131,8 +142,8 @@ class SiteHandler extends ResourceHttpRequestHandler {
     @Override
     protected MediaType getMediaType(HttpServletRequest request, Resource resource) {
         String name = resource.getFilename() == null ? "" : resource.getFilename();
-        String ending = name.substring(name.lastIndexOf('.') + 1).toLowerCase(Locale.ROOT);
-        MediaType type = TYPES.get(ending);
+        int dot = name.lastIndexOf('.');
+        MediaType type = dot < 0 ? null : TYPES.get(name.substring(dot + 1).toLowerCase(Locale.ROOT));
         if (type == null) {
             type = MediaTypeFactory.getMediaType(name).orElse(MediaType.APPLICATION_OCTET_STREAM);
         }
@@ -176,11 +187,6 @@ class SiteHandler extends ResourceHttpRequestHandler {
     }
 
     private void notFound(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        if (!"GET".equals(request.getMethod()) && !"HEAD".equals(request.getMethod())) {
-            response.setStatus(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
-            response.setHeader("Allow", "GET, HEAD");
-            return;
-        }
         response.setStatus(HttpServletResponse.SC_NOT_FOUND);
         Path page = site.resolve("404.html");
         if (Files.isRegularFile(page) && inSite(page)) {

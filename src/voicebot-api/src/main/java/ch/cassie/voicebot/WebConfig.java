@@ -1,6 +1,7 @@
 package ch.cassie.voicebot;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.Map;
 
 import jakarta.servlet.FilterChain;
@@ -11,6 +12,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.Ordered;
+import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -32,14 +34,24 @@ class WebConfig implements WebMvcConfigurer {
      */
     @Override
     public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("/api/**").allowedMethods("GET")
+        registry.addMapping("/api/**").allowedMethods("GET", "HEAD")
                 .allowedOriginPatterns(settings.allowedOrigins().toArray(String[]::new));
     }
 
-    /** The site answers whatever no other route does (the API and the WebSocket come first). */
+    /**
+     * The site answers whatever no other route does (the API and the WebSocket come first). A page of an allowed
+     * origin may load its files from another site: the element's script and the speech detector's files, for a
+     * host that names this backend with {@code service-url} instead of carrying them.
+     */
     @Bean
     SimpleUrlHandlerMapping siteMapping(SiteHandler site) {
-        return new SimpleUrlHandlerMapping(Map.of("/**", site), Ordered.LOWEST_PRECEDENCE - 1);
+        CorsConfiguration files = new CorsConfiguration();
+        files.setAllowedOriginPatterns(settings.allowedOrigins());
+        files.setAllowedMethods(List.of("GET", "HEAD"));
+        files.addAllowedHeader("*");
+        SimpleUrlHandlerMapping mapping = new SimpleUrlHandlerMapping(Map.of("/**", site), Ordered.LOWEST_PRECEDENCE - 1);
+        mapping.setCorsConfigurations(Map.of("/**", files));
+        return mapping;
     }
 
     /**

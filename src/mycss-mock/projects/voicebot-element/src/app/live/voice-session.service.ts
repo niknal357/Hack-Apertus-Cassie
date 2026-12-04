@@ -668,11 +668,13 @@ export class VoiceSessionService implements OnDestroy {
     ctx: AudioContext,
     getMicStream: () => Promise<MediaStream>
   ): Promise<MicVAD> {
+    const files = serviceAddress(this.serviceUrl, location);
     return MicVADClass.new({
       model: 'v5',
       // Absolute: the element is shown on pages at several depths (/element/, /web/voice-agent/, /mobile/).
-      baseAssetPath: '/assets/vad/',
-      onnxWASMBasePath: '/assets/onnx/',
+      // With `service-url` they come from the voice service, which serves them with the site.
+      baseAssetPath: files.vad,
+      onnxWASMBasePath: files.onnx,
       audioContext: ctx,
       startOnLoad: true,
       positiveSpeechThreshold: 0.52,

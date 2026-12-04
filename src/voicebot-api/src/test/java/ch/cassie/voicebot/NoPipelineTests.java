@@ -54,6 +54,10 @@ class NoPipelineTests {
                 HttpResponse.BodyHandlers.ofString());
         assertThat(other.statusCode()).isEqualTo(403);
         assertThat(other.headers().firstValue("Access-Control-Allow-Origin")).isEmpty();
+        // the same rule for the site's files
+        URI page = URI.create("http://127.0.0.1:" + port + "/index.html");
+        assertThat(http.send(HttpRequest.newBuilder(page).header("Origin", "https://elsewhere.example").build(),
+                HttpResponse.BodyHandlers.ofString()).statusCode()).isEqualTo(403);
     }
 
     @Test

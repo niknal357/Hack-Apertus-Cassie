@@ -15,12 +15,14 @@ import java.util.concurrent.locks.ReentrantLock;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
+import jakarta.websocket.Session;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.BinaryMessage;
 import org.springframework.web.socket.CloseStatus;
+import org.springframework.web.socket.adapter.NativeWebSocketSession;
 import org.springframework.web.socket.PingMessage;
 import org.springframework.web.socket.PongMessage;
 import org.springframework.web.socket.TextMessage;
@@ -28,6 +30,7 @@ import org.springframework.web.socket.WebSocketMessage;
 import org.springframework.web.socket.WebSocketSession;
 import org.springframework.web.socket.client.standard.StandardWebSocketClient;
 import org.springframework.web.socket.handler.AbstractWebSocketHandler;
+import org.springframework.web.socket.handler.WebSocketSessionDecorator;
 
 /**
  * The conversation's WebSocket, {@code /ws}: one connection of a browser, one connection to the pipeline, and
@@ -43,6 +46,7 @@ import org.springframework.web.socket.handler.AbstractWebSocketHandler;
 class VoiceRelay extends AbstractWebSocketHandler {
 
     private static final Logger log = LoggerFactory.getLogger(VoiceRelay.class);
+    private static final Long SEND_PATIENCE_MS = 120_000L;
     private static final String CALL = VoiceRelay.class.getName() + ".call";
     private static final CloseStatus NO_PIPELINE = new CloseStatus(1013, "voice pipeline unavailable");
 
@@ -67,17 +71,25 @@ class VoiceRelay extends AbstractWebSocketHandler {
     void startPings() {
         long every = settings.pingInterval().toMillis();
         if (every > 0) {
-            clock.scheduleWithFixedDelay(() -> calls.forEach(call -> {
-                if (call.pinging.compareAndSet(false, true)) {
-                    pingers.execute(() -> {
-                        try {
-                            call.ping(every);
-                        } finally {
-                            call.pinging.set(false);
+            clock.scheduleWithFixedDelay(() -> {
+                try {
+                    calls.forEach(call -> {
+                        if (call.pinging.compareAndSet(false, true)) {
+                            pingers.execute(() -> {
+                                try {
+                                    call.ping(every);
+                                } catch (RuntimeException e) {
+                                    log.warn("call {}: ping failed: {}", call.id, e.toString());
+                                } finally {
+                                    call.pinging.set(false);
+                                }
+                            });
                         }
                     });
+                } catch (RuntimeException e) {  // an exception would end the schedule for every call
+                    log.warn("ping round failed: {}", e.toString());
                 }
-            }), every, every, TimeUnit.MILLISECONDS);
+            }, every, every, TimeUnit.MILLISECONDS);
         }
     }
 
@@ -98,6 +110,7 @@ class VoiceRelay extends AbstractWebSocketHandler {
     public void afterConnectionEstablished(WebSocketSession browser) {
         Call call = new Call(counter.incrementAndGet(), browser);
         browser.getAttributes().put(CALL, call);
+        patient(browser);
         calls.add(call);
         URI address = settings.pipeline("ws", "/ws");
         try {
@@ -112,6 +125,19 @@ class VoiceRelay extends AbstractWebSocketHandler {
             }
             log.warn("call {}: the pipeline at {} did not accept it: {}", call.id, address, e.toString());
             call.end(NO_PIPELINE, "backend");
+        }
+    }
+
+    /**
+     * Tomcat gives a send 20 s and then drops the connection. A sentence of audio to a phone on a thin line can
+     * take longer, and the pipeline alone never hung up on a slow listener.
+     */
+    private static void patient(WebSocketSession session) {
+        if (WebSocketSessionDecorator.unwrap(session) instanceof NativeWebSocketSession with) {
+            Session socket = with.getNativeSession(Session.class);
+            if (socket != null) {
+                socket.getUserProperties().put("org.apache.tomcat.websocket.BLOCKING_SEND_TIMEOUT", SEND_PATIENCE_MS);
+            }
         }
     }
 
@@ -143,7 +169,7 @@ class VoiceRelay extends AbstractWebSocketHandler {
     public void handleTransportError(WebSocketSession browser, Throwable error) {
         Call call = call(browser);
         if (call != null) {
-            call.end(CloseStatus.SERVER_ERROR, "browser");
+            call.end(CloseStatus.SERVER_ERROR, "browser's connection failing");  // closes both ends
         }
     }
 
@@ -185,7 +211,7 @@ class VoiceRelay extends AbstractWebSocketHandler {
 
         @Override
         public void handleTransportError(WebSocketSession pipeline, Throwable error) {
-            call.end(CloseStatus.SERVER_ERROR, "pipeline");
+            call.end(CloseStatus.SERVER_ERROR, "pipeline's connection failing");  // closes both ends
         }
 
         @Override
@@ -209,10 +235,11 @@ class VoiceRelay extends AbstractWebSocketHandler {
         volatile boolean awaitingPong;  // a ping was sent and not answered yet
         volatile long pingSent;         // when
         long messageBytes;  // of the browser's message that is arriving, piece by piece
-        long messagesIn;
-        long bytesIn;
-        long messagesOut;
-        long bytesOut;
+        // each written by the one thread that reads its connection, read by whoever ends the call
+        volatile long messagesIn;
+        volatile long bytesIn;
+        volatile long messagesOut;
+        volatile long bytesOut;
 
         Call(long id, WebSocketSession browser) {
             this.id = id;
@@ -220,6 +247,7 @@ class VoiceRelay extends AbstractWebSocketHandler {
         }
 
         void connected(WebSocketSession session) {
+            patient(session);
             pipeline = session;
             if (ended.get()) {  // the browser left while the pipeline was answering
                 close(session, toPipeline, CloseStatus.GOING_AWAY);
@@ -290,14 +318,14 @@ class VoiceRelay extends AbstractWebSocketHandler {
             }
             calls.remove(this);
             CloseStatus sendable = sendable(status);
-            if (!"browser".equals(by)) {
-                close(browser, toBrowser, sendable);
-            }
+            // Both ends, also the one that ended it: closing a closed connection does nothing, and one that only
+            // failed (a message could not be passed on, an error on the line) would otherwise stay open.
+            close(browser, toBrowser, sendable);
             WebSocketSession other = pipeline;
-            if (other != null && !"pipeline".equals(by)) {
+            if (other != null) {
                 close(other, toPipeline, "browser".equals(by) ? sendable : CloseStatus.GOING_AWAY);
             }
-            log.info("call {} closed by the {} (code {}) after {} s: {} messages / {} bytes in, {} messages / {} bytes out",
+            log.info("call {} ended by the {} (code {}) after {} s: {} messages / {} bytes in, {} messages / {} bytes out",
                     id, by, status.getCode(), TimeUnit.NANOSECONDS.toSeconds(System.nanoTime() - opened),
                     messagesIn, bytesIn, messagesOut, bytesOut);
         }

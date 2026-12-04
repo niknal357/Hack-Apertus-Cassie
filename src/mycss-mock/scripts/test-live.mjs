@@ -152,11 +152,15 @@ test('the voice service is on the page\'s own site unless the host names one', (
   assert.deepEqual(serviceAddress('', web), {
     health: '/api/health',
     socket: 'wss://my.css.example/ws',
+    vad: '/assets/vad/',
+    onnx: '/assets/onnx/',
   });
   const local = { protocol: 'http:', host: '127.0.0.1:8787', href: 'http://127.0.0.1:8787/element/' };
   assert.deepEqual(serviceAddress('  ', local), {
     health: '/api/health',
     socket: 'ws://127.0.0.1:8787/ws',
+    vad: '/assets/vad/',
+    onnx: '/assets/onnx/',
   });
 });
 
@@ -165,12 +169,16 @@ test('inside the app the page is the app\'s own, so the backend is named', () =>
   assert.deepEqual(serviceAddress('https://voicebot.css.example', app), {
     health: 'https://voicebot.css.example/api/health',
     socket: 'wss://voicebot.css.example/ws',
+    vad: 'https://voicebot.css.example/assets/vad/',
+    onnx: 'https://voicebot.css.example/assets/onnx/',
   });
   // behind a path of the gateway, with or without the closing slash
   for (const named of ['https://my.css.example/voicebot/', 'https://my.css.example/voicebot']) {
     assert.deepEqual(serviceAddress(named, app), {
       health: 'https://my.css.example/voicebot/api/health',
       socket: 'wss://my.css.example/voicebot/ws',
+      vad: 'https://my.css.example/voicebot/assets/vad/',
+      onnx: 'https://my.css.example/voicebot/assets/onnx/',
     });
   }
   assert.equal(serviceAddress('http://10.0.2.2:8787', app).socket, 'ws://10.0.2.2:8787/ws');
@@ -185,5 +193,7 @@ test('an address that is none falls back to the page\'s own site', () => {
   assert.deepEqual(serviceAddress('/voicebot', web), {
     health: 'https://my.css.example/voicebot/api/health',
     socket: 'wss://my.css.example/voicebot/ws',
+    vad: 'https://my.css.example/voicebot/assets/vad/',
+    onnx: 'https://my.css.example/voicebot/assets/onnx/',
   });
 });

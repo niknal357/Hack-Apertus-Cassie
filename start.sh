@@ -73,9 +73,10 @@ if [ -z "${LOCAL_STT_MODEL:-}" ] && [ -f "$HOME/.cache/demo-one-stt/mlx/flix/con
 fi
 
 # ---------------------------------------------------------------- the Java backend (what the browser talks to)
-# Prints the java of a JDK 21 or newer: JAVA_HOME, the PATH, then where Homebrew puts one. Nothing if there is none.
+# Prints the java of a JDK 21 or newer: JAVA_HOME, the PATH, then where Homebrew puts one; one with a compiler
+# before one without. Nothing if there is none.
 find_java() {
-  local cand major
+  local cand major runtime=""
   for cand in "${JAVA_HOME:+$JAVA_HOME/bin/java}" "$(command -v java 2>/dev/null || true)" \
               /opt/homebrew/opt/openjdk@21/bin/java /opt/homebrew/opt/openjdk/bin/java \
               /usr/local/opt/openjdk@21/bin/java /usr/local/opt/openjdk/bin/java; do
@@ -83,15 +84,19 @@ find_java() {
     # macOS has a /usr/bin/java that only says "no Java installed": ask for the version to know.
     major="$("$cand" -version 2>&1 | sed -n 's/.* version "\([0-9][0-9]*\).*/\1/p' | head -1)"
     if [ -n "$major" ] && [ "$major" -ge 21 ]; then
-      echo "$cand"
-      return
+      if has_compiler "$cand"; then
+        echo "$cand"
+        return
+      fi
+      [ -n "$runtime" ] || runtime="$cand"  # a runtime without a compiler: only if no JDK follows
     fi
   done
+  [ -z "$runtime" ] || echo "$runtime"
 }
 
 # The folder of the JDK a java belongs to, as Maven wants it in JAVA_HOME.
 java_home_of() {
-  "$1" -XshowSettings:properties -version 2>&1 | sed -n 's/^ *java\.home = //p' | head -1
+  "$1" -XshowSettings:properties -version 2>&1 | tr -d '\r' | sed -n 's/^ *java\.home = //p' | head -1
 }
 
 # Whether this java comes with a compiler (a JDK, not only a runtime): building the backend needs one.
@@ -293,6 +298,23 @@ if ! port_is_free "$HOST" "$PORT"; then
   echo "Port $PORT on $HOST is in use. Stop what runs there, or choose another: PORT=8788 ./start.sh" >&2
   exit 1
 fi
+if [ -n "$JAVA" ]; then
+  if [ -z "${PIPELINE_PORT:-}" ]; then
+    PIPELINE_PORT=$((PORT + 10000))
+    [ "$PIPELINE_PORT" -le 65535 ] || PIPELINE_PORT=$((PORT - 10000))  # a high PORT: below it instead
+  fi
+  case "$PIPELINE_PORT" in
+    ''|*[!0-9]*) echo "PIPELINE_PORT must be a number, not \"$PIPELINE_PORT\"." >&2; exit 1 ;;
+  esac
+  if [ "$PIPELINE_PORT" = "$PORT" ] || [ "$PIPELINE_PORT" -lt 1 ] || [ "$PIPELINE_PORT" -gt 65535 ]; then
+    echo "PIPELINE_PORT must be a port other than PORT ($PORT), not $PIPELINE_PORT." >&2
+    exit 1
+  fi
+  if ! port_is_free 127.0.0.1 "$PIPELINE_PORT"; then
+    echo "Port $PIPELINE_PORT (the pipeline's) is in use. Stop what runs there, or choose another: PIPELINE_PORT=18788 ./start.sh" >&2
+    exit 1
+  fi
+fi
 
 say "Cassie prototype on http://$HOST:$PORT"
 cat <<EOF
@@ -310,15 +332,16 @@ if [ -z "$JAVA" ]; then
 fi
 
 # ---------------------------------------------------------------- pipeline (Python) behind the backend (Java)
-if [ -z "${PIPELINE_PORT:-}" ]; then
-  PIPELINE_PORT=$((PORT + 10000))
-  [ "$PIPELINE_PORT" -le 65535 ] || PIPELINE_PORT=$((PORT - 10000))  # a high PORT: below it instead
-fi
-if ! port_is_free 127.0.0.1 "$PIPELINE_PORT"; then
-  echo "Port $PIPELINE_PORT (the pipeline's) is in use. Stop what runs there, or choose another: PIPELINE_PORT=18788 ./start.sh" >&2
-  exit 1
-fi
 SERVED="$(site_dir)"
+
+# Whether a service answers its health with "ok".
+answers() {  # answers <host> <port>
+  "$PY" -c "
+import json, sys, urllib.request
+host = '[' + sys.argv[1] + ']' if ':' in sys.argv[1] else sys.argv[1]
+with urllib.request.urlopen('http://' + host + ':' + sys.argv[2] + '/api/health', timeout=3) as r:
+    sys.exit(0 if json.load(r).get('status') == 'ok' else 1)" "$1" "$2" 2>/dev/null
+}
 
 PIPELINE_PID=""
 API_PID=""
@@ -337,10 +360,7 @@ echo "   Java backend on $HOST:$PORT, Python pipeline on 127.0.0.1:$PIPELINE_POR
 FRONTEND=none "$PY" -m uvicorn main:app --host 127.0.0.1 --port "$PIPELINE_PORT" &
 PIPELINE_PID=$!
 # The page is served once the pipeline answers, as before: nobody opens a voice agent that cannot talk yet.
-until "$PY" -c "
-import json, sys, urllib.request
-with urllib.request.urlopen('http://127.0.0.1:' + sys.argv[1] + '/api/health', timeout=3) as r:
-    sys.exit(0 if json.load(r).get('status') == 'ok' else 1)" "$PIPELINE_PORT" 2>/dev/null; do
+until answers 127.0.0.1 "$PIPELINE_PORT"; do
   if ! kill -0 "$PIPELINE_PID" 2>/dev/null; then
     echo "The pipeline stopped while starting (see above)." >&2
     exit 1
@@ -352,7 +372,17 @@ done
   --voicebot.pipeline-url="http://127.0.0.1:$PIPELINE_PORT" --voicebot.site-dir="$SERVED" &
 API_PID=$!
 
+# The last address printed above is the pipeline's own, which shows no page: say where the prototype is.
+case "$HOST" in
+  0.0.0.0|::|'') LOCAL=127.0.0.1 ;;
+  *) LOCAL="$HOST" ;;
+esac
+ready=""
 while kill -0 "$PIPELINE_PID" 2>/dev/null && kill -0 "$API_PID" 2>/dev/null; do
+  if [ -z "$ready" ] && answers "$LOCAL" "$PORT"; then
+    ready=1
+    say "Ready: http://$LOCAL:$PORT  (the Java backend; the pipeline's port $PIPELINE_PORT shows no page)"
+  fi
   sleep 1
 done
 echo "The backend or the pipeline stopped: stopping the other one too." >&2
