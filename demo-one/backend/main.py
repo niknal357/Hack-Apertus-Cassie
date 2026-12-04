@@ -1480,6 +1480,9 @@ async def fresh_index(request, call_next):
     path = request.url.path
     if path.endswith(("/", ".html", ".js", ".json")):
         response.headers["Cache-Control"] = "no-store"
+    elif not path.startswith("/api/"):
+        # Stable names (styles.css, the speech detector's model and runtime): ask again each time.
+        response.headers.setdefault("Cache-Control", "no-cache")
     return response
 
 

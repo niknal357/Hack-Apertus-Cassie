@@ -152,6 +152,12 @@ export class VoiceSessionService implements OnDestroy {
   private shouldReconnect = false;
 
   private vad: MicVAD | null = null;
+  /** The microphone being set up, so that only one is (see ensureVad). */
+  private vadInit: Promise<void> | null = null;
+  /** Counts sessions: work of a session that was stopped meanwhile is dropped (see stopSession). */
+  private sessionGen = 0;
+  /** `lastError` holds the error of a turn (not of the microphone or the link). */
+  private turnError = false;
   private micLevelSmoothed = 0;
 
   private helloSent = false;
@@ -237,6 +243,8 @@ export class VoiceSessionService implements OnDestroy {
     if (this.started() || this.starting()) {
       return;
     }
+    // stopSession() during the start (permission prompt, model loading) ends this start.
+    const session = this.sessionGen;
     this.starting.set(true);
     this.lastError.set(null);
 
@@ -248,30 +256,60 @@ export class VoiceSessionService implements OnDestroy {
     this.connectWebSocket();
 
     // 3. Request mic & initialize VAD
+    let failure: unknown = null;
     try {
-      await this.initVad(ctx);
-      this.micAvailable.set(true);
-      this.muted.set(false);
+      await this.ensureVad(ctx);
     } catch (err) {
-      this.reportMicError(err);
+      failure = err;
+    }
+    if (session !== this.sessionGen) {
+      return; // stopped meanwhile: stopSession() has reset everything
+    }
+    if (failure) {
+      this.reportMicError(failure);
       this.micAvailable.set(false);
       this.muted.set(true);
-    } finally {
-      this.started.set(true);
-      this.starting.set(false);
-      this.flushPendingIntro();
+    } else {
+      this.micAvailable.set(true);
+      this.muted.set(false);
     }
+    this.started.set(true);
+    this.starting.set(false);
+    this.flushPendingIntro();
+  }
+
+  /** One microphone at a time: a second call while one is being set up waits for that one. */
+  private ensureVad(ctx: AudioContext): Promise<void> {
+    if (this.vad) {
+      return Promise.resolve();
+    }
+    if (!this.vadInit) {
+      this.vadInit = this.initVad(ctx).finally(() => {
+        this.vadInit = null;
+      });
+    }
+    return this.vadInit;
   }
 
   async toggleMute(): Promise<void> {
+    if (!this.started()) {
+      return; // before the session runs (start prompt, startup) the microphone is not touched
+    }
     if (!this.vad) {
+      const session = this.sessionGen;
       const ctx = this.playback.ensureContext();
       try {
-        await this.initVad(ctx);
+        await this.ensureVad(ctx);
+        if (session !== this.sessionGen) {
+          return;
+        }
         this.micAvailable.set(true);
         this.muted.set(false);
         this.lastError.set(null);
       } catch (err) {
+        if (session !== this.sessionGen) {
+          return;
+        }
         this.reportMicError(err);
         this.muted.set(true);
       }
@@ -423,7 +461,29 @@ export class VoiceSessionService implements OnDestroy {
    * next startSession() begins afresh (the element calls this when it is closed).
    */
   stopSession(): void {
+    // A start still waiting for the microphone or the detector ends without taking them.
+    this.sessionGen++;
     this.ngOnDestroy();
+    // Nothing of this conversation may reach the next one (a reopened element sends anew).
+    this.clearAckTimer();
+    this.activeTurn = null;
+    this.serverDoneForTurn = true;
+    this.cardsTurn = null;
+    this.typedCaptionTurn = null;
+    this.committedUtterance = null;
+    this.utterance = null;
+    this.preRoll = [];
+    this.holdMs.clear();
+    this.sayTurns.clear();
+    this.cancelledTurns.clear();
+    this.fillerTurn = null;
+    this.playingSay = null;
+    this.verify = null;
+    this.talkOverStreak = 0;
+    this.utteranceStartedDuringIntro = false;
+    this.segmentSuspect = false;
+    this.lastError.set(null);
+    this.turnError = false;
     this.micAvailable.set(false);
     this.isUserSpeaking.set(false);
     this.isThinking.set(false);
@@ -465,6 +525,7 @@ export class VoiceSessionService implements OnDestroy {
   }
 
   private async initVad(ctx: AudioContext): Promise<void> {
+    const session = this.sessionGen;
     const callMode = this.audioMode() === 'call';
     const requestMic = async (): Promise<MediaStream> => {
       if (!navigator.mediaDevices?.getUserMedia) {
@@ -546,7 +607,38 @@ export class VoiceSessionService implements OnDestroy {
       throw new Error('Spracherkennung (VAD) konnte nicht geladen werden.');
     }
 
-    const vad = await MicVADClass.new({
+    let vad: MicVAD;
+    try {
+      vad = await this.newVad(MicVADClass, ctx, getMicStream);
+    } catch (err) {
+      // The microphone was granted but the detector failed: let the microphone go.
+      pendingStream?.getTracks().forEach((track) => track.stop());
+      throw err;
+    }
+    if (session !== this.sessionGen) {
+      // The session was stopped while the detector loaded: it must not keep the microphone.
+      void vad.destroy();
+      pendingStream?.getTracks().forEach((track) => track.stop());
+      throw new Error('session stopped');
+    }
+    this.vad = vad;
+    if (new URLSearchParams(location.search).has('debug')) {
+      // test hook: lets an automated browser test trigger a talk-over check by hand
+      (window as unknown as { __voice?: VoiceSessionService }).__voice = this;
+    }
+    this.debugLog(
+      `audio: mode=${this.audioMode()} echoMargin=${Math.round(this.echoMarginMs())}ms ` +
+        `outputLatency=${Math.round(this.playback.outputLatencySec() * 1000)}ms mic="${this.micDescription}"`
+    );
+  }
+
+  /** The speech detector on the microphone, with the settings of this session. */
+  private newVad(
+    MicVADClass: typeof MicVAD,
+    ctx: AudioContext,
+    getMicStream: () => Promise<MediaStream>
+  ): Promise<MicVAD> {
+    return MicVADClass.new({
       model: 'v5',
       // Absolute: the element is shown on pages at several depths (/element/, /web/voice-agent/, /mobile/).
       baseAssetPath: '/assets/vad/',
@@ -639,16 +731,6 @@ export class VoiceSessionService implements OnDestroy {
       },
       onSpeechEnd: () => this.endUtterance(),
     });
-
-    this.vad = vad;
-    if (new URLSearchParams(location.search).has('debug')) {
-      // test hook: lets an automated browser test trigger a talk-over check by hand
-      (window as unknown as { __voice?: VoiceSessionService }).__voice = this;
-    }
-    this.debugLog(
-      `audio: mode=${this.audioMode()} echoMargin=${Math.round(this.echoMarginMs())}ms ` +
-        `outputLatency=${Math.round(this.playback.outputLatencySec() * 1000)}ms mic="${this.micDescription}"`
-    );
   }
 
   /** ~280 ms of speech in the current utterance (what the VAD's onSpeechRealStart used to signal). */
@@ -1455,6 +1537,7 @@ export class VoiceSessionService implements OnDestroy {
         return;
       }
       this.lastError.set(msg.message || 'Unbekannter Fehler');
+      this.turnError = msg.turn !== null;
       if (msg.turn !== null && msg.turn === this.activeTurn) {
         this.statusText.set(null);
         this.serverDoneForTurn = true;
@@ -1468,6 +1551,11 @@ export class VoiceSessionService implements OnDestroy {
     // All remaining messages are turn-scoped: drop anything not matching activeTurn
     if (this.activeTurn === null || msg.turn !== this.activeTurn) {
       return;
+    }
+    // The error of an earlier turn is over once a later one is understood or answered.
+    if (this.turnError && (msg.type === 'transcript' || msg.type === 'say')) {
+      this.turnError = false;
+      this.lastError.set(null);
     }
 
     switch (msg.type) {
@@ -1550,8 +1638,10 @@ export class VoiceSessionService implements OnDestroy {
             this.playingSay = { turn: turnAtEnqueue, seq };
             this.sendJson({ type: 'playback', turn: turnAtEnqueue, seq, kind: 'started' });
             this.captionTextDe.set(textDe);
-            if (text) {
-              this.startAssistantChunkKaraoke(turnAtEnqueue, text, layer, durationSec);
+            // Without a dialect text (its translation failed) the Standard German is shown.
+            const shown = text || textDe;
+            if (shown) {
+              this.startAssistantChunkKaraoke(turnAtEnqueue, shown, layer, durationSec);
             }
           },
           onEnd: () => {

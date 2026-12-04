@@ -333,6 +333,8 @@ export class Voicebot {
   private readonly session = inject(VoiceSessionService);
   /** True once the element talks for real. */
   protected readonly isLive = signal(false);
+  /** Live: called off when the element goes, so a late answer of the check starts nothing. */
+  private readonly probing = new AbortController();
   /** Live: the browser wants a press before the microphone and sound may start. */
   protected readonly needsTap = signal(false);
   /** Live: the figure for the pictures of the answer, `null` for the orb. */
@@ -344,7 +346,6 @@ export class Voicebot {
   private readonly introClock = signal(0);
   /** Live: the words being said right now, at most three, or what the customer said. */
   private readonly liveCaptions = computed<Cue[]>(() => {
-    if (this.needsTap()) return [{ at: -2, text: this.text().start }];
     if (this.session.started() && !this.session.connected()) {
       return [{ at: -3, text: this.text().offline }];
     }
@@ -397,6 +398,7 @@ export class Voicebot {
     inject(DestroyRef).onDestroy(() => {
       // An answer still on its way is not shown once the element has gone.
       ++this.question;
+      this.probing.abort();
       if (this.isLive()) this.session.stopSession();
       this.silence();
     });
@@ -422,7 +424,10 @@ export class Voicebot {
       this.speaking.set(state === 'thinking');
       // The orb rises to make room whenever there are words or a figure to show below it.
       this.answering.set(
-        state === 'speaking' || this.liveFigure() !== null || this.liveCaptions().length > 0,
+        state === 'speaking' ||
+          this.liveFigure() !== null ||
+          this.liveCaptions().length > 0 ||
+          this.needsTap(),
       );
       this.muted.set(this.session.muted());
       const cards = this.session.visibleCards();
@@ -476,10 +481,14 @@ export class Voicebot {
   private async liveOrWelcome(): Promise<void> {
     const mode = (this.live() ?? '').trim().toLowerCase();
     const began = performance.now();
-    if (mode === 'on' || (mode === 'auto' && (await hasVoiceService()))) {
+    // Closing, a reset or a question while the check runs: this opening is over.
+    const opening = this.question;
+    if (mode === 'on' || (mode === 'auto' && (await hasVoiceService(this.probing.signal)))) {
+      if (opening !== this.question || this.probing.signal.aborted) return;
       this.goLive();
       return;
     }
+    if (this.probing.signal.aborted) return;
     const wait = Math.max(0, GREETS_AT_MS - (performance.now() - began));
     this.timer = setTimeout(() => {
       // A host that asked or spoke first is not talked over by the welcome.
@@ -520,11 +529,17 @@ export class Voicebot {
     if (!this.isLive()) return;
     if (event.composedPath().some((node) => node instanceof HTMLButtonElement)) return;
     if (this.needsTap()) {
-      this.needsTap.set(false);
-      void this.session.startSession();
+      this.startLive();
       return;
     }
     this.session.interruptByTap();
+  }
+
+  /** Live: the start button, or a press on the screen while it is offered. */
+  protected startLive(): void {
+    if (!this.needsTap()) return;
+    this.needsTap.set(false);
+    void this.session.startSession();
   }
 
   /**
@@ -876,9 +891,10 @@ function lastSentence(text: string): string {
 }
 
 /** Whether this site has the voice service (demo-one/backend) that the live element talks to. */
-async function hasVoiceService(): Promise<boolean> {
+async function hasVoiceService(gone: AbortSignal): Promise<boolean> {
   const off = new AbortController();
   const late = setTimeout(() => off.abort(), LIVE_PROBE_MS);
+  gone.addEventListener('abort', () => off.abort(), { once: true });
   try {
     const response = await fetch('/api/health', { signal: off.signal, cache: 'no-store' });
     if (!response.ok) return false;

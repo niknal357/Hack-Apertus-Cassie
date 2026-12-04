@@ -48,6 +48,8 @@ export class AudioPlaybackService {
 
   private queue: InternalQueueEntry[] = [];
   private processing = false;
+  /** Counts the drains of the queue; only the newest one may act (see drainQueue). */
+  private drainId = 0;
   private generation = 0;
   private enqueueOrder = 0;
   /** turn -> enqueue order at its late-guard cancel: entries of the turn enqueued before it never play */
@@ -428,6 +430,10 @@ export class AudioPlaybackService {
       return;
     }
     this.processing = true;
+    // stopAll() lets a new drain start while this one may still wait on a decode: the newest
+    // drain owns the queue, and an older one leaves at its next step without touching anything.
+    const mine = ++this.drainId;
+    const stale = () => mine !== this.drainId;
 
     try {
       while (this.queue.length > 0) {
@@ -437,6 +443,9 @@ export class AudioPlaybackService {
         }
 
         const audioBuffer = await entry.decodePromise;
+        if (stale()) {
+          return;
+        }
         if (entry.generation !== this.generation) {
           continue;
         }
@@ -448,11 +457,17 @@ export class AudioPlaybackService {
           } catch {
             // Best effort
           }
+          if (stale()) {
+            return;
+          }
         }
         if (entry.generation !== this.generation) {
           continue;
         }
         await this.waitWhilePaused();
+        if (stale()) {
+          return;
+        }
         if (entry.generation !== this.generation || this.isCut(entry)) {
           continue; // stopped, or withdrawn by a late-guard cancel while it was decoding
         }
@@ -466,10 +481,16 @@ export class AudioPlaybackService {
 
         if (audioBuffer && this.analyser && entry.filler) {
           await this.playBuffer(ctx, audioBuffer, entry.generation);
+          if (stale()) {
+            return;
+          }
           this.fillerPlaying = false;
           this.skipCurrent = null;
         } else if (audioBuffer && this.analyser) {
           await this.playBuffer(ctx, audioBuffer, entry.generation);
+          if (stale()) {
+            return;
+          }
           if (this.chunkGapMs > 0 && entry.generation === this.generation && !this.isCut(entry)) {
             // Listening window: a short silence in which the user can cut in by voice.
             await this.waitReadingDelay(this.chunkGapMs, entry.generation);
@@ -477,6 +498,9 @@ export class AudioPlaybackService {
         } else {
           const readingMs = entry.noAudioDurationMs ?? Math.max(400, entry.text.length * 60);
           await this.waitReadingDelay(readingMs, entry.generation);
+        }
+        if (stale()) {
+          return;
         }
 
         this.currentTag = undefined;
@@ -486,6 +510,11 @@ export class AudioPlaybackService {
         }
       }
     } finally {
+      if (stale()) {
+        // A newer drain runs: the state is its own.
+        // eslint-disable-next-line no-unsafe-finally
+        return;
+      }
       this.processing = false;
       this.isSpeaking.set(false);
       for (const cb of this.idleCallbacks) {

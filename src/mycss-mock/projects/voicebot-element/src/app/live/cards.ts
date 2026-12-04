@@ -96,7 +96,8 @@ export function figureForCard(any: StageCard): OrbFigureSpec | null {
           kind: 'amount',
           text: marker.label || money(marker.x),
           icon: 'statistics',
-          caption: card.title,
+          // The amount is a point on the x axis: say what it measures.
+          caption: card.x_label ? `${card.x_label}: ${card.title ?? ''}`.replace(/: $/, '') : card.title,
         };
       }
       const series = (card.series ?? []).slice(0, 4);
@@ -107,7 +108,10 @@ export function figureForCard(any: StageCard): OrbFigureSpec | null {
           const value = line.values[line.values.length - 1] ?? 0;
           return { value, label: line.label, valueLabel: money(value) };
         }),
-        caption: card.title,
+        // The bars are the last point of each line: say where that is.
+        caption: [card.title, card.x.length ? `${card.x_label ?? ''} ${money(card.x[card.x.length - 1])}`.trim() : '']
+          .filter(Boolean)
+          .join(' · '),
       };
     }
     default:
