@@ -1297,13 +1297,19 @@ def stt_name() -> str:  # the page shows it: it starts with "ElevenLabs" only wh
 
 @app.get("/api/health")
 async def health() -> dict:
-    return {"status": "ok", "models": MODELS, "claude": bool(claude), "apertus_base": LLM_BASE_URL, "stt": stt_name()}
+    return {"status": "ok", "models": MODELS, "claude": bool(claude), "apertus_base": LLM_BASE_URL, "stt": stt_name(),
+            "engine": DEFAULT_ENGINE if DEFAULT_ENGINE in ENGINES else "legacy"}
 
 
 ENGINES = ("legacy", "harness")
-DEFAULT_ENGINE = os.environ.get("ENGINE", "legacy").strip().lower()
+# The prototype is the harness engine: css_harness answers with Apertus, the dialect voice speaks (bridge.py).
+# ENGINE=legacy is the first demo's own engine (below), which also steps in when the harness cannot start.
+DEFAULT_ENGINE = os.environ.get("ENGINE", "harness").strip().lower()
 DIALECTS = ("ag", "be", "bs", "gr", "lu", "sg", "vs", "zh")
 DEFAULT_DIALECT = os.environ.get("DIALECT", "be").strip().lower()
+# A synthetic myCSS customer (css_deps/profiles.json: lea, anna, ...) every caller is logged in as, for a demo
+# of the logged-in case. Unset: callers are anonymous unless the page sends `config.profile_token`.
+DEFAULT_PROFILE = os.environ.get("PROFILE", "").strip() or None
 if TTS == "css-tts":
     for _d in DIALECTS:
         dialect.check(_d)  # a broken dialect file stops the start instead of failing mid-answer
@@ -1341,7 +1347,7 @@ class Connection:
         self.mode = "claude" if claude else "apertus"
         self.engine_name = DEFAULT_ENGINE if DEFAULT_ENGINE in ENGINES else "legacy"
         self.dialect = DEFAULT_DIALECT if DEFAULT_DIALECT in DIALECTS else "be"
-        self.profile_token: str | None = None  # myCSS demo profile, passed to the harness engine
+        self.profile_token: str | None = DEFAULT_PROFILE  # myCSS demo profile, passed to the harness engine
         self.engine: Engine | None = None
         self.stt_task: asyncio.Task | None = None  # the newest audio's transcription (snapshot or final)
         self.stt_turn: int | None = None           # the turn stt_task belongs to
@@ -1354,7 +1360,7 @@ class Connection:
 
     def ready(self) -> dict:
         tts_name = f"ElevenLabs {TTS_MODEL}" if self.engine_name == "legacy" else "dialect voice (Piper)"
-        if self.engine_name == "legacy" and TTS == "css-tts":
+        if TTS == "css-tts":  # both engines speak through the css-tts service then (the harness engine: bridge.CssTTS)
             tts_name = f"css-tts Qwen3-TTS 1.7B (local, {dialect.spec(self.dialect)['name']})"
         return dict(type="ready", modes=MODELS, stt=stt_name(), tts=tts_name, mode=self.mode,
                     engine=self.engine_name, engines=list(ENGINES), dialect=self.dialect)
@@ -1460,8 +1466,12 @@ class Connection:
                 self.mode = msg["mode"]
                 if isinstance(self.engine, Session):
                     self.engine.mode = self.mode
-            if isinstance(msg.get("profile_token"), str):
-                self.profile_token = msg["profile_token"]
+            if "profile_token" in msg:  # a name logs that synthetic customer in, null or "" logs out
+                token = msg["profile_token"]
+                self.profile_token = (token.strip() or None) if isinstance(token, str) else None
+                if self.engine is not None and hasattr(self.engine, "set_profile"):
+                    # the engine was created when the socket opened, before this message: tell it now
+                    await self.engine.set_profile(self.profile_token)
             name = msg.get("engine") if msg.get("engine") in ENGINES else self.engine_name
             dialect = msg.get("dialect") if msg.get("dialect") in DIALECTS else self.dialect
             if self.engine and name == self.engine_name and dialect == self.dialect:

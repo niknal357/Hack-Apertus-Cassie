@@ -614,6 +614,222 @@ def test_infomaniak_gateway_listed_once(monkeypatch=None):
         bridge.infomaniak_settings, llm_mod.default_gateways, bridge._DEPS = orig
 
 
+class _Env:
+    """Sets and removes environment variables for one test, and puts back what was there."""
+
+    def __init__(self, **values: str | None):
+        self.values, self.old = values, {}
+
+    def __enter__(self):
+        for k, v in self.values.items():
+            self.old[k] = os.environ.get(k)
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        return self
+
+    def __exit__(self, *exc):
+        for k, v in self.old.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
+def test_llm_endpoint_answers_first_and_infomaniak_gets_no_foreign_model():
+    """The LLM_* endpoint (the hackathon template's names) is first, Infomaniak the failover; BRIDGE_GATEWAY turns
+    it around. LLM_FAST_NAME is a model of the LLM_* endpoint and is never sent to Infomaniak."""
+    from css_deps import llm as llm_mod
+    inf, env_base = "https://api.example.test/2/ai/1/openai/v1", "https://gateway.example.test/api/v1"
+    orig = (bridge.infomaniak_settings, llm_mod.default_gateways, bridge._DEPS)
+    rest = lambda *a, **k: [  # noqa: E731
+        llm_mod.Gateway("env", env_base, lambda: "k", {"deep": "apertus-v1-5-70b", "fast": "apertus-v1-5-8b"}),
+        llm_mod.Gateway("cscs", "https://cscs.example.test/v1", lambda: None, {"deep": "", "fast": ""})]
+    try:
+        bridge.infomaniak_settings = lambda: (inf, "k", "m")
+        llm_mod.default_gateways = rest
+        for first, want in (("env", ["env", "infomaniak", "cscs"]), ("infomaniak", ["infomaniak", "env", "cscs"]),
+                            (None, ["env", "infomaniak", "cscs"])):
+            with _Env(LLM_BASE_URL=env_base + "/", LLM_API_KEY="k", LLM_NAME="apertus-v1-5-70b",
+                      LLM_FAST_NAME="apertus-v1-5-8b", BRIDGE_GATEWAY=first, INFOMANIAK_FAST_MODEL=None):
+                bridge._DEPS = None
+                gws = bridge.build_deps().llm.gateways
+                assert [g.name for g in gws] == want, (first, [g.name for g in gws])
+                assert next(g for g in gws if g.name == "infomaniak").models == {"deep": "m", "fast": ""}
+                assert [u for u, _, _ in bridge.translator_settings()] == [
+                    {"env": env_base, "infomaniak": inf}[n] for n in want if n != "cscs"]
+        with _Env(LLM_BASE_URL=None, LLM_API_KEY=None, BRIDGE_GATEWAY=None):  # no LLM_* endpoint: Infomaniak leads
+            bridge._DEPS = None
+            assert [g.name for g in bridge.build_deps().llm.gateways][0] == "infomaniak"
+            assert [u for u, _, _ in bridge.translator_settings()] == [inf]
+        bridge.infomaniak_settings = lambda: None
+        with _Env(LLM_BASE_URL=env_base, LLM_API_KEY="k", LLM_NAME=None, BRIDGE_GATEWAY=None):
+            assert bridge.translator_settings() == [(env_base, "k", "apertus-v1-5-70b")]  # a translator without Infomaniak
+            assert bridge.GatewayTranslator().ready
+        with _Env(LLM_BASE_URL=None, LLM_API_KEY=None):
+            assert bridge.translator_settings() == [] and not bridge.GatewayTranslator().ready
+    finally:
+        bridge.infomaniak_settings, llm_mod.default_gateways, bridge._DEPS = orig
+
+
+class _Reply:
+    def __init__(self, status: int, content: bytes = b"", data: dict | None = None):
+        self.status_code, self.content, self._data = status, content, data
+
+    def json(self):
+        return self._data
+
+
+def test_gateway_translator_tries_the_next_endpoint():
+    class Client:
+        def __init__(self):
+            self.urls: list[str] = []
+
+        def post(self, url, json=None, headers=None):
+            self.urls.append(url)
+            if "first" in url:
+                return _Reply(429)
+            assert json["model"] == "m2" and headers == {"Authorization": "Bearer k2"}
+            return _Reply(200, data={"choices": [{"message": {"content": "Iri Franchise isch 300 Franke.\nmehr"}}]})
+
+    client = Client()
+    tr = bridge.GatewayTranslator(client=client)
+    tr._endpoints = [("https://first.test/v1", "k1", "m1"), ("https://second.test/v1", "k2", "m2")]
+    tr._settings = tr._endpoints[0]
+    tr._pool = {"bs": []}
+    assert tr(DE0, "bs") == "Iri Franchise isch 300 Franke."
+    assert client.urls == ["https://first.test/v1/chat/completions", "https://second.test/v1/chat/completions"]
+    tr._endpoints = tr._endpoints[:1]
+    try:
+        tr(DE0, "bs")
+    except RuntimeError as e:
+        assert "429" in str(e)
+    else:
+        raise AssertionError("a failed request must raise, so the next translator or the fallback takes over")
+
+
+def test_local_translator_uses_the_adapter_named_by_the_environment(tmp_path=None):
+    import tempfile
+    d = Path(tmp_path or tempfile.mkdtemp())
+    with _Env(BRIDGE_ADAPTER=str(d)):
+        assert bridge.LocalTranslator.adapter() == str(d)
+        assert not bridge.LocalTranslator.available()  # a folder without weights is no translator
+    with _Env(BRIDGE_ADAPTER=None):
+        from dialect_voice.translator import DEFAULT_ADAPTER
+        assert bridge.LocalTranslator.adapter() == DEFAULT_ADAPTER
+
+
+class FakeCssTts:
+    """The css-tts service: records what it was asked to say; `down` makes every request fail."""
+
+    def __init__(self):
+        self.bodies: list[dict] = []
+        self.down = False
+
+    def post(self, url, json=None):
+        assert url == "http://tts.test/speak", url
+        if self.down:
+            raise ConnectionError("refused")
+        self.bodies.append(json)
+        return _Reply(200, content=pcm_to_wav(b"\x01\x00" * 2400, 24000))
+
+
+def test_css_tts_voices_everything_itself_and_piper_steps_in(tmp_path=None):
+    """TTS=css-tts for the harness engine: one voice for answers, prepared sentences and fillers; the caller
+    still sees the dialect sentence, only the service gets the spelling for the voice; Piper when it is away."""
+    import tempfile
+    d = Path(tmp_path or tempfile.mkdtemp())
+    (d / "x.wav").write_bytes(silent_wav(0.4))
+    prepared_text = "Für Chind und für mich isch d Franchise 300 Franke."
+    table = {DE0: Prepared(prepared_text, d / "x.wav")}
+    service, piper = FakeCssTts(), FakeTTS()
+
+    async def main():
+        tts = bridge.CssTTS(url="http://tts.test/", fallback=piper, client=service, retry_after_s=60)
+        eng, h, b, voice = make(answer_script(says=(DE0, DE1)), tts=tts, prepared_table=table)
+        assert voice.own_voice
+        await eng.start()
+        fillers = await b.wait_for("fillers")
+        assert sorted(fillers["clips"]) == ["ack", "think"]
+        assert base64.b64decode(fillers["clips"]["ack"][0]["audio"])[24:28] == (24000).to_bytes(4, "little")  # its voice
+        assert [x for x in service.bodies if x.get("seed") == 0 and x["text"] == "Mhm, jo."], service.bodies
+        await eng.on_text(1, "Was zahle ich?")
+        await b.wait_for("done", turn=1)
+        s0, s1 = b.of("say")
+        assert s0["text"] == prepared_text and s0["text_de"] == DE0  # the screen keeps the dialect sentence
+        assert base64.b64decode(s0["audio"])[24:28] == (24000).to_bytes(4, "little")  # not the prepared Piper recording
+        spoken = [x for x in service.bodies if "seed" not in x]
+        assert spoken[0] == {"text": bridge.CssTTS.spoken(prepared_text, "bs"), "dialect": True, "stream": False}
+        assert spoken[0]["text"] != prepared_text and "chind" in spoken[0]["text"] and "300" not in spoken[0]["text"]
+        assert s1["text"] == "Dialäkt: " + DE1 and not piper.texts
+        service.down = True  # the service goes away: Piper speaks, and it is not asked again for a while
+        await eng.on_text(2, "Und jetzt?")
+        await b.wait_for("done", turn=2)
+        assert tts.away and len(piper.texts) == 2 and all(m["audio"] for m in b.of("say"))
+        await eng.close()
+    run(main())
+
+    async def away_from_the_start():
+        service.down = True
+        tts = bridge.CssTTS(url="http://tts.test", fallback=piper, client=service)
+        eng, h, b, voice = make(answer_script(says=(DE1,)), tts=tts)
+        tts(DE1, "bs")  # one failed request marks it away
+        await eng.start()
+        fillers = await b.wait_for("fillers")  # Piper's own pack, as Piper speaks
+        assert base64.b64decode(fillers["clips"]["ack"][0]["audio"])[24:28] == (16000).to_bytes(4, "little")
+        await eng.close()
+    run(away_from_the_start())
+
+    with _Env():
+        orig = bridge.TTS
+        try:
+            bridge.TTS = "css-tts"
+            assert isinstance(bridge.default_tts(), bridge.CssTTS)
+            bridge.TTS = ""
+            assert bridge.default_tts().__class__.__name__ == "PiperTTS"
+        except ImportError:
+            pass  # Piper is not installed here
+        finally:
+            bridge.TTS = orig
+
+
+def test_profile_change_starts_the_conversation_anew():
+    from css_contract import SessionStart
+
+    async def main():
+        sessions: list[FakeHarness] = []
+
+        def factory(cfg, deps):
+            sessions.append(FakeHarness(answer_script(says=(DE0,))))
+            return sessions[-1]
+
+        b = Browser()
+        voice = DialectVoice(translators=[FakeTranslator()], tts=FakeTTS(), prepared=lambda d: FakePrepared(d))
+        eng = HarnessEngine(b.send, dialect="bs", session_factory=factory, deps=types.SimpleNamespace(), voice=voice)
+        await eng.start()
+        starts = lambda: [e.profile_token for x in sessions for e in x.fed if isinstance(e, SessionStart)]  # noqa: E731
+        assert starts() == [None]
+        await eng.set_profile("lea")
+        assert starts() == [None, "lea"] and len(sessions) == 2 and sessions[0].closed
+        await eng.set_profile("lea")  # the same customer: nothing happens
+        assert len(sessions) == 2
+        await eng.on_text(1, "Wie viel Franchise habe ich schon bezahlt?")
+        await b.wait_for("done", turn=1)
+        await eng.set_profile(None)  # logged out: nothing of the customer's conversation is kept
+        assert starts() == [None, "lea", None] and len(sessions) == 3
+        await eng.reset()
+        assert starts()[-1] is None
+        await eng.close()
+
+        early = HarnessEngine(b.send, dialect="bs", session_factory=factory, deps=types.SimpleNamespace(), voice=voice)
+        await early.set_profile("anna")  # before the session exists: it starts with the profile
+        await early.start()
+        assert starts()[-1] == "anna"
+        await early.close()
+    run(main())
+
+
 def test_intro_in_dialect_or_text_only():
     async def main():
         bridge._INTRO.clear()
