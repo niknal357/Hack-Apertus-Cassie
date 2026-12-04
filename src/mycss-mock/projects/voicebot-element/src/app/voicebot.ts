@@ -50,6 +50,7 @@ import {
 } from './speech/spoken-line';
 import { figureForCards } from './live/cards';
 import { VoiceSessionService } from './live/voice-session.service';
+import { serviceAddress } from './live/service-address';
 import { WELCOME } from './speech/welcome';
 import welcomeSound from './speech/welcome.mp3';
 import { WELCOME_FIGURES, welcomeFigure } from './speech/welcome-figures';
@@ -204,16 +205,18 @@ function toLocale(value: string | null | undefined): Locale {
  * `{ "kind": "amount", "text": "CHF 300", "icon": "health" }`, and to `null` for the
  * orb. The `demo` attribute plays one of the built-in example stories.
  *
- * Live: with `live="auto"` the element checks for the voice service on its own site
- * (`/api/health`, demo-one/backend) and, where it answers, talks for real: microphone,
- * speech recognition, the answers of Apertus and its voice, over the WebSocket `/ws`
- * (protocol in demo-one/docs/protocol.md). The service's greeting replaces the recorded
+ * Live: with `live="auto"` the element checks for the voice service on its own site, or at
+ * `service-url` (`/api/health`; the Java backend, src/voicebot-api, with the Python pipeline
+ * behind it) and, where it answers, talks for real: microphone, speech recognition, the
+ * answers of Apertus and its voice, over the WebSocket `/ws` (protocol in
+ * demo-one/docs/protocol.md). The service's greeting replaces the recorded
  * welcome, its pictures become figures of the orb (live/cards.ts), and the mute button
  * mutes the microphone. Without a service it stays the recorded prototype. `live="on"`
  * skips the check.
  *
  * Attributes: `locale` (de | fr | it | en), `language-switch` (on | off), `welcome`
- * (on | off), `assistant-url` (where the backend is), `voice-url` (where the speech
+ * (on | off), `live` (auto | on), `service-url` (where the voice service is, if not on the
+ * page's own site), `assistant-url` (where the backend is), `voice-url` (where the speech
  * service is; without one an answer is shown in captions alone), `figure` (a cue as JSON
  * text; as a property also an object) and `demo` (name of an example story).
  * Properties: `assistant` (an object that answers instead of the backend) and `speaker`
@@ -257,6 +260,11 @@ export class Voicebot {
   readonly speaker = input<Speaker | null>(null);
   /** Attribute `live`: "auto" talks for real where the site has a voice service, "on" always, else never. */
   readonly live = input<string>('');
+  /**
+   * Attribute `service-url`: where the voice service is, for a host whose page does not come from
+   * the service's own site (the myCSS app). Without it: the page's own site.
+   */
+  readonly serviceUrl = input<string>('', { alias: 'service-url' });
   readonly closed = output<void>({ alias: 'voicebot-close' });
   readonly localePicked = output<Locale>({ alias: 'voicebot-locale' });
   readonly muteChanged = output<boolean>({ alias: 'voicebot-mute' });
@@ -492,8 +500,13 @@ export class Voicebot {
     const began = performance.now();
     // Closing, a reset or a question while the check runs: this opening is over.
     const opening = this.question;
-    if (mode === 'on' || (mode === 'auto' && (await hasVoiceService(this.probing.signal)))) {
+    const service = serviceAddress(this.serviceUrl(), location);
+    if (
+      mode === 'on' ||
+      (mode === 'auto' && (await hasVoiceService(service.health, this.probing.signal)))
+    ) {
       if (opening !== this.question || this.probing.signal.aborted) return;
+      this.session.serviceUrl = this.serviceUrl();
       this.goLive();
       return;
     }
@@ -912,13 +925,13 @@ function lastSentence(text: string): string {
   return sentences[sentences.length - 1].trim();
 }
 
-/** Whether this site has the voice service (demo-one/backend) that the live element talks to. */
-async function hasVoiceService(gone: AbortSignal): Promise<boolean> {
+/** Whether the voice service (the Java backend, src/voicebot-api) that the live element talks to answers. */
+async function hasVoiceService(health: string, gone: AbortSignal): Promise<boolean> {
   const off = new AbortController();
   const late = setTimeout(() => off.abort(), LIVE_PROBE_MS);
   gone.addEventListener('abort', () => off.abort(), { once: true });
   try {
-    const response = await fetch('/api/health', { signal: off.signal, cache: 'no-store' });
+    const response = await fetch(health, { signal: off.signal, cache: 'no-store' });
     if (!response.ok) return false;
     const health = (await response.json()) as { status?: string };
     return health.status === 'ok';

@@ -1,10 +1,10 @@
 # WebSocket protocol
 
-Browser and Python service talk over one WebSocket at `/ws`. Every message is a JSON object with a `type`. The TypeScript types are in `frontend/src/app/models/protocol.ts`; the server side is `Connection` (speech-to-text, engine switch) and the engines in `backend/main.py` (`Session`, the legacy engine) and `backend/bridge.py` (`HarnessEngine`).
+Browser and Python service talk over one WebSocket at `/ws`. In the prototype (`./start.sh`) the browser's end is held by the Java backend ([`src/voicebot-api`](../../src/voicebot-api/README.md)), which passes every message on to the Python service unchanged and in order; the protocol is the same on both sides of it. Every message is a JSON object with a `type`. The TypeScript types are in `frontend/src/app/models/protocol.ts`; the server side is `Connection` (speech-to-text, engine switch) and the engines in `backend/main.py` (`Session`, the legacy engine) and `backend/bridge.py` (`HarnessEngine`).
 
 This is **protocol v2**. It only adds messages and fields; a v1 client (one `audio` per utterance, no `final`) still works.
 
-There is one more HTTP route: `GET /api/health` returns `{"status": "ok", "engine": "harness"|"legacy", "models": {…}, "claude": true|false, "apertus_base": "…", "stt": "…"}`.
+There is one more HTTP route: `GET /api/health` returns `{"status": "ok", "engine": "harness"|"legacy", "models": {…}, "claude": true|false, "apertus_base": "…", "stt": "…"}`. Through the Java backend the answer also has `"backend": "java"`, and it is `503` with `"status": "down"` while the Python service is not running.
 
 ## Engines
 

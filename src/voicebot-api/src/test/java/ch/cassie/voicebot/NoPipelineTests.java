@@ -44,6 +44,19 @@ class NoPipelineTests {
     }
 
     @Test
+    void onlyTheNamedOriginsMayReadTheHealthFromAnotherSite() throws Exception {
+        HttpClient http = HttpClient.newHttpClient();
+        URI health = URI.create("http://127.0.0.1:" + port + "/api/health");
+        HttpResponse<String> app = http.send(HttpRequest.newBuilder(health).header("Origin", "https://my.css.example").build(),
+                HttpResponse.BodyHandlers.ofString());
+        assertThat(app.headers().firstValue("Access-Control-Allow-Origin")).hasValue("https://my.css.example");
+        HttpResponse<String> other = http.send(HttpRequest.newBuilder(health).header("Origin", "https://elsewhere.example").build(),
+                HttpResponse.BodyHandlers.ofString());
+        assertThat(other.statusCode()).isEqualTo(403);
+        assertThat(other.headers().firstValue("Access-Control-Allow-Origin")).isEmpty();
+    }
+
+    @Test
     void aCallIsEndedAtOnce() throws Exception {
         TestBrowser browser = TestBrowser.open("ws://127.0.0.1:" + port + "/ws", "Origin", "https://my.css.example");
         assertThat(browser.closed.get(10, TimeUnit.SECONDS)).isEqualTo(1013);

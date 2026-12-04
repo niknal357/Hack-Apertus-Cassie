@@ -41,7 +41,7 @@ flowchart LR
 - **Speech-to-text:** an open Whisper model that runs inside the Python service by default. `STT=elevenlabs` uses the ElevenLabs cloud instead.
 - **Outside services:** text-to-speech and the language model. Only the Python service talks to them.
 
-The CSS stack has a Java backend between browser and Python service. This demo leaves that hop out; the calculations and rules below are the part that belongs there.
+The CSS stack has a Java backend between browser and Python service. The prototype has it: [`src/voicebot-api`](../../src/voicebot-api/README.md) serves the page and passes the WebSocket on, and this service is the pipeline behind it (`./start.sh`). The picture below shows the service on its own, as the first demo ran it and as `DIRECT=1 ./start.sh` still does.
 
 ## One turn, step by step
 

@@ -2,7 +2,7 @@
 
 Hack Apertus Basel, CSS challenge. This report follows the [arc42](https://arc42.org/overview) template, sections 1 to 12, because CSS documents its software with arc42 (CSS tech-stack cheat sheet; public example: [DokChess](https://www.dokchess.de/en/)).
 
-**Status on 4 Dec 2026.** Each building block is marked **built** or **planned**. Available: the user-interface integration prototype in [`src/mycss-mock/`](src/mycss-mock/) (it shows where the assistant lives in myCSS and what it looks like; it answers typed questions with figures of the customer's own case through Apertus, and does not listen yet), the generative UI demo on the branch `gen-ui-demo` that it talks to, and the Apertus harness in [`harness/`](harness/). The speech and answer pipeline is planned and described here as the target architecture. This Markdown file is the working version; the submitted PDF (6 pages at most) will be a shortened copy of it.
+**Status on 4 Dec 2026 (evening).** Each building block is marked **built** or **planned**. Built and running together with one command (`./start.sh`): the screen in [`src/mycss-mock/`](src/mycss-mock/) (Angular and Ionic: where the assistant lives in myCSS, the `<css-voicebot>` element with microphone, captions and figures), the Java backend in [`src/voicebot-api/`](src/voicebot-api/) that the browser talks to, and behind it the Python pipeline ([`demo-one/backend`](demo-one/), [`css_harness/`](css_harness/), [`translation/`](translation/), [`css-tts/`](css-tts/)): local speech-to-text, Apertus v1.5 reading and writing, code that routes, calculates and checks, the dialect translator and the dialect voice. The typed-question path of the element (sections 3.2 and 6.2) is the earlier prototype and still works on its own. [`ARCHITECTURE.md`](ARCHITECTURE.md) has the pipeline's parts, owners and measured latency. This Markdown file is the working version; the submitted PDF (6 pages at most) will be a shortened copy of it.
 
 ## 1. Introduction and goals
 
@@ -35,9 +35,24 @@ A voice-first assistant that helps customers, for example "Lea, 18", understand 
 | Only open-weights models at runtime | Model rule 3 | Whisper-family speech-to-text and Piper text-to-speech, self-hosted. No closed AI APIs. |
 | On-premises, air-gapped or sovereign Swiss cloud | Model rule 5 | Inference on Phönix/CSCS or on CSS hardware. The frontend loads no third-party scripts or fonts at runtime. |
 | No real customer data, no CSS-internal data | Challenge description | Public sources and synthetic bills only. The assistant runs before login and takes no identity. |
-| CSS technology stack | CSS cheat sheet | Frontend: Angular (web) and Ionic with Angular (apps). Backend facade: Java. Machine-learning pipeline: Python. Access through Airlock; app security by Kobil. |
+| CSS technology stack | CSS tech-stack cheat sheet (challenge briefing) | Frontend: Angular (web) and Ionic with Angular (apps). Backend of the web application: Java. Machine-learning pipeline: Python. Access through Airlock; app security by Kobil. Documentation: arc42. Section 2.1 shows where each line is met. |
 | Configuration through `LLM_NAME`, `LLM_BASE_URL`, `LLM_API_KEY` | Submission template | The Python pipeline reads the model endpoint from these variables only. |
 | Open publication (Apache-2.0) | Hackathon terms | CSS trademarks and commercial fonts are not covered by the licence (see [`src/mycss-mock/NOTICE.md`](src/mycss-mock/NOTICE.md)). |
+
+### 2.1 How the solution meets the CSS stack
+
+| CSS tech-stack cheat sheet | In this solution | Status |
+|---|---|---|
+| The myCSS app is an official application on the customer's smartphone | The assistant is not a second app. It is one entry in the app's existing help sheet ("We're here for you"), shown full screen. | Built as a mockup of that screen ([`projects/mycss-mobile`](src/mycss-mock/projects/mycss-mobile)) |
+| Login is based on IAM Airlock and Kobil, covering application security | The assistant sits before login and needs no identity, so login is not touched. Airlock routes `/api/` and `/ws` to the Java backend like any other backend of the portal; the backend takes no identity and forwards no header of the browser to the pipeline. Kobil's app protection wraps the app as today. | Design (no access to Airlock or Kobil); the backend's side is built and tested |
+| The mobile apps are hybrid apps built with Ionic for iOS and Android | The app mockup is Ionic 9 with Angular 22. The element is a web component that runs in the Ionic WebView; because the app's page comes from the app itself, the app names the backend with the element's `service-url` attribute. | Built (Ionic web build; packaging for the two stores is CSS's existing build) |
+| CSS follows the arc42 software design principles | This report: arc42 sections 1 to 12, decisions as ADRs. | Built |
+| The web frontend is an Angular single-page application hosted on Azure | `<css-voicebot>` is built with Angular Elements inside an Angular workspace; the web mockup is an Angular single-page application. The output is static files, served from the portal's existing static hosting on Azure (section 7). | Built (served locally by the Java backend in the prototype) |
+| The web app runs on a Java backend | [`src/voicebot-api`](src/voicebot-api/): Java 21, Spring Boot. The only service the browser reaches: the site, `/api/health`, the WebSocket `/ws`. | Built |
+| Machine learning and data engineering pipelines are built in Python | Speech-to-text, the harness with Apertus, the checks, retrieval, the translator, the voice, the data generation and the training kit are Python. | Built |
+| Optional frameworks (BMAD method, AI Hero skills, CSS Web Proxy) | Not used. | – |
+
+Outside these lines by design: the build tools of the Angular workspace run on Node.js, as the Angular CLI does (build, tests, and a preview server for the static prototype, `npm start`); nothing of Node.js runs in the prototype that `./start.sh` starts.
 
 ## 3. Context and scope
 
@@ -62,19 +77,21 @@ flowchart LR
     app --> el
     web --> el
   end
-  el -- "HTTPS: audio or text turn<br/>(no identity, no cookies)" --> airlock[Airlock gateway]
-  airlock --> api[Voicebot API<br/>Java]
-  api --> pipe[Speech and answer pipeline<br/>Python]
+  el -- "HTTPS and WebSocket: one conversation<br/>(no identity, no cookies)" --> airlock[Airlock gateway]
+  airlock --> api[Voicebot API<br/>Java, Spring Boot]
+  api -- "WebSocket, inside the sovereign zone" --> pipe[Speech and answer pipeline<br/>Python]
   pipe -- "OpenAI-compatible API" --> apertus[Apertus v1.5<br/>Phönix / CSCS or on-premises]
 ```
+In the prototype there is no Airlock: the browser reaches the Java backend directly, on the address `./start.sh` prints.
+
 | Interface | Protocol | Data |
 |---|---|---|
-| Host page to `<css-voicebot>` | HTML attributes `locale`, `language-switch`, `welcome`, `assistant-url`, `voice-url` and `demo`, properties `figure`, `assistant` and `speaker`, methods `ask(text, options?)`, `speak(voice)` and `reset()`, CSS custom properties, DOM events `voicebot-close`, `voicebot-locale`, `voicebot-mute` and `voicebot-turn` | Language, theme, the backend's address, what the customer said (as text) and optionally a figure cue in; "close", the chosen language, the mute state and every answer (what is said, asked and shown) out. |
+| Host page to `<css-voicebot>` | HTML attributes `locale`, `language-switch`, `welcome`, `live`, `service-url`, `assistant-url`, `voice-url` and `demo`, properties `figure`, `assistant` and `speaker`, methods `ask(text, options?)`, `speak(voice)` and `reset()`, CSS custom properties, DOM events `voicebot-close`, `voicebot-locale`, `voicebot-mute` and `voicebot-turn` | Language, theme, the backend's address, what the customer said (as text) and optionally a figure cue in; "close", the chosen language, the mute state and every answer (what is said, asked and shown) out. |
 | `<css-voicebot>` to backend: answer and panel (built against the gen-ui demo server; Java backend planned) | HTTPS `POST {assistant-url}api/answer` and `api/panel`, both with JSON `{ text, lang, history }`, answered as newline-delimited JSON events (`d` text piece, `done`, `err`) | Out: the typed question, its language and the last turns. In: one or two sentences to say, and a few lines of UIDL that name one graphic (`split`, `year`, `need`, `timeline`, `factors`, `ask`, `handover`, `source`) and pass on the numbers the customer said. UIDL is the contract: it carries no computed amounts. No personal data. |
 | `<css-voicebot>` to speech service (prototype: `scripts/say-server.py` with Piper; in the pipeline the dialect voice runtime) | HTTPS `POST {voice-url}api/say` with JSON `{ text, lang }`, answered with JSON `{ lang, text, seconds, words, audio }`, or `204` where there is no voice for the language | Out: the answer's text and language. The text holds the customer's own amounts ("Ihre Rechnung beträgt CHF 850") and can repeat what the customer said, so in production the speech service must run inside CSS's infrastructure; in the prototype it runs on the same computer and sends nothing on. In: the sound and the start and end second of every word, so that captions and figures follow the voice. Without a fitting answer within 8 s the captions run without sound. |
 | Host or backend to `<css-voicebot>`: figure cue (built, still accepted) | JSON object set as the `figure` property | Kind of figure (pictogram, amount, row, bars, line, ring, split bar, meter), finished numbers and texts. Takes the place of what the generative UI shows. |
-| `<css-voicebot>` to Voicebot API: audio (planned) | HTTPS, JSON and audio (OpenAPI 3) | Audio of one turn, an opaque session ID. Audio is not kept after transcription. |
-| Voicebot API to pipeline (planned) | HTTP inside the sovereign zone | Same as above. |
+| `<css-voicebot>` to Voicebot API: the spoken conversation (built) | `GET /api/health`, then one WebSocket `/ws` per conversation, JSON messages ([protocol](demo-one/docs/protocol.md)): the browser sends `config`, `audio` (16 kHz WAV of what the caller said so far, or of the whole question), `commit`, `interrupt`, `playback`; the backend sends `transcript`, `status`, `say` (one sentence: dialect text, the Standard German behind it, its audio), `ui` (pictures) and `done`. On the page's own site, or at the address the host names with `service-url` (the app). | Audio and text of the conversation, the chosen dialect, no identity. The backend limits who may connect (allowed origins) and how large a message may be, pings a silent call, and logs one line per call without content. |
+| Voicebot API to pipeline (built) | The same WebSocket messages, unchanged and in order, on the same computer or inside the sovereign zone; `GET /api/health`. No header of the browser is forwarded. | Same as above. Audio is not kept after transcription. |
 | Pipeline to Apertus | OpenAI-compatible chat API | Transcript after local removal of personal data, retrieved source excerpts. |
 
 ## 4. Solution strategy
@@ -93,45 +110,48 @@ flowchart LR
 ```mermaid
 flowchart TB
   subgraph Frontend [Frontend: TypeScript, Angular 22, Ionic 9]
-    el["css-voicebot element with generative UI logic (built)"]
+    el["css-voicebot element: live voice session, generative UI logic (built)"]
     mob["myCSS app mockup (built)"]
     webm["myCSS web login mockup (built)"]
   end
   subgraph Backend [Backend]
-    api["Voicebot API, Java (planned)"]
+    api["Voicebot API: Java 21, Spring Boot (built)"]
     subgraph Pipeline [Pipeline, Python]
-      asr["Speech-to-text (planned)"]
-      read["Structured read with Apertus (planned)"]
-      router["Policy router (planned)"]
-      calc["kvg_calc (planned)"]
-      rag["Source retrieval (harness: built)"]
-      answer["Grounded answer with Apertus (planned)"]
-      check["Number and claim check (planned)"]
-      tts["Text-to-speech (planned, optional)"]
+      ws["Conversation: turns, engine (built)"]
+      asr["Speech-to-text (built)"]
+      read["Read the question with Apertus (built)"]
+      router["Routing, request check (built)"]
+      calc["Calculator (built)"]
+      rag["Source retrieval (built)"]
+      answer["Answer written by Apertus, sentence by sentence (built)"]
+      check["Sentence check (built)"]
+      tr["Dialect translator (built)"]
+      tts["Dialect voice (built)"]
     end
   end
   mob --> el
   webm --> el
-  el --> api --> asr --> read --> router
+  el --> api --> ws --> asr --> read --> router
   router --> calc --> answer
   router --> rag --> answer
-  answer --> check --> tts
+  answer --> check --> tr --> tts
 ```
 
 | Building block | Responsibility | Technology | Status |
 |---|---|---|---|
-| `css-voicebot` element | The assistant's full screen: logo, language switch, close button, orb, captions and mute button, a recorded welcome with figures, typed questions answered with figures, sources and answers to press; microphone and spoken answers to any question later. | Angular standalone component packaged with `@angular/elements`, Shadow DOM | Built (text in, no microphone) |
+| `css-voicebot` element | The assistant's full screen: logo, language switch, close button, orb, captions and mute button. Where the voice service answers (`live`), it listens (speech detection in the browser), sends the caller's audio, plays the spoken answer sentence by sentence and turns the service's pictures into figures; elsewhere a recorded welcome with figures and typed questions answered with figures, sources and answers to press. | Angular standalone component packaged with `@angular/elements`, Shadow DOM | Built |
 | Orb figure library | Turns the orb into a simple solid figure that shows what is being said: 57 pictograms, written amounts, bars, line, ring, split bar, meter. Checks each cue, draws it, describes it for screen readers. Does no calculation. | TypeScript and Canvas 2D inside the element, no further dependency; pictogram outlines from Ionicons (MIT) | Built |
 | Generative UI logic (`genui/`) | Reads the model's UIDL leniently, keeps one main graphic, accepts a number only if it was said in the conversation, computes the bill split and the year (deductible, 10 % co-payment, CHF 700 cap), asks for a missing number with a fixed sentence, reads short replies and spoken numbers without the model, and turns each graphic into a series of orb figures. Talks to the backend's two endpoints. | TypeScript inside the element, no dependency; ported from the team's gen-ui demo (ADR-9) | Built |
 | gen-ui demo server | Hackathon stand-in for the answer endpoints: holds the two prompts, calls Apertus, streams the answer and the panel. | Node.js, no dependency, branch `gen-ui-demo`; to be replaced by the Java Voicebot API | Built (demo only) |
 | myCSS app mockup | Start screen with loading screen, help sheet with the third entry "AI voice assistant". | Ionic 9 with Angular 22 | Built |
 | myCSS web login mockup | Login page layout, "Get help" panel with the third entry. Fields are drawn, not real inputs. | Angular 22 | Built |
-| Voicebot API | Session and turn endpoints, rate limiting, audit log without content. | Java (CSS backend standard) | Planned |
-| Speech-to-text | Language detection, transcription, number normalizing. | Python; Whisper large-v3-turbo and a Swiss German fine-tune (MIT) | Planned (benchmarked, see [`rules-and-voice-stack.md`](hackathon/partners/css/rules-and-voice-stack.md)) |
-| Structured read, grounded answer | Intent, slots, explanation in the customer's language. | Python; Apertus v1.5 8B/70B | Planned |
-| Policy router, `kvg_calc`, checks | Deterministic rules and arithmetic. | Python | Planned |
-| Source retrieval | Hybrid retrieval over dated public excerpts. | Python; [`harness/`](harness/) | Implemented |
-| Text-to-speech | Spoken reply, optionally in dialect. | Python; Piper | Planned, optional |
+| Voicebot API ([`src/voicebot-api`](src/voicebot-api/)) | The one service the browser reaches. Serves the site; answers `/api/health`; holds the WebSocket of each conversation and passes its messages on to the pipeline unchanged. Decides which pages may connect, limits message size, pings a silent call and ends a dead one, logs one line per call without content, forwards no header of the browser. | Java 21, Spring Boot 4 (Spring MVC, Spring WebSocket on Tomcat), Maven | Built |
+| Conversation service ([`demo-one/backend`](demo-one/)) | The pipeline's end of the WebSocket: turns, speculative snapshots and commits, the engine, the bridge from harness events to spoken sentences and pictures. Reachable from the Voicebot API only. | Python, FastAPI | Built |
+| Speech-to-text | Swiss German speech to Standard German text, piece by piece; number words to digits. | Python; a Swiss German Whisper fine-tune, on MLX or faster-whisper, local | Built |
+| The harness ([`css_harness`](css_harness/)) | Personal numbers removed; emergency and medical questions caught; the question read by Apertus (intent and slots); routing in code; the answer written by Apertus from sources, sentence by sentence; every sentence checked before it is spoken. | Python; Apertus v1.5 70B (8B for the request check) | Built |
+| Calculator ([`css_harness/calc.py`](css_harness/calc.py)) | Every amount: deductible, co-payment, cap, the franchise comparison. Runs between the model steps of a turn (ADR-5). | Python | Built |
+| Source retrieval | Finds the dated source cards for a question. | Python; 99 cards in [`knowledge/`](knowledge/) | Built |
+| Dialect translator and voice ([`translation/`](translation/), [`css-tts/`](css-tts/)) | Standard German sentences to the caller's dialect, numbers guarded; spoken by a dialect voice. | Python; prepared sentences, Apertus for the rest; Qwen3-TTS voice or Piper | Built |
 
 ### 5.2 Level 2: frontend workspace
 [`src/mycss-mock/`](src/mycss-mock/) is one Angular workspace with three applications and a shared folder.
@@ -143,7 +163,7 @@ flowchart TB
 | `projects/mycss-web` | Angular app. Loads the same file and uses the element in a native `<dialog>`. |
 | `projects/shared` | Design tokens, texts in German, French, Italian and English, logo. |
 | `site/` | Start page, figure gallery and the showcase: a recorded conversation of about 80 seconds (Piper voice, recorded Apertus 70B answers), then typed questions. |
-| `scripts/` | Build, serve (forwards `/api/*` to the gen-ui demo server), tests, and the offline recording scripts: `make-welcome.py` and `make-showcase.py` (Piper), `record-genui.mjs` (Apertus answers). |
+| `scripts/` | Development tools on Node.js, as the Angular CLI is; none of them runs in the prototype that `./start.sh` starts. Build, tests, a preview server for the static prototype (`npm start`; forwards `/api/*` to the gen-ui demo server), and the offline recording scripts: `make-welcome.py` and `make-showcase.py` (Piper), `record-genui.mjs` (Apertus answers). |
 
 Both hosts embed the **compiled** element, not the component source. That is the same integration CSS would do.
 
@@ -189,31 +209,35 @@ sequenceDiagram
 ```
 A short reply to Cassie's own question (eight words at most, while she is waiting for a number) never goes to the model. Everything said after the model's two sentences, and every amount, comes from the element. Once a bill or a year is complete, the model's sentences are not said at all: Cassie explains the result in fixed sentences built from the same sums as the figure, and each sentence brings up its figure step.
 
-### 6.3 One spoken question with a calculation (planned)
+### 6.3 One spoken question with a calculation (built)
 ```mermaid
 sequenceDiagram
   actor C as Customer
-  participant E as css-voicebot
-  participant A as Voicebot API
-  participant P as Pipeline
+  participant E as css-voicebot (Angular)
+  participant A as Voicebot API (Java)
+  participant P as Pipeline (Python)
   participant M as Apertus v1.5
+  E->>A: GET /api/health, then WebSocket /ws
+  A->>P: WebSocket (one per conversation)
   C->>E: "Mini Franchise isch 300 Franke, d Rächnig 1'000 ..."
-  E->>A: POST /v1/sessions/{id}/turns (audio)
-  A->>P: turn
-  P->>P: speech-to-text, normalize numbers, remove personal data
-  P->>M: structured read (intent, slots)
-  M-->>P: explain_calculation, deductible 300, bill 1000
-  P-->>E: read-back "Franchise 300, Rechnung 1'000, stimmt das?"
-  C->>E: "Ja"
-  P->>P: kvg_calc: customer 370, insurer 630
-  P->>M: write answer from calculator output and sources
-  M-->>P: answer text
-  P->>P: check numbers and claims against inputs
-  P-->>E: answer, steps, sources
-  E-->>C: text answer with sources (and optional speech)
+  E->>A: audio (what was said so far, at a short pause)
+  A->>P: the same message
+  P->>P: speech-to-text, number words to digits, personal numbers removed
+  P-->>A: transcript
+  A-->>E: transcript (caption)
+  E->>A: commit (the caller stays silent)
+  A->>P: commit
+  P->>M: read the question (intent, slots)
+  M-->>P: calculation, deductible 300, bill 1000
+  P->>P: calculator: customer 370, insurer 630
+  P->>P: sentences from the calculator's amounts, into the caller's dialect, voiced
+  P-->>A: ui (who pays what), say (sentence 1 ... n, each with audio), done
+  A-->>E: the same messages, in order
+  E-->>C: the voice in dialect, captions, the orb as the figure of the bill
 ```
+The Java backend passes each message on as it arrives, piece by piece, so the first sentence plays while the next is still being written. Measured through it on 4 Dec 2026: the calculation above is spoken in 8 dialect sentences, complete 1.7 s after the typed question; an emergency names 144 first.
 
-### 6.4 Personal data and handover (planned)
+### 6.4 Personal data and handover
 The customer offers an insured-person number. The element says up front that no personal data is needed. If a number is typed, the element removes it before sending. If it is spoken, the audio reaches the speech-to-text service in the sovereign zone; the pipeline detects the number in the transcript, removes it before any call to Apertus, stores and logs neither the audio nor the number, and returns the state `handover`. The element shows the two existing CSS phone numbers and says that it cannot access personal bills. Running speech-to-text on the device, so that a spoken number never leaves it, is a possible later step and is not planned for the hackathon.
 
 ## 7. Deployment view
@@ -225,7 +249,7 @@ flowchart TB
     B1[Browser: myCSS web portal] --- E1
   end
   subgraph CSS web delivery [Existing CSS delivery]
-    S[Static hosting of the Angular SPA and css-voicebot.js]
+    S[Azure: static hosting of the Angular SPA and css-voicebot.js]
     G[Airlock gateway]
   end
   subgraph Sovereign zone [Sovereign zone: on-premises, air-gapped or Swiss cloud]
@@ -233,14 +257,16 @@ flowchart TB
     Y[Pipeline: Python service with speech models]
     L[Apertus v1.5 inference: Phönix / CSCS or local GPU]
   end
-  E1 --> G --> J --> Y --> L
+  E1 -- "static files" --> G --> S
+  E1 -- "/api/, /ws" --> G --> J --> Y --> L
 ```
 | Node | Notes |
 |---|---|
 | Customer device | The element is a static file of 521 kB (243 kB compressed): about 110 kB Angular, 130 kB the figure library with its pictograms, and 230 kB the recorded welcome, which is demo content and leaves with the real voice. The generative UI logic added 28 kB (10 kB compressed) to it. The showcase's recordings are separate files of the site, not part of the element. It ships inside the app bundle (Ionic) and with the web portal. No third-party requests. |
-| CSS web delivery | The web portal is an Angular SPA on Azure today; the element is one more static asset there. Only static, non-personal files are served from it. |
+| CSS web delivery | The web portal is an Angular SPA on Azure today; the element is one more static asset there (the output of `npm run build` is plain files: scripts, styles, the speech detector's model). Only static, non-personal files are served from it. Airlock routes `/api/` and `/ws` of the portal's address to the Voicebot API; the mapping must allow the WebSocket upgrade. |
+| Voicebot API | One Java process (`voicebot-api.jar`, Java 21), stateless apart from the open calls, so it scales by adding instances behind Airlock. Settings: the pipeline's address, the allowed origins (the portal's address, and the app's WebView origin), the message limit. The app names it with `service-url`. |
 | Sovereign zone | Audio and text of a turn are processed here only. Hackathon reference: Phönix with Apertus inference from CSCS. Air-gapped variant: Apertus 8B and the speech models on one GPU host. |
-| Prototype today | Needs Node.js 22 or newer. `cd src/mycss-mock && npm ci && npm start` builds a static site (`dist/site`) with `/web/` (and the voice agent page `/web/voice-agent/`), `/mobile/`, `/element/`, the figure gallery `/figures/` and the showcase `/showcase/`, and serves it at `http://127.0.0.1:4300/`. The server forwards `/api/*` to the gen-ui demo server (`GENUI_URL`, default `http://127.0.0.1:8790`) if one runs; without it the showcase plays recorded answers. Details: [`src/mycss-mock/README.md`](src/mycss-mock/README.md). |
+| Prototype today | `./start.sh` at the repo root (Python 3.12, Node.js 22 to build the site, a JDK 21) builds the site and the backend, starts the Python pipeline on `127.0.0.1:18787` and the Java backend on `http://127.0.0.1:8787`, which serves `/web/`, `/mobile/` and `/element/` and the conversation. `./start.sh --verify` checks a running prototype end to end. The static prototype alone, without a voice service: `cd src/mycss-mock && npm ci && npm start` (preview server on Node.js at `http://127.0.0.1:4300/`; it forwards `/api/*` to the gen-ui demo server if one runs, else the showcase plays recorded answers). Details: [`README.md`](README.md), [`src/voicebot-api/README.md`](src/voicebot-api/README.md), [`src/mycss-mock/README.md`](src/mycss-mock/README.md). |
 
 ## 8. Cross-cutting concepts
 
@@ -275,11 +301,18 @@ No proprietary model is called at runtime. This table is updated whenever a mode
 | ADR-2 | Entry point is the existing help panel, as a third entry, before login. | Customers already look for help there; the bot needs no identity, so no IAM work and no access to personal data. | A floating chat bubble on every page (new pattern, more intrusive); after login only (excludes people who cannot log in). |
 | ADR-3 | Apertus understands and explains; code calculates. | Exact amounts and reproducible behaviour. | Letting the model calculate (wrong numbers observed in early tests). |
 | ADR-4 | Explicit policy states instead of free-form model behaviour. | Refusals become helpful and testable. | A prompt-only guardrail. |
-| ADR-5 | Java service as the API facade, Python for the pipeline. | Matches the CSS stack: Java backend, Python for machine learning. | A Python-only public API. |
+| ADR-5 | A Java service is the only backend the browser reaches; the Python pipeline is behind it. The Java service passes the conversation on and does not take part in it. | See below. | A Python-only public API (what the first demo was); moving the calculator and the answer rules into Java. |
 | ADR-6 | Fonts and scripts are bundled; the commercial CSS font is not redistributed. | Works air-gapped; respects the font licence. | Loading fonts from a public CDN. |
 | ADR-7 | The login fields in the web mockup are drawn, not real inputs. | A public copy of a login page must not be able to collect credentials. | Real, disabled input fields. |
 | ADR-8 | Figures are drawn by the orb itself from a small JSON cue, with our own drawing code. | The figure stays part of the one element and of the CSS look; the cue is plain JSON, checked before it is drawn; no chart or animation library to licence, audit and ship. The figure library does no maths: it draws finished numbers. Since ADR-9 those numbers come from the element's generative UI layer (`genui/`), not from the backend; a cue set from outside is still accepted. | A chart library (heavy, its own look, a new dependency outside the stack); images or video from the server (not sharp, not themable, more data); letting the language model write SVG (unchecked output on screen). |
 | ADR-9 | The language model picks the graphic, the element does the sums. Apertus writes a few lines of UIDL; the element computes every amount and turns the graphic into orb figures. | See below. | The model computing amounts; the backend sending finished cues with amounts. |
+
+**ADR-5 in detail.**
+- *Context.* CSS runs its web application on a Java backend and builds machine-learning pipelines in Python. The first demo let the browser talk to the Python service directly, which also served the page. One conversation is a stream: audio pieces in, and sentences with their audio out while the next sentence is still being written.
+- *Decision.* [`src/voicebot-api`](src/voicebot-api/) (Java 21, Spring Boot) is the backend of the web application: it serves the site, answers `/api/health` and holds the browser's WebSocket. For each conversation it opens one WebSocket to the pipeline and passes every message on unchanged, in order and piece by piece. What belongs in front of a pipeline lives in it: which origins may connect, the message limit, keeping a silent call alive and ending a dead one, a log line per call without content, and the rule that no header of the browser (cookie, token, address) goes on to the pipeline. The pipeline listens inside the sovereign zone only and serves no page.
+- *Consequences.* The assistant behaves as before: the same conversation through the backend and directly against the pipeline gives the same messages, and every file of the site arrives with the same type, cache rule and content (compared on 4 Dec 2026). The backend adds a few milliseconds per message. It needs no change when the pipeline's messages change, and a CSS team can put its own concerns (rate limits per customer, monitoring) into Java without touching Python. There are two processes to start; `./start.sh` does it, and on a computer without a JDK it falls back to the Python service alone and says so.
+- *Not moved into Java: the calculator and the answer rules.* They run between the model steps of a turn (read the question, calculate, write, check each sentence), in the same process as the models' client, and the prepared dialect sentences are built from the calculator's amounts. Calling a Java service for them would put a network hop into the middle of the pipeline and split one tested unit across two languages. If CSS wants one calculator for all channels, the place is a Java service the pipeline calls, with [`css_harness/calc.py`](css_harness/calc.py) and its tests as the specification.
+- *Rejected.* A Python-only public API: outside the CSS stack, and it puts page delivery, origin rules and the models into one process. Rewriting the conversation logic in Java: it would duplicate the protocol in two languages for no gain to the caller.
 
 **ADR-9 in detail.**
 - *Context.* Each answer should show the customer's own case as figures. Early tests showed wrong numbers when the model calculated (ADR-3). A number the customer never said must not appear as theirs. In the prototype there is no `kvg_calc` service yet, and the figures must work in German, French, Italian and English.
@@ -298,7 +331,7 @@ No proprietary model is called at runtime. This table is updated whenever a mode
 | Q4 | Speech robustness | Dialect clips from Basel, Bern, Wallis, Innerschweiz and French. | Critical numbers correct after read-back. |
 | Q5 | Latency | One spoken turn on the reference environment. | Time to first text, to be measured end to end. Component times measured so far: speech-to-text 2.0 to 2.6 s for a 14 to 28 s clip on a laptop; Apertus 70B answer 1.7 to 4.7 s; text-to-speech about 0.3 s per sentence on a laptop CPU. |
 | Q9 | Cost and scalability | Many customers call in the evening. | The pipeline keeps no state between turns, so it scales by adding instances. Cost per call is GPU time for one speech-to-text pass and two Apertus calls; it is not measured yet and will be reported for 8B and 70B. Apertus 8B is the low-cost and air-gapped option, 70B the quality option, switched with `LLM_NAME`. |
-| Q6 | Integrability | The element is embedded in an Angular app and an Ionic app. | One script tag and one HTML tag per host; both hosts build and show it (done). |
+| Q6 | Integrability | The element is embedded in an Angular app and an Ionic app; the browser reaches a Java backend only. | One script tag and one HTML tag per host; both hosts build and show it (done). The same conversation through the Java backend and directly against the pipeline gives the same messages (done); `./start.sh --verify` holds 22 of 22 checks through it. |
 | Q7 | Sovereignty | Network log of a full session. | No request leaves the configured hosts. |
 | Q8 | Accessibility | Keyboard-only and screen-reader use of the help panel and the assistant. | All controls reachable and named. |
 
@@ -306,8 +339,10 @@ No proprietary model is called at runtime. This table is updated whenever a mode
 
 | Risk or debt | Effect | Mitigation |
 |---|---|---|
-| The element takes typed text only, and only the welcome and the showcase have a voice. | No spoken conversation can be shown yet; answers to typed questions are captions that run by the clock. | Speech-to-text and text-to-speech are the next steps; the element's contract (attributes, `ask()`, the two answer endpoints) is fixed so both parts can proceed in parallel. |
-| The answer endpoints run on the gen-ui demo server (Node.js), not on a Java service. | Outside the CSS stack; holds the prompts in a demo. | Hackathon only. The Java Voicebot API offers the same two endpoints and holds the prompts. |
+| The typed-question path of the element (`assistant-url`: `api/answer`, `api/panel`) is answered only by the gen-ui demo server (Node.js, branch `gen-ui-demo`). | That one path is outside the CSS stack. It is not part of the prototype `./start.sh` starts, where questions go through the Java backend to the pipeline. | Hackathon only: either the Voicebot API offers the two endpoints, or the path is retired in favour of the live conversation. |
+| The Java backend passes the conversation on; the calculator and answer rules are in the Python pipeline (ADR-5). | A CSS team that wants the insurance rules in Java has to move them. | `css_harness/calc.py` and its tests are the specification for a Java service the pipeline would call. |
+| Airlock, Kobil and Azure are met by design, not by test. | The routing of `/ws` through Airlock, the app's WebView origin and the static hosting are unproven. | The backend's side is built and tested (allowed origins, no identity forwarded, health for the gateway). To be checked with CSS engineers; open point: whether Airlock's mapping for the portal allows WebSocket upgrades today. |
+| The element's live voice inside a packaged iOS or Android app is untested. | Microphone permission and audio in the WebView may need settings in the app. | The mockup runs as an Ionic web build in mobile Chrome (tested on one Android phone); the app sets `service-url` and its microphone permission texts. |
 | The model does not always pass on a number the customer said in a long sentence. | Cassie asks for a number the customer already gave. | Visible and harmless; to be measured with the test questions. The planned structured read (intent and slots) addresses it. |
 | The element's sums know the adult cap only and round to the Rappen. | Wrong cap for children (CHF 350); amounts can differ by a few Rappen from a statement rounded to 5 Rappen. | Stated in the README; add the children's cap and 5-Rappen rounding, tested against `kvg_calc`. |
 | The mockups are rebuilt from public screens, not from CSS source code. | Details differ from the real apps; the app's start and loading screens are partly estimated. | Review with CSS mentors; all values are in one token file. |

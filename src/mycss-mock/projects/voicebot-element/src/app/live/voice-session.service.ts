@@ -16,6 +16,7 @@ import {
 import { arrayBufferToBase64, encodeWav16kMono } from './audio-wav';
 import { AudioPlaybackService } from './audio-playback.service';
 import { EchoDetector } from './echo-detector';
+import { serviceAddress } from './service-address';
 
 const MODE_STORAGE_KEY = 'css_voice_demo_mode';
 // Not the keys of demo-one/frontend, which can be served from the same address: an engine or dialect picked in
@@ -149,6 +150,8 @@ export class VoiceSessionService implements OnDestroy {
 
   readonly hasCards = computed(() => this.visibleCards().length > 0);
 
+  /** Where the voice service is, if not on the page's own site (the element's `service-url`). */
+  serviceUrl = '';
   private ws: WebSocket | null = null;
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
   private shouldReconnect = false;
@@ -1420,8 +1423,7 @@ export class VoiceSessionService implements OnDestroy {
       return;
     }
 
-    const protocol = location.protocol === 'https:' ? 'wss://' : 'ws://';
-    const url = `${protocol}${location.host}/ws`;
+    const url = serviceAddress(this.serviceUrl, location).socket;
 
     try {
       const socket = new WebSocket(url);

@@ -1,10 +1,10 @@
-# demo-one: the voice service of the prototype
+# demo-one: the pipeline of the prototype
 
 A hands-free voice assistant for questions about Franchise (deductible) and Selbstbehalt (co-payment) in Swiss health insurance. You talk, it answers by voice, and when a picture helps it draws one on the screen: who pays which part of a bill, or which franchise is cheapest at which yearly health costs.
 
 Built on 4 Dec 2026 during Hack Apertus Basel for the CSS challenge.
 
-> **Status.** This service is the backend of the team's prototype: started with [`./start.sh`](../start.sh) at the repo root, it serves the myCSS voice agent (`src/mycss-mock`) and answers through the **harness engine**: local speech-to-text, `css_harness` with Apertus, the dialect translator and an open dialect voice. No closed API is used on that path.
+> **Status.** This service is the Python pipeline of the team's prototype. [`./start.sh`](../start.sh) at the repo root starts it behind the Java backend ([`src/voicebot-api`](../src/voicebot-api/README.md)), which serves the myCSS voice agent (`src/mycss-mock`) and passes the WebSocket on to it; the pipeline then listens on this computer only and serves no page (`FRONTEND=none`). It answers through the **harness engine**: local speech-to-text, `css_harness` with Apertus, the dialect translator and an open dialect voice. No closed API is used on that path.
 >
 > It began as a demo of its own, and that demo is still here: the **legacy engine** (`ENGINE=legacy`) and the older screen (`FRONTEND=demo-one`). The legacy engine uses closed cloud APIs as development stand-ins (ElevenLabs text-to-speech and, in one of its two modes, Claude). Most of this README below "What it does" describes that first demo; where the two differ, it says so. See [Engines](#engines) and [What has to change for the submission](#what-has-to-change-for-the-submission).
 
@@ -231,7 +231,7 @@ The only automated test is the speech-to-text self-check. The other checks were 
 - The dialect is a setting (`DIALECT`, `?dialect=`), not heard from the caller's speech.
 - The legacy engine's knowledge base is 28 hand-written passages that are all given to the model on every turn, with no retrieval step and no check that the spoken sentence matches the sources beyond the rules in [docs/architecture.md](docs/architecture.md#rules-enforced-in-code). The harness engine retrieves from the 99 source cards in `knowledge/` and checks every sentence.
 - Answers can exceed the 50-word limit they are asked to keep, more often in Apertus mode.
-- The browser talks to the Python service directly. The CSS stack puts a Java backend in between; this demo leaves that hop out.
+- Started on its own (`uvicorn main:app`, `restart.sh`, or `DIRECT=1 ./start.sh`), the Python service serves the page itself and the browser talks to it directly. That is the way of the first demo and of a computer without a JDK; the prototype (`./start.sh`) puts the Java backend of the CSS stack in between.
 - The franchise comparison covers adults and assumes the legal maximum premium discount unless the customer names their own premium difference.
 - Conversations are kept in memory per connection and are gone on reload. Nothing is stored.
 
@@ -239,7 +239,7 @@ The only automated test is the speech-to-text self-check. The other checks were 
 
 - Text-to-speech must become an open-weights model, and the `STT=elevenlabs` option must go (the team's tests and choices are in `hackathon/partners/css/rules-and-voice-stack.md` and `hackathon/partners/css/speech-benchmark/`).
 - Claude mode must be removed or disabled; Apertus does the core task.
-- The Java backend of the CSS stack belongs between browser and Python service, with the deterministic calculations (`calculate`, `compare_franchises`) and the answer rules moved into it.
+- Done: the Java backend of the CSS stack is between browser and Python service ([`src/voicebot-api`](../src/voicebot-api/README.md)). The calculations and the answer rules stay in the pipeline, next to the model steps they run between (in the harness engine: `css_harness/calc.py`); the reasons are in the technical report, ADR-5.
 - Every model used has to be listed with version and role in the technical report.
 
 ## Data and trademarks

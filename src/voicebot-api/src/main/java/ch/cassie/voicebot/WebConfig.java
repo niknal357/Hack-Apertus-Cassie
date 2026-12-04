@@ -12,10 +12,29 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.Ordered;
 import org.springframework.web.filter.OncePerRequestFilter;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.handler.SimpleUrlHandlerMapping;
 
 @Configuration
-class WebConfig {
+class WebConfig implements WebMvcConfigurer {
+
+    private final VoicebotProperties settings;
+
+    WebConfig(VoicebotProperties settings) {
+        this.settings = settings;
+    }
+
+    /**
+     * A page that does not come from this backend's own site may ask for the health too: the myCSS app, whose
+     * page is the app's own (an Ionic WebView) and names the backend with the element's {@code service-url}.
+     * The same origins may open the WebSocket (VoiceSocketConfig).
+     */
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+        registry.addMapping("/api/**").allowedMethods("GET")
+                .allowedOriginPatterns(settings.allowedOrigins().toArray(String[]::new));
+    }
 
     /** The site answers whatever no other route does (the API and the WebSocket come first). */
     @Bean

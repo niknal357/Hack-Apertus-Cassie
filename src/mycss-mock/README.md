@@ -62,6 +62,8 @@ Add `?lang=de`, `fr`, `it` or `en` to choose the language. `npm run build` only 
 | `figure`          | A figure cue as JSON text (as a property: an object, or `null` for the orb). See below.                  | none    |
 | `demo`            | Name of a built-in example story, played in a loop. For demonstrations only.                             | none    |
 | `welcome`         | `on`, `off`: `off` keeps Cassie from saying its welcome when the element appears                         | `on`    |
+| `live`            | `auto`: talk for real where the voice service answers; `on`: always. See Live below.                     | none    |
+| `service-url`     | Where the voice service (the Java backend) is, for a host whose page is not served by it: the myCSS app. | own site |
 | `assistant-url`   | Address of the backend that asks the language model, such as `/`. See Generative UI below.               | none    |
 | `voice-url`       | Address of the speech service that reads the answers. Without one an answer is shown in captions alone.  | none    |
 
@@ -260,7 +262,7 @@ node scripts/record-genui.mjs [http://127.0.0.1:8790]   # writes site/showcase/r
 
 ## Live: talking for real with the voice backend
 
-The voice backend in [`demo-one/backend`](../../demo-one/README.md) serves this site (`dist/site`) and answers on the same address: `/api/health` and the WebSocket `/ws` ([protocol](../../demo-one/docs/protocol.md)). The element page (`/element/`, `/web/voice-agent/`), the web login mockup and the app mockup set `live="auto"` on `<css-voicebot>`: the element asks `/api/health`, and where the service answers it talks for real. Elsewhere, as with `npm start`, it stays the recorded prototype. The showcase does not set it. Two things can be named in the address of a live page, neither of which shows on the screen: `?dialect=zh` picks the dialect Cassie speaks (`ag be bs gr lu sg vs zh`), and `?profile=lea` logs in a synthetic myCSS customer, so that Cassie can answer from that customer's year so far.
+The Java backend in [`src/voicebot-api`](../voicebot-api/README.md) serves this site (`dist/site`) and answers on the same address: `/api/health` and the WebSocket `/ws` ([protocol](../../demo-one/docs/protocol.md)), which it passes on to the Python pipeline in [`demo-one/backend`](../../demo-one/README.md). `./start.sh` at the repo root starts both. A host whose page does not come from the backend's site, such as the myCSS app (an Ionic WebView), names the backend with `service-url="https://…"`; the health and the WebSocket are then asked there. The element page (`/element/`, `/web/voice-agent/`), the web login mockup and the app mockup set `live="auto"` on `<css-voicebot>`: the element asks `/api/health`, and where the service answers it talks for real. Elsewhere, as with `npm start`, it stays the recorded prototype. The showcase does not set it. Two things can be named in the address of a live page, neither of which shows on the screen: `?dialect=zh` picks the dialect Cassie speaks (`ag be bs gr lu sg vs zh`), and `?profile=lea` logs in a synthetic myCSS customer, so that Cassie can answer from that customer's year so far.
 
 Live, the element uses the voice session of the demo (`projects/voicebot-element/src/app/live/`, from `demo-one/frontend`): the microphone with the Silero speech detector (`@ricky0123/vad-web`, its model and runtime under `/assets/vad/` and `/assets/onnx/`), turn-taking, fillers, talking over the assistant. The look stays the element's:
 
