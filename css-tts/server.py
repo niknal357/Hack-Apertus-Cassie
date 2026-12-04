@@ -89,7 +89,8 @@ def speak(req: SpeakRequest):
     voice = req.voice or default_voice()
     if voice is None: raise HTTPException(404, 'No voice installed. Record one on the page or add voices/<name>/ref.wav + ref.txt.')
     if voice not in engine.voices(): raise HTTPException(404, f'Unknown voice "{voice}". See GET /voices.')
-    seed = req.seed if req.seed is not None or req.sentence is None else 0  # fixed sentences: same take every time, so it can be checked and cached
+    # fixed sentences: same take every time, so it can be checked and cached; a sentence may name its checked take
+    seed = req.seed if req.seed is not None or req.sentence is None else dialect_text.SENTENCES[req.sentence].get('seed', 0)
     try:
         chunks, n = engine.speak(spoken, voice, seed)
         first = next(chunks, b'')  # surfaces model errors as a 500 before the 200 header goes out; costs nothing, the client waits for it anyway

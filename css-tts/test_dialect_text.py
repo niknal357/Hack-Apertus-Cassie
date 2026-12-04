@@ -127,7 +127,7 @@ assert 15 <= len(SENTENCES) <= 22
 examples = {'bill': 1000, 'deductible': 300, 'deductible_part': 300, 'copay': 70, 'you_pay': 370, 'insurer_pays': 630,
             'year': 2026, 'next_year': 2027}
 for key, s in SENTENCES.items():
-    assert set(s) == {'display', 'spoken'}, key
+    assert set(s) - {'seed'} == {'display', 'spoken'}, key
     eq(placeholders(s['spoken']), placeholders(s['display']))
     assert not DIGIT.search(s['spoken']), key
     assert not re.search(r'\b(du|dich|dir|dis|dini?)\b', s['spoken'], re.I), key  # formal "Sie" only

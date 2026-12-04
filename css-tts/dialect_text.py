@@ -190,10 +190,12 @@ SENTENCES: dict[str, dict] = {
         'spoken': 'Grüezi! Ich bi en KI-Assischtänt, kei Mänsch, und chan Fähler mache. Ich erchläre Ihne d Franchise und de Sälbschtbehalt i de Grundversicherig. Wie chan ich Ihne hälfe?',
     },
     'franchise_explained': {
+        'seed': 2,  # take picked by ear by a Swiss German speaker (4 Dec): 'Chind' does not end in a hard t
         'display': 'Die Franchise ist der Betrag, den Sie pro Kalenderjahr an Ihre Behandlungskosten selbst bezahlen. Erwachsene wählen 300, 500, 1000, 1500, 2000 oder 2500 Franken. Für Kinder ist sie 0 Franken, wählbar bis 600 Franken.',
         'spoken': 'D Franchise isch de Betrag, wo Sie pro Kaländerjahr a Ihri Behandligschöschte sälber zahled. Erwachseni wähled drühundert, füfhundert, tuusig, tuusigfüfhundert, zwöituusig oder zwöituusigfüfhundert Franke. Für Chind isch sie null Franke, wählbar bis sächshundert Franke.',
     },
     'selbstbehalt_explained': {
+        'seed': 2,  # take picked by ear by a Swiss German speaker (4 Dec): 'Chind' does not end in a hard t
         'display': 'Der Selbstbehalt sind 10 Prozent der Kosten über der Franchise. Er beträgt höchstens 700 Franken pro Jahr für Erwachsene und 350 Franken für Kinder. Das ist das gesetzliche Maximum, Ihr Versicherungsmodell kann tiefer liegen. Bei einigen Medikamenten sind es 40 Prozent.',
         'spoken': 'De Sälbschtbehalt sind zäh Prozänt vo de Chöschte über de Franchise. Er isch höchschtens sibehundert Franke pro Jahr für Erwachseni und drühundertfüfzg Franke für Chind. Das isch s gsetzliche Maximum, bi Ihrem Versicherigsmodäll chan er tüüfer sii. Bi es paar Medikamänt sinds vierzg Prozänt.',
     },
@@ -206,6 +208,7 @@ SENTENCES: dict[str, dict] = {
         'spoken': 'Wänn d Grundversicherig d Behandlig übernimmt, gilt: Bi ere Rächnig vo {bill} Franke und ere Franchise vo {deductible} Franke zahled Sie {deductible_part} Franke a d Franchise und {copay} Franke Sälbschtbehalt, zäme {you_pay} Franke. D Chrankekasse übernimmt {insurer_pays} Franke. Das isch e unverbindlichi Schätzig uf Grund vo Ihrne Aagabe. Massgäbend isch d Abrächnig vo de CSS.',
     },
     'franchise_used_up': {
+        'seed': 2,  # take picked by ear by a Swiss German speaker (4 Dec): 'Chind' does not end in a hard t
         'display': 'Ihre Franchise von {deductible} Franken ist für dieses Jahr bereits aufgebraucht. Sie bezahlen deshalb nur noch 10 Prozent Selbstbehalt, bis Sie die Obergrenze erreicht haben: 700 Franken für Erwachsene, 350 Franken für Kinder.',
         'spoken': 'Ihri Franchise vo {deductible} Franke isch für das Jahr scho ufbruucht. Drum zahled Sie nur no zäh Prozänt Sälbschtbehalt, bis Sie d Obergränze erreicht händ: sibehundert Franke für Erwachseni, drühundertfüfzg Franke für Chind.',
     },
