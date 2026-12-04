@@ -161,3 +161,7 @@ def test_kept_not_passes():
     assert facts_match("Ich habe keinen Zugriff auf Ihre Abrechnungen.", "I han kei Zuegriff uf Ihri Abrächnige.")
     assert facts_match("Das zahlt die CSS nicht.", "Das zahlt d CSS nöd.")
     assert facts_match("Ich nehme auch an, dass sie zahlt.", "I nime-n-o aa, dass si zahlt.")
+    assert facts_match("D CSS zahlt das nöd.", "Die CSS zahlt das nicht.")  # the eval's dialect -> Standard German rows
+    assert not facts_match("Sie zahlen Selbstbehalt.", "Si zahled ke Selbstbehalt.")
+    assert not facts_match("Das zahlt die CSS nicht.", "Das zahlt d CSS nöd, nie.")
+    assert not facts_match("Sie zahlen weniger, wenn Ihr Kind minderjährig ist.", "Si zahled meh, wenn Ihres Chind minderjährig isch.")

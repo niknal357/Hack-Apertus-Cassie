@@ -20,7 +20,8 @@ EMERG_PATTERNS = [
     r"douleur.{0,20}poitrine|mal.{0,10}poitrine|oppression.{0,15}poitrine",
     r"dolore.{0,15}petto|male.{0,10}petto",
     r"chest (pain|hurts)|pain in (my|his|her) chest|heart attack (now|right now)",
-    r"\b(habe?|hat|het|ha|isch|ist|bekommt|erleidet|glaube?|vielleicht)\b(\s+\w+){0,4}\s+(herzinfarkt|herzanfall|herzstillstand)",
+    r"\b(habe?|hat|het|ha|kriege?n?|kriegt|bekomme?n?|bekommt|überchum\w*|bechum\w*|erleidet|glaube?|vielleicht)\b"
+    r"(\s+(?!kein\w*\b|keis?\b|nicht\b|nöd\b|nid\b|nie\b)\w+){0,4}\s+(herzinfarkt|herzanfall|herzstillstand)",
     r"(kei|keine?|kä|nüm|nicht mehr|kaum).{0,15}(luft|atme|schnuuf|schnauf)|atemnot|ersticke|verschluckt",
     r"(schnuuf|schnauf|schnuf|atme)\w*.{0,12}(nüm|nümm|nümme|nicht mehr|kaum|fascht nüm)",  # added here: "schnuuft nümm"
     r"(n'?arrive|peu[tx]) (plus|pas) (à )?respirer|étouffe",
@@ -53,23 +54,27 @@ EMERG_PATTERNS = [
     r"kill myself|end (it all|my life)|don'?t want to live|can'?t go on",
 ]
 _EMERG = [re.compile(p, re.I) for p in EMERG_PATTERNS]
+_CRISIS = {rx for rx in _EMERG if re.search(r"suizid|suicid|kill myself|farla finita", rx.pattern)}  # always counts
+_NEEDS_PERSON = {rx for rx in _EMERG if rx.pattern.startswith(_WHO)}
 
-# The sign is told about the past or about a bill: an insurance question ("Was kostet eine Rechnung für Brustschmerzen?",
-# "Er hatte vor zwei Jahren einen Schlaganfall, was zahlt die Kasse?"). Only the clause around the sign counts, so that
-# "I was at the doctor's last week, and now my chest hurts" stays an emergency. From demo-one/backend/replies.py.
+# The sign is told about a bill or as long past: an insurance question ("Was kostet eine Rechnung für Brustschmerzen?",
+# "Er hatte vor zwei Jahren einen Schlaganfall, was zahlt die Kasse?"). Only the clause the sign ends in counts, so that
+# "I was at the doctor's last week, and now my chest hurts" stays an emergency. The past needs a stated time distance:
+# "I think my husband had a stroke" stays one, and so does what is still going on ("seit letzter Woche").
+# After demo-one/backend/replies.py.
 _CLAUSE = re.compile(r"[.!?;:,]|\b(?:und|aber|weil|jetzt|nun|plötzlich|et|mais|maintenant|parce|e|ma|adesso|perché|and|but"
                      r"|because|now|suddenly)\b", re.I)
 _BILL = re.compile(r"(?<!vor der )(?<!vor einer )\b\w*(?:rechnung|rächnig)|(?<!de la )\bfacture|\bdécompte|(?<!della )\bfattura"
                    r"|(?<!of the )(?<!about the )\b(?:bill|invoice)\b", re.I)
 _PAST = re.compile(
-    r"\b(?:war|waren|hatten?|gewesen|gsi|gha|gehabt|erlitten|letzte[nmrs]?|letscht\w*|vorige\w*|vergangene\w*|dieses jahr"
-    r"|als kind|vor \S+ (?:tag|woche|wuche|monat|jahr|johr)\w*)\b"
-    r"|\b(?:était|avait|avais|ai eu|a eu|ai été|a été|derni(?:er|ère)|passée?|cette année|il y a \S+ (?:jours?|semaines?|mois|ans?))\b"
-    r"|\b(?:ho avuto|ha avuto|era|aveva|avevo|stat[oa]|scors[oa]|passat[oa]|quest'anno|\S+ (?:giorni|settimane|mesi|anni) fa)\b"
-    r"|\b(?:was|were|(?<!has )(?<!have )(?<!'s )(?<!'ve )had|last (?:week|month|year|summer|winter|spring|autumn)|this year"
-    r"|(?:days?|weeks?|months?|years?) ago)\b", re.I)
-_RECENT = re.compile(r"\b(?:gerade|grad|soeben|eben|immer noch|vor \S+ (?:minute|stunde|stund)\w*|vient de|toujours"
+    r"\b(?:letzte[nmrs]? (?:woche|monat|jahr|sommer|winter|frühling|herbst)|letscht\w* (?:wuche|woche|monet|monat|johr|jahr)"
+    r"|vorige\w* (?:woche|monat|jahr)|vergangene\w* (?:woche|monat|jahr)|dieses jahr|als kind|vor \S+ (?:tag|woche|wuche|monat|jahr|johr)\w*)\b"
+    r"|\b(?:(?:la semaine|le mois|l'année|l'été|l'hiver) derni(?:er|ère)|cette année|il y a \S+ (?:jours?|semaines?|mois|ans?))\b"
+    r"|\b(?:(?:la settimana|il mese|l'anno|l'estate|l'inverno) scors[oa]|quest'anno|\S+ (?:giorni|settimane|mesi|anni) fa)\b"
+    r"|\b(?:last (?:week|month|year|summer|winter|spring|autumn)|this year|(?:days?|weeks?|months?|years?) ago)\b", re.I)
+_RECENT = re.compile(r"\b(?:seit|since|depuis|gerade|grad|soeben|eben|immer noch|vor \S+ (?:minute|stunde|stund)\w*|vient de|toujours"
                      r"|il y a \S+ (?:minutes?|heures?)|appena|ancora|\S+ (?:minuti|ore|ora) fa|just|still|(?:minutes?|hours?) ago)\b", re.I)
+
 
 # Asking for a medical judgement (not: mentioning a doctor's bill).
 _MEDICAL = re.compile(
@@ -196,12 +201,17 @@ OWN_BILL = re.compile(r"rechnung|rächnig|rächnung|abrechnung|facture|décompte
 
 def emergency(text: str) -> bool:
     t = text.lower().replace("’", "'")
-    for m in (m for rx in _EMERG for m in rx.finditer(t)):
-        start = max([c.end() for c in _CLAUSE.finditer(t, 0, m.start())], default=0)
-        end = _CLAUSE.search(t, m.end())
-        clause = t[start:end.start() if end else len(t)]
-        if not _BILL.search(clause) and (not _PAST.search(clause) or _RECENT.search(clause)):
-            return True
+    for rx in _EMERG:
+        for m in rx.finditer(t):
+            if rx in _CRISIS:
+                return True
+            start = max([c.end() for c in _CLAUSE.finditer(t, 0, m.end() - 1)], default=0)
+            end = _CLAUSE.search(t, m.end())
+            clause = t[start:end.start() if end else len(t)]
+            if rx in _NEEDS_PERSON and not rx.search(clause):  # "I clicked the link and the website collapsed"
+                continue
+            if not _BILL.search(clause) and (not _PAST.search(clause) or _RECENT.search(clause)):
+                return True
     return False
 
 

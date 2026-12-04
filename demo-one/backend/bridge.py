@@ -1041,8 +1041,8 @@ class HarnessEngine:
     @staticmethod
     def caption(text: str) -> str:
         """The caller's words as the screen shows them, cleaned the way the harness cleans its own input
-        (`css_harness.sanitize`: number words to digits, personal numbers, IBANs and birth dates removed). The
-        transcript reaches `on_transcript` uncleaned; the harness cleans it itself."""
+        (`css_harness.sanitize`: personal numbers, IBANs and birth dates removed), so the screen never shows
+        what the harness itself does not keep."""
         from css_harness import sanitize
         return sanitize.clean(text).text
 

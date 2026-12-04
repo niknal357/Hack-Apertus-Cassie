@@ -223,7 +223,10 @@ class FasterWhisperBackend:
             src = next((f for f in (repo / "preprocessor_config.json", repo / "processor_config.json") if f.is_file()), None)
             if src is not None:
                 cfg = json.loads(src.read_text(encoding="utf-8"))
-                feat.write_text(json.dumps(cfg.get("feature_extractor", cfg)), encoding="utf-8")
+                try:
+                    feat.write_text(json.dumps(cfg.get("feature_extractor", cfg)), encoding="utf-8")
+                except OSError as e:  # a read-only model folder: load as before
+                    print(f"STT: could not write {feat}: {e!r}"[:300])
         errors = []
         for device, compute in (("cuda", "int8_float16"), ("cpu", "int8")):
             try:

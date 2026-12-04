@@ -57,22 +57,28 @@ def numbers_match(source: str, output: str) -> bool:
 
 # "Not" in Standard German and in the eight dialects (the `neg` lists of demo-one/backend/dialects/*.json), and
 # "less": a translation that drops a "nicht" or turns "weniger" into "meh" keeps every number but says the opposite.
-_NEG_SRC = re.compile(r"\b(nicht|nichts|kein\w*|nie|niemals|niemand\w*|ohne|weder)\b", re.I)
-_NEG_OUT = re.compile(
+# The same lists serve both directions (Standard German -> dialect for the voice, dialect -> Standard German in eval).
+_NEG = re.compile(
     r"\b(nicht|nichts|kei\w*|niemand\w*|ohne|weder|ned|nid|nit|nöd|nüd|nöt|net|nüt|nüüt|nyt|nünt|nint|nix|nüm\w*"
     r"|nöm\w*|nim\w*|ke|kes|kene|kener|keni|kem|kä|käi\w*|käni\w*|kai|kain\w*|nie|nia|niemals|niemols|niamols"
     r"|niemer\w*|niamert\w*|ohni)\b", re.I)
-# Words that are also something else ("nime"/"nimm" = take, "weder" = again in AG, "ke", "kä", "kai") count for a
-# kept "not", not for an added one.
-_NEG_AMBIGUOUS = re.compile(r"\b(nim\w*|ke|kes|kem|kä|kai|weder)\b", re.I)
-_LESS = re.compile(r"\b(w[eäi]n[ie]g\w*|minder\w*)", re.I)
+# Words that are also something else ("nime"/"nimm"/"nimmt" = take, "weder" = again in AG): they may stand for a
+# kept "not", but never count as one that has to be kept or as an added one.
+_NEG_AMBIGUOUS = re.compile(r"\b(nim\w*|weder)\b", re.I)
+_LESS = re.compile(r"\b(w[eäi]n[ie]g\w*|minder)\b", re.I)
+
+
+def _nots(text: str) -> tuple[int, int]:
+    """(every word for "not", the unambiguous ones)."""
+    every = len(_NEG.findall(text))
+    return every, every - len(_NEG_AMBIGUOUS.findall(text))
 
 
 def facts_match(source: str, output: str) -> bool:
-    """`numbers_match`, and no "not" lost or added, and no "less" lost."""
-    nots, said = len(_NEG_SRC.findall(source)), len(_NEG_OUT.findall(output))
-    added = said - len(_NEG_AMBIGUOUS.findall(output))
-    return (numbers_match(source, output) and (said >= nots if nots else not added)
+    """`numbers_match`, no "not" lost or added, no "less" lost."""
+    src_all, src_sure = _nots(source)
+    out_all, out_sure = _nots(output)
+    return (numbers_match(source, output) and out_all >= src_sure and out_sure <= src_all
             and bool(_LESS.search(source)) <= bool(_LESS.search(output)))
 
 
