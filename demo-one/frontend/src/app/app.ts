@@ -126,8 +126,12 @@ export class App {
 
   readonly levelProvider = (): number => this.session.getAudioLevel();
 
+  /** Which speech-to-text the server runs, for the start screen: the WebSocket only opens after the tap. */
+  readonly sttAtStart = signal<string | undefined>(undefined);
+
   constructor() {
     addIcons({ micOutline, micOffOutline, optionsOutline, radioButtonOnOutline });
+    fetch('/api/health').then((r) => r.json()).then((h) => this.sttAtStart.set(h.stt)).catch(() => undefined);
 
     // Show the closing question of the intro when the voice says it, not when the audio ends.
     effect(() => {

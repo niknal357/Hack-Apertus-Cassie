@@ -8,22 +8,32 @@ Two layers per user turn:
 Two modes (dev toggle in the UI):
   claude   - Claude Haiku (fast) + Claude Sonnet (deep)      [development only, closed]
   apertus  - Apertus v1.5 8B (fast) + Apertus v1.5 70B (deep) [the hackathon model]
-Speech-to-text and text-to-speech are ElevenLabs in both modes (closed cloud API,
-development stand-in; to be replaced by open-weights STT/TTS before submission).
+Speech-to-text runs locally with open weights: gcoli/whisper-large-v3-swiss-german-mit (MIT) on
+faster-whisper, Swiss German audio in, Standard German text out; loaded at server start (GPU, else CPU).
+STT=elevenlabs switches it to the ElevenLabs cloud API instead (explicit opt-in, e.g. without a GPU).
+Text-to-speech is still ElevenLabs (closed cloud API, development stand-in).
+Audio and transcripts are never written to disk or to the log.
 """
 from __future__ import annotations
 
 import asyncio
 import base64
+import glob
+import io
 import json
 import os
 import re
+import site
+import threading
 import time
+import wave
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import AsyncIterator
 
 import anthropic
 import httpx
+import numpy as np
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
 
@@ -45,6 +55,8 @@ ELEVEN_KEY = os.environ.get("ELEVENLABS_API_KEY", "")
 ELEVEN_VOICE = os.environ.get("ELEVENLABS_VOICE_ID", "rf6om1hG105SScFBBLVW")
 TTS_MODEL = os.environ.get("ELEVENLABS_TTS_MODEL", "eleven_flash_v2_5")
 STT_MODEL = os.environ.get("ELEVENLABS_STT_MODEL", "scribe_v1")
+STT = os.environ.get("STT", "").strip().lower()  # "elevenlabs" = cloud STT (opt-in); anything else = local Whisper
+LOCAL_STT = "gcoli/whisper-large-v3-swiss-german-mit"
 TTS_SPEED = min(1.2, max(0.7, float(os.environ.get("TTS_SPEED", "1.2"))))  # ElevenLabs allows 0.7 to 1.2
 LLM_BASE_URL = os.environ.get("LLM_BASE_URL", "http://127.0.0.1:18173/v1").rstrip("/")
 LLM_API_KEY = os.environ.get("LLM_API_KEY", "local")
@@ -325,6 +337,53 @@ def spoken_numbers(text: str) -> set:
     return {float(n) for n in re.findall(r"\d+", flat)}
 
 
+_UNITS = dict(zip("null ein zwei drei vier fünf sechs sieben acht neun zehn elf zwölf".split(), range(13)), eins=1)
+_TENS = dict(zip("zwanzig dreissig vierzig fünfzig sechzig siebzig achtzig neunzig".split(), range(20, 100, 10)), dreißig=30)
+
+
+def _below100(w: str) -> int:
+    if w in _UNITS or w in _TENS:
+        return _UNITS.get(w) or _TENS.get(w, 0)
+    if w.endswith("zehn"):
+        return 10 + {"drei": 3, "vier": 4, "fünf": 5, "sech": 6, "sieb": 7, "acht": 8, "neun": 9}[w[:-4]]
+    unit, tens = w.split("und", 1)  # ValueError when there is no "und"
+    return _UNITS[unit] + _TENS[tens]
+
+
+def _below1000(w: str) -> int:
+    if "hundert" not in w:
+        return _below100(w)
+    a, b = w.split("hundert", 1)
+    return (_below100(a) if a else 1) * 100 + (_below100(b.removeprefix("und")) if b else 0)
+
+
+def _number(w: str) -> int:
+    """One German number word -> its value; KeyError or ValueError when it is not one."""
+    a, sep, b = w.lower().partition("tausend")
+    return ((_below1000(a) if a else 1) * 1000 + (_below1000(b.removeprefix("und")) if b else 0)) if sep else _below1000(a)
+
+
+def digits_de(text: str) -> str:
+    """German number words -> digits ("dreihundert Franken" -> "300 Franken"): the speech model often writes
+    amounts as words, and the amount check and the calculation only read digits. "ein"/"eine" stay (articles).
+    shortcut: compound words up to 999'999 in German only; extend if amounts are missed in fr/it."""
+    def join(m: re.Match) -> str:  # "drei hundert", "zweitausend fünfhundert": one number written as two words
+        try:
+            _number(m[1]), _number(m[1] + m[2])
+            return m[1] + m[2]
+        except (KeyError, ValueError):
+            return m[0]
+
+    def conv(m: re.Match) -> str:
+        try:
+            return m[0] if m[0].lower() in ("ein", "eins") else str(_number(m[0]))
+        except (KeyError, ValueError):
+            return m[0]
+    for _ in range(2):  # twice: "zwei tausend fünf hundert" joins in two steps
+        text = re.sub(r"(?i)\b([^\W\d_]+) ((?:[^\W\d_]*hundert|tausend)[^\W\d_]*)\b", join, text)
+    return re.sub(r"\b[^\W\d_]+\b", conv, text)
+
+
 def _num(v) -> float | None:
     try:
         return float(v)
@@ -474,7 +533,102 @@ def parse_json(s: str) -> dict:
     return {}
 
 
+LANGS = ("de", "fr", "it", "en")  # the languages the app answers in
+whisper: tuple | None = None  # (WhisperModel, device), loaded at startup in local mode
+whisper_lock = threading.Lock()  # one transcription at a time: a cancelled turn's thread keeps running
+
+
+def load_whisper() -> tuple:
+    if os.name == "nt":  # CUDA DLLs come as pip packages (nvidia-cublas-cu12, nvidia-cudnn-cu12)
+        for sp in site.getsitepackages():
+            for d in glob.glob(os.path.join(sp, "nvidia", "*", "bin")):
+                os.environ["PATH"] = d + os.pathsep + os.environ["PATH"]
+                os.add_dll_directory(d)
+    from faster_whisper import WhisperModel
+    from huggingface_hub import snapshot_download
+    path = os.path.join(snapshot_download(LOCAL_STT, allow_patterns=["ct2/*"]), "ct2")
+    errors = []
+    for device, compute in (("cuda", "int8_float16"), ("cpu", "int8")):
+        try:
+            t0 = time.time()
+            model = WhisperModel(path, device=device, compute_type=compute)
+            # warm-up runs encoder and decoder, so missing CUDA DLLs fail here and not on the first question
+            list(model.transcribe(np.random.default_rng(0).normal(0, 0.1, 16000).astype(np.float32), language="de")[0])
+            print(f"STT: {LOCAL_STT} on {device} ({compute}), ready in {time.time() - t0:.1f}s")
+            if device == "cpu":
+                print("STT WARNING: running on CPU, transcription will be slow (several seconds per question).")
+            return model, device
+        except Exception as e:
+            errors.append(f"{device}: {e!r}"[:300])
+            print(f"STT: loading on {device} failed: {errors[-1]}")
+    raise RuntimeError(f"Local speech-to-text {LOCAL_STT} could not be loaded ({'; '.join(errors)}). "
+                       "Fix the cause above, or start with STT=elevenlabs to use the ElevenLabs cloud API instead (explicit opt-in).")
+
+
+def decode_wav(audio: bytes) -> np.ndarray:
+    """16-bit PCM WAV -> mono float32 at 16 kHz. Raises on anything else."""
+    with wave.open(io.BytesIO(audio)) as w:
+        sr, ch, width, n = w.getframerate(), w.getnchannels(), w.getsampwidth(), w.getnframes()
+        if width != 2:
+            raise ValueError(f"expected 16-bit WAV, got {8 * width}-bit")
+        if n > 60 * sr:
+            raise ValueError("audio longer than 60 s")
+        x = np.frombuffer(w.readframes(n), np.int16)
+    x = x[: len(x) // ch * ch].reshape(-1, ch).mean(1) / 32768
+    if sr != 16000 and len(x):
+        m = int(len(x) * 16000 / sr)
+        x = np.fft.irfft(np.fft.rfft(x), m) * m / len(x)
+    return x.astype(np.float32)
+
+
+def pick_lang(probs) -> str:
+    """German unless fr, it or en is clearly detected. Whisper scores Swiss German low as de (0.13 to 0.6 on the
+    CSS clips) and may call it nl, eu, or on 1 s snippets fr/en up to 0.26; real French scored 0.6 to 1.0."""
+    p = dict(probs)
+    best = max(LANGS[1:], key=lambda lang: p.get(lang, 0.0))
+    return best if p.get(best, 0.0) >= 0.5 else "de"
+
+
+def transcribe(x: np.ndarray, dropped: threading.Event) -> tuple[str, str]:
+    while not whisper_lock.acquire(timeout=0.05):
+        if dropped.is_set():
+            return "", ""
+    try:
+        if dropped.is_set() or len(x) < 1600:
+            return "", ""
+        t0, model = time.time(), whisper[0]
+        _, _, probs = model.detect_language(x)
+        lang = pick_lang(probs)
+        if dropped.is_set():
+            return "", ""
+        segs, _ = model.transcribe(x, language=lang, beam_size=5, condition_on_previous_text=False, vad_filter=True)
+        parts = []
+        for s in segs:  # a lazy generator: each step decodes
+            if dropped.is_set():
+                return "", ""
+            parts.append(s.text.strip())
+        print(f"stt: {lang} p={dict(probs).get(lang, 0):.2f}, {len(x) / 16000:.1f}s audio in {time.time() - t0:.2f}s")
+        text = " ".join(p for p in parts if p)
+        return text, lang if text else ""  # silence or noise must not change the conversation's language
+    finally:
+        whisper_lock.release()
+
+
 async def stt(audio: bytes, mime: str) -> tuple[str, str]:
+    if STT == "elevenlabs":
+        return await stt_elevenlabs(audio, mime)
+    if whisper is None:
+        raise RuntimeError("local speech-to-text is not loaded")
+    x = decode_wav(audio)
+    dropped = threading.Event()
+    try:
+        return await asyncio.to_thread(transcribe, x, dropped)
+    except asyncio.CancelledError:
+        dropped.set()  # the thread cannot be stopped: tell it to give up
+        raise
+
+
+async def stt_elevenlabs(audio: bytes, mime: str) -> tuple[str, str]:
     ext = "wav" if "wav" in mime else "webm"
     r = await http.post("https://api.elevenlabs.io/v1/speech-to-text", headers={"xi-api-key": ELEVEN_KEY},
                         data={"model_id": STT_MODEL, "tag_audio_events": "false"},
@@ -646,7 +800,7 @@ class Session:
                 or (visual_ask and was_compare and len(text.split()) <= 9 and not OTHER_TOPIC.search(text))):
             action = "compare"
         self.last_action = action
-        print(f"[turn {turn}] heard: {text[:140]}")
+        print(f"[turn {turn}] heard {len(text.split())} words")  # never the transcript itself (privacy)
         print(f"[turn {turn}] plan {plan} -> {action} ({time.time() - t0:.1f}s)")
         if action == "smalltalk":
             return
@@ -763,16 +917,18 @@ class Session:
         except Exception as e:
             print("ui cards failed:", repr(e)[:200])
 
-    async def run_turn(self, turn: int, text: str | None, audio: bytes | None, mime: str) -> None:
+    async def run_turn(self, turn: int, text: str | None, audio: str | None, mime: str) -> None:
         out: dict = {}
         try:
             if audio is not None:
                 await self.send(type="status", turn=turn, step="listen", text=tr(self.lang)["s_listen"])
-                text, lang = await stt(audio, mime)
+                text, lang = await stt(base64.b64decode(audio, validate=True), mime)  # bad base64 ends in the error message below
                 self.lang = lang or self.lang
             else:
                 self.lang = guess_lang(text or "")
             text = (text or "").strip()
+            if self.lang == "de":
+                text = digits_de(text)
             if len(text) < 2:
                 await self.send(type="done", turn=turn)
                 return
@@ -789,7 +945,7 @@ class Session:
         except Exception as e:
             print("turn failed:", repr(e)[:400])
             try:
-                await self.send(type="error", turn=turn, message=str(e)[:300])
+                await self.send(type="error", turn=turn, message=(str(e) or repr(e))[:300])
                 await self.send(type="done", turn=turn)
             except Exception:
                 pass
@@ -800,19 +956,31 @@ class Session:
                 self.turn_index[turn] = len(self.history) - 1
 
 
-app = FastAPI(title="demo-one voice backend")
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    global whisper
+    if STT != "elevenlabs":  # at startup, not at import, so `import main` stays cheap
+        whisper = load_whisper()
+    yield
+
+
+app = FastAPI(title="demo-one voice backend", lifespan=lifespan)
+
+
+def stt_name() -> str:  # the page shows it: it starts with "ElevenLabs" only when audio goes to that cloud
+    return f"ElevenLabs {STT_MODEL}" if STT == "elevenlabs" else f"faster-whisper {LOCAL_STT} (local, {whisper[1]})"
 
 
 @app.get("/api/health")
 async def health() -> dict:
-    return {"status": "ok", "models": MODELS, "claude": bool(claude), "apertus_base": LLM_BASE_URL}
+    return {"status": "ok", "models": MODELS, "claude": bool(claude), "apertus_base": LLM_BASE_URL, "stt": stt_name()}
 
 
 @app.websocket("/ws")
 async def ws_endpoint(ws: WebSocket) -> None:
     await ws.accept()
     s = Session(ws)
-    await s.send(type="ready", modes=MODELS, stt=f"ElevenLabs {STT_MODEL}", tts=f"ElevenLabs {TTS_MODEL}", mode=s.mode)
+    await s.send(type="ready", modes=MODELS, stt=stt_name(), tts=f"ElevenLabs {TTS_MODEL}", mode=s.mode)
     try:
         while True:
             msg = json.loads(await ws.receive_text())
@@ -834,7 +1002,7 @@ async def ws_endpoint(ws: WebSocket) -> None:
                 s.history, s.lang, s.turn_index, s.cut, s.acks = [], "", {}, None, []
             elif kind in ("audio", "text"):
                 await s.cancel()
-                audio = base64.b64decode(msg["data"]) if kind == "audio" else None
+                audio = str(msg.get("data") or "") if kind == "audio" else None
                 s.task = asyncio.create_task(
                     s.run_turn(int(msg.get("turn", 0)), msg.get("text"), audio, msg.get("mime", "audio/wav")))
     except (WebSocketDisconnect, RuntimeError):

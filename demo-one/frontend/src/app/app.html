@@ -154,7 +154,15 @@
             }
           </div>
           <p class="start-disclosure">
-            Stimme und Transkription: ElevenLabs (geschlossene Cloud-API, nur für die Entwicklung)
+            <!-- ready.stt names ElevenLabs only when the server runs with STT=elevenlabs -->
+            @let stt = session.readyInfo()?.stt ?? sttAtStart();
+            @if (stt?.startsWith('ElevenLabs')) {
+              Stimme und Transkription: ElevenLabs (geschlossene Cloud-API, nur für die Entwicklung)
+            } @else if (stt) {
+              Stimme: ElevenLabs (geschlossene Cloud-API, nur für die Entwicklung). Transkription: offenes Whisper-Modell, lokal
+            } @else {
+              Stimme: ElevenLabs (geschlossene Cloud-API, nur für die Entwicklung)
+            }
           </p>
         </div>
       </div>
