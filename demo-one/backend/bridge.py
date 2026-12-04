@@ -765,10 +765,9 @@ class CssTTS:
 
     It gets the dialect sentence the caller is shown (prepared or translated, numbers checked), with whole
     numbers as words of the dialect and the "ch" spellings the voice needs (`dialect.spell_numbers`,
-    `dialect.for_voice`, as for the legacy engine; nobody sees that spelling). A caller hears another voice
-    rather than nothing: `fallback` (Piper) speaks the sentence the service did not voice. "Busy" (HTTP 503 or a read timeout)
-    is about that one sentence. After `away_after` failed requests in a row (no connection or a broken answer) the service counts as away for every caller and is asked again after
-    `retry_after_s`."""
+    `dialect.for_voice`, as for the legacy engine). An HTTP 503 or a read timeout sends this sentence to
+    `fallback` (Piper). After `away_after` consecutive failures to connect or return valid audio, every caller
+    uses Piper for `retry_after_s`."""
     name = "css-tts"
     own_voice = True  # the prepared recordings and fillers are Piper's voice: with this one they are voiced anew
 

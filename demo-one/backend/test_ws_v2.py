@@ -479,7 +479,8 @@ def test_stt_admission_orders_calls_and_drops_superseded_snapshots():
 
 
 def test_committing_a_snapshot_promotes_only_its_turn():
-    async def run():
+    async def run(commit_before_enqueue):
+        calls.clear()
         release = asyncio.Event()
         decoded = []
 
@@ -500,8 +501,12 @@ def test_committing_a_snapshot_promotes_only_its_turn():
         with patch.object(main, "STT_QUEUE", main.STTDispatcher(1, 3)), patch.object(main, "stt", stt):
             await audio(0)
             await audio(1)
-            await audio(2)
-            await audio(3)
+            if commit_before_enqueue:
+                await audio(3)
+                await conns[2].handle({"type": "audio", "turn": 2, "final": False, "data": b64("2")})
+            else:
+                await audio(2)
+                await audio(3)
             await conns[1].handle({"type": "commit", "turn": 99})
             await conns[2].handle({"type": "commit", "turn": 2})
             await audio(4, final=True)
@@ -511,7 +516,8 @@ def test_committing_a_snapshot_promotes_only_its_turn():
         assert conns[3].snapshot_errors == {3: "busy"}
         assert ("transcript", 2, "2", "de", False) in calls and ("commit", 2) in calls
 
-    asyncio.run(asyncio.wait_for(run(), 3))
+    for before_enqueue in (False, True):
+        asyncio.run(asyncio.wait_for(run(before_enqueue), 3))
 
 
 def test_readiness_during_startup_and_dependency_failure():
