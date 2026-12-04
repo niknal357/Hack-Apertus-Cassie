@@ -323,6 +323,38 @@ def test_trace_keeps_all_lines_and_masks(tmp_path):
     t.close()
 
 
+def test_trace_write_during_close_starts_no_second_writer(tmp_path, monkeypatch):
+    """A write while close() waits for the writer must not start a second one; its line is still written."""
+    t = JsonlTrace(tmp_path / "t.jsonl")
+    gate = threading.Event()
+    orig = t._write_lines
+
+    def slow(lines):
+        gate.wait(5)  # the writer is busy while close() runs
+        orig(lines)
+    monkeypatch.setattr(t, "_write_lines", slow)
+
+    def writers():
+        return [x for x in threading.enumerate()
+                if x.name == "jsonl-trace" and getattr(getattr(x, "_target", None), "__self__", None) is t]
+    t.write({"stage": "before"})
+    time.sleep(0.05)
+    closer = threading.Thread(target=t.close, kwargs={"timeout": 3})
+    closer.start()
+    time.sleep(0.05)
+    t.write({"stage": "during"})
+    time.sleep(0.05)
+    alive = len(writers())
+    gate.set()
+    closer.join(2)
+    assert alive == 1 and not closer.is_alive()  # close() stopped its writer, not one started meanwhile
+    assert t.flush()
+    text = (tmp_path / "t.jsonl").read_text(encoding="utf-8")
+    assert "before" in text and "during" in text
+    t.close()
+    assert writers() == []
+
+
 def test_trace_rotation(tmp_path):
     p = tmp_path / "t.jsonl"
     t = JsonlTrace(p, max_bytes=1000)
