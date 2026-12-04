@@ -3,6 +3,11 @@
     python -m css_harness.dev "Meine Franchise ist 300 und die Rechnung 1000, was zahle ich?"
     python -m css_harness.dev --official            # the 10 official test questions
     python -m css_harness.dev --rules "..."         # no model call at all
+    python -m css_harness.dev --official --warm     # warm the gateway first, then time warm turns
+
+With httpx installed the client is css_deps.GatewayLLM (shared connection pool, warm-up, keep-alive,
+Infomaniak from INFOMANIAK_API_KEY / INFOMANIAK_PRODUCT_ID or LLM_*); `--client stdlib` forces the
+urllib client below. Each turn prints reader, first Say and TurnDone times in ms after `final`.
 
 This is not part of the harness: the harness only sees `deps`. The lab's `css_deps` is the real
 implementation; this one exists so the harness can be tried before the lab is there.
@@ -108,6 +113,12 @@ class GatewayLLM:
         self.models = {"deep": os.environ.get("LLM_NAME", "apertus-v1-5-70b"),
                        "fast": os.environ.get("LLM_FAST_NAME", "apertus-v1-5-8b")}
         self.calls: list[dict] = []
+        # a real 8B behind "fast" only if it was named, or on Keera (which serves apertus-v1-5-8b)
+        self._has_fast = bool(os.environ.get("LLM_FAST_NAME")) or "keera" in self.base
+
+    def has_route(self, route: str) -> bool:
+        """Optional LLM method (contract v0.1.4): the harness picks its guard mode with it."""
+        return route == "deep" or (route == "fast" and self._has_fast)
 
     def _request(self, route: str, messages: list[dict], stream: bool, opts: dict) -> urllib.request.Request:
         body = {"model": self.models.get(route, self.models["deep"]), "messages": messages, "stream": stream, **opts}
@@ -236,13 +247,32 @@ async def ask(session: Any, turn_id: int, text: str, lang: str = "de", stable: b
     return out
 
 
+def _client(kind: str) -> Any:
+    if kind != "stdlib":
+        try:
+            from css_deps.llm import GatewayLLM as PooledLLM  # needs httpx
+            return PooledLLM()
+        except ImportError:
+            if kind == "deps":
+                raise
+    return GatewayLLM()
+
+
 async def _main(args: argparse.Namespace) -> None:
     from css_harness import create_session
-    llm = NoLLM() if args.rules else GatewayLLM()
+    llm = NoLLM() if args.rules else _client(args.client)
     deps = make_deps(llm, clock=FixedClock() if args.frozen else SystemClock())
     questions = OFFICIAL if args.official else [(args.lang, q) for q in args.text]
+    options: dict[str, Any] = {"warm": not args.no_warm}
+    if args.guard:
+        options["guard"] = args.guard
+    if args.warm and hasattr(llm, "warm"):
+        t0 = time.monotonic()
+        res = await llm.warm(["deep", "fast"] if getattr(llm, "has_route", lambda r: False)("fast") else ["deep"])
+        print(f"warm-up {time.monotonic() - t0:.2f} s {res}")
+    rows: list[dict] = []
     for n, (lang, q) in enumerate(questions, 1):
-        session = create_session(SessionConfig(lang=lang, detail_level=args.detail), deps)  # type: ignore[arg-type]
+        session = create_session(SessionConfig(lang=lang, detail_level=args.detail, options=options), deps)  # type: ignore[arg-type]
         await session.feed(SessionStart("dev", lang=lang, profile_token=args.profile))  # type: ignore[arg-type]
         t0 = time.monotonic()
         out = await ask(session, 1, q, lang)
@@ -255,8 +285,21 @@ async def _main(args: argparse.Namespace) -> None:
                 print(f"  {ev.type.upper()} " + json.dumps({k: v for k, v in d.items() if k not in ('type', 'turn_id')}, ensure_ascii=False)[:300])
             elif ev.type == "trace" and args.trace:
                 print(f"  trace {ev.stage} {json.dumps(ev.data, ensure_ascii=False)[:300]}")
-        print(f"  ({time.monotonic() - t0:.2f} s)")
+        done = next((ev for ev in out if ev.type == "turn_done"), None)
+        tm = done.timings if done is not None else {}
+        row = {k: tm.get(k) for k in ("reader_ms", "first_say_after_final", "first_deep_say_after_final", "total_ms",
+                                      "guard_ms", "guard_fast_ms")}
+        rows.append(row)
+        print(f"  ({time.monotonic() - t0:.2f} s)  " + "  ".join(f"{k}={v:.0f}" for k, v in row.items() if v is not None))
         await session.close()
+    if len(rows) > 1:
+        def med(k: str) -> str:
+            xs = sorted(r[k] for r in rows if r.get(k) is not None)
+            return f"{xs[len(xs) // 2]:.0f}" if xs else "-"
+        print("\nmedian ms: " + "  ".join(f"{k}={med(k)}" for k in ("reader_ms", "first_say_after_final",
+                                                                       "first_deep_say_after_final", "total_ms")))
+    if hasattr(llm, "aclose"):
+        await llm.aclose()
 
 
 def main() -> None:
@@ -269,6 +312,11 @@ def main() -> None:
     ap.add_argument("--profile", default=None, help="synthetic profile token: lea or anna")
     ap.add_argument("--trace", action="store_true")
     ap.add_argument("--frozen", action="store_true", help="clock fixed at 4 December 2026")
+    ap.add_argument("--client", default="auto", choices=["auto", "deps", "stdlib"],
+                    help="auto: css_deps.GatewayLLM if httpx is installed, else the stdlib client")
+    ap.add_argument("--warm", action="store_true", help="await a gateway warm-up before the first question")
+    ap.add_argument("--no-warm", action="store_true", help="session option warm=False (no warm-up, no keep-alive)")
+    ap.add_argument("--guard", default=None, choices=["70b", "8b", "both"])
     args = ap.parse_args()
     if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
         sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]

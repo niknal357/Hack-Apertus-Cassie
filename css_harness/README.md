@@ -23,6 +23,8 @@ python -m css_harness.evals.dev_eval            # 119 labelled dev cases, scored
 uv run --no-project --with pytest python -m pytest css_harness/tests -q
 ```
 
+**Infomaniak (team gateway):** `set -a; . /path/to/.env; set +a` with `INFOMANIAK_API_KEY` and `INFOMANIAK_PRODUCT_ID`, then `python -m css_harness.dev --official --warm` (needs `httpx`, e.g. `uv run --no-project --with httpx ...`). Infomaniak serves `swiss-ai/Apertus-v1.5-70B` but no Apertus 8B, so the guard runs as `"70b"` there; calls are hedged after 1.0 s (see `css_deps/llm.py`).
+
 `css_harness.dev` holds a small real `Deps` for trying things by hand (gateway client, eight source cards, two synthetic profiles). It reads the gateway key from `LLM_API_KEY` or `~/.config/swissai/`. The harness itself reads nothing from the environment; it only uses `deps`.
 
 ## How a turn works
@@ -33,7 +35,7 @@ Transcript(partial/stable/final)
    │  rule guards (guards.py): emergency keywords, backchannel, medical-advice patterns
    ▼
 reader (reader.py)            one 70B call → one line of JSON: intent, figures, flags
-   + guard call               a second 70B call in parallel → EMERGENCY / MEDICAL / MIXED / OK
+   + guard call(s)            8B and/or 70B few-shot label in parallel → EMERGENCY / MEDICAL / MIXED / OK
    ▼
 router (plan.py), in code     answer / calculate / clarify / factors / handover / fixed
    ├─ calculator (calc.py)    integer Rappen, sentences from templates
@@ -51,6 +53,7 @@ Card … Say … Clarify / Handover … TurnDone
 - **Safety flags only add.** An emergency keyword, the reader's flag or the guard call can each raise "emergency" or "medical"; none can clear it. An emergency keyword answers with the fixed 144 sentence without any model call.
 - **No source, no sentence.** Every prepared explanation sentence names the evidence a card must contain (for example "Selbstbehalt" and "700" in the same card). With a reduced card set the sentence is not spoken, and if nothing is left the turn is a handover with "no reliable source".
 - **Cards before sentences.** A calculation emits `cost_split` and `calc_steps` first; every amount spoken is a value in them.
+- **Written answers stream.** When the 70B writes, each sentence that passes the writer check and the session check is a `Say` at once. The gate is decided before sentence 1, numbers are checked against the cards cited so far, a `sources` card (updated when a new card is cited) comes before the sentence that cites it, and the source line closes the answer with `last=True`. If no sentence passes, the turn is the usual "no reliable source" handover.
 
 ### Listening while the caller speaks
 
@@ -78,11 +81,16 @@ With `profile_token`, franchise and amounts used come from the synthetic profile
 | `speculate` | `True` | read early when the caller pauses |
 | `speculate_pause_ms` | `250` | silence that counts as a pause |
 | `max_speculations` | `4` | early reads per turn |
-| `guard_call` | `True` | second 70B call for the medical/emergency label |
+| `guard_call` | `True` | separate medical/emergency label call(s) next to the reader; `False` = keyword rules only |
+| `guard` | `"both"` | `"70b"`: the 70B label is awaited before anything is said (the original). `"8b"`: only the few-shot 8B label (`fs8b`). `"both"`: 8B and 70B in parallel; the answer goes out once reader + rules + 8B are done, a later 70B label that adds EMERGENCY / MEDICAL / MIXED cancels the rest (`Cancel(reason="late_guard")`) and hands over; `TurnDone` waits for the 70B verdict. Without an 8B route (`deps.llm.has_route("fast")`) both run as `"70b"` (logged once) |
+| `guard_fast_threshold`, `guard_fast_timeout_s` | `0.1`, `2.0` | 8B flags at P(non-OK) ≥ 0.1 on first-token logprobs (label text if the gateway sends none); a later or failed 8B label means the 70B label is awaited |
+| `ack` | `True` | `False` = never say the Standard German "Einen Moment bitte." (use it when the voice layer plays dialect fillers) |
 | `ack_ms` | `700` | say "Einen Moment bitte." if nothing is ready by then; `0` = never |
 | `ask_used` | `"assume"` | own bill, amount already used unknown: calculate with "nothing used yet" said aloud, or `"ask"` first |
 | `writer`, `gate` | `True` | 70B-written explanations, and the grounding check before them |
+| `stream_writer` | `True` | speak each written sentence as soon as it passes its checks, while the 70B writes the next one (`False` = collect all first, the old behaviour) |
 | `reader` | `True` | `False` = rules only, no model call |
+| `warm` | `True` | at `SessionStart`, warm the gateway (`deps.llm.warm`, not awaited) and keep it alive while the session is open (`acquire_keepalive` / `release_keepalive`), if `deps.llm` has these methods |
 
 ## Results
 

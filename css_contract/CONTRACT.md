@@ -1,4 +1,4 @@
-# Harness contract (v0.1.3)
+# Harness contract (v0.1.4)
 
 The one interface between the **harness** (`css_harness/`) and the **test lab** (`harness_lab/`). It lets both be built at the same time without reading each other's code.
 
@@ -107,6 +107,21 @@ await session.close()
       - A `card_tap` or `repeat` doesn't speak. It ends at once with `TurnDone(behaviour="fixed", checks={"dropped": True})`.
       - A `handover_request` is merged into the open turn. That turn ends with `behaviour="handover"`, and the UI turn ends with `TurnDone(behaviour="fixed", checks={"merged": True})` and no output of its own.
     - `consent`, `login`, `logout` and `detail_level` have `turn_id=None` and produce no `Say`.
+
+12. **v0.1.4, fast voice (additive):**
+    - `Cancel.reason`: `""` for a barge-in, `"late_guard"` when a safety label that arrived after the first
+      `Say` cut the answer. After a `late_guard` cancel the **same turn continues** with handover `Say`s
+      (fixed text, `seq >= from_seq`, the last one with `last=True`), a `Handover` and the `TurnDone`. A player
+      stops the turn's audio at the cancel and plays the Says that arrive after it.
+    - Optional `LLM.has_route(route) -> bool`: whether a route has a model behind it. Without it the harness
+      assumes there is no `fast` route.
+    - `Status` gets `behaviour`, `route` and `filler` (default `""`). As soon as a turn's plan is known, before
+      its first `Say`, the harness sends a second `Status(state="thinking")` with them filled in. `filler` is a
+      hint for the voice layer: `calc` (code calculates), `think` (the 70B writes the answer: the longest wait),
+      `handover`, `ack` (a prepared answer follows at once) or `none` (emergency: no filler before 144).
+    - Optional `LLM.warm(routes) -> dict`, `LLM.acquire_keepalive()`, `LLM.release_keepalive()`: the harness
+      calls `warm` (without waiting) and `acquire_keepalive` at `SessionStart`, and `release_keepalive` at close
+      (session option `warm`, default on). `css_deps.GatewayLLM` implements them; an LLM without them is left alone.
 
 ## Dependencies (`Deps`)
 

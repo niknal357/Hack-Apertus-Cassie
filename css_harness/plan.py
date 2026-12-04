@@ -37,6 +37,11 @@ class Plan:
     detail: str | None = None
     resumed: bool = False
     after_bill: dict | None = None
+    # Streamed writer (session._write_plan): sentences and cards that were already emitted while the 70B was
+    # still writing. `sentences` / `cards` then hold only the tail (source line, resumed result); the session
+    # commits streamed + tail as one answer.
+    streamed: list[Sentence] = field(default_factory=list)
+    streamed_cards: list[tuple[str, dict]] = field(default_factory=list)
 
 
 @dataclass

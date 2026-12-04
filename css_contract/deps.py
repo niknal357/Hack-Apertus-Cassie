@@ -56,6 +56,11 @@ class LLM(Protocol):
         """Streams content deltas."""
         ...
 
+    # Optional (v0.1.4), not part of the runtime check: `has_route(route) -> bool` says whether a route
+    # (e.g. "fast", the 8B) has a model behind it. The harness uses it to pick its guard mode and treats a
+    # missing method as "unknown" (then it uses only the 70B guard, as before).
+    # Also optional: `async warm(routes) -> dict`, `acquire_keepalive()`, `release_keepalive()` (see CONTRACT.md 12).
+
 
 @runtime_checkable
 class ProfileProvider(Protocol):
