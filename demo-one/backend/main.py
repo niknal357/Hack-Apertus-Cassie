@@ -37,6 +37,8 @@ import numpy as np
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
 
+from privacy import NOTICE, redact
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -705,6 +707,7 @@ class Session:
         self.turn_index: dict[int, int] = {}  # client turn number -> index of its assistant entry in history
         self.last_action = ""
         self.acks: list[str] = []  # instant phrases already said, so they are not repeated
+        self.removed = False  # the last turn contained a personal number, which was removed
         self.cut: dict | None = None  # set when the customer cut the last answer off; used once by the next answer
 
     def note_interrupt(self, msg: dict) -> None:
@@ -742,6 +745,10 @@ class Session:
 
     # ---- layer 1: instant, kind
     async def fast_layer(self, turn: int, text: str, out: dict) -> None:
+        if self.removed:  # fixed words, not the model's: say at once that the number was not wanted
+            out["fast"] = said = NOTICE.get(self.lang, NOTICE["de"])[1]
+            await self.send(type="say", turn=turn, layer="fast", seq=0, text=said, audio=await tts(said, self.lang))
+            return
         try:
             lang_hint = f" Reply in {LANG_NAME.get(self.lang, 'the language of the customer')} only."
             if self.acks:  # a person does not say the same filler twice in a row
@@ -932,6 +939,7 @@ class Session:
             if len(text) < 2:
                 await self.send(type="done", turn=turn)
                 return
+            text, self.removed = redact(text, self.lang, self.removed)  # before any model, the screen and the history
             out["user"] = text
             await self.send(type="transcript", turn=turn, text=text, lang=self.lang)
             fast_task = asyncio.create_task(self.fast_layer(turn, text, out))
@@ -999,7 +1007,7 @@ async def ws_endpoint(ws: WebSocket) -> None:
                 s.note_interrupt(msg)
             elif kind == "reset":
                 await s.cancel()
-                s.history, s.lang, s.turn_index, s.cut, s.acks = [], "", {}, None, []
+                s.history, s.lang, s.turn_index, s.cut, s.acks, s.removed = [], "", {}, None, [], False
             elif kind in ("audio", "text"):
                 await s.cancel()
                 audio = str(msg.get("data") or "") if kind == "audio" else None

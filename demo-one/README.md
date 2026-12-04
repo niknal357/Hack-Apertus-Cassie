@@ -42,12 +42,15 @@ cd demo-one/backend
 uv venv --python 3.12 .venv && uv pip install --python .venv/Scripts/python.exe -r requirements.txt
 #   (plain `python -m venv .venv && ./.venv/Scripts/python -m pip install -r requirements.txt` works too)
 ./.venv/Scripts/python test_stt.py   # self-check of the speech-to-text setup
+./.venv/Scripts/python test_privacy.py   # self-check of the removal of personal numbers (no model needed)
 bash restart.sh            # or: ./.venv/Scripts/python -m uvicorn main:app --port 8787
 
 # frontend (Ionic Angular), only needed after UI changes
 cd demo-one/frontend && npm install && npm run build
 ```
 **Speech-to-text:** by default the server runs the Whisper model on this PC. It needs an NVIDIA GPU with about 4.3 GB free memory (about 1.2 s per question). The first start downloads the model (about 3 GB) from Hugging Face; it is loaded and warmed up when the server starts. Without a usable NVIDIA GPU it falls back to the CPU, which is slow (on Linux the pip CUDA libraries must be on `LD_LIBRARY_PATH`, see the faster-whisper README; only Windows was tested). Without a GPU you can set `STT=elevenlabs`: then the recorded audio is sent to ElevenLabs' cloud for transcription (closed API, development only). It is never used unless you set it. Either way the server writes no audio and no transcripts to disk or to the log.
+
+**Personal numbers:** `backend/privacy.py` removes AHV, insurance, phone and other long numbers and email addresses from the recognised text before any language model, the screen or the conversation history gets it. The assistant then says so in a fixed sentence and still answers the question. It works by rules, so names, birth dates and health details are **not** removed, and the audio itself still reaches the speech-to-text.
 
 Keys and settings go into `demo-one/.env` (git-ignored) or the process environment: `ANTHROPIC_API_KEY`, `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, `LLM_BASE_URL`, `LLM_API_KEY`, optional `LLM_NAME` (deep), `LLM_FAST_NAME` and `STT` (`elevenlabs` for cloud speech-to-text; unset = local Whisper).
 
