@@ -7,6 +7,7 @@ Our team's work on the **CSS challenge** at [Hack Apertus Basel](https://hackape
 | `src/mycss-mock/` | **myCSS integration mockups** (Angular + Ionic): where the voice assistant lives in the myCSS app and web portal, and the `<css-voicebot>` custom element. Static design prototype. Run: `cd src/mycss-mock && npm ci && npm start`. |
 | `demo-one/` | **Mobile voice-to-voice demo** (Ionic Angular + Python): hands-free conversation, instant first reply plus researched answer, amounts calculated in code, pictures such as the franchise comparison chart, talking over the assistant. Development demo with closed stand-ins for speech (ElevenLabs) and optionally Claude; not the submission. Start at [`demo-one/README.md`](demo-one/README.md). |
 | `technical_report.md` | Technical report in arc42 format (sections 1–12). |
+| `css_guard/` | **Medical-advice guardrail**: checks whether the question is about health (Apertus 70B classifier, run in parallel with the answer; no emergency triage) and whether each answer sentence gives medical advice (70B check), and reports violations. No keyword rules: the model decides. Detection only: the harness decides what to do about them. Stdlib, plugs into `deps.llm`. Start at [`css_guard/README.md`](css_guard/README.md). |
 | `challenge_description.md` | The CSS challenge description incl. deliverables (from the [template](https://github.com/HackApertus/basel-css)). |
 | `LICENSE` | Apache-2.0. |
 | `harness/` | Apertus agent harness: OpenAI-compatible client, tool loop, hybrid retrieval, verified extraction, evals. Apache-2.0. |
