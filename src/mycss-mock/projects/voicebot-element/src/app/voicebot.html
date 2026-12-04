@@ -1,11 +1,88 @@
-<section class="voicebot" [attr.lang]="locale()">
-  <div class="orb" role="img" [attr.aria-label]="text().orb">
-    <span class="orb__glow"></span>
-    <span class="orb__core"></span>
-    <span class="orb__shine"></span>
+<section class="agent" [attr.lang]="current()">
+  <!-- The screen shows no text: this names it for people who move by headings. -->
+  <h1 class="title">{{ text().orb }}</h1>
+  <header class="top">
+    <!--
+      The logo is revealed by two pen strokes that follow the middle of its letters:
+      first the C and its wave, starting at the top of the C, then the two S.
+    -->
+    <svg class="logo" viewBox="0 0 67.26 28.35" role="img" aria-label="CSS">
+      <mask id="logo-pen" maskUnits="userSpaceOnUse" x="-4" y="-4" width="75.26" height="36.35">
+        <path
+          class="logo__pen"
+          pathLength="1"
+          d="M22.9 5.9A11.7 11.7 0 1 0 14 25.87C18.5 25.87 21.6 21.8 25.9 21.8C30 21.8 32.5 26 36.8 26C39 26 41 25.2 42.45 23.9"
+        />
+        <path
+          class="logo__pen logo__pen--second"
+          pathLength="1"
+          d="M44.2 4.7C42.4 3.2 40 2.25 37.3 2.25C33.2 2.25 30.3 4.6 30.3 7.95C30.3 11.6 33.5 12.9 38 14.2C42.5 15.5 44.7 17.3 47.5 20.7C50 23.9 53.5 26.04 57.5 26.04C61.8 26.04 64.85 24 64.85 20.4C64.85 17.2 62.5 15.9 58.6 14.25C54.5 12.5 51.3 11.2 51.3 7.95C51.3 4.6 54.2 2.25 58.3 2.25C61 2.25 63.4 3.2 65.2 4.7"
+        />
+      </mask>
+      <g mask="url(#logo-pen)">
+        <path
+          d="M36.93,23.69c-2.23,0-4.49-1.46-6.07-2.51c-1.41-1.05-3.1-1.65-4.86-1.7c-1.8,0.07-3.55,0.67-5,1.74c-1.79,1.09-3.57,2.39-7,2.39c-5.83,0-9.15-4-9.15-9.56c-0.21-4.93,3.61-9.09,8.54-9.3c0.15-0.01,0.31-0.01,0.46-0.01c2.68-0.14,5.31,0.78,7.33,2.55l2.67-3.81c-2.8-2.34-6.35-3.57-10-3.48C6.3-0.1,0.1,5.93,0,13.48c0,0.19,0,0.38,0,0.57c0,8.34,5.71,14.3,14,14.3c2.77-0.03,5.47-0.84,7.79-2.35c1.33-0.85,2.59-1.87,4-1.87s2.14,0.49,3.92,1.67s4.13,2.55,6.81,2.55c2.67-0.02,5.24-1,7.25-2.76l-2.64-3.4C39.95,23.18,38.46,23.71,36.93,23.69z"
+        />
+        <path
+          d="M60.54,12.51l-3-1.25c-2.39-1-3.92-1.66-3.92-3.48s1.7-3.29,4.85-3.29c1.98,0.05,3.89,0.75,5.43,2l2.59-3.56C64.1,1.02,61.13-0.01,58.07,0c-5.22,0-9.15,3.4-9.15,8.1c0,3.81,3.16,5.87,6,7.13L56.7,16c3.93,1.7,5.71,2.34,5.71,4.45c0,1.78-1.66,3.28-4.86,3.28c-3.64,0-6.23-2.19-8.5-4.94c-3.16-3.64-5.31-5.43-10-6.76c-5-1.38-6.4-2.31-6.4-4.25c0-1.79,1.7-3.29,4.86-3.29c1.98,0.05,3.88,0.76,5.42,2l2.6-3.56c-2.4-1.91-5.37-2.94-8.44-2.93c-5.22,0-9.15,3.4-9.15,8.1c0,5.34,4.9,7.05,9,8.22s6.12,2.35,9,6.24c2.69,3.67,6.99,5.82,11.54,5.79c5.83,0,9.84-3,9.84-8C67.26,17.49,65.8,14.74,60.54,12.51z"
+        />
+      </g>
+    </svg>
+
+    <div class="tools">
+      @if (showLanguages()) {
+        <nav class="lang" aria-label="Sprache / Langue / Lingua / Language">
+          @for (item of locales; track item) {
+            <button
+              type="button"
+              class="lang__item"
+              [class.lang__item--active]="item === current()"
+              [attr.aria-pressed]="item === current()"
+              [attr.lang]="item"
+              (click)="pickLocale(item)"
+            >
+              {{ item }}
+            </button>
+          }
+        </nav>
+      }
+      <button
+        type="button"
+        class="close"
+        [attr.aria-label]="text().close"
+        [attr.title]="text().close"
+        (click)="closed.emit()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="stage">
+    <div class="orb">
+      <voicebot-orb [label]="text().orb" [startDelay]="orbDelayMs" [speaking]="speaking()" />
+    </div>
   </div>
-  <p class="greeting">
-    <span class="greeting__hello">{{ text().hello }}</span>
-    <span class="greeting__question">{{ text().question }}</span>
-  </p>
+
+  <footer class="bottom">
+    <button
+      type="button"
+      class="mute"
+      [class.mute--on]="muted()"
+      [attr.aria-label]="text().mute"
+      [attr.title]="text().mute"
+      [attr.aria-pressed]="muted()"
+      (click)="toggleMute()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4"
+        />
+        @if (muted()) {
+          <path class="mute__gap" d="M4.5 4.5l15 15" />
+          <path d="M4.5 4.5l15 15" />
+        }
+      </svg>
+    </button>
+  </footer>
 </section>

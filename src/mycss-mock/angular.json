@@ -44,7 +44,14 @@
           "options": {
             "browser": "projects/voicebot-element/src/main.ts",
             "tsConfig": "projects/voicebot-element/tsconfig.app.json",
-            "assets": []
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/shared/brand",
+                "output": "brand"
+              }
+            ],
+            "styles": ["projects/voicebot-element/src/styles.css"]
           },
           "configurations": {
             "production": {
@@ -133,9 +140,7 @@
                 "output": "/"
               }
             ],
-            "styles": [
-              "projects/mycss-mobile/src/styles.css"
-            ]
+            "styles": ["projects/mycss-mobile/src/styles.css"]
           },
           "configurations": {
             "production": {
@@ -217,16 +222,9 @@
                 "glob": "**/*",
                 "input": "projects/shared/brand",
                 "output": "brand"
-              },
-              {
-                "glob": "css-voicebot.js",
-                "input": "dist/voicebot-element",
-                "output": "/"
               }
             ],
-            "styles": [
-              "projects/mycss-web/src/styles.css"
-            ]
+            "styles": ["projects/mycss-web/src/styles.css"]
           },
           "configurations": {
             "production": {

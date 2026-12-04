@@ -69,7 +69,7 @@ flowchart LR
 ```
 | Interface | Protocol | Data |
 |---|---|---|
-| Host page to `<css-voicebot>` | HTML attribute `locale`, CSS custom properties | Language and theme only. |
+| Host page to `<css-voicebot>` | HTML attribute `locale`, CSS custom properties, DOM events `voicebot-close` and `voicebot-locale` | Language and theme in, "close" and the chosen language out. |
 | `<css-voicebot>` to Voicebot API (planned) | HTTPS, JSON and audio (OpenAPI 3) | Audio or text of one turn, an opaque session ID. Audio is not kept after transcription. |
 | Voicebot API to pipeline (planned) | HTTP inside the sovereign zone | Same as above. |
 | Pipeline to Apertus | OpenAI-compatible chat API | Transcript after local removal of personal data, retrieved source excerpts. |
@@ -117,7 +117,7 @@ flowchart TB
 
 | Building block | Responsibility | Technology | Status |
 |---|---|---|---|
-| `css-voicebot` element | The assistant's surface: orb and greeting today; microphone, transcript, answer, sources and handover card later. | Angular standalone component packaged with `@angular/elements`, Shadow DOM | Built (static) |
+| `css-voicebot` element | The assistant's full screen: logo, language switch, close button, orb and mute button today; microphone, transcript, answer, sources and handover card later. | Angular standalone component packaged with `@angular/elements`, Shadow DOM | Built (static) |
 | myCSS app mockup | Start screen with loading screen, help sheet with the third entry "AI voice assistant". | Ionic 9 with Angular 22 | Built |
 | myCSS web login mockup | Login page layout, "Get help" panel with the third entry. Fields are drawn, not real inputs. | Angular 22 | Built |
 | Voicebot API | Session and turn endpoints, rate limiting, audit log without content. | Java (CSS backend standard) | Planned |
@@ -151,7 +151,7 @@ sequenceDiagram
   H-->>C: help panel with three entries
   C->>H: chooses "AI voice assistant"
   H->>E: shows element with attribute locale
-  E-->>C: orb and greeting "Hey, I'm the CSS AI assistant. How can I help you?"
+  E-->>C: full-screen voice agent with the orb
 ```
 
 ### 6.2 One spoken question with a calculation (planned)

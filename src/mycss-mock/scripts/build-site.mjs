@@ -1,5 +1,5 @@
-// Builds the custom element first, then the two host mockups, and assembles one
-// static site in dist/site:  /  (index with links),  /web/,  /mobile/,  /element/.
+// Builds the custom element first, then the two host mockups, and assembles one static
+// site in dist/site:  /  (index with links),  /web/,  /web/voice-agent/,  /mobile/,  /element/.
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -29,6 +29,10 @@ const site = join(dist, 'site');
 mkdirSync(site, { recursive: true });
 cpSync(join(dist, 'mycss-web', 'browser'), join(site, 'web'), { recursive: true });
 cpSync(join(dist, 'mycss-mobile', 'browser'), join(site, 'mobile'), { recursive: true });
+// The voice agent is a page of its own, one level below the web login.
+cpSync(join(dist, 'voicebot-element', 'browser'), join(site, 'web', 'voice-agent'), {
+  recursive: true,
+});
 cpSync(join(dist, 'voicebot-element', 'browser'), join(site, 'element'), { recursive: true });
 cpSync(join(dist, 'voicebot-element', 'css-voicebot.js'), join(site, 'element', 'css-voicebot.js'));
 // Keep the third-party licence notices next to the bundles they belong to.
@@ -36,6 +40,7 @@ for (const [project, folder] of [
   ['mycss-web', 'web'],
   ['mycss-mobile', 'mobile'],
   ['voicebot-element', 'element'],
+  ['voicebot-element', 'web/voice-agent'],
 ]) {
   const licences = join(dist, project, '3rdpartylicenses.txt');
   if (existsSync(licences)) {

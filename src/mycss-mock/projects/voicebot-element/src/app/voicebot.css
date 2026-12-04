@@ -1,15 +1,14 @@
 /*
  * Theming contract of <css-voicebot>. A host page may set any of the public custom
- * properties --css-voicebot-brand, -brand-light, -navy, -background, -font and -orb-size
+ * properties --css-voicebot-brand, -navy, -background, -font and -orb-size
  * on the element or on any ancestor; the defaults follow the CSS look.
  */
 :host {
   /* Internal values: each reads the public property and falls back to the CSS look. */
   --_brand: var(--css-voicebot-brand, #00a4e0);
-  --_brand-light: var(--css-voicebot-brand-light, #3eb3e2);
   --_navy: var(--css-voicebot-navy, #00327d);
   --_background: var(--css-voicebot-background, #ffffff);
-  --_orb-size: var(--css-voicebot-orb-size, clamp(140px, 44vmin, 200px));
+  --_orb-size: var(--css-voicebot-orb-size, clamp(150px, 40vmin, 260px));
   --_font: var(
     --css-voicebot-font,
     'Museo Sans',
@@ -24,30 +23,190 @@
     Arial,
     sans-serif
   );
+  /* Fixed parts of the CSS look. */
+  --_blue: #0065aa;
+  --_text-soft: #4d70a4;
+  --_surface: #f2f5f9;
+  --_surface-strong: #e6ebf2;
+  --_ease: cubic-bezier(0.39, 0.575, 0.565, 1);
 
   display: block;
   box-sizing: border-box;
   width: 100%;
   height: 100%;
   min-height: 320px;
+  overflow: auto;
   background: var(--_background);
   color: var(--_navy);
   font-family: var(--_font);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  container-type: inline-size;
 }
 
-.voicebot {
+.agent {
+  position: relative;
   box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+}
+
+/* Read out, not shown. */
+.title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  /* Darker than the logo blue, which is too faint on white for a focus mark. */
+  outline: 2px solid var(--_blue);
+  outline-offset: 2px;
+}
+
+/* Top bar: logo on the left, languages and close on the right */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: calc(env(safe-area-inset-top, 0px) + 48px) 32px 0;
+}
+
+.logo {
+  display: block;
+  flex: none;
+  width: 88px;
+  height: auto;
+  /* The letters touch the edge of the drawing: never clip them. */
+  overflow: visible;
+  fill: var(--_brand);
+}
+
+/* The pen strokes are a mask: where the pen has been, the logo shows. */
+.logo__pen {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 6.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 3;
+  animation: logo-pen 0.5s cubic-bezier(0.45, 0, 0.3, 1) 0.1s both;
+}
+
+/* The second stroke sets off while the first is still on its way: one fluent movement. */
+.logo__pen--second {
+  animation-duration: 0.55s;
+  animation-delay: 0.3s;
+}
+
+/* Starts a little before the path, so the round pen tip is hidden too. */
+@keyframes logo-pen {
+  from {
+    stroke-dashoffset: 1.08;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  animation: fade-in 0.4s ease 0.5s both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.lang {
+  display: flex;
+}
+
+.lang__item {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--_text-soft);
+  font-size: 14px;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition: background-color 0.25s var(--_ease);
+}
+
+.lang__item:hover {
+  background: var(--_surface);
+}
+
+.lang__item--active,
+.lang__item--active:hover {
+  background: var(--_surface-strong);
+  color: var(--_navy);
+  font-weight: 500;
+}
+
+/* Quiet on purpose: it sits in the background, like the language buttons next to it. */
+.close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--_surface);
+  color: var(--_text-soft);
+  cursor: pointer;
+  transition:
+    background-color 0.25s var(--_ease),
+    color 0.25s var(--_ease);
+}
+
+.close:hover {
+  background: var(--_surface-strong);
+  color: var(--_navy);
+}
+
+.close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+/* Middle: the orb */
+.stage {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 40px;
-  width: 100%;
-  height: 100%;
-  min-height: inherit;
+  gap: 48px;
+  min-height: 0;
   padding: 32px 24px;
   text-align: center;
-  container-type: inline-size;
 }
 
 .orb {
@@ -57,62 +216,134 @@
   height: var(--_orb-size);
 }
 
-.orb span {
-  position: absolute;
+/* Bottom bar: the microphone's mute button, in the right corner below the close button */
+.bottom {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 32px calc(env(safe-area-inset-bottom, 0px) + 32px);
+  animation: fade-in 0.4s ease 0.5s both;
+}
+
+.mute {
+  --_mute-background: var(--_surface);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
+  background: var(--_mute-background);
+  color: var(--_navy);
+  cursor: pointer;
+  transition:
+    background-color 0.25s var(--_ease),
+    color 0.25s var(--_ease);
 }
 
-.orb__glow {
-  inset: -14%;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--_brand) 26%, transparent) 0%,
-    color-mix(in srgb, var(--_brand) 10%, transparent) 52%,
-    transparent 70%
-  );
+.mute:hover {
+  --_mute-background: var(--_surface-strong);
 }
 
-.orb__core {
-  inset: 0;
-  background:
-    radial-gradient(
-      circle at 68% 76%,
-      color-mix(in srgb, var(--_navy) 78%, transparent) 0%,
-      transparent 58%
-    ),
-    radial-gradient(circle at 30% 24%, var(--_brand-light) 0%, transparent 56%),
-    linear-gradient(145deg, var(--_brand-light) 0%, var(--_brand) 46%, var(--_navy) 100%);
-  box-shadow:
-    0 18px 44px color-mix(in srgb, var(--_brand) 34%, transparent),
-    inset 0 -10px 28px color-mix(in srgb, var(--_navy) 34%, transparent);
+/* Muted: filled, with the microphone crossed out. */
+.mute--on,
+.mute--on:hover {
+  --_mute-background: var(--_navy);
+  color: #ffffff;
 }
 
-.orb__shine {
-  top: 11%;
-  left: 17%;
-  width: 46%;
-  height: 34%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255, 255, 255, 0.72) 0%,
-    rgba(255, 255, 255, 0) 70%
-  );
-  transform: rotate(-24deg);
+.mute svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.greeting {
-  margin: 0;
-  max-width: 22em;
-  font-size: clamp(19px, 5.8cqi, 28px);
-  font-weight: 300;
-  line-height: 1.3;
-  letter-spacing: 0.005em;
+/* A gap in the button's own colour, so the line reads as crossing the microphone out. */
+.mute .mute__gap {
+  stroke: var(--_mute-background);
+  stroke-width: 5;
 }
 
-.greeting span {
-  display: block;
+/* Narrow hosts, such as the app or a phone browser */
+@container (max-width: 640px) {
+  .top {
+    padding: calc(env(safe-area-inset-top, 0px) + 20px) 16px 0;
+  }
+
+  .logo {
+    width: 64px;
+  }
+
+  .tools {
+    gap: 8px;
+  }
+
+  /* The visible circle stays small; the area that takes a tap is 44 px. */
+  .close {
+    position: relative;
+  }
+
+  .close::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+  }
+
+  .lang__item {
+    width: 36px;
+    height: 36px;
+  }
+
+  .stage {
+    gap: 36px;
+  }
+
+  .bottom {
+    padding: 0 16px calc(env(safe-area-inset-bottom, 0px) + 20px);
+  }
 }
 
-.greeting__question {
-  font-weight: 500;
+/* Short screens, such as a phone held sideways */
+@media (max-height: 520px) {
+  :host {
+    --_orb-size: var(--css-voicebot-orb-size, 110px);
+  }
+
+  .top {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 16px);
+  }
+
+  .stage {
+    gap: 20px;
+    padding: 16px 24px;
+  }
+
+  .bottom {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  }
+
+  .mute {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* No intro and no motion for visitors who asked for less of it. */
+@media (prefers-reduced-motion: reduce) {
+  .logo__pen,
+  .tools,
+  .bottom {
+    animation: none;
+  }
+
+  .lang__item,
+  .close,
+  .mute {
+    transition: none;
+  }
 }

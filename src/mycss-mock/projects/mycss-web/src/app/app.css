@@ -27,26 +27,6 @@
   padding: 48px 32px 40px;
 }
 
-/* Always-visible marker that this is a mockup. */
-.badge {
-  margin: 0;
-  padding: 0 10px;
-  border-radius: 10px;
-  background: var(--css-surface-soft);
-  color: var(--css-text);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 20px;
-  white-space: nowrap;
-}
-
-.header .badge {
-  position: absolute;
-  top: 58px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
 .logo {
   display: block;
   width: 88px;
@@ -219,8 +199,7 @@
 .button:focus-visible,
 .lang__item:focus-visible,
 .assistance:focus-visible,
-.help__row:focus-visible,
-.assistant__close:focus-visible {
+.help__row:focus-visible {
   outline: 2px solid var(--css-blue);
   outline-offset: 2px;
 }
@@ -250,14 +229,6 @@
 
 .footer__links a:hover {
   text-decoration: underline;
-}
-
-.footer__note {
-  margin: 0;
-  color: var(--css-text-soft);
-  font-size: 12px;
-  line-height: 16px;
-  text-align: center;
 }
 
 .assistance {
@@ -389,58 +360,6 @@ dialog::backdrop {
   stroke-width: 1.3;
 }
 
-/* Voice assistant dialog */
-.assistant {
-  width: min(440px, calc(100vw - 48px));
-  height: min(620px, calc(100dvh - 48px));
-  overflow: visible;
-}
-
-.assistant__panel {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: var(--css-card-radius);
-  background: var(--css-background);
-  box-shadow: var(--css-card-shadow);
-  overflow: hidden;
-}
-
-.assistant__close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--css-text);
-  cursor: pointer;
-}
-
-.assistant__close:hover {
-  background: var(--css-surface-soft);
-}
-
-.assistant__close svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-}
-
-css-voicebot {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
 /* Mock notice */
 .notice {
   position: fixed;
@@ -471,10 +390,6 @@ css-voicebot {
 @media (max-width: 640px) {
   .header {
     padding: 24px;
-  }
-
-  .header .badge {
-    top: 2px;
   }
 
   .help__name {
@@ -525,16 +440,6 @@ css-voicebot {
     width: 306px;
   }
 
-  .assistant {
-    width: 100vw;
-    height: 100dvh;
-    margin: 0;
-  }
-
-  .assistant__panel {
-    border-radius: 0;
-  }
-
   .notice {
     bottom: 24px;
     text-align: center;
@@ -548,16 +453,6 @@ css-voicebot {
     margin: 0 auto;
     max-height: calc(100dvh - 24px);
     overflow-y: auto;
-  }
-
-  .assistant {
-    width: 100vw;
-    height: 100dvh;
-    margin: 0;
-  }
-
-  .assistant__panel {
-    border-radius: 0;
   }
 }
 

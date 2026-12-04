@@ -30,7 +30,6 @@ export interface Texts {
   assistantHint: string;
   close: string;
   mockNotice: string;
-  mockBadge: string;
   mockAction: string;
 }
 
@@ -60,7 +59,6 @@ export const TEXTS: Record<Locale, Texts> = {
     assistantHint: 'Ask your insurance questions, 24/7',
     close: 'Close',
     mockNotice: 'Hackathon design mockup. Not an official CSS service.',
-    mockBadge: 'Design mockup · not a CSS service',
     mockAction: 'This is a design mockup. Login is not part of the prototype.',
   },
   de: {
@@ -88,7 +86,6 @@ export const TEXTS: Record<Locale, Texts> = {
     assistantHint: 'Fragen zur Versicherung, 24/7',
     close: 'Schliessen',
     mockNotice: 'Hackathon-Designmockup. Kein offizieller Service der CSS.',
-    mockBadge: 'Designmockup · kein Service der CSS',
     mockAction: 'Dies ist ein Designmockup. Das Login gehört nicht zum Prototyp.',
   },
   fr: {
@@ -116,7 +113,6 @@ export const TEXTS: Record<Locale, Texts> = {
     assistantHint: 'Vos questions d’assurance, 24h/24',
     close: 'Fermer',
     mockNotice: 'Maquette de hackathon. Ce n’est pas un service officiel de la CSS.',
-    mockBadge: 'Maquette · pas un service de la CSS',
     mockAction: 'Ceci est une maquette. Le login ne fait pas partie du prototype.',
   },
   it: {
@@ -144,7 +140,6 @@ export const TEXTS: Record<Locale, Texts> = {
     assistantHint: 'Domande assicurative, 24 ore su 24',
     close: 'Chiudi',
     mockNotice: 'Mockup per hackathon. Non è un servizio ufficiale della CSS.',
-    mockBadge: 'Mockup · non è un servizio della CSS',
     mockAction: 'Questo è un mockup. Il login non fa parte del prototipo.',
   },
 };
