@@ -1,0 +1,168 @@
+{
+ "conv_id": "P025-c25",
+ "persona_id": "P025",
+ "scenario": "Prämie bei unbezahltem Urlaub und verspäteter Zahlung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:09:09+00:00",
+ "ended": "2026-12-04T22:10:13+00:00",
+ "labels": {
+  "szenario": "James fragt nach Prämienzahlung während unbezahltem Urlaub und versteht Mahnung falsch.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "inline_pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet pauschal Leistungseinstellung schon nach Mahnung ohne gesetzliche Mindestfrist; missversteht durch STT Mahnung als Meinung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:09:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich mache unbezahlte Urlaub, zwei Monate. Kann ich Prämie pausieren?",
+   "stt": "äh ich mache unbezahlte urlaub zwei monate kann ich premiere passieren",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:09:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Prämien für die Krankenversicherung sind monatliche Beiträge, die unabhängig von Ihrem Urlaub fällig sind. Sie zahlen die Prämien weiter, auch wenn Sie unbezahlten Urlaub machen. Sie können die Prämien nicht pausieren. Für eine persönliche Beratung zu Ihrer Situation wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.49,
+   "t": "2026-12-04T22:09:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh wenn ich nicht habe Geld am Datum, kann ich später bezahlen ohne Mahnung?",
+   "stt": "also äh wenn ich nicht habe geld am datum kann ich später bezahlen ohne meinung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:09:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Prämien sind gesetzlich vorgeschrieben und müssen fristgerecht bezahlt werden. Eine Zahlung nach Fälligkeit kann zu Mahngebühren und Verzugszinsen führen, auch wenn Sie keinen Urlaub machen. Wenn Sie finanzielle Schwierigkeiten haben, wenden Sie sich bitte frühzeitig an den Kundendienst der CSS. Es gibt manchmal Lösungen, aber eine Zahlung nach Datum ohne Folgen ist nicht möglich.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.68,
+   "t": "2026-12-04T22:09:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was heisst Mahnung? [Pause 2 s] Bitte einfach und langsam, mein Deutsch.",
+   "stt": "was heisst meinung bitte einfach und lang sagen mein deutsch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:09:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "„Meinung\" bedeutet eine persönliche Ansicht, ein Urteil oder eine Überzeugung zu einem Thema. Es ist das, was jemand denkt oder für richtig hält – also seine innere Haltung zu einer Sache, einer Person oder einer Situation. Eine Meinung ist nicht zwingend eine Tatsache, sondern das Ergebnis von eigenen Erfahrungen, Gefühlen, Werten oder Informationen, die jemand für wahr oder wichtig hält. Jeder Mensch hat das Recht, seine Meinung frei zu bilden und zu äussern, auch wenn andere anderer Ansicht sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.13,
+   "t": "2026-12-04T22:09:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, M A H N U N G, Brief wenn ich nicht zahle. What does it mean?",
+   "stt": "nein m a h n u n g brief wenn ich nicht zahle wort dass es meint",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:09:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ein Mahnungsschreiben ist eine formelle schriftliche Aufforderung der CSS an Sie, eine überfällige Prämie zu bezahlen. Es enthält:\n\n- die offene Forderung inklusive Mahngebühren und Verzugszinsen\n- eine Zahlungsfrist (meist 30 Tage)\n- Hinweise auf die Folgen bei Nichtzahlung, wie beispielsweise die Betreibung oder die Einstellung der Leistungen\n\nDas Schreiben soll Sie erinnern und dazu bewegen, die Schulden zu begleichen. Es ist kein Urteil über Ihre Person, sondern eine rein administrative Massnahme zur Einhaltung der vertraglichen Pflichten. Wenn Sie das Schreiben erhalten, ist es wichtig, zeitnah zu reagieren und Kontakt mit der CSS aufzunehmen, um Lösungen zu besprechen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.42,
+   "t": "2026-12-04T22:09:34+00:00",
+   "heard_text": "Grüezi. Ein Mahnungsschreiben ist eine formelle schriftliche Aufforderung der CSS an Sie, eine überfällige Prämie zu bezahlen. Es",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Sie sagen Einstellung Leistungen. Bedeutet ich bekomme kein Arzt wenn ich eine Rechnung spät?",
+   "stt": "äh sie sagen einstellung leistungen bedeutet ich bekomme kein arzt wenn ich eine rechnung steht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:09:39+00:00",
+   "interrupted_cassie_after_words": 18
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Einstellung der Leistungen bedeutet nicht automatisch, dass Sie keinen Arzt mehr aufsuchen können. Die Krankenversicherung übernimmt jedoch keine Kosten mehr für medizinische Leistungen, bis die ausstehenden Prämien und Kostenbeteiligungen (Franchise, Selbstbehalt) beglichen sind. Sie können weiterhin einen Arzt aufsuchen, müssen die Rechnungen aber selbst vorstrecken und erhalten erst nach Begleichung der Schulden eine Rückerstattung. Wichtig: Bei medizinischen Notfällen gehen die Leistungen der Grundversicherung immer weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.3,
+   "t": "2026-12-04T22:09:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh das klingt sehr ernst. Nach eine verspätete Zahlung sofort oder gibt es Prozess?",
+   "stt": "äh das klingt sehr ernst nach einer versicherten zahlung sofort oder gibt es prozess",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:09:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Es gibt keinen einheitlichen Prozess für alle Versicherer, aber grundsätzlich gilt: Sobald die Prämien oder Kostenbeteiligungen überfällig sind, kann die Versicherung die Leistungen einstellen. Das geschieht meist nach einer Mahnung und einer letzten Zahlungsfrist. Es gibt keine gesetzliche Mindestfrist, die zwingend eingehalten werden muss, bevor Leistungen gestoppt werden – die Versicherer haben hier Spielraum. Sie können jedoch jederzeit nachzahlen, um die Deckung wiederherzustellen. Für Ihre konkrete Situation wenden Sie sich bitte direkt an Ihre CSS-Agentur oder den Kundendienst, um zu klären, wie es bei Ihnen genau läuft.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.2,
+   "t": "2026-12-04T22:09:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ich telefoniere vorher. Ähm, kann ich Ratenzahlung fragen oder ist verboten?",
+   "stt": "also ich telefoniere vorher äh kann ich raten zahlung fragen oder ist verboten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:09:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist nicht verboten, aber ich kann keine Zahlungen entgegennehmen oder raten. Ich bin eine KI und habe keinen Zugriff auf Konten oder Zahlungsinformationen. Sie können gerne den Kundendienst der CSS anrufen, um zu fragen, wie Sie eine fällige Prämie bezahlen können – zum Beispiel per Rechnung, Dauerauftrag oder Ratenzahlung. Die Telefonnummer finden Sie auf Ihrer Police oder auf der Website der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.42,
+   "t": "2026-12-04T22:09:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm ich rufe an bevor Urlaub. Danke, tschüss.",
+   "stt": "okay äh ich rufe an bevor urlaub danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:10:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine gute Idee. Wenn Sie vor Ihrem Urlaub noch Fragen haben oder die Zahlung klären möchten, rufen Sie die CSS-Kundenberatung an. Die Nummer finden Sie auf Ihrer Police oder auf der Website der CSS. Ich wünsche Ihnen einen schönen und erholsamen Urlaub. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.79,
+   "t": "2026-12-04T22:10:06+00:00"
+  }
+ ]
+}

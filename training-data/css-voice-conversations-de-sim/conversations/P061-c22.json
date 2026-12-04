@@ -1,0 +1,134 @@
+{
+ "conv_id": "P061-c22",
+ "persona_id": "P061",
+ "scenario": "Krankentransport zur Strahlentherapie und Fahrtkosten",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:30:12+00:00",
+ "ended": "2026-12-04T22:30:58+00:00",
+ "labels": {
+  "szenario": "Marianne fragt nach Taxifahrten zur Bestrahlung und einer möglichen Begrenzung der Transportleistung.",
+  "edge_cases": [
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Nennt zunächst einen irrelevanten Spitaltarif, verspricht die Übernahme zu pauschal und verwechselt trotz Nachfrage die Leistungsbegrenzung für Transporte mit dem Selbstbehalt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:30:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich muss zur Bestrahlung nach Bern. Wird die Fahrt im Taxi bezahlt?",
+   "stt": "ähm ich muss zur bestrahlung nach bern wird die fahrt im taxi bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:30:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf persönliche Versicherungsverträge oder aktuelle Policen. Die Kostenübernahme für Fahrten hängt von deiner gewählten Franchise und dem Spitaltarif ab. Für eine verbindliche Auskunft kontaktiere bitte deine CSS-Agentur oder schau in deinem Kundenportal myCSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.52,
+   "t": "2026-12-04T22:30:18+00:00",
+   "heard_text": "Ich habe keinen Zugriff auf persönliche Versicherungsverträge oder aktuelle Policen. Die Kostenübernahme",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also, der Spitaltarif? Ich fahre doch nur hin und wieder heim.",
+   "stt": "also der spitaltarif ich fahre doch nur hin und wieder heim",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:30:21+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf persönliche Versicherungsverträge oder aktuelle Policen. Die Kostenübernahme für Fahrten hängt von Ihrer Versicherungspolice ab. Prüfen Sie bitte in Ihrer Police oder fragen Sie direkt bei Ihrer CSS-Agentur oder im myCSS-Portal nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.66,
+   "t": "2026-12-04T22:30:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm [Pause 3 s] die Ärztin sagt, ich soll nicht selber fahren. Brauche ich ein Attest?",
+   "stt": "ähm die ärztin sagt ich soll nicht selber fahren brauche ich ein attest",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:30:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ein ärztliches Attest ist notwendig, damit die Krankenversicherung die Kosten für ein Taxi als medizinisch notwendige Transportkosten übernimmt. Ohne Attest wird dies in der Regel nicht übernommen. Lassen Sie sich von Ihrer Ärztin ein entsprechendes Attest ausstellen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.73,
+   "t": "2026-12-04T22:30:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Zahlen Sie dann alles oder nur einen Teil? Das sind ja viele Termine.",
+   "stt": "zahlen sie dann alles oder nur einen teil das sind ja viele termine",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:30:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung übernimmt die Kosten nur, wenn die Fahrt medizinisch notwendig ist und ein Attest vorliegt. Sie übernehmen dann den Anteil, der nach Abzug von Franchise und Selbstbehalt verbleibt. Sie zahlen also nicht den gesamten Taxifahrpreis. Wie viel genau übrigbleibt, hängt von Ihrer gewählten Franchise und dem bereits bezahlten Selbstbehalt im laufenden Jahr ab. Für eine konkrete Berechnung benötige ich den Rechnungsbetrag und Ihre Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.47,
+   "t": "2026-12-04T22:30:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und gibt es nicht noch eine Obergrenze für Transporte?",
+   "stt": "ähm und gibt es nicht noch eine obergrenze für transporte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:30:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, es gibt eine Obergrenze für die Kostenbeteiligung bei medizinisch notwendigen Transporten. Pro Kalenderjahr zahlen Erwachsene maximal CHF 700 Selbstbehalt zusätzlich zur Franchise. Kinder bis 18 Jahre zahlen maximal CHF 350 Selbstbehalt pro Jahr. Ist dieser Betrag erreicht, übernimmt die Versicherung die restlichen Kosten für medizinisch notwendige Transporte bis Ende Jahr vollständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.65,
+   "t": "2026-12-04T22:30:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich meine eine Grenze für den Beitrag an die Fahrt selbst. Ich frage die Agentur, danke.",
+   "stt": "nein ich meine eine grenze für den beitrag an die fahrt selbst ich frage die agentur danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:30:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist korrekt. Für medizinisch notwendige Transporte gilt die Obergrenze des Selbstbehalts von CHF 700 pro Jahr für Erwachsene (CHF 350 für Kinder). Die Versicherung zahlt nur den Teil der Taxifahrt, der nach Abzug von Franchise und bereits bezahltem Selbstbehalt noch übrigbleibt. Für eine genaue Berechnung benötige ich den Rechnungsbetrag und Ihre Franchise. Fragen Sie zur Klärung Ihrer konkreten Situation am besten direkt bei Ihrer CSS-Agentur oder im myCSS-Portal nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.18,
+   "t": "2026-12-04T22:30:52+00:00"
+  }
+ ]
+}

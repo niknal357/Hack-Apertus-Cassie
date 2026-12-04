@@ -1,0 +1,183 @@
+{
+ "conv_id": "P053-c25",
+ "persona_id": "P053",
+ "scenario": "Lea übt Englisch und fragt nach dem Wetter und einem Arzttermin",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:29:43+00:00",
+ "ended": "2026-12-04T22:30:45+00:00",
+ "labels": {
+  "szenario": "Lea übt Englisch mit einer Wetterfrage und erkundigt sich nach ihrer Karte beim Arzt.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Falsch: Kind müsse Kostenbeteiligung aus Taschengeld zahlen, sei rechtlich Schuldner und habe 700 Franken Selbstbehaltmaximum; zu Beginn unnötig behauptet, Kind müsse Karte selbst vorweisen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:29:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, what is the weather tomorrow? Ich übe Englisch für die Schule.",
+   "stt": "ähm watt ist der wetter morgen ich übe englisch für die schule",
+   "pause_before_s": 0.0,
+   "noise": "Bruder ruft dazwischen",
+   "t": "2026-12-04T22:29:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, aber ich bin Cassie, ein Sprachassistent der Schweizer Krankenversicherung CSS. Ich habe keinen Zugriff auf Wetterinformationen und helfe zu Themen wie Franchise, Selbstbehalt, Prämien und Versicherungsmodelle. Für das Wetter empfehle ich eine Wetter-App oder eine Suchmaschine. Haben Sie Fragen zur Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.47,
+   "t": "2026-12-04T22:29:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, ähm, ich wollte wissen ob ich morgen zum Arzt mit Regenjacke muss.",
+   "stt": "ah ähm ich wollte wissen ob ich morgen zum arzt mit regenhacke muss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:29:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin Cassie, ein KI-Assistent der CSS, und habe keinen Zugriff auf medizinische Daten oder Termine. Ich kann keine Empfehlung geben, ob Sie zum Arzt gehen müssen. Das entscheidet Ihre Ärztin oder Ihr Arzt basierend auf Ihrer Gesundheit. Für Fragen zu Leistungen in der Grundversicherung stehe ich gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.16,
+   "t": "2026-12-04T22:29:53+00:00",
+   "heard_text": "Ich bin Cassie, ein KI-Assistent der CSS, und habe keinen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, der Termin steht schon! Ich wollte nur wissen ob es regnet.",
+   "stt": "nein äh der termin steht schon ich wollte nur wissen ob es regnet",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:29:57+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf Wetterdaten. Für die Vorhersage empfehle ich eine Wetter-App oder eine Suchmaschine. Haben Sie Fragen zur Krankenversicherung, zum Beispiel zur Franchise oder zu Kostenbeteiligungen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.99,
+   "t": "2026-12-04T22:29:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm. Muss ich meine Karte selber zeigen oder macht das Mama?",
+   "stt": "okay ähm muss ich meine karte selber zeigen oder macht das mama",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:30:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das hängt von deinem Alter und dem Versicherungsmodell ab. In der Grundversicherung musst du deine Versicherungskarte meist selbst vorweisen, wenn du eine Leistung beanspruchst. Deine Mutter kann dich begleiten, aber die Karte gehört dir. Bei jungen Erwachsenen oder bestimmten Modellen gelten spezielle Regeln. Prüfe das in deiner Police oder frage direkt bei deiner CSS-Agentur nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.04,
+   "t": "2026-12-04T22:30:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm [Pause 2 s] ich bin zwölf und Mama geht mit. Kann sie die Karte halten?",
+   "stt": "ähm ich bin zwölf und mama geht mit kann sie die karte halten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:30:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Kinder bis 18 Jahre gilt: Du bist versichert, aber deine Eltern vertreten dich rechtlich. Deine Mutter kann deine Karte bei der Leistungserbringung vorweisen. Es ist jedoch sinnvoll, dass du die Karte kennst und sie im Notfall verfügbar ist. Für die Kostenbeteiligung ändert das nichts. Hast du noch Fragen zur Franchise oder zum Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.41,
+   "t": "2026-12-04T22:30:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, meine Karte ist also nicht die von Mama, gell?",
+   "stt": "okay ähm meine karte ist also nicht die von mama gell",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:30:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Jede Person hat ihre eigene Versicherungskarte mit ihrer eigenen Versichertennummer. Deine Karte ist unabhängig von der deiner Mutter. Sie kann sie zwar für dich vorweisen, aber rechtlich bist du versichert und haftest für die Kostenbeteiligung nach deinem eigenen Vertrag. Hast du noch Fragen zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.25,
+   "t": "2026-12-04T22:30:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä, ich muss das bezahlen? Ich habe doch nur mein Taschengeld.",
+   "stt": "hä ich muss das bezahlen ich habe doch nur mein taschengeld",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:30:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Als Versicherter trägst du die Kostenbeteiligung selbst, auch wenn du noch ein Kind bist. Das bedeutet: Zuerst bezahlst du deine Franchise pro Jahr selbst. Danach zahlst du 10 Prozent Selbstbehalt auf die Kosten, die über der Franchise liegen – maximal CHF 700 pro Jahr. Dein Taschengeld ist dafür gedacht, aber deine Eltern können dich unterstützen, wenn du zum Beispiel eine grosse Rechnung hast. Hast du Fragen zu den genauen Beträgen oder wie du deine Franchise wählen kannst?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.63,
+   "t": "2026-12-04T22:30:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das glaube ich nicht. Mama bezahlt die Rechnungen. Ich frage sie.",
+   "stt": "ähm das glaube ich nicht mama bezahlt die rechnungen ich frage sie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:30:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin eine KI und habe keinen Zugriff auf deine persönlichen Verträge oder Zahlungsgewohnheiten. Nach Schweizer Krankenversicherungsrecht bist du als Versicherter selbst verpflichtet, die Kostenbeteiligung (Franchise und Selbstbehalt) zu tragen. Deine Mutter kann zwar die Rechnungen einreichen und bezahlen, aber rechtlich bist du der Schuldner. Viele Familien organisieren das anders, aber die Versicherung fordert die Kostenbeteiligung bei dir ein. Hast du Fragen dazu, wie die Kostenbeteiligung genau berechnet wird?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.36,
+   "t": "2026-12-04T22:30:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich muss gehen. Tschüss.",
+   "stt": "nein äh ich muss gehen tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:30:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss! Wenn Sie Fragen zur Krankenversicherung haben – zum Beispiel zu Franchise, Selbstbehalt, Prämien oder Modellen – melden Sie sich gern wieder. Ich helfe gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.74,
+   "t": "2026-12-04T22:30:39+00:00"
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "conv_id": "P051-c28",
+ "persona_id": "P051",
+ "scenario": "Radioquiz über Prämie und Selbstbehalt, gestörte Verbindung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:30:03+00:00",
+ "ended": "2026-12-04T22:30:49+00:00",
+ "labels": {
+  "szenario": "Daniela fragt bei einem Radioquiz nach dem Selbstbehalt für Kinder, während ein Lastwagen die Verbindung stört.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stille",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Nennt den Selbstbehalt irreführend einen festen Betrag und bestätigt die vom STT falsch übermittelte Zahl."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:30:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, im Radio fragen sie, ob der Selbstbehalt eine monatliche Prämie ist.",
+   "stt": "äh im radio sagen sie ob der selbst behalten eine monatliche premiere ist",
+   "pause_before_s": 0.0,
+   "noise": "Radio und Lastwagen",
+   "t": "2026-12-04T22:30:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist ein Missverständnis. Der Selbstbehalt ist kein monatlicher Betrag wie die Prämie. Die Prämie zahlst du jeden Monat, egal ob du krank bist oder nicht. Den Selbstbehalt zahlst du nur, wenn du medizinische Leistungen beziehst und die Franchise im laufenden Jahr bereits erreicht ist. Er beträgt 10 Prozent der Kosten über der Franchise, maximal CHF 700 pro Jahr für Erwachsene. Für genaue Details zu Ihrer Situation wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.59,
+   "t": "2026-12-04T22:30:10+00:00",
+   "heard_text": "Nein, das ist ein Missverständnis. Der Selbstbehalt ist kein monatlicher Betrag",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, das ist dann die Antwort nein. Was passiert bei einem Kind?",
+   "stt": "also äh das ist die antwort nein was passiert bei dem wind",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:30:15+00:00",
+   "interrupted_cassie_after_words": 11
+  },
+  {
+   "role": "cassie",
+   "text": "Der Selbstbehalt ist ein fester Betrag pro Kalenderjahr, den Sie selbst tragen, sobald Ihre Franchise erreicht ist. Er beträgt 10 Prozent der Kosten über der Franchise, maximal CHF 700 pro Jahr für Erwachsene. Er wird nicht monatlich abgebucht, sondern nur bei Leistungen fällig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.82,
+   "t": "2026-12-04T22:30:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, mein Kind, ist die Obergrenze beim Kind anders?",
+   "stt": "nein äh mein kind ist die ober grenze beim rind anders",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:30:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für Kinder ist die Obergrenze beim Selbstbehalt tiefer. Sie beträgt maximal CHF 350 pro Kalenderjahr, statt CHF 700 wie bei Erwachsenen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.93,
+   "t": "2026-12-04T22:30:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:30:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt oder zu den Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.6,
+   "t": "2026-12-04T22:30:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, sorry, [Pause 2 s] ein Lastwagen war so laut. Das sind dreihundertfünfzig?",
+   "stt": "ja sorry ein lastwagen war zu laut das sind 3500",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:30:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist kein relevanter Betrag für die Krankenversicherung. Falls Sie eine Rechnung haben, bei der Sie wissen möchten, wie viel Sie selbst bezahlen müssen, nennen Sie mir bitte den Rechnungsbetrag und Ihre gewählte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.19,
+   "t": "2026-12-04T22:30:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich meinte dreihundertfünfzig Maximum für Kinder, stimmt das?",
+   "stt": "äh ich meine dreihundert fünf maximum für kinder stimmt das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:30:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das stimmt. Für Kinder liegt die maximale jährliche Kostenbeteiligung (Selbstbehalt) bei CHF 350.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.14,
+   "t": "2026-12-04T22:30:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, danke fürs Mitraten. Tschüss!",
+   "stt": "gut äh danke fürs mit raten tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:30:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Gerne geschehen. Auf Wiederhören und bleiben Sie gesund.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.43,
+   "t": "2026-12-04T22:30:43+00:00"
+  }
+ ]
+}

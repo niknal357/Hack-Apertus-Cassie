@@ -1,0 +1,153 @@
+{
+ "conv_id": "P054-c24",
+ "persona_id": "P054",
+ "scenario": "Samira fragt auf Deutsch und Französisch nach dem Fussballresultat und kommt auf Sportverletzungen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:28:56+00:00",
+ "ended": "2026-12-04T22:29:39+00:00",
+ "labels": {
+  "szenario": "Samira fragt nach einem Fussballresultat und anschliessend nach Unfallversicherung beim Training.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "pause",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "off_topic",
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Bestreitet wiederholt die UVG-Deckung von Nichtberufsunfällen bei mindestens acht Wochenstunden und gibt falsche Kostenbeteiligung an."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:28:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wie hat Lausanne gestern gespielt? Quel est le score?",
+   "stt": "ähm wie hat lausanne gestern gespielt kell es le skor",
+   "pause_before_s": 0.0,
+   "noise": "Bus fährt vorbei",
+   "t": "2026-12-04T22:29:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keine Informationen über Sportresultate oder Fussballspiele. Ich bin hier für Fragen zur Krankenversicherung, Prämien, Franchise und Selbstbehalt. Möchten Sie etwas zu Ihrer CSS-Versicherung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.96,
+   "t": "2026-12-04T22:29:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach so. Äh, ich spiele selbst Fussball. Ist ein Sturz beim Training überhaupt versichert?",
+   "stt": "ach so äh ich spiele selbst fussball ist ein sturz beim training überhaupt versichert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:29:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Unfälle sind in der obligatorischen Grundversicherung versichert. Das gilt auch bei Sportverletzungen wie einem Sturz beim Training. Die Kosten für Arztbesuche, Spitalaufenthalte, Medikamente und Therapien werden nach Franchise und Selbstbehalt übernommen. Bei einem Unfall musst du die Franchise zuerst selbst tragen, danach kommt der Selbstbehalt von 10 Prozent bis zum jährlichen Maximum. Für eine genaue Abrechnung benötige ich den Rechnungsbetrag und deine gewählte Franchise. Hast du eine Rechnung oder weisst du, wie hoch deine Franchise ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.39,
+   "t": "2026-12-04T22:29:07+00:00",
+   "heard_text": "Ja, Unfälle sind in der obligatorischen Grundversicherung versichert. Das gilt auch bei Sportverletzungen wie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich frage nur vorher. Und ich bin voll angestellt, spielt das eine Rolle?",
+   "stt": "nein äh ich frage nur vorher und ich bin voll angestellt spielt das eine rolle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:29:11+00:00",
+   "interrupted_cassie_after_words": 14
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, die Versicherungsdeckung hängt nicht von Ihrem Arbeitgeber oder Ihrem Beschäftigungsgrad ab. Die obligatorische Grundversicherung deckt Unfälle und Verletzungen unabhängig davon, ob Sie angestellt, selbständig oder arbeitslos sind. Für die Kostenbeteiligung gelten Franchise und Selbstbehalt wie bei allen Versicherten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.25,
+   "t": "2026-12-04T22:29:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, meine Chefin hat doch von Unfallversicherung über den Betrieb gesprochen?",
+   "stt": "aber äh meine chefin hat doch von unfallversicherung über den betrieb gesprochen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:29:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist richtig. Für Unfälle am Arbeitsplatz oder auf dem Arbeitsweg ist die Unfallversicherung (UVG) zuständig, die über Ihren Arbeitgeber läuft. Sie ergänzt die Krankenversicherung. Die UVG übernimmt Heilbehandlungen und Lohnersatz, ohne dass Sie Franchise oder Selbstbehalt bezahlen. Für Verletzungen ausserhalb der Arbeit (z. B. beim privaten Fussballtraining) gilt die obligatorische Krankenversicherung mit Franchise und Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.87,
+   "t": "2026-12-04T22:29:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm [Pause 2 s] ich dachte, auch Freizeit zählt ab acht Stunden pro Woche?",
+   "stt": "hm ich dachte auch freizeit zählt ab acht stunden pro woche",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:29:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das stimmt nicht. Die Unfallversicherung nach UVG gilt nur für Unfälle während der Arbeit und auf dem Arbeitsweg. Für die Freizeit sind Sie über die obligatorische Krankenversicherung (KVG) versichert. Die Krankenversicherung deckt medizinische Kosten auch in der Freizeit, aber hier fallen Franchise und Selbstbehalt an. Eine Ausnahme gibt es nur für bestimmte Berufsgruppen mit speziellen Abmachungen, aber für den normalen Angestellten gilt: Arbeit = UVG, Freizeit = KVG.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.88,
+   "t": "2026-12-04T22:29:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, das muss ich wirklich nochmal mit der Chefin prüfen.",
+   "stt": "also äh das muss ich wirklich nochmal mit der chefin prüfen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:29:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Wenn Sie unsicher sind, ob ein Unfall im Training als Arbeitsunfall gilt, fragen Sie direkt bei Ihrer Arbeitgeberin nach. Für die Krankenversicherung (KVG) gilt: Wenn Sie privat Fussball spielen, sind Sie über die Grundversicherung versichert, aber Franchise und Selbstbehalt kommen zum Tragen. Für eine persönliche Prüfung Ihrer Situation wenden Sie sich am besten an die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.86,
+   "t": "2026-12-04T22:29:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, merci. Ich muss in den Bus, tschüss.",
+   "stt": "ja merci ich muss in den bus tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:29:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen und eine gute Fahrt! Wenn Sie später noch Fragen zu Franchise, Prämien oder Ihrer CSS-Versicherung haben, sind wir für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.66,
+   "t": "2026-12-04T22:29:33+00:00"
+  }
+ ]
+}

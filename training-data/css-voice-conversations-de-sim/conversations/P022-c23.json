@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T22:07:46+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T22:09:25+00:00",
+ "labels": {
+  "szenario": "Fragen zur Anmeldung nach Zuzug und Deckung einer Vorerkrankung.",
+  "edge_cases": [
+   "stt_fehler",
+   "laerm",
+   "stille",
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Wiederholt falsch behauptet, bei fristgerechter Anmeldung beginne Deckung und Prämie erst bei Anmeldung statt grundsätzlich mit Zuzug; widersprüchliche Aussagen zu Vorerkrankung."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -177,6 +193,86 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.93,
    "t": "2026-12-04T22:08:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh gut, aber vorher Sie sagen er muss Behandlung selber zahlen, das verwirrt.",
+   "stt": "äh gut aber vorher sie sagen er muss behandlung selber zahlen das verwirrt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:08:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist richtig. Die obligatorische Grundversicherung ist keine Versicherung, die bereits bestehende Krankheiten abdeckt. Wenn er sich erst nach der Diagnose oder nach Beginn der Behandlung anmeldet, werden die Kosten für die Behandlung vor der Anmeldung nicht erstattet. Er muss diese Rechnungen selbst bezahlen. Ab dem Datum seiner Anmeldung übernimmt die CSS dann die Kosten für die weitere Behandlung, aber nicht die Vergangenheit. Das ist ein Unterschied zu privaten Versicherungen, aber so ist es im KVG geregelt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.78,
+   "t": "2026-12-04T22:08:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh wer sagt uns sicher wann Anfang ist? Gemeinde oder Versicherung?",
+   "stt": "äh wer sagt uns sicher wann an fang ist gemeinde oder versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:09:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Versicherung selbst entscheidet über den genauen Beginn der Deckung. Sie legt das Datum fest, ab dem die Police gültig ist – in der Regel ab dem Datum der Anmeldung und der Vertragsunterzeichnung. Die Gemeinde spielt dabei keine Rolle für den Versicherungsbeginn. Die Versicherung teilt Ihnen das genaue Datum in der Police und den Bestätigungsschreiben mit. Falls Sie unsicher sind, fragen Sie direkt bei Ihrer CSS-Agentur oder im Kundenportal myCSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.97,
+   "t": "2026-12-04T22:09:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh seine Frau kommt einen Monat später, sie hat eigene Frist?",
+   "stt": "und äh seine frau kommt einen mond später sie hat eigene frisst",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:09:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Jede Person muss sich einzeln versichern. Auch seine Frau muss sich innerhalb von drei Monaten nach ihrem Zuzug in die Schweiz bei einer anerkannten Krankenversicherung anmelden. Ihr Versicherungsbeginn richtet sich nach ihrem Anmeldedatum, nicht nach dem von ihm. Sie kann sich unabhängig von ihm bei der CSS oder einer anderen Versicherung anmelden. Für beide gelten die gleichen Regeln: Keine Rückwirkung auf frühere Behandlungen, Franchise und Prämie beginnen erst ab dem jeweiligen Anmeldedatum.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.1,
+   "t": "2026-12-04T22:09:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh kann sie andere Kasse wählen oder müssen beide gleiche?",
+   "stt": "äh kann sie andere kasse wählen oder müssen beide gleiche",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:09:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Jede Person kann selbst entscheiden, bei welcher Krankenversicherung sie sich versichern lässt. Sie müssen nicht bei derselben Kasse sein. Er kann bei der CSS bleiben, sie kann sich für eine andere Versicherung entscheiden – oder umgekehrt. Es gibt keine Vorschrift, dass Ehepartner oder Familienmitglieder bei derselben Kasse versichert sein müssen. Jeder Vertrag wird individuell abgeschlossen und richtet sich nach der persönlichen Situation (Franchise, Prämie, Modell).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.19,
+   "t": "2026-12-04T22:09:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ich bin unsicher wegen Anfang, ich frage offizielle Stelle. Danke tschüss.",
+   "stt": "äh ich bin unsicher wegen an fang ich frage offizielle stelle danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:09:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Für offizielle, aktuelle und verbindliche Informationen besuchen Sie priminfo.admin.ch – das ist der offizielle Prämienrechner und Informationsportal des Bundesamts für Gesundheit. Oder Sie wenden sich direkt an Ihre CSS-Agentur vor Ort oder im Kundenportal myCSS. Ich wünsche Ihnen alles Gute und einen guten Abschluss. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.88,
+   "t": "2026-12-04T22:09:20+00:00"
   }
  ]
 }
