@@ -1,0 +1,82 @@
+/*
+ * Loading screen, rebuilt from the public myCSS portal: a warm off-white page with
+ * one 96 px spinner (pale track, cyan arc) and nothing else.
+ */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7f7f4;
+  transition: opacity 0.3s var(--css-ease);
+}
+
+.splash--hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash__spinner {
+  width: 96px;
+  height: 96px;
+  fill: none;
+  stroke-width: 1.5;
+  animation:
+    splash-fade 0.5s var(--css-ease) 0.5s both,
+    splash-rotate 2s linear infinite;
+}
+
+.splash__track {
+  stroke: #e6ebf2;
+}
+
+.splash__arc {
+  stroke: var(--css-blue);
+  stroke-linecap: round;
+  stroke-dasharray: 150;
+  stroke-dashoffset: 140;
+  transform-origin: 24px 24px;
+  animation: splash-arc 2s ease-in-out infinite;
+}
+
+@keyframes splash-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes splash-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes splash-arc {
+  0%,
+  10% {
+    stroke-dashoffset: 140;
+    transform: rotate(0deg);
+  }
+  50%,
+  60% {
+    stroke-dashoffset: 30;
+    transform: rotate(45deg);
+  }
+  100% {
+    stroke-dashoffset: 140;
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash__spinner,
+  .splash__arc {
+    animation: none;
+  }
+
+  .splash__arc {
+    stroke-dashoffset: 60;
+  }
+}

@@ -1,0 +1,28 @@
+# GPU training kit, Python 3.12, Linux + NVIDIA (CUDA). Install into a fresh venv:
+#   uv venv ~/apertus-data/.venv-gpu --python 3.12
+#   uv pip install --python ~/apertus-data/.venv-gpu/bin/python -r translation/train_gpu/requirements-gpu.txt
+# "tested": installed and exercised by the CPU smoke test + prompt tests (macOS arm64, 2026-12-04).
+# "untested": correct for CUDA as far as we know, but not run (no NVIDIA GPU available when writing the kit).
+torch==2.15.0             # tested (CPU). PyPI Linux wheels bundle CUDA; if the driver is too old, install
+                          # from https://download.pytorch.org/whl/<cuXYZ> matching `nvidia-smi`.
+transformers==5.26.0      # tested; Apertus v1.1 ("apertus") and v1.5 ("apertus1p5") are built in
+peft==0.22.0              # tested
+accelerate==1.16.0        # tested
+datasets==5.2.0           # tested
+safetensors==0.8.0        # tested
+tokenizers==0.23.3        # tested
+pyyaml==6.0.4             # tested
+numpy==2.5.5              # tested
+bitsandbytes==0.50.2      # untested; only for --qlora (v1.5 8B on 24 GB cards)
+# eval / data (same pins as translation/requirements.txt, so dialect_id.joblib unpickles identically)
+sacrebleu==2.6.0
+scikit-learn==1.9.1
+joblib==1.6.0
+rank-bm25==0.2.2
+pandas==3.1.2
+pyarrow==26.0.1
+pytest==9.2.0
+# Optional, untested:
+#   pip install git+https://github.com/nickjbrowning/XIELU     # fused CUDA xIELU kernel (transformers falls back to Python)
+#   pip install flash-attn==2.8.3.post2 --no-build-isolation   # then --attn flash_attention_2
+# vLLM goes in its OWN venv (it pins its own torch): see requirements-vllm.txt

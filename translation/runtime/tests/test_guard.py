@@ -1,0 +1,123 @@
+from dialect_voice.guard import (guarded_translate, mask_numbers, numbers, tts_normalize,
+                                 unmask_numbers)
+
+
+def test_numbers_canonical():
+    assert numbers("CHF 1'200 und 1’200 und 1200") == {"1200": 3}
+    assert numbers("10 % von 0.05 und 3,5") == {"10": 1, "0.05": 1, "3.5": 1}
+    assert numbers("am 31.12.2026") == numbers("am 31.12.2026")
+    assert numbers("Konsultation 180, Labor 420") == {"180": 1, "420": 1}
+
+
+def test_mask_roundtrip():
+    m, found = mask_numbers("Sie zahlen 10 % von CHF 1'200, also 120.")
+    assert m == "Sie zahlen ⟦1⟧ % von CHF ⟦2⟧, also ⟦3⟧."
+    assert unmask_numbers("Si zahle ⟦1⟧ % vo ⟦2⟧ Franke, also ⟦3⟧.", found) == \
+        "Si zahle 10 % vo 1'200 Franke, also 120."
+
+
+def test_guard_pass():
+    r = guarded_translate(lambda s: s.replace("Sie", "Si"), "Sie zahlen 570 Franken.")
+    assert r.ok and not r.retried and r.text == "Si zahlen 570 Franken."
+
+
+def test_guard_retry_with_placeholders():
+    calls = []
+
+    def bad_then_good(s):
+        calls.append(s)
+        return "Si zahle 57 Franke." if len(calls) == 1 else s.replace("Sie zahlen", "Si zahle")
+
+    r = guarded_translate(bad_then_good, "Sie zahlen 570 Franken.")
+    assert r.ok and r.retried and not r.fallback and r.text == "Si zahle 570 Franken."
+    assert calls[1] == "Sie zahlen ⟦1⟧ Franken."
+
+
+def test_guard_fallback():
+    r = guarded_translate(lambda s: "Si zahle öppis.", "Sie zahlen 570 Franken.")
+    assert r.fallback and not r.ok and r.text == "Sie zahlen 570 Franken."
+
+
+def test_tts_normalize():
+    assert tts_normalize("D Franchise isch CHF 1'200.", "be") == "D Franschiise isch 1200 Franke."
+    assert tts_normalize("Das sind 10 % nach KVG.", "zh") == "Das sind 10 Prozänt nach K V G."
+    assert tts_normalize("Total 1’200 CHF", "bs") == "Total 1200 Franke"
+    assert "Franchise" not in tts_normalize("Franchise", "vs")
+
+
+# ---- review fixes ------------------------------------------------------------------------
+from dataclasses import dataclass  # noqa: E402
+
+from dialect_voice.guard import strip_markdown  # noqa: E402
+
+
+def test_numbers_dates_not_collapsed():
+    assert numbers("am 31.10.2026") == {"31": 1, "10": 1, "2026": 1}
+    assert numbers("am 11i") == numbers("um 11 Uhr")
+
+
+def test_mask_whole_amounts():
+    m, found = mask_numbers("CHF 1 200 am 31.10.2026, -300")
+    assert m == "CHF ⟦1⟧ am ⟦2⟧, ⟦3⟧" and found == ["1 200", "31.10.2026", "-300"]
+
+
+def test_guard_fallback_empty_and_whitespace():
+    for out in ("", "   \n"):
+        r = guarded_translate(lambda s: out, "Sie zahlen 570 Franken.")
+        assert r.fallback and r.reason == "empty" and r.text == "Sie zahlen 570 Franken."
+
+
+def test_guard_fallback_too_long():
+    src = "Sie zahlen 570 Franken."
+    r = guarded_translate(lambda s: s + " bla" * 30, src)
+    assert r.fallback and r.reason == "too_long" and r.text == src
+    # short sources may grow up to 30 chars
+    r = guarded_translate(lambda s: "Jo, das stimmt äuä scho.", "Ja.")
+    assert r.ok and not r.fallback
+
+
+@dataclass
+class _TR:
+    text: str
+    finish_reason: str | None
+
+
+def test_guard_fallback_max_tokens():
+    r = guarded_translate(lambda s: _TR("Si zahle 570 Franke und de", "length"), "Sie zahlen 570 Franken.")
+    assert r.fallback and r.reason == "max_tokens"
+    r = guarded_translate(lambda s: _TR("Si zahle 570 Franke.", "stop"), "Sie zahlen 570 Franken.")
+    assert r.ok and r.text == "Si zahle 570 Franke."
+
+
+def test_guard_identical_flagged_not_fallback():
+    r = guarded_translate(lambda s: s, "Sie zahlen 570 Franken.")
+    assert r.ok and r.identical and not r.fallback
+
+
+def test_guard_inserted_number_retries():
+    r = guarded_translate(lambda s: "Si zahle 570 Franke, 10 %." if "⟦" not in s else s.replace("Sie", "Si"),
+                          "Sie zahlen 570 Franken.")
+    assert r.retried and r.ok and r.text == "Si zahlen 570 Franken."
+
+
+def test_tts_full_amounts():
+    assert tts_normalize("CHF 1 200", "be") == "1200 Franke"
+    assert tts_normalize("CHF 1 200 zahle", "be") == "1200 Franke zahle"
+    assert tts_normalize("CHF 1'200.50", "be") == "1200 Franke 50"
+    assert tts_normalize("1.200,50 CHF", "be") == "1200 Franke 50"
+    assert tts_normalize("Fr. 5.– pro Tag", "be") == "5 Franke pro Tag"
+    assert tts_normalize("CHF 0.05", "be") == "5 Rappe"
+    assert tts_normalize("CHF -300", "be") == "minus 300 Franke"
+    assert tts_normalize("am 31.10.2026", "be") == "am 31.10.2026"
+
+
+def test_tts_strips_markdown():
+    assert tts_normalize("**Fazit:** Si zahle `10 %`.", "be") == "Fazit: Si zahle 10 Prozänt."
+    assert tts_normalize("- Punkt _eins_", "be") == "Punkt eins"
+
+
+def test_strip_markdown():
+    assert strip_markdown("## Ihre Rechnung") == "Ihre Rechnung"
+    assert strip_markdown("* **Franchise:** 300 Franken") == "Franchise: 300 Franken"
+    assert strip_markdown("Siehe [Link](https://x.ch) und snake_case") == "Siehe Link und snake_case"
+    assert strip_markdown("1. Die Franchise") == "1. Die Franchise"

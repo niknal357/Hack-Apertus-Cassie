@@ -1,0 +1,18 @@
+# Apertus v1.1 4B Instruct, real + synthetic mix, bf16 LoRA.
+# 24 GB cards (RTX 4090/3090): batch 8 + grad_accum 4 (+ --grad-ckpt if OOM). 40/80 GB: batch 16 + grad_accum 2.
+model: swiss-ai/Apertus-v1.1-4B-Instruct
+train: ~/apertus-data/data/mix/train.jsonl
+valid: ~/apertus-data/data/mix/valid.jsonl
+out: ~/apertus-data/gpu-runs/4b-mix
+max_len: 384
+rank: 32
+alpha: 64
+dropout: 0.05
+lr: 1.5e-4
+epochs: 2
+warmup: 0.03
+batch: 8
+grad_accum: 4
+eval_steps: 100
+save_steps: 100
+samples: 16

@@ -1,0 +1,22 @@
+# CPU smoke test (proves the pipeline runs; not a real training run): 16 rows, 3 steps, tiny max_len
+model: swiss-ai/Apertus-v1.1-0.5B-Instruct
+train: ~/apertus-data/data/mix/train.jsonl
+valid: ~/apertus-data/data/mix/valid.jsonl
+out: ~/apertus-data/gpu-runs/smoke-0.5b
+train_limit: 16
+valid_limit: 8
+max_len: 96
+rank: 8
+alpha: 16
+batch: 4
+grad_accum: 1
+eval_batch: 4
+max_steps: 3
+warmup: 0
+eval_steps: 3
+save_steps: 3
+logging_steps: 1
+samples: 2
+merge: true
+cpu: true
+attn: sdpa
