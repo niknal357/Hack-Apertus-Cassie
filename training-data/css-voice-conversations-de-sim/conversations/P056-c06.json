@@ -1,0 +1,72 @@
+{
+ "conv_id": "P056-c06",
+ "persona_id": "P056",
+ "scenario": "Nachträglich eingetroffene gedeckte Rechnungen und Abrechnungsstand prüfen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:15:40+00:00",
+ "ended": null,
+ "labels": null,
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:15:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, ähm, ich habe noch hundert Franchise offen. Jetzt kommen zwei gedeckte Rechnungen, erst 180 und dann 220 Franken.",
+   "stt": "also ähm ich habe noch hundert franchise offen jetzt kommen zwei gedeckte rechnungen erst 180 und dann 220 franken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:15:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Hallo. Da Sie noch CHF 100 Franchise offen haben, gilt zuerst die Franchise. Bei der ersten Rechnung von CHF 180 übernehmen Sie die ersten CHF 100 Franchise selbst. Von den verbleibenden CHF 80 zahlen Sie 10 Prozent Selbstbehalt, also CHF 8. Die CSS übernimmt den Rest. Bei der zweiten Rechnung von CHF 220 wird zuerst der noch offene Franchise-Betrag von CHF 20 (CHF 100 minus CHF 80) abgezogen. Von den verbleibenden CHF 200 zahlen Sie erneut 10 Prozent Selbstbehalt, also CHF 20. Die CSS übernimmt den Rest. Zusammen zahlen Sie also CHF 100 (Franchise) + CHF 8 + CHF 20 = CHF 128. Ihre Franchise ist danach aufgebraucht. Für Details zu Ihrer konkreten Abrechnung nutzen Sie bitte myCSS oder wenden sich an die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.51,
+   "t": "2026-12-04T19:15:57+00:00",
+   "heard_text": "Hallo. Da Sie noch CHF 100 Franchise offen haben, gilt zuerst die Franchise. Bei der ersten Rechnung von CHF 180",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, ähm, die hundert sind doch mit der ersten Rechnung ganz aufgebraucht? Dann wären es 22 Selbstbehalt bei der zweiten.",
+   "stt": "moment ähm die hundert sind doch mit der ersten rechnung ganz aufgebraucht dann wären es 22 selbstbehalt bei der zweiten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:01+00:00",
+   "interrupted_cassie_after_words": 20
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Die CHF 100 Franchise werden zuerst abgezogen. Bei der ersten Rechnung von CHF 180 bezahlen Sie die ersten CHF 100 Franchise selbst. Vom Rest von CHF 80 zahlen Sie 10 Prozent Selbstbehalt, also CHF 8. Bei der zweiten Rechnung von CHF 220 zahlen Sie dann nur noch den Selbstbehalt von 10 Prozent auf den gesamten Betrag, also CHF 22.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.62,
+   "t": "2026-12-04T19:16:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und zusammen also 130, sofern der Selbstbehalt noch nicht ausgeschöpft ist? [Pause 3 s] Stimmt das?",
+   "stt": "und zusammen also 130 sofern der selbstbehalt noch nicht ausgeschöpft ist stimmt das",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Zusammen bezahlen Sie CHF 100 Franchise plus CHF 30 Selbstbehalt, also total CHF 130. Der jährliche Höchstbetrag für den Selbstbehalt beträgt CHF 700 für Erwachsene. Da Sie erst CHF 30 erreicht haben, ist der Selbstbehalt noch nicht ausgeschöpft.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.62,
+   "t": "2026-12-04T19:16:14+00:00"
+  }
+ ]
+}
