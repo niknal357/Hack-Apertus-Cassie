@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T22:04:18+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T22:05:41+00:00",
+ "labels": {
+  "szenario": "Martha erkundigt sich nach Kündigung und Wiederaufnahme ihrer Zusatzversicherung und spottet über den Roboter.",
+  "edge_cases": [
+   "absurd",
+   "stt_fachwortfehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet zunächst falsch, Wiederaufnahme erfolge ohne Einschränkungen, widerspricht sich später; bestätigt eine falsch verstandene Telefonnummer und ignoriert die Frage zur App."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -131,6 +147,86 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 1.66,
    "t": "2026-12-04T22:04:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, null fünf acht, dann acht sechzig? [Pause 3 s] Habe ich das richtig?",
+   "stt": "äh 058 dann acht sechzehn habe ich das richtig",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T22:05:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Die Nummer lautet 058 860 99 99.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.03,
+   "t": "2026-12-04T22:05:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, wenn ich kündige, verliere ich auch meine Grundversicherung?",
+   "stt": "und äh wenn ich kündige verliere ich auch meine grund versicherung",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T22:05:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht richtig. Die Grundversicherung ist gesetzlich vorgeschrieben und bleibt bestehen, solange Sie in der Schweiz wohnen und krankenversicherungspflichtig sind. Wenn Sie eine Zusatzversicherung kündigen, betrifft das nur die freiwilligen Leistungen. Ihre obligatorische Grundversicherung bleibt unverändert. Wenn Sie Fragen zur Grundversicherung haben, helfen wir Ihnen gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.12,
+   "t": "2026-12-04T22:05:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm. Wenn ich später wieder hineinwill, müssen die mich nehmen?",
+   "stt": "hm wenn ich später wieder hinein will müssen die mich nähen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T22:05:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht der Fall. Wenn Sie eine Zusatzversicherung kündigen, können Sie diese später jederzeit wieder neu abschliessen. Die CSS nimmt Sie ohne Einschränkungen wieder auf. Sie müssen sich nicht „nähen\" lassen – es handelt sich um einen Vertragswechsel, nicht um eine medizinische Behandlung. Sie können jederzeit eine neue Police beantragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.38,
+   "t": "2026-12-04T22:05:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sicher? Äh, mein Mann musste damals Gesundheitsfragen beantworten.",
+   "stt": "sicher äh mein mann musste damals gesundheits fragen beantworten",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T22:05:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Bei der Aufnahme in eine Zusatzversicherung muss die CSS Ihre aktuelle Gesundheit prüfen. Dazu müssen Sie Gesundheitsfragen beantworten. Wenn Sie die Versicherung kündigen und später wieder neu eintreten möchten, muss die CSS Ihre aktuelle Gesundheit erneut beurteilen. Es kann sein, dass sich die Bedingungen geändert haben oder dass Sie neue Vorbehalte erhalten. Die CSS entscheidet dann über die Aufnahme und allfällige Prämienerhöhungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.08,
+   "t": "2026-12-04T22:05:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, ich frage einen Menschen, bevor ich etwas kündige. Auf Wiederhören.",
+   "stt": "also äh ich frage einen menschen bevor ich etwas kündige auf wieder hören",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T22:05:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine sehr gute Idee. Bevor Sie eine Zusatzversicherung kündigen, lohnt sich ein kurzer Anruf oder ein Gespräch mit einem Berater der CSS. Ein Mensch kann Ihre aktuelle Situation einschätzen, die Folgen einer Kündigung erklären und Ihnen Alternativen aufzeigen. Sie erreichen den Kundendienst der CSS unter der Nummer 058 860 99 99. So gehen Sie sicher, dass Sie eine informierte Entscheidung treffen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.12,
+   "t": "2026-12-04T22:05:35+00:00"
   }
  ]
 }

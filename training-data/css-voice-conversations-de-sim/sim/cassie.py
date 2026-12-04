@@ -282,6 +282,10 @@ def cmd_say(a):
         if not a.stt and not a.said:
             sys.exit("give --said and --stt (or --silence)")
         turn = {"role": "user", "said": a.said or a.stt, "stt": a.stt if a.stt is not None else a.said}
+        last_user = next((t for t in reversed(d["turns"]) if t["role"] == "user"), None)
+        if last_user and last_user.get("said") and last_user.get("said") == turn["said"]:
+            sys.exit("this exact turn is already saved (a slow reply can look like a failure); run `show` to read "
+                     "Cassie's answer and continue from there. To make the caller really repeat, vary the wording.")
     turn.update({"pause_before_s": a.pause, "noise": a.noise, "t": _now()})
     if a.interrupt_after_words is not None:
         prev = d["turns"][-1]
