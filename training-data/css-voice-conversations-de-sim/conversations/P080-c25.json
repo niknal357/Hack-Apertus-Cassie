@@ -1,0 +1,163 @@
+{
+ "conv_id": "P080-c25",
+ "persona_id": "P080",
+ "scenario": "Samira fragt auf Deutsch und Französisch nach Impfungen und Franchise.",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:58:28+00:00",
+ "ended": "2026-12-04T22:59:35+00:00",
+ "labels": {
+  "szenario": "Samira fragt mit französischem Sprachwechsel nach Impfung und Deckung.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Pauschalisiert Deckung aller Impfungen und Reiseimpfungen und verkennt mögliche Ausnahmen bei Kostenbeteiligung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:58:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, le vaccin [Pause 3 s] eine Impfung, zählt sie zu meiner Franchise?",
+   "stt": "ähm le waksen eine impfung zählt sie zu meiner franchise",
+   "pause_before_s": 0.0,
+   "noise": "Kassenscanner",
+   "t": "2026-12-04T22:58:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Impfung zählt zu deinen Gesundheitskosten der Grundversicherung. Sie wird also zuerst an deine Franchise angerechnet. Sobald deine Franchise im Jahr erreicht ist, zahlst du zusätzlich den Selbstbehalt von 10 Prozent, bis du den jährlichen Höchstbetrag erreicht hast. Quellen: KVV Art. 103 und Merkblätter des BAG. Haben Sie eine Franchise gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.88,
+   "t": "2026-12-04T22:58:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, zweitausendfünfhundert. Gilt das für jede Impfung?",
+   "stt": "ja ähm zweitausendfünfhundert gilt das für jede impfung",
+   "pause_before_s": 0.0,
+   "noise": "Scanner piept",
+   "t": "2026-12-04T22:58:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Franchise von CHF 2500 gilt für alle Leistungen der Grundversicherung im gleichen Kalenderjahr, also auch für jede Impfung. Sobald du diesen Betrag selbst bezahlt hast, zahlst du bei weiteren Leistungen zusätzlich den Selbstbehalt von 10 Prozent, bis maximal CHF 700 erreicht sind. Quellen: KVV Art. 103 und BAG Merkblatt Franchise. Brauchen Sie Hilfe beim Prämienvergleich für 2024?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.9,
+   "t": "2026-12-04T22:58:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich meine: Sind denn alle Impfungen in der Grundversicherung gedeckt?",
+   "stt": "nein äh ich meine sind denn alle impfungen in der grundversicherung gedeckt",
+   "pause_before_s": 0.0,
+   "noise": "Kundengespräch",
+   "t": "2026-12-04T22:58:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die wichtigsten Impfungen sind in der obligatorischen Grundversicherung gedeckt, zum Beispiel die Impfungen des Schweizerischen Impfplans (inklusive Grippeimpfung für bestimmte Risikogruppen). Die Kostenbeteiligung (Franchise und Selbstbehalt) gilt dabei wie bei jeder anderen medizinischen Leistung. Quellen: KVG Art. 25 und BAG Impfempfehlungen für die Schweiz. Haben Sie eine konkrete Rechnung oder eine Frage zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.3,
+   "t": "2026-12-04T22:58:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und eine Reiseimpfung, ist die automatisch auch dabei?",
+   "stt": "ähm und eine reiseimpfung ist die automatisch auch dabei",
+   "pause_before_s": 0.0,
+   "noise": "Kasse",
+   "t": "2026-12-04T22:58:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Reiseimpfung ist in der Regel ebenfalls eine medizinische Leistung der Grundversicherung, wenn sie aus medizinischer Indikation empfohlen wird (zum Beispiel bei bestimmten Risikogruppen oder Reisezielen). Die Kostenbeteiligung (Franchise und Selbstbehalt) gilt auch hier. Wenn die Impfung jedoch rein präventiv und ohne medizinische Notwendigkeit ist, kann sie unter Umständen nicht gedeckt sein. Quellen: KVG Art. 25 und BAG Impfempfehlungen. Haben Sie eine konkrete Situation oder eine Rechnung, die ich prüfen soll?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.94,
+   "t": "2026-12-04T22:58:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nein, ich plane nur. Wo kann ich vor dem Termin die Deckung prüfen?",
+   "stt": "ähm nein ich plane nur wo kann ich vor dem termin die deckung prüfen",
+   "pause_before_s": 0.0,
+   "noise": "Scanner",
+   "t": "2026-12-04T22:59:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Prüfen Sie vor dem Termin direkt bei Ihrer CSS-Krankenversicherung. Nutzen Sie das Kundenportal myCSS oder rufen Sie die Kundenberatung an. Ich habe keinen Zugriff auf Ihre persönlichen Policen oder Deckungsdetails. Quellen: CSS Kundeninformationen und KVG Art. 25. Möchten Sie wissen, wo Sie offizielle Informationen zur Grundversicherung finden?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.96,
+   "t": "2026-12-04T22:59:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, wo finde ich den Impfplan vom Bund?",
+   "stt": "ja äh wo finde ich den impfplan vom bund",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen",
+   "t": "2026-12-04T22:59:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Den offiziellen Schweizerischen Impfplan finden Sie auf der Website des Bundesamts für Gesundheit (BAG): bag.admin.ch → Themen → Infektionskrankheiten → Impfempfehlungen. Dort sind alle empfohlenen Impfungen für Kinder, Erwachsene und Risikogruppen übersichtlich aufgelistet. Quellen: BAG, Impfempfehlungen Schweiz. Brauchen Sie Hilfe bei etwas anderem zur Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.2,
+   "t": "2026-12-04T22:59:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und ähm, steht da auch, welche Kosten die Kasse übernimmt?",
+   "stt": "und ähm steht da auch welche kosten die kasse übernimmt",
+   "pause_before_s": 0.0,
+   "noise": "Scanner piept",
+   "t": "2026-12-04T22:59:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, im Impfplan des BAG steht nicht explizit, welche Kosten die Kasse übernimmt. Er listet auf, welche Impfungen empfohlen sind und in welchen Lebensphasen sie sinnvoll sind. Für die Kostenbeteiligung (Franchise, Selbstbehalt) gelten die allgemeinen Regeln der Grundversicherung, wie ich sie bereits erklärt habe. Ob und wie viel die Kasse nach Franchise und Selbstbehalt übernimmt, hängt von Ihrer persönlichen Versicherungspolice ab. Quellen: KVG Art. 25 und KVV Art. 103. Fragen Sie bei Ihrer CSS direkt nach oder schauen Sie in Ihre Police.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.45,
+   "t": "2026-12-04T22:59:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich frage nach bevor ich buche. Merci, au revoir.",
+   "stt": "gut äh ich frage nach bevor ich buche merci o rewoar",
+   "pause_before_s": 0.0,
+   "noise": "Kasse",
+   "t": "2026-12-04T22:59:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gern geschehen! Das ist ein guter Plan. Wenn Sie vor der Buchung unsicher sind, ob eine spezifische Impfung medizinisch notwendig ist, fragen Sie bei Ihrer CSS-Kundenberatung nach – so vermeiden Sie unangenehme Überraschungen bei der Abrechnung. Quellen: KVG Art. 25 und CSS Kundeninformationen. Haben Sie noch eine andere Frage zur Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.33,
+   "t": "2026-12-04T22:59:28+00:00"
+  }
+ ]
+}

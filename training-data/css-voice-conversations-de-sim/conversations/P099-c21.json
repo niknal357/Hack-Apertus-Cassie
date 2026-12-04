@@ -1,0 +1,212 @@
+{
+ "conv_id": "P099-c21",
+ "persona_id": "P099",
+ "scenario": "Transportkosten nach einem Rettungswageneinsatz",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:02:37+00:00",
+ "ended": "2026-12-04T23:04:28+00:00",
+ "labels": {
+  "szenario": "Ernst erkundigt sich bei gestörter Leitung nach der Deckung einer Rettungswagenrechnung.",
+  "edge_cases": [
+   "stt_fehler",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet fälschlich pauschale Kostendeckung ohne Transport- und Rettungsanteile oder Jahreslimiten, verneint geplanten medizinisch notwendigen Transport und erwähnt unzutreffend einen Spitalbeitrag für Transporte; wiederholt Tiers payant pauschal."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:02:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, ähm, der Rettungswagen hat mich gefahren und jetzt kam eine Rechnung, wer bezahlt den Transport?",
+   "stt": "grüezi ähm der rettungs wagen hat mich verfahren und jetzt kam eine rechnung wer bezahlt den trans port",
+   "pause_before_s": 0.0,
+   "noise": "Radio und knisternde Leitung",
+   "t": "2026-12-04T23:02:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für den Transport im Rettungswagen gilt in der Schweiz das System Tiers payant: Der Leistungserbringer (hier der Rettungsdienst) schickt die Rechnung direkt an deine Krankenversicherung. Deine Versicherung übernimmt den Anteil der Grundversicherung, du bezahlst deine Franchise und den Selbstbehalt. Der Spitalbeitrag von CHF 15 pro Tag fällt hier nicht an. Für Details zu deiner Abrechnung nutze bitte das Kundenportal myCSS oder kontaktiere den Kundendienst deiner CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.01,
+   "t": "2026-12-04T23:02:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber die Rechnung liegt doch bei mir auf dem Tisch, muss ich die selber schicken?",
+   "stt": "ähm aber die rechnung liegt doch bei mir auf dem tisch muss ich die selber schinken",
+   "pause_before_s": 0.0,
+   "noise": "Radio",
+   "t": "2026-12-04T23:02:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn die Rechnung bei Ihnen liegt, handelt es sich wahrscheinlich um ein anderes System oder um einen Teil, der nicht automatisch verrechnet wird. In der Grundversicherung gilt normalerweise Tiers payant für Rettungsdienste. Falls Sie die Rechnung selbst bezahlen müssen, prüfen Sie bitte genau, ob es sich um eine Zusatzleistung oder einen nicht gedeckten Teil handelt. Für eine verbindliche Auskunft zu Ihrer konkreten Rechnung: Geben Sie keine Versichertennummer oder Rechnungsdetails hier ein. Nutzen Sie das Kundenportal myCSS oder rufen Sie die Kundenberatung der CSS an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.52,
+   "t": "2026-12-04T23:02:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, äh, ich dachte, die Grundversicherung bezahlt die ganze Fahrt, stimmt das denn?",
+   "stt": "aha äh ich dachte die grund versicherung bezahlt die ganze fahrt stimmt das dann",
+   "pause_before_s": 0.0,
+   "noise": "Leitung knistert",
+   "t": "2026-12-04T23:02:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das stimmt nicht. Die Grundversicherung übernimmt den medizinisch notwendigen Transport, aber nicht immer die gesamte Rechnung. Du trägst einen Anteil über Franchise und Selbstbehalt. Zudem fällt bei stationären Aufenthalten oder bestimmten Transporten oft ein Spitalbeitrag von CHF 15 pro Tag an. Die Grundversicherung deckt keine Luxus- oder nicht-medizinisch notwendigen Transporte. Für Ihre konkrete Rechnung: Ich kann keine persönlichen Daten prüfen. Nutzen Sie das Kundenportal myCSS oder die Kundenberatung der CSS für eine verbindliche Auskunft.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.54,
+   "t": "2026-12-04T23:03:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gibt es denn einen Höchstbetrag für diese Fahrten? Mein Nachbar sprach von fünfhundert Franken.",
+   "stt": "ähm gibt es denn einen höchst betrag für diese fahrten mein nachbar sprach von fünf hundert banken",
+   "pause_before_s": 0.0,
+   "noise": "Radio",
+   "t": "2026-12-04T23:03:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Es gibt keinen pauschalen Höchstbetrag für einzelne Rettungswagenfahrten. Die Kostenbeteiligung richtet sich nach Franchise und dem jährlichen Selbstbehalt von maximal CHF 700 (Erwachsene) bzw. CHF 350 (Kinder). Pro Kalenderjahr zahlst du also maximal diesen Betrag zusätzlich zur Franchise selbst. Für Ihre konkrete Situation kann ich keine Auskunft geben. Nutzen Sie das Kundenportal myCSS oder kontaktieren Sie den Kundendienst der CSS, um Ihre Rechnung prüfen zu lassen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.24,
+   "t": "2026-12-04T23:03:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:03:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da. Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.07,
+   "t": "2026-12-04T23:03:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, Entschuldigung, meine Frau sucht gerade den Brief. Also gibt es einen Unterschied zwischen Rettung und Krankentransport?",
+   "stt": "ja ähm entschuldigung meine frau sucht gerade den brief also gibt es einen unterschied zwischen rettung und kranken transport",
+   "pause_before_s": 0.0,
+   "noise": "Radio",
+   "t": "2026-12-04T23:03:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, es gibt einen Unterschied: Der medizinisch notwendige Rettungsdienst (z. B. bei Notfall oder Unfall) ist in der Grundversicherung gedeckt. Der Krankentransport ohne medizinische Notfallindikation (z. B. für eine geplante Behandlung ohne Gefahr für Leben oder Gesundheit) wird von der Grundversicherung nicht übernommen. Zudem gilt für stationäre Aufenthalte ein Spitalbeitrag von CHF 15 pro Tag. Für Ihre konkrete Rechnung: Ich habe keinen Zugriff auf Ihre Daten. Prüfen Sie im Brief die Leistungsart und das Behandlungsdatum. Nutzen Sie für eine verbindliche Auskunft das Kundenportal myCSS oder die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.09,
+   "t": "2026-12-04T23:03:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber ähm, wenn ich nicht selber fahren kann, ist das dann wirklich gar nicht gedeckt?",
+   "stt": "aber ähm wenn ich nicht selber fahren kann ist das dann wirklich gar nicht entdeckt",
+   "pause_before_s": 0.0,
+   "noise": "Radio und Leitung",
+   "t": "2026-12-04T23:03:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Sie aus medizinischen Gründen nicht selbst fahren können und ein Rettungsdienst medizinisch notwendig ist (zum Beispiel nach einem Unfall, bei akuter Erkrankung oder Gefahr für Leben und Gesundheit), ist der Transport in der Regel durch die Grundversicherung gedeckt. Die Kostenbeteiligung (Franchise und Selbstbehalt) greift dann wie bei jeder anderen medizinisch notwendigen Leistung. Ein Transport ohne medizinische Notfallindikation (z. B. nur weil Sie müde sind oder kein Auto haben) wird jedoch nicht übernommen. Für Ihre konkrete Situation: Ich kann keine persönliche Auskunft geben. Prüfen Sie die Begründung im Brief oder in der Rechnung. Nutzen Sie das Kundenportal myCSS oder die Kundenberatung der CSS für eine verbindliche Klärung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.41,
+   "t": "2026-12-04T23:03:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, und die Franchise, äh, wird die auch von dem Betrag abgezogen, den die Kasse übernimmt?",
+   "stt": "hm und die fran schiese äh wird die auch von dem betrag abgezogen den die kasse unternimmt",
+   "pause_before_s": 0.0,
+   "noise": "knisternde Leitung",
+   "t": "2026-12-04T23:03:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, genau so funktioniert es: Die Franchise wird zuerst von den Kosten abgezogen, bevor der Selbstbehalt berechnet wird. Die Krankenkasse übernimmt erst den Rest nach Abzug von Franchise und Selbstbehalt. Der Selbstbehalt ist immer 10 Prozent der Kosten, die über der Franchise liegen, bis maximal CHF 700 pro Jahr (Erwachsene) bzw. CHF 350 (Kinder). Der Spitalbeitrag von CHF 15 pro Tag wird zusätzlich fällig, wenn Sie stationär behandelt werden. Für Ihre konkrete Rechnung: Ich habe keinen Zugriff auf Ihre Daten. Nutzen Sie das Kundenportal myCSS oder kontaktieren Sie die CSS, um Ihre Abrechnung prüfen zu lassen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.22,
+   "t": "2026-12-04T23:03:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe die dreihundert Franchise dieses Jahr schon bezahlt. Zählt dann trotzdem noch Selbstbehalt?",
+   "stt": "ähm ich habe die drei hundert fran schiese dieses jahr schon bezahlt zählt dann trotzdem noch selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": "Radio",
+   "t": "2026-12-04T23:03:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist korrekt. Wenn Sie Ihre Jahresfranchise von CHF 300 bereits voll ausgeschöpft haben, zahlen Sie für jede weitere Behandlung im gleichen Kalenderjahr nur noch den Selbstbehalt von 10 Prozent auf die Kosten, die über der Franchise liegen. Die Franchise zählt nur einmal pro Jahr. Der jährliche Höchstbetrag für den Selbstbehalt beträgt CHF 700 (Erwachsene) bzw. CHF 350 (Kinder). Der Spitalbeitrag von CHF 15 pro Tag wird separat berechnet und angerechnet. Für Ihre konkrete Rechnung: Ich habe keinen Zugriff auf Ihre Versicherungsdaten. Nutzen Sie das Kundenportal myCSS oder die Kundenberatung der CSS, um die Abrechnung zu prüfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.63,
+   "t": "2026-12-04T23:03:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, also, diese Fahrt war im November. Ist das Behandlungsdatum entscheidend oder wann der Brief kommt?",
+   "stt": "ja also diese fahrt war im november ist das behandlungs datum entscheidend oder wann der brief kommt",
+   "pause_before_s": 0.0,
+   "noise": "Radio",
+   "t": "2026-12-04T23:03:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das Behandlungsdatum ist entscheidend für die Zuordnung zum Kalenderjahr, nicht das Datum der Rechnung oder des Briefes. Eine Behandlung im November zählt zum alten Jahr, auch wenn die Rechnung erst im Januar kommt. Sobald das neue Jahr beginnt, startet die Franchise und der Selbstbehalt wieder bei null. Für Ihre November-Fahrt wurde also die Franchise des laufenden Jahres bereits verbraucht, falls sie erreicht war. Für eine verbindliche Auskunft zu Ihrer Abrechnung: Geben Sie keine persönlichen Daten hier ein. Nutzen Sie das Kundenportal myCSS oder die Kundenberatung der CSS, um die Zuordnung zu prüfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.97,
+   "t": "2026-12-04T23:04:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, dann nehme ich den Brief zur Beratung. Ich bin wegen der Kosten immer noch unsicher, merci.",
+   "stt": "gut ähm dann nehme ich den brief zur beratung ich bin wegen der kosten immer noch unsicher merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:04:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein guter Schritt. Mit dem Brief und Ihrer Versicherungspolice können Sie die Abrechnung dort genau prüfen lassen. Die Beratung vor Ort oder am Telefon hilft, wenn Zahlen unklar sind. Ich habe keinen Zugriff auf persönliche Daten oder Rechnungen. Nutzen Sie das Kundenportal myCSS oder rufen Sie die Kundenberatung der CSS an. Wenn Sie möchten, kann ich Ihnen noch erklären, wie Sie die Franchise und den Selbstbehalt auf einer Rechnung selbst nachvollziehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.36,
+   "t": "2026-12-04T23:04:13+00:00"
+  }
+ ]
+}

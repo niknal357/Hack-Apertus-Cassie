@@ -1,0 +1,88 @@
+{
+ "conv_id": "P090-c23",
+ "persona_id": "P090",
+ "scenario": "Samira fragt im Lager nach der Kostenbeteiligung bei einer Laboruntersuchung.",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:04:52+00:00",
+ "ended": null,
+ "labels": null,
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:04:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm Blutuntersuchung vom Arzt verordnet, zählt das zur Franchise? Schnell bitte.",
+   "stt": "ähm blut untersuchung vom haus art verordnet zählt das zur fran schiese schnell bitte",
+   "pause_before_s": 0.0,
+   "noise": "Lagerlärm und Scanner",
+   "t": "2026-12-04T23:04:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Blutuntersuchung vom Arzt verordnet zählt zu den Leistungen der Grundversicherung. Ob du dafür etwas bezahlst, hängt von deiner gewählten Franchise ab. Die Franchise wird pro Kalenderjahr einmal fällig, bis sie erreicht ist, zahlst du die Kosten selbst. Danach übernimmt die CSS den Anteil nach dem Selbstbehalt. Für eine genaue Berechnung brauche ich den Betrag der Rechnung und deine gewählte Franchise. Hast du diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.42,
+   "t": "2026-12-04T23:05:00+00:00",
+   "heard_text": "Eine Blutuntersuchung vom Arzt verordnet zählt zu den",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm Rechnung hundertachtzig, Franchise fünfhundert, schon vierhundert bezahlt.",
+   "stt": "ähm rechnung 180 fran schiese fünf hundert schon 400 bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:05:07+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 180 und einer Franchise von CHF 500 zahlst du nichts, da die Franchise noch nicht erreicht ist. Die Versicherung übernimmt die Kosten vollständig. Dein bereits bezahlter Betrag von CHF 400 bleibt für andere Behandlungen in diesem Jahr bestehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.54,
+   "t": "2026-12-04T23:05:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was? Ähm solange Franchise offen ist zahle ich doch selber!",
+   "stt": "was ähm solange fran schiese offen ist zahle ich doch selber",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:05:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Solange deine Franchise im laufenden Kalenderjahr noch nicht erreicht ist, zahlst du die Kosten bis zu dieser Summe selbst. Die Krankenversicherung beteiligt sich erst, wenn deine medizinischen Kosten die gewählte Franchise übersteigen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.28,
+   "t": "2026-12-04T23:05:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ähm wie viel von den hundertachtzig zahle ich? Hundert offen.",
+   "stt": "also ähm wie viel von den 180 zahle ich hundert offen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:05:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 180 und einer noch offenen Franchise von CHF 100 (also CHF 500 – CHF 400 bereits bezahlt = CHF 100 offen) zahlst du CHF 100 selbst. Die restlichen CHF 80 werden von der Versicherung übernommen, sobald die Franchise erreicht ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.05,
+   "t": "2026-12-04T23:05:21+00:00"
+  }
+ ]
+}

@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T22:57:08+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T22:58:57+00:00",
+ "labels": {
+  "szenario": "Lukas fragt im Zug für seinen zurückgekehrten Bruder nach Anmeldung und Beginn der Deckung.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "unterbrechung",
+   "pause",
+   "zuglärm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Falsche Aussagen zum Beginn des Versicherungsschutzes bei rechtzeitiger Anmeldung und wiederholt Fragen missverstanden."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -67,6 +84,137 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 4.32,
    "t": "2026-12-04T22:57:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, auch rückwirkend zum Wohnsitzbeginn? Ich hab was anderes gelesen.",
+   "stt": "äh auch rückwirkend zum wohnsitz beginn ich habe was anders gelesen",
+   "pause_before_s": 0.0,
+   "noise": "Tunnelrauschen",
+   "t": "2026-12-04T22:57:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Krankenversicherung in der Schweiz ist obligatorisch und beginnt grundsätzlich ab dem Tag, an dem Sie sich bei der Wohngemeinde angemeldet haben und die Versicherung die Anmeldung erhalten hat. Eine rückwirkende Deckung zum genauen Datum des Wohnsitzbeginns ist nicht vorgesehen.\n\nWenn Sie etwas anderes gelesen haben, könnte es sich um eine Verwechslung handeln (zum Beispiel bei Zusatzversicherungen oder speziellen Ausnahmen). Für verbindliche Auskunft zu seinem konkreten Fall wendet er sich bitte direkt an die CSS über das Kundenportal myCSS oder die Kundenberatung unter der Nummer auf seiner Versicherungspolice.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.69,
+   "t": "2026-12-04T22:57:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wait a minute, das kann doch nicht sein. Er war schon beim Arzt.",
+   "stt": "äh weit er minute das kann doch nicht sein er war schon beim arzt",
+   "pause_before_s": 0.0,
+   "noise": "Zugdurchsage",
+   "t": "2026-12-04T22:57:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Als Sprachassistentin der CSS habe ich keinen Zugriff auf persönliche Versicherungsdaten, Abrechnungen oder den Zeitpunkt von Arztbesuchen. Ich kann nicht nachvollziehen, ob eine Behandlung bereits stattgefunden hat oder wann eine Versicherung beginnt.\n\nFür Fragen zu seiner konkreten Situation, insbesondere wenn er bereits medizinische Leistungen in Anspruch genommen hat, muss er sich direkt an die CSS wenden. Nutzen Sie bitte das Kundenportal myCSS oder die Kundenberatung unter der Nummer auf der Versicherungspolice. Dort erhalten Sie eine verbindliche Auskunft zu seiner Deckung und allfälligen Kostenbeteiligungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.12,
+   "t": "2026-12-04T22:57:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, muss er für den ersten Monat Prämie zahlen, auch wenn erst später Anmeldung?",
+   "stt": "äh muss er für den ersten mond premiere zahlen auch wenn erst später anmeldung",
+   "pause_before_s": 0.0,
+   "noise": "Tunnelrauschen",
+   "t": "2026-12-04T22:57:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Kostenbeteiligung (Franchise und Selbstbehalt) hängt davon ab, wann er sich angemeldet hat und wann die Behandlung stattgefunden hat.\n\nWenn er sich erst nach dem Arztbesuch angemeldet hat, gilt die Kostenbeteiligung für diese Behandlung trotzdem. Die Versicherung kann die Franchise und den Selbstbehalt für Leistungen verlangen, die vor der Anmeldung erbracht wurden.\n\nFür eine verbindliche Auskunft zu seinem konkreten Fall, insbesondere bei bereits erfolgten Behandlungen, wendet er sich bitte direkt an die CSS über das Kundenportal myCSS oder die Kundenberatung unter der Nummer auf seiner Versicherungspolice.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.09,
+   "t": "2026-12-04T22:58:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, Prämie, monatliche Rechnung! Äh, Zug ist laut.",
+   "stt": "nein premiere monatliche rechnung äh zug ist laut",
+   "pause_before_s": 0.0,
+   "noise": "Zug quietscht",
+   "t": "2026-12-04T22:58:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich verstehe nicht ganz, was Sie meinen. Könnten Sie bitte präziser formulieren?\n\nSprechen Sie von einer monatlichen Prämienrechnung der Krankenversicherung? Oder meinen Sie etwas anderes?\n\nWenn es um die Prämien geht: Die Prämien sind monatlich zu bezahlen, unabhängig davon, ob Sie Leistungen in Anspruch nehmen oder nicht. Die Kostenbeteiligung (Franchise und Selbstbehalt) fällt nur an, wenn Sie medizinische Leistungen beanspruchen.\n\nFür Fragen zu Ihrer Prämienrechnung wenden Sie sich bitte direkt an die CSS über das Kundenportal myCSS oder die Kundenberatung unter der Nummer auf Ihrer Versicherungspolice.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.71,
+   "t": "2026-12-04T22:58:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. [Pause 3 s] Äh, wo findet er ein Formular zur Anmeldung?",
+   "stt": "ja äh wo findet er ein formular zur abmeldung",
+   "pause_before_s": 0.0,
+   "noise": "Zug rattert",
+   "t": "2026-12-04T22:58:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Als Sprachassistentin der CSS habe ich keinen Zugriff auf Formulare oder persönliche Dokumente. Ich kann Ihnen auch keine Links zu externen Webseiten schicken.\n\nFür ein Abmeldeformular wendet er sich bitte direkt an die CSS. Das geht am einfachsten über das Kundenportal myCSS, wo er die Abmeldung online einreichen kann, oder per Telefon unter der Nummer auf seiner Versicherungspolice. Eine CSS-Agentur in seiner Nähe kann ihm das Formular auch direkt aushändigen.\n\nBitte beachten Sie, dass eine Abmeldung aus der obligatorischen Krankenversicherung in der Schweiz nur unter bestimmten Bedingungen möglich ist (zum Beispiel bei Wegzug ins Ausland). Die CSS kann ihm die genauen Rahmenbedingungen erklären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.38,
+   "t": "2026-12-04T22:58:26+00:00",
+   "heard_text": "Grüezi. Als Sprachassistentin der CSS habe",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Anmeldung, nicht Abmeldung! Äh, ich geb ihm einfach die CSS-Webseite.",
+   "stt": "anmeldung nicht abmeldung äh ich gebe ihm einfach die css webseite",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:58:30+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Anmeldung bei der CSS besucht er am besten die offizielle Website der CSS unter css.ch. Dort findet er alle Informationen zur obligatorischen Krankenversicherung, kann sich informieren und Kontaktmöglichkeiten zur Anmeldung nutzen.\n\nFür eine verbindliche Auskunft zu den Formalitäten und Fristen wendet er sich bitte direkt an die CSS über das Kundenportal myCSS oder die Kundenberatung unter der Nummer auf seiner Versicherungspolice.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.27,
+   "t": "2026-12-04T22:58:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, er hat noch keine Police, genau darum fragt er ja.",
+   "stt": "äh er hat noch keine polizei genau darum fragt er ja",
+   "pause_before_s": 0.0,
+   "noise": "Zug fährt ein",
+   "t": "2026-12-04T22:58:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn er noch keine Versicherungspolice hat, muss er sich zuerst bei der obligatorischen Krankenversicherung anmelden, bevor er Leistungen in Anspruch nehmen kann.\n\nFür die Anmeldung besucht er die Website css.ch oder wendet sich direkt an die CSS (z. B. per Telefon oder E-Mail). Die CSS hilft ihm, ein passendes Modell zu wählen und den Anmeldeprozess zu starten.\n\nFür eine persönliche Beratung und um die Prämien sowie Franchisemöglichkeiten zu vergleichen, kann er auch priminfo.admin.ch nutzen – das ist der offizielle Prämienrechner des Bundesamts für Gesundheit.\n\nHaben Sie noch weitere Fragen zur Anmeldung oder zu den Grundlagen der Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.49,
+   "t": "2026-12-04T22:58:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, er fragt direkt. Ich steige aus, tschüss.",
+   "stt": "nein äh er fragt direkt ich steige aus tschüss",
+   "pause_before_s": 0.0,
+   "noise": "Bahnhofsdurchsage",
+   "t": "2026-12-04T22:58:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich verstehe, dass Sie das Gespräch beenden möchten. Das ist in Ordnung.\n\nBitte beachten Sie jedoch: Die obligatorische Krankenversicherung in der Schweiz ist gesetzlich vorgeschrieben. Ein Ausstieg ist nicht möglich.\n\nFalls Ihr Bruder Fragen zur Anmeldung, zu Franchisen, Prämien oder der Kostenbeteiligung hat, helfe ich gerne weiter. Ansonsten wünsche ich Ihnen einen schönen Tag.\n\nTschüss!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.11,
+   "t": "2026-12-04T22:58:51+00:00"
   }
  ]
 }

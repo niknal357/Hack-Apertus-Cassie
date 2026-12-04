@@ -1,0 +1,136 @@
+{
+ "conv_id": "P074-c27",
+ "persona_id": "P074",
+ "scenario": "Zahnunfall und unklare Zuständigkeit nach Rückkehr",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:58:36+00:00",
+ "ended": "2026-12-04T22:59:26+00:00",
+ "labels": {
+  "szenario": "Daniel fragt nach der Deckung eines Zahnschadens durch einen Stein im Brot und wird wütend.",
+  "edge_cases": [
+   "beleidigung",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "beleidigung",
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Lehnt Unfall trotz ungewöhnlichem Fremdkörper kategorisch ab und verwechselt Deckung mit Kostenbeteiligung; Unfallzuständigkeit bei Arbeitslosigkeit ungeklärt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:58:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, beim Essen ist ein Zahn abgebrochen. Zahlt die Grundversicherung?",
+   "stt": "äh beim essen ist ein zahn abgebrochen zahlt die grundversicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:58:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Zahnbehandlung wird von der Grundversicherung nur übernommen, wenn die Behandlung medizinisch notwendig ist – zum Beispiel bei einer Verletzung, einer Infektion oder einer Erkrankung des Zahnes oder des Kiefers. Ein abgebrochener Zahn allein ist meist kein medizinischer Notfall, der automatisch von der Grundversicherung bezahlt wird.\n\nOb die Kosten übernommen werden, hängt von der konkreten Situation und der Behandlung ab. Für eine verbindliche Auskunft wenden Sie sich bitte an Ihre CSS-Versicherung oder eine Zahnärztin bzw. einen Zahnarzt. Diese prüfen anhand Ihrer Versicherungspolice und der medizinischen Notwendigkeit, welche Leistungen gedeckt sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.72,
+   "t": "2026-12-04T22:58:45+00:00",
+   "heard_text": "Eine Zahnbehandlung wird von der Grundversicherung nur übernommen, wenn",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, da war ein Stein im Brot. Zählt das als Unfall?",
+   "stt": "äh da war ein stein im brot zählt das als unfall",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:58:50+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Ein abgebrochener Zahn beim Essen gilt nicht als Unfall. Die Grundversicherung übernimmt die Kosten nur bei Unfällen (plötzlich, ungewöhnlich, von aussen einwirkende Gewalt). Für einen abgebrochenen Zahn beim Essen musst du die Kostenbeteiligung (Franchise, Selbstbehalt) bezahlen. Für eine genaue Berechnung benötige ich den Rechnungsbetrag und deine gewählte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.81,
+   "t": "2026-12-04T22:58:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh [Pause 2 s] ein Stein im Brot ist doch ungewöhnlich. Wieso einfach nein?",
+   "stt": "äh ein stein im brot ist doch ungewöhnlich wieso einfach nein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:58:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ein Stein im Brot ist zwar ärgerlich, aber rechtlich kein Unfall. Ein Unfall liegt vor, wenn ein ungewöhnlicher äusserer Faktor auf den Körper einwirkt (z. B. Sturz, Schlag). Beim Essen ist das Kauen eine normale, alltägliche Tätigkeit. Deshalb gilt ein abgebrochener Zahn durch einen Stein im Brot nicht als Unfall. Die Grundversicherung übernimmt die Behandlung nicht automatisch; du musst die Kostenbeteiligung (Franchise, Selbstbehalt) bezahlen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.4,
+   "t": "2026-12-04T22:59:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Scheissroboter, das kann doch nur jemand prüfen, der den Fall kennt.",
+   "stt": "scheissroboter das kann doch nur jemand prüfen der den fall kennt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:59:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin eine KI und kann nur nach den geltenden Regeln und gesetzlichen Definitionen antworten. Ein Unfall liegt nach KVG nur vor, wenn ein ungewöhnlicher äusserer Faktor auf den Körper einwirkt. Beim Essen ist das Kauen eine normale Tätigkeit; ein Stein im Brot macht den Vorgang nicht zu einem Unfall. Ob ein Zahnschaden versichert ist, hängt allein von dieser Definition ab – nicht von meiner Meinung. Für eine Prüfung deines konkreten Falls braucht es eine menschliche Fachperson. Möchtest du wissen, wie die Kostenbeteiligung bei einer Zahnbehandlung allgemein funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.65,
+   "t": "2026-12-04T22:59:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, wo melde ich das denn? Ich bin noch arbeitslos.",
+   "stt": "nein äh wo melde ich das denn ich bin noch arbeitslos",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:59:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf persönliche Daten oder Versicherungsverträge. Gib hier bitte keine Versichertennummer oder AHV-Nummer an.\n\nFür deine Situation:\n- Melde Zahnschäden deiner CSS-Versicherung über das Kundenportal myCSS oder per Telefon.\n- Die CSS prüft dann anhand deiner Police und der Rechnung, ob eine Kostenbeteiligung anfällt.\n- Als arbeitsloser Versicherter gelten für dich die gleichen Regeln wie für alle anderen: Franchise und Selbstbehalt müssen zuerst von dir getragen werden.\n\nMöchtest du wissen, wie du im myCSS-Portal deine Rechnungen einreichst?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.93,
+   "t": "2026-12-04T22:59:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich prüfe zuerst wer zuständig ist. Auf Wiederhören.",
+   "stt": "äh ich prüfe zuerst wer zuständig ist auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:59:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören. Wenn Sie Fragen zur Versicherung haben, sind wir für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.73,
+   "t": "2026-12-04T22:59:21+00:00"
+  }
+ ]
+}

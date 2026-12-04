@@ -6,8 +6,26 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T22:57:09+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T22:58:32+00:00",
+ "labels": {
+  "szenario": "Daniel und seine Sozialarbeiterin fragen nach einer auf Prämien beschränkten Vollmacht.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "pause",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "personendaten",
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Widerspricht sich zu Vollmacht und Einverständnis und behauptet konkrete CSS-Prozesse ohne Prüfung; fragt nach Fehlverständnis mehrfach vorbei."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -67,6 +85,119 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.96,
    "t": "2026-12-04T22:57:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh [Pause 2 s] eben sagten Sie keine Vollmacht. Muss die schriftlich sein?",
+   "stt": "äh eben sagten sie keine vollmacht muss die schriftlich sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:57:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Vollmacht muss nicht zwingend schriftlich sein, aber sie muss eindeutig und nachweisbar sein. Oft reicht eine mündliche Vollmacht am Telefon, wenn Sie persönlich anwesend sind und sich ausweisen können. Für eine spätere Nachprüfung ist jedoch eine schriftliche Vollmacht sicherer. Wichtig ist, dass die Vollmacht genau definiert, welche Bereiche abgedeckt sind (zum Beispiel \"Auskunft über Prämien und Franchise\"). Ohne Vollmacht und ohne Ihre Versichertennummer kann die CSS keine Auskünfte geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.87,
+   "t": "2026-12-04T22:57:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:57:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt, Prämien oder zur Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.87,
+   "t": "2026-12-04T22:57:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, sie kommt gerade. Sie redet lieber Englisch: can I call for him?",
+   "stt": "ja äh sie kommt gerade sie redet lieber englisch kenn ei kol for him",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:57:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe nur Hochdeutsch und Schweizerdeutsch. Ich kann kein Englisch. Bitte formulieren Sie Ihre Frage auf Deutsch, dann helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.71,
+   "t": "2026-12-04T22:57:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[zurück am Telefon:] Äh, sie fragt ob sie für mich anrufen darf, wenn ich daneben bin.",
+   "stt": "zurück am telefon äh sie fragt ob sie für mich anrufen darf wenn ich daneben bin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:57:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist möglich, aber sie muss sich ausweisen und eine Vollmacht haben. Ohne Ihre Versichertennummer und ohne Nachweis Ihrer Identität kann die CSS keine Auskünfte geben, auch nicht im Namen einer Drittperson. Am besten ist, Sie sind persönlich am Telefon oder Ihre Sozialarbeiterin hat eine schriftliche Vollmacht bei sich. Dann kann sie bei der CSS anrufen und für Sie nachfragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.66,
+   "t": "2026-12-04T22:58:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich will nur, dass sie Prämien sieht, nicht Diagnosen. Kann man das eingrenzen?",
+   "stt": "äh ich will nur dass sie premieren sieht nicht diagnosen kann man das eingrenzen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:58:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf Ihre persönlichen Versicherungsdaten, Prämienrechnungen oder Diagnosen. Ich kann keine Abfragen tätigen. Wenn Sie wissen möchten, wie sich eine Franchise auf Ihre Prämie auswirkt oder wie der Selbstbehalt berechnet wird, helfe ich gerne mit allgemeinen Informationen. Für Ihre konkreten Prämien und Abrechnungen wenden Sie sich bitte direkt an die CSS mit Ihrer Versichertennummer oder über myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.59,
+   "t": "2026-12-04T22:58:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein äh, nicht abfragen. Ich will wissen, ob Vollmacht nur Prämien umfasst.",
+   "stt": "nein äh nicht abfragen ich will wissen ob vollmacht nur premieren umfasst",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:58:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Vollmacht muss nicht alles umfassen, sie kann genau abgegrenzt werden. Sie können eine Vollmacht ausstellen, die explizit nur die Einsicht in Prämieninformationen und allgemeine Versicherungsfragen erlaubt. Sie können zum Beispiel schreiben: «Ich ermächtige [Name der Sozialarbeiterin] dazu, bei der CSS Auskunft über meine Prämienhöhe, meine gewählte Franchise und allgemeine Fragen zur Grundversicherung einzuholen.» Ohne eine solche Formulierung und ohne Versichertennummer kann die CSS keine Auskünfte geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.75,
+   "t": "2026-12-04T22:58:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, wir fragen CSS nach ihrem Formular. Danke.",
+   "stt": "gut äh wir fragen ces es nach ihrem formular danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:58:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann Ihnen kein Formular der CSS hier senden oder aushändigen. Ich habe keinen Zugriff auf Dokumente oder Downloads. Für ein Vollmachtsformular wenden Sie sich bitte direkt an die CSS-Kundenberatung, zum Beispiel telefonisch unter der Nummer 058 860 00 00 oder in Ihrer nächstgelegenen Agentur. Dort erhalten Sie das offizielle Formular und Unterstützung bei der Ausgestaltung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.36,
+   "t": "2026-12-04T22:58:26+00:00"
   }
  ]
 }

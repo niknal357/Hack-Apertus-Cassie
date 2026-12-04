@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T22:56:43+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T22:57:53+00:00",
+ "labels": {
+  "szenario": "Grenzgänger fragt nach Hausarztwechsel und verwendet einen französischen Begriff.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause",
+   "stt_wortfehler",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Erfindet nach dem STT-Fehler ein Modell Medizin Treu und behauptet zuerst pauschal, jede Praxis sei möglich, korrigiert dies nach Nachfrage."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -96,6 +112,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 6.03,
    "t": "2026-12-04T22:57:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Auch beim eingeschränkten Hausarztmodell? Äh, da bin ich nicht sicher.",
+   "stt": "auch beim eingeschränkten hausarztmodell äh da bin ich nicht sicher",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:57:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Beim eingeschränkten Hausarztmodell ist die Auswahl der Ärztinnen und Ärzte meist auf ein bestimmtes Netzwerk beschränkt. Sie können nicht frei jede Praxis wählen, sondern müssen aus einer vorgegebenen Liste oder einem definierten Netzwerk auswählen.\n\nOb eine bestimmte Praxis in Ihrem Netzwerk enthalten ist, finden Sie in Ihrer Police oder im Kundenportal myCSS. Ich habe keinen Zugriff auf diese Daten.\n\nBitte prüfen Sie dort oder rufen Sie die CSS-Kundenberatung an, um zu sehen, welche Ärzte Sie unter Ihrem eingeschränkten Hausarztmodell aufsuchen dürfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.29,
+   "t": "2026-12-04T22:57:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also doch eine Liste. Äh, gut, ich frage nach meinem Modell. Merci.",
+   "stt": "also doch eine liste äh gut ich frage nach meinem modell merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:57:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Das ist ein guter Plan. Fragen Sie die neue Praxis direkt, ob sie Ihr Versicherungsmodell (zum Beispiel das eingeschränkte Hausarztmodell) akzeptiert und ob sie in Ihrem Netzwerk ist.\n\nFür verbindliche Details zu Ihrem Vertrag, den Fristen und den konkreten Praxen in Ihrem Netzwerk wenden Sie sich bitte an die CSS-Kundenberatung oder schauen in myCSS.\n\nIch wünsche Ihnen viel Erfolg beim Finden einer passenden Praxis.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.55,
+   "t": "2026-12-04T22:57:47+00:00"
   }
  ]
 }
