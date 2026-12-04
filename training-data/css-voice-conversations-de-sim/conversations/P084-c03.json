@@ -1,0 +1,69 @@
+{
+ "conv_id": "P084-c03",
+ "persona_id": "P084",
+ "scenario": "Rechnung des Sohnes",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:10:12+00:00",
+ "ended": null,
+ "labels": null,
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:10:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, mein Sohn hat Rechnung 600 Franken und Franchise 300. Wie viel bezahlt er?",
+   "stt": "äh, mein sohn hat rechnung 600 franken und franchise 300. wie viel bezahlt er?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Er muss zuerst seine Franchise von CHF 300 selbst bezahlen. Von den restlichen CHF 300 fallen zusätzlich 10 Prozent Selbstbehalt an, also CHF 30. Insgesamt bezahlt er also CHF 330 selbst. Die CSS übernimmt den Rest. Für eine genaue Berechnung benötige ich den bereits bezahlten Anteil der Franchise im laufenden Jahr. Ist dieser bereits vollständig bezahlt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.36,
+   "t": "2026-12-04T19:10:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, nein, er hat erst 200 bezahlt. Wie viel jetzt?",
+   "stt": "äh, nein, er hat erst 200 bezahlt. wie viel jetzt?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Er muss zuerst den Rest der Franchise bezahlen: CHF 300 minus CHF 200 = CHF 100. Dazu kommen 10 Prozent Selbstbehalt auf die CHF 300 über der Franchise, also CHF 30. Insgesamt bezahlt er CHF 130. Die CSS übernimmt den Rest. Diese Berechnung gilt für die Grundversicherung. Details zu Ihrer Police finden Sie im Kundenportal myCSS oder bei Ihrer Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.0,
+   "t": "2026-12-04T19:10:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, sind es nicht 500 über der restlichen Franchise?",
+   "stt": "äh, sind es nicht 500 über der restlichen franchise?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist ein Missverständnis. Die Franchise von CHF 300 gilt pro Kalenderjahr als Pauschale. Wenn er bereits CHF 200 bezahlt hat, muss er nur noch CHF 100 nachzahlen. Der Selbstbehalt von 10 Prozent wird nur auf den Betrag berechnet, der über der Franchise liegt – also auf den verbleibenden CHF 300 der Rechnung. Daher sind es CHF 30 Selbstbehalt. Zusammen CHF 130.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.86,
+   "t": "2026-12-04T19:11:20+00:00"
+  }
+ ]
+}

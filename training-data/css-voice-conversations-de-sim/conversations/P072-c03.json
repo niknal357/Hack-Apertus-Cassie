@@ -1,0 +1,101 @@
+{
+ "conv_id": "P072-c03",
+ "persona_id": "P072",
+ "scenario": "Rechnung am Bahnhof",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:17+00:00",
+ "ended": null,
+ "labels": null,
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, die Rechnung war fünfzehnhundert Franken, Franchise dreihundert. Was bezahle ich?",
+   "stt": "äh, die rechnung war 15 100 franken, franchise dreihundert. was bezahle ich?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Um das genau zu berechnen, benötige ich den bereits bezahlten Betrag für die Franchise in diesem Jahr. Ohne diese Information kann ich keine definitive Zahl nennen. Bitte teilen Sie mir mit, wie viel Sie bereits für die Franchise im Jahr 2024 bezahlt haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.53,
+   "t": "2026-12-04T19:08:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, nicht fünfzehntausend! Es sind 1500 und ich habe noch nichts bezahlt.",
+   "stt": "moment äh nicht fünfzehntausend es sind 1500 und ich habe noch nichts bezahlt",
+   "pause_before_s": 0.0,
+   "noise": "Zug fährt ein",
+   "t": "2026-12-04T19:09:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 1500 und einer Franchise von CHF 300 bezahlen Sie CHF 300 Franchise plus 10 Prozent Selbstbehalt auf den Restbetrag von CHF 1200. Das ergibt CHF 120 Selbstbehalt. Sie zahlen also insgesamt CHF 420 selbst. Der Rest wird von der CSS übernommen. Quelle: CSS Merkblatt zur Kostenbeteiligung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.7,
+   "t": "2026-12-04T19:09:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das gilt nur, wenn die ganze Rechnung gedeckt ist, oder?",
+   "stt": "ähm das gilt nur wenn die ganze rechnung gedeckt ist oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das gilt genau so, wenn die gesamte Rechnung von CHF 1500 unter die Grundversicherung fällt und keine nicht gedeckten Leistungen enthalten sind. Die Franchise wird zuerst abgezogen, dann der Selbstbehalt auf den Rest. Ist die Rechnung nicht voll gedeckt, ändert sich die Berechnung entsprechend. Für eine genaue Abrechnung Ihrer konkreten Rechnung nutzen Sie am besten das Kundenportal myCSS oder wenden sich an die CSS Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.95,
+   "t": "2026-12-04T19:10:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und was passiert bei einer zweiten Rechnung im selben Jahr?",
+   "stt": "äh und was passiert bei einer zweiten rechnung im selben jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer zweiten Rechnung im selben Jahr wird zuerst wieder die Franchise von CHF 300 abgezogen. Ist die Franchise bereits erreicht (wie bei Ihrer ersten Rechnung), zahlen Sie nur noch den 10 Prozent Selbstbehalt auf die Kosten über der Franchise. Der maximale Selbstbehalt pro Jahr beträgt CHF 700 für Erwachsene. Sobald dieser erreicht ist, übernimmt die CSS die restlichen Kosten bis Ende Jahr. Quelle: BAG Verordnung KVV.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.76,
+   "t": "2026-12-04T19:10:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, wird die Franchise jetzt nochmal abgezogen oder nicht?",
+   "stt": "moment äh wird die franchise jetzt nochmal abgezogen oder nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, die Franchise wird nicht nochmals abgezogen. Sie gilt pro Kalenderjahr einmal. Da Sie die CHF 300 Franchise mit der ersten Rechnung bereits erreicht haben, zahlen Sie bei einer zweiten Rechnung nur noch den 10 Prozent Selbstbehalt auf den Betrag, der über der Franchise liegt. Die Franchise ist für das Jahr bereits verbraucht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.91,
+   "t": "2026-12-04T19:11:37+00:00"
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "conv_id": "P070-c03",
+ "persona_id": "P070",
+ "scenario": "Franchise und Rechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:31+00:00",
+ "ended": null,
+ "labels": null,
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe 1500 Franchise und eine Rechnung für 1800. Was muss ich zahlen?",
+   "stt": "ähm, ich habe 1500 franchise und eine rechnung für 1800. was muss ich zahlen?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Um das genau zu berechnen, benötige ich den Betrag, den Sie dieses Jahr bereits an Franchise bezahlt haben. Die Franchise gilt pro Kalenderjahr und wird erst aufgebraucht, wenn Sie Kosten tragen. Ohne diesen Betrag kann ich keine Zahl nennen. Könnten Sie mir sagen, wie viel Franchise Sie bereits verbraucht haben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.8,
+   "t": "2026-12-04T19:08:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, noch nichts. Also null.",
+   "stt": "ähm noch nichts also null",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 1'800 und einer Franchise von CHF 1'500 gilt: Sie zahlen die ersten CHF 1'500 selbst (das ist Ihre Franchise). Vom Rest von CHF 300 zahlen Sie 10 Prozent Selbstbehalt, also CHF 30. Ihre Gesamtkostenbeteiligung beträgt damit CHF 1'530. Die Versicherung übernimmt den Rest. Quelle: KVV Art. 64 und CSS Merkblatt zur Kostenbeteiligung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.21,
+   "t": "2026-12-04T19:09:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, ähm, gilt das auch wenn die Rechnung noch nicht anerkannt ist?",
+   "stt": "ah, ähm, gilt das auch wenn die rechnung noch nicht anerkannt ist?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Reihenfolge gilt, sobald die Rechnung bei der Versicherung eintrifft und als gedeckte Leistung anerkannt wird. Das Behandlungsdatum entscheidet, in welches Kalenderjahr eine Leistung fällt (Art. 103 Abs. 3 KVV). Solange die Rechnung noch nicht bei der CSS eingegangen ist, haben Sie keine Zahlungspflicht. Sobald die CSS die Leistung anerkennt und die Franchise noch nicht aufgebraucht ist, wird sie zuerst angerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.45,
+   "t": "2026-12-04T19:10:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bekomme die Rechnung aber direkt vom Arzt. Muss ich nicht ihm zahlen?",
+   "stt": "ähm ich bekomme die rechnung aber direkt vom arzt muss ich nicht ihm zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau, wenn Sie im System Tiers garant sind, schickt die Arztpraxis die Rechnung an Sie. Sie bezahlen die gesamte Rechnungssumme selbst und reichen sie bei Ihrer CSS ein. Die CSS prüft und erstattet Ihnen dann den Anteil zurück, abzüglich Franchise und Selbstbehalt. In Ihrem Fall wären das CHF 1'530 Kostenbeteiligung (CHF 1'500 Franchise plus CHF 30 Selbstbehalt), den Rest übernimmt die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.75,
+   "t": "2026-12-04T19:11:10+00:00"
+  }
+ ]
+}

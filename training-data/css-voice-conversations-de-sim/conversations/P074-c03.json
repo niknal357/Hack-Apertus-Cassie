@@ -1,0 +1,101 @@
+{
+ "conv_id": "P074-c03",
+ "persona_id": "P074",
+ "scenario": "Rechnung nach Rückkehr",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:23+00:00",
+ "ended": null,
+ "labels": null,
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Rechnung 600 Franken und Franchise 300. Was bleibt an mir hängen?",
+   "stt": "ähm, rechnung 600 franken und franchise 300. was bleibt an mir hängen?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von 600 Franken und einer Franchise von 300 Franken zahlst du die ersten 300 Franken selbst. Von den restlichen 300 Franken übernimmt die Versicherung nichts, du zahlst 10 Prozent Selbstbehalt, also 30 Franken. Du trägst also insgesamt 330 Franken. Quelle: BAG (Reihenfolge Franchise zuerst, dann Selbstbehalt).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.06,
+   "t": "2026-12-04T19:08:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Moment, die Versicherung übernimmt nichts von den 300? Das passt doch nicht.",
+   "stt": "äh moment die versicherung übernimmt nichts von den 300 das passt doch nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, das passt nicht. Nach der Franchise von 300 Franken übernimmt die Versicherung den Rest, abzüglich des Selbstbehalts von 10 Prozent. Bei den verbleibenden 300 Franken zahlst du also 10 Prozent, also 30 Franken Selbstbehalt. Du bezahlst insgesamt 330 Franken. Die Versicherung übernimmt 270 Franken. Quelle: BAG (Reihenfolge: Franchise zuerst, dann Selbstbehalt).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.56,
+   "t": "2026-12-04T19:09:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, das war die erste Rechnung dieses Jahr. Gilt das Ergebnis dann?",
+   "stt": "okay ähm das war die erste rechnung dieses jahr gilt das ergebnis dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Das Ergebnis gilt für dieses Kalenderjahr. Die Franchise von 300 Franken ist damit aufgebraucht. Für alle weiteren Rechnungen dieses Jahres zahlst du nur noch den 10 Prozent Selbstbehalt, bis du maximal 700 Franken erreicht hast. Quelle: BAG (Franchise gilt pro Kalenderjahr).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.9,
+   "t": "2026-12-04T19:10:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und meine monatliche Prämie zählt nicht zu diesen 330?",
+   "stt": "ähm und meine monatliche prämie zählt nicht zu diesen 330",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Die monatliche Prämie ist unabhängig von deinen Gesundheitskosten. Du zahlst sie jeden Monat, auch wenn du keine Arztkosten hast. Die 330 Franken sind nur deine Kostenbeteiligung (Franchise plus Selbstbehalt), nicht die Prämie. Quelle: ch.ch (Prämie und Kostenbeteiligung sind nicht dasselbe).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.6,
+   "t": "2026-12-04T19:11:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, danke für die Korrektur.",
+   "stt": "gut ähm danke für die korrektur",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Wenn Sie noch weitere Fragen zu Franchise, Selbstbehalt oder Prämien haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.04,
+   "t": "2026-12-04T19:11:36+00:00"
+  }
+ ]
+}
