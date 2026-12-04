@@ -334,13 +334,25 @@ fi
 # ---------------------------------------------------------------- pipeline (Python) behind the backend (Java)
 SERVED="$(site_dir)"
 
-# Whether a service answers its health with "ok".
-answers() {  # answers <host> <port>
+# Wait for STT warm-up on the pipeline and for the normal health response on Java.
+answers() {  # answers <host> <port> [pipeline]
   "$PY" -c "
-import json, sys, urllib.request
+import json, sys, urllib.error, urllib.request
 host = '[' + sys.argv[1] + ']' if ':' in sys.argv[1] else sys.argv[1]
-with urllib.request.urlopen('http://' + host + ':' + sys.argv[2] + '/api/health', timeout=3) as r:
-    sys.exit(0 if json.load(r).get('status') == 'ok' else 1)" "$1" "$2" 2>/dev/null
+pipeline = sys.argv[3] == 'pipeline'
+route = '/api/ready' if pipeline else '/api/health'
+try:
+    response = urllib.request.urlopen('http://' + host + ':' + sys.argv[2] + route, timeout=3)
+except urllib.error.HTTPError as e:
+    if not (pipeline and e.code == 503):
+        raise
+    response = e
+with response:
+    state = json.load(response)
+if pipeline and state.get('stt_load_failed'):
+    sys.exit(2)
+available = not state['stt_loading'] if pipeline else state.get('status') == 'ok'
+sys.exit(0 if available else 1)" "$1" "$2" "${3:-}" 2>/dev/null
 }
 
 PIPELINE_PID=""
@@ -360,7 +372,11 @@ echo "   Java backend on $HOST:$PORT, Python pipeline on 127.0.0.1:$PIPELINE_POR
 FRONTEND=none "$PY" -m uvicorn main:app --host 127.0.0.1 --port "$PIPELINE_PORT" &
 PIPELINE_PID=$!
 # The page is served once the pipeline answers, as before: nobody opens a voice agent that cannot talk yet.
-until answers 127.0.0.1 "$PIPELINE_PORT"; do
+until answers 127.0.0.1 "$PIPELINE_PORT" pipeline; do
+  if [ "$?" -eq 2 ]; then
+    echo "The speech-to-text model failed to load (see above)." >&2
+    exit 1
+  fi
   if ! kill -0 "$PIPELINE_PID" 2>/dev/null; then
     echo "The pipeline stopped while starting (see above)." >&2
     exit 1

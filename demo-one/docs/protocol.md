@@ -4,7 +4,9 @@ Browser and Python service talk over one WebSocket at `/ws`. In the prototype (`
 
 This is **protocol v2**. It only adds messages and fields; a v1 client (one `audio` per utterance, no `final`) still works.
 
-There is one more HTTP route: `GET /api/health` returns `{"status": "ok", "engine": "harness"|"legacy", "models": {…}, "claude": true|false, "apertus_base": "…", "stt": "…"}`. Through the Java backend the answer also has `"backend": "java"`, and it is `503` with `"status": "down"` while the Python service is not running.
+`GET /api/health` returns `{"status": "ok", "engine": "harness"|"legacy", "models": {…}, "claude": true|false, "apertus_base": "…", "stt": "…"}`. Through the Java backend the answer also has `"backend": "java"`, and it is `503` with `"status": "down"` while the Python service is not running.
+
+The pipeline also exposes `GET /api/live` (200) and `GET /api/ready` (200 or 503, with individual checks and STT queue depth).
 
 ## Engines
 
@@ -15,7 +17,11 @@ The server has two engines behind one interface (`Engine` in `main.py`). The bro
 | `legacy` | The small model says a short thinking phrase, the large model answers from the knowledge base; amounts in code | German spoken in the connection's dialect by css-tts (WAV), other languages captions only. With `TTS=elevenlabs`: Standard German, French, Italian or English (ElevenLabs, MP3) |
 | `harness` | `css_harness` (Samuel's harness) through `bridge.py`; the 70B works in Standard German, code calculates, checks run | Only dialect: prepared dialect sentences or translated ones, css-tts voice (WAV), Piper while that service does not answer or with `TTS=piper` |
 
-If `bridge.py` cannot be loaded or the harness engine cannot start, the server says so with an `error` and answers with `legacy`.
+If the harness cannot start, the server sends `error` with code `engine_unavailable` and closes with 1011. Set `ENGINE_FALLBACK=legacy` to have the legacy engine take over.
+
+The Java handshake supplies `X-Voicebot-Call-Id` for log correlation and can supply `X-Voicebot-Profile-Token` for the caller. This token overrides the browser's profile, including later config updates. With `ALLOW_CLIENT_CONTROLS=0` the server chooses the engine, mode and profile. The dialect stays selectable.
+
+A malformed message produces an `invalid_message` error. Eight consecutive malformed messages close the connection with 1003. Rendering the `hello` response runs in the background while the server continues receiving messages.
 
 ## Turns
 
@@ -49,7 +55,7 @@ If the caller goes on after a snapshot, the browser sends `resume`, and at the n
 | `config` | `mode` (`claude` / `apertus`), `engine?` (`legacy` / `harness`), `dialect?` (`ag be bs gr lu sg vs zh`), `profile_token?` | Engine, caller dialect and myCSS demo profile for this connection (`profile_token`: the name of a synthetic customer logs them in, `null` logs out, and either starts the conversation anew; left out, the server's `PROFILE` applies). Sent on every connect and on every change. The server answers `ready`; a harness engine then sends `fillers`. A new dialect keeps the conversation (`set_dialect`) |
 | `hello` | | Sent once after the start tap. The server answers with `intro` |
 | `audio` | `turn`, `mime` (`audio/wav`), `data` (base64, 16 kHz mono 16-bit WAV), `final?` (default `true`) | `final: false`: speculative snapshot of the utterance so far. The server transcribes it; the engine may read, **nothing is spoken before `commit`**. `final: true`: the whole utterance, the turn runs. A newer `audio` drops a transcription that is still running |
-| `commit` | `turn` | The turn is confirmed and the last snapshot was the whole utterance. The server waits for that snapshot's transcript, then the engine answers. The legacy engine answers the last snapshot's text |
+| `commit` | `turn` | The turn is confirmed and the last snapshot was the whole utterance. The server waits for that snapshot's transcript, then the engine answers. A failed recognition sends `stt_failed` and `done`. A snapshot dropped from a full queue sends `busy` and `done` at commit |
 | `resume` | `turn` | The caller spoke again after a snapshot: drop the speculative work. A later `audio` of the same turn replaces it |
 | `text` | `turn`, `text` | A typed question (DEV sheet, tests). Starts a turn |
 | `interrupt` | `turn`, `heard`, `spoken_ms` | The caller cut the answer of `turn` off. `heard` are the words of the `say` texts that had been played at full volume (dialect with the harness engine), `spoken_ms` the time spoken (fillers not counted). Cancels the turn; see [audio.md](audio.md#what-the-assistant-knows-after-a-cut) |
@@ -64,7 +70,7 @@ If the caller goes on after a snapshot, the browser sends `resume`, and at the n
 | `ready` | `modes`, `stt`, `tts`, `mode`, `engine`, `engines`, `dialect` | Sent on connect and after every `config`: the models, the speech services, the engine and dialect in use. Shown in the DEV sheet |
 | `fillers` | `dialect`, `clips: {kind: [{id, text, mime, audio}]}` | The dialect filler pack, sent after `ready` and after a dialect change (harness engine only). Kinds: `ack` ("mhm", "jo", at most 0.6 s), `think` ("Momänt, ich lueg"), `calc` ("Ich rechne das schnäll"), `handover`. The browser decodes it once |
 | `intro` | `text`, `audio` | The AI notice, spoken and shown after the start |
-| `transcript` | `turn`, `text`, `lang`, `final?` | What was understood, for the caption. Personal numbers are removed for the screen (`privacy.py`). Also sent for snapshots (`final: false`) |
+| `transcript` | `turn`, `text`, `lang`, `final?` | What was understood, for the caption. The caption uses the harness identifier filter, including IBANs and birth dates after a cue word. Also sent for snapshots (`final: false`) |
 | `endpoint` | `turn`, `hold_ms` | Suggested commit hold after a snapshot's transcript: 400 after a finished question, 900 when the sentence seems to go on ("und", "aber", "äh", a number at the end), else 550 |
 | `status` | `turn`, `step` (`listen`, `search`, `calc`, `answer`), `text` | What the assistant is doing, in the customer's language (screen only) |
 | `filler` | `turn`, `kind` | Play a filler of this kind now, if nothing is playing and no `say` of the turn has arrived |
@@ -72,7 +78,7 @@ If the caller goes on after a snapshot, the browser sends `resume`, and at the n
 | `cancel` | `turn`, `from_seq?`, `reason?` | Stop the turn's audio now. `reason: "late_guard"` (a late safety flag): drop queued sentences with `seq >= from_seq`, but **play** sentences of the turn that arrive after the cancel (the handover). No reason: drop everything of the turn, also what arrives later |
 | `ui` | `turn`, `replace`, `cards` | Pictures for the stage. `replace: true` replaces what is shown |
 | `done` | `turn` | The turn is finished |
-| `error` | `turn`, `message` | The turn failed; `done` follows. `turn: null` for connection-level errors (an engine that could not be loaded) |
+| `error` | `turn`, `message`, `code?` | A turn failure is followed by `done`. Connection-level errors carry `turn: null`. Pipeline codes include `invalid_message`, `engine_unavailable`, `stt_failed` and `busy`. |
 
 ## Rules in the browser
 

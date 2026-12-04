@@ -10,9 +10,13 @@ import asyncio
 import base64
 import contextlib
 import json
+import os
 import sys
 import time
 import types
+import threading
+from datetime import UTC, date, datetime
+from unittest.mock import AsyncMock, patch
 
 from fastapi.testclient import TestClient
 
@@ -194,7 +198,7 @@ def _v2_flow():
 
 
 def test_harness_missing_falls_back_to_legacy():
-    with patched(None):  # import bridge -> ImportError
+    with patch.dict(os.environ, ENGINE_FALLBACK="legacy"), patched(None):  # import bridge -> ImportError
         with TestClient(main.app).websocket_connect("/ws") as ws:
             json.loads(ws.receive_text())
             ws.send_text(json.dumps({"type": "config", "mode": "apertus", "engine": "harness"}))
@@ -211,7 +215,7 @@ class FailingStart(StubEngine):
 
 def test_harness_start_failure_falls_back_to_legacy():
     calls.clear()
-    with patched(types.SimpleNamespace(
+    with patch.dict(os.environ, ENGINE_FALLBACK="legacy"), patched(types.SimpleNamespace(
             create_engine=lambda send, cfg: FailingStart(send, dialect=cfg["dialect"], mode="apertus"))):
         with TestClient(main.app).websocket_connect("/ws") as ws:
             json.loads(ws.receive_text())
@@ -317,11 +321,220 @@ def test_hold_ms():
     print("endpoint hold: ok")
 
 
+def test_invalid_frames_keep_call_until_limit():
+    with patched(None), TestClient(main.app).websocket_connect("/ws") as ws:
+        recv_until(ws, "ready")
+        for send in (lambda: ws.send_text("{"), lambda: ws.send_bytes(b"binary"), lambda: ws.send_json([]),
+                     lambda: ws.send_json({"type": "unknown"}), lambda: ws.send_json({"type": "commit", "turn": "x"}),
+                     lambda: ws.send_json({"type": "config", "mode": {}})):
+            send()
+            assert ws.receive_json()["code"] == "invalid_message"
+            ws.send_json({"type": "config"})
+            assert ws.receive_json()["type"] == "ready"
+        for i in range(main.MAX_BAD_FRAMES):
+            ws.send_json({"type": []})
+            assert ws.receive_json()["code"] == "invalid_message"
+        assert ws.receive()["code"] == 1003
+
+
+def test_start_failure_closes_without_fallback():
+    with patched(types.SimpleNamespace(create_engine=lambda send, cfg: FailingStart(send, dialect="be", mode="apertus")),
+                 engine="harness"), patch.dict(os.environ, ENGINE_FALLBACK=""):
+        with TestClient(main.app).websocket_connect("/ws") as ws:
+            assert recv_until(ws, "error")[-1]["code"] == "engine_unavailable"
+            assert ws.receive()["code"] == 1011
+
+
+def test_client_controls_and_trusted_header():
+    for allow, headers, expected in (("0", {}, "server"), ("0", {"X-Voicebot-Profile-Token": "trusted"}, "trusted"),
+                                     ("1", {"X-Voicebot-Profile-Token": "trusted"}, "trusted")):
+        calls.clear()
+        seen = []
+
+        def create(send, cfg):
+            seen.append(cfg["profile_token"])
+            return StubEngine(send, dialect=cfg["dialect"], mode="apertus")
+
+        with patch.dict(os.environ, ALLOW_CLIENT_CONTROLS=allow, MODE="claude"), patch.object(main, "claude", object()), \
+             patched(types.SimpleNamespace(create_engine=create), engine="harness", profile="server"):
+            with TestClient(main.app).websocket_connect("/ws", headers=headers) as ws:
+                assert recv_until(ws, "fillers")[0]["mode"] == "apertus"
+                ws.send_json({"type": "config", "engine": "legacy", "mode": "claude", "profile_token": "browser"})
+                ready = recv_until(ws, "ready")[-1]
+                assert ready["mode"] == ("claude" if allow == "1" else "apertus")
+                assert ready["engine"] == ("legacy" if allow == "1" else "harness")
+        assert seen == [expected] and not any(c[0] == "profile" for c in calls)
+    with patched(None), patch.dict(os.environ, MODE="claude"), patch.object(main, "claude", object()):
+        with TestClient(main.app).websocket_connect("/ws") as ws:
+            assert ws.receive_json()["mode"] == "claude"
+
+
+def test_intro_does_not_hold_up_config():
+    class Intro(StubEngine):
+        async def intro_audio(self, text):
+            await asyncio.sleep(0.2)
+            return ""
+
+    with patched(types.SimpleNamespace(create_engine=lambda send, cfg: Intro(send, dialect="be", mode="apertus")),
+                 engine="harness"), TestClient(main.app).websocket_connect("/ws") as ws:
+        recv_until(ws, "fillers")
+        ws.send_json({"type": "hello"})
+        ws.send_json({"type": "config"})
+        assert ws.receive_json()["type"] == "ready"
+        assert ws.receive_json()["type"] == "intro"
+
+
+def test_caption_hides_identifiers_before_engine():
+    calls.clear()
+    words = "Meine IBAN ist CH93 0076 2011 6238 5295 7. Geboren am 03.04.1980."
+    with patched(types.SimpleNamespace(create_engine=lambda send, cfg: StubEngine(send, dialect="be", mode="apertus")),
+                 engine="harness"), TestClient(main.app).websocket_connect("/ws") as ws:
+        recv_until(ws, "fillers")
+        ws.send_json({"type": "audio", "turn": 1, "final": False, "data": b64(words)})
+        caption = recv_until(ws, "transcript")[-1]["text"]
+        assert "CH93" not in caption and "0076" not in caption and "1980" not in caption
+        wait_for(lambda: ("transcript", 1, words, "de", False) in calls)
+
+
+def test_legacy_voice_sessions_can_speak_concurrently():
+    async def run():
+        entered = asyncio.Event()
+
+        async def render(text, lang, dialect):
+            if text == "first":
+                await asyncio.wait_for(entered.wait(), 1)
+            else:
+                entered.set()
+            return text
+
+        first, second = main.Session(None), main.Session(None)
+        with patch.object(main, "TTS", "css-tts"), patch.object(main, "speak", render):
+            assert await asyncio.gather(first.speak("first", "de"), second.speak("second", "de")) == ["first", "second"]
+    asyncio.run(run())
+
+
+def test_snapshot_failure_is_reported_once_on_commit():
+    calls.clear()
+    with patched(types.SimpleNamespace(create_engine=lambda send, cfg: StubEngine(send, dialect="be", mode="apertus")),
+                 engine="harness"), TestClient(main.app).websocket_connect("/ws") as ws:
+        recv_until(ws, "fillers")
+        ws.send_json({"type": "audio", "turn": 3, "final": False, "data": "?"})
+        ws.send_json({"type": "commit", "turn": 3})
+        frames = recv_until(ws, "done")
+        assert [m["type"] for m in frames] == ["error", "done"]
+        assert frames[0]["code"] == "stt_failed" and frames[0]["turn"] == 3
+        assert ("commit", 3) not in calls
+        ws.send_json({"type": "audio", "turn": 3, "final": False, "data": b64("retry")})
+        ws.send_json({"type": "commit", "turn": 3})
+        assert all(m["type"] != "error" for m in recv_until(ws, "done"))
+        assert ("commit", 3) in calls
+
+
+def test_stt_admission_orders_calls_and_drops_superseded_snapshots():
+    async def run():
+        entered, release = asyncio.Event(), asyncio.Event()
+        decoded = []
+        sent = []
+
+        async def stt(audio, mime):
+            decoded.append(audio.decode())
+            if audio == b"running":
+                entered.set()
+                await release.wait()
+            return audio.decode(), "de"
+
+        async def send(**frame):
+            sent.append(frame)
+
+        conns = [main.Connection(None) for _ in range(5)]
+        for c in conns:
+            c.engine, c.send = StubEngine(send, dialect="be", mode="apertus"), send
+
+        async def audio(i, words, final):
+            await conns[i].handle({"type": "audio", "turn": i, "final": final, "data": b64(words)})
+            await asyncio.sleep(0)
+
+        queue = main.STTDispatcher(1, 2)
+        with patch.object(main, "stt", stt), patch.object(main, "STT_QUEUE", queue):
+            await audio(0, "running", False)
+            await entered.wait()
+            await audio(1, "superseded", False)
+            await audio(1, "snapshot", False)
+            await audio(2, "final", True)
+            assert queue.depth == 2
+            await audio(3, "excess final", True)
+            assert [m["type"] for m in sent if m.get("turn") == 3] == ["status", "error", "done"]
+            assert next(m for m in sent if m["type"] == "error")["code"] == "busy"
+            await audio(4, "excess snapshot", False)
+            assert not any(m.get("turn") == 4 for m in sent)
+            await conns[4].commit(4)
+            assert next(m for m in sent if m.get("turn") == 4)["code"] == "busy"
+            release.set()
+            await asyncio.gather(*(c.stt_task for c in conns))
+        assert decoded == ["running", "final", "snapshot"] and queue.depth == 0
+    asyncio.run(asyncio.wait_for(run(), 3))
+
+
+def test_readiness_during_startup_and_dependency_failure():
+    loaded = threading.Event()
+    model = types.SimpleNamespace(name="mlx", device="test")
+    state = {"fewshot_loaded": True}
+    gateway = types.SimpleNamespace(available=lambda: True)
+    deps = types.SimpleNamespace(llm=types.SimpleNamespace(gateways=[gateway]))
+    bridge = types.SimpleNamespace(build_deps=lambda: deps, readiness=lambda: state)
+
+    def load():
+        assert loaded.wait(5)
+        return model
+
+    with patched(bridge, engine="harness"), patch.object(main, "load_whisper", load), \
+         patch.object(main, "STT", "local"), patch.object(main, "voice_available", AsyncMock(return_value=True)), \
+         patch.object(main, "close_shared", AsyncMock()) as close_shared:
+        with TestClient(main.app) as client:
+            try:
+                assert client.get("/api/live").json() == {"status": "live"}
+                cold = client.get("/api/ready")
+                assert cold.status_code == 503 and cold.json()["status"] == "not_ready"
+                assert cold.json()["stt_loading"] and not cold.json()["stt_loaded"]
+                assert set(client.get("/api/health").json()) == {"status", "models", "claude", "apertus_base", "stt", "engine"}
+                loaded.set()
+                wait_for(lambda: client.get("/api/ready").status_code == 200)
+                ready = client.get("/api/ready").json()
+                assert ready["status"] == "ready" and ready["stt_queue_depth"] == 0 and ready["stt_loaded"]
+                for field in ["fewshot_loaded", "gateway_configured", "voice_available", "harness_deps", "queue_available"]:
+                    assert ready[field]
+                state["fewshot_loaded"] = False
+                assert client.get("/api/ready").status_code == 503
+                state["fewshot_needed"] = False
+                assert client.get("/api/ready").status_code == 200
+                state["fewshot_loaded"] = state["fewshot_needed"] = True
+                deps.llm.gateways.clear()
+                assert client.get("/api/ready").json()["gateway_configured"] is False
+                deps.llm.gateways.append(gateway)
+                main.voice_available.return_value = False
+                assert client.get("/api/ready").status_code == 503
+                assert client.get("/api/live").status_code == 200
+            finally:
+                loaded.set()
+        close_shared.assert_awaited_once()
+        assert main.http.is_closed and main.whisper is None
+
+
+def test_legacy_deadlines_use_the_swiss_calendar_day():
+    async def run():
+        session = main.Session(AsyncMock())
+        session.alarm = AsyncMock(return_value=None)
+        session.say_fixed = AsyncMock()
+        instant = datetime(2026, 11, 30, 23, 30, tzinfo=UTC)
+        with patch("css_deps.clock.datetime") as time, patch.object(main, "change_reply", return_value=("de", [])) as reply:
+            time.now.side_effect = lambda tz: instant.astimezone(tz)
+            await session.run_turn(1, "Wann kann ich die Franchise ändern?", "de")
+            assert reply.call_args.args[2] == date(2026, 12, 1)
+    asyncio.run(run())
+
+
 if __name__ == "__main__":
-    test_hold_ms()
-    test_legacy_session_snapshot_rules()
-    test_v2_flow_with_stub_engine()
-    test_harness_missing_falls_back_to_legacy()
-    test_harness_start_failure_falls_back_to_legacy()
-    test_harness_is_the_default_engine()
-    test_profile_reaches_the_engine()
+    tests = [fn for name, fn in globals().items() if name.startswith("test_")]
+    for test in tests:
+        test()
+    print(f"{len(tests)} WebSocket checks passed")

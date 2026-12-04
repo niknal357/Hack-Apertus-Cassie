@@ -141,6 +141,24 @@ def test_split_long_cuts_at_quiet_points_and_keeps_everything():
     assert abs(len(parts[0]) - (22 * sr + sr // 10)) <= sr // 10  # cut inside the pause
 
 
+def test_snapshot_hashes_run_off_the_event_loop():
+    async def go():
+        inc, _ = make()
+        event_thread = threading.get_ident()
+        digest = inc.digest
+        threads = []
+
+        def record(samples):
+            threads.append(threading.get_ident())
+            return digest(samples)
+
+        inc.digest = record
+        await inc.transcribe(1, audio(2), snapshot=True)
+        await inc.transcribe(1, audio(3), snapshot=False)
+        assert len(threads) == 2 and event_thread not in threads
+    run(go())
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):
