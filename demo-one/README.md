@@ -7,7 +7,8 @@ A quick demo (built 4 Dec 2026, during the event) of a hands-free voice assistan
 - **Start:** after "Get Started" the assistant says and shows that it is an AI assistant giving general information; the notice then stays at the bottom.
 - **Hands-free:** voice activity detection in the browser, no push-to-talk. You can interrupt the assistant at any time (barge-in); it stops talking and listens.
 - **Audio modes** (DEV button, "Audio"):
-  - `Lautsprecher` (default): normal media mode, sound from the regular loudspeaker at media volume. The microphone runs without the phone's echo filter, so the app ignores its own voice itself: it listens in a short pause after each sentence, and a tap on the screen interrupts at once.
+  - `Lautsprecher` (default): normal media mode, sound from the regular loudspeaker at media volume. The microphone runs without the phone's echo filter, so the app tells its own voice from the user's itself (`frontend/src/app/services/echo-detector.ts`): it compares the microphone spectrum with what it is playing, learned during the spoken intro. When someone talks over it, it mutes at once and checks for about 0.3 s whether the voice goes on. If so, the answer is cut; if not, it resumes where it was. A tap on the screen interrupts at once.
+  - **What the assistant knows after a cut:** the phone reports the words that had been played and the time of the mute. The server keeps only that part in the conversation and tells the next answer that the rest was never heard.
   - `Anrufmodus`: the phone's echo filter is on, so you can talk over the assistant mid-sentence, but Android switches to call mode (call volume, call audio routing).
 - **Two layers per turn:**
   1. *Fast layer* (small model): answers at once with one kind sentence, no facts.

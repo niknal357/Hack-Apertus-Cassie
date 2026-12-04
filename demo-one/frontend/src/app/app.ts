@@ -39,7 +39,7 @@ export class App {
       case 'thinking':
         return 'Einen Moment…';
       case 'speaking':
-        return 'Spricht… Tippen oder in einer Pause sprechen unterbricht';
+        return 'Spricht… einfach dazwischenreden oder tippen';
       default:
         return 'Bereit — einfach sprechen';
     }

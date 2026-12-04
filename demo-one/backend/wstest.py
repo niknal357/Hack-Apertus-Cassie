@@ -27,4 +27,5 @@ async def main() -> None:
                 break
 
 
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows consoles default to cp1252
 asyncio.run(main())

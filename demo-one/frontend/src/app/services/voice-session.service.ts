@@ -12,6 +12,7 @@ import {
 } from '../models/protocol';
 import { arrayBufferToBase64, encodeWav16kMono } from '../utils/audio-wav';
 import { AudioPlaybackService } from './audio-playback.service';
+import { EchoDetector } from './echo-detector';
 
 const MODE_STORAGE_KEY = 'css_voice_demo_mode';
 const AUDIO_STORAGE_KEY = 'css_voice_demo_audio';
@@ -19,6 +20,21 @@ const MIN_UTTERANCE_SAMPLES = 4800; // 300 ms at 16 kHz
 const VAD_FRAME_SAMPLES = 512; // one Silero v5 frame = 32 ms at 16 kHz
 const ECHO_CLEAN_FRAMES = 3; // ~100 ms of clear speech in a pause counts as the user
 const ECHO_PRE_ROLL_FRAMES = 6; // ~190 ms kept before that point
+// Talking over the assistant in 'speaker' mode (see EchoDetector and trackTalkOver).
+const TALK_OVER_MIN_BANDS = 8; // frequency bands that neither echo nor room noise explain
+const TALK_OVER_FRAMES = 3; // ~100 ms of that before the output is muted
+const VERIFY_MIN_BANDS = 6;
+const VERIFY_HITS = 4; // ~130 ms of voice in the silence after muting confirms the user
+const VERIFY_WINDOW_FRAMES = 19; // ~600 ms to confirm, otherwise the answer resumes
+const RESUME_BACKOFF_MS = 250; // repeated after a wrong suspicion so no syllable is lost
+const TALK_OVER_GAP_MS = 120; // pause between sentences once talking over works
+
+/** What the user had heard of the assistant's answer when it was cut off. */
+interface HeardSnapshot {
+  turn: number | null;
+  text: string;
+  spokenMs: number;
+}
 
 /** 'speaker' = normal media playback on the loudspeaker; 'call' = phone call mode with echo cancellation. */
 export type AudioMode = 'speaker' | 'call';
@@ -102,6 +118,14 @@ export class VoiceSessionService implements OnDestroy {
   private cleanSpeechFrames = 0;
   private framesSinceClean: number | null = null;
 
+  // Talk-over state ('speaker' mode), see trackTalkOver.
+  private detector: EchoDetector | null = null;
+  private micNodes: AudioNode[] = [];
+  private talkOverStreak = 0;
+  private verify: { frames: number; hits: number; skip: number; heard: HeardSnapshot } | null = null;
+  private gapReduced = false;
+  private peakExcess = 0;
+
   private turnCounter = 0;
   private activeTurn: number | null = null;
   private serverDoneForTurn = true;
@@ -112,7 +136,9 @@ export class VoiceSessionService implements OnDestroy {
   private captionWordIdSeq = 0;
   private assistantCaptionTurn: number | null = null;
   private wordTimers: ReturnType<typeof setTimeout>[] = [];
-  private pendingChunkWords: { word: CaptionWord; turn: number }[] = [];
+  private pendingChunkWords: { word: CaptionWord; turn: number; atMs: number }[] = [];
+  private chunkStartedAt = 0;
+  private karaokePausedElapsed: number | null = null;
 
   constructor() {
     this.playback.onQueueIdle(() => {
@@ -122,6 +148,9 @@ export class VoiceSessionService implements OnDestroy {
     });
     this.playback.onStop(() => {
       this.clearWordTimers(false);
+      this.verify = null;
+      this.talkOverStreak = 0;
+      this.karaokePausedElapsed = null;
     });
   }
 
@@ -236,6 +265,7 @@ export class VoiceSessionService implements OnDestroy {
     }
 
     const turn = ++this.turnCounter;
+    this.playback.resetSpoken();
     this.activeTurn = turn;
     this.serverDoneForTurn = false;
     this.typedCaptionTurn = turn;
@@ -342,7 +372,7 @@ export class VoiceSessionService implements OnDestroy {
     const getMicStream = async (): Promise<MediaStream> => {
       const stream = pendingStream ?? (await requestMic());
       pendingStream = null;
-      return stream;
+      return callMode ? stream : this.attachEchoDetector(ctx, stream);
     };
 
     // vad-web is a CommonJS package: depending on the bundler the class sits on the
@@ -376,10 +406,12 @@ export class VoiceSessionService implements OnDestroy {
       getStream: getMicStream,
       resumeStream: getMicStream,
       onFrameProcessed: (probs, frame) => {
+        const excess = this.runDetector(probs.isSpeech);
         if (this.muted() || this.isIntroActive()) {
           this.micLevelSmoothed = 0;
           return;
         }
+        this.trackTalkOver(probs.isSpeech, excess);
         this.trackEchoGuard(probs.isSpeech);
         let sumSq = 0;
         for (let i = 0; i < frame.length; i++) {
@@ -463,6 +495,10 @@ export class VoiceSessionService implements OnDestroy {
     });
 
     this.vad = vad;
+    if (new URLSearchParams(location.search).has('debug')) {
+      // test hook: lets an automated browser test trigger a talk-over check by hand
+      (window as unknown as { __voice?: VoiceSessionService }).__voice = this;
+    }
     this.debugLog(
       `audio: mode=${this.audioMode()} echoMargin=${Math.round(this.echoMarginMs())}ms ` +
         `outputLatency=${Math.round(this.playback.outputLatencySec() * 1000)}ms`
@@ -511,6 +547,155 @@ export class VoiceSessionService implements OnDestroy {
     }
   }
 
+  /**
+   * Hooks the echo detector to the microphone. With ?echosim=<gain> in the address the assistant's
+   * own output is mixed into the microphone (150 ms late), to test without a real loudspeaker.
+   */
+  private attachEchoDetector(ctx: AudioContext, stream: MediaStream): MediaStream {
+    for (const node of this.micNodes) {
+      try {
+        node.disconnect();
+      } catch {
+        // Ignore
+      }
+    }
+    this.micNodes = [];
+    let micStream = stream;
+    try {
+      const simGain = Number(new URLSearchParams(location.search).get('echosim') ?? 0);
+      const tap = this.playback.getOutputTap();
+      if (simGain > 0 && tap) {
+        const mix = ctx.createMediaStreamDestination();
+        const rawMic = ctx.createMediaStreamSource(stream);
+        const delay = ctx.createDelay(1);
+        delay.delayTime.value = 0.15;
+        const gain = ctx.createGain();
+        gain.gain.value = simGain;
+        rawMic.connect(mix);
+        tap.connect(delay);
+        delay.connect(gain);
+        gain.connect(mix);
+        this.micNodes.push(mix, rawMic, delay, gain);
+        micStream = mix.stream;
+      }
+      const ref = this.playback.getReferenceAnalyser();
+      if (ref) {
+        const source = ctx.createMediaStreamSource(micStream);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = ref.fftSize;
+        analyser.smoothingTimeConstant = 0;
+        source.connect(analyser);
+        this.micNodes.push(source, analyser);
+        if (this.detector) {
+          this.detector.setMicAnalyser(analyser);
+        } else {
+          this.detector = new EchoDetector(ref, analyser, ctx.sampleRate);
+        }
+      }
+    } catch (err) {
+      console.warn('echo detector unavailable', err);
+      this.detector = null;
+    }
+    return micStream;
+  }
+
+  /** Feeds one microphone frame to the echo detector; returns the bands only a voice in the room explains. */
+  private runDetector(speechProb: number): number {
+    if (!this.detector) {
+      return 0;
+    }
+    const quiet = this.playback.quietForMs();
+    const learn =
+      quiet < 500 && !this.playback.isPaused() && this.verify === null && !this.isUserSpeaking();
+    const roomQuiet = quiet > 800 && speechProb < 0.2 && !this.isUserSpeaking();
+    const excess = this.detector.process(learn, roomQuiet);
+    if (!this.gapReduced && this.detector.calibrated()) {
+      this.gapReduced = true;
+      this.playback.setChunkGapMs(TALK_OVER_GAP_MS);
+      this.debugLog(`talk-over: ready (${this.detector.describe()})`);
+    }
+    return excess;
+  }
+
+  /**
+   * Talking over the assistant in 'speaker' mode, called for every 32 ms microphone frame.
+   * 1. While the assistant is audible, the echo detector reports sound that is neither our own
+   *    echo nor room noise. After ~100 ms of that plus speech, the output is muted at once.
+   * 2. In the silence that follows, the voice must go on. Then the answer is cut for good and the
+   *    server is told what had been heard up to the mute. If the voice does not go on, it was our
+   *    own echo: the answer resumes and the detector gets stricter.
+   */
+  private trackTalkOver(speechProb: number, excess: number): void {
+    const detector = this.detector;
+    if (!detector || !detector.calibrated()) {
+      return;
+    }
+    const v = this.verify;
+    if (v) {
+      v.frames++;
+      if (v.frames > v.skip && excess >= VERIFY_MIN_BANDS && speechProb >= 0.5) {
+        v.hits++;
+      }
+      if (v.hits >= VERIFY_HITS) {
+        if (this.segmentSuspect) {
+          // keep the user's part of the running speech segment, from the mute onwards
+          this.segmentSuspect = false;
+          this.framesSinceClean = v.frames + TALK_OVER_FRAMES;
+        }
+        this.cleanSpeechFrames = 0;
+        this.debugLog(`talk-over: confirmed, answer cut after ${v.heard.spokenMs} ms`);
+        this.triggerBargeIn(v.heard);
+      } else if (v.frames > v.skip + VERIFY_WINDOW_FRAMES) {
+        this.verify = null;
+        detector.falseAlarm();
+        this.isUserSpeaking.set(false);
+        this.playback.resume(RESUME_BACKOFF_MS / 1000);
+        this.resumeKaraoke(RESUME_BACKOFF_MS);
+        this.debugLog(`talk-over: own voice, resumed (${detector.describe()})`);
+      }
+      return;
+    }
+    const audible = this.playback.quietForMs() < this.echoMarginMs();
+    if (!audible || this.playback.isPaused() || !this.isTurnRunning()) {
+      this.talkOverStreak = 0;
+      return;
+    }
+    this.peakExcess = Math.max(this.peakExcess, excess);
+    if (excess >= TALK_OVER_MIN_BANDS && speechProb >= 0.5) {
+      this.talkOverStreak++;
+    } else {
+      this.talkOverStreak = 0;
+    }
+    if (this.talkOverStreak >= TALK_OVER_FRAMES) {
+      this.beginTalkOverCheck(excess);
+    }
+  }
+
+  /** Step 1 of trackTalkOver: mute at once, remember what was heard, then wait for the verdict. */
+  private beginTalkOverCheck(excess: number): void {
+    if (!this.detector || this.verify) {
+      return;
+    }
+    this.talkOverStreak = 0;
+    const heard = this.heardSnapshot();
+    this.playback.pause();
+    this.pauseKaraoke();
+    this.isUserSpeaking.set(true);
+    this.verify = { frames: 0, hits: 0, skip: this.detector.delay() + 2, heard };
+    this.debugLog(`talk-over: muted after ${heard.spokenMs} ms (${excess} bands), checking`);
+  }
+
+  /** The assistant's words the user has heard in the running turn (the word being spoken does not count). */
+  private heardSnapshot(): HeardSnapshot {
+    const state = this.captionState();
+    const own = state.role === 'assistant' && this.assistantCaptionTurn === this.activeTurn;
+    const words = own ? state.words.map((w) => w.text) : [];
+    if (words.length > 0 && this.pendingChunkWords.length > 0) {
+      words.pop();
+    }
+    return { turn: this.activeTurn, text: words.join(' '), spokenMs: this.playback.spokenMs() };
+  }
+
   /** Console plus server log, so behaviour on a phone can be read in backend/server.log. */
   private debugLog(message: string): void {
     console.log(message);
@@ -553,13 +738,18 @@ export class VoiceSessionService implements OnDestroy {
     );
   }
 
-  private triggerBargeIn(): void {
+  /**
+   * Stops the answer. The server gets the words heard so far and the time of the cut,
+   * so the assistant knows that everything after that point was never heard.
+   */
+  private triggerBargeIn(heard?: HeardSnapshot): void {
+    const snap = heard ?? this.heardSnapshot(); // before stopAll, which clears the captions' timers
     this.playback.stopAll();
     this.activeTurn = null;
     this.serverDoneForTurn = true;
     this.statusText.set(null);
     this.isThinking.set(false);
-    this.sendJson({ type: 'interrupt' });
+    this.sendJson({ type: 'interrupt', turn: snap.turn, heard: snap.text, spoken_ms: snap.spokenMs });
   }
 
   private sendAudioUtterance(samples: Float32Array): void {
@@ -570,6 +760,11 @@ export class VoiceSessionService implements OnDestroy {
     const wavBuffer = encodeWav16kMono(samples, 16000);
     const data = arrayBufferToBase64(wavBuffer);
     const turn = ++this.turnCounter;
+    this.playback.resetSpoken();
+    if (this.detector && this.audioMode() === 'speaker') {
+      this.debugLog(`talk-over: last answer peak ${this.peakExcess} bands (${this.detector.describe()})`);
+      this.peakExcess = 0;
+    }
 
     this.activeTurn = turn;
     this.serverDoneForTurn = false;
@@ -954,23 +1149,53 @@ export class VoiceSessionService implements OnDestroy {
 
     // Show first word immediately
     this.revealAssistantWord(wordObjs[0]);
+    this.chunkStartedAt = performance.now();
+    this.karaokePausedElapsed = null;
 
     let cumWeight = weights[0];
     for (let i = 1; i < wordObjs.length; i++) {
-      const word = wordObjs[i];
-      const delayMs = Math.round((cumWeight / totalWeight) * totalMs);
+      const pending = {
+        word: wordObjs[i],
+        turn,
+        atMs: Math.round((cumWeight / totalWeight) * totalMs),
+      };
       cumWeight += weights[i];
+      this.pendingChunkWords.push(pending);
+      this.scheduleWord(pending, pending.atMs);
+    }
+  }
 
-      this.pendingChunkWords.push({ word, turn });
-      const timer = setTimeout(() => {
-        this.wordTimers = this.wordTimers.filter((t) => t !== timer);
-        this.pendingChunkWords = this.pendingChunkWords.filter((p) => p.word.id !== word.id);
-        if (this.activeTurn !== turn || this.assistantCaptionTurn !== turn) {
-          return;
-        }
-        this.revealAssistantWord(word);
-      }, delayMs);
-      this.wordTimers.push(timer);
+  private scheduleWord(pending: { word: CaptionWord; turn: number; atMs: number }, delayMs: number): void {
+    const { word, turn } = pending;
+    const timer = setTimeout(() => {
+      this.wordTimers = this.wordTimers.filter((t) => t !== timer);
+      this.pendingChunkWords = this.pendingChunkWords.filter((p) => p.word.id !== word.id);
+      if (this.activeTurn !== turn || this.assistantCaptionTurn !== turn) {
+        return;
+      }
+      this.revealAssistantWord(word);
+    }, delayMs);
+    this.wordTimers.push(timer);
+  }
+
+  /** Freeze the word highlight together with the muted audio. */
+  private pauseKaraoke(): void {
+    for (const t of this.wordTimers) {
+      clearTimeout(t);
+    }
+    this.wordTimers = [];
+    this.karaokePausedElapsed = performance.now() - this.chunkStartedAt;
+  }
+
+  private resumeKaraoke(backoffMs: number): void {
+    if (this.karaokePausedElapsed === null) {
+      return;
+    }
+    const elapsed = Math.max(0, this.karaokePausedElapsed - backoffMs);
+    this.karaokePausedElapsed = null;
+    this.chunkStartedAt = performance.now() - elapsed;
+    for (const pending of [...this.pendingChunkWords]) {
+      this.scheduleWord(pending, Math.max(0, pending.atMs - elapsed));
     }
   }
 

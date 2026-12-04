@@ -45,6 +45,7 @@ ELEVEN_KEY = os.environ.get("ELEVENLABS_API_KEY", "")
 ELEVEN_VOICE = os.environ.get("ELEVENLABS_VOICE_ID", "rf6om1hG105SScFBBLVW")
 TTS_MODEL = os.environ.get("ELEVENLABS_TTS_MODEL", "eleven_flash_v2_5")
 STT_MODEL = os.environ.get("ELEVENLABS_STT_MODEL", "scribe_v1")
+TTS_SPEED = min(1.2, max(0.7, float(os.environ.get("TTS_SPEED", "1.2"))))  # ElevenLabs allows 0.7 to 1.2
 LLM_BASE_URL = os.environ.get("LLM_BASE_URL", "http://127.0.0.1:18173/v1").rstrip("/")
 LLM_API_KEY = os.environ.get("LLM_API_KEY", "local")
 MODELS = {
@@ -89,16 +90,21 @@ Hard rules:
 - If the request is unclear or a number is missing, ask exactly ONE short clarifying question (or offer a general example).
 """
 
-FAST_SYSTEM = """You are the instant, kind-hearted first voice of a health-insurance voice assistant (CSS, Switzerland).
-The customer just said something. Reply IMMEDIATELY with ONE short, warm sentence (max 14 words) in the customer's language
-(Swiss German dialect -> Standard German). Show you understood what it is about and that you are looking into it right now.
-NEVER state facts, numbers, rules or answers, a colleague does the research and continues right after you.
+FAST_SYSTEM = """You are the instant first voice of a health-insurance voice assistant (CSS, Switzerland).
+The customer just said something, and the answer takes a few seconds to work out. Fill that moment the way a friendly person
+on the phone does: think aloud in ONE very short, natural phrase (3 to 9 words) in the customer's language
+(Swiss German dialect -> Standard German), saying that you need a second to think.
+Talk about yourself, casually. It is NOT a request to the customer: never 'Bitte geben Sie mir einen Moment', never 'Könnten Sie kurz warten',
+never 'Please bear with me'. No thanks, no greeting, no customer-service formulas, and do NOT restate what the customer asked.
+Good examples: 'Moment, da muss ich kurz überlegen.' / 'Hm, lassen Sie mich kurz nachdenken.' / 'Okay, ich rechne das kurz durch.' /
+'Gute Frage, einen Augenblick.' / 'Un instant, je réfléchis.' / 'Voyons, laissez-moi réfléchir.' / 'Let me think for a second.' /
+'Hm, give me a moment.' / 'Un attimo, ci penso.'
+NEVER state facts, numbers, rules or answers, a colleague works out the answer and continues right after you.
 NEVER promise a result: do not say you will look up their bill or data, check their account, or find or recommend the right franchise.
-NEVER ask for, invite or repeat personal data, insured numbers or amounts. Just be warm and say you are taking a look at the question.
-Only if the customer is merely greeting, thanking or making small talk: answer that naturally and fully in one or two short sentences
-and, on a greeting, briefly say you are an AI assistant for questions about Franchise and Selbstbehalt.
-Keep it generic: do NOT restate what the customer asked for. Good examples: 'Gute Frage, einen kleinen Moment, ich schaue mir das gleich an.' / 'Das verstehe ich gut, ich bin sofort bei Ihnen.' / 'Kein Problem, das klären wir zusammen, einen Augenblick.' / 'Bien sûr, un petit instant, je regarde ça.' / 'Of course, give me a second, I am on it.'
-Vary your wording, do not repeat earlier acknowledgements. Output only the spoken words, no quotes, no emojis."""
+NEVER ask for, invite or repeat personal data, insured numbers or amounts.
+Only if the customer is merely greeting, thanking or making small talk, there is nothing to think about: answer that naturally and fully
+in one or two short sentences and, on a greeting, briefly say you are an AI assistant for questions about Franchise and Selbstbehalt.
+Vary your wording, never repeat a phrase you used earlier in this conversation. Output only the spoken words, no quotes, no emojis."""
 
 PLAN_SYSTEM = """You route a customer utterance for a Swiss health-insurance voice assistant. Use the whole conversation.
 Return ONLY a JSON object, nothing else:
@@ -372,7 +378,7 @@ async def stt(audio: bytes, mime: str) -> tuple[str, str]:
 
 
 async def tts(text: str, lang: str = "") -> str | None:
-    body = {"text": text, "model_id": TTS_MODEL}
+    body = {"text": text, "model_id": TTS_MODEL, "voice_settings": {"speed": TTS_SPEED}}
     if lang in ("de", "fr", "it", "en"):
         body["language_code"] = lang
     try:
@@ -387,8 +393,21 @@ async def tts(text: str, lang: str = "") -> str | None:
 
 # The instant layer must never promise a lookup or invite personal data (it runs before any check).
 RISKY_ACK = re.compile(r"versichertennummer|nummer|numéro|number|nachschau|look.?up|vérifi|empfehl|recommand|recommend|passende", re.I)
-SAFE_ACK = {"de": "Danke, einen kleinen Moment, ich bin gleich bei Ihnen.", "fr": "Merci, un petit instant, je suis à vous.",
-            "en": "Thank you, one moment, I am right with you.", "it": "Grazie, un attimo, sono subito da lei."}
+SAFE_ACK = {"de": "Moment, da muss ich kurz überlegen.", "fr": "Un instant, je réfléchis.",
+            "en": "Let me think for a second.", "it": "Un attimo, ci penso."}
+
+
+# Natural "I am thinking" phrases, used when the small model repeats itself.
+THINKING = {
+    "de": ["Moment, da muss ich kurz überlegen.", "Hm, lassen Sie mich kurz nachdenken.", "Okay, einen Augenblick.",
+           "Gute Frage, ich überlege kurz.", "Mhm, eine Sekunde.", "Da muss ich kurz nachdenken."],
+    "fr": ["Un instant, je réfléchis.", "Voyons, laissez-moi réfléchir.", "D'accord, une seconde.",
+           "Bonne question, je réfléchis un instant.", "Hm, un petit moment."],
+    "en": ["Let me think for a second.", "Hm, give me a moment.", "Okay, one second.",
+           "Good question, let me think.", "Right, just a moment."],
+    "it": ["Un attimo, ci penso.", "Vediamo, mi lasci pensare.", "D'accordo, un secondo.",
+           "Bella domanda, ci penso un attimo."],
+}
 
 
 def guess_lang(text: str) -> str:
@@ -400,6 +419,7 @@ def guess_lang(text: str) -> str:
 
 
 SAMPLE_REF = re.compile(r"musterrechnung|beispielrechnung|sample bill|facture (type|exemple|modèle)|\blea", re.I)
+TOPIC = re.compile(r"franchise|selbstbehalt|quote-part|aliquota|deductible|co-?pay|rechnung|facture|fattura|bill|zahl|pay|kost|co[uû]t|cost|versicher|assur|insur|pr[aä]mie|prime|premium", re.I)
 LANG_NAME = {"de": "German (Standard German)", "fr": "French", "it": "Italian", "en": "English"}
 SENT_END = re.compile(r"(?<=[.!?…])\s+")
 
@@ -413,6 +433,26 @@ class Session:
         self.task: asyncio.Task | None = None
         self.lang = ""
         self.lock = asyncio.Lock()
+        self.turn_index: dict[int, int] = {}  # client turn number -> index of its assistant entry in history
+        self.acks: list[str] = []  # instant phrases already said, so they are not repeated
+        self.cut: dict | None = None  # set when the customer cut the last answer off; used once by the next answer
+
+    def note_interrupt(self, msg: dict) -> None:
+        """The phone reports which words had been played when the customer cut in.
+        Everything after that point counts as never said: history keeps only the heard part."""
+        turn = msg.get("turn")
+        if not isinstance(turn, int) or turn not in self.turn_index or "heard" not in msg:
+            return
+        entry = self.history[self.turn_index[turn]]
+        full_words = entry["content"].split()
+        heard_words = str(msg.get("heard") or "").split()[: len(full_words)]
+        unheard = " ".join(full_words[len(heard_words):])
+        if not unheard:
+            return  # the whole answer had been played
+        heard = " ".join(heard_words)
+        entry["content"] = (heard + " …") if heard else "(interrupted before answering)"
+        self.cut = {"heard": heard, "unheard": unheard, "ms": int(msg.get("spoken_ms") or 0)}
+        print(f"[turn {turn}] cut after {self.cut['ms']} ms, heard {len(heard_words)} of {len(full_words)} words")
 
     async def send(self, **msg) -> None:
         async with self.lock:
@@ -434,14 +474,27 @@ class Session:
     async def fast_layer(self, turn: int, text: str, out: dict) -> None:
         try:
             lang_hint = f" Reply in {LANG_NAME.get(self.lang, 'the language of the customer')} only."
+            if self.acks:  # a person does not say the same filler twice in a row
+                lang_hint += " You already used these phrases, say something different: " + " / ".join(self.acks[-4:])
             said = await llm_text(self.mode, "fast", FAST_SYSTEM + lang_hint, self.convo(text), 80)
             said = said.strip().strip('"').split("\n")[0][:240]
         except Exception as e:
             print("fast layer failed:", repr(e)[:200])
             said = ""
+        pool = THINKING.get(self.lang or guess_lang(text), THINKING["de"])
+        used = {a.lower() for a in self.acks}
+        fresh = next((p for p in pool if p.lower() not in used), pool[len(self.acks) % len(pool)])
         if said and (RISKY_ACK.search(said) or len(said) > 160):
-            said = SAFE_ACK[self.lang or guess_lang(text)]
+            said = fresh
+        about_topic = bool(TOPIC.search(text)) or len(text.split()) > 8
+        if said and about_topic and (len(said.split()) > 10 or re.search(r"[0-9]", said)):
+            # the instant voice started answering: keep only its thinking phrase, facts are the deep layer's job
+            first = SENT_END.split(said)[0].strip()
+            said = first if len(first.split()) <= 10 and not re.search(r"[0-9]", first) else fresh
+        if said and len(said.split()) <= 9 and said.lower() in used:
+            said = fresh  # small models repeat their favourite filler: take the next unused one instead
         if said:
+            self.acks.append(said)
             out["fast"] = said
             await self.send(type="say", turn=turn, layer="fast", seq=0, text=said, audio=await tts(said, self.lang))
 
@@ -461,7 +514,9 @@ class Session:
             action, plan = "calculate", {**plan, "bill": 1200, "franchise": 2500, "franchise_used": 0, "copay_used": 0}
         lang = self.lang if self.lang in L10N else (plan.get("lang") if plan.get("lang") in L10N else "de")
         self.lang = lang
-        print(f"[turn {turn}] plan {plan} ({time.time() - t0:.1f}s)")
+        if action == "smalltalk" and (len(text.split()) > 8 or TOPIC.search(text)):
+            action = "answer"  # the instant voice said it is thinking: something about the topic must follow
+        print(f"[turn {turn}] plan {plan} -> {action} ({time.time() - t0:.1f}s)")
         if action == "smalltalk":
             return
         t = tr(lang)
@@ -488,13 +543,21 @@ class Session:
         speak_system = (PERSONA + "\n" + context +
                         f"\nYou are SPEAKING on the phone. Your colleague already said to the customer: \"{out.get('fast', '')}\". "
                         "Continue directly from there, do not greet, do not repeat it. "
-                        "Give the answer in 2 to 4 short spoken sentences. No lists, no markdown, no symbols or abbreviations: "
+                        "Give the answer in 2 to 3 short spoken sentences, 50 words at most in total: people listen, they cannot skim. No lists, no markdown, no symbols or abbreviations: "
                         "write amounts as '370 Franken', percent as 'Prozent'. Name the source (BAG or CSS) in passing, phrased in the answer language. "
                         "For a calculation walk through it: first franchise, then co-payment, then what CSS covers, then the customer's total. "
                         "If the customer did not say how much of the franchise is already used this year, say in one clause that you assume nothing is used yet. "
                         "End with a short check-back or an offer only if natural. "
                         f"You MUST speak {LANG_NAME[lang]} only, whatever language the sources are in.\n"
                         f"YOUR TASK FOR THIS TURN: {ACTION_GUIDE.get(action, ACTION_GUIDE['answer'])}")
+        cut, self.cut = self.cut, None
+        if cut:  # the customer talked over the previous answer: the unheard part was never said
+            speak_system += (
+                f"\nINTERRUPTION: the customer cut your previous answer off after about {cut['ms'] / 1000:.1f} seconds of speaking. "
+                + (f"The last words they heard were: \"{cut['heard'][-200:]}\". " if cut["heard"] else "They heard nothing of it. ")
+                + f"They did NOT hear the rest, which would have been: \"{cut['unheard'][:500]}\". "
+                "Treat that rest as never said and do not assume the customer knows it. Answer what the customer says now; "
+                "bring the unheard content back only if it still matters. Do not mention the interruption and do not apologise.")
         # A calculation already has its chart; a clarifying question or a handover needs no picture.
         wants_visual = not calc and action in ("answer", "recommendation")
         ui_task = asyncio.create_task(self.ui_cards(turn, text, context, lang, action == "answer") if wants_visual else asyncio.sleep(0))
@@ -580,6 +643,7 @@ class Session:
             if out.get("user"):
                 said = " ".join(x for x in (out.get("fast"), out.get("deep")) if x) or "(interrupted before answering)"
                 self.history += [{"role": "user", "content": out["user"]}, {"role": "assistant", "content": said}]
+                self.turn_index[turn] = len(self.history) - 1
 
 
 app = FastAPI(title="demo-one voice backend")
@@ -610,9 +674,10 @@ async def ws_endpoint(ws: WebSocket) -> None:
                 print("client:", str(msg.get("message"))[:500])
             elif kind == "interrupt":
                 await s.cancel()
+                s.note_interrupt(msg)
             elif kind == "reset":
                 await s.cancel()
-                s.history, s.lang = [], ""
+                s.history, s.lang, s.turn_index, s.cut, s.acks = [], "", {}, None, []
             elif kind in ("audio", "text"):
                 await s.cancel()
                 audio = base64.b64decode(msg["data"]) if kind == "audio" else None

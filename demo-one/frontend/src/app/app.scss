@@ -236,6 +236,9 @@
   flex-direction: column;
   gap: 12px;
   scrollbar-width: none;
+  /* cards that do not fit fade out above the captions instead of being cut by a hard edge */
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
 }
 
 .cards-scroll::-webkit-scrollbar {
@@ -290,10 +293,11 @@
   }
 }
 
-/* Two-line karaoke caption bar at bottom, above the docked legal notice */
+/* Two-line karaoke captions, centred in the lower third of the screen (their middle sits one
+   sixth of the screen height above the bottom edge), above the docked legal notice */
 .captions-bar {
   flex: 0 0 auto;
-  padding: 6px 0 calc(max(10px, env(safe-area-inset-bottom)) + 36px);
+  padding: 6px 0 max(calc(16.6dvh - 25px), calc(max(10px, env(safe-area-inset-bottom)) + 36px));
 }
 
 /* First-visit full-screen Tap to start overlay */
