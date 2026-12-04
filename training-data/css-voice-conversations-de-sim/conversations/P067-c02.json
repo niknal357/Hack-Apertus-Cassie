@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:08:18+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:12:42+00:00",
+ "labels": {
+  "szenario": "Martin möchte Telemedizin und die Wechseltermine verstehen.",
+  "edge_cases": [
+   "missverstaendnis",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Beschreibt Telemedizinmodell irreführend und verwechselt Wechsel mit Franchise; später widersprüchliche Frist und falsche Aussage zur neuen Police."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -80,6 +94,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 8.58,
    "t": "2026-12-04T19:10:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nein, ich meinte den Wechsel der Krankenkasse.",
+   "stt": "ähm, nein, ich meinte den wechsel der krankenkasse.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für einen Wechsel der Krankenkasse gibt es keine Frist, die Sie zwingend einhalten müssen. Sie können Ihre Kasse grundsätzlich jederzeit wechseln. Allerdings müssen Sie die neue Police spätestens bis zum 30. November einreichen, wenn Sie per 1. Januar wechseln möchten. Für einen Wechsel mitten im Jahr gelten andere Fristen und es können zusätzliche Bedingungen gelten. Prüfen Sie die Details in Ihrer aktuellen Police oder fragen Sie direkt bei der CSS oder einer anderen Kasse nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.02,
+   "t": "2026-12-04T19:11:41+00:00"
   }
  ]
 }

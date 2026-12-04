@@ -6,8 +6,21 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:09:03+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:13:27+00:00",
+ "labels": {
+  "szenario": "Eine Rentnerin widerspricht einem falschen Selbstbehalt.",
+  "edge_cases": [
+   "arithmetik_pruefen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Bei bereits erfüllter Franchise wären 10 Prozent von 400 gleich 40 Franken, solange der Selbstbehalt offen ist. Cassie nennt 150 und beharrt dann falsch auf 10."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +77,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 11.08,
    "t": "2026-12-04T19:11:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[seufzt] Ähm, Sie ziehen die Franchise zweimal ab. Muss ich lieber die CSS anrufen?",
+   "stt": "ähm, sie ziehen die franchise zweimal ab. muss ich lieber die css anrufen?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist kein Doppelabzug. Die Franchise wird pro Kalenderjahr nur einmal vom Rechnungsbetrag abgezogen – egal, wie viele Rechnungen Sie im Jahr haben. Wenn Sie CHF 300 Franchise bereits bezahlt haben, wird dieser Betrag zuerst abgezogen. Übrig bleiben CHF 100, wovon 10 Prozent Selbstbehalt sind – also CHF 10.\n\nDieser Assistent hat keinen Zugriff auf Ihre persönlichen Daten oder Abrechnungen. Wenn Sie unsicher sind, rufen Sie die CSS unter der Nummer auf Ihrer Versicherungspolice an oder nutzen Sie myCSS. Dann können wir Ihre konkrete Situation prüfen.\n\nQuelle: BAG, KVV Art. 103.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.33,
+   "t": "2026-12-04T19:11:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, hm, ich frage bei der CSS nach. Das überzeugt mich nicht.",
+   "stt": "nein, hm, ich frage bei der css nach. das überzeugt mich nicht.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe, dass Sie das nicht überzeugt. Da ich keine Einsicht in Ihre persönlichen Daten, Ihre Police oder Ihre bisherige Kostenbeteiligung habe, kann ich keine verbindliche Abrechnung für Sie erstellen. Ich kann nur die gesetzlichen Regeln erklären.\n\nWenn Sie unsicher sind, rufen Sie die CSS unter der Nummer auf Ihrer Versicherungspolice an oder nutzen Sie das Kundenportal myCSS. Ein Berater kann Ihre konkrete Situation, die bereits bezahlte Franchise und den aktuellen Stand prüfen und Ihnen exakt sagen, wie viel Sie bezahlen müssen.\n\nQuelle: BAG, KVV Art. 103.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.61,
+   "t": "2026-12-04T19:12:40+00:00"
   }
  ]
 }

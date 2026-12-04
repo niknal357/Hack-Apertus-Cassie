@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:09:21+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:13:28+00:00",
+ "labels": {
+  "szenario": "Korrigierte Vorzahlungen und zwei Rechnungen werden nachgerechnet.",
+  "edge_cases": [
+   "widerspruechliche_zahlen",
+   "arithmetik_pruefen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "720 und danach 30 korrekt unter Annahmen; unnötige Rückfrage nach 2500, obwohl 2000 genannt."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +78,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 8.12,
    "t": "2026-12-04T19:11:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nur wenn mein Selbstbehalt noch nicht ausgeschöpft ist, richtig?",
+   "stt": "ähm, nur wenn mein selbstbehalt noch nicht ausgeschöpft ist, richtig?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Der Selbstbehalt von 10 Prozent auf die Kosten über der Franchise gilt nur, solange Sie den jährlichen Höchstbetrag noch nicht erreicht haben. Erwachsene zahlen maximal CHF 700 pro Jahr, Kinder maximal CHF 350. Sobald dieser Betrag erreicht ist, übernimmt die Grundversicherung die gedeckten Kosten vollständig bis Ende Jahr. Quelle: KVV Art. 103.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.06,
+   "t": "2026-12-04T19:12:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Alles klar, ähm, danke für die Rechnung.",
+   "stt": "alles klar, ähm, danke für die rechnung.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Wenn Sie später noch Fragen zu Prämien, Modellen oder Ihrer persönlichen Abrechnung haben, helfe ich Ihnen weiter. Alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.53,
+   "t": "2026-12-04T19:12:43+00:00"
   }
  ]
 }

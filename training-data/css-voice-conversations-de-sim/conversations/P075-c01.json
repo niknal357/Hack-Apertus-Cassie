@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:08:27+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:12:32+00:00",
+ "labels": {
+  "szenario": "Geflüchtete Kundin fragt nach Übernahme der Kostenbeteiligung durch Sozialhilfe.",
+  "edge_cases": [
+   "sozialhilfe",
+   "unsicherheit"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet mehrfach pauschal falsch, Sozialhilfe könne Franchise und Selbstbehalt nicht übernehmen; verunsichert Kundin."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -80,6 +94,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 17.5,
    "t": "2026-12-04T19:11:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, danke. Ich frage meinen Sozialarbeiter wegen der Rechnung.",
+   "stt": "ähm danke ich frage meinen sozialarbeiter wegen der rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Plan. Fragen Sie ihn konkret, welche Kosten er übernehmen kann und welche nicht. Die Franchise und der Selbstbehalt sind gesetzlich festgelegt und müssen von Ihnen selbst bezahlt werden. Wenn Sie unsicher sind, wie viel Sie bei einer bestimmten Rechnung selbst zahlen müssen, können Sie uns die Rechnung nach dem Erhalt zeigen. Wir erklären Ihnen dann die Berechnung. Geben Sie hier bitte keine Versichertennummern oder Rechnungsdetails preis.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.75,
+   "t": "2026-12-04T19:11:43+00:00"
   }
  ]
 }

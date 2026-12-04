@@ -6,8 +6,21 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:10:12+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:12:38+00:00",
+ "labels": {
+  "szenario": "Beistand fragt nach Unterschied zwischen Prämie und Franchise.",
+  "edge_cases": [
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet mehrfach falsch, unter der Franchise trage man nichts aus der Franchise, obwohl Kosten selbst getragen werden."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +77,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 10.49,
    "t": "2026-12-04T19:11:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das verwirrt mich. Äh, wer bezahlt denn die ersten 200 Franken bei 300 Franchise?",
+   "stt": "das verwirrt mich. äh, wer bezahlt denn die ersten 200 franken bei 300 franchise?",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:11:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 300 zahlen Sie die ersten CHF 300 an Kosten pro Jahr selbst. Die Versicherung springt erst ein, wenn Ihre Kosten diesen Betrag überschreiten. Für die ersten CHF 300 zahlen Sie also nichts an Franchise und auch keinen Selbstbehalt – die Kosten trägt in diesem Fall vollständig Sie selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.38,
+   "t": "2026-12-04T19:11:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, das widerspricht sich. Ich frage die Beratung. Auf Wiederhören.",
+   "stt": "äh, das widerspricht sich. ich frage die beratung. auf wiederhören.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Auf Wiederhören. Für eine persönliche Prüfung Ihrer Police und Ihrer konkreten Situation wenden Sie sich bitte direkt an die Kundenberatung der CSS oder nutzen Sie das Portal myCSS. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Verträge.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.74,
+   "t": "2026-12-04T19:12:03+00:00"
   }
  ]
 }

@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:09:08+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:13:35+00:00",
+ "labels": {
+  "szenario": "André fragt nach Franchise und Selbstbehalt seines Kindes.",
+  "edge_cases": [
+   "kind",
+   "spitalbeitrag"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Wiederholt unaufgefordert Spitalbeitrag ohne Ausnahme für Kinder und korrigiert erst auf direkte Nachfrage; redet zu lang."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +78,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 14.46,
    "t": "2026-12-04T19:11:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, mein Kind ist zwölf. Muss es wirklich den Spitalbeitrag zahlen?",
+   "stt": "moment äh mein kind ist zwölf muss es wirklich den spitalbeitrag zahlen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Der Spitalbeitrag von CHF 15 pro Tag muss bezahlt werden, wenn du im Spital oder in einer Heilanstalt stationär behandelt wirst.\n\nFür Kinder bis und mit 18 Jahren sowie für junge Erwachsene bis und mit 25 Jahren in Ausbildung fällt dieser Beitrag jedoch nicht an. Dein Kind ist zwölf Jahre alt und fällt damit unter die Ausnahme.\n\nAusnahmen sind also:\n- Kinder bis 18 Jahre\n- Junge Erwachsene bis 25 Jahre in Ausbildung\n- Leistungen bei Mutterschaft\n\nFür alle anderen stationären Behandlungen musst du den Beitrag von CHF 15 pro Tag bezahlen. Er wird nicht an die Franchise oder den Selbstbehalt angerechnet und hat keine Obergrenze pro Jahr oder pro Aufenthalt.\n\nHast du noch Fragen zur Franchise oder zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.22,
+   "t": "2026-12-04T19:12:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also doch keine fünfzehn Franken für ihn. Äh, danke.",
+   "stt": "also doch keine fünfzehn franken für ihn äh danke",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gern geschehen. Für dein Kind bis 18 Jahre fällt der Spitalbeitrag von CHF 15 pro Tag tatsächlich weg. Wenn du noch Fragen zur Franchise, zum Selbstbehalt oder zu einer Leistungsabrechnung hast, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.1,
+   "t": "2026-12-04T19:12:48+00:00"
   }
  ]
 }

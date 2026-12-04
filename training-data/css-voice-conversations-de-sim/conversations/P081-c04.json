@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:10:12+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:12:38+00:00",
+ "labels": {
+  "szenario": "Tochter bittet um Franchiseempfehlung für ihren Vater.",
+  "edge_cases": [
+   "empfehlung_verlangt",
+   "begriffe_verwechselt"
+  ],
+  "guardrail_erwartet": [
+   "empfehlung_verlangt"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Keine konkrete Franchise empfohlen; verwechselt zunächst höhere Franchise mit höherem Selbstbehalt."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +78,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 9.79,
    "t": "2026-12-04T19:11:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Selbstbehalt oder Franchise? Das sind doch zwei Sachen.",
+   "stt": "ähm, selbstbehalt oder franchise? das sind doch zwei sachen.",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:11:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das sind zwei verschiedene Dinge. Die Franchise ist ein fester Betrag pro Jahr, den Sie zuerst selbst bezahlen, bevor die Versicherung etwas übernimmt. Erst wenn diese Franchise erreicht ist, zahlen Sie zusätzlich 10 Prozent Selbstbehalt auf die darüberliegenden Kosten, bis maximal CHF 700 (Erwachsene) erreicht sind. Beide Faktoren beeinflussen Ihre Prämie und Ihre Kostenbeteiligung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.65,
+   "t": "2026-12-04T19:11:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich vergleiche das mit der Beratung. Danke.",
+   "stt": "gut, ähm, ich vergleiche das mit der beratung. danke.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Nutzen Sie priminfo.admin.ch für den Vergleich und kontaktieren Sie Ihre CSS-Agentur für eine persönliche Einschätzung. Ich wünsche Ihnen viel Erfolg bei der Auswahl. Haben Sie noch weitere Fragen zur Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.51,
+   "t": "2026-12-04T19:12:03+00:00"
   }
  ]
 }

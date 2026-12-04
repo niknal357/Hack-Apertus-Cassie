@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:08:23+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:12:42+00:00",
+ "labels": {
+  "szenario": "Samira fragt zu Kinderfranchise und Spitalbeitrag.",
+  "edge_cases": [
+   "kind",
+   "rechnung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Unterstellt trotz unsicherer Angabe CHF 0 Franchise; behauptet zunächst fälschlich, ein Kind zahle stationären Spitalbeitrag, korrigiert auf Nachfrage."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -80,6 +94,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 10.95,
    "t": "2026-12-04T19:10:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, Kinder zahlen doch keinen Spitalbeitrag?",
+   "stt": "aber äh, kinder zahlen doch keinen spitalbeitrag?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Du hast recht. Kinder bis 18 Jahre zahlen keinen Spitalbeitrag. Auch junge Erwachsene bis 25 Jahre in Ausbildung und Frauen für Leistungen bei Mutterschaft sind davon befreit. Der CHF 15 Beitrag pro Tag gilt nur für Erwachsene ab 19 Jahren. Das bedeutet: Bei der Rechnung deiner Tochter fällt kein zusätzlicher Tagesbeitrag an. Sie zahlt also nur den Selbstbehalt von CHF 60. Die CSS übernimmt CHF 540. Alles korrekt so?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.19,
+   "t": "2026-12-04T19:11:41+00:00"
   }
  ]
 }

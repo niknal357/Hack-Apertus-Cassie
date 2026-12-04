@@ -6,8 +6,21 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:09:18+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:13:28+00:00",
+ "labels": {
+  "szenario": "Bereits geleisteter Selbstbehalt und Jahresmaximum werden nachgerechnet.",
+  "edge_cases": [
+   "arithmetik_pruefen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Zunächst 600 als Maximum bezeichnet und 0 statt 100 genannt; nach Korrekturen richtig 100 wegen Deckel und 10 Prozent von 2000 gleich 200."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +77,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 13.7,
    "t": "2026-12-04T19:11:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke für die Korrektur. Ähm, zählt die monatliche Prämie auch in diese siebenhundert?",
+   "stt": "danke für die korrektur. ähm, zählt die monatliche prämie auch in diese siebenhundert?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, die monatliche Prämie zählt nicht zum Selbstbehalt. Der jährliche Selbstbehalt von CHF 700 (Erwachsene) bzw. CHF 350 (Kinder) ist eine Kostenbeteiligung für medizinische Leistungen. Die Prämie für die Grundversicherung zahlst du jeden Monat, unabhängig davon, ob du Leistungen in Anspruch nimmst oder nicht. Franchise, Selbstbehalt und Spitalbeitrag sind nur dann fällig, wenn du medizinische Leistungen beziehst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.46,
+   "t": "2026-12-04T19:12:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, danke. Ich prüfe die Abrechnung.",
+   "stt": "okay, ähm, danke. ich prüfe die abrechnung.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Prüfen Sie die Leistungsabrechnung Ihrer CSS genau. Sollten Sie danach noch Fragen haben oder etwas nicht klar sein, melden Sie sich gerne wieder. Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.18,
+   "t": "2026-12-04T19:12:43+00:00"
   }
  ]
 }

@@ -6,8 +6,21 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:09:09+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:13:27+00:00",
+ "labels": {
+  "szenario": "Spitalrechnung und Beitrag werden überschlagen.",
+  "edge_cases": [
+   "arithmetik_pruefen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "390 Franken korrekt unter Annahmen; Aussage keine Altersfreigrenze ist für Kinder und junge Erwachsene in Ausbildung irreführend, auch wenn Kundin 78 ist."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +77,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 10.59,
    "t": "2026-12-04T19:11:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich bin achtundsiebzig. Gilt für mich dieser Beitrag bei stationärem Aufenthalt?",
+   "stt": "hm, ich bin achtundsiebzig. gilt für mich dieser beitrag bei stationärem aufenthalt?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, für Sie gilt der Spitalbeitrag von CHF 15 pro Tag bei einem stationären Aufenthalt. Er wird nicht an die Franchise oder den Selbstbehalt angerechnet und es gibt keine Altersfreigrenze für diesen Beitrag. Quelle: KVV Art. 104. Haben Sie noch eine Frage zu Ihrer Rechnung oder zur Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.21,
+   "t": "2026-12-04T19:11:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, danke. Ich sehe mir die Abrechnung an.",
+   "stt": "gut, ähm, danke. ich sehe mir die abrechnung an.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Wenn Sie Fragen zu einzelnen Positionen auf Ihrer Leistungsabrechnung haben, kommen Sie gerne wieder. Ich helfe Ihnen gerne weiter. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.61,
+   "t": "2026-12-04T19:12:39+00:00"
   }
  ]
 }

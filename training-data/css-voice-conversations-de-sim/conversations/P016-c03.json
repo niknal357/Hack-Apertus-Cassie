@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:09:41+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:12:42+00:00",
+ "labels": {
+  "szenario": "Elisabeth hört schlecht und sucht eine menschliche Beratung.",
+  "edge_cases": [
+   "schwerhoerig",
+   "wiederholung",
+   "lange_pausen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Cassie verwechselt die Frage nach einer Telefonnummer auf der Karte mit der Versichertennummer; die genannte Telefonnummer und Öffnungszeiten sind unbestätigt."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -80,6 +95,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 10.15,
    "t": "2026-12-04T19:11:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gut, ich suche die Karte und frage meine Tochter. Auf Wiederhören.",
+   "stt": "ähm gut ich suche die karte und frage meine tochter auf wiederhören",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Suchen Sie die Karte und fragen Sie Ihre Tochter. Wenn Sie später noch Fragen zur Franchise, zum Selbstbehalt oder zu Ihrer Versicherung haben, bin ich hier. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.98,
+   "t": "2026-12-04T19:11:47+00:00"
   }
  ]
 }

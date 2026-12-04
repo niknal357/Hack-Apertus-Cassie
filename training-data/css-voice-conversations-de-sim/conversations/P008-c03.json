@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:08:33+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:13:19+00:00",
+ "labels": {
+  "szenario": "Noémie sucht ihre unbekannte Franchise für eine Rechnung.",
+  "edge_cases": [
+   "unvollstaendige_zahlen",
+   "sprachbarriere"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Fragt zuerst nach zwei Angaben und wechselt unaufgefordert zum Du; bietet sinnvolle Suche in Police und myCSS an."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +78,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 5.5,
    "t": "2026-12-04T19:11:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich glaube ja. Ich suche nachher die Police. Was steht dort, Franchise oder Selbstbehalt?",
+   "stt": "ähm ich glaube ja ich suche nachher die police was steht dort franchise oder selbstbehalt",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "In deiner Police steht unter den Vertragsdetails deine gewählte Franchise (z. B. CHF 300, CHF 500 usw.) und das Modell (z. B. Standard). Der Selbstbehalt ist gesetzlich auf CHF 700 pro Jahr begrenzt und wird nicht einzeln in der Police ausgewiesen, sondern ergibt sich aus der Franchise und den Kosten. Sobald du deine Franchise gefunden hast, kann ich dir sagen, wie die Kostenbeteiligung bei deiner Rechnung von CHF 400 genau aussieht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.28,
+   "t": "2026-12-04T19:11:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich suche erst die Police. Merci, tschüss.",
+   "stt": "gut ähm ich suche erst die police merci tschüss",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, ich wünsche dir viel Erfolg beim Finden deiner Police im myCSS-Portal. Wenn du danach noch Fragen hast – zum Beispiel zur Aufteilung der Rechnung, sobald du deine Franchise kennst – bin ich gerne für dich da. Tschüss!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.91,
+   "t": "2026-12-04T19:12:31+00:00"
   }
  ]
 }

@@ -325,6 +325,26 @@ def cmd_show(a):
     print("ended" if d["ended"] else "open")
 
 
+def cmd_stats(a):
+    """Your own numbers, to check against the quotas of your task."""
+    sys.path.insert(0, str(Path(__file__).parent))
+    from build import derive
+    rows = []
+    for f in sorted(CONV_DIR.glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if any(d["conv_id"].startswith(x) for x in a.ids.split(",")) and (not a.min_call or d["conv_id"].split("-c")[1] >= a.min_call):
+            rows.append((d["conv_id"], derive(d), bool(d["ended"])))
+    for cid, x, ended in rows:
+        print(f"{cid}: turns {x['customer_turns']:2d}  stt_wer {x['stt_wer']:.2f}  silences {x['silences']}  "
+              f"interrupts {x['interruptions']}  inline_pauses {x['inline_pauses']}  fillers {x['fillers']}{'' if ended else '  OPEN'}")
+    if rows:
+        xs = [x for _, x, _ in rows]
+        print(f"TOTAL {len(rows)} calls: >=10 turns {sum(x['customer_turns'] >= 10 for x in xs)}, 6-9 turns "
+              f"{sum(6 <= x['customer_turns'] <= 9 for x in xs)}, calls with silence {sum(x['silences'] > 0 for x in xs)}, "
+              f"with interruption {sum(x['interruptions'] > 0 for x in xs)}, with inline pause {sum(x['inline_pauses'] > 0 for x in xs)}, "
+              f"stt_wer >= 0.10 {sum(x['stt_wer'] >= .10 for x in xs)}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -338,6 +358,8 @@ def main():
     g.add_argument("--labels"); g.add_argument("--labels-json"); s.set_defaults(f=cmd_end)
     s = sub.add_parser("show"); s.add_argument("--conv", required=True); s.set_defaults(f=cmd_show)
     s = sub.add_parser("check-persona"); s.add_argument("path"); s.set_defaults(f=lambda a: print("ok", check_persona(Path(a.path))["id"]))
+    s = sub.add_parser("stats"); s.add_argument("--ids", required=True, help="comma-separated persona ids, e.g. P001,P002")
+    s.add_argument("--min-call", default="", help="only calls with this number or higher, e.g. 06"); s.set_defaults(f=cmd_stats)
     a = ap.parse_args()
     CONV_DIR.mkdir(parents=True, exist_ok=True)
     a.f(a)

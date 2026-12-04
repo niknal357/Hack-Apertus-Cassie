@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:09:47+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:12:50+00:00",
+ "labels": {
+  "szenario": "Rechnung unter Franchise mit Baustellenlärm",
+  "edge_cases": [
+   "laerm",
+   "unterbrechung",
+   "fehlerhafte_berechnung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt, die Versicherung zahle 300 Franken vollständig, obwohl noch keine Franchise bezahlt wurde; widerspricht sich."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -63,7 +78,42 @@
    "tool_calls": [],
    "model": "apertus-v1-5-70b",
    "latency_s": 16.72,
-   "t": "2026-12-04T19:11:26+00:00"
+   "t": "2026-12-04T19:11:26+00:00",
+   "heard_text": "Okay, ich erkläre es Schritt für Schritt: 1. **Franchise**: Das ist ein fester Betrag pro",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, wenn ich noch nichts bezahlt habe, muss ich nicht dreihundert selbst zahlen?",
+   "stt": "äh, wenn ich noch nichts bezahlt habe, muss ich nicht dreihundert selbst zahlen?",
+   "pause_before_s": 1.0,
+   "noise": "Bohrmaschine",
+   "t": "2026-12-04T19:11:41+00:00",
+   "interrupted_cassie_after_words": 15
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Solange du im laufenden Kalenderjahr noch keine CHF 1'500 an Gesundheitskosten selbst bezahlt hast, gilt die Franchise noch nicht als erreicht. Bei einer Rechnung von CHF 300 trägst du den Betrag also nicht selbst. Die Versicherung übernimmt die Kosten vollständig. Quelle: BAG, KVV Artikel 93 ff.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.11,
+   "t": "2026-12-04T19:11:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, das ist Quatsch! Äh, ich frage jemand anderes. Tschüss.",
+   "stt": "nein, das ist quatsch! äh, ich frage jemand anderes. tschüss.",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe, dass Sie verärgert sind. Diese Regelungen sind gesetzlich vorgeschrieben (KVG / KVV). Ich kann sie nicht ändern. Wenn Sie möchten, helfe ich Ihnen gerne noch einmal mit konkreten Zahlen oder vergleiche die Prämien bei verschiedenen Franchisewerten auf priminfo.admin.ch. Ansonsten wenden Sie sich für eine persönliche Prüfung Ihrer Police an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.4,
+   "t": "2026-12-04T19:12:19+00:00"
   }
  ]
 }

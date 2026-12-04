@@ -6,8 +6,21 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:09:18+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:13:28+00:00",
+ "labels": {
+  "szenario": "Zwei Rechnungen unter der Franchise werden nachgerechnet.",
+  "edge_cases": [
+   "arithmetik_pruefen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Zunächst 430 statt 1200 Franken und eine Erstattung erfunden; nach Widerspruch 1200 und 300 Rest korrekt."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +77,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 11.02,
    "t": "2026-12-04T19:11:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, äh, dann bleiben noch dreihundert Franchise für dieses Jahr?",
+   "stt": "aha, äh, dann bleiben noch dreihundert franchise für dieses jahr?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Da die beiden Rechnungen zusammen CHF 1'200 betragen und Ihre Franchise CHF 1'500 beträgt, sind noch CHF 300 Franchise für das laufende Jahr übrig.\n\nSolange Sie keine weiteren medizinischen Kosten haben, die über die Franchise hinausgehen, müssen Sie diese CHF 300 nicht selbst bezahlen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.33,
+   "t": "2026-12-04T19:12:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, danke. Ich schaue die nächste Rechnung dann an.",
+   "stt": "gut, äh, danke. ich schaue die nächste rechnung dann an.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Wenn Sie Fragen zu einer neuen Rechnung haben oder unsicher sind, wie sich Franchise und Selbstbehalt genau verhalten, melden Sie sich jederzeit. Ich helfe Ihnen gerne weiter.\n\nFalls Sie Ihre Franchise für das nächste Jahr ändern möchten, beachten Sie die Fristen: Eine Senkung muss bis zum 30. November bei der CSS eingehen, eine Erhöhung ist bis zum 31. Dezember möglich.\n\nHaben Sie sonst noch etwas auf dem Herzen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.14,
+   "t": "2026-12-04T19:12:48+00:00"
   }
  ]
 }

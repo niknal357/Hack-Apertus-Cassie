@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:08:40+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:13:20+00:00",
+ "labels": {
+  "szenario": "Mika fragt nach der Verbilligung in Basel-Stadt bei schwankendem Einkommen.",
+  "edge_cases": [
+   "schwankendes_einkommen",
+   "prämienverbilligung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Nennt plausible Anlaufstelle, trifft aber detaillierte ungesicherte Aussagen über Antrag, Neubewertung und Unterlagen."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +78,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 11.75,
    "t": "2026-12-04T19:11:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Äh, brauche ich dafür die letzte Steuerveranlagung?",
+   "stt": "gut äh brauche ich dafür die letzte steuerveranlagung",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für den Antrag benötigen Sie in der Regel die letzte definitive Steuerveranlagung oder zumindest die entsprechenden Angaben aus der Steuererklärung (Einkommen, Vermögen). Das Amt für Sozialbeiträge Basel-Stadt berechnet den Anspruch darauf. Wenn Sie diese Unterlagen nicht mehr haben, können Sie beim Steueramt eine Kopie anfordern oder das Amt für Sozialbeiträge direkt kontaktieren – sie geben oft Auskunft, welche Dokumente genau nötig sind und wie Sie vorgehen, wenn die Unterlagen fehlen. Ich habe keinen Zugriff auf Ihre Steuerdaten und kann keine Kopien besorgen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.9,
+   "t": "2026-12-04T19:12:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich suche die Unterlagen und frage dort. Danke, ciao.",
+   "stt": "gut äh ich suche die unterlagen und frage dort danke ciao",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne, das ist ein guter Plan. Wenn Sie Fragen zur Krankenversicherung haben, bin ich für Sie da. Auf Wiederhören und viel Erfolg beim Antrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.02,
+   "t": "2026-12-04T19:12:32+00:00"
   }
  ]
 }

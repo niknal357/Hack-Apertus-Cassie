@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:07:25+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:13:05+00:00",
+ "labels": {
+  "szenario": "Noah versucht anhand zweier Rechnungen den jährlichen Selbstbehalt und die Franchise zu verstehen.",
+  "edge_cases": [
+   "begriffe_verwechseln",
+   "pause",
+   "rechnung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet zunächst die ersten 300 jeder Rechnung; bei zwei Rechnungen zu je 100 verlangt sie fälschlich 300 und wiederholt den Fehler."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -80,6 +95,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 12.05,
    "t": "2026-12-04T19:11:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber zwei mal hundert ist zweihundert, äh warum zahle ich dreihundert?",
+   "stt": "aber zwei mal hundert ist zweihundert äh warum zahle ich dreihundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise ist ein Jahresbetrag, den du einmal pro Jahr bezahlst – egal, wie viele Rechnungen du im Jahr hast. Bei zwei Rechnungen von je CHF 100 erreichst du die Franchise erst bei CHF 300. Du zahlst also die CHF 300 nur einmal im Jahr selbst. Die Rechnungen werden addiert, bis die Franchise erreicht ist. Erst danach zahlst du den Selbstbehalt von 10 Prozent auf die Kosten, die über der Franchise liegen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.23,
+   "t": "2026-12-04T19:11:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh nein, ich frage lieber meine Mutter. Danke, tschüss.",
+   "stt": "äh nein ich frage lieber meine mutter danke tschüss",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Ich habe verstanden, dass Sie lieber Ihre Mutter fragen. Das ist völlig in Ordnung. Wenn Sie später noch Fragen haben, bin ich für Sie da. Einen schönen Tag und auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.88,
+   "t": "2026-12-04T19:12:19+00:00"
   }
  ]
 }

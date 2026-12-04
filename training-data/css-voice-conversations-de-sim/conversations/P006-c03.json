@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:08:23+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:13:19+00:00",
+ "labels": {
+  "szenario": "Lena fragt zur Rechnung bei hoher Franchise und widerspricht falschen Zahlen.",
+  "edge_cases": [
+   "rechnung",
+   "zahlenverwechslung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verwechselt Franchise und Rechnungsbetrag, rechnet 120 Franken falsch und behauptet später widersprüchlich null Franchise und keine Leistung der Kasse; ignoriert bereits bezahlte Kosten."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +78,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 11.65,
    "t": "2026-12-04T19:11:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Wie bitte? Null Franchise und null Selbstbehalt, aber die Kasse zahlt nichts? Wer zahlt denn?",
+   "stt": "wie bitte null franchise und null selbstbehalt aber die kasse zahlt nichts wer zahlt denn",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 300 und einer Franchise von CHF 2'500 gilt: Die Franchise ist ein Betrag, den Sie pro Jahr selbst übernehmen, bis sie erreicht ist. Da CHF 300 weniger sind als CHF 2'500, haben Sie noch keinen Teil Ihrer Franchise verbraucht. Deshalb zahlt die Krankenkasse für diese Rechnung noch nichts. Sie tragen den ganzen Betrag von CHF 300 selbst. Die Kasse zahlt erst, wenn Ihre Franchise im Jahr aufgebraucht ist oder wenn es sich um eine Leistung handelt, die nicht unter die Franchise fällt (wie Mutterschaft).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.21,
+   "t": "2026-12-04T19:11:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, jetzt bin ich erst recht verwirrt. Ich frage lieber einen Menschen. Tschüss.",
+   "stt": "ähm jetzt bin ich erst recht verwirrt ich frage lieber einen menschen tschüss",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss. Falls Sie später Fragen haben, erreichen Sie die CSS persönlich per Telefon unter 058 860 10 10 oder im Kundenportal myCSS. Ich bin hier, wenn Sie mich wieder brauchen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.49,
+   "t": "2026-12-04T19:12:29+00:00"
   }
  ]
 }

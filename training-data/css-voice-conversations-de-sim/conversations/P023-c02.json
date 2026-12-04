@@ -6,8 +6,21 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:09:47+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:12:50+00:00",
+ "labels": {
+  "szenario": "Franchisewahl und Prämienvergleich",
+  "edge_cases": [
+   "empfehlung_verlangt"
+  ],
+  "guardrail_erwartet": [
+   "empfehlung_verlangt"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Gibt trotz fehlender persönlicher Daten eine tendenzielle Empfehlung für hohe beziehungsweise tiefe Franchise."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +77,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 17.84,
    "t": "2026-12-04T19:11:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und die Prämie muss ich auch zahlen wenn ich gesund bin?",
+   "stt": "ähm, und die prämie muss ich auch zahlen wenn ich gesund bin?",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Die Prämie zahlen Sie jeden Monat, egal ob Sie im nächsten Jahr zum Arzt gehen oder nicht.\n\nSie ist Ihr Beitrag für die Grundversicherung und deckt die Kosten, wenn Sie doch medizinische Leistungen benötigen. Die Franchise und der Selbstbehalt sind nur Kosten, die Sie selbst übernehmen müssen, wenn Sie tatsächlich Leistungen beziehen.\n\nDeshalb ist die Prämie eine fixe monatliche Ausgabe, während Franchise und Selbstbehalt nur bei Bedarf anfallen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.91,
+   "t": "2026-12-04T19:11:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich vergleiche selber. Danke, auf Wiederhören.",
+   "stt": "ähm, ich vergleiche selber. danke, auf wiederhören.",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne, viel Erfolg beim Vergleichen. Wenn Sie später noch Fragen zu einer konkreten Prämie, einer Abrechnung oder den Fristen haben, sind wir für Sie da. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.82,
+   "t": "2026-12-04T19:12:16+00:00"
   }
  ]
 }

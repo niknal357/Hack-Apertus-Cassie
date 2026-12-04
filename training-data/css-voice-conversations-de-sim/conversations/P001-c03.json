@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:07:25+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:13:05+00:00",
+ "labels": {
+  "szenario": "Luca fragt nach einer Rechnung nach einem Rollerunfall und der Unfallversicherung seines Arbeitgebers.",
+  "edge_cases": [
+   "fluchen",
+   "hintergrundlaerm",
+   "unterbrechung",
+   "unfall"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Cassie ignoriert die mögliche Zuständigkeit der Arbeitgeber-Unfallversicherung und schickt ihn wiederholt zur Krankenkasse; sie behauptet pauschal Franchise und Selbstbehalt bei Unfall."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -83,6 +99,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 5.02,
    "t": "2026-12-04T19:10:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh nee, ich frag meinen Chef. Das klingt widersprüchlich. Tschüss.",
+   "stt": "äh nee ich frag meinen chef das klingt widersprüchlich tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss. Falls du deine Rechnung doch noch einreichen möchtest, schick sie bitte an deine Krankenkasse (Adresse auf deiner Police oder myCSS). Dein Arbeitgeber übernimmt keine Franchise oder Selbstbehalte der Grundversicherung. Wenn du Fragen zu deiner Police hast, ruf deine CSS-Agentur an oder schau auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.53,
+   "t": "2026-12-04T19:11:51+00:00"
   }
  ]
 }

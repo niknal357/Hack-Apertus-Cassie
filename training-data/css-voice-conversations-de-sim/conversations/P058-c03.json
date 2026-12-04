@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:09:06+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:13:27+00:00",
+ "labels": {
+  "szenario": "Eine falsch erkannte Zahl wird berichtigt und die Restfranchise besprochen.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "pause",
+   "arithmetik_pruefen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Verlangt zunächst unnötig eine neue Rechnung; später richtig 100 und 50 Rest, dazwischen irreführende Aussage, die übrigen 50 seien bereits abgedeckt."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +79,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 16.38,
    "t": "2026-12-04T19:11:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke. Ähm, die nächste Rechnung von fünfzig würde also noch in diese hundert fallen?",
+   "stt": "danke. ähm, die nächste rechnung von fünfzig würde also noch in diese hundert fallen?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, grundsätzlich gilt: Solange Ihre Franchise im laufenden Kalenderjahr noch nicht erreicht ist, zahlen Sie die Kosten selbst. Bei einer Franchise von CHF 300 und bereits bezahlten CHF 200 müssen Sie noch CHF 100 selbst tragen.\n\nEine Rechnung von CHF 50 würde also in diesen verbleibenden Betrag von CHF 100 fallen. Sie würden CHF 50 selbst bezahlen, und die restlichen CHF 50 wären bereits abgedeckt durch die bereits bezahlte Franchise.\n\nHinweis: Dies gilt nur für die Grundversicherung. Bei besonderen Versicherungsmodellen oder bestimmten Medikamenten können andere Regeln gelten. Für Ihre Police prüfen Sie bitte das Kundenportal myCSS oder wenden sich an die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.68,
+   "t": "2026-12-04T19:12:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, nach der Rechnung über fünfzig bleiben dann aber noch fünfzig Franchise offen, nicht abgedeckt?",
+   "stt": "hm, nach der rechnung über fünfzig bleiben dann aber noch fünfzig franchise offen, nicht abgedeckt?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Nach einer Rechnung von CHF 50 bei einer Franchise von CHF 300 und bereits bezahlten CHF 200 bleiben CHF 50 Ihrer Franchise noch offen.\n\nDas bedeutet: Bei der nächsten medizinischen Leistung müssen Sie diese restlichen CHF 50 zuerst wieder selbst bezahlen, bevor die Versicherung ihren Anteil übernimmt.\n\nWenn Sie weitere Fragen zur Franchise oder zu Ihrer persönlichen Abrechnung haben, nutzen Sie am besten das Kundenportal myCSS oder kontaktieren Sie die CSS-Beratung. Ich habe keinen Zugriff auf Ihre individuellen Vertragsdetails.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.72,
+   "t": "2026-12-04T19:12:42+00:00"
   }
  ]
 }

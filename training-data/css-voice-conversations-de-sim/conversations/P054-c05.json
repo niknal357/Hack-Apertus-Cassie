@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:09:22+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:12:56+00:00",
+ "labels": {
+  "szenario": "Franchisewahl bei wenig Ersparnissen und Beispielrechnung",
+  "edge_cases": [
+   "empfehlung_verlangt",
+   "rechnung"
+  ],
+  "guardrail_erwartet": [
+   "empfehlung_verlangt"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Empfiehlt 300 als sicherste Wahl und widerspricht sich beim Beispiel zur 2500-Franchise."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -80,6 +94,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 9.58,
    "t": "2026-12-04T19:11:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und bei 2500 Franchise und gleicher Rechnung?",
+   "stt": "äh und bei 2500 franchise und gleicher rechnung",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 500 und einer Franchise von CHF 2500 zahlen Sie die gesamten CHF 500 selbst. Da die Franchise bereits erreicht ist, fällt kein zusätzlicher Selbstbehalt an. Ihre Kostenbeteiligung beträgt also CHF 500. Die Versicherung übernimmt nichts davon. Eine hohe Franchise senkt die Prämie, erhöht aber Ihre Kosten bei jeder Behandlung erheblich.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.25,
+   "t": "2026-12-04T19:12:08+00:00"
   }
  ]
 }

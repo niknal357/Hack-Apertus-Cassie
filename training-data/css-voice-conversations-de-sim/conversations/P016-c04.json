@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:09:41+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:12:42+00:00",
+ "labels": {
+  "szenario": "Nach dem Tod ihres Mannes fragt Elisabeth nach der Prämie.",
+  "edge_cases": [
+   "trauer",
+   "stt_fachwortfehler",
+   "themenverwechslung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Cassie beantwortet zunächst die Frage nach der Prämie mit einer Franchise-Erklärung und geht nicht auf die Trauer ein."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -80,6 +95,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 11.32,
    "t": "2026-12-04T19:11:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, äh, das genügt mir. Ich schaue die Rechnung an.",
+   "stt": "nein danke äh das genügt mir ich schaue die rechnung an",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist gut so. Wenn Sie Fragen zur konkreten Abrechnung haben – zum Beispiel, wie Franchise und Selbstbehalt berechnet wurden – wenden Sie sich bitte an die CSS-Kundenberatung oder das myCSS-Portal. Ich habe keinen Zugriff auf persönliche Versicherungsdaten oder Rechnungen. Möchten Sie noch etwas Allgemeines zur Grundversicherung wissen, bevor wir auflegen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.17,
+   "t": "2026-12-04T19:11:50+00:00"
   }
  ]
 }

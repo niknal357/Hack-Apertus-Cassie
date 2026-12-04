@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:08:33+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:13:19+00:00",
+ "labels": {
+  "szenario": "Noémie fragt nach der Prämienverbilligung in der Waadt und bei einem Umzug.",
+  "edge_cases": [
+   "sprachbarriere",
+   "prämienverbilligung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Nennt SASH als Krankenversicherungsdienst und sash.vd.ch ohne Absicherung; erklärt Verfahren und Umzug zu pauschal."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +78,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 9.55,
    "t": "2026-12-04T19:11:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah gut. Ähm, wenn ich umziehe nach Genf, frage ich wieder dort?",
+   "stt": "ah gut ähm wenn ich umziehe nach genf frage ich wieder dort",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Für die Prämienverbilligung ist immer der Kanton zuständig, in dem Sie wohnen. In Genf wenden Sie sich an den Service de l'assurance-maladie (SAM) des Kantons Genf. Die CSS bleibt Ihre Krankenversicherung und bleibt an Ihrer neuen Adresse gleich, solange Sie nicht wechseln möchten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.51,
+   "t": "2026-12-04T19:11:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, merci für die Erklärung. Tschüss.",
+   "stt": "gut ähm merci für die erklärung tschüss",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag noch! Ich wünsche Ihnen alles Gute für den Umzug nach Genf. Wenn Sie später Fragen zu Franchise, Selbstbehalt oder Ihrer CSS-Prämie haben, sind Sie hier richtig. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.96,
+   "t": "2026-12-04T19:12:30+00:00"
   }
  ]
 }

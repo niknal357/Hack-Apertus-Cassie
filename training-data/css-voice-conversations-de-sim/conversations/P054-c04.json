@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:09:22+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:12:56+00:00",
+ "labels": {
+  "szenario": "STT-Zahlenfehler korrigiert und Rechnung bei bereits bezahlter Franchise",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "rechnung",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Erst 420 korrekt unter Annahmen; bei bereits verbrauchter Franchise falsche 120 statt 150 und beharrt darauf. Behauptet zudem 40 Prozent Medikamentenselbstbehalt."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -80,6 +95,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 10.43,
    "t": "2026-12-04T19:11:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich verstehe das nicht. Wären zehn Prozent von 1500 nicht 150?",
+   "stt": "äh ich verstehe das nicht wären zehn prozent von 1500 nicht 150",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die 10 % werden nicht auf den gesamten Betrag von CHF 1'500 berechnet, sondern erst auf den Betrag, der über der Franchise liegt.\n\nDa Ihre Franchise CHF 300 beträgt, wird zuerst dieser Betrag von der Rechnung abgezogen:\nCHF 1'500 − CHF 300 = CHF 1'200\n\nVon diesen CHF 1'200 zahlen Sie dann 10 % Selbstbehalt:\n10 % von CHF 1'200 = CHF 120\n\nDeshalb ist es CHF 120 und nicht CHF 150.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 18.23,
+   "t": "2026-12-04T19:12:15+00:00"
   }
  ]
 }

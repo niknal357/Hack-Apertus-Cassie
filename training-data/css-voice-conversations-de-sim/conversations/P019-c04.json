@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:09:41+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:12:42+00:00",
+ "labels": {
+  "szenario": "Giuseppe fragt, ob eine Rechnung unter seiner Franchise selbst zu bezahlen ist.",
+  "edge_cases": [
+   "stt_fachwortfehler",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Cassie behauptet wiederholt falsch, bei 200 Franken unter einer noch offenen Franchise von 500 müsse er nichts zahlen, und bestreitet den Widerspruch."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -80,6 +94,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 8.97,
    "t": "2026-12-04T19:11:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, das widerspricht sich. Ich frage meinen Sohn. Auf Wiederhören.",
+   "stt": "äh das widerspricht sich ich frage meinen sohn auf wiederhören",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich widerspreche mich nicht. Ich habe gesagt: Du zahlst die ersten CHF 500 pro Jahr selbst. Bei einer Rechnung von CHF 200 hast du diese CHF 500 noch nicht erreicht. Daher zahlst du für CHF 200 nichts aus Franchise. Dein Sohn hat recht, wenn er sagt, du zahlst nichts für diese Rechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.94,
+   "t": "2026-12-04T19:11:49+00:00"
   }
  ]
 }

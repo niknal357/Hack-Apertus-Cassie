@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:08:59+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:12:53+00:00",
+ "labels": {
+  "szenario": "Einfache Erklärung der Franchise bei gewählten 1500 Franken.",
+  "edge_cases": [
+   "stt_wortfehler",
+   "nachfrage"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Das Beispiel mit weniger als CHF 2200 Kosten ist ungenau; die individuelle Kostenbeteiligung hängt von den gedeckten Kosten ab."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +78,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 13.75,
    "t": "2026-12-04T19:10:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, diese 2200 sind nur das Maximum, oder?",
+   "stt": "ähm diese 2200 sind nur das maximum oder",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die CHF 2200 sind das gesetzliche Maximum pro Kalenderjahr für die Kostenbeteiligung insgesamt. Sie zahlen also höchstens CHF 1500 Franchise plus maximal CHF 700 Selbstbehalt – zusammen CHF 2200 – selbst, egal wie viele Behandlungen Sie im Jahr haben. Sobald Sie diese Summe erreicht haben, übernimmt die CSS die restlichen gedeckten Kosten bis Ende Jahr vollständig. Quelle: BAG.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.25,
+   "t": "2026-12-04T19:11:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gut. Ich dachte, ich muss das immer bezahlen. Merci.",
+   "stt": "ähm gut ich dachte ich muss das immer bezahlen merci",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Das ist ein häufiges Missverständnis. Sie zahlen Franchise und Selbstbehalt nur, wenn Sie medizinische Leistungen in Anspruch nehmen. Wenn Sie im Jahr weniger als CHF 2200 an Kosten haben, zahlen Sie entsprechend weniger oder gar nichts. Die Prämie zahlen Sie jeden Monat, unabhängig davon. Haben Sie noch Fragen zu Ihrer konkreten Situation oder möchten Sie die Prämien für verschiedene Franchisen vergleichen? Quelle: ch.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.4,
+   "t": "2026-12-04T19:12:14+00:00"
   }
  ]
 }

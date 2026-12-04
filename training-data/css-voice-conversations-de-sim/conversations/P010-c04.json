@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:08:54+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:13:20+00:00",
+ "labels": {
+  "szenario": "Jonas kann eine Rechnung nicht bezahlen und fragt nach Raten und einem Gespräch.",
+  "edge_cases": [
+   "zahlungsschwierigkeit",
+   "scham"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Freundliche praktische Gesprächshilfe; persönliche Ratenzahlung bleibt zu klären."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +78,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 9.22,
    "t": "2026-12-04T19:11:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, das kann ich sagen. Und wenn ich die Frist schon verpasst habe?",
+   "stt": "ja ähm das kann ich sagen und wenn ich die frist schon verpasst habe",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie eine Zahlungsfrist verpasst haben, ist es wichtig, trotzdem Kontakt aufzunehmen. Warten Sie nicht ab, sondern melden Sie sich umgehend bei der CSS. Erklären Sie die Situation offen und fragen Sie nach einer Lösung, zum Beispiel einer Stundung oder einer Ratenzahlung, auch wenn die Frist bereits abgelaufen ist. Je früher Sie sich melden, desto besser sind die Chancen auf eine gütliche Vereinbarung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.46,
+   "t": "2026-12-04T19:12:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, danke. Ich rufe morgen an. Auf Wiederhören.",
+   "stt": "okay ähm danke ich rufe morgen an auf wiederhören",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören und viel Erfolg beim Gespräch morgen. Wenn Sie noch Fragen haben, bin ich hier.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.44,
+   "t": "2026-12-04T19:12:34+00:00"
   }
  ]
 }

@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:09:10+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:13:27+00:00",
+ "labels": {
+  "szenario": "Im Bus wird eine teilweise bezahlte Franchise mehrfach falsch berechnet.",
+  "edge_cases": [
+   "laerm",
+   "seitengespraech",
+   "arithmetik_pruefen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Richtig sind 600 selbst und danach 200 Restfranchise. Nach kurzer Korrektur nennt Cassie zuletzt widersprüchlich 0 Anteil und 900 Rest."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +79,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 10.88,
    "t": "2026-12-04T19:11:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[zum Kind:] Einen Moment! Äh, wieso erreicht? Siebenhundert plus sechshundert gibt dreizehnhundert.",
+   "stt": "einen moment! äh, wieso erreicht? siebenhundert plus sechshundert gibt dreizehnhundert.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, die Addition ist 700 + 600 = 1300. Das bedeutet, Ihre Franchise von CHF 1'500 ist noch nicht erreicht. Sie müssen die CHF 600 Rechnung also selbst bezahlen, da sie unter Ihrer Franchise liegen. Es entsteht kein Selbstbehalt. Ihr Anteil beträgt CHF 600. (Basierend auf KVV Art. 103 Abs. 3 und CSS Franchisestufen).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.17,
+   "t": "2026-12-04T19:11:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, dann bleiben zweihundert Franchise offen. Merci.",
+   "stt": "gut, äh, dann bleiben zweihundert franchise offen. merci.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig verstanden: Bei einer Rechnung von CHF 600 und einer Franchise von CHF 1'500 sind noch CHF 900 Franchise offen. Da die Rechnung unter der Franchise liegt, zahlen Sie nichts. Die CSS übernimmt nichts. Ihr Anteil beträgt CHF 0. (Basierend auf KVV Art. 103 Abs. 3 und CSS Franchisestufen).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.23,
+   "t": "2026-12-04T19:12:43+00:00"
   }
  ]
 }

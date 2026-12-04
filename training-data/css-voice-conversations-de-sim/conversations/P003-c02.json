@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:07:25+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:13:05+00:00",
+ "labels": {
+  "szenario": "Noah fragt, wie er seine erste Arztrechnung bezahlen und einreichen soll.",
+  "edge_cases": [
+   "hintergrundlaerm",
+   "rechnung",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Weist trotz Tiers garant wiederholt falsch an, nur den Rechnungsbetrag nach Abzug von Franchise und Selbstbehalt an den Arzt zu überweisen."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -80,6 +95,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 15.46,
    "t": "2026-12-04T19:11:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich verstehe nicht. Ich frage den Arzt bevor ich zahle. Merci.",
+   "stt": "äh ich verstehe nicht ich frage den arzt bevor ich zahle merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Schritt und absolut richtig. Frage den Arzt oder die Praxis, wie die Rechnung aufgebaut ist. Oft steht auf der Rechnung schon, wie viel Franchise und Selbstbehalt abgezogen werden. Wenn nicht, lass dir eine detaillierte Aufschlüsselung geben. Bezahle nur den Betrag, der nach Abzug deiner Franchise und des Selbstbehalts übrig bleibt. Ich kann dir die genaue Summe nicht berechnen, weil ich deine Franchise nicht kenne. Wenn du unsicher bist, kontaktiere die CSS-Kundenberatung oder schau im myCSS-Portal nach deiner aktuellen Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.36,
+   "t": "2026-12-04T19:11:55+00:00"
   }
  ]
 }

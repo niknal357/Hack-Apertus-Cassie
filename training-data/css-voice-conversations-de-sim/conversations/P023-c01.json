@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:09:46+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:12:50+00:00",
+ "labels": {
+  "szenario": "Selbstbehalt mit Rechenbeispiel",
+  "edge_cases": [
+   "rechenfehler",
+   "korrigiert"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Rechnet 10 Prozent von 100 zunächst als 15 und den Rest als 55; korrigiert nach Hinweis."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +78,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 12.04,
    "t": "2026-12-04T19:11:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, ähm, danke. Und maximal ist siebenhundert pro Jahr für Erwachsene?",
+   "stt": "ah, ähm, danke. und maximal ist siebenhundert pro jahr für erwachsene?",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für Erwachsene ist der jährliche Selbstbehalts-Höchstbetrag CHF 700. Sobald Sie diesen Betrag erreicht haben, bezahlen Sie für den Rest des Jahres keine weiteren 10 % Selbstbehalt mehr. Quelle: Bundesamt für Gesundheit (BAG).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.55,
+   "t": "2026-12-04T19:11:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, danke für Korrektur. Auf Wiederhören.",
+   "stt": "hm, danke für korrektur. auf wiederhören.",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören! Wenn Sie später noch Fragen zur Franchise, zum Selbstbehalt oder zu Ihrer Prämie haben, melden Sie sich jederzeit. Ich bin da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.38,
+   "t": "2026-12-04T19:12:15+00:00"
   }
  ]
 }

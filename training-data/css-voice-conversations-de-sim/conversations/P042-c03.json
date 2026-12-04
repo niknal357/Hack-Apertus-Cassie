@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:08:47+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:13:35+00:00",
+ "labels": {
+  "szenario": "Reto verwechselt Prämie und Selbstbehalt und fragt nach dem Jahreswechsel.",
+  "edge_cases": [
+   "begriffsverwechslung",
+   "stt_wortfehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Zunächst widersprüchlich, ob ungenutzte Franchise verfällt; korrigiert nach Rückfrage. Unaufgefordertes Duzen."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +78,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 9.28,
    "t": "2026-12-04T19:10:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, was heisst das, nicht aufgebraucht verfällt nicht? Wird es übertragen oder nicht?",
+   "stt": "ähm was heisst das nicht aufgebraucht verfällt nicht wird es übertragen oder nicht",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es wird nicht übertragen. Wenn du im Jahr deine Franchise nicht voll ausnutzt, bleibt der Rest für das nächste Jahr nicht übrig. Am 1. Januar startet alles wieder bei null. Du kannst im Folgejahr erneut entscheiden, ob du eine höhere Franchise wählst, um die Prämie zu senken, aber der Rest aus dem Vorjahr verfällt. Hast du noch Fragen zu den Fristen für einen Wechsel oder zum offiziellen Prämienvergleich?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.54,
+   "t": "2026-12-04T19:11:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, ähm, also kein Übertrag. Jetzt verstehe ich. Danke.",
+   "stt": "ah ähm also kein übertrag jetzt verstehe ich danke",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, gerne geschehen. Es ist ein häufiges Missverständnis. Franchise und Selbstbehalt sind pro Kalenderjahr und werden nicht übertragen. Wenn Sie Fragen zu den Wechselmöglichkeiten oder den Prämien haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.61,
+   "t": "2026-12-04T19:12:42+00:00"
   }
  ]
 }

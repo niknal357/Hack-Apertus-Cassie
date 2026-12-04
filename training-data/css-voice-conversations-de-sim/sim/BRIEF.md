@@ -118,3 +118,33 @@ are as valuable as the conversations.
 - If a `say` call fails, run `show` to see the state and retry the same turn. If Apertus keeps failing, wait a minute and retry.
 - Finish every conversation you start with `end`.
 - At the end, report: persona ids, conversation ids, total customer turns, and anything that went wrong.
+
+## Round 2 (calls c06 to c10)
+
+Round 1 came out too tidy: calls were short (never more than 7 customer turns), the STT text was a perfect copy of the
+speech, and there were almost no pauses or silences. Round 2 fixes that. For your 25 new calls these are **hard quotas**:
+
+| What | Quota (of 25 calls) |
+|---|---|
+| Long calls: 10 to 20 customer turns | at least 8 |
+| Medium calls: 6 to 9 customer turns | at least 10 |
+| Short calls: 2 to 5 customer turns | at most 7 |
+| Calls with real STT errors (`stats` shows `stt_wer` >= 0.10) | at least 10 |
+| Calls with `--silence` | at least 8 |
+| Calls with `--interrupt-after-words` | at least 10 |
+| Calls with a pause inside speech ("[Pause 3 s]" in `--said`) | at least 10 |
+
+How long calls happen: the person does not understand and asks again, follows up ("und wenn…?", "und was ist mit…?"),
+tells a story, gets distracted and comes back, argues with Cassie's answer, checks a number, asks a second and third
+question, gets put off by a wrong answer and tries again.
+
+Real STT errors (not just missing capitals or commas): similar-sounding words swapped ("Franchise" → "Fran schiese" /
+"Frankreich", "Selbstbehalt" → "selbst behalten", "Prämie" → "Premiere", "Telmed" → "tell met", "Hausarzt" → "Haus Art"),
+numbers misheard or split ("zweitausendfünfhundert" → "2000 500", "dreihundert" → "300" when they said "dreizehnhundert"),
+words dropped in noise, two words merged, the end of the sentence cut off, a neighbour's voice transcribed into it.
+Keep it plausible for the person's conditions: a quiet young native speaker gets few errors, an old man on a bad line
+with the TV on gets many.
+
+Use topics that differ from your c01 to c05 calls (read their `szenario` labels with `show`).
+Check yourself as you go: `python3 sim/cassie.py stats --ids P001,P002,P003,P004,P005 --min-call 06`.
+Before you report, make sure every quota is met; if not, run extra calls (c11, c12, …) until it is.

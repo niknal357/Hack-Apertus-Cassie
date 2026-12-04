@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:08:49+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:13:27+00:00",
+ "labels": {
+  "szenario": "Zwei Rechnungen im selben Jahr werden nachgerechnet.",
+  "edge_cases": [
+   "arithmetik_pruefen",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Wiederholte schwere Rechenfehler: korrekt bei gedeckten Leistungen 200 + 100 + 30 = 330 Franken; Cassie nennt 315, 630 und zuletzt 10 und verlangt mehrfach bereits genannte Zahl."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -67,6 +81,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 30.7,
    "t": "2026-12-04T19:11:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das stimmt hinten und vorne nicht! Ähm, die Franchise gilt doch fürs ganze Jahr, nicht für jede Rechnung?",
+   "stt": "das stimmt hinten und vorne nicht! ähm, die franchise gilt doch fürs ganze jahr, nicht für jede rechnung?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht. Die Franchise gilt pro Kalenderjahr und nicht pro einzelne Rechnung.\n\nWenn Sie im Jahr bereits CHF 300 an Gesundheitskosten selbst bezahlt haben, ist die Franchise erreicht. Für alle weiteren Rechnungen im selben Jahr zahlen Sie dann nur noch den Selbstbehalt von 10 Prozent auf den Betrag über der Franchise – und keinen Anteil mehr an der Franchise.\n\nFür eine genaue Berechnung benötige ich den Betrag der ersten Rechnung und wissen, ob die Franchise bereits erreicht war. Nennen Sie bitte den genauen Betrag der ersten Rechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.37,
+   "t": "2026-12-04T19:11:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[seufzt] Zweihundert, zum dritten Mal. Ich rufe lieber einen Menschen an.",
+   "stt": "zweihundert, zum dritten mal. ich rufe lieber einen menschen an.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe. Es ist Ihr gutes Recht, direkt mit einem Menschen zu sprechen.\n\nFür Ihre Situation mit CHF 200 Rechnung und CHF 300 Franchise: Da die Rechnung unter Ihrer Franchise liegt, zahlen Sie nichts selbst – weder Franchise noch Selbstbehalt. Die Franchise wird erst dann fällig, wenn Ihre Kosten im Jahr CHF 300 überschreiten.\n\nFür die zweite Rechnung von CHF 400 gilt: CHF 300 Franchise werden zuerst abgezogen. Vom Rest von CHF 100 zahlen Sie 10 Prozent Selbstbehalt, also CHF 10.\n\nIhr Anteil für beide Rechnungen beträgt also CHF 10.\n\nMöchten Sie dennoch die genauen Zahlen mit dem offiziellen Rechner prüfen oder lieber die CSS-Kundenberatung anrufen? Ich kann Ihnen die Telefonnummer oder den Link für die Beratung geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 21.95,
+   "t": "2026-12-04T19:12:42+00:00"
   }
  ]
 }

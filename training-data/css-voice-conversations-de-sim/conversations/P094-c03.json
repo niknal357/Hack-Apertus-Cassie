@@ -6,8 +6,21 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:09:01+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:12:53+00:00",
+ "labels": {
+  "szenario": "Frage zur Kostenbeteiligung bei Medikamenten.",
+  "edge_cases": [
+   "missverständnis"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Missversteht die Frage, nennt fälschlich 40 Prozent Selbstbehalt für teure Originalpräparate und verallgemeinert Medikamentendeckung."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +77,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 16.23,
    "t": "2026-12-04T19:10:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Franchise ist 300. Ich glaube ich verstehe jetzt.",
+   "stt": "ähm meine franchise ist 300 ich glaube ich verstehe jetzt",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, bei einer Franchise von CHF 300 zahlst du zuerst diesen Betrag selbst, bevor die Versicherung etwas übernimmt. Erst wenn deine Gesundheitskosten im Jahr CHF 300 übersteigen, kommt der Selbstbehalt von 10 Prozent auf den Restbetrag zur Anwendung. Das Maximum für den Selbstbehalt liegt bei CHF 700 pro Jahr.\n\nHast du noch eine Frage dazu, zum Beispiel wie sich das auf eine konkrete Medikamentenrechnung auswirkt, oder möchtest du wissen, wo du deine Franchise-Übersicht findest?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.29,
+   "t": "2026-12-04T19:11:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nein, das reicht. Danke.",
+   "stt": "ähm nein das reicht danke",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Ich wünsche Ihnen einen guten Tag. Falls Sie später noch Fragen zu Prämien, Modellen oder einer konkreten Abrechnung haben, sind Sie bei der CSS jederzeit willkommen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.6,
+   "t": "2026-12-04T19:12:06+00:00"
   }
  ]
 }

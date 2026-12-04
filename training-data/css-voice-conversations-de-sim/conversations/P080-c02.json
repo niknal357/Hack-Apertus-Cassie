@@ -1,0 +1,113 @@
+{
+ "conv_id": "P080-c02",
+ "persona_id": "P080",
+ "scenario": "Kasse und Prämie",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:12:29+00:00",
+ "ended": "2026-12-04T19:14:36+00:00",
+ "labels": {
+  "szenario": "Prämie und Franchise an Kasse",
+  "edge_cases": [
+   "stt_fehler",
+   "kassenlaerm"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Zunächst falsch, Franchise falle nur bei Kosten über ihrer Höhe an; nach Nachfrage korrigiert. Ungefragtes Duzen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:12:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zahle ich Prämie auch wenn ich gesund bin?",
+   "stt": "ähm zahle ich premiere auch wenn ich gesund bin",
+   "pause_before_s": 0.0,
+   "noise": "Scanner",
+   "t": "2026-12-04T19:12:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Prämie musst du jeden Monat bezahlen – auch wenn du gesund bist und keine Arztkosten hast. Die Prämie ist deine monatliche Beitragszahlung an die Grundversicherung; die Kostenbeteiligung (Franchise und Selbstbehalt) zahlst du erst, wenn du tatsächlich Leistungen beanspruchst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.21,
+   "t": "2026-12-04T19:12:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und Franchise zahle ich dann nur bei einer Rechnung?",
+   "stt": "ähm und franchise zahle ich dann nur bei einer rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Die Franchise zahlst du nur dann selbst, wenn die Kosten einer medizinischen Leistung höher sind als deine gewählte Franchise. Erst wenn deine Kosten im Jahr die Franchise übersteigen, trägst du diesen Betrag selbst. Bei jeder weiteren Rechnung über der Franchise zahlst du zusätzlich den Selbstbehalt von 10 Prozent, bis der jährliche Höchstbetrag erreicht ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.17,
+   "t": "2026-12-04T19:13:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, kleine Rechnung unter der Franchise zahle ich doch auch?",
+   "stt": "aber äh kleine rechnung unter der franchise zahle ich doch auch",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:13:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Liegt eine Rechnung unter dem Betrag deiner gewählten Franchise, zahlst du sie vollständig selbst. Die Krankenversicherung beteiligt sich erst, wenn deine Kosten im laufenden Jahr deine Franchise überschreiten. Erst dann greift die Kostenbeteiligung (Selbstbehalt).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.93,
+   "t": "2026-12-04T19:13:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, die kleine Rechnung zählt zur Franchise?",
+   "stt": "also äh die kleine rechnung zählt zur franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:13:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Die Franchise ist ein fester Betrag pro Jahr, den du für deine Gesundheitskosten selbst trägst. Liegt eine Rechnung unter diesem Betrag, musst du sie selbst bezahlen und sie wird auf deine Franchise angerechnet. Erst wenn du im Jahr die gesamte Franchise erreicht hast, übernimmt die Versicherung bei weiteren Kosten den Anteil nach dem Selbstbehalt von 10 Prozent.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.93,
+   "t": "2026-12-04T19:13:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, jetzt ist es klar. Ähm, merci.",
+   "stt": "ah jetzt ist es klar ähm merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:14:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen! Wenn Sie noch Fragen zu Franchise, Selbstbehalt oder Prämien haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.24,
+   "t": "2026-12-04T19:14:02+00:00"
+  }
+ ]
+}

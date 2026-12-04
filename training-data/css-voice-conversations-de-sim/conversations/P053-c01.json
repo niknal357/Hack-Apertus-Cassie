@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:09:22+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:12:53+00:00",
+ "labels": {
+  "szenario": "Schülerin fragt für Hausaufgaben nach Franchise und Kinderkosten",
+  "edge_cases": [
+   "kind",
+   "hausaufgabe"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet fälschlich 300 Franken je Rechnung und wiederholt, Kinder hätten keinen Selbstbehalt oder keine wählbare Franchise."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -80,6 +94,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 5.34,
    "t": "2026-12-04T19:11:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das schreibe ich lieber nicht auf. Mama sagt, Kinder zahlen zehn Prozent.",
+   "stt": "ähm das schreibe ich lieber nicht auf mama sagt kinder zahlen zehn prozent",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist leider nicht korrekt. Nach den gesetzlichen Bestimmungen der Krankenversicherung zahlen Kinder bis 18 Jahre weder Franchise noch Selbstbehalt. Die Aussage, Kinder müssten zehn Prozent zahlen, stimmt für Erwachsene, nicht für Kinder. Quelle: Bundesamt für Gesundheit (BAG), KVG und KVV.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.52,
+   "t": "2026-12-04T19:12:05+00:00"
   }
  ]
 }

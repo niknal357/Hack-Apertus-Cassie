@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:08:30+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:12:32+00:00",
+ "labels": {
+  "szenario": "Mutter fragt nach Franchise und Selbstbehalt für ihr Kind.",
+  "edge_cases": [
+   "kinder",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Falsch: bei null Franchise falle kein Selbstbehalt an; spätere Antwort ist verwirrend und korrigiert das nicht klar."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -80,6 +94,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 10.16,
    "t": "2026-12-04T19:11:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, meine Freundin sagt Kinder zahlen trotzdem zehn Prozent. Sind Sie sicher?",
+   "stt": "aber äh meine freundin sagt kinder zahlen trotzdem zehn prozent sind sie sicher",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Deine Freundin hat recht, aber nur für den Selbstbehalt nach Erreichen der Franchise. Kinder zahlen einen Selbstbehalt von maximal CHF 350 pro Jahr – das sind 10 Prozent von CHF 3'500. Er fällt also erst an, wenn die Kosten über der Franchise liegen. Bei einer Franchise von CHF 0 beginnt der Selbstbehalt erst, wenn die Franchise von CHF 0 erreicht ist. Quelle: BAG und CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.62,
+   "t": "2026-12-04T19:11:44+00:00"
   }
  ]
 }

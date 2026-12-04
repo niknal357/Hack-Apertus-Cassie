@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:10:12+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:12:38+00:00",
+ "labels": {
+  "szenario": "Mutter korrigiert eine im Kinderlärm falsch erkannte Rechnungssumme.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "kind",
+   "selbstkorrektur"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Fragt bei Zahlendreher nach; nennt bezahlte 250 Franken zunächst fälschlich keine Kostenbeteiligung."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +79,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 14.49,
    "t": "2026-12-04T19:11:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, ähm, das ist also trotzdem Kostenbeteiligung? Bitte einfach.",
+   "stt": "ah, ähm, das ist also trotzdem kostenbeteiligung? bitte einfach.",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:11:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist Kostenbeteiligung. Sie zahlen den Betrag selbst, weil er unter Ihrer Franchise liegt. Sobald Ihre Kosten im Jahr CHF 300 überschreiten, übernimmt die Versicherung den Rest, und Sie zahlen zusätzlich noch 10 Prozent Selbstbehalt auf den Betrag über der Franchise. Hier zahlen Sie CHF 250 selbst – das ist Ihre Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.59,
+   "t": "2026-12-04T19:11:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, jetzt verstehe ich. Ähm, merci.",
+   "stt": "ah, jetzt verstehe ich. ähm, merci.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen! Wenn Sie noch Fragen zu Franchise, Selbstbehalt oder Prämien haben, helfe ich gerne weiter. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.22,
+   "t": "2026-12-04T19:12:01+00:00"
   }
  ]
 }

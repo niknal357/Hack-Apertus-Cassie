@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:10:12+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:12:38+00:00",
+ "labels": {
+  "szenario": "Vater fragt zur Rechnung des Sohnes und korrigiert Rechnung mit bereits bezahlter Franchise.",
+  "edge_cases": [
+   "rechenfehler",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Berechnet nach bereits bezahlter Franchise wiederholt 130 statt 150 Franken und verwechselt Vorleistung mit Zahlung auf diese Rechnung."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +78,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 13.86,
    "t": "2026-12-04T19:11:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich verstehe das nicht. Rechnung 600 minus 100 ist doch 500.",
+   "stt": "äh, ich verstehe das nicht. rechnung 600 minus 100 ist doch 500.",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:11:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, die Rechnung beträgt CHF 600 und er hat bereits CHF 200 bezahlt. Damit sind noch CHF 400 offen.\n\nVon diesen CHF 400 gilt zuerst die Franchise. Da er noch CHF 100 Franchise offen hat (CHF 300 minus CHF 200), bezahlt er diese CHF 100 zuerst selbst.\n\nVom Restbetrag von CHF 300 (CHF 400 minus CHF 100 Franchise) fallen dann 10 Prozent Selbstbehalt an. Das sind CHF 30.\n\nInsgesamt bezahlt er also CHF 130 selbst (CHF 100 Franchise + CHF 30 Selbstbehalt). Die CSS übernimmt den Rest.\n\nHaben Sie noch weitere Fragen dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.22,
+   "t": "2026-12-04T19:11:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, die 200 waren eine andere Rechnung. Ich rufe jemanden an.",
+   "stt": "nein, äh, die 200 waren eine andere rechnung. ich rufe jemanden an.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Wenn Sie Fragen zu dieser spezifischen Rechnung haben, wenden Sie sich bitte direkt an die Kundenberatung der CSS oder nutzen Sie das Portal myCSS für Ihre persönlichen Daten. Ich bin hier nur für allgemeine Informationen da. Gute Besserung Ihrem Sohn. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.97,
+   "t": "2026-12-04T19:12:03+00:00"
   }
  ]
 }

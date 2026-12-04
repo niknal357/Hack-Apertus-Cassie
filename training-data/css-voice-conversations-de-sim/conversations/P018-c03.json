@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:09:41+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:12:42+00:00",
+ "labels": {
+  "szenario": "Rosa sucht ihre Zusatzversicherungspolice und erinnert sich nicht ans Passwort.",
+  "edge_cases": [
+   "themenwechsel",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "timeout_stille",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Cassie missversteht, wessen Police gemeint ist; Angaben zum Login und Kontakt sind unbestätigt."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -80,6 +94,39 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 11.54,
    "t": "2026-12-04T19:11:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich frage lieber in der Agentur. Danke Ihnen.",
+   "stt": "ähm ich frage lieber in der agentur danke ihnen",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Eine Agentur kann Ihnen direkt helfen, Ihre Versichertennummer zu finden und Sie beim Einloggen in myCSS zu unterstützen. Sie haben dort auch sofort ein Ansprechpartner vor Ort.\n\nVielen Dank für das Gespräch, und bitte melden Sie sich bei weiteren Fragen zur Grundversicherung gerne wieder bei mir. Einen schönen Tag noch!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.0,
+   "t": "2026-12-04T19:11:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Möchten Sie noch etwas zur Grundversicherung wissen, zum Beispiel zu Franchise, Prämien oder Abrechnungen? Ich bin gerne für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.31,
+   "t": "2026-12-04T19:12:10+00:00"
   }
  ]
 }

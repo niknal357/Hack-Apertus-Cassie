@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:10:12+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:12:38+00:00",
+ "labels": {
+  "szenario": "Beistand korrigiert falsch erkannte Rechnungssumme und fragt nach bereits bezahlter Franchise.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "rechenfehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Erkennt Zahlendreher nicht selbst; nach Korrektur zunächst richtig, bei bereits bezahlten 200 Franken falsch gerechnet; duzt und bestreitet es."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +78,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 15.42,
    "t": "2026-12-04T19:11:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Doch, Sie sagten zahlst du. Äh, und was wenn er bereits 200 Franchise bezahlt hat?",
+   "stt": "doch, sie sagten zahlst du. äh, und was wenn er bereits 200 franchise bezahlt hat?",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:11:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Dann hast du bereits CHF 200 Franchise bezahlt. Von den CHF 1500 Rechnungsbetrag verbleiben noch CHF 1200. Davon zahlst du 10 Prozent Selbstbehalt, also CHF 120. Du trägst also CHF 120 (Rest Franchise) + CHF 120 (Selbstbehalt) = CHF 240. Die CSS übernimmt CHF 1260. Quelle: KVV Art. 103–105 (BAG).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.49,
+   "t": "2026-12-04T19:11:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, das rechne ich lieber mit der Beratung nach. Danke.",
+   "stt": "äh, das rechne ich lieber mit der beratung nach. danke.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Für eine persönliche Prüfung Ihrer Situation und eine verbindliche Auskunft zu Ihrer konkreten Police wenden Sie sich bitte an die Kundenberatung der CSS oder Ihr Kundenportal myCSS. Ich wünsche Ihnen einen schönen Tag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.63,
+   "t": "2026-12-04T19:12:03+00:00"
   }
  ]
 }

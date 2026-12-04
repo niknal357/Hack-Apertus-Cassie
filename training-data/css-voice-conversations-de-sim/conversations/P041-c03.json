@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:08:47+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:13:35+00:00",
+ "labels": {
+  "szenario": "Miriam prüft eine Rechnung von 800 Franken bei Franchise 1500.",
+  "edge_cases": [
+   "rechnung",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet dreimal falsch, die Versicherung zahle die Rechnung vollständig unterhalb der Franchise; trotz Widerspruch keine Korrektur."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -67,6 +81,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 10.8,
    "t": "2026-12-04T19:10:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, das überzeugt mich nicht. Äh, ich frage lieber direkt bei CSS nach.",
+   "stt": "nein das überzeugt mich nicht äh ich frage lieber direkt bei css nach",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Schritt. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Abrechnungen. Für Ihre konkrete Situation wenden Sie sich bitte direkt an die CSS-Kundenberatung oder nutzen Sie das Kundenportal myCSS. Dort können Sie Ihre Versicherungspolice und aktuelle Abrechnungen einsehen. Ich kann hier nur allgemeine Fakten aus den Quellen des Bundesamts für Gesundheit und der CSS nennen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.3,
+   "t": "2026-12-04T19:11:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also gut, äh, das kläre ich direkt. Auf Wiederhören.",
+   "stt": "also gut äh das kläre ich direkt auf wiederhören",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören. Wenn Sie Fragen zu allgemeinen Fakten, Prämienmodellen oder der Funktionsweise der Kostenbeteiligung haben, helfe ich gerne weiter. Ansonsten wenden Sie sich für Ihre persönliche Abrechnung direkt an die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.48,
+   "t": "2026-12-04T19:12:42+00:00"
   }
  ]
 }

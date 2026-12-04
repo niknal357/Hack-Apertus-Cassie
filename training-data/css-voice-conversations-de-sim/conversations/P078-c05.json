@@ -1,0 +1,114 @@
+{
+ "conv_id": "P078-c05",
+ "persona_id": "P078",
+ "scenario": "Baustelle und Spitalrechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:12:29+00:00",
+ "ended": "2026-12-04T19:14:36+00:00",
+ "labels": {
+  "szenario": "Ambulante Spitalrechnung und Zahlung",
+  "edge_cases": [
+   "wind",
+   "rechnung",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Rechnung korrekt unter Annahmen, aber widersprüchliche und falsche pauschale Zahlungsanweisung zu Tiers garant; ungefragtes Duzen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:12:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Spitalrechnung 900 Franken, Franchise 300. Ich habe noch nichts bezahlt.",
+   "stt": "äh spitalrechnung 900 franken franchise 300 ich habe noch nichts bezahlt",
+   "pause_before_s": 0.0,
+   "noise": "Wind",
+   "t": "2026-12-04T19:12:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 900 und einer Franchise von CHF 300 zahlst du zuerst die Franchise von CHF 300 selbst. Vom Rest von CHF 600 zahlst du 10 Prozent Selbstbehalt, also CHF 60. Die CSS übernimmt den Rest von CHF 540. Das macht zusammen CHF 360 zu deinen Lasten. Bitte prüfe deine Leistungsabrechnung genau. Für Fragen zu deiner persönlichen Police oder Abrechnung kontaktiere die CSS-Kundenberatung oder myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.75,
+   "t": "2026-12-04T19:12:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, und ist das mit Spitalbeitrag auch schon drin?",
+   "stt": "hm und ist das mit spitalbeitrag auch schon drin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der CHF 15 Spitalbeitrag pro Tag ist in dieser Rechnung nicht enthalten. Er wird zusätzlich zum Franchise und Selbstbehalt fällig, wenn du stationär im Spital warst. Falls du mehrere Tage im Spital warst, wird der Beitrag pro Tag addiert. Er zählt nicht zur Franchise und nicht zum jährlichen Selbstbehaltsmaximum von CHF 700. Prüfe deine Leistungsabrechnung auf den Spitalbeitrag. Für Details zu deiner konkreten Abrechnung wende dich an die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.66,
+   "t": "2026-12-04T19:13:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich war nur ambulant. Gilt das dann auch?",
+   "stt": "äh ich war nur ambulant gilt das dann auch",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:13:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine ambulante Behandlung gilt der Spitalbeitrag von CHF 15 pro Tag nicht. Er ist nur bei einem stationären Spitalaufenthalt zu bezahlen. In deinem Fall mit der ambulanten Rechnung von CHF 900 und einer Franchise von CHF 300 bleibt es bei der Kostenbeteiligung von CHF 360 zu deinen Lasten. Prüfe deine Leistungsabrechnung nochmals auf die korrekte Franchise und den Selbstbehalt. Bei Unklarheiten kontaktiere die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.59,
+   "t": "2026-12-04T19:13:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, gut. Aber zahle ich alles sofort an das Spital?",
+   "stt": "hm gut aber zahle ich alles sofort an das spital",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:13:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Im System Tiers garant (Standard in der Grundversicherung) schickt dir die Arztpraxis die Rechnung. Du bezahlst sie und reichst sie bei deiner CSS ein. Die CSS prüft und erstattet dir den Anteil zurück, abzüglich Franchise und Selbstbehalt. Du musst also nicht alles sofort an das Spital oder die Praxis zahlen. Bezahle nur, was auf deiner Leistungsabrechnung als dein Anteil ausgewiesen ist. Bei Unsicherheiten kontaktiere die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.58,
+   "t": "2026-12-04T19:13:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, erst alles bezahlen oder nur meinen Anteil? Das widerspricht sich.",
+   "stt": "äh erst alles bezahlen oder nur meinen anteil das widerspricht sich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:14:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war ein Missverständnis. Du musst nicht alles sofort bezahlen. Im Tiers garant-System bezahlst du die Rechnung erst, nachdem du deine Leistungsabrechnung von der CSS erhalten hast. Dort steht genau, welcher Betrag zu deinen Lasten geht (Franchise plus 10 Prozent Selbstbehalt). Bezahle nur diesen Anteil. Alles andere übernimmt die CSS. Wenn du eine Rechnung vom Spital oder Arzt erhältst, bevor du die Abrechnung hast, bezahle erst abwarten und die Abrechnung einfordern. Für deine konkrete Situation wende dich an die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.36,
+   "t": "2026-12-04T19:14:09+00:00"
+  }
+ ]
+}
