@@ -8,6 +8,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
@@ -17,12 +18,14 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.http.HttpHeaders;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 
 /** The backend as the browser sees it, with a stand-in for the Python pipeline behind it. */
 @SpringBootTest(classes = VoicebotApiApplication.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        properties = {"server.address=127.0.0.1", "voicebot.max-message-bytes=8000000", "voicebot.ping-interval=150ms"})
+        properties = {"server.address=127.0.0.1", "voicebot.max-message-bytes=8000000", "voicebot.ping-interval=150ms",
+                "voicebot.identity-header=X-Airlock-Customer"})
 class VoicebotApiTests {
 
     private static ConfigurableApplicationContext pipeline;
@@ -89,6 +92,53 @@ class VoicebotApiTests {
         HttpResponse<String> elsewhere = get("/api/health", "Origin", "capacitor://localhost");
         assertThat(elsewhere.statusCode()).isEqualTo(200);
         assertThat(elsewhere.body()).contains("\"status\":\"ok\"", "\"backend\":\"java\"").doesNotContain("stt");
+    }
+
+    @Test
+    void liveAsksNobodyAndReadyIsThePipelines() throws Exception {
+        HttpResponse<String> live = get("/api/live");
+        assertThat(live.statusCode()).isEqualTo(200);
+        assertThat(live.body()).contains("\"status\":\"live\"", "\"backend\":\"java\"");
+
+        HttpResponse<String> ready = get("/api/ready");
+        assertThat(ready.statusCode()).isEqualTo(200);
+        assertThat(ready.body()).contains("\"status\":\"ready\"", "\"checks\"", "\"backend\":\"java\"");
+        FakePipeline.ready = false;
+        try {
+            HttpResponse<String> notReady = get("/api/ready");
+            assertThat(notReady.statusCode()).isEqualTo(503);
+            assertThat(notReady.body()).contains("\"status\":\"not_ready\"", "\"backend\":\"java\"");
+        } finally {
+            FakePipeline.ready = true;
+        }
+        // the health keeps its answer
+        assertThat(get("/api/health").body()).contains("\"status\":\"ok\"");
+    }
+
+    @Test
+    void thePipelineGetsTheCallsIdAndTheGatewaysCustomerOnly() throws Exception {
+        // the gateway named the customer; the browser's own cookie, token and look-alike headers stay here
+        TestBrowser browser = TestBrowser.open("ws://127.0.0.1:" + port + "/ws",
+                "X-Airlock-Customer", "lea", "Cookie", "session=secret", "Authorization", "Bearer secret",
+                "X-Voicebot-Call-Id", "chosen-by-the-browser");
+        browser.next();
+        HttpHeaders sent = FakePipeline.handshakes.getLast();
+        assertThat(sent.getFirst("X-Voicebot-Profile-Token")).isEqualTo("lea");
+        String callId = sent.getFirst("X-Voicebot-Call-Id");
+        assertThat(sent.get("X-Voicebot-Call-Id")).hasSize(1);
+        assertThat(UUID.fromString(callId).toString()).isEqualTo(callId);
+        assertThat(sent.containsHeader("Cookie")).isFalse();
+        assertThat(sent.containsHeader("Authorization")).isFalse();
+        assertThat(sent.containsHeader("X-Airlock-Customer")).isFalse();
+        browser.close();
+
+        // without the gateway's header: no profile, and a new id
+        TestBrowser anonymous = TestBrowser.open("ws://127.0.0.1:" + port + "/ws", "X-Voicebot-Profile-Token", "mallory");
+        anonymous.next();
+        HttpHeaders next = FakePipeline.handshakes.getLast();
+        assertThat(next.containsHeader("X-Voicebot-Profile-Token")).isFalse();
+        assertThat(next.getFirst("X-Voicebot-Call-Id")).isNotEqualTo(callId);
+        anonymous.close();
     }
 
     @Test

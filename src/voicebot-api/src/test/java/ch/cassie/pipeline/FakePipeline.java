@@ -9,6 +9,8 @@ import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.socket.CloseStatus;
@@ -20,7 +22,8 @@ import org.springframework.web.socket.handler.TextWebSocketHandler;
 import org.springframework.web.socket.server.standard.ServletServerContainerFactoryBean;
 
 /**
- * Stands in for the Python pipeline in the tests: {@code /api/health} and a {@code /ws} that greets with
+ * Stands in for the Python pipeline in the tests: {@code /api/health}, {@code /api/ready} (ready while
+ * {@link #ready} is true) and a {@code /ws} that greets with
  * {@code ready}, answers every message with the same text, and hangs up with code 4001 on "bye". It lives in
  * a package of its own so that the backend under test does not pick it up as one of its parts.
  */
@@ -31,12 +34,16 @@ public class FakePipeline {
 
     public static final List<String> queries = new CopyOnWriteArrayList<>();
     public static final List<String> headers = new CopyOnWriteArrayList<>();
+    /** The handshake headers of each call, in the order the calls came. */
+    public static final List<HttpHeaders> handshakes = new CopyOnWriteArrayList<>();
+    public static volatile boolean ready = true;
     public static volatile CountDownLatch hungUp = new CountDownLatch(1);
     public static volatile CloseStatus lastClose;
 
     public static ConfigurableApplicationContext start() {
+        // As arguments: they come before application.properties of the backend, which names port 8787.
         return new SpringApplicationBuilder(FakePipeline.class)
-                .properties("server.port=0", "server.address=127.0.0.1", "spring.main.banner-mode=off").run();
+                .run("--server.port=0", "--server.address=127.0.0.1", "--spring.main.banner-mode=off");
     }
 
     @RestController
@@ -44,6 +51,13 @@ public class FakePipeline {
         @GetMapping("/api/health")
         String health() {
             return "{\"status\":\"ok\",\"engine\":\"harness\",\"stt\":\"fake (local)\"}";
+        }
+
+        @GetMapping("/api/ready")
+        ResponseEntity<String> ready() {
+            return ready
+                    ? ResponseEntity.ok("{\"status\":\"ready\",\"checks\":{\"stt\":true}}")
+                    : ResponseEntity.status(503).body("{\"status\":\"not_ready\",\"checks\":{\"stt\":false}}");
         }
     }
 
@@ -61,6 +75,9 @@ public class FakePipeline {
             public void afterConnectionEstablished(WebSocketSession session) throws Exception {
                 queries.add(String.valueOf(session.getUri().getRawQuery()));
                 headers.add(String.join(",", session.getHandshakeHeaders().headerNames()).toLowerCase());
+                HttpHeaders copy = new HttpHeaders();
+                copy.addAll(session.getHandshakeHeaders());
+                handshakes.add(copy);
                 session.sendMessage(new TextMessage("{\"type\":\"ready\"}"));
             }
 
