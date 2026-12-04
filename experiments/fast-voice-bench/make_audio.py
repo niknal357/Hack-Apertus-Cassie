@@ -1,13 +1,17 @@
 """Voice the dialect test questions with Piper SwissDial: 16 kHz mono 16-bit WAV, like the browser sends.
 
-    ~/apertus-data/.venv/bin/python experiments/fast-voice-bench/make_audio.py [--out ~/apertus-data/bench_audio]
+    ~/apertus-data/.venv/bin/python experiments/fast-voice-bench/make_audio.py [--out ~/apertus-data/bench_audio] [--pause 0.5]
 
 Output: <out>/<dialect>_<id>.wav for every question and dialect in questions.json.
+Each sentence is synthesised on its own and the sentences are joined with `--pause` seconds of silence: Piper's own
+pauses are under 0.3 s, while callers pause longer between sentences, and the browser sends a snapshot at every
+pause of 300 ms (which the incremental STT relies on). `--pause 0` gives one continuous clip.
 """
 import argparse
 import audioop  # stdlib up to Python 3.12
 import io
 import json
+import re
 import sys
 import wave
 from pathlib import Path
@@ -15,7 +19,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "translation" / "runtime"))
 from dialect_voice.guard import tts_normalize  # noqa: E402
-from dialect_voice.tts import DialectTTS  # noqa: E402
+from dialect_voice.tts import DialectTTS, pcm_to_wav  # noqa: E402
 
 
 def to_16k(wav_bytes: bytes) -> bytes:
@@ -36,16 +40,22 @@ def to_16k(wav_bytes: bytes) -> bytes:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=Path.home() / "apertus-data/bench_audio")
+    ap.add_argument("--pause", type=float, default=0.5, help="silence between sentences, seconds")
     a = ap.parse_args()
     qs = json.loads((HERE / "questions.json").read_text())["questions"]
     tts = DialectTTS()
     a.out.mkdir(parents=True, exist_ok=True)
     for q in qs:
         for d in ("bs", "be"):
-            audio = tts.synthesize(tts_normalize(q[d], d), d)
+            parts = re.split(r"(?<=[.?!])\s+", q[d].strip()) if a.pause > 0 else [q[d]]
+            pcm, sr = b"", None
+            for i, part in enumerate(parts):
+                audio = tts.synthesize(tts_normalize(part, d), d)
+                sr = audio.sample_rate
+                pcm += (b"\x00\x00" * int(sr * a.pause) if i else b"") + audio.pcm
             p = a.out / f"{d}_{q['id']}.wav"
-            p.write_bytes(to_16k(audio.wav_bytes()))
-            print(f"{p.name}: {audio.duration:.1f} s")
+            p.write_bytes(to_16k(pcm_to_wav(pcm, sr)))
+            print(f"{p.name}: {len(pcm) / 2 / sr:.1f} s, {len(parts)} sentences")
 
 
 if __name__ == "__main__":

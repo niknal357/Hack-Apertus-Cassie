@@ -1,37 +1,81 @@
 """Latency bench for the voice turn: plays the browser's part over the demo-one WebSocket (protocol v2,
-docs/fast-voice-plan.md) and times everything from the caller's last word.
+docs/fast-voice-plan.md, demo-one/docs/protocol.md) and times everything from the caller's last word.
 
-    uv run --no-project --with websockets python experiments/fast-voice-bench/bench.py \
+    uv run --no-project --with websockets --with numpy python experiments/fast-voice-bench/bench.py \
         --engine harness --dialect bs [--url ws://127.0.0.1:8787/ws] [--audio ~/apertus-data/bench_audio]
 
-Timeline per question (t = 0 is the caller's last word, i.e. the end of the WAV):
-  t = SNAPSHOT (0.30 s)   send `audio {final: false}` (the browser does this at ~300 ms of silence)
-  t = hold                send `commit`; hold = `endpoint.hold_ms` if it arrived in time, else 550 ms
-                          (legacy servers without v2: one `audio {final: true}` at t = 0.75 s instead)
-  first sound             = min(first `say`, commit + ACK_DELAY): the browser plays an `ack` clip itself
-  first word              = first `say` of the answer (+ ~40 ms browser decode, not added)
-Writes a JSON line per question to --out and prints a summary table (median, p90).
+Each clip is replayed in real time, the way the browser's turn-taking sends it (voice-session.service.ts):
+  every pause of >= 300 ms   `audio {final: false}` with the whole utterance so far (a snapshot), and `resume`
+                             ~100 ms after the caller goes on
+  last word + 300 ms         the last snapshot
+  last word + hold           `commit`; hold = the server's `endpoint.hold_ms` if it arrived by then, else 550 ms
+  first sound                = min(first `say`, commit + 200 ms): the browser plays an `ack` clip itself then
+  first word                 = first `say` of the answer (+ ~40 ms browser decode, not added)
+Speech and pauses are found by frame energy (32 ms frames), which is exact for Piper clips with silence between
+sentences (make_audio.py). Writes one JSON line per clip to --out and prints medians and p90.
 """
 from __future__ import annotations
 
 import argparse
 import asyncio
 import base64
+import io
 import json
 import time
+import wave
 from pathlib import Path
 
+import numpy as np
 import websockets
 
-SNAPSHOT_S, DEFAULT_HOLD_S, LEGACY_HOLD_S = 0.30, 0.55, 0.75
-ACK_DELAY_S = 0.20      # the browser plays an ack clip this long after commit if no `say` has arrived
+SR, FRAME = 16000, 512
+SNAPSHOT_S, RESUME_S = 0.30, 0.10
+DEFAULT_HOLD_S, MIN_HOLD_S, MAX_HOLD_S = 0.55, 0.30, 1.0
+ACK_DELAY_S = 0.20  # the browser plays an ack clip this long after commit if no `say` has arrived
 
 
-async def run_one(ws, turn: int, wav: bytes, v2: bool, timeout: float = 30.0) -> dict:
-    data = base64.b64encode(wav).decode()
-    t_last = time.monotonic()                      # pretend the caller's last word is now
+def load(path: Path) -> np.ndarray:
+    with wave.open(str(path)) as w:
+        assert w.getframerate() == SR and w.getnchannels() == 1 and w.getsampwidth() == 2, path
+        return np.frombuffer(w.readframes(w.getnframes()), np.int16)
+
+
+def wav(x: np.ndarray) -> str:
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(x.astype(np.int16).tobytes())
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+def segments(x: np.ndarray, thresh: float = 0.01) -> tuple[float, list[tuple[float, float]]]:
+    """(time of the last word, [(pause start, pause end)] for pauses >= SNAPSHOT_S), in seconds."""
+    n = len(x) // FRAME
+    rms = np.sqrt(np.mean((x[: n * FRAME].astype(np.float32) / 32768).reshape(n, FRAME) ** 2, 1))
+    sp = np.where(rms > thresh)[0]
+    first, last = int(sp[0]), int(sp[-1])
+    pauses, start = [], None
+    for i in range(first, last + 1):
+        if rms[i] <= thresh and start is None:
+            start = i
+        elif rms[i] > thresh and start is not None:
+            if (i - start) * FRAME / SR >= SNAPSHOT_S:
+                pauses.append((start * FRAME / SR, i * FRAME / SR))
+            start = None
+    return (last + 1) * FRAME / SR, pauses
+
+
+async def run_one(ws, turn: int, x: np.ndarray, timeout: float = 30.0) -> dict:
+    t_end, pauses = segments(x)
+    plan = []  # (seconds from clip start, action, cut in seconds)
+    for ps, pe in pauses:
+        plan += [(ps + SNAPSHOT_S, "snapshot", ps + SNAPSHOT_S), (pe + RESUME_S, "resume", 0.0)]
+    plan.append((t_end + SNAPSHOT_S, "final_snapshot", t_end + SNAPSHOT_S))
+    padded = np.concatenate([x, np.zeros(SR, np.int16)])
+    t0 = time.monotonic()
+    t_last = t0 + t_end
     ev: dict[str, float] = {}
-    info: dict = {"says": 0}
+    info: dict = {"says": 0, "pauses": len(pauses), "speech_s": round(t_end, 2)}
+    final_sent = asyncio.Event()
 
     def rel() -> float:
         return round(time.monotonic() - t_last, 3)
@@ -45,33 +89,38 @@ async def run_one(ws, turn: int, wav: bytes, v2: bool, timeout: float = 30.0) ->
             if k == "say":
                 info["says"] += 1
                 ev.setdefault("first_say", rel())
-                info.setdefault("first_text", m.get("text", "")[:120])
-                info.setdefault("first_mime", m.get("mime", "audio/mpeg"))
-            elif k in ("endpoint", "transcript", "ui", "filler", "cancel", "error"):
-                ev.setdefault(k, rel())
+                info.setdefault("first_text", (m.get("text") or "")[:120])
+            elif k in ("endpoint", "transcript") and final_sent.is_set():
+                ev.setdefault(k, rel())  # only the last snapshot's: earlier ones were dropped by `resume`
                 if k == "endpoint":
                     info["hold_ms"] = m.get("hold_ms")
-                if k == "transcript":
-                    info["transcript"] = m.get("text", "")[:160]
+                else:
+                    info["text"] = (m.get("text") or "")[:200]
+            elif k in ("ui", "filler", "cancel", "error"):
+                ev.setdefault(k, rel())
+                if k == "filler":
+                    info["filler_kind"] = m.get("kind")
             elif k == "done":
                 ev["done"] = rel()
                 return
 
     task = asyncio.create_task(reader())
     try:
-        if v2:
-            await asyncio.sleep(SNAPSHOT_S)
-            await ws.send(json.dumps({"type": "audio", "turn": turn, "mime": "audio/wav", "data": data, "final": False}))
-            ev["snapshot_sent"] = rel()
-            while rel() < DEFAULT_HOLD_S and "endpoint" not in ev:
-                await asyncio.sleep(0.01)
-            hold = (info.get("hold_ms") or DEFAULT_HOLD_S * 1000) / 1000 if "endpoint" in ev else DEFAULT_HOLD_S
-            hold = min(max(hold, SNAPSHOT_S), 1.0)
-            await asyncio.sleep(max(0.0, hold - rel()))
-            await ws.send(json.dumps({"type": "commit", "turn": turn}))
-        else:
-            await asyncio.sleep(LEGACY_HOLD_S)
-            await ws.send(json.dumps({"type": "audio", "turn": turn, "mime": "audio/wav", "data": data}))
+        for at, action, cut in plan:
+            await asyncio.sleep(max(0.0, t0 + at - time.monotonic()))
+            if action == "resume":
+                await ws.send(json.dumps({"type": "resume", "turn": turn}))
+                continue
+            await ws.send(json.dumps({"type": "audio", "turn": turn, "mime": "audio/wav",
+                                      "data": wav(padded[: int(cut * SR)]), "final": False}))
+            if action == "final_snapshot":
+                final_sent.set()
+        while True:  # the browser checks every frame: commit once the silence reaches the hold
+            hold = (info.get("hold_ms") or DEFAULT_HOLD_S * 1000) / 1000
+            if rel() >= min(MAX_HOLD_S, max(MIN_HOLD_S, hold)):
+                break
+            await asyncio.sleep(0.005)
+        await ws.send(json.dumps({"type": "commit", "turn": turn}))
         ev["commit"] = rel()
         await asyncio.wait_for(task, timeout)
     except asyncio.TimeoutError:
@@ -79,11 +128,13 @@ async def run_one(ws, turn: int, wav: bytes, v2: bool, timeout: float = 30.0) ->
         task.cancel()
     fs = ev.get("first_say")
     ev["first_sound"] = round(min(fs if fs is not None else 1e9, ev["commit"] + ACK_DELAY_S), 3)
+    if fs is not None:
+        ev["silent_gap"] = round(fs - ev["first_sound"], 3)  # silence between the ack and the answer
     return {**ev, **info}
 
 
 def pct(xs, q):
-    xs = sorted(x for x in xs if x is not None)
+    xs = sorted(x for x in xs if isinstance(x, (int, float)))
     return round(xs[min(len(xs) - 1, int(q * len(xs)))], 2) if xs else None
 
 
@@ -94,34 +145,38 @@ async def main():
     ap.add_argument("--mode", default="apertus")
     ap.add_argument("--dialect", default="bs")
     ap.add_argument("--audio", type=Path, default=Path.home() / "apertus-data/bench_audio")
-    ap.add_argument("--v1", action="store_true", help="server speaks the old protocol (one final audio)")
+    ap.add_argument("--only", default="", help="comma-separated question ids, e.g. q2,q8")
     ap.add_argument("--warm", type=int, default=1, help="untimed warm-up turns first")
+    ap.add_argument("--label", default="", help="free text stored with every row (e.g. the server's settings)")
     ap.add_argument("--out", type=Path, default=Path.home() / "apertus-data/bench/fast_voice.jsonl")
     a = ap.parse_args()
     wavs = sorted(a.audio.glob(f"{a.dialect}_q*.wav"))
+    if a.only:
+        wavs = [p for p in wavs if p.stem.split("_", 1)[1] in a.only.split(",")]
     if not wavs:
         raise SystemExit(f"no {a.dialect}_q*.wav in {a.audio}; run make_audio.py first")
     a.out.parent.mkdir(parents=True, exist_ok=True)
     rows = []
     async with websockets.connect(a.url, max_size=None) as ws:
         await ws.send(json.dumps({"type": "config", "mode": a.mode, "engine": a.engine, "dialect": a.dialect}))
-        await asyncio.sleep(1.0)                     # ready + fillers
+        await asyncio.sleep(2.0)  # ready + fillers + warm-up
         turn = 0
-        for i, p in enumerate(wavs[:a.warm] + wavs):
+        for i, p in enumerate(wavs[: a.warm] + wavs):
             turn += 1
-            r = await run_one(ws, turn, p.read_bytes(), v2=not a.v1)
+            r = await run_one(ws, turn, load(p))
             if i < a.warm:
                 continue
-            r.update(clip=p.name, engine=a.engine, dialect=a.dialect)
+            r.update(clip=p.name, engine=a.engine, dialect=a.dialect, label=a.label, at=time.strftime("%Y-%m-%d %H:%M"))
             rows.append(r)
-            print(f"{p.name}: sound {r['first_sound']:.2f}  word {r.get('first_say', float('nan')):.2f}  "
-                  f"done {r.get('done', float('nan')):.2f}  | {r.get('transcript', '')[:60]}", flush=True)
+            print(f"{p.name}: transcript {r.get('transcript', float('nan')):.2f}  sound {r['first_sound']:.2f}  "
+                  f"word {r.get('first_say', float('nan')):.2f}  done {r.get('done', float('nan')):.2f}  "
+                  f"| {r.get('text', '')[:70]}", flush=True)
             await asyncio.sleep(1.0)
     with open(a.out, "a") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    print(f"\n{a.engine} / {a.dialect}, n={len(rows)} (seconds after the caller's last word)")
-    for k in ("first_sound", "transcript", "ui", "first_say", "done"):
+    print(f"\n{a.engine} / {a.dialect} {a.label}, n={len(rows)} (seconds after the caller's last word)")
+    for k in ("commit", "first_sound", "transcript", "ui", "first_say", "silent_gap", "done"):
         xs = [r.get(k) for r in rows]
         print(f"  {k:12s} median {pct(xs, .5)}  p90 {pct(xs, .9)}")
 

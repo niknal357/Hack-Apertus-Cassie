@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import hashlib
 import io
 import json
 import os
@@ -570,11 +571,13 @@ def pick_lang(probs) -> str:
     return best if p.get(best, 0.0) >= 0.5 else "de"
 
 
-def transcribe(x: np.ndarray, dropped: threading.Event) -> tuple[str, str]:
-    """One encoder pass, language restricted by pick_lang, greedy decode (see stt_local). Runs on STT_POOL."""
+def transcribe(x: np.ndarray, dropped: threading.Event, force_lang: str | None = None) -> tuple[str, str]:
+    """One encoder pass, language restricted by pick_lang, greedy decode (see stt_local). Runs on STT_POOL.
+    `force_lang`: decode in this language (the rest of an utterance whose first part was already transcribed)."""
     if dropped.is_set() or len(x) < 1600 or stt_local.is_silence(x) or not stt_local.has_speech(x):
         return "", ""  # silence or noise: nothing to decode, and nothing for Whisper to invent
-    r = whisper.run(x[: stt_local.N_SAMPLES], pick_lang, HOTWORDS, dropped)  # utterances are < 30 s; longer ones are cut
+    pick = (lambda probs: force_lang) if force_lang else pick_lang
+    r = whisper.run(x[: stt_local.N_SAMPLES], pick, HOTWORDS, dropped)  # pieces are < 30 s; longer ones are cut
     if r is None:  # dropped while running
         return "", ""
     print(f"stt: {r.lang} p={r.probs.get(r.lang, 0):.2f}, {len(x) / 16000:.1f}s audio in {r.seconds:.2f}s"
@@ -596,6 +599,78 @@ async def stt(audio: bytes, mime: str) -> tuple[str, str]:
     except asyncio.CancelledError:
         dropped.set()  # the thread cannot be stopped: tell it to give up
         raise
+
+
+_STT_DEFAULT = stt  # tests replace main.stt with a fake; the piecewise path below is used only with the real one
+
+
+class IncrementalSTT:
+    """Transcribes one turn piece by piece, so that after the caller's last word only the last piece is left.
+
+    The browser sends a snapshot (`audio`, final: false) at every pause of 300 ms, always with the whole utterance
+    so far. A snapshot therefore ends in the caller's silence and is a clean place to cut: its text is kept, and the
+    next snapshot or the final audio of the same turn decodes only the audio after it (same language), then the
+    texts are joined. Before, every snapshot was decoded from the start: 3.2 to 4.6 s for a 10 to 18 s question on
+    the M4 (Flix model, 0.25 s per second of audio), all of it after the caller had stopped.
+
+    A snapshot's transcription keeps running when the caller goes on (`resume`) or newer audio arrives, so that its
+    text is ready for the next piece; only a new turn, `reset` or the end of the connection drops it. A prefix is
+    reused only if its samples are identical (a digest check): if the browser trimmed the start (echo guard), the
+    whole utterance is decoded as before.
+    """
+
+    MIN_TAIL = 1600  # 0.1 s; a shorter rest is not decoded
+
+    def __init__(self, run: Callable[..., tuple[str, str]], pool: ThreadPoolExecutor):
+        self.run, self.pool = run, pool
+        self.done: tuple[int, int, bytes, str, str] | None = None  # (turn, samples, digest, text, lang) of the last snapshot
+        self.job: tuple[int, asyncio.Future, threading.Event] | None = None  # the transcription running now
+        self.reused_s = 0.0  # seconds of audio not decoded again in the last call (for tests and the log)
+
+    @staticmethod
+    def digest(x: np.ndarray) -> bytes:
+        return hashlib.blake2b(x.tobytes(), digest_size=16).digest()
+
+    def drop(self) -> None:
+        if self.job:
+            self.job[2].set()
+        self.job, self.done = None, None
+
+    async def transcribe(self, turn: int, x: np.ndarray, snapshot: bool) -> tuple[str, str]:
+        job = self.job
+        if job and job[0] != turn:
+            job[2].set()  # an older turn's transcription: nobody needs it any more
+            self.job = job = None
+        if self.done and self.done[0] != turn:
+            self.done = None
+        if job and not job[1].done():
+            try:
+                await asyncio.shield(job[1])  # the previous snapshot of this turn: its text becomes the prefix
+            except Exception:
+                pass
+        dropped = threading.Event()
+        fut = asyncio.ensure_future(self._compute(turn, x, snapshot, dropped))
+        self.job = (turn, fut, dropped)
+        return await asyncio.shield(fut)  # a cancelled caller leaves the transcription running
+
+    async def _compute(self, turn: int, x: np.ndarray, snapshot: bool, dropped: threading.Event) -> tuple[str, str]:
+        loop = asyncio.get_running_loop()
+        d, self.reused_s = self.done, 0.0
+        if d and d[0] == turn and d[1] <= len(x) and self.digest(x[: d[1]]) == d[2]:
+            tail, (_, n, _, head, head_lang) = x[d[1]:], d
+            rest, rest_lang = ("", "")
+            if len(tail) >= self.MIN_TAIL:
+                rest, rest_lang = await loop.run_in_executor(self.pool, self.run, tail, dropped, head_lang or None)
+            text, lang = f"{head} {rest}".strip(), head_lang or rest_lang
+            self.reused_s = n / 16000
+            print(f"stt: reused {n / 16000:.1f}s already transcribed, decoded {len(tail) / 16000:.1f}s")
+        else:
+            text, lang = await loop.run_in_executor(self.pool, self.run, x, dropped, None)
+        if dropped.is_set():
+            return "", ""
+        if snapshot:
+            self.done = (turn, len(x), self.digest(x), text, lang)
+        return text, lang
 
 
 async def stt_elevenlabs(audio: bytes, mime: str) -> tuple[str, str]:
@@ -1191,6 +1266,7 @@ class Connection:
         self.profile_token: str | None = None  # myCSS demo profile, passed to the harness engine
         self.engine: Engine | None = None
         self.stt_task: asyncio.Task | None = None  # the newest audio's transcription (snapshot or final)
+        self.inc = IncrementalSTT(transcribe, STT_POOL)  # local STT: decode each piece of a turn once
         self.jobs: set[asyncio.Task] = set()
 
     async def send(self, **msg) -> None:
@@ -1243,7 +1319,11 @@ class Connection:
         try:
             if final:
                 await self.send(type="status", turn=turn, step="listen", text=tr(getattr(self.engine, "lang", ""))["s_listen"])
-            text, lang = await stt(base64.b64decode(data, validate=True), mime)
+            audio = base64.b64decode(data, validate=True)
+            if stt is _STT_DEFAULT and STT != "elevenlabs" and whisper is not None:
+                text, lang = await self.inc.transcribe(turn, decode_wav(audio), snapshot=not final)
+            else:
+                text, lang = await stt(audio, mime)
         except asyncio.CancelledError:
             raise
         except Exception as e:  # bad base64 or WAV, model failure
@@ -1304,6 +1384,7 @@ class Connection:
                 await self.engine.on_playback(msg)
         elif kind == "reset":
             await self.drop_stt()
+            self.inc.drop()
             await self.engine.reset()
         elif kind == "audio":
             await self.drop_stt()  # newer audio of the caller supersedes any transcription still running
@@ -1321,6 +1402,7 @@ class Connection:
 
     async def close(self) -> None:
         await self.drop_stt()
+        self.inc.drop()
         for t in list(self.jobs):
             t.cancel()
         if self.engine:
