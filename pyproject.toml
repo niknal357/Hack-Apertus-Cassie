@@ -1,5 +1,5 @@
-# Root project for the CSS voicebot: css_contract (router), css_harness (harness thread),
-# css_deps + harness_lab (lab thread). Each part keeps its own directory; run with `uv run`.
+# Root project for the CSS voicebot harness and its test lab: css_contract (interface), css_harness (harness),
+# css_deps + harness_lab + knowledge (lab). One branch, one test run: `uv run --group dev pytest`.
 [project]
 name = "css-voicebot"
 version = "0.1.0"
@@ -18,4 +18,4 @@ package = false
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
-testpaths = ["css_deps/tests", "harness_lab/tests"]
+testpaths = ["css_harness/tests", "css_deps/tests", "harness_lab/tests"]
