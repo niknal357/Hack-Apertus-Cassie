@@ -92,6 +92,13 @@ We have no access to the myCSS code, APIs, Airlock or Kobil, and the brief says 
 | **Data-shield test** | Speak/type an AHV number, an insured-person number, or "ich lese Ihnen die Rechnung vor". Check that the widget redacts locally and that the network log (DevTools) shows nothing sent. | Q10 behaviour plus a privacy claim we can show, not just state. |
 | **Teach-back test** | Volunteers hear the explanation, then predict a fresh bill split. | CSS's own hypothesis ("does spoken dialogue help understanding?"). |
 
+### Update, 4 Dec 2026 (afternoon): what was built
+The mockups now exist in [`src/mycss-mock/`](../../../src/mycss-mock/): the app start screen (Ionic) and the web login page (Angular), each with the third help entry and the shared `<css-voicebot>` element. Two points differ from the advice in this section, by team decision:
+- **The CSS logo is in the repository**, so the mockups match the real screens. It is marked as a CSS trademark outside the Apache licence in [`NOTICE.md`](../../../src/mycss-mock/NOTICE.md), every page carries a visible "Design mockup · not a CSS service" badge and is `noindex`, and the login fields are drawn shapes that cannot take input. **Still to do: get the CSS mentors' OK**, or swap the logo for a text label.
+- **The web login layout was rebuilt** (one screen only, nothing behind it).
+
+The measured design values are in [`css-brand-style-guide.md`](css-brand-style-guide.md).
+
 ### What not to do
 - Don't rebuild the whole myCSS app, its login, or anything behind Airlock/Kobil. It costs hours, adds no points, and looks like impersonation in a public repo.
 - Don't fake an integration with customer data ("your remaining franchise is…"): it contradicts the challenge rules and the Q10 behaviour.
