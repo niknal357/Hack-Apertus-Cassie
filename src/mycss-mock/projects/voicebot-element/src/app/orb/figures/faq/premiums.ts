@@ -17,7 +17,7 @@ export const premiums: FaqEntry[] = [
           items: [
             { icon: 'map', label: localized('Wohnort', 'Domicile', 'Domicilio', 'Home')[l] },
             { icon: 'person', label: localized('Alter', 'Âge', 'Età', 'Age')[l] },
-            { icon: 'insurance', label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l] },
+            { icon: 'insurance', label: 'CSS' },
           ],
           caption: localized(
             'Wohnort, Altersgruppe und Krankenkasse bestimmen den Ausgangstarif.',
@@ -36,7 +36,7 @@ export const premiums: FaqEntry[] = [
               icon: 'wallet',
               label: localized('Franchise', 'Franchise', 'Franchigia', 'Deductible')[l],
             },
-            { icon: 'doctor', label: localized('Modell', 'Modèle', 'Modello', 'Model')[l] },
+            { icon: 'doctor', label: localized('Hausarzt', 'Médecin', 'Medico', 'GP')[l] },
           ],
           caption: localized(
             'Eine höhere Franchise oder ein Hausarztmodell kann die Prämie senken.',
@@ -49,14 +49,31 @@ export const premiums: FaqEntry[] = [
       {
         seconds: 5,
         cue: {
-          kind: 'icon',
-          name: 'accident',
-          mark: 'question',
+          kind: 'row',
+          items: [
+            {
+              icon: 'shield',
+              label: localized('Mit Unfall', 'Avec accidents', 'Con infortuni', 'With accidents')[
+                l
+              ],
+              mark: 'yes',
+            },
+            {
+              icon: 'shield',
+              label: localized(
+                'Ohne Unfall',
+                'Sans accidents',
+                'Senza infortuni',
+                'Without accidents',
+              )[l],
+              mark: 'no',
+            },
+          ],
           caption: localized(
-            'Auch die Unfalldeckung zählt. Auf Priminfo können Sie beide Varianten vergleichen.',
-            'La couverture accidents compte aussi. Comparez les deux variantes sur Priminfo.',
-            'Conta anche la copertura infortuni. Su Priminfo può confrontare le due varianti.',
-            'Accident cover also affects the price. Compare both options on Priminfo.',
+            'Deckt der Arbeitgeber auch Freizeitunfälle, können Sie Unfall bei der Kasse ausschliessen.',
+            'Si l’employeur couvre aussi les accidents de loisirs, la caisse peut retirer cette option.',
+            'Con copertura aziendale anche nel tempo libero, può escludere gli infortuni dalla base.',
+            'If your employer covers leisure accidents too, you can remove accident cover at CSS.',
           )[l],
         },
       },
@@ -77,7 +94,10 @@ export const premiums: FaqEntry[] = [
           kind: 'row',
           arrows: true,
           items: [
-            { icon: 'group', label: localized('Alle', 'Groupe', 'Gruppo', 'Group')[l] },
+            {
+              icon: 'group',
+              label: localized('Versicherte', 'Assurés', 'Assicurati', 'Insured')[l],
+            },
             { icon: 'bill', label: localized('Kosten', 'Coûts', 'Costi', 'Costs')[l] },
           ],
           caption: localized(
@@ -109,13 +129,51 @@ export const premiums: FaqEntry[] = [
         seconds: 5,
         cue: {
           kind: 'icon',
-          name: 'approval',
+          name: 'shield',
           mark: 'yes',
           caption: localized(
-            'Das BAG prüft die Tarife. Auch wer nie beim Arzt war, kann mehr zahlen.',
-            'L’OFSP vérifie les tarifs. La prime peut augmenter même sans visite chez le médecin.',
-            'L’UFSP verifica le tariffe. Il premio può salire anche per chi non è andato dal medico.',
-            'The federal health office checks the rates. Even someone who had no care may pay more.',
+            'Das BAG genehmigt die Prämien jeder Kasse. Sie können auch ohne Arztbesuch steigen.',
+            'L’OFSP approuve les primes de chaque caisse. Elles peuvent monter même sans consultation.',
+            'L’UFSP approva i premi di ogni cassa. Possono salire anche senza visite mediche.',
+            'The federal health office approves premiums. They can rise even if you had no treatment.',
+          )[l],
+        },
+      },
+      {
+        seconds: 5,
+        cue: {
+          kind: 'checklist',
+          items: [
+            {
+              mark: 'question',
+              label: localized(
+                'Alter 19 oder 26',
+                'Âge de 19 ou 26 ans',
+                'Età di 19 o 26 anni',
+                'Age 19 or 26',
+              )[l],
+            },
+            { mark: 'question', label: localized('Umzug', 'Déménagement', 'Trasloco', 'Move')[l] },
+          ],
+          caption: localized(
+            'Altersgruppe oder Umzug können die Prämie erhöhen. Vergleichen Sie auf Priminfo.',
+            'À 19 ou 26 ans ou après un déménagement, la prime peut monter. Comparez sur Priminfo.',
+            'A 19 o 26 anni o dopo un trasloco il premio può salire. Confronti i premi su Priminfo.',
+            'Turning 19 or 26 or moving regions can raise your premium. Compare prices on Priminfo.',
+          )[l],
+        },
+      },
+      {
+        seconds: 5,
+        cue: {
+          kind: 'icon',
+          name: 'bill',
+          mark: 'question',
+          caption: localized(
+            'Fällt die kantonale Verbilligung weg, steigt Ihr Anteil an der Rechnung.',
+            'Si le subside cantonal prend fin, votre part de la facture augmente.',
+            'Se termina la riduzione cantonale, aumenta la sua parte della fattura.',
+            'If your cantonal subsidy ends, your share of the premium bill increases.',
           )[l],
         },
       },
@@ -140,7 +198,7 @@ export const premiums: FaqEntry[] = [
             { icon: 'map', label: localized('Kanton', 'Canton', 'Cantone', 'Canton')[l] },
           ],
           caption: localized(
-            'Bei knappem Einkommen ist eine Verbilligung möglich. Der Wohnkanton entscheidet.',
+            'Bei tiefem Einkommen ist eine Verbilligung möglich. Der Wohnkanton entscheidet.',
             'Si vos revenus sont modestes, votre canton de domicile peut vous accorder un subside.',
             'Se il reddito è modesto, il Cantone di domicilio può concedere una riduzione.',
             'If your income is modest, your canton of residence may grant a subsidy.',
@@ -180,8 +238,12 @@ export const premiums: FaqEntry[] = [
           kind: 'row',
           arrows: true,
           items: [
-            { icon: 'map', label: localized('Kanton', 'Canton', 'Cantone', 'Canton')[l] },
-            { icon: 'insurance', label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l] },
+            {
+              icon: 'map',
+              amount: 'CHF 100',
+              label: localized('Kanton', 'Canton', 'Cantone', 'Canton')[l],
+            },
+            { icon: 'insurance', label: 'CSS' },
           ],
           caption: localized(
             'Beispiel mit CHF 400 Monatsprämie. Der Kanton zahlt CHF 100 direkt an die Kasse.',
@@ -196,8 +258,11 @@ export const premiums: FaqEntry[] = [
         cue: {
           kind: 'split',
           parts: [
-            { value: 100, label: localized('Kanton', 'Canton', 'Cantone', 'Canton')[l] },
-            { value: 300, label: localized('Sie', 'Vous', 'Lei', 'You')[l] },
+            {
+              value: 100,
+              label: localized('Kanton 100', 'Canton 100', 'Cantone 100', 'Canton 100')[l],
+            },
+            { value: 300, label: localized('Sie 300', 'Vous 300', 'Lei 300', 'You 300')[l] },
           ],
           highlight: 1,
           caption: localized(
@@ -205,6 +270,35 @@ export const premiums: FaqEntry[] = [
             'Dans cet exemple, vous payez CHF 300 ce mois-ci.',
             'Nell’esempio lei paga CHF 300 per quel mese.',
             'In this example, your premium bill for that month comes to CHF 300.',
+          )[l],
+        },
+      },
+      {
+        seconds: 5,
+        cue: {
+          kind: 'row',
+          items: [
+            {
+              icon: 'family',
+              label: localized('Kinder', 'Enfants', 'Figli', 'Children')[l],
+              amount: '80%',
+            },
+            {
+              icon: 'education',
+              label: localized(
+                '19–25 in Ausbildung',
+                '19–25 en formation',
+                '19–25 in formazione',
+                '19–25 in education',
+              )[l],
+              amount: '50%',
+            },
+          ],
+          caption: localized(
+            'Bei tiefem bis mittlerem Familieneinkommen gelten diese Mindestverbilligungen.',
+            'Ces réductions minimales concernent les familles à revenu faible ou moyen.',
+            'Queste riduzioni minime si applicano alle famiglie con redditi bassi o medi.',
+            'These minimum reductions apply to low- and middle-income families.',
           )[l],
         },
       },
@@ -225,27 +319,32 @@ export const premiums: FaqEntry[] = [
           kind: 'row',
           arrows: true,
           items: [
-            { icon: 'hospital', label: localized('Spital', 'Hôpital', 'Ospedale', 'Hospital')[l] },
+            {
+              icon: 'doctor',
+              label: localized('Arztpraxen', 'Cabinets', 'Studi medici', 'Practices')[l],
+            },
             { icon: 'bill', label: localized('Kosten', 'Coûts', 'Costi', 'Costs')[l] },
           ],
           caption: localized(
-            'Die Kasse muss in jedem Kanton mit den Prämien die dort erwarteten Kosten decken.',
-            'Dans chaque canton, les primes de la caisse doivent couvrir les coûts qu’elle y prévoit.',
-            'In ogni Cantone i premi della cassa devono coprire i costi che vi prevede.',
-            'In each canton, the insurer’s premiums must cover the costs it expects there.',
+            'Mehr Arztpraxen und mehr Behandlungen können die Kosten und Prämien im Kanton erhöhen.',
+            'Le nombre de cabinets et de soins varie selon le canton, ce qui influe sur les primes.',
+            'Il numero di studi medici e di cure varia da Cantone a Cantone e incide sui premi.',
+            'The number of practices and treatments varies by canton. This affects costs and premiums.',
           )[l],
         },
       },
       {
         seconds: 5,
         cue: {
-          kind: 'icon',
-          name: 'map',
+          kind: 'units',
+          icon: 'map',
+          total: 3,
+          active: 1,
           caption: localized(
-            'Auch im selben Kanton können Kosten und Prämien je nach Prämienregion variieren.',
-            'Même dans un canton, les coûts et les primes peuvent varier selon la région de primes.',
-            'Anche nello stesso Cantone, costi e premi possono variare secondo la regione di premi.',
-            'Even within one canton, costs and premiums can vary between official premium regions.',
+            'Ein Kanton hat bis zu drei Prämienregionen. Die Prämien können je nach Region variieren.',
+            'Un canton compte jusqu’à trois régions de primes. Les primes peuvent varier entre elles.',
+            'Ogni Cantone ha fino a tre regioni di premio. I premi possono variare da una all’altra.',
+            'A canton can have up to three premium regions. Premiums can differ between them.',
           )[l],
         },
       },
@@ -298,8 +397,8 @@ export const premiums: FaqEntry[] = [
           points: ['0–18', '19–25', '26+'],
           highlight: 1,
           caption: localized(
-            'Ab Januar gilt der Tarif für junge Erwachsene. Er ist tiefer als der Erwachsenentarif.',
-            'Dès janvier, le tarif des jeunes adultes s’applique. Il est inférieur au tarif adulte.',
+            'Ab dem folgenden Januar gilt der Tarif für 19- bis 25-Jährige. Er liegt unter dem ab 26.',
+            'Dès le mois de janvier suivant, le tarif est inférieur à celui des 26 ans et plus.',
             'Dal gennaio successivo vale la tariffa giovani adulti, più bassa di quella per adulti.',
             'From the following January, the young adult rate applies. It is below the adult rate.',
           )[l],
@@ -351,9 +450,14 @@ export const premiums: FaqEntry[] = [
         cue: {
           kind: 'row',
           items: [
-            { icon: 'work', label: localized('Beruf', 'Travail', 'Lavoro', 'Work')[l] },
+            {
+              icon: 'work',
+              mark: 'yes',
+              label: localized('Beruf', 'Travail', 'Lavoro', 'Work')[l],
+            },
             {
               icon: 'sport',
+              mark: 'yes',
               label: localized('Freizeit', 'Loisirs', 'Tempo libero', 'Leisure')[l],
             },
           ],
@@ -372,7 +476,8 @@ export const premiums: FaqEntry[] = [
           arrows: true,
           items: [
             { icon: 'document', label: localized('Nachweis', 'Preuve', 'Attestato', 'Proof')[l] },
-            { icon: 'insurance', label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l] },
+            { icon: 'insurance', label: 'CSS' },
+            { icon: 'down', label: localized('Prämie', 'Prime', 'Premio', 'Premium')[l] },
           ],
           caption: localized(
             'Mit Nachweis können Sie die Unfalldeckung der Kasse sistieren lassen. Die Prämie sinkt.',
@@ -386,13 +491,44 @@ export const premiums: FaqEntry[] = [
         seconds: 5,
         cue: {
           kind: 'icon',
-          name: 'accident',
+          name: 'shield',
+          mark: 'question',
+          caption: localized(
+            'Endet die Stelle oder sinkt die Wochenzeit unter 8 Stunden, melden Sie das sofort der CSS.',
+            'Si l’emploi prend fin ou passe sous 8 h par semaine, prévenez CSS sans attendre.',
+            'Se il lavoro termina o scende sotto 8 ore settimanali, avvisi subito la CSS.',
+            'If the job ends or falls below 8 hours a week, tell CSS straight away.',
+          )[l],
+        },
+      },
+      {
+        seconds: 5,
+        cue: {
+          kind: 'timeline',
+          points: [
+            localized('Lohn ≥ 50 %', 'Salaire ≥ ½', 'Salario ≥ ½', 'Pay ≥ 50%')[l],
+            localized('+31 Tage', '+31 jours', '+31 giorni', '+31 days')[l],
+          ],
+          highlight: 1,
+          caption: localized(
+            'Bei Stellenende bleibt der Schutz 31 Tage nach Ende des Anspruchs auf mind. halben Lohn.',
+            'La couverture dure 31 jours après la fin du droit à au moins la moitié du salaire.',
+            'Dopo la fine del diritto ad almeno metà del salario, la copertura dura ancora 31 giorni.',
+            'When the job ends, cover lasts 31 days after entitlement to at least half pay ends.',
+          )[l],
+        },
+      },
+      {
+        seconds: 5,
+        cue: {
+          kind: 'icon',
+          name: 'shield',
           mark: 'yes',
           caption: localized(
-            'Fehlt der volle Unfallschutz anderswo, behalten oder reaktivieren Sie ihn bei der Kasse.',
-            'Sans couverture accidents complète ailleurs, gardez ou réactivez celle de la caisse.',
-            'Se manca una copertura infortuni completa altrove, mantenga o riattivi quella della cassa.',
-            'Without full accident cover elsewhere, keep or reinstate it with your health insurer.',
+            'Endet die volle Unfalldeckung über die Arbeit, braucht es wieder Schutz bei der Kasse.',
+            'Si la couverture complète par l’employeur prend fin, réactivez celle de la caisse.',
+            'Se termina la copertura completa del datore di lavoro, riattivi quella della cassa.',
+            'When full accident cover through work ends, restore it with your health insurer.',
           )[l],
         },
       },
@@ -424,12 +560,20 @@ export const premiums: FaqEntry[] = [
       {
         seconds: 5,
         cue: {
-          kind: 'timeline',
-          points: [
-            localized('Jan.', 'Janv.', 'Gen.', 'Jan')[l],
-            localized('Dez.', 'Déc.', 'Dic.', 'Dec')[l],
+          kind: 'bars',
+          bars: [
+            {
+              value: 12,
+              label: localized('Monatlich', 'Mensuel', 'Mensile', 'Monthly')[l],
+              valueLabel: '12',
+            },
+            {
+              value: 1,
+              label: localized('Jährlich', 'Annuel', 'Annuale', 'Annual')[l],
+              valueLabel: '1',
+            },
           ],
-          highlight: 0,
+          highlight: 1,
           caption: localized(
             'Bei jährlicher Zahlung zahlen Sie die Prämie für das ganze Jahr im Voraus.',
             'Avec le paiement annuel, vous réglez d’avance la prime pour toute l’année.',
@@ -441,10 +585,24 @@ export const premiums: FaqEntry[] = [
       {
         seconds: 5,
         cue: {
+          kind: 'icon',
+          name: 'discounts',
+          mark: 'question',
+          caption: localized(
+            'Fragen Sie bei der CSS, ob es für die jährliche Vorauszahlung einen Rabatt gibt.',
+            'Demandez à CSS si le paiement annuel d’avance donne droit à un rabais.',
+            'Chieda alla CSS se offre uno sconto per il pagamento annuale anticipato.',
+            'Ask CSS whether it offers a discount for paying the year’s premium in advance.',
+          )[l],
+        },
+      },
+      {
+        seconds: 5,
+        cue: {
           kind: 'row',
           arrows: true,
           items: [
-            { icon: 'laptop', label: 'CSS' },
+            { icon: 'insurance', label: 'CSS' },
             { icon: 'document', label: localized('Formular', 'Formulaire', 'Modulo', 'Form')[l] },
           ],
           caption: localized(
@@ -484,7 +642,7 @@ export const premiums: FaqEntry[] = [
         cue: {
           kind: 'timeline',
           points: [
-            localized('Erhalt', 'Réception', 'Ricezione', 'Receipt')[l],
+            localized('Erhalt', 'Reçu', 'Arrivo', 'Receipt')[l],
             localized('30 Tage', '30 jours', '30 giorni', '30 days')[l],
           ],
           highlight: 1,
@@ -492,7 +650,7 @@ export const premiums: FaqEntry[] = [
             'Danach folgt die Zahlungsaufforderung mit einer Nachfrist von 30 Tagen.',
             'Vient ensuite une sommation qui accorde un délai supplémentaire de 30 jours.',
             'Segue una diffida con un termine supplementare di 30 giorni per pagare.',
-            'The payment demand gives you 30 more days to pay.',
+            'Next comes a formal payment demand giving you 30 more days to pay.',
           )[l],
         },
       },
@@ -513,11 +671,35 @@ export const premiums: FaqEntry[] = [
         seconds: 5,
         cue: {
           kind: 'icon',
-          name: 'hospital',
-          mark: 'partly',
+          name: 'change',
+          mark: 'no',
+          caption: localized(
+            'Bis 30. Nov. gemahnt und am 31. Dez. noch offen? Dann ist kein Wechsel im Januar möglich.',
+            'Rappel reçu au 30 nov., dette impayée au 31 déc. ? Le changement de caisse est bloqué.',
+            'Richiamo entro il 30 novembre e debito ancora aperto il 31 dicembre? Il cambio è bloccato.',
+            'A debt with a reminder by 30 Nov blocks a January switch if still unpaid on 31 Dec.',
+          )[l],
+        },
+      },
+      {
+        seconds: 5,
+        cue: {
+          kind: 'checklist',
+          items: [
+            {
+              mark: 'yes',
+              label: localized('Notfall', 'Urgences', 'Urgenze', 'Emergency care')[l],
+            },
+            {
+              mark: 'no',
+              label: localized('Übrige Behandlungen', 'Autres soins', 'Altre cure', 'Other care')[
+                l
+              ],
+            },
+          ],
           caption: localized(
             'In einigen Kantonen zahlt die Kasse für Personen auf der Schuldnerliste nur Notfallkosten.',
-            'Certains cantons limitent le remboursement aux urgences pour les débiteurs sur leur liste.',
+            'Seules les urgences sont couvertes pour les inscrits sur une liste cantonale de débiteurs.',
             'In alcuni Cantoni, per chi è sulla lista dei morosi la cassa paga solo le cure d’urgenza.',
             'In some cantons, the insurer pays only for emergency care for people on the arrears list.',
           )[l],
@@ -530,7 +712,7 @@ export const premiums: FaqEntry[] = [
           arrows: true,
           items: [
             { icon: 'phone', label: localized('Anruf', 'Appel', 'Chiamata', 'Call')[l] },
-            { icon: 'insurance', label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l] },
+            { icon: 'insurance', label: 'CSS' },
           ],
           caption: localized(
             'Wird das Zahlen schwierig, fragen Sie die Kasse frühzeitig, ob Raten möglich sind.',
@@ -558,7 +740,7 @@ export const premiums: FaqEntry[] = [
           arrows: true,
           items: [
             { icon: 'calculator', label: 'Priminfo' },
-            { icon: 'insurance', label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l] },
+            { icon: 'insurance', label: 'CSS' },
           ],
           caption: localized(
             'Vergleichen Sie die Kassen auf Priminfo bei gleicher Franchise und gleichem Modell.',
@@ -572,16 +754,33 @@ export const premiums: FaqEntry[] = [
         seconds: 5,
         cue: {
           kind: 'row',
+          items: [
+            { icon: 'phone', label: 'Telmed' },
+            { icon: 'clinic', label: 'HMO' },
+            { icon: 'doctor', label: localized('Hausarzt', 'Médecin', 'Medico', 'GP')[l] },
+          ],
+          caption: localized(
+            'Telmed, HMO und Hausarztmodelle sind oft günstiger. Wichtig ist die erste Anlaufstelle.',
+            'Les modèles Telmed, HMO et médecin de famille coûtent souvent moins cher.',
+            'I modelli Telmed, HMO e medico di famiglia costano spesso meno.',
+            'Telmed, HMO and family doctor models often cost less. Check whom to contact first.',
+          )[l],
+        },
+      },
+      {
+        seconds: 5,
+        cue: {
+          kind: 'row',
           arrows: true,
           items: [
             { icon: 'person', label: localized('Sie', 'Vous', 'Lei', 'You')[l] },
             { icon: 'doctor', label: localized('Hausarzt', 'Médecin', 'Medico', 'GP')[l] },
           ],
           caption: localized(
-            'Ein Hausarztmodell kann günstiger sein. Erste Anlaufstelle ist meist Ihre Hausarztpraxis.',
-            'Le modèle du médecin de famille coûte souvent moins cher. On consulte d’abord ce médecin.',
-            'Il modello del medico di famiglia può costare meno. Di regola ci si rivolge prima a lui.',
-            'A family doctor model can cost less. You usually contact your chosen practice first.',
+            'Im Hausarztmodell gehen Sie zuerst zur gewählten Hausarztpraxis, ausser im Notfall.',
+            'Avec le modèle du médecin de famille, consultez d’abord votre cabinet, sauf urgence.',
+            'Nel modello del medico di famiglia si rivolga prima allo studio scelto, salvo urgenze.',
+            'In a family doctor model, contact your chosen practice first, except in an emergency.',
           )[l],
         },
       },
@@ -590,29 +789,71 @@ export const premiums: FaqEntry[] = [
         cue: {
           kind: 'bars',
           bars: [
-            { value: 300, label: 'CHF 300' },
-            { value: 2500, label: 'CHF 2’500' },
+            {
+              value: 500,
+              label: localized(
+                'Franchise 300',
+                'Franchise 300',
+                'Franchigia 300',
+                'Deductible 300',
+              )[l],
+              valueLabel: 'CHF 500',
+            },
+            {
+              value: 400,
+              label: localized(
+                'Franchise 2’500',
+                'Franchise 2’500',
+                'Franchigia 2’500',
+                'Deductible 2’500',
+              )[l],
+              valueLabel: 'CHF 400',
+            },
           ],
           highlight: 1,
           caption: localized(
-            'Eine höhere Franchise senkt die Prämie. Dafür zahlen Sie mehr der Arztkosten selbst.',
-            'Une franchise plus élevée réduit la prime, mais augmente la part des soins à votre charge.',
-            'Una franchigia più alta riduce il premio, ma aumenta la spesa per le cure a suo carico.',
-            'A higher deductible lowers the premium, but you pay more of your care costs yourself.',
+            'Beispiel für Erwachsene. Die Monatsprämie sinkt mit der höheren Franchise um CHF 100.',
+            'Exemple pour un adulte. La franchise plus élevée réduit la prime de CHF 100 par mois.',
+            'Esempio per adulti. La franchigia più alta riduce il premio mensile da CHF 500 a CHF 400.',
+            'Adult example. Raising the deductible cuts the monthly premium from CHF 500 to CHF 400.',
           )[l],
         },
       },
       {
         seconds: 5,
         cue: {
-          kind: 'amount',
-          icon: 'wallet',
-          text: 'CHF 2’200',
+          kind: 'split',
+          parts: [
+            {
+              value: 1200,
+              label: localized('Rabatt 1’200', 'Rabais 1’200', 'Sconto 1’200', 'Saving 1’200')[l],
+            },
+            {
+              value: 1000,
+              label: localized('Rest 1’000', 'Écart 1’000', 'Divario 1’000', 'Gap 1’000')[l],
+            },
+          ],
+          highlight: 0,
           caption: localized(
-            'Beispiel für Erwachsene. Von CHF 300 auf CHF 2’500 steigt die Franchise um CHF 2’200.',
-            'Exemple pour un adulte. Passer de CHF 300 à CHF 2’500 augmente la franchise de CHF 2’200.',
-            'Esempio per adulti. Passare da CHF 300 a CHF 2’500 aumenta la franchigia di CHF 2’200.',
-            'Adult example. Moving from CHF 300 to CHF 2’500 adds CHF 2’200 to the yearly deductible.',
+            'Die Franchise steigt um CHF 2’200. Die Ersparnis im Beispiel beträgt CHF 1’200 im Jahr.',
+            'La franchise augmente de CHF 2’200. L’économie dans cet exemple est de CHF 1’200 par an.',
+            'La franchigia aumenta di CHF 2’200. Nell’esempio si risparmiano CHF 1’200 all’anno.',
+            'The deductible rises by CHF 2’200. In this example the premium saving is CHF 1’200 a year.',
+          )[l],
+        },
+      },
+      {
+        seconds: 5,
+        cue: {
+          kind: 'meter',
+          value: 1540,
+          max: 2200,
+          centre: '70 %',
+          caption: localized(
+            'Der Jahresrabatt ist auf 70 % der zusätzlichen Franchise begrenzt, hier also CHF 1’540.',
+            'Le rabais annuel est plafonné à 70 % du supplément de franchise, soit CHF 1’540 ici.',
+            'Lo sconto annuo non supera il 70 % della franchigia aggiuntiva, qui CHF 1’540.',
+            'The annual discount is capped at 70% of the extra deductible, here CHF 1’540.',
           )[l],
         },
       },
@@ -628,6 +869,7 @@ export const premiums: FaqEntry[] = [
     ),
     steps: (l) => {
       const points = [
+        localized('Ende Sept.', 'Fin sept.', 'Fine sett.', 'End Sep')[l],
         localized('31. Okt.', '31 oct.', '31 ott.', '31 Oct')[l],
         localized('30. Nov.', '30 nov.', '30 nov.', '30 Nov')[l],
         localized('1. Jan.', '1er janv.', '1° gen.', '1 Jan')[l],
@@ -639,6 +881,21 @@ export const premiums: FaqEntry[] = [
             kind: 'timeline',
             points,
             highlight: 0,
+            caption: localized(
+              'Ende September erscheinen die genehmigten Prämien auf Priminfo.',
+              'Fin septembre, les primes approuvées sont publiées sur Priminfo.',
+              'Priminfo pubblica i premi approvati a fine settembre.',
+              'The approved premiums are published on Priminfo at the end of September.',
+            )[l],
+          },
+        },
+
+        {
+          seconds: 5,
+          cue: {
+            kind: 'timeline',
+            points,
+            highlight: 1,
             caption: localized(
               'Bis 31. Oktober teilt Ihnen Ihre Krankenkasse die Prämie für das nächste Jahr mit.',
               'Votre caisse vous communique votre prime pour l’année suivante au plus tard le 31 octobre.',
@@ -652,10 +909,10 @@ export const premiums: FaqEntry[] = [
           cue: {
             kind: 'timeline',
             points,
-            highlight: 1,
+            highlight: 2,
             caption: localized(
               'Für einen Wechsel muss die Kündigung bis 30. November bei Ihrer jetzigen Kasse eintreffen.',
-              'Pour changer, votre caisse actuelle doit recevoir la résiliation au plus tard le 30 nov.',
+              'Votre caisse doit recevoir la résiliation au plus tard le 30 novembre.',
               'Per cambiare cassa, la disdetta deve arrivare alla cassa attuale entro il 30 novembre.',
               'To switch, your current insurer must receive your cancellation by 30 November.',
             )[l],
@@ -666,7 +923,7 @@ export const premiums: FaqEntry[] = [
           cue: {
             kind: 'timeline',
             points,
-            highlight: 2,
+            highlight: 3,
             caption: localized(
               'Die neue Jahresprämie gilt ab 1. Januar.',
               'La nouvelle prime s’applique dès le 1er janvier.',
