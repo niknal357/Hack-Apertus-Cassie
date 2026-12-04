@@ -84,6 +84,8 @@ export class VoiceSessionService implements OnDestroy {
 
   readonly introPhase = signal<IntroPhase>('idle');
   readonly introText = signal<string>('');
+  /** Length of the spoken intro, set when it starts playing (null before that). */
+  readonly introAudioMs = signal<number | null>(null);
   readonly isIntroActive = signal(false);
 
   readonly isUserSpeaking = signal(false);
@@ -1096,8 +1098,9 @@ export class VoiceSessionService implements OnDestroy {
       text,
       audioBase64,
       noAudioDurationMs: INTRO_NO_AUDIO_DURATION_MS,
-      onStart: () => {
-        // Caption strip stays empty during the intro
+      onStart: (durationSec) => {
+        // Caption strip stays empty during the intro; the UI times the intro text with this
+        this.introAudioMs.set(durationSec ? durationSec * 1000 : INTRO_NO_AUDIO_DURATION_MS);
       },
       onEnd: () => {
         this.finishIntro();
