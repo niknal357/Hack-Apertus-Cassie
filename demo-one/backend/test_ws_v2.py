@@ -347,7 +347,8 @@ def test_start_failure_closes_without_fallback():
 
 def test_client_controls_and_trusted_header():
     for allow, headers, expected in (("0", {}, "server"), ("0", {"X-Voicebot-Profile-Token": "trusted"}, "trusted"),
-                                     ("1", {"X-Voicebot-Profile-Token": "trusted"}, "trusted")):
+                                     ("1", {"X-Voicebot-Profile-Token": "trusted"}, "trusted"),
+                                     ("1", {"X-Voicebot-Profile-Token": ""}, None)):  # gateway: anonymous
         calls.clear()
         seen = []
 

@@ -161,18 +161,17 @@ class VoiceRelay extends AbstractWebSocketHandler {
     }
 
     /**
-     * The headers of the connection to the pipeline: the call's id always, the customer's profile token only when
-     * {@code voicebot.identity-header} is set and the gateway put that header on the browser's request.
+     * The headers of the connection to the pipeline: the call's id always, and the customer's profile token
+     * whenever {@code voicebot.identity-header} is set. A caller the gateway did not name gets an empty token:
+     * the pipeline then treats the call as anonymous and ignores a profile the browser names itself.
      */
     WebSocketHttpHeaders upstreamHeaders(String callId, HttpHeaders fromBrowser) {
         WebSocketHttpHeaders headers = new WebSocketHttpHeaders();
         headers.set(CALL_ID, callId);
         String name = settings.identityHeader();
-        if (!name.isEmpty() && fromBrowser != null) {
-            String token = fromBrowser.getFirst(name);
-            if (token != null && !token.isBlank()) {
-                headers.set(PROFILE_TOKEN, token.trim());
-            }
+        if (!name.isEmpty()) {
+            String token = fromBrowser == null ? null : fromBrowser.getFirst(name);
+            headers.set(PROFILE_TOKEN, token == null ? "" : token.trim());
         }
         return headers;
     }
