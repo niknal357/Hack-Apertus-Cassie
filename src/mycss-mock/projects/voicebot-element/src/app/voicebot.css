@@ -405,6 +405,48 @@ a:focus-visible {
   background: var(--_surface-strong);
 }
 
+/*
+ * The one thing to press before anything can happen: filled, and it breathes a little, so
+ * the eye finds it without a word of explanation.
+ */
+.chip--start,
+.chip--start:hover {
+  background: var(--_navy);
+  color: #ffffff;
+  font-weight: 500;
+  animation:
+    fade-in 0.3s var(--_ease) both,
+    breathe 2.4s var(--_ease) 0.6s infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--_brand) 45%, transparent);
+  }
+
+  50% {
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--_brand) 0%, transparent);
+  }
+}
+
+/* The customer's turn for the first time: first questions to press, one below the other. */
+.chips--stack {
+  flex-direction: column;
+  align-items: center;
+  animation-duration: 0.5s;
+  animation-delay: 0.3s;
+}
+
+.chips--stack .chip {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 18px;
+  font-size: 15px;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
 /* Bottom bar: the microphone's mute button, in the right corner below the close button */
 .bottom {
   position: relative;
@@ -496,11 +538,22 @@ a:focus-visible {
   cursor: pointer;
   transition:
     background-color 0.25s var(--_ease),
-    color 0.25s var(--_ease);
+    color 0.25s var(--_ease),
+    box-shadow 0.25s var(--_ease);
 }
 
 .mute:hover {
   --_mute-background: var(--_surface-strong);
+}
+
+/* The microphone hears the customer: a soft ring in the logo blue, for as long as they speak. */
+.mute {
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--_brand) 0%, transparent);
+}
+
+.mute--hearing {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--_brand) 30%, transparent);
+  color: var(--_blue);
 }
 
 /* Muted: filled, with the microphone crossed out. */
@@ -591,6 +644,11 @@ a:focus-visible {
     width: 44px;
     height: 44px;
   }
+
+  /* No room for a column below the orb: the first questions sit side by side. */
+  .chips--stack {
+    flex-direction: row;
+  }
 }
 
 /* No intro and no motion for visitors who asked for less of it. */
@@ -599,6 +657,7 @@ a:focus-visible {
   .tools,
   .bottom,
   .chips,
+  .chip--start,
   .source,
   .notice__text,
   .caption__words,
