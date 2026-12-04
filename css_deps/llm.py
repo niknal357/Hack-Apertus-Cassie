@@ -24,6 +24,16 @@ Latency (fast voice):
   cold between questions.
 - Hedging (`hedge_after_s`, env LLM_HEDGE_S, default 1.0 s on Infomaniak): a non-streamed call with no answer
   after that long is sent once more; the first answer wins. It cuts Infomaniak's 2-14 s tail to < 1 s.
+  No hedge while the gateway is cooling down after a 429, while more than half of its concurrency slots are in
+  use, or while LLM_MAX_HEDGES (default 4) hedges are already in flight in this process.
+
+Load:
+- A call waits for its rate-limit slot (RPM spacing, 429 cooldown) before it takes a concurrency slot, and
+  gives the concurrency slot back before any back-off sleep. Waiting calls never block running ones.
+- `RateLimiter` is the hook for several replicas: `LocalRateLimiter` keeps today's per-process spacing; a shared
+  limiter (Redis / Azure Cache) can implement the same two methods and be passed to `Gateway(limiter=...)`.
+- Files in ~/.config/swissai are read at most once per minute. LLM_NO_HOME_CONFIG=1 turns that lookup off
+  (a deployment reads keys from env only, e.g. Azure Key Vault-backed env vars).
 """
 
 from __future__ import annotations
@@ -38,7 +48,7 @@ import weakref
 from collections.abc import AsyncIterator, Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol, runtime_checkable
 
 import httpx
 
@@ -49,6 +59,7 @@ KEERA_MODELS = {"deep": "apertus-v1-5-70b", "fast": "apertus-v1-5-8b"}
 INFOMANIAK_BASE = "https://api.infomaniak.com/2/ai/{product_id}/openai/v1"
 INFOMANIAK_DEEP = "swiss-ai/Apertus-v1.5-70B"
 TRANSIENT = {408, 409, 425, 429, 500, 502, 503, 504}
+CFG_TTL_S = 60.0  # how long a value read from CFG_DIR is reused
 
 
 # One httpx client per event loop for the whole process (a client cannot be shared across loops).
@@ -97,12 +108,73 @@ def load_dotenv(path: str | Path = ".env") -> dict[str, str]:
     return out
 
 
+_CFG_CACHE: dict[tuple[str, str], tuple[float, str | None]] = {}
+
+
 def _read_cfg(name: str) -> str | None:
-    p = CFG_DIR / name
-    try:
-        return p.read_text(encoding="utf-8").strip() or None
-    except OSError:
+    """A value from ~/.config/swissai, cached for CFG_TTL_S. None when LLM_NO_HOME_CONFIG=1."""
+    if os.environ.get("LLM_NO_HOME_CONFIG", "").strip() in ("1", "true", "yes"):
         return None
+    key = (str(CFG_DIR), name)
+    now = time.monotonic()
+    hit = _CFG_CACHE.get(key)
+    if hit is not None and now - hit[0] < CFG_TTL_S:
+        return hit[1]
+    try:
+        value = (CFG_DIR / name).read_text(encoding="utf-8").strip() or None
+    except OSError:
+        value = None
+    _CFG_CACHE[key] = (now, value)
+    return value
+
+
+def clear_cfg_cache() -> None:
+    """Forget cached config values (tests, or after a key file changed)."""
+    _CFG_CACHE.clear()
+
+
+@runtime_checkable
+class RateLimiter(Protocol):
+    """Spaces request starts for one gateway. The place a shared limiter (Redis / Azure Cache) plugs in when
+    several replicas share one gateway budget; `LocalRateLimiter` is the per-process default."""
+
+    async def wait_slot(self) -> None:
+        """Return when a request may start (RPM spacing and any cooldown are over)."""
+
+    def push_back(self, seconds: float) -> None:
+        """No request may start for `seconds` (a 429 or Retry-After)."""
+
+    def cooldown_left(self) -> float:
+        """Seconds of 429 cooldown still to run (0 when none). RPM spacing does not count."""
+
+
+class LocalRateLimiter:
+    """Today's behaviour: RPM spacing and Retry-After cooldown for this process only."""
+
+    def __init__(self, rpm: float | None = None):
+        self.rpm = rpm
+        self._next_slot = 0.0  # earliest start from RPM spacing
+        self._cooldown_until = 0.0  # earliest start after a 429
+
+    async def wait_slot(self) -> None:
+        # no lock needed: check and update happen without an await in between
+        while True:
+            now = time.monotonic()
+            start = max(self._next_slot, self._cooldown_until)
+            if start <= now:
+                if self.rpm:
+                    self._next_slot = now + 60.0 / self.rpm
+                return
+            await asyncio.sleep(start - now)  # re-check: a 429 may have pushed the cooldown further
+
+    def push_back(self, seconds: float) -> None:
+        self._cooldown_until = max(self._cooldown_until, time.monotonic() + seconds)
+
+    def cooldown_left(self) -> float:
+        return max(0.0, self._cooldown_until - time.monotonic())
+
+
+_HEDGES = {"in_flight": 0}  # hedges running in this process (all GatewayLLM instances)
 
 
 @dataclass
@@ -114,10 +186,14 @@ class Gateway:
     rpm: float | None = None
     max_concurrency: int = 16
     discover_models: bool = False
+    limiter: RateLimiter | None = field(default=None, repr=False)  # None: a LocalRateLimiter(rpm)
     _sem: asyncio.Semaphore | None = field(default=None, repr=False)
-    _next_slot: float = 0.0
-    _lock: asyncio.Lock | None = field(default=None, repr=False)
+    in_use: int = field(default=0, repr=False)  # concurrency slots held right now
     stats: dict[str, int] = field(default_factory=lambda: {"ok": 0, "retry": 0, "fail": 0, "429": 0})
+
+    def __post_init__(self) -> None:
+        if self.limiter is None:
+            self.limiter = LocalRateLimiter(self.rpm)
 
     def available(self) -> bool:
         return bool(self.base_url and self.key_fn())
@@ -125,24 +201,38 @@ class Gateway:
     def _ensure(self) -> None:
         if self._sem is None:
             self._sem = asyncio.Semaphore(self.max_concurrency)
-            self._lock = asyncio.Lock()
 
     async def wait_slot(self) -> None:
         """Space request starts to respect requests-per-minute limits and any Retry-After cooldown."""
-        self._ensure()
-        assert self._lock is not None
-        while True:
-            async with self._lock:
-                now = time.monotonic()
-                if self._next_slot <= now:
-                    if self.rpm:
-                        self._next_slot = now + 60.0 / self.rpm
-                    return
-                wait = self._next_slot - now
-            await asyncio.sleep(wait)  # re-check: a 429 may have pushed the cooldown further
+        assert self.limiter is not None
+        await self.limiter.wait_slot()
 
     def push_back(self, seconds: float) -> None:
-        self._next_slot = max(self._next_slot, time.monotonic() + seconds)
+        assert self.limiter is not None
+        self.limiter.push_back(seconds)
+
+    def cooling(self) -> bool:
+        """True while a 429 cooldown runs."""
+        assert self.limiter is not None
+        return self.limiter.cooldown_left() > 0
+
+    async def acquire(self) -> None:
+        """Wait for a rate-limit slot, then take a concurrency slot. The concurrency slot is never held while
+        waiting on the limiter: if a 429 cooldown started while this call queued, it is given back first."""
+        self._ensure()
+        assert self._sem is not None
+        while True:
+            await self.wait_slot()
+            await self._sem.acquire()
+            if not self.cooling():
+                self.in_use += 1
+                return
+            self._sem.release()
+
+    def release(self) -> None:
+        assert self._sem is not None
+        self.in_use -= 1
+        self._sem.release()
 
 
 def default_gateways(env: dict[str, str] | None = None, cscs_rpm: float | None = None) -> list[Gateway]:
@@ -208,6 +298,10 @@ class GatewayLLM:
                 hedge_after_s = 1.0
         self.hedge_after_s = hedge_after_s if hedge_after_s and hedge_after_s > 0 else None
         self.hedges = 0  # how often a second request was sent
+        try:  # process-wide cap on hedges in flight, so hedging cannot double the load under many calls
+            self.max_hedges = int(os.environ.get("LLM_MAX_HEDGES", "4"))
+        except ValueError:
+            self.max_hedges = 4
         self._transport = transport
         self._client: httpx.AsyncClient | None = None  # own client only with a test transport
         self._discovered = False
@@ -296,12 +390,16 @@ class GatewayLLM:
             return await self._chat_once(route, messages, **opts)
         first = asyncio.ensure_future(self._chat_once(route, messages, **opts))
         tasks = {first}
+        started = set(tasks)  # every task, for the clean-up
         try:
             done, _ = await asyncio.wait(tasks, timeout=self.hedge_after_s)
-            cooling = any(g._next_slot > time.monotonic() for g in self.gateways)
-            if not done and not cooling:  # no hedge while a 429 cooldown runs: it would only burn the shared budget
+            if not done and self._may_hedge(route):
                 self.hedges += 1
-                tasks.add(asyncio.ensure_future(self._chat_once(route, messages, **opts)))
+                _HEDGES["in_flight"] += 1
+                hedge = asyncio.ensure_future(self._chat_once(route, messages, **opts))
+                hedge.add_done_callback(lambda _t: _HEDGES.__setitem__("in_flight", _HEDGES["in_flight"] - 1))
+                tasks.add(hedge)
+                started.add(hedge)
             error: BaseException | None = None
             while tasks:
                 done, tasks = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
@@ -315,8 +413,20 @@ class GatewayLLM:
             assert error is not None
             raise error
         finally:
-            for t in tasks:
+            for t in started:
                 t.cancel()
+            # wait for the losers: their concurrency slots are given back before this call returns
+            await asyncio.gather(*started, return_exceptions=True)
+
+    def _may_hedge(self, route: str) -> bool:
+        """A hedge only when it is cheap: no 429 cooldown on any gateway, the first gateway at most half busy,
+        and fewer than `max_hedges` hedges in flight in this process."""
+        if _HEDGES["in_flight"] >= self.max_hedges:
+            return False
+        if any(g.cooling() for g in self.gateways):
+            return False  # it would only burn the shared budget
+        gws = self._candidates(route)
+        return bool(gws) and gws[0].in_use <= gws[0].max_concurrency / 2
 
     async def _chat_once(self, route: str, messages: list[dict[str, Any]], **opts: Any) -> dict[str, Any]:
         await self._discover()
@@ -325,18 +435,18 @@ class GatewayLLM:
         for gw in self._candidates(route):
             body = {"model": gw.models[route], "messages": messages, "stream": False, **opts}
             for attempt in range(self.retries + 1):
+                await gw.acquire()  # rate-limit wait first, without holding a concurrency slot
                 t0 = time.monotonic()
                 try:
-                    gw._ensure()
-                    assert gw._sem is not None
-                    async with gw._sem:
-                        await gw.wait_slot()
-                        t0 = time.monotonic()
-                        r = await self._http().post(gw.base_url + "/chat/completions", headers=self._headers(gw),
-                                                    content=json.dumps(body))
+                    r = await self._http().post(gw.base_url + "/chat/completions", headers=self._headers(gw),
+                                                content=json.dumps(body))
                 except (httpx.TimeoutException, httpx.TransportError) as e:
                     attempts.append({"gateway": gw.name, "error": type(e).__name__})
                     gw.stats["retry"] += 1
+                    r = None
+                finally:
+                    gw.release()  # back-off sleeps below run without the slot
+                if r is None:
                     if attempt < self.retries:
                         await asyncio.sleep(self._backoff(attempt, None))
                         continue
@@ -372,12 +482,10 @@ class GatewayLLM:
         for gw in self._candidates(route):
             body = {"model": gw.models[route], "messages": messages, "stream": True, **opts}
             for attempt in range(self.retries + 1):
-                gw._ensure()
-                assert gw._sem is not None
-                await gw._sem.acquire()
+                await gw.acquire()  # rate-limit wait first, without holding a concurrency slot
                 yielded = False
+                delay: float | None = None  # back-off before the next attempt, slept without the slot
                 try:
-                    await gw.wait_slot()  # inside the try: a cancel while waiting must release the slot too
                     async with self._http().stream("POST", gw.base_url + "/chat/completions",
                                                    headers=self._headers(gw), content=json.dumps(body)) as r:
                         last_status = r.status_code
@@ -393,34 +501,34 @@ class GatewayLLM:
                                 gw.push_back(self._backoff(attempt, None))  # no Retry-After: still slow everyone down
                             if r.status_code in TRANSIENT and attempt < self.retries:
                                 gw.stats["retry"] += 1
-                                await asyncio.sleep(self._backoff(attempt, ra))
-                                continue
-                            break
-                        async for line in r.aiter_lines():
-                            line = line.strip()
-                            if not line.startswith("data:"):
-                                continue
-                            payload = line[5:].strip()
-                            if payload == "[DONE]":
-                                break
-                            d = json.loads(payload)
-                            for ch in d.get("choices") or []:
-                                c = (ch.get("delta") or {}).get("content")
-                                if c:
-                                    yielded = True
-                                    yield c
-                        gw.stats["ok"] += 1
-                        return
+                                delay = self._backoff(attempt, ra)
+                        else:
+                            async for line in r.aiter_lines():
+                                line = line.strip()
+                                if not line.startswith("data:"):
+                                    continue
+                                payload = line[5:].strip()
+                                if payload == "[DONE]":
+                                    break
+                                d = json.loads(payload)
+                                for ch in d.get("choices") or []:
+                                    c = (ch.get("delta") or {}).get("content")
+                                    if c:
+                                        yielded = True
+                                        yield c
+                            gw.stats["ok"] += 1
+                            return
                 except (httpx.TimeoutException, httpx.TransportError) as e:
                     if yielded:
                         raise LLMError(f"stream broke after first delta: {type(e).__name__}") from None
                     attempts.append({"gateway": gw.name, "error": type(e).__name__})
                     if attempt < self.retries:
-                        await asyncio.sleep(self._backoff(attempt, None))
-                        continue
-                    break
+                        delay = self._backoff(attempt, None)
                 finally:
-                    gw._sem.release()
+                    gw.release()
+                if delay is None:
+                    break  # non-transient or retries exhausted: fail over
+                await asyncio.sleep(delay)
             gw.stats["fail"] += 1
         raise LLMError(f"all gateways failed for route {route!r}", last_status, attempts)
 
