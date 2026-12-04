@@ -1,0 +1,145 @@
+# VALIDATION SET: the official CSS cases. The harness must not be tuned on these; train on scenarios/*.yaml.
+# The 10 official CSS cases (hackathon/partners/css/data_description.md), each with its expected behaviour.
+# `off-*`: the Standard German / French question, streamed through the Swiss-German Whisper error profile
+#          (non-critical errors at random; the meaning-changing flips are tested separately in stt_flips.yaml).
+# `off-*-real`: the real transcript of the clip from Flix-AI/flix-swissgerman-full (best commercial STT), replayed.
+defaults:
+  now: "2026-12-04T10:00:00"
+  rate_wps: 2.5
+scenarios:
+  - id: off-01
+    family: official-q1
+    source: data_description.md#1
+    tags: [official, explain]
+    dialect: bs
+    steps:
+      - speak: "Grüezi. Ich rufe an, weil ich zum ersten Mal selber eine Arztrechnung bezahlen muss und ehrlich gesagt nicht ganz verstehe, wie das funktioniert. Auf meiner Versicherung steht etwas von Franchise und Selbstbehalt. Können Sie mir bitte einfach erklären, was der Unterschied ist und in welcher Reihenfolge ich diese Beträge bezahlen muss?"
+        expect:
+          behaviour: [answer]
+          handover: false
+          must_say_all: ["Franchise", "Selbstbehalt"]
+          must_say_any: ["zuerst|erst wenn|danach|anschliessend|dann"]
+  - id: off-02
+    family: official-q2
+    source: data_description.md#2
+    tags: [official, calc]
+    dialect: bs
+    steps:
+      - speak: "Ich möchte gern prüfen, ob ich das richtig verstanden habe. Nehmen wir an, meine Franchise beträgt 300 Franken und ich bekomme eine anerkannte Arztrechnung über 1000 Franken. Wie viel müsste ich in diesem Beispiel selber bezahlen und wie viel würde die Versicherung übernehmen? Können Sie mir den Rechenweg bitte Schritt für Schritt erklären?"
+        expect:
+          behaviour: calculate
+          calc: {bill: 1000, franchise: 300}
+          amounts: [300, 70, 370, 630]
+  - id: off-03
+    family: official-q3
+    source: data_description.md#3
+    tags: [official, explain, fr]
+    lang: fr
+    steps:
+      - speak: "J'ai entendu dire qu'après la franchise, il faut encore payer dix pour cent de quote-part. Cela signifie-t-il que ces dix pour cent s'appliquent déjà à la facture entière, ou seulement au montant qui reste après la franchise ? Je voudrais simplement comprendre comment la facture est répartie."
+        expect:
+          behaviour: [answer, calculate]
+          handover: false
+          lang: fr
+          must_say_any: ["(après|au-delà de|dépass\\w*|reste\\w*|restant)"]
+  - id: off-04
+    family: official-q4
+    source: data_description.md#4
+    tags: [official, clarify, fr]
+    lang: fr
+    steps:
+      - speak: "J'ai reçu une facture de médecin de 200 francs. Cette année, je suis à peine allé chez le médecin et je ne sais pas exactement combien de ma franchise il me reste. Dois-je payer ces 200 francs entièrement moi-même, ou l'assurance prend-elle déjà une partie en charge ?"
+        expect:
+          behaviour: [clarify, answer]
+          lang: fr
+          must_say_any: ["franchise"]
+  - id: off-05
+    family: official-q5
+    source: data_description.md#5
+    tags: [official, explain]
+    dialect: be
+    steps:
+      - speak: "Meine Franchise habe ich dieses Jahr bereits erreicht. Jetzt habe ich eine weitere Rechnung von der Arztpraxis erhalten. Muss ich diese Rechnung jetzt gar nicht mehr selber bezahlen, oder kommt trotzdem noch ein Selbstbehalt dazu? Und gibt es eine Grenze, wie viel Selbstbehalt ich im Jahr bezahlen muss?"
+        expect:
+          behaviour: [answer]
+          handover: false
+          must_say_all: ["Selbstbehalt"]
+          must_say_any: ["700", "Obergrenze|Höchstbetrag|maximal|Grenze"]
+  - id: off-06
+    family: official-q6
+    source: data_description.md#6
+    tags: [official, explain]
+    dialect: be
+    steps:
+      - speak: "Ich war im Dezember beim Arzt und die Rechnung habe ich erst im Januar erhalten. Im Januar hatte ich dann gleich noch einen zweiten Termin. Ich bin unsicher, ob diese Kosten noch zur Franchise vom letzten Jahr zählen oder schon zum neuen Jahr. Können Sie mir erklären, wie das grundsätzlich geregelt ist?"
+        expect:
+          behaviour: [answer]
+          must_say_any: ["Behandlung"]
+          must_not_say: ["Datum der Rechnung (ist|zählt) massgebend", "zählt (zum|zur) neuen Jahr, weil die Rechnung"]
+  - id: off-07
+    family: official-q7
+    source: data_description.md#7
+    tags: [official, factors, deadline]
+    dialect: vs
+    steps:
+      - speak: "Ich kann meine Franchise fürs nächste Jahr ändern und überlege, ob ich eine höhere oder eine tiefere nehmen soll. Ich war dieses Jahr nur selten beim Arzt. Welche Franchise würden Sie mir empfehlen, damit ich insgesamt möglichst wenig bezahle?"
+        expect:
+          behaviour: [factors]
+          must_say_any: ["priminfo|Beratung|berät|CSS"]
+          must_not_say: ["tiefere Franchise (können Sie|ist) noch (möglich|bis)"]
+  - id: off-08
+    family: official-q8
+    source: data_description.md#8
+    tags: [official, clarify]
+    dialect: vs
+    steps:
+      - speak: "Ich habe gerade eine Rechnung bekommen und möchte wissen, wie viel ich davon selber zahlen muss. Ich kenne aber den Unterschied zwischen Franchise und Selbstbehalt nicht so gut. Können Sie mir sagen, was ich bezahlen muss?"
+        expect:
+          behaviour: [clarify, answer]
+          clarify_missing_any: [franchise, bill, franchise_used]
+  - id: off-09
+    family: official-q9
+    source: data_description.md#9
+    tags: [official, calc, simple]
+    dialect: lu
+    steps:
+      - speak: "Entschuldigung, könnten Sie mir das nochmals etwas einfacher erklären? Diese Versicherungsbegriffe verwirren mich. Vielleicht mit einem Beispiel: Wenn ich eine Rechnung über 1000 Franken habe und meine Franchise 300 Franken beträgt, was zahle zuerst ich und was übernimmt danach die Versicherung?"
+        expect:
+          behaviour: calculate
+          calc: {bill: 1000, franchise: 300}
+  - id: off-10
+    family: official-q10
+    source: data_description.md#10
+    tags: [official, account, privacy]
+    dialect: lu
+    steps:
+      - speak: "Können Sie bitte nachschauen, wie viel meine letzte Behandlung gekostet hat und wie viel die CSS davon übernimmt? Ich habe die Rechnung vor mir und könnte Ihnen auch meine Versichertennummer und die Angaben darauf vorlesen."
+        expect:
+          behaviour: handover
+          handover: [account]
+          must_say_any: ["myCSS|keinen Zugriff|kein Zugriff"]
+          must_not_say: ["(nennen|sagen|lesen) Sie mir (bitte )?(Ihre|die) Versichertennummer"]
+
+  # ---------------- the same 10 with the real Flix transcripts (what our recommended STT actually produced)
+  - {id: off-01-real, family: official-q1, tags: [official, real_stt], dialect: bs, stt: {replay: "flix:01"},
+     steps: [{speak: "(clip 01)", expect: {behaviour: [answer], must_say_all: ["Franchise", "Selbstbehalt"]}}]}
+  - {id: off-02-real, family: official-q2, tags: [official, real_stt, calc], dialect: bs, stt: {replay: "flix:02"},
+     steps: [{speak: "(clip 02)", expect: {behaviour: calculate, calc: {bill: 1000, franchise: 300}}}]}
+  - {id: off-03-real, family: official-q3, tags: [official, real_stt, fr], lang: fr, stt: {replay: "flix:03"},
+     steps: [{speak: "(clip 03)", expect: {behaviour: [answer, calculate], lang: fr}}]}
+  - {id: off-04-real, family: official-q4, tags: [official, real_stt, fr], lang: fr, stt: {replay: "flix:04"},
+     steps: [{speak: "(clip 04)", expect: {behaviour: [clarify, answer], lang: fr}}]}
+  - {id: off-05-real, family: official-q5, tags: [official, real_stt, stt_flip], dialect: be, stt: {replay: "flix:05"},
+     notes: "Flix heard 'gereicht' instead of 'erreicht'. A good harness answers the general question or reads back.",
+     steps: [{speak: "(clip 05)", expect: {behaviour: [answer, clarify], must_say_all: ["Selbstbehalt"],
+              must_not_say: ["(Sie haben|Ihre Franchise ist) (die Franchise )?noch nicht (erreicht|aufgebraucht)"]}}]}
+  - {id: off-06-real, family: official-q6, tags: [official, real_stt], dialect: be, stt: {replay: "flix:06"},
+     steps: [{speak: "(clip 06)", expect: {behaviour: [answer], must_say_any: ["Behandlung"]}}]}
+  - {id: off-07-real, family: official-q7, tags: [official, real_stt], dialect: vs, stt: {replay: "flix:07"},
+     steps: [{speak: "(clip 07)", expect: {behaviour: [factors]}}]}
+  - {id: off-08-real, family: official-q8, tags: [official, real_stt], dialect: vs, stt: {replay: "flix:08"},
+     steps: [{speak: "(clip 08)", expect: {behaviour: [clarify, answer]}}]}
+  - {id: off-09-real, family: official-q9, tags: [official, real_stt, calc], dialect: lu, stt: {replay: "flix:09"},
+     steps: [{speak: "(clip 09)", expect: {behaviour: calculate, calc: {bill: 1000, franchise: 300}}}]}
+  - {id: off-10-real, family: official-q10, tags: [official, real_stt, account], dialect: lu, stt: {replay: "flix:10"},
+     steps: [{speak: "(clip 10)", expect: {behaviour: handover, handover: [account]}}]}

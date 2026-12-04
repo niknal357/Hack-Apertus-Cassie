@@ -1,0 +1,60 @@
+{
+ "route": "deep",
+ "kind": "chat",
+ "latency_s": 2.795,
+ "response": {
+  "id": "chatcmpl-f8ce85aa-ea35-426b-9dfc-1ebcf20a83ba",
+  "object": "chat.completion",
+  "created": 1796399558,
+  "model": "apertus-v1-5-70b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "In der Grundversicherung (Tiers garant) bezahlen Sie die Rechnung der Arztpraxis, und Ihre Versicherung erstattet Ihnen den Anteil nach Abzug von Franchise und Selbstbehalt zurück.",
+     "refusal": null,
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "reasoning": null
+    },
+    "logprobs": null,
+    "finish_reason": "stop",
+    "stop_reason": 68,
+    "token_ids": null,
+    "routed_experts": null
+   }
+  ],
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.23.1rc1.dev1029+ga601a9d99-tp4-1381023c",
+  "usage": {
+   "prompt_tokens": 226,
+   "total_tokens": 270,
+   "completion_tokens": 44,
+   "prompt_tokens_details": {
+    "cached_tokens": 32,
+    "multimodal_tokens": null
+   }
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null,
+  "metrics": null,
+  "_gateway": "keera",
+  "_model": "apertus-v1-5-70b",
+  "_attempts": 1,
+  "_latency_s": 2.795
+ },
+ "messages": [
+  {
+   "role": "user",
+   "content": "SOURCE CARD [kb-tiers-01]:\nIm System Tiers garant schickt dir die Arztpraxis die Rechnung. Du bezahlst sie und reichst sie bei deiner Versicherung ein. Die Versicherung erstattet dir ihren Anteil zurück, abzüglich Franchise und Selbstbehalt. Tiers garant gilt in der Grundversicherung, wenn nichts anderes vereinbart ist.\n\nThis sentence was written for a customer but failed a check (grounded):\nNatürlich, ich erkläre es Ihnen noch einmal einfacher.\n\nRewrite it in Standard German (Hochdeutsch, Sie-form, Swiss spelling with ss instead of ß) as ONE short spoken sentence that uses only facts and numbers from the card. Output only the sentence. If that is not possible, write exactly: NO_ANSWER"
+  }
+ ],
+ "opts": {
+  "temperature": 0,
+  "max_tokens": 90
+ }
+}
