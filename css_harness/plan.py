@@ -169,6 +169,9 @@ def merge_figures(st: State, r: Reading, text: str = "") -> Figures:
         child=r.child or base.child,
         example=r.example if (r.bill is not None or r.franchise is not None or not keep_old) else base.example,
     )
+    if "franchise" in st.open_question and r.franchise_left is not None and r.franchise is None:
+        # "I meant 750 left" corrects what was previously read as an annual level.
+        f.franchise, f.franchise_used = None, r.franchise_used
     if r.franchise is not None and r.franchise_used is None and not r.franchise_all_used and r.franchise != base.franchise:
         if not st.open_question:
             f.franchise_used, f.franchise_left, f.franchise_all_used = None, r.franchise_left, False
@@ -338,10 +341,11 @@ def _correct_figure(f: Figures, ctx: Ctx, field: str, *, levels: tuple[int, ...]
     key = "invalid_franchise" if levels else "contradictory_used"
     citations = []
     if levels:
-        # fact-F1, KVV Art. 93 and 103: the legal levels can differ from a particular insurer's offer.
+        # bag-legal-deductible-levels, KVV Art. 93 and 103: an insurer may offer fewer levels.
         level_text = ", ".join(map(str, levels))
         sentence = _t(texts.CLARIFY, key, ctx.lang, levels=level_text)
-        card = ctx.sources.support((texts._FR,), ctx.lang, [str(n) for n in levels if n])
+        evidence = (texts._FR, r"\b400,\s*500\b") if levels == calc.CHILD_FRANCHISES else (texts._FR,)
+        card = ctx.sources.support(evidence, ctx.lang, [str(n) for n in levels if n])
         if card:
             citations.append(card)
         else:

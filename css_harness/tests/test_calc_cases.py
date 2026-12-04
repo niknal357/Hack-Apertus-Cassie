@@ -65,6 +65,8 @@ def test_invalid_deductible_clarifies_and_accepts_correction(child, invalid, val
     spoken = " ".join(s.text for s in result.sentences)
     levels = calc.CHILD_FRANCHISES if child else calc.ADULT_FRANCHISES
     assert set(map(str, levels)) <= checker.numbers(spoken)
+    if child:
+        assert "bag-legal-deductible-levels" in result.sentences[0].source_ids
     corrected = turn(state, "Korrektur der Franchise", franchise=valid)
     assert dict(corrected.cards)["cost_split"]["inputs"]["franchise"] == valid
 
@@ -75,6 +77,14 @@ def test_remaining_deductible_is_a_balance():
     assert dict(result.cards)["cost_split"]["patient"] == 775
     second = turn(state, "Another bill", bill=500)
     assert dict(second.cards)["cost_split"]["patient"] == 50
+
+
+def test_invalid_level_can_be_corrected_to_a_remaining_balance():
+    state = State(lang="en")
+    invalid = turn(state, "A deductible of 750", bill=1000, franchise=750)
+    assert invalid.clarify == ("franchise",)
+    corrected = turn(state, "I meant 750 left", franchise_left=750)
+    assert dict(corrected.cards)["cost_split"]["patient"] == 775
 
 
 @pytest.mark.parametrize("field,invalid,valid", [("franchise_used", 301, 300), ("copay_used", 701, 700)])
