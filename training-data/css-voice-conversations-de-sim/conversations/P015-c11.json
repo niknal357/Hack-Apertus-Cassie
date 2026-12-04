@@ -6,8 +6,26 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:38:05+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:39:27+00:00",
+ "labels": {
+  "szenario": "Luca fragt wegen einer Italienreise nach Notfallversorgung und der Karte für sein Kind.",
+  "edge_cases": [
+   "stt_wortfehler",
+   "unterbrechung",
+   "stille",
+   "inline_pause",
+   "kind_im_hintergrund",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Geht erst auf Unfall statt Notfall ein aufgrund STT-Fehler, verwechselt EU-Behandlungskostenbeteiligung mit Schweizer Regeln und widerspricht sich bei der eigenen Karte des Kindes."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -31,7 +49,126 @@
    "tool_calls": [],
    "model": "apertus-v1-5-70b",
    "latency_s": 4.99,
-   "t": "2026-12-04T19:38:15+00:00"
+   "t": "2026-12-04T19:38:15+00:00",
+   "heard_text": "Für Unfälle im Ausland gilt die Schweizer Grundversicherung (KVG) nur",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, Notfall allgemein. Auch Krankheit, nicht nur Unfall. Ist Italien anders?",
+   "stt": "nein äh notfall allgemein auch krankheit nicht nur unfall ist italien anders",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:38:19+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, im Ausland gilt die Grundversicherung (KVG) nur eingeschränkt. Bei Krankheit oder Unfall übernehmen wir nur Leistungen, die medizinisch notwendig sind und nicht aufschiebbar sind. Die Franchise und der Selbstbehalt werden weiterhin wie in der Schweiz angerechnet. Zusätzliche Kosten wie Rücktransporte oder spezielle Behandlungen werden oft nicht oder nur teilweise erstattet. Für lückenlose Deckung empfiehlt sich eine zusätzliche Reiseversicherung. Details finden Sie auf priminfo.admin.ch oder bei Ihrer CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.69,
+   "t": "2026-12-04T19:38:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, und die europäische Krankenversicherungskarte, hilft die im öffentlichen Spital?",
+   "stt": "hm die europäische krankenkasse karte hilft die im spital",
+   "pause_before_s": 0.0,
+   "noise": "Kind singt laut und greift nach dem Headset",
+   "t": "2026-12-04T19:38:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Europäische Krankenversicherungskarte (EKVK) gibt Ihnen in den EU-/EFTA-Staaten Anspruch auf Notfallbehandlungen und medizinisch notwendige Leistungen, die nicht aufschiebbar sind. Sie ersetzt aber nicht eine Reiseversicherung. Franchise und Selbstbehalt werden trotzdem angerechnet. Für Rücktransporte oder Zusatzleistungen ist sie nicht zuständig. Sie gilt nur für vorübergehende Aufenthalte und deckt nicht alle Kosten. Prüfen Sie die Leistungen vor der Reise auf KVG.ch oder bei Ihrer CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.91,
+   "t": "2026-12-04T19:38:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also für meine vierjährige Tochter auch eine eigene Karte oder meine?",
+   "stt": "also für meine vierjährige tochter auch eine karte oder meine",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft Papa",
+   "t": "2026-12-04T19:38:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Ihre vierjährige Tochter gilt die Europäische Krankenversicherungskarte (EKVK) ebenfalls. Sie deckt Notfallbehandlungen und medizinisch notwendige Leistungen, die nicht aufschiebbar sind. Franchise und Selbstbehalt werden auch bei ihr angerechnet. Für Rücktransporte oder umfassende Zusatzleistungen ist die EKVK nicht zuständig. Eine separate Reiseversicherung bietet zusätzliche Sicherheit. Details finden Sie auf KVG.ch oder bei Ihrer CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.38,
+   "t": "2026-12-04T19:38:47+00:00",
+   "heard_text": "Für Ihre vierjährige Tochter gilt die Europäische Krankenversicherungskarte",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, meine Frage war ob sie ihre eigene Karte braucht.",
+   "stt": "nein äh meine frage war ob sie eigene karte braucht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:38:52+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Für Ihre vierjährige Tochter braucht es eine eigene Europäische Krankenversicherungskarte. Jedes Familienmitglied benötigt ein eigenes Dokument, das mit seiner Versichertennummer verknüpft ist. Sie können die Karte für Ihr Kind bei Ihrer Krankenversicherung beantragen. Ohne eigene Karte ist der Nachweis der Versicherungsdeckung im Ausland erschwert.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.94,
+   "t": "2026-12-04T19:38:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": "Kind weint und Headset fällt herunter",
+   "t": "2026-12-04T19:39:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Versicherung im Ausland oder zur Europäischen Krankenversicherungskarte für Ihr Kind?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.65,
+   "t": "2026-12-04T19:39:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, Moment. [Pause 3 s] Ist sie hinten auf der normalen Versichertenkarte?",
+   "stt": "ja äh moment ist sie hinten auf der normalen karte",
+   "pause_before_s": 0.0,
+   "noise": "Kind spricht ins Mikrofon",
+   "t": "2026-12-04T19:39:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für Kinder bis 18 Jahre ist die Europäische Krankenversicherungskarte oft auf der Karte eines Elternteils vermerkt. Das reicht für kurze Reisen in die EU/EFTA als Nachweis der Grundversicherung. Für lückenlose Deckung und Rücktransport empfehle ich dennoch eine separate Reiseversicherung. Die Franchise und der Selbstbehalt gelten im Ausland wie in der Schweiz. Möchten Sie wissen, wie Sie eine separate Karte für Ihr Kind beantragen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.27,
+   "t": "2026-12-04T19:39:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber eben sagten Sie eigene Karte. Ähm, ich schaue bei CSS nach. Auf Wiederhören.",
+   "stt": "aber eben sagten sie eigene karte äh ich schaue bei css nach auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau, schauen Sie auf myCSS oder kontaktieren Sie Ihre CSS-Agentur. Dort können Sie eine separate Europäische Krankenversicherungskarte für Ihr Kind beantragen. Ich wünsche Ihnen eine gute Reise und bleibe für andere Fragen bereit. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.93,
+   "t": "2026-12-04T19:39:20+00:00"
   }
  ]
 }

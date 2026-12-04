@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:38:01+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:39:44+00:00",
+ "labels": {
+  "szenario": "Urs sucht eine Physiotherapieverordnung und fragt nach weiteren Sitzungen.",
+  "edge_cases": [
+   "stille",
+   "inline_pause",
+   "stt_fehler",
+   "unterbrechung",
+   "wiederholung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Ignorierte zunächst die Frage nach der zehnten Sitzung und behauptete später unzutreffend, für jede weitere Sitzung sei eine neue Verordnung nötig; wiederholte unnötig Rechenangebote."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -48,6 +65,141 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 4.78,
    "t": "2026-12-04T19:38:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:38:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt oder zur Physiotherapie? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.1,
+   "t": "2026-12-04T19:38:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja ähm, ich suche sie. Sie liegt hier irgendwo bei den alten Unterlagen.",
+   "stt": "ja äh ich suche die liegt hier bei den unterlagen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:38:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstehe. Leider habe ich keinen Zugriff auf Ihre Unterlagen oder persönlichen Dokumente. Ich kann keine PDFs einsehen oder Dokumente analysieren. Wenn Sie mir den Betrag der Physiotherapie-Rechnung und Ihre gewählte Franchise nennen, kann ich Ihnen erklären, wie sich die Kostenbeteiligung zusammensetzt (Franchise plus 10 Prozent Selbstbehalt bis zum Jahresmaximum). Haben Sie diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.72,
+   "t": "2026-12-04T19:38:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, neun Sitzungen stehen da. Muss der Arzt jede einzelne neu aufschreiben?",
+   "stt": "ähm neun sitzungen stehen da muss der arzt jede neu schreiben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:38:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für neun Sitzungen muss der Arzt nicht jede Sitzung einzeln verordnen. Eine einmalige ärztliche Verordnung für Physiotherapie kann einen bestimmten Zeitraum oder eine bestimmte Anzahl Sitzungen abdecken. Das hängt von der Einschätzung der behandelnden Ärztin oder des Arztes ab. Prüfen Sie bitte auf Ihrer Verordnung nach, ob dort eine Anzahl Sitzungen oder ein Zeitraum angegeben ist. Falls nicht eindeutig ersichtlich, fragen Sie direkt beim behandelnden Arzt oder in Ihrer CSS-Agentur nach, um sicherzugehen, dass die Kostenbeteiligung korrekt erfolgt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.99,
+   "t": "2026-12-04T19:38:45+00:00",
+   "heard_text": "Für neun Sitzungen muss der Arzt nicht jede Sitzung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Und ähm, wenn es zehn werden, muss ich die zehnte selbst zahlen?",
+   "stt": "und ähm wenn es zehn werden muss ich zehn selbst bezahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:38:49+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Franchise wird pro Kalenderjahr nur einmal fällig – egal wie viele Sitzungen oder Behandlungen du im Jahr brauchst. Wenn du deine Franchise von CHF 300 (oder eine höhere Wahlfranchise) bereits erreicht hast, zahlst du für die Physiotherapie nur noch den 10 Prozent Selbstbehalt, bis du den jährlichen Höchstbetrag von CHF 700 (Erwachsene) erreicht hast. Für jede einzelne Sitzung wird die Franchise nicht erneut fällig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.35,
+   "t": "2026-12-04T19:38:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, ich meine die Verordnung gilt für neun. Was ist mit Nummer zehn?",
+   "stt": "nein äh ich meine die verordnung gilt neun was ist mit nummer zehn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die zehnte Sitzung brauchst du eine neue ärztliche Verordnung. Eine einmalige Verordnung deckt meist nur eine begrenzte Anzahl von Sitzungen ab. Für jede weitere Sitzung muss der Arzt eine neue Verordnung ausstellen, damit die Kosten von der Grundversicherung übernommen werden. Ohne neue Verordnung wird die Physiotherapie in der Regel nicht mehr vergütet. Möchten Sie wissen, wie die Kostenbeteiligung für eine einzelne Sitzung berechnet wird, sobald Sie die Rechnung und Ihre Franchise kennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.31,
+   "t": "2026-12-04T19:39:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Für jede weitere einzeln? Ähm, eben sagten Sie neun zusammen. Das ist doch widersprüchlich.",
+   "stt": "für jede weitere einzeln äh eben sagten sie neun zusammen das widerspricht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung für die Verwirrung. Das hängt von der Regelung deines Arztes und deiner Versicherung ab.\n\nGrundsätzlich gilt: Die Franchise wird pro Kalenderjahr nur einmal fällig – egal wie viele Sitzungen du hast. Wenn deine Franchise bereits erreicht ist, zahlst du nur noch den 10 Prozent Selbstbehalt pro Sitzung, bis du das Jahresmaximum erreicht hast.\n\nFür die **ärztliche Verordnung** ist es jedoch üblich, dass diese für eine bestimmte Anzahl von Sitzungen ausgestellt wird (zum Beispiel für neun Sitzungen). Für eine zehnte Sitzung muss der Arzt dann eine **Ergänzung** oder eine **neue Verordnung** ausstellen.\n\nIch kann keine verbindliche Auskunft zu den Richtlinien deines spezifischen Arztes geben. Bitte frage ihn direkt oder deine CSS-Agentur nach den genauen Bedingungen deiner Verordnung. Möchten Sie dennoch wissen, wie sich die Kostenbeteiligung für eine einzelne Sitzung berechnet, wenn Sie mir den Rechnungsbetrag und Ihre Franchise nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.82,
+   "t": "2026-12-04T19:39:23+00:00",
+   "heard_text": "Entschuldigung für die Verwirrung. Das hängt von der Regelung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nein. Sie wollen immer rechnen. Ich möchte wissen, wen ich wegen dem Papier frage.",
+   "stt": "ähm nein sie wollen rechnen ich möchte wissen wen ich wegen papier frage",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:28+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Für Fragen zu ärztlichen Verordnungen und Unterlagen wenden Sie sich direkt an Ihren behandelnden Arzt oder an Ihre CSS-Agentur vor Ort. Ich habe keinen Zugriff auf persönliche Dokumente und kann keine medizinischen Anordnungen prüfen. Ich helfe Ihnen gerne bei allgemeinen Fragen zur Kostenbeteiligung, sobald Sie mir den Rechnungsbetrag und Ihre Franchise nennen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.63,
+   "t": "2026-12-04T19:39:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut ähm, die Praxis anrufen. Das hätten Sie auch gleich sagen können.",
+   "stt": "gut äh die praxis anrufen das hätten sie gleich sagen können",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war unnötig kompliziert von mir. Sie haben recht: Fragen zu ärztlichen Verordnungen gehören direkt an die Praxis oder an Ihre CSS-Agentur. Ich helfe Ihnen gerne weiter, wenn Sie Fragen zu Franchise, Selbstbehalt oder Prämien haben. Was möchten Sie wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.11,
+   "t": "2026-12-04T19:39:38+00:00"
   }
  ]
 }

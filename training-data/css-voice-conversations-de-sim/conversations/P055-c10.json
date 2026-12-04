@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:37:29+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:39:34+00:00",
+ "labels": {
+  "szenario": "Noah fragt beim Soundcheck nach einer vergessenen Prämie.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "nebengeraeusche"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet fälschlich, Franchise werde nur bei Überschreiten des gesamten Betrags bezahlt."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -67,6 +82,54 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 6.17,
    "t": "2026-12-04T19:38:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ist die Franchise in der Prämie enthalten oder kommt sie dazu?",
+   "stt": "äh ist die frankreich in der premiere enthalten oder kommt sie dazu",
+   "pause_before_s": 0.0,
+   "noise": "Musik überlagert",
+   "t": "2026-12-04T19:38:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise ist ein fester Betrag pro Kalenderjahr, den Sie selbst bezahlen. Sie kommt **hinzu** zu den monatlichen Prämien und zu allfälligen Selbstbehalt oder Spitalbeitrag. Die Prämie zahlen Sie jeden Monat, egal ob Sie Leistungen in Anspruch nehmen. Die Franchise zahlen Sie nur, wenn Sie im gleichen Jahr medizinische Kosten haben, die den Betrag der Franchise übersteigen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.23,
+   "t": "2026-12-04T19:38:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, wenn ich nichts hatte, zahle ich trotzdem die Prämie?",
+   "stt": "also äh wenn ich nichts hatte zahle ich trotzdem die premiere",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Die monatliche Prämie zahlen Sie **immer**, auch wenn Sie im Jahr keine medizinischen Leistungen in Anspruch nehmen. Die Franchise zahlen Sie nur, wenn Ihre Gesundheitskosten im gleichen Kalenderjahr die Höhe Ihrer gewählten Franchise übersteigen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.89,
+   "t": "2026-12-04T19:39:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh, ich zahle das jetzt. Ciao.",
+   "stt": "okay äh ich zahle das jetzt ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Alles klar, danke für die Rückmeldung. Wenn Sie später noch Fragen zu Franchise, Selbstbehalt, Prämien oder Abrechnungen haben, helfe ich gerne weiter. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.83,
+   "t": "2026-12-04T19:39:20+00:00"
   }
  ]
 }

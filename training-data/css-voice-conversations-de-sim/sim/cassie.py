@@ -336,16 +336,22 @@ def cmd_stats(a):
     for f in sorted(CONV_DIR.glob("*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
         if any(d["conv_id"].startswith(x) for x in a.ids.split(",")) and (not a.min_call or d["conv_id"].split("-c")[1] >= a.min_call):
-            rows.append((d["conv_id"], derive(d), bool(d["ended"])))
+            x = derive(d)
+            tags = " ".join((d.get("labels") or {}).get("edge_cases") or []).lower()
+            x["lang_switch"] = "sprachwechsel" in tags or "akzentwechsel" in tags
+            x["weird"] = "absurd" in tags or "beleidigung" in tags
+            rows.append((d["conv_id"], x, bool(d["ended"])))
     for cid, x, ended in rows:
         print(f"{cid}: turns {x['customer_turns']:2d}  stt_wer {x['stt_wer']:.2f}  silences {x['silences']}  "
-              f"interrupts {x['interruptions']}  inline_pauses {x['inline_pauses']}  fillers {x['fillers']}{'' if ended else '  OPEN'}")
+              f"interrupts {x['interruptions']}  inline_pauses {x['inline_pauses']}  fillers {x['fillers']}"
+              f"{'  lang' if x['lang_switch'] else ''}{'  weird' if x['weird'] else ''}{'' if ended else '  OPEN'}")
     if rows:
         xs = [x for _, x, _ in rows]
         print(f"TOTAL {len(rows)} calls: >=10 turns {sum(x['customer_turns'] >= 10 for x in xs)}, 6-9 turns "
               f"{sum(6 <= x['customer_turns'] <= 9 for x in xs)}, calls with silence {sum(x['silences'] > 0 for x in xs)}, "
               f"with interruption {sum(x['interruptions'] > 0 for x in xs)}, with inline pause {sum(x['inline_pauses'] > 0 for x in xs)}, "
-              f"stt_wer >= 0.10 {sum(x['stt_wer'] >= .10 for x in xs)}")
+              f"stt_wer >= 0.10 {sum(x['stt_wer'] >= .10 for x in xs)}, language/accent switch {sum(x['lang_switch'] for x in xs)}, "
+              f"absurd/rude {sum(x['weird'] for x in xs)}")
 
 
 def main():

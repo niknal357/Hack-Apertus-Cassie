@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:36:40+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:39:30+00:00",
+ "labels": {
+  "szenario": "Jonas fragt nach verordneter Physiotherapie und Kosten.",
+  "edge_cases": [
+   "stt_fehler",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Geht zuerst auf eine falsch erkannte Frage ein; die Zahl von Sitzungen und mögliche Bewilligungen werden nicht konkret geklärt."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -80,6 +94,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 5.55,
    "t": "2026-12-04T19:38:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich frage die Praxis. Muss ich auch für jede Sitzung die Franchise zahlen?",
+   "stt": "ähm ich frage die praxis muss ich auch für jede sitzung die frankreich zahlen",
+   "pause_before_s": 0.0,
+   "noise": "Hintergrundlärm",
+   "t": "2026-12-04T19:38:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Franchise gilt pro Kalenderjahr und wird nicht pro Sitzung separat gezahlt. Sie zahlen den Betrag Ihrer gewählten Franchise ein Mal im Jahr, sobald Ihre Gesundheitskosten im Jahr diese Summe überschreiten. Bis dahin tragen Sie diese Kosten selbst. Für jede einzelne Physiotherapiesitzung wird dann erst der Selbstbehalt von 10 Prozent auf den Teil der Rechnung fällig, der über der Franchise liegt. Möchten Sie wissen, wie sich das konkret auf eine Rechnung auswirkt, oder haben Sie Fragen zu Ihrer persönlichen Franchise bei der CSS?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.25,
+   "t": "2026-12-04T19:38:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah ähm danke. Ich frage die Praxis wegen der Termine, auf Wiederhören.",
+   "stt": "ah danke ich frage die praxis wegen der termine auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": "Hintergrundlärm",
+   "t": "2026-12-04T19:39:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören! Ich wünsche Ihnen eine gute und erfolgreiche Physiotherapie. Wenn Sie später Fragen zu Prämien, Franchise, Abrechnungen oder anderen Themen der Krankenversicherung haben, bin ich gerne für Sie da. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.89,
+   "t": "2026-12-04T19:39:04+00:00"
   }
  ]
 }

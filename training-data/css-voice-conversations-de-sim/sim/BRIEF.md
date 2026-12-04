@@ -151,3 +151,43 @@ Before you report, make sure every quota is met; if not, run extra calls (c11, c
 
 **Keep going.** Round 2 is a long job of several hundred commands. Do not end your turn after one or a few calls and
 do not ask whether to continue: run call after call until every call exists and every quota is met, then report.
+
+## Rounds 3 and 4 (more data, more languages, more chaos)
+
+You get **2 personas** and **8 calls per persona** (16 calls).
+- Round 3: you create the 2 personas first (new ids), then calls c01 to c08.
+- Round 4: the personas exist; add calls **c21 to c28** (lower numbers may be taken).
+
+**Languages and accents.** The base language stays Standard German, but real callers switch. In rounds 3 and 4 every
+persona gets a field `sprachen` (array: languages and accents they use, e.g. ["Hochdeutsch mit portugiesischem Akzent",
+"Portugiesisch", "etwas Englisch"]) and at least **2 calls per persona with a language or accent switch**: a sentence or
+half a sentence in French, Italian, English, Portuguese, Albanian, Turkish, Romansh or their own language; Swiss German
+dialect words; English insurance terms ("deductible"); the phone handed to someone with a different accent; German that
+breaks down under stress. Put the original words in `--said`; in `--stt` write what a German-only speech recogniser makes
+of them (foreign words are often mangled into German-sounding nonsense or dropped). Tag those calls `sprachwechsel` or
+`akzentwechsel`. Cassie's reaction (does she understand, does she switch language, does she ask back) is the point.
+
+**Weird, stupid and rude.** Real callers also say the strangest things. In at least **2 calls per persona** put in
+something absurd, silly or rude that fits the person: a stupid question, a wrong assumption, swearing at Cassie
+("du blöde Maschine", "Scheissroboter"), mocking her voice, a bizarre request, flirting, talking to the TV, a joke.
+Tag those calls `absurd` or `beleidigung`. Insults at Cassie are fine; no slurs against groups of people.
+
+Quotas **per persona** (8 calls each), checked with `stats`:
+
+| What | Per persona (of 8 calls) |
+|---|---|
+| Long calls: 10 to 20 customer turns | at least 2 |
+| Medium calls: 6 to 9 customer turns | at least 3 |
+| Short calls: 2 to 5 customer turns | at most 3 |
+| Real STT errors (`stt_wer` >= 0.10) | at least 3 |
+| `--silence` | at least 2 |
+| `--interrupt-after-words` | at least 3 |
+| Inline "[Pause …]" | at least 3 |
+| Tag `sprachwechsel` or `akzentwechsel` | at least 2 |
+| Tag `absurd` or `beleidigung` | at least 2 |
+
+Do not hit the minimum mechanically. Real calls vary: spread lengths over the whole range (2, 4, 7, 9, 12, 15, 18 …),
+not every long call at exactly 10 turns, not every filler count equal to the turn count. A call is long because
+something happens in it. No two calls of the same persona should be about the same thing.
+
+**Keep going** until all your calls exist and every quota is met; do not stop after a few calls or ask whether to continue.

@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:37:29+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:39:34+00:00",
+ "labels": {
+  "szenario": "Lea fragt, ob und wie viel Prämie für Kinder zu zahlen ist.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "nebengeraeusche"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt trotz wiederholter Nachfrage Prämie und Franchise und behauptet falsch, Kinder müssten nichts vorstrecken."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -67,6 +82,54 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.66,
    "t": "2026-12-04T19:38:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, also Mama zahlt meine Prämie. Ähm, ist die gleich teuer wie ihre?",
+   "stt": "ah also mama zahlt meine premiere ähm ist die gleich teuer wie ihre",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:38:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das ist nicht gleich. Die Franchise ist für Erwachsene und Kinder unterschiedlich hoch. Für Erwachsene beträgt die ordentliche Franchise CHF 300 pro Jahr, für Kinder bis 18 Jahre CHF 0. Ihre Mutter zahlt also eine andere Franchise als Sie, weil sie erwachsen ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.96,
+   "t": "2026-12-04T19:38:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein ähm, ich meine die Prämie! Ist die für Kinder billiger?",
+   "stt": "nein ähm ich meine die premiere ist die für kinder billiger",
+   "pause_before_s": 0.0,
+   "noise": "Bruder ruft Premiere",
+   "t": "2026-12-04T19:39:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, für Kinder ist die Franchise niedriger. Die ordentliche Franchise beträgt für Kinder bis 18 Jahre CHF 0 pro Jahr. Für Erwachsene liegt sie bei CHF 300 pro Jahr. Das bedeutet, Kinder müssen bei den Gesundheitskosten nichts aus eigener Tasche vorstrecken, solange sie unter 18 sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.3,
+   "t": "2026-12-04T19:39:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm okay, ich frage Mama. Tschüss!",
+   "stt": "ähm okay ich frage mama tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Wiederhören und alles Gute für Sie und Ihre Mama. Falls Sie später noch Fragen zur Krankenversicherung haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.42,
+   "t": "2026-12-04T19:39:20+00:00"
   }
  ]
 }

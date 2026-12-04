@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:37:29+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:39:34+00:00",
+ "labels": {
+  "szenario": "Daniela fragt nach einer vergessenen Prämie und verwechselt sie mit der Franchise.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "nebengeraeusche"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Erklärt fälschlich, die Franchise werde erst nach Überschreiten gezahlt."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -67,6 +82,54 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.82,
    "t": "2026-12-04T19:38:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, kann ich eine Ratenzahlung vereinbaren? Moment, [zum Schüler:] noch nicht losfahren!",
+   "stt": "äh kann ich eine raten zahlung vereinbaren noch nicht losfahren",
+   "pause_before_s": 0.0,
+   "noise": "Fahrschüler spricht und Motor",
+   "t": "2026-12-04T19:38:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie können meist eine Ratenzahlung vereinbaren. Da ich keinen Zugriff auf Ihre persönlichen Daten habe, können wir hier keine Vereinbarung treffen. Bitte wenden Sie sich direkt an den Kundendienst der CSS – zum Beispiel telefonisch oder über das Kundenportal myCSS. Dort prüfen sie Ihre Situation und helfen Ihnen, eine passende Lösung zu finden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.94,
+   "t": "2026-12-04T19:38:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut äh, und die Franchise muss ich also nicht monatlich zahlen?",
+   "stt": "gut äh und die frankreich muss ich also nicht monatlich zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, die Franchise ist kein monatlicher Betrag. Die Franchise ist ein fester Betrag pro Kalenderjahr, den Sie selbst bezahlen, sobald Ihre Gesundheitskosten im Jahr die Franchise überschreiten. Erst dann zahlen Sie diese Summe – nicht monatlich, sondern bei den einzelnen Behandlungen, sobald die Franchise erreicht ist. Die Versicherungsprämie hingegen bezahlen Sie monatlich, egal ob Sie Leistungen beanspruchen oder nicht. Haben Sie noch Fragen zu Franchise oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.3,
+   "t": "2026-12-04T19:39:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh, ich kläre die Zahlung direkt. Merci, tschüss.",
+   "stt": "okay äh ich kläre die zahlung direkt merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag, danke für die Rückmeldung. Ich wünsche Ihnen viel Erfolg beim Klären der Zahlung und eine gute Fahrt. Wenn Sie später noch Fragen zur Krankenversicherung haben, sind Sie bei der CSS jederzeit willkommen. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.13,
+   "t": "2026-12-04T19:39:20+00:00"
   }
  ]
 }

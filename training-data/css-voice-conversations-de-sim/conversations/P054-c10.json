@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:37:29+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:39:34+00:00",
+ "labels": {
+  "szenario": "Samira fragt bei Backstubenlärm nach einer Rechnung und Selbstbehalt.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "nebengeraeusche"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Übernimmt STT-Zahlenfehler und berechnet zuerst falsch; korrigiert nach Nachfrage."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -67,6 +82,54 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.68,
    "t": "2026-12-04T19:38:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, das stimmt nicht. Franchise ist fünfzehnhundert. Ich habe tausend davon bezahlt.",
+   "stt": "äh das stimmt nicht frankreich ist 15 100 ich habe 1000 davon bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:38:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war mein Fehler. Bei einer Franchise von CHF 1500 hast du erst CHF 1000 bezahlt. Das heisst, du musst noch CHF 500 Franchise selbst übernehmen, bevor die Versicherung beginnt, sich zu beteiligen. Der Selbstbehalt von 10 Prozent kommt erst zum Tragen, wenn die Franchise erreicht ist. Hast du den Betrag der Rechnung genannt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.33,
+   "t": "2026-12-04T19:38:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, achthundert. Äh, wie viel zahle ich insgesamt?",
+   "stt": "ja 800 äh wie viel zahle ich insgesamt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 1500 (die du erst teilweise bezahlt hast) und einer Rechnung von CHF 800 musst du zuerst die restlichen CHF 500 Franchise selbst bezahlen. Vom verbleibenden Betrag von CHF 300 zahlst du 10 Prozent Selbstbehalt, also CHF 30. Insgesamt trägst du also CHF 530 selbst. Die Versicherung übernimmt den Rest der gedeckten Kosten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.06,
+   "t": "2026-12-04T19:39:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh, ich prüfe die Abrechnung. Merci, tschüss.",
+   "stt": "okay äh ich prüfe die abrechnung merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Prüfen Sie die Abrechnung genau auf Rechnungsbetrag, Franchise und Selbstbehalt. Wenn Sie unsicher sind oder etwas nicht stimmt, wenden Sie sich direkt an den Kundendienst der CSS oder nutzen Sie das Portal myCSS für Ihre persönlichen Daten. Ich wünsche Ihnen einen schönen Tag. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.56,
+   "t": "2026-12-04T19:39:22+00:00"
   }
  ]
 }
