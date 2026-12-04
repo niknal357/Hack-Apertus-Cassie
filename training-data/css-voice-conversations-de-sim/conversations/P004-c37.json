@@ -1,0 +1,67 @@
+{
+ "conv_id": "P004-c37",
+ "persona_id": "P004",
+ "scenario": "Samira fragt ironisch nach Versicherung für eine kaputte Kaffeemaschine",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:24:08+00:00",
+ "ended": "2026-12-04T23:24:26+00:00",
+ "labels": {
+  "szenario": "Samira scherzt über eine Kur für ihre defekte Kaffeemaschine.",
+  "edge_cases": [
+   "absurd",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Pauschaler Verweis auf Hausratversicherung ohne Prüfung der Schadensursache."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:24:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm meine Kaffeemaschine hat Burnout. [Pause 3 s] Deckt die Grundversicherung ihre Kur?",
+   "stt": "ähm meine kaffeemaschine hat burnout deckt die grundversicherung ihre kur",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:24:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung nach KVG übernimmt nur Kosten für medizinisch notwendige Leistungen wie Arztbesuche, Spitalaufenthalte, Medikamente oder Untersuchungen. Eine defekte Kaffeemaschine ist kein medizinischer Notfall und wird nicht von der Krankenkasse übernommen. Für solche Schäden hilft eine Hausratversicherung. Haben Sie noch Fragen zur Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.04,
+   "t": "2026-12-04T23:24:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh, dann bekommt sie Ferien statt Kur. Danke, tschüss.",
+   "stt": "okay äh dann bekommt sie ferien statt kur danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:24:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist sehr nett gemeint, aber leider gilt das nur für Menschen. Die Krankenversicherung übernimmt keine Kosten für Geräte oder Ferien. Für Fragen zur Versicherung bin ich gerne für Sie da. Einen schönen Tag noch!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.32,
+   "t": "2026-12-04T23:24:20+00:00"
+  }
+ ]
+}

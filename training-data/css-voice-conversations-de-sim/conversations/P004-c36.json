@@ -1,0 +1,67 @@
+{
+ "conv_id": "P004-c36",
+ "persona_id": "P004",
+ "scenario": "Samira fragt ironisch, ob die Krankenkasse ihren Bücherstapel versichert",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:23:51+00:00",
+ "ended": "2026-12-04T23:24:08+00:00",
+ "labels": {
+  "szenario": "Samira fragt scherzhaft nach Physiotherapie für einen umgefallenen Bücherstapel.",
+  "edge_cases": [
+   "absurd",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Erkennt den scherzhaften Bezug auf Bücher zunächst nicht und gibt unnötige medizinische Hinweise."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:23:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also mein Bücherstapel ist umgefallen. [Pause 3 s] Hat der Anspruch auf Physiotherapie?",
+   "stt": "also mein bücherstapel ist umgefallen hat der anspruch auf physiotherapie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine medizinischen Empfehlungen geben und habe keinen Zugriff auf Ihre Versicherungspolice. Ob ein Anspruch auf Physiotherapie besteht, hängt von der medizinischen Indikation ab und wird von der CSS im Einzelfall geprüft.\n\nBitte besprechen Sie Ihre Beschwerden mit Ihrer Hausärztin oder Ihrem Hausarzt. Diese können eine Verordnung für Physiotherapie ausstellen, falls medizinisch indiziert. Für Fragen zu Kostenbeteiligung, Franchise oder Selbstbehalt stehe ich gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.9,
+   "t": "2026-12-04T23:23:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm nicht ich, die Bücher. Gut, die können wohl selber lesen. Tschüss.",
+   "stt": "ähm nicht ich die bücher gut die können wohl selber lesen tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:24:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Ich bleibe gerne für Sie da, wenn Sie Fragen zur Krankenversicherung haben. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.97,
+   "t": "2026-12-04T23:24:02+00:00"
+  }
+ ]
+}

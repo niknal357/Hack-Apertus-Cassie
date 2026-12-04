@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T23:22:21+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T23:23:55+00:00",
+ "labels": {
+  "szenario": "Milan fragt zu separaten Labor- und Arztrechnungen und zur jährlichen Kostenbeteiligung.",
+  "edge_cases": [
+   "unterbrechung",
+   "stt_zahlenfehler",
+   "laerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Nimmt zunächst unbekannte Franchise an, behauptet nach Erreichen vollständige Übernahme und verwechselt dann Franchise mit Selbstbehaltsmaximum; korrigiert erst auf Nachfrage und empfiehlt Rechnungen pauschal einzureichen."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -31,7 +46,170 @@
    "tool_calls": [],
    "model": "apertus-v1-5-70b",
    "latency_s": 2.83,
-   "t": "2026-12-04T23:22:29+00:00"
+   "t": "2026-12-04T23:22:29+00:00",
+   "heard_text": "Grüezi. Laborleistungen wie ein Bluttest werden oft direkt von",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Warte, äh, muss ich das jetzt zweimal bezahlen, einmal beim Labor und beim Arzt?",
+   "stt": "warte äh muss ich das jetzt zwei mal bezahlen einmal beim labor und beim arzt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:22:33+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, Sie bezahlen die Laborleistung und die ärztliche Leistung nicht doppelt. Das Labor stellt seine Arbeit in Rechnung, der Arzt seine Konsultation. Beide Posten werden in Ihrer Leistungsabrechnung zusammengefasst. Ihre Franchise und Ihr Selbstbehalt werden nur einmal pro Behandlung angerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.58,
+   "t": "2026-12-04T23:22:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä, äh, nur einmal pro Behandlung? Ich dachte die Franchise ist für das ganze Jahr?",
+   "stt": "hä äh nur einmal pro behandlung ich dachte die frankreich ist für das ganze jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:22:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Genau, die Franchise gilt pro Kalenderjahr und nicht pro einzelne Rechnung. Wenn Sie im Jahr bereits CHF 300 (bei der ordentlichen Franchise) oder mehr selbst bezahlt haben, werden weitere Kosten nur noch mit dem Selbstbehalt von 10 Prozent belastet, bis Sie das Jahresmaximum erreicht haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.3,
+   "t": "2026-12-04T23:22:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay ähm, das Labor will hundertachtzig Franken und die Praxis auch noch hundertzehn.",
+   "stt": "okay ähm das labor will hundert achtzehn franken und die praxis auch noch 110",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:22:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das sind insgesamt CHF 290. Da die ordentliche Franchise CHF 300 beträgt, müssen Sie die Rechnungen wahrscheinlich selbst tragen.\n\nDa die Franchise im Jahr noch nicht erreicht ist, zahlen Sie die gesamten CHF 290 selbst. Sobald Sie im Jahr CHF 300 an Kosten selber tragen, beteiligt sich die Versicherung an den weiteren Kosten.\n\nFür eine genaue Aufteilung nach Franchise und Selbstbehalt benötige ich den Betrag, den Sie dieses Jahr bereits selbst bezahlt haben. Haben Sie bereits andere Kosten in diesem Jahr getragen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.07,
+   "t": "2026-12-04T23:22:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh woher weisst du dass ich dreihundert Franchise habe? Ich weiss das selber nicht.",
+   "stt": "äh woher weisst du dass ich 300 frankreich habe ich weiss das selber nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:22:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich weiss das nicht automatisch, da ich keinen Zugriff auf Ihre persönlichen Versicherungsdaten habe. Die Höhe Ihrer Franchise hängt von Ihrer Police ab.\n\nDie ordentliche Franchise beträgt CHF 300 pro Jahr für Erwachsene. Viele wählen jedoch eine höhere Franchise (z. B. CHF 500 oder 1000), um eine tiefere Prämie zu erhalten.\n\nUm Ihre Situation genau zu berechnen, benötige ich Ihre aktuelle Franchise und den Betrag, den Sie dieses Jahr bereits selbst bezahlt haben. Diese Angaben finden Sie in Ihrer Versicherungspolice oder im Kundenportal myCSS.\n\nKönnen Sie mir sagen, welche Franchise Sie gewählt haben und ob Sie dieses Jahr bereits andere Kosten selber getragen haben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.53,
+   "t": "2026-12-04T23:23:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich schau kurz, da steht zweitausendfünfhundert. Aber die App zeigt achthundert schon gebraucht.",
+   "stt": "ähm ich schau kurz da steht 2000 500 aber die app zeigt acht hundert schon gebraucht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Ihre Franchise CHF 2000 beträgt und bereits CHF 800 im Jahr bezahlt wurden, sind noch CHF 1200 Franchise offen.\n\nFür die Rechnung von CHF 290 müssen Sie diese Kosten also noch selber tragen, da sie unter der noch offenen Franchise liegen.\n\nDa Sie die Franchise noch nicht erreicht haben, fällt zusätzlich kein Selbstbehalt an. Sie zahlen also die gesamten CHF 290 selbst.\n\nSobald Sie im Jahr CHF 2000 selber bezahlt haben, übernimmt die Versicherung die gedeckten Kosten vollständig.\n\nHaben Sie noch eine Frage dazu oder möchten Sie wissen, wie Sie die Franchise wechseln können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.97,
+   "t": "2026-12-04T23:23:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein äh, zweitausendfünfhundert, nicht zweitausend! Und danach doch Selbstbehalt, oder?",
+   "stt": "nein äh 2500 nicht 2000 und danach doch selbst behalten oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Franchise von CHF 2500 sind CHF 800 bereits bezahlt, also bleiben noch CHF 1700 Franchise offen.\n\nDie Rechnung von CHF 290 liegt unter dieser noch offenen Summe. Sie müssen diese CHF 290 deshalb noch selbst bezahlen.\n\nDa die Franchise im Jahr noch nicht erreicht ist, fällt zusätzlich kein Selbstbehalt von 10 Prozent an.\n\nSobald Sie CHF 1700 selber bezahlt haben, beteiligt sich die CSS an den weiteren Kosten.\n\nMöchten Sie wissen, wie hoch Ihr Selbstbehaltsmaximum für dieses Jahr noch ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.35,
+   "t": "2026-12-04T23:23:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ja, wie viel ist das Maximum für mich als zwanzigjähriger Erwachsener?",
+   "stt": "äh ja wie viel ist das maximum für mich als 20 jähriger erwachsener",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Als erwachsene Person beträgt Ihr jährliches Selbstbehaltsmaximum CHF 700. Das gilt unabhängig davon, welche Franchise Sie gewählt haben.\n\nDa Sie bereits CHF 800 an Franchise bezahlt haben, ist diese Grenze für den Selbstbehalt bereits erreicht. Für alle weiteren gedeckten Leistungen der Grundversicherung in diesem Jahr zahlen Sie also keinen Selbstbehalt mehr.\n\nSie tragen nur noch die Franchise für zukünftige Kosten selbst.\n\nHaben Sie noch eine Frage zu Ihrer Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.16,
+   "t": "2026-12-04T23:23:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä? Äh, die achthundert waren doch Franchise, nicht Selbstbehalt. Ist das nicht getrennt?",
+   "stt": "hä äh die acht hundert waren doch frankreich nicht selbst behalten ist das nicht getrennt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist korrekt getrennt und wichtig.\n\nDie CHF 800, die bereits bezahlt wurden, werden an Ihre Franchise angerechnet. Der Selbstbehalt ist eine separate Kostenbeteiligung, die nur anfällt, wenn die Franchise im Jahr bereits erreicht wurde.\n\nDa Sie mit CHF 800 unter der CHF 2500 Franchise liegen, haben Sie noch CHF 1700 Franchise offen.\n\nDer Selbstbehalt von 10 Prozent wird erst fällig, wenn die Franchise pro Jahr erreicht ist. Da Sie noch nicht dort sind, zahlen Sie für die Rechnung von CHF 290 nur die Franchise, aber keinen Selbstbehalt.\n\nHaben Sie noch eine Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.73,
+   "t": "2026-12-04T23:23:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, ich reiche beide Rechnungen ein auch wenn ich die erstmal selber zahlen muss?",
+   "stt": "also äh ich reiche beide rechnungen ein auch wenn ich die erstmal selber zahlen muss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, Sie reichen beide Rechnungen ein.\n\nDie Laborrechnung und die Arztrechnung werden in Ihrer Leistungsabrechnung zusammengefasst. Die CSS prüft dann, wie viel Franchise und wie viel Selbstbehalt angerechnet werden.\n\nDa Sie noch nicht bei der Franchise von CHF 2500 angekommen sind, werden die CHF 290 vollumfänglich an Ihre Franchise angerechnet.\n\nSobald Sie im Jahr CHF 2500 selber bezahlt haben, übernehmen wir den Rest der gedeckten Kosten.\n\nSie sollten die Rechnungen also unbedingt einreichen, damit der Betrag korrekt verbucht wird.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.4,
+   "t": "2026-12-04T23:23:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, sofern die noch nicht direkt an euch gingen, richtig? Ich frag beim Labor nach. Tschüss.",
+   "stt": "äh sofern die noch nicht direkt an euch gingen richtig ich frag beim labor nach tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Korrekt, reichen Sie die Rechnungen bei Ihrer CSS ein.\n\nViel Erfolg und bleiben Sie gesund.\n\nTschüss.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.69,
+   "t": "2026-12-04T23:23:48+00:00"
   }
  ]
 }

@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T23:21:22+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T23:23:04+00:00",
+ "labels": {
+  "szenario": "Elisabeth fragt zur verordneten Ernährungsberatung und erhält widersprüchliche Angaben zur Verordnung und Kostenbeteiligung.",
+  "edge_cases": [
+   "stt_fehler",
+   "stille",
+   "trauer"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Widersprüchliche und unbelegte Aussagen zum Einreichen der Verordnung, falsche Erklärung der Franchise und unbegrenzter Sitzungen."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -161,6 +176,86 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.6,
    "t": "2026-12-04T23:22:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, ich war ja noch gar nicht dort. Gilt das auch für mehrere Termine?",
+   "stt": "nein ähm ich war ja noch gar nicht dort gilt das auch für mehrere termine",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:22:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Franchise und Selbstbehalt gelten pro Kalenderjahr und werden bei jedem Arzttermin addiert. Ob es ein oder mehrere Termine sind, spielt keine Rolle.\n\nSobald Sie im Jahr zusammen CHF 300 Franchise und CHF 700 Selbstbehalt erreicht haben, übernimmt die CSS alle weiteren Kosten für das Jahr vollständig.\n\nWenn Sie also noch keine Franchise bezahlt haben, gilt für den ersten Termin die volle Franchise und der Selbstbehalt ab dem ersten Franken über der Franchise. Bei weiteren Terminen wird der bereits bezahlte Betrag angerechnet.\n\nHaben Sie eine ungefähre Vorstellung, wie viel die Beratung kosten könnte? Dann kann ich Ihnen die ungefähre Kostenbeteiligung nennen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.14,
+   "t": "2026-12-04T23:22:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nein, das weiss ich nicht. Gibt es denn eine Höchstzahl solcher Beratungen?",
+   "stt": "ähm nein das weiss ich nicht gibt es denn eine höchst zahl solcher beratungen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:22:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt keine gesetzliche Obergrenze für die Anzahl Ernährungsberatungen. Die Kostenübernahme hängt nicht von der Häufigkeit ab, sondern davon, ob die Beratung medizinisch notwendig ist und von einer Ärztin oder einem Arzt verordnet wurde.\n\nDie Kostenbeteiligung (Franchise und Selbstbehalt) wird pro Kalenderjahr berechnet und addiert sich bei jedem Termin, bis die jährlichen Grenzen erreicht sind (Franchise CHF 300, Selbstbehalt CHF 700).\n\nWenn Sie wissen möchten, wie sich die Kosten bei mehreren Terminen konkret summieren, nennen Sie mir bitte den ungefähren Preis pro Beratung. Dann kann ich Ihnen zeigen, wann Sie die Franchise und den Selbstbehalt erreicht haben könnten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.57,
+   "t": "2026-12-04T23:22:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, auf meinem Zettel steht sechs Sitzungen. Ich frage lieber die Praxis, ja?",
+   "stt": "also äh auf meinem sattel steht sechs sitzungen ich frage lieber die praxis ja",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:22:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Entscheidung. Die Praxis kennt Ihre konkrete Situation und die Kosten am besten. Fragen Sie dort direkt nach der Gesamtkostenbeteiligung für die sechs Sitzungen und wie die Abrechnung mit Ihrer CSS abläuft.\n\nIch stehe Ihnen weiterhin zur Verfügung, wenn Sie später wissen möchten, wie Franchise und Selbstbehalt konkret berechnet werden oder wie Sie eine Leistungsabrechnung lesen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.61,
+   "t": "2026-12-04T23:22:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, können die mir auch sagen, ob die Beraterin anerkannt ist?",
+   "stt": "äh können die mir auch sagen ob die berat erin anerkannt ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:22:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Praxis kann Ihnen bestätigen, ob die Ernährungsberaterin über eine anerkannte Ausbildung und eine Zulassung zur Abrechnung über die Grundversicherung verfügt. Das ist eine wichtige Voraussetzung für die Kostenübernahme durch die CSS.\n\nFalls Sie unsicher sind, können Sie auch bei Ihrer CSS-Kundenberatung nachfragen. Diese prüft anhand der Angaben auf der Rechnung und der Verordnung, ob die Leistung anerkannt ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.6,
+   "t": "2026-12-04T23:22:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich schreibe mir das auf. Auf Wiederhören.",
+   "stt": "gut ähm ich schreibe mir das auf auf wieder hören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:22:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Notieren Sie sich, dass Sie bei der Praxis nach der Gesamtkostenbeteiligung für die sechs Sitzungen fragen und nach der Anerkennung der Beraterin.\n\nWenn Sie später Fragen zur Abrechnung haben – zum Beispiel, wie sich Franchise und Selbstbehalt bei mehreren Rechnungen addieren – sind Sie hier richtig. Ich bin noch da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.53,
+   "t": "2026-12-04T23:22:58+00:00"
   }
  ]
 }
