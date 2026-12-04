@@ -1189,10 +1189,16 @@ def test_card_mapping():
         {"title": "Franchise pro Kalenderjahr", "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"},
         {"title": "Selbstbehalt 10 Prozent", "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de"},
         {"title": "Physiotherapie", "url": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de"}]})
-    assert [(i["title"], i["url"][-22:-3]) for i in laws[0]["items"]] == [
-        ("KVG", "1328_1328_1328"[-19:]), ("KVV", "3867_3867_3867"[-19:]), ("KLV", "4964_4964_4964"[-19:])] or \
-        [i["title"] for i in laws[0]["items"]] == ["KVG", "KVV", "KLV"]
-    assert len({i["url"] for i in laws[0]["items"]}) == 3
+    assert laws[0]["items"] == [
+        {"title": "KVG", "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"},
+        {"title": "KVV", "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de"},
+        {"title": "KLV", "url": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de"}]
+    # Named twice, first without a page: the page of the second mention is its link. What is no source is skipped.
+    twice = map_card("sources", {"sources": [
+        {"title": "KVG Art. 64", "url": "knowledge/kvg.md"}, None, {"title": None, "url": None},
+        {"title": "KVG Art. 64", "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_64"}]})
+    assert twice[0]["items"] == [
+        {"title": "KVG Art. 64", "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_64"}]
     assert source_name("Verfügung verlangen", "https://www.fedlex.admin.ch/eli/cc/2002/510/de") == "Fedlex"
     assert source_name("KVV Art. 94 und BAG-Faktenblatt 2027", "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de") == "KVV Art. 94"
     # The publisher is read from the host of the address, not from anything after it.

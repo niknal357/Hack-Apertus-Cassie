@@ -137,6 +137,29 @@ test('text and sources are no figure; the first card with one wins', () => {
   assert.deepEqual(sourcesOf([PROGRESS, SOURCES]), [{ name: 'CSS' }, { name: 'BAG' }]);
 });
 
+test('an answer that sends its sources again shows the newest list', () => {
+  const later = {
+    type: 'sources',
+    title: 'Quellen',
+    items: [
+      { title: 'CSS' },
+      { title: 'BAG' },
+      { title: 'KVG', url: 'https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de' },
+    ],
+  };
+  assert.deepEqual(
+    sourcesOf([SOURCES, PROGRESS, later]).map((source) => source.name),
+    ['CSS', 'BAG', 'KVG'],
+  );
+  assert.equal(sourcesWord([{ type: 'sources', title: 'Sources', items: [] }, later]), 'Quellen');
+  // Named twice, first without a page: the page of the second mention is its link.
+  const twice = {
+    type: 'sources',
+    items: [{ title: 'BAG' }, { title: 'BAG', url: 'https://www.bag.admin.ch/de' }],
+  };
+  assert.deepEqual(sourcesOf([twice]), [{ name: 'BAG', url: 'https://www.bag.admin.ch/de' }]);
+});
+
 test('a source is a link to its page where the card gives a web address, else only its name', () => {
   const card = {
     type: 'sources',

@@ -407,6 +407,8 @@ export class Voicebot {
    */
   protected readonly notice = computed<string>(() => {
     if (!this.isLive() || this.liveCaptions().length) return '';
+    // Nor while the orb moves up for her greeting: it would show for a moment and go again.
+    if (this.session.introPhase() === 'centered') return '';
     if (this.session.started() && !this.session.connected()) return this.text().offline;
     // The service's own error texts are long and in German: the screen says it short.
     if (this.session.lastError()) {
@@ -479,7 +481,11 @@ export class Voicebot {
         frame = requestAnimationFrame(tick);
       };
       tick();
-      onCleanup(() => cancelAnimationFrame(frame));
+      onCleanup(() => {
+        cancelAnimationFrame(frame);
+        // The next greeting starts at its first words.
+        this.introChunk.set(0);
+      });
     });
 
     // The assistant answers in the language of the screen unless the question tells another.
@@ -569,11 +575,17 @@ export class Voicebot {
    */
   protected tapStage(event: Event): void {
     if (!this.isLive()) return;
-    // A press on a button or on a source's link is that control's own.
+    // A press on a button is that control's own; so is one on the line of sources, where a
+    // finger that just misses a small link must not cut the answer off.
     if (
       event
         .composedPath()
-        .some((node) => node instanceof HTMLButtonElement || node instanceof HTMLAnchorElement)
+        .some(
+          (node) =>
+            node instanceof HTMLButtonElement ||
+            node instanceof HTMLAnchorElement ||
+            (node instanceof HTMLElement && node.classList.contains('sources')),
+        )
     ) {
       return;
     }

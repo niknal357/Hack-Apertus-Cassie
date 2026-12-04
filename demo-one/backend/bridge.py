@@ -309,7 +309,7 @@ _LAWS = (("/eli/cc/1995/1328_1328_1328/", "KVG"), ("/eli/cc/1995/3867_3867_3867/
 def source_name(title: str, url=None) -> str:
     """The few words a source is shown as: the law and its article if the title names one, else the law or the
     publisher its address belongs to, else the start of the title."""
-    t = (title or "").strip()
+    t = title.strip() if isinstance(title, str) else ""
     if re.search(r"\(([A-Z][A-Za-z]{1,6})\)", t) or re.match(r"[A-Z][A-Za-z]{1,6} (?:Art\.|art\.)\s?\d", t):
         return short_source(t)
     try:
@@ -370,14 +370,15 @@ def map_card(kind: str, data: dict, lang: str = "de") -> list[dict]:
         nodes.append(dict(label=t["ins"], value=_chf(val.get("insurer")), kind="insurer"))
         return [dict(type="flow", title=t["flow"], nodes=nodes[:4])]
     if kind == "sources":
-        items, seen = [], set()
+        pages: dict[str, str | None] = {}  # name -> its page; named twice, the first page it gives is its link
         for s in d.get("sources") or []:
-            name = source_name(str(s.get("title", "")), s.get("url"))
-            if name and name not in seen:
-                seen.add(name)
-                url = web_link(s.get("url"))
-                items.append(dict(title=name, url=url) if url else dict(title=name))
-        return [dict(type="sources", title=t["src"], items=items[:3])] if items else []
+            if not isinstance(s, dict):
+                continue
+            name = source_name(s.get("title"), s.get("url"))
+            if name:
+                pages[name] = pages.get(name) or web_link(s.get("url"))
+        items = [dict(title=n, url=u) if u else dict(title=n) for n, u in list(pages.items())[:3]]
+        return [dict(type="sources", title=t["src"], items=items)] if items else []
     if kind == "deadline":
         facts = []
         for key in ("lower", "higher"):

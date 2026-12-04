@@ -15,6 +15,8 @@ export interface HelloMessage {
 export interface IntroMessage {
   type: 'intro';
   text: string;
+  /** Every sentence the sound says, where that is more than `text`. */
+  spoken?: string;
   audio: string | null;
 }
 

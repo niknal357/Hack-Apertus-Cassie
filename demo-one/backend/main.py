@@ -336,8 +336,8 @@ def source_pills(ids, lang: str) -> dict | None:
     for i in ids or []:
         passage = BY_ID.get(i, {}) if isinstance(i, str) else {}
         pub = passage.get("publisher")
-        if pub and pub not in pubs:
-            pubs[pub] = web_link(passage.get("url")) or ""
+        if pub:
+            pubs[pub] = pubs.get(pub) or web_link(passage.get("url")) or ""
     items = [dict(title=p, url=u) if u else dict(title=p) for p, u in list(pubs.items())[:3]]
     return dict(type="sources", title=tr(lang)["src"], items=items) if items else None
 
@@ -1504,7 +1504,7 @@ class Connection:
             else:
                 await self.use_engine(name, dialect)
         elif kind == "hello":  # first start: say and show that this is an AI (legal notice)
-            # `text` is every sentence the sound says, so that the captions on the screen keep step with the voice.
+            # `text` is the notice alone; `spoken` is every sentence the sound says, for captions that keep step with it.
             if hasattr(self.engine, "intro_audio"):
                 # dialect engine: the disclosure in the caller's dialect, or the text alone; never Standard German audio
                 said = INTRO_TEXT + " Wie kann ich Ihnen helfen?"
@@ -1515,7 +1515,7 @@ class Connection:
                 if key not in _intro_audio or (TTS == "css-tts" and not _intro_audio[key]):  # the local voice may still be loading
                     _intro_audio[key] = await speak(INTRO_SPOKEN, "de", self.dialect)
                 audio = _intro_audio[key]
-            await self.send(type="intro", text=said, audio=audio)
+            await self.send(type="intro", text=INTRO_TEXT, spoken=said, audio=audio)
         elif kind == "client_log":
             print(time.strftime("%H:%M:%S"), "client:", str(msg.get("message"))[:500])
         elif kind == "interrupt":  # about the answer that was playing; a running snapshot of the new turn stays
