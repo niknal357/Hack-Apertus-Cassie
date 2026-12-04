@@ -48,7 +48,7 @@ export const coverage: FaqEntry[] = [
         seconds: 6,
         cue: {
           kind: 'icon',
-          name: 'accident',
+          name: 'warning',
           mark: 'partly',
           caption: localized(
             'Bei einem Unfall springt die Grundversicherung ein, wenn keine Unfallversicherung zahlt.',
@@ -65,10 +65,10 @@ export const coverage: FaqEntry[] = [
           items: [{ icon: 'bill' }, { icon: 'wallet', mark: 'partly' }],
           arrows: true,
           caption: localized(
-            'Bei gedeckten Behandlungen zahlen Sie meist Franchise und Selbstbehalt.',
-            'Pour les soins couverts, vous payez généralement la franchise et la quote-part.',
-            'Per le cure coperte paga di solito la franchigia e l’aliquota percentuale.',
-            'You usually pay the deductible and a co-payment towards covered treatment.',
+            'Meist zahlen Sie Franchise und Selbstbehalt. Mutterschaftsleistungen sind davon befreit.',
+            'Franchise et quote-part sont usuelles. Les prestations de maternité en sont exemptes.',
+            'Di regola paga franchigia e aliquota percentuale. Le prestazioni di maternità sono esenti.',
+            'You usually pay a deductible and a co-payment. Maternity benefits are exempt.',
           )[l],
         },
       },
@@ -110,10 +110,10 @@ export const coverage: FaqEntry[] = [
           icon: 'glasses',
           text: 'CHF 180.67',
           caption: localized(
-            'Für Brille oder Kontaktlinsen gilt dann ein Höchstbetrag von CHF 180.67 pro Jahr.',
-            'Les lunettes ou lentilles sont alors couvertes jusqu’à CHF 180.67 par an.',
-            'In tal caso il limite per occhiali o lenti a contatto è di CHF 180.67 all’anno.',
-            'The annual limit for glasses or contact lenses is then CHF 180.67.',
+            'Die Grenze für Brillen samt Fassung oder Kontaktlinsen liegt bei CHF 180.67 pro Jahr.',
+            'Lunettes avec monture ou lentilles de contact sont couvertes jusqu’à CHF 180.67 par an.',
+            'Per occhiali completi di montatura o lenti a contatto il limite è di CHF 180.67 all’anno.',
+            'The yearly limit for glasses, including the frame, or contact lenses is CHF 180.67.',
           )[l],
         },
       },
@@ -169,9 +169,18 @@ export const coverage: FaqEntry[] = [
       {
         seconds: 6,
         cue: {
-          kind: 'icon',
-          name: 'medical',
-          mark: 'partly',
+          kind: 'checklist',
+          items: [
+            {
+              mark: 'partly',
+              label: localized(
+                'Schwere Krankheit',
+                'Maladie grave',
+                'Malattia grave',
+                'Serious illness',
+              )[l],
+            },
+          ],
           caption: localized(
             'Bei bestimmten schweren Krankheiten kann die nötige Zahnbehandlung gedeckt sein.',
             'Certaines maladies graves donnent droit aux soins dentaires qu’elles rendent nécessaires.',
@@ -185,7 +194,18 @@ export const coverage: FaqEntry[] = [
         cue: {
           kind: 'row',
           arrows: true,
-          items: [{ icon: 'accident' }, { icon: 'insurance' }],
+          items: [
+            {
+              icon: 'warning',
+              label: localized(
+                'Zahnunfall',
+                'Accident dentaire',
+                'Infortunio dentale',
+                'Dental accident',
+              )[l],
+            },
+            { icon: 'insurance', label: 'CSS' },
+          ],
           caption: localized(
             'Nach einem Zahnunfall zahlt die Grundversicherung, wenn keine Unfallversicherung leistet.',
             'Après un accident dentaire, la caisse intervient si aucune assurance-accidents ne paie.',
@@ -201,7 +221,7 @@ export const coverage: FaqEntry[] = [
           arrows: true,
           items: [
             { icon: 'document', label: localized('Offerte', 'Devis', 'Preventivo', 'Estimate')[l] },
-            { icon: 'insurance', label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l] },
+            { icon: 'insurance', label: 'CSS' },
           ],
           caption: localized(
             'Bei geplanten Eingriffen kann die Kasse den Kostenvoranschlag vorab prüfen.',
@@ -277,14 +297,35 @@ export const coverage: FaqEntry[] = [
       {
         seconds: 6,
         cue: {
-          kind: 'icon',
-          name: 'document',
-          mark: 'yes',
+          kind: 'timeline',
+          points: ['1–9', '10–18', '19–27', '28–36', '37+'],
+          highlight: 4,
           caption: localized(
-            'Sind weitere Sitzungen nötig, braucht es eine neue ärztliche Verordnung.',
-            'Si d’autres séances sont nécessaires, il faut une nouvelle prescription médicale.',
-            'Se occorrono altre sedute serve una nuova prescrizione medica.',
-            'If more sessions are needed, your doctor must issue a new prescription.',
+            'Für jede weitere Serie bis zur 36. Sitzung braucht es eine neue Verordnung.',
+            'Jusqu’à la 36e séance, chaque nouvelle série nécessite une nouvelle prescription.',
+            'Fino alla 36ª seduta, ogni nuova serie richiede una nuova prescrizione.',
+            'Up to session 36, each new series requires a new prescription.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'row',
+          arrows: true,
+          items: [
+            { icon: 'doctor', label: localized('Bericht', 'Rapport', 'Rapporto', 'Report')[l] },
+            {
+              icon: 'clipboard',
+              label: localized('Prüfung', 'Examen', 'Esame', 'Review')[l],
+            },
+            { icon: 'insurance', label: 'CSS' },
+          ],
+          caption: localized(
+            'Ab Sitzung 37 prüft der Vertrauensarzt den ärztlichen Bericht. Die Kasse entscheidet.',
+            'Dès la 37e séance, le médecin-conseil examine le rapport médical. La caisse décide.',
+            'Dalla 37ª seduta il medico di fiducia valuta il rapporto medico. La cassa decide.',
+            'From session 37, the medical adviser reviews the doctor’s report. The insurer decides.',
           )[l],
         },
       },
@@ -321,7 +362,7 @@ export const coverage: FaqEntry[] = [
           items: [
             {
               icon: 'document',
-              label: localized('Verordnung', 'Ordonnance', 'Prescrizione', 'Prescription')[l],
+              label: localized('Anordnung', 'Ordonnance', 'Prescrizione', 'Prescription')[l],
             },
             { icon: 'chat', label: localized('Therapie', 'Thérapie', 'Terapia', 'Therapy')[l] },
           ],
@@ -338,7 +379,7 @@ export const coverage: FaqEntry[] = [
         cue: {
           kind: 'timeline',
           points: ['1–15', '16–30'],
-          highlight: 1,
+          span: [0, 1],
           caption: localized(
             'Eine reguläre Anordnung deckt bis zu 15 Sitzungen, eine zweite bis zu 15 weitere.',
             'Une prescription ordinaire couvre jusqu’à 15 séances, une seconde jusqu’à 15 de plus.',
@@ -354,7 +395,7 @@ export const coverage: FaqEntry[] = [
           arrows: true,
           items: [
             { icon: 'doctor', label: localized('Bericht', 'Rapport', 'Rapporto', 'Report')[l] },
-            { icon: 'insurance', label: localized('Zusage', 'Accord', 'Garanzia', 'Approval')[l] },
+            { icon: 'insurance', label: 'CSS' },
           ],
           caption: localized(
             'Nach 30 Sitzungen braucht es für die Fortsetzung die Kostengutsprache der Kasse.',
@@ -426,17 +467,85 @@ export const coverage: FaqEntry[] = [
       {
         seconds: 6,
         cue: {
+          kind: 'checklist',
+          items: [
+            {
+              mark: 'no',
+              label: localized(
+                'Ohne Rezept',
+                'Sans ordonnance',
+                'Senza ricetta',
+                'No prescription',
+              )[l],
+            },
+            {
+              mark: 'no',
+              label: localized('Nicht auf der Liste', 'Hors liste', 'Fuori elenco', 'Off the list')[
+                l
+              ],
+            },
+          ],
+          caption: localized(
+            'Ohne Rezept oder bei einem Medikament ausserhalb der Liste zahlen Sie meist selbst.',
+            'Sans ordonnance ou pour un médicament hors liste, vous payez en général vous-même.',
+            'Senza ricetta o se il farmaco non è nell’elenco, di regola paga di tasca propria.',
+            'You usually pay yourself if you have no prescription or the medicine is off the list.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
           kind: 'row',
           arrows: true,
           items: [
             { icon: 'doctor', label: localized('Gesuch', 'Demande', 'Richiesta', 'Request')[l] },
-            { icon: 'insurance', label: localized('Prüfung', 'Examen', 'Verifica', 'Review')[l] },
+            { icon: 'insurance', label: 'CSS' },
           ],
           caption: localized(
             'In Ausnahmefällen kann die Arztpraxis vorab eine Kostengutsprache der Kasse einholen.',
             'Dans certains cas exceptionnels, le médecin peut demander l’accord préalable de la caisse.',
             'In casi eccezionali il medico può chiedere in anticipo una garanzia alla cassa.',
             'In exceptional cases, the doctor can ask the insurer to approve cover in advance.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'bars',
+          bars: [
+            {
+              value: 10,
+              valueLabel: '10 %',
+              label: localized('Üblich', 'Usuelle', 'Ordinaria', 'Standard')[l],
+            },
+            {
+              value: 40,
+              valueLabel: '40 %',
+              label: localized('Erhöht', 'Majorée', 'Maggiorata', 'Higher')[l],
+            },
+          ],
+          highlight: 1,
+          caption: localized(
+            'Ist das Generikum günstiger, sind beim Original laut Liste 40 % Selbstbehalt möglich.',
+            'Si un générique coûte moins cher, la liste signale les originaux à 40 % de quote-part.',
+            'Se un generico costa meno, l’elenco indica gli originali con aliquota del 40 %.',
+            'When a cheaper generic exists, an original flagged on the list carries a 40% co-payment.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'icon',
+          name: 'document',
+          mark: 'yes',
+          caption: localized(
+            'Ist ein Original aus medizinischen Gründen nötig, bleiben es mit ärztlichem Nachweis 10 %.',
+            'Si l’original est nécessaire pour un motif médical documenté, la quote-part reste de 10 %.',
+            'Se l’originale è necessario per motivi medici documentati, l’aliquota resta del 10 %.',
+            'If the original is needed for documented medical reasons, the co-payment stays at 10%.',
           )[l],
         },
       },
@@ -468,13 +577,26 @@ export const coverage: FaqEntry[] = [
       {
         seconds: 6,
         cue: {
-          kind: 'amount',
-          icon: 'wallet',
-          text: '10%',
+          kind: 'checklist',
+          items: [
+            {
+              mark: 'no',
+              label: localized('Franchise', 'Franchise', 'Franchigia', 'Deductible')[l],
+            },
+            {
+              mark: 'yes',
+              label: localized(
+                '10 % Selbstbehalt',
+                'Quote-part de 10 %',
+                'Aliquota del 10 %',
+                '10% co-payment',
+              )[l],
+            },
+          ],
           caption: localized(
             'Seit 2026 entfällt bei gedeckten Impfungen die Franchise. Meist bleiben 10 % Selbstbehalt.',
             'Depuis 2026, ces vaccins sont exempts de franchise. La quote-part est en général de 10 %.',
-            'Dal 2026 su questi vaccini non si paga la franchigia. Di regola il 10% resta a suo carico.',
+            'Dal 2026 niente franchigia. Di regola resta l’aliquota percentuale del 10 %.',
             'From 2026, covered vaccinations are deductible-free. A 10% co-payment usually applies.',
           )[l],
         },
@@ -510,8 +632,8 @@ export const coverage: FaqEntry[] = [
             {
               mark: 'no',
               label: localized(
-                'Pauschal-Check-up',
-                'Bilan général libre',
+                'Check-up ohne Anlass',
+                'Bilan sur demande',
                 'Check-up su richiesta',
                 'Elective full check-up',
               )[l],
@@ -543,7 +665,7 @@ export const coverage: FaqEntry[] = [
           name: 'doctor',
           mark: 'yes',
           caption: localized(
-            'Fünf Methoden sind gedeckt, wenn der Arzt für die jeweilige Methode qualifiziert ist.',
+            'Fünf Methoden sind gedeckt, wenn die Ärztin oder der Arzt dafür qualifiziert ist.',
             'Cinq méthodes sont couvertes si le médecin a la formation reconnue pour la méthode.',
             'Sono coperti cinque metodi se il medico ha la formazione riconosciuta per quel metodo.',
             'Five methods are covered when the doctor holds the qualification for that method.',
@@ -577,9 +699,9 @@ export const coverage: FaqEntry[] = [
           ],
           caption: localized(
             'Dazu zählen Akupunktur, Phytotherapie und klassische Homöopathie.',
-            'Il s’agit de l’acupuncture, de la phytothérapie et de l’homéopathie classique.',
+            'Elles comprennent l’acupuncture, la phytothérapie et l’homéopathie classique.',
             'Tra i metodi figurano agopuntura, fitoterapia e omeopatia classica.',
-            'Three are acupuncture, herbal medicine and classical homeopathy.',
+            'They include acupuncture, herbal medicine and classical homeopathy.',
           )[l],
         },
       },
@@ -678,15 +800,34 @@ export const coverage: FaqEntry[] = [
       {
         seconds: 6,
         cue: {
-          kind: 'meter',
-          value: 500,
-          max: 500,
-          centre: 'CHF 500',
+          kind: 'split',
+          parts: [
+            { value: 500, label: 'CHF 500' },
+            { value: 700, label: 'CHF 700' },
+          ],
+          highlight: 1,
           caption: localized(
-            'Es zählen höchstens CHF 500 im Jahr, noch vor Abzug von Franchise und Selbstbehalt.',
-            'Le plafond annuel est de CHF 500 avant déduction de la franchise et de la quote-part.',
-            'Il limite annuo è di CHF 500 prima di dedurre franchigia e aliquota percentuale.',
-            'The yearly cap limits this to CHF 500 before the deductible and co-payment.',
+            'Die Jahresgrenze liegt bei CHF 500. Von dieser Rechnung zahlen Sie CHF 700 selbst.',
+            'Le plafond annuel est de CHF 500. Sur cette facture, CHF 700 restent à votre charge.',
+            'Il limite annuo è di CHF 500. Di questa fattura, CHF 700 sono a suo carico.',
+            'The annual cap is CHF 500. The remaining CHF 700 of this bill is yours to pay.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'split',
+          parts: [
+            { value: 500, label: 'CHF 500' },
+            { value: 700, label: 'CHF 700' },
+          ],
+          highlight: 0,
+          caption: localized(
+            'Auf den anrechenbaren CHF 500 fallen zusätzlich Franchise und Selbstbehalt an.',
+            'La franchise et la quote-part s’appliquent aussi aux CHF 500 pris en compte.',
+            'Sui CHF 500 riconosciuti si applicano anche la franchigia e l’aliquota percentuale.',
+            'The deductible and co-payment also apply to the eligible CHF 500.',
           )[l],
         },
       },
@@ -698,9 +839,36 @@ export const coverage: FaqEntry[] = [
           text: 'CHF 5’000',
           caption: localized(
             'Für Rettungen aus akuter Gefahr in der Schweiz gelten 50 %, höchstens CHF 5’000 pro Jahr.',
-            'En Suisse, le sauvetage en cas de danger grave est couvert à 50 %, jusqu’à CHF 5’000/an.',
-            'In Svizzera il soccorso in caso di grave pericolo è coperto al 50%, fino a CHF 5’000/anno.',
+            'En Suisse, le sauvetage en cas de péril est couvert à 50 %, jusqu’à CHF 5’000 par an.',
+            'In Svizzera il soccorso per grave pericolo è coperto al 50%, fino a CHF 5’000 all’anno.',
             'For rescue from serious danger in Switzerland, the limit is 50%, up to CHF 5’000 a year.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'row',
+          items: [
+            {
+              icon: 'warning',
+              label: localized(
+                'Unfall (UVG)',
+                'Accident (LAA)',
+                'Infortunio (LAINF)',
+                'Accident cover',
+              )[l],
+            },
+            {
+              icon: 'extra',
+              label: localized('Zusatzschutz', 'Complémentaire', 'Complementare', 'Extra cover')[l],
+            },
+          ],
+          caption: localized(
+            'Bei UVG-Deckung zahlt die Unfallversicherung. Sonst kann Zusatzschutz Restkosten decken.',
+            'Si la LAA s’applique, elle couvre le transport. Sinon, une complémentaire peut contribuer.',
+            'Con la LAINF paga l’assicurazione infortuni. Altrimenti può contribuire la complementare.',
+            'Accident insurance pays for covered accidents. Otherwise, a supplementary policy may help.',
           )[l],
         },
       },
@@ -729,18 +897,36 @@ export const coverage: FaqEntry[] = [
             {
               mark: 'no',
               label: localized(
+                'Alltagsbrille ab 18',
+                'Lunettes usuelles dès 18 ans',
+                'Occhiali usuali dai 18 anni',
+                'Routine glasses from 18',
+              )[l],
+            },
+            {
+              mark: 'no',
+              label: localized(
+                'Reiner Schönheitseingriff',
+                'Chirurgie esthétique',
+                'Chirurgia solo estetica',
+                'Purely cosmetic surgery',
+              )[l],
+            },
+            {
+              mark: 'no',
+              label: localized(
                 'Reiseimpfung',
                 'Vaccin de voyage',
                 'Vaccino da viaggio',
-                'Travel vaccine',
+                'Travel-only vaccine',
               )[l],
             },
           ],
           caption: localized(
-            'Die Zahnreinigung und Impfungen nur für eine Reise bezahlen Sie in der Regel selbst.',
-            'Le détartrage et les vaccins uniquement liés à un voyage sont en général à votre charge.',
-            'Di solito sono a suo carico la pulizia dentale e i vaccini necessari solo per viaggiare.',
-            'You generally pay for dental cleaning and travel-only vaccinations yourself.',
+            'Diese Kosten tragen Sie meist selbst. Für Brillen gibt es medizinische Ausnahmen.',
+            'Ces frais sont en général à votre charge. Certains troubles de la vue font exception.',
+            'Questi costi sono di solito a suo carico. Per gli occhiali esistono eccezioni mediche.',
+            'You usually pay for these yourself. Medical exceptions apply to glasses.',
           )[l],
         },
       },
@@ -750,31 +936,15 @@ export const coverage: FaqEntry[] = [
           kind: 'layers',
           layers: [
             localized('Allgemein', 'Commune', 'Comune', 'General ward')[l],
-            localized('Privat', 'Privée', 'Privato', 'Private ward')[l],
+            localized('Halbprivat', 'Semi-privée', 'Semiprivato', 'Semi-private')[l],
+            localized('Privat', 'Privée', 'Privato', 'Private')[l],
           ],
           highlight: 0,
           caption: localized(
-            'Im Listenspital deckt die Grundversicherung die allgemeine Abteilung.',
-            'Dans un hôpital répertorié, l’assurance de base couvre la division commune.',
-            'In un ospedale nell’elenco cantonale, l’assicurazione di base copre il reparto comune.',
-            'In a listed hospital, basic insurance covers the general ward.',
-          )[l],
-        },
-      },
-      {
-        seconds: 6,
-        cue: {
-          kind: 'layers',
-          layers: [
-            localized('Allgemein', 'Commune', 'Comune', 'General ward')[l],
-            localized('Privat', 'Privée', 'Privato', 'Private ward')[l],
-          ],
-          highlight: 1,
-          caption: localized(
-            'Den Aufpreis zahlen Sie selbst, sofern Ihre Zusatzversicherung ihn nicht übernimmt.',
-            'Le supplément pour la division privée est à votre charge, sauf couverture complémentaire.',
-            'Il supplemento per il reparto privato è a suo carico, salvo copertura complementare.',
-            'You pay the private ward surcharge unless your supplementary policy covers it.',
+            'Halbprivat oder privat kostet extra. Je nach Vertrag zahlt die Zusatzversicherung.',
+            'Vous payez le supplément en privé ou semi-privé si votre complémentaire ne le couvre pas.',
+            'Paga il supplemento per il reparto privato o semiprivato se la complementare non lo copre.',
+            'You pay extra for semi-private or private care unless your supplementary policy covers it.',
           )[l],
         },
       },
