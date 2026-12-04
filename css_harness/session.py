@@ -110,6 +110,7 @@ class Turn:
     ack: asyncio.Task | None = None  # the pending "one moment" timer, cancelled by the first real sentence
     late: tuple[str, asyncio.Task] | None = None  # (text key, pending 70B guard call) after an 8B release
     watch: asyncio.Task | None = None  # waits for that 70B verdict and can take the turn over (_watch_late)
+    undo: dict[str, Any] | None = None  # the state before this turn's commit, while that verdict is pending
     deadline: float = 0.0  # monotonic time at which the turn budget ends (0 = no budget: UI turns)
     seen: dict[str, dict[str, str]] = field(default_factory=dict)  # text key -> guard labels that arrived ("70b", "8b")
 
@@ -744,16 +745,23 @@ class HarnessSession:
         output is cancelled with Cancel(reason="late_guard"), and the turn ends with the handover the 70B label
         would have produced from the start. If no 70B verdict comes (failure or timeout) the fail-safe rule
         applies (_unvouched), unless the turn already is a medical handover (`handed`). Returns True if it took
-        over. The answer's plan is committed to the state only after this returned False (_speak_plan)."""
+        over. The answer's plan is in the state already (_speak_plan commits it at once, so a barge-in before
+        the verdict keeps the turn's figures); a takeover puts the state back as it was before that commit.
+        The wait ends with the turn budget, and the 70B request never outlives this task: when the wait ends
+        or this task is cancelled (barge-in, close), the request is cancelled and awaited."""
+        timeout = float(self.opt["reader_timeout_s"])
+        if turn.deadline:  # what is left of the turn budget
+            timeout = max(0.05, min(timeout, turn.deadline - time.monotonic()))
         try:
-            await asyncio.wait({g70}, timeout=self.opt["reader_timeout_s"])
-            label = g70.result() if g70.done() and not g70.cancelled() else None
-        except asyncio.CancelledError:
-            raise
+            await asyncio.wait({g70}, timeout=timeout)
+        finally:
+            if not g70.done():
+                g70.cancel()  # no verdict in time, or this watcher was cancelled
+                await asyncio.gather(g70, return_exceptions=True)
+        try:
+            label = g70.result() if not g70.cancelled() else None
         except Exception:
             label = None
-        if not g70.done():
-            g70.cancel()  # no verdict in time
         if turn.barged or turn.record.done:
             return False
         if label in reader.POSITIVE:
@@ -784,6 +792,7 @@ class HarnessSession:
         for sp in turn.record.says:
             if sp.status in ("queued", "started"):
                 sp.status = "cancelled"
+        self._rollback(turn)  # the cut answer's figures and last answer leave the state again
         self.state.unheard, self.state.heard_of_cut = [], ""  # never resume or repeat the cut answer
         if any(id(x) in cut for x in self.state.last_answer):
             self.state.last_answer, self.state.last_cards = [], []
@@ -903,6 +912,9 @@ class HarnessSession:
                 if watched and pl.route != "failsafe" and not (pl.handover and pl.handover[0] == "emergency"):
                     turn.watch = self._spawn(self._watch_late(turn, r, text, lang, clean.had_id, late[1],
                                                               handed=self._safety_handover(pl)))
+                    # The 70B request ends with its watcher, also when the watcher is cancelled before it ran
+                    # (a barge-in in the same loop step): then its own cleanup never runs.
+                    turn.watch.add_done_callback(lambda _t, g=late[1]: g.cancel())
                 elif not late[1].done():
                     late[1].cancel()  # read on another text, or already an emergency handover
             if pl.writer is not None:
@@ -1106,10 +1118,12 @@ class HarnessSession:
             watch = None
         if finish:
             turn.behaviour = pl.behaviour
-            if watch is None:
-                self._commit(pl)
-            # else: released on the 8B label, the 70B verdict is pending. The state (figures, after_bill, last
-            # answer) changes only once that verdict is clean; see the end of this method.
+            if watch is not None:
+                # Released on the 8B label, the 70B verdict is pending. The plan is committed now, so a caller
+                # who cuts in before the verdict finds this turn's figures. Only a takeover by _watch_late
+                # undoes it, from this snapshot.
+                turn.undo = self._snapshot(pl)
+            self._commit(pl)
         for kind, data in pl.cards:
             self._emit(Card(tid, kind, data))  # type: ignore[arg-type]
         for i, s in enumerate(ok):
@@ -1132,16 +1146,33 @@ class HarnessSession:
         if finish:
             if watch is not None:
                 # "both" mode: the answer is out, but the turn ends only after the 70B verdict. If that verdict
-                # takes the turn over, _watch_late cancels this task here and ends the turn itself: the plan is
-                # then never committed. A barge-in before the verdict cancels this task the same way.
+                # takes the turn over, _watch_late cancels this task here, rolls the commit back and ends the
+                # turn itself. A barge-in before the verdict cancels this task too: the commit stays.
                 await asyncio.wait({watch})
-                self._commit(pl)
+                turn.undo = None
             self._turn_done(turn, completed=True)
 
     def _commit(self, pl: planner.Plan) -> None:
         if pl.streamed:  # the state remembers the whole answer, streamed part and tail
             pl = replace(pl, sentences=pl.streamed + pl.sentences, cards=pl.streamed_cards + pl.cards)
         planner.commit(self.state, pl)
+
+    _COMMITTED = ("figures", "after_bill", "open_question", "offer", "asked_used", "explained", "last_answer",
+                  "last_cards", "last_behaviour", "unheard", "heard_of_cut")  # what planner.commit can change
+
+    def _snapshot(self, pl: planner.Plan) -> dict[str, Any]:
+        """The state fields a commit of `pl` can change, as they are now (lists copied)."""
+        st = self.state
+        snap = {k: (list(v) if isinstance(v := getattr(st, k), list) else v) for k in self._COMMITTED}
+        if pl.detail:
+            snap["detail"] = st.detail
+        return snap
+
+    def _rollback(self, turn: Turn) -> None:
+        """Undo this turn's commit (only _watch_late does this, when the 70B label takes the turn over)."""
+        snap, turn.undo = turn.undo, None
+        for k, v in (snap or {}).items():
+            setattr(self.state, k, v)
 
     def _turn_done(self, turn: Turn, completed: bool) -> None:
         if turn.record.done:
