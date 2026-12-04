@@ -3,7 +3,9 @@
 Number guard: the multiset of numbers in the translation must equal the source's (parser:
 ``numparse.py``, shared with the eval and the synthetic-data filter). On mismatch: retry once with
 numbers masked as placeholders (⟦1⟧, ⟦2⟧ ...) and restore them; if still wrong: return the Standard
-German source, flagged. Degenerate outputs (empty/whitespace, longer than max(3x source, 30 chars),
+German source, flagged. Negation guard: the translation must keep the source's number of negations ("nicht",
+"kein" -> "nöd", "kei"); a lost or added "not" flips the meaning while every number still matches. It shares the
+retry and the fallback (``reason`` "negation"). Degenerate outputs (empty/whitespace, longer than max(3x source, 30 chars),
 cut off by ``max_tokens``) fall back to the source straight away: a placeholder retry does not fix
 those. An output identical to the source is accepted but flagged (``identical``): for de2gsw it
 usually means the model echoed the Standard German.
@@ -54,6 +56,30 @@ def numbers_match(source: str, output: str) -> bool:
             and len(_AMOUNT_WORD_RE.findall(output)) <= len(_AMOUNT_WORD_RE.findall(source)))
 
 
+# Negations. Standard German on the source side; on the output side the dialect words plus the Standard German ones
+# (the translator sometimes leaves a German word in). Whole words only: "nie" must not match "Niere". "weder" also
+# means "than" in Swiss German ("meh weder 300 Franke"), so in the output it only counts with a "noch"/"no" after it.
+# Checked against every reviewed prepared sentence (137 x 8 dialects, tests/test_guard.py): no false rejection.
+_NEG_DE = (r"nicht|nichts|kein\w*|nie|niemals|niemand\w*|nirgends|nirgendwo|ohne|weder")
+_NEG_GSW = (r"nid|nöd|ned|nit|nüd|nöt|nüt|nüüt|nünt|nüüd|nix|nüme|nümm|nümme|nümmä|nümä|nümmi|ke|kes|kei\w*|käi\w*"
+            r"|kä|kän|käs|käni|nie|niemer\w*|niemert|niemmer|nieme|niemals|niene|nienet|ohni|ohnä")
+_NEG_DE_RE = re.compile(rf"(?i)(?<!\w)(?:{_NEG_DE})(?!\w)")
+_NEG_OUT_RE = re.compile(rf"(?i)(?<!\w)(?:{_NEG_GSW}|nicht|nichts|kein\w*|niemand\w*|nirgends|nirgendwo|ohne"
+                         r"|weder(?=\W.*(?<!\w)(?:noch|no)(?!\w)))(?!\w)")
+
+
+def negation_count(text: str, dialect_side: bool = False) -> int:
+    """Number of negation words: Standard German words for the source, dialect (+ German) words for the output."""
+    return len((_NEG_OUT_RE if dialect_side else _NEG_DE_RE).findall(text or ""))
+
+
+def negations_match(source: str, output: str) -> bool:
+    """The output has as many negations as the Standard German source: "Sie müssen nicht 300 Franken zahlen" ->
+    "Sie müend 300 Franke zahle" (lost) or an added "nöd" both fail. Same idea as demo-one/backend/dialect.py
+    same_facts, but strict: an extra negation can flip a clause just as a lost one does."""
+    return negation_count(source) == negation_count(output, dialect_side=True)
+
+
 @dataclass
 class GuardResult:
     text: str
@@ -62,7 +88,7 @@ class GuardResult:
     fallback: bool       # returned the Standard German source
     raw: str             # first translation attempt
     seconds: float = 0.0
-    reason: str = ""     # why it retried / fell back: numbers | empty | too_long | max_tokens
+    reason: str = ""     # why it retried / fell back: numbers | negation | empty | too_long | max_tokens
     identical: bool = False   # accepted output equals the source (echo); flag only, not a fallback
 
 
@@ -135,18 +161,31 @@ def guarded_translate(translate: Callable[[str], Any], source: str) -> GuardResu
     bad = degenerate(source, first, fr)
     if bad:
         return GuardResult(source, False, False, True, first, time.perf_counter() - t0, bad)
-    if numbers_match(source, first):
+    why = _facts_reason(source, first)
+    if not why:
         return GuardResult(first, True, False, False, first, time.perf_counter() - t0,
                            identical=_norm(first) == _norm(source))
+    # one retry, numbers masked as placeholders (also for a negation mismatch: a different input gives the greedy
+    # translator a second chance)
     masked, found = mask_numbers(source)
     second_raw, fr2 = _unpack(translate(masked))
     phs = Counter(_PH_RE.findall(second_raw))
     second = unmask_numbers(second_raw, found)
     bad2 = degenerate(source, second, fr2)
-    if not bad2 and phs == Counter(str(i + 1) for i in range(len(found))) and numbers_match(source, second):
-        return GuardResult(second, True, True, False, first, time.perf_counter() - t0, "numbers",
+    why2 = "numbers" if phs != Counter(str(i + 1) for i in range(len(found))) else _facts_reason(source, second)
+    if not bad2 and not why2:
+        return GuardResult(second, True, True, False, first, time.perf_counter() - t0, why,
                            identical=_norm(second) == _norm(source))
-    return GuardResult(source, False, True, True, first, time.perf_counter() - t0, bad2 or "numbers")
+    return GuardResult(source, False, True, True, first, time.perf_counter() - t0, bad2 or why2)
+
+
+def _facts_reason(source: str, output: str) -> str:
+    """'' if numbers and negations survived, else "numbers" or "negation"."""
+    if not numbers_match(source, output):
+        return "numbers"
+    if not negations_match(source, output):
+        return "negation"
+    return ""
 
 
 # --------------------------------------------------------------------------------------

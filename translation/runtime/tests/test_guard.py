@@ -145,3 +145,54 @@ def test_strip_markdown():
     assert strip_markdown("* **Franchise:** 300 Franken") == "Franchise: 300 Franken"
     assert strip_markdown("Siehe [Link](https://x.ch) und snake_case") == "Siehe Link und snake_case"
     assert strip_markdown("1. Die Franchise") == "1. Die Franchise"
+
+
+# ---- negation guard ----------------------------------------------------------------------
+import json  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+from dialect_voice.guard import negation_count, negations_match  # noqa: E402
+
+
+def test_negation_lost_falls_back():
+    src = "Sie müssen nicht 300 Franken zahlen."
+    r = guarded_translate(lambda s: "Sie müend 300 Franke zahle." if "⟦" not in s else "Sie müend ⟦1⟧ Franke zahle.", src)
+    assert r.fallback and not r.ok and r.reason == "negation" and r.text == src
+
+
+def test_negation_added_falls_back():
+    r = guarded_translate(lambda s: "Si zahle 300 Franke nöd." if "⟦" not in s else "Si zahle ⟦1⟧ Franke nöd.",
+                          "Sie zahlen 300 Franken.")
+    assert r.fallback and r.reason == "negation"
+
+
+def test_negation_retry_recovers():
+    r = guarded_translate(lambda s: "Si müend 300 Franke zahle." if "⟦" not in s else "Si müend ⟦1⟧ Franke nöd zahle.",
+                          "Sie müssen 300 Franken nicht zahlen.")
+    assert r.ok and r.retried and not r.fallback and r.reason == "negation" and r.text == "Si müend 300 Franke nöd zahle."
+
+
+def test_negations_match_words():
+    assert negations_match("Das zahlt die CSS nicht.", "Das zahlt d CSS nöd.")
+    assert negations_match("Ich habe keinen Zugriff.", "I ha ke Zuegriff.")
+    assert negations_match("Ich habe noch nichts erklärt.", "Ich ha nu nix erklärt.")
+    assert negations_match("Das geht nicht mehr.", "Das gaht nüme.")
+    assert not negations_match("Ich kann das nicht sehen und empfehle keine Franchise.",
+                               "Ich cha das gseh und empfihle kei Franchise.")
+    assert negation_count("Die Niere und die Kette.", dialect_side=True) == 0     # whole words only
+    assert negation_count("Si zahle meh weder 300 Franke.", dialect_side=True) == 0   # "weder" = "than"
+    assert negation_count("Weder d Franchise no de Sälbschtbehalt.", dialect_side=True) == 1
+
+
+def test_prepared_sentences_pass_negation_guard():
+    """No reviewed prepared sentence (all dialects) would be rejected by the negation check."""
+    data = Path(__file__).resolve().parents[1] / "dialect_voice" / "prepared_data"
+    files = sorted(data.glob("??.json"))
+    assert len(files) == 8
+    bad, n = [], 0
+    for p in files:
+        for e in json.loads(p.read_text(encoding="utf-8"))["entries"]:
+            n += 1
+            if not negations_match(e["de"], e["dialect"]):
+                bad.append((p.stem, e["id"], e["de"], e["dialect"]))
+    assert n >= 137 * 8 and not bad, bad
