@@ -38,7 +38,7 @@ With the harness engine the server sends a pack of short dialect clips once per 
 
 | Rule | Value |
 | --- | --- |
-| Acknowledgement | one `ack` clip if no answer sentence arrives within 200 ms of the commit |
+| Acknowledgement | one `ack` clip at the commit unless an answer sentence is already there |
 | More | only when the server sends `filler {kind}`, and only if nothing is playing and no answer sentence of the turn has arrived |
 | Variety | never the same clip within 3 fillers |
 | Caller speaks | a playing filler stops at once |

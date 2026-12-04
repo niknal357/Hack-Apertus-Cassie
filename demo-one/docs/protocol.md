@@ -30,7 +30,7 @@ A typical turn with the harness engine:
 ← transcript  {turn: 3, text: "Ab wann lohnt sich welche Franchise?", lang: "de", final: false}
 ← endpoint    {turn: 3, hold_ms: 400}
 → commit      {turn: 3}                                                      hold reached, caller silent
-   (browser plays a dialect "mhm" from the filler pack if no `say` arrives within 200 ms)
+   (browser plays a dialect "mhm" from the filler pack at once unless a `say` is already there)
 ← status      {turn: 3, step: "search", text: "…"}
 ← ui          {turn: 3, replace: true, cards: [{type: "line_chart", …}, {type: "sources", …}]}
 ← say         {turn: 3, layer: "deep", seq: 1, text: "<dialect>", text_de: "<Standard German>", mime: "audio/wav", audio: "…"}
@@ -81,7 +81,7 @@ If the caller goes on after a snapshot, the browser sends `resume`, and at the n
 | Snapshot | at 300 ms of silence, once the utterance has at least 280 ms of speech |
 | Commit hold | `endpoint.hold_ms` if it has arrived, else 550 ms; never below 300 or above 1000 ms |
 | Resume | about 100 ms of speech after a snapshot |
-| Ack filler | one `ack` clip if no `say` arrives within 200 ms of the commit; at most one per turn unless the server sends `filler` |
+| Ack filler | one `ack` clip at the commit unless a `say` is already there (`ACK_WAIT_MS` = 0: the answer comes >= 1 s after the commit, so waiting only adds silence); at most one per turn unless the server sends `filler` |
 | Filler variety | never the same clip id within 3 fillers |
 | Filler vs caller | a filler stops the moment the caller speaks; a `say` waits until a playing filler ends |
 | Caller goes on after a commit, before any `say` | the committed turn is interrupted and the caller's audio is sent again as one utterance (new turn) |

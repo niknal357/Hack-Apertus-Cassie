@@ -48,7 +48,7 @@ const MAX_HOLD_MS = 1000;
 const RESUME_SPEECH_FRAMES = 3; // ~100 ms of speech after a snapshot: the caller goes on (`resume`)
 const MIN_SPEECH_FRAMES = 9; // ~280 ms, as the VAD's minSpeechMs: shorter is a misfire
 const PRE_ROLL_KEEP_FRAMES = 10; // ~300 ms kept before the first word (the VAD's preSpeechPadMs)
-const ACK_WAIT_MS = 200; // at commit: no `say` within this time -> one short dialect "mhm" (first sound ~0.45 s)
+const ACK_WAIT_MS = 0; // at commit: one short dialect "mhm" unless a `say` is already there (first sound ~0.55 s: commit hold 550 ms). The answer comes >= 1 s after commit (STT of the last piece + harness), so waiting longer only adds silence
 const FILLER_NO_REPEAT = 3; // a filler clip id is not used again within this many fillers
 
 /** One utterance of the caller, from the first speech frame on (see trackTurnTaking). */

@@ -31,6 +31,12 @@ import numpy as np
 SAMPLE_RATE = 16000
 N_SAMPLES = 30 * SAMPLE_RATE  # Whisper's window
 CACHE = Path(os.environ.get("STT_CACHE", Path.home() / ".cache" / "demo-one-stt"))
+# Encoder window for short audio (mlx backend). Whisper encodes a 30 s window however short the audio is: about
+# 0.85 s on the M4 for the large Flix model, the biggest part of decoding one sentence. Audio shorter than
+# STT_WINDOW_S - 1 s is encoded in a STT_WINDOW_S window instead. Measured on the 16 bench sentence tails
+# (experiments/fast-voice-bench, Piper bs/be): 10 s window 0.84 s vs 1.82 s per sentence, word error rate vs. the
+# Standard German reference 34.5 % vs 31.9 %. STT_WINDOW_S=30 turns it off (Whisper's normal behaviour).
+WINDOW_S = float(os.environ.get("STT_WINDOW_S", "10"))
 
 # Licence-safe and best on amounts in the team benchmark (hackathon/partners/css/speech-benchmark, branch
 # docs/stt-tts-commercial-benchmark): Flix 95 % key facts, Apache-2.0. gcoli turbo is faster but turned 1000 into 100 once.
@@ -121,6 +127,27 @@ def _hf_to_mlx(repo_dir: Path, out: Path) -> None:
     (out / "config.json").write_text(json.dumps(dims))
 
 
+def _trimmable_encoder(base):
+    """Subclass of mlx-whisper's AudioEncoder that also takes a window shorter than 30 s (the positional
+    embedding is cut to fit; for a 30 s window this is the unchanged encoder) and passes input that is already
+    encoded through unchanged, so `detect_language` and `decode` accept short-window features (they re-encode
+    anything that is not exactly 1500 x n_state)."""
+
+    class TrimmableEncoder(base):
+        def __call__(self, x):
+            import mlx.nn as nn
+            if x.shape[-1] == self._positional_embedding.shape[-1]:
+                return x  # already encoded features
+            x = nn.gelu(self.conv1(x))
+            x = nn.gelu(self.conv2(x))
+            x = x + self._positional_embedding[: x.shape[1]]
+            for block in self.blocks:
+                x, _, _ = block(x)
+            return self.ln_post(x)
+
+    return TrimmableEncoder
+
+
 class MlxBackend:
     name = "mlx-whisper"
 
@@ -141,6 +168,7 @@ class MlxBackend:
                 print(f"STT: converting {model_id} to MLX once ({path})")
                 _hf_to_mlx(src, path)
         self.model = load_model(str(path), dtype=mx.float16)
+        self.model.encoder.__class__ = _trimmable_encoder(type(self.model.encoder))
         self.tok = get_tokenizer(True, num_languages=self.model.num_languages, language="de", task="transcribe")
         self.device = "Apple GPU"
 
@@ -150,6 +178,8 @@ class MlxBackend:
         mx = self.mx
         t0 = time.time()
         mel = pad_or_trim(log_mel_spectrogram(x, n_mels=self.model.dims.n_mels, padding=N_SAMPLES), 3000, axis=-2)
+        if len(x) + SAMPLE_RATE <= WINDOW_S * SAMPLE_RATE < N_SAMPLES:
+            mel = mel[: int(WINDOW_S * 100)]  # short audio: a shorter window (see WINDOW_S); 100 mel frames per second
         feats = self.model.encoder(mel[None].astype(mx.float16))  # the one encoder pass
         mx.eval(feats)
         if dropped.is_set():

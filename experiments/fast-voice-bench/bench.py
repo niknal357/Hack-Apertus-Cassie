@@ -9,7 +9,7 @@ Each clip is replayed in real time, the way the browser's turn-taking sends it (
                              ~100 ms after the caller goes on
   last word + 300 ms         the last snapshot
   last word + hold           `commit`; hold = the server's `endpoint.hold_ms` if it arrived by then, else 550 ms
-  first sound                = min(first `say`, commit + 200 ms): the browser plays an `ack` clip itself then
+  first sound                = min(first `say`, commit + ACK_DELAY_S): the browser plays an `ack` clip itself then
   first word                 = first `say` of the answer (+ ~40 ms browser decode, not added)
 Speech and pauses are found by frame energy (32 ms frames), which is exact for Piper clips with silence between
 sentences (make_audio.py). Writes one JSON line per clip to --out and prints medians and p90.
@@ -31,7 +31,7 @@ import websockets
 SR, FRAME = 16000, 512
 SNAPSHOT_S, RESUME_S = 0.30, 0.10
 DEFAULT_HOLD_S, MIN_HOLD_S, MAX_HOLD_S = 0.55, 0.30, 1.0
-ACK_DELAY_S = 0.20  # the browser plays an ack clip this long after commit if no `say` has arrived
+ACK_DELAY_S = 0.0  # the browser plays an ack clip this long after commit if no `say` has arrived (ACK_WAIT_MS)
 
 
 def load(path: Path) -> np.ndarray:
