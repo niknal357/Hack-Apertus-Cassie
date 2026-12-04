@@ -1,4 +1,47 @@
-import { type FaqEntry, localized } from './types';
+import { type ExampleLocale, type FaqEntry, type StoryStep, localized } from './types';
+
+function endOfWorkCover(l: ExampleLocale): StoryStep {
+  return {
+    seconds: 6,
+    cue: {
+      kind: 'timeline',
+      points: [
+        localized('Lohn endet', 'Fin du droit', 'Fine paga', 'Pay ends')[l],
+        localized('+31 Tage', '+31 jours', '+31 giorni', '+31 days')[l],
+      ],
+      span: [0, 1],
+      caption: localized(
+        'Freizeitschutz vom Betrieb: 31 Tage ab Ende des Anspruchs auf mindestens halben Lohn.',
+        'L’employeur couvre les loisirs 31 jours après la fin du droit à au moins un demi-salaire.',
+        'Il datore copre il tempo libero per 31 giorni dalla fine del diritto ad almeno metà paga.',
+        'Off-duty cover through work ends 31 days after entitlement to at least half your pay ends.',
+      )[l],
+    },
+  };
+}
+
+function reportEndOfCover(l: ExampleLocale): StoryStep {
+  return {
+    seconds: 6,
+    cue: {
+      kind: 'row',
+      items: [
+        {
+          icon: 'notice',
+          label: localized('Ende melden', 'Annoncer', 'Segnalare', 'Report end')[l],
+        },
+        { icon: 'insurance', label: 'CSS' },
+      ],
+      arrows: true,
+      caption: localized(
+        'Melden Sie der Kasse das Ende. Ohne Ersatz deckt sie Unfälle wieder, die Prämie steigt.',
+        'Sans relais, avisez la caisse. Elle couvre à nouveau les accidents et la prime augmente.',
+        'Senza altra copertura, avvisi la cassa. Copre di nuovo gli infortuni e il premio sale.',
+        'No other cover? Tell your health insurer. Its accident cover resumes at a higher premium.',
+      )[l],
+    },
+  };
+}
 
 export const life: FaqEntry[] = [
   {
@@ -48,16 +91,70 @@ export const life: FaqEntry[] = [
         cue: {
           kind: 'timeline',
           points: [
+            localized('Beginn', 'Début', 'Inizio', 'Start')[l],
             localized('Woche 13', 'Sem. 13', 'Sett. 13', 'Week 13')[l],
             localized('Geburt', 'Jour J', 'Nascita', 'Birth')[l],
-            localized('+8 Wochen', '+8 sem.', '+8 sett.', '+8 weeks')[l],
+            localized('+8 Wo.', '+8 sem.', '+8 sett.', '+8 weeks')[l],
           ],
-          span: [0, 2],
+          span: [1, 3],
           caption: localized(
             '2026 gilt das bei Krankheit ab der 13. Schwangerschaftswoche bis 8 Wochen nach der Geburt.',
             'En 2026, cela vaut en cas de maladie de la 13e semaine à 8 semaines après la naissance.',
             'Nel 2026 vale anche per le cure di malattia dalla 13ª settimana a 8 settimane dal parto.',
             'In 2026, illness care is also exempt from week 13 until 8 weeks after birth.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'timeline',
+          points: [
+            localized('Beginn', 'Début', 'Inizio', 'Start')[l],
+            localized('Woche 13', 'Sem. 13', 'Sett. 13', 'Week 13')[l],
+            localized('Geburt', 'Jour J', 'Nascita', 'Birth')[l],
+            localized('+8 Wo.', '+8 sem.', '+8 sett.', '+8 weeks')[l],
+          ],
+          span: [0, 3],
+          caption: localized(
+            'Ab 1.1.2027 gilt dies bei Krankheit ab Schwangerschaftsbeginn bis 8 Wochen nach Geburt.',
+            'Dès le 1.1.2027, pour la maladie : du début de grossesse à 8 semaines après la naissance.',
+            'Dal 1.1.2027 vale per malattia dall’inizio della gravidanza a 8 settimane dal parto.',
+            'From 1 Jan 2027, this covers illness from the start of pregnancy to 8 weeks after birth.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'row',
+          items: [
+            {
+              icon: 'doctor',
+              label: localized('Hebamme', 'Sage-femme', 'Levatrice', 'Midwife')[l],
+            },
+            { icon: 'insurance', label: 'CSS' },
+          ],
+          arrows: true,
+          caption: localized(
+            'Ab 2027 kann auch die Hebamme der Kasse den Schwangerschaftsbeginn bestätigen.',
+            'Dès 2027, la sage-femme peut aussi attester le début de la grossesse auprès de la caisse.',
+            'Dal 2027 anche la levatrice può attestare alla cassa la data di inizio della gravidanza.',
+            'From 2027, either your doctor or your midwife can confirm the start date to your insurer.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'amount',
+          icon: 'education',
+          text: 'CHF 150',
+          caption: localized(
+            'Die Kasse zahlt CHF 150 an den Geburtsvorbereitungskurs einer Hebamme.',
+            'La caisse verse CHF 150 pour un cours de préparation à la naissance avec une sage-femme.',
+            'La cassa contribuisce con CHF 150 a un corso di preparazione al parto con una levatrice.',
+            'Basic insurance contributes CHF 150 towards an antenatal class led by a midwife.',
           )[l],
         },
       },
@@ -78,7 +175,7 @@ export const life: FaqEntry[] = [
           kind: 'row',
           items: [
             { icon: 'family', label: localized('Familie', 'Famille', 'Famiglia', 'Family')[l] },
-            { icon: 'insurance', label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l] },
+            { icon: 'insurance', label: 'CSS' },
           ],
           arrows: true,
           caption: localized(
@@ -126,14 +223,35 @@ export const life: FaqEntry[] = [
       {
         seconds: 6,
         cue: {
-          kind: 'icon',
-          name: 'calendar',
-          mark: 'partly',
+          kind: 'timeline',
+          points: [
+            localized('Geburt', 'Jour J', 'Nascita', 'Birth')[l],
+            localized('3 Monate', '3 mois', '3 mesi', '3 months')[l],
+            localized('Beitritt', 'Retard', 'Ritardo', 'Late entry')[l],
+          ],
+          highlight: 2,
           caption: localized(
-            'Bei verspäteter Anmeldung beginnt die Deckung erst am Tag des Beitritts.',
-            'Si l’inscription est tardive, la couverture débute le jour de l’affiliation.',
-            'In caso di iscrizione tardiva, la copertura inizia solo il giorno dell’affiliazione.',
-            'If enrolment is late, cover starts only on the date of enrolment.',
+            'Bei Verspätung gilt die Deckung erst ab Beitritt. Ein unbegründeter Verzug kostet extra.',
+            'En cas de retard, la couverture débute à l’affiliation, avec surprime sauf motif valable.',
+            'In caso di ritardo è coperto dall’iscrizione. Senza valido motivo paga un supplemento.',
+            'If you enrol late, cover starts at enrolment. An unjustified delay also means a surcharge.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'layers',
+          layers: [
+            localized('Grundversicherung', 'Base', 'Base', 'Basic')[l],
+            localized('Zusatzversicherung', 'Complémentaire', 'Complementare', 'Supplementary')[l],
+          ],
+          highlight: 1,
+          caption: localized(
+            'Zusatzschutz können Sie vor der Geburt beantragen. Die Vertragsbedingungen gelten.',
+            'Demandez la complémentaire avant la naissance. L’admission dépend du contrat.',
+            'Può chiedere una complementare prima della nascita. Valgono le condizioni del contratto.',
+            'You can apply for supplementary cover before birth. Acceptance depends on the contract.',
           )[l],
         },
       },
@@ -162,7 +280,7 @@ export const life: FaqEntry[] = [
           arrows: true,
           caption: localized(
             'Melden Sie Ihrer Kasse die neue Adresse und das Umzugsdatum. Bei CSS geht das in myCSS.',
-            'Indiquez à la caisse votre nouvelle adresse et la date du déménagement, p. ex. via myCSS.',
+            'Annoncez votre adresse et la date du déménagement à la caisse. Chez CSS, utilisez myCSS.',
             'Comunichi alla cassa il nuovo indirizzo e la data del trasloco. Con CSS può usare myCSS.',
             'Tell your insurer your new address and moving date. CSS customers can use myCSS.',
           )[l],
@@ -224,7 +342,7 @@ export const life: FaqEntry[] = [
     question: localized(
       'Ich bin neu in der Schweiz. Bis wann muss ich versichert sein?',
       'Je viens d’arriver en Suisse. Dans quel délai dois-je m’assurer ?',
-      'Sono appena arrivato in Svizzera. Entro quando devo assicurarmi?',
+      'Vivo da poco in Svizzera. Entro quando devo assicurarmi?',
       'I am new in Switzerland: by when must I be insured?',
     ),
     steps: (l) => [
@@ -254,7 +372,7 @@ export const life: FaqEntry[] = [
               icon: 'person',
               label: localized('Anmeldung', 'Affiliation', 'Iscrizione', 'Enrol')[l],
             },
-            { icon: 'insurance', label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l] },
+            { icon: 'insurance', label: 'CSS' },
           ],
           arrows: true,
           caption: localized(
@@ -293,6 +411,19 @@ export const life: FaqEntry[] = [
             'En cas de retard, la couverture débute à l’affiliation, avec surprime sauf motif valable.',
             'In caso di ritardo è coperto dall’iscrizione. Senza valido motivo paga un supplemento.',
             'If you enrol late, cover starts at enrolment. An unjustified delay means a surcharge.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'icon',
+          name: 'bill',
+          caption: localized(
+            'Ohne triftigen Grund beträgt der Zuschlag in der Regel 30 bis 50 % der Prämie.',
+            'Sans motif valable, le supplément est en règle générale de 30 à 50 % de la prime.',
+            'Senza un valido motivo, il supplemento è in genere del 30–50 % del premio.',
+            'Without a valid reason for the delay, the surcharge is normally 30–50% of the premium.',
           )[l],
         },
       },
@@ -380,6 +511,26 @@ export const life: FaqEntry[] = [
           )[l],
         },
       },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'row',
+          items: [
+            {
+              icon: 'document',
+              label: localized('Gemeinde', 'Commune', 'Comune', 'Municipality')[l],
+            },
+            { icon: 'insurance', label: 'CSS' },
+          ],
+          arrows: true,
+          caption: localized(
+            'Schicken Sie der Kasse auf Wunsch die Abmeldebestätigung der Gemeinde mit Wegzugsdatum.',
+            'Sur demande, envoyez à la caisse l’attestation de la commune avec la date du départ.',
+            'Su richiesta, invii alla cassa l’attestato del Comune con la data di partenza.',
+            'If asked, send your insurer your municipality’s certificate showing your departure date.',
+          )[l],
+        },
+      },
     ],
   },
   {
@@ -399,8 +550,8 @@ export const life: FaqEntry[] = [
           highlight: 1,
           caption: localized(
             'Ab 1. Januar des Jahres, in dem Ihr Kind 19 wird, gilt die Prämie für junge Erwachsene.',
-            'Dès le 1er janvier de l’année de ses 19 ans, votre enfant paie la prime jeune adulte.',
-            'Dal 1° gennaio dell’anno in cui compie 19 anni, suo figlio paga il premio giovani adulti.',
+            'La prime jeune adulte s’applique dès le 1er janvier de l’année des 19 ans.',
+            'Dal 1° gennaio dell’anno in cui compie 19 anni si applica il premio per giovani adulti.',
             'The young adult premium starts on 1 January of the year your child turns 19.',
           )[l],
         },
@@ -422,12 +573,28 @@ export const life: FaqEntry[] = [
       {
         seconds: 6,
         cue: {
+          kind: 'bars',
+          bars: [
+            { value: 350, label: '0–18', valueLabel: '350' },
+            { value: 700, label: '19+', valueLabel: '700' },
+          ],
+          caption: localized(
+            'Der jährliche Höchstbetrag für den Selbstbehalt steigt von CHF 350 auf CHF 700.',
+            'Le plafond annuel de la quote-part passe de CHF 350 à CHF 700.',
+            'Il tetto annuo dell’aliquota percentuale passa da CHF 350 a CHF 700.',
+            'The annual co-payment limit rises from CHF 350 to CHF 700.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
           kind: 'timeline',
           points: ['0–18', '19–25', '26+'],
           highlight: 2,
           caption: localized(
             'Ab 1. Januar des Jahres, in dem Ihr Kind 26 wird, gilt die reguläre Erwachsenenprämie.',
-            'Dès le 1er janvier de l’année de ses 26 ans, votre enfant paie la prime adulte ordinaire.',
+            'La prime adulte ordinaire s’applique dès le 1er janvier de l’année des 26 ans.',
             'Dal 1° gennaio dell’anno in cui compie 26 anni si applica il premio ordinario per adulti.',
             'The regular adult premium starts on 1 January of the year your child turns 26.',
           )[l],
@@ -451,16 +618,16 @@ export const life: FaqEntry[] = [
           items: [
             {
               icon: 'education',
-              label: localized('Ausbildung', 'Formation', 'Formazione', 'Education')[l],
+              label: localized('19–25 Jahre', '19–25 ans', '19–25 anni', 'Ages 19–25')[l],
             },
             { icon: 'place', label: localized('Kanton', 'Canton', 'Cantone', 'Canton')[l] },
           ],
           arrows: true,
           caption: localized(
-            'In Ausbildung? Fragen Sie beim Kanton nach Prämienverbilligung. Das Einkommen zählt mit.',
-            'En formation ? Demandez au canton si vous avez droit à un subside selon vos revenus.',
-            'È in formazione? Chieda al Cantone se il suo reddito dà diritto a una riduzione dei premi.',
-            'In education or training? Ask your canton about premium subsidies based on income.',
+            'In Ausbildung bei tiefem oder mittlerem Familieneinkommen? Die Prämie sinkt um mind. 50 %.',
+            'En formation avec un revenu familial faible ou moyen ? La prime baisse d’au moins 50 %.',
+            'In formazione con reddito familiare basso o medio? Il premio è ridotto di almeno il 50 %.',
+            'In education with low or middle family income? Your canton cuts premiums by at least 50%.',
           )[l],
         },
       },
@@ -471,8 +638,8 @@ export const life: FaqEntry[] = [
           items: [
             { icon: 'doctor', label: localized('Hausarzt', 'Médecin', 'Medico', 'GP')[l] },
             {
-              icon: 'hospital',
-              label: localized('Überweisung', 'Orientation', 'Invio', 'Referral')[l],
+              icon: 'clinic',
+              label: localized('Fachperson', 'Spécialiste', 'Specialista', 'Specialist')[l],
             },
           ],
           arrows: true,
@@ -487,19 +654,41 @@ export const life: FaqEntry[] = [
       {
         seconds: 6,
         cue: {
-          kind: 'row',
-          items: [
-            { icon: 'down', label: localized('Prämie', 'Prime', 'Premio', 'Premium')[l] },
+          kind: 'bars',
+          bars: [
             {
-              icon: 'up',
-              label: localized('Franchise', 'Franchise', 'Franchigia', 'Deductible')[l],
+              value: 300,
+              label: localized('Standard', 'Ordinaire', 'Ordinaria', 'Standard')[l],
+              valueLabel: '300',
+            },
+            {
+              value: 500,
+              label: localized('Wahl', 'À option', 'Opzione', 'Optional')[l],
+              valueLabel: '500',
             },
           ],
           caption: localized(
-            'Eine höhere Franchise senkt die Prämie. Bei Krankheit zahlen Sie zuerst mehr selbst.',
-            'Une franchise plus élevée réduit la prime. En cas de maladie, vous payez plus vous-même.',
-            'Una franchigia più alta riduce il premio. Se si ammala, paga di più di tasca propria.',
-            'A higher deductible lowers your premium. If you need care, you pay more of the bill first.',
+            'Beispiel: Mit CHF 500 Franchise statt CHF 300 sinkt die Prämie. Sie tragen mehr selbst.',
+            'Exemple : avec CHF 500 de franchise au lieu de CHF 300, la prime baisse, le risque monte.',
+            'Esempio: con CHF 500 di franchigia anziché CHF 300, il premio cala ma il rischio aumenta.',
+            'Example: a CHF 500 deductible cuts premiums compared with CHF 300. You pay more for care.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'row',
+          items: [
+            { icon: 'work', label: localized('Nebenjob', 'Emploi', 'Lavoro', 'Job')[l] },
+            { icon: 'insurance', label: 'CSS' },
+          ],
+          arrows: true,
+          caption: localized(
+            'Ab 8 Wochenstunden beim selben Betrieb können Sie die Unfalldeckung der Kasse sistieren.',
+            'Dès 8 h par semaine chez le même employeur, la caisse peut suspendre le risque accident.',
+            'Da 8 ore settimanali con lo stesso datore può sospendere gli infortuni presso la cassa.',
+            'Work 8+ hours a week for one employer? You can suspend accident cover with your insurer.',
           )[l],
         },
       },
@@ -541,42 +730,18 @@ export const life: FaqEntry[] = [
           )[l],
         },
       },
+      endOfWorkCover(l),
+      reportEndOfCover(l),
       {
         seconds: 6,
         cue: {
-          kind: 'row',
-          items: [
-            { icon: 'work', label: localized('Arbeitgeber', 'Employeur', 'Datore', 'Employer')[l] },
-            {
-              icon: 'accident',
-              label: localized('Unfall', 'Accident', 'Infortuni', 'Accidents')[l],
-            },
-          ],
+          kind: 'icon',
+          name: 'wallet',
           caption: localized(
-            'Waren Freizeitunfälle über die Arbeit gedeckt? Fragen Sie, wann diese Deckung endet.',
-            'Les accidents de loisirs étaient couverts par l’employeur ? Vérifiez la date de fin.',
-            'Lavorando era coperto per gli infortuni nel tempo libero? Verifichi fino a quando.',
-            'Were off-duty accidents covered through work? Ask when that cover ends.',
-          )[l],
-        },
-      },
-      {
-        seconds: 6,
-        cue: {
-          kind: 'row',
-          items: [
-            {
-              icon: 'accident',
-              label: localized('Unfall', 'Accident', 'Infortuni', 'Accidents')[l],
-            },
-            { icon: 'insurance', label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l] },
-          ],
-          arrows: true,
-          caption: localized(
-            'Endet der Unfallschutz ohne Ersatz, schliessen Sie Unfall ab dann bei Ihrer Kasse ein.',
-            'Si cette couverture prend fin sans relais, incluez dès cette date l’accident dans la base.',
-            'Se la copertura termina senza un’alternativa, includa da allora gli infortuni nella base.',
-            'If you have no replacement accident cover, arrange it with your health insurer from then.',
+            'Die Unfallprämie ist wieder fällig. Bei verspäteter Meldung können Zinsen anfallen.',
+            'La prime accident est à nouveau due. En cas de retard, des intérêts peuvent s’ajouter.',
+            'È di nuovo dovuta la quota di premio infortuni. Il ritardo può comportare interessi.',
+            'The accident part of the premium is due again. Late notification can also mean interest.',
           )[l],
         },
       },
@@ -608,14 +773,12 @@ export const life: FaqEntry[] = [
       {
         seconds: 6,
         cue: {
-          kind: 'row',
-          items: [
-            {
-              icon: 'calendar',
-              label: localized('Todestag', 'Jour du décès', 'Decesso', 'Date of death')[l],
-            },
-            { icon: 'insurance', label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l] },
+          kind: 'timeline',
+          points: [
+            localized('Beginn', 'Début', 'Inizio', 'Start')[l],
+            localized('Tod', 'Décès', 'Decesso', 'Death')[l],
           ],
+          highlight: 1,
           caption: localized(
             'Die Grundversicherung Ihres Angehörigen endet am Todestag.',
             'L’assurance de base de votre proche prend fin le jour de son décès.',
@@ -633,12 +796,12 @@ export const life: FaqEntry[] = [
               icon: 'document',
               label: localized('Nachweis', 'Justificatif', 'Documento', 'Document')[l],
             },
-            { icon: 'insurance', label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l] },
+            { icon: 'insurance', label: 'CSS' },
           ],
           arrows: true,
           caption: localized(
-            'Melden Sie den Todesfall der CSS mit einer Kopie der Todesurkunde oder der Todesanzeige.',
-            'Signalez le décès à la CSS avec une copie de l’acte de décès ou de l’avis mortuaire.',
+            'Melden Sie den Todesfall der CSS mit einer Kopie des Todesscheins oder der Todesanzeige.',
+            'Signalez le décès à la CSS avec une copie de l’acte de décès ou de l’avis de décès.',
             'Comunichi il decesso alla CSS con una copia dell’atto di morte o dell’annuncio funebre.',
             'Notify CSS with a copy of the death certificate or death notice.',
           )[l],
@@ -705,18 +868,18 @@ export const life: FaqEntry[] = [
         cue: {
           kind: 'row',
           items: [
+            { icon: 'document', label: localized('Nachweis', 'Preuve', 'Attestato', 'Proof')[l] },
             {
-              icon: 'document',
-              label: localized('Nachweis', 'Attestation', 'Attestato', 'Proof')[l],
+              icon: 'calendar',
+              label: localized('Folgemonat', 'Mois suivant', 'Mese dopo', 'Next month')[l],
             },
-            { icon: 'insurance', label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l] },
           ],
           arrows: true,
           caption: localized(
-            'Mit Nachweis können Sie die Unfalldeckung bei der Kasse schriftlich sistieren lassen.',
-            'Avec un justificatif, demandez par écrit à la caisse de suspendre la couverture accidents.',
-            'Con un attestato chieda alla cassa per iscritto di sospendere la copertura infortuni.',
-            'Send proof to your health insurer and ask in writing to suspend its accident cover.',
+            'Sistierung mit Nachweis schriftlich beantragen. Sie gilt frühestens ab 1. des Folgemonats.',
+            'Avec justificatif, demandez la suspension par écrit. Au plus tôt le 1er du mois suivant.',
+            'Alleghi un attestato alla domanda scritta. Vale al più presto dal 1° del mese successivo.',
+            'Apply in writing with proof. Suspension can start on the first day of the following month.',
           )[l],
         },
       },
@@ -724,7 +887,7 @@ export const life: FaqEntry[] = [
         seconds: 6,
         cue: {
           kind: 'icon',
-          name: 'accident',
+          name: 'shield',
           mark: 'question',
           caption: localized(
             'Überall unter 8 Wochenstunden? Ohne anderen Freizeitschutz bleibt Unfall bei der Kasse.',
@@ -734,40 +897,27 @@ export const life: FaqEntry[] = [
           )[l],
         },
       },
-      {
-        seconds: 6,
-        cue: {
-          kind: 'timeline',
-          points: [
-            localized('Lohn endet', 'Fin du droit', 'Fine paga', 'Pay ends')[l],
-            localized('+31 Tage', '+31 jours', '+31 giorni', '+31 days')[l],
-          ],
-          span: [0, 1],
-          caption: localized(
-            'Der Freizeitschutz endet 31 Tage nach Ende des Anspruchs auf mindestens den halben Lohn.',
-            'La couverture loisirs cesse 31 jours après la fin du droit à au moins un demi-salaire.',
-            'Il tempo libero resta coperto per 31 giorni dalla fine del diritto ad almeno metà salario.',
-            'Off-duty cover ends 31 days after the last day you are entitled to at least half your pay.',
-          )[l],
-        },
-      },
+      endOfWorkCover(l),
       {
         seconds: 6,
         cue: {
           kind: 'row',
           items: [
-            { icon: 'work', label: localized('Arbeitgeber', 'Employeur', 'Datore', 'Employer')[l] },
-            { icon: 'insurance', label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l] },
+            {
+              icon: 'calendar',
+              label: localized('Abrede', 'Convention', 'Proroga', 'Extension')[l],
+            },
+            { icon: 'shield', label: 'Suva' },
           ],
-          arrows: true,
           caption: localized(
-            'Ohne anschliessenden Unfallschutz schliessen Sie Unfall ab Fristende bei der Kasse ein.',
-            'Sans autre couverture, faites inclure l’accident dans la base dès la fin du délai.',
-            'Se non subentra un’altra copertura, includa gli infortuni nella base alla scadenza.',
-            'If no other accident cover takes over, arrange cover with your health insurer from then.',
+            'Vor Ablauf: Abredeversicherung bis 6 Monate. Bei Arbeitslosentaggeld deckt die Suva.',
+            'Avant l’échéance, prolongez de 6 mois au plus. Au chômage indemnisé, la Suva vous couvre.',
+            'Proroga fino a 6 mesi prima della scadenza. Con indennità di disoccupazione copre la Suva.',
+            'Extend by up to 6 months before expiry. Suva covers you if you get unemployment benefits.',
           )[l],
         },
       },
+      reportEndOfCover(l),
     ],
   },
 ];
