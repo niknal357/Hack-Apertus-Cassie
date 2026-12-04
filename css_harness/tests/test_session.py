@@ -186,7 +186,8 @@ def test_recommendation_gives_factors_not_a_choice():
     out = run(say(s, 1, "Welche Franchise würden Sie mir empfehlen, damit ich möglichst wenig bezahle?"))
     assert of(out, "turn_done")[0].behaviour == "factors"
     assert "Ich empfehle keine bestimmte Franchise." in text_of(out) and "priminfo.ch" in text_of(out)
-    assert not re.search(r"\d+ Franken", text_of(out))
+    assert "300, 500, 1000, 1500, 2000 oder 2500 Franken" in text_of(out)  # all levels with their source, none singled out
+    assert any(e.source_ids for e in of(out, "say"))
 
 
 def test_clarify_then_answer_keeps_figures():

@@ -55,7 +55,7 @@ _MEDICAL = re.compile(
     r"(bruuch|bruch) i (würklich|e |es |en |die |das |überhaupt).{0,30}(therapie|ct|mri|röntge|operation|medi|tablette|untersuech)|muess i .{0,20}tablette|"
     r"was (hilft|kann ich) (gegen|bei|tun gegen)|welches medikament|wie viel\w* (tabletten|mg|milligramm)|dosis|dosierung|"
     r"(brauche|bruuch) ich (das|die|den|diese|eine)?.{0,25}(wirklich|überhaupt)|ist (das|die|der|diese).{0,30}(wirklich )?(nötig|notwendig|sinnvoll)\b|"
-    r"hilft (mir )?(das|die|der|diese|physio|eine)|nebenwirkung|symptom|diagnos|"
+    r"hilft (mir )?(das|die|der|diese|physio|eine)|(bringt|nützt) (das|es|s) (öppis|eppis|etwas|was)\b|nebenwirkung|symptom|diagnos|"
     r"est-ce (grave|dangereux|normal)|dois-je (aller|consulter|attendre|prendre)|faut-il (que j|consulter|attendre)|"
     r"(reporter|repousser|attendre).{0,30}(traitement|opération|rendez-vous|consultation)|est-ce (vraiment )?nécessaire|ai-je (vraiment )?besoin|quel médicament|effets? secondaires?|symptôme|"
     r"should i (see|go to|wait|take|skip|delay|postpone)|is (it|this|that) (serious|dangerous|normal)|do i (really )?need (the|this|that|a|an) (?!bill|invoice|franchise|deductible|form|card|insurance|policy|number|receipt)|do i (really )?need to (see|go|take|get|have|do|undergo|stay|rest|worry)|"
@@ -88,7 +88,11 @@ _CHANGE = re.compile(
     r"franchise.{0,40}(noch )?(ändern|wechseln|anpassen|erhöhen|senken|heraufsetzen|herabsetzen).{0,40}(kann|darf|bis wann|frist|noch|möglich|\?)|"
     r"(kann|darf) ich.{0,30}franchise.{0,30}(ändern|wechseln|anpassen|erhöhen|senken)|bis wann.{0,40}franchise|frist.{0,40}franchise|"
     r"(changer|modifier|augmenter|baisser).{0,25}(de |ma |la )?franchise.{0,40}(encore|jusqu|délai|puis)|(puis-je|peut-on|est-ce que je peux).{0,30}(changer|modifier).{0,20}franchise|jusqu'à quand.{0,40}franchise|"
-    r"(can|may) i (still )?(change|switch|raise|lower).{0,20}deductible|deadline.{0,30}deductible|until when.{0,40}deductible", re.I)
+    r"(can|may) i (still )?(change|switch|raise|lower).{0,20}deductible|deadline.{0,30}deductible|until when.{0,40}deductible|"
+    r"(zu spät|z ?sp[aä]+t|trop tard|too late)[^.?!]{0,60}(franchise|deductible)|(franchise|deductible)[^.?!]{0,60}(zu spät|z ?sp[aä]+t|trop tard|too late)", re.I)
+_ACCOUNT_STATUS = re.compile(
+    r"wie ?viel[^.?!]{0,30}(meiner|minere?|vo mire?) franchise[^.?!]{0,40}(schon|bereits|scho)|(meine|mini|my) franchise[^.?!]{0,25}(schon|bereits|scho) (aufgebraucht|erreicht|ufbrucht)\?|"
+    r"how much of my deductible[^.?!]{0,30}(used|paid|left)|combien[^.?!]{0,30}ma franchise[^.?!]{0,30}(déjà|reste)", re.I)
 _REPEAT = re.compile(
     r"^(wie bitte|nochmal|noch ?einmal|nomol|bitte nochmal|(können|könnten|würden) sie (das|es) (bitte )?((nochmals?|noch ?einmal) )?(bitte )?(sagen|wiederholen|erklären)( bitte)?|(bitte )?wiederholen( sie( das)?)?( bitte)?|das habe ich nicht verstanden|"
     r"pardon|comment|pouvez-vous répéter|encore une fois|je n'ai pas compris|sorry\??|what\??|again please|can you (repeat|say) that( again)?|i didn'?t (get|understand) that)[\s.?!]*$",
@@ -99,23 +103,23 @@ _SHORTER = re.compile(r"kürzer|schneller|nur (das|die) (resultat|zahl|ergebnis)
 _SMALLTALK = re.compile(r"^(grüezi|grüessech|guten (tag|morgen|abend)|hallo|hoi|sali|salü|bonjour|bonsoir|salut|hello|hi|good (morning|afternoon|evening)|"
                         r"danke( vielmal| schön| sehr)?|merci( beaucoup| vielmal)?|thanks?( you)?( very much)?)[\s.,!]*$", re.I)
 _BYE = re.compile(r"^(danke,? )?(auf wiederhören|auf wiedersehen|adieu|ade|tschüss|ciao|au revoir|goodbye|bye)[\s.,!]*$", re.I)
-_BACKCHANNEL = re.compile(r"^(?:(?:mhm+|hm+|mm+|aha+|ah|oh|ok|okay|ja+|jo+|jä|genau|gut|guet|klar|verstehe|verstande|stimmt|richtig|aha so|"
+_BACKCHANNEL = re.compile(r"^(?:(?:mhm+|hm+|mm+|a+h?a+(?:-a+)?|ah+|oh+|ok|okay|(?:ja)+|jo+|jä|so so|soso|eben|genau|gut|guet|klar|verstehe|verstande|stimmt|richtig|aha so|"
                           r"oui|ouais|d'accord|voilà|bien|je vois|yes|yeah|yep|right|i see|sure|got it|uh-?huh)[\s.,!]*)+$", re.I)
 _CONTINUE = re.compile(r"^(?:(bitte )?(weiter|weiterfahren|fahren sie fort|mach\w* weiter|und weiter|und dann)|continuez|allez-y|poursuivez|go on|continue|carry on|please continue)[\s.,!?]*$", re.I)
 
 TOPIC_WORDS = {
     "difference": r"unterschied|différence|difference",
     "deductible": r"was (ist|isch|bedeutet|heisst).{0,15}franchise|qu'est-ce que.{0,15}franchise|what is.{0,10}deductible",
-    "copayment": r"selbstbehalt|quote-part|co-?payment",
+    "copayment": r"selbstbehalt|s[äe]u?l?b[sš]ch?tb\w*h\w*[lu]t|quote-part|co-?payment",
     "cap": r"grenze|obergrenze|maximum|höchstens|maximal|plafond|cap\b|limit",
     "order": r"reihenfolge|zuerst|ordre|d'abord|order|first",
     "copay_base": r"ganze rechnung|facture entière|whole bill|entire bill|übrig bleibt|qui reste",
     "franchise_reached": r"franchise.{0,40}(erreicht|aufgebraucht|ausgeschöpft|atteinte|épuisée|reached|used up)",
     "year": r"dezember|januar|letzte[ns]? jahr|neue[ns]? jahr|décembre|janvier|december|january|last year|new year|kalenderjahr",
     "levels": r"welche franchisen gibt|franchise-?stufen|quelles franchises|which deductibles",
-    "children": r"\bkind|enfant|child",
-    "hospital": r"spital|hôpital|hospital|stationär",
-    "medicines": r"medikament|médicament|medicine|generik|générique",
+    "children": r"\bkind|\bching|\bchind|\bgoof|enfant|child|\bkids?\b",
+    "hospital": r"spital|krankenhaus|klinik|hôpital|clinique|hospital|stationär",
+    "medicines": r"medikament|médicament|medicine|medication|generik|générique|generic|originalpräparat|nachahmer|préparation originale",
     "maternity": r"schwanger|mutterschaft|geburt|enceinte|grossesse|maternité|pregnan|maternity",
     "vaccination": r"impf|vaccin",
     "screening": r"mammogra|darmkrebs|vorsorge|dépistage|screening",
@@ -132,9 +136,16 @@ OTHER_PERSON = re.compile(
     r"husband|wife|father|mother|son|daughter|spouse|partner|brother|sister|parents?)\b", re.I)
 WANTS_AMOUNT = re.compile(
     r"(wie ?viel|wieviel|wie viu|was) .{0,40}(zahl|bezahl|zale|koscht|kost)|was (muss|mues|muess) ich .{0,20}(zahl|bezahl)|"
+    r"übrig bleibt|bleibt .{0,20}(an mir|bei mir|für mich)|hängen ?bleibt|aus eigener tasche|à ma charge|out of (my )?pocket|"
     r"combien .{0,40}(pay|coût|dois)|qu'est-ce que je (dois|paie)|how much .{0,40}(pay|owe|cost)|what do i (have to |need to )?pay", re.I)
 PRICE = re.compile(r"koscht|kostet|choscht|kosten\b|coûte|coute|\bcosts?\b|preis|prix|price|costa", re.I)
 ALL_USED = re.compile(r"franchise[^.?!]{0,40}(erreicht|aufgebraucht|ufbrucht|ausgeschöpft|atteinte|épuisée|reached|used up)", re.I)
+# "can the deductible itself be insured?"
+INSURE_IT = re.compile(
+    r"(franchise|selbstbehalt|kostenbeteiligung|deductible|co-?payment|quote-part)[^.?!]{0,40}(versichern|versicherbar|versichert werden|absichern|"
+    r"\bassurer\b|être assurée?s?|be insured|\binsure\b)|"
+    r"(versicherung|zusatz\w*|assurance|insurance)[^.?!]{0,50}(franchise|selbstbehalt|quote-part|deductible|co-?payment)[^.?!]{0,30}"
+    r"(abnimmt|abnehmen|übernimmt|übernehmen|deckt|abdeckt|bezahlt|zahlt|couvr\w+|prend en charge|rembourse|covers?|pays?)", re.I)
 OWN_BILL = re.compile(r"rechnung|rächnig|rächnung|abrechnung|facture|décompte|\bbill\b|invoice|fattura", re.I)
 
 
@@ -149,7 +160,7 @@ def scan(text: str) -> set[str]:
     if emergency(t):
         out.add("emergency")
     for name, rx in (("medical", _MEDICAL), ("account", _ACCOUNT), ("recommend", _RECOMMEND), ("person", _PERSON),
-                     ("disagree", _DISAGREE), ("supplementary", _SUPPL), ("change", _CHANGE), ("repeat", _REPEAT),
+                     ("disagree", _DISAGREE), ("supplementary", _SUPPL), ("change", _CHANGE), ("repeat", _REPEAT), ("account_status", _ACCOUNT_STATUS),
                      ("simpler", _SIMPLER), ("shorter", _SHORTER), ("smalltalk", _SMALLTALK), ("bye", _BYE),
                      ("continue", _CONTINUE)):
         if rx.search(t):

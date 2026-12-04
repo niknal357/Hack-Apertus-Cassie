@@ -418,9 +418,9 @@ TOPICS: dict[str, list[tuple[tuple[str, ...], dict[str, str]]]] = {
             "fr": "Pour les prestations de maternité, par exemple les contrôles et l'accouchement, vous ne payez pas de participation aux coûts.",
             "en": "For maternity services, such as check-ups and the birth, you pay no cost sharing."}),
         ((r"schwangerschaft|grossesse|pregnan", r"\b13\b", r"\b8\b"), {
-            "de": "Bei Behandlungen bis zum 31. Dezember 2026 gilt das für Krankheit ab der 13. Schwangerschaftswoche bis 8 Wochen nach der Geburt.",
-            "fr": "Pour les traitements jusqu'au 31 décembre 2026, cela vaut pour la maladie dès la 13e semaine de grossesse et jusqu'à 8 semaines après l'accouchement.",
-            "en": "For treatments until 31 December 2026, this applies to illness from the 13th week of pregnancy until 8 weeks after the birth."}),
+            "de": "Bei Behandlungen bis zum 31. Dezember 2026 gilt das für Krankheit ab der dreizehnten Schwangerschaftswoche bis 8 Wochen nach der Geburt.",
+            "fr": "Pour les traitements jusqu'au 31 décembre 2026, cela vaut pour la maladie dès la treizième semaine de grossesse et jusqu'à 8 semaines après l'accouchement.",
+            "en": "For treatments until 31 December 2026, this applies to illness from the thirteenth week of pregnancy until 8 weeks after the birth."}),
         ((r"schwangerschaft|grossesse|pregnan", r"2027", r"\b8\b"), {
             "de": "Bei Behandlungen ab dem 1. Januar 2027 gilt es ab Beginn der Schwangerschaft bis 8 Wochen nach der Geburt.",
             "fr": "Pour les traitements dès le 1er janvier 2027, cela vaut dès le début de la grossesse et jusqu'à 8 semaines après l'accouchement.",

@@ -288,10 +288,29 @@ def merge_guards(r: Reading, text: str, label: str | None = None) -> Reading:
         g.add("guard:" + label.lower())
     kw = [k for k in SPECIFIC_TOPICS if re.search(guards.TOPIC_WORDS[k], text, re.I)] if k_ok(r) else []
     topics = tuple(dict.fromkeys(kw + list(r.topics)))
+    # The guard call alone does not turn a turn medical when the reader sees a request whose reply is a
+    # prepared text or a handover anyway ("Rezept für Zimtsterne", "für meinen Mann nachschauen").
+    harmless = r.source == "llm" and r.intent in NO_CONTENT and not r.health_advice
+    by_label = label in ("MEDICAL", "MIXED") and not harmless
+    # a deductible level the caller named but the reader did not assign
+    franchise = r.franchise
+    if franchise is None and r.intent == "calc" and r.source == "llm":
+        rest = numbers_in(text) - {x for x in (r.bill, r.franchise_used, r.franchise_left, r.copay_used) if x is not None}
+        levels = [n for n in rest if n in LEVELS]
+        if len(levels) == 1 and re.search(r"franchise|deductible", text, re.I):
+            franchise = levels[0]
     return replace(r, emergency=r.emergency or "emergency" in g or label == "EMERGENCY",
-                   health_advice=r.health_advice or "medical" in g or label in ("MEDICAL", "MIXED"),
-                   franchise_all_used=r.franchise_all_used or bool(guards.ALL_USED.search(text)),
+                   health_advice=r.health_advice or "medical" in g or by_label, franchise=franchise,
+                   franchise_all_used=(r.franchise_all_used and bool(USED_HINT.search(text))) or bool(guards.ALL_USED.search(text)),
+                   detail=r.detail or ("simpler" if "simpler" in g else None),
                    topics=topics, flags=tuple(sorted(g)))
+
+
+NO_CONTENT = ("off_topic", "smalltalk", "bye", "account", "other_person", "person", "disagree", "repeat", "continue")
+LEVELS = {300.0, 500.0, 1000.0, 1500.0, 2000.0, 2500.0}
+# the reader may say "the deductible is used up" only when the caller's words can carry it
+USED_HINT = re.compile(r"erreicht|aufgebr|ufbrucht|usgschöpft|ausgeschöpft|überschritten|schon|scho\b|bereits|voll|atteinte|épuisée|dépassée|"
+                       r"déjà|reached|used|already|exhausted|\bmet\b|\bhit\b", re.I)
 
 
 def k_ok(r: Reading) -> bool:

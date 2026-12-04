@@ -87,8 +87,8 @@ def _source_line(card: Any, lang: str) -> Sentence | None:
     if card is None or not card.title:
         return None
     title = card.title.strip().rstrip(".")
-    d = _date(card.as_of, lang)
-    table = texts.SOURCE_LINE_DATED if d else texts.SOURCE_LINE
+    d = ""  # the date is on the sources card; read aloud it is noise, and its digits are not amounts
+    table = texts.SOURCE_LINE
     return Sentence(table[texts.lang_of(lang)].format(title=title, date=d), source_ids=(card.id,), kind="source")
 
 
@@ -100,10 +100,23 @@ _WHAT_IF = re.compile(r"\b(und|was|aber) (wenn|wänn|falls)\b|\bet si\b|\bwhat i
                       r"\bi mean\b|korrigier|\bmais plutôt\b", re.I)  # a follow-up or a correction keeps the other figures
 
 
+_NOT_THAT = re.compile(r"(\d+(?:\.\d\d)?)[^\d.?!]{0,25}\b(?:nicht|nid|nöd|statt|anstatt|pas|not|instead of|au lieu de) (\d+(?:\.\d\d)?)|"
+                       r"\b(?:nicht|nid|nöd|pas|not) (\d+(?:\.\d\d)?)[^\d.?!]{0,25}\b(?:sondern|mais|but) (\d+(?:\.\d\d)?)", re.I)
+
+
 def merge_figures(st: State, r: Reading, text: str = "") -> Figures:
     """Figures for this turn: what the caller says now wins, then what they said before, then the profile."""
     old = st.figures
     what_if = bool(_WHAT_IF.search(text))
+    # "es sind 2500 und nicht 1000": the new number replaces the figure that had the old value
+    m = _NOT_THAT.search(text)
+    if m:
+        new, was = (float(m[1]), float(m[2])) if m[1] else (float(m[4]), float(m[3]))
+        from dataclasses import replace
+        if was == old.franchise and new != old.franchise:
+            r, what_if = replace(r, franchise=new, bill=None if r.bill == new else r.bill), True
+        elif was == old.bill and new != old.bill:
+            r, what_if = replace(r, bill=new, franchise=None if r.franchise == new else r.franchise), True
     keep_old = bool(st.open_question) or r.intent in ("calc", "repeat", "continue") or r.example == old.example
     if (r.example != old.example and (r.bill is not None or r.franchise is not None) and not st.open_question
             and not what_if):
@@ -425,6 +438,15 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
         return _handover(_fixed("account", lang), "account", "account")
     i = r.intent
     # cross-checks in code on the model's intent
+    if i in ("explain", "coverage", "supplementary", "calc", "off_topic", "unknown_fact") and guards.INSURE_IT.search(ctx.text):
+        i = "insure_franchise"
+    if i in ("explain", "calc", "account") and "account_status" in r.flags and st.profile is None:
+        i = "account"  # "how much of my deductible have I used?" needs the account
+    if i in ("explain", "coverage") and "change" in r.flags:
+        i = "change"
+    if (i == "explain" and r.detail in ("simpler", "shorter") and not r.topics and r.bill is None and r.franchise is None
+            and (st.last_answer or st.unheard)):
+        i = "repeat"  # "I can't follow, simpler please" is about the last answer
     if i == "other_person" and not guards.OTHER_PERSON.search(ctx.text):
         i = "explain"
     if i in ("explain", "coverage") and r.bill is not None and r.franchise is not None:
@@ -436,7 +458,8 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
             and not guards.OWN_BILL.search(ctx.text) and guards.PRICE.search(ctx.text)):
         per_day = "hospital" in r.topics and re.search(r"pro tag|par jour|per day|\btage?\b|jours?\b|days?\b", ctx.text, re.I)
         i = "explain" if per_day else "unknown_fact"
-    if i == "coverage" and r.topics and re.search(texts._FR + "|" + texts._SB + "|kostenbeteiligung|participation", ctx.text, re.I):
+    if i == "coverage" and r.topics and re.search(texts._FR + "|" + texts._SB + "|kostenbeteiligung|participation|"
+                                                  + guards.TOPIC_WORDS["copayment"], ctx.text, re.I):
         i = "explain"  # "do I pay the deductible for X" is a cost-sharing rule, not a coverage decision  # a price question, not a bill to split
 
     # the caller takes up an offer ("ja, bitte")
@@ -458,7 +481,14 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
     if i == "insure_franchise":
         return Plan("fixed", _fixed("insure_franchise", lang), route="insure_franchise")
     if i == "recommend":
-        return Plan("factors", _fixed("factors", lang), route="factors", offer="compare")
+        out = _fixed("factors", lang)
+        extra, cards, _ = topic_sentences(["levels"], ctx, 1)  # the levels there are, with their source
+        p = Plan("factors", out[:1] + extra + out[1:], route="factors", offer="compare")
+        for c in cards:
+            p.allowed |= checker.numbers(f"{c.title}\n{c.text}")
+        if cards:
+            p.cards.append(_sources_card(cards))
+        return p
     if i == "change":
         if _MODEL_Q.search(ctx.text):
             return _handover(_fixed("handover_special", lang), "out_of_scope", "change.model", "change of insurance model")
