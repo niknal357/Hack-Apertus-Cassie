@@ -147,6 +147,9 @@ class RateLimiter(Protocol):
     def cooldown_left(self) -> float:
         """Seconds of 429 cooldown still to run (0 when none). RPM spacing does not count."""
 
+    # Optional: `try_slot() -> float`, claim a start now and return 0, or return the seconds to wait and claim
+    # nothing. With it a gateway claims the start only once it holds a concurrency slot (see Gateway.acquire).
+
 
 class LocalRateLimiter:
     """Today's behaviour: RPM spacing and Retry-After cooldown for this process only."""
@@ -156,16 +159,20 @@ class LocalRateLimiter:
         self._next_slot = 0.0  # earliest start from RPM spacing
         self._cooldown_until = 0.0  # earliest start after a 429
 
+    def try_slot(self) -> float:
+        """Claim a start now if one is free and return 0; else return the seconds until one may be free and
+        claim nothing. No lock needed: check and update happen without an await in between."""
+        now = time.monotonic()
+        start = max(self._next_slot, self._cooldown_until)
+        if start <= now:
+            if self.rpm:
+                self._next_slot = now + 60.0 / self.rpm
+            return 0.0
+        return start - now
+
     async def wait_slot(self) -> None:
-        # no lock needed: check and update happen without an await in between
-        while True:
-            now = time.monotonic()
-            start = max(self._next_slot, self._cooldown_until)
-            if start <= now:
-                if self.rpm:
-                    self._next_slot = now + 60.0 / self.rpm
-                return
-            await asyncio.sleep(start - now)  # re-check: a 429 may have pushed the cooldown further
+        while (wait := self.try_slot()) > 0:
+            await asyncio.sleep(wait)  # re-check: a 429 may have pushed the cooldown further
 
     def push_back(self, seconds: float) -> None:
         self._cooldown_until = max(self._cooldown_until, time.monotonic() + seconds)
@@ -217,17 +224,25 @@ class Gateway:
         return self.limiter.cooldown_left() > 0
 
     async def acquire(self) -> None:
-        """Wait for a rate-limit slot, then take a concurrency slot. The concurrency slot is never held while
-        waiting on the limiter: if a 429 cooldown started while this call queued, it is given back first."""
+        """Take a concurrency slot and a rate-limit start together. The concurrency slot is never held while
+        waiting on the limiter. With a limiter that has `try_slot`, the start is claimed only once the
+        concurrency slot is held: a call that queued for the slot then still keeps the RPM spacing when it
+        frees. Without it (a shared limiter): wait for the start first, then queue for the slot, and give the
+        slot back if a 429 cooldown started meanwhile."""
         self._ensure()
-        assert self._sem is not None
+        assert self._sem is not None and self.limiter is not None
+        try_slot = getattr(self.limiter, "try_slot", None)
         while True:
-            await self.wait_slot()
+            if try_slot is None:
+                await self.wait_slot()
             await self._sem.acquire()
-            if not self.cooling():
+            wait = 0.0 if try_slot is None else try_slot()
+            if wait <= 0 and (try_slot is not None or not self.cooling()):
                 self.in_use += 1
                 return
             self._sem.release()
+            if wait > 0:
+                await asyncio.sleep(wait)  # without the slot; then queue again and re-check
 
     def release(self) -> None:
         assert self._sem is not None
@@ -435,7 +450,7 @@ class GatewayLLM:
         for gw in self._candidates(route):
             body = {"model": gw.models[route], "messages": messages, "stream": False, **opts}
             for attempt in range(self.retries + 1):
-                await gw.acquire()  # rate-limit wait first, without holding a concurrency slot
+                await gw.acquire()  # concurrency slot and rate-limit start; no slot held while waiting
                 t0 = time.monotonic()
                 try:
                     r = await self._http().post(gw.base_url + "/chat/completions", headers=self._headers(gw),
@@ -482,7 +497,7 @@ class GatewayLLM:
         for gw in self._candidates(route):
             body = {"model": gw.models[route], "messages": messages, "stream": True, **opts}
             for attempt in range(self.retries + 1):
-                await gw.acquire()  # rate-limit wait first, without holding a concurrency slot
+                await gw.acquire()  # concurrency slot and rate-limit start; no slot held while waiting
                 yielded = False
                 delay: float | None = None  # back-off before the next attempt, slept without the slot
                 try:
