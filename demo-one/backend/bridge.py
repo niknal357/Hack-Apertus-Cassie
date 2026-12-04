@@ -49,7 +49,7 @@ Card mapping (harness `Card.kind` -> demo-one card `type`)
 |---|---|---|
 | `cost_split` | `cost_split` + `progress` | total = bill; parts = franchise_part (franchise), copay (copay), hospital (other, if > 0), insurer (insurer); note = "Sie zahlen: CHF patient"; progress = franchise used after the bill / franchise, co-payment used after / cap |
 | `calc_steps` | `flow` | nodes Franchise -> Selbstbehalt -> (Spitalbeitrag) -> CSS with the step values |
-| `sources` | `sources` | one short item per source: "KVG Art. 64", "KVV Art. 103", "BAG" (from the title) |
+| `sources` | `sources` | one short item per source: "KVG Art. 64", "KVV Art. 103" (from the title), else its publisher "BAG", "CSS" (from the address), with the `url` of its page where the source has one |
 | `deadline` | `key_facts` | lower franchise: notice by 30.11.; higher franchise: notice by 31.12. |
 | `compare` | `line_chart` | x = franchise levels; series "Sie zahlen" (patient) and "CSS übernimmt" (insurer) for the same bill |
 | `profile` | `progress` | franchise used / franchise, co-payment used / cap, for the profile's year |
@@ -86,6 +86,7 @@ import io
 import json
 import os
 import re
+from urllib.parse import urlsplit
 import sys
 import threading
 import time
@@ -296,6 +297,47 @@ def short_source(title: str) -> str:
     return head if len(head) <= 40 else head[:38].rstrip() + " …"
 
 
+# Who publishes what is read at an address: the name the screen shows for a source whose title is a topic
+# ("Was ist der Selbstbehalt?") and not a law ("... (KVG) Art. 64").
+_PUBLISHERS = (("priminfo.admin.ch", "priminfo.admin.ch"), ("bag.admin.ch", "BAG"), ("fedlex.admin.ch", "Fedlex"),
+               ("css.ch", "CSS"), ("ch.ch", "ch.ch"), ("fmh.ch", "FMH"))
+# The laws on fedlex.admin.ch by their place in the collection: each is a source of its own, with its own page.
+_LAWS = (("/eli/cc/1995/1328_1328_1328/", "KVG"), ("/eli/cc/1995/3867_3867_3867/", "KVV"),
+         ("/eli/cc/1995/4964_4964_4964/", "KLV"))
+
+
+def source_name(title: str, url=None) -> str:
+    """The few words a source is shown as: the law and its article if the title names one, else the law or the
+    publisher its address belongs to, else the start of the title."""
+    t = title.strip() if isinstance(title, str) else ""
+    if re.search(r"\(([A-Z][A-Za-z]{1,6})\)", t) or re.match(r"[A-Z][A-Za-z]{1,6} (?:Art\.|art\.)\s?\d", t):
+        return short_source(t)
+    try:
+        parts = urlsplit(web_link(url) or "")
+        host, path = (parts.hostname or "").lower(), parts.path
+    except ValueError:
+        host, path = "", ""
+    for domain, name in _PUBLISHERS:
+        if host == domain or host.endswith("." + domain):
+            if name == "Fedlex":
+                return next((law for mark, law in _LAWS if path.startswith(mark)), name)
+            return name
+    return short_source(t)
+
+
+def web_link(url) -> str | None:
+    """The address of a source if it is a web page the screen can link to, else None (a file in the repo, nothing)."""
+    u = url.strip() if isinstance(url, str) else ""
+    if not re.match(r"https?://", u, re.I) or re.search(r"\s", u):
+        return None
+    try:
+        parts = urlsplit(u)
+        host, _ = parts.hostname or "", parts.port  # a port that is none raises here
+    except ValueError:
+        return None
+    return u if "." in host.strip(".") else None
+
+
 def map_card(kind: str, data: dict, lang: str = "de") -> list[dict]:
     """One harness `Card` -> zero or more demo-one stage cards (protocol.md 'Pictures')."""
     t = _T.get(lang, _T["de"])
@@ -328,13 +370,15 @@ def map_card(kind: str, data: dict, lang: str = "de") -> list[dict]:
         nodes.append(dict(label=t["ins"], value=_chf(val.get("insurer")), kind="insurer"))
         return [dict(type="flow", title=t["flow"], nodes=nodes[:4])]
     if kind == "sources":
-        items, seen = [], set()
+        pages: dict[str, str | None] = {}  # name -> its page; named twice, the first page it gives is its link
         for s in d.get("sources") or []:
-            name = short_source(str(s.get("title", "")))
-            if name and name not in seen:
-                seen.add(name)
-                items.append(dict(title=name))
-        return [dict(type="sources", title=t["src"], items=items[:3])] if items else []
+            if not isinstance(s, dict):
+                continue
+            name = source_name(s.get("title"), s.get("url"))
+            if name:
+                pages[name] = pages.get(name) or web_link(s.get("url"))
+        items = [dict(title=n, url=u) if u else dict(title=n) for n, u in list(pages.items())[:3]]
+        return [dict(type="sources", title=t["src"], items=items)] if items else []
     if kind == "deadline":
         facts = []
         for key in ("lower", "higher"):
@@ -890,11 +934,6 @@ class DialectVoice:
                 return Rendered(text, None, 0.0, "tts_error")
         return Rendered(text, wav, wav_duration(wav), source, numbers_ok=source != "fallback")
 
-    def _render_sync(self, text_de: str, lang: str, dialect: str, allow_fallback: bool = True) -> Rendered:
-        if lang != "de":
-            return Rendered(text_de, None, 0.0, "no_voice")
-        return self._voice_sync(*self._words_sync(text_de, lang, dialect, allow_fallback), dialect)
-
     async def render(self, text_de: str, lang: str, dialect: str, allow_fallback: bool = True) -> Rendered:
         """Two stages. Translation runs one sentence at a time in arrival order (asyncio.Lock is FIFO), so
         sentence 1 never waits behind sentence 3 at the gateway; Piper for sentence N overlaps the
@@ -1042,6 +1081,14 @@ def fixed_intro(sentences: list[str], dialect: str) -> list[str] | None:
 
 class HarnessEngine:
     """Implements the Engine interface of docs/fast-voice-plan.md on top of `css_harness`."""
+
+    def caption(self, text: str) -> str:
+        """The caller's words as the screen shows them, cleaned the way the harness cleans its own input
+        (`css_harness.sanitize`: personal numbers, IBANs and birth dates removed, also a number that follows one),
+        so the screen never shows what the harness itself does not keep."""
+        from css_harness import sanitize
+        had_id = bool(getattr(getattr(self.session, "state", None), "had_id", False))
+        return sanitize.clean(text, after_number=had_id).text
 
     def __init__(self, send: SEND, *, dialect: str = DEFAULT_DIALECT, lang: str = "de",
                  profile_token: str | None = None, session_factory: Callable[..., Any] | None = None,

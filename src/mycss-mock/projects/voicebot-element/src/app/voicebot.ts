@@ -20,6 +20,7 @@ import {
   type Assistant,
   type Turn,
   GenUi,
+  SOURCE_LINKS,
   TEXTS as SAID,
   httpAssistant,
   lastingStep,
@@ -48,7 +49,8 @@ import {
   markAt,
   CAPTION_LINGER_SECONDS,
 } from './speech/spoken-line';
-import { figureForCards } from './live/cards';
+import { LIVE_CAPTION_WORDS, spokenCaption } from './live/captions';
+import { type ShownSource, figureForCards, sourcesOf, sourcesWord } from './live/cards';
 import { VoiceSessionService } from './live/voice-session.service';
 import { serviceAddress } from './live/service-address';
 import { WELCOME } from './speech/welcome';
@@ -77,8 +79,6 @@ interface Texts {
   starters: readonly string[];
 }
 
-/** Live: the most words of a caption, as with the recorded voice. */
-const LIVE_CAPTION_WORDS = 3;
 /** Live: how long the check for a voice service may take before the recorded welcome plays instead. */
 const LIVE_PROBE_MS = 1200;
 
@@ -362,6 +362,22 @@ export class Voicebot {
   protected readonly chips = signal<{ question: string; options: string[] } | null>(null);
   /** What the amounts on the screen assume, where the customer has not said it. */
   protected readonly note = signal('');
+  /** The sources of the answer that was said last, by name. */
+  private readonly named = signal<readonly string[]>([]);
+  /** Where the answer on the screen comes from: each source by name, with its page to open. */
+  protected readonly sources = computed<ShownSource[]>(() =>
+    this.isLive()
+      ? sourcesOf(this.session.visibleCards())
+      : this.named().map((name) => {
+          const url = SOURCE_LINKS[name];
+          return url ? { name, url } : { name };
+        }),
+  );
+  /** The word before them: live, the one the service sends in the language of the conversation. */
+  protected readonly sourceWord = computed(
+    () =>
+      (this.isLive() && sourcesWord(this.session.visibleCards())) || SAID[this.current()].source,
+  );
   /** The whole answer in words, announced to screen readers. */
   protected readonly answer = signal<{ text: string; lang: string; again?: boolean } | null>(null);
   /** Where the words are shown: the focus goes here when the button that had it is taken away. */
@@ -389,9 +405,9 @@ export class Voicebot {
     () => this.isLive() && !this.muted() && this.session.isUserSpeaking(),
   );
   /**
-   * Live: it is the customer's turn for the first time. The notice is over, nothing has been
-   * asked and nothing is on the screen: a line says that one can just talk, and a few first
-   * questions can be pressed. Gone for good with the first question.
+   * Live: it is the customer's turn for the first time. The greeting is over, nothing has been
+   * asked and nothing is on the screen: a line says that one can just talk (see `notice`), and
+   * a few first questions can be pressed. Gone for good with the first question.
    */
   protected readonly invites = computed(
     () =>
@@ -413,45 +429,46 @@ export class Voicebot {
   });
   /** Live: which three words of the service's greeting are being said. */
   private readonly introChunk = signal(0);
-  /** Live: the words being said right now, at most three, or what the customer said. */
+  /**
+   * Live: the assistant's words being said right now, at most three. Never what the customer
+   * said, and never a word about the connection or the microphone (see `notice`).
+   */
   private readonly liveCaptions = computed<Cue[]>(() => {
-    if (this.session.started() && !this.session.connected()) {
-      return [{ at: -3, text: this.text().offline }];
+    const spoken = spokenCaption(
+      this.session.captionState(),
+      this.session.orbState() === 'speaking',
+    );
+    if (spoken) return [spoken];
+    // Her greeting, once its sound has started.
+    if (this.session.introPhase() === 'centered' && this.session.introAudioMs() !== null) {
+      const words = this.session.introText().split(/\s+/).filter(Boolean);
+      if (words.length) {
+        const chunk = Math.min(this.introChunk(), Math.ceil(words.length / LIVE_CAPTION_WORDS) - 1);
+        const start = chunk * LIVE_CAPTION_WORDS;
+        return [
+          { at: 1e6 + chunk, text: words.slice(start, start + LIVE_CAPTION_WORDS).join(' ') },
+        ];
+      }
     }
-    // The service's own error texts are long and in German: the strip says it short.
+    return [];
+  });
+  /**
+   * Live: a word from the screen that is not Cassie's speech: no connection, no microphone,
+   * something went wrong, or the invitation to ask a first question. It is shown lower than the captions, below the orb in its resting
+   * place, and the orb stays where it is. Not while Cassie is speaking: her words come first.
+   */
+  protected readonly notice = computed<string>(() => {
+    if (!this.isLive() || this.liveCaptions().length) return '';
+    // Nor while the orb moves up for her greeting: it would show for a moment and go again.
+    if (this.session.introPhase() === 'centered') return '';
+    if (this.session.started() && !this.session.connected()) return this.text().offline;
+    // The service's own error texts are long and in German: the screen says it short.
     if (this.session.lastError()) {
       const noMic = this.session.started() && !this.session.micAvailable();
-      return [{ at: noMic ? -4 : -5, text: noMic ? this.text().noMic : this.text().failed }];
+      return noMic ? this.text().noMic : this.text().failed;
     }
-    if (this.session.introPhase() === 'centered') {
-      const words = this.session.introText().split(/\s+/).filter(Boolean);
-      const ms = this.session.introAudioMs();
-      if (!words.length || ms === null) return [];
-      const chunk = Math.min(this.introChunk(), Math.ceil(words.length / LIVE_CAPTION_WORDS) - 1);
-      const start = chunk * LIVE_CAPTION_WORDS;
-      return [{ at: 1e6 + chunk, text: words.slice(start, start + LIVE_CAPTION_WORDS).join(' ') }];
-    }
-    const state = this.session.captionState();
-    if (state.role === 'user') {
-      const said = state.userText.split(/\s+/).filter(Boolean);
-      return said.length
-        ? [{ at: state.resetKey * 1000 - 1, text: said.slice(-LIVE_CAPTION_WORDS * 2).join(' ') }]
-        : [];
-    }
-    if (state.role !== 'assistant' || this.session.orbState() !== 'speaking') return [];
-    const at = state.words.findIndex((word) => word.id === state.activeWordId);
-    if (at < 0) return [];
-    const chunk = Math.floor(at / LIVE_CAPTION_WORDS);
-    const start = chunk * LIVE_CAPTION_WORDS;
-    return [
-      {
-        at: state.resetKey * 1000 + chunk,
-        text: state.words
-          .slice(start, start + LIVE_CAPTION_WORDS)
-          .map((word) => word.text)
-          .join(' '),
-      },
-    ];
+    // Her turn is over and the customer's first one begins: one can just talk.
+    return this.invites() ? this.text().invite : '';
   });
 
   private readonly genui = new GenUi(toLocale(this.locale()));
@@ -490,13 +507,15 @@ export class Voicebot {
       const state = this.session.orbState();
       // Thinking: the orb stirs by itself. Speaking and listening: it follows the sound.
       this.speaking.set(state === 'thinking');
-      // The orb rises to make room whenever there are words or a figure to show below it.
+      // The orb rises to make room whenever Cassie's words or a figure are shown below it.
+      // Before the greeting it rises first: the greeting is announced a moment before it is said.
+      // For a word that is not hers (the press that starts her, no microphone, no connection)
+      // it stays in the middle: that word is shown lower down.
       this.answering.set(
         state === 'speaking' ||
+          this.session.introPhase() === 'centered' ||
           this.liveFigure() !== null ||
-          this.liveCaptions().length > 0 ||
-          this.needsTap() ||
-          this.invites(),
+          this.liveCaptions().length > 0,
       );
       this.muted.set(this.session.muted());
     });
@@ -522,7 +541,11 @@ export class Voicebot {
         frame = requestAnimationFrame(tick);
       };
       tick();
-      onCleanup(() => cancelAnimationFrame(frame));
+      onCleanup(() => {
+        cancelAnimationFrame(frame);
+        // The next greeting starts at its first words.
+        this.introChunk.set(0);
+      });
     });
 
     // The assistant answers in the language of the screen unless the question tells another.
@@ -567,6 +590,9 @@ export class Voicebot {
     ) {
       if (opening !== this.question || this.probing.signal.aborted) return;
       this.session.serviceUrl = this.serviceUrl();
+      // As with the recorded welcome: the orb forms, moves up, and only then Cassie greets.
+      this.session.introNotBefore = began + GREETS_AT_MS;
+      this.session.introLeadMs = RISE_SECONDS * 1000;
       this.goLive();
       return;
     }
@@ -610,7 +636,20 @@ export class Voicebot {
    */
   protected tapStage(event: Event): void {
     if (!this.isLive()) return;
-    if (event.composedPath().some((node) => node instanceof HTMLButtonElement)) return;
+    // A press on a button is that control's own; so is one on the line of sources, where a
+    // finger that just misses a small link must not cut the answer off.
+    if (
+      event
+        .composedPath()
+        .some(
+          (node) =>
+            node instanceof HTMLButtonElement ||
+            node instanceof HTMLAnchorElement ||
+            (node instanceof HTMLElement && node.classList.contains('sources')),
+        )
+    ) {
+      return;
+    }
     if (this.needsTap()) {
       this.startLive();
       return;
@@ -789,6 +828,7 @@ export class Voicebot {
         : pacedLine(words, turn.lang, steps, turn.say.length, anchors));
     this.chips.set(null);
     this.note.set(turn.note ?? '');
+    this.named.set(turn.sources ?? []);
     // Announced is what is said: the recording's words where a recording speaks.
     if (voice) this.announce(voice.line.text, voice.line.lang);
     else if (words) this.announce(words, turn.lang);
@@ -918,6 +958,7 @@ export class Voicebot {
     this.asked.set('');
     this.chips.set(null);
     this.note.set('');
+    this.named.set([]);
     this.answer.set(null);
     this.answering.set(false);
   }

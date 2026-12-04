@@ -33,7 +33,7 @@ def test_cap_reached_and_children():
 
 def test_hospital_days_and_rappen():
     s = split(1005, 300, hospital_days=2)
-    assert s.copay == 70.5 and s.hospital == 30 and s.patient == 400.5 and s.insurer == 634.5
+    assert s.copay == 70.5 and s.hospital == 30 and s.patient == 400.5 and s.insurer == 604.5
 
 
 def test_child_rules():
