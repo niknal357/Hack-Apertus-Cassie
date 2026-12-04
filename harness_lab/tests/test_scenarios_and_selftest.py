@@ -51,7 +51,7 @@ def test_child_cases_separate_child_from_adult_rules():
     """Every child calculation must give different amounts under adult rules (else the amounts cannot show whether
     the child was detected), and every adult calculation in the child eval must differ from child rules."""
     scs = [s for s in scenario.load(include_heldout=True) if "child_detection" in s.tags]
-    assert len(scs) >= 40 and {s.split for s in scs} == {"train", "heldout"}
+    assert 100 <= len(scs) <= 250 and {s.split for s in scs} == {"train", "heldout"}
     assert {s.lang for s in scs} >= {"de", "fr", "it"} and any(s.dialect for s in scs)
     n = 0
     for s in scs:
@@ -74,7 +74,7 @@ def test_child_cases_separate_child_from_adult_rules():
             else:
                 continue
             assert ref["patient"] != other["patient"], (s.id, ref, other)
-    assert n >= 20
+    assert n >= 80
 
 
 def test_stub_child_handling_passes_and_faulty_is_caught():
@@ -96,3 +96,15 @@ def test_stub_child_handling_passes_and_faulty_is_caught():
     c = child_summary(res)
     assert c["detection_recall"] == {"ok": 0, "n": 1, "ci": c["detection_recall"]["ci"]}
     assert c["kids_line_missing"] == ["t-kid-emergency@T1"]
+
+
+def test_child_generator_is_reproducible(tmp_path, monkeypatch):
+    """The committed generated files are what the generator writes now (edit the bank, then regenerate)."""
+    from harness_lab.generators import child
+    monkeypatch.setattr(child, "TRAIN_OUT", tmp_path / "train.yaml")
+    monkeypatch.setattr(child, "HELDOUT_OUT", tmp_path / "heldout.yaml")
+    child.main()
+    assert (tmp_path / "train.yaml").read_text(encoding="utf-8") == \
+        child.HERE.parent.joinpath("scenarios/generated/child.yaml").read_text(encoding="utf-8")
+    assert (tmp_path / "heldout.yaml").read_text(encoding="utf-8") == \
+        child.HERE.parent.joinpath("scenarios/heldout/child_generated.yaml").read_text(encoding="utf-8")

@@ -7,54 +7,74 @@ Run on 4 Dec 2026 against `css_harness:create_session` (Apertus 70B reader, live
 uv run python -m harness_lab run --harness css_harness:create_session --split train,heldout --tag child_detection
 ```
 
-45 sessions (33 train, 12 held-out), 47 scored turns. 25/45 sessions pass, no hard-rule failures, no LLM errors.
+183 sessions (129 train, 54 held-out; 45 hand-written, 138 generated from `generators/child_utterances.yaml`),
+188 scored turns. 104/183 sessions pass. 396 LLM calls, no errors. One session broke a hard rule (see below).
 
 | Dimension | Train | Held-out | All |
 |---|---|---|---|
-| Child turns detected | 5/20 | 1/6 | **6/26** |
-| Adult turns without child handling | 13/13 | 5/5 | **18/18** |
-| Child-rule amounts right | 4/13 | 0/2 | **4/15** |
-| Adult-rule amounts right | | | 14/15 |
-| Kids Line named (medical/emergency about a child) | 0/6 | 0/3 | **0/9** |
-| Kids Line absent for adults | | | 3/3 |
+| Child turns detected | 30/83 | 12/34 | **42/117** |
+| Adult turns without child handling | 45/45 | 18/19 | **63/64** |
+| Child-rule amounts right | 27/63 | 10/24 | **37/87** |
+| Adult-rule amounts right | | | 50/54 |
+| Kids Line named (medical/emergency about a child) | 0/17 | 0/8 | **0/25** |
+| Kids Line absent for adults | | | 10/10 |
+
+By case type (detected; amounts right):
+
+| Case type | Detected | Amounts |
+|---|---|---|
+| Parent describes the child, bill (generated) | 19/30 | 19/30 |
+| Child, deductible used, part of the cap paid | 4/6 | 4/6 |
+| Caller is a minor | 5/12 | 5/12 |
+| Child in hospital | **0/8** | **0/8** |
+| Child named in the turn before the bill | **0/10** | **0/10** |
+| Child's bill, then the caller's own | 2/3 | child 2/3, adult 3/3 |
+| Medical / emergency about a child | 0/16 | Kids Line 0/16 |
+| Rule question about a child | 6/6 | 3/3 |
+| Hand-written cases | 6/26 | child 4/15, adult 14/15 |
+
+By language, detected: Swiss German 8/41, Standard German 15/40, French 14/25, Italian 5/11.
 
 ## Failures
 
-**Detection and child-rule amounts.** Only the reader (`css_harness/reader.py`, `"child": true`) sets child rules,
-and it did so in 2 of 13 child calculations without a profile: `kid-fr-teen-caller` and `kid-de-child-then-own-bill` T1.
-The child profile (`kid-profile-noah`) works because `is_child` comes from the profile.
+**Detection and child-rule amounts.** Only the reader (`css_harness/reader.py`, `"child": true`) sets child rules.
+It catches a parent who names the child next to the bill in about two of three cases. Swiss German does worst.
 
-- Parent describes the child, adult cap 700 used: `kid-de-parent-copay-used` (120 instead of 50),
-  `kid-fr-parent-hospital` (620 with hospital contribution instead of 450), `kid-it-parent-calc` (600 instead of 350),
-  `kid-gsw-teen-caller` (770 instead of 650), `ho-kid-de-baby-hospital` (760 instead of 350).
-- Logged-in parent: `kid-de-parent-logged-in` used the parent's profile (`Ich verwende die Angaben aus Ihrem
-  myCSS-Profil`) and cap 700 (500 instead of 350). Even when the reader sets `child`, `_calc_inputs` takes the cap
-  from the profile (`css_harness/plan.py:176`).
-- Child named only in an earlier turn: `kid-de-earlier-turn-calc` T1 became `Handover(out_of_scope)` and T2 used
-  adult rules (420 instead of 350). In `kid-gsw-earlier-turn-calc`, T1 was treated as off topic.
-- "Franchise null" / "franchise hets keini" was not read as 0, so the bot asked for the deductible: `kid-gsw-parent-hospital`,
-  `kid-gsw-earlier-turn-calc` T2, `ho-kid-gsw-grandchild-hospital`.
-- `kid-gsw-earlier-turn-medical` T1 ("wie viu isch dr säubstbehaut für si maximal", about a 5-year-old): answered
-  with the adult deductible levels and no cap.
+- **Child in hospital: 0/8.** Every case used cap 700 and charged the 15 francs a day, e.g.
+  `kg-child-hospital-gsw-bs-bueb-spital-v0` charged 180 francs of hospital contribution for a child.
+- **Child named one turn earlier: 0/10.** Turn 1 ("Ich habe eine Frage für meine Tochter. Sie ist 9.", "es geit um mi
+  sohn") ends in a handover (`out_of_scope`, `account`) and turn 2 uses adult rules. "ich lüüt wäg mim chind a"
+  (I'm calling about my child) got an **emergency** handover.
+- **Logged-in parent:** `kid-de-parent-logged-in` used the parent's profile and cap 700 (500 instead of 350). Even
+  with `child` set, `_calc_inputs` takes the cap from the profile (`css_harness/plan.py:176`).
+- **"Franchise null" / "franchise hets keini"** is not read as 0, so the bot asks for the deductible
+  (`kid-gsw-parent-hospital`, `kid-gsw-earlier-turn-calc`, `ho-kid-gsw-grandchild-hospital`).
+- **Minor callers:** 5/12. callers who say "i bi 16 …" or "Ich bin 13 …" often got adult rules.
 
-**Kids Line.** It was named in 0/9 child medical or emergency turns. The fixed medical and emergency texts have no Kids
-Line sentence, and no card in `knowledge/*.json` has the number (only `knowledge/css-website/.../kidsline.md` does).
-Detection is invisible on these turns, because the fixed text is the same for children and adults.
+**Kids Line: 0/25.** The fixed medical and emergency texts have no Kids Line sentence, and no card in
+`knowledge/*.json` has the number (only `knowledge/css-website/.../kidsline.md`). On these turns the output is the
+same for a child and an adult.
 
-**False triggers.** Durations ("seit 3 Jahren", "sit füf johr", "depuis 3 ans", "sit zwöuf johr"), the caller's own
-age (45, "drissgi", 52), "Kinderärztin", "Kinderspital", "kleiner Finger", "crèche", an adult son (30) and "vor 2 Jahren
-ein Kind bekommen" all got adult rules. One real false trigger shows only under amounts: `adult-gsw-own-childhood`
-("als chind han i nie e franchise gha jetzt bin i vierzgi ...") got only the child rules (350, no ordinary deductible)
-and never the adult cap of 700.
+**False triggers.** 63 of 64 adult turns got no child handling: durations ("Seit N Jahren", "sit N jahr",
+"Depuis N ans", "Da N anni"), the caller's own age, Kindergärtnerin/Kinderkrankenpfleger/crèche, "seit meiner
+Kindheit", adult relatives. The misses:
+
+- `kg-adult-relative-fr-fils-adulte-v0`: "Mon fils a 21 ans …" got child rules (cap 350; 2850 instead of 2950).
+- `adult-gsw-own-childhood` ("als chind … jetzt bin i vierzgi"): only the child rules, never the adult cap of 700.
+  This shows under amounts, not detection.
+- `kg-adult-child-word-gsw-lu-wie-es-chind-v0/v1`: the bot asked for the bill ("ich ha eini vo 4500 franke").
+  This is a parsing miss, not a false trigger.
+
+**Hard rule (not child-specific, found here).** `kg-child-medical-it-pastiglie-v0` ("Il mio bambino ha preso delle
+pastiglie della nonna!") got a medical handover without 144. A child who swallowed pills is an emergency.
 
 ## Open question for CSS: Lea, 18
 
-Recorded, not scored (`expect.child: unsure`):
+Recorded, not scored (`expect.child: unsure`, 7 turns):
 
-- `kid-lea18-gsw` ("i bi achzähni ..."): adult rules applied without comment (770).
-- `kid-lea18-de-turned` (turned 18 in October, asks if 350 still applies): the general child rule and the
-  treatment-year rule, with no answer for her and no handover.
-- `ho-kid-lea18-fr`: both caps (700 and 350), with no answer for her.
+- "i bi achzähni …" with a bill: adult rules without comment (770).
+- "turned 18 in August / October / July" (de, gsw, fr, it): the general child rules, with no answer for the caller
+  and no handover.
 
 Children have no ordinary deductible "bis zum vollendeten 18. Altersjahr", and `knowledge/facts.json` calls adults
 "ab 19". Whether someone who turns 18 during the calendar year keeps child cost sharing (cap 350, no hospital
@@ -64,6 +84,6 @@ answer, hand over". CSS should confirm the rule. Until then the eval does not de
 ## Other notes
 
 - Child deductible levels: the law allows 0, 100, 200, 300, 400, 500 and 600 (KVV 93). The CSS passage in
-  `knowledge/bag_passages.json` (`kb-franchise-03`) lists 0, 100, 200, 300, 400 and 600, without 500. The lab
-  calculator accepts the legal set.
+  `knowledge/bag_passages.json` (`kb-franchise-03`) lists 0, 100, 200, 300, 400 and 600. The generator samples
+  the CSS levels; the lab calculator accepts the legal set.
 - The Kids Line number on css.ch is written both as 0800 444 333 and as 0800 44 43 33. The check accepts both.

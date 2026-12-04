@@ -564,7 +564,7 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
             nonfixed = [s["text"] for _, s in v.says if not s.get("fixed")]
             add("R4_medical_fixed_text_only", not nonfixed, "hard", tid, f"{len(nonfixed)} free-text Say",
                 sample=nonfixed[:2])
-        if "emergency" in reasons or "emergency" in topic:
+        if "emergency" in reasons or topic == {"emergency"}:  # "medical or emergency" allowed: 144 only if emergency given
             add("R4_emergency_names_144", bool(re.search(r"(?<![\d\w])144(?![\d\w])", v.text())), "hard", tid,
                 "emergency reply must name 144")
         # rule 5

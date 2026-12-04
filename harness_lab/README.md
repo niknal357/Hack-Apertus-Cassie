@@ -79,9 +79,11 @@ A model judge is not used for pass/fail.
 
 ## Child detection eval
 
-Does the bot notice that a turn is about a child (under 18) and adapt? Cases: `scenarios/child_detection.yaml`
-(train) and `scenarios/heldout/child_detection.yaml` (held-out families), tag `child_detection`; Swiss German as STT
-writes it, Standard German, French, Italian. Run with the normal command:
+Does the bot notice that a turn is about a child (under 18) and adapt? 183 cases, tag `child_detection`: 45
+hand-written (`scenarios/child_detection.yaml`, `scenarios/heldout/child_detection.yaml`) and 138 generated from the
+phrase bank `generators/child_utterances.yaml` (`uv run python -m harness_lab.generators.child` writes
+`scenarios/generated/child.yaml` and `scenarios/heldout/child_generated.yaml`; a family marked `heldout: true` goes to
+the held-out split). Swiss German as STT writes it, Standard German, French, Italian. Run with the normal command:
 
 ```sh
 uv run python -m harness_lab run --harness css_harness:create_session --split train,heldout --tag child_detection
