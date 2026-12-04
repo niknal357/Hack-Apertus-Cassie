@@ -24,6 +24,9 @@ import tools.jackson.databind.node.ObjectNode;
  * <p>The answer is the pipeline's own health (models, speech-to-text, engine) with {@code "backend": "java"}
  * added, so the page sees what it saw when it asked the pipeline directly. Without a pipeline it is 503.
  * A page of another (allowed) site gets the short form: status, engine, backend.
+ *
+ * <p>For the platform (Azure, the gateway): {@code GET /api/live} says this process runs and asks nobody;
+ * {@code GET /api/ready} is the pipeline's own {@code /api/ready}, 503 while it is not ready or not there.
  */
 @RestController
 class HealthController {
@@ -44,6 +47,46 @@ class HealthController {
     HealthController(VoicebotProperties settings, JsonMapper json) {
         this.settings = settings;
         this.json = json;
+    }
+
+    /** This process answers. It asks the pipeline nothing, so a slow pipeline never gets the backend restarted. */
+    @GetMapping("/api/live")
+    ResponseEntity<String> live() {
+        ObjectNode live = json.createObjectNode();
+        live.put("status", "live");
+        live.put("backend", "java");
+        return reply(200, live);
+    }
+
+    /** Whether a call can be taken now: 200 only when the pipeline says it is ready, within a second. */
+    @GetMapping("/api/ready")
+    ResponseEntity<String> ready(@RequestHeader(value = "Origin", required = false) String origin) {
+        String detail = "voice pipeline unreachable";
+        try {
+            HttpRequest ask = HttpRequest.newBuilder(settings.pipeline("http", "/api/ready"))
+                    .timeout(PATIENCE).GET().build();
+            HttpResponse<String> answer = http.send(ask, HttpResponse.BodyHandlers.ofString());
+            JsonNode body = json.readTree(answer.body());
+            if (body instanceof ObjectNode readiness) {
+                boolean ready = answer.statusCode() == 200 && "ready".equals(readiness.path("status").asString(""));
+                readiness.put("backend", "java");
+                if (!ready) {
+                    readiness.put("status", "not_ready");
+                }
+                return reply(ready ? 200 : 503, origin == null ? readiness : brief(readiness));
+            }
+            log.warn("pipeline readiness is not a JSON object (HTTP {})", answer.statusCode());
+            detail = "voice pipeline answered HTTP " + answer.statusCode();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        } catch (Exception e) {
+            log.warn("pipeline readiness failed: {}", e.toString());
+        }
+        ObjectNode down = json.createObjectNode();
+        down.put("status", "not_ready");
+        down.put("backend", "java");
+        down.put("detail", detail);
+        return reply(503, down);
     }
 
     @GetMapping("/api/health")
