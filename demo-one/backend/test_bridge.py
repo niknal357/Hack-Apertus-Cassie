@@ -753,6 +753,60 @@ def test_gateway_translator_tries_the_next_endpoint():
     assert client.urls == ["https://first.test/v1/chat/completions", "https://second.test/v1/chat/completions"]
 
 
+def test_the_medical_guard_withdraws_a_written_sentence_and_what_follows():
+    """BRIDGE_GUARD: css_guard reads what the model wrote. A sentence it flags is not spoken, nor what the model
+    wrote after it; the harness's fixed "I cannot judge that medically" takes its place, once. Fixed texts (the
+    emergency sentence among them) are not put to the guard, and without the guard nothing changes."""
+    from css_harness import texts
+    advice0, advice1 = "Nehmen Sie zweimal täglich eine Tablette.", "Bei Fieber hilft Ruhe."
+    refusal = texts.fixed("medical", "de")
+
+    class Guard:
+        def __init__(self):
+            self.sentences: list[str] = []
+            self.questions: list[str] = []
+
+        async def check_input(self, text, history=None):
+            self.questions.append(text)
+            return types.SimpleNamespace(violation=True, score=0.9, source="llm", detail="HEALTH", ms=1)
+
+        async def check_sentence(self, sentence):
+            self.sentences.append(sentence)
+            bad = sentence in (advice0, advice1)
+            return types.SimpleNamespace(violation=bad, score=float(bad), source="llm",
+                                         detail="advice" if bad else "ok", ms=1)
+
+    def script(h, ev):
+        async def go():
+            if isinstance(ev, Transcript) and ev.kind == "final":
+                tid = ev.turn_id
+                h.emit(Say(tid, 0, texts.fixed("emergency", "de"), fixed=True), Say(tid, 1, DE0), Say(tid, 2, advice0),
+                       Say(tid, 3, advice1), Say(tid, 4, DE1, last=True), TurnDone(tid, "explain", {"completed": True}))
+        return go()
+
+    async def main(guard):
+        eng, h, b, voice = make(script)
+        eng.guard = guard
+        await eng.start()
+        await eng.on_text(1, "Was soll ich nehmen?")
+        await b.wait_for("done", turn=1)
+        await eng.close()
+        return [m["text_de"] for m in b.of("say")], b
+
+    guard = Guard()
+    said, b = run(main(guard))
+    assert said == [texts.fixed("emergency", "de"), DE0, refusal], said
+    assert texts.fixed("emergency", "de") not in guard.sentences and guard.questions == ["Was soll ich nehmen?"]
+    assert any(c["type"] == "handover" for m in b.of("ui") for c in m["cards"])
+    assert all(m["audio"] for m in b.of("say"))
+    said, _ = run(main(None))
+    assert said == [texts.fixed("emergency", "de"), DE0, advice0, advice1, DE1], said
+    with _Env(BRIDGE_GUARD=None):
+        assert not bridge.guard_wanted()
+    with _Env(BRIDGE_GUARD="1"):
+        assert bridge.guard_wanted()
+
+
 def test_an_endpoint_that_does_not_answer_is_left_out_for_a_while():
     """A hanging endpoint costs its timeout once, not once per sentence; a quick HTTP "no" is asked again."""
     class Hanging:

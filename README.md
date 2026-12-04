@@ -26,6 +26,7 @@ What runs in one turn, and where it lives:
 | Swiss German speech to Standard German text, locally | Whisper (Flix) on MLX or faster-whisper | `demo-one/backend/stt_local.py` |
 | Personal numbers removed, emergency and medical questions caught, question read, routed, calculated, written and checked sentence by sentence | the harness with Apertus v1.5 70B (and 8B for the request check) | `css_harness/`, `css_contract/`, `css_deps/` |
 | Sources | 99 dated source cards | `knowledge/` |
+| With `BRIDGE_GUARD=1`: every sentence the model wrote is read for medical advice before it is spoken (and the question is classified) | the medical-advice guard with Apertus v1.5 70B | `css_guard/` |
 | Harness events to spoken dialect sentences and pictures | the bridge | `demo-one/backend/bridge.py` |
 | Standard German to the caller's dialect, numbers checked | prepared sentences, else the translator (local Apertus 1.5B + LoRA once its weights are there, else Apertus 70B over the gateway) | `translation/runtime/` |
 | Voice | Piper dialect voices; with `TTS=css-tts` the css-tts voice clone on an NVIDIA machine | `translation/runtime/`, `css-tts/` |
