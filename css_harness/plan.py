@@ -440,7 +440,7 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
     # cross-checks in code on the model's intent
     if i in ("explain", "coverage", "supplementary", "calc", "off_topic", "unknown_fact") and guards.INSURE_IT.search(ctx.text):
         i = "insure_franchise"
-    if i in ("explain", "calc", "account") and "account_status" in r.flags and st.profile is None:
+    if i in ("explain", "calc", "account") and "account_status" in r.flags and st.profile is None and r.bill is None:
         i = "account"  # "how much of my deductible have I used?" needs the account
     if i in ("explain", "coverage") and "change" in r.flags:
         i = "change"
@@ -450,8 +450,10 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
     if i == "other_person" and not guards.OTHER_PERSON.search(ctx.text):
         from .reader import rules_reading
         i = rules_reading(ctx.text, lang).intent  # the reader's label has no support in the words
-        if i == "other_person":
-            i = "explain"
+        kw = tuple(k for k, rx in guards.TOPIC_WORDS.items() if re.search(rx, ctx.text, re.I))
+        if kw or i == "other_person":
+            from dataclasses import replace
+            i, r = "explain", replace(r, topics=tuple(dict.fromkeys(kw + r.topics)))
     if i in ("explain", "coverage") and "recommend" in r.flags:
         i = "recommend"
     if i in ("calc", "explain") and "account" in r.flags and r.bill is None and st.profile is None:
@@ -460,8 +462,15 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
             and re.search(r"pro tag|par jour|per day|daily|täglich|supplément|extra|zusatz|derzue|dazu|beitrag|contribution|"
                           r"öppis zale|etwas zahlen", ctx.text, re.I)):
         i = "explain"  # the daily hospital contribution is a rule, not a coverage decision
+    if i == "explain" and re.search(guards.TOPIC_WORDS["cap"].split("|grenze")[0], ctx.text, re.I):
+        from dataclasses import replace
+        r = replace(r, topics=tuple(dict.fromkeys(("cap",) + r.topics)))  # "does the 10 percent ever stop?"
+    if (i == "calc" and r.bill is None and "hospital" in r.topics and not guards.OWN_BILL.search(ctx.text)
+            and re.search(r"pro tag|par jour|per day|daily|täglich", ctx.text, re.I)):
+        i = "explain"
     if (i == "explain" and r.bill is None and st.figures.bill is None and not st.open_question
-            and guards.MY_SHARE.search(ctx.text) and not r.franchise_all_used):
+            and guards.MY_SHARE.search(ctx.text) and not r.franchise_all_used
+            and set(r.topics) <= {"copayment", "difference", "order", "copay_base", "deductible"}):
         i = "calc"  # "what is left for me to pay?" without any figure: ask for them
     if i in ("explain", "coverage") and r.bill is not None and r.franchise is not None:
         i = "calc"  # both figures are there: the caller wants the split

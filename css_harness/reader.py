@@ -291,7 +291,7 @@ def merge_guards(r: Reading, text: str, label: str | None = None) -> Reading:
     # The guard call alone does not turn a turn medical when the reader sees a request whose reply is a
     # prepared text or a handover anyway ("Rezept für Zimtsterne", "für meinen Mann nachschauen").
     harmless = r.source == "llm" and not r.health_advice and (
-        r.intent in NO_CONTENT or (r.intent == "account" and "account" in g)
+        r.intent in NO_CONTENT or (r.intent == "account" and ("account" in g or bool(guards.OTHER_PERSON.search(text))))
         or (r.intent == "other_person" and bool(guards.OTHER_PERSON.search(text))))
     by_label = label == "MIXED" or (label == "MEDICAL" and not harmless)
     # a deductible level the caller named but the reader did not assign

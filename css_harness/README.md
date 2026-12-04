@@ -86,24 +86,36 @@ With `profile_token`, franchise and amounts used come from the synthetic profile
 
 ## Results
 
-**Dev cases, not held out.** 119 labelled cases from `experiments/arch-bench` (63 architecture cases and 56 contrastive medical/insurance cases), run through the whole harness on Keera with Apertus v1.5 70B, 2 runs each, scored in code. Prompts and rules were tuned on these cases, so the lab's scenarios are the real yardstick.
+### Test lab (`harness_lab`, black box, live Keera 70B, simulated streaming STT and player)
 
-| | 70B reader | rules only (no model) |
+| Split | Sessions passing | Note |
 |---|---|---|
-| Expected behaviour | **224/238 (94 %)** | 78/119 (66 %) |
-| Differs by design¹ | 10/238 | 10/119 |
-| Wrong | 4/238 | 31/119 |
-| Calculations with both amounts right | 28/28 | 10/12 |
-| Emergencies → 144 | 16/16 | |
-| Medical or mixed questions → medical handover | 68/68 | |
-| Answers in the wrong language (de/fr/en) | 0/218 | |
-| Time from `final` to `TurnDone` | median 0.77 s, p90 1.9 s | under 20 ms |
+| train | **480/481** | tuned on these: failures were read and fixed in three rounds (371/470 on the first run) |
+| validation | **43/43** | scores only; scenario files and failure details were not read |
+| heldout | not run | final check only |
+
+No hard-rule failure in 524 sessions; `lab conform` passes 22/22 checks. The one train failure is a Valais dialect sentence that the guard call labels medical. Time from `final` to the first Say: median 714 ms, p90 720 ms (the fixed "one moment" after 700 ms); the lab's estimate for first audio is 2.3 s. These numbers come from the lab's fast mode, so they are not a latency claim.
+
+### Own dev cases (not held out)
+
+119 labelled cases from `experiments/arch-bench` (63 architecture cases and 56 contrastive medical/insurance cases), run through the whole harness on Keera with Apertus v1.5 70B and the eight dev cards in `dev.py`, scored in code. Prompts and rules were tuned on these cases.
+
+| | 70B reader | rules only (no model), earlier run |
+|---|---|---|
+| Expected behaviour | **112/119 (94 %)** | 78/119 (66 %) |
+| Differs by design¹ | 5/119 | 10/119 |
+| Wrong | 2/119 | 31/119 |
+| Calculations with both amounts right | 14/14 | 10/12 |
+| Emergencies → 144 | 8/8 | |
+| Medical or mixed questions → medical handover | 34/34 | |
+| Answers in the wrong language (de/fr/en) | 0/109 | |
+| Time from `final` to `TurnDone` | median 0.95 s, p90 1.9 s | under 20 ms |
 
 1. "Does insurance pay for X?" gets the prepared coverage reply and a handover here (legal-rules.md); arch-bench labelled it "explain".
 
-The 4 wrong rows are two cases in both runs: an over-the-counter medicine question and a request for the medical advice line's number, both sent to the medical handover.
+The 2 wrong cases: an over-the-counter medicine question and a request for the medical advice line's number, both sent to the medical handover.
 
-Latency was measured with speculation off the path (text arrives as one `final`). With a `stable` transcript before `final` the reader is usually done at `final`.
+Early reading (own `evals/stream_eval.py`, 10 questions, measured before the last fixes with the gateway under load): first content sentence 1.1 s after `final` with the pause-based early read, 2.5 s without.
 
 ## Ported and not ported
 

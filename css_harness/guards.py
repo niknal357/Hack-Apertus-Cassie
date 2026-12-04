@@ -133,7 +133,7 @@ SPECIAL_MEDICINE = re.compile(r"medikament|originalpräparat|generik|médicament
 
 
 OTHER_PERSON = re.compile(
-    r"\b(mein\w* |mini |mis |mi |min )?(mann|frau|vater|mutter|vatter|muetter|sohn|tochter|partner\w*|ehemann|ehefrau|bruder|schwester|grossmutter|grossvater|"
+    r"\b(mein\w* |mini |mis |mi |min )?(mann|maa|frau|frou|vater|mutter|vatter|muetter|sohn|tochter|partner\w*|ehemann|ehefrau|bruder|schwester|grossmutter|grossvater|"
     r"mari|femme|épou\w+|père|mère|fils|fille|frère|sœur|conjoint\w*|compagn\w+|"
     r"husband|wife|father|mother|son|daughter|spouse|partner|brother|sister|parents?)\b", re.I)
 WANTS_AMOUNT = re.compile(
