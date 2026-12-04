@@ -926,12 +926,12 @@ function lastSentence(text: string): string {
 }
 
 /** Whether the voice service (the Java backend, src/voicebot-api) that the live element talks to answers. */
-async function hasVoiceService(health: string, gone: AbortSignal): Promise<boolean> {
+async function hasVoiceService(address: string, gone: AbortSignal): Promise<boolean> {
   const off = new AbortController();
   const late = setTimeout(() => off.abort(), LIVE_PROBE_MS);
   gone.addEventListener('abort', () => off.abort(), { once: true });
   try {
-    const response = await fetch(health, { signal: off.signal, cache: 'no-store' });
+    const response = await fetch(address, { signal: off.signal, cache: 'no-store' });
     if (!response.ok) return false;
     const health = (await response.json()) as { status?: string };
     return health.status === 'ok';
