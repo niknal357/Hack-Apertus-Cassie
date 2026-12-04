@@ -34,9 +34,9 @@ OUT = HERE.parent / "projects" / "voicebot-element" / "src" / "app" / "speech"
 
 DIALECT = "zh"
 LANG = "gsw-CH"
-TEXT = "Grüezi, ich bin Cassy, Ihri KI-Assistäntin vo de CSS. Wie chan ich Ihne hälfe?"
+TEXT = "Grüezi, ich bin Cassie, Ihri KI-Assistäntin vo de CSS. Wie chan ich Ihne hälfe?"
 # Words the voice would read the German way, respelled for it only. One word stays one word.
-SAID_AS = {"Cassy": "Kässi"}
+SAID_AS = {"Cassie": "Kässi"}
 # Seconds of silence between sentences, and the most words shown at once.
 SENTENCE_PAUSE = 0.12
 MAX_WORDS = 3

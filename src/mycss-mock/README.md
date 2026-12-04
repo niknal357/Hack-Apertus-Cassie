@@ -1,6 +1,6 @@
 # myCSS voice assistant: integration mockups
 
-A static prototype that shows **where** a voice-first AI assistant would live in myCSS and **what** it looks like: a third entry in the existing help panel, next to the Customer Service Centre and the 24/7 medical advice line. Choosing it opens the voice agent full screen: the CSS logo top left, the four languages (web only) and a close button top right, an orb made of flowing dots, captions below it while it speaks, and the microphone's mute button bottom right. The assistant, called **Cassy** for now, greets with a recorded test line; it does not listen or answer yet.
+A static prototype that shows **where** a voice-first AI assistant would live in myCSS and **what** it looks like: a third entry in the existing help panel, next to the Customer Service Centre and the 24/7 medical advice line. Choosing it opens the voice agent full screen: the CSS logo top left, the four languages (web only) and a close button top right, an orb made of flowing dots, captions below it while it speaks, and the microphone's mute button bottom right. The assistant, called **Cassie** for now, greets with a recorded test line; it does not listen or answer yet.
 
 On the web the voice agent is **a page of its own** at `voice-agent/`, below the login page, so it can be added to the site separately. The help panel links to that page, and a plain click on the link opens the same element right on the login page instead, full screen: the assistant greets aloud, and Safari and Firefox only let a page make sound if the visitor pressed something on that very page. In the app it opens as a full-screen modal. All of them show the same `<css-voicebot>` element.
 
@@ -58,7 +58,7 @@ When the element appears it plays a short intro: the logo is drawn as if by a pe
 
 ### The greeting, the orb and the captions
 
-Once the orb has formed, the assistant says one test line in Swiss German: _«Grüezi, ich bin Cassy, Ihri KI-Assistäntin vo de CSS. Wie chan ich Ihne hälfe?»_ (Hello, I am Cassy, your AI assistant from CSS. How can I help you?). It says it every time it is opened. The line is there to try out how the orb moves to a real voice and how the captions read. It is **not** the final voice or wording, "Cassy" is a working name that echoes the letters C-S-S, and it is the same line in every language setting.
+Once the orb has formed, the assistant says one test line in Swiss German: _«Grüezi, ich bin Cassie, Ihri KI-Assistäntin vo de CSS. Wie chan ich Ihne hälfe?»_ (Hello, I am Cassie, your AI assistant from CSS. How can I help you?). It says it every time it is opened. The line is there to try out how the orb moves to a real voice and how the captions read. It is **not** the final voice or wording, "Cassie" is a working name that echoes the letters C-S-S, and it is the same line in every language setting.
 
 - **Orb.** It follows the loudness of the sound as it plays, measured about 60 times a second: it throws its dots out on loud syllables and settles in the pauses.
 - **Captions.** Below the orb, in the CSS type, only the two or three words being said right now are shown, never a whole sentence. Screen readers get the whole line once instead.
