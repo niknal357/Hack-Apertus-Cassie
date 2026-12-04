@@ -1079,7 +1079,7 @@ class DialectVoice:
                 try:
                     # the thread gives up at the same moment (`_translate_one`); the short grace lets it say why
                     got = await asyncio.wait_for(_in(pool, self._translate_one, tr, src, dialect, time.monotonic() + step),
-                                                 step + 0.25)
+                                                 step + 0.1)
                 except asyncio.TimeoutError:
                     log("translator", getattr(tr, "name", "?"), "took too long")
                     continue
@@ -1199,7 +1199,17 @@ _VOICE: DialectVoice | None = None
 INTRO_DE = ("Ich bin ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche "
             "Auskunft. Wie kann ich Ihnen helfen?")
 _INTRO: dict[tuple[str, str, str], str | None] = {}  # (dialect, text, voice) -> base64 WAV, or None: no dialect text
-_INTRO_LOCKS: dict[tuple[str, str], asyncio.Lock] = {}
+_INTRO_LOCKS: dict[tuple[str, str], tuple[Any, asyncio.Lock]] = {}
+
+
+def _intro_lock(key: tuple[str, str]) -> asyncio.Lock:
+    """One lock per notice, so callers who start together render it once. A lock belongs to the event loop it
+    was first waited on, so it is kept with its loop (a server has one; the tests start many)."""
+    loop = asyncio.get_running_loop()
+    held = _INTRO_LOCKS.get(key)
+    if held is None or held[0] is not loop:
+        held = _INTRO_LOCKS[key] = (loop, asyncio.Lock())
+    return held[1]
 
 
 def join_wavs(wavs: list[bytes], pause_s: float = 0.25) -> bytes | None:
@@ -1451,8 +1461,7 @@ class HarnessEngine:
         key = (dialect, text_de, self.voice.voice_now())
         if key in _INTRO:
             return _INTRO[key]
-        lock = _INTRO_LOCKS.setdefault((dialect, text_de), asyncio.Lock())
-        async with lock:
+        async with _intro_lock((dialect, text_de)):
             key = (dialect, text_de, self.voice.voice_now())  # the voice may have gone away, or come back, meanwhile
             if key in _INTRO:
                 return _INTRO[key]
