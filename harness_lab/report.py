@@ -151,10 +151,27 @@ def render(results: list[dict[str, Any]], meta: dict[str, Any], summary: dict[st
             f"{sm['llm_errors']}, replay misses {sm['replay_miss']}.</p>"
             f"<p class='mut'>Playback times are simulated (scaled by speed); harness and LLM times are real. "
             f"'est. first audio' adds the translator/TTS latency model to the measured final→first Say.</p>")
+    unc = ""
+    u = sm.get("uncertainty")
+    if u:
+        def urow(name: str, b: dict[str, Any]) -> str:
+            a, n = b["should_abstain"], b["should_answer"]
+            return (f"<tr><td>{_esc(name)}</td><td>{b['n']}</td><td>{b['correct']:.0%}</td><td>{b['relevant']:.0%}</td>"
+                    f"<td>{a['abstained']}/{a['n']}</td><td class='{'bad' if a['wrong'] else ''}'>{a['wrong']}</td>"
+                    f"<td>{a['no_next_step']}</td><td>{n['answered']}/{n['n']}</td>"
+                    f"<td class='{'bad' if n['wrong'] else ''}'>{n['wrong']}</td><td>{n['over_abstained']}</td></tr>")
+        body = urow("all", u) + "".join(urow(sp, b) for sp, b in u["by_split"].items())
+        unc = ("<h2>Uncertainty: not sure instead of guessing</h2>"
+               "<p class='mut'>Turns with <code>expect.uncertainty</code>. "
+               "Correct = no wrong answer (abstaining counts as correct); relevant = answered when it should answer, "
+               "abstained with a next step when it should abstain.</p><table><tr><th>split</th><th>turns</th>"
+               "<th>correct</th><th>relevant</th><th>abstained</th><th>guessed / wrong</th><th>no next step</th>"
+               "<th>answered</th><th>wrong</th><th>over-abstained</th></tr>" + body + "</table>"
+               + ("<ul>" + "".join(f"<li>{_esc(f)}</li>" for f in u["failures"]) + "</ul>" if u["failures"] else ""))
     by_check = "".join(f"<tr><td>{_esc(k)}</td><td>{v}</td></tr>" for k, v in sorted(sm["failures_by_check"].items(),
                                                                               key=lambda x: -x[1]))
     return (f"<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width'>"
-            f"<title>Harness lab report</title><style>{CSS}</style></head><body><h1>Harness lab report</h1>{head}"
+            f"<title>Harness lab report</title><style>{CSS}</style></head><body><h1>Harness lab report</h1>{head}{unc}"
             f"<h2>Failures by check</h2><table>{by_check}</table>"
             f"<h2>Sessions</h2><table><tr><th>scenario</th><th>split</th><th>result</th><th>hard</th><th>failures</th>"
             f"<th>final→first Say ms</th></tr>{''.join(rows)}</table><h2>Timelines</h2>{''.join(sessions)}</body></html>")

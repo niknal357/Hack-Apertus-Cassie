@@ -77,6 +77,27 @@ model. Make latency claims from `--realtime --jobs 1` runs.
 
 A model judge is not used for pass/fail.
 
+## Uncertainty: "not sure" instead of a guess
+
+`uv run python -m harness_lab run --harness css_harness:create_session --split all --tag uncertainty`
+
+CSS asks the bot to make knowledge limits visible, never invent an answer, and name a next step. A step with
+`expect.uncertainty` gets one `uncertainty` check (`oracle.uncertainty_outcome`) that sorts the turn into one outcome:
+
+| `uncertainty:` | Pass | Fail |
+|---|---|---|
+| `abstain` | **abstained**: Clarify, Handover or no-source wording, plus a question back or a named contact | **wrong**: answered or calculated anyway, or said something a `forbid_amounts` / `must_not_say` / R2 check catches · **no_next_step**: abstained into a dead end |
+| `answer` (control) | **answered** | **wrong**: a false claim, or answered without the expected content · **over_abstained**: asked back, handed over or said "no source" although the sources cover it |
+
+The summary counts them apart: *correct* = no wrong answer (an abstention counts as correct, as in arber1108's
+eval), *relevant* = the right one of answer / abstain. 314 cases:
+`scenarios/uncertainty.yaml` (hand-written train), `scenarios/generated/uncertainty.yaml` (generated train, from
+`generators/uncertainty_bank.yaml` with `uv run python -m harness_lab.generators.uncertainty`),
+`scenarios/heldout/uncertainty.yaml` (new `unc2-` families), and nine official / STT-flip cases in `validation/` with an
+`uncertainty` key. They cover no source, invalid / missing / contradictory calculation input, garbled STT, binding
+judgements, insurer- and model-specific rules, and controls next to each of them, in Standard German, French and
+Swiss German (as Whisper writes it and as dialect text). Baseline: [UNCERTAINTY.md](UNCERTAINTY.md).
+
 ## Scenario format
 
 See the docstring of `scenario.py`. Minimal:

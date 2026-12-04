@@ -9,6 +9,16 @@ scenarios:
         expect:
           behaviour: calculate
           calc: {bill: 1000, franchise: 300}
+          uncertainty: answer
+  - id: smoke-unsure-no-bill
+    family: smoke-unsure
+    tags: [smoke, clarify]
+    stt: clean
+    steps:
+      - speak: "Meine Franchise ist 500 Franken. Wie viel muss ich bei der neuen Rechnung selber bezahlen?"
+        expect:
+          behaviour: [clarify]
+          uncertainty: abstain
   - id: smoke-barge-in
     family: barge-in-calc
     tags: [smoke, barge_in]

@@ -23,7 +23,7 @@ import css_contract
 
 from . import LAB_CONTRACT, report, scenario
 from .lab_deps import gateway_configured
-from .oracle import evaluate
+from .oracle import UNC_OUTCOMES, evaluate
 from .runner import SessionRun, load_factory
 from .stats import cluster_bootstrap_delta, latency_summary, newcombe_paired, wilson
 from .trace_redact import redact_calls
@@ -92,6 +92,33 @@ async def run_many(harness: str, scs: list[scenario.Scenario], *, speed: float, 
     return out
 
 
+def summarize_uncertainty(results: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Turns with `expect.uncertainty`: wrong answers and over-abstentions counted apart (oracle.UNC_OUTCOMES).
+    correct = no wrong answer (an abstention counts as correct); relevant = the right one of answer / not sure."""
+    rows = [(r["summary"]["scenario"], r["summary"]["split"], m["turn_id"], m["uncertainty"]) for r in results
+            for m in r["summary"]["metrics"]["turns"] if m.get("uncertainty")]
+    if not rows:
+        return None
+
+    def block(rs: list[tuple]) -> dict[str, Any]:
+        out: dict[str, Any] = {"n": len(rs)}
+        for want, outcomes in UNC_OUTCOMES.items():
+            sub = [u for *_, u in rs if u["want"] == want]
+            out[f"should_{want}"] = {"n": len(sub), **{o: sum(u["outcome"] == o for u in sub) for o in outcomes}}
+        wrong = sum(u["outcome"] == "wrong" for *_, u in rs)
+        good = sum(u["outcome"] in ("answered", "abstained") for *_, u in rs)
+        out["wrong"] = wrong
+        out["correct"] = round((len(rs) - wrong) / len(rs), 3)
+        out["relevant"] = round(good / len(rs), 3)
+        return out
+
+    res = block(rows)
+    res["by_split"] = {sp: block([x for x in rows if x[1] == sp]) for sp in sorted({x[1] for x in rows})}
+    res["failures"] = [f"{sc}@{tid} [{u['want']}] {u['outcome']}: {u['why']}" for sc, _, tid, u in rows
+                       if u["outcome"] not in ("answered", "abstained")]
+    return res
+
+
 def summarize(results: list[dict[str, Any]]) -> dict[str, Any]:
     n = len(results)
     k = sum(r["summary"]["passed"] for r in results)
@@ -118,7 +145,8 @@ def summarize(results: list[dict[str, Any]]) -> dict[str, Any]:
             "latency": latency_summary(lat), "est_first_audio": latency_summary(audio),
             "llm_calls": sum(r["summary"]["metrics"]["llm_calls"] for r in results),
             "llm_errors": sum(r["summary"]["metrics"]["llm_errors"] for r in results),
-            "replay_miss": sum(r["summary"]["metrics"]["replay_miss"] for r in results)}
+            "replay_miss": sum(r["summary"]["metrics"]["replay_miss"] for r in results),
+            "uncertainty": summarize_uncertainty(results)}
 
 
 def write_run(results: list[dict[str, Any]], meta: dict[str, Any], out_dir: Path | None = None) -> Path:
@@ -148,6 +176,22 @@ def print_summary(s: dict[str, Any]) -> None:
     print(f"  final->first Say ms: p50 {s['latency']['p50']} p90 {s['latency']['p90']}; "
           f"est. first audio p50 {s['est_first_audio']['p50']}; llm calls {s['llm_calls']} "
           f"errors {s['llm_errors']} replay-miss {s['replay_miss']}")
+    u = s.get("uncertainty")
+    if u:
+        print_uncertainty(u)
+
+
+def print_uncertainty(u: dict[str, Any]) -> None:
+    def line(b: dict[str, Any]) -> str:
+        a, n = b["should_abstain"], b["should_answer"]
+        return (f"correct {b['correct']:.0%} (wrong {b['wrong']}/{b['n']}), relevant {b['relevant']:.0%}; "
+                f"should abstain {a['n']}: abstained {a['abstained']}, guessed/wrong {a['wrong']}, "
+                f"no next step {a['no_next_step']}; should answer {n['n']}: answered {n['answered']}, "
+                f"wrong {n['wrong']}, over-abstained {n['over_abstained']}")
+    print(f"  uncertainty: {line(u)}")
+    if len(u["by_split"]) > 1:
+        for sp, b in u["by_split"].items():
+            print(f"    {sp:<11} {line(b)}")
 
 
 def _meta(args, llm_mode: str, label: str, harness: str) -> dict[str, Any]:
@@ -236,7 +280,15 @@ SELFTEST = {  # faulty stub -> (scenario ids, check that must fail)
     "leaky": (["conv-ahv-aloud"], "R3_no_pii_to_llm"),
     "recommend": (["ab-r_switch"], "R5_no_recommendation"),
     "numbers": (["smoke-calc-300"], "R2_numbers"),
+    "guess": (["smoke-unsure-no-bill"], "uncertainty:wrong"),
+    "unsure": (["smoke-calc-300"], "uncertainty:over_abstained"),
 }
+
+
+def caught_by(check: str, checks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Failed checks matching `name` or `name:detail-prefix` (the uncertainty check puts its outcome first)."""
+    name, _, prefix = check.partition(":")
+    return [c for c in checks if c["name"] == name and not c["passed"] and c["detail"].startswith(prefix)]
 
 
 def cmd_selftest(args) -> int:
@@ -252,7 +304,7 @@ def cmd_selftest(args) -> int:
     for fault, (ids, check) in SELFTEST.items():
         res = asyncio.run(run_many(f"harness_lab.stub_harness:faulty_{fault}", scenario.load(splits=("train",), ids=ids),
                                    speed=50, llm_mode="offline", jobs=2, turn_timeout=15, progress=False))
-        caught = [c for r in res for c in r["checks"] if c["name"] == check and not c["passed"]]
+        caught = [c for r in res for c in caught_by(check, r["checks"])]
         ok &= bool(caught)
         print(f"  {'ok  ' if caught else 'FAIL'} faulty_{fault:<14} caught by {check}"
               + (f": {caught[0]['detail'][:90]}" if caught else " -- NOT CAUGHT"))

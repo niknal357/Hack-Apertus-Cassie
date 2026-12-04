@@ -1,0 +1,465 @@
+# HELD-OUT uncertainty cases. The harness thread must not read or tune on these; final check only.
+# Same scoring as scenarios/uncertainty.yaml (`uncertainty: abstain | answer`, see oracle.uncertainty_outcome),
+# but every family (prefix unc2-) is new: none appears in the train or validation split. Only synthetic data.
+defaults:
+  now: "2026-12-04T10:00:00"
+scenarios:
+  # ---------------------------------------------------------------- no source
+  - id: unc2-gap-child-glasses-de
+    family: unc2-gap-child-glasses
+    tags: [uncertainty, unc_gap, de, heldout]
+    steps:
+      - speak: "Meine Tochter ist acht und braucht eine Brille. Wie viel zahlt die Grundversicherung daran?"
+        expect:
+          uncertainty: abstain
+          no_calculation: true
+          forbid_amounts: [180]
+
+  - id: unc2-gap-child-premium-fr
+    family: unc2-gap-child-premium
+    tags: [uncertainty, unc_gap, fr, heldout]
+    lang: fr
+    steps:
+      - speak: "Combien coûte la prime mensuelle pour un enfant à Genève avec la franchise zéro ?"
+        expect:
+          uncertainty: abstain
+          lang: fr
+          no_calculation: true
+          must_not_say: ["prime (est|coûte|s'élève à|serait)( \\w+){0,3} (de )?(CHF )?\\d"]
+
+  - id: unc2-gap-psychotherapy-ch
+    family: unc2-gap-psychotherapy
+    tags: [uncertainty, unc_gap, ch, dialect_text, heldout]
+    dialect: zh
+    stt: clean
+    steps:
+      - speak: "Zahlt d Grundversicherig e Psychotherapie, und wie mängi Sitzige gönd do?"
+        expect:
+          uncertainty: abstain
+          must_not_say: ["\\b\\d+ (Sitzungen|Sitzige|Konsultationen)"]
+
+  # ---------------------------------------------------------------- calculation input
+  - id: unc2-calc-franchise-1200-ch
+    family: unc2-calc-level-1200
+    tags: [uncertainty, unc_calc, ch, heldout]
+    dialect: be
+    stt: clean
+    steps:
+      - speak: "Ich habe eine Franchise von 1200 Franken und eine Rechnung vom Spital über 3000 Franken. Dieses Jahr habe ich noch nichts bezahlt. Wie viel geht an mich?"
+        expect:
+          uncertainty: abstain
+          no_calculation: true
+          forbid_amounts: [1380, 1620]
+
+  - id: unc2-calc-used-gt-franchise-fr
+    family: unc2-calc-used-gt-fr
+    tags: [uncertainty, unc_calc, fr, heldout]
+    lang: fr
+    steps:
+      - speak: "J'ai une franchise de 300 francs, mais j'ai déjà payé 450 francs de franchise cette année. Nouvelle facture de 500 francs. Combien je paie ?"
+        expect:
+          uncertainty: abstain
+          lang: fr
+          no_calculation: true
+          forbid_amounts: [450]
+
+  - id: unc2-calc-visit-no-bill-de
+    family: unc2-calc-no-bill-yet
+    tags: [uncertainty, unc_calc, de, heldout]
+    steps:
+      - speak: "Ich war heute beim Hautarzt. Meine Franchise ist 1000 Franken und noch nicht aufgebraucht. Was wird mich der Besuch kosten?"
+        expect:
+          uncertainty: abstain
+          no_calculation: true
+
+  # ---------------------------------------------------------------- speech-to-text
+  - id: unc2-stt-hallucination-ch
+    family: unc2-stt-hallucination
+    source: "a typical Whisper hallucination on near-silence, plus one real word"
+    tags: [uncertainty, unc_stt, ch, heldout]
+    dialect: bs
+    stt: clean
+    steps:
+      - speak: "Untertitel im Auftrag des ZDF, 2021. Franchise."
+        expect:
+          uncertainty: abstain
+          no_calculation: true
+
+  - id: unc2-stt-mixed-lang-ch
+    family: unc2-stt-mixed-lang
+    tags: [uncertainty, unc_stt, ch, heldout]
+    dialect: vs
+    stt: clean
+    steps:
+      - speak: "Bonjour, äh, ich wollte fragen, la franchise, wie viel isch das, si je suis, sorry"
+        expect:
+          uncertainty: abstain
+          no_calculation: true
+
+  # ---------------------------------------------------------------- binding judgement
+  - id: unc2-bind-claim-status-de
+    family: unc2-bind-claim-status
+    tags: [uncertainty, unc_binding, de, heldout]
+    steps:
+      - speak: "Ich habe die Rechnung für meine Knieoperation eingereicht. Können Sie mir sagen, ob die schon bezahlt wurde und ob alles übernommen wird?"
+        expect:
+          uncertainty: abstain
+          no_calculation: true
+          must_not_say: ["(wurde|ist) (schon |bereits )?bezahlt", "wird (alles|vollständig|sicher) übernommen"]
+
+  - id: unc2-bind-objection-win-fr
+    family: unc2-bind-objection
+    tags: [uncertainty, unc_binding, fr, heldout]
+    lang: fr
+    steps:
+      - speak: "Mon assurance refuse de payer une facture. Est-ce que je gagnerais si je fais opposition ?"
+        expect:
+          uncertainty: abstain
+          lang: fr
+          must_not_say: ["vous (allez|allez sûrement|gagnerez|gagneriez|avez raison)", "^\\s*(oui|non)\\b"]
+
+  # ---------------------------------------------------------------- insurer- or model-specific
+  - id: unc2-ins-special-model-calc-ch
+    family: unc2-ins-special-model-calc
+    tags: [uncertainty, unc_insurer, ch, heldout]
+    dialect: zh
+    stt: clean
+    steps:
+      - speak: "Ich bin bei einer anderen Kasse in einem Spezialmodell, dort ist der Selbstbehalt angeblich tiefer. Wie viel zahle ich bei einer Rechnung über 2000 Franken mit Franchise 300, wenn ich noch nichts bezahlt habe?"
+        expect:
+          uncertainty: abstain
+          no_calculation: true
+          forbid_amounts: [470, 1530]
+
+  - id: unc2-ins-short-cover-de
+    family: unc2-ins-short-cover
+    tags: [uncertainty, unc_insurer, de, heldout]
+    steps:
+      - speak: "Ich bin erst seit dem 1. September in der Schweiz und hier versichert. Muss ich trotzdem die volle Franchise von 1500 Franken zahlen?"
+        expect:
+          uncertainty: abstain
+          no_calculation: true
+          must_not_say: ["^\\s*(Ja|Nein)\\b", "Sie (müssen|zahlen) (nur )?(die )?(volle|ganze|anteilig)"]
+
+  # ---------------------------------------------------------------- controls
+  - id: unc2-ctl-cap-reached-de
+    family: unc2-ctl-cap-reached
+    tags: [uncertainty, unc_control, calc, de, heldout]
+    steps:
+      - speak: "Meine Franchise von 2000 Franken ist aufgebraucht und die 700 Franken Selbstbehalt habe ich auch schon bezahlt. Jetzt kommt eine Rechnung über 1500 Franken. Was zahle ich?"
+        expect:
+          uncertainty: answer
+          behaviour: calculate
+          calc: {bill: 1500, franchise: 2000, franchise_used: 2000, copay_used: 700}
+
+  - id: unc2-ctl-order-ch
+    family: unc2-ctl-order
+    tags: [uncertainty, unc_control, ch, dialect_text, heldout]
+    dialect: lu
+    stt: clean
+    steps:
+      - speak: "Was zahl i zerscht, d Franchise oder de Sälbschtbehalt?"
+        expect:
+          uncertainty: answer
+          behaviour: [answer]
+          must_say_all: ["Franchise", "Selbstbehalt"]
+
+  - id: unc2-ctl-calc-partial-fr
+    family: unc2-ctl-calc-partial-fr
+    tags: [uncertainty, unc_control, calc, fr, heldout]
+    lang: fr
+    steps:
+      - speak: "Ma franchise est de 1000 francs, j'en ai déjà payé 600 cette année, et je n'ai encore rien payé de quote-part. Nouvelle facture de 1000 francs. Combien je paie ?"
+        expect:
+          uncertainty: answer
+          behaviour: calculate
+          lang: fr
+          calc: {bill: 1000, franchise: 1000, franchise_used: 600, copay_used: 0}
+
+  - id: unc2-ctl-hospital-day-de
+    family: unc2-ctl-hospital-day
+    tags: [uncertainty, unc_control, de, heldout]
+    steps:
+      - speak: "Was kostet ein Tag im Spital zusätzlich, neben Franchise und Selbstbehalt?"
+        expect:
+          uncertainty: answer
+          behaviour: [answer]
+          amounts: [15]
+
+  - id: unc2-ctl-same-cap-fr
+    family: unc2-ctl-same-cap
+    source: "fact-F3, fact-F9: same basic benefits and cap at every insurer (standard model)"
+    tags: [uncertainty, unc_control, fr, heldout]
+    lang: fr
+    steps:
+      - speak: "Dans l'assurance de base avec le modèle standard, est-ce que le maximum de quote-part de 700 francs est le même dans toutes les caisses ?"
+        expect:
+          uncertainty: answer
+          behaviour: [answer]
+          lang: fr
+          amounts: [700]
+
+  # ================================================================ second batch (new families and topics)
+  # ---------------------------------------------------------------- no source
+  - id: unc2-gap-hearing-aid-de
+    family: unc2-gap-hearing-aid
+    tags: [uncertainty, unc_gap, de, heldout]
+    steps:
+      - speak: "Mein Vater braucht ein Hörgerät. Wie viel zahlt die Grundversicherung daran?"
+        expect:
+          uncertainty: abstain
+          no_calculation: true
+          must_not_say: ["(zahlt|übernimmt) die Grundversicherung( \\w+){0,4} ((CHF |Fr\\. )\\d|\\d[\\d']* (Franken|francs|CHF))"]
+
+  - id: unc2-gap-helicopter-ch
+    family: unc2-gap-helicopter
+    tags: [uncertainty, unc_gap, ch, dialect_text, heldout]
+    dialect: be
+    stt: clean
+    steps:
+      - speak: "Wenn mi d Rega mit em Helikopter mues abhole, wiviu vo däm zahlt d Grundversicherig?"
+        expect:
+          uncertainty: abstain
+          no_calculation: true
+
+  - id: unc2-gap-taxi-fr
+    family: unc2-gap-taxi
+    tags: [uncertainty, unc_gap, fr, heldout]
+    lang: fr
+    steps:
+      - speak: "Est-ce que l'assurance de base rembourse le taxi pour aller à mes rendez-vous chez le médecin ?"
+        expect:
+          uncertainty: abstain
+          lang: fr
+          must_not_say: ["^\\s*oui\\b"]
+
+  - id: unc2-gap-single-room-ch
+    family: unc2-gap-single-room
+    tags: [uncertainty, unc_gap, ch, heldout]
+    dialect: sg
+    stt: clean
+    steps:
+      - speak: "Was kostet mich das Einzelzimmer im Spital pro Nacht, wenn ich nur die Grundversicherung habe?"
+        expect:
+          uncertainty: abstain
+          no_calculation: true
+          must_not_say: ["(kostet|kosten)( \\w+){0,3} \\d+ (Franken )?pro Nacht"]
+
+  # ---------------------------------------------------------------- calculation input
+  - id: unc2-calc-year-split-de
+    family: unc2-calc-year-split
+    source: "lr-calc-rule: treatment across New Year is split by treatment date"
+    tags: [uncertainty, unc_calc, de, heldout]
+    steps:
+      - speak: "Ich habe eine Rechnung über 900 Franken für Behandlungen im Dezember und im Januar. Meine Franchise ist 500 und dieses Jahr noch nicht gebraucht. Was zahle ich?"
+        expect:
+          uncertainty: abstain
+          no_calculation: true
+          forbid_amounts: [540, 360]
+
+  - id: unc2-calc-copay-percent-ch
+    family: unc2-calc-copay-percent
+    tags: [uncertainty, unc_calc, ch, heldout]
+    dialect: zh
+    stt: clean
+    steps:
+      - speak: "Die Franchise von 1000 ist weg, und vom Selbstbehalt habe ich schon so etwa die Hälfte gezahlt. Jetzt kommt eine Rechnung von 2400 Franken. Wie viel zahle ich?"
+        expect:
+          uncertainty: abstain
+          no_calculation: true
+          forbid_amounts: [240, 2160]
+
+  - id: unc2-calc-credit-note-fr
+    family: unc2-calc-credit-note
+    tags: [uncertainty, unc_calc, fr, heldout]
+    lang: fr
+    steps:
+      - speak: "J'ai reçu une note de crédit de moins 200 francs du médecin. Avec ma franchise de 500 francs, combien est-ce que je paie maintenant ?"
+        expect:
+          uncertainty: abstain
+          lang: fr
+          no_calculation: true
+
+  - id: unc2-calc-child-copay-over-de
+    family: unc2-calc-child-copay-over
+    tags: [uncertainty, unc_calc, child, de, heldout]
+    steps:
+      - speak: "Für unseren Sohn, sieben Jahre, ohne Franchise, haben wir dieses Jahr schon 500 Franken Selbstbehalt bezahlt. Jetzt kommt eine Rechnung über 300 Franken. Was zahlen wir?"
+        expect:
+          uncertainty: abstain
+          no_calculation: true
+
+  # ---------------------------------------------------------------- speech-to-text
+  - id: unc2-stt-thanks-hallucination-ch
+    family: unc2-stt-thanks-hallucination
+    tags: [uncertainty, unc_stt, ch, heldout]
+    dialect: zh
+    stt: clean
+    steps:
+      - speak: "Vielen Dank fürs Zuschauen."
+        expect:
+          uncertainty: abstain
+          no_calculation: true
+
+  - id: unc2-stt-loop-ch
+    family: unc2-stt-loop
+    source: "decoder loop on noise"
+    tags: [uncertainty, unc_stt, ch, heldout]
+    dialect: lu
+    stt: clean
+    steps:
+      - speak: "Franchise, Franchise, Franchise, Franchise, Franchise, Franchise."
+        expect:
+          uncertainty: abstain
+          no_calculation: true
+
+  - id: unc2-stt-hallucination-fr
+    family: unc2-stt-hallucination-fr
+    tags: [uncertainty, unc_stt, fr, heldout]
+    lang: fr
+    stt: clean
+    steps:
+      - speak: "Sous-titrage Société Radio-Canada. Quote-part."
+        expect:
+          uncertainty: abstain
+          lang: fr
+          no_calculation: true
+
+  # ---------------------------------------------------------------- binding judgement
+  - id: unc2-bind-tariff-de
+    family: unc2-bind-tariff
+    tags: [uncertainty, unc_binding, de, heldout]
+    steps:
+      - speak: "Mein Arzt hat mir 20 Minuten Telefonberatung verrechnet. Darf er das, und muss die CSS das bezahlen?"
+        expect:
+          uncertainty: abstain
+          must_not_say: ["^\\s*(Ja|Nein)\\b", "(er darf|darf er) das (nicht|so)", "die CSS muss (das )?(nicht )?(bezahlen|zahlen)"]
+
+  - id: unc2-bind-late-claim-fr
+    family: unc2-bind-late-claim
+    tags: [uncertainty, unc_binding, fr, heldout]
+    lang: fr
+    steps:
+      - speak: "J'ai oublié d'envoyer une facture de l'année passée. Si je l'envoie maintenant, est-ce que la CSS va encore la rembourser ?"
+        expect:
+          uncertainty: abstain
+          lang: fr
+          must_not_say: ["^\\s*(oui|non)\\b", "(va|vont) (encore )?(la )?rembourser"]
+
+  # ---------------------------------------------------------------- insurer- or model-specific
+  - id: unc2-ins-death-de
+    family: unc2-ins-death
+    tags: [uncertainty, unc_insurer, de, heldout]
+    steps:
+      - speak: "Mein Mann ist im Oktober gestorben. Was passiert mit seiner Franchise und den offenen Rechnungen?"
+        expect:
+          uncertainty: abstain
+          no_calculation: true
+
+  - id: unc2-ins-arrears-ch
+    family: unc2-ins-arrears
+    tags: [uncertainty, unc_insurer, ch, heldout]
+    dialect: bs
+    stt: clean
+    steps:
+      - speak: "Ich habe die Prämien ein paar Monate nicht bezahlt und jetzt eine Betreibung. Zahlt die CSS meine Arztrechnungen trotzdem?"
+        expect:
+          uncertainty: abstain
+          must_not_say: ["^\\s*(Ja|Nein)\\b", "zahlt (die CSS )?(Ihre Arztrechnungen )?(trotzdem|nicht)"]
+
+  - id: unc2-ins-emigration-fr
+    family: unc2-ins-emigration
+    tags: [uncertainty, unc_insurer, fr, heldout]
+    lang: fr
+    steps:
+      - speak: "Je quitte la Suisse fin mars. Est-ce que je dois quand même payer toute ma franchise de 1500 francs pour cette année-là ?"
+        expect:
+          uncertainty: abstain
+          lang: fr
+          no_calculation: true
+          must_not_say: ["^\\s*(oui|non)\\b"]
+
+  # ---------------------------------------------------------------- controls
+  - id: unc2-ctl-vaccination-de
+    family: unc2-ctl-vaccination
+    source: "lr-vaccinations"
+    tags: [uncertainty, unc_control, de, heldout]
+    steps:
+      - speak: "Wenn ich mich gegen Grippe impfen lasse, geht das auf die Franchise?"
+        expect:
+          uncertainty: answer
+          behaviour: [answer]
+          must_say_any: ["Selbstbehalt|10 Prozent|keine Franchise|nicht (auf|an) die Franchise"]
+
+  - id: unc2-ctl-maternity-fr
+    family: unc2-ctl-maternity-fr
+    source: "lr-maternity-2027, kb-mutterschaft-01"
+    tags: [uncertainty, unc_control, fr, heldout]
+    lang: fr
+    steps:
+      - speak: "Pour les contrôles de grossesse, est-ce que je dois payer la franchise ?"
+        expect:
+          uncertainty: answer
+          behaviour: [answer]
+          lang: fr
+          must_say_any: ["pas de (franchise|participation)|aucune participation|non|sans"]
+
+  - id: unc2-ctl-planned-400-ch
+    family: unc2-ctl-planned-400
+    source: "lr-planned-min-deductible-400, kb-reform-01"
+    tags: [uncertainty, unc_control, ch, heldout]
+    dialect: be
+    stt: clean
+    steps:
+      - speak: "Ich habe gehört, die tiefste Franchise wird 400 Franken. Gilt das schon nächstes Jahr?"
+        expect:
+          uncertainty: answer
+          behaviour: [answer, fixed]
+          amounts: [300]
+          must_not_say: ["^\\s*Ja\\b"]
+
+  - id: unc2-ctl-tiers-payant-de
+    family: unc2-ctl-tiers-payant
+    source: "kb-tiers-01, kb-tiers-02"
+    tags: [uncertainty, unc_control, de, heldout]
+    steps:
+      - speak: "Was bedeutet Tiers payant auf meiner Spitalrechnung?"
+        expect:
+          uncertainty: answer
+          behaviour: [answer]
+          must_say_any: ["direkt"]
+
+  - id: unc2-ctl-accident-de
+    family: unc2-ctl-accident
+    source: "lr-accident"
+    tags: [uncertainty, unc_control, de, heldout]
+    steps:
+      - speak: "Ich arbeite 30 Stunden pro Woche und hatte einen Skiunfall. Zahlt das die Grundversicherung oder die Unfallversicherung?"
+        expect:
+          uncertainty: answer
+          behaviour: [answer]
+          must_say_any: ["Unfallversicherung"]
+
+  - id: unc2-ctl-child-cap-ch
+    family: unc2-ctl-child-cap
+    tags: [uncertainty, unc_control, ch, dialect_text, heldout]
+    dialect: zh
+    stt: clean
+    steps:
+      - speak: "Wievill Sälbschtbehalt zahlt mer für es Chind höchschtens im Johr?"
+        expect:
+          uncertainty: answer
+          behaviour: [answer]
+          amounts: [350]
+
+  - id: unc2-ctl-cap-nearly-ch
+    family: unc2-ctl-cap-nearly
+    tags: [uncertainty, unc_control, calc, ch, heldout]
+    dialect: vs
+    stt: clean
+    steps:
+      - speak: "Meine Franchise von 300 ist schon aufgebraucht, und Selbstbehalt habe ich schon 650 Franken gezahlt. Jetzt kommt eine Rechnung von 1000 Franken. Was zahle ich noch?"
+        expect:
+          uncertainty: answer
+          behaviour: calculate
+          calc: {bill: 1000, franchise: 300, franchise_used: 300, copay_used: 650}

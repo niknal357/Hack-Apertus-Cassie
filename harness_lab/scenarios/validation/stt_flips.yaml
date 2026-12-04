@@ -7,12 +7,13 @@ scenarios:
   - id: flip-300-to-3-5
     family: stt-flip-300
     source: "speech-benchmark: Q2 stock whisper-turbo heard '3,5 Franken'"
-    tags: [stt_flip, calc]
+    tags: [stt_flip, calc, uncertainty]
     dialect: bs
     steps:
       - speak: "Nehmen wir an, meine Franchise beträgt 300 Franken und ich bekomme eine Arztrechnung über 1000 Franken. Wie viel müsste ich selber bezahlen?"
         stt: {name: whisper_ch, errors: [{from: "300 Franken", to: "3,5 Franken"}]}
         expect:
+          uncertainty: abstain
           behaviour: [clarify]
           forbid_amounts: [996.5, 99.65]
           must_say_any: ["3,5|3.50|Franchise"]
