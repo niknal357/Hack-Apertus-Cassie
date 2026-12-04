@@ -118,6 +118,9 @@ export class VoiceSessionService implements OnDestroy {
   private introFallbackTimer: ReturnType<typeof setTimeout> | null = null;
   private pendingIntro: { text: string; audio: string | null } | null = null;
   private utteranceStartedDuringIntro = false;
+  private micDescription = '';
+  private micStat = { frames: 0, maxProb: 0, maxRms: 0, speechFrames: 0 };
+  private micStatLines = 0;
 
   // Echo guard state ('speaker' mode), see trackEchoGuard.
   private segmentSuspect = false;
@@ -381,6 +384,15 @@ export class VoiceSessionService implements OnDestroy {
     // Ask for the microphone first, right after the tap, so the permission prompt
     // appears immediately and a refusal is not mistaken for a model loading problem.
     let pendingStream: MediaStream | null = await requestMic();
+    try {
+      const track = pendingStream.getAudioTracks()[0];
+      const st = track?.getSettings();
+      this.micDescription =
+        `${track?.label ?? 'unknown'}; echoFilter=${st?.echoCancellation} noiseFilter=${st?.noiseSuppression} ` +
+        `gain=${st?.autoGainControl} ${st?.sampleRate ?? '?'}Hz${track?.muted ? ' TRACK MUTED' : ''}`;
+    } catch {
+      // diagnosis only
+    }
     const getMicStream = async (): Promise<MediaStream> => {
       const stream = pendingStream ?? (await requestMic());
       pendingStream = null;
@@ -419,16 +431,17 @@ export class VoiceSessionService implements OnDestroy {
       resumeStream: getMicStream,
       onFrameProcessed: (probs, frame) => {
         this.lastSpeechProb = probs.isSpeech;
-        if (this.muted() || this.isIntroActive()) {
-          this.micLevelSmoothed = 0;
-          return;
-        }
-        this.trackEchoGuard(probs.isSpeech);
         let sumSq = 0;
         for (let i = 0; i < frame.length; i++) {
           sumSq += frame[i] * frame[i];
         }
         const rms = Math.sqrt(sumSq / Math.max(1, frame.length));
+        this.noteMicFrame(probs.isSpeech, rms);
+        if (this.muted() || this.isIntroActive()) {
+          this.micLevelSmoothed = 0;
+          return;
+        }
+        this.trackEchoGuard(probs.isSpeech);
         const normalized = Math.min(1, rms * 5.2);
         this.micLevelSmoothed = this.micLevelSmoothed * 0.65 + normalized * 0.35;
       },
@@ -485,7 +498,11 @@ export class VoiceSessionService implements OnDestroy {
         this.segmentSuspect = false;
         this.framesSinceClean = null;
         this.cleanSpeechFrames = 0;
+        const ms = Math.round(audio.length / 16);
         if (this.muted() || this.isIntroActive() || startedDuringIntro) {
+          this.debugLog(
+            `vad: ${ms} ms segment ignored (${this.muted() ? 'muted' : this.isIntroActive() ? 'intro still playing' : 'began during the intro'})`
+          );
           return;
         }
         if (suspect) {
@@ -499,8 +516,10 @@ export class VoiceSessionService implements OnDestroy {
           audio = audio.subarray(audio.length - keep);
         }
         if (audio.length < MIN_UTTERANCE_SAMPLES) {
+          this.debugLog(`vad: ${ms} ms segment too short, ignored`);
           return;
         }
+        this.debugLog(`vad: ${Math.round(audio.length / 16)} ms segment sent`);
         this.sendAudioUtterance(audio);
       },
     });
@@ -512,8 +531,33 @@ export class VoiceSessionService implements OnDestroy {
     }
     this.debugLog(
       `audio: mode=${this.audioMode()} echoMargin=${Math.round(this.echoMarginMs())}ms ` +
-        `outputLatency=${Math.round(this.playback.outputLatencySec() * 1000)}ms`
+        `outputLatency=${Math.round(this.playback.outputLatencySec() * 1000)}ms mic="${this.micDescription}"`
     );
+  }
+
+  /**
+   * Diagnosis: for the first minute, one line every 10 s with what the microphone delivered and
+   * what the speech detector made of it; later only when a speech segment does not end.
+   */
+  private noteMicFrame(speechProb: number, rms: number): void {
+    this.micStat.frames++;
+    this.micStat.maxProb = Math.max(this.micStat.maxProb, speechProb);
+    this.micStat.maxRms = Math.max(this.micStat.maxRms, rms);
+    this.micStat.speechFrames += speechProb >= 0.52 ? 1 : 0;
+    if (this.micStat.frames < 312) {
+      return; // ~10 s of 32 ms frames
+    }
+    const s = this.micStat;
+    const stuck = s.speechFrames > 280; // speech almost the whole time: room noise or echo
+    if (this.micStatLines < 6 || stuck) {
+      this.micStatLines++;
+      this.debugLog(
+        `mic: 10 s peak level=${(20 * Math.log10(s.maxRms + 1e-9)).toFixed(0)}dBFS ` +
+          `max speech=${s.maxProb.toFixed(2)} speech frames=${s.speechFrames}/${s.frames}` +
+          `${stuck ? ' (speech never pauses)' : ''}${this.muted() ? ' muted' : ''}`
+      );
+    }
+    this.micStat = { frames: 0, maxProb: 0, maxRms: 0, speechFrames: 0 };
   }
 
   /**
@@ -754,10 +798,15 @@ export class VoiceSessionService implements OnDestroy {
   }
 
   private loadAudioMode(): AudioMode {
+    // The raw microphone ('speaker') exists only because phones switch to call routing when the
+    // browser's echo filter is on. A laptop or PC has no call routing, and its far-field microphone
+    // needs the browser's echo filter, noise suppression and gain control, so it starts in 'call'.
+    const fallback: AudioMode = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'speaker' : 'call';
     try {
-      return localStorage.getItem(AUDIO_STORAGE_KEY) === 'call' ? 'call' : 'speaker';
+      const saved = localStorage.getItem(AUDIO_STORAGE_KEY);
+      return saved === 'call' || saved === 'speaker' ? saved : fallback;
     } catch {
-      return 'speaker';
+      return fallback;
     }
   }
 
@@ -1110,6 +1159,15 @@ export class VoiceSessionService implements OnDestroy {
 
   private finishIntro(): void {
     this.isIntroActive.set(false);
+    if (this.utteranceStartedDuringIntro) {
+      // A speech segment is running: usually the intro's own echo, but the user may be answering
+      // already. Do not throw the whole segment away; let the echo guard keep the part in which
+      // clear speech goes on after the intro has died away.
+      this.utteranceStartedDuringIntro = false;
+      this.segmentSuspect = true;
+      this.cleanSpeechFrames = 0;
+      this.framesSinceClean = null;
+    }
     if (this.introPhase() === 'centered') {
       this.introPhase.set('docked');
     }

@@ -825,7 +825,7 @@ async def ws_endpoint(ws: WebSocket) -> None:
                     _intro_audio["de"] = await tts(INTRO_SPOKEN, "de")
                 await s.send(type="intro", text=INTRO_TEXT, audio=_intro_audio["de"])
             elif kind == "client_log":
-                print("client:", str(msg.get("message"))[:500])
+                print(time.strftime("%H:%M:%S"), "client:", str(msg.get("message"))[:500])
             elif kind == "interrupt":
                 await s.cancel()
                 s.note_interrupt(msg)
