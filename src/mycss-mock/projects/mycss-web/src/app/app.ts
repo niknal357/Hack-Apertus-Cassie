@@ -134,6 +134,7 @@ export class App {
       });
       this.reveal.set(revealTimes(bubble));
       this.agentOpen.set(true);
+      this.markAddress();
       // The lights at the edges may still be fading when the white has covered the screen.
       void bubble.done.then(() => attempt === this.attempts && resetBubble(layer));
       await bubble.covered;
@@ -147,11 +148,9 @@ export class App {
     } else {
       this.reveal.set(null);
       this.agentOpen.set(true);
+      this.markAddress();
     }
     this.agentCovers.set(true);
-    // The whole address, not just the mark: a bare "#…" would be read against the page's
-    // <base> and lose the language in the query.
-    history.pushState({ voiceAgent: true }, '', location.pathname + location.search + AGENT_HASH);
     // The entry that had the focus is hidden now: hand the focus to the agent's close button.
     requestAnimationFrame(() =>
       requestAnimationFrame(() =>
@@ -161,6 +160,16 @@ export class App {
           ?.focus(),
       ),
     );
+  }
+
+  /**
+   * Marks the address from the moment the agent is there, also while the white still
+   * spreads, so that "back" closes the agent and never leaves the page.
+   */
+  private markAddress(): void {
+    // The whole address, not just the mark: a bare "#…" would be read against the page's
+    // <base> and lose the language in the query.
+    history.pushState({ voiceAgent: true }, '', location.pathname + location.search + AGENT_HASH);
   }
 
   /** The help panel was closed, and the voice agent with it if it was open. */

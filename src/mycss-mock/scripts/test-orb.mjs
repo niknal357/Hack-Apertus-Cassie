@@ -1285,7 +1285,8 @@ test('the white flows like a liquid: it creeps ahead along an edge and never fal
   assert.ok(frontReach(front, touching - 0.6) - 240 < 2);
   // From straight up to where it meets the edge, the white is never behind its front and never jumps.
   let last = frontReach(front, -Math.PI / 2);
-  for (let angle = -Math.PI / 2; angle < touching - 0.001; angle += 0.002) {
+  // (also across the place where it meets the edge, and on along the edge that is white)
+  for (let angle = -Math.PI / 2; angle < touching + 0.3; angle += 0.002) {
     const now = frontReach(front, angle);
     assert.ok(now >= 240 - 1e-6);
     assert.ok(Math.abs(now - last) < 6);

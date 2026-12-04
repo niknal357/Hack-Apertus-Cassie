@@ -83,7 +83,7 @@ const LIVE_PROBE_MS = 1200;
  * The assistant greets this long after the orb began to form: most of it is there, and
  * its last blobs fall into place during her first words.
  */
-const GREETS_AT_MS = 800;
+const GREETS_AT_MS = 1100;
 /** Seconds the orb has to get to its upper place before the first word (see orb.ts). */
 const RISE_SECONDS = ORB_MOVE_SECONDS;
 /** A greeting that has not come by then is not waited for: the orb goes to its resting place. */
@@ -508,6 +508,12 @@ export class Voicebot implements OnInit {
       );
       this.muted.set(this.session.muted());
     });
+    // Live: the greeting waits for the orb to be in its upper place. Formed up there, the orb
+    // has no way to go; from the middle it moves up first. The service reads this the moment
+    // it announces the greeting, so it is right however late the greeting comes.
+    effect(() => {
+      this.session.introLeadMs = this.raised() ? 0 : RISE_SECONDS * 1000;
+    });
     // Live: the wait for the greeting is over once it begins, and also when it cannot come
     // yet (a press is needed, something failed) or the customer was faster.
     effect(() => {
@@ -596,11 +602,12 @@ export class Voicebot implements OnInit {
     // A host may set its attributes a moment after the element appeared: they are known now.
     this.greetingAhead.set(this.expectsGreeting());
     // The orb starts to form once the host has uncovered its place; she greets soon after.
-    const greetsAt = this.orbDelayMs() + GREETS_AT_MS;
+    // (Read when it is needed: a host may name the moment a little after the element appeared.)
+    const greetsAt = () => untracked(this.orbDelayMs) + GREETS_AT_MS;
     // No greeting after all: the orb is not left waiting in its upper place.
     this.greetingWait = setTimeout(
       () => this.greetingAhead.set(false),
-      greetsAt + GREETING_WAIT_MS,
+      MOST_REVEAL_MS + GREETS_AT_MS + GREETING_WAIT_MS,
     );
     // Closing, a reset or a question while the check runs: this opening is over.
     const opening = this.question;
@@ -612,12 +619,12 @@ export class Voicebot implements OnInit {
       if (opening !== this.question || this.probing.signal.aborted) return;
       this.session.serviceUrl = this.serviceUrl();
       // As with the recorded welcome: the orb forms, and only then Cassie greets.
-      this.session.introNotBefore = began + greetsAt;
+      this.session.introNotBefore = began + greetsAt();
       this.goLive();
       return;
     }
     if (this.probing.signal.aborted) return;
-    const wait = Math.max(0, greetsAt - (performance.now() - began));
+    const wait = Math.max(0, greetsAt() - (performance.now() - began));
     this.timer = setTimeout(() => {
       // A host that asked or spoke first is not talked over by the welcome.
       if (isOff(this.welcome()) || this.question > 0) {
@@ -649,13 +656,6 @@ export class Voicebot implements OnInit {
       this.needsTap.set(true);
       return;
     }
-    this.startSession();
-  }
-
-  /** Live: starts the conversation. The greeting waits for the orb to be in its upper place. */
-  private startSession(): void {
-    // Formed up there, the orb has no way to go; from the middle it moves up first.
-    this.session.introLeadMs = untracked(this.greetingAhead) ? 0 : RISE_SECONDS * 1000;
     void this.session.startSession();
   }
 
@@ -695,7 +695,7 @@ export class Voicebot implements OnInit {
   protected startLive(): void {
     if (!this.needsTap()) return;
     this.needsTap.set(false);
-    this.startSession();
+    void this.session.startSession();
   }
 
   /**

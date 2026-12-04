@@ -4,8 +4,8 @@
  * again at the end. It moves like a liquid, not like a growing circle: its front is
  * never quite round and sways a little, and where it meets an edge of the screen it
  * creeps ahead along that edge in a meniscus, the way water climbs the wall of a glass.
- * A thin rim of the logo blue marks the front. Where and when the white reaches an edge
- * of the screen, that edge lights up softly in the same blue, like the frame of a phone
+ * The white itself carries no colour. Where and when it reaches an edge of the screen,
+ * that edge lights up softly in the logo blue, like the frame of a phone
  * when its voice assistant wakes up: it swells at the point of impact, runs along the
  * edge, settles, and then the whole frame fades together. The nearest edge goes first.
  *
@@ -27,6 +27,8 @@ const SETTLE_MS = 520;
 const FADE_MS = 420;
 /** The front is drawn through this many points around the point that was pressed. */
 const FRONT_POINTS = 420;
+/** The shadow at the front of the white: the dark blue of the text, very faint. */
+const SHADE = '#00327d';
 /** Sharper than this is not visible on a front that moves, and only costs fill time. */
 const MAX_PIXEL_RATIO = 2;
 
@@ -90,18 +92,21 @@ export function frontReach(front: Front, angle: number): number {
   const reach = Math.max(0, front.radius + front.sway * wave);
   const edge = toEdge(front, Math.cos(angle), Math.sin(angle));
   const gap = edge - reach;
-  // At the edge: the outline runs well outside the screen, where its rim is not seen.
-  if (gap <= 0) return edge + 3 * front.meniscus;
+  // At the edge the outline leaves the screen, further the further the white is past it,
+  // so its shadow is not drawn along an edge that is already white. No jump where they meet.
+  if (gap <= 0) return edge + 3 * front.meniscus * (1 - Math.exp(gap / (0.4 * front.meniscus)));
   return reach + gap * Math.exp(-gap / front.meniscus);
 }
 
-/** Draws the white and the blue rim of its front. */
+/**
+ * Draws the white. Its front carries no colour: only a faint shadow, so that it can be
+ * told from a white page. The blue comes where the white reaches the frame of the screen.
+ */
 function drawFront(
   ctx: CanvasRenderingContext2D,
   front: Front,
   white: string,
-  blue: string,
-  rim: number,
+  shade: number,
 ): void {
   ctx.clearRect(0, 0, front.width, front.height);
   ctx.beginPath();
@@ -112,23 +117,22 @@ function drawFront(
     const point = { x: front.x + reach * Math.cos(angle), y: front.y + reach * Math.sin(angle) };
     // Through the middle between two points, bent towards the point: a smooth line.
     if (n === 1) ctx.moveTo((before.x + point.x) / 2, (before.y + point.y) / 2);
-    if (n > 1)
+    if (n > 1) {
       ctx.quadraticCurveTo(before.x, before.y, (before.x + point.x) / 2, (before.y + point.y) / 2);
+    }
     before = point;
   }
   ctx.closePath();
-  if (rim > 0) {
-    // A soft light around the front, and a fine bright line right at it.
-    ctx.strokeStyle = blue;
+  if (shade > 0) {
+    ctx.strokeStyle = SHADE;
     ctx.lineJoin = 'round';
     for (const [width, alpha] of [
-      [34, 0.05],
-      [18, 0.09],
-      [8, 0.16],
-      [2.5, 0.5],
+      [26, 0.035],
+      [12, 0.05],
+      [4, 0.07],
     ]) {
       ctx.lineWidth = width;
-      ctx.globalAlpha = alpha * rim;
+      ctx.globalAlpha = alpha * shade;
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
@@ -219,7 +223,6 @@ export function expandBubble(
   ctx?.scale(ratio, ratio);
   const colours = getComputedStyle(layer);
   const white = colours.getPropertyValue('--css-background').trim() || '#ffffff';
-  const blue = colours.getPropertyValue('--css-blue').trim() || '#00a4e0';
 
   const began = performance.now();
   let frame = 0;
@@ -245,8 +248,7 @@ export function expandBubble(
           meniscus,
         },
         white,
-        blue,
-        // The rim fades as the white fills the last corner.
+        // The shadow fades as the white fills the last corner.
         Math.min(1, (1 - progress) * 6),
       );
     }
@@ -257,18 +259,32 @@ export function expandBubble(
     if (time < 1) {
       frame = requestAnimationFrame(flow);
     } else {
+      stopped = true;
+      clearTimeout(late);
+      if (parts.reveal) parts.reveal.inert = false;
       whenCovered();
     }
   };
-  // The voice agent is hidden until the first drop is drawn.
-  if (parts.reveal) parts.reveal.style.clipPath = `circle(0px at ${x}px ${y}px)`;
+  // A page in the background draws no frames: the white is then complete a moment late,
+  // so the voice agent is not left hidden.
+  const late = setTimeout(() => flow(began + DURATION_MS), DURATION_MS + 400);
+  // The voice agent is hidden until the first drop is drawn, and nothing in it takes a
+  // press or the keyboard's focus while it is only partly seen.
+  if (parts.reveal) {
+    parts.reveal.style.clipPath = `circle(0px at ${x}px ${y}px)`;
+    parts.reveal.inert = true;
+  }
   frame = requestAnimationFrame(flow);
   running.set(layer, {
     lights: parts.lights,
     stop: () => {
       stopped = true;
       cancelAnimationFrame(frame);
-      if (parts.reveal) parts.reveal.style.clipPath = '';
+      clearTimeout(late);
+      if (parts.reveal) {
+        parts.reveal.style.clipPath = '';
+        parts.reveal.inert = false;
+      }
       // A caller that waits for the white is not left waiting.
       whenCovered();
     },

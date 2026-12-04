@@ -97,6 +97,13 @@ export class App {
     if (this.presented) {
       clearBubbleDisc(layer);
     }
+    // Nothing in the assistant took the focus while the white spread: its close button does now.
+    requestAnimationFrame(() =>
+      this.assistant()
+        .nativeElement.querySelector('css-voicebot')
+        ?.shadowRoot?.querySelector('button.close')
+        ?.focus(),
+    );
   }
 
   /** The help sheet was closed: an opening that is on its way is called off. */
@@ -138,6 +145,12 @@ export class App {
   protected closeAssistant(): void {
     this.presented = false;
     this.assistantOpen.set(false);
+    if (this.opening) {
+      // Closed while the white was still spreading (Escape): the opening is called off.
+      this.attempts++;
+      this.opening = false;
+      resetBubble(this.bubble().nativeElement);
+    }
     // Ionic finishes its own focus handling after this event, so wait one frame.
     requestAnimationFrame(() => this.helpButton().nativeElement.focus());
   }
