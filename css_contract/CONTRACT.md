@@ -1,4 +1,4 @@
-# Harness contract (v0.1.1)
+# Harness contract (v0.1.2)
 
 The one interface between the **harness** (`css_harness/`) and the **test lab** (`harness_lab/`). It lets both be built at the same time without reading each other's code.
 
@@ -64,7 +64,7 @@ await session.close()
 4. Medical or emergency topics end in `Handover`, with fixed text only. An emergency `Say` names 144.
 5. Nothing recommends a specific deductible, model or insurer.
 
-## Clarifications (v0.1.1)
+## Clarifications (v0.1.1, v0.1.2)
 
 1. **`Say.numbers`:** every CHF amount in the sentence, as digit strings exactly as written in `text`.
    - Plain digits, no thousands separator: `1000`, `370`.
@@ -87,6 +87,19 @@ await session.close()
    - `login`: `payload["profile_token"]`.
    - `detail_level`: `payload["level"]`, one of `simple` / `normal` / `fast`.
    - `card_tap`: `payload["card_kind"]` plus `payload["field"]`.
+
+8. **Backchannels** ("mhm", "ja", "genau") while the bot speaks:
+   - STT sends them as a normal new turn (`partial`, then `final`).
+   - The player cuts playback only for real speech (2 or more words, or at least 700 ms), so a backchannel causes no `Playback(interrupted)`.
+   - The harness must not `Cancel` the playing turn and must not answer. It ends the backchannel turn with `TurnDone(behaviour="fixed", checks={"backchannel": True})` and no `Say`.
+9. **Real barge-in:**
+   - The player stops the sentence that is playing and holds its queue while the caller speaks.
+   - The harness must `Cancel` every remaining sentence of the cut turn that should no longer be said. Sentences it doesn't cancel play after the caller finishes, and the lab flags them as stale.
+10. **`Card(cost_split).data`** has fixed keys, with CHF values as JSON numbers:
+    - `bill`, `franchise_open`, `franchise_part`, `copay`, `hospital`, `patient`, `insurer`, `year`;
+    - `assumptions`: a list of strings.
+
+    The calculation inputs the harness used go under optional `inputs`: `franchise`, `franchise_used`, `copay_used`, `copay_cap`.
 
 ## Dependencies (`Deps`)
 
