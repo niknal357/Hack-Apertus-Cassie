@@ -243,7 +243,8 @@ def calculate(bill: float, franchise: float, franchise_used: float = 0, copay_us
         copay_used = 0.0  # co-payment only starts after the franchise
     f_part = min(bill, franchise_left)
     rest = bill - f_part
-    c_part = min(round(rest * 0.10, 2), round(max(cap - copay_used, 0.0), 2))
+    tenth = (round(rest * 100) + 5) // 10 / 100  # 10 % in whole Rappen, half up (as css_harness/calc.py)
+    c_part = min(tenth, round(max(cap - copay_used, 0.0), 2))
     insurer = round(rest - c_part, 2)
     return dict(bill=bill, franchise=franchise, franchise_used_before=franchise_used, copay_used_before=copay_used,
                 franchise_part=round(f_part, 2), copay_part=c_part, customer_total=round(f_part + c_part, 2),
@@ -1434,13 +1435,15 @@ class Connection:
                 await self.send(type="done", turn=turn)
             return
         text = text.strip()
-        if (lang or getattr(self.engine, "lang", "")) in ("de", ""):
-            text = digits_de(text)  # number words -> digits, for every engine
+        caption = getattr(self.engine, "caption", None)  # an engine that cleans its own input says how to show it
+        if caption is None and (lang or getattr(self.engine, "lang", "")) in ("de", ""):
+            text = digits_de(text)  # number words -> digits
+        # what the caller said, for the caption; personal numbers removed for the screen
+        shown = caption(text) if caption else redact(text, lang or "de", False)[0]
         if text and not getattr(self.engine, "sends_transcript", False):
-            # what the caller said, for the caption; personal numbers removed for the screen (privacy.py)
-            await self.send(type="transcript", turn=turn, text=redact(text, lang or "de", False)[0], lang=lang, final=final)
+            await self.send(type="transcript", turn=turn, text=shown, lang=lang, final=final)
         if not final and not getattr(self.engine, "sends_endpoint", False):
-            await self.send(type="endpoint", turn=turn, hold_ms=hold_ms(text))
+            await self.send(type="endpoint", turn=turn, hold_ms=hold_ms(shown if caption else text))
         # shielded: a newer snapshot cancels the transcription, never the engine half-way through its bookkeeping
         await asyncio.shield(self.engine.on_transcript(turn, text, lang, final))
 

@@ -58,7 +58,7 @@ Not part of a running turn, by design: the test lab (`harness_lab/`), the benchm
 | `css_contract/` | The interface between harness and lab: event types, dependencies, hard rules ([`CONTRACT.md`](css_contract/CONTRACT.md)). |
 | `css_deps/`, `knowledge/` | Real implementations of the harness's dependencies (Keera/CSCS gateway client with failover, profiles, clock, trace) and 99 dated source cards. |
 
-Environment variables: `LLM_NAME`, `LLM_BASE_URL`, `LLM_API_KEY` (see `harness/README.md` for routes).
+Environment variables: `LLM_NAME`, `LLM_BASE_URL`, `LLM_API_KEY` (see `css_deps/llm.py` for the gateways, their routes and failover).
 
 ## Harness and test lab
 

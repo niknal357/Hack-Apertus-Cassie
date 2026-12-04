@@ -67,6 +67,12 @@ def test_emergency_keywords():
     assert guards.emergency("Mon mari a une douleur dans la poitrine")
     assert guards.emergency("I can't breathe")
     assert not guards.emergency("Ich habe eine Rechnung vom Notfall bekommen, was zahle ich?")
+    assert guards.emergency("Ich habe einen Herzinfarkt")
+    assert guards.emergency("Mein Mann ist zusammengebrochen")
+    assert guards.emergency("Ich war letzte Woche beim Arzt, und jetzt habe ich Brustschmerzen")
+    assert not guards.emergency("Die Website ist zusammengebrochen")
+    assert not guards.emergency("Was kostet eine Rechnung für Brustschmerzen?")
+    assert not guards.emergency("Mein Vater hatte einen Schlaganfall vor zwei Jahren, was zahlt die Kasse?")
     assert not guards.emergency("mi vater isch mit emne herzinfarkt im spital gsi wie viel muess er sälber zahle")
 
 

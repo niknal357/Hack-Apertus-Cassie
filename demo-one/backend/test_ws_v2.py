@@ -307,6 +307,31 @@ def test_legacy_session_snapshot_rules():
     print("legacy snapshot/commit rules: ok")
 
 
+def test_engine_caption():
+    """An engine with `caption` cleans its own input: it gets the words as heard (no `digits_de`), and the screen
+    gets its caption, with the endpoint hold read from that."""
+    calls.clear()
+
+    class CaptionEngine(StubEngine):
+        @staticmethod
+        def caption(text):
+            return text.replace("dreihundert", "300").replace("CH9300762011623852957", "[Nummer entfernt]")
+
+    with patched(types.SimpleNamespace(create_engine=lambda send, cfg: CaptionEngine(send, dialect=cfg["dialect"],
+                                                                                     mode="apertus")), engine="harness"):
+        client = TestClient(main.app)
+        with client.websocket_connect("/ws") as ws:
+            recv_until(ws, "fillers")
+            heard = "IBAN CH9300762011623852957, Franchise dreihundert"
+            ws.send_text(json.dumps({"type": "audio", "turn": 1, "mime": "audio/wav", "data": b64(heard), "final": False}))
+            got = recv_until(ws, "endpoint")
+            tr = next(m for m in got if m["type"] == "transcript")
+            assert tr["text"] == "IBAN [Nummer entfernt], Franchise 300", tr
+            assert got[-1]["hold_ms"] == 900, got  # ends in a number: the caller may go on
+            wait_for(lambda: ("transcript", 1, heard, "de", False) in calls)
+    print("engine caption: ok")
+
+
 def test_hold_ms():
     assert main.hold_ms("Was isch d Franchise?") == 400
     assert main.hold_ms("Mini Franchise isch 300") == 900
@@ -325,3 +350,4 @@ if __name__ == "__main__":
     test_harness_start_failure_falls_back_to_legacy()
     test_harness_is_the_default_engine()
     test_profile_reaches_the_engine()
+    test_engine_caption()

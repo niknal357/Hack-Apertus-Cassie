@@ -1,7 +1,8 @@
 """Number guard for translations and the TTS-only pronunciation normaliser.
 
-Number guard: the multiset of numbers in the translation must equal the source's (parser:
-``numparse.py``, shared with the eval and the synthetic-data filter). On mismatch: retry once with
+Number guard: the translation must keep the source's numbers in the same order (parser:
+``numparse.py``, shared with the eval and the synthetic-data filter), and its "not" and "less" (a dropped
+"nicht" keeps every number but says the opposite). On mismatch: retry once with
 numbers masked as placeholders (⟦1⟧, ⟦2⟧ ...) and restore them; if still wrong: return the Standard
 German source, flagged. Degenerate outputs (empty/whitespace, longer than max(3x source, 30 chars),
 cut off by ``max_tokens``) fall back to the source straight away: a placeholder retry does not fix
@@ -52,6 +53,27 @@ def numbers_match(source: str, output: str) -> bool:
     out in words than the source has."""
     return (number_seq(output) == number_seq(source)
             and len(_AMOUNT_WORD_RE.findall(output)) <= len(_AMOUNT_WORD_RE.findall(source)))
+
+
+# "Not" in Standard German and in the eight dialects (the `neg` lists of demo-one/backend/dialects/*.json), and
+# "less": a translation that drops a "nicht" or turns "weniger" into "meh" keeps every number but says the opposite.
+_NEG_SRC = re.compile(r"\b(nicht|nichts|kein\w*|nie|niemals|niemand\w*|ohne|weder)\b", re.I)
+_NEG_OUT = re.compile(
+    r"\b(nicht|nichts|kei\w*|niemand\w*|ohne|weder|ned|nid|nit|nöd|nüd|nöt|net|nüt|nüüt|nyt|nünt|nint|nix|nüm\w*"
+    r"|nöm\w*|nim\w*|ke|kes|kene|kener|keni|kem|kä|käi\w*|käni\w*|kai|kain\w*|nie|nia|niemals|niemols|niamols"
+    r"|niemer\w*|niamert\w*|ohni)\b", re.I)
+# Words that are also something else ("nime"/"nimm" = take, "weder" = again in AG, "ke", "kä", "kai") count for a
+# kept "not", not for an added one.
+_NEG_AMBIGUOUS = re.compile(r"\b(nim\w*|ke|kes|kem|kä|kai|weder)\b", re.I)
+_LESS = re.compile(r"\b(w[eäi]n[ie]g\w*|minder\w*)", re.I)
+
+
+def facts_match(source: str, output: str) -> bool:
+    """`numbers_match`, and no "not" lost or added, and no "less" lost."""
+    nots, said = len(_NEG_SRC.findall(source)), len(_NEG_OUT.findall(output))
+    added = said - len(_NEG_AMBIGUOUS.findall(output))
+    return (numbers_match(source, output) and (said >= nots if nots else not added)
+            and bool(_LESS.search(source)) <= bool(_LESS.search(output)))
 
 
 @dataclass
@@ -135,7 +157,7 @@ def guarded_translate(translate: Callable[[str], Any], source: str) -> GuardResu
     bad = degenerate(source, first, fr)
     if bad:
         return GuardResult(source, False, False, True, first, time.perf_counter() - t0, bad)
-    if numbers_match(source, first):
+    if facts_match(source, first):
         return GuardResult(first, True, False, False, first, time.perf_counter() - t0,
                            identical=_norm(first) == _norm(source))
     masked, found = mask_numbers(source)
@@ -143,7 +165,7 @@ def guarded_translate(translate: Callable[[str], Any], source: str) -> GuardResu
     phs = Counter(_PH_RE.findall(second_raw))
     second = unmask_numbers(second_raw, found)
     bad2 = degenerate(source, second, fr2)
-    if not bad2 and phs == Counter(str(i + 1) for i in range(len(found))) and numbers_match(source, second):
+    if not bad2 and phs == Counter(str(i + 1) for i in range(len(found))) and facts_match(source, second):
         return GuardResult(second, True, True, False, first, time.perf_counter() - t0, "numbers",
                            identical=_norm(second) == _norm(source))
     return GuardResult(source, False, True, True, first, time.perf_counter() - t0, bad2 or "numbers")

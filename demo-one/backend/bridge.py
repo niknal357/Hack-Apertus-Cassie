@@ -1038,6 +1038,14 @@ def fixed_intro(sentences: list[str], dialect: str) -> list[str] | None:
 class HarnessEngine:
     """Implements the Engine interface of docs/fast-voice-plan.md on top of `css_harness`."""
 
+    @staticmethod
+    def caption(text: str) -> str:
+        """The caller's words as the screen shows them, cleaned the way the harness cleans its own input
+        (`css_harness.sanitize`: number words to digits, personal numbers, IBANs and birth dates removed). The
+        transcript reaches `on_transcript` uncleaned; the harness cleans it itself."""
+        from css_harness import sanitize
+        return sanitize.clean(text).text
+
     def __init__(self, send: SEND, *, dialect: str = DEFAULT_DIALECT, lang: str = "de",
                  profile_token: str | None = None, session_factory: Callable[..., Any] | None = None,
                  deps: Any = None, voice: DialectVoice | None = None, filler_after_s: float = FILLER_AFTER_S,

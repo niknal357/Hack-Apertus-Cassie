@@ -171,5 +171,8 @@ for lang in ("de", "fr", "it", "en"):
         allowed = {*c["levels"], *c["break_even_yearly_health_costs"], c["levels"][-1] + 700}
         assert {int(x) for x in re.findall(r"\d+", text)} <= allowed and "{" not in text, text
 
+# 10 % in whole Rappen, half up, as css_harness/calc.py (float rounding said 93.45 and 34.52)
+assert main.calculate(1234.55, 300)["copay_part"] == 93.46 and main.calculate(845.25, 500)["copay_part"] == 34.53
+
 asyncio.run(sessions())
 print(f"spoken calculations: ok ({n} texts)")

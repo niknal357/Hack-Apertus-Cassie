@@ -17,12 +17,12 @@ import { arrayBufferToBase64, encodeWav16kMono } from './audio-wav';
 import { AudioPlaybackService } from './audio-playback.service';
 import { EchoDetector } from './echo-detector';
 
-const MODE_STORAGE_KEY = 'css_voice_demo_mode';
-// Not the keys of demo-one/frontend, which can be served from the same address: an engine or dialect picked in
-// that screen's DEV sheet must not follow the visitor into this one, which has no control to change it back.
+// Not the keys of demo-one/frontend, which can be served from the same address: a mode, engine, dialect or audio
+// mode picked in that screen's DEV sheet must not follow the visitor into this one, which has no control to change it back.
+const MODE_STORAGE_KEY = 'mycss_voice_mode';
 const ENGINE_STORAGE_KEY = 'mycss_voice_engine';
 const DIALECT_STORAGE_KEY = 'mycss_voice_dialect';
-const AUDIO_STORAGE_KEY = 'css_voice_demo_audio';
+const AUDIO_STORAGE_KEY = 'mycss_voice_audio';
 const MIN_UTTERANCE_SAMPLES = 4800; // 300 ms at 16 kHz
 const VAD_FRAME_SAMPLES = 512; // one Silero v5 frame = 32 ms at 16 kHz
 const ECHO_CLEAN_FRAMES = 3; // ~100 ms of clear speech in a pause counts as the user
