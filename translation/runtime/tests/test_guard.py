@@ -195,4 +195,4 @@ def test_prepared_sentences_pass_negation_guard():
             n += 1
             if not negations_match(e["de"], e["dialect"]):
                 bad.append((p.stem, e["id"], e["de"], e["dialect"]))
-    assert n >= 137 * 8 and not bad, bad
+    assert n >= 143 * 8 and not bad, bad

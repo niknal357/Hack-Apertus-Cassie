@@ -59,7 +59,7 @@ def numbers_match(source: str, output: str) -> bool:
 # Negations. Standard German on the source side; on the output side the dialect words plus the Standard German ones
 # (the translator sometimes leaves a German word in). Whole words only: "nie" must not match "Niere". "weder" also
 # means "than" in Swiss German ("meh weder 300 Franke"), so in the output it only counts with a "noch"/"no" after it.
-# Checked against every reviewed prepared sentence (137 x 8 dialects, tests/test_guard.py): no false rejection.
+# Checked against every reviewed prepared sentence (143 x 8 dialects, tests/test_guard.py): no false rejection.
 _NEG_DE = (r"nicht|nichts|kein\w*|nie|niemals|niemand\w*|nirgends|nirgendwo|ohne|weder")
 _NEG_GSW = (r"nid|nöd|ned|nit|nüd|nöt|nüt|nüüt|nünt|nüüd|nix|nüme|nümm|nümme|nümmä|nümä|nümmi|ke|kes|kei\w*|käi\w*"
             r"|kä|kän|käs|käni|nie|niemer\w*|niemert|niemmer|nieme|niemals|niene|nienet|ohni|ohnä")
