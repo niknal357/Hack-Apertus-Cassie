@@ -420,9 +420,10 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
                     f"card vs reference {bad}; missing keys {miss}" if bad or miss else "", ref=ref)
             else:
                 add("calc_card_present", False, "behaviour", tid, "no Card(cost_split)", ref=ref)
-            add("calc_card_before_say", (not cs) or not v.says or min(t for t, c in v.cards if c.get("kind") ==
-                                                                      "cost_split") <= v.says[0][0],
-                "behaviour", tid, "cost_split card must come before its Says")
+            with_amounts = [t for t, s in v.says if amounts(s["text"])]
+            add("calc_card_before_say", (not cs) or not with_amounts or min(
+                t for t, c in v.cards if c.get("kind") == "cost_split") <= with_amounts[0],
+                "behaviour", tid, "cost_split card must come before the Says with its amounts")
             spoken = {a.value for _, s in v.says for a in amounts(s["text"])}
             for role in ("patient", "insurer"):
                 val = ref[role]

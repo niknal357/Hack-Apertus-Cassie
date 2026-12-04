@@ -41,3 +41,13 @@ def test_pii():
     assert "iban" in find_pii("CH93 0076 2011 6238 5295 7")
     assert not find_pii("Die Rechnung über 1000 Franken, Franchise 300, Telefon 144.")
     assert "scenario_secret" in find_pii("Nummer 7561234567897", ["756.1234.5678.97"])
+
+
+def test_pii_ignores_dates():
+    assert not find_pii("Stand 04.12.2026, as_of 2026-12-04")
+    assert "ahv" in find_pii("Stand 04.12.2026, Nummer 756.1234.5678.97")
+
+
+def test_pii_ignores_formulas():
+    s = "{'formula': 'min(1400, 1300)', 'value': '1300'}, {'formula': '1400 - 1300'}"
+    assert not find_pii(s)

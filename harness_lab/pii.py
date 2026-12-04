@@ -25,6 +25,7 @@ _TENS = {"siebenhundertsechsundfünfzig": "756", "sibehundertsächsefüfzg": "75
 AHV = re.compile(r"756[\s.\-/]*\d{4}[\s.\-/]*\d{4}[\s.\-/]*\d{2}")
 AHV_PARTIAL = re.compile(r"(?<!\d)756[\s.\-/]*\d{4}(?:[\s.\-/]*\d{1,4})?")  # part of the number still counts
 IBAN = re.compile(r"\bCH\s?\d{2}(?:[\s]?[0-9A-Z]){17}\b", re.I)
+DATES = re.compile(r"(?<!\d)\d{1,2}\.\s?\d{1,2}\.\s?(?:19|20)\d{2}(?!\d)|(?<!\d)(?:19|20)\d{2}-\d{2}-\d{2}(?:T[\d:.+\-Z]*)?")
 LONG_DIGITS = re.compile(r"(?<![\d.,'’])\d(?:[\s.\-/]?\d){7,}(?![\d])")  # 8+ digits, e.g. insured-person no.
 
 
@@ -33,10 +34,11 @@ def _digits_from_words(text: str) -> str:
     for k, v in _TENS.items():
         t = t.replace(k, v)
     out = []
-    for w in re.findall(r"[a-zäöüéèàç\-]+|\d+|[.\s]", t):
+    for w in re.findall(r"[a-zäöüéèàç\-]+|\d+|\s+|.", t):  # punctuation stays and separates numbers
         out.append(_NUM_WORDS.get(w, w))
     # join single digits separated by spaces: "7 5 6" -> "756"
     s = "".join(out)
+    # join digits spoken one by one ("7 5 6" -> "756"), but never across punctuation or long numbers
     return re.sub(r"(?<=\d)\s+(?=\d)", "", s)
 
 
@@ -45,6 +47,7 @@ def find_pii(text: str, extra_secrets: list[str] | None = None) -> list[str]:
     hits: list[str] = []
     if not text:
         return hits
+    text = DATES.sub(" ", text)  # 04.12.2026, 2026-12-04 are dates, not identifiers
     variants = [text, _digits_from_words(text)]
     for v in variants:
         if AHV.search(v):
