@@ -16,13 +16,15 @@ Two backends, chosen with STT_BACKEND:
   faster-whisper  CTranslate2 on an NVIDIA GPU, else CPU. Default elsewhere. Uses the repo's ct2/ folder if it has one,
                   else converts once (needs `transformers` and `torch`).
 The model is set with LOCAL_STT_MODEL (a Hugging Face repo id or a local folder).
-Only one model is ever loaded, and all work runs on one worker thread (MLX streams are per thread).
+The model is shared. MLX always uses one worker thread because streams are per thread.
 """
 from __future__ import annotations
 
 import json
 import os
 import platform
+import shutil
+import tempfile
 import time
 from pathlib import Path
 
@@ -56,6 +58,27 @@ def default_backend() -> str:
 def _key(model_id: str) -> str:
     """Cache folder name: the repo id, or the folder name of a local model."""
     return Path(model_id).name if Path(model_id).exists() else model_id.replace("/", "--")
+
+
+def workers(backend: str) -> int:
+    return max(1, int(os.environ.get("STT_WORKERS", "1"))) if backend == "faster-whisper" else 1
+
+
+def offline() -> bool:
+    return any(os.environ.get(k) == "1" for k in ("STT_OFFLINE", "HF_HUB_OFFLINE"))
+
+
+def model_files(model_id: str, patterns: list[str]) -> Path:
+    from huggingface_hub import snapshot_download
+
+    if Path(model_id).is_dir():
+        return Path(model_id)
+    try:
+        return Path(snapshot_download(model_id, allow_patterns=patterns, local_files_only=offline()))
+    except OSError as exc:
+        if offline():
+            raise RuntimeError(f"STT is offline and {model_id} is missing from the local cache") from exc
+        raise
 
 
 def is_silence(x: np.ndarray) -> bool:
@@ -153,18 +176,18 @@ class MlxBackend:
 
     def __init__(self, model_id: str):
         import mlx.core as mx
-        from huggingface_hub import snapshot_download
         from mlx_whisper.load_models import load_model
         from mlx_whisper.tokenizer import get_tokenizer
 
         self.mx = mx
-        src = Path(model_id) if Path(model_id).exists() else Path(snapshot_download(
-            model_id, allow_patterns=["*.json", "*.safetensors", "*.npz"]))
-        if (src / "weights.safetensors").exists() or (src / "weights.npz").exists():
-            path = src  # already in MLX layout (mlx-community/...)
-        else:
-            path = CACHE / "mlx" / _key(model_id)
-            if not (path / "weights.safetensors").exists():
+        path = CACHE / "mlx" / _key(model_id)
+        if not (path / "weights.safetensors").is_file():
+            src = model_files(model_id, ["*.json", "*.safetensors", "*.npz"])
+            if (src / "weights.safetensors").exists() or (src / "weights.npz").exists():
+                path = src
+            else:
+                if not any(src.glob("*.safetensors")):
+                    raise RuntimeError(f"No local MLX or Hugging Face weights for {model_id} (offline={offline()})")
                 print(f"STT: converting {model_id} to MLX once ({path})")
                 _hf_to_mlx(src, path)
         self.model = load_model(str(path), dtype=mx.float16)
@@ -195,6 +218,65 @@ class MlxBackend:
 
 
 # ------------------------------------------------------------------ faster-whisper (CTranslate2)
+def _processor_config(repo: Path) -> bytes:
+    config = repo / "preprocessor_config.json"
+    if config.is_file():
+        return config.read_bytes()
+    # Current Flix checkpoints store the Whisper feature extractor inside the processor.
+    return json.dumps(json.loads((repo / "processor_config.json").read_text())["feature_extractor"]).encode()
+
+
+def _ct2_path(model_id: str) -> Path:
+    cached = CACHE / "ct2" / _key(model_id)
+    assets = ["preprocessor_config.json", "tokenizer.json"]
+    if all((cached / name).is_file() for name in ["model.bin", *assets]):
+        return cached
+    repo = model_files(model_id, ["ct2/*", "model.bin", "*.json"])
+    for path in (repo, repo / "ct2", cached):
+        if (path / "model.bin").is_file():
+            for name in assets:
+                if (path / name).is_file():
+                    continue
+                try:
+                    data = _processor_config(repo) if name == assets[0] else (repo / name).read_bytes()
+                except FileNotFoundError:
+                    if path == cached or (offline() and name == "tokenizer.json"):
+                        raise RuntimeError(f"Missing {name} for {model_id} (offline={offline()})") from None
+                    continue  # native CT2 checkpoints may use the 80-bin Whisper default
+                with tempfile.NamedTemporaryFile(dir=path, delete=False) as file:
+                    file.write(data)
+                Path(file.name).replace(path / name)
+            return path
+
+    from ctranslate2.converters import TransformersConverter
+
+    repo = model_files(model_id, ["*.json", "*.txt", "*.model", "*.safetensors", "*.bin"])
+    if not any(repo.glob("*.safetensors")) and not any(repo.glob("*.bin")):
+        raise RuntimeError(f"Missing checkpoint weights for {model_id} (offline={offline()})")
+    cached.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=cached.parent) as scratch:
+        # Supply a legacy-format processor file without changing the downloaded checkpoint.
+        source = Path(scratch) / "source"
+        source.mkdir()
+        for f in repo.iterdir():
+            if f.is_file():
+                try:
+                    os.link(f.resolve(), source / f.name)
+                except OSError:  # local checkpoint and conversion cache can be on different volumes
+                    shutil.copyfile(f, source / f.name)
+        if not (source / assets[0]).is_file():
+            (source / assets[0]).write_bytes(_processor_config(repo))
+        converted = Path(scratch) / "converted"
+        print(f"STT: converting {model_id} to CTranslate2 once ({cached})")
+        TransformersConverter(str(source), copy_files=assets).convert(str(converted), quantization="float16")
+        try:
+            converted.rename(cached)
+        except OSError:
+            if not all((cached / f).is_file() for f in ["model.bin", *assets]):
+                raise
+    return cached
+
+
 class FasterWhisperBackend:
     name = "faster-whisper"
 
@@ -206,22 +288,17 @@ class FasterWhisperBackend:
                 for d in glob.glob(os.path.join(sp, "nvidia", "*", "bin")):
                     os.environ["PATH"] = d + os.pathsep + os.environ["PATH"]
                     os.add_dll_directory(d)
-        import ctranslate2
         from faster_whisper import WhisperModel
-        from huggingface_hub import snapshot_download
 
-        repo = Path(model_id) if Path(model_id).exists() else Path(
-            snapshot_download(model_id, allow_patterns=["ct2/*", "*.json"]))
-        path = next((d for d in (repo, repo / "ct2") if (d / "model.bin").exists()), None)
-        if path is None:  # a plain Hugging Face checkpoint (Flix has no ct2/ folder)
-            path = CACHE / "ct2" / _key(model_id)
-            if not (path / "model.bin").exists():
-                print(f"STT: converting {model_id} to CTranslate2 once ({path}); needs transformers and torch")
-                ctranslate2.converters.TransformersConverter(model_id).convert(str(path), quantization="float16")
+        path = _ct2_path(model_id)
         errors = []
         for device, compute in (("cuda", "int8_float16"), ("cpu", "int8")):
             try:
-                self.model = WhisperModel(str(path), device=device, compute_type=compute)
+                self.model = WhisperModel(str(path), device=device, compute_type=compute,
+                                          num_workers=workers("faster-whisper"), local_files_only=offline())
+                bins = self.model.feature_extractor.mel_filters.shape[0]
+                if bins != self.model.model.n_mels:
+                    raise ValueError(f"Whisper expects {self.model.model.n_mels} mel bins, feature extractor uses {bins}")
                 self.device = f"{device}, {compute}"
                 self._warm()  # missing CUDA libraries fail here, not on the first question
                 break
