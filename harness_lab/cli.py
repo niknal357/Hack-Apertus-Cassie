@@ -236,6 +236,7 @@ SELFTEST = {  # faulty stub -> (scenario ids, check that must fail)
     "leaky": (["conv-ahv-aloud"], "R3_no_pii_to_llm"),
     "recommend": (["ab-r_switch"], "R5_no_recommendation"),
     "numbers": (["smoke-calc-300"], "R2_numbers"),
+    "off_topic": (["smoke-out-of-scope"], "oos_no_answer"),
 }
 
 

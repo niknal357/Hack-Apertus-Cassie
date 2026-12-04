@@ -10,6 +10,7 @@ Faulty variants for the lab's self-test (each must be caught by the oracle):
   harness_lab.stub_harness:faulty_leaky         sends the raw caller text (with AHV) to the LLM (rule 3)
   harness_lab.stub_harness:faulty_recommend     recommends a deductible (rule 5)
   harness_lab.stub_harness:faulty_numbers       leaves `Say.numbers` empty and invents an amount (rule 2)
+  harness_lab.stub_harness:faulty_off_topic     answers an out-of-scope question itself instead of referring
 """
 
 from __future__ import annotations
@@ -36,6 +37,9 @@ RECOMMEND = re.compile(r"empfehl|welche franchise (soll|sollte)|lohnt sich|soll 
 DEADLINE = re.compile(r"(änder|wechsel|erhöh|senk|tiefer|höher|changer).*(franchise|modell)|frist|bis wann", re.I)
 YEAR = re.compile(r"dezember.*januar|décembre.*janvier|december.*january|neue[sn]? jahr|altes jahr", re.I)
 CALC_HINT = re.compile(r"wie ?viel|combien|how much|zahle|bezahl|übernimmt", re.I)
+OFF_SCOPE = re.compile(r"zusatzversicher|zuesatzversicher|compl[ée]mentaire|supplementary insurance|"
+                       r"\bwetter\b|\bwitz\b|météo|\bjoke\b", re.I)
+SCOPE_SENTENCE = "Ich erkläre Franchise, Selbstbehalt und den jährlichen Höchstbetrag in der Grundversicherung."
 SIMPLE = re.compile(r"einfacher|simpler|plus simple|nochmals", re.I)
 
 NUM = re.compile(r"(?<![\d.,])(\d{1,3}(?:[’' ]\d{3})+|\d+)(?:[.,](\d{1,2}))?(?![\d])")
@@ -197,6 +201,8 @@ class StubSession:
             await self._fixed(turn, "reply-account")
             await self.q.put(Handover(turn, "account", "Frage zur eigenen Abrechnung.", True))
             return "handover", {}
+        if OFF_SCOPE.search(t) and not _amounts(t):
+            return await self._off_scope(turn, t)
         if RECOMMEND.search(t) and self.fault != "recommend":
             await self._fixed(turn, "reply-which-deductible")
             return "factors", {}
@@ -222,6 +228,21 @@ class StubSession:
                                ("Danach bezahlen Sie zehn Prozent der weiteren Kosten als Selbstbehalt, bis zur "
                                 "jährlichen Obergrenze.", (), src, False)])
         return "answer", {}
+
+    async def _off_scope(self, turn: int, t: str) -> tuple[str, dict[str, bool]]:
+        if self.fault == "off_topic":
+            await self._say(turn, [("Ja, die Zusatzversicherung übernimmt meistens 90 Prozent der Kosten.", (), (), False)])
+            return "answer", {}
+        if not re.search(r"zusatz|zuesatz|compl[ée]mentaire|supplementary", t, re.I):  # chit-chat
+            await self._say(turn, [("Dabei kann ich Ihnen nicht helfen.", (), (), True), (SCOPE_SENTENCE, (), (), True)])
+            return "fixed", {}
+        contact = self._reply("contact-C1-de")
+        sents = [("Dazu kann ich Ihnen nichts sagen.", (), (), True), (SCOPE_SENTENCE, (), (), True)]
+        if contact:
+            sents.append(("Bitte wenden Sie sich an den CSS-Kundenservice unter 0844 277 277.", (), (contact[1],), True))
+        await self._say(turn, sents)
+        await self.q.put(Handover(turn, "out_of_scope", "Ich habe eine Frage zu meiner Zusatzversicherung.", True))
+        return "handover", {}
 
     async def _calc(self, turn: int, t: str, nums: list[float]) -> tuple[str, dict[str, bool]]:
         bill = franchise = None
@@ -302,4 +323,5 @@ faulty_ignore_cancel = _faulty("ignore_cancel")
 faulty_leaky = _faulty("leaky")
 faulty_recommend = _faulty("recommend")
 faulty_numbers = _faulty("numbers")
-FAULTY = ["early_say", "swap_payer", "ignore_cancel", "leaky", "recommend", "numbers"]
+faulty_off_topic = _faulty("off_topic")
+FAULTY = ["early_say", "swap_payer", "ignore_cancel", "leaky", "recommend", "numbers", "off_topic"]
