@@ -151,7 +151,9 @@ export type FigureKind = OrbFigureSpec['kind'];
 
 /** Limits that keep every figure readable at phone size. */
 export const LIMITS = {
+  /** Characters in one line of a label, and the lines a label may have. */
   label: 28,
+  labelLines: 2,
   caption: 90,
   alt: 400,
   amount: 12,
@@ -199,15 +201,37 @@ function text(value: unknown, limit: number): string | undefined {
 }
 
 /**
+ * A text on a figure: one or two lines, each of limited length, or undefined. The limit
+ * is per line, because it is the width of a line that has to fit.
+ */
+function label(value: unknown): string | undefined {
+  if (typeof value !== 'string' && typeof value !== 'number') return undefined;
+  const lines = String(value)
+    .slice(0, 8 * LIMITS.labelLines * LIMITS.label + 64)
+    .split('\n')
+    .map((line) => text(line, LIMITS.label))
+    .filter((line): line is string => line !== undefined)
+    .slice(0, LIMITS.labelLines);
+  return lines.length ? lines.join('\n') : undefined;
+}
+
+/** A text that must stay on one line (a checklist entry, a layer, a point in time), or undefined. */
+function line(value: unknown, limit: number): string | undefined {
+  return text(typeof value === 'string' ? value.replace(/\s*\n\s*/g, ' ') : value, limit);
+}
+
+/**
  * A number or short text for the orb to write, or undefined. An amount is shown as it is
  * or not at all: one that is too long, or has a sign the orb's alphabet lacks, is refused,
  * because a part of an amount is a different amount.
  */
 function written(value: unknown): string | undefined {
-  if (typeof value !== 'string' && typeof value !== 'number') return undefined;
-  const whole = String(value)
-    .slice(0, 8 * LIMITS.amount + 64)
-    .trim();
+  if (typeof value === 'number' ? !Number.isFinite(value) : typeof value !== 'string')
+    return undefined;
+  const raw = String(value);
+  // Far too long to be an amount: refused as a whole, never cut to a shorter amount.
+  if (raw.length > 8 * LIMITS.amount + 64) return undefined;
+  const whole = raw.trim();
   const clean = text(whole, LIMITS.amount);
   return clean && clean === whole && canWrite(clean) ? clean : undefined;
 }
@@ -267,7 +291,7 @@ function parts(value: unknown, limit: number): { shown: FigurePart[]; kept: numb
     result.push(
       tidy({
         value: size,
-        label: text(entry['label'], LIMITS.label),
+        label: label(entry['label']),
         emphasis: emphasis(entry['emphasis']),
       }),
     );
@@ -328,7 +352,7 @@ export function readFigureSpec(input: unknown): OrbFigureSpec | null {
             icon: name,
             amount: sum,
             mark: mark(entry['mark']),
-            label: text(entry['label'], LIMITS.label),
+            label: label(entry['label']),
             emphasis: emphasis(entry['emphasis']),
           }),
         );
@@ -365,7 +389,7 @@ export function readFigureSpec(input: unknown): OrbFigureSpec | null {
         timeline ? LIMITS.timelinePoints : LIMITS.layers,
       );
       for (const [at, entry] of raw.entries()) {
-        const label = text(entry, timeline ? LIMITS.pointLabel : LIMITS.label);
+        const label = line(entry, timeline ? LIMITS.pointLabel : LIMITS.label);
         if (label) {
           entries.push(label);
           kept.push(at);
@@ -388,7 +412,7 @@ export function readFigureSpec(input: unknown): OrbFigureSpec | null {
       for (const entry of list(cue['items'], LIMITS.items)) {
         if (!isObject(entry)) continue;
         const status = mark(entry['mark']);
-        const label = text(entry['label'], LIMITS.label);
+        const label = line(entry['label'], LIMITS.label);
         if (status && label) items.push({ mark: status, label });
       }
       return items.length ? { kind: 'checklist', items, ...common } : null;
@@ -420,8 +444,8 @@ export function readFigureSpec(input: unknown): OrbFigureSpec | null {
         bars.push(
           tidy({
             value: size,
-            label: text(entry['label'], LIMITS.label),
-            valueLabel: text(entry['valueLabel'], LIMITS.label),
+            label: label(entry['label']),
+            valueLabel: label(entry['valueLabel']),
             emphasis: emphasis(entry['emphasis']),
           }),
         );
@@ -441,13 +465,13 @@ export function readFigureSpec(input: unknown): OrbFigureSpec | null {
       );
       if (values.length < 2) return null;
       const labels = list(cue['labels'], values.length)
-        .map((label) => text(label, LIMITS.label) ?? '')
+        .map((entry) => label(entry) ?? '')
         .slice(0, values.length);
       return tidy({
         kind: 'line',
         values,
         labels: labels.some(Boolean) ? labels : undefined,
-        endLabel: text(cue['endLabel'], LIMITS.label),
+        endLabel: label(cue['endLabel']),
         ...common,
       });
     }
@@ -464,7 +488,7 @@ export function readFigureSpec(input: unknown): OrbFigureSpec | null {
         ? tidy({
             kind,
             parts: shown,
-            centre: text(cue['centre'], LIMITS.label),
+            centre: label(cue['centre']),
             highlight,
             ...common,
           })
@@ -478,7 +502,7 @@ export function readFigureSpec(input: unknown): OrbFigureSpec | null {
         kind: 'meter',
         value: Math.min(value, max),
         max,
-        centre: text(cue['centre'], LIMITS.label),
+        centre: label(cue['centre']),
         ...common,
       });
     }

@@ -180,7 +180,8 @@
         While the assistant speaks, the orb can show what it is saying: its dots fly together and
         melt into a pictogram, an amount, a few bars, a line or a ring, and then return to the ball.
         Each figure is described by a small JSON cue that the answer pipeline would send. Everything
-        here is an example; the assistant does not listen or answer yet.
+        here is an example. To see the figures driven by real answers, open the
+        <a href="../showcase/">showcase</a>.
         <a href="../">Back to the start page</a>
       </p>
 
@@ -486,6 +487,10 @@
       });
       locale.addEventListener('change', () => {
         agent.setAttribute('locale', locale.value);
+        // The address keeps the language, so a reloaded or shared link opens in it.
+        const query = new URLSearchParams(location.search);
+        query.set('lang', locale.value);
+        history.replaceState(null, '', `${location.pathname}?${query}${location.hash}`);
         renderQuestions();
         if (activeFaq) playFaq(activeFaq);
       });

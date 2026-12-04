@@ -71,8 +71,8 @@ BITRATE = "40k"
 sys.path.insert(0, str(REPO / "translation" / "runtime"))
 
 
-def synthesize() -> tuple[bytes, int, list[tuple[float, float]]]:
-    """Returns the audio (16-bit mono PCM), its sample rate, and (start, end) seconds of every word."""
+def load_voice():
+    """The Piper voice of the dialect, with the timing of every sound switched on."""
     from dialect_voice.tts import voice_path
 
     try:
@@ -80,15 +80,20 @@ def synthesize() -> tuple[bytes, int, list[tuple[float, float]]]:
     except ImportError:  # piper-tts before 1.9 only has the `piper` module
         from piper import PiperVoice
 
-    voice = PiperVoice.load(voice_path(DIALECT), include_alignments=True)
+    return PiperVoice.load(voice_path(DIALECT), include_alignments=True)
+
+
+def synthesize(text: str = TEXT, voice=None) -> tuple[bytes, int, list[tuple[float, float]]]:
+    """Returns the audio (16-bit mono PCM), its sample rate, and (start, end) seconds of every word."""
+    voice = voice or load_voice()
     rate = voice.config.sample_rate
     pause = b"\x00\x00" * round(SENTENCE_PAUSE * rate)
     pcm = b""
     words: list[tuple[float, float]] = []
     # Piper speaks sentence by sentence. Checking the word count of each one catches a word
     # that is spoken as two (an abbreviation, say) even where another mistake evens out the total.
-    sentences = re.split(r"(?<=[.!?])\s+", TEXT.strip())
-    spoken_text = TEXT
+    sentences = re.split(r"(?<=[.!?])\s+", text.strip())
+    spoken_text = text
     for written, said in SAID_AS.items():
         spoken_text = spoken_text.replace(written, said)
     chunks = list(voice.synthesize(spoken_text, include_alignments=True))
@@ -144,13 +149,13 @@ def shown(clause: list[int], sizes: tuple[int, ...], words: list[tuple[float, fl
     return [after - start for start, after in zip(starts, [*starts[1:], end])]
 
 
-def cues(words: list[tuple[float, float]]) -> list[dict]:
+def cues(words: list[tuple[float, float]], text: str = TEXT) -> list[dict]:
     """Groups the words into captions: never across a comma or full stop, never more than MAX_WORDS.
 
     A clause is cut into as few captions as possible, at the places that keep the
     shortest of them on screen the longest, so none merely flashes by.
     """
-    texts = TEXT.split()
+    texts = text.split()
     # A number or a lone dash is spoken as more or fewer words than are written. The totals
     # could still agree by chance and every caption after it would be late or early.
     odd = [word for word in texts if not any(c.isalpha() for c in word) or any(c.isdigit() for c in word)]
@@ -184,10 +189,10 @@ def cues(words: list[tuple[float, float]]) -> list[dict]:
     return out
 
 
-def marks(words: list[tuple[float, float]]) -> list[dict]:
+def marks(words: list[tuple[float, float]], script: str = SCRIPT) -> list[dict]:
     """The figure marks of the script, each with the second it is due."""
     out, index = [], 0
-    for token in SCRIPT.split():
+    for token in script.split():
         found = MARK.fullmatch(token)
         if not found:
             index += 1
@@ -232,14 +237,10 @@ def write_typescript(path: Path, seconds: float, captions: list[dict], figures: 
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
-def main() -> None:
-    pcm, rate, words = synthesize()
-    captions = cues(words)
-    figures = marks(words)
-    seconds = len(pcm) / 2 / rate
-    OUT.mkdir(parents=True, exist_ok=True)
+def write_mp3(pcm: bytes, rate: int, path: Path) -> None:
+    """Writes the audio as a small mono MP3 without any tags."""
     with tempfile.TemporaryDirectory() as folder:
-        source = Path(folder) / "welcome.wav"
+        source = Path(folder) / "line.wav"
         with wave.open(str(source), "wb") as file:
             file.setnchannels(1)
             file.setsampwidth(2)
@@ -248,9 +249,18 @@ def main() -> None:
         subprocess.run(
             ["ffmpeg", "-loglevel", "error", "-y", "-i", str(source), "-ac", "1"]
             + ["-codec:a", "libmp3lame", "-b:a", BITRATE, "-map_metadata", "-1"]
-            + [str(OUT / "welcome.mp3")],
+            + [str(path)],
             check=True,
         )
+
+
+def main() -> None:
+    pcm, rate, words = synthesize()
+    captions = cues(words)
+    figures = marks(words)
+    seconds = len(pcm) / 2 / rate
+    OUT.mkdir(parents=True, exist_ok=True)
+    write_mp3(pcm, rate, OUT / "welcome.mp3")
     write_typescript(OUT / "welcome.ts", seconds, captions, figures)
     print(json.dumps({"seconds": round(seconds, 2), "marks": figures, "cues": captions}, ensure_ascii=False, indent=1))
 

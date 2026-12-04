@@ -339,6 +339,23 @@ test('figures: a split bar keeps its dots when only the emphasis changes', () =>
   assert.ok(tiny.dots.some((dot) => dot.x < -1.4));
 });
 
+test('figures: an amount is shown whole or not at all, never cut short', () => {
+  const row = (amount) => ({ kind: 'row', items: [{ icon: 'home', amount }] });
+  assert.equal(readFigureSpec(row('123' + ' '.repeat(157) + '4')), null);
+  assert.equal(readFigureSpec(row(Number.NaN)), null);
+  assert.equal(readFigureSpec(row(Number.POSITIVE_INFINITY)), null);
+  assert.equal(readFigureSpec({ kind: 'amount', text: Number.NaN }), null);
+  assert.equal(readFigureSpec(row('CHF 20')).items[0].amount, 'CHF 20');
+});
+
+test('figures: checklist entries, layers and points in time stay on one line', () => {
+  const many = 'A\nB\nC\nD\nE\nF\nG\nH';
+  const list = readFigureSpec({ kind: 'checklist', items: [{ mark: 'yes', label: many }] });
+  assert.equal(list.items[0].label, 'A B C D E F G H');
+  const layers = readFigureSpec({ kind: 'layers', layers: [many] });
+  assert.equal(layers.layers[0], 'A B C D E F G H');
+});
+
 test('figures: an amount in a caption is never split over two lines', () => {
   assert.equal(
     keepTogether('Sie zahlen CHF 1’000 und 10 %.'),
@@ -351,6 +368,10 @@ test('figures: an amount in a caption is never split over two lines', () => {
     '2’500\u00a0Franken, 300\u00a0francs, CHF\u00a0–.50',
   );
   assert.equal(keepTogether('Die Frankenstein'), 'Die Frankenstein');
+  assert.equal(
+    keepTogether('CHF −12.50 für 100 Tage, CHF 1’000 und'),
+    'CHF\u00a0−12.50 für 100\u00a0Tage, CHF\u00a01’000 und',
+  );
   assert.equal(
     keepTogether('bis 30. November, dès le 1er janvier, 3 Monate'),
     'bis 30.\u00a0November, dès le 1er\u00a0janvier, 3\u00a0Monate',

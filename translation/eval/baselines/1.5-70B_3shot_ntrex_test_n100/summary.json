@@ -1,0 +1,77 @@
+{
+ "name": "1.5-70B_3shot_ntrex_test_n100",
+ "config": {
+  "model": "swiss-ai/Apertus-v1.5-70B",
+  "adapter": "None",
+  "test": "/Users/benajaheger/apertus-data/data/ntrex_test.jsonl",
+  "train": "/Users/benajaheger/apertus-data/data/real/train.jsonl",
+  "fewshot": "3",
+  "limit": "100",
+  "api": "True",
+  "base_url": "None",
+  "name": "None",
+  "out_root": "/Users/benajaheger/apertus-data/evals",
+  "n": 100
+ },
+ "overall": {
+  "n": 100,
+  "chrf++": 40.81,
+  "bleu": 8.94,
+  "dialect_id_acc": 0.36,
+  "identical_to_source": 0.0,
+  "numbers_preserved": 0.957,
+  "n_with_numbers": 23
+ },
+ "by_dir": {
+  "de2gsw": {
+   "n": 100,
+   "chrf++": 40.81,
+   "bleu": 8.94,
+   "dialect_id_acc": 0.36,
+   "identical_to_source": 0.0,
+   "numbers_preserved": 0.957,
+   "n_with_numbers": 23,
+   "macro_chrf++": 40.78,
+   "macro_bleu": 8.89,
+   "worst_dialect": "be (40.24)"
+  }
+ },
+ "by_dir_dialect": {
+  "de2gsw": {
+   "be": {
+    "n": 50,
+    "chrf++": 40.24,
+    "bleu": 8.24,
+    "dialect_id_acc": 0.44,
+    "identical_to_source": 0.0,
+    "numbers_preserved": 1.0,
+    "n_with_numbers": 9
+   },
+   "zh": {
+    "n": 50,
+    "chrf++": 41.32,
+    "bleu": 9.54,
+    "dialect_id_acc": 0.28,
+    "identical_to_source": 0.0,
+    "numbers_preserved": 0.929,
+    "n_with_numbers": 14
+   }
+  }
+ },
+ "by_source": {
+  "ntrex": {
+   "n": 100,
+   "chrf++": 40.81,
+   "bleu": 8.94,
+   "dialect_id_acc": 0.36,
+   "identical_to_source": 0.0,
+   "numbers_preserved": 0.957,
+   "n_with_numbers": 23
+  }
+ },
+ "latency_s": {
+  "mean": 1.932,
+  "p50": 1.344,
+  "p95": 4.387
+ }
+}

@@ -73,17 +73,41 @@
       Captions: only the two or three words being said right now, never a whole sentence.
       Screen readers get the whole line once instead of the pieces.
     -->
-    <div class="caption" aria-hidden="true" [attr.lang]="line.lang">
+    <div class="caption" #words tabindex="-1" [attr.lang]="captionLang()">
       @for (item of captions(); track item.at) {
-        <p class="caption__words" animate.leave="caption__words--out">{{ item.text }}</p>
+        <p class="caption__words" aria-hidden="true" animate.leave="caption__words--out">
+          {{ item.text }}
+        </p>
+      }
+      <!-- Answers to the assistant's question, to press instead of saying them. -->
+      @if (chips(); as offered) {
+        <div class="chips" role="group" [attr.aria-label]="offered.question">
+          @for (option of offered.options; track option) {
+            <button type="button" class="chip" (click)="pickChip(option)">{{ option }}</button>
+          }
+        </div>
       }
     </div>
-    @if (greeted()) {
-      <p class="unseen" [attr.lang]="line.lang">{{ line.text }}</p>
+    @if (greeted() && !answer()) {
+      <p class="unseen" [attr.lang]="line().lang">{{ line().text }}</p>
     }
+    <!-- Every answer in whole sentences, announced once. -->
+    <p class="unseen" aria-live="polite" [attr.lang]="answer()?.lang">
+      {{ answer()?.text }}{{ answer()?.again ? '\u00a0' : '' }}
+    </p>
   </div>
 
   <footer class="bottom">
+    @if (note() || sources().length) {
+      <p class="sources">
+        @if (note()) {
+          <span class="note">{{ note() }}</span>
+        }
+        @if (sources().length) {
+          <span>{{ sourceWord() }}: {{ sources().join(' · ') }}</span>
+        }
+      </p>
+    }
     <button
       type="button"
       class="mute"

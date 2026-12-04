@@ -68,10 +68,10 @@ export const FIGURE_BUDGET = 560;
 export function keepTogether(text: string): string {
   return (
     text
-      .replace(/\b(CHF|Fr\.) (?=[\d’'.,–-])/g, '$1\u00a0')
+      .replace(/\b(CHF|Fr\.) (?=[\d’'.,–−-])/g, '$1\u00a0')
       .replace(/(\d) %/g, '$1\u00a0%')
       // A number stays with its word: "30. November", "1er janvier", "3 Monate".
-      .replace(/\b(\d{1,2}(?:\.|er|°)?) (?=\p{L})/gu, '$1\u00a0')
+      .replace(/(?<![\d’'.,])(\d{1,3}(?:\.|er|°)?) (?=\p{L})/gu, '$1\u00a0')
       // An amount stays with its currency: "2’500 Franken", "300 francs", "500 Fr.".
       .replace(/(\d[\d’'.,]*) (?=(?:CHF|Fr\.|francs?|Franken|franchi)(?![\p{L}]))/gu, '$1\u00a0')
       // French spacing: no line break inside « … » or before : ; ? !
@@ -641,7 +641,9 @@ function describe(spec: OrbFigureSpec): string {
     case 'row':
       spec.items.forEach((item, i) =>
         texts.push(
-          item.label ?? item.icon,
+          // The pointed-out item is marked, as it is in the picture.
+          (emphasisOf(item.emphasis, i, spec.highlight) === 'accent' ? '→ ' : '') +
+            (item.label ?? item.icon),
           item.amount,
           item.mark && MARK_WORDS[item.mark],
           spec.arrowLabels?.[i],

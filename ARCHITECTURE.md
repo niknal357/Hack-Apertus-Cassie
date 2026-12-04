@@ -9,7 +9,7 @@ How Cassie, the CSS voicebot, turns a caller's Swiss German question into a spok
 1. **The caller speaks** Swiss German, in any of 8 dialects (AG, BE, BS, GR, LU, SG, VS, ZH).
 2. **Two things start on the same audio:**
    - **STT** turns the speech into **Standard German text**. The Swiss German Whisper model translates while it transcribes, so dialect words are gone after this step.
-   - **Dialect / language detection** estimates a probability per dialect. Because the STT text no longer shows the dialect, this has to come from the audio or from what we already know (the canton in the myCSS profile, a picker in the UI).
+   - **Dialect / language detection** estimates a probability per dialect. Because the STT text no longer shows the dialect, this comes from what we already know (the canton in the myCSS profile, a dialect chip in the UI), decided before the first answer and kept for the call. A classifier on the audio can refine it later, between turns ([speed plan](#speed), decision 1).
 3. **The Standard German text goes three ways at once:**
    - **RAG** finds the CSS source cards for the question.
    - The **request checker** looks for emergencies and medical questions, in parallel with the answer. It can stop the answer and hand over.
@@ -40,11 +40,37 @@ The dialect probabilities feed both the translator (which dialect to write) and 
 - **Checks never block the fast path without a reason.** The request check runs at the same time as the answer. The response check runs on each sentence while the next one is generated.
 - **One dialect per call.** It is decided early in the call and then kept, so the voice does not switch mid-call. The caller can correct it.
 - **Stream sentences, never whole answers.** Each stage hands on one sentence at a time, so the first sentence plays while the rest is still being written.
-- **Never leave silence.** An instant acknowledgement plays when the caller stops talking; the screen shows that Cassie is thinking.
+- **Never leave silence.** An instant dialect acknowledgement plays when the turn is confirmed (skipped if the answer is already there); the screen shows that Cassie is thinking.
+- **Prepared sentences are voiced in advance.** Fixed texts, topic explanations and handovers exist per dialect as reviewed WAVs; calculation sentences are dialect templates with code-filled amounts. The live translator is for what the 70B writes freely.
 
 ## Speed
 
-How fast this can be, and what to change, is being worked out in [`hackathon/ideation/realtime/`](hackathon/ideation/realtime/): six independent proposals (Opus, Astra and Neon, two each) and a synthesis that compares this layout with the code on each branch. The numbers we already have:
+Six independent proposals (Opus, Astra and Neon, two each) and their synthesis are in [`hackathon/ideation/realtime/`](hackathon/ideation/realtime/synthesis.md).
+
+![Latency today vs target](docs/latency.svg)
+
+**Today** the parts glued together as they are give the first sound after ~3 s and the first real word after ~4.5 s. Most of it is waiting in series: a 750 ms silence hold, an STT pass that starts only after it (two encoder passes), the 70B waiting for an 8B "thinking phrase" and its TTS, and the harness holding back written sentences until all are done. **Target:** first sound ~0.45 s, first real word ~2.1 s (≈ 1.1 s with streaming STT), +1 s when the 70B writes the answer.
+
+| # | Change | Owner | Saves |
+|---|---|---|---|
+| 0 | Measure with the 10 CSS clips on the real demo setup | all | – |
+| 1 | Drop the 8B thinking phrase and the wait for it; dialect filler from browser memory at commit | Sy101, Samuel, Benaja | first sound 3 s → 0.45 s |
+| 2 | Warm gateway connection and models at call start | Samuel, Sy101, Benaja | ~1 s on the first question |
+| 3 | One STT pass, greedy, warm on the GPU (Flix if it keeps the amounts right) | Sy101 | 0.3–1.2 s |
+| 4 | `bridge.py`: demo-one audio → harness → dialect voice → player | Sy101, Benaja | one path, no Standard German audio |
+| 5 | Adaptive end of speech (400–900 ms) + early `stable` transcript | Sy101 | 0.2–0.5 s + early read |
+| 6 | Stream the 70B writer sentence by sentence | Samuel | 1.5–2.5 s on writer turns |
+| 7 | Prepared sentences translated, reviewed and voiced per dialect in advance | Benaja, Samuel | 0.25–0.45 s, safer legal text |
+| 8 | Regex + 8B check in parallel (70B check: team decision) | Samuel, niknal | 0.5–3 s at p90 |
+| 9 | Human barge-in: duck, don't cut on "mhm", resume, report what was heard | Sy101 | no false resets |
+| 10 | Streaming STT with partials (last, riskiest) | Sy101 | 0.7–1.2 s |
+
+**Decisions for the team:**
+1. The dialect is a session setting: profile canton + UI chip, kept for the call; audio detection only later and only between turns.
+2. Request check: 8B + regex for speed vs the 70B for recall. Suggested: run both, OR the flags, let a late 70B flag still hand over. Samuel and niknal decide.
+3. Benaja's voicebot element is the UI; port Sy101's three audio services into it (both Angular).
+
+Measured so far:
 
 | Step | Measured |
 |---|---|
@@ -52,7 +78,8 @@ How fast this can be, and what to change, is being worked out in [`hackathon/ide
 | Request check, few-shot 8B, in parallel | 0.14 s median / 0.26 s p90 |
 | Response check per sentence, few-shot 8B | 0.12 s / 0.21 s |
 | Translator 1.5B per sentence (M4, MLX INT4) | ≈ 0.25 s (4B ≈ 0.75-0.9 s) |
-| Idle to first dialect audio, translator runtime bench | ≈ 3.7 s |
+| Piper, one sentence | ≈ 0.17-0.19 s |
+| 70B time to first token, warm / cold connection | 0.39 s / 1.53 s |
 
 <details>
 <summary>Editable diagram (Mermaid)</summary>
