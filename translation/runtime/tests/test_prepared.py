@@ -182,6 +182,18 @@ def test_wav_returned_for_rendered_slot_free_sentence(tmp_path):
     assert pv.lookup("Zusammen zahlen Sie 1 Franken, und die Versicherung übernimmt 2 Franken.").wav is None
 
 
+def test_wav_of_an_older_text_is_not_used(tmp_path):
+    pv = PreparedVoice("vs", wav_dir=tmp_path)
+    old = pv.wav_path("clarify.ask_bill.1")
+    old.parent.mkdir(parents=True)
+    old.write_bytes(_wav())
+    e = pv.get("clarify.ask_bill.1")
+    e["dialect"] = e["dialect"] + " (geändert)"  # the translation was edited after rendering
+    assert pv.wav_path("clarify.ask_bill.1") != old
+    hit = pv.lookup("Wie hoch ist die Rechnung?")
+    assert hit is not None and hit.wav is None  # the live voice speaks the new text instead
+
+
 def test_filler_kinds_non_empty_every_dialect():
     assert set(fillers.FILLER_KINDS) == {"ack", "think", "calc", "handover"}
     for kind, ids in fillers.FILLER_KINDS.items():

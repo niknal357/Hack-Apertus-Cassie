@@ -3,7 +3,7 @@
 Almost every answer of ``css_harness`` is a prepared sentence from ``css_harness/texts.py`` (legal
 replies, explanations, calculation templates with amounts filled in by code, clarifying questions).
 Each of them exists here in 8 dialects (``prepared_data/<d>.json``) and, for the sentences without
-slots, as a pre-rendered WAV (``~/apertus-data/prepared_wav/<d>/<id>.wav``, made by
+slots, as a pre-rendered WAV (``~/apertus-data/prepared_wav/<d>/<id>.<text hash>.wav``, made by
 ``translation/scripts/render_prepared.py``). A hit skips the live translator; a slot-free hit with a
 WAV also skips Piper.
 
@@ -28,6 +28,7 @@ The dialect texts are machine translations marked ``needs_native_review`` (see p
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -41,6 +42,11 @@ from .guard import numbers as _numbers
 DATA_DIR = Path(__file__).resolve().parent / "prepared_data"
 WAV_DIR = Path(os.environ.get("PREPARED_WAV_DIR", os.path.expanduser("~/apertus-data/prepared_wav")))
 DIALECTS = ("ag", "be", "bs", "gr", "lu", "sg", "vs", "zh")
+def text_key(text: str) -> str:
+    """Short hash of a dialect text, part of its WAV file name."""
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:8]
+
+
 FILLER_PREFIX = "filler."          # filler WAVs live next to the sentences: <wav_dir>/<d>/filler.<id>.wav
 
 # Slot type -> regex for the value as the harness writes it (calc.fmt: "1000", "65.50"; years "2026").
@@ -142,14 +148,20 @@ class PreparedVoice:
     def _loose_key(text: str) -> str:
         return re.sub(r"[\s.!?:;,]+$", "", normalize(text)).casefold()
 
-    def wav_path(self, entry_id: str) -> Path:
-        return self.wav_dir / self.dialect / f"{entry_id}.wav"
+    def wav_path(self, entry_id: str, text: str | None = None) -> Path:
+        """`<id>.<hash of the dialect text>.wav`: a recording is only found for the text it was made from, so an
+        edited sentence never plays its old recording (re-render with translation/scripts/render_prepared.py).
+        Without `text`, the entry's current dialect text is used."""
+        if text is None:
+            e = self._by_id.get(entry_id)
+            text = e["dialect"] if e else ""
+        return self.wav_dir / self.dialect / f"{entry_id}.{text_key(text)}.wav"
 
     def get(self, entry_id: str) -> dict | None:
         return self._by_id.get(entry_id)
 
     def _hit(self, e: dict, text_de: str) -> Prepared:
-        p = self.wav_path(e["id"])
+        p = self.wav_path(e["id"], e["dialect"])
         return Prepared(e["dialect"], p if p.exists() else None, e["id"], text_de, {},
                         e.get("needs_native_review", True))
 
@@ -197,7 +209,8 @@ class PreparedVoice:
     # ---------------------------------------------------------------- fillers
 
     def filler_wav_path(self, fid: str) -> Path:
-        return self.wav_dir / self.dialect / f"{FILLER_PREFIX}{fid}.wav"
+        text = _fillers.FILLERS.get(fid, {}).get(self.dialect, "")
+        return self.wav_dir / self.dialect / f"{FILLER_PREFIX}{fid}.{text_key(text)}.wav"
 
     def filler_pack(self, render_missing: bool = True, tts=None) -> dict[str, list[tuple[str, str, bytes]]]:
         """{kind: [(id, dialect text, WAV bytes)]} for kinds ack / think / calc / handover.

@@ -1,8 +1,8 @@
 """Render the prepared dialect sentences and filler clips to WAV with the Piper SwissDial voices.
 
 Every slot-free sentence of ``translation/runtime/dialect_voice/prepared_data/<d>.json`` goes to
-``~/apertus-data/prepared_wav/<d>/<id>.wav`` and every filler clip (``fillers.FILLER_KINDS``) to
-``~/apertus-data/prepared_wav/<d>/filler.<id>.wav`` (silence trimmed). Template sentences (with
+``~/apertus-data/prepared_wav/<d>/<id>.<text hash>.wav`` and every filler clip (``fillers.FILLER_KINDS``) to
+``~/apertus-data/prepared_wav/<d>/filler.<id>.<text hash>.wav`` (silence trimmed; the hash ties a recording to its text). Template sentences (with
 amounts) are not rendered: they are filled at run time and synthesised live (~0.2 s).
 The text goes through ``guard.tts_normalize`` first, exactly like the live path.
 

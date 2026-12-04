@@ -13,6 +13,10 @@ Each clip is replayed in real time, the way the browser's turn-taking sends it (
   first word                 = first `say` of the answer (+ ~40 ms browser decode, not added)
 Speech and pauses are found by frame energy (32 ms frames), which is exact for Piper clips with silence between
 sentences (make_audio.py). Writes one JSON line per clip to --out and prints medians and p90.
+
+These are WebSocket times, not times measured in a browser: "first sound" assumes the browser has the filler pack
+and plays the ack at the commit (protocol v2), and "first word" is when the first `say` with audio arrives (plus
+~40 ms decode in the browser). A `say` without audio (caption only) is recorded as `first_caption_only`.
 """
 from __future__ import annotations
 
@@ -88,6 +92,9 @@ async def run_one(ws, turn: int, x: np.ndarray, timeout: float = 30.0) -> dict:
             k = m["type"]
             if k == "say":
                 info["says"] += 1
+                if not m.get("audio"):
+                    ev.setdefault("first_caption_only", rel())  # a sentence without audio is not a first word
+                    continue
                 ev.setdefault("first_say", rel())
                 info.setdefault("first_text", (m.get("text") or "")[:120])
             elif k in ("endpoint", "transcript") and final_sent.is_set():
