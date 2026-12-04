@@ -1,4 +1,10 @@
-<section class="agent" [attr.lang]="current()" (click)="tapStage($event)">
+<section
+  class="agent"
+  [attr.lang]="current()"
+  [style.--_reveal-edges]="edgesDelay()"
+  [style.--_reveal-orb]="orbDelayMs() + 'ms'"
+  (click)="tapStage($event)"
+>
   <!-- The screen shows no text: this names it for people who move by headings. -->
   <h1 class="unseen">{{ text().orb }}</h1>
   <header class="top">
@@ -62,9 +68,9 @@
     <div class="orb-place">
       <voicebot-orb
         [label]="text().orb"
-        [startDelay]="orbDelayMs"
+        [startDelay]="orbDelayMs()"
         [level]="loudness"
-        [raised]="answering()"
+        [raised]="raised()"
         [speaking]="speaking()"
         [figure]="shown()"
       />

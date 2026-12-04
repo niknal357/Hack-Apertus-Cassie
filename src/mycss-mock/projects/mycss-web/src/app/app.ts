@@ -20,6 +20,7 @@ import {
   expandBubble,
   prefersReducedMotion,
   resetBubble,
+  revealTimes,
 } from '../../../shared/bubble';
 import { hideSplash } from '../../../shared/splash';
 
@@ -52,10 +53,17 @@ export class App {
   protected readonly locale = signal<Locale>(initialLocale('de'));
   protected readonly t = computed(() => TEXTS[this.locale()]);
   protected readonly noticeVisible = signal(false);
+  /** The voice agent is there: from the press on, while the white still spreads over it. */
   protected readonly agentOpen = signal(false);
+  /** The voice agent covers the whole screen: the panel that led to it is out of the way. */
+  protected readonly agentCovers = signal(false);
+  /** When the white lets the agent's parts be seen (see bubble.ts); none: at once. */
+  protected readonly reveal = signal<{ orb: number; edges: number } | null>(null);
 
   private readonly helpDialog = viewChild.required<ElementRef<HTMLDialogElement>>('helpDialog');
   private readonly bubble = viewChild.required<ElementRef<HTMLElement>>('bubble');
+  private readonly lights = viewChild.required<ElementRef<HTMLElement>>('lights');
+  private readonly agentBox = viewChild.required<ElementRef<HTMLElement>>('agentBox');
   private noticeTimer: ReturnType<typeof setTimeout> | undefined;
   private opening = false;
   private attempts = 0;
@@ -100,8 +108,9 @@ export class App {
   }
 
   /**
-   * Opens the voice agent: white spreads over the screen and lights up its edges, then the
-   * agent is simply there behind it. Clicks that open a new tab are left to the browser,
+   * Opens the voice agent: white spreads over the screen and lights up its edges. The agent
+   * is there from the first moment and is seen through the white as it spreads: its orb
+   * forms as soon as the white has reached its place. Clicks that open a new tab are left to the browser,
    * which then follows the link to the voice agent's own page.
    */
   protected async openAgent(event: MouseEvent): Promise<void> {
@@ -119,21 +128,27 @@ export class App {
       const layer = this.bubble().nativeElement;
       const attempt = ++this.attempts;
       this.opening = true;
-      const bubble = expandBubble(layer, event);
-      // The lights at the edges may still be fading when the agent is already there.
+      const bubble = expandBubble(layer, event, {
+        lights: this.lights().nativeElement,
+        reveal: this.agentBox().nativeElement,
+      });
+      this.reveal.set(revealTimes(bubble));
+      this.agentOpen.set(true);
+      // The lights at the edges may still be fading when the white has covered the screen.
       void bubble.done.then(() => attempt === this.attempts && resetBubble(layer));
       await bubble.covered;
-      this.opening = false;
-      // Closing the panel on the way calls the opening off.
+      // Closing the panel on the way called the opening off.
       if (attempt !== this.attempts || !this.helpDialog().nativeElement.open) {
         return;
       }
-      this.agentOpen.set(true);
-      // One frame later the agent is on screen and the white has done its job.
-      requestAnimationFrame(() => attempt === this.attempts && clearBubbleDisc(layer));
+      this.opening = false;
+      // The agent covers the screen and the white has done its job.
+      clearBubbleDisc(layer);
     } else {
+      this.reveal.set(null);
       this.agentOpen.set(true);
     }
+    this.agentCovers.set(true);
     // The whole address, not just the mark: a bare "#…" would be read against the page's
     // <base> and lose the language in the query.
     history.pushState({ voiceAgent: true }, '', location.pathname + location.search + AGENT_HASH);
@@ -153,6 +168,7 @@ export class App {
     this.cancelOpening();
     if (this.agentOpen()) {
       this.agentOpen.set(false);
+      this.agentCovers.set(false);
       // Take the mark out of the address again, unless "back" already did.
       if (location.hash === AGENT_HASH) {
         history.back();

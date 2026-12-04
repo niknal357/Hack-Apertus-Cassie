@@ -30,11 +30,11 @@ const MARGIN = 0.45;
  * again as the trailing end comes in. Each end starts slowly, is fastest half-way and
  * arrives slowly (see Glide), and so does the orb as a whole: nothing swings or bounces.
  * MOVE_SECONDS is how long each end takes, TRAIL_SECONDS how much later the trailing end
- * sets off: the whole move takes ORB_MOVE_SECONDS, a little under a second. Sent back on
+ * sets off: the whole move takes ORB_MOVE_SECONDS, about three quarters of a second. Sent back on
  * the way, an end turns from where it is and never passes the place it was heading for.
  */
-const MOVE_SECONDS = 0.7;
-const TRAIL_SECONDS = 0.15;
+const MOVE_SECONDS = 0.6;
+const TRAIL_SECONDS = 0.12;
 /** Seconds from the orb setting off for its other place until all of it is there. */
 export const ORB_MOVE_SECONDS = MOVE_SECONDS + TRAIL_SECONDS;
 /** How much thinner the trailing end is drawn than the leading one, per added orb height. */
@@ -62,7 +62,7 @@ interface ShownLabel extends FigureLabel {
  * drop: drawn out long on the way, round again on arrival.
  *
  * It starts empty, stays empty for `startDelay` ms, then builds up blob by blob
- * in about 1.4 s while already flowing. With "reduce motion" switched on it
+ * in a little over a second while already flowing. With "reduce motion" switched on it
  * shows one complete still picture instead.
  *
  * Give it a `figure` and the orb turns into it: the blobs fly to their places
@@ -88,7 +88,9 @@ interface ShownLabel extends FigureLabel {
             class="label"
             [class]="'label--' + item.look + ' label--' + item.align + ' label--' + item.edge"
             [style.left]="place(item.x)"
-            [style.max-width]="item.width ? 'calc(var(--orb-unit, 100px) * ' + item.width + ')' : null"
+            [style.max-width]="
+              item.width ? 'calc(var(--orb-unit, 100px) * ' + item.width + ')' : null
+            "
             [style.top]="place(item.y)"
             animate.enter="text-in"
             animate.leave="text-out"
@@ -415,8 +417,8 @@ export class VoicebotOrb {
       const time = ORB_STILL_TIME + sinceFirstRender;
       const built = build >= ORB_BUILD_SECONDS ? Infinity : build;
       const travel = raisedY - restingY;
-      if (Math.abs(travel) < 1) {
-        // The two places are one.
+      if (Math.abs(travel) < 1 || build <= 0) {
+        // The two places are one, or nothing of the orb is there yet: it forms where it is wanted.
         lead.set(goal);
         trail.set(goal);
       } else {

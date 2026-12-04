@@ -13,6 +13,7 @@ import {
   expandBubble,
   prefersReducedMotion,
   resetBubble,
+  revealTimes,
 } from '../../../shared/bubble';
 import { Locale, PHONE_MEDICAL, PHONE_SERVICE, TEXTS, initialLocale } from '../../../shared/i18n';
 import { hideSplash } from '../../../shared/splash';
@@ -40,11 +41,17 @@ export class App {
   protected readonly helpOpen = signal(false);
   protected readonly assistantOpen = signal(false);
   protected readonly assistantAnimated = signal(true);
+  /** When the white lets the assistant's parts be seen (see bubble.ts); none: at once. */
+  protected readonly reveal = signal<{ orb: number; edges: number } | null>(null);
   protected readonly noticeOpen = signal(false);
 
   private readonly helpButton = viewChild.required<ElementRef<HTMLButtonElement>>('helpButton');
   private readonly bubble = viewChild.required<ElementRef<HTMLElement>>('bubble');
+  private readonly lights = viewChild.required<ElementRef<HTMLElement>>('lights');
+  private readonly assistant = viewChild.required('assistant', { read: ElementRef });
   private opening = false;
+  /** The assistant's modal is on the screen. */
+  private presented = false;
   private attempts = 0;
 
   constructor() {
@@ -53,31 +60,43 @@ export class App {
   }
 
   /**
-   * Opens the assistant: white spreads over the screen and lights up its edges, then the
-   * assistant is simply there behind it, with no sheet sliding in.
+   * Opens the assistant: white spreads over the screen and lights up its edges. The
+   * assistant is there from the first moment and is seen through the white as it spreads,
+   * with no sheet sliding in: its orb forms as soon as the white has reached its place.
    */
   protected async openAssistant(event: MouseEvent): Promise<void> {
-    if (this.opening) {
-      return; // already on the way
+    if (this.opening || this.assistantOpen()) {
+      return; // already on the way, or there
     }
-    if (!prefersReducedMotion()) {
-      const layer = this.bubble().nativeElement;
-      const attempt = ++this.attempts;
-      this.opening = true;
-      const bubble = expandBubble(layer, event);
-      // The lights at the edges may still be fading when the assistant is already there.
-      void bubble.done.then(() => attempt === this.attempts && resetBubble(layer));
-      await bubble.covered;
-      this.opening = false;
-      // Closing the help sheet on the way calls the opening off.
-      if (attempt !== this.attempts) {
-        return;
-      }
-    }
-    // The assistant appears at once: after the white, or because motion is reduced.
+    // No sheet slides in: the assistant appears with the white, or at once where motion is reduced.
     this.assistantAnimated.set(false);
-    this.helpOpen.set(false);
+    if (prefersReducedMotion()) {
+      this.reveal.set(null);
+      this.helpOpen.set(false);
+      this.assistantOpen.set(true);
+      return;
+    }
+    const layer = this.bubble().nativeElement;
+    const attempt = ++this.attempts;
+    this.opening = true;
+    const bubble = expandBubble(layer, event, {
+      lights: this.lights().nativeElement,
+      reveal: this.assistant().nativeElement,
+    });
+    this.reveal.set(revealTimes(bubble));
     this.assistantOpen.set(true);
+    // The lights at the edges may still be fading when the white has covered the screen.
+    void bubble.done.then(() => attempt === this.attempts && resetBubble(layer));
+    await bubble.covered;
+    // Closing the help sheet on the way called the opening off.
+    if (attempt !== this.attempts) {
+      return;
+    }
+    this.opening = false;
+    this.helpOpen.set(false);
+    if (this.presented) {
+      clearBubbleDisc(layer);
+    }
   }
 
   /** The help sheet was closed: an opening that is on its way is called off. */
@@ -86,13 +105,17 @@ export class App {
     if (this.opening) {
       this.attempts++;
       this.opening = false;
+      this.assistantOpen.set(false);
       resetBubble(this.bubble().nativeElement);
     }
   }
 
-  /** The assistant covers the screen now: the white has done its job. */
+  /** The assistant's modal is on the screen. Once it covers the screen, the white has done its job. */
   protected assistantShown(): void {
-    clearBubbleDisc(this.bubble().nativeElement);
+    this.presented = true;
+    if (!this.opening) {
+      clearBubbleDisc(this.bubble().nativeElement);
+    }
     // Closing slides the assistant away as usual, unless motion is reduced.
     this.assistantAnimated.set(!prefersReducedMotion());
   }
@@ -113,6 +136,7 @@ export class App {
 
   /** Closes the assistant and returns keyboard focus to the control that led to it. */
   protected closeAssistant(): void {
+    this.presented = false;
     this.assistantOpen.set(false);
     // Ionic finishes its own focus handling after this event, so wait one frame.
     requestAnimationFrame(() => this.helpButton().nativeElement.focus());

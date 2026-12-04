@@ -29,6 +29,7 @@ await build({
       export * from '../speech/spoken-line';
       export * from '../speech/welcome';
       export * from '../speech/welcome-figures';
+      export { timeOfProgress, progressAt, frontReach } from '../../../../shared/bubble';
     `,
     resolveDir: orb,
     loader: 'ts',
@@ -1233,4 +1234,66 @@ test('all 100 FAQ stories: exact topic ids, four languages and drawable cues as 
   assert.equal(new Set(ids).size, 100);
   assert.deepEqual(FAQ_IDS, ids);
   assert.equal(findFaq('constructor'), undefined);
+});
+
+test('the white that opens the voice agent: slow, fast, slow, and each place is reached in its turn', () => {
+  const { timeOfProgress, progressAt } = lib;
+  assert.ok(Math.abs(timeOfProgress(0)) < 1e-3);
+  assert.ok(Math.abs(timeOfProgress(1) - 1) < 1e-3);
+  // Half the way is done at half the time: the two halves mirror each other.
+  assert.ok(Math.abs(timeOfProgress(0.5) - 0.5) < 1e-3);
+  for (const share of [0.1, 0.25, 0.4]) {
+    assert.ok(Math.abs(timeOfProgress(share) + timeOfProgress(1 - share) - 1) < 1e-3);
+    // The way done after a time, and the time a way takes, are each other's reverse.
+    assert.ok(Math.abs(progressAt(timeOfProgress(share)) - share) < 1e-3);
+  }
+  assert.equal(progressAt(-1), 0);
+  assert.equal(progressAt(2), 1);
+  // What is further from the press is reached later, and the middle of the way goes fastest.
+  let before = -1;
+  for (let share = 0; share <= 1.0001; share += 0.05) {
+    const at = timeOfProgress(Math.min(1, share));
+    assert.ok(at >= before);
+    before = at;
+  }
+  assert.ok(timeOfProgress(0.6) - timeOfProgress(0.4) < timeOfProgress(0.2) - timeOfProgress(0));
+});
+
+test('the white flows like a liquid: it creeps ahead along an edge and never falls behind its front', () => {
+  const { frontReach } = lib;
+  // Pressed at the bottom of a phone screen; the front is a third of the way up.
+  const front = {
+    x: 195,
+    y: 700,
+    width: 390,
+    height: 844,
+    radius: 240,
+    sway: 0,
+    phase: 0,
+    meniscus: 30,
+  };
+  // Straight up there is no edge near: the front is where it is.
+  assert.ok(Math.abs(frontReach(front, -Math.PI / 2) - 240) < 1e-3);
+  // Towards the right edge, a little above where the front meets it, the white is ahead
+  // of the front and nearly at the edge: the meniscus.
+  const touching = -Math.acos(195 / 240); // the direction in which the front meets the right edge
+  const above = touching - 0.06;
+  const edge = 195 / Math.cos(above);
+  const reach = frontReach(front, above);
+  assert.ok(reach > 240 + 3 && reach <= edge);
+  // Further up the edge the white is back at its front.
+  assert.ok(frontReach(front, touching - 0.6) - 240 < 2);
+  // From straight up to where it meets the edge, the white is never behind its front and never jumps.
+  let last = frontReach(front, -Math.PI / 2);
+  for (let angle = -Math.PI / 2; angle < touching - 0.001; angle += 0.002) {
+    const now = frontReach(front, angle);
+    assert.ok(now >= 240 - 1e-6);
+    assert.ok(Math.abs(now - last) < 6);
+    last = now;
+  }
+  // Swaying, the front stays within its sway of the plain circle where no edge is near.
+  const swaying = { ...front, sway: 12, phase: 2 };
+  for (let angle = -2.0; angle < -1.1; angle += 0.05) {
+    assert.ok(Math.abs(frontReach(swaying, angle) - 240) <= 12.5);
+  }
 });

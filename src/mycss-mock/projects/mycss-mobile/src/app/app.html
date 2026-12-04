@@ -88,6 +88,7 @@
 
   <!-- Voice assistant, full screen -->
   <ion-modal
+    #assistant
     class="assistant-modal"
     [isOpen]="assistantOpen()"
     [animated]="assistantAnimated()"
@@ -103,6 +104,8 @@
       <css-voicebot
         live="auto"
         [attr.locale]="locale()"
+        [attr.reveal-orb-at]="reveal()?.orb"
+        [attr.reveal-edges-at]="reveal()?.edges"
         language-switch="off"
         (voicebot-close)="assistantOpen.set(false)"
       ></css-voicebot>
@@ -117,5 +120,7 @@
     (didDismiss)="noticeOpen.set(false)"
   ></ion-toast>
 
+  <!-- The white lies below the assistant, the lights at the edges above it (see bubble.ts). -->
   <div #bubble class="bubble" aria-hidden="true"></div>
+  <div #lights class="bubble bubble--lights" aria-hidden="true"></div>
 </ion-app>
