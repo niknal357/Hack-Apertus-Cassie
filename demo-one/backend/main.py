@@ -33,14 +33,16 @@ import wave
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
-from uuid import UUID
+from importlib.util import find_spec
 from pathlib import Path
 from typing import AsyncIterator, Awaitable, Callable, Protocol
+from uuid import UUID
 
 import anthropic
 import httpx
 import numpy as np
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 import dialect
@@ -54,6 +56,7 @@ HERE = Path(__file__).resolve().parent
 # The standalone backend is launched from this directory.
 sys.path.insert(0, str(HERE.parents[1]))
 from css_deps.clock import SystemClock
+from css_deps.llm import close_shared
 from css_harness.sanitize import clean, MARK
 
 clock = SystemClock()
@@ -92,7 +95,8 @@ MODELS = {
     },
 }
 
-http = httpx.AsyncClient(timeout=httpx.Timeout(60.0, connect=10.0))
+HTTP_TIMEOUT = httpx.Timeout(60.0, connect=10.0)
+http = httpx.AsyncClient(timeout=HTTP_TIMEOUT)
 claude = anthropic.AsyncAnthropic() if os.environ.get("ANTHROPIC_API_KEY") else None
 
 KB = json.loads((HERE / "knowledge" / "passages.json").read_text(encoding="utf-8"))
@@ -1371,12 +1375,40 @@ class Session:
                 self.turn_index[turn] = len(self.history) - 1
 
 
+stt_loading: asyncio.Task | None = None
+stt_load_failed = False
+
+
+async def warm_stt():
+    global whisper, stt_load_failed
+    try:
+        whisper = await asyncio.get_running_loop().run_in_executor(STT_POOL, load_whisper)
+    except Exception as exc:
+        stt_load_failed = True
+        print(f"STT startup failed: {exc}", flush=True)
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    global whisper
-    if STT != "elevenlabs":  # at startup, not at import, so `import main` stays cheap
-        whisper = await asyncio.get_running_loop().run_in_executor(STT_POOL, load_whisper)  # loads and warms up
-    yield
+    global http, claude, whisper, stt_loading, stt_load_failed
+    if http.is_closed:
+        http = httpx.AsyncClient(timeout=HTTP_TIMEOUT)
+    if claude and claude.is_closed():
+        claude = anthropic.AsyncAnthropic()
+    stt_load_failed = False
+    if STT != "elevenlabs":
+        stt_loading = asyncio.create_task(warm_stt())
+    try:
+        yield
+    finally:
+        if stt_loading:
+            stt_loading.cancel()
+            await asyncio.gather(stt_loading, return_exceptions=True)
+        stt_loading, whisper = None, None
+        await close_shared()
+        await http.aclose()
+        if claude:
+            await claude.close()
 
 
 app = FastAPI(title="demo-one voice backend", lifespan=lifespan)
@@ -1392,6 +1424,61 @@ def stt_name() -> str:  # the page shows it: it starts with "ElevenLabs" only wh
 async def health() -> dict:
     return {"status": "ok", "models": MODELS, "claude": bool(claude), "apertus_base": LLM_BASE_URL, "stt": stt_name(),
             "engine": DEFAULT_ENGINE if DEFAULT_ENGINE in ENGINES else "legacy"}
+
+
+@app.get("/api/live")
+async def live() -> dict:
+    return {"status": "live"}
+
+
+async def voice_available(harness: bool) -> bool:
+    if harness and (find_spec("piper") or find_spec("piper_tts")):
+        try:
+            from dialect_voice.tts import voice_path
+            voice_path(DEFAULT_DIALECT if DEFAULT_DIALECT in DIALECTS else "be", download=False)
+            return True
+        except (ImportError, OSError):
+            pass
+    if TTS != "css-tts":
+        return not harness and bool(ELEVEN_KEY)
+    try:
+        response = await http.get(f"{TTS_URL}/health", timeout=1.0)
+        response.raise_for_status()
+        health = response.json()
+        return health.get("status") == "ready" and bool(health.get("default_voice"))
+    except (httpx.HTTPError, ValueError, AttributeError):
+        return False
+
+
+@app.get("/api/ready")
+async def readiness() -> JSONResponse:
+    harness = DEFAULT_ENGINE == "harness"
+    checks = {"stt_loaded": bool(ELEVEN_KEY) if STT == "elevenlabs" else whisper is not None,
+              "queue_available": len(STT_QUEUE.active) < STT_QUEUE.workers or STT_QUEUE.depth < STT_QUEUE.max_queue}
+    if harness:
+        checks.update(harness_deps=False, gateway_configured=False, voice_available=False)
+        try:
+            import bridge
+            deps = bridge.build_deps()
+            checks["harness_deps"] = deps is not None
+            checks["gateway_configured"] = any(g.available() for g in deps.llm.gateways)
+            checks["voice_available"] = await voice_available(True)
+            if hasattr(bridge, "readiness"):
+                checks["fewshot_loaded"] = False
+                state = bridge.readiness()
+                if state.get("fewshot_needed", True):
+                    checks["fewshot_loaded"] = bool(state["fewshot_loaded"])
+                else:
+                    del checks["fewshot_loaded"]
+        except Exception:  # unfinished checks stay false; never expose exception details or credentials
+            pass
+    else:
+        checks["gateway_configured"] = bool(claude) if default_mode() == "claude" else bool(LLM_BASE_URL and LLM_API_KEY)
+        checks["voice_available"] = await voice_available(False)
+    ready = all(checks.values())
+    return JSONResponse({"status": "ready" if ready else "not_ready", **checks, "stt_queue_depth": STT_QUEUE.depth,
+                         "stt_loading": bool(stt_loading and not stt_loading.done()),
+                         "stt_load_failed": stt_load_failed}, status_code=200 if ready else 503)
 
 
 ENGINES = ("legacy", "harness")
@@ -1596,7 +1683,10 @@ class Connection:
         else:
             key = self.dialect if TTS == "css-tts" else "de"  # css-tts says it in the caller's dialect
             if key not in _intro_audio or (TTS == "css-tts" and not _intro_audio[key]):  # the local voice may still be loading
-                _intro_audio[key] = await speak(INTRO_SPOKEN, "de", self.dialect)
+                if isinstance(self.engine, Session):
+                    _intro_audio[key] = await self.engine.speak(INTRO_SPOKEN, "de")
+                else:
+                    _intro_audio[key] = await speak(INTRO_SPOKEN, "de", self.dialect)
             audio = _intro_audio[key]
         await self.send(type="intro", text=INTRO_TEXT, audio=audio)
 
@@ -1651,17 +1741,16 @@ class Connection:
                 self.inc.drop()
             self.stt_turn = msg["turn"]
             self.snapshot_errors.pop(self.stt_turn, None)
-            self.stt_task = self.spawn(self.transcribe(self.stt_turn, str(msg.get("data") or ""),
-                                                       msg.get("mime", "audio/wav"), final))
+            self.stt_task = self.spawn(self.transcribe(self.stt_turn, msg["data"], msg.get("mime", "audio/wav"), final))
         elif kind == "commit":
-            self.spawn(self.commit(int(msg.get("turn", 0))))
+            self.spawn(self.commit(msg["turn"]))
         elif kind == "resume":
             await self.drop_stt()
             self.snapshot_errors.pop(msg["turn"], None)
             await self.engine.on_resume(msg["turn"])
         elif kind == "text":
             await self.drop_stt()
-            await self.engine.on_text(int(msg.get("turn", 0)), str(msg.get("text") or ""))
+            await self.engine.on_text(msg["turn"], msg["text"])
 
     async def close(self) -> None:
         await self.drop_stt()
@@ -1700,6 +1789,12 @@ async def ws_endpoint(ws: WebSocket) -> None:
     if c.call_id:
         print(f"call {c.call_id}: connected")
     try:
+        if stt_loading:
+            await asyncio.shield(stt_loading)
+            if stt_load_failed:
+                await c.send(type="error", turn=None, code="stt_failed", message="Spracherkennung nicht verfügbar")
+                await ws.close(code=1011)
+                return
         await c.use_engine(c.engine_name, c.dialect)
         bad_frames = 0
         while True:

@@ -14,7 +14,9 @@ import os
 import sys
 import time
 import types
-from unittest.mock import patch
+import threading
+from datetime import UTC, date, datetime
+from unittest.mock import AsyncMock, patch
 
 from fastapi.testclient import TestClient
 
@@ -471,6 +473,64 @@ def test_stt_admission_orders_calls_and_drops_superseded_snapshots():
             await asyncio.gather(*(c.stt_task for c in conns))
         assert decoded == ["running", "final", "snapshot"] and queue.depth == 0
     asyncio.run(asyncio.wait_for(run(), 3))
+
+
+def test_readiness_during_startup_and_dependency_failure():
+    loaded = threading.Event()
+    model = types.SimpleNamespace(name="mlx", device="test")
+    state = {"fewshot_loaded": True}
+    gateway = types.SimpleNamespace(available=lambda: True)
+    deps = types.SimpleNamespace(llm=types.SimpleNamespace(gateways=[gateway]))
+    bridge = types.SimpleNamespace(build_deps=lambda: deps, readiness=lambda: state)
+
+    def load():
+        assert loaded.wait(5)
+        return model
+
+    with patched(bridge, engine="harness"), patch.object(main, "load_whisper", load), \
+         patch.object(main, "STT", "local"), patch.object(main, "voice_available", AsyncMock(return_value=True)), \
+         patch.object(main, "close_shared", AsyncMock()) as close_shared:
+        with TestClient(main.app) as client:
+            try:
+                assert client.get("/api/live").json() == {"status": "live"}
+                cold = client.get("/api/ready")
+                assert cold.status_code == 503 and cold.json()["status"] == "not_ready"
+                assert cold.json()["stt_loading"] and not cold.json()["stt_loaded"]
+                assert set(client.get("/api/health").json()) == {"status", "models", "claude", "apertus_base", "stt", "engine"}
+                loaded.set()
+                wait_for(lambda: client.get("/api/ready").status_code == 200)
+                ready = client.get("/api/ready").json()
+                assert ready["status"] == "ready" and ready["stt_queue_depth"] == 0 and ready["stt_loaded"]
+                for field in ["fewshot_loaded", "gateway_configured", "voice_available", "harness_deps", "queue_available"]:
+                    assert ready[field]
+                state["fewshot_loaded"] = False
+                assert client.get("/api/ready").status_code == 503
+                state["fewshot_needed"] = False
+                assert client.get("/api/ready").status_code == 200
+                state["fewshot_loaded"] = state["fewshot_needed"] = True
+                deps.llm.gateways.clear()
+                assert client.get("/api/ready").json()["gateway_configured"] is False
+                deps.llm.gateways.append(gateway)
+                main.voice_available.return_value = False
+                assert client.get("/api/ready").status_code == 503
+                assert client.get("/api/live").status_code == 200
+            finally:
+                loaded.set()
+        close_shared.assert_awaited_once()
+        assert main.http.is_closed and main.whisper is None
+
+
+def test_legacy_deadlines_use_the_swiss_calendar_day():
+    async def run():
+        session = main.Session(AsyncMock())
+        session.alarm = AsyncMock(return_value=None)
+        session.say_fixed = AsyncMock()
+        instant = datetime(2026, 11, 30, 23, 30, tzinfo=UTC)
+        with patch("css_deps.clock.datetime") as time, patch.object(main, "change_reply", return_value=("de", [])) as reply:
+            time.now.side_effect = lambda tz: instant.astimezone(tz)
+            await session.run_turn(1, "Wann kann ich die Franchise ändern?", "de")
+            assert reply.call_args.args[2] == date(2026, 12, 1)
+    asyncio.run(run())
 
 
 if __name__ == "__main__":
