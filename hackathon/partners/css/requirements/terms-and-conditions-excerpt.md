@@ -67,20 +67,6 @@ Likewise, the use of such technology shall not grant the relevant provider owner
 
 Some events run around a challenge set by a partner or sponsor. Because outputs are open source (section 6), any partner receives the same public open-source rights as everyone else — we do not grant partners any exclusive rights, and we do not require you to assign or transfer your work to them. If a specific event departs from this, that will be stated in that event's own terms on the event page, and you accept those when you apply.
 
-## 8. Photography and filming
-
-Events are documented. By attending, you accept that photographs and video may be taken and that aiLights Association and the venue may use them to document and promote this and future events, including on our website and social media. This includes livestreaming, recording, broadcasting and publication on social media platforms, websites and other communication channels.
-
-If a specific image or clip of you is a problem, write to hello@aiLights.org and we will review it and, where your request is reasonable, stop using it going forward.
-
-## 9. Code of Conduct and acceptable use
-
-Our Code of Conduct applies to everyone at every event and is part of these terms.
-
-You may not: harass, threaten, impersonate, or discriminate against anyone; damage the venue or its equipment; submit work that is not yours or misrepresent your contribution; manipulate judging or voting; or do anything unlawful.
-
-If you break these terms, the Code of Conduct, or a venue's rules, we may warn you, remove your content, remove you from the event, or bar you from future events. Where safety is at stake, we may act immediately and without notice.
-
 ## 10. Prizes and judging
 
 Judging criteria, jury composition, and prizes are described on the event page. Decisions of the jury are final. There is no entitlement to any prize, sponsorship opportunity, investment opportunity, internship or employment opportunity unless expressly stated otherwise.

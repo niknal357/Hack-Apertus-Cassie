@@ -14,8 +14,6 @@ Young customers often meet the deductible (Franchise) and co-payment (Selbstbeha
 
 ## 2. Architecture
 
-![Cassie voice pipeline](docs/architecture.svg)
-
 One command, `./start.sh`, serves everything from one local FastAPI process at `http://127.0.0.1:8787`. A turn goes through these components (details in [ARCHITECTURE.md](ARCHITECTURE.md) and the README of each folder):
 
 | Step | Component | Runs |
@@ -28,29 +26,29 @@ One command, `./start.sh`, serves everything from one local FastAPI process at `
 | Standard German to the caller's dialect: 137 prepared sentences per dialect, otherwise a translator with a number guard | [`demo-one/backend/bridge.py`](demo-one/backend/bridge.py), [`translation/runtime/`](translation/runtime/) | Local server; Apertus over the gateway (or a local model, see §3) |
 | Voice: Piper SwissDial voices for 8 dialects (AG, BE, BS, GR, LU, SG, VS, ZH); optionally `TTS=css-tts` (Qwen3-TTS voice clone, NVIDIA GPU) | `translation/runtime/`, [`css-tts/`](css-tts/) | Local server (CPU) |
 
-The dialect is a setting (`DIALECT`, or the canton in a synthetic myCSS profile); it is not detected from the audio. French, Italian and English questions are understood, but the answers come as text only (no voice). Audio is processed in memory and not written to disk. The server writes a trace with labels, amounts and timings, never the caller's words, with ID-like numbers masked.
+The dialect is a setting (`DIALECT`, `?dialect=` in the address, or the choice saved in the browser); it is not detected from the audio. French and English questions are answered as text only (no voice). Italian questions are answered in German and spoken in dialect. Audio is processed in memory and not written to disk. The server writes a trace with labels, amounts and timings, never the caller's words, with ID-like numbers masked.
 
 ### Safety measures and uncertainty handling
 
 - **Hard rules** ([`CONTRACT.md`](css_contract/CONTRACT.md)): nothing is said before the caller has finished; every CHF amount comes from the calculator or a source card; no AHV number, insured-person number or IBAN reaches the model; medical and emergency topics end in a handover with fixed text, and an emergency names 144; nothing recommends a deductible, model or insurer.
-- **Code decides, the model reads.** A rule scan and Apertus label the question; code routes it to one of six behaviours: *answer, calculate, clarify, factors, handover, fixed*. The calculator works in integer Rappen (deductible, 10 % co-payment, CHF 700 / 350 cap, CHF 15 per hospital day). A figure counts only if the caller said it. Fixed texts follow our reading of the law in [`legal-rules.md`](hackathon/partners/css/legal-rules.md).
-- **Clarify:** when an amount is missing, Cassie gives the rule and asks for one amount at a time.
-- **Checked sentences:** each sentence is checked in code for its numbers, recommendations, medical advice, binding decisions and language. A sentence written by the model must cite a source card, and every number in it must appear in that card. If nothing passes, Cassie hands over (`no_source`) instead of guessing.
-- **Handover** to the existing CSS channels (customer service, 24/7 medical advice line, 144) for medical, emergency, account, out-of-scope, disagreement and unsupported questions. No conversation content is passed on.
-- **Personal data:** ID numbers, IBANs, e-mails and birth dates (after a cue word) are removed by rules before any model call. Names and symptoms are not removed. No real customer data is used; logged-in profiles are synthetic.
+- **Code decides, the model reads.** A rule scan and Apertus label the question; code routes it to one of six behaviours: *answer, calculate, clarify, factors, handover, fixed*. The calculator works in integer Rappen (deductible, 10 % co-payment, CHF 700 / 350 cap, CHF 15 per hospital day). An amount counts only if the caller said it or it comes from the synthetic logged-in profile. Fixed texts follow our reading of the law in [`legal-rules.md`](hackathon/partners/css/legal-rules.md).
+- **Clarify:** when an amount is missing, Cassie gives the rule and asks for one amount at a time. If only the part of the deductible already used is missing and the caller does not know it, Cassie calculates with CHF 0 and says so.
+- **Checked sentences:** every sentence that is not a fixed text is checked in code for its numbers, recommendations, medical advice, binding decisions and language. A sentence written by the model must be tied to a source card (the card it cites, or, if it cites none, the first card shown to it that contains all its numbers), and every number in it must appear in that card. If nothing passes, Cassie hands over (`no_source`) instead of guessing.
+- **Handover** with a fixed text: medical questions to a doctor, emergencies to 144, account, out-of-scope, disagreement and unsupported questions to myCSS or CSS. No conversation content is passed on.
+- **Personal data:** ID numbers, IBANs, e-mails and birth dates (after a cue word) are removed by rules before the harness calls the model. Names and symptoms are not removed. With `BRIDGE_GUARD=1`, the guard's check of the question receives the transcript before this removal. No real customer data is used; logged-in profiles are synthetic.
 
 ### Target architecture (mandatory)
 
 **c) Sovereign Swiss cloud.** The prototype as submitted runs its own components on one machine. It calls Apertus v1.5 through an OpenAI-compatible endpoint operated in Switzerland: the CSCS / Keera gateway or Infomaniak, chosen with `LLM_BASE_URL`. Every model used at runtime is open-weights and self-hostable, so **a) on-premise** only needs `LLM_BASE_URL` pointed at a self-hosted Apertus server. That set-up has not been tested.
 
-Information sent to external services at runtime: the caller's question as cleaned text (after ID removal), the last three turns, known amounts and retrieved source excerpts go to the Apertus endpoint. So do the answer sentences for dialect translation. Audio, profiles and traces stay on the server. The browser loads nothing from third parties; fonts are bundled.
+Information sent to external services at runtime: the caller's question as cleaned text (after ID removal), the last three turns, known amounts and retrieved source excerpts go to the Apertus endpoint. So do the answer sentences for dialect translation, and with `BRIDGE_GUARD=1` the uncleaned question and each written sentence for the guard. With `TTS=css-tts` the answer sentences also go to the css-tts service (`TTS_URL`, by default on the same machine). Audio, profiles and traces stay on the server. The browser loads nothing from third parties; fonts are bundled.
 
 | | External dependency | When |
 |---|---|---|
 | **Build time** | PyPI (Python packages; off macOS also PyTorch/transformers for a one-time model conversion), npm registry (site build) | `./start.sh`, first run |
-| | Hugging Face Hub: `Flix-AI/flix-swissgerman-full` (about 3 GB), the Piper voice of the chosen dialect, on Apple Silicon optionally the Apertus v1.1 1.5B MLX base model | First start; cached after (`HF_HUB_OFFLINE=1` stops update checks) |
-| **Runtime** | Apertus v1.5 endpoint (`LLM_BASE_URL`; failover to Infomaniak, Keera, CSCS if their keys are configured): reader, request check, writer, translator; a keep-alive `GET /models` every 20 s | Every turn |
-| | None other in the default path | |
+| | Hugging Face Hub: `Flix-AI/flix-swissgerman-full` (about 3 GB); the Piper voice of each dialect, when that dialect is first used (also after start); on Apple Silicon optionally the Apertus v1.1 1.5B MLX base model; with `TTS=css-tts`, `Qwen/Qwen3-TTS-12Hz-1.7B-Base` on the css-tts machine | First use; cached after (`HF_HUB_OFFLINE=1` stops update checks) |
+| **Runtime** | Apertus v1.5 endpoint (`LLM_BASE_URL`; failover to Infomaniak, Keera, CSCS if their keys are configured): reader, request check, writer, translator, and with `BRIDGE_GUARD=1` the medical-advice guard; a keep-alive `GET /models` every 20 s | Every turn |
+| | Optional: the css-tts service at `TTS_URL` (default `http://127.0.0.1:8020`) | Every answer sentence, with `TTS=css-tts` |
 
 Not part of the submission, but still in the repository: an earlier engine (`ENGINE=legacy`, [`demo-one/`](demo-one/README.md)) that can use Claude and ElevenLabs when their keys are set. The server switches to it on its own if the harness engine fails to start. `./start.sh --verify` fails unless the harness engine is running.
 
@@ -76,14 +74,15 @@ Apertus does not calculate. Calculation answers are templates filled by the calc
 |---|---|---|
 | Apertus v1.5 70B (`apertus-v1-5-70b` on Keera, `swiss-ai/Apertus-v1.5-70B` on Infomaniak and CSCS) | Apache-2.0 | Runtime, core task (see above). Development: data generation, benchmark judge |
 | Apertus v1.5 8B (`apertus-v1-5-8b`) | Apache-2.0 | Runtime: fast request-check label. Development: benchmarks, test-question generation |
-| Apertus v1.1 1.5B Instruct (MLX INT4) + LoRA `1.5b-mix`; 4B and 0.5B Instruct; v1.5 8B as training bases | Apache-2.0 | Runtime, optional: local dialect translator. Development: training kit, tested on CPU only ([`translation/`](translation/README.md)) |
+| Apertus v1.1 1.5B Instruct (MLX INT4) + LoRA `1.5b-mix`; 4B and 0.5B Instruct; v1.5 8B as training bases | Apache-2.0 (bases); the LoRA inherits CC BY-SA 4.0 from its training data | Runtime, optional: local dialect translator. Development: training kit, tested on CPU only ([`translation/`](translation/README.md)) |
 | `Flix-AI/flix-swissgerman-full` (Whisper large-v3 fine-tune, no revision pinned) | Apache-2.0 | Runtime: speech-to-text |
 | Silero VAD v5 (`@ricky0123/vad-web` 0.0.31; the copy in faster-whisper) | MIT | Runtime: speech detection |
 | Piper SwissDial voices `d41k4n/piper-swissdial` (medium) | CC BY-NC 4.0 | Runtime: dialect voice; recorded welcome and showcase |
 | `Qwen/Qwen3-TTS-12Hz-1.7B-Base` | Apache-2.0 | Runtime, optional (`TTS=css-tts`): voice clone |
-| `gcoli/whisper-large-v3-turbo-swiss-german-mit`, `openai/whisper-large-v3-turbo`, `nvidia/parakeet-tdt-0.6b-v3`, Flurin17 Swiss German fine-tunes (Cohere Transcribe, Parakeet, Whisper), `faster-whisper-large-v3` | MIT / CC-BY-4.0 / CC-BY-NC | Development: speech-to-text benchmark; Whisper models also judge the voice round trips |
-| Kyutai Pocket TTS, Qwen3-TTS CustomVoice, Chatterbox Multilingual | CC-BY-4.0 / Apache-2.0 / MIT | Development: text-to-speech benchmark |
-| `BAAI/bge-m3`, `bge-reranker-v2-m3`, Qwen3-Embedding 0.6B / 4B, Qwen3-Reranker, `multilingual-e5-large-instruct`, `paraphrase-multilingual-MiniLM-L12-v2`, `bge_multilingual_gemma2` | Open weights, see model cards | Development: retrieval and guard benchmarks, standalone harness; not used at runtime |
+| `gcoli/whisper-large-v3-turbo-swiss-german-mit`, `openai/whisper-large-v3-turbo`, `nvidia/parakeet-tdt-0.6b-v3`, `Flurin17/cohere-transcribe-swiss-german`, `Flurin17/parakeet-tdt-0.6b-v3-swiss-german`, `Flurin17/whisper-large-v3-turbo-swiss-german` | MIT, MIT, CC-BY-4.0, CC-BY-NC (Flurin17) | Development: speech-to-text benchmark |
+| `gcoli/whisper-large-v3-swiss-german-mit`, `Systran/faster-whisper-large-v3` | MIT | Development: judges of the text-to-speech evaluations |
+| Kyutai Pocket TTS (`german_24l`), `Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice`, Chatterbox Multilingual (`chatterbox` package) | CC-BY-4.0, Apache-2.0, MIT | Development: text-to-speech benchmark |
+| `BAAI/bge-m3`, `BAAI/bge-reranker-v2-m3`, `Qwen/Qwen3-Embedding-0.6B` and `-4B`, `Qwen/Qwen3-Reranker-0.6B` and `-4B`, `intfloat/multilingual-e5-large-instruct`, `paraphrase-multilingual-MiniLM-L12-v2`, `bge_multilingual_gemma2` | MIT, Apache-2.0, Apache-2.0, Apache-2.0, MIT, Apache-2.0, Gemma terms | Development: retrieval and guard benchmarks, standalone harness; not used at runtime |
 | Character n-gram dialect classifier (scikit-learn, trained by us) | — | Development: translator evaluation |
 | DeepSeek (version unspecified for these datasets) | Licence unspecified | Development: generated dialect training pairs, simulated callers and call labels, evaluation questions and website digests; classified answers in the blind card evaluation |
 | Claude Opus 5.5, Claude Fable 5.2, Claude Sonnet 5.5 (Anthropic) | Proprietary | Development: coding, review, documentation |
@@ -102,48 +101,50 @@ No closed model is called in the submitted runtime path.
 | 99 source cards ([`knowledge/`](knowledge/README.md)): BAG, css.ch, ch.ch, Fedlex, priminfo, FMH excerpts; our legal rules and prepared replies; synthetic bills; all dated 2026-12-04 | Public web pages; no licence stated per card; the fact sheet's URLs are unchecked | No | Yes |
 | css.ch crawl ([`knowledge/css-website/`](knowledge/css-website/README.md)): 652 pages, 354 PDF texts, 14 model-written digests; robots.txt respected | **CSS copyright**; not used at runtime | No (advisor names left out) | **Yes** — `TODO: team to decide whether a public copy is allowed` |
 | Synthetic translator data ([`translation/data_gen/`](translation/data_gen/README.md), [`training-data/`](training-data/)): German sentences and dialect translations | Generated with DeepSeek and Apertus 70B; ours (CDLA-Permissive-2.0 when submitted); not reviewed by native speakers | Fictional | Yes |
-| Third-party translator corpora (wiki pairs, city sentences, ArchiMob, Tatoeba, OPUS, NTREX, Leipzig, SwissDial samples), FHNW test set | Licences listed in [`translation/DATA_SOURCES.md`](translation/DATA_SOURCES.md); several are CC BY-NC or CC BY-SA | ArchiMob is oral-history interviews | No (downloaded locally only) |
+| Third-party translator corpora (wiki pairs, city sentences, ArchiMob, Tatoeba, OPUS, NTREX, Leipzig, SwissDial samples), FHNW test set | Licences listed in [`translation/data_gen/DATA_SOURCES.md`](translation/data_gen/DATA_SOURCES.md); several are CC BY-NC or CC BY-SA | ArchiMob is oral-history interviews | No (downloaded locally only) |
 | Test sets written by the team or by AI agents (harness lab scenarios, arch-bench, guard, RAG and context-selection questions); synthetic myCSS profiles ([`css_deps/profiles.json`](css_deps/profiles.json)) | Ours | Synthetic | Yes |
+| ETH research voice sample `dev-eth-zh`, clone reference in the committed css-tts evaluation ([`results.txt`](css-tts/eval/results.txt)) | ETH, research use only, must not be published | Voice of a speaker | No |
 | Teammate voice recordings for `css-tts` | Recorded with a consent text shown on the recording page ([`css-tts/server.py`](css-tts/server.py)) | Yes | No |
 
 No real customer data and no confidential CSS data are used.
 
 ## 5. Limitations
 
-- **No end-to-end score on the 10 CSS voice clips.** Speech-to-text alone gets 95 % of key facts on the Swiss German clips ([`stt-scores.md`](hackathon/partners/css/speech-benchmark/stt-scores.md)). It flips the meaning of "erreicht" in clip 5, and every model tested does the same. The harness results come from text and simulated speech. The held-out lab split has not been run.
-- **Development scores only.** The 112/119 and the lab's 480/481 were tuned on the cases they measure. Validation is 43/43, but there are only 43 sessions. The latency figures in ARCHITECTURE.md have no committed result file.
+- **No end-to-end score on the 10 CSS voice clips.** Speech-to-text alone gets 95 % of key facts on the Swiss German clips ([`stt-scores.md`](hackathon/partners/css/speech-benchmark/stt-scores.md)). It misses "erreicht" in clip 5, which changes the meaning; 6 of the 7 models tested miss it (only a non-commercial Cohere fine-tune gets it). The clips cover Basel, Bern, Valais and Central Swiss German; Aargau, Graubünden, St Gallen and Zurich German were not measured. The harness results come from text and simulated speech.
+- **Development scores only.** The 112/119 was tuned on the cases it measures. The harness lab's scores and the latency figures in ARCHITECTURE.md have no committed result file.
 - **Dialect and languages.** The dialect is a setting, not detected. No native speaker has reviewed the dialect texts. French and English answers have no voice. Italian is answered in German.
 - **Translator.** The LoRA adapter is not in the repository, and no fine-tuned result exists. Off macOS every sentence that is not prepared is translated by the 70B over the gateway.
 - **Licences.** The default dialect voices (Piper SwissDial) are CC BY-NC 4.0, so they cannot be used commercially as they are.
 - **Request check.** By default the answer is released on the 8B label, and the contract says the 8B should not be used for safety. A late 70B flag cancels the answer. Without an 8B (Infomaniak) the 70B check runs alone.
-- **Calculator.** Deductible values are not checked against the legal levels. Hospital-day exemptions and maternity are not modelled. Medicines with 40 % co-payment, managed-care models, the family maximum, part years and abroad are handed over. The screen element rounds to the Rappen, not to 5 Rappen.
+- **Calculator.** Deductible values are not checked against the legal levels. Adult hospital-day exemptions (young adults in education, maternity) and the maternity exemption from cost sharing are not modelled. Medicines with 40 % co-payment, managed-care models, the family maximum, part years and abroad are handed over. The calculator and the screen element round to the Rappen, not to 5 Rappen.
 - **Privacy filter.** It is rule-based, and names and symptoms reach the model.
-- **Gateway limits.** The Infomaniak key allows about 50 calls per window for the whole team. A turn needs two to three calls, more when the model writes the answer.
+- **Gateway load.** A turn needs two to three model calls, more when the model writes the answer.
 - **Fallback engine.** The legacy engine can start with closed services (§2).
 
 ## 6. Reproducibility
 
 - **Hardware:** developed and measured on a MacBook M4 with 16 GB (speech model on MLX). On Linux or Windows the speech model runs with faster-whisper on CUDA, or slowly on CPU. No GPU is needed for Apertus; it runs on the gateway. `TTS=css-tts` needs an NVIDIA GPU (CUDA 12.8, about 6 GB).
-- **Runtime:** Python 3.12, Node.js 22 or newer.
+- **Runtime:** Python 3.12; Node.js 22.22.3+, 24.15+ or 26+ (the Angular toolchain's range).
 - **Run:**
   ```sh
-  # demo-one/.env (never commit): LLM_BASE_URL, LLM_API_KEY, LLM_NAME (default apertus-v1-5-70b), LLM_FAST_NAME (8B, optional)
+  # demo-one/.env (never commit): LLM_BASE_URL, LLM_API_KEY, LLM_NAME, LLM_FAST_NAME (8B, optional)
+  # LLM_NAME is the endpoint's model name: apertus-v1-5-70b on Keera (the default), swiss-ai/Apertus-v1.5-70B on Infomaniak
   ./start.sh            # installs, downloads the models on first start, serves http://127.0.0.1:8787
   ./start.sh --verify   # second terminal: three typed questions checked end to end (calculation, emergency, sourced answer)
   ./start.sh --test     # all unit test suites (the harness suites need uv)
   ```
   Open `/mobile/`, `/web/` or `/element/` in Chrome, allow the microphone and speak Swiss German. Other settings (`DIALECT`, `PROFILE`, `BRIDGE_GUARD`, `TTS`) are listed at the top of [`start.sh`](start.sh).
 - **Evaluations:**
-  - `uv run python -m harness_lab run --harness css_harness:create_session [--split validation|heldout]`
-  - `uv run python -m css_harness.evals.dev_eval`
-  - `--llm replay` reuses recorded model answers when there is no key.
+  - `uv run python -m harness_lab run --harness css_harness:create_session [--split validation|heldout] [--llm replay]` (`--llm replay` reuses recorded model answers when there is no key)
+  - `uv run python -m css_harness.evals.dev_eval [--rules]` (`--rules`: no model)
+  - Both read `LLM_*` from the shell environment or `~/.config/swissai/`, not from `demo-one/.env`.
   - The benchmark folders under `experiments/` have their own READMEs.
 - **Seeds:** all Apertus calls use temperature 0; gateway calls take no seed, so the outputs can still vary slightly.
 - **Exact commit:** `TODO: commit hash of the submission`.
 
 ## License
 
-Creative Commons Attribution 4.0 (CC-BY-4.0). All HackApertus projects are open-sourced. The code is Apache-2.0 ([`LICENSE`](LICENSE)). The CSS name, logo and font, and the CC BY-NC voice recordings, are not covered; see [`src/mycss-mock/NOTICE.md`](src/mycss-mock/NOTICE.md).
+Creative Commons Attribution 4.0 (CC-BY-4.0). All HackApertus projects are open-sourced. The code is Apache-2.0 ([`LICENSE`](LICENSE)). The CSS name and logo, the CC BY-NC voice recordings and the bundled Mulish font (SIL OFL 1.1) are not covered, and CSS's own font is not included; see [`src/mycss-mock/NOTICE.md`](src/mycss-mock/NOTICE.md).
 
 ## References
 
