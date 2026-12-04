@@ -1,0 +1,151 @@
+{
+ "conv_id": "P013-c28",
+ "persona_id": "P013",
+ "scenario": "Neugeborenes: Wechsel des Wohnkantons und Beginn der Prämie",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:59:51+00:00",
+ "ended": "2026-12-04T22:00:48+00:00",
+ "labels": {
+  "szenario": "Selin fragt nach Prämienbeginn und Adressänderung für ein Baby bei einem Kantonswechsel.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Widerspricht sich zum Wirksamkeitsdatum der neuen Wohnortprämie und behauptet falsche Kalenderjahresregel; verwirrende Aussage zur Franchise vor Geburt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:59:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, ähm, wir ziehen kurz nach der Geburt nach Basel-Land. Ab wann gilt die neue Prämie fürs Baby?",
+   "stt": "grüezi ähm wir ziehen kurz nach der geburt nach baselland ab wann gilt die neue prämie fürs baby",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:59:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die neue Prämie für das Baby gilt in der Regel ab dem 1. Januar des Jahres, in dem der Wohnsitzwechsel erfolgt. Prüfen Sie jedoch bitte in Ihrer Police oder im Kundenportal myCSS, ob für den Wechsel ein spezielles Datum festgelegt ist. Für verbindliche Details wenden Sie sich direkt an den CSS-Kundendienst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.27,
+   "t": "2026-12-04T21:59:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, rückwirkend ab Januar? Auch wenn wir erst im September umziehen?",
+   "stt": "hm rückwirkend ab januar auch wenn wir erst im september umziehen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:00:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Prämie ändert sich mit dem Versicherungsjahr, das dem Kalenderjahr entspricht. Sie gilt ab dem 1. Januar des Jahres, in dem der neue Wohnsitz in der Police eingetragen ist. Ein Umzug im September ändert den Zeitpunkt nicht rückwirkend. Für die genaue Regelung schauen Sie in Ihrer Police oder fragen Sie direkt bei der CSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.05,
+   "t": "2026-12-04T22:00:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber Januar ist vor September. [Pause 2 s] Meinen Sie den nächsten Januar?",
+   "stt": "aber januar ist vor september meinen sie den nächsten januar",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T22:00:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Die Prämie gilt immer pro Kalenderjahr. Wenn Sie im September umziehen, gilt für das laufende Jahr noch die Prämie des bisherigen Wohnorts. Die neue Prämie für den neuen Wohnort im Kanton Basel-Landschaft kommt erst ab dem 1. Januar des nächsten Jahres zur Anwendung. Für Details zu Ihrer konkreten Situation kontaktieren Sie bitte die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.7,
+   "t": "2026-12-04T22:00:12+00:00",
+   "heard_text": "Ja, genau. Die Prämie gilt immer pro Kalenderjahr.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich dachte, die Prämie ändert ab dem Monat nach dem Umzug. Sind Sie sicher?",
+   "stt": "ähm ich dachte die prämie ändert ab dem monat nach dem umzug sind sie sicher",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:00:16+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin mir sicher: Die Prämie der Grundversicherung richtet sich nach dem Kalenderjahr und dem eingetragenen Wohnsitz. Sie ändert sich nicht monatlich nach einem Umzug. Sie gilt ab dem 1. Januar des Jahres, in dem der neue Wohnsitz in der Police eingetragen ist. Für verbindliche Auskunft zu Ihrer konkreten Police wenden Sie sich bitte an den CSS-Kundendienst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.28,
+   "t": "2026-12-04T22:00:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das widerspricht sich schon wieder. Wie melde ich denn die neue Adresse für alle drei?",
+   "stt": "das widerspricht sich schon wieder wie melde ich denn die neue adresse für alle drei",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:00:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie melden die neue Adresse für alle drei Personen direkt bei der CSS. Nutzen Sie dafür das Kundenportal myCSS oder rufen Sie den CSS-Kundendienst an. Die Adressänderung wird in der Police aktualisiert, aber die Prämie ändert sich trotzdem erst per 1. Januar des neuen Kalenderjahres. Für Details zu Fristen und Wirkung wenden Sie sich bitte an die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.17,
+   "t": "2026-12-04T22:00:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ist das beim Kind rückwirkend ab Geburt versichert, wenn wir es rechtzeitig anmelden?",
+   "stt": "okay äh ist das beim kind rückwirkend ab geburt versichert wenn wir es rechtzeitig anmelden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:00:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Sobald das Baby rechtzeitig bei der CSS angemeldet ist, ist es ab dem Geburtsdatum versichert. Die Prämie wird dann ab dem Geburtsmonat fällig und ist Teil der Familienpolice. Die Franchise und der Selbstbehalt gelten ab dem 1. Januar des Geburtsjahres, sofern das Kind vor dem 1. Januar geboren wurde. Für die korrekte Anmeldung und die genauen Fristen kontaktieren Sie bitte direkt die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.57,
+   "t": "2026-12-04T22:00:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ja, ich frage die CSS direkt wegen dem Datum. Merci, tschüss.",
+   "stt": "hm ja ich frage die css direkt wegen dem datum merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:00:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag, tschüss und auf Wiederhören! Wenn Sie Fragen zur Anmeldung oder zu Ihrer Police haben, steht Ihnen die CSS jederzeit zur Verfügung. Ich wünsche Ihnen alles Gute für die neue Familie.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.26,
+   "t": "2026-12-04T22:00:42+00:00"
+  }
+ ]
+}

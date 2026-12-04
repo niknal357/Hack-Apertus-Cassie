@@ -1,0 +1,168 @@
+{
+ "conv_id": "P026-c22",
+ "persona_id": "P026",
+ "scenario": "Prämienverbilligung bei veränderter Arbeitssituation",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:03:03+00:00",
+ "ended": "2026-12-04T22:04:14+00:00",
+ "labels": {
+  "szenario": "Nadine fragt wegen gesunkenem Einkommen nach Zürcher Prämienverbilligung.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "inline_pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verneint zunächst eine Verbilligung und sagt nur höhere Franchise senke Prämie; macht ungesicherte Aussagen zu Bemessung und Nachzahlung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:03:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ich arbeite weniger Schichten jetzt und die Prämie frisst alles. Gibt es Verbilligung?",
+   "stt": "also ich arbeite weniger schichten jetzt und die premiere frisst alles gibt es verbilligung",
+   "pause_before_s": 0.0,
+   "noise": "Verkehrslärm",
+   "t": "2026-12-04T22:03:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt keine generelle Verbilligung der Prämien für weniger Arbeit. Die Prämien sind kantonal und nach Modell festgelegt. Eine Senkung ist nur möglich, wenn Sie eine höhere Franchise wählen (das reduziert die Prämie, erhöht aber Ihren Anteil bei Krankheitskosten). Vergleichen Sie die Prämien mit priminfo.admin.ch für Ihre Region und Franchise. Für eine persönliche Einschätzung Ihrer Situation wenden Sie sich an die CSS-Beratung oder eine Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.94,
+   "t": "2026-12-04T22:03:09+00:00",
+   "heard_text": "Es gibt keine generelle Verbilligung der Prämien für weniger Arbeit. Die Prämien",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Was? Ähm, meine Nachbarin bekommt Prämienverbilligung vom Kanton! Sie sagen die gibt es nicht?",
+   "stt": "was äh meine nachbarin bekommt prämienverbilligung vom kanton sie sagen die gibt es nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:03:13+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist korrekt. Prämienverbilligungen für die Krankenkasse werden vom Kanton und nicht von der Versicherung gewährt. Die Krankenversicherung CSS bietet keine solchen Verbilligungen an. Für Auskünfte zu kantonalen Prämienverbilligungen wenden Sie sich bitte direkt an Ihren Kanton oder die kantonale Ausgleichskasse. Ich helfe Ihnen gerne bei Fragen zu Franchise, Selbstbehalt oder Ihrer Versicherungspolice.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.52,
+   "t": "2026-12-04T22:03:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja und wo genau in Zürich? Äh, muss ich das selber beantragen?",
+   "stt": "ja und wo genau in zürich äh muss ich das selber beantragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:03:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Prämienverbilligungen im Kanton Zürich wenden Sie sich direkt an die Ausgleichskasse des Kantons Zürich. Die Anmeldung erfolgt meist online über das Portal des Kantons Zürich oder postalisch. Ich habe keinen Zugriff auf kantonale Anträge und keine persönlichen Daten. Für Details zum Antragsverfahren und den Fristen besuchen Sie die offizielle Website des Kantons Zürich oder rufen Sie die Ausgleichskasse Zürich direkt an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.51,
+   "t": "2026-12-04T22:03:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also [Pause 3 s] die Steuerdaten sind vom letzten Jahr. Gilt mein kleineres Einkommen überhaupt?",
+   "stt": "also die steuerdaten sind vom letzten jahr gilt mein kleineres einkommen überhaupt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:03:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für die Prämienverbilligung wird in der Regel das steuerbare Einkommen des Vorjahres berücksichtigt. Wenn Sie dieses Jahr weniger verdient haben, kann sich Ihr Anspruch erhöhen oder neu ergeben. Die Krankenversicherung CSS hat darauf keinen Einfluss; die Berechnung und Auszahlung erfolgt über den Kanton. Ich kann Ihre individuelle Berechnung nicht vornehmen. Für eine genaue Einschätzung und das Einreichen des Gesuchs wenden Sie sich bitte an die Ausgleichskasse Ihres Wohnkantons (im Kanton Zürich also an die Ausgleichskasse des Kantons Zürich).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.02,
+   "t": "2026-12-04T22:03:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Sie sagen Vorjahr und dann dieses Jahr, wie denn jetzt? Mein Lohn ist erst seit März tiefer.",
+   "stt": "ähm sie sagen vorjahr und dann dieses jahr wie denn jetzt mein lohn ist erst seit märz tiefer",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:03:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Prämienverbilligung ist in der Regel das steuerbare Einkommen des Vorjahres massgebend. Wenn Ihr Einkommen erst seit März tiefer ist, wird dies in der Regel erst bei der Berechnung für das nächste Jahr berücksichtigt. Der aktuelle Anspruch basiert auf den Steuerdaten des Vorjahres. Für eine verbindliche Auskunft und um zu prüfen, ob sich ein Gesuch lohnt, wenden Sie sich bitte an die Ausgleichskasse des Kantons Zürich. Ich habe keinen Zugriff auf Ihre Steuerdaten und kann keine Berechnungen für kantonale Leistungen vornehmen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.45,
+   "t": "2026-12-04T22:03:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:03:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Ihrer Versicherungspolice? Ich bin gerne für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.35,
+   "t": "2026-12-04T22:03:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich schreibe es auf. Zahlt der Kanton das mir oder direkt an die Kasse?",
+   "stt": "ja äh ich schreibe es auf zahlt der kanton das mir oder direkt an die kasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:03:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Kanton zahlt die Prämienverbilligung nicht direkt an Sie aus, sondern reduziert Ihre Prämienrechnung. Die Krankenversicherung CSS erhält den reduzierten Betrag vom Kanton. Sie bezahlen also Ihre Prämie weiterhin wie gewohnt an die CSS, aber die CSS bucht den kantonalen Beitrag ab. Falls Sie eine Nachzahlung erhalten, wird diese vom Kanton direkt an Sie überwiesen. Für Details zu Auszahlungszeitpunkten und Beträgen wenden Sie sich bitte an die Ausgleichskasse Ihres Kantons.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.4,
+   "t": "2026-12-04T22:04:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also das mit der Nachzahlung frage ich dort nach. Äh, danke, ich muss los.",
+   "stt": "also das mit der nachzahlung frage ich dort nach äh danke ich muss los",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:04:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Vielen Dank für das Gespräch. Wenn Sie später noch Fragen zu Franchise, Selbstbehalt, Spitalbeitrag oder Ihrer Police haben, sind Sie bei mir an der richtigen Stelle. Ich wünsche Ihnen einen schönen Tag. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.68,
+   "t": "2026-12-04T22:04:08+00:00"
+  }
+ ]
+}

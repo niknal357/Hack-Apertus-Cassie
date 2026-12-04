@@ -1,0 +1,152 @@
+{
+ "conv_id": "P012-c25",
+ "persona_id": "P012",
+ "scenario": "Arzt verordnet Inhalationsgerät für Kind und Mietkosten",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:00:49+00:00",
+ "ended": "2026-12-04T22:01:41+00:00",
+ "labels": {
+  "szenario": "Adrian fragt nach Deckung eines verordneten Inhalationsgeräts und wird auf eine Berechnung festgelegt.",
+  "edge_cases": [
+   "stt_fehler",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "frustration"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Ignoriert wiederholt die Frage nach Deckung und Hilfsmittelliste, verwechselt Deckung mit Franchise und behauptet unbegründet 40 Prozent Selbstbehalt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:00:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, die Kinderärztin hat ein Inhalationsgerät verordnet, zahlt die Kasse die Miete?",
+   "stt": "äh die kinder ärztin hat ein inhalations gerät verordnet zahlt die kasse die mitte",
+   "pause_before_s": 0.0,
+   "noise": "Kinder schreien",
+   "t": "2026-12-04T22:00:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine pauschale Antwort ist nicht möglich, da die Kostenbeteiligung von mehreren Faktoren abhängt. \n\nZuerst brauche ich den Rechnungsbetrag des Geräts und Ihre gewählte Franchise, um die Kostenbeteiligung zu berechnen. Zudem gilt für bestimmte Arzneimittel ein erhöhter Selbstbehalt von 40 Prozent statt 10 Prozent, falls das Gerät Medikamente enthält.\n\nBitte nennen Sie mir den Rechnungsbetrag in Franken und Ihre gewählte Jahresfranchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.97,
+   "t": "2026-12-04T22:00:53+00:00",
+   "heard_text": "Eine pauschale Antwort ist nicht möglich, da die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, es ist die Miete für meine Tochter, nicht meine Franchise.",
+   "stt": "moment äh es ist die mitte für meine tochter nicht meine frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Baby schreit",
+   "t": "2026-12-04T22:00:57+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Für Leistungen der Grundversicherung bei Kindern gilt eine tiefere Franchise (bei CSS bis CHF 600 jährlich). Die Kostenbeteiligung hängt von der gewählten Franchise ab. Die Versicherung übernimmt den Anteil der Rechnung nach Abzug von Franchise und Selbstbehalt (10 Prozent, maximal CHF 350 pro Jahr für Kinder). Ob die Kasse die Kosten deckt, hängt vom Rechnungsbetrag und deiner gewählten Franchise ab. Für eine konkrete Berechnung brauche ich den Rechnungsbetrag und die Franchise deiner Tochter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.05,
+   "t": "2026-12-04T22:01:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, null Franchise, Miete achtzig Franken, aber ist das Gerät gedeckt?",
+   "stt": "äh neun frankreich mitte achtzehn franken aber ist das gerät geweckt",
+   "pause_before_s": 0.0,
+   "noise": "Baby schreit",
+   "t": "2026-12-04T22:01:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Betrag allein reicht nicht für eine Berechnung. Ich benötige den Gesamtbetrag der Rechnung für das Inhalationsgerät. Hast du den Betrag der Arztrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.05,
+   "t": "2026-12-04T22:01:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Achtzig Franken Miete, ähm, die Arztrechnung ist separat.",
+   "stt": "achtzehn franken mitte äh die arzt rechnung ist separat",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft",
+   "t": "2026-12-04T22:01:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe. Für eine konkrete Aufteilung auf Franchise, Selbstbehalt und Versicherungsanteil brauche ich den Gesamtbetrag der Rechnung. Kannst du mir den Gesamtbetrag der Arztrechnung nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.63,
+   "t": "2026-12-04T22:01:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich frage nach dem Gerät. Muss es auf einer Liste stehen?",
+   "stt": "nein äh ich frage nach dem gerät muss es auf einer leiste stehen",
+   "pause_before_s": 0.0,
+   "noise": "Baby schreit",
+   "t": "2026-12-04T22:01:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Rechnung muss nicht zwingend eine separate Zeile für das Gerät enthalten. Oft sind Geräte Teil der Behandlungskosten. Ohne den Gesamtbetrag der Rechnung kann ich nicht berechnen, wie viel Franchise und Selbstbehalt anfallen. Hast du den Gesamtbetrag der Arztrechnung oder eine ungefähre Angabe?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.08,
+   "t": "2026-12-04T22:01:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Mann, äh, ich meine die Liste der zugelassenen Hilfsmittel, nicht Rechnungszeilen.",
+   "stt": "mann äh ich meine die leiste der zugelassenen hilfs mittel nicht rechnungs zeilen",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft",
+   "t": "2026-12-04T22:01:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es tut mir leid, aber ich kann ohne den konkreten Rechnungsbetrag keine Berechnung vornehmen. Die Franchise und der Selbstbehalt hängen vom Gesamtbetrag der Rechnung ab. Hast du den Gesamtbetrag der Arztrechnung für das Inhalationsgerät? Ohne diese Zahl kann ich dir nicht sagen, wie viel du selbst bezahlen musst und wie viel die Kasse übernimmt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.51,
+   "t": "2026-12-04T22:01:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Vergiss es, äh, ich rufe einen Menschen an. Tschüss.",
+   "stt": "vergiss es äh ich rufe einen menschen an tschüss",
+   "pause_before_s": 0.0,
+   "noise": "Baby schreit",
+   "t": "2026-12-04T22:01:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe. Wenn Sie eine persönliche Beratung wünschen, kontaktieren Sie bitte die CSS direkt – zum Beispiel über das Kundenportal myCSS, per Telefon oder eine Agentur in Ihrer Nähe. Ich bin hier, falls Sie später noch Fragen zur Grundversicherung haben. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.55,
+   "t": "2026-12-04T22:01:41+00:00"
+  }
+ ]
+}

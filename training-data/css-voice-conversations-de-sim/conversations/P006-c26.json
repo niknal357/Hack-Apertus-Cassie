@@ -1,0 +1,168 @@
+{
+ "conv_id": "P006-c26",
+ "persona_id": "P006",
+ "scenario": "Physiotherapie und Verordnung bei knappem Budget",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:58:45+00:00",
+ "ended": "2026-12-04T22:00:09+00:00",
+ "labels": {
+  "szenario": "Verordnete Physiotherapie und überschlägliche Kosten bei hoher Franchise.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause",
+   "unterbrechung",
+   "stt_zahlenfehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Liest 2500 als 2000; berechnet bei 810 Franken Rechnung zunächst 1700 und danach wiederholt null Eigenanteil, obwohl die Franchise nicht ausgeschöpft ist."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:58:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, mein Arzt hat Physio verordnet [Pause 3 s] muss ich alle neun Sitzungen selber zahlen?",
+   "stt": "äh mein arzt hat füsio verordnet muss ich alle neun sitzungen selber zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:58:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Physiotherapie gehört zur Grundversicherung, wenn sie ärztlich verordnet ist. Du bezahlst also nicht alle Kosten selbst. Du trägst die Franchise pro Jahr und danach 10 Prozent Selbstbehalt bis maximal CHF 700 (Erwachsene) bzw. CHF 350 (Kinder). Den Rest übernimmt die CSS. Um zu berechnen, wie viel du konkret zahlen musst, brauche ich den Rechnungsbetrag und deine Franchise. Hast du diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.45,
+   "t": "2026-12-04T21:58:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zweitausendfünfhundert Franchise, und bisher erst dreihundert Kosten. This is expensive!",
+   "stt": "ähm 2000 500 frankreich und bisher erst drei hundert kosten dis is ex pensiv",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:58:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe die Zahlen nicht eindeutig verstanden. Für eine Berechnung der Kostenbeteiligung brauche ich den Rechnungsbetrag einer einzelnen Sitzung und deine gewählte Franchise pro Jahr.\n\nBitte sag mir genau:\n1. Wie hoch ist der Betrag für **eine** Physiotherapiesitzung? (zum Beispiel CHF 120 oder CHF 150)\n2. Welche Franchise hast du gewählt? (zum Beispiel CHF 300, CHF 500 oder CHF 2000)\n\nMit diesen beiden Zahlen kann ich dir zeigen, wie viel du selbst bezahlst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.02,
+   "t": "2026-12-04T21:59:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, zweitausendfünfhundert, ich weiss den Preis pro Sitzung aber nicht.",
+   "stt": "äh 2000 500 ich weiss den preis pro sitzung aber nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:59:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Um die Kostenbeteiligung zu berechnen, brauche ich den **exakten Betrag für eine einzelne Sitzung** sowie deine gewählte Franchise pro Jahr. Hast du diese beiden Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.51,
+   "t": "2026-12-04T21:59:10+00:00",
+   "heard_text": "Um die Kostenbeteiligung zu berechnen, brauche ich den",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, keine Ahnung! Wie finde ich den Tarif vorher heraus?",
+   "stt": "nein äh keine ahnung wie finde ich den tarif vorher heraus",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:59:14+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Den Tarif pro Sitzung findest du meistens auf der Rechnung deiner Physiotherapiepraxis oder du fragst direkt dort nach. Als KI-Assistent habe ich keinen Zugriff auf individuelle Tarife. Für eine grobe Orientierung kannst du deine Franchise und den voraussichtlichen Betrag auf priminfo.admin.ch eingeben – dort werden Prämien und Franchisen verglichen, aber nicht die einzelnen Sitzungstarife. Hast du deine Franchise und eine Schätzung des Sitzungsbetrags, kann ich dir trotzdem zeigen, wie sich Franchise und Selbstbehalt darauf auswirken.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.0,
+   "t": "2026-12-04T21:59:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh, wenn es neunzig pro Sitzung wären, mal neun, wie viel ist das?",
+   "stt": "okay äh wenn es neunzig pro sitzung wären mal neun wie viel ist das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:59:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn eine Sitzung CHF 90 kostet und du neun Sitzungen hast, beträgt der Gesamtbetrag CHF 810.\n\nUm zu berechnen, wie viel du davon selbst bezahlst, brauche ich deine gewählte Franchise pro Jahr und wie viel du davon bereits für andere Behandlungen dieses Jahr bezahlt hast. Hast du diese beiden Zahlen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.26,
+   "t": "2026-12-04T21:59:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, sagte ich doch, zweitausendfünfhundert und schon dreihundert ausgegeben.",
+   "stt": "äh sagte ich doch 2000 500 und schon drei hundert ausgegeben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:59:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Deine Franchise beträgt CHF 2000 und du hast bereits CHF 300 davon für andere Behandlungen dieses Jahr bezahlt.\n\nFür eine Physiotherapiesitzung von CHF 90 (insgesamt CHF 810 für neun Sitzungen) gilt:\n\n1. Zuerst wird deine Franchise abgezogen: CHF 2000 – CHF 300 bereits bezahlt = noch CHF 1700 Franchise offen.\n2. Da CHF 810 höher sind als die noch offene Franchise von CHF 1700, zahlst du die Franchise vollständig bis CHF 1700.\n3. Vom Rest (CHF 810 – CHF 1700 = CHF -890) gilt der Selbstbehalt von 10 Prozent. Da der Betrag negativ ist, fällt hier nichts an.\n\n**Du musst für diese neun Sitzungen also **CHF 1700** selbst bezahlen (deine Franchise). Der Rest wird von der CSS übernommen.\n\n*Hinweis:* Das ist eine vereinfachte Darstellung. Spitalbeiträge oder besondere Medikamentenregeln werden hier nicht berücksichtigt. Für deine konkrete Abrechnung schau auf deine Leistungsabrechnung oder kontaktiere die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.29,
+   "t": "2026-12-04T21:59:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä? Äh, achthundertzehn ist kleiner als siebzehnhundert! Ich zahle doch nicht mehr?",
+   "stt": "hä äh acht hundert zehn ist kleiner als siebzehn hundert ich zahle doch nicht mehr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:59:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Du hast recht, das habe ich falsch gerechnet.\n\nFür neun Sitzungen zu CHF 90 ergibt sich ein Gesamtbetrag von CHF 810.\n\nDeine Franchise beträgt CHF 2000. Du hast bereits CHF 300 davon bezahlt, also sind noch CHF 1700 offen.\n\nDa CHF 810 kleiner sind als die noch offene Franchise von CHF 1700, musst du die Franchise **nicht** vollständig ausschöpfen.\n\nDu bezahlst also nur den **Selbstbehalt von 10 %** auf den Betrag, der über der Franchise liegt – aber da die Franchise noch nicht erreicht ist, zahlst du **nichts** aus deiner eigenen Tasche für diese Sitzungen.\n\n**Ergebnis:** Für diese neun Sitzungen zahlst du **CHF 0** selbst.\n\n*Hinweis:* Dies gilt nur für die Grundversicherung und unter der Annahme, dass keine weiteren Kosten wie Spitalbeiträge anfallen. Für deine definitive Abrechnung schau bitte auf die Leistungsabrechnung der CSS oder kontaktiere sie.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.6,
+   "t": "2026-12-04T21:59:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das ist doch wieder falsch, äh, ich frage die Praxis und CSS. Tschüss.",
+   "stt": "das ist doch wieder falsch äh ich frage die praxis und ces es tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:59:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe, dass du frustriert bist. Das war ein Fehler meinerseits – ich habe die Reihenfolge verwechselt.\n\nKorrekt ist: Du zahlst zuerst die Franchise, erst danach kommt der Selbstbehalt. Da CHF 810 kleiner sind als deine noch offene Franchise (CHF 1700), musst du die Franchise gar nicht antasten. Der Selbstbehalt fällt also ebenfalls **nicht** an.\n\nDu bezahlst für diese neun Sitzungen also **nichts** selbst.\n\nWenn du unsicher bist, wie deine Versicherung genau abrechnet, kontaktiere die CSS direkt oder schau auf deine Leistungsabrechnung. Ich habe keinen Zugriff auf deine persönlichen Daten oder Verträge.\n\nIch wünsche dir alles Gute und einen schönen Tag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.51,
+   "t": "2026-12-04T22:00:03+00:00"
+  }
+ ]
+}

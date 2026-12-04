@@ -1,0 +1,102 @@
+{
+ "conv_id": "P015-c26",
+ "persona_id": "P015",
+ "scenario": "Mehrsprachige Nachfrage zur Zahnversicherung für Kinder",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:59:10+00:00",
+ "ended": "2026-12-04T21:59:48+00:00",
+ "labels": {
+  "szenario": "Luca fragt nach Zahnspangenkosten und einer Kostengutsprache vor Beginn.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Übernahmebedingungen der Grundversicherung werden stark vereinfacht; empfiehlt Vorabklärung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:59:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, übernimmt die Grundversicherung die Zahnspange unserer Tochter?",
+   "stt": "äh übernimmt die grundversicherung die zahnspange unserer tochter",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:59:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die obligatorische Grundversicherung der Krankenkasse übernimmt keine Kosten für Zahnspangen. Das gilt grundsätzlich für Erwachsene und Kinder. Einzige Ausnahme: Wenn die Zahnspange medizinisch notwendig ist, um eine schwere Erkrankung zu behandeln oder deren Folgen zu beheben (zum Beispiel bei einer schweren Kieferfehlstellung mit funktionellen Einschränkungen), kann die Grundversicherung unter Umständen einen Beitrag leisten. Das muss medizinisch ausgewiesen sein.\n\nFür die meisten kieferorthopädischen Behandlungen müssen Sie die Kosten selbst tragen oder eine Zusatzversicherung abschliessen. Prüfen Sie die Details in Ihrer Police oder fragen Sie die CSS direkt nach den Möglichkeiten einer Zusatzversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.62,
+   "t": "2026-12-04T21:59:18+00:00",
+   "heard_text": "Die obligatorische Grundversicherung der Krankenkasse übernimmt keine Kosten für Zahnspangen. Das gilt grundsätzlich für Erwachsene und",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, unser Zahnarzt sagte orthodontics, das heisst Kieferorthopädie, richtig?",
+   "stt": "äh unser zahnarzt sagte orto dontiks das heisst kiefer orthopädie richtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:59:22+00:00",
+   "interrupted_cassie_after_words": 16
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist die Kieferorthopädie. Die obligatorische Grundversicherung übernimmt die Kosten für kieferorthopädische Behandlungen bei Kindern und Jugendlichen nur in besonderen medizinischen Fällen, zum Beispiel bei schweren Kieferfehlstellungen mit funktionellen Einschränkungen. Für ästhetische Korrekturen ohne medizinische Indikation bezahlt die Grundversicherung nichts. Prüfen Sie in Ihrer Police, ob Ihr Modell eine entsprechende Zusatzversicherung umfasst, oder lassen Sie sich von Ihrer CSS-Agentur beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.48,
+   "t": "2026-12-04T21:59:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, kann ich vor Behandlungsbeginn eine Kostengutsprache verlangen?",
+   "stt": "hm kann ich vor behandlungs beginn eine kosten gutsprache verlangen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:59:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das können Sie. Bevor eine kieferorthopädische Behandlung beginnt, ist es sinnvoll, bei Ihrer CSS eine Kostenübernahme-Gutsprache zu beantragen. Das ist ein offizielles Schreiben der Versicherung, das besagt, ob und in welchem Umfang die Kosten übernommen werden. Damit haben Sie Planungssicherheit. Reichen Sie dafür einen Kostenvoranschlag und eine medizinische Begründung Ihres Zahnarztes bei Ihrer CSS ein.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.03,
+   "t": "2026-12-04T21:59:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, dann fragen wir mit dem Kostenvoranschlag nach. Merci!",
+   "stt": "okay äh dann fragen wir mit dem kosten voranschlag nach merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:59:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Reichen Sie den Kostenvoranschlag zusammen mit einem ärztlichen Bericht, der die medizinische Notwendigkeit der Behandlung begründet, bei Ihrer CSS ein. Das ist der korrekte Weg für eine Kostenübernahme-Gutsprache. Für Fragen zu Ihrer persönlichen Police oder zum Ablauf wenden Sie sich direkt an den Kundendienst der CSS oder nutzen Sie das Portal myCSS. Ich wünsche Ihnen viel Erfolg bei diesem Schritt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.95,
+   "t": "2026-12-04T21:59:43+00:00"
+  }
+ ]
+}

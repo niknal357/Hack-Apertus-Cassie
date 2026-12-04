@@ -6,8 +6,26 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T21:56:06+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T21:58:11+00:00",
+ "labels": {
+  "szenario": "Alina fragt nach gemieteten Krücken und Zuständigkeit nach einem Unfall auf dem Arbeitsweg.",
+  "edge_cases": [
+   "stt_fehler",
+   "stt_zahlenfehler",
+   "laerm",
+   "pause",
+   "unterbrechung",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Pauschale Deckungszusagen und widersprüchliche Aussagen zur Franchise und Zuständigkeit von Unfallversicherung und CSS."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -163,6 +181,90 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 6.24,
    "t": "2026-12-04T21:57:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, meine Chefin sagte, der Unfallversicherer sei zuständig. Was denn jetzt?",
+   "stt": "äh meine chefin sagte der anfall versicherer sei zuständig was denn jetzt",
+   "pause_before_s": 0.0,
+   "noise": "Motor brummt",
+   "t": "2026-12-04T21:57:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie auf dem Arbeitsweg verunfallt sind, ist der Unfallversicherer (in der Regel die Suva oder eine Privatversicherung) primär zuständig – dies gilt für Unfälle und Berufskrankheiten. Die Krankenversicherung (CSS) kommt für die medizinische Behandlung auf, aber die Kostenbeteiligung (Franchise, Selbstbehalt) bleibt bestehen. Es kann sein, dass der Unfallversicherer die Kosten zunächst übernimmt und die CSS erstattet wird – oder umgekehrt, je nach Vereinbarung. Wichtig: Melden Sie den Vorfall umgehend sowohl der Suva/dem Unfallversicherer als auch Ihrer Ärztin oder Ihrem Arzt und Ihrer CSS. Lassen Sie sich nicht zwischen zwei Stellen hin- und herwerfen – holen Sie sich klare Rückmeldungen, wer was übernimmt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.13,
+   "t": "2026-12-04T21:57:39+00:00",
+   "heard_text": "Wenn Sie auf dem Arbeitsweg verunfallt sind, ist der Unfallversicherer",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Boah, du sagst alles gleichzeitig. Soll ich meiner Chefin den Unfall melden?",
+   "stt": "boah du sagst alles gleichzeitig soll ich meiner chefin den anfall melden",
+   "pause_before_s": 0.0,
+   "noise": "Bus quietscht",
+   "t": "2026-12-04T21:57:43+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, melden Sie den Sturz auf dem Arbeitsweg unbedingt Ihrer Chefin und dem Arbeitgeber. Auch wenn Sie bei der CSS krankenversichert sind, ist für Unfälle auf dem Arbeitsweg in der Regel die Unfallversicherung (Suva oder Ihre private Unfallversicherung) zuständig. Diese übernimmt die Kosten für Heilbehandlungen und allenfalls für Hilfsmittel. Die CSS kommt für die medizinische Behandlung nach KVG auf, aber die Unfallversicherung ist der erste Ansprechpartner für Arbeitsunfälle. Melden Sie den Vorfall so schnell wie möglich, damit die Abwicklung reibungslos klappt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.32,
+   "t": "2026-12-04T21:57:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:57:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Selbstbehalt oder den Schritten nach einem Arbeitsunfall?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.11,
+   "t": "2026-12-04T21:57:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, Bus hält. Kann ich die Apotheke fragen, wohin die Rechnung geht?",
+   "stt": "ja äh bus hält kann ich die apotheke fragen wohin die rechnung geht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:57:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist eine gute Idee. Fragen Sie in der Apotheke direkt nach, wohin Sie die Rechnung für die Gehhilfen senden müssen. Oft reicht eine Kopie der Rechnung an Ihre Krankenkasse (CSS), manchmal muss sie direkt an die CSS gehen. Die Apotheke kennt ihre Abläufe und kann Sie genau informieren. Für die Kostenbeteiligung (Franchise, Selbstbehalt) ist es wichtig, dass die Rechnung korrekt bei der CSS eintrifft.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.66,
+   "t": "2026-12-04T21:57:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich frag erst die Chefin. Äh, merci, tschüss.",
+   "stt": "ich frag erst die chefin äh merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:58:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss! Melden Sie den Sturz auf dem Arbeitsweg Ihrer Chefin und klären Sie den Weg der Rechnung direkt mit der Apotheke. Bei weiteren Fragen zur Kostenbeteiligung sind wir für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.17,
+   "t": "2026-12-04T21:58:05+00:00"
   }
  ]
 }

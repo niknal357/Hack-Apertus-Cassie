@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T21:56:50+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T21:58:23+00:00",
+ "labels": {
+  "szenario": "Adrian fragt bei Kinderlärm nach Impfungen und den Abrechnungswegen der Praxis.",
+  "edge_cases": [
+   "stt_fehler",
+   "stt_zahlenfehler",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet pauschal falsch, alle Pflichtimpfungen seien von der Kostenbeteiligung befreit; verwirrt bei Tiers payant."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -99,6 +115,103 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 6.61,
    "t": "2026-12-04T21:57:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": "Kinder schreien",
+   "t": "2026-12-04T21:57:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zur Franchise, zum Selbstbehalt oder zur Abrechnung? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.36,
+   "t": "2026-12-04T21:57:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, mein Sohn hat den Löffel geworfen. Wo sehe ich die Einzelpositionen?",
+   "stt": "ja äh mein sohn hat den löwen geworfen wo sehe ich die einzel portionen",
+   "pause_before_s": 0.0,
+   "noise": "Kind schreit",
+   "t": "2026-12-04T21:57:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf deine persönlichen Versicherungsdaten, Abrechnungen oder das myCSS-Portal. Ich kann dir nicht zeigen, was auf deiner konkreten Rechnung steht.\n\nUm die einzelnen Positionen einer Rechnung zu sehen, logge dich bitte direkt in dein myCSS-Kundenportal ein oder wende dich an die CSS-Kundenberatung. Dort kann man dir genau sagen, welche Leistung wie abgerechnet wurde.\n\nFalls du Fragen zur Bedeutung von Franchise, Selbstbehalt oder Spitalbeitrag hast, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.92,
+   "t": "2026-12-04T21:57:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ist die Rechnung der Praxis das Gleiche wie eure Leistungsabrechnung?",
+   "stt": "äh ist die rechnung der praxis das gleiche wie eure leistungs abbildung",
+   "pause_before_s": 0.0,
+   "noise": "Baby schreit",
+   "t": "2026-12-04T21:57:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht dasselbe. Die Rechnung der Arztpraxis ist die Rechnung, die du zuerst bekommst. Darauf steht der Gesamtbetrag für alle Leistungen, die du dort bezogen hast (z. B. eine Konsultation plus eine Impfung).\n\nDie Leistungsabrechnung deiner Krankenversicherung (CSS) ist die zweite Abrechnung, die du später erhältst. Darin bucht die CSS die Kostenbeteiligung ab – also deine Franchise, deinen Selbstbehalt und den Spitalbeitrag – und zeigt dir an, was sie übernimmt und was du noch zahlen musst.\n\nManchmal stimmen die Beträge nicht exakt überein, weil die Versicherung gewisse Kosten anders bewertet oder weil du bereits Vorauszahlungen geleistet hast. Für Klarheit bei deiner konkreten Abrechnung solltest du dich an die CSS-Kundenberatung wenden oder in myCSS nachschauen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.67,
+   "t": "2026-12-04T21:57:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, kann die Praxis direkt mit euch abrechnen statt mit mir?",
+   "stt": "also äh kann die praxis direkt mit euch abrechnen statt mit mir",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft",
+   "t": "2026-12-04T21:57:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist möglich. Wenn die Arztpraxis das System «Tiers payant» anbietet, schickt sie die Rechnung direkt an deine Krankenversicherung (CSS). Du bekommst dann keine Rechnung von der Praxis, sondern nur eine Leistungsabrechnung von der CSS.\n\nIn diesem Fall musst du nichts an die Praxis bezahlen. Die CSS prüft die Rechnung und zieht deine Kostenbeteiligung (Franchise, Selbstbehalt, Spitalbeitrag) ab. Den Rest übernimmt sie direkt beim Leistungserbringer.\n\nOb deine Praxis «Tiers payant» anbietet, hängt von ihrer Vereinbarung mit der CSS ab. Du findest das meist auf der Rechnung der Praxis oder erfährst es bei der Terminvereinbarung. Für deine persönliche Situation kannst du dich auch direkt bei deiner CSS-Agentur oder im myCSS-Portal erkundigen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.35,
+   "t": "2026-12-04T21:58:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und ich muss dann meinen Anteil an die CSS zahlen?",
+   "stt": "äh und ich muss dann meinen anteil an die ces es zahlen",
+   "pause_before_s": 0.0,
+   "noise": "Kinder schreien",
+   "t": "2026-12-04T21:58:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht korrekt. Im System «Tiers payant» bezahlst du deinen Anteil (Franchise, Selbstbehalt, Spitalbeitrag) nicht an die Praxis.\n\nWenn die Praxis «Tiers payant» anbietet, schickt sie die Rechnung direkt an deine Krankenversicherung (CSS). Die CSS prüft die Kosten, zieht deine gesetzliche Kostenbeteiligung ab und bezahlt den Rest direkt an die Praxis. Du bekommst von der CSS eine Leistungsabrechnung, auf der steht, wie viel du noch selbst zu tragen hast (falls noch etwas offen ist).\n\nDu musst also deinen Anteil nicht an die Praxis zahlen, sondern er wird von der CSS direkt von deiner Franchise/Selbstbehalt abgezogen oder dir in Rechnung gestellt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.72,
+   "t": "2026-12-04T21:58:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich prüfe das mit der Praxis. Komm, Schuhe an! Tschüss.",
+   "stt": "gut äh ich prüfe das mit der praxis komm schuhe an tschüss",
+   "pause_before_s": 0.0,
+   "noise": "Kind schreit",
+   "t": "2026-12-04T21:58:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne, prüfe das mit der Praxis. Wenn du später noch Fragen hast – zum Beispiel zu Franchise, Selbstbehalt oder der Leistungsabrechnung – bin ich für dich da.\n\nAuf Wiedersehen und alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.76,
+   "t": "2026-12-04T21:58:23+00:00"
   }
  ]
 }

@@ -1,0 +1,286 @@
+{
+ "conv_id": "P013-c27",
+ "persona_id": "P013",
+ "scenario": "Rechnung für Familienzimmer und Kosten des Begleitpersonenaufenthalts",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:57:35+00:00",
+ "ended": "2026-12-04T21:59:41+00:00",
+ "labels": {
+  "szenario": "Selin fragt nach dem Familienzimmer, dem Bett ihrer Frau und dem noch offenen Zusatzversicherungsantrag.",
+  "edge_cases": [
+   "sprachwechsel",
+   "absurd",
+   "stt_fehler",
+   "stille",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet zunächst, die Entbindung unterliege Franchise und Selbstbehalt, und korrigiert erst auf Nachfrage; verwischt Zweibettzimmer und Begleitbett."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:57:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wir überlegen ein Familienzimmer nach der Geburt. Bezahlt die Grundversicherung das Bett meiner Frau?",
+   "stt": "ähm wir überlegen ein familien zimmer nach der gebühr bezahlt die grund versicherung das bett meiner frau",
+   "pause_before_s": 0.0,
+   "noise": "Tram quietscht",
+   "t": "2026-12-04T21:57:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung übernimmt nur Leistungen, die im Leistungskatalog der obligatorischen Krankenversicherung (KVG) enthalten sind. Ein Familienzimmer im Spital ist medizinisch nicht zwingend notwendig; es ist eine Komfortleistung. Für solche Zusatzleistungen kommt die Grundversicherung nicht auf. Fragen Sie direkt bei Ihrer CSS-Krankenversicherung oder dem Spital nach den konkreten Kosten und den Möglichkeiten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.98,
+   "t": "2026-12-04T21:57:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, auch nicht, wenn sie mich nachts unterstützt? Es wäre ein Zweibettzimmer.",
+   "stt": "hm auch nicht wenn sie mich nachts untersucht es wäre ein zweites zimmer",
+   "pause_before_s": 0.0,
+   "noise": "Durchsage",
+   "t": "2026-12-04T21:57:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auch ein zweites Zimmer für eine nächtliche Untersuchung ist eine Komfortleistung und wird von der obligatorischen Grundversicherung nicht übernommen. Die Grundversicherung deckt nur das medizinisch Notwendige. Für die Kostenübernahme solcher Zusatzleistungen müssen Sie sich direkt an das Spital wenden oder Ihre CSS-Versicherung kontaktieren. Möchten Sie wissen, wie die Kostenbeteiligung bei einer medizinisch notwendigen Behandlung funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.42,
+   "t": "2026-12-04T21:57:50+00:00",
+   "heard_text": "Grüezi. Auch ein zweites Zimmer für eine nächtliche",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, sie untersucht mich nicht. Sie schläft im selben Zimmer bei mir und dem Baby.",
+   "stt": "nein sie besucht mich nicht sie schläft im selben zimmer bei mir und dem baby",
+   "pause_before_s": 0.0,
+   "noise": "Tram bremst",
+   "t": "2026-12-04T21:57:55+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für ein zweites Bett im Spitalzimmer, wenn Ihre Frau bei Ihnen und dem Baby bleibt, gilt dasselbe wie für ein Familienzimmer: Es ist eine Komfortleistung. Die obligatorische Grundversicherung übernimmt diese Kosten nicht. Fragen Sie bitte direkt bei Ihrer CSS-Krankenversicherung oder dem betroffenen Spital nach den Möglichkeiten und den anfallenden Kosten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.11,
+   "t": "2026-12-04T21:57:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, und kann eine Spitalzusatzversicherung etwas davon zahlen, wenn sie angenommen wird?",
+   "stt": "okay äh und kann eine spital zusatz versicherung etwas davon zählen wenn sie angenommen wird",
+   "pause_before_s": 0.0,
+   "noise": "Durchsage und Stimmen",
+   "t": "2026-12-04T21:58:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, eine Spitalzusatzversicherung kann Kosten für ein Zweibettzimmer übernehmen, wenn sie diese Leistung explizit abdeckt. Die obligatorische Grundversicherung bezahlt ein solches Zimmer nicht. Prüfen Sie bitte in Ihrer Police oder fragen Sie direkt bei Ihrer CSS nach, welche Leistungen Ihre Spitalzusatzversicherung genau umfasst, und vergleichen Sie die Bedingungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.57,
+   "t": "2026-12-04T21:58:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Moment: das zweite Bett ist für meine Frau, nicht einfach halbprivat für mich.",
+   "stt": "äh moment das zweite bett ist für meine frau nicht einfach halb privat für mich",
+   "pause_before_s": 0.0,
+   "noise": "Tram rattert",
+   "t": "2026-12-04T21:58:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn das zweite Bett primär für Ihren Komfort und nicht aus medizinischer Notwendigkeit gewünscht wird, zählt es nach wie vor als Komfortleistung. Die obligatorische Grundversicherung übernimmt diese Kosten nicht. Eine Spitalzusatzversicherung kann solche Zusatzleistungen unter Umständen übernehmen, aber nur wenn sie im Vertrag explizit aufgeführt sind. Schauen Sie in Ihrer Police nach oder kontaktieren Sie die CSS direkt, um die genauen Leistungen Ihrer Zusatzversicherung zu klären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.66,
+   "t": "2026-12-04T21:58:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, tamam. [Pause 3 s] Der Antrag läuft noch, also ist noch nichts zugesagt?",
+   "stt": "ah tam am der antrag läuft noch also ist noch nichts zu gesagt",
+   "pause_before_s": 0.0,
+   "noise": "Kinderstimmen im Tram",
+   "t": "2026-12-04T21:58:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Da der Antrag für eine Spitalzusatzversicherung noch läuft, gibt es noch keine verbindliche Zusage über die Leistungen. Sobald der Vertrag abgeschlossen ist, prüfen Sie bitte die Police genau, welche Zusatzleistungen wie ein Zweibettzimmer tatsächlich abgedeckt sind. Ohne gültige Zusatzversicherung übernimmt die obligatorische Grundversicherung die Kosten für ein Zweibettzimmer nicht. Für eine persönliche Einschätzung Ihrer aktuellen Situation wenden Sie sich gerne an die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.07,
+   "t": "2026-12-04T21:58:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": "Tram hält, Telefon wird weggelegt",
+   "t": "2026-12-04T21:58:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da. Haben Sie noch eine Frage zu Franchise, Selbstbehalt, Prämien oder einer Leistungsabrechnung der Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.41,
+   "t": "2026-12-04T21:58:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich musste kurz aussteigen. Wenn wir es selber zahlen, läuft das über meine Franchise?",
+   "stt": "ja äh ich musste kurz einsteigen wenn wir es selber zählen läuft das über meine franziese",
+   "pause_before_s": 0.0,
+   "noise": "Wind im Mikrofon",
+   "t": "2026-12-04T21:58:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, die Franchise zählt nicht für ein Zweibettzimmer oder für die Mitübernachtung Ihrer Frau. Die Franchise ist der Betrag, den Sie jedes Jahr selbst an Arztrechnungen und Medikamente zahlen, bis sie erreicht ist. Sie deckt keine Aufenthaltskosten im Spital ab. Für solche Zusatzleistungen kommt die obligatorische Grundversicherung nicht auf. Fragen Sie direkt bei Ihrer CSS nach den Kosten und den Möglichkeiten einer Spitalzusatzversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.91,
+   "t": "2026-12-04T21:58:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, aber die medizinischen Spitalkosten sind doch grundsätzlich gedeckt, oder?",
+   "stt": "hm aber die medizinischen spital kosten sind doch grundsätzlich gedeckt oder",
+   "pause_before_s": 0.0,
+   "noise": "Verkehr",
+   "t": "2026-12-04T21:58:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig, die medizinisch notwendigen Kosten eines Spitalaufenthalts sind grundsätzlich durch die obligatorische Grundversicherung gedeckt. Dazu gehören Behandlung, Pflege, Arztbesuche und die notwendigen Medikamente während des Aufenthalts. Die Franchise und der Selbstbehalt werden hierfür verwendet. Ein Zweibettzimmer ist jedoch keine medizinisch notwendige Leistung; es ist eine Komfortleistung. Für diese kommen Sie selbst auf, es sei denn, Ihre Spitalzusatzversicherung übernimmt sie explizit.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.8,
+   "t": "2026-12-04T21:58:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Bei der Geburt fällt doch keine Franchise an, haben wir das richtig verstanden?",
+   "stt": "bei der gebühr fällt doch keine franziese an haben wir das richtig verstanden",
+   "pause_before_s": 0.0,
+   "noise": "Strassenlärm",
+   "t": "2026-12-04T21:58:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Gebühr eines Zweibettzimmers fällt keine Franchise an. Die Franchise wird nur auf medizinische Leistungen wie Arztbehandlungen, Medikamente oder Laboruntersuchungen angerechnet. Zusatzleistungen wie ein Zweibettzimmer werden von der Grundversicherung nicht übernommen und sind nicht Teil der Franchise. Wenn Sie sichergehen möchten, was genau in Ihrer Situation angerechnet wird, empfehle ich Ihnen, die Leistungsabrechnung des Spitals genau zu prüfen oder Ihre CSS-Kundenberatung zu kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.33,
+   "t": "2026-12-04T21:58:54+00:00",
+   "heard_text": "Grüezi. Für die Gebühr eines Zweibettzimmers",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, die Geburt selber! Hören Sie, äh, ich meine die Entbindung, nicht das Bett.",
+   "stt": "nein die gebühr selber hören sie äh ich meine die entbindung nicht das bett",
+   "pause_before_s": 0.0,
+   "noise": "Auto hupt",
+   "t": "2026-12-04T21:58:59+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Kosten für die medizinisch notwendige Entbindung sind durch die obligatorische Grundversicherung gedeckt. Dazu gehören die Behandlung, die Pflege und die notwendigen Medikamente. Die Franchise und der Selbstbehalt werden für diese medizinischen Kosten verwendet, sobald sie anfallen. Ein Zweitbett für Ihre Frau ist jedoch keine medizinisch notwendige Leistung; es ist eine Komfortleistung. Für diese Zusatzkosten kommt die Grundversicherung nicht auf. Eine Spitalzusatzversicherung kann diese Kosten unter Umständen übernehmen, wenn sie im Vertrag explizit aufgeführt sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.92,
+   "t": "2026-12-04T21:59:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das ist falsch, oder? Mutterschaft ist doch befreit von Franchise und Selbstbehalt.",
+   "stt": "das ist falsch oder mutter schaft ist doch befreit von frankreich und selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": "Wind",
+   "t": "2026-12-04T21:59:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie haben recht! Für Leistungen bei Mutterschaft, also ab der 13. Schwangerschaftswoche bis 8 Wochen nach der Geburt, zahlst du weder Franchise noch Selbstbehalt für die medizinisch notwendigen Leistungen. Das gilt auch für Kontrolluntersuchungen, die Geburt und die Stillberatung. Die Kosten für ein Zweitbett sind jedoch keine medizinisch notwendige Leistung der Mutterschaft und fallen daher nicht unter diese Befreiung. Für ein Zweitbett kommt die Grundversicherung nicht auf. Eine Spitalzusatzversicherung kann dies unter Umständen übernehmen, wenn sie es explizit abdeckt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.77,
+   "t": "2026-12-04T21:59:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn ich Ihnen ein Kissen schicke, schlafen Sie dann auch im Familienzimmer? [lacht]",
+   "stt": "ähm wenn ich ihnen ein küssen schicke schlafen sie dann auch im familien zimmer",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft im Hintergrund",
+   "t": "2026-12-04T21:59:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin eine KI und habe keinen Körper, schlafe nicht und kann keine Küsse empfangen. Ich helfe Ihnen gerne weiter mit Fragen zur Krankenversicherung. Möchten Sie noch etwas zu Franchise, Prämien oder Leistungen der Grundversicherung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.01,
+   "t": "2026-12-04T21:59:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ein Kissen, kein Kuss! [lacht] Äh, ich frage das Spital nach dem Preis.",
+   "stt": "ein küssen kein kuss äh ich frage das spital nach dem preis",
+   "pause_before_s": 0.0,
+   "noise": "Strassenverkehr",
+   "t": "2026-12-04T21:59:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine gute Idee. Fragen Sie das Spital direkt nach dem Preis für ein Zweitbett und nach den Bedingungen. Die obligatorische Grundversicherung übernimmt diese Kosten nicht. Eine Spitalzusatzversicherung kann sie unter Umständen übernehmen, wenn sie im Vertrag explizit aufgeführt sind. Für eine persönliche Beratung zu Ihrer aktuellen Versicherungssituation wenden Sie sich gerne an die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.89,
+   "t": "2026-12-04T21:59:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, danke. Ich prüfe auch die Deckung, sobald der Antrag entschieden ist. Auf Wiederhören.",
+   "stt": "gut danke ich prüfe auch die deckung sobald der antrag entschieden ist auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": "Wind im Mikrofon",
+   "t": "2026-12-04T21:59:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Wiederhören und viel Erfolg beim Prüfen der Zusatzversicherung. Wenn Sie später noch Fragen zu Franchise, Selbstbehalt, Prämien oder Leistungsabrechnungen haben, sind Sie bei der CSS jederzeit willkommen. Ich wünsche Ihnen alles Gute.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.93,
+   "t": "2026-12-04T21:59:35+00:00"
+  }
+ ]
+}
