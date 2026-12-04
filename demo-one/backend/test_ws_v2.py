@@ -543,7 +543,8 @@ def test_readiness_during_startup_and_dependency_failure():
                 for field in ["fewshot_loaded", "gateway_configured", "voice_available", "harness_deps", "queue_available"]:
                     assert ready[field]
                 state["fewshot_loaded"] = False
-                assert client.get("/api/ready").status_code == 503
+                without_examples = client.get("/api/ready")
+                assert without_examples.status_code == 200 and not without_examples.json()["fewshot_loaded"]
                 state["fewshot_needed"] = False
                 assert client.get("/api/ready").status_code == 200
                 state["fewshot_loaded"] = state["fewshot_needed"] = True
@@ -557,6 +558,36 @@ def test_readiness_during_startup_and_dependency_failure():
                 loaded.set()
         close_shared.assert_awaited_once()
         assert main.http.is_closed and main.whisper is None
+
+
+def test_voice_probe_allows_a_first_download_only_when_online():
+    import bridge  # puts the dialect runtime on the pipeline path
+
+    async def run():
+        with patch.object(main, "find_spec", return_value=True), patch.object(main, "TTS", "piper"), \
+             patch("dialect_voice.tts.voice_path", side_effect=FileNotFoundError) as voice_path, \
+             patch.dict(os.environ, {"VOICE_OFFLINE": "0", "HF_HUB_OFFLINE": "0"}):
+            assert await main.voice_available(True)
+            for flag in ("VOICE_OFFLINE", "HF_HUB_OFFLINE"):
+                with patch.dict(os.environ, {flag: "1"}):
+                    assert not await main.voice_available(True)
+            voice_path.side_effect = None
+            with patch.dict(os.environ, {"HF_HUB_OFFLINE": "1"}):
+                assert await main.voice_available(True)
+            assert all(call.kwargs == {"download": False} for call in voice_path.call_args_list)
+
+    asyncio.run(run())
+
+
+def test_css_voice_probe_fits_the_java_readiness_deadline():
+    async def run():
+        response = main.httpx.Response(200, request=main.httpx.Request("GET", "http://tts.test/health"),
+                                       json={"status": "ready", "default_voice": "dev"})
+        with patch.object(main, "TTS", "css-tts"), patch.object(main.http, "get", AsyncMock(return_value=response)) as get:
+            assert await main.voice_available(False)
+            assert get.await_args.kwargs["timeout"] == 0.4
+
+    asyncio.run(run())
 
 
 def test_legacy_deadlines_use_the_swiss_calendar_day():

@@ -210,7 +210,7 @@ Run the backend checks from `demo-one/backend`:
 - **Backend alone, typed question** (no microphone, no browser):
   `./.venv/Scripts/python wstest.py apertus "Meine Franchise ist 300, die Rechnung 1000. Was zahle ich?"`
   It prints every message with its time. `--wav file.wav` in place of the question sends a recording (16 kHz mono 16-bit WAV, like the browser). `WSTEST_URL` selects another server.
-- **Pipeline probes.** `/api/live` reports liveness. `/api/ready` reports STT, queue depth and capacity, gateway configuration, voice availability and, for the harness, its dependencies and any required few-shot pool. It returns HTTP 503 until the required checks pass.
+- **Pipeline probes.** `/api/live` reports liveness. `/api/ready` reports STT, queue depth and capacity, gateway configuration, voice availability and harness dependencies. It returns HTTP 503 until these checks pass. With Piper installed, the first call can download a missing voice. With `VOICE_OFFLINE=1` or `HF_HUB_OFFLINE=1`, readiness requires the local voice files or a ready css-tts service. The harness also reports `fewshot_loaded`; translation can proceed without examples.
 - **Health:** `curl http://127.0.0.1:8787/api/health` lists the active models and the speech-to-text in use.
 - **Typed question in the app:** DEV button, "Test ohne Mikrofon".
 - **Frontend with live reload:** `npx ng serve --port 4310` in `frontend/`; `/ws` and `/api` are passed on to the backend on 8787.

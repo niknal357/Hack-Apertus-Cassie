@@ -1439,14 +1439,15 @@ async def voice_available(harness: bool) -> bool:
     if harness and (find_spec("piper") or find_spec("piper_tts")):
         try:
             from dialect_voice.tts import voice_path
-            voice_path(DEFAULT_DIALECT if DEFAULT_DIALECT in DIALECTS else "be", download=False)
+            if os.getenv("VOICE_OFFLINE") == "1" or os.getenv("HF_HUB_OFFLINE") == "1":
+                voice_path(DEFAULT_DIALECT if DEFAULT_DIALECT in DIALECTS else "be", download=False)
             return True
         except (ImportError, OSError):
             pass
     if TTS != "css-tts":
         return not harness and bool(ELEVEN_KEY)
     try:
-        response = await http.get(f"{TTS_URL}/health", timeout=1.0)
+        response = await http.get(f"{TTS_URL}/health", timeout=0.4)
         response.raise_for_status()
         health = response.json()
         return health.get("status") == "ready" and bool(health.get("default_voice"))
@@ -1459,6 +1460,7 @@ async def readiness() -> JSONResponse:
     harness = DEFAULT_ENGINE == "harness"
     checks = {"stt_loaded": bool(ELEVEN_KEY) if STT == "elevenlabs" else whisper is not None,
               "queue_available": len(STT_QUEUE.active) < STT_QUEUE.workers or STT_QUEUE.depth < STT_QUEUE.max_queue}
+    details = {}
     if harness:
         checks.update(harness_deps=False, gateway_configured=False, voice_available=False)
         try:
@@ -1468,19 +1470,14 @@ async def readiness() -> JSONResponse:
             checks["gateway_configured"] = any(g.available() for g in deps.llm.gateways)
             checks["voice_available"] = await voice_available(True)
             if hasattr(bridge, "readiness"):
-                checks["fewshot_loaded"] = False
-                state = bridge.readiness()
-                if state.get("fewshot_needed", True):
-                    checks["fewshot_loaded"] = bool(state["fewshot_loaded"])
-                else:
-                    del checks["fewshot_loaded"]
+                details["fewshot_loaded"] = bool(bridge.readiness()["fewshot_loaded"])
         except Exception:  # unfinished checks stay false; never expose exception details or credentials
             pass
     else:
         checks["gateway_configured"] = bool(claude) if default_mode() == "claude" else bool(LLM_BASE_URL and LLM_API_KEY)
         checks["voice_available"] = await voice_available(False)
     ready = all(checks.values())
-    return JSONResponse({"status": "ready" if ready else "not_ready", **checks, "stt_queue_depth": STT_QUEUE.depth,
+    return JSONResponse({"status": "ready" if ready else "not_ready", **checks, **details, "stt_queue_depth": STT_QUEUE.depth,
                          "stt_loading": bool(stt_loading and not stt_loading.done()),
                          "stt_load_failed": stt_load_failed}, status_code=200 if ready else 503)
 
