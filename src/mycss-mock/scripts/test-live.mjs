@@ -27,7 +27,7 @@ await build({
   outfile: bundle,
   logLevel: 'warning',
 });
-const { figureForCard, figureForCards, sourcesOf, money, readFigureSpec } = await import(
+const { figureForCard, figureForCards, money, readFigureSpec } = await import(
   pathToFileURL(bundle).href
 );
 
@@ -123,7 +123,6 @@ test('text and sources are no figure; the first card with one wins', () => {
   assert.equal(figureForCard({ type: 'info', body: 'Text' }), null);
   assert.equal(figureForCards([SOURCES, PROGRESS]).kind, 'meter');
   assert.equal(figureForCards([SOURCES]), null);
-  assert.deepEqual(sourcesOf([PROGRESS, SOURCES]), ['CSS', 'BAG']);
 });
 
 test('broken cards are left out instead of failing', () => {

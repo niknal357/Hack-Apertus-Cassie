@@ -10,7 +10,6 @@ import type {
   KeyFactsCard,
   LineChartCard,
   ProgressCard,
-  SourcesCard,
   StageCard,
 } from './protocol';
 
@@ -123,11 +122,4 @@ export function figureForCards(cards: readonly StageCard[]): OrbFigureSpec | nul
     if (figure && readFigureSpec(figure)) return figure;
   }
   return null;
-}
-
-/** The publishers named by a `sources` card. */
-export function sourcesOf(cards: readonly StageCard[]): string[] {
-  const card = cards.find((item) => item.type === 'sources') as SourcesCard | undefined;
-  if (!card) return [];
-  return (card.items ?? []).map((item) => item.title).filter(Boolean);
 }

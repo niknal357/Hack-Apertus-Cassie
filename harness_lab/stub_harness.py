@@ -302,4 +302,3 @@ faulty_ignore_cancel = _faulty("ignore_cancel")
 faulty_leaky = _faulty("leaky")
 faulty_recommend = _faulty("recommend")
 faulty_numbers = _faulty("numbers")
-FAULTY = ["early_say", "swap_payer", "ignore_cancel", "leaky", "recommend", "numbers"]

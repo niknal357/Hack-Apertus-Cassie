@@ -209,7 +209,6 @@ _AMT = r"(\d+(?:\.\d\d)?)"
 _CUR = r"(?:franken|franke|fr\.?|chf|francs?|stutz|franchi)"
 _BILL_W = r"(?:rechnung|rächnig|rächnung|arztrechnung|facture|bill|invoice|fattura|kostet|gekostet|coûte|costs?|betrag)"
 _FR_W = r"(?:franchise|deductible|franchigia)"
-_USED_W = r"(?:schon|bereits|déjà|already|bisher|scho)"
 
 
 def _near(text: str, word: str, window: int = 40) -> float | None:

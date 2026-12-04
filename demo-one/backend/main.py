@@ -776,8 +776,6 @@ async def tts_css(text: str, lang: str, d: str) -> str | None:
 # The instant layer must never promise a lookup or invite personal data (it runs before any check).
 RISKY_ACK = re.compile(r"versichertennummer|nummer|numéro|number|nachschau|look.?up|vérifi|empfehl|recommand|recommend|passende"
                        r"|bild|grafik|screen|picture|image|nur sprechen", re.I)
-SAFE_ACK = {"de": "Moment, da muss ich kurz überlegen.", "fr": "Un instant, je réfléchis.",
-            "en": "Let me think for a second.", "it": "Un attimo, ci penso."}
 
 
 # Natural "I am thinking" phrases, used when the small model repeats itself.

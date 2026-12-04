@@ -136,8 +136,6 @@ RECOMMEND += [
     r"\b(meilleur|bon)\s+choix\s+pour\s+vous",
 ]
 _REC = [re.compile(p, re.I) for p in RECOMMEND]
-_REFERRAL = re.compile(r"\b(css|144|143|arzt|ärztin|médecin|doctor|priminfo|beratung|berater|fragen|anzurufen|anrufen|"
-                       r"kontaktieren|wenden|melden|contacter|appeler|demander|contact|call|ask|myCSS)\b", re.I)
 _PRODUCT = re.compile(r"\d{3,4}|(franchise|deductible)\s+(von|de|of|zu|to)|höher|tiefer|höchst|tiefst|erhöh|senk|"
                       r"wechsel|switch|changer|telmed|hausarzt|hmo|plan\b|\d{3,4}er", re.I)
 _REFERRAL_VERB = re.compile(r"\b(fragen|kontaktieren|anrufen|anzurufen|wenden|melden|beraten|contact|call|ask|"

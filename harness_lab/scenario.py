@@ -41,8 +41,6 @@ from typing import Any
 import yaml
 
 SCENARIO_DIR = Path(__file__).resolve().parent / "scenarios"
-HELDOUT_DIR = SCENARIO_DIR / "heldout"
-VALIDATION_DIR = SCENARIO_DIR / "validation"
 # Splits (by directory):
 #   train       everything else under scenarios/ (hand-written + generated): tune on these
 #   validation  the 10 official CSS cases and the bench variants derived from them: measure, never tune
