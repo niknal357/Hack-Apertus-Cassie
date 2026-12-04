@@ -133,16 +133,23 @@ agent.figure = { kind: 'amount', text: 'CHF 300', icon: 'health', caption: 'Your
 agent.figure = null; // back to the orb
 ```
 
-| `kind`   | Shows                                                        | Main fields                                         |
-| -------- | ------------------------------------------------------------ | --------------------------------------------------- |
-| `icon`   | One pictogram, optionally with an amount below               | `name`, `amount`                                    |
-| `amount` | A number or short text written large, optionally a pictogram | `text` (up to 12 signs), `icon`                     |
-| `row`    | Up to four pictograms side by side: choices, or a sequence   | `items: [{ icon, label }]`, `arrows`, `highlight`   |
-| `bars`   | Up to eight bars to compare amounts                          | `bars: [{ value, label, valueLabel }]`, `highlight` |
-| `line`   | A development over time                                      | `values`, `labels: [first, last]`, `endLabel`       |
-| `donut`  | Shares of a whole as a ring                                  | `parts: [{ value, label }]`, `centre`, `highlight`  |
-| `split`  | One bar divided into parts: who pays what                    | `parts: [{ value, label, emphasis }]`, `highlight`  |
-| `meter`  | Progress towards a limit as a ring                           | `value`, `max`, `centre`                            |
+| `kind`      | Shows                                                        | Main fields                                                                    |
+| ----------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `icon`      | One pictogram, optionally with an amount and a status mark   | `name`, `amount`, `mark`                                                       |
+| `amount`    | A number or short text written large, optionally a pictogram | `text` (up to 12 signs), `icon`                                                |
+| `row`       | Up to four pictograms side by side: choices, or a sequence   | `items: [{ icon, label, mark, amount }]`, `arrows`, `arrowLabels`, `highlight` |
+| `bars`      | Up to eight bars to compare amounts                          | `bars: [{ value, label, valueLabel }]`, `highlight`                            |
+| `line`      | A development over time                                      | `values`, `labels: [first, last]`, `endLabel`                                  |
+| `donut`     | Shares of a whole as a ring                                  | `parts: [{ value, label }]`, `centre`, `highlight`                             |
+| `split`     | One bar divided into parts: who pays what                    | `parts: [{ value, label, emphasis }]`, `highlight`                             |
+| `meter`     | Progress towards a limit as a ring                           | `value`, `max`, `centre`                                                       |
+| `timeline`  | 2–6 dates, ages or stages                                    | `points`, `highlight` or inclusive `span`                                      |
+| `checklist` | Up to four labelled status marks                             | `items: [{ mark, label }]`                                                     |
+| `layers`    | Up to four levels of cover, base first                       | `layers`, `highlight`                                                          |
+| `units`     | Up to ten copies of a pictogram, some pointed out            | `icon`, `total`, `active`                                                      |
+
+Marks on icons, row items and checklists use `yes`, `no`, `partly` or `question`.
+Row amounts use the same stroke alphabet as the large numbers. Arrow labels sit between the items.
 
 During the welcome the recording decides which figure is shown when, and during an answer the generative UI does. A cue set by the host takes the place of both.
 
@@ -152,10 +159,16 @@ Rules of the format:
 
 - **The figure library does no insurance maths and knows no prices.** The cue carries finished numbers and finished texts in the customer's language. The library only draws them. The sums are done one layer up, in `genui/maths.ts`, and never by the language model.
 - **A cue is checked before it is drawn.** Unknown kinds or pictograms, missing numbers and oversized lists are refused or cut to the limits; a cue that cannot be shown is ignored and the orb stays.
-- **Three tones only:** the logo blue, the dark blue for the part that matters, and a pale blue for the rest. Pictograms come from Ionicons, the icon set of Ionic ([57 of them](docs/screenshots/orb-pictograms.png), under insurance names such as `insurance`, `health`, `hospital`, `bill`, `family`).
+- **Three tones only:** the logo blue, the dark blue for the part that matters, and a pale blue for the rest. Pictograms come from Ionicons, the icon set of Ionic (116 in the gallery, under insurance names such as `insurance`, `health`, `hospital`, `bill`, `family`).
 - **Reduced motion:** the figure appears as a still picture without the flight.
 
 The library is plain TypeScript in [`projects/voicebot-element/src/app/orb/figures/`](projects/voicebot-element/src/app/orb/figures/) and has no dependencies besides Angular for the component around it. `examples.ts` holds eight example stories in four languages (`bill`, `copayment`, `deductibles`, `year`, `hospital`, `models`, `cover`, `advice`); they use only amounts fixed by law or a named worked example, and recommend nothing. `npm run icons` regenerates the pictogram data from the installed Ionicons package.
+
+The gallery also loads a separate `element/orb-faq.js` module with 100 localized questions
+in ten topic files. Select a question to loop through its steps, or open
+`/figures/?lang=fr#faq=costshare-03` directly. The bill and switching deadline are the two
+reference stories. The remaining 98 questions have placeholders for authors to fill.
+[Writing an FAQ story](docs/orb-faq-authoring.md) covers cues, pictograms, tests and recording.
 
 ![The example stories as figures](docs/screenshots/orb-figures.png)
 

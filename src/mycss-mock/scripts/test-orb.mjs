@@ -18,6 +18,8 @@ await build({
   stdin: {
     contents: `
       export * from './figures/index';
+      export * from './figures/faq/index';
+      export const loadTopicFile = name => import('./figures/faq/' + name + '.ts');
       export * from './figures/path';
       export * from './figures/glyphs';
       export { thinDots } from './figures/ink';
@@ -52,6 +54,7 @@ const {
   cueAt,
   exampleStory,
   figureFromCue,
+  keepTogether,
   insidePolygons,
   markAt,
   pathLines,
@@ -268,24 +271,27 @@ test('cues: a clean copy of what is valid, null for what is not', () => {
   assert.equal(figureFromCue({ kind: 'pie' }), null);
 });
 
+function assertFigureFits(figure, context) {
+  assert.ok(figure.dots.length > 0 && figure.dots.length <= FIGURE_BUDGET, context);
+  for (const dot of figure.dots) {
+    for (const value of [dot.x, dot.y, dot.r, dot.mass, dot.spread, dot.order])
+      assert.ok(Number.isFinite(value), context);
+    assert.ok(Math.hypot(dot.x, dot.y) < FIGURE_REACH * Math.SQRT2, context);
+    assert.ok(Math.abs(dot.x) <= 1.62 && Math.abs(dot.y) <= 1.62, `${context} ${dot.x} ${dot.y}`);
+    assert.ok(dot.mass > 0 && dot.spread > 0 && dot.order >= 0 && dot.order <= 1, context);
+    assert.ok([0, 1, 2].includes(dot.tone), context);
+  }
+  assert.equal(typeof figure.alt, 'string');
+  for (const label of figure.labels)
+    assert.ok(Math.abs(label.x) <= 1.62 && Math.abs(label.y) <= 1.62, context);
+}
+
 test('figures: every kind stays within its dots and its box', () => {
   for (const cue of SAMPLE_CUES) {
     const spec = readFigureSpec(cue);
     assert.ok(spec, JSON.stringify(cue));
     const figure = buildFigure(spec);
-    assert.ok(figure.dots.length > 0 && figure.dots.length <= FIGURE_BUDGET, cue.kind);
-    for (const dot of figure.dots) {
-      for (const value of [dot.x, dot.y, dot.r, dot.mass, dot.spread, dot.order])
-        assert.ok(Number.isFinite(value), cue.kind);
-      assert.ok(Math.hypot(dot.x, dot.y) < FIGURE_REACH * Math.SQRT2, cue.kind);
-      assert.ok(
-        Math.abs(dot.x) <= 1.62 && Math.abs(dot.y) <= 1.62,
-        `${cue.kind} ${dot.x} ${dot.y}`,
-      );
-      assert.ok(dot.mass > 0 && dot.spread > 0 && dot.order >= 0 && dot.order <= 1, cue.kind);
-      assert.ok([0, 1, 2].includes(dot.tone), cue.kind);
-    }
-    assert.equal(typeof figure.alt, 'string');
+    assertFigureFits(figure, cue.kind);
   }
   // A small budget is respected too.
   assert.ok(buildFigure(readFigureSpec(SAMPLE_CUES[0]), 80).dots.length <= 80);
@@ -331,6 +337,57 @@ test('figures: a split bar keeps its dots when only the emphasis changes', () =>
   // The smallest part is still there.
   const tiny = buildFigure({ kind: 'split', parts: [{ value: 1 }, { value: 100000 }] });
   assert.ok(tiny.dots.some((dot) => dot.x < -1.4));
+});
+
+test('figures: an amount is shown whole or not at all, never cut short', () => {
+  const row = (amount) => ({ kind: 'row', items: [{ icon: 'home', amount }] });
+  assert.equal(readFigureSpec(row('123' + ' '.repeat(157) + '4')), null);
+  assert.equal(readFigureSpec(row(Number.NaN)), null);
+  assert.equal(readFigureSpec(row(Number.POSITIVE_INFINITY)), null);
+  assert.equal(readFigureSpec({ kind: 'amount', text: Number.NaN }), null);
+  assert.equal(readFigureSpec(row('CHF 20')).items[0].amount, 'CHF 20');
+});
+
+test('figures: checklist entries, layers and points in time stay on one line', () => {
+  const many = 'A\nB\nC\nD\nE\nF\nG\nH';
+  const list = readFigureSpec({ kind: 'checklist', items: [{ mark: 'yes', label: many }] });
+  assert.equal(list.items[0].label, 'A B C D E F G H');
+  const layers = readFigureSpec({ kind: 'layers', layers: [many] });
+  assert.equal(layers.layers[0], 'A B C D E F G H');
+});
+
+test('figures: an amount in a caption is never split over two lines', () => {
+  assert.equal(
+    keepTogether('Sie zahlen CHF 1’000 und 10 %.'),
+    'Sie zahlen CHF\u00a01’000 und 10\u00a0%.',
+  );
+  assert.equal(keepTogether('CHF 15 par jour'), 'CHF\u00a015 par jour');
+  assert.equal(keepTogether('Die CHF sind'), 'Die CHF sind');
+  assert.equal(
+    keepTogether('2’500 Franken, 300 francs, CHF –.50'),
+    '2’500\u00a0Franken, 300\u00a0francs, CHF\u00a0–.50',
+  );
+  assert.equal(keepTogether('Die Frankenstein'), 'Die Frankenstein');
+  assert.equal(
+    keepTogether('la 36e séance, alla 13ª settimana'),
+    'la 36e\u00a0séance, alla 13ª\u00a0settimana',
+  );
+  assert.equal(
+    keepTogether('CHF −12.50 für 100 Tage, CHF 1’000 und'),
+    'CHF\u00a0−12.50 für 100\u00a0Tage, CHF\u00a01’000 und',
+  );
+  assert.equal(
+    keepTogether('bis 30. November, dès le 1er janvier, 3 Monate'),
+    'bis 30.\u00a0November, dès le 1er\u00a0janvier, 3\u00a0Monate',
+  );
+  assert.equal(
+    keepTogether('Rubrique « Documents » : ici ?'),
+    'Rubrique «\u202fDocuments\u202f»\u202f: ici\u202f?',
+  );
+  assert.equal(
+    figureFromCue({ kind: 'icon', name: 'home', caption: 'Beispiel: CHF 300' }).caption,
+    'Beispiel: CHF\u00a0300',
+  );
 });
 
 test('figures: the description names what is shown', () => {
@@ -693,4 +750,162 @@ test('orb: back from a figure at once, it is the whole orb again', () => {
   plain.draw(expected, 200, 200, 100, 8);
   assert.equal(ctx.fills.length, 1);
   assert.equal(ctx.fills[0].pieces.length, expected.fills[0].pieces.length);
+});
+
+test('FAQ cues: validate counts, clean lists and keep meanings after filtering', () => {
+  for (const cue of [
+    { kind: 'units', total: 11, active: 2, icon: 'person' },
+    { kind: 'units', total: 2, active: 3, icon: 'person' },
+    { kind: 'units', total: 0, active: 0, icon: 'person' },
+    { kind: 'units', total: 2, active: 0.5, icon: 'person' },
+    { kind: 'units', total: 2, active: 1, icon: 'missing' },
+    { kind: 'timeline', points: ['', 'only'] },
+    { kind: 'checklist', items: [{ mark: 'maybe', label: 'Missing' }, { mark: 'yes' }] },
+    { kind: 'layers', layers: [null, ''] },
+    { kind: 'row', items: [{ icon: 'bill', amount: 'CHF 🙂' }] },
+  ])
+    assert.equal(readFigureSpec(cue), null, JSON.stringify(cue));
+
+  assert.deepEqual(readFigureSpec({ kind: 'icon', name: 'camera', mark: 'bad' }), {
+    kind: 'icon',
+    name: 'camera',
+  });
+  const timeline = { kind: 'timeline', points: ['A', 'B', 'C'] };
+  assert.deepEqual(readFigureSpec({ ...timeline, span: [2, 0] }), timeline);
+  assert.deepEqual(readFigureSpec({ ...timeline, points: ['A', null, 'B', 'C'], span: [2, 3] }), {
+    ...timeline,
+    span: [1, 2],
+  });
+  assert.deepEqual(
+    readFigureSpec({
+      kind: 'row',
+      arrows: true,
+      items: [{ icon: 'camera' }, {}, { icon: 'app' }, { icon: 'bill' }],
+      arrowLabels: ['take', 'send', 'read'],
+      highlight: 3,
+    }),
+    {
+      kind: 'row',
+      arrows: true,
+      items: [{ icon: 'camera' }, { icon: 'app' }, { icon: 'bill' }],
+      arrowLabels: ['', 'read'],
+      highlight: 2,
+    },
+  );
+  assert.deepEqual(readFigureSpec({ kind: 'layers', layers: ['A', {}, 'B'], highlight: 2 }), {
+    kind: 'layers',
+    layers: ['A', 'B'],
+    highlight: 1,
+  });
+  for (const [kind, key, limit, entry] of [
+    ['timeline', 'points', LIMITS.timelinePoints, 'November'],
+    ['layers', 'layers', LIMITS.layers, 'Level'],
+    ['checklist', 'items', LIMITS.items, { mark: 'yes', label: 'Done' }],
+  ])
+    assert.equal(readFigureSpec({ kind, [key]: Array(20).fill(entry) })[key].length, limit);
+});
+
+test('FAQ figures: smallest and largest layouts keep their dots and label anchors in the box, including every mark', () => {
+  const cues = [];
+  for (const mark of ['yes', 'no', 'partly', 'question']) {
+    cues.push(
+      { kind: 'icon', name: 'id-card', mark },
+      { kind: 'icon', name: 'person', mark, amount: 'CHF 1’000' },
+    );
+  }
+  for (let n = 1; n <= LIMITS.items; n++) {
+    const marks = ['yes', 'no', 'partly', 'question'];
+    const items = Array.from({ length: n }, (_, i) => ({
+      mark: marks[i],
+      label: 'L'.repeat(LIMITS.label),
+    }));
+    const maxAmount = '8'.repeat(LIMITS.rowAmount[n - 1]);
+    const maxRow = {
+      kind: 'row',
+      items: items.map((i) => ({ ...i, icon: 'wallet', amount: maxAmount })),
+    };
+    cues.push(maxRow);
+    assert.equal(
+      readFigureSpec({
+        ...maxRow,
+        items: items.map((i) => ({ ...i, icon: 'wallet', amount: maxAmount + '8' })),
+      }),
+      null,
+    );
+    cues.push(
+      { kind: 'checklist', items },
+      { kind: 'layers', layers: items.map((i) => i.label), highlight: n - 1 },
+      {
+        kind: 'row',
+        items: items.map((i) => ({ ...i, icon: 'person', amount: '300' })),
+        arrows: true,
+        ...(n > 1 ? { arrowLabels: Array(n - 1).fill('Pays') } : {}),
+      },
+    );
+  }
+  for (let n = 2; n <= LIMITS.timelinePoints; n++) {
+    const points = Array(n).fill('30 November');
+    cues.push(
+      { kind: 'timeline', points, span: [0, n - 1] },
+      { kind: 'timeline', points, highlight: n - 1 },
+    );
+  }
+  for (let total = 1; total <= LIMITS.units; total++)
+    for (const active of [0, total]) cues.push({ kind: 'units', total, active, icon: 'person' });
+  for (const cue of cues) {
+    assert.deepEqual(readFigureSpec(cue), cue);
+    const figure = buildFigure(cue);
+    assertFigureFits(figure, JSON.stringify(cue));
+    assert.ok(figure.alt.trim());
+  }
+});
+
+test('all 100 FAQ stories: exact topic ids, four languages and drawable cues as authored', async () => {
+  const { FAQ_TOPICS, FAQ_IDS, findFaq } = lib;
+  const expected = [
+    'deductible',
+    'costshare',
+    'premiums',
+    'switching',
+    'models',
+    'coverage',
+    'supplementary',
+    'bills',
+    'life',
+    'travel',
+  ];
+  assert.deepEqual(
+    FAQ_TOPICS.map((t) => t.id),
+    expected,
+  );
+  const ids = [];
+  for (const topic of FAQ_TOPICS) {
+    const topicFile = await lib.loadTopicFile(topic.id);
+    assert.equal(topicFile[topic.id], topic.entries);
+    assert.equal(topic.entries.length, 10);
+    topic.entries.forEach((entry, i) => {
+      assert.equal(entry.id, topic.id + '-' + String(i + 1).padStart(2, '0'));
+      assert.equal(findFaq(entry.id), entry);
+      ids.push(entry.id);
+      for (const locale of ['de', 'fr', 'it', 'en']) {
+        const context = entry.id + ' ' + locale;
+        assert.ok(topic.title[locale]?.trim() && entry.question[locale]?.trim(), context);
+        const steps = entry.steps(locale);
+        assert.ok(steps.length >= 1 && steps.length <= 8, context);
+        for (const { cue, seconds } of steps) {
+          assert.ok(Number.isFinite(seconds) && seconds >= 2 && seconds <= 8, context);
+          if (cue === null) continue;
+          assert.deepEqual(readFigureSpec(cue), cue, context);
+          assert.ok(
+            cue.caption?.trim() && Array.from(cue.caption).length <= LIMITS.caption,
+            context,
+          );
+          assertFigureFits(buildFigure(cue), context);
+        }
+      }
+    });
+  }
+  assert.equal(new Set(ids).size, 100);
+  assert.deepEqual(FAQ_IDS, ids);
+  assert.equal(findFaq('constructor'), undefined);
 });

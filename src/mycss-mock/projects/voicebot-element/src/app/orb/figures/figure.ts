@@ -17,6 +17,11 @@ import { type Polygon, pathOutlines } from './path';
 import type {
   AmountSpec,
   BarsSpec,
+  ChecklistSpec,
+  FigureMark,
+  LayersSpec,
+  TimelineSpec,
+  UnitsSpec,
   DonutSpec,
   Emphasis,
   IconName,
@@ -32,6 +37,8 @@ export interface FigureLabel {
   x: number;
   y: number;
   text: string;
+  /** Optional width of the label's slot, in body radii. */
+  width?: number;
   align: 'left' | 'center' | 'right';
   /** Which edge of the text sits on `y`. */
   edge: 'top' | 'middle' | 'bottom';
@@ -53,6 +60,26 @@ export interface OrbFigure {
 export const FIGURE_REACH = 1.7;
 /** Dots a figure may use at most. The orb has a few more blobs, which then rest. */
 export const FIGURE_BUDGET = 560;
+/**
+ * The caption with no line break inside an amount: "CHF 1’000" and "10 %" stay on one
+ * line, as in print, and French punctuation never starts a line. Normal spaces after "CHF",
+ * before "%", inside « » and before : ; ? ! become non-breaking ones.
+ */
+export function keepTogether(text: string): string {
+  return (
+    text
+      .replace(/\b(CHF|Fr\.) (?=[\d’'.,–−-])/g, '$1\u00a0')
+      .replace(/(\d) %/g, '$1\u00a0%')
+      // A number stays with its word: "30. November", "1er janvier", "3 Monate".
+      .replace(/(?<![\d’'.,\u00a0])(\d{1,3}(?:\.|er|re|e|°|ª)?) (?=\p{L})/gu, '$1\u00a0')
+      // An amount stays with its currency: "2’500 Franken", "300 francs", "500 Fr.".
+      .replace(/(\d[\d’'.,]*) (?=(?:CHF|Fr\.|francs?|Franken|franchi)(?![\p{L}]))/gu, '$1\u00a0')
+      // French spacing: no line break inside « … » or before : ; ? !
+      .replace(/« /g, '«\u202f')
+      .replace(/ ([»:;?!])/g, '\u202f$1')
+  );
+}
+
 /** Top edge of the caption. */
 export const CAPTION_Y = 1.66;
 
@@ -67,13 +94,14 @@ function label(
   text: string | undefined,
   x: number,
   y: number,
-  options: Partial<Pick<FigureLabel, 'align' | 'edge' | 'look'>> = {},
+  options: Partial<Pick<FigureLabel, 'align' | 'edge' | 'look' | 'width'>> = {},
 ): void {
   if (!text) return;
   labels.push({
     x,
     y,
     text,
+    width: options.width,
     align: options.align ?? 'center',
     edge: options.edge ?? 'top',
     look: options.look ?? 'normal',
@@ -131,6 +159,7 @@ function drawText(
   height: number,
   start: number,
   length: number,
+  spacing = 0.45,
 ) {
   const written = textLines(text);
   if (!written.lines.length) return;
@@ -145,8 +174,42 @@ function drawText(
       line.map((value, i) => (i % 2 ? top : left) + value * scale),
       // Strokes of an eighth of the height: sturdy enough to read at phone size.
       scale * 0.9,
+      spacing,
     );
   ink.sweep = sweep;
+}
+
+/** A pale round drop behind a dark sign. Both are filled by the same fluid as the figure. */
+function drawMark(ink: Ink, mark: FigureMark, x: number, y: number, size: number, beat: number) {
+  ink.sweep = undefined;
+  ink.tone = 2;
+  ink.beat(beat, 0.08).stroke([x, y], size * 0.68);
+  ink.tone = 1;
+  ink.beat(beat + 0.08, 0.12);
+  const r = size * 0.22;
+  const weight = size * 0.11;
+  switch (mark) {
+    case 'yes':
+      ink.stroke([x - r, y, x - r * 0.28, y + r * 0.72, x + r, y - r * 0.8], weight);
+      break;
+    case 'no':
+      ink.stroke([x - r * 0.8, y - r * 0.8, x + r * 0.8, y + r * 0.8], weight);
+      ink.stroke([x - r * 0.8, y + r * 0.8, x + r * 0.8, y - r * 0.8], weight);
+      break;
+    case 'partly': {
+      // A half-filled disc, not a minus: a minus reads as "no" or "less".
+      const half: number[] = [];
+      for (let i = 0; i <= 16; i++) {
+        const angle = Math.PI / 2 + (Math.PI * i) / 16;
+        half.push(x + Math.cos(angle) * r * 1.6, y + Math.sin(angle) * r * 1.6);
+      }
+      ink.shape([half]);
+      break;
+    }
+    case 'question':
+      drawText(ink, '?', x, y, size * 0.55, size * 0.59, beat + 0.08, 0.12);
+      break;
+  }
 }
 
 function pictogram(spec: IconSpec | AmountSpec) {
@@ -155,7 +218,15 @@ function pictogram(spec: IconSpec | AmountSpec) {
   return {
     step: 0.07,
     draw(ink: Ink) {
-      if (name && amount) {
+      const mark = spec.kind === 'icon' ? spec.mark : undefined;
+      if (name && mark) {
+        const y = amount ? -0.52 : -0.12;
+        const size = amount ? 1.62 : 2.04;
+        ink.sweep = (x, py) => Math.hypot(x + 0.28, py - y) / size;
+        drawIcon(ink, name, -0.28, y, size);
+        drawMark(ink, mark, size / 2 + 0.07, y - size * 0.29, 0.64, 0.8);
+        if (amount) drawText(ink, amount, 0, 1, 2 * HALF, 0.6, 1.1, 0.8);
+      } else if (name && amount) {
         // The pictogram forms from its middle, then the amount is written below it.
         ink.sweep = (x, y) => Math.hypot(x, y + 0.5) / 1.3;
         drawIcon(ink, name, 0, -0.5, 1.7);
@@ -178,12 +249,27 @@ function row(spec: RowSpec, labels: Labels) {
   const arrows = spec.arrows === true && count > 1;
   const slot = (2 * HALF + 0.2) / count;
   const size = Math.min(1.9, slot * (arrows ? 0.68 : 0.84));
-  const centreY = -0.15;
+  const hasAmounts = spec.items.some((item) => item.amount);
+  const hasMarks = spec.items.some((item) => item.mark);
+  const centreY = hasAmounts ? -0.44 : -0.15;
+  const badgeAbove = hasMarks && count >= 3;
+  const sideBadge = hasMarks && !badgeAbove;
+  const iconSize = sideBadge ? size * 0.78 : size;
+  const badgeSize = badgeAbove ? 0.44 : Math.min(0.67, size * 0.48);
+  const badgeY = badgeAbove ? centreY - size / 2 - badgeSize / 2 - 0.05 : centreY - size * 0.36;
+  const arrowLabelY = badgeAbove ? badgeY - badgeSize / 2 - 0.04 : centreY - size / 2 - 0.1;
+  const amountY = centreY + size / 2 + 0.22;
   const xOf = (i: number) => -HALF - 0.1 + slot * (i + 0.5);
   spec.items.forEach((item, i) => {
-    label(labels, item.label, xOf(i), centreY + size / 2 + 0.16, {
+    label(labels, item.label, xOf(i), hasAmounts ? amountY + 0.26 : centreY + size / 2 + 0.16, {
+      width: slot - 0.05,
       look: lookOf(emphasisOf(item.emphasis, i, spec.highlight)),
     });
+    if (arrows && i < count - 1)
+      label(labels, spec.arrowLabels?.[i], xOf(i) + slot / 2, arrowLabelY, {
+        edge: 'bottom',
+        width: slot - 0.04,
+      });
   });
   return {
     // Small pictograms need fine dots to stay readable.
@@ -194,7 +280,17 @@ function row(spec: RowSpec, labels: Labels) {
         ink.tone = toneOf(emphasisOf(item.emphasis, i, spec.highlight));
         // One pictogram after the other, each from its middle.
         ink.sweep = (px, py) => i + (0.8 * Math.hypot(px - x, py - centreY)) / size;
-        drawIcon(ink, item.icon, x, centreY, size);
+        drawIcon(ink, item.icon, x - (sideBadge ? size * 0.11 : 0), centreY, iconSize);
+        if (item.mark)
+          drawMark(ink, item.mark, x + (sideBadge ? size * 0.35 : 0), badgeY, badgeSize, i + 0.5);
+        if (item.amount) {
+          ink.tone = toneOf(
+            item.emphasis ??
+              (spec.highlight === undefined ? 'accent' : emphasisOf(undefined, i, spec.highlight)),
+          );
+          // Compact amounts share the budget with several filled silhouettes.
+          drawText(ink, item.amount, x, amountY, slot * 0.84, 0.32, i + 0.55, 0.18, 0.85);
+        }
         ink.sweep = undefined;
         if (arrows && i < count - 1) {
           // A short arrow in the space before the next pictogram.
@@ -218,6 +314,94 @@ function row(spec: RowSpec, labels: Labels) {
           );
         }
       });
+    },
+  };
+}
+
+function timeline(spec: TimelineSpec, labels: Labels) {
+  const last = spec.points.length - 1;
+  const x = (i: number) => -1.25 + (2.5 * i) / last;
+  const from = spec.highlight ?? spec.span?.[0];
+  const to = spec.highlight ?? spec.span?.[1];
+  const emphasis = (i: number): Emphasis =>
+    from === undefined || to === undefined ? 'normal' : i >= from && i <= to ? 'accent' : 'faint';
+  const width = Math.min(1.38, 4 / last);
+  spec.points.forEach((point, i) => {
+    // Stagger neighbours so six dates still have space on a phone.
+    const above = i % 2 === 1;
+    label(labels, point, x(i), above ? -0.28 : 0.28, {
+      edge: above ? 'bottom' : 'top',
+      width: Math.min(width, 2 * (1.6 - Math.abs(x(i)))),
+      look: lookOf(emphasis(i)),
+    });
+  });
+  return {
+    step: 0.045,
+    draw(ink: Ink) {
+      for (let i = 0; i <= last; i++) {
+        if (i < last) {
+          ink.tone =
+            from === undefined ? 0 : spec.span && i >= spec.span[0] && i < spec.span[1] ? 1 : 2;
+          ink.beat(2 * i + 1).stroke([x(i) + 0.09, 0, x(i + 1) - 0.09, 0], 0.06);
+        }
+        ink.tone = toneOf(emphasis(i));
+        ink.beat(2 * i, 0.6).stroke([x(i), 0], 0.18);
+      }
+    },
+  };
+}
+
+function checklist(spec: ChecklistSpec, labels: Labels) {
+  const y = (i: number) => (i - (spec.items.length - 1) / 2) * 0.72;
+  spec.items.forEach((item, i) =>
+    label(labels, item.label, -0.78, y(i), { align: 'left', edge: 'middle', width: 2.25 }),
+  );
+  return {
+    step: 0.04,
+    draw(ink: Ink) {
+      spec.items.forEach((item, i) => drawMark(ink, item.mark, -1.18, y(i), 0.53, i));
+    },
+  };
+}
+
+function layers(spec: LayersSpec, labels: Labels) {
+  const y = (i: number) => ((spec.layers.length - 1) / 2 - i) * 0.61;
+  spec.layers.forEach((name, i) =>
+    label(labels, name, -0.12, y(i), {
+      align: 'left',
+      edge: 'middle',
+      width: 1.67,
+      look: lookOf(emphasisOf(undefined, i, spec.highlight)),
+    }),
+  );
+  return {
+    step: 0.058,
+    draw(ink: Ink) {
+      spec.layers.forEach((_, i) => {
+        const width = 1.23 - i * 0.16;
+        ink.tone = toneOf(emphasisOf(undefined, i, spec.highlight));
+        ink.beat(i).rect(-0.87 - width / 2, y(i) - 0.22, width, 0.44);
+      });
+    },
+  };
+}
+
+function units(spec: UnitsSpec) {
+  const columns = Math.ceil(spec.total / (spec.total > 5 ? 2 : 1));
+  const rows = Math.ceil(spec.total / columns);
+  const slot = Math.min(1.36, 3.1 / columns);
+  return {
+    step: 0.048,
+    draw(ink: Ink) {
+      for (let i = 0; i < spec.total; i++) {
+        const row = Math.floor(i / columns);
+        const inRow = Math.min(columns, spec.total - row * columns);
+        const x = ((i % columns) - (inRow - 1) / 2) * slot;
+        const y = (row - (rows - 1) / 2) * slot;
+        ink.tone = i < spec.active ? 1 : 2;
+        ink.sweep = (px, py) => i + Math.hypot(px - x, py - y) / slot;
+        drawIcon(ink, spec.icon, x, y, slot * 0.85);
+      }
     },
   };
 }
@@ -439,19 +623,48 @@ function meter(spec: MeterSpec, labels: Labels) {
   };
 }
 
+/** Marks in a description: signs a screen reader reads in the listener's own language. */
+const MARK_WORDS: Record<FigureMark, string> = { yes: '✓', no: '✗', partly: '½', question: '?' };
+
 /** The texts of a cue in reading order, as a description for people who cannot see the figure. */
 function describe(spec: OrbFigureSpec): string {
   const texts: (string | undefined)[] = [spec.caption];
   switch (spec.kind) {
     case 'icon':
       // With no words at all, the pictogram's name says at least what it is.
-      texts.push(spec.amount ?? (spec.caption ? undefined : spec.name));
+      if (spec.mark)
+        texts.push(spec.caption ? undefined : spec.name, MARK_WORDS[spec.mark], spec.amount);
+      else texts.push(spec.amount ?? (spec.caption ? undefined : spec.name));
       break;
     case 'amount':
       texts.push(spec.text);
       break;
     case 'row':
-      texts.push(...spec.items.map((item) => item.label ?? item.icon));
+      spec.items.forEach((item, i) =>
+        texts.push(
+          // The pointed-out item is marked, as it is in the picture.
+          (emphasisOf(item.emphasis, i, spec.highlight) === 'accent' ? '→ ' : '') +
+            (item.label ?? item.icon),
+          item.amount,
+          item.mark && MARK_WORDS[item.mark],
+          spec.arrowLabels?.[i],
+        ),
+      );
+      break;
+    case 'timeline':
+      texts.push(...spec.points);
+      if (spec.highlight !== undefined) texts.push('→ ' + spec.points[spec.highlight]);
+      else if (spec.span) texts.push('→ ' + spec.span.map((i) => spec.points[i]).join(' – '));
+      break;
+    case 'checklist':
+      texts.push(...spec.items.map((item) => item.label + ' ' + MARK_WORDS[item.mark]));
+      break;
+    case 'layers':
+      texts.push(...spec.layers);
+      if (spec.highlight !== undefined) texts.push('→ ' + spec.layers[spec.highlight]);
+      break;
+    case 'units':
+      texts.push(spec.caption ? undefined : spec.icon, spec.active + ' / ' + spec.total);
       break;
     case 'bars':
       texts.push(...spec.bars.map((bar) => [bar.label, bar.valueLabel].filter(Boolean).join(' ')));
@@ -475,32 +688,47 @@ function describe(spec: OrbFigureSpec): string {
     .join(', ');
 }
 
+function figurePlan(spec: OrbFigureSpec, labels: Labels) {
+  switch (spec.kind) {
+    case 'icon':
+    case 'amount':
+      return pictogram(spec);
+    case 'row':
+      return row(spec, labels);
+    case 'bars':
+      return bars(spec, labels);
+    case 'line':
+      return line(spec, labels);
+    case 'donut':
+      return donut(spec, labels);
+    case 'split':
+      return split(spec, labels);
+    case 'meter':
+      return meter(spec, labels);
+    case 'timeline':
+      return timeline(spec, labels);
+    case 'checklist':
+      return checklist(spec, labels);
+    case 'layers':
+      return layers(spec, labels);
+    case 'units':
+      return units(spec);
+  }
+}
+
 /**
  * Lays out a cue as a figure. `budget` is the number of dots it may use; the
  * drawing gets coarser until it fits.
  */
 export function buildFigure(spec: OrbFigureSpec, budget = FIGURE_BUDGET): OrbFigure {
   const labels: Labels = [];
-  const plan =
-    spec.kind === 'icon' || spec.kind === 'amount'
-      ? pictogram(spec)
-      : spec.kind === 'row'
-        ? row(spec, labels)
-        : spec.kind === 'bars'
-          ? bars(spec, labels)
-          : spec.kind === 'line'
-            ? line(spec, labels)
-            : spec.kind === 'donut'
-              ? donut(spec, labels)
-              : spec.kind === 'split'
-                ? split(spec, labels)
-                : meter(spec, labels);
+  const plan = figurePlan(spec, labels);
   const dots = drawDots(plan.draw, Math.max(1, Math.floor(budget)), plan.step);
   return {
     kind: spec.kind,
     dots,
     labels,
-    caption: spec.caption ?? '',
+    caption: keepTogether(spec.caption ?? ''),
     alt: spec.alt ?? describe(spec),
   };
 }
