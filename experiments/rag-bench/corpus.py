@@ -177,10 +177,10 @@ def digest_chunks(max_words=120) -> list[dict]:
     import run_cards_eval as RCE
     out = []
     for e in RCE.entries_of(CARDS.build(KB), max_words=max_words):
-        url = sorted(e["urls"])[0] if e["urls"] else ""
+        urls = sorted(e["urls"])
         title = {"qa": "Häufige Frage", "term": "Begriff", "section": "Zusammenfassung"}[e["kind"]]
-        out.append({"doc": "topics/" + e["ids"][0], "title": title, "url": url, "head": [], "kind": e["kind"],
-                    "text": clean(e["text"]), "pos": 0})
+        out.append({"doc": "topics/" + e["ids"][0], "title": title, "url": urls[0] if urls else "", "urls": urls,
+                    "head": [], "kind": e["kind"], "text": clean(e["text"]), "pos": 0})
     return out
 
 
@@ -188,7 +188,7 @@ def digest_chunks(max_words=120) -> list[dict]:
 # recommend a franchise, model or insurer, so such sentences are cut from what the answering model sees.
 ADVICE = re.compile(
     r"wählen sie (die |eine |den )?(jahres)?(franchise|modell|versicherung)|wählen sie chf|"
-    r"empfehlen wir( ihnen)?|lohnt sich (eine|die) (hohe|tiefe|höhere|tiefere)|"
+    r"empfehlen wir( ihnen)?|empfehle ich|ideal,? (für sie|wenn|bei)|lohnt sich (eine|die) (hohe|tiefe|höhere|tiefere)|"
     r"(unter|höher als|über) chf [\d'’.]+\s*\?", re.I)
 
 

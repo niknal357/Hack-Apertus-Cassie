@@ -1,10 +1,12 @@
 """Retrieval for the CSS voicebot: the simplest recipe that held up in the bench (see README.md).
 
-    spoken question ─ bge-m3 dense search → 30 candidates ─ bge-reranker-v2-m3 → pack ≤350 words / ≤6 chunks
+    spoken question ─ bge-m3 dense search → 30 candidates ─ bge-reranker-v2-m3 → pack ~350 words / ≤6 chunks
                     └ (optional) Apertus 8B rewrite to Standard German ─ same reranker ─ keep the higher score
 
 Index: German css.ch pages and PDF texts (without reports, magazines, job pages) cut at headings into
-chunks of at most 120 words, plus the 14 digests as Q&A / glossary / fact entries (12,966 entries).
+chunks of ~120 words (a target: page and PDF chunks reach ~180; digest entries up to ~400), plus the 14 digests as Q&A / glossary / fact entries (12,966 entries).
+The word budget counts passage text, not the one-line headers, and always admits the best eligible chunk (the top one
+may be skipped when advice filtering leaves under 8 words).
 Both models are open weights (bge-m3: MIT, bge-reranker-v2-m3: Apache-2.0) and run locally; with
 rewrite=False retrieval makes no gateway call at all.
 
@@ -71,12 +73,17 @@ class RAG:
         t = time.perf_counter()
         s = self.rr.score(question, [self.view[i] for i in cands])
         tm["rerank"] = time.perf_counter() - t
-        rewrite = question
+        rewrite, used_rewrite = question, False
         if fut is not None:
             t = time.perf_counter()
-            rewrite = fut.result(timeout=3)
+            try:
+                rewrite = fut.result(timeout=3)
+            except TimeoutError:          # slow gateway: keep the ranking we already have
+                fut.cancel()              # a rewrite still queued must not run after we return
+                rewrite = question
             tm["wait_rewrite"] = time.perf_counter() - t
             if rewrite != question:
+                used_rewrite = True
                 t = time.perf_counter()
                 s = np.maximum(s, self.rr.score(rewrite, [self.view[i] for i in cands]))
                 tm["rerank_rewrite"] = time.perf_counter() - t
@@ -94,11 +101,12 @@ class RAG:
         packet = "\n\n".join(f"[{k}] {C.header(self.chunks[i])}\n{self.safe[i]}" for k, i in enumerate(chosen, 1))
         sources = []
         for i in chosen:
-            src = {"title": C.header(self.chunks[i]), "url": self.chunks[i]["url"]}
-            if src not in sources:
-                sources.append(src)
+            for url in self.chunks[i].get("urls") or [self.chunks[i]["url"]]:   # digest groups cite several pages
+                src = {"title": C.header(self.chunks[i]), "url": url}
+                if src not in sources:
+                    sources.append(src)
         return {"question": question, "rewrite": rewrite, "packet": packet, "sources": sources, "top_score": top,
-                "nothing_fits": top < NOTHING_FITS[self.use_rewrite], "chunk_ids": chosen, "words": words,
+                "nothing_fits": top < NOTHING_FITS[used_rewrite], "chunk_ids": chosen, "words": words,
                 "timings": {k: round(v, 3) for k, v in tm.items()}}
 
 

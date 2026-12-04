@@ -3,9 +3,11 @@
 Scoring is independent of chunking: a passage "holds" an evidence quote when at least 60 % of the quote's
 16-letter shingles (letters and digits only, so PDF word breaks and markup do not matter) occur in it.
 
-    .venv/bin/python bench.py stage1   # all chunkings x first-stage searches x query variants (dev split)
-    .venv/bin/python bench.py rerank   # rerankers on top of the best first stages (dev split)
-    .venv/bin/python bench.py final    # chosen configs on dev and test, by style, with latency
+    .venv/bin/python bench.py stage1                      # chunkings x first-stage searches x query variants (dev)
+    .venv/bin/python bench.py rerank_stage dev all-sec120  # rerankers on top of first stages
+
+The later tables (final index, ablation, end-to-end) were produced by short driver snippets on top of
+retrieve(), pack() and e2e.run(); results/ holds their per-question output.
 """
 from __future__ import annotations
 

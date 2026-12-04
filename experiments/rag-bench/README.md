@@ -9,12 +9,14 @@ Apertus 70B answering.
 **Use `rag.py`:**
 
 ```
-question ─ bge-m3 dense search → 30 candidates ─ bge-reranker-v2-m3 → ≤350 words, ≤6 chunks (advice sentences removed)
+question ─ bge-m3 dense search → 30 candidates ─ bge-reranker-v2-m3 → ~350 words, ≤6 chunks (advice sentences removed)
            (optional, rewrite=True: Apertus 8B rewrite in parallel, reranked too, higher score kept)
 ```
 
 Index: German css.ch pages + PDF texts (no annual reports, magazines, job pages), cut at headings into
-chunks of ≤120 words, plus the 14 digests as Q&A, glossary and fact entries (12,966 entries).
+chunks of ~120 words (target; page and PDF chunks reach ~180, digest entries ~400), plus the 14 digests as Q&A, glossary and fact entries (12,966 entries).
+The ~350-word budget counts passage text without the one-line headers (rendered packets: median 368, p95 408, max 433 words) and
+always admits the best eligible chunk, as in every benchmarked configuration.
 Both models are open weights (bge-m3: MIT, bge-reranker-v2-m3: Apache-2.0) and run locally; by default
 retrieval makes no gateway call.
 
