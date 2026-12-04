@@ -101,6 +101,30 @@ def _source_line(card: Any, lang: str) -> Sentence | None:
 # ------------------------------------------------------------------ figures
 
 
+@dataclass
+class BillFigures(Figures):
+    hospital_exempt: bool = False
+
+
+_EDUCATION = re.compile(r"\b(?:in (?:der |einer )?ausbildung|studium|student(?:in|en|innen|s)?|studiere|lehre|"
+                        r"lernende[nr]?|[ée]tudiante?s?|[ée]tudes|en formation|apprentie?s?|apprentissage|"
+                        r"apprentice(?:ship)?|in (?:full[- ]time )?(?:education|training)|studying)\b", re.I)
+_NEGATED_EDUCATION = re.compile(r"\b(?:kein(?:e[nr]?)?|nicht(?: mehr)?|pas|plus|no longer|not)"
+                                r"(?: (?:a|an|un|une|im|in|der))*\s+$", re.I)
+_AGE = re.compile(r"\b(\d{1,3})[- ](?:jahre?\b|jährig\w*|ans\b|years?[- ]old\b|yo\b)"
+                  r"|\b(?:ich bin|i am|i['’]m|aged?) (\d{1,3})(?=[.,!?]|$| (?:und|and)\b)", re.I)
+
+
+def _hospital_exempt(text: str, previous: bool) -> bool:
+    education = _EDUCATION.search(text)
+    if education and _NEGATED_EDUCATION.search(text[:education.start()]):
+        return False
+    age = _AGE.search(text)
+    if age and int(age[1] or age[2]) > 25:
+        return False
+    return bool(education) or previous
+
+
 _WHAT_IF = re.compile(r"\b(und|was|aber) (wenn|wänn|falls)\b|\bet si\b|\bwhat if\b|\band if\b|\bund bei\b|stattdessen|au lieu|instead|"
                       r"^\W*(nein|nei|non|no|halt|stopp?|moment|entschuldigung|sorry|pardon)\b|\bsondern\b|\bich meine\b|\bje veux dire\b|"
                       r"\bi mean\b|korrigier|\bmais plutôt\b", re.I)  # a follow-up or a correction keeps the other figures
@@ -131,8 +155,8 @@ def merge_figures(st: State, r: Reading, text: str = "") -> Figures:
         r = _as_example(r)
     base = old if keep_old else Figures()
     another_bill = bool(guards.ANOTHER_BILL.search(text))
-    same_bill = r.bill is None or (what_if and not another_bill)
-    f = Figures(
+    same_bill = r.bill is None or (not another_bill and (what_if or (old.bill is None and "bill" in st.open_question)))
+    f = BillFigures(
         bill=r.bill if r.bill is not None else base.bill,
         franchise=r.franchise if r.franchise is not None else base.franchise,
         franchise_used=r.franchise_used if r.franchise_used is not None else base.franchise_used,
@@ -141,6 +165,7 @@ def merge_figures(st: State, r: Reading, text: str = "") -> Figures:
                                                     and r.franchise_left is None),
         copay_used=r.copay_used if r.copay_used is not None else base.copay_used,
         hospital_days=r.hospital_days if r.hospital_days is not None else (base.hospital_days if same_bill else None),
+        hospital_exempt=_hospital_exempt(text, same_bill and isinstance(base, BillFigures) and base.hospital_exempt),
         child=r.child or base.child,
         example=r.example if (r.bill is not None or r.franchise is not None or not keep_old) else base.example,
     )
@@ -198,7 +223,7 @@ def _calc_inputs(f: Figures, st: State) -> tuple[dict, list[str], bool]:
     elif used is None and not f.example:
         missing.append("franchise_used")
     args = dict(bill=f.bill, franchise=franchise, franchise_used=used, copay_used=copay_used, cap=cap, child=child,
-                hospital_days=f.hospital_days or 0)
+                hospital_days=f.hospital_days or 0, hospital_exempt=isinstance(f, BillFigures) and f.hospital_exempt)
     return args, missing, used_profile
 
 
@@ -206,7 +231,7 @@ def _calc_inputs(f: Figures, st: State) -> tuple[dict, list[str], bool]:
 
 
 def _calc_sentences(s: calc.Split, f: Figures, lang: str, detail: str, used_profile: bool, redo: bool,
-                    cite: tuple[str, ...]) -> list[Sentence]:
+                    cite: tuple[str, ...], hospital_cite: tuple[str, ...]) -> list[Sentence]:
     a = s.amounts()
     out: list[Sentence] = []
 
@@ -245,6 +270,9 @@ def _calc_sentences(s: calc.Split, f: Figures, lang: str, detail: str, used_prof
             add("hospital", True)
     elif s.assumed_franchise_used and s.franchise_open > 0:
         add("assume")
+    if s.hospital_exempt:
+        out.extend(_sents(_t(texts.CALC, "hospital_exempt", lang), source_ids=hospital_cite,
+                          kind="calc.hospital_exempt"))
     add("total")
     out.extend(_fixed("calc_disclaimer", lang))
     if redo and not brief:
@@ -269,10 +297,16 @@ def _calculate(args: dict, f: Figures, st: State, ctx: Ctx, detail: str, used_pr
     rule = ctx.sources.support((texts._FR, texts._SB, texts._P10), ctx.lang) or \
         ctx.sources.support((texts._SB, texts._P10), ctx.lang)
     cite = (rule.id,) if rule is not None else ()
-    sentences = _calc_sentences(s, f, ctx.lang, detail, used_profile, redo, cite)
+    hospital_rule = None
+    if s.hospital_exempt:
+        hospital_rule = ctx.sources.support((r"spital|hospital|hôpital", r"ausbildung|education|formation"), ctx.lang)
+        if hospital_rule is None:
+            return _handover(_fixed("no_source", ctx.lang), "no_source", "calc.no_source", "hospital contribution")
+    hospital_cite = (hospital_rule.id,) if hospital_rule else ()
+    sentences = _calc_sentences(s, f, ctx.lang, detail, used_profile, redo, cite, hospital_cite)
     cards: list[tuple[str, dict]] = [("cost_split", _cost_card(s, ctx.now.year)), ("calc_steps", {"steps": s.steps()})]
-    if rule is not None:
-        cards.append(_sources_card([rule]))
+    if rule or hospital_rule:
+        cards.append(_sources_card([rule, hospital_rule]))
     allowed = {checker.norm(v) for v in s.amounts().values()} | {"15"}
     card = cards[0][1]
     after = {"franchise": card["inputs"]["franchise"],

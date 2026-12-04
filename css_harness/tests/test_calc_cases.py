@@ -27,8 +27,33 @@ def test_maternity_bill_explains_without_total(text, topics):
     result = turn(State(), text, topics=topics, bill=6000, franchise=300, franchise_used=0, hospital_days=4)
     assert result.behaviour == "answer"
     assert any("keine Kostenbeteiligung" in s.text for s in result.sentences)
+    assert result.sentences[0].source_ids == ("kb-mutterschaft-01",)
     assert not any(checker.amounts(s.text) for s in result.sentences)
     assert set(dict(result.cards)) == {"sources"} and not result.clarify
+
+
+@pytest.mark.parametrize("lang,text", [
+    ("de", "Ich bin 25 Jahre alt und in Ausbildung."),
+    ("de", "Ich bin im Studium."), ("de", "Ich bin Student."),
+    ("de", "Ich mache eine Lehre."), ("de", "Ich bin Lernende."),
+    ("fr", "Je suis étudiante, j’ai 23 ans."), ("en", "I'm a 22-year-old apprentice."),
+])
+def test_young_adult_hospital_exemption(lang, text):
+    result = turn(State(lang=lang), text, bill=5000, franchise=300, franchise_used=0, hospital_days=3)
+    cost = dict(result.cards)["cost_split"]
+    assert (cost["hospital"], cost["patient"]) == (0, 770)
+    assert "hospital_exempt_education" in cost["assumptions"]
+    assert any(s.kind == "calc.hospital_exempt" for s in result.sentences)
+
+
+def test_student_over_25_pays_daily_contribution():
+    result = turn(State(), "Ich bin 26 Jahre alt und Student.", bill=5000, franchise=300, hospital_days=3)
+    assert dict(result.cards)["cost_split"]["patient"] == 815
+
+
+def test_explicit_example_still_uses_calculator():
+    result = turn(State(), "Geburt als Rechenbeispiel", bill=6000, franchise=300, hospital_days=4, example=True)
+    assert result.behaviour == "calculate"
 
 
 @pytest.mark.parametrize("child,invalid,valid", [(False, 750, 1000), (True, 1000, 100)])
@@ -82,3 +107,19 @@ def test_different_deductible_ignores_child_profile():
     assert cost["patient"] == 815
     matched = turn(State(profile=profile), "Rechnung 5000, Franchise 100", bill=5000, franchise=100, hospital_days=3)
     assert dict(matched.cards)["cost_split"]["patient"] == 1
+
+
+def test_hospital_exemption_survives_missing_franchise():
+    state = State()
+    first = turn(state, "Ich bin 25 Jahre alt und Student", bill=5000, hospital_days=3)
+    assert first.behaviour == "clarify"
+    corrected = turn(state, "Franchise 300", franchise=300)
+    assert dict(corrected.cards)["cost_split"]["patient"] == 770
+
+
+@pytest.mark.parametrize("lang,text", [
+    ("de", "Ich bin nicht mehr in Ausbildung"), ("fr", "Je ne suis pas étudiante"), ("en", "I'm not a student"),
+])
+def test_negated_education_pays_daily_contribution(lang, text):
+    result = turn(State(lang=lang), text, bill=5000, franchise=300, hospital_days=3)
+    assert dict(result.cards)["cost_split"]["patient"] == 815

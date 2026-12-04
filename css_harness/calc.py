@@ -52,6 +52,7 @@ class Split:
     insurer: int
     assumed_franchise_used: bool  # the caller did not say what was already used
     assumed_copay_used: bool
+    hospital_exempt: bool = False
 
     def amounts(self) -> dict[str, str]:
         """Every amount as it may appear in a sentence."""
@@ -71,6 +72,8 @@ class Split:
             a.append("franchise_used_0")
         if self.assumed_copay_used:
             a.append("copay_used_0")
+        if self.hospital_exempt:
+            a.append("hospital_exempt_education")
         return a
 
     def steps(self) -> list[dict]:
@@ -103,7 +106,7 @@ class UsedAmountError(ValueError):
 
 
 def split(bill: float, franchise: float, franchise_used: float | None = None, copay_used: float | None = None,
-          cap: float | None = None, child: bool = False, hospital_days: int = 0) -> Split:
+          cap: float | None = None, child: bool = False, hospital_days: int = 0, hospital_exempt: bool = False) -> Split:
     """All inputs in CHF. `None` for the used amounts means "not stated", calculated as 0 and flagged."""
     b, f = rappen(bill), rappen(franchise)
     if b < 0 or f < 0:
@@ -121,12 +124,14 @@ def split(bill: float, franchise: float, franchise_used: float | None = None, co
     rest = b - f_part
     co_raw = (rest + 5) // 10  # 10 %, half a Rappen rounds up
     co = min(co_raw, max(0, cap_rp - cu))
-    days = max(0, int(hospital_days)) if not child else 0
+    # fact-F6 (KVV Art. 104): children and young adults in education pay no daily contribution.
+    days = 0 if child or hospital_exempt else max(0, int(hospital_days))
     hosp = days * HOSPITAL_DAY * 100
     return Split(bill=b, franchise=f, franchise_used=fu, copay_used=cu, cap=cap_rp, franchise_open=f_open,
                  franchise_part=f_part, rest=rest, copay_raw=co_raw, copay=co, capped=co < co_raw,
                  hospital_days=days, hospital=hosp, patient=f_part + co + hosp, insurer=max(0, b - f_part - co - hosp),
-                 assumed_franchise_used=franchise_used is None, assumed_copay_used=copay_used is None)
+                 assumed_franchise_used=franchise_used is None, assumed_copay_used=copay_used is None,
+                 hospital_exempt=hospital_exempt and hospital_days > 0 and not child)
 
 
 def compare(bill: float, child: bool = False, franchise_used: float | None = None,
