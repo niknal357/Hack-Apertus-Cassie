@@ -614,6 +614,29 @@ def test_infomaniak_gateway_listed_once(monkeypatch=None):
         bridge.infomaniak_settings, llm_mod.default_gateways, bridge._DEPS = orig
 
 
+def test_intro_in_dialect_or_text_only():
+    async def main():
+        bridge._INTRO.clear()
+        eng, h, b, voice = make(answer_script())
+        await eng.start()
+        audio = await eng.intro_audio("Ich bin ein KI-Assistent der CSS, kein Mensch. Wie kann ich Ihnen helfen?")
+        assert audio and base64.b64decode(audio)[:4] == b"RIFF"
+        await eng.close()
+        bridge._INTRO.clear()
+
+        class Echo(FakeTranslator):
+            def __call__(self, text, dialect):
+                return text
+        tts = FakeTTS()
+        eng2, h2, b2, _ = make(answer_script(), translator=Echo(), tts=tts)
+        await eng2.start()
+        assert await eng2.intro_audio("Wie kann ich Ihnen helfen?") is None  # no dialect: text only, no audio
+        assert "Wie kann ich Ihnen helfen?" not in tts.texts
+        await eng2.close()
+        bridge._INTRO.clear()
+    run(main())
+
+
 def test_card_mapping():
     cs = map_card("cost_split", {"bill": 1000, "franchise_open": 300, "franchise_part": 300, "copay": 70, "hospital": 30,
                                  "patient": 400, "insurer": 600, "year": 2026, "assumptions": [],

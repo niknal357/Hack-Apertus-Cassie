@@ -100,6 +100,30 @@ def test_guard_inserted_number_retries():
     assert r.retried and r.ok and r.text == "Si zahlen 570 Franken."
 
 
+def test_guard_swapped_amounts_fall_back():
+    src = "Bei einer Franchise von 300 Franken und einer Rechnung von 1000 Franken zahlen Sie 370 Franken."
+    swapped = "Bi ere Franchise vo 1000 Franke und ere Rächnig vo 300 Franke zahle Si 370 Franke."
+    r = guarded_translate(lambda s: swapped if "⟦" not in s
+                          else "Bi ere Franchise vo ⟦2⟧ Franke und ere Rächnig vo ⟦1⟧ Franke zahle Si ⟦3⟧ Franke.", src)
+    assert r.fallback and not r.ok  # same digits, wrong places: never spoken
+
+
+def test_guard_added_amount_word_falls_back():
+    src = "Sie zahlen 300 Franken."
+    r = guarded_translate(lambda s: "Si zahle 300 Franke und tüüsig Franke." if "⟦" not in s
+                          else "Si zahle ⟦1⟧ Franke und tüüsig Franke.", src)
+    assert r.fallback and not r.ok
+
+
+def test_numbers_match_order_and_words():
+    from dialect_voice.guard import numbers_match
+    assert numbers_match("Von 1000 Franken zahlen Sie 300.", "Vo 1000 Franke zahle Si 300.")
+    assert not numbers_match("Von 1000 Franken zahlen Sie 300.", "Vo 300 Franke zahle Si 1000.")
+    assert numbers_match("am 31.10.2026", "am 31.10.2026")
+    assert not numbers_match("Sie zahlen 300 Franken.", "Si zahle drüühundert Franke.")
+    assert numbers_match("Es gibt keinen Betrag.", "Es git kei Betrag.")
+
+
 def test_tts_full_amounts():
     assert tts_normalize("CHF 1 200", "be") == "1200 Franke"
     assert tts_normalize("CHF 1 200 zahle", "be") == "1200 Franke zahle"

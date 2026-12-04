@@ -571,13 +571,39 @@ def pick_lang(probs) -> str:
     return best if p.get(best, 0.0) >= 0.5 else "de"
 
 
+def split_long(x: np.ndarray, max_s: float = 28.0, min_s: float = 18.0) -> list[np.ndarray]:
+    """Audio longer than Whisper's 30 s window, cut into pieces of at most `max_s`, each cut at the quietest
+    100 ms between `min_s` and `max_s` (a pause between words if there is one)."""
+    sr, out, start = 16000, [], 0
+    frame = sr // 10
+    while len(x) - start > max_s * sr:
+        lo, hi = start + int(min_s * sr), start + int(max_s * sr)
+        seg = x[lo:hi]
+        n = len(seg) // frame
+        rms = np.sqrt(np.mean(seg[: n * frame].reshape(n, frame) ** 2, axis=1))
+        cut = lo + int(np.argmin(rms)) * frame + frame // 2
+        out.append(x[start:cut])
+        start = cut
+    out.append(x[start:])
+    return out
+
+
 def transcribe(x: np.ndarray, dropped: threading.Event, force_lang: str | None = None) -> tuple[str, str]:
     """One encoder pass, language restricted by pick_lang, greedy decode (see stt_local). Runs on STT_POOL.
-    `force_lang`: decode in this language (the rest of an utterance whose first part was already transcribed)."""
+    `force_lang`: decode in this language (the rest of an utterance whose first part was already transcribed).
+    Audio longer than 30 s is decoded in pieces (split_long), so no part of it is dropped."""
     if dropped.is_set() or len(x) < 1600 or stt_local.is_silence(x) or not stt_local.has_speech(x):
         return "", ""  # silence or noise: nothing to decode, and nothing for Whisper to invent
+    if len(x) > stt_local.N_SAMPLES:
+        texts, lang = [], force_lang
+        for piece in split_long(x):
+            text, piece_lang = transcribe(piece, dropped, lang)
+            if text:
+                texts.append(text)
+                lang = lang or piece_lang
+        return " ".join(texts), (lang or "")
     pick = (lambda probs: force_lang) if force_lang else pick_lang
-    r = whisper.run(x[: stt_local.N_SAMPLES], pick, HOTWORDS, dropped)  # pieces are < 30 s; longer ones are cut
+    r = whisper.run(x, pick, HOTWORDS, dropped)  # at most 30 s here (longer audio is split above)
     if r is None:  # dropped while running
         return "", ""
     print(f"stt: {r.lang} p={r.probs.get(r.lang, 0):.2f}, {len(x) / 16000:.1f}s audio in {r.seconds:.2f}s"
@@ -1287,6 +1313,12 @@ class Connection:
             await self.engine.set_dialect(dialect)  # keeps the conversation; sends new fillers
             return
         old, self.engine = self.engine, None
+        # a transcription or commit still running belongs to the old engine's turn: drop it, so its text never
+        # reaches the new engine
+        await self.drop_stt()
+        self.inc.drop()
+        for job in list(self.jobs):
+            job.cancel()
         if old:
             await old.close()
         try:
@@ -1372,9 +1404,14 @@ class Connection:
             else:
                 await self.use_engine(name, dialect)
         elif kind == "hello":  # first start: say and show that this is an AI (legal notice)
-            if "de" not in _intro_audio:
-                _intro_audio["de"] = await tts(INTRO_SPOKEN, "de")
-            await self.send(type="intro", text=INTRO_TEXT, audio=_intro_audio["de"])
+            if hasattr(self.engine, "intro_audio"):
+                # dialect engine: the disclosure in the caller's dialect, or the text alone; never Standard German audio
+                audio = await self.engine.intro_audio(INTRO_TEXT + " Wie kann ich Ihnen helfen?")
+            else:
+                if "de" not in _intro_audio:
+                    _intro_audio["de"] = await tts(INTRO_SPOKEN, "de")
+                audio = _intro_audio["de"]
+            await self.send(type="intro", text=INTRO_TEXT, audio=audio)
         elif kind == "client_log":
             print(time.strftime("%H:%M:%S"), "client:", str(msg.get("message"))[:500])
         elif kind == "interrupt":  # about the answer that was playing; a running snapshot of the new turn stays

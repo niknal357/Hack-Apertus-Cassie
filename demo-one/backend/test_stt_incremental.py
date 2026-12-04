@@ -130,6 +130,17 @@ def test_reset_drops_everything():
     run(go())
 
 
+def test_split_long_cuts_at_quiet_points_and_keeps_everything():
+    sr = 16000
+    loud = np.ones(sr, np.float32) * 0.5
+    quiet = np.zeros(sr // 5, np.float32)
+    x = np.concatenate([loud] * 22 + [quiet] + [loud] * 20)  # 42.2 s, a pause after 22 s
+    parts = main.split_long(x)
+    assert sum(len(p) for p in parts) == len(x)
+    assert all(len(p) <= 28 * sr for p in parts) and len(parts) == 2
+    assert abs(len(parts[0]) - (22 * sr + sr // 10)) <= sr // 10  # cut inside the pause
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):

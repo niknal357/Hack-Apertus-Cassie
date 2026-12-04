@@ -328,8 +328,32 @@ export class VoiceSessionService implements OnDestroy {
     this.sendConfig();
   }
 
+  /**
+   * Engine and dialect are sent only when chosen in this browser (address, saved choice or chip); otherwise the
+   * server's ENGINE / DIALECT settings apply and `ready` tells us which (a fresh browser must not switch a
+   * server started with ENGINE=harness back to legacy).
+   */
   private sendConfig(): void {
-    this.sendJson({ type: 'config', mode: this.mode(), engine: this.engine(), dialect: this.dialect() });
+    const msg: Record<string, string> = { type: 'config', mode: this.mode() };
+    if (this.chosen('engine', ENGINE_STORAGE_KEY)) {
+      msg['engine'] = this.engine();
+    }
+    if (this.chosen('dialect', DIALECT_STORAGE_KEY)) {
+      msg['dialect'] = this.dialect();
+    }
+    this.sendJson(msg);
+  }
+
+  /** True if `?param=` is in the address or a choice is saved under `key`. */
+  private chosen(param: string, key: string): boolean {
+    if (new URLSearchParams(location.search).get(param)) {
+      return true;
+    }
+    try {
+      return localStorage.getItem(key) !== null;
+    } catch {
+      return false;
+    }
   }
 
   private store(key: string, value: string): void {
@@ -1366,6 +1390,14 @@ export class VoiceSessionService implements OnDestroy {
 
     if (msg.type === 'ready') {
       this.readyInfo.set(msg);
+      // nothing chosen here: show what the server runs
+      if (!this.chosen('engine', ENGINE_STORAGE_KEY) && (msg.engine === 'harness' || msg.engine === 'legacy')) {
+        this.engine.set(msg.engine);
+      }
+      const serverDialect = msg.dialect;
+      if (!this.chosen('dialect', DIALECT_STORAGE_KEY) && serverDialect && DIALECTS.includes(serverDialect)) {
+        this.dialect.set(serverDialect);
+      }
       return;
     }
 
@@ -1454,7 +1486,8 @@ export class VoiceSessionService implements OnDestroy {
         const textDe = (msg.text_de || '').trim() || null;
         const layer = msg.layer;
         const seq = msg.seq ?? 0;
-        if ((!text && !msg.audio) || this.cancelledTurns.has(turnAtEnqueue)) {
+        // caption-only sentence (no dialect text and no audio, e.g. the translator failed twice): show text_de
+        if ((!text && !msg.audio && !textDe) || this.cancelledTurns.has(turnAtEnqueue)) {
           break;
         }
         this.sayTurns.add(turnAtEnqueue);
@@ -1466,6 +1499,8 @@ export class VoiceSessionService implements OnDestroy {
           text,
           layer,
           audioBase64: msg.audio ?? null, // WAV (dialect voice) or MP3; queued behind a playing filler
+          // no audio: keep the caption up for a reading time of the text shown
+          noAudioDurationMs: msg.audio ? undefined : Math.max(1500, (text || textDe || '').length * 60),
           tag: { turn: turnAtEnqueue, seq },
           onStart: (durationSec) => {
             if (this.activeTurn !== turnAtEnqueue) {

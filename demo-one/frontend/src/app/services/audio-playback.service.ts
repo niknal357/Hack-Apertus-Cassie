@@ -19,6 +19,8 @@ export interface QueuedSayItem {
 
 interface InternalQueueEntry {
   generation: number;
+  /** enqueue order; a late-guard cancel drops every entry of its turn enqueued before it */
+  order: number;
   text: string;
   filler: boolean;
   tag?: { turn: number; seq: number };
@@ -47,6 +49,9 @@ export class AudioPlaybackService {
   private queue: InternalQueueEntry[] = [];
   private processing = false;
   private generation = 0;
+  private enqueueOrder = 0;
+  /** turn -> enqueue order at its late-guard cancel: entries of the turn enqueued before it never play */
+  private cutBefore = new Map<number, number>();
 
   private currentSource: AudioBufferSourceNode | null = null;
   private currentBuffer: AudioBuffer | null = null;
@@ -256,11 +261,14 @@ export class AudioPlaybackService {
   }
 
   /**
-   * Server `cancel` with reason "late_guard": stop what plays of `turn` (and any filler) now and drop its queued
-   * sentences with seq >= fromSeq. Sentences of the turn that arrive later (the handover) still play.
+   * Server `cancel` with reason "late_guard": stop what plays of `turn` (and any filler) now and drop every
+   * sentence of the turn that arrived before the cancel, also one that is still being decoded (it has left the
+   * queue already). `fromSeq` is the server's estimate and is not trusted. Sentences of the turn that arrive
+   * after the cancel (the handover) still play.
    */
-  cancelFrom(turn: number, fromSeq: number): void {
-    this.queue = this.queue.filter((e) => !e.filler && !(e.tag && e.tag.turn === turn && e.tag.seq >= fromSeq));
+  cancelFrom(turn: number, _fromSeq: number): void {
+    this.cutBefore.set(turn, this.enqueueOrder);
+    this.queue = this.queue.filter((e) => !e.filler && !(e.tag && e.tag.turn === turn));
     if ((this.fillerPlaying || this.currentTag?.turn === turn) && this.skipCurrent) {
       this.paused = false;
       this.pausedPlayback = null;
@@ -268,6 +276,11 @@ export class AudioPlaybackService {
       this.skipCurrent();
       this.releasePauseWaiters();
     }
+  }
+
+  private isCut(entry: InternalQueueEntry): boolean {
+    const cut = entry.tag ? this.cutBefore.get(entry.tag.turn) : undefined;
+    return cut !== undefined && entry.order < cut;
   }
 
   hasActiveOrQueued(): boolean {
@@ -289,6 +302,7 @@ export class AudioPlaybackService {
 
     this.queue.push({
       generation: gen,
+      order: this.enqueueOrder++,
       text: item.text,
       filler: !!item.filler,
       tag: item.tag,
@@ -425,8 +439,8 @@ export class AudioPlaybackService {
           continue;
         }
         await this.waitWhilePaused();
-        if (entry.generation !== this.generation) {
-          continue;
+        if (entry.generation !== this.generation || this.isCut(entry)) {
+          continue; // stopped, or withdrawn by a late-guard cancel while it was decoding
         }
 
         this.isSpeaking.set(true);

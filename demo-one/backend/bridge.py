@@ -676,6 +676,30 @@ class DialectVoice:
 
 _VOICE: DialectVoice | None = None
 
+# The AI disclosure spoken at the first start (main.py `hello`), in the caller's dialect. The caption stays the
+# Standard German text from main.py. Rendered once per dialect and process (a few translator calls), then cached.
+INTRO_DE = ("Ich bin ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche "
+            "Auskunft. Wie kann ich Ihnen helfen?")
+_INTRO: dict[tuple[str, str], str | None] = {}
+_INTRO_LOCKS: dict[tuple[str, str], asyncio.Lock] = {}
+
+
+def join_wavs(wavs: list[bytes], pause_s: float = 0.25) -> bytes | None:
+    """One WAV from several mono 16-bit WAVs of the same rate, with a short pause between them; None if they differ."""
+    pcm, rate = b"", None
+    for i, w in enumerate(wavs):
+        with wave.open(io.BytesIO(w)) as r:
+            if r.getnchannels() != 1 or r.getsampwidth() != 2 or (rate is not None and r.getframerate() != rate):
+                return None
+            rate = r.getframerate()
+            pcm += (b"\x00\x00" * int(rate * pause_s) if i else b"") + r.readframes(r.getnframes())
+    if rate is None:
+        return None
+    out = io.BytesIO()
+    with wave.open(out, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(pcm)
+    return out.getvalue()
+
 
 def get_voice() -> DialectVoice:
     global _VOICE
@@ -822,6 +846,35 @@ class HarnessEngine:
         self._spawn(asyncio.to_thread(self.voice.warm, self.dialect))
         self._spawn(self._warm_gateway())
         self._spawn(self._keepalive())
+        self._spawn(self.intro_audio(INTRO_DE))  # ready (cached) by the time the browser sends `hello`
+
+    async def intro_audio(self, text_de: str = INTRO_DE) -> str | None:
+        """The disclosure in the session's dialect as one base64 WAV, or None (the browser then shows the text
+        only). Every sentence goes through the same path as an answer (prepared, translator + number check,
+        Piper); if any sentence fails, there is no audio at all: never Standard German audio, never half of it."""
+        key = (self.dialect, text_de)
+        if key in _INTRO:
+            return _INTRO[key]
+        lock = _INTRO_LOCKS.setdefault(key, asyncio.Lock())
+        async with lock:
+            if key in _INTRO:
+                return _INTRO[key]
+            if self.voice is None:
+                self.voice = get_voice()
+            wavs = []
+            for sentence in re.split(r"(?<=[.?!])\s+", text_de.strip()):
+                try:
+                    r = await self.voice.render(sentence, "de", self.dialect, allow_fallback=False)
+                except Exception as e:
+                    log("intro render failed:", type(e).__name__)
+                    r = None
+                if r is None or r.wav is None or not r.numbers_ok or not r.text:
+                    _INTRO[key] = None
+                    return None
+                wavs.append(r.wav)
+            joined = join_wavs(wavs)
+            _INTRO[key] = base64.b64encode(joined).decode() if joined else None
+            return _INTRO[key]
 
     async def _keepalive(self, every_s: float = 20.0) -> None:
         """Keeps the translator's gateway connection open between questions (a cold TLS setup costs ~1 s)."""
