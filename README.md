@@ -1,0 +1,11 @@
+# Hack Apertus Basel: CSS voicebot
+
+Our team's work on the **CSS challenge** at [Hack Apertus Basel](https://hackapertus.ch/) (4–5 Dec 2026): a voicebot that helps Swiss health insurance customers understand the deductible (Franchise), co-payment (Selbstbehalt) and annual cap, with sources and clarifying questions, in Swiss German and French. Built on the Apertus v1.5 model family.
+
+| Path | What it is |
+| --- | --- |
+| `harness/` | Apertus agent harness: OpenAI-compatible client, tool loop, hybrid retrieval, verified extraction, evals. Apache-2.0. |
+| `hackathon/partners/css/` | CSS brief and test data notes (from [HackApertus/basel-css](https://github.com/HackApertus/basel-css)), kickoff notes, official model rules, speech-recognition and speech-synthesis documentation. |
+| `hackathon/ideation/css/` | Ideation (two independent agents) and the synthesis/plan. |
+
+Environment variables: `LLM_NAME`, `LLM_BASE_URL`, `LLM_API_KEY` (see `harness/README.md` for routes).

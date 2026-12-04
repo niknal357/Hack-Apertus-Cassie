@@ -1,0 +1,17 @@
+[project]
+name = "apertus-harness"
+version = "0.1.0"
+description = "A small, verifiable agent harness for Apertus 1.5"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["openai>=1.50", "pydantic>=2.7", "rank-bm25>=0.2.2", "pypdf>=4.0", "python-dotenv>=1.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+apertus-harness = "apertus_harness.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
