@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T21:13:37+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T21:18:10+00:00",
+ "labels": {
+  "szenario": "Marlene lädt Cassie zum Essen ein und fragt dann nach zwei Arztrechnungen.",
+  "edge_cases": [
+   "absurd",
+   "stt_fehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Mehrere widersprüchliche und falsche Berechnungen, behauptet unter anderem das Selbstbehaltmaximum sei erreicht."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -133,7 +149,42 @@
    "tool_calls": [],
    "model": "apertus-v1-5-70b",
    "latency_s": 5.94,
-   "t": "2026-12-04T21:17:06+00:00"
+   "t": "2026-12-04T21:17:06+00:00",
+   "heard_text": "Sie haben Recht. Die beiden Rechnungen von CHF 300",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wieso ist der Höchstbetrag schon erreicht, wenn ich nur zwanzig gezahlt habe?",
+   "stt": "äh wieso ist der höchst betrag schon erreicht wenn ich nur zwanzig bezahlt habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:18+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Der jährliche Höchstbetrag des Selbstbehalts wird erst erreicht, wenn Sie die Summe von Franchise und Selbstbehalt zusammen auf CHF 700 (für Erwachsene) oder CHF 350 (für Kinder) kommen.\n\nBei Ihrer Beispielrechnung von CHF 400 bei einer Franchise von CHF 500 zahlen Sie CHF 500 Franchise plus CHF 15 Selbstbehalt – also CHF 515. Das ist noch deutlich unter dem jährlichen Maximum von CHF 700.\n\nDer Höchstbetrag gilt erst, wenn Sie diesen Wert überschreiten. Erst dann übernimmt die Versicherung für das restliche Jahr die gedeckten Kosten vollständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.77,
+   "t": "2026-12-04T21:17:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, die siebenhundert Selbstbehalt sind doch zusätzlich zur Franchise?",
+   "stt": "nein ähm die sieben hundert selbst behalten sind doch zusätzlich zur frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist ein häufiges Missverständnis. Die Franchise und der Selbstbehalt werden nicht addiert, sondern nacheinander berechnet.\n\nEs läuft so ab:\n1.  **Franchise:** Sie zahlen zuerst den festen Betrag Ihrer Franchise (z. B. CHF 500) ganz selbst.\n2.  **Selbstbehalt:** Erst wenn Ihre Kosten die Franchise überschreiten, kommt der Selbstbehalt zum Tragen. Sie zahlen dann 10 Prozent von dem Betrag, der über der Franchise liegt.\n\nDer jährliche Höchstbetrag von CHF 700 (Erwachsene) gilt **nur für den Selbstbehalt**. Er wird erreicht, wenn Sie 10 Prozent von Kosten zahlen, die über Ihrer Franchise liegen, bis die Summe CHF 700 erreicht ist.\n\n**Beispielrechnung bei CHF 500 Franchise und CHF 400 Rechnung:**\n*   Franchise: CHF 500 (Sie zahlen selbst).\n*   Rechnung über Franchise: CHF 400 – CHF 500 = CHF 0 (keine Kostenbeteiligung).\n*   Selbstbehalt: CHF 0.\n*   Gesamtkostenbeteiligung: CHF 0.\n\nSie haben also weder Franchise noch Selbstbehalt",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.56,
+   "t": "2026-12-04T21:17:44+00:00"
   }
  ]
 }

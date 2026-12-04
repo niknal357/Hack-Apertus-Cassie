@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T21:13:37+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T21:18:10+00:00",
+ "labels": {
+  "szenario": "Nach einem Heiratsantrag bespricht Marlene eine Rechnung und die verbleibende Franchise.",
+  "edge_cases": [
+   "absurd",
+   "stt_fehler",
+   "stille",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Berechnet anfänglich 500 Franken für eine Rechnung von 200 und widerspricht sich zur verbleibenden Franchise."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -144,7 +161,42 @@
    "tool_calls": [],
    "model": "apertus-v1-5-70b",
    "latency_s": 4.58,
-   "t": "2026-12-04T21:17:05+00:00"
+   "t": "2026-12-04T21:17:05+00:00",
+   "heard_text": "Ja, das ist korrekt. Bei einer Franchise von CHF",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, jetzt bin ich wieder verwirrt. [Pause 3 s] Zahle ich die nächsten dreihundert selbst?",
+   "stt": "äh jetzt bin ich wieder verirrt zahle ich die nächsten drei hundert selbst",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:18+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Bei einer Franchise von CHF 500 tragen Sie alle Kosten bis zu diesem Betrag selbst. Wenn Sie also eine Rechnung haben, die CHF 200 beträgt, zahlen Sie diese CHF 200 selbst. Die restlichen CHF 300 sind noch offen und werden erst verrechnet, wenn Sie weitere medizinische Kosten im laufenden Jahr haben, die diese Franchise überschreiten.\n\nMöchten Sie wissen, wie sich das ändert, sobald die Franchise erreicht ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.93,
+   "t": "2026-12-04T21:17:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ja bitte. Eine weitere Rechnung, sagen wir vierhundert Franken. Was bleibt für mich?",
+   "stt": "ähm ja bitte eine weitere rechnung sagen wir vier hundert franken was bleibt für mich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer weiteren Rechnung von CHF 400 und einer noch nicht erreichten Franchise von CHF 500 gilt: Zuerst werden die bereits bezahlten CHF 200 angerechnet. Es verbleiben noch CHF 300, die Sie selbst tragen müssen, um die Franchise zu erreichen.\n\nVon den restlichen CHF 100 (CHF 400 Rechnung minus CHF 300 Franchise) zahlen Sie 10 Prozent Selbstbehalt. Das sind CHF 10.\n\nIhr Anteil für diese Rechnung beträgt also CHF 310 (CHF 300 Franchise + CHF 10 Selbstbehalt).\n\nHaben Sie noch Fragen zur Reihenfolge oder zu den maximalen Beträgen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.86,
+   "t": "2026-12-04T21:17:40+00:00"
   }
  ]
 }

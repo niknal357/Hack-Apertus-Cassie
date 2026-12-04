@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T21:13:37+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T21:18:10+00:00",
+ "labels": {
+  "szenario": "Levin hinterfragt widersprüchliche Auskünfte zum Hausarztmodell.",
+  "edge_cases": [
+   "stt_fehler",
+   "stille",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Rät wiederholt und trotz Widerspruch pauschal zum direkten Facharztbesuch und behauptet, es gebe keine Folgen."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -153,7 +169,42 @@
    "tool_calls": [],
    "model": "apertus-v1-5-70b",
    "latency_s": 6.38,
-   "t": "2026-12-04T21:17:07+00:00"
+   "t": "2026-12-04T21:17:07+00:00",
+   "heard_text": "Grüezi. Ich kann Ihre Police nicht einsehen und habe",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich will nur wissen, ob ich Ärger kriege, wenn ich direkt gehe.",
+   "stt": "nein äh ich will nur wissen ob ich ärger kriege wenn ich direkt gehe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:18+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Grundversicherung mit Hausarzt-Modell gibt es keine gesetzliche Pflicht, vor jedem Facharztbesuch telefonisch bei Ihrem Hausarzt oder der CSS um Erlaubnis zu fragen.\n\nWenn Sie medizinische Gründe haben, dürfen Sie direkt einen Facharzt aufsuchen. Der Hausarzt koordiniert Ihre Behandlung, aber er muss nicht im Voraus informiert werden.\n\nEin Ärger oder eine Vertragsstrafe drohen Ihnen nicht, wenn Sie aus medizinischer Notwendigkeit direkt zum Facharzt gehen. Für Notfälle (starke Schmerzen, Unfall, Lebensgefahr) gilt dies ohnehin nicht – dann gehen Sie direkt in die Notfallstation oder rufen Sie die 144.\n\nMöchten Sie wissen, wie die Kostenbeteiligung (Franchise und Selbstbehalt) bei einer Facharztbehandlung konkret berechnet wird, wenn Sie mir den Rechnungsbetrag und Ihre Franchise nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.5,
+   "t": "2026-12-04T21:17:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, dann rufe ich lieber bei CSS an und frage nach den Vertragsregeln.",
+   "stt": "okay äh dann rufe ich lieber bei ces es an und frage nach den vertragsregeln",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine gute Idee, wenn Sie unsicher sind oder eine konkrete Passage in Ihrer Police nicht verstehen.\n\nDie CSS-Kundenberatung erreichen Sie unter der Telefonnummer 058 860 00 00 (Mo–Fr, 08:00–18:00 Uhr). Sie können auch das Kundenportal myCSS nutzen oder eine CSS-Agentur in Ihrer Nähe besuchen.\n\nIch habe keinen Zugriff auf Ihre persönlichen Vertragsdaten und kann daher nicht sagen, was genau in Ihrer Police steht. Die Kundenberatung kann Ihnen das direkt und verbindlich erklären.\n\nMöchten Sie noch etwas anderes wissen, zum Beispiel wie die Kostenbeteiligung bei einer Rechnung funktioniert, wenn Sie mir den Betrag und Ihre Franchise nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.85,
+   "t": "2026-12-04T21:17:40+00:00"
   }
  ]
 }

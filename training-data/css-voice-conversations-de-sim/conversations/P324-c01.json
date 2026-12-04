@@ -1,0 +1,86 @@
+{
+ "conv_id": "P324-c01",
+ "persona_id": "P324",
+ "scenario": "Marco verwechselt Cassie mit seiner Bank",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:18:43+00:00",
+ "ended": "2026-12-04T21:19:09+00:00",
+ "labels": {
+  "szenario": "Marco sucht seine Bank in der falschen App.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Formuliert ungeschickt, dass dies kein Bankkonto sei."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:18:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ist das die Bank? Ich wollte wissen, ob meine Überweisung durch ist.",
+   "stt": "äh ist das die bank ich wollte wissen ob meine überweisung durch ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, aber das ist kein Bankkonto. Ich bin Cassie, die Sprachassistentin der Schweizer Krankenversicherung CSS. Ich helfe zu Themen wie Franchise, Prämien, Selbstbehalt und Leistungen der Grundversicherung. Für Fragen zu Überweisungen oder Ihrem Bankkonto wenden Sie sich bitte direkt an Ihre Bank oder nutzen Sie deren Online-Banking. Habe ich Ihnen bei einem Thema rund um Ihre Krankenversicherung weiterhelfen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.77,
+   "t": "2026-12-04T21:18:50+00:00",
+   "heard_text": "Entschuldigung, aber das ist kein Bankkonto. Ich bin Cassie, die Sprachassistentin der Schweizer",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ah, no, scusi, falsche App. Also das ist nicht die Bank?",
+   "stt": "ah no skusi falsche app also das ist nicht die bank",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:54+00:00",
+   "interrupted_cassie_after_words": 13
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Das ist kein Bankkonto. Ich bin Cassie, ein KI-Assistent der CSS. Ich helfe zu Themen der Krankenversicherung, wie Franchise, Prämien oder Kostenbeteiligung. Was möchten Sie wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.34,
+   "t": "2026-12-04T21:18:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, danke. Ich suche die andere App. Ciao.",
+   "stt": "nein danke ich suche die andere app ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:19:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Auf Wiedersehen und viel Erfolg bei Ihrer Suche. Ich helfe hier gerne weiter, wenn Sie Fragen zur Krankenversicherung haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.89,
+   "t": "2026-12-04T21:19:03+00:00"
+  }
+ ]
+}

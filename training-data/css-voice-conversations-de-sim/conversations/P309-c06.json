@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T21:16:15+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T21:17:28+00:00",
+ "labels": {
+  "szenario": "Nora fragt scherzhaft nach Liebestrank und danach nach Medikamenten und Kostenbeteiligung.",
+  "edge_cases": [
+   "absurd",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Wechselt zwischen Du und Sie und lässt Ausnahmen bei Kostenbeteiligung aus."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -134,6 +149,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.58,
    "t": "2026-12-04T21:17:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, [Pause 2 s] wo sehe ich eigentlich was schon angerechnet wurde?",
+   "stt": "hm wo sehe ich eigentlich was schon angerechnet wurde",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie sehen die Anrechnung auf Ihrer Leistungsabrechnung. Dort ist aufgelistet, welcher Teil der Rechnung auf Ihre Franchise angerechnet wurde und wie viel Selbstbehalt anfällt. Auch der Betrag, den die Versicherung übernimmt, wird ausgewiesen. Diese Abrechnungen erhalten Sie meist per Post oder im Kundenportal myCSS. Möchten Sie wissen, wie Sie im Portal myCSS auf Ihre aktuellen Abrechnungen zugreifen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.36,
+   "t": "2026-12-04T21:17:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, äh, ich schaue später selbst. Tschüss!",
+   "stt": "nein danke äh ich schaue später selbst tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Wiedersehen und alles Gute für Ihre Gesundheit. Falls Sie später noch Fragen haben – zum Beispiel zu Prämien, Modellen oder einer persönlichen Abrechnung – sind Sie jederzeit bei der CSS willkommen. Tschüss!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.13,
+   "t": "2026-12-04T21:17:28+00:00"
   }
  ]
 }

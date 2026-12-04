@@ -1,0 +1,285 @@
+{
+ "conv_id": "P310-c07",
+ "persona_id": "P310",
+ "scenario": "Verwechslung Selbstbehalt und Prämie auf lärmender Leitung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:17:35+00:00",
+ "ended": "2026-12-04T21:19:39+00:00",
+ "labels": {
+  "szenario": "Enzo klärt Prämie und Franchise anhand zweier Rechnungen, nachdem Cassie sich widerspricht.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "pause",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet wiederholt, vor Erreichen der Franchise zahle man nichts, obwohl sie gleichzeitig die erste Rechnung selbst zahlen lässt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:17:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, die Prämie ist doch der Selbstbehalt, den ich jeden Monat bezahle?",
+   "stt": "äh die premiere ist doch das selbst behalten den ich jeden monat bezahle",
+   "pause_before_s": 0.0,
+   "noise": "Fernseher und Leitung rauscht",
+   "t": "2026-12-04T21:17:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein verbreitetes Missverständnis. Die Prämie ist der monatliche Beitrag, den Sie unabhängig von Behandlungen zahlen. Die Kostenbeteiligung (Franchise und Selbstbehalt) zahlen Sie nur, wenn Sie medizinische Leistungen in Anspruch nehmen. Die Prämie finanziert die Versicherung, die Franchise und der Selbstbehalt sind Ihre persönliche Beteiligung an den Kosten. Haben Sie noch Fragen dazu oder möchten Sie wissen, wie sich eine höhere Franchise auf die Prämie auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.73,
+   "t": "2026-12-04T21:17:38+00:00",
+   "heard_text": "Grüezi. Das ist ein verbreitetes Missverständnis. Die Prämie ist der monatliche Beitrag, den",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also ähm, die dreihundert Franchise kommt jedes Jahr dazu, auch wenn ich nie gehe?",
+   "stt": "also äh die drei hundert frankreich kommt jedes jahr dazu auch wenn ich nie gehe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:44+00:00",
+   "interrupted_cassie_after_words": 13
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise wird pro Kalenderjahr neu berechnet und beginnt am 1. Januar wieder bei null. Bezahlt wird sie nur, wenn Sie im jeweiligen Jahr medizinische Leistungen beziehen, die über der Franchise liegen. Wenn Sie im Jahr nichts in Anspruch nehmen, fällt auch keine Franchise an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.48,
+   "t": "2026-12-04T21:17:46+00:00",
+   "heard_text": "Grüezi. Die Franchise wird pro Kalenderjahr neu berechnet und",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Warten Sie, äh, auch wenn die Rechnung nur hundert Franken ist, bezahle ich sie?",
+   "stt": "warten sie äh auch wenn die rechnung nur hunderte franken ist bezahle ich sie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:52+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, die Franchise von 300 Franken gilt pro Kalenderjahr. Bezahlen musst du sie, sobald deine Gesundheitskosten im Jahr die Franchise übersteigen – egal wie hoch die einzelne Rechnung ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.84,
+   "t": "2026-12-04T21:17:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber ähm, vor Erreichen zahle ich doch auch? Sono confuso.",
+   "stt": "aber äh vor erreichen zahle ich doch auch sono konfuso",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie bezahlen die Franchise nicht \"pro Rechnung\", sondern pro Kalenderjahr. Sie zahlen sie nur, wenn Ihre Kosten im Jahr die Franchise übersteigen. Bis dahin zahlen Sie nichts an die Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.16,
+   "t": "2026-12-04T21:18:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das verstehe ich nicht. Äh, Rechnung hundert, bisher null: wer zahlt?",
+   "stt": "das verstehe ich nicht äh rechnung hundert bisher null wer zahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Sie bisher noch keine Franchise bezahlt haben und eine Rechnung von 100 Franken erhalten, zahlen Sie diese 100 Franken selbst – die Franchise ist noch nicht erreicht. Erst wenn Ihre Kosten im laufenden Jahr zusammen CHF 300 oder mehr erreichen, übernehmen wir den Anteil nach Franchise und Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.59,
+   "t": "2026-12-04T21:18:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, also vorher habe ich doch etwas gezahlt. Ähm, warum sagten Sie nichts?",
+   "stt": "aha also vorher habe ich doch etwas gezahlt äh warum sagten sie nichts",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Entschuldigung für das Missverständnis. Sie haben nichts gezahlt, solange die Franchise nicht erreicht ist. Erst wenn die Kosten im Jahr die Franchise überschreiten, beginnt die Kostenbeteiligung. Bei einer Rechnung von 100 Franken zahlen Sie diese selbst, die Franchise bleibt noch offen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.74,
+   "t": "2026-12-04T21:18:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sie widersprechen sich. Ähm, wird die hundert wenigstens an die dreihundert angerechnet?",
+   "stt": "sie widersprechen sich äh wird die hundert wenigstens an die drei hundert angerechnet",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, die 100 Franken werden an die Franchise angerechnet. Sie reduzieren die noch offene Franchise von CHF 300 auf CHF 200. Sobald Ihre Kosten im Jahr die restlichen CHF 200 erreichen, übernehmen wir den Anteil nach Franchise und Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.33,
+   "t": "2026-12-04T21:18:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, und wenn die nächste Rechnung vierhundert ist, was passiert dann?",
+   "stt": "gut äh und wenn die nächste rechnung vier hundert ist was passiert dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Rechnung von 400 Franken zahlen Sie zuerst die restliche Franchise von CHF 200 (den Rest von den vorherigen CHF 100). Von den verbleibenden CHF 200 zahlen Sie 10 Prozent Selbstbehalt, also CHF 20. Sie übernehmen also insgesamt CHF 220, und die Versicherung übernimmt den Rest.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.87,
+   "t": "2026-12-04T21:18:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das ist verständlich. Äh, die zwanzig zählen zum Maximum siebenhundert?",
+   "stt": "das ist verständlich äh die zwanzig zählen zum maximum sieben hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Genau. Die CHF 20 Selbstbehalt werden an Ihr jährliches Maximum von CHF 700 angerechnet. Sind CHF 700 erreicht, übernehmen wir die gedeckten Kosten der Grundversicherung für den Rest des Jahres vollständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.44,
+   "t": "2026-12-04T21:18:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, [Pause 3 s] zählt die Franchise auch zu den siebenhundert?",
+   "stt": "hm zählt die frankreich auch zu den sieben hundert",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein. Die Franchise zählt nicht zum jährlichen Höchstbetrag des Selbstbehalts von CHF 700. Die CHF 300 Franchise zahlen Sie selbst, bevor der Selbstbehalt überhaupt anfällt. Erst die Kosten über der Franchise werden mit dem Selbstbehalt von 10 Prozent belastet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.13,
+   "t": "2026-12-04T21:18:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und die Prämie ist wieder extra, ähm, richtig?",
+   "stt": "und die premiere ist wieder extra ähm richtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:19:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist richtig. Die Prämie zahlen Sie jeden Monat, egal ob Sie im Jahr krank sind oder nicht. Die Franchise und der Selbstbehalt zahlen Sie nur, wenn Sie medizinische Leistungen beziehen. Die Prämie deckt die Grundversorgung, Franchise und Selbstbehalt sind Ihre Kostenbeteiligung bei Behandlungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.6,
+   "t": "2026-12-04T21:19:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, gut. Was passiert, wenn die Rechnung erst nächstes Jahr kommt?",
+   "stt": "äh gut was passiert wenn die rechnung erst nächstes jahr kommt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:19:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das Behandlungsdatum entscheidet, zu welchem Kalenderjahr eine Rechnung gehört – nicht das Rechnungsdatum. Eine Behandlung im Dezember zählt zum alten Jahr, auch wenn die Rechnung erst im Januar kommt. Die Franchise und der Selbstbehalt werden pro Kalenderjahr separat berechnet und am 1. Januar wieder auf null gesetzt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.17,
+   "t": "2026-12-04T21:19:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Behandlungsdatum, gut. Ähm, ich muss mir das aufschreiben.",
+   "stt": "behandlungsdatum gut äh ich muss mir das aufschreiben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:19:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine gute Idee. Notieren Sie sich das Datum der Behandlung und das Jahr. So behalten Sie den Überblick, ob Kosten an Ihre Franchise oder an den jährlichen Selbstbehalt angerechnet werden. Bei Fragen zu Ihrer persönlichen Abrechnung hilft Ihnen das Kundenportal myCSS oder eine CSS-Agentur in Ihrer Nähe weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.12,
+   "t": "2026-12-04T21:19:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:19:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien? Ich helfe gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.72,
+   "t": "2026-12-04T21:19:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich schrieb nur. Ich schaue die Abrechnung an. Auf Wiederhören.",
+   "stt": "ja äh ich schrieb nur ich schaue die abrechnung an auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:19:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Dann nehmen Sie sich Zeit, die Abrechnung genau zu prüfen. Wenn Sie Fragen zu einzelnen Positionen haben – zum Beispiel, wie viel auf die Franchise geht, wie viel Selbstbehalt anfällt oder ob ein Spitalbeitrag verrechnet wurde – helfe ich gerne weiter. Sie sind noch da?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.43,
+   "t": "2026-12-04T21:19:39+00:00"
+  }
+ ]
+}
