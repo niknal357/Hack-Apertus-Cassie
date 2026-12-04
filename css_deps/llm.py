@@ -5,6 +5,10 @@ put into exceptions.
 
 Configuration (first match wins per gateway):
   env / root `.env`:   LLM_BASE_URL, LLM_API_KEY, LLM_NAME (deep), LLM_FAST_NAME (fast)
+                       e.g. Infomaniak: LLM_BASE_URL=https://api.infomaniak.com/2/ai/<product_id>/openai/v1,
+                       LLM_NAME=swiss-ai/Apertus-v1.5-70B. Infomaniak has no Apertus 8B (Dec 2026): leave
+                       LLM_FAST_NAME unset, then "fast" has no model there (the harness then uses its 70B guard).
+  or INFOMANIAK_API_KEY + INFOMANIAK_PRODUCT_ID (the team .env): the same Infomaniak gateway, built for you
   ~/.config/swissai/:  base_url_2 + api_key_2  (Keera),  api_key  (CSCS)
   CSCS model names:    CSCS_DEEP_MODEL / CSCS_FAST_MODEL, else discovered from GET /models
 Rate limits: CSCS is spaced to `cscs_rpm` requests/min (default 14, the gateway allows 15);
@@ -16,8 +20,10 @@ Latency (fast voice):
 - `warm(routes)` opens the connection and sends one 1-token request per model in use (call it when a
   session starts; the harness does this itself, without waiting for it).
 - `acquire_keepalive()` / `release_keepalive()`: while at least one session holds it, a background task
-  pings every gateway in use every `keepalive_s` (default 20 s) with GET /models, so the pool does not go
+  pings the primary gateway every `keepalive_s` (default 20 s) with GET /models, so the pool does not go
   cold between questions.
+- Hedging (`hedge_after_s`, env LLM_HEDGE_S, default 1.0 s on Infomaniak): a non-streamed call with no answer
+  after that long is sent once more; the first answer wins. It cuts Infomaniak's 2-14 s tail to < 1 s.
 """
 
 from __future__ import annotations
@@ -40,6 +46,8 @@ CFG_DIR = Path(os.path.expanduser("~/.config/swissai"))
 KEERA_BASE = "https://gateway.keera.ch/api/v1"
 CSCS_BASE = "https://api.swissai.svc.cscs.ch/v1"
 KEERA_MODELS = {"deep": "apertus-v1-5-70b", "fast": "apertus-v1-5-8b"}
+INFOMANIAK_BASE = "https://api.infomaniak.com/2/ai/{product_id}/openai/v1"
+INFOMANIAK_DEEP = "swiss-ai/Apertus-v1.5-70B"
 TRANSIENT = {408, 409, 425, 429, 500, 502, 503, 504}
 
 
@@ -141,10 +149,19 @@ def default_gateways(env: dict[str, str] | None = None, cscs_rpm: float | None =
     """Gateways in failover order: explicit LLM_* env first, then Keera, then CSCS."""
     e = {**load_dotenv(), **os.environ} if env is None else env
     gws: list[Gateway] = []
+    if not e.get("LLM_BASE_URL") and e.get("INFOMANIAK_API_KEY") and e.get("INFOMANIAK_PRODUCT_ID"):
+        # the team .env names only the Infomaniak key and product: build the LLM_* settings from them
+        e = {**e, "LLM_BASE_URL": INFOMANIAK_BASE.format(product_id=e["INFOMANIAK_PRODUCT_ID"]),
+             "LLM_API_KEY": e["INFOMANIAK_API_KEY"], "LLM_NAME": e.get("LLM_NAME") or INFOMANIAK_DEEP}
     if e.get("LLM_BASE_URL") and e.get("LLM_API_KEY"):
-        deep = e.get("LLM_NAME") or KEERA_MODELS["deep"]
-        gws.append(Gateway("env", e["LLM_BASE_URL"].rstrip("/"), lambda k=e["LLM_API_KEY"]: k,
-                           {"deep": deep, "fast": e.get("LLM_FAST_NAME") or KEERA_MODELS["fast"]}))
+        base = e["LLM_BASE_URL"].rstrip("/")
+        keera = "keera" in base
+        name = "infomaniak" if "infomaniak" in base else "keera" if keera else "env"
+        deep = e.get("LLM_NAME") or (KEERA_MODELS["deep"] if keera else INFOMANIAK_DEEP if name == "infomaniak" else "")
+        # an 8B only where one is known to exist: a Keera model name sent to another gateway would just fail
+        fast = e.get("LLM_FAST_NAME") or (KEERA_MODELS["fast"] if keera else "")
+        gws.append(Gateway(name, base, lambda k=e["LLM_API_KEY"]: k, {"deep": deep, "fast": fast},
+                           max_concurrency=int(e.get("LLM_MAX_CONC", "16"))))
     keera_base = _read_cfg("base_url_2") or KEERA_BASE
     if not gws or gws[0].base_url != keera_base.rstrip("/"):
         gws.append(Gateway("keera", keera_base.rstrip("/"), lambda: _read_cfg("api_key_2"), dict(KEERA_MODELS),
@@ -171,12 +188,26 @@ class GatewayLLM:
 
     def __init__(self, gateways: list[Gateway] | None = None, *, timeout: float = 60.0, retries: int = 4,
                  backoff_base: float = 1.0, transport: httpx.AsyncBaseTransport | None = None,
-                 keepalive_s: float = 20.0):
+                 keepalive_s: float = 20.0, hedge_after_s: float | None = None):
         self.gateways = gateways if gateways is not None else default_gateways()
         self.timeout = timeout
         self.retries = retries
         self.backoff_base = backoff_base
         self.keepalive_s = keepalive_s
+        # Hedging: if a non-streamed chat has no answer after this many seconds, send the same request once more
+        # and take whichever answers first (the other is cancelled). Env LLM_HEDGE_S sets it (0 = off).
+        # Default: 1.0 s when the primary gateway is Infomaniak, else off. Measured there on 4 Dec, 10 official
+        # questions x 2 runs each: unhedged, turns of 2-14 s on ~3 of 10 questions; hedged at 1.0 s, worst 0.75 s.
+        if hedge_after_s is None:
+            env_hedge = os.environ.get("LLM_HEDGE_S")
+            try:
+                hedge_after_s = float(env_hedge) if env_hedge else None
+            except ValueError:
+                hedge_after_s = None
+            if hedge_after_s is None and self.gateways and self.gateways[0].name == "infomaniak":
+                hedge_after_s = 1.0
+        self.hedge_after_s = hedge_after_s if hedge_after_s and hedge_after_s > 0 else None
+        self.hedges = 0  # how often a second request was sent
         self._transport = transport
         self._client: httpx.AsyncClient | None = None  # own client only with a test transport
         self._discovered = False
@@ -261,6 +292,32 @@ class GatewayLLM:
 
     # -- public API ---------------------------------------------------------------------------
     async def chat(self, route: str, messages: list[dict[str, Any]], **opts: Any) -> dict[str, Any]:
+        if self.hedge_after_s is None:
+            return await self._chat_once(route, messages, **opts)
+        first = asyncio.ensure_future(self._chat_once(route, messages, **opts))
+        tasks = {first}
+        try:
+            done, _ = await asyncio.wait(tasks, timeout=self.hedge_after_s)
+            if not done:
+                self.hedges += 1
+                tasks.add(asyncio.ensure_future(self._chat_once(route, messages, **opts)))
+            error: BaseException | None = None
+            while tasks:
+                done, tasks = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+                for t in done:
+                    if t.exception() is None:
+                        d = t.result()
+                        if t is not first:
+                            d["_hedged"] = True
+                        return d
+                    error = t.exception()
+            assert error is not None
+            raise error
+        finally:
+            for t in tasks:
+                t.cancel()
+
+    async def _chat_once(self, route: str, messages: list[dict[str, Any]], **opts: Any) -> dict[str, Any]:
         await self._discover()
         attempts: list[dict] = []
         last_status: int | None = None

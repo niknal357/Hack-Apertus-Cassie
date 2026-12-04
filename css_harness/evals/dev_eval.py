@@ -26,7 +26,7 @@ from typing import Any
 from css_contract import SessionConfig, SessionStart
 
 from css_harness import create_session
-from css_harness.dev import FixedClock, GatewayLLM, NoLLM, ask, make_deps
+from css_harness.dev import FixedClock, NoLLM, _client, ask, make_deps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -104,7 +104,7 @@ async def main(args: argparse.Namespace) -> None:
     cases = load(args.set)
     if args.ids:
         cases = [c for c in cases if c["id"] in args.ids.split(",")]
-    llm = NoLLM() if args.rules else GatewayLLM()
+    llm = NoLLM() if args.rules else _client(args.client)
     options = {"ack_ms": 0, "reader": not args.rules}
     if args.guard:
         options["guard"] = args.guard
@@ -152,6 +152,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", default="all", choices=["all", "arch", "guard", "official"])
     ap.add_argument("--rules", action="store_true")
+    ap.add_argument("--client", default="auto", choices=["auto", "deps", "stdlib"])
     ap.add_argument("--guard", default=None, choices=["70b", "8b", "both"], help="session option guard (default: the harness default)")
     ap.add_argument("--runs", type=int, default=1)
     ap.add_argument("--workers", type=int, default=8)

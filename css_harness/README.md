@@ -23,6 +23,8 @@ python -m css_harness.evals.dev_eval            # 119 labelled dev cases, scored
 uv run --no-project --with pytest python -m pytest css_harness/tests -q
 ```
 
+**Infomaniak (team gateway):** `set -a; . /path/to/.env; set +a` with `INFOMANIAK_API_KEY` and `INFOMANIAK_PRODUCT_ID`, then `python -m css_harness.dev --official --warm` (needs `httpx`, e.g. `uv run --no-project --with httpx ...`). Infomaniak serves `swiss-ai/Apertus-v1.5-70B` but no Apertus 8B, so the guard runs as `"70b"` there; calls are hedged after 1.0 s (see `css_deps/llm.py`).
+
 `css_harness.dev` holds a small real `Deps` for trying things by hand (gateway client, eight source cards, two synthetic profiles). It reads the gateway key from `LLM_API_KEY` or `~/.config/swissai/`. The harness itself reads nothing from the environment; it only uses `deps`.
 
 ## How a turn works

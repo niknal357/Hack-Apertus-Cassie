@@ -126,3 +126,38 @@ def test_shared_client_is_reused_across_instances():
 def test_has_route():
     llm = GatewayLLM([Gateway("x", "https://x.test/v1", lambda: "k", {"deep": "m70", "fast": ""})])
     assert llm.has_route("deep") and not llm.has_route("fast") and not llm.has_route("other")
+
+
+def test_infomaniak_from_team_env_and_llm_env():
+    from css_deps.llm import default_gateways
+    gws = default_gateways({"INFOMANIAK_API_KEY": "sekrit-key", "INFOMANIAK_PRODUCT_ID": "123"})
+    g = gws[0]
+    assert g.name == "infomaniak" and g.base_url == "https://api.infomaniak.com/2/ai/123/openai/v1"
+    assert g.models == {"deep": "swiss-ai/Apertus-v1.5-70B", "fast": ""} and g.key_fn() == "sekrit-key"
+    assert "sekrit" not in repr(g)  # the key is behind a function, never in the repr
+    gws = default_gateways({"LLM_BASE_URL": "https://api.infomaniak.com/2/ai/9/openai/v1/", "LLM_API_KEY": "k",
+                            "LLM_NAME": "swiss-ai/Apertus-v1.5-70B", "LLM_FAST_NAME": "mistralai/Ministral-3-14B-Instruct-2512"})
+    assert gws[0].base_url.endswith("/openai/v1") and gws[0].models["fast"].startswith("mistralai/")
+    gws = default_gateways({"LLM_BASE_URL": "https://gateway.keera.ch/api/v1", "LLM_API_KEY": "k"})
+    assert gws[0].name == "keera" and gws[0].models == {"deep": "apertus-v1-5-70b", "fast": "apertus-v1-5-8b"}
+
+
+def test_hedged_chat_takes_the_faster_copy():
+    n = {"calls": 0}
+
+    async def handler(req: httpx.Request):
+        n["calls"] += 1
+        if n["calls"] == 1:
+            await asyncio.sleep(1.0)  # the first copy hangs
+        return httpx.Response(200, json={"choices": [{"message": {"content": f"copy{n['calls']}"}}]})
+
+    async def go():
+        llm = GatewayLLM([_gw("keera", "https://keera.test/v1")], transport=httpx.MockTransport(handler),
+                         hedge_after_s=0.05)
+        t0 = asyncio.get_running_loop().time()
+        r = await llm.chat("deep", [{"role": "user", "content": "hi"}])
+        dt = asyncio.get_running_loop().time() - t0
+        await llm.aclose()
+        return r, dt, llm.hedges
+    r, dt, hedges = asyncio.run(go())
+    assert r["choices"][0]["message"]["content"] == "copy2" and r["_hedged"] and hedges == 1 and dt < 0.5
