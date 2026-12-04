@@ -41,3 +41,19 @@ Use open-weights speech recognition and evaluate critical amounts, negation and 
 
 For dialect output, give the translator explicit dialect examples, preserve all amounts and keep the sourced Standard German text available. The Bernese pronunciation map renders `Franchise` as `Franschiise` at the speech-synthesis boundary. Native-speaker review is needed for dialect quality.
 
+## TTS decision (2026-12-04): Piper SwissDial
+**Runtime TTS = [`d41k4n/piper-swissdial`](https://huggingface.co/d41k4n/piper-swissdial)**: the only ready-made open-weights TTS covering all 8 SwissDial dialects. Input is dialect text from Apertus.
+
+| Dialect | Voice file (`de/de_CH/<voice>/medium/`) |
+|---|---|
+| Aargau | `de_CH-swissdial_ag-medium.onnx` |
+| Bern | `de_CH-swissdial_be-medium.onnx` |
+| Basel | `de_CH-swissdial_bs-medium.onnx` |
+| Graubünden | `de_CH-swissdial_gr-medium.onnx` |
+| Luzern / Innerschweiz | `de_CH-swissdial_lu-medium.onnx` |
+| St. Gallen | `de_CH-swissdial_sg-medium.onnx` |
+| Wallis | `de_CH-swissdial_vs-medium.onnx` |
+| Zürich | `de_CH-swissdial_zh-medium.onnx` |
+
+- **Licence: CC-BY-NC-4.0.** Allowed by the hackathon rules (open weights, self-hostable), but must be flagged as non-commercial in the technical report (rule 6).
+- **Alternatives considered (none has released Swiss German weights):** Kyutai Pocket TTS (CC BY 4.0, Standard German, ~100M params, CPU), Qwen3-TTS (Apache-2.0; FHNW showed a Züridüütsch fine-tune), Chatterbox (MIT), XTTS-v2 (non-commercial; ZHAW Interspeech 2025 paper, weights not released). These are the fine-tune path for a commercially clean production voice: SwissDial is research-only, so train on STT4SG-350 (check its SwissNLP licence) or own recordings.
