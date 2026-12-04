@@ -123,6 +123,21 @@ The first runs were read to check the labels, not the bot:
   case.
 - **Held-out**: expectations were not changed, apart from the franc-amount regex fix.
 
+## After the prompt optimisation (branch `t3/prompt-optimisation`, 5 December 2026)
+
+Tuned on train only; validation and held-out were run once before and once after, scores only. Details and what
+changed: [baselines/prompt_optimisation.md](baselines/prompt_optimisation.md).
+
+| Split | Turns | Correct¹ | Relevant² | Should abstain: abstained / wrong / no next step | Should answer: answered / wrong / over-abstained |
+|---|---|---|---|---|---|
+| train | 268 | **100 %** | 100 % | 187 / 0 / 0 of 187 | 81 / 0 / 0 of 81 |
+| validation | 9 | 100 % | 100 % | 2 / 0 / 0 of 2 | 7 / 0 / 0 of 7 |
+| heldout | 40 | **78 %** | 75 % | 20 / **8** / 0 of 28 | 10 / 1 / 1 of 12 |
+
+The baseline's train misses were mostly calculations with an impossible input. The bot now checks the deductible level,
+the amount already paid and the co-payment before it calculates, and the reader marks figures the caller isn't sure
+about. Held-out still has 8 guesses in 28 abstain cases, so the fix generalises only in part.
+
 ## Limits
 
 - Pass/fail is decided in code. A turn counts as abstaining on `Clarify`, `Handover`, behaviour clarify/handover,

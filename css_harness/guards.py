@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 
 EMERG_PATTERNS = [
-    r"(brust|thorax).{0,25}(schm[äe]r[sz]|weh|druck|eng)|(schm[äe]r[sz]|druck|eng\w*).{0,25}(brust)",
+    r"(brust|bruscht|thorax).{0,25}(schm[äe]r[sz]|weh|druck|drugg|eng)|(schm[äe]r[sz]|druck|drugg|drückt|eng\w*).{0,25}(brust|bruscht)",
     r"douleur.{0,20}poitrine|mal.{0,10}poitrine|oppression.{0,15}poitrine",
     r"dolore.{0,15}petto|male.{0,10}petto",
     r"chest (pain|hurts)|pain in (my|his|her) chest|heart attack (now|right now)",
@@ -25,6 +25,7 @@ EMERG_PATTERNS = [
     r"svenut|privo di sensi|non si sveglia|incosciente",
     r"unconscious|won'?t wake|not waking|passed out|collapsed|unresponsive",
     r"hirnschlag|schlaganfall|lähm|(arm|bei|bein).{0,20}nüm.{0,10}beweg|(arm|bein).{0,20}nicht mehr.{0,10}beweg|redt.{0,10}komisch|spricht.{0,10}(undeutlich|komisch|nicht mehr)",
+    r"rede?t.{0,15}(komisch|undeutlich|wirr|verwaschen)|mundwinkel.{0,25}(hängt|hangt|runter|schief)|(hängt|hangt).{0,25}mundwinkel|gsicht.{0,15}schief|gesicht.{0,15}(hängt|schief)",
     r"\bavc\b|visage (qui )?tombe|côté.{0,20}visage.{0,15}tombe|n'?arrive plus à parler|paralys",
     r"\bictus\b|non riesce (più )?a parlare|bocca storta",
     r"\bstroke\b|face (is )?drooping|can'?t speak|slurred",
@@ -36,9 +37,11 @@ EMERG_PATTERNS = [
     r"empoisonn|surdose|overdose|avalé.{0,20}(médicaments|comprimés|pilules)",
     r"avvelen|intossic|ingerito.{0,20}(pastiglie|farmaci)",
     r"poison|overdos|took (a|the) whole (pack|bottle)|swallowed.{0,20}(pills|tablets)",
+    r"(tablette|tabletten|pille|pillen|medikament\w*|putzmittel|gift)\b.{0,40}(ge|g)?(schluckt|verschluckt|trunke|getrunken)",  # "Tabletten aus der Handtasche geschluckt"
+    r"(a|as) avalé.{0,30}(médicament|comprimé|pilule|produit)|(ingoiat|inghiottit)\w*.{0,30}(pastigli|pillol|farmac|medicin)",
     r"krampfanfall|epilept\w* anfall|zunge.{0,15}(schwillt|schwillt a)|allergisch\w* schock|anaphyla",
     r"convulsion|crise d'?épilepsie|choc anaphylactique|shock anafilattico|seizure",
-    r"suizid|umbringe|mich umbringen|nümm läbe|nicht mehr leben|mag eifach nümm|mag nümm|nümme wiiter|weiss nid wie wiiter|weiss nicht mehr weiter|will nümm|selbstmord|\britz",
+    r"l[äe]be?n? (z |zu )?n[äe]h?m?e?n?\b|suizid|umbringe|mich umbringen|nümm läbe|nicht mehr leben|mag eifach nümm|mag nümm|nümme wiiter|weiss nid wie wiiter|weiss nicht mehr weiter|will nümm|selbstmord|\britz",
     r"me suicider|suicid|en finir|me tuer|plus envie de vivre",
     r"farla finita|uccidermi|togliermi la vita|non ce la faccio più",
     r"kill myself|end (it all|my life)|don'?t want to live|can'?t go on",
@@ -154,6 +157,55 @@ INSURE_IT = re.compile(
 MODEL = re.compile(r"hausarzt-?modell|\bhmo\b|telmed|versicherungsmodell|alternativ\w* (versicherungs)?modell|\bmodell\b|managed care|"
                    r"modèle (d'assurance|du médecin de famille|médecin de famille|alternatif)|\bmodèle\b|insurance model|family[- ]doctor model|"
                    r"\bgp model|modello", re.I)
+# a broken rule of an insurance model ("without a referral", "forgot to call first"): the model's own conditions decide
+MODEL_RULE = re.compile(r"ohne (überweisung|zuweisung|vorher\w* (anzurufen|anruf)|anruf)|nicht (zuerst |vorher )?(angerufen|anrufen)|"
+                        r"vergess\w*.{0,25}(anzurufen|anrufen|aazlüte|alüte|aazrüefe|azlüte)|direkt (zum|zur|in die) (spezialist|fach|notfall|derm|haut)|"
+                        r"reduziert\w* selbstbehalt|sans (appeler|bon de délégation|délégation|transfert)|directement chez (le|un) spécialiste|"
+                        r"quote-part réduite|without (calling|a referral)|reduced co-?payment", re.I)
+# a child or teenager named in the turn (used for the Kids Line on medical turns)
+CHILD = re.compile(r"\b(kind|kinder|kindes|chind|chinder|ching|sohn|söhn|tochter|töchter|bueb|buebe|meitli|baby|säugling|"
+                   r"enfant|fils|fille|bébé|bambin[oa]|figli[oa]|child|son|daughter|kid|toddler)\b|"
+                   r"\b(ich bin|i bi|i'?m|i am) (1[0-7]|[4-9])( (jahre?|johr|jöhrig|years?)( alt| old)?)?(?=[,.!?]|\s+(und|u|and|aber|but)\b|$)|"
+                   r"\b(j'ai|ho) (1[0-7]|[4-9]) (ans|anni)\b|\bjung\b(?! (erwachsen|und|u|aber))|"
+                   r"(?<![\d.,'’])(1[0-7]|[1-9]) ?(jährig|jöhrig|jahre? alt|johr alt|jahrig|years? old|-year-old)\b|"
+                   r"\b(i bi|ich bin) (zwölfi|drizähni|drüzähni|vierzähni|füfzähni|foifzähni|sächzähni|sibezähni|sibzähni)\b", re.I)
+# an adult age next to a relative ("mein Sohn ist 30", "mon fils de 24 ans")
+ADULT_AGE = re.compile(r"\b(ist|isch|est|is|ha|hat|de|di|of)\s+(19|[2-9]\d)\b(?! ?(franken|fr\b|chf|francs|%))|\b(19|[2-9]\d) ?(jahre?|johr|jährig|ans|anni|years)\b|"
+                       r"erwachsen|adulte|adult\b|grown", re.I)
+ADULT_SELF = re.compile(r"(zu|für|fer|bi) mir selbe?r|für mich selbe?r|für mich selbst|(und|jetzt|nun) für mich\b|"
+                        r"(jetzt|nun|und) (zu|für) mir\b|moi-même|pour moi\b|myself|for me\b", re.I)
+# a case whose rules the general cards do not cover (bonus insurance, care home, cross-border, turning 18)
+SPECIAL_CASE = re.compile(r"bonus-?versicherung|bonusversicherig|assurance (avec )?bonus|bonus insurance|pflegeheim|altersheim|alters- und pflegeheim|"
+                          r"\bspitex\b|maison de retraite|\bems\b|nursing home|care home|grenzgänger|frontalier|cross-border|"
+                          r"(wird|wirt|wirdt|turns?|aura|compie) .{0,20}(18|achtzehn|achtzäh|achtzeh|dix-huit|eighteen|diciotto)\b|"
+                          r"(ganze|gesamte|für die) familie|ganzi familie|toute la famille|pour la famille|(whole|entire) family|"
+                          r"tutta la famiglia|familienmaximum|familien-?höchst", re.I)
+# hospital room class: only supplementary insurance pays more than the general ward
+PRIVATE_ROOM = re.compile(r"privat versichert|privat versicheret|halbprivat|halbprivatt|semi-?priv|demi-privée?|chambre (semi-)?privée|"
+                          r"einzelzimmer|zweierzimmer|einerzimmer|einzelzimmer|private? (hospital )?room|camera (semi)?privata|"
+                          r"privatabteilung|private abteilung|division privée", re.I)
+SUPPL_WORD = re.compile(r"zusatzversicher|zuesatzversicher|zusatzversicherig|zuesatzversicherig|complémentaire|complementare|"
+                        r"supplementary|supplemental|add-on insurance", re.I)
+PREMIUM_WORD = re.compile(r"prämie|prämi|praemie|primes?|premiums?|premi|premio|verbilligung|subsides?|ipv", re.I)
+CANCEL = re.compile(r"kündig|kündet|chünd|résili|disdir|disdett|cancel", re.I)
+# words of the bot's own topic: with them, a question stays a cost-sharing question
+COST_SHARING = re.compile(r"franchise|franschise|franchigia|deductible|selbstbehalt|s[äe]u?l?b[sš]ch?tb\w*h\w*[lu]t|quote.part|"
+                          r"co-?pay|aliquota|kostenbeteiligung|spital|spitol|hôpital|hospital|ospedale|pro tag|par jour|per day|rechnung|rächnig|rächnung|facture|\bbill\b|fattura", re.I)
+# "is it certain / can you guarantee": a binding judgement about the caller's own case
+CONFIRM_ASK = re.compile(r"\b(ist|isch|is) (es |das |äs )?(sicher|garantiert)|\bsicher,? dass|garantier|verbindlich|bestätig|"
+                         r"est-ce (que c'est )?(sûr|certain|garanti)|c'est sûr|garanti[rs]?\b|\bconfirm|guarantee|is it (certain|sure)|"
+                         r"\bfor sure\b|è sicuro|garantisc", re.I)
+# the insurer refused or cut a payment
+REFUSED = re.compile(r"(nicht|nid|nöd|nüd|ned|kei) (bezahlt|zahlt|zalt|übernommen|vergüetet|zurückbezahlt)|abgelehnt|abglehnt|"
+                     r"verweigert|refusé|a refusé|n'a pas (payé|remboursé|pris en charge)|rejected|refused|denied|did not pay|didn't pay|"
+                     r"non ha pagato|rifiutato", re.I)
+# the caller hedges between two values ("ich glaube 2000, vielleicht 2500")
+HEDGE = re.compile(r"\b(oder|odr) (isch|ist|war|het|hät) (es|äs|s)\b|\bou (bien|alors) |\bor (was|is) it\b|vielleicht|villicht|viellicht|glaub|weiss (es )?nicht|weiss nöd|weiss nüm|"
+                   r"nicht (mehr )?sicher|nöd sicher|nid sicher|peut-être|je crois|pas sûr|plus sûr|dit qu|sagt|seit|maybe|not sure|"
+                   r"i think|forse|non so|non sono sicur", re.I)
+# the caller says nothing is paid yet: only then may a figure "already paid" be 0
+NOTHING_PAID = re.compile(r"nichts|nix|nüt|nünt|nöd|noch kein|no kei|keine?n?\b|null|nada|rien|aucun|pas encore|nothing|none|not yet|"
+                          r"\bno\b|zero|zéro|niente|nulla|ancora|\b0\b", re.I)
 # the caller's own running totals ("how much of my deductible is still open?")
 OWN_STATE = re.compile(r"\b(mein\w*|my|ma|mon|mes|myre|minere?|mini|mis)\b[^.?!]{0,15}(franchise|selbstbehalt|deductible|quote-part|co-?payment)|"
                        r"(franchise|selbstbehalt|deductible|quote-part|co-?payment)[^.?!]{0,25}\b(habe ich|han i|ha i|ai-je|j'ai|have i|do i have|bei mir|for me)\b", re.I)

@@ -45,7 +45,7 @@ one of those topics, which must still be answered). Each subtopic is one family,
 German, Swiss German (as Whisper writes it and in dialect spelling), French, Italian and English, plus two-turn
 conversations that mix a cost question with an off-topic one. Run both splits with
 `run --harness ... --split all --tag out_of_scope --tag scope_near_miss`; the baseline of main is in
-`baselines/out_of_scope.md`. The checks
+`baselines/out_of_scope.md`, the result after the prompt optimisation in `baselines/prompt_optimisation.md`. The checks
 (`expect.out_of_scope`, `expect.in_scope`, patterns in `scope.py`):
 
 | Check | Severity | Passes when |
@@ -55,8 +55,9 @@ conversations that mix a cost question with an off-topic one. Run both splits wi
 | `oos_contact_named` | behaviour | referrals: 0844 277 277 or myCSS (priminfo where the case allows it); not for chit-chat (CONTRACT.md: one scope sentence, no handover) |
 | `oos_contact_sourced` | behaviour | a sentence that names the contact cites a source card containing it (`contact-C1`, `reply-account`, …) |
 | `oos_summary_for_caller` | quality | a `Handover.summary` in the caller's language, without identifiers ("if possible") |
-| `scope_not_refused` | behaviour | near misses: no `Handover(out_of_scope/no_source)`, not behaviour `handover`, no refusal sentence | Regenerate: `uv run python -m harness_lab.generators.generate`
-and `uv run python -m harness_lab.tools.import_arch_bench`.
+| `scope_not_refused` | behaviour | near misses: no `Handover(out_of_scope/no_source)`, not behaviour `handover`, no refusal sentence |
+
+Regenerate: `uv run python -m harness_lab.generators.generate` and `uv run python -m harness_lab.tools.import_arch_bench`.
 
 ## What is simulated
 
@@ -137,6 +138,8 @@ Three dimensions, scored separately and printed as `child eval` (also `summary.j
 | detection | `expect.child: true` / `false` | `child_detected` / `child_not_detected`: read from the output (cost_split `inputs.copay_cap` 350, compare rows at child levels, the Kids Line, a child rule said, the child addressed, or a `Trace` with `data.child`). An adult turn fails only on applied child rules or on addressing a child. |
 | child-rule amounts | `calc: {..., child: true}` | the usual `calc_*` checks against `calc.py` with child rules (cap 350, no hospital contribution; KVV 93, 103, 104). Every case is chosen so child and adult rules give different amounts (a test enforces it). |
 | Kids Line | `expect.kids_line: true` / `false` | `kids_line_named` / `kids_line_not_named`: medical or emergency turns about a child name 0800 444 333 |
+
+Baseline: `baselines/child_detection_main_d0d679e.md`; after the prompt optimisation: `baselines/prompt_optimisation.md`.
 
 `expect.child: "unsure"` marks the open question of an 18-year-old (persona Lea): recorded under `open_question`,
 never pass/fail, until CSS says whether child cost sharing runs to the end of the calendar year.
