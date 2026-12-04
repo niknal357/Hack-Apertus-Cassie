@@ -48,7 +48,7 @@ Fillers are not answer text: no captions, not counted in `spoken_ms`, never repo
 
 ## Speaking
 
-The server sends the answer one sentence at a time (`say`), each with its audio: WAV from the dialect voice (harness engine) or MP3 from ElevenLabs (legacy engine), or WAV from css-tts in the connection's dialect (legacy engine with `TTS=css-tts`). The browser decodes them and plays them in order. The captions show `text`, what is spoken (dialect with the harness engine), timed from the length of each sentence's audio: every word gets its moment in proportion to its length, and the current word is highlighted. The Standard German `text_de` of the sentence being spoken is kept in `captionTextDe`. If a sentence arrives without audio (text-to-speech failed), the captions still run.
+The server sends the answer one sentence at a time (`say`), each with its audio: WAV from css-tts in the connection's dialect (or from Piper, harness engine), or MP3 from ElevenLabs (legacy engine with `TTS=elevenlabs`). The browser decodes them and plays them in order. The captions show `text`, what is spoken (dialect with the harness engine), timed from the length of each sentence's audio: every word gets its moment in proportion to its length, and the current word is highlighted. The Standard German `text_de` of the sentence being spoken is kept in `captionTextDe`. If a sentence arrives without audio (text-to-speech failed), the captions still run.
 
 For every sentence the browser reports `playback {turn, seq, kind}` when it starts, ends or is cut, so the engine knows what the caller really heard.
 

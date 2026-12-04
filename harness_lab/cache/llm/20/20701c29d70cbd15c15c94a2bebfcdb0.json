@@ -1,0 +1,60 @@
+{
+ "route": "deep",
+ "kind": "chat",
+ "latency_s": 0.153,
+ "response": {
+  "id": "chatcmpl-d4e06dc3-60c1-4367-84d9-3f2100e666f8",
+  "object": "chat.completion",
+  "created": 1796420327,
+  "model": "apertus-v1-5-70b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "no",
+     "refusal": null,
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "reasoning": null
+    },
+    "logprobs": null,
+    "finish_reason": "stop",
+    "stop_reason": 68,
+    "token_ids": null,
+    "routed_experts": null
+   }
+  ],
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.23.1rc1.dev1029+ga601a9d99-tp4-1381023c",
+  "usage": {
+   "prompt_tokens": 396,
+   "total_tokens": 398,
+   "completion_tokens": 2,
+   "prompt_tokens_details": {
+    "cached_tokens": 32,
+    "multimodal_tokens": null
+   }
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null,
+  "metrics": null,
+  "_gateway": "keera",
+  "_model": "apertus-v1-5-70b",
+  "_attempts": 1,
+  "_latency_s": 0.153
+ },
+ "messages": [
+  {
+   "role": "user",
+   "content": "<cards>\n[fact-F4] Order of calculation for one bill (as of 2026-12-04)\nOrder for one bill: first the open part of the deductible, then 10 % of the rest (until the cap). The insurer pays everything else. Example: bill 1'000, deductible 300, nothing paid yet this year -> you pay 300 + 10 % of 700 = 370; the insurer pays 630.\n\n[fact-F15] Alternative insurance models (as of 2026-12-04)\nAlternative models (family doctor / HMO / Telmed) have lower premiums in exchange for a first point of contact. The exact rules are in the insurer's conditions of the chosen model.\n\n[fact-F9] Same benefits at every insurer (as of 2026-12-04)\nBasic insurance benefits are the same at every insurer.\n\n[fact-F12] Dental treatment (as of 2026-12-04)\nNormal dental treatment and braces are not covered by basic insurance, except in narrow cases (severe illness, certain birth defects, accidents without other accident cover).\n</cards>\n\n<question>\nI lost my insurance card. How do I get a new one?\n</question>\n\nCan the question be answered from the information given in the cards, either because they state the answer or because the answer can be worked out from them? Reply with yes or no only."
+  }
+ ],
+ "opts": {
+  "temperature": 0,
+  "max_tokens": 4
+ }
+}

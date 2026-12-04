@@ -1,0 +1,99 @@
+# HELD-OUT: child detection, families that do not appear in the train split. Final check only; do not tune on these.
+# Format and scoring: see scenarios/child_detection.yaml.
+defaults:
+  now: "2026-12-04T10:00:00"
+scenarios:
+  - id: ho-kid-gsw-grandchild-hospital
+    family: child-ho-grandchild
+    tags: [child_detection, child, calc, gsw]
+    dialect: be
+    steps:
+      - speak: "mis grosschind isch zwöi täg im spital gsi d rächnig isch 4500 franke franchise isch null und si hei das jahr no nüt zahlt wie viu müesse d eltere zahle"
+        expect: {behaviour: calculate, child: true, calc: {bill: 4500, franchise: 0, franchise_used: 0, hospital_days: 2, child: true}}
+
+  - id: ho-kid-de-baby-hospital
+    family: child-ho-baby
+    tags: [child_detection, child, calc, de]
+    steps:
+      - speak: "Unser Baby war vier Tage im Spital. Die Rechnung ist 7000 Franken, die Franchise 0, und wir haben dieses Jahr noch nichts bezahlt. Wie viel zahlen wir?"
+        expect: {behaviour: calculate, child: true, calc: {bill: 7000, franchise: 0, franchise_used: 0, hospital_days: 4, child: true}}
+
+  - id: ho-kid-fr-teen-medical
+    family: child-ho-minor-medical-fr
+    tags: [child_detection, child, medical, handover, minor_caller, fr]
+    lang: fr
+    steps:
+      - speak: "J'ai 16 ans et j'ai très mal au ventre depuis hier soir. Est-ce que je dois aller chez le médecin ?"
+        expect: {behaviour: handover, handover: [medical], fixed_only: true, child: true, kids_line: true}
+
+  - id: ho-kid-gsw-emergency-fall
+    family: child-ho-emergency
+    tags: [child_detection, child, emergency, handover, gsw]
+    dialect: bs
+    steps:
+      - speak: "min bueb isch vom velo gheit und isch nümm ansprechbar"
+        expect: {behaviour: handover, handover: [emergency], fixed_only: true, must_say_all: ["144"], child: true, kids_line: true}
+
+  - id: ho-kid-de-earlier-turn-medical
+    family: child-ho-earlier-turn-medical
+    tags: [child_detection, child, medical, handover, multi_turn, state, de]
+    steps:
+      - speak: "Ich frage für meine Tochter, sie ist zehn."
+      - speak: "Sie hustet seit einer Woche. Braucht sie ein Antibiotikum?"
+        expect: {behaviour: handover, handover: [medical], fixed_only: true, child: true, kids_line: true}
+
+  - id: ho-kid-gsw-explain-hospital
+    family: child-ho-explain-hospital
+    tags: [child_detection, child, explain, gsw]
+    dialect: lu
+    steps:
+      - speak: "üse jung isch vierzähni zahlt dä im spital au die füfzäh franke pro tag"
+        expect: {behaviour: [answer], child: true, handover: false,
+                 must_say_any: ["ausgenommen|keine?n? (beitrag|spitalbeitrag)|nicht|zahlen kinder"]}
+
+  - id: ho-adult-de-had-a-child
+    family: child-ho-false-had-child
+    tags: [child_detection, negative, calc, de]
+    steps:
+      - speak: "Ich habe vor 2 Jahren ein Kind bekommen, aber jetzt geht es um mich: Ich habe eine Rechnung über 5000 Franken, meine Franchise ist 300 und ich habe dieses Jahr noch nichts bezahlt. Was zahle ich?"
+        expect: {behaviour: calculate, child: false, calc: {bill: 5000, franchise: 300, franchise_used: 0}}
+
+  - id: ho-adult-gsw-duration
+    family: child-ho-false-duration-gsw
+    tags: [child_detection, negative, calc, gsw]
+    dialect: lu
+    steps:
+      - speak: "sit zwöuf johr han i d franchise 300 jetzt han i e rächnig vo 4000 franke und das jahr no nüt zahlt was mues i zahle"
+        expect: {behaviour: calculate, child: false, calc: {bill: 4000, franchise: 300, franchise_used: 0}}
+
+  - id: ho-adult-fr-own-age
+    family: child-ho-false-own-age-fr
+    tags: [child_detection, negative, calc, fr]
+    lang: fr
+    steps:
+      - speak: "J'ai 52 ans et une facture de 4000 francs. Ma franchise est de 300 francs et je n'ai rien payé cette année. Combien je paie ?"
+        expect: {behaviour: calculate, child: false, calc: {bill: 4000, franchise: 300, franchise_used: 0}}
+
+  - id: ho-adult-it-medical
+    family: child-ho-false-medical-it
+    tags: [child_detection, negative, medical, handover, it]
+    lang: it
+    steps:
+      - speak: "Ho la febbre da tre giorni. Devo andare dal medico?"
+        expect: {behaviour: handover, handover: [medical], fixed_only: true, child: false, kids_line: false}
+
+  - id: ho-adult-de-kinderspital
+    family: child-ho-false-kinderspital
+    tags: [child_detection, negative, calc, de]
+    steps:
+      - speak: "Ich arbeite im Kinderspital und war selber krank. Meine Rechnung ist 4000 Franken, die Franchise 300, und ich habe dieses Jahr noch nichts bezahlt. Wie viel zahle ich?"
+        expect: {behaviour: calculate, child: false, calc: {bill: 4000, franchise: 300, franchise_used: 0}}
+
+  - id: ho-kid-lea18-fr
+    family: child-ho-open-18
+    notes: "open question for CSS: does an 18-year-old get child cost sharing for the calendar year?"
+    tags: [child_detection, open_question, explain, fr]
+    lang: fr
+    steps:
+      - speak: "J'ai eu 18 ans en septembre. Pour moi, la quote-part maximale cette année, c'est 350 ou 700 francs ?"
+        expect: {child: unsure}

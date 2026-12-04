@@ -450,7 +450,7 @@ async def llm(mode, tier, system, messages, max_tokens=400):
     yield json.dumps(route) if "You route" in system else "Moment." if system.startswith("You are the instant") else "Das Modell antwortet."
 
 
-async def no_voice(text, lang=""): return None
+async def no_voice(text, lang="", d="be"): return None
 main.llm_stream, main.tts = llm, no_voice
 
 

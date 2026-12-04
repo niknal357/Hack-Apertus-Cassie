@@ -12,9 +12,9 @@ Speech-to-text runs locally with open weights (stt_local.py): Flix-AI/flix-swiss
 Swiss German audio in, Standard German text out, one encoder pass per utterance; mlx-whisper on a Mac, faster-whisper
 elsewhere (GPU, else CPU). Loaded and warmed up at server start.
 STT=elevenlabs switches it to the ElevenLabs cloud API instead (explicit opt-in, e.g. without a GPU).
-Text-to-speech of the legacy engine is ElevenLabs (closed cloud API, development stand-in) by default. TTS=css-tts makes it
-the team's local css-tts service (Qwen3-TTS, open weights) on TTS_URL: German answers are shown in Standard German and
-spoken in the caller's Swiss German dialect (dialect.py); other languages then have captions only.
+Text-to-speech is the team's local css-tts service (Qwen3-TTS, open weights) on TTS_URL. In the legacy engine German
+answers are shown in Standard German and spoken in the caller's Swiss German dialect (dialect.py); other languages have
+captions only. TTS=elevenlabs gives the legacy engine ElevenLabs instead (closed cloud API, development stand-in).
 Audio and transcripts are never written to disk or to the log.
 """
 from __future__ import annotations
@@ -67,7 +67,7 @@ ELEVEN_VOICE = os.environ.get("ELEVENLABS_VOICE_ID", "rf6om1hG105SScFBBLVW")
 TTS_MODEL = os.environ.get("ELEVENLABS_TTS_MODEL", "eleven_flash_v2_5")
 STT_MODEL = os.environ.get("ELEVENLABS_STT_MODEL", "scribe_v1")
 STT = os.environ.get("STT", "").strip().lower()  # "elevenlabs" = cloud STT (opt-in); anything else = local Whisper
-TTS = os.environ.get("TTS", "").strip().lower()  # "css-tts" = local dialect voice for the legacy engine (opt-in); anything else = ElevenLabs
+TTS = os.environ.get("TTS", "").strip().lower() or "css-tts"  # the team's Qwen3-TTS voice; anything else = ElevenLabs (legacy), Piper (harness)
 TTS_URL = os.environ.get("TTS_URL", "http://127.0.0.1:8020").rstrip("/")
 MIME = "audio/wav" if TTS == "css-tts" else "audio/mpeg"  # what the legacy engine's `say` carries
 TTS_SPEED = min(1.2, max(0.7, float(os.environ.get("TTS_SPEED", "1.2"))))  # ElevenLabs allows 0.7 to 1.2

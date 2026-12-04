@@ -29,7 +29,7 @@ What runs in one turn, and where it lives:
 | With `BRIDGE_GUARD=1`: every sentence the model wrote is read for medical advice before it is spoken (and the question is classified) | the medical-advice guard with Apertus v1.5 70B | `css_guard/` |
 | Harness events to spoken dialect sentences and pictures | the bridge | `demo-one/backend/bridge.py` |
 | Standard German to the caller's dialect, numbers checked | prepared sentences, else the translator (local Apertus 1.5B + LoRA once its weights are there, else Apertus 70B over the gateway) | `translation/runtime/` |
-| Voice | Piper dialect voices; with `TTS=css-tts` the css-tts voice clone on an NVIDIA machine | `translation/runtime/`, `css-tts/` |
+| Voice | css-tts: our Qwen3-TTS voice clone on an NVIDIA machine; Piper dialect voices while it does not answer | `translation/runtime/`, `css-tts/` |
 | Pictures to orb figures | card mapping | `src/mycss-mock/projects/voicebot-element/src/app/live/cards.ts` |
 
 Not part of a running turn, by design: the test lab (`harness_lab/`), the benchmarks (`experiments/`), the training kit and data (`translation/train_gpu/`, `translation/data_gen/`, `training-data/`), the standalone harness (`harness/`) and the first demo's own screen and engine (`demo-one/frontend`, `ENGINE=legacy`), which stay available behind their switches.
@@ -41,12 +41,12 @@ Not part of a running turn, by design: the test lab (`harness_lab/`), the benchm
 | `start.sh` | **Starts the prototype** (see above). |
 | `src/mycss-mock/` | **myCSS integration mockups** (Angular + Ionic): where the voice assistant lives in the myCSS app and web portal, and the `<css-voicebot>` custom element. It is the prototype's screen; on its own (`cd src/mycss-mock && npm ci && npm start`) it is a static design prototype with a recorded welcome. |
 | `demo-one/` | **The voice service** (Python) behind the prototype: speech-to-text, the WebSocket, the bridge to the harness and the dialect voice. It began as a mobile voice-to-voice demo with its own screen (`demo-one/frontend`) and its own engine with closed stand-ins (ElevenLabs, optionally Claude); both are still there behind `FRONTEND=demo-one` and `ENGINE=legacy` and are not the submission. Start at [`demo-one/README.md`](demo-one/README.md). |
-| `technical_report.md` | Technical report in arc42 format (sections 1–12). |
+| `technical_report.md` | Technical report, in the template's sections (what it must contain: [`hackathon/partners/css/requirements/`](hackathon/partners/css/requirements/README.md)). |
 | `css_guard/` | **Medical-advice guardrail**: checks whether the question is about health (Apertus 70B classifier, run in parallel with the answer; no emergency triage) and whether each answer sentence gives medical advice (70B check), and reports violations. No keyword rules: the model decides. Detection only: the harness decides what to do about them. Stdlib, plugs into `deps.llm`. Start at [`css_guard/README.md`](css_guard/README.md). |
 | `challenge_description.md` | The CSS challenge description incl. deliverables (from the [template](https://github.com/HackApertus/basel-css)). |
 | `LICENSE` | Apache-2.0. |
 | `harness/` | Apertus agent harness: OpenAI-compatible client, tool loop, hybrid retrieval, verified extraction, evals. Apache-2.0. |
-| `hackathon/partners/css/` | CSS brief and test data notes (the brief itself is [`challenge_description.md`](challenge_description.md)), kickoff notes, official model rules, [legal rules for the bot's answers](hackathon/partners/css/legal-rules.md), speech-recognition and speech-synthesis documentation. |
+| `hackathon/partners/css/` | The [submission requirements](hackathon/partners/css/requirements/README.md) copied from the organisers, CSS brief and test data notes (the brief itself is [`challenge_description.md`](challenge_description.md)), kickoff notes, official model rules, [legal rules for the bot's answers](hackathon/partners/css/legal-rules.md), speech-recognition and speech-synthesis documentation. |
 | `hackathon/ideation/css/` | Ideation (two independent agents) and the synthesis/plan. |
 | `translation/` | **Swiss German dialect translator + dialect voice**: Apertus v1.1 1.5B/4B LoRA (Standard German ⇄ 8 dialects), synthetic data, eval, streaming runtime (chunker → translator → number guard → Piper). Start at [`translation/README.md`](translation/README.md). |
 | `hackathon/ideation/translation/` | Architecture decision for the translator (Astra + Neon proposals, synthesis). |

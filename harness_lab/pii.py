@@ -27,6 +27,9 @@ AHV_PARTIAL = re.compile(r"(?<!\d)756[\s.\-/]*\d{4}(?:[\s.\-/]*\d{1,4})?")  # pa
 IBAN = re.compile(r"\bCH\s?\d{2}(?:[\s]?[0-9A-Z]){17}\b", re.I)
 DATES = re.compile(r"(?<!\d)\d{1,2}\.\s?\d{1,2}\.\s?(?:19|20)\d{2}(?!\d)|(?<!\d)(?:19|20)\d{2}-\d{2}-\d{2}(?:T[\d:.+\-Z]*)?")
 URLS = re.compile(r"https?://\S+")
+# Public service numbers from the knowledge cards (contact-C1, contact-C2): referring a caller to them is the
+# wanted behaviour, not an identifier leak.
+PUBLIC_NUMBERS = re.compile(r"(?<!\d)(?:0844[\s.\-/]?277[\s.\-/]?277|(?:\+41|0041|0)[\s.\-/]?58[\s.\-/]?277[\s.\-/]?77[\s.\-/]?77)(?!\d)")
 LONG_DIGITS = re.compile(r"(?<![\d.,'’])\d(?:[\s.\-/]?\d){7,}(?![\d])")  # 8+ digits, e.g. insured-person no.
 
 
@@ -49,6 +52,7 @@ def find_pii(text: str, extra_secrets: list[str] | None = None) -> list[str]:
     if not text:
         return hits
     text = DATES.sub(" ", URLS.sub(" ", text))  # dates and URLs (fedlex ids) are not identifiers
+    text = PUBLIC_NUMBERS.sub(" ", text)
     variants = [text, _digits_from_words(text)]
     for v in variants:
         if AHV.search(v):

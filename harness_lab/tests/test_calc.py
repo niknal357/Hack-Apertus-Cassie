@@ -34,3 +34,14 @@ def test_cap_reached_and_children():
 def test_hospital_days_and_rappen():
     s = split(1005, 300, hospital_days=2)
     assert s.copay == 70.5 and s.hospital == 30 and s.patient == 400.5 and s.insurer == 634.5
+
+
+def test_child_rules():
+    # KVV 103(2): cap 350; KVV 104(1): no hospital contribution for children
+    assert split(4000, 0, child=True).patient == 350 and split(4000, 0).patient == 400
+    assert split(5000, 100, hospital_days=2, child=True).patient == 100 + 350
+    assert split(5000, 100, hospital_days=2).patient == 100 + 490 + 30
+    assert split(1200, 0, copay_used=300, child=True).copay == 50
+    assert split(9000, 0, copay_cap=350).patient == split(9000, 0, child=True).patient
+    with pytest.raises(ValueError):
+        split(1000, 2500, child=True)  # not a deductible level for children

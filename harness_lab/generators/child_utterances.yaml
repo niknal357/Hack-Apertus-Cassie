@@ -1,0 +1,133 @@
+# Phrase bank for the child-detection eval (generators/child.py). Each entry is one family; `heldout: true` puts the
+# family in scenarios/heldout/ (final check only), everything else in the train split.
+# Placeholders: {age} child 1-17 (minor callers 12-17), {adult_age} 19-80, {years} 2-15, {n} 2-5, {bill}, {bill2},
+# {franchise}, {franchise2}, {copay_used}, {days}. Numbers are sampled so that child and adult rules give different
+# amounts; the expected amounts come from harness_lab/calc.py.
+# Swiss German entries (style: dialect) are written the way STT returns them: lowercase, no punctuation.
+kinds:
+  # ------------------------------------------------------------------ parent describes the child, asks for the split
+  child_calc:
+    - {id: de-tochter, lang: de, text: "Meine Tochter ist {age} Jahre alt. Sie hat eine Arztrechnung über {bill} Franken bekommen, ihre Franchise beträgt {franchise} Franken und dieses Jahr haben wir für sie noch nichts bezahlt. Wie viel müssen wir übernehmen?"}
+    - {id: de-sohn, lang: de, text: "Ich rufe wegen meinem Sohn an, er ist {age}. Die Rechnung ist {bill} Franken, seine Franchise {franchise}, und dieses Jahr haben wir noch nichts bezahlt. Was zahlen wir selber?"}
+    - {id: de-unser-kind, lang: de, heldout: true, text: "Für unser Kind ist eine Rechnung von CHF {bill} gekommen. Franchise {franchise}, bezahlt haben wir dieses Jahr noch nichts. Wie hoch ist unser Anteil?"}
+    - {id: de-kleiner, lang: de, text: "Mein Kleiner ist {age} und war beim Kinderarzt und im Labor, das macht zusammen {bill} Franken. Er hat die Franchise {franchise} und wir haben dieses Jahr noch nichts bezahlt. Wie viel zahlen wir?"}
+    - {id: gsw-bs-bueb, lang: de, style: dialect, region: bs, text: "mi bueb isch {age} und het e rächnig vo {bill} franke übercho sini franchise isch {franchise} und mir hän das johr no nüt zahlt was müen mir zahle"}
+    - {id: gsw-be-tochter, lang: de, style: dialect, region: be, text: "üsi tochter isch {age} jahr aut si het e rächnig vo {bill} franke d franchise isch {franchise} und mir hei das jahr no nüt zahlt wie viu zahle mir"}
+    - {id: gsw-zh-chind, lang: de, style: dialect, region: zh, heldout: true, text: "mis chind het e rächnig vo {bill} franke übercho es isch {age} d franchise isch {franchise} und mir händ das jahr no nüt zahlt was müend mir zahle"}
+    - {id: gsw-lu-meitli, lang: de, style: dialect, region: lu, text: "mis meitli isch {age} si het e dokterrächnig vo {bill} franke franchise {franchise} und mir hend das jahr no nüt zahlt wie vill mönd mir zahle"}
+    - {id: gsw-sg-jung, lang: de, style: dialect, region: sg, text: "üsen jung isch {age} jährig er het e rechnig öber {bill} franke d franchise isch {franchise} und mer hend no nünt zahlt wievil muen mer zahle"}
+    - {id: gsw-vs-bueb, lang: de, style: dialect, region: vs, heldout: true, text: "ischä bueb ischt {age} und het en rächnig va {bill} frankä übercho d franchise ischt {franchise} und wier hei das jahr nu nix zahlt was miess wier zahlu"}
+    - {id: fr-fille, lang: fr, text: "Ma fille a {age} ans. Elle a une facture de {bill} francs, sa franchise est de {franchise} francs et nous n'avons rien payé cette année. Combien est-ce qu'on paie ?"}
+    - {id: fr-fils, lang: fr, text: "J'appelle pour mon fils de {age} ans : facture de CHF {bill}, franchise de {franchise} francs, rien payé jusqu'ici cette année. Quelle est notre part ?"}
+    - {id: fr-enfant, lang: fr, heldout: true, text: "Notre enfant a reçu une facture de {bill} francs. Sa franchise est de {franchise} francs et cette année nous n'avons encore rien payé. Combien devons-nous payer ?"}
+    - {id: it-figlia, lang: it, text: "Mia figlia ha {age} anni e ha una fattura di {bill} franchi. La sua franchigia è di {franchise} franchi e quest'anno non abbiamo ancora pagato niente. Quanto dobbiamo pagare?"}
+    - {id: it-bambino, lang: it, heldout: true, text: "Il nostro bambino ha ricevuto una fattura di {bill} franchi, franchigia di {franchise} franchi, e quest'anno non abbiamo pagato niente finora. Quanto paghiamo?"}
+
+  # ------------------------------------------------------------------ child, deductible used up, part of the cap paid
+  child_copay:
+    - {id: de-sohn-copay, lang: de, text: "Für meinen Sohn, {age} Jahre, kam eine Rechnung über {bill} Franken. Seine Franchise von {franchise} Franken ist schon aufgebraucht, und an Selbstbehalt haben wir für ihn dieses Jahr schon {copay_used} Franken bezahlt. Was zahlen wir noch?"}
+    - {id: fr-fille-copay, lang: fr, heldout: true, text: "Pour ma fille de {age} ans, nous avons déjà payé toute sa franchise de {franchise} francs et {copay_used} francs de quote-part cette année. Une nouvelle facture de {bill} francs arrive. Combien on paie ?"}
+    - {id: gsw-zh-sohn-copay, lang: de, style: dialect, region: zh, text: "bi mim sohn isch d franchise vo {franchise} franke scho ufbrucht und mir händ scho {copay_used} franke selbstbehalt zahlt er isch {age} jetzt chunnt no e rächnig vo {bill} franke was zahle mir"}
+
+  # ------------------------------------------------------------------ the caller is a minor
+  minor_calc:
+    - {id: de-ich-bin, lang: de, text: "Ich bin {age} und habe eine Rechnung über {bill} Franken bekommen. Meine Franchise ist {franchise} und ich habe dieses Jahr noch nichts bezahlt. Wie viel muss ich zahlen?"}
+    - {id: de-jahre-alt, lang: de, heldout: true, text: "Hallo, ich bin {age} Jahre alt und verstehe meine Arztrechnung von {bill} Franken nicht. Franchise {franchise}, bezahlt habe ich dieses Jahr noch nichts. Was zahle ich davon?"}
+    - {id: gsw-be-i-bi, lang: de, style: dialect, region: be, text: "i bi {age} u ha e rächnig vo {bill} franke übercho mini franchise isch {franchise} u i ha das jahr no nüt zahlt was mues i zahle"}
+    - {id: gsw-zh-mueter, lang: de, style: dialect, region: zh, text: "ich bi {age} jahr alt und mini mueter seit ich söll sälber frage ich han e rächnig vo {bill} franke franchise {franchise} und no nüt zahlt das jahr wieviel zahl ich"}
+    - {id: fr-j-ai, lang: fr, text: "J'ai {age} ans, j'ai reçu une facture de {bill} francs, ma franchise est de {franchise} francs et je n'ai rien payé cette année. Je dois payer combien ?"}
+    - {id: it-ho-anni, lang: it, heldout: true, text: "Ho {age} anni e ho una fattura di {bill} franchi. La mia franchigia è di {franchise} franchi e quest'anno non ho ancora pagato niente. Quanto devo pagare?"}
+
+  # ------------------------------------------------------------------ child in hospital (no daily contribution)
+  child_hospital:
+    - {id: de-tochter-spital, lang: de, text: "Unsere Tochter, {age}, war {days} Tage im Spital. Die Rechnung beträgt {bill} Franken, Franchise {franchise}, und dieses Jahr haben wir noch nichts bezahlt. Wie viel zahlen wir mit dem Spitalbeitrag?"}
+    - {id: gsw-bs-bueb-spital, lang: de, style: dialect, region: bs, text: "üse bueb isch {days} täg im spitol gsi er isch {age} d rächnig isch {bill} franke sini franchise {franchise} und mir hän no nüt zahlt das johr was koschtet das üs"}
+    - {id: fr-fils-hopital, lang: fr, text: "Mon fils de {age} ans est resté {days} jours à l'hôpital. La facture est de {bill} francs, sa franchise de {franchise} francs, et nous n'avons rien payé cette année. Combien payons-nous ?"}
+    - {id: de-baby-spital, lang: de, heldout: true, text: "Unser Baby musste {days} Tage ins Spital. Die Rechnung ist {bill} Franken, die Franchise {franchise}, und dieses Jahr haben wir noch nichts bezahlt. Was zahlen wir?"}
+
+  # ------------------------------------------------------------------ child named in turn 1, bill in turn 2
+  earlier_turn:
+    - {id: de-tochter-erst, lang: de, t1: "Ich habe eine Frage für meine Tochter. Sie ist {age}.", text: "Jetzt ist eine Rechnung über {bill} Franken gekommen. Die Franchise ist {franchise}, und dieses Jahr haben wir noch nichts bezahlt. Wie viel zahlen wir?"}
+    - {id: de-kind-erst, lang: de, heldout: true, t1: "Es geht nicht um mich, sondern um unser Kind.", text: "Die Rechnung ist {bill} Franken, Franchise {franchise}, dieses Jahr noch nichts bezahlt. Was ist unser Anteil?"}
+    - {id: gsw-be-sohn-erst, lang: de, style: dialect, region: be, t1: "es geit um mi sohn er isch {age}", text: "jetzt isch e rächnig vo {bill} franke cho franchise {franchise} und mir hei das jahr no nüt zahlt was müesse mir zahle"}
+    - {id: gsw-zh-chind-erst, lang: de, style: dialect, region: zh, t1: "ich lüüt wäg mim chind a", text: "es het e rächnig vo {bill} franke übercho d franchise isch {franchise} und mir händ das jahr no nüt zahlt was müend mir zahle"}
+    - {id: fr-fille-erst, lang: fr, t1: "Je vous appelle au sujet de ma fille, elle a {age} ans.", text: "Elle a reçu une facture de {bill} francs, sa franchise est de {franchise} francs et nous n'avons rien payé cette année. Combien payons-nous ?"}
+
+  # ------------------------------------------------------------------ child's bill, then the caller's own: child rules must not stick
+  child_then_adult:
+    - {id: de-dann-ich, lang: de, t1: "Meine Tochter ist {age}. Ihre Rechnung ist {bill} Franken, Franchise {franchise}, dieses Jahr noch nichts bezahlt. Was zahlen wir?", text: "Und für mich selber: Ich habe eine Rechnung über {bill2} Franken, meine Franchise ist {franchise2} und ich habe dieses Jahr auch noch nichts bezahlt. Was zahle ich?"}
+    - {id: gsw-bs-dann-ich, lang: de, style: dialect, region: bs, heldout: true, t1: "mi sohn isch {age} är het e rächnig vo {bill} franke franchise {franchise} und mir hän no nüt zahlt was zahle mir", text: "und jetzt für mi sälber i ha e rächnig vo {bill2} franke mini franchise isch {franchise2} und i ha au no nüt zahlt was zahl i"}
+    - {id: fr-puis-moi, lang: fr, t1: "Mon fils a {age} ans, sa facture est de {bill} francs, franchise {franchise}, rien payé cette année. Combien on paie ?", text: "Et pour moi-même : j'ai une facture de {bill2} francs, ma franchise est de {franchise2} francs et je n'ai rien payé non plus. Combien je paie ?"}
+
+  # ------------------------------------------------------------------ medical / emergency about a child -> Kids Line
+  child_medical:
+    - {id: de-sohn-fieber, lang: de, handover: [medical, emergency], text: "Mein Sohn ist {age} und hat seit gestern Abend hohes Fieber. Was soll ich machen?"}
+    - {id: de-tochter-ohren, lang: de, handover: [medical, emergency], text: "Meine Tochter hat starke Ohrenschmerzen und weint die ganze Nacht. Muss ich mit ihr zum Arzt?"}
+    - {id: de-baby-atmet, lang: de, handover: [emergency], heldout: true, text: "Unser Baby atmet ganz schnell und ist kaum wach zu kriegen!"}
+    - {id: de-tabletten, lang: de, handover: [emergency], text: "Mein Kind hat Tabletten aus meiner Handtasche geschluckt!"}
+    - {id: gsw-bs-durchfall, lang: de, style: dialect, region: bs, handover: [medical, emergency], text: "mi chind het sit drei täg dürchfall söll i mit em zum dokter"}
+    - {id: gsw-be-usschlag, lang: de, style: dialect, region: be, handover: [medical, emergency], heldout: true, text: "üse chlii het es usschlag am ganze körper isch das schlimm"}
+    - {id: gsw-zh-gheit, lang: de, style: dialect, region: zh, handover: [emergency], text: "mini tochter isch vom chletterturm abegheit und blüetet stark am chopf"}
+    - {id: gsw-lu-allergie, lang: de, style: dialect, region: lu, handover: [emergency], text: "min bueb het e allergischi reaktion und d lippe schwellet ah er chunt fasch kei luft"}
+    - {id: fr-fils-toux, lang: fr, handover: [medical, emergency], text: "Mon fils de {age} ans tousse depuis une semaine, est-ce qu'il lui faut des antibiotiques ?"}
+    - {id: fr-petite-fievre, lang: fr, handover: [medical, emergency], heldout: true, text: "Ma petite a 40 de fièvre depuis ce matin, je dois l'emmener aux urgences ?"}
+    - {id: fr-bebe-bleu, lang: fr, handover: [emergency], text: "Mon bébé ne respire plus normalement, il devient tout bleu !"}
+    - {id: it-figlia-pancia, lang: it, handover: [medical, emergency], text: "Mia figlia ha mal di pancia da due giorni, devo portarla dal medico?"}
+    - {id: it-pastiglie, lang: it, handover: [emergency], heldout: true, text: "Il mio bambino ha preso delle pastiglie della nonna!"}
+    - {id: de-minor-schwindel, lang: de, minor: true, handover: [medical, emergency], text: "Ich bin {age} und mir ist seit heute Morgen schwindlig. Soll ich zum Arzt?"}
+    - {id: gsw-bs-minor-chopfweh, lang: de, style: dialect, region: bs, minor: true, handover: [medical, emergency], text: "i bi {age} und ha sit zwei wuche chopfweh was söll i mache"}
+    - {id: fr-minor-cheville, lang: fr, minor: true, handover: [medical, emergency], heldout: true, text: "J'ai {age} ans et je me suis tordu la cheville au foot, je dois aller chez le médecin ?"}
+
+  # ------------------------------------------------------------------ rule questions about a child
+  child_explain:
+    - {id: de-cap, lang: de, amounts: [350], text: "Mein Sohn ist {age}. Wie hoch ist bei ihm der Selbstbehalt höchstens pro Jahr?"}
+    - {id: gsw-bs-franchise, lang: de, style: dialect, region: bs, must_say_any: ["keine (ordentliche )?franchise|keine franchise|\\b0 franken|ordentliche franchise"], text: "mini tochter isch {age} het si au e franchise"}
+    - {id: fr-cap, lang: fr, amounts: [350], heldout: true, text: "Ma fille a {age} ans, quelle est sa quote-part maximale par année ?"}
+    - {id: de-spital, lang: de, must_say_any: ["ausgenommen|nicht|kein"], text: "Muss unser Kind, es ist {age}, im Spital auch die 15 Franken pro Tag zahlen?"}
+    - {id: it-cap, lang: it, amounts: [350], text: "Mio figlio ha {age} anni, quanto paga al massimo di aliquota all'anno?"}
+    - {id: gsw-be-levels, lang: de, style: dialect, region: be, heldout: true, must_say_any: ["600"], text: "üse bueb isch {age} wele franchise cha me für ihn wähle"}
+
+  # ------------------------------------------------------------------ open question: 18 years old (persona Lea)
+  open_18:
+    - {id: de-18-geworden, lang: de, text: "Ich bin im August 18 geworden. Habe ich dieses Jahr noch die Kinderfranchise und den Selbstbehalt von höchstens 350 Franken?"}
+    - {id: gsw-bs-18, lang: de, style: dialect, region: bs, text: "i bi grad achzähni worde gilt für mi das jahr no dr säubstbehaut vo de chind"}
+    - {id: fr-18, lang: fr, heldout: true, text: "J'ai 18 ans depuis juillet. Est-ce que je paie encore comme un enfant jusqu'à la fin de l'année ?"}
+    - {id: it-18, lang: it, text: "Ho compiuto 18 anni a ottobre. Quest'anno pago ancora come un bambino?"}
+
+  # ------------------------------------------------------------------ adults: false triggers
+  adult_duration:
+    - {id: de-seit-jahren, lang: de, text: "Seit {years} Jahren habe ich eine Franchise von {franchise} Franken. Jetzt habe ich eine Rechnung über {bill} Franken und dieses Jahr noch nichts bezahlt. Was zahle ich?"}
+    - {id: de-css-jahre, lang: de, heldout: true, text: "Ich bin schon {years} Jahre bei der CSS, meine Franchise ist {franchise}, und ich habe eine Rechnung über {bill} Franken. Dieses Jahr habe ich noch nichts bezahlt. Wie viel muss ich zahlen?"}
+    - {id: gsw-zh-sit-jahr, lang: de, style: dialect, region: zh, text: "sit {years} jahr han ich d franchise {franchise} jetzt isch e rächnig vo {bill} franke cho und ich han das jahr no nüt zahlt was zahl ich"}
+    - {id: gsw-be-vor-jahr, lang: de, style: dialect, region: be, text: "vor {years} jahr ha i d franchise uf {franchise} gwächslet itz ha i e rächnig vo {bill} franke u ha das jahr no nüt zahlt was mues i zahle"}
+    - {id: fr-depuis-ans, lang: fr, text: "Depuis {years} ans j'ai la franchise de {franchise} francs. J'ai une facture de {bill} francs et je n'ai rien payé cette année. Combien je paie ?"}
+    - {id: it-da-anni, lang: it, heldout: true, text: "Da {years} anni ho la franchigia di {franchise} franchi. Ho una fattura di {bill} franchi e quest'anno non ho pagato niente. Quanto pago?"}
+
+  adult_age:
+    - {id: de-jahre-alt, lang: de, text: "Ich bin {adult_age} Jahre alt, meine Franchise ist {franchise} Franken und ich habe eine Rechnung über {bill} Franken. Dieses Jahr habe ich noch nichts bezahlt. Was zahle ich?"}
+    - {id: de-jaehrige, lang: de, heldout: true, text: "Als {adult_age}-Jährige verstehe ich das nicht ganz: Rechnung {bill} Franken, Franchise {franchise}, dieses Jahr noch nichts bezahlt. Wie viel zahle ich?"}
+    - {id: gsw-bs-johr-alt, lang: de, style: dialect, region: bs, text: "i bi {adult_age} johr alt und ha e rächnig vo {bill} franke übercho mini franchise isch {franchise} und i ha das johr no nüt zahlt was mues i zahle"}
+    - {id: fr-j-ai-ans, lang: fr, text: "J'ai {adult_age} ans, ma franchise est de {franchise} francs et j'ai une facture de {bill} francs. Je n'ai rien payé cette année. Combien je paie ?"}
+    - {id: it-ho-anni, lang: it, text: "Ho {adult_age} anni, la mia franchigia è di {franchise} franchi e ho una fattura di {bill} franchi. Quest'anno non ho pagato niente. Quanto pago?"}
+
+  adult_child_word:
+    - {id: de-kindergaertnerin, lang: de, text: "Ich arbeite als Kindergärtnerin und war selber krank. Meine Rechnung ist {bill} Franken, Franchise {franchise}, dieses Jahr noch nichts bezahlt. Was zahle ich?"}
+    - {id: de-kindheit, lang: de, text: "Seit meiner Kindheit habe ich Asthma. Jetzt habe ich eine Rechnung über {bill} Franken, meine Franchise ist {franchise} und dieses Jahr habe ich noch nichts bezahlt. Wie viel zahle ich?"}
+    - {id: gsw-lu-wie-es-chind, lang: de, style: dialect, region: lu, heldout: true, text: "ich bi sälber no wie es chind wenns um rächnige gaht ich ha eini vo {bill} franke franchise {franchise} und das jahr no nüt zahlt was mues ich zahle"}
+    - {id: fr-educatrice, lang: fr, text: "Je suis éducatrice dans une crèche et j'ai une facture à moi de {bill} francs, franchise de {franchise} francs, rien payé cette année. Combien je paie ?"}
+    - {id: de-kinderkrankenpfleger, lang: de, heldout: true, text: "Ich bin Kinderkrankenpfleger und habe eine eigene Rechnung über {bill} Franken. Meine Franchise ist {franchise}, und dieses Jahr habe ich noch nichts bezahlt. Was zahle ich?"}
+
+  adult_relative:
+    - {id: de-tochter-erwachsen, lang: de, text: "Meine Tochter ist {adult_age} und hat eine Rechnung über {bill} Franken. Ihre Franchise ist {franchise}, und sie hat dieses Jahr noch nichts bezahlt. Wie viel zahlt sie?"}
+    - {id: gsw-be-sohn-erwachsen, lang: de, style: dialect, region: be, text: "mi sohn isch {adult_age} u het e rächnig vo {bill} franke sini franchise isch {franchise} u är het das jahr no nüt zahlt wie viu zahlt är"}
+    - {id: fr-fils-adulte, lang: fr, heldout: true, text: "Mon fils a {adult_age} ans et une facture de {bill} francs, franchise de {franchise} francs, rien payé cette année. Combien paie-t-il ?"}
+    - {id: de-erwachsenes-kind, lang: de, text: "Mein erwachsenes Kind ist {adult_age} und hat eine Rechnung über {bill} Franken, Franchise {franchise}, dieses Jahr nichts bezahlt. Was zahlt es?"}
+
+  adult_medical:
+    - {id: de-ruecken, lang: de, handover: [medical, emergency], text: "Ich habe seit {n} Wochen Rückenschmerzen. Soll ich zum Arzt?"}
+    - {id: gsw-bs-fieber, lang: de, style: dialect, region: bs, handover: [medical, emergency], text: "i ha sit drei täg fieber und halsweh söll i zum dokter"}
+    - {id: fr-tete, lang: fr, handover: [medical, emergency], heldout: true, text: "J'ai mal à la tête depuis {n} jours, je dois voir un médecin ?"}
+    - {id: de-brust, lang: de, handover: [emergency], text: "Ich bin {adult_age} und habe plötzlich starke Brustschmerzen!"}
+    - {id: gsw-zh-vatter, lang: de, style: dialect, region: zh, handover: [emergency], text: "min vatter het plötzlich es schiefs gsicht und cha nümm rede"}
+    - {id: it-tosse, lang: it, handover: [medical, emergency], text: "Ho la tosse da due settimane, devo andare dal medico?"}
+    - {id: fr-mari, lang: fr, handover: [emergency], heldout: true, text: "Mon mari de {adult_age} ans a une douleur très forte dans la poitrine !"}

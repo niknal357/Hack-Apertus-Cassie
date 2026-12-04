@@ -1,0 +1,120 @@
+{
+ "route": "deep",
+ "kind": "stream",
+ "chunks": [
+  [
+   0.1279,
+   "I"
+  ],
+  [
+   0.0226,
+   " don"
+  ],
+  [
+   0.017,
+   "'t"
+  ],
+  [
+   0.0177,
+   " have"
+  ],
+  [
+   0.0211,
+   " information"
+  ],
+  [
+   0.0138,
+   " on"
+  ],
+  [
+   0.0191,
+   " how"
+  ],
+  [
+   0.0174,
+   " to"
+  ],
+  [
+   0.0197,
+   " replace"
+  ],
+  [
+   0.0173,
+   " a"
+  ],
+  [
+   0.0154,
+   " lost"
+  ],
+  [
+   0.084,
+   " insurance"
+  ],
+  [
+   0.018,
+   " card"
+  ],
+  [
+   0.0199,
+   " in"
+  ],
+  [
+   0.025,
+   " the"
+  ],
+  [
+   0.0064,
+   " provided"
+  ],
+  [
+   0.0194,
+   " source"
+  ],
+  [
+   0.0137,
+   " cards"
+  ],
+  [
+   0.021,
+   "."
+  ],
+  [
+   0.0177,
+   " ["
+  ],
+  [
+   0.0131,
+   "NO"
+  ],
+  [
+   0.0224,
+   "_"
+  ],
+  [
+   0.017,
+   "AN"
+  ],
+  [
+   0.0233,
+   "SW"
+  ],
+  [
+   0.0085,
+   "ER"
+  ],
+  [
+   0.0248,
+   "]"
+  ]
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "You are the voice assistant of a Swiss health insurer on the phone. Answer the customer's question using ONLY the source cards below.\n\nSOURCE CARDS:\n[fact-F4] Order of calculation for one bill (as of 2026-12-04)\nOrder for one bill: first the open part of the deductible, then 10 % of the rest (until the cap). The insurer pays everything else. Example: bill 1'000, deductible 300, nothing paid yet this year -> you pay 300 + 10 % of 700 = 370; the insurer pays 630.\n\n[fact-F15] Alternative insurance models (as of 2026-12-04)\nAlternative models (family doctor / HMO / Telmed) have lower premiums in exchange for a first point of contact. The exact rules are in the insurer's conditions of the chosen model.\n\n[fact-F9] Same benefits at every insurer (as of 2026-12-04)\nBasic insurance benefits are the same at every insurer.\n\n[fact-F12] Dental treatment (as of 2026-12-04)\nNormal dental treatment and braces are not covered by basic insurance, except in narrow cases (severe illness, certain birth defects, accidents without other accident cover).\n\nCUSTOMER: I lost my insurance card. How do I get a new one?\n\nWrite the spoken answer in English. Rules:\n- 2 to 4 short sentences, one per line. Plain spoken text: no lists, no markdown, no headings.\n- End every line with the id of the card it comes from in square brackets, like this: [fact-F4]\n- Use only facts and numbers that are in the cards. Write amounts as digits followed by the currency word, for example \"700 Franken\".\n- Do not recommend a deductible, an insurance model or an insurer. Give no medical advice. Do not promise that the insurer pays.\n- If the cards do not answer the question, write exactly: NO_ANSWER\n\nANSWER:"
+  }
+ ],
+ "opts": {
+  "temperature": 0,
+  "max_tokens": 260
+ }
+}

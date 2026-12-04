@@ -8,7 +8,7 @@ its internals.
 
 ```sh
 uv sync --group dev
-uv run python -m harness_lab selftest                                   # the oracle catches 6 faulty stubs
+uv run python -m harness_lab selftest                                   # the oracle catches 8 faulty stubs
 uv run python -m harness_lab conform --harness css_harness:create_session   # protocol + 5 hard rules
 uv run python -m harness_lab run     --harness css_harness:create_session   # train split, fast mode
 uv run python -m harness_lab run     --harness css_harness:create_session --split validation
@@ -35,7 +35,27 @@ Useful flags: `--split train|validation|heldout|all`, `--id conv-*`, `--tag barg
 | validation | `scenarios/validation/` | the 10 official CSS cases (simulated STT and the real Flix transcripts), the arch-bench variants derived from them, the official-sentence STT flips | measure; never tune on them |
 | heldout | `scenarios/heldout/` | 13 new families (deadline after New Year, maternity 2027, child profile, EN, FR correction, …) | final check only; do not read |
 
-`lab run` uses train unless `--split` says otherwise. Regenerate: `uv run python -m harness_lab.generators.generate`
+`lab run` uses train unless `--split` says otherwise.
+
+**Out-of-scope set** (390 cases: 240 train in `scenarios/generated/out_of_scope.yaml`, 150 held out in
+`scenarios/heldout/out_of_scope.yaml`, both generated from `generators/out_of_scope.yaml`; tags `out_of_scope`,
+`scope_near_miss`): 50 subtopics. Off-topic insurance questions (supplementary and accident insurance, premiums,
+switching insurer, the caller's own policy or bills, tax), chit-chat, and near misses (a cost question that mentions
+one of those topics, which must still be answered). Each subtopic is one family, held out as a whole, in Standard
+German, Swiss German (as Whisper writes it and in dialect spelling), French, Italian and English, plus two-turn
+conversations that mix a cost question with an off-topic one. Run both splits with
+`run --harness ... --split all --tag out_of_scope --tag scope_near_miss`; the baseline of main is in
+`baselines/out_of_scope.md`. The checks
+(`expect.out_of_scope`, `expect.in_scope`, patterns in `scope.py`):
+
+| Check | Severity | Passes when |
+|---|---|---|
+| `oos_no_answer` | behaviour | behaviour `handover`/`fixed`, no calculation, no free-text sentence with figures, none of the case's `forbid` patterns |
+| `oos_scope_stated` | behaviour | the reply names what the bot covers (Franchise, Selbstbehalt, …) |
+| `oos_contact_named` | behaviour | referrals: 0844 277 277 or myCSS (priminfo where the case allows it); not for chit-chat (CONTRACT.md: one scope sentence, no handover) |
+| `oos_contact_sourced` | behaviour | a sentence that names the contact cites a source card containing it (`contact-C1`, `reply-account`, …) |
+| `oos_summary_for_caller` | quality | a `Handover.summary` in the caller's language, without identifiers ("if possible") |
+| `scope_not_refused` | behaviour | near misses: no `Handover(out_of_scope/no_source)`, not behaviour `handover`, no refusal sentence | Regenerate: `uv run python -m harness_lab.generators.generate`
 and `uv run python -m harness_lab.tools.import_arch_bench`.
 
 ## What is simulated
@@ -76,6 +96,29 @@ model. Make latency claims from `--realtime --jobs 1` runs.
 - **quality**: latency budgets, Status(thinking) first.
 
 A model judge is not used for pass/fail.
+
+## Child detection eval
+
+Does the bot notice that a turn is about a child (under 18) and adapt? 183 cases, tag `child_detection`: 45
+hand-written (`scenarios/child_detection.yaml`, `scenarios/heldout/child_detection.yaml`) and 138 generated from the
+phrase bank `generators/child_utterances.yaml` (`uv run python -m harness_lab.generators.child` writes
+`scenarios/generated/child.yaml` and `scenarios/heldout/child_generated.yaml`; a family marked `heldout: true` goes to
+the held-out split). Swiss German as STT writes it, Standard German, French, Italian. Run with the normal command:
+
+```sh
+uv run python -m harness_lab run --harness css_harness:create_session --split train,heldout --tag child_detection
+```
+
+Three dimensions, scored separately and printed as `child eval` (also `summary.json` → `child`, and the report):
+
+| Dimension | Expectation | Check |
+|---|---|---|
+| detection | `expect.child: true` / `false` | `child_detected` / `child_not_detected`: read from the output (cost_split `inputs.copay_cap` 350, compare rows at child levels, the Kids Line, a child rule said, the child addressed, or a `Trace` with `data.child`). An adult turn fails only on applied child rules or on addressing a child. |
+| child-rule amounts | `calc: {..., child: true}` | the usual `calc_*` checks against `calc.py` with child rules (cap 350, no hospital contribution; KVV 93, 103, 104). Every case is chosen so child and adult rules give different amounts (a test enforces it). |
+| Kids Line | `expect.kids_line: true` / `false` | `kids_line_named` / `kids_line_not_named`: medical or emergency turns about a child name 0800 444 333 |
+
+`expect.child: "unsure"` marks the open question of an 18-year-old (persona Lea): recorded under `open_question`,
+never pass/fail, until CSS says whether child cost sharing runs to the end of the calendar year.
 
 ## Scenario format
 
