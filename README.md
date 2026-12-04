@@ -12,5 +12,6 @@ Our team's work on the **CSS challenge** at [Hack Apertus Basel](https://hackape
 | `hackathon/ideation/css/` | Ideation (two independent agents) and the synthesis/plan. |
 | `translation/` | **Swiss German dialect translator + dialect voice**: Apertus v1.1 1.5B/4B LoRA (Standard German ⇄ 8 dialects), synthetic data, eval, streaming runtime (chunker → translator → number guard → Piper). Start at [`translation/README.md`](translation/README.md). |
 | `hackathon/ideation/translation/` | Architecture decision for the translator (Astra + Neon proposals, synthesis). |
+| `experiments/arch-bench/` | **Architecture bench** (4 Dec): five voicebot architectures and medical-advice guard classifiers on Apertus 8B/70B, 63 shared test cases. Finding: one Apertus call that reads the question, then code for routing, maths and fixed replies (94 % pass on 70B); errors come from model-written steps, not code steps. Start at [`experiments/arch-bench/README.md`](experiments/arch-bench/README.md). |
 
 Environment variables: `LLM_NAME`, `LLM_BASE_URL`, `LLM_API_KEY` (see `harness/README.md` for routes).

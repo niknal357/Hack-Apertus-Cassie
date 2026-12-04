@@ -16,3 +16,5 @@ Columns: chrF++ per dialect; `numbers kept` = share of rows whose numbers surviv
 **Reading:** the small Apertus models do not translate zero-shot (1.5B echoes 46 % of inputs; both score about the copy-source floor, dialect-ID 8–18 %). The 70B with 3 retrieved examples is the bar to beat: chrF++ 56.8, numbers 100 %, right dialect 54 %. NTREX is harder (different orthography per writer), 70B only 40.8 vs 33.6 floor. Fine-tuning targets: ≥ 70B 3-shot chrF++ and dialect-ID at ≤ 0.3 s/sentence.
 
 Caveat (review): the real test mixes human city references with wiki rows whose dialect side is human but German side machine-made; use city + NTREX scores for model selection.
+
+Raw outputs of these runs (every source, reference and model output, plus `summary.json`/`summary.md`) are in [`baselines/`](baselines/). To include them in `make_table.py` next to your own runs: `cp -r translation/eval/baselines/* ~/apertus-data/evals/`.

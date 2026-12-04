@@ -2,7 +2,7 @@
 
 Hack Apertus Basel, CSS challenge. This report follows the [arc42](https://arc42.org/overview) template, sections 1 to 12, because CSS documents its software with arc42 (CSS tech-stack cheat sheet; public example: [DokChess](https://www.dokchess.de/en/)).
 
-**Status on 4 Dec 2026.** Each building block is marked **built** or **planned**. Available: the user-interface integration prototype in [`src/mycss-mock/`](src/mycss-mock/) (static: it shows where the assistant lives in myCSS and what it looks like, and does not listen or answer yet) and the Apertus harness in [`harness/`](harness/). The speech and answer pipeline is planned and described here as the target architecture. This Markdown file is the working version; the submitted PDF (6 pages at most) will be a shortened copy of it.
+**Status on 4 Dec 2026.** Each building block is marked **built** or **planned**. Available: the user-interface integration prototype in [`src/mycss-mock/`](src/mycss-mock/) (it shows where the assistant lives in myCSS and what it looks like; it answers typed questions with figures of the customer's own case through Apertus, and does not listen yet), the generative UI demo on the branch `gen-ui-demo` that it talks to, and the Apertus harness in [`harness/`](harness/). The speech and answer pipeline is planned and described here as the target architecture. This Markdown file is the working version; the submitted PDF (6 pages at most) will be a shortened copy of it.
 
 ## 1. Introduction and goals
 
@@ -69,8 +69,11 @@ flowchart LR
 ```
 | Interface | Protocol | Data |
 |---|---|---|
-| Host page to `<css-voicebot>` | HTML attribute `locale`, CSS custom properties | Language and theme only. |
-| `<css-voicebot>` to Voicebot API (planned) | HTTPS, JSON and audio (OpenAPI 3) | Audio or text of one turn, an opaque session ID. Audio is not kept after transcription. |
+| Host page to `<css-voicebot>` | HTML attributes `locale`, `language-switch`, `welcome`, `assistant-url`, `voice-url` and `demo`, properties `figure`, `assistant` and `speaker`, methods `ask(text, options?)`, `speak(voice)` and `reset()`, CSS custom properties, DOM events `voicebot-close`, `voicebot-locale`, `voicebot-mute` and `voicebot-turn` | Language, theme, the backend's address, what the customer said (as text) and optionally a figure cue in; "close", the chosen language, the mute state and every answer (what is said, asked and shown) out. |
+| `<css-voicebot>` to backend: answer and panel (built against the gen-ui demo server; Java backend planned) | HTTPS `POST {assistant-url}api/answer` and `api/panel`, both with JSON `{ text, lang, history }`, answered as newline-delimited JSON events (`d` text piece, `done`, `err`) | Out: the typed question, its language and the last turns. In: one or two sentences to say, and a few lines of UIDL that name one graphic (`split`, `year`, `need`, `timeline`, `factors`, `ask`, `handover`, `source`) and pass on the numbers the customer said. UIDL is the contract: it carries no computed amounts. No personal data. |
+| `<css-voicebot>` to speech service (prototype: `scripts/say-server.py` with Piper; in the pipeline the dialect voice runtime) | HTTPS `POST {voice-url}api/say` with JSON `{ text, lang }`, answered with JSON `{ lang, text, seconds, words, audio }`, or `204` where there is no voice for the language | Out: the answer's text and language. The text holds the customer's own amounts ("Ihre Rechnung beträgt CHF 850") and can repeat what the customer said, so in production the speech service must run inside CSS's infrastructure; in the prototype it runs on the same computer and sends nothing on. In: the sound and the start and end second of every word, so that captions and figures follow the voice. Without a fitting answer within 8 s the captions run without sound. |
+| Host or backend to `<css-voicebot>`: figure cue (built, still accepted) | JSON object set as the `figure` property | Kind of figure (pictogram, amount, row, bars, line, ring, split bar, meter), finished numbers and texts. Takes the place of what the generative UI shows. |
+| `<css-voicebot>` to Voicebot API: audio (planned) | HTTPS, JSON and audio (OpenAPI 3) | Audio of one turn, an opaque session ID. Audio is not kept after transcription. |
 | Voicebot API to pipeline (planned) | HTTP inside the sovereign zone | Same as above. |
 | Pipeline to Apertus | OpenAI-compatible chat API | Transcript after local removal of personal data, retrieved source excerpts. |
 
@@ -78,7 +81,7 @@ flowchart LR
 
 | Goal | Approach |
 |---|---|
-| Correctness | **Apertus understands and explains; code calculates and gates.** Apertus turns the transcript into an intent and typed slots. A deterministic calculator (`kvg_calc`, integer rappen) does all arithmetic. Apertus writes the answer from the calculator output and source excerpts, and a check compares every number and claim in the answer with those inputs. |
+| Correctness | **Apertus understands and explains; code calculates and gates.** Apertus turns the transcript into an intent and typed slots. A deterministic calculator (`kvg_calc`, integer rappen) does all arithmetic. Apertus writes the answer from the calculator output and source excerpts, and a check compares every number and claim in the answer with those inputs. The prototype already follows this split for the figures: Apertus picks the graphic and passes on the customer's numbers in UIDL, and the element computes every amount (ADR-9). |
 | Safe behaviour | An explicit policy router with five visible states: answer, explain calculation, clarify, factors without recommendation, handover. Personal data is detected in the transcript and removed before any language-model call. |
 | Robust speech | Two-stage speech-to-text (language detection, then a Swiss German fine-tune for German), a number-word normalizer, and a read-back of critical numbers before calculating. |
 | Fit with CSS | One custom element built with Angular Elements, embedded in the two real entry points: the "We're here for you" sheet of the app and the "Get help" panel of the web login page. Before login, so no coupling to Airlock IAM or Kobil. |
@@ -90,7 +93,7 @@ flowchart LR
 ```mermaid
 flowchart TB
   subgraph Frontend [Frontend: TypeScript, Angular 22, Ionic 9]
-    el["css-voicebot element (built, static)"]
+    el["css-voicebot element with generative UI logic (built)"]
     mob["myCSS app mockup (built)"]
     webm["myCSS web login mockup (built)"]
   end
@@ -117,7 +120,10 @@ flowchart TB
 
 | Building block | Responsibility | Technology | Status |
 |---|---|---|---|
-| `css-voicebot` element | The assistant's surface: orb and greeting today; microphone, transcript, answer, sources and handover card later. | Angular standalone component packaged with `@angular/elements`, Shadow DOM | Built (static) |
+| `css-voicebot` element | The assistant's full screen: logo, language switch, close button, orb, captions and mute button, a recorded welcome with figures, typed questions answered with figures, sources and answers to press; microphone and spoken answers to any question later. | Angular standalone component packaged with `@angular/elements`, Shadow DOM | Built (text in, no microphone) |
+| Orb figure library | Turns the orb into a simple solid figure that shows what is being said: 57 pictograms, written amounts, bars, line, ring, split bar, meter. Checks each cue, draws it, describes it for screen readers. Does no calculation. | TypeScript and Canvas 2D inside the element, no further dependency; pictogram outlines from Ionicons (MIT) | Built |
+| Generative UI logic (`genui/`) | Reads the model's UIDL leniently, keeps one main graphic, accepts a number only if it was said in the conversation, computes the bill split and the year (deductible, 10 % co-payment, CHF 700 cap), asks for a missing number with a fixed sentence, reads short replies and spoken numbers without the model, and turns each graphic into a series of orb figures. Talks to the backend's two endpoints. | TypeScript inside the element, no dependency; ported from the team's gen-ui demo (ADR-9) | Built |
+| gen-ui demo server | Hackathon stand-in for the answer endpoints: holds the two prompts, calls Apertus, streams the answer and the panel. | Node.js, no dependency, branch `gen-ui-demo`; to be replaced by the Java Voicebot API | Built (demo only) |
 | myCSS app mockup | Start screen with loading screen, help sheet with the third entry "AI voice assistant". | Ionic 9 with Angular 22 | Built |
 | myCSS web login mockup | Login page layout, "Get help" panel with the third entry. Fields are drawn, not real inputs. | Angular 22 | Built |
 | Voicebot API | Session and turn endpoints, rate limiting, audit log without content. | Java (CSS backend standard) | Planned |
@@ -132,10 +138,12 @@ flowchart TB
 
 | Project | Content |
 |---|---|
-| `projects/voicebot-element` | `Voicebot` component and `main.ts`, which registers it as `<css-voicebot>`. Output: one file, `css-voicebot.js`. |
+| `projects/voicebot-element` | `Voicebot` component and `main.ts`, which registers it as `<css-voicebot>`. Output: one file, `css-voicebot.js`. The orb and its figure library are in `src/app/orb/`, the generative UI logic in `src/app/genui/`; `npm test` runs the tests of both. |
 | `projects/mycss-mobile` | Ionic app. Loads `css-voicebot.js` with a script tag and uses the element in an `ion-modal`. |
 | `projects/mycss-web` | Angular app. Loads the same file and uses the element in a native `<dialog>`. |
 | `projects/shared` | Design tokens, texts in German, French, Italian and English, logo. |
+| `site/` | Start page, figure gallery and the showcase: a recorded conversation of about 80 seconds (Piper voice, recorded Apertus 70B answers), then typed questions. |
+| `scripts/` | Build, serve (forwards `/api/*` to the gen-ui demo server), tests, and the offline recording scripts: `make-welcome.py` and `make-showcase.py` (Piper), `record-genui.mjs` (Apertus answers). |
 
 Both hosts embed the **compiled** element, not the component source. That is the same integration CSS would do.
 
@@ -151,10 +159,37 @@ sequenceDiagram
   H-->>C: help panel with three entries
   C->>H: chooses "AI voice assistant"
   H->>E: shows element with attribute locale
-  E-->>C: orb and greeting "Hey, I'm the CSS AI assistant. How can I help you?"
+  E-->>C: full-screen voice agent with the orb
 ```
 
-### 6.2 One spoken question with a calculation (planned)
+### 6.2 One typed question in the prototype (built)
+```mermaid
+sequenceDiagram
+  actor C as Customer
+  participant E as css-voicebot (genui)
+  participant B as Backend (gen-ui demo server today)
+  participant M as Apertus v1.5 70B
+  C->>E: "Ich habe eine Arztrechnung über 850 Franken. Was zahle ich?"
+  par spoken answer
+    E->>B: POST api/answer { text, lang, history }
+    B->>M: answer prompt
+    M-->>B: "Zuerst zahlen Sie die Franchise, danach 10 Prozent vom Rest."
+    B-->>E: text events
+  and panel
+    E->>B: POST api/panel { text, lang, history }
+    B->>M: panel prompt
+    M-->>B: need franchise bill=850 / source S1
+    B-->>E: text events
+  end
+  E->>E: read UIDL, keep 850 (said by the customer), franchise missing
+  E-->>C: says the answer and "Wie hoch ist Ihre Franchise?"; orb: bill CHF 850, franchise ?
+  C->>E: "drühundert"
+  E->>E: short reply, read without the model: franchise 300; split: 355 and 495
+  E-->>C: fixed sentence with the amounts; orb: bill, split bar step by step, two bars
+```
+A short reply to Cassie's own question (eight words at most, while she is waiting for a number) never goes to the model. Everything said after the model's two sentences, and every amount, comes from the element. Once a bill or a year is complete, the model's sentences are not said at all: Cassie explains the result in fixed sentences built from the same sums as the figure, and each sentence brings up its figure step.
+
+### 6.3 One spoken question with a calculation (planned)
 ```mermaid
 sequenceDiagram
   actor C as Customer
@@ -178,7 +213,7 @@ sequenceDiagram
   E-->>C: text answer with sources (and optional speech)
 ```
 
-### 6.3 Personal data and handover (planned)
+### 6.4 Personal data and handover (planned)
 The customer offers an insured-person number. The element says up front that no personal data is needed. If a number is typed, the element removes it before sending. If it is spoken, the audio reaches the speech-to-text service in the sovereign zone; the pipeline detects the number in the transcript, removes it before any call to Apertus, stores and logs neither the audio nor the number, and returns the state `handover`. The element shows the two existing CSS phone numbers and says that it cannot access personal bills. Running speech-to-text on the device, so that a spoken number never leaves it, is a possible later step and is not planned for the hackathon.
 
 ## 7. Deployment view
@@ -202,10 +237,10 @@ flowchart TB
 ```
 | Node | Notes |
 |---|---|
-| Customer device | The element is a static file of 114 kB (34 kB compressed). It ships inside the app bundle (Ionic) and with the web portal. No third-party requests. |
+| Customer device | The element is a static file of 521 kB (243 kB compressed): about 110 kB Angular, 130 kB the figure library with its pictograms, and 230 kB the recorded welcome, which is demo content and leaves with the real voice. The generative UI logic added 28 kB (10 kB compressed) to it. The showcase's recordings are separate files of the site, not part of the element. It ships inside the app bundle (Ionic) and with the web portal. No third-party requests. |
 | CSS web delivery | The web portal is an Angular SPA on Azure today; the element is one more static asset there. Only static, non-personal files are served from it. |
 | Sovereign zone | Audio and text of a turn are processed here only. Hackathon reference: Phönix with Apertus inference from CSCS. Air-gapped variant: Apertus 8B and the speech models on one GPU host. |
-| Prototype today | Needs Node.js 22 or newer. `cd src/mycss-mock && npm ci && npm start` builds a static site (`dist/site`) with `/web/`, `/mobile/` and `/element/` and serves it at `http://127.0.0.1:4300/`. Details: [`src/mycss-mock/README.md`](src/mycss-mock/README.md). |
+| Prototype today | Needs Node.js 22 or newer. `cd src/mycss-mock && npm ci && npm start` builds a static site (`dist/site`) with `/web/` (and the voice agent page `/web/voice-agent/`), `/mobile/`, `/element/`, the figure gallery `/figures/` and the showcase `/showcase/`, and serves it at `http://127.0.0.1:4300/`. The server forwards `/api/*` to the gen-ui demo server (`GENUI_URL`, default `http://127.0.0.1:8790`) if one runs; without it the showcase plays recorded answers. Details: [`src/mycss-mock/README.md`](src/mycss-mock/README.md). |
 
 ## 8. Cross-cutting concepts
 
@@ -213,17 +248,18 @@ flowchart TB
 - **Internationalisation.** German, French, Italian and English texts in one dictionary; the element takes a `locale` attribute.
 - **Privacy by design.** The assistant runs before login, receives no identity and stores nothing on the device. Personal data is removed from the transcript before language-model calls; audio and removed data are not stored or logged. Sessions are opaque and short-lived.
 - **Grounding and uncertainty.** Every factual sentence comes from a dated source excerpt or from the calculator; the answer shows its sources and says when it does not know.
-- **No model arithmetic.** Amounts are computed in integer rappen by code.
+- **No model arithmetic.** Amounts are computed by code: in the prototype by the element (`genui/maths.ts`, rounded to the Rappen for display), in the planned pipeline by `kvg_calc` in integer rappen. The model only passes on numbers the customer said, and a number counts only if it appears in the conversation.
+- **Showing, not only saying.** The assistant is called Cassie. While she answers, the orb turns into figures of the customer's own case and back. Apertus picks the graphic in a few lines of UIDL; the element computes the amounts and builds the figures from them (ADR-9). When Cassie names the amounts of a case, the element builds that sentence from the same numbers, so figure and words agree. The model's own sentences are told not to name computed amounts; the prototype does not check this yet. A missing number is asked for with a fixed sentence, one at a time. The element validates every figure and ignores what it cannot show. Figures use three tones and no decoration, and each has a text description for screen readers. The prototype shows this twice: in a recorded welcome (Piper SwissDial, Zurich German, non-commercial test voice), in which Cassie works through test question 2 while the orb shows the amounts, the split of the bill and the yearly limit; and in the showcase page, a conversation of about 80 seconds with the customer's own numbers, after which the visitor can type questions. Answers to typed questions have no voice yet: their captions run by the clock.
 - **Accessibility.** Text is always shown, so speech output is optional. Dialogs trap focus and close with Escape; controls have accessible names; motion is reduced when the system asks for it.
 - **Configuration.** One model endpoint through `LLM_NAME`, `LLM_BASE_URL`, `LLM_API_KEY`.
 - **Disclosure (model rule 6).** Models used so far and planned, with role:
 
 | Model | Version / source | Licence | Role | Status |
 |---|---|---|---|---|
-| Apertus | v1.5 70B and 8B, `swiss-ai/Apertus-v1.5-70B`, `-8B` | See model card | Runtime core task: intent and slots, answer writing | 70B tested through Infomaniak; pipeline planned |
+| Apertus | v1.5 70B and 8B, `swiss-ai/Apertus-v1.5-70B`, `-8B` | See model card | Runtime core task: intent and slots, answer writing; in the prototype the short spoken answer and the UIDL panel | 70B tested through Infomaniak; 70B answers the prototype's typed questions through the gen-ui demo, answers recorded on 4 Dec 2026 for the showcase; pipeline planned |
 | Whisper | `large-v3-turbo` (OpenAI, open weights) | MIT | Runtime helper: language detection, French speech-to-text | Benchmarked on the 10 test clips |
 | Whisper Swiss German fine-tune | `gcoli/whisper-large-v3-turbo-swiss-german-mit` | MIT | Runtime helper: Swiss German speech-to-text | Benchmarked on the 10 test clips |
-| Piper SwissDial voices | `d41k4n/piper-swissdial` | CC-BY-NC-4.0 (non-commercial) | Runtime helper, optional: spoken reply in dialect | Tested; needs a commercially usable fallback voice |
+| Piper SwissDial voices | `d41k4n/piper-swissdial` | CC-BY-NC-4.0 (non-commercial) | Runtime helper, optional: spoken reply in dialect | Used offline for the recorded welcome and showcase; needs a commercially usable fallback voice |
 | Multilingual embedding model | `bge_multilingual_gemma2` (Infomaniak route) | See model card | Runtime helper, optional: retrieval in the harness | Implemented |
 | Claude | Fable 5.2, Opus 5.5 (Anthropic) | Proprietary | Development only: coding, review, documentation | Used |
 | GPT | 6.2 Sol, 6.2 Astra, 6 Luna (OpenAI) | Proprietary | Development only: research, ideation, review | Used |
@@ -242,6 +278,15 @@ No proprietary model is called at runtime. This table is updated whenever a mode
 | ADR-5 | Java service as the API facade, Python for the pipeline. | Matches the CSS stack: Java backend, Python for machine learning. | A Python-only public API. |
 | ADR-6 | Fonts and scripts are bundled; the commercial CSS font is not redistributed. | Works air-gapped; respects the font licence. | Loading fonts from a public CDN. |
 | ADR-7 | The login fields in the web mockup are drawn, not real inputs. | A public copy of a login page must not be able to collect credentials. | Real, disabled input fields. |
+| ADR-8 | Figures are drawn by the orb itself from a small JSON cue, with our own drawing code. | The figure stays part of the one element and of the CSS look; the cue is plain JSON, checked before it is drawn; no chart or animation library to licence, audit and ship. The figure library does no maths: it draws finished numbers. Since ADR-9 those numbers come from the element's generative UI layer (`genui/`), not from the backend; a cue set from outside is still accepted. | A chart library (heavy, its own look, a new dependency outside the stack); images or video from the server (not sharp, not themable, more data); letting the language model write SVG (unchecked output on screen). |
+| ADR-9 | The language model picks the graphic, the element does the sums. Apertus writes a few lines of UIDL; the element computes every amount and turns the graphic into orb figures. | See below. | The model computing amounts; the backend sending finished cues with amounts. |
+
+**ADR-9 in detail.**
+- *Context.* Each answer should show the customer's own case as figures. Early tests showed wrong numbers when the model calculated (ADR-3). A number the customer never said must not appear as theirs. In the prototype there is no `kvg_calc` service yet, and the figures must work in German, French, Italian and English.
+- *Decision.* For each question the backend asks Apertus twice, in parallel: for one or two sentences to say, and for a panel in UIDL (`split`, `year`, `need`, `timeline`, `factors`, `ask`, `handover`, `source`) that names one graphic and passes on the customer's numbers. The element reads the panel leniently, keeps a number only if it appears in the conversation, computes the split and the year (`genui/maths.ts`), asks for a missing number with a fixed sentence, and reads short replies without the model. The logic is a TypeScript port of the team's gen-ui demo (branch `gen-ui-demo`); the backend contract is that demo's two endpoints, which a Java service can offer unchanged.
+- *Consequences.* The model cannot put a wrong amount on a figure, and a missing number leads to a question instead of a guess. Short replies cost no model call. The insurance rules now live in two places once the pipeline exists (the element and `kvg_calc`) and must be kept the same by tests. The model does not always pass on a number the customer said in a long sentence; Cassie then asks for it again. The element knows the adult cap of CHF 700 only (children CHF 350 not handled) and rounds to the Rappen, not to 5 Rappen.
+- *Added after review.* A number counts as the customer's only if the customer said it; what the model says itself is no evidence. A complete case is explained in fixed sentences from the element's sums, because the model's own sentence stayed general or named amounts the figure contradicted. Where a speech service is named (`voice-url`, in the prototype `scripts/say-server.py` with Piper), the element asks it for the sound and the time of every word, so captions and figures follow the voice.
+- *Rejected.* The model computing amounts: wrong numbers observed, and nothing to check them against on the screen. The backend sending finished cues with amounts: it couples the backend to the orb's drawing format and the figure texts in four languages, and the element could then not read a short reply ("drühundert") and redraw the case without another round trip.
 
 ## 10. Quality requirements
 
@@ -261,12 +306,15 @@ No proprietary model is called at runtime. This table is updated whenever a mode
 
 | Risk or debt | Effect | Mitigation |
 |---|---|---|
-| The assistant element is static today. | No voice interaction can be shown yet. | Pipeline is the next step; the element's contract (attribute, tokens, planned API) is fixed first so both parts can proceed in parallel. |
+| The element takes typed text only, and only the welcome and the showcase have a voice. | No spoken conversation can be shown yet; answers to typed questions are captions that run by the clock. | Speech-to-text and text-to-speech are the next steps; the element's contract (attributes, `ask()`, the two answer endpoints) is fixed so both parts can proceed in parallel. |
+| The answer endpoints run on the gen-ui demo server (Node.js), not on a Java service. | Outside the CSS stack; holds the prompts in a demo. | Hackathon only. The Java Voicebot API offers the same two endpoints and holds the prompts. |
+| The model does not always pass on a number the customer said in a long sentence. | Cassie asks for a number the customer already gave. | Visible and harmless; to be measured with the test questions. The planned structured read (intent and slots) addresses it. |
+| The element's sums know the adult cap only and round to the Rappen. | Wrong cap for children (CHF 350); amounts can differ by a few Rappen from a statement rounded to 5 Rappen. | Stated in the README; add the children's cap and 5-Rappen rounding, tested against `kvg_calc`. |
 | The mockups are rebuilt from public screens, not from CSS source code. | Details differ from the real apps; the app's start and loading screens are partly estimated. | Review with CSS mentors; all values are in one token file. |
 | CSS logo and name are used in a public repository. | Trademark concern. | Marked as not covered by the licence; pages labelled as mockups and not indexed; remove on request. Ask CSS mentors. |
 | The CSS font (Museo Sans) is commercial. | The mockups show an open substitute (Mulish) unless Museo Sans is installed on the device. | CSS's own build would use its licensed font; the stack names it first. |
 | Speech-to-text flips meaning on some dialect phrases. | Wrong answers. | Read-back of numbers and of yes/no facts. |
-| Angular runs twice on a host page (host and element). | 114 kB extra (34 kB compressed). | Acceptable for a prototype; in production the element can share the host's Angular or be rebuilt as part of it. |
+| Angular runs twice on a host page (host and element). | About 110 kB extra (34 kB compressed). | Acceptable for a prototype; in production the element can share the host's Angular or be rebuilt as part of it. |
 | Dialect voices are licensed non-commercially. | Not usable in production as is. | Optional module with a standard-language fallback voice. |
 
 ## 12. Glossary
@@ -282,5 +330,7 @@ No proprietary model is called at runtime. This table is updated whenever a mode
 | Airlock | Gateway and identity product in front of CSS applications. |
 | Kobil | Mobile app security and identity product used in the CSS apps. |
 | Custom element | A browser-native component (`<css-voicebot>`) usable from any framework. |
+| UIDL | The few lines in which the language model says which graphic to show and which of the customer's numbers it uses, such as `split bill=850 franchise=300`. Contains no computed amounts. |
+| Generative UI | An interface whose graphics are chosen per answer by the language model; here the element draws them with the orb and computes their amounts. |
 | KVG / KVV | Swiss Health Insurance Act and its ordinance. |
 | BAG | Federal Office of Public Health. |

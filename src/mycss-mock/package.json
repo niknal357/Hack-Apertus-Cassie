@@ -5,7 +5,9 @@
     "ng": "ng",
     "build": "node scripts/build-site.mjs",
     "serve": "node scripts/serve-site.mjs",
-    "start": "npm run build && npm run serve"
+    "start": "npm run build && npm run serve",
+    "test": "node --test scripts/test-orb.mjs scripts/test-genui.mjs",
+    "icons": "node scripts/make-orb-icons.mjs"
   },
   "private": true,
   "packageManager": "npm@11.17.0",
@@ -26,6 +28,8 @@
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
+    "esbuild": "0.28.2",
+    "ionicons": "8.1.1",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2"
   }
