@@ -187,7 +187,6 @@ class HarnessSession:
 
     def _on_ui(self, ev: UiEvent) -> None:
         p = ev.payload or {}
-        tid = self._last_turn_id
         if ev.action == "detail_level":
             if p.get("level") in ("simple", "normal", "fast"):
                 self.state.detail = p["level"]
@@ -202,37 +201,60 @@ class HarnessSession:
             if self._profile_task is not None and not self._profile_task.done():
                 self._profile_task.cancel()
             self.state.profile = None
-        elif ev.action == "handover_request":
-            self._ui_plan(tid, planner._handover(planner._fixed("handover_person", self.state.lang), "user_request", "ui.person"))
+        elif ev.action in ("handover_request", "repeat", "card_tap"):
+            self._ui_turn(ev, p)
+
+    def _ui_turn(self, ev: UiEvent, p: dict) -> None:
+        """A tap that asks for speech is a turn of its own (contract v0.1.3, clarification 11)."""
+        tid = getattr(ev, "turn_id", None)
+        if tid is None or tid in self._turns:
+            self._trace(self._last_turn_id, "ui_ignored", action=ev.action)  # never attach to another turn
+            return
+        open_turn = any(not t.record.done for t in self._turns.values())
+        turn = Turn(tid, TurnRecord(tid), final=True, t_final=time.monotonic())
+        self._turns[tid] = turn
+        self.state.turns.append(turn.record)
+        self._last_turn_id = tid
+        self._emit(Status(tid, "thinking"))
+        lang = self.state.lang
+        if open_turn:
+            turn.behaviour = "fixed"
+            if ev.action == "handover_request":
+                self._ui_person = True  # joins the open turn's answer
+                turn.checks = {"merged": True}
+            else:
+                turn.checks = {"dropped": True}
+            self._turn_done(turn, completed=True)
+            return
+        r: reader.Reading | None = None
+        if ev.action == "handover_request":
+            pl = planner._handover(planner._fixed("handover_person", lang), "user_request", "ui.person")
         elif ev.action == "repeat":
-            r = reader.Reading(lang=self.state.lang, intent="repeat", source="rules")
-            self._ui_plan(tid, planner.make_plan(r, self.state, self._ctx("", self.state.lang, False)))
-        elif ev.action == "card_tap":
+            r = reader.Reading(lang=lang, intent="repeat", source="rules")
+            pl = planner.make_plan(r, self.state, self._ctx("", lang, False))
+        elif p.get("card_kind") == "deadline":
+            pl = planner._deadline(self._ctx("", lang, False))
+        else:
             topic = {"franchise_open": "deductible", "franchise_part": "deductible", "franchise": "deductible",
                      "copay": "copayment", "copay_cap": "cap", "hospital": "hospital", "patient": "order",
-                     "insurer": "order", "year": "year"}.get(str(p.get("field")))
-            if p.get("card_kind") == "deadline":
-                self._ui_plan(tid, planner._deadline(self._ctx("", self.state.lang, False)))
-            elif topic:
-                r = reader.Reading(lang=self.state.lang, intent="explain", topics=(topic,), source="rules")
-                pl = planner.make_plan(r, self.state, self._ctx("", self.state.lang, False))
-                if pl.writer is None:
-                    self._ui_plan(tid, pl)
+                     "insurer": "order", "year": "year"}.get(str(p.get("field")), "order")
+            r = reader.Reading(lang=lang, intent="explain", topics=(topic,), source="rules")
+            pl = planner.make_plan(r, self.state, self._ctx("", lang, False))
 
-    def _ui_plan(self, turn_id: int, pl: planner.Plan) -> None:
-        """Output caused by a tap, not by speech: it belongs to the latest turn and adds no TurnDone."""
-        turn = self._turns.get(turn_id)
-        if turn is None:
-            turn = Turn(turn_id, TurnRecord(turn_id, done=True))
-            self._turns[turn_id] = turn
-            self.state.turns.append(turn.record)
-        if not turn.record.done:
-            # The caller is speaking or the answer is being prepared: nothing is spoken before `final`
-            # (rule 1). A request for a person is kept and joins that turn's answer; other taps are dropped.
-            if pl.handover is not None and pl.handover[0] == "user_request":
-                self._ui_person = True
-            return
-        self._spawn(self._speak_plan(turn, pl, self.state.lang, finish=False))
+        async def go() -> None:
+            plan = pl
+            try:
+                if plan.writer is not None and r is not None:
+                    plan = await self._write_plan(turn, plan, r, lang)
+                await self._speak_plan(turn, plan, lang)
+            except asyncio.CancelledError:
+                raise
+            except Exception as e:
+                self._trace(tid, "error", kind=type(e).__name__)
+                if not turn.record.done:
+                    turn.behaviour, turn.checks = "fixed", {"internal_error": False}
+                    self._turn_done(turn, completed=True)
+        turn.task = self._spawn(go())
 
     # ------------------------------------------------------------------ playback ledger
 

@@ -375,8 +375,8 @@ def test_ui_request_while_the_caller_speaks_says_nothing_before_final():
 
     async def go():
         await s.feed(Transcript(1, 0, "partial", "ich habe eine"))
-        await s.feed(UiEvent("handover_request", {}))
-        await s.feed(UiEvent("repeat", {}))
+        await s.feed(UiEvent("handover_request", {}, turn_id=2))
+        await s.feed(UiEvent("repeat", {}, turn_id=3))
         await asyncio.sleep(0.05)
         early = []
         while not s._out.empty():
@@ -385,6 +385,8 @@ def test_ui_request_while_the_caller_speaks_says_nothing_before_final():
         return early, await collect(s, 1)
     early, out = run(go())
     assert not of(early, "say") and not of(early, "handover")
+    assert [(e.turn_id, e.behaviour, e.checks) for e in of(early, "turn_done")] == [
+        (2, "fixed", {"merged": True}), (3, "fixed", {"dropped": True})]
     check_rules(out)
     assert of(out, "handover")[0].reason == "user_request" and of(out, "turn_done")[0].behaviour == "handover"
 
@@ -473,3 +475,23 @@ def test_spoken_identifiers_and_amount_formats():
                     ("three hundred and fifty francs", "350"), ("j'ai dix pour cent de quote-part", "10 pourcent")):
         c = sanitize.clean(t)
         assert keep in c.text and not c.had_id, c
+
+
+def test_ui_tap_is_a_turn_of_its_own():
+    s, _ = start()
+
+    async def go():
+        await say(s, 1, "Nehmen wir an, meine Franchise ist 300 Franken und die Rechnung 1000 Franken. Was zahle ich?")
+        await s.feed(UiEvent("repeat", {}, turn_id=2))
+        a = await collect(s, 2)
+        await s.feed(UiEvent("card_tap", {"card_kind": "cost_split", "field": "copay"}, turn_id=3))
+        b = await collect(s, 3)
+        await s.feed(UiEvent("handover_request", {}, turn_id=4))
+        return a, b, await collect(s, 4)
+    a, b, c = run(go())
+    for out in (a, b, c):
+        check_rules([e for e in out if e.type != "status" or e.state != "idle"])
+        assert {e.turn_id for e in of(out, "say")} == {of(out, "turn_done")[0].turn_id}
+    assert "370" in text_of(a) and any(k.kind == "cost_split" for k in of(a, "card"))
+    assert "Selbstbehalt" in text_of(b)
+    assert of(c, "handover")[0].reason == "user_request" and of(c, "turn_done")[0].behaviour == "handover"

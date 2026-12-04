@@ -125,6 +125,6 @@ From **this repo**: the reader prompt, number-word list and reply templates star
 - **Italian** is understood but answered in German. French and English replies are our own translations of the German prepared texts and need a native check.
 - **Keyword lists** (emergency, medical advice, backchannel) were written with the dev cases in view.
 - **The writer path is rarely used** and has only unit tests: prepared sentences cover the dev cases.
-- **UI events:** while a turn is open, a tap never speaks; `handover_request` joins that turn's answer, `repeat` and `card_tap` are dropped. With no turn open they speak in the last turn and add no `TurnDone` (the contract does not say which turn they belong to).
+- **UI events** (contract v0.1.3): `repeat`, `card_tap` and `handover_request` come with their own `turn_id` and get their own `TurnDone`. While another turn is open, `handover_request` joins that turn's answer (`checks={"merged": True}`), the other two are dropped (`checks={"dropped": True}`). A tap without `turn_id` is ignored.
 - **Managed-care models, 40 % medicines, part-year cover, EU residents:** the bot explains or hands over; it does not calculate them.
 - **What goes to the gateway:** the cleaned transcript of the turn, the last three cleaned turns, known figures and, for written answers, the source cards. No identification numbers. Symptoms a caller mentions are not removed.
