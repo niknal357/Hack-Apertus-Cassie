@@ -29,6 +29,7 @@ import re
 import threading
 import time
 import wave
+from urllib.parse import urlsplit
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from datetime import date
@@ -315,14 +316,29 @@ def compare_cards(c: dict, lang: str) -> list[dict]:
                  note=t["cmp_note_own"] if c["own_premium"] else t["cmp_note"])]
 
 
+def web_link(url) -> str | None:
+    """The address of a source if it is a web page the screen can link to, else None (the same rule as bridge.py)."""
+    u = url.strip() if isinstance(url, str) else ""
+    if not re.match(r"https?://", u, re.I) or re.search(r"\s", u):
+        return None
+    try:
+        parts = urlsplit(u)
+        host, _ = parts.hostname or "", parts.port  # a port that is none raises here
+    except ValueError:
+        return None
+    return u if "." in host.strip(".") else None
+
+
 def source_pills(ids, lang: str) -> dict | None:
-    """One small line of publisher names (BAG, CSS) instead of a text card."""
-    pubs: list[str] = []
+    """One small line of publisher names (BAG, CSS) instead of a text card, each with the page it was read on."""
+    pubs: dict[str, str] = {}  # publisher -> the page of its first passage used
     for i in ids or []:
-        pub = BY_ID.get(i, {}).get("publisher")
+        passage = BY_ID.get(i, {}) if isinstance(i, str) else {}
+        pub = passage.get("publisher")
         if pub and pub not in pubs:
-            pubs.append(pub)
-    return dict(type="sources", title=tr(lang)["src"], items=[dict(title=p) for p in pubs[:3]]) if pubs else None
+            pubs[pub] = web_link(passage.get("url")) or ""
+    items = [dict(title=p, url=u) if u else dict(title=p) for p, u in list(pubs.items())[:3]]
+    return dict(type="sources", title=tr(lang)["src"], items=items) if items else None
 
 
 def spoken_numbers(text: str) -> set:
@@ -1486,15 +1502,18 @@ class Connection:
             else:
                 await self.use_engine(name, dialect)
         elif kind == "hello":  # first start: say and show that this is an AI (legal notice)
+            # `text` is every sentence the sound says, so that the captions on the screen keep step with the voice.
             if hasattr(self.engine, "intro_audio"):
                 # dialect engine: the disclosure in the caller's dialect, or the text alone; never Standard German audio
-                audio = await self.engine.intro_audio(INTRO_TEXT + " Wie kann ich Ihnen helfen?")
+                said = INTRO_TEXT + " Wie kann ich Ihnen helfen?"
+                audio = await self.engine.intro_audio(said)
             else:
+                said = INTRO_SPOKEN
                 key = self.dialect if TTS == "css-tts" else "de"  # css-tts says it in the caller's dialect
                 if key not in _intro_audio or (TTS == "css-tts" and not _intro_audio[key]):  # the local voice may still be loading
                     _intro_audio[key] = await speak(INTRO_SPOKEN, "de", self.dialect)
                 audio = _intro_audio[key]
-            await self.send(type="intro", text=INTRO_TEXT, audio=audio)
+            await self.send(type="intro", text=said, audio=audio)
         elif kind == "client_log":
             print(time.strftime("%H:%M:%S"), "client:", str(msg.get("message"))[:500])
         elif kind == "interrupt":  # about the answer that was playing; a running snapshot of the new turn stays

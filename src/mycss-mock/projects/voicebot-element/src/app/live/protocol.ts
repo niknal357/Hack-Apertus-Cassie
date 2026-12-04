@@ -179,6 +179,8 @@ export interface InfoCard {
 export interface SourceItem {
   title: string;
   snippet?: string;
+  /** The page where the source can be read. */
+  url?: string;
 }
 
 export interface FlowNode {
@@ -285,8 +287,7 @@ export interface CaptionWord {
 
 export interface CaptionStripState {
   resetKey: number;
-  role: 'empty' | 'user' | 'assistant';
-  userText: string;
+  role: 'empty' | 'assistant';
   words: CaptionWord[];
   activeWordId: number | null;
 }

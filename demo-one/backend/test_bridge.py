@@ -22,7 +22,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import bridge  # noqa: E402
-from bridge import DialectVoice, HarnessEngine, map_card, short_source  # noqa: E402
+from main import web_link as main_web_link  # noqa: E402
+from bridge import DialectVoice, HarnessEngine, map_card, short_source, source_name, web_link  # noqa: E402
 from css_contract import (  # noqa: E402
     Cancel, Card, Handover, Playback, Say, Status, Trace, Transcript, TurnDone,
 )
@@ -1164,10 +1165,50 @@ def test_card_mapping():
                                            {"step": "insurer", "value": "630"}]})
     assert fl[0]["type"] == "flow" and [n["value"] for n in fl[0]["nodes"]] == ["CHF 300", "CHF 70", "CHF 630"]
     src = map_card("sources", {"sources": [
-        {"id": "kvg-64", "title": "Krankenversicherungsgesetz (KVG) Art. 64, Kostenbeteiligung"},
-        {"id": "kvv-94", "title": "KVV Art. 94 und BAG-Faktenblatt 2027, Wechsel der Franchise"},
+        {"id": "kvg-64", "title": "Krankenversicherungsgesetz (KVG) Art. 64, Kostenbeteiligung",
+         "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"},
+        {"id": "kvv-94", "title": "KVV Art. 94 und BAG-Faktenblatt 2027, Wechsel der Franchise",
+         "url": "hackathon/partners/css/legal-rules.md"},
         {"id": "bag", "title": "Bundesamt für Gesundheit (BAG), Krankenversicherung: Franchise und Selbstbehalt"}]})
     assert [i["title"] for i in src[0]["items"]] == ["KVG Art. 64", "KVV Art. 94", "BAG"]
+    # Each source carries the page it can be read on; a file in the repo or no address gives no link.
+    assert src[0]["items"][0]["url"] == "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"
+    assert "url" not in src[0]["items"][1] and "url" not in src[0]["items"][2]
+    # A topic's title is no name for a source: the publisher is, and two passages of one publisher are one source.
+    topics = map_card("sources", {"sources": [
+        {"title": "Was ist die Franchise?", "url": "https://www.bag.admin.ch/de/krankenversicherung-wahlfranchisen"},
+        {"title": "Was ist der Selbstbehalt?", "url": "https://www.bag.admin.ch/de/other"},
+        {"title": "Franchisestufen bei der CSS", "url": "https://www.css.ch/de/privatkunden.html"},
+        {"title": "Prämien", "url": "https://www.priminfo.admin.ch"}]})
+    assert topics[0]["items"] == [
+        {"title": "BAG", "url": "https://www.bag.admin.ch/de/krankenversicherung-wahlfranchisen"},
+        {"title": "CSS", "url": "https://www.css.ch/de/privatkunden.html"},
+        {"title": "priminfo.admin.ch", "url": "https://www.priminfo.admin.ch"}]
+    # A law on Fedlex is named as the law: KVG and KVV are two sources with two pages, not one "Fedlex".
+    laws = map_card("sources", {"sources": [
+        {"title": "Franchise pro Kalenderjahr", "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"},
+        {"title": "Selbstbehalt 10 Prozent", "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de"},
+        {"title": "Physiotherapie", "url": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de"}]})
+    assert [(i["title"], i["url"][-22:-3]) for i in laws[0]["items"]] == [
+        ("KVG", "1328_1328_1328"[-19:]), ("KVV", "3867_3867_3867"[-19:]), ("KLV", "4964_4964_4964"[-19:])] or \
+        [i["title"] for i in laws[0]["items"]] == ["KVG", "KVV", "KLV"]
+    assert len({i["url"] for i in laws[0]["items"]}) == 3
+    assert source_name("Verfügung verlangen", "https://www.fedlex.admin.ch/eli/cc/2002/510/de") == "Fedlex"
+    assert source_name("KVV Art. 94 und BAG-Faktenblatt 2027", "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de") == "KVV Art. 94"
+    # The publisher is read from the host of the address, not from anything after it.
+    for trick in ("https://example.org#.css.ch", "https://example.org/?x=.bag.admin.ch", "https://css.ch@example.org/a",
+                  "https://example.org/css.ch"):
+        assert source_name("Hinweis", trick) == "Hinweis", trick
+    assert source_name("Wahlfranchisen", "https://www.bag.admin.ch?lang=de") == "BAG"
+    assert web_link("https://x") is None and main_web_link("https://x") is None
+    assert web_link("https://www.css.ch:port/a") is None and main_web_link("https://www.css.ch:99999/a") is None
+    assert main_web_link(" https://www.css.ch/a ") == "https://www.css.ch/a" and main_web_link("javascript:alert(1)") is None
+    assert source_name("Krankenversicherungsgesetz (KVG) Art. 64", "https://www.fedlex.admin.ch/x") == "KVG Art. 64"
+    assert source_name("Notfallnummern", "https://github.com/x/y") == "Notfallnummern"       # no known publisher
+    assert source_name("Rechnung", "https://notcss.ch/x") == "Rechnung" and source_name("Tarif", None) == "Tarif"
+    assert web_link(" https://www.bag.admin.ch/de/x ") == "https://www.bag.admin.ch/de/x"
+    for bad in (None, "", 7, "javascript:alert(1)", "ftp://x.ch/a", "https://", "https://a b.ch", "//x.ch", "x.ch/a"):
+        assert web_link(bad) is None, bad
     dl = map_card("deadline", {"for_year": 2027, "lower": {"deadline": "2026-11-30"}, "higher": {"deadline": "2026-12-31"}})
     assert [f["value"] for f in dl[0]["facts"]] == ["30.11.2026", "31.12.2026"]
     cmp = map_card("compare", {"bill": 1000, "rows": [{"franchise": "300", "patient": "370", "insurer": "630"},

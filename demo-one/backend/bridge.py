@@ -49,7 +49,7 @@ Card mapping (harness `Card.kind` -> demo-one card `type`)
 |---|---|---|
 | `cost_split` | `cost_split` + `progress` | total = bill; parts = franchise_part (franchise), copay (copay), hospital (other, if > 0), insurer (insurer); note = "Sie zahlen: CHF patient"; progress = franchise used after the bill / franchise, co-payment used after / cap |
 | `calc_steps` | `flow` | nodes Franchise -> Selbstbehalt -> (Spitalbeitrag) -> CSS with the step values |
-| `sources` | `sources` | one short item per source: "KVG Art. 64", "KVV Art. 103", "BAG" (from the title) |
+| `sources` | `sources` | one short item per source: "KVG Art. 64", "KVV Art. 103" (from the title), else its publisher "BAG", "CSS" (from the address), with the `url` of its page where the source has one |
 | `deadline` | `key_facts` | lower franchise: notice by 30.11.; higher franchise: notice by 31.12. |
 | `compare` | `line_chart` | x = franchise levels; series "Sie zahlen" (patient) and "CSS übernimmt" (insurer) for the same bill |
 | `profile` | `progress` | franchise used / franchise, co-payment used / cap, for the profile's year |
@@ -86,6 +86,7 @@ import io
 import json
 import os
 import re
+from urllib.parse import urlsplit
 import sys
 import threading
 import time
@@ -296,6 +297,47 @@ def short_source(title: str) -> str:
     return head if len(head) <= 40 else head[:38].rstrip() + " …"
 
 
+# Who publishes what is read at an address: the name the screen shows for a source whose title is a topic
+# ("Was ist der Selbstbehalt?") and not a law ("... (KVG) Art. 64").
+_PUBLISHERS = (("priminfo.admin.ch", "priminfo.admin.ch"), ("bag.admin.ch", "BAG"), ("fedlex.admin.ch", "Fedlex"),
+               ("css.ch", "CSS"), ("ch.ch", "ch.ch"), ("fmh.ch", "FMH"))
+# The laws on fedlex.admin.ch by their place in the collection: each is a source of its own, with its own page.
+_LAWS = (("/eli/cc/1995/1328_1328_1328/", "KVG"), ("/eli/cc/1995/3867_3867_3867/", "KVV"),
+         ("/eli/cc/1995/4964_4964_4964/", "KLV"))
+
+
+def source_name(title: str, url=None) -> str:
+    """The few words a source is shown as: the law and its article if the title names one, else the law or the
+    publisher its address belongs to, else the start of the title."""
+    t = (title or "").strip()
+    if re.search(r"\(([A-Z][A-Za-z]{1,6})\)", t) or re.match(r"[A-Z][A-Za-z]{1,6} (?:Art\.|art\.)\s?\d", t):
+        return short_source(t)
+    try:
+        parts = urlsplit(web_link(url) or "")
+        host, path = (parts.hostname or "").lower(), parts.path
+    except ValueError:
+        host, path = "", ""
+    for domain, name in _PUBLISHERS:
+        if host == domain or host.endswith("." + domain):
+            if name == "Fedlex":
+                return next((law for mark, law in _LAWS if path.startswith(mark)), name)
+            return name
+    return short_source(t)
+
+
+def web_link(url) -> str | None:
+    """The address of a source if it is a web page the screen can link to, else None (a file in the repo, nothing)."""
+    u = url.strip() if isinstance(url, str) else ""
+    if not re.match(r"https?://", u, re.I) or re.search(r"\s", u):
+        return None
+    try:
+        parts = urlsplit(u)
+        host, _ = parts.hostname or "", parts.port  # a port that is none raises here
+    except ValueError:
+        return None
+    return u if "." in host.strip(".") else None
+
+
 def map_card(kind: str, data: dict, lang: str = "de") -> list[dict]:
     """One harness `Card` -> zero or more demo-one stage cards (protocol.md 'Pictures')."""
     t = _T.get(lang, _T["de"])
@@ -330,10 +372,11 @@ def map_card(kind: str, data: dict, lang: str = "de") -> list[dict]:
     if kind == "sources":
         items, seen = [], set()
         for s in d.get("sources") or []:
-            name = short_source(str(s.get("title", "")))
+            name = source_name(str(s.get("title", "")), s.get("url"))
             if name and name not in seen:
                 seen.add(name)
-                items.append(dict(title=name))
+                url = web_link(s.get("url"))
+                items.append(dict(title=name, url=url) if url else dict(title=name))
         return [dict(type="sources", title=t["src"], items=items[:3])] if items else []
     if kind == "deadline":
         facts = []
