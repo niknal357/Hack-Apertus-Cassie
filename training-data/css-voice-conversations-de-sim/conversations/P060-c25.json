@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T22:37:28+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T22:38:51+00:00",
+ "labels": {
+  "szenario": "Noah prüft die Franchise bei einem Telmed-vermittelten Spezialistenbesuch und einer Folgerechnung.",
+  "edge_cases": [
+   "sprachwechsel",
+   "inline_pause",
+   "arithmetik_pruefen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet mehrfach eine neue Franchise im gleichen Jahr und korrigiert erst auf Nachfrage; Schlussantwort enthält unklare Aufforderung zur Rechnungskopie."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -128,6 +143,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 6.53,
    "t": "2026-12-04T22:38:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, danke, äh, ich kontrolliere die Leistungsabrechnung selbst.",
+   "stt": "nein danke äh ich kontrolliere die leistungsabrechnung selbst",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:38:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine gute Idee. Schauen Sie auf der Leistungsabrechnung nach diesen drei Positionen:\n\n1.  **Franchise:** Wie viel davon wurde bereits angerechnet?\n2.  **Selbstbehalt:** 10 Prozent von den Kosten, die über der Franchise liegen.\n3.  **Spitalbeitrag:** CHF 15 pro Tag bei stationärem Aufenthalt (für Kinder und junge Erwachsene entfällt er).\n\nWenn Sie unsicher sind, wie der Betrag zustande kam, können Sie uns gerne eine Kopie der Rechnung zeigen – natürlich ohne persönliche Daten zu markieren – und wir erklären Ihnen die Aufteilung anhand der offiziellen Regeln. Ansonsten finden Sie viele Details auch im Merkblatt der CSS oder auf priminfo.admin.ch.\n\nHaben Sie noch eine andere Frage zur Abrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.59,
+   "t": "2026-12-04T22:38:45+00:00"
   }
  ]
 }

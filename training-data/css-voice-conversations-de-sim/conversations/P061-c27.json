@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T22:38:01+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T22:40:06+00:00",
+ "labels": {
+  "szenario": "Marianne erkundigt sich erschöpft nach ärztlich verordneter Ernährungsberatung und deren Abrechnung.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Zu pauschale Aussagen zu Verordnung und Zusatzleistungen; missverständlicher Hinweis auf Einloggen mit fremder Versichertennummer, viele Wiederholungen."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -83,6 +97,166 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 5.29,
    "t": "2026-12-04T22:38:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, anerkannt heisst, sie muss eine bestimmte Ausbildung haben?",
+   "stt": "ähm anerkannt heisst sie muss eine bestimmte aus bildung haben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:38:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, für eine Kostenbeteiligung muss die Ernährungsberaterin in der Regel eine anerkannte Ausbildung haben, wie zum Beispiel als dipl. Ernährungsberaterin HF oder mit einem vergleichbaren Abschluss. Die CSS prüft dies anhand der ärztlichen Verordnung. Ob eine bestimmte Person anerkannt ist, erfährt Ihre Versicherung. Fragen Sie direkt bei Ihrer CSS-Agentur nach geeigneten Fachpersonen in Ihrer Nähe oder schauen Sie auf der myCSS-Plattform nach den Richtlinien.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.18,
+   "t": "2026-12-04T22:38:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, und wie viele Sitzungen sind auf einer Verordnung? Ich bin schnell erschöpft.",
+   "stt": "hm und wie viele sitzungen sind auf einer ver ordnung ich bin schnell erschöpft",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:38:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Anzahl der Sitzungen wird von der behandelnden Ärztin oder dem Arzt festgelegt und in der ärztlichen Verordnung festgehalten. Diese hängt von Ihrem individuellen Gesundheitszustand und dem Therapieplan ab. Da Sie schnell erschöpft sind, wäre ein offener Austausch mit Ihrer Ärztin oder Ihrem Arzt wichtig, damit die Therapie Ihrer Belastbarkeit angepasst wird. Ich habe keinen Zugriff auf Ihre medizinischen Unterlagen. Für eine konkrete Einschätzung wenden Sie sich bitte an Ihre behandelnde Fachperson oder Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.35,
+   "t": "2026-12-04T22:38:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zählt mein Selbstbehalt auch bei diesen Gesprächen?",
+   "stt": "ähm zählt mein selbst behalten auch bei diesen gesprächen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:38:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, die Franchise und der Selbstbehalt gelten grundsätzlich für alle Leistungen der Grundversicherung, die ärztlich verordnet sind. Das umfasst auch Konsultationen bei einer Ernährungsberaterin, sofern diese ärztlich angeordnet wurden. Die Kostenbeteiligung wird nach der Reihenfolge Franchise zuerst, dann 10 Prozent Selbstbehalt berechnet. Da ich keine Rechnungsbeträge kenne, kann ich keine konkrete Berechnung machen. Prüfen Sie die Details in Ihrer Versicherungspolice oder lassen Sie sich von Ihrer CSS-Agentur beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.09,
+   "t": "2026-12-04T22:38:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn das Jahresmaximum schon erreicht ist, muss ich dann trotzdem zahlen?",
+   "stt": "ähm wenn das jahres maximum schon erreicht ist muss ich dann trotzdem zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Sie das jährliche Maximum des Selbstbehalts erreicht haben, müssen Sie für die restlichen Leistungen des Jahres keinen Selbstbehalt mehr bezahlen. Die Franchise haben Sie bereits im Jahr bezahlt. Alles, was über der Franchise liegt und den maximalen Selbstbehalt überschreitet, wird dann von der Grundversicherung vollständig übernommen. Ob Sie das Maximum bereits erreicht haben, sehen Sie auf Ihrer Leistungsabrechnung oder im Kundenportal myCSS. Für eine Prüfung Ihrer aktuellen Situation kontaktieren Sie bitte Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.53,
+   "t": "2026-12-04T22:39:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, nur wenn es eine gedeckte Leistung ist, richtig?",
+   "stt": "also äh nur wenn es eine gedeckte leistung ist richtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Genau. Die Franchise und der Selbstbehalt werden nur auf Leistungen der obligatorischen Grundversicherung angerechnet, die medizinisch notwendig sind und vom Arzt verordnet wurden. Für nicht gedeckte Leistungen oder Leistungen aus Zusatzversicherungen zahlen Sie selbst. Wenn Sie sich nicht sicher sind, ob eine Leistung gedeckt ist, prüfen Sie die Leistungsabrechnung Ihrer Versicherung oder fragen Sie direkt bei Ihrer CSS-Agentur nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.53,
+   "t": "2026-12-04T22:39:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zahlt die Zusatzversicherung denn nie etwas? Das klingt seltsam.",
+   "stt": "ähm zahlt die zusatz versicherung denn nie etwas das klingt seltsam",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das stimmt, die obligatorische Grundversicherung deckt nur das Notwendige und gesetzlich Vorgeschriebene ab. Für Leistungen, die darüber hinausgehen – wie ein Einzelzimmer im Spital, alternative Heilmethoden oder besondere Zahnbehandlungen – kommt oft eine Zusatzversicherung zum Zug. Diese zahlt zusätzlich zur Grundversicherung, aber nur für das, was in Ihrem Zusatzversicherungsvertrag explizit versichert ist. Die Grundversicherung zahlt bei diesen Zusatzleistungen nichts. Lassen Sie sich die genauen Leistungen Ihrer Zusatzversicherung in myCSS anzeigen oder von Ihrer Agentur erklären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.96,
+   "t": "2026-12-04T22:39:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich weiss nicht, welche Zusatzversicherung ich überhaupt habe.",
+   "stt": "gut ähm ich weiss nicht welche zusatz versicherung ich überhaupt habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keinen Zugriff auf Ihre persönlichen Versicherungsdaten oder Verträge. Um zu erfahren, welche Zusatzversicherungen Sie bei der CSS abgeschlossen haben, loggen Sie sich bitte in Ihr Kundenportal myCSS ein oder nehmen Sie Kontakt mit Ihrer lokalen CSS-Agentur auf. Dort können Sie Ihre Police einsehen und sich genau erklären lassen, welche Leistungen abgedeckt sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.16,
+   "t": "2026-12-04T22:39:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, kann mein Mann dort für mich nachfragen? Ich bin heute so müde.",
+   "stt": "ähm kann mein mann dort für mich nach fragen ich bin heute so müde",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, Ihr Mann kann gerne für Sie nachfragen. Die CSS-Agentur oder der Kundendienst behandelt auch Anfragen von Familienmitgliedern, wenn Sie eine Vollmacht haben oder ihn ermächtigen. Er kann sich einfach mit seiner Versichertennummer oder Ihrer Nummer einloggen bzw. anrufen und sagen, dass er für Sie Auskunft einholen möchte. Falls Sie ihm eine schriftliche Vollmacht geben möchten, hilft das oft, um den Prozess zu beschleunigen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.24,
+   "t": "2026-12-04T22:39:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und ähm, was soll er für die Ernährungsberatung genau fragen?",
+   "stt": "und ähm was soll er für die ernährungs beratung genau fragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Er soll konkret nach den Bedingungen für eine Ernährungsberatung fragen. Nennen Sie ihm diese Punkte, damit er sie direkt abfragen kann:\n\n- Gilt für Ernährungsberatung eine Kostenbeteiligung durch die Grundversicherung? (Erforderlich ist meist eine ärztliche Verordnung)\n- Welche Ausbildung muss eine Ernährungsberaterin haben, damit die CSS die Kosten übernimmt?\n- Wie viele Sitzungen werden pro Jahr im Schnitt übernommen, wenn eine ärztliche Verordnung vorliegt?\n- Muss ein bestimmtes Formular ausgefüllt und vorab eingereicht werden?\n- Gibt es eine Liste mit anerkannten Ernährungsberatern in unserer Region?\n- Was passiert, wenn ich schnell erschöpft bin – kann die Therapie angepasst werden und wird das trotzdem übernommen?\n\nSo bekommt er schnell eine klare Antwort von der CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.86,
+   "t": "2026-12-04T22:39:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, danke. Ähm, ich schreibe es ihm auf. Auf Wiederhören.",
+   "stt": "ja danke ähm ich schreibe es ihm auf auf wieder hören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Schreiben Sie ihm diese Punkte auf:\n\n- Gilt für Ernährungsberatung eine Kostenbeteiligung durch die Grundversicherung? (Erforderlich ist meist eine ärztliche Verordnung)\n- Welche Ausbildung muss eine Ernährungsberaterin haben, damit die CSS die Kosten übernimmt?\n- Wie viele Sitzungen werden pro Jahr im Schnitt übernommen, wenn eine ärztliche Verordnung vorliegt?\n- Muss ein bestimmtes Formular ausgefüllt und vorab eingereicht werden?\n- Gibt es eine Liste mit anerkannten Ernährungsberatern in unserer Region?\n- Was passiert, wenn ich schnell erschöpft bin – kann die Therapie angepasst werden und wird das trotzdem übernommen?\n\nViel Erfolg beim Gespräch mit der CSS-Agentur. Ich bin hier, falls Sie später noch Fragen haben. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.69,
+   "t": "2026-12-04T22:40:01+00:00"
   }
  ]
 }

@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T22:36:54+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T22:38:57+00:00",
+ "labels": {
+  "szenario": "Nadine fragt nach der Finanzierung medizinisch notwendiger Fahrten zur Dialyse und erhält widersprüchliche Auskünfte.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stt_wortfehler",
+   "laerm",
+   "stille",
+   "mensch_verlangt"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verneint wiederholt jede Grundversicherungsleistung für medizinisch notwendige Transporte und Rettung pauschal, verwechselt Rettungstransport mit Spitalbeitrag und widerspricht sich zur Prüfung und Abrechnung. Gibt ungesicherte konkrete Verfahrensangaben."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -209,6 +226,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 5.36,
    "t": "2026-12-04T22:38:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, das ergibt keinen Sinn. Kannst du mich an einen Menschen weiterleiten?",
+   "stt": "äh das ergibt keinen sinn kannst du mich an einen menschen weiter leiten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:38:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, gerne. Für eine persönliche Beratung wenden Sie sich direkt an die CSS-Kundenberatung. Sie erreichen sie unter der Telefonnummer 058 860 86 86 (Mo–Fr, 08:00–18:00 Uhr) oder über das Kundenportal myCSS. Dort können Sie Ihre Fragen zu Franchise, Selbstbehalt und den genauen Konditionen Ihrer Police stellen. Ich als KI habe keinen Zugriff auf persönliche Daten und kann keine Weiterleitung vornehmen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.26,
+   "t": "2026-12-04T22:38:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich rufe dort an. Bitte noch einmal die Nummer langsam.",
+   "stt": "okay äh ich rufe dort an bitte noch einmal die nummer langsam",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:38:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Nummer lautet: Null Fünf Acht, Acht Sechs Null, Acht Sechs Acht, Sechs Acht. (058 860 86 86)\n\nSie erreichen die CSS-Kundenberatung montags bis freitags von 08:00 bis 18:00 Uhr. Ich wünsche Ihnen eine gute Verbindung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.96,
+   "t": "2026-12-04T22:38:49+00:00"
   }
  ]
 }

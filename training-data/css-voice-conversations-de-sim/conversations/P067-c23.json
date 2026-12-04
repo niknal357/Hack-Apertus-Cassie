@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T22:36:40+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T22:38:55+00:00",
+ "labels": {
+  "szenario": "Martin hinterfragt die Regeln eines Telmed-Modells und die Einlösung von Rezepten.",
+  "edge_cases": [
+   "stt_fehler",
+   "absurd",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt falsch, Telmed sei kein telefonisches Erstkontaktmodell, verwechselt es mit einer höheren Franchise und schliesst die Franchise 300 aus; beantwortet die Apothekenfrage unsicher und gibt am Ende eine fragwürdige Faustregel."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -176,6 +191,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 9.76,
    "t": "2026-12-04T22:38:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich frage dort nach, bevor ich irgendetwas ändere. Auf Wiederhören.",
+   "stt": "gut ähm ich frage dort nach bevor ich irgend etwas ändere auf wieder hören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:38:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine sehr gute Entscheidung.\n\nBevor du deine Franchise oder dein Modell änderst, solltest du genau wissen, was das für deine Prämie und deine Kosten bedeutet.\n\nHier ein kurzer Hinweis für das Gespräch:\n*   **Kläre die Franchisestufen:** Frage nach den genau angebotenen Stufen im Tellmed-Modell (z. B. CHF 2'500, CHF 2'000, CHF 1'500, …).\n*   **Prämienunterschied:** Frage nach dem konkreten Prämienunterschied zwischen deiner aktuellen Franchise und den höheren Stufen.\n*   **Deine Kosten:** Überlege dir, ob du im nächsten Jahr wahrscheinlich mehr als die aktuelle Franchise an Gesundheitskosten hast (plus maximal CHF 700 Selbstbehalt). Wenn ja, lohnt sich eine höhere Franchise finanziell.\n*   **Fristen:** Frage nach den genauen Fristen für einen Wechsel (z. B. Senken bis 30. November, Erhöhen bis 31. Dezember).\n\nWenn du nach dem Gespräch noch Fragen hast oder dir etwas unklar ist, bin ich gerne für eine Nachfrage hier da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.75,
+   "t": "2026-12-04T22:38:48+00:00"
   }
  ]
 }
