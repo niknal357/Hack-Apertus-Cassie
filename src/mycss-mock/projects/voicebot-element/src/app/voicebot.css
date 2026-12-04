@@ -295,16 +295,63 @@ a:focus-visible {
   }
 }
 
+/* Answers to press: quiet pills below the question. The stage lets presses through; these take them. */
+.chips {
+  grid-area: 2 / 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  pointer-events: auto;
+  animation: fade-in 0.3s ease both;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--_surface);
+  color: var(--_navy);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color 0.25s var(--_ease);
+}
+
+.chip:hover {
+  background: var(--_surface-strong);
+}
+
 /* Bottom bar: the microphone's mute button, in the right corner below the close button */
 .bottom {
   position: relative;
   z-index: 1;
   grid-area: 3 / 1;
   display: flex;
+  align-items: flex-end;
   justify-content: flex-end;
+  gap: 16px;
   padding: 0 max(var(--_side), env(safe-area-inset-right, 0px))
     calc(env(safe-area-inset-bottom, 0px) + 32px) max(var(--_side), env(safe-area-inset-left, 0px));
   animation: fade-in 0.4s ease 0.5s both;
+}
+
+/* Where the answer comes from: one small line, bottom left. */
+.sources {
+  flex: 1;
+  min-width: 0;
+  margin: 0 0 14px;
+  color: var(--_text-soft);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.sources span {
+  display: block;
 }
 
 .mute {
@@ -424,6 +471,7 @@ a:focus-visible {
   .logo__pen,
   .tools,
   .bottom,
+  .chips,
   .caption__words,
   .caption__words--out {
     animation: none;
@@ -432,6 +480,7 @@ a:focus-visible {
   .lang__item,
   .close,
   .mute,
+  .chip,
   .caption {
     transition: none;
   }

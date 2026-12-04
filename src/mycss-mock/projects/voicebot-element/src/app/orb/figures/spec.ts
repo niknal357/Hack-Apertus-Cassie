@@ -110,7 +110,9 @@ export type FigureKind = OrbFigureSpec['kind'];
 
 /** Limits that keep every figure readable at phone size. */
 export const LIMITS = {
+  /** Characters in one line of a label, and the lines a label may have. */
   label: 28,
+  labelLines: 2,
   caption: 90,
   alt: 400,
   amount: 12,
@@ -148,6 +150,21 @@ function text(value: unknown, limit: number): string | undefined {
         .join('')
         .trim() + '…'
     : clean;
+}
+
+/**
+ * A text on a figure: one or two lines, each of limited length, or undefined. The limit
+ * is per line, because it is the width of a line that has to fit.
+ */
+function label(value: unknown): string | undefined {
+  if (typeof value !== 'string' && typeof value !== 'number') return undefined;
+  const lines = String(value)
+    .slice(0, 8 * LIMITS.labelLines * LIMITS.label + 64)
+    .split('\n')
+    .map((line) => text(line, LIMITS.label))
+    .filter((line): line is string => line !== undefined)
+    .slice(0, LIMITS.labelLines);
+  return lines.length ? lines.join('\n') : undefined;
 }
 
 /**
@@ -213,7 +230,7 @@ function parts(value: unknown, limit: number): { shown: FigurePart[]; kept: numb
     result.push(
       tidy({
         value: size,
-        label: text(entry['label'], LIMITS.label),
+        label: label(entry['label']),
         emphasis: emphasis(entry['emphasis']),
       }),
     );
@@ -269,7 +286,7 @@ export function readFigureSpec(input: unknown): OrbFigureSpec | null {
         items.push(
           tidy({
             icon: name,
-            label: text(entry['label'], LIMITS.label),
+            label: label(entry['label']),
             emphasis: emphasis(entry['emphasis']),
           }),
         );
@@ -294,8 +311,8 @@ export function readFigureSpec(input: unknown): OrbFigureSpec | null {
         bars.push(
           tidy({
             value: size,
-            label: text(entry['label'], LIMITS.label),
-            valueLabel: text(entry['valueLabel'], LIMITS.label),
+            label: label(entry['label']),
+            valueLabel: label(entry['valueLabel']),
             emphasis: emphasis(entry['emphasis']),
           }),
         );
@@ -315,13 +332,13 @@ export function readFigureSpec(input: unknown): OrbFigureSpec | null {
       );
       if (values.length < 2) return null;
       const labels = list(cue['labels'], values.length)
-        .map((label) => text(label, LIMITS.label) ?? '')
+        .map((entry) => label(entry) ?? '')
         .slice(0, values.length);
       return tidy({
         kind: 'line',
         values,
         labels: labels.some(Boolean) ? labels : undefined,
-        endLabel: text(cue['endLabel'], LIMITS.label),
+        endLabel: label(cue['endLabel']),
         ...common,
       });
     }
@@ -338,7 +355,7 @@ export function readFigureSpec(input: unknown): OrbFigureSpec | null {
         ? tidy({
             kind,
             parts: shown,
-            centre: text(cue['centre'], LIMITS.label),
+            centre: label(cue['centre']),
             highlight,
             ...common,
           })
@@ -352,7 +369,7 @@ export function readFigureSpec(input: unknown): OrbFigureSpec | null {
         kind: 'meter',
         value: Math.min(value, max),
         max,
-        centre: text(cue['centre'], LIMITS.label),
+        centre: label(cue['centre']),
         ...common,
       });
     }

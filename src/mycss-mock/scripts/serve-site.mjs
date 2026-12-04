@@ -1,11 +1,14 @@
 // Minimal static file server for dist/site (no dependencies). Usage: node scripts/serve-site.mjs [port]
+// Requests under /api/ go on to the gen-ui backend (GENUI_URL), so that pages such as the
+// showcase can ask the live model from the same origin, without CORS.
 import { createReadStream, existsSync, statSync } from 'node:fs';
-import { createServer } from 'node:http';
+import { createServer, request } from 'node:http';
 import { dirname, extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist', 'site');
 const port = Number(process.argv[2] ?? process.env.PORT ?? 4300);
+const backend = new URL(process.env.GENUI_URL ?? 'http://127.0.0.1:8790');
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -25,6 +28,10 @@ createServer((req, res) => {
     path = decodeURIComponent(url.pathname);
   } catch {
     res.writeHead(400, { 'Content-Type': 'text/plain' }).end('Bad request');
+    return;
+  }
+  if (url.pathname.startsWith('/api/')) {
+    proxy(req, res, url);
     return;
   }
   let file = normalize(join(site, path));
@@ -50,3 +57,35 @@ createServer((req, res) => {
   });
   createReadStream(file).pipe(res);
 }).listen(port, '127.0.0.1', () => console.log(`Serving ${site} at http://127.0.0.1:${port}/`));
+
+/** Passes a request on to the backend and streams its answer back as it comes, line by line. */
+function proxy(req, res, url) {
+  const headers = {};
+  if (req.headers['content-type']) headers['content-type'] = req.headers['content-type'];
+  if (req.headers['content-length']) headers['content-length'] = req.headers['content-length'];
+  const out = request(
+    new URL(url.pathname + url.search, backend),
+    { method: req.method, headers },
+    (answer) => {
+      res.writeHead(answer.statusCode ?? 502, {
+        'Content-Type': answer.headers['content-type'] ?? 'application/octet-stream',
+        'Cache-Control': 'no-cache',
+      });
+      answer.pipe(res);
+    },
+  );
+  out.on('error', () => {
+    if (!res.headersSent) {
+      res
+        .writeHead(502, { 'Content-Type': 'text/plain' })
+        .end('The gen-ui backend cannot be reached.');
+    } else {
+      res.destroy();
+    }
+  });
+  // The page stops reading when the answer is long enough: the backend can stop too.
+  res.on('close', () => {
+    if (!res.writableFinished) out.destroy();
+  });
+  req.pipe(out);
+}

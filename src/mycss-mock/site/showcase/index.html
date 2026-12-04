@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Showcase · Design mockups</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <style>
+      :root {
+        --navy: #00327d;
+        --soft: #4d70a4;
+        --surface: #f2f5f9;
+        --divider: #e6ebf2;
+        --blue: #0065aa;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #ffffff;
+        color: var(--navy);
+        font-family:
+          'Museo Sans',
+          'Mulish',
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          Arial,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 460px minmax(0, 360px);
+        gap: 40px;
+        justify-content: center;
+        align-items: start;
+        padding: 16px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 26px;
+        font-weight: 300;
+        line-height: 1.25;
+      }
+      h2 {
+        margin: 24px 0 8px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      p {
+        margin: 0;
+      }
+      a {
+        color: var(--blue);
+      }
+      .lede,
+      .small {
+        color: var(--soft);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .lede {
+        margin-top: 8px;
+      }
+      .small {
+        font-size: 13px;
+      }
+      .nav {
+        display: flex;
+        gap: 16px;
+        margin-top: 10px;
+        font-size: 14px;
+      }
+
+      /* The assistant is the hero: a tall card with the element and, below it, the composer. */
+      .stage {
+        position: sticky;
+        top: 16px;
+        display: flex;
+        flex-direction: column;
+        height: min(760px, calc(100vh - 32px));
+        min-height: 520px;
+        border: 1px solid var(--divider);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .screen {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+      }
+      css-voicebot {
+        display: block;
+        height: 100%;
+      }
+      .start {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        /* Above the element's mute button in the bottom right corner. */
+        bottom: 72px;
+        display: grid;
+        justify-items: center;
+        gap: 6px;
+        padding: 10px 16px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.92);
+        text-align: center;
+      }
+      .start[hidden] {
+        display: none;
+      }
+      .start p {
+        max-width: 34ch;
+      }
+      .composer {
+        display: grid;
+        gap: 6px;
+        padding: 12px;
+        border-top: 1px solid var(--divider);
+        background: #ffffff;
+      }
+      .composer form {
+        display: flex;
+        gap: 8px;
+      }
+      .composer .small {
+        font-size: 12px;
+      }
+      .hint {
+        color: #8a4b00;
+      }
+
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        padding: 8px 12px;
+        border: 1px solid var(--divider);
+        border-radius: 999px;
+        background: #ffffff;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      button:hover:not(:disabled) {
+        background: var(--surface);
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.5;
+      }
+      button.primary {
+        border-color: var(--navy);
+        background: var(--navy);
+        color: #ffffff;
+      }
+      button.primary:hover:not(:disabled) {
+        background: #0a3f8f;
+      }
+      .start button.primary {
+        padding: 12px 22px;
+        font-size: 16px;
+      }
+      input {
+        flex: 1;
+        min-width: 0;
+        padding: 9px 12px;
+        border: 1px solid var(--divider);
+        border-radius: 999px;
+        background: #ffffff;
+        font-size: 15px;
+      }
+      /* While the reel plays the field is locked but its typed text must stay readable. */
+      input:disabled {
+        background: var(--surface);
+        color: var(--navy);
+        -webkit-text-fill-color: var(--navy);
+        opacity: 1;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .status span {
+        white-space: nowrap;
+      }
+      .status {
+        margin-top: 14px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: var(--surface);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      /* What happened in the last turn. */
+      dl {
+        margin: 0;
+        display: grid;
+        gap: 10px;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      dt {
+        color: var(--soft);
+        font-size: 12px;
+      }
+      dd {
+        margin: 2px 0 0;
+      }
+      pre {
+        margin: 4px 0 0;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: var(--surface);
+        font:
+          12px/1.5 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          Consolas,
+          monospace;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .tag {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid var(--divider);
+        font-size: 12px;
+      }
+      .tag.local {
+        border-color: var(--navy);
+      }
+
+      /* Phone: the assistant fills the screen, the rest follows below it. */
+      @media (max-width: 860px) {
+        main {
+          grid-template-columns: 1fr;
+          gap: 24px;
+          padding: 0 0 40px;
+        }
+        .stage {
+          position: static;
+          height: 100vh;
+          height: 100svh;
+          min-height: 0;
+          border: 0;
+          border-radius: 0;
+        }
+        aside {
+          padding: 0 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="stage" aria-label="Cassie, the assistant">
+        <div class="screen">
+          <css-voicebot locale="de" welcome="off" language-switch="off"></css-voicebot>
+          <div class="start" id="start">
+            <button type="button" class="primary" id="play-first" disabled>
+              Play the showcase
+            </button>
+            <p class="small">
+              About 80 seconds, with sound. Cassie's voice is a Piper recording in Zurich German.
+            </p>
+          </div>
+        </div>
+        <div class="composer">
+          <form id="composer">
+            <label class="visually-hidden" for="said">What the customer says</label>
+            <input
+              id="said"
+              autocomplete="off"
+              maxlength="600"
+              placeholder="Type what the customer says …"
+              disabled
+            />
+            <button type="submit" class="primary" id="send" disabled>Send</button>
+          </form>
+          <p class="small hint" id="hint" hidden>
+            No model is connected, so only the sample questions and short replies (a number, "nein",
+            "weiss nicht") are answered. Start the gen-ui server to ask anything.
+          </p>
+          <p class="small">The field stands in for speech recognition.</p>
+        </div>
+      </section>
+
+      <aside>
+        <h1>Figures from the customer's own numbers</h1>
+        <p class="lede">
+          Apertus writes a few lines that pick a figure. Cassie works out every amount herself and
+          asks for what is missing.
+        </p>
+        <nav class="nav" aria-label="Other pages">
+          <a href="../">Overview</a>
+          <a href="../figures/">Figure gallery</a>
+        </nav>
+        <p class="status" id="status" aria-live="polite">Checking for a live model …</p>
+
+        <h2>The showcase</h2>
+        <div class="buttons">
+          <button type="button" class="primary" id="play" disabled hidden>Play the showcase</button>
+          <button type="button" id="reset">New conversation</button>
+        </div>
+
+        <h2>What happened</h2>
+        <dl id="what">
+          <div>
+            <dt>Nothing yet</dt>
+            <dd class="small">Play the showcase or ask a question.</dd>
+          </div>
+        </dl>
+        <h2>Sample questions</h2>
+        <div class="buttons" id="samples"></div>
+      </aside>
+    </main>
+
+    <script type="module" src="../element/css-voicebot.js"></script>
+    <script type="module">
+      const agent = document.querySelector('css-voicebot');
+      const field = document.getElementById('said');
+      const send = document.getElementById('send');
+      const hint = document.getElementById('hint');
+      const status = document.getElementById('status');
+      const start = document.getElementById('start');
+      const playFirst = document.getElementById('play-first');
+      const play = document.getElementById('play');
+      const what = document.getElementById('what');
+      const samples = document.getElementById('samples');
+
+      const still = matchMedia('(prefers-reduced-motion: reduce)');
+      const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
+      let reel = [];
+      let recorded = { model: 'Apertus', recorded: '', replies: {} };
+      let live = null;
+      /** Counts reel runs: a run that is no longer the current one stops at its next step. */
+      let run = 0;
+      let playing = false;
+      /** What the page passed with the question that is being answered, for "What happened". */
+      let asked = null;
+
+      async function json(path) {
+        const response = await fetch(path);
+        if (!response.ok) throw new Error(`${path}: ${response.status}`);
+        return response.json();
+      }
+
+      async function sound(path) {
+        const response = await fetch(path);
+        if (!response.ok) throw new Error(`${path}: ${response.status}`);
+        return new Uint8Array(await response.arrayBuffer());
+      }
+
+      // A live backend is optional. Without one the recorded answers stand in.
+      async function findLive() {
+        try {
+          const response = await fetch('../api/config', { signal: AbortSignal.timeout(2000) });
+          const config = response.ok ? await response.json() : null;
+          return config && typeof config.model === 'string' ? config.model : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function showStatus() {
+        if (live) {
+          status.textContent = `Live: ${live}`;
+          return;
+        }
+        status.textContent = `Recorded answers of ${recorded.model} from `;
+        status.append(element('span', recorded.recorded));
+      }
+
+      // The side panel's play button takes over once the start card has gone.
+      function hideStart() {
+        start.hidden = true;
+        play.hidden = false;
+      }
+
+      function setPlaying(on) {
+        playing = on;
+        play.textContent = on ? 'Stop' : 'Play the showcase';
+        play.classList.toggle('primary', !on);
+        field.disabled = on;
+        send.disabled = on;
+        for (const button of samples.querySelectorAll('button')) button.disabled = on;
+      }
+
+      function stopReel() {
+        if (!playing) return;
+        run++;
+        setPlaying(false);
+        field.value = '';
+        agent.reset();
+      }
+
+      async function typeIn(text, mine) {
+        field.value = '';
+        if (still.matches) {
+          field.value = text;
+          return;
+        }
+        const step = Math.min(25, 1600 / text.length);
+        for (let i = 1; i <= text.length; i++) {
+          if (mine !== run) return;
+          field.value = text.slice(0, i);
+          await wait(step);
+        }
+      }
+
+      async function playReel() {
+        const mine = ++run;
+        setPlaying(true);
+        hint.hidden = true;
+        hideStart();
+        agent.reset();
+        for (const [index, item] of reel.entries()) {
+          if (index > 0) await wait(500);
+          if (mine !== run) return;
+          const voice = { line: item.line, sound: item.sound };
+          if (item.customer) {
+            await typeIn(item.customer, mine);
+            await wait(350);
+            if (mine !== run) return;
+            field.value = '';
+            const reply = recorded.replies[item.customer];
+            // What Cassie says in the reel is the recording, not the model's own sentence.
+            asked = { text: item.customer, reply, voice: item.line.text };
+            const turn = await agent.ask(
+              item.customer,
+              reply ? { recorded: reply, voice } : { voice },
+            );
+            if (mine !== run) return;
+            if (!turn) return stopReel();
+          } else {
+            await agent.speak(voice);
+          }
+          if (mine !== run) return;
+        }
+        setPlaying(false);
+        field.focus();
+      }
+
+      function submit(text) {
+        text = text.trim();
+        if (!text || playing) return;
+        const reply = recorded.replies[text];
+        const words = text.split(/\s+/).length;
+        // Offline the element can still read a short reply to its own question by itself.
+        if (!reply && !live && words > 8) {
+          hint.hidden = false;
+          return;
+        }
+        hint.hidden = true;
+        hideStart();
+        field.value = '';
+        // On a phone the samples are below the assistant: bring it back into view to watch the answer.
+        const stage = document.querySelector('.stage');
+        if (stage.getBoundingClientRect().top < -40)
+          stage.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' });
+        asked = { text, reply };
+        agent.ask(text, reply ? { recorded: reply } : {});
+      }
+
+      function row(term, ...content) {
+        const box = document.createElement('div');
+        const dt = document.createElement('dt');
+        const dd = document.createElement('dd');
+        dt.textContent = term;
+        dd.append(...content);
+        box.append(dt, dd);
+        what.append(box);
+      }
+
+      function element(tag, text, className) {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        if (className) node.className = className;
+        return node;
+      }
+
+      function explain(turn) {
+        const from = asked;
+        asked = null;
+        what.replaceChildren();
+        row('The customer said', from ? from.text : '(pressed an answer in the assistant)');
+        if (turn.local) {
+          row('The model', element('span', 'Read in the browser, no model call', 'tag local'));
+        } else if (from?.reply) {
+          row('Apertus wrote:', element('pre', from.reply.panel));
+        } else {
+          row('The model', element('span', 'Answered by the live model', 'tag'));
+        }
+        const scene =
+          turn.scene === null
+            ? 'The figure on screen stays'
+            : turn.scene.length
+              ? turn.scene.map((step) => step.name).join(' → ')
+              : 'The orb itself';
+        row('Figure steps', scene);
+        if (from?.voice) {
+          row('Cassie says (recorded voice)', from.voice);
+        } else {
+          if (turn.say) row('Cassie says', turn.say);
+          if (turn.question) row('Cassie asks', turn.question);
+        }
+        if (turn.sources?.length) row('Sources', turn.sources.join(', '));
+      }
+
+      agent.addEventListener('voicebot-turn', (event) => explain(event.detail));
+      agent.addEventListener('voicebot-close', () => {
+        stopReel();
+        agent.reset();
+      });
+      document.getElementById('composer').addEventListener('submit', (event) => {
+        event.preventDefault();
+        submit(field.value);
+      });
+      field.addEventListener('input', () => (hint.hidden = true));
+      playFirst.addEventListener('click', () => playReel());
+      play.addEventListener('click', () => (playing ? stopReel() : playReel()));
+      document.getElementById('reset').addEventListener('click', () => {
+        stopReel();
+        agent.reset();
+        what.replaceChildren();
+        row('Nothing yet', element('span', 'Play the showcase or ask a question.', 'small'));
+      });
+
+      const liveCheck = findLive();
+      try {
+        const [lines, answers, questions] = await Promise.all([
+          json('reel.json'),
+          json('recorded.json'),
+          json('samples.json'),
+        ]);
+        recorded = answers;
+        for (const sample of questions) {
+          const button = element('button', sample.label);
+          button.type = 'button';
+          button.title = sample.text;
+          button.addEventListener('click', () => submit(sample.text));
+          samples.append(button);
+        }
+        // The sounds are fetched ahead so that the reel never waits for the network.
+        reel = await Promise.all(
+          lines.map(async (item) => ({ ...item, sound: await sound(item.sound) })),
+        );
+      } catch (error) {
+        console.error(error);
+        status.textContent = 'The showcase data could not be loaded.';
+      }
+
+      live = await liveCheck;
+      if (live) agent.setAttribute('assistant-url', '../');
+      // The methods are put on the element when its component is created, a moment after it is connected.
+      await customElements.whenDefined('css-voicebot');
+      for (let tries = 0; typeof agent.ask !== 'function' && tries < 300; tries++) await wait(20);
+      setPlaying(false);
+      if (reel.length) {
+        showStatus();
+        playFirst.disabled = false;
+        play.disabled = false;
+      }
+    </script>
+  </body>
+</html>
