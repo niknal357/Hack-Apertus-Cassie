@@ -1,0 +1,154 @@
+<div class="page">
+  <header class="header">
+    <p class="badge">{{ t().mockBadge }}</p>
+    <img class="logo" src="brand/css-logo.svg" alt="CSS" width="88" height="37" />
+
+    <nav class="lang lang--desktop" aria-label="Sprache / Langue / Lingua / Language">
+      @for (item of locales; track item) {
+        <button
+          type="button"
+          class="lang__item"
+          [class.lang__item--active]="item === locale()"
+          [attr.aria-pressed]="item === locale()"
+          [attr.lang]="item"
+          (click)="setLocale(item)"
+        >
+          {{ item }}
+        </button>
+      }
+    </nav>
+
+    <label class="lang lang--phone">
+      <span class="visually-hidden">Sprache / Langue / Lingua / Language</span>
+      <select #languageSelect [value]="locale()" (change)="setLocale(languageSelect.value)">
+        @for (item of locales; track item) {
+          <option [value]="item" [selected]="item === locale()">{{ item }}</option>
+        }
+      </select>
+      <svg class="lang__chevron" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M3.5 6l4.5 4.5L12.5 6" />
+      </svg>
+    </label>
+  </header>
+
+  <main class="main">
+    <h1 class="title">{{ t().loginTitle }}</h1>
+
+    <div class="login">
+      <!-- Drawn fields only: this mockup never takes credentials. -->
+      <div
+        class="fields"
+        role="group"
+        [attr.aria-label]="t().mockNotice"
+        (click)="showMockNotice()"
+      >
+        <div class="field">
+          <span class="field__label">{{ t().email }}</span>
+        </div>
+        <div class="field">
+          <span class="field__label">{{ t().password }}</span>
+          <span class="field__eye" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 12s3.3-6 9-6 9 6 9 6-3.3 6-9 6-9-6-9-6z" />
+              <circle cx="12" cy="12" r="2.8" />
+              <path d="M5 19L19 5" />
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <button type="button" class="button button--primary" (click)="showMockNotice()">
+        {{ t().login }}
+      </button>
+      <button type="button" class="button button--secondary" (click)="showMockNotice()">
+        {{ t().notRegistered }}
+      </button>
+      <button type="button" class="button button--secondary" (click)="showMockNotice()">
+        {{ t().forgotPassword }}
+      </button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer__links" [attr.aria-label]="t().dataProtection + ', ' + t().cookiePolicy">
+      <a href="https://www.css.ch/de/privatkunden/meta/datenschutz.html" rel="noopener">{{
+        t().dataProtection
+      }}</a>
+      <a href="https://www.css.ch/" rel="noopener">{{ t().cookiePolicy }}</a>
+    </nav>
+    <p class="footer__note">{{ t().mockNotice }}</p>
+    <button type="button" class="assistance" aria-haspopup="dialog" (click)="openHelp()">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M6.2 3.5l2.300-.5 2 4.600-2 1.500c.9 2.400 2.900 4.500 5.400 5.600l1.600-2 4.500 2.100-.5 2.300c-.2 1.100-1.200 1.900-2.300 1.900C10.300 19 5 13.700 4.300 5.800c-.1-1.100.7-2.100 1.900-2.300z"
+        />
+      </svg>
+      <span>{{ t().needAssistance }}</span>
+    </button>
+  </footer>
+</div>
+
+<dialog #helpDialog class="help" aria-labelledby="help-title" (click)="closeOnBackdrop($event)">
+  <div class="help__card">
+    <h2 id="help-title" class="help__title">{{ t().webHelpTitle }}</h2>
+
+    <a class="help__row" [href]="phoneService.href">
+      <span class="help__text">
+        <span class="help__name"
+          >{{ t().webContactCentre }}
+          <span class="help__hours">{{ t().webContactHours }}</span></span
+        >
+        <span class="help__detail">{{ phoneService.label }}</span>
+      </span>
+      <svg class="help__chevron" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M6 3.5l4.500 4.500L6 12.5" />
+      </svg>
+    </a>
+
+    <a class="help__row" [href]="phoneMedical.href">
+      <span class="help__text">
+        <span class="help__name">{{ t().webMedicalAdvice }}</span>
+        <span class="help__detail">{{ phoneMedical.label }}</span>
+      </span>
+      <svg class="help__chevron" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M6 3.5l4.500 4.500L6 12.5" />
+      </svg>
+    </a>
+
+    <!-- The one addition of this prototype. -->
+    <button type="button" class="help__row" (click)="openAssistant()">
+      <span class="help__text">
+        <span class="help__name">{{ t().assistantTitle }}</span>
+        <span class="help__detail">{{ t().assistantHint }}</span>
+      </span>
+      <svg class="help__chevron" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M6 3.5l4.500 4.500L6 12.5" />
+      </svg>
+    </button>
+  </div>
+</dialog>
+
+<dialog
+  #assistantDialog
+  class="assistant"
+  [attr.aria-label]="t().assistantTitle"
+  (click)="closeOnBackdrop($event)"
+>
+  <div class="assistant__panel">
+    <button
+      type="button"
+      class="assistant__close"
+      [attr.aria-label]="t().close"
+      (click)="closeAssistant()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+    </button>
+    <css-voicebot [attr.locale]="locale()"></css-voicebot>
+  </div>
+</dialog>
+
+<p class="notice" role="status" [class.notice--visible]="noticeVisible()">
+  @if (noticeVisible()) {
+    {{ t().mockAction }}
+  }
+</p>

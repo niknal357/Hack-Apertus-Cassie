@@ -1,0 +1,8 @@
+# Separate venv for serving / fast back-translation with vLLM (pins its own torch). Untested here.
+#   uv venv ~/apertus-data/.venv-vllm --python 3.12 && uv pip install --python ~/apertus-data/.venv-vllm/bin/python -r requirements-vllm.txt
+vllm==0.34.0
+# backtranslate.py imports prep_real (pandas) and the dialect-ID model (same pins as requirements-gpu.txt,
+# so dialect_id.joblib unpickles identically)
+pandas==3.1.2
+scikit-learn==1.9.1
+joblib==1.6.0

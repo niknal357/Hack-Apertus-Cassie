@@ -1,0 +1,22 @@
+# Optional max-quality variant: Apertus v1.5 8B (gated: accept the licence on the HF page, `hf auth login`).
+# Multimodal checkpoint; LoRA on the text decoder only. Served on a GPU via vLLM (not on the Mac).
+# 80 GB: bf16 as below. 40-48 GB: add --grad-ckpt. 24 GB: --qlora --grad-ckpt --batch 4 --grad-accum 8.
+# UNTESTED (no access to the gated weights when this kit was written): check the chat template first
+# (APERTUS_TOK=swiss-ai/Apertus-v1.5-8B python -m pytest -q test_prompt_format.py).
+model: swiss-ai/Apertus-v1.5-8B
+train: ~/apertus-data/data/mix/train.jsonl
+valid: ~/apertus-data/data/mix/valid.jsonl
+out: ~/apertus-data/gpu-runs/8b-v15-mix
+max_len: 384
+rank: 32
+alpha: 64
+dropout: 0.05
+lr: 1.0e-4
+epochs: 2
+warmup: 0.03
+batch: 8
+grad_accum: 4
+eval_steps: 100
+save_steps: 100
+samples: 16
+merge: true

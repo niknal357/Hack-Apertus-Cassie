@@ -1,0 +1,19 @@
+# Main run: Apertus v1.1 1.5B Instruct, real + synthetic mix, bf16 LoRA (fits any >= 16 GB GPU)
+model: swiss-ai/Apertus-v1.1-1.5B-Instruct
+train: ~/apertus-data/data/mix/train.jsonl
+valid: ~/apertus-data/data/mix/valid.jsonl
+out: ~/apertus-data/gpu-runs/1.5b-mix
+max_len: 384
+rank: 32
+alpha: 64
+dropout: 0.05
+lr: 2.0e-4
+epochs: 2
+warmup: 0.03
+scheduler: cosine
+batch: 16          # per GPU; effective batch = batch * grad_accum * n_gpus = 32
+grad_accum: 2
+eval_steps: 100
+save_steps: 100
+samples: 16
+merge: false

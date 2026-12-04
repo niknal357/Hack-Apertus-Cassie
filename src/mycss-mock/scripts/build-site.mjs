@@ -1,0 +1,47 @@
+// Builds the custom element first, then the two host mockups, and assembles one
+// static site in dist/site:  /  (index with links),  /web/,  /mobile/,  /element/.
+import { execFileSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const dist = join(root, 'dist');
+const ng = join(root, 'node_modules', '.bin', 'ng');
+// NG_CLI_ANALYTICS=false keeps the Angular CLI from asking a question during unattended builds.
+const env = { ...process.env, NG_CLI_ANALYTICS: 'false' };
+const build = (project) =>
+  execFileSync(ng, ['build', project], { cwd: root, stdio: 'inherit', env });
+
+rmSync(dist, { recursive: true, force: true });
+
+build('voicebot-element');
+// The hosts load the element under a stable file name.
+cpSync(
+  join(dist, 'voicebot-element', 'browser', 'main.js'),
+  join(dist, 'voicebot-element', 'css-voicebot.js'),
+);
+
+build('mycss-web');
+build('mycss-mobile');
+
+const site = join(dist, 'site');
+mkdirSync(site, { recursive: true });
+cpSync(join(dist, 'mycss-web', 'browser'), join(site, 'web'), { recursive: true });
+cpSync(join(dist, 'mycss-mobile', 'browser'), join(site, 'mobile'), { recursive: true });
+cpSync(join(dist, 'voicebot-element', 'browser'), join(site, 'element'), { recursive: true });
+cpSync(join(dist, 'voicebot-element', 'css-voicebot.js'), join(site, 'element', 'css-voicebot.js'));
+// Keep the third-party licence notices next to the bundles they belong to.
+for (const [project, folder] of [
+  ['mycss-web', 'web'],
+  ['mycss-mobile', 'mobile'],
+  ['voicebot-element', 'element'],
+]) {
+  const licences = join(dist, project, '3rdpartylicenses.txt');
+  if (existsSync(licences)) {
+    cpSync(licences, join(site, folder, '3rdpartylicenses.txt'));
+  }
+}
+cpSync(join(root, 'site'), site, { recursive: true });
+
+console.log(`\nSite ready: ${site}`);

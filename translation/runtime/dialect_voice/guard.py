@@ -1,0 +1,219 @@
+"""Number guard for translations and the TTS-only pronunciation normaliser.
+
+Number guard: the multiset of numbers in the translation must equal the source's (parser:
+``numparse.py``, shared with the eval and the synthetic-data filter). On mismatch: retry once with
+numbers masked as placeholders (⟦1⟧, ⟦2⟧ ...) and restore them; if still wrong: return the Standard
+German source, flagged. Degenerate outputs (empty/whitespace, longer than max(3x source, 30 chars),
+cut off by ``max_tokens``) fall back to the source straight away: a placeholder retry does not fix
+those. An output identical to the source is accepted but flagged (``identical``): for de2gsw it
+usually means the model echoed the Standard German.
+
+``strip_markdown`` removes LLM markdown (``**``, ``#``, backticks, bullets) before translating;
+``tts_normalize`` rewrites text only for the Piper voice (never for the screen).
+"""
+
+from __future__ import annotations
+
+import re
+import time
+from collections import Counter
+from dataclasses import dataclass
+from typing import Any, Callable
+
+from . import numparse
+
+_PH_RE = re.compile(r"⟦(\d+)⟧")
+MAX_LEN_RATIO = 3.0
+MIN_LEN_CAP = 30          # short sources ("Ja.") may legitimately grow, so the cap is max(3x, 30 chars)
+
+
+def numbers(text: str) -> Counter:
+    """Multiset of canonical numbers (see ``numparse``; 31.10.2026 -> 31, 10, 2026)."""
+    return numparse.numbers(text)
+
+
+@dataclass
+class GuardResult:
+    text: str
+    ok: bool             # numbers match (possibly after the retry) and the output is usable
+    retried: bool
+    fallback: bool       # returned the Standard German source
+    raw: str             # first translation attempt
+    seconds: float = 0.0
+    reason: str = ""     # why it retried / fell back: numbers | empty | too_long | max_tokens
+    identical: bool = False   # accepted output equals the source (echo); flag only, not a fallback
+
+
+def mask_numbers(text: str) -> tuple[str, list[str]]:
+    found: list[str] = []
+    out, last = [], 0
+    for t in numparse.tokens(text):
+        found.append(t.raw)
+        out += [text[last:t.start], f"⟦{len(found)}⟧"]
+        last = t.end
+    out.append(text[last:])
+    return "".join(out), found
+
+
+def unmask_numbers(text: str, found: list[str]) -> str:
+    def sub(m: re.Match) -> str:
+        i = int(m.group(1)) - 1
+        return found[i] if 0 <= i < len(found) else m.group(0)
+
+    return _PH_RE.sub(sub, text)
+
+
+# --------------------------------------------------------------------------------------
+# Markdown
+# --------------------------------------------------------------------------------------
+
+def strip_markdown(text: str) -> str:
+    """Remove markdown the LLM may emit despite the prompt: headings, quotes, bullets, emphasis,
+    code ticks, links ``[text](url)`` -> text. Numbered list markers ("1. ") are kept (spoken)."""
+    s = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
+    s = re.sub(r"(?m)^[ \t]*#{1,6}[ \t]*", "", s)              # headings
+    s = re.sub(r"(?m)^[ \t]*>[ \t]?", "", s)                    # block quotes
+    s = re.sub(r"(?m)^[ \t]*[-*+•][ \t]+", "", s)               # bullets
+    s = s.replace("`", "").replace("*", "")
+    s = re.sub(r"(?<!\w)_+|_+(?!\w)", "", s)                    # _emph_ / __bold__, keeps snake_case
+    return re.sub(r"[ \t]+", " ", s).strip()
+
+
+# --------------------------------------------------------------------------------------
+# Guard
+# --------------------------------------------------------------------------------------
+
+def _unpack(out: Any) -> tuple[str, str | None]:
+    """A translate fn may return a str or an object with ``.text`` and ``.finish_reason``."""
+    if isinstance(out, str):
+        return out, None
+    return getattr(out, "text", "") or "", getattr(out, "finish_reason", None)
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"\s+", " ", s.strip().lower())
+
+
+def degenerate(source: str, output: str, finish_reason: str | None = None) -> str:
+    """'' if the output is usable, else the reason: empty | max_tokens | too_long."""
+    if not output or not output.strip():
+        return "empty"
+    if finish_reason == "length":
+        return "max_tokens"
+    if len(output.strip()) > max(MAX_LEN_RATIO * len(source.strip()), MIN_LEN_CAP):
+        return "too_long"
+    return ""
+
+
+def guarded_translate(translate: Callable[[str], Any], source: str) -> GuardResult:
+    """``translate`` maps Standard German text -> dialect text (dialect already bound). It may return
+    a str or a ``TranslationResult`` (``.text``, ``.finish_reason``; "length" = stopped by max_tokens)."""
+    t0 = time.perf_counter()
+    want = numbers(source)
+    first, fr = _unpack(translate(source))
+    bad = degenerate(source, first, fr)
+    if bad:
+        return GuardResult(source, False, False, True, first, time.perf_counter() - t0, bad)
+    if numbers(first) == want:
+        return GuardResult(first, True, False, False, first, time.perf_counter() - t0,
+                           identical=_norm(first) == _norm(source))
+    masked, found = mask_numbers(source)
+    second_raw, fr2 = _unpack(translate(masked))
+    phs = Counter(_PH_RE.findall(second_raw))
+    second = unmask_numbers(second_raw, found)
+    bad2 = degenerate(source, second, fr2)
+    if not bad2 and phs == Counter(str(i + 1) for i in range(len(found))) and numbers(second) == want:
+        return GuardResult(second, True, True, False, first, time.perf_counter() - t0, "numbers",
+                           identical=_norm(second) == _norm(source))
+    return GuardResult(source, False, True, True, first, time.perf_counter() - t0, bad2 or "numbers")
+
+
+# --------------------------------------------------------------------------------------
+# TTS pronunciation map
+# --------------------------------------------------------------------------------------
+
+# Applied to every voice. Order matters (longer patterns first).
+COMMON_TTS: list[tuple[str, str]] = [
+    (r"\bKVG\b", "K V G"),
+    (r"\bKVV\b", "K V V"),
+    (r"\bBAG\b", "B A G"),
+    (r"\bAHV\b", "A H V"),
+    (r"\bIV\b", "I V"),
+    (r"\bCSS\b", "C S S"),
+    (r"\bz\.\s?B\.", "zum Bischpiil"),
+    (r"\bbzw\.", "beziehigswiis"),
+    (r"\bca\.", "zirka"),
+    (r"\bNr\.", "Nummere"),
+    (r"\bDr\.", "Dokter"),
+    (r"\bArt\.", "Artikel"),
+    (r"\bAbs\.", "Absatz"),
+    (r"\binkl\.", "inklusiv"),
+    (r"\busw\.", "und so wiiter"),
+]
+
+# Per dialect, applied after COMMON_TTS. Mark entries as verified when a round trip
+# (Piper -> Whisper) or a native listener confirmed them.
+DIALECT_TTS: dict[str, list[tuple[str, str]]] = {
+    "be": [(r"\bFranchise\b", "Franschiise")],          # pronunciation mapping (rules-and-voice-stack.md)
+    "bs": [(r"\bFranchise\b", "Franschiise")],          # Basel voice said "Fondschisse"; unverified
+    "zh": [(r"\bFranchise\b", "Franschiise")],          # unverified
+    "ag": [(r"\bFranchise\b", "Franschiise")],          # unverified
+    "lu": [(r"\bFranchise\b", "Franschiise")],          # unverified
+    "sg": [(r"\bFranchise\b", "Franschiise")],          # unverified
+    "gr": [(r"\bFranchise\b", "Franschiise")],          # unverified
+    "vs": [(r"\bFranchise\b", "Franschiise")],          # unverified
+}
+
+_CURRENCY_WORD = "Franke"
+_PERCENT_WORD = "Prozänt"
+_SP = f"[{numparse.SPACES}]"
+_NUM = numparse.NUMBER_RE.pattern
+_DASH_END = r"(?:\.[-–—]+)?"                         # "12.-", "5.–", "5.--"
+_CUR_BEFORE = re.compile(rf"(?:\bCHF|\bSFr\.|\bFr\.){_SP}*(?:{_NUM}){_DASH_END}")
+_CUR_AFTER = re.compile(rf"(?:{_NUM}){_DASH_END}{_SP}*(?:CHF|SFr\.|Fr\.)(?!\w)")
+
+
+def _speak_amount(m: re.Match) -> str:
+    sign = "minus " if m.group("sign") else ""
+    v = numparse.amount_value(m.group("body"))
+    if v is None:  # not a single amount: leave the digits, just say the currency
+        return f"{sign}{m.group('body')} {_CURRENCY_WORD}"
+    fr, rp = v
+    if fr == "0" and rp and int(rp):
+        return f"{sign}{int(rp)} Rappe"
+    if rp and int(rp):
+        return f"{sign}{fr} {_CURRENCY_WORD} {int(rp)}"     # "1200 Franke 50" (zwölfhundert Franke füfzg)
+    return f"{sign}{fr} {_CURRENCY_WORD}"
+
+
+def _plain_numbers(s: str) -> str:
+    """Drop thousands separators so Piper reads one number: 1'200 / 1 200 / 1.200 -> 1200."""
+    out, last = [], 0
+    for t in numparse.tokens(s):
+        rep = t.raw
+        if len(t.values) == 1:
+            v = t.values[0]
+            sep = re.search(rf"[{numparse.APOS}{numparse.SPACES}]", t.raw)
+            if "." not in v and re.search(r"[.,'’ʼ    ]", t.raw):
+                rep = v                                        # thousands only -> canonical integer
+            elif sep:
+                rep = re.sub(rf"[{numparse.APOS}{numparse.SPACES}]", "", t.raw)   # 1'200.50 -> 1200.50
+        out += [s[last:t.start], rep]
+        last = t.end
+    out.append(s[last:])
+    return "".join(out)
+
+
+def tts_normalize(text: str, dialect: str) -> str:
+    s = strip_markdown(text)
+    # whole amounts first, then the currency: "CHF 1 200" / "1'200.50 CHF" / "Fr. 5.–"
+    s = _CUR_BEFORE.sub(_speak_amount, s)
+    s = _CUR_AFTER.sub(_speak_amount, s)
+    s = re.sub(r"\bCHF\b", _CURRENCY_WORD, s)
+    s = _plain_numbers(s)
+    s = re.sub(r"\s*%", f" {_PERCENT_WORD}", s)
+    s = re.sub(r"\bProzent\b", _PERCENT_WORD, s)
+    for pat, rep in COMMON_TTS + DIALECT_TTS.get(dialect, []):
+        s = re.sub(pat, rep, s)
+    s = _PH_RE.sub("", s)          # placeholders that survived (shouldn't happen) are dropped
+    return re.sub(r"[ \t]+", " ", s).strip()
