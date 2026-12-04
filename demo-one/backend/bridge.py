@@ -952,6 +952,27 @@ class _Turn:
     t_first_harness_say: float = 0.0
 
 
+def fixed_intro(sentences: list[str], dialect: str) -> list[str] | None:
+    """The disclosure ("I am an AI assistant of CSS, not a human ...") as it is written out per dialect in
+    `dialects/<code>.json` (`phrases`), one dialect sentence per Standard German sentence, or None when that
+    file has no such text. The legal notice then depends on no model: it is spoken even while the gateway is
+    away. The file's text starts with a greeting ("Grüezi."), which is left out when `sentences` has none."""
+    try:
+        import dialect as dialect_files  # demo-one/backend/dialect.py
+        phrases = dialect_files.spec(dialect)["phrases"]
+    except Exception:
+        return None
+    split = lambda t: re.split(r"(?<=[.?!])\s+", t.strip())  # noqa: E731
+    for de, gsw in phrases.items():
+        de_s, gsw_s = split(de), split(gsw)
+        if len(de_s) != len(gsw_s):
+            continue
+        for skip in (0, 1):  # with or without the greeting in front
+            if de_s[skip:] == sentences and len(de_s) > skip:
+                return gsw_s[skip:]
+    return None
+
+
 class HarnessEngine:
     """Implements the Engine interface of docs/fast-voice-plan.md on top of `css_harness`."""
 
@@ -1032,7 +1053,8 @@ class HarnessEngine:
         """The disclosure in the session's dialect as one base64 WAV, or None (the browser then shows the text
         only). Every sentence goes through the same path as an answer (prepared, translator + number check,
         Piper); if any sentence fails, there is no audio at all: never Standard German audio, never half of it."""
-        key = (self.dialect, text_de)
+        dialect = self.dialect
+        key = (dialect, text_de)
         if key in _INTRO:
             return _INTRO[key]
         lock = _INTRO_LOCKS.setdefault(key, asyncio.Lock())
@@ -1041,15 +1063,21 @@ class HarnessEngine:
                 return _INTRO[key]
             if self.voice is None:
                 self.voice = get_voice()
+            sentences = re.split(r"(?<=[.?!])\s+", text_de.strip())
+            fixed = fixed_intro(sentences, dialect)
             wavs = []
-            for sentence in re.split(r"(?<=[.?!])\s+", text_de.strip()):
+            for i, sentence in enumerate(sentences):
                 try:
-                    r = await self.voice.render(sentence, "de", self.dialect, allow_fallback=False)
+                    if fixed is not None:  # the legal notice as written per dialect: no model in between
+                        r = await asyncio.to_thread(self.voice._voice_sync, fixed[i], "fixed:intro", None, dialect)
+                    else:
+                        r = await self.voice.render(sentence, "de", dialect, allow_fallback=False)
                 except Exception as e:
                     log("intro render failed:", type(e).__name__)
                     r = None
                 if r is None or r.wav is None or not r.numbers_ok or not r.text:
-                    _INTRO[key] = None
+                    if fixed is None:  # a translation that failed stays failed; a voice that was away may be back
+                        _INTRO[key] = None
                     return None
                 wavs.append(r.wav)
             joined = join_wavs(wavs)

@@ -853,6 +853,31 @@ def test_intro_in_dialect_or_text_only():
     run(main())
 
 
+def test_the_legal_notice_is_spoken_from_the_dialect_files_without_a_model():
+    """The disclosure of main.py's `hello` is written out per dialect (dialects/<code>.json): the harness engine
+    speaks that text, so the notice is heard even when no translator answers."""
+    import main as backend  # the text main.py passes on `hello`
+    notice = backend.INTRO_TEXT + " Wie kann ich Ihnen helfen?"
+
+    async def run_it():
+        bridge._INTRO.clear()
+        tr, tts = FakeTranslator("raise"), FakeTTS()
+        b = Browser()
+        voice = DialectVoice(translators=[tr], tts=tts, prepared=lambda d: FakePrepared(d))
+        for d in bridge.DIALECTS:
+            eng = HarnessEngine(b.send, dialect=d, session_factory=lambda cfg, deps: FakeHarness(), deps=types.SimpleNamespace(),
+                                voice=voice)
+            audio = await eng.intro_audio(notice)
+            assert audio and base64.b64decode(audio)[:4] == b"RIFF", d
+        assert not tr.calls  # no translator was asked
+        assert len(tts.texts) == 3 * len(bridge.DIALECTS) and "Ich bi en KI-Assischtänt vo de CSS, kei Mänsch." in tts.texts
+        assert not any(t.startswith(("Grüezi", "Grüessech")) for t in tts.texts)  # the notice as main.py asks for it, no greeting added
+        assert not any("kein Mensch" in t and "Ich bin ein" in t for t in tts.texts)  # never the Standard German text
+        bridge._INTRO.clear()
+    run(run_it())
+    assert bridge.fixed_intro(["Etwas ganz anderes."], "be") is None
+
+
 def test_resume_drops_the_partial_text():
     async def main():
         eng, h, b, _ = make(answer_script())
