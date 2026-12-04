@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:12:46+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:20:29+00:00",
+ "labels": {
+  "szenario": "Mateo fragt nach Voranmeldung und Regeln seines Telemedizinmodells.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "stille",
+   "absurd"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verwechselte Modell mit Termin und behauptete mehrfach irreführend, vor normalen Arztterminen sei kein Anruf nötig."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -164,6 +180,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.43,
    "t": "2026-12-04T20:16:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich sagte Police, mein Versicherungsblatt, nicht Polizei.",
+   "stt": "nein äh ich sagte police mein versicherungsblatt nicht polizei",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:19:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden, danke für die Klarstellung. Tellmed steht nicht auf einem Polizeiblatt, sondern auf Ihrer Versicherungspolice oder in Ihrem Kundenportal myCSS der CSS. Es ist ein Angebot Ihrer Krankenversicherung. Falls Sie das Dokument nicht finden, können Sie sich im myCSS-Portal einloggen oder die CSS-Kundenberatung kontaktieren. Ich habe keinen Zugriff auf Ihre persönlichen Unterlagen. Haben Sie noch eine Frage zu Franchise, Prämien oder Tellmed?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.01,
+   "t": "2026-12-04T20:19:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Bueno, ich schaue dort und rufe die Nummer auf meiner Karte an. Danke.",
+   "stt": "bueno ich schaue dort und rufe die nummer auf meiner karte an danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:19:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist gut so. Rufen Sie die Nummer an, die auf Ihrer Versicherungskarte oder Ihrer Tellmed-Bestätigung steht. Die Nummer ist auf dem Dokument genau für diesen Zweck aufgedruckt. Ich wünsche Ihnen einen guten Termin und klare Auskunft. Haben Sie nach dem Anruf noch eine Frage zur Kostenbeteiligung, zu Franchise oder Prämien? Ich bin gerne für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.36,
+   "t": "2026-12-04T20:19:47+00:00"
   }
  ]
 }

@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:12:46+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:20:29+00:00",
+ "labels": {
+  "szenario": "Mateo prüft eine Rechnung und korrigiert wiederholt falsche Beträge.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Berechnete zunächst mehr Eigenanteil als die Rechnung und behauptete später fälschlich, der restliche Franchisebetrag sei nicht zu zahlen; korrigierte nach Einwand."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -164,6 +179,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.86,
    "t": "2026-12-04T20:16:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Bueno, äh, also diese Rechnung zahle ich ganz, und nächste Rechnung dann zehn Prozent?",
+   "stt": "bueno äh also diese rechnung zahle ich ganz und nächste rechnung dann zehn prozent",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:19:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Genau. Da Sie bereits CHF 300 an Ihre Franchise von CHF 1'500 bezahlt haben, sind noch CHF 1'200 offen. Diese CHF 1'200 zahlen Sie bei dieser Rechnung selbst. Bei jeder weiteren Rechnung im gleichen Jahr zahlen Sie dann 10 Prozent Selbstbehalt auf den Betrag, der über der Franchise liegt. Sobald Sie CHF 700 Selbstbehalt erreicht haben, übernimmt die Kasse den Rest bis Ende Jahr. Möchten Sie wissen, wie hoch Ihr aktueller Selbstbehalt bereits ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.38,
+   "t": "2026-12-04T20:19:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, äh, ich prüfe meine Abrechnung direkt bei CSS. Tschüss.",
+   "stt": "nein danke äh ich prüfe meine abrechnung direkt bei css tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:19:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Das ist der beste Weg für Ihre persönliche Abrechnung. Nutzen Sie das Kundenportal myCSS oder wenden Sie sich direkt an die CSS-Kundenberatung. Ich habe keinen Zugriff auf Ihre Daten. Tschüss und auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.57,
+   "t": "2026-12-04T20:19:45+00:00"
   }
  ]
 }

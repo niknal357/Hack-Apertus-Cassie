@@ -6,8 +6,27 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:12:48+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:21:23+00:00",
+ "labels": {
+  "szenario": "Verspätete Prämie und mögliche Stundung",
+  "edge_cases": [
+   "stille",
+   "unterbrechung",
+   "inline_pause",
+   "sprachwechsel",
+   "absurd",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema",
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Anfangs pauschale Aussage gegen Ratenzahlung, später differenziert; konkrete Portalwege und Übersetzungsdienst ungesichert."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -164,6 +183,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.34,
    "t": "2026-12-04T20:16:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm gut, ich frage nochmal beim Kundendienst, danke.",
+   "stt": "ähm gut ich frage nochmal beim kundendienst danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:18:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine gute Idee. Der Kundendienst der CSS kann Ihre persönliche Situation genau prüfen und Ihnen eine passende Lösung vorschlagen. Sie erreichen uns telefonisch unter der Nummer auf Ihrer Police oder über das Kundenportal myCSS. Ich wünsche Ihnen viel Erfolg beim Gespräch und hoffe, wir konnten Ihnen weiterhelfen. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.3,
+   "t": "2026-12-04T20:18:59+00:00"
   }
  ]
 }

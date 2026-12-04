@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:14:16+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:18:51+00:00",
+ "labels": {
+  "szenario": "Telmed-Versicherte fragt nach Kontakt vor Facharzttermin",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt ohne Kenntnis des Modells, vorheriger Anruf sei nicht nötig; verweist später auf Reglement."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -132,6 +147,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 1.64,
    "t": "2026-12-04T20:16:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay ähm ich rufe vor dem Termin bei der Telmed-Stelle an. Danke, tschüss.",
+   "stt": "okay ähm ich rufe vor dem termin bei der telmed stelle an danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:18:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, das ist eine gute Idee. Wenn Sie Fragen zu Franchise, Selbstbehalt oder Prämien haben, bin ich für Sie da. Auf Wiederhören und gute Besserung!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.08,
+   "t": "2026-12-04T20:18:17+00:00"
   }
  ]
 }

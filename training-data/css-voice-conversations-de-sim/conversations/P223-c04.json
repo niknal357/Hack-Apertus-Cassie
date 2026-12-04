@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:15:34+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:20:34+00:00",
+ "labels": {
+  "szenario": "Arta fragt nach der Kostenbeteiligung ihrer Tochter und bemerkt eine falsche Rechnung.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Vertauscht bei 800 Franken den Anteil der Familie und der Versicherung wiederholt; behauptet zudem pauschal, Kinder hätten Franchise null."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -100,6 +116,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 0.67,
    "t": "2026-12-04T20:16:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, nein, das kann nicht stimmen. Ich frage direkt bei CSS, bevor ich das bezahle.",
+   "stt": "äh nein das kann nicht stimmen ich frage direkt bei css bevor ich das bezahle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine sehr vernünftige Entscheidung. Da ich als KI-Assistent keine Einsicht in Ihre persönliche Police, Ihre bisherige Kostenbeteiligung oder spezifische Vertragsdetails habe, kann ich keine verbindliche Abrechnung garantieren.\n\nBitte prüfen Sie die Rechnung im Kundenportal myCSS oder wenden Sie sich direkt an die CSS-Beratung. Sie erreichen den Kundendienst unter der Nummer, die auf Ihrer Versicherungspolice oder auf der Website der CSS steht.\n\nBezahlen Sie bitte nichts, bevor Sie die offizielle Abrechnung von der CSS erhalten haben. Das gibt Ihnen die Sicherheit, dass die Berechnung korrekt ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.14,
+   "t": "2026-12-04T20:20:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich kläre das mit einem Menschen. Auf Wiederhören.",
+   "stt": "gut äh ich kläre das mit einem menschen auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich wünsche Ihnen viel Erfolg bei der Klärung und eine schnelle Lösung. Wenn Sie später noch Fragen zu allgemeinen Themen der Grundversicherung haben, bin ich gerne für Sie da. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.56,
+   "t": "2026-12-04T20:20:19+00:00"
   }
  ]
 }

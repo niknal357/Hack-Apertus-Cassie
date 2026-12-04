@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:14:16+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:18:51+00:00",
+ "labels": {
+  "szenario": "Kostenbeteiligung für Medikamente und Generika",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Addiert zunächst Selbstbehalt trotz nicht erreichter Franchise und korrigiert sich erst auf Nachfrage; verkündet Toolaufruf ohne Ergebnis."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -129,6 +143,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 6.41,
    "t": "2026-12-04T20:16:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment äh, die 80 plus 8 widerspricht Ihrer ersten Antwort. Ich frage die Apotheke. Danke.",
+   "stt": "moment äh die 80 plus 8 widerspricht ihrer ersten antwort ich frage die apotheke danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:18:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, ich habe mich verrechnet.\n\nBei CHF 80 Rechnungsbetrag und einer Franchise von CHF 1500 (die noch nicht erreicht ist) zahlst du den vollen Betrag selbst. Der Selbstbehalt von 10 Prozent wird erst berechnet, wenn die Franchise überschritten ist.\n\nAlso: CHF 80 Franchise (da noch nicht erreicht) + CHF 0 Selbstbehalt = CHF 80 zu deinen Lasten.\n\nEntschuldigung für die Verwirrung. Der Selbstbehalt kommt erst ins Spiel, wenn deine Kosten in einem Jahr die Franchise übersteigen.\n\nFalls Sie eine konkrete Leistungsabrechnung haben, die Sie nicht verstehen, helfen wir Ihnen gerne beim Einordnen. Ansonsten gilt: Franchise zuerst, erst danach kommt der Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.25,
+   "t": "2026-12-04T20:18:31+00:00"
   }
  ]
 }

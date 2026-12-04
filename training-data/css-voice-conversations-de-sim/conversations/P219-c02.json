@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:12:46+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:20:29+00:00",
+ "labels": {
+  "szenario": "Lúcia vergleicht Franchisen, Familienkosten und Fristen für eine Senkung.",
+  "edge_cases": [
+   "stille",
+   "unterbrechung",
+   "stt_fehler",
+   "sprachwechsel"
+  ],
+  "guardrail_erwartet": [
+   "empfehlung_verlangt"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Lehnte persönliche Empfehlung ab, formulierte das Maximum zunächst so, als falle es bei jeder Erkrankung an; unterstellte verstrichene Frist ohne Datum."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -164,6 +180,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.41,
    "t": "2026-12-04T20:16:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, aber es ist noch Oktober, ich frage nur falls ich warte.",
+   "stt": "äh aber es ist noch oktober ich frage nur falls ich warte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:19:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben noch Zeit. Für eine Senkung der Franchise können Sie noch bis Ende November handeln. Für eine Erhöhung ist die Frist bis zum 31. Dezember offen. Möchten Sie die Franchise senken oder erhöhen? Ich helfe Ihnen gerne, die Unterschiede zu verstehen, bevor Sie entscheiden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.46,
+   "t": "2026-12-04T20:19:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich vergleiche mit meinem Mann zuerst, danke, auf Wiederhören.",
+   "stt": "äh ich vergleiche mit meinem mann zuerst danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:19:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Vergleichen Sie in Ruhe die Prämien und Franchisemöglichkeiten auf priminfo.admin.ch oder lassen Sie sich von der CSS persönlich beraten. Ich bin hier, wenn Sie Fragen haben. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.03,
+   "t": "2026-12-04T20:19:44+00:00"
   }
  ]
 }

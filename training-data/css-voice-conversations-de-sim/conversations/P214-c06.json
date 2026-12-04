@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:13:11+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:20:27+00:00",
+ "labels": {
+  "szenario": "Remo klärt den Unterschied zwischen Prämie und Kostenbeteiligung für sich und sein Kind.",
+  "edge_cases": [
+   "stt_fehler",
+   "stille",
+   "unterbrechung",
+   "kind"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptete zunächst Kinder hätten keine Prämien und setzte anschliessend Kinderprämie mit Franchise gleich; korrigierte sich erst nach Nachfrage und nennt Franchise missverständlich Selbstbehalt."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -164,6 +180,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.24,
    "t": "2026-12-04T20:16:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein äh, die monatliche Prämie fürs Kind und die Franchise sind doch verschieden?",
+   "stt": "nein äh die monatliche prämie fürs kind und die franchise sind doch verschieden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Die monatliche Prämie ist der regelmässige Beitrag, den die Eltern jeden Monat für das Kind an die Krankenkasse zahlen. Die Franchise ist ein jährlicher Selbstbehalt, den die Eltern erst dann tragen, wenn das Kind im selben Jahr medizinische Leistungen bezieht. Die Prämie zahlen Sie unabhängig von der Behandlung; die Franchise zahlen Sie nur, wenn Kosten anfallen, bis zur gewählten Höhe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.78,
+   "t": "2026-12-04T20:20:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut äh, jetzt ist es klarer. Ich muss weiter zum Kunden, merci.",
+   "stt": "gut äh jetzt ist es klarer ich muss weiter zum kunden merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Vielen Dank für Ihre Geduld. Für konkrete Zahlen zu Ihrer Familie oder Ihrer Prämie besuchen Sie priminfo.admin.ch oder rufen Sie die CSS-Kundenberatung an. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.19,
+   "t": "2026-12-04T20:20:21+00:00"
   }
  ]
 }

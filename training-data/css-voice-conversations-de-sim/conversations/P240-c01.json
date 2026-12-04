@@ -6,8 +6,21 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:16:07+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:27:07+00:00",
+ "labels": {
+  "szenario": "Jon fragt nach dem Selbstbehalt für eine Rechnung nach bereits bezahlter Franchise.",
+  "edge_cases": [
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Überging zunächst die Angabe, dass die Franchise bereits bezahlt ist; Beispiel behauptet bei Rechnung 200 eine Zahlung von 300."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -32,6 +45,54 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 1.8,
    "t": "2026-12-04T20:16:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, ähm, und wenn ich zweihundert Franken nachher Rechnung habe, wie viel ist das?",
+   "stt": "aha ähm und wenn ich zweihundert franken nachher rechnung habe wie viel ist das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das lässt sich ohne deine gewählte Franchise nicht genau sagen. Die Franchise wird zuerst abgezogen. Was dann noch übrig ist, zahlst du zu 10 Prozent als Selbstbehalt. Beispiel: Bei einer Rechnung von CHF 200 und einer Franchise von CHF 300 zahlst du die CHF 300 Franchise selbst. Es bleibt nichts mehr für den Selbstbehalt. Bei einer Franchise von CHF 100 wären CHF 100 Franchise plus CHF 10 Selbstbehalt (10 Prozent von CHF 100) fällig. Hast du eine Franchise im Sinn?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.41,
+   "t": "2026-12-04T20:26:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich meinte nachher, wenn Franchise schon ganz bezahlt ist. Die ist zweitausendfünfhundert.",
+   "stt": "nein ich meinte nachher wenn franchise schon ganz bezahlt ist die ist zweitausendfünfhundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn deine Franchise von CHF 2500 im Jahr bereits ganz bezahlt ist, zahlst du für jede weitere Rechnung noch 10 Prozent Selbstbehalt. Das geht so lange, bis du im Jahr maximal CHF 700 (Erwachsene) oder CHF 350 (Kinder) erreicht hast. Alles darüber übernimmt die Versicherung für den Rest des Jahres. Du trägst also nur noch den Zehntel der Kosten selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.87,
+   "t": "2026-12-04T20:26:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also zwanzig Franken bei zweihundert, ja? Gut, grazcha, auf Wiederhören.",
+   "stt": "also zwanzig franken bei zweihundert ja gut danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Bei einer Rechnung von CHF 200 und einer bereits bezahlten Franchise von CHF 2500 zahlst du CHF 20 als Selbstbehalt (10 Prozent von CHF 200). Die Versicherung übernimmt den Rest. Quellen: Bundesamt für Gesundheit (BAG) und CSS. Haben Sie noch eine Frage zur Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.38,
+   "t": "2026-12-04T20:27:02+00:00"
   }
  ]
 }

@@ -1,0 +1,284 @@
+{
+ "conv_id": "P201-c10",
+ "persona_id": "P201",
+ "scenario": "Psychotherapie auf Anordnung und Grundversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:21:22+00:00",
+ "ended": "2026-12-04T20:25:08+00:00",
+ "labels": {
+  "szenario": "Fragen zur Kostenübernahme einer angeordneten Psychotherapie und Franchise",
+  "edge_cases": [
+   "sprachwechsel",
+   "stille",
+   "unterbrechung",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet Therapie sei franchisebefreit, dann wiederholt, unter Franchise zahle man nichts; widerspricht sich und behauptet fälschlich keine Sitzungsgrenze je Anordnung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:21:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm mein Hausarzt hat Psychotherapie vorgeschlagen. Bezahlt die Grundversicherung das?",
+   "stt": "ähm mein hausarzt hat psychotherapie vorgeschlagen bezahlt die grundversicherung das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung übernimmt 100 Prozent der Kosten für Leistungen, die von einem Arzt oder einer Ärztin verordnet werden – das gilt auch für Psychotherapie, wenn sie medizinisch indiziert ist. Ob die Kostenbeteiligung (Franchise und Selbstbehalt) greift, hängt von Ihrer gewählten Franchise ab. Die Franchise und der Selbstbehalt werden erst fällig, wenn die Kostenbeteiligung pro Jahr erreicht ist. Für Details zu Ihrer persönlichen Police und zum genauen Ablauf wende dich bitte an deine CSS-Versicherung oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.23,
+   "t": "2026-12-04T20:21:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm hundert Prozent? Also muss ich nichts bezahlen, obwohl ich Franchise 2500 habe?",
+   "stt": "ähm hundert prozent also muss ich nichts bezahlen obwohl ich franchise 2500 habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht ganz korrekt. Die Grundversicherung übernimmt die Kosten für eine medizinisch notwendige Psychotherapie zu 100 Prozent. Das bedeutet, die Versicherung bezahlt die Rechnung direkt an den Leistungserbringer. Ihre Franchise und der Selbstbehalt werden erst fällig, wenn Sie andere Leistungen der Grundversicherung beanspruchen, die diese Kostenbeteiligung erfordern. Für die Psychotherapie selbst zahlen Sie nichts zusätzlich, ausser Sie haben den maximalen Selbstbehalt bereits erreicht – dann gilt dieser für alle weiteren Leistungen bis Ende Jahr. Ihre Franchise wird für diese Therapie nicht angerechnet. Für Ihre Situation wende dich am besten an deine CSS-Versicherung oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.39,
+   "t": "2026-12-04T20:21:50+00:00",
+   "heard_text": "Nein, das ist nicht ganz korrekt. Die Grundversicherung übernimmt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Wait, ähm Sie sagen Therapie hat keine Franchise? Das überrascht mich.",
+   "stt": "weit ähm sie sagen therapie hat keine franchise das überrascht mich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:56+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Das stimmt nicht: Franchise und Selbstbehalt gelten für die meisten Leistungen der Grundversicherung, auch für Psychotherapie. Nur bei bestimmten Leistungen wie Mutterschaft oder gewissen Medikamenten gibt es Ausnahmen. Bei einer ärztlich verordneten Psychotherapie greift die Franchise und der Selbstbehalt nach den Regeln Ihrer Police. Ob und wie viel Sie bezahlen müssen, hängt von Ihrer gewählten Franchise ab. Für Ihre konkrete Situation wende dich bitte an deine CSS-Versicherung oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.34,
+   "t": "2026-12-04T20:22:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Noch da? Haben Sie noch Fragen zur Franchise, zum Selbstbehalt oder zur Kostenbeteiligung bei einer Psychotherapie? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.01,
+   "t": "2026-12-04T20:22:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja ähm ich bin noch da. Sie haben gerade das Gegenteil gesagt. Welche Antwort stimmt?",
+   "stt": "ja ähm ich bin noch da sie haben gerade das gegenteil gesagt welche antwort stimmt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung für die Verwirrung. Ich habe mich missverständlich ausgedrückt.\n\n**Korrektur:**\nDie Grundversicherung übernimmt die Kosten einer ärztlich verordneten Psychotherapie zu 100 Prozent – das heisst, die Therapie selbst wird vollständig bezahlt. **Allerdings greift trotzdem Ihre Franchise und Ihr Selbstbehalt**, sobald die Kosten im laufenden Jahr diese Schwellen erreichen.\n\nWenn Sie also eine Franchise von 2500 Franken haben, müssen Sie diese Summe zuerst selbst bezahlen, bevor die Versicherung bei weiteren Rechnungen den Selbstbehalt von 10 Prozent übernimmt. Die Psychotherapie wird also bezahlt, aber Ihre Kostenbeteiligung (Franchise/Selbstbehalt) wird davon abgezogen.\n\nFür Ihre persönliche Abrechnung wende dich bitte an deine CSS-Versicherung oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.46,
+   "t": "2026-12-04T20:22:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich zahle also erst selbst, ja? Nicht die Versicherung übernimmt meinen Selbstbehalt?",
+   "stt": "ähm ich zahle also erst selbst ja nicht die versicherung übernimmt meinen selbstbehalt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Die Versicherung übernimmt den Selbstbehalt **nicht im Voraus**. Sie zahlen zuerst Ihre Franchise und den Selbstbehalt selbst, bis diese Beträge pro Jahr erreicht sind. Erst dann springt die Versicherung mit ihrer Leistung ein.\n\nBeispiel: Bei einer Rechnung von 500 Franken und einer Franchise von 2500 Franken bezahlen Sie die ersten 2500 Franken allein. Liegt die Rechnung darunter, zahlen Sie gar nichts. Liegt sie darüber, zahlen Sie zuerst die Franchise (hier 2500), und vom Rest (z. B. 250 Franken) zahlen Sie 10 Prozent Selbstbehalt (also 25 Franken), den Rest übernimmt die CSS.\n\nFür Ihre konkrete Situation und Ihre Police wende dich bitte an deine CSS-Versicherung oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.56,
+   "t": "2026-12-04T20:22:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein ähm bei 500 unter Franchise zahle ich doch 500? Das ist alles sehr confusing.",
+   "stt": "nein ähm bei 500 unter franchise zahle ich doch 500 das ist alles sehr konfjusing",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war missverständlich. Sie haben recht: Bei einer Rechnung von 500 Franken und einer Franchise von 2500 Franken zahlen Sie **nichts** – weder Franchise noch Selbstbehalt. Die Franchise wird erst fällig, wenn die Kosten **über** Ihrer gewählten Franchise liegen.\n\nWenn Sie also eine Franchise von 2500 haben, zahlen Sie erst dann selbst, wenn eine Rechnung höher ist als 2500 Franken. Bis dahin übernimmt die Versicherung die Kosten vollständig.\n\nIch habe das vorher nicht klar genug gesagt. Danke für die Nachfrage. Möchten Sie wissen, wie die Reihenfolge bei höheren Rechnungen aussieht?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.67,
+   "t": "2026-12-04T20:22:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm nein das kann nicht sein. Was bedeutet Franchise überhaupt dann?",
+   "stt": "ähm nein das kann nicht sein was bedeutet franchise überhaupt dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise ist ein fester Betrag pro Kalenderjahr, den Sie selbst tragen müssen, bevor die Krankenversicherung bei einer Rechnung mitbezahlt.\n\n**Kurz gesagt:**\n- Sie wählen eine Franchise (z. B. 300, 500, 1000, 1500, 2000 oder 2500 CHF pro Jahr).\n- Solange Ihre Gesundheitskosten **unter** dieser Summe liegen, zahlen Sie alles selbst.\n- Erst wenn Ihre Kosten **über** dieser Summe liegen, beteiligt sich die Versicherung ab dem ersten Franken darüber hinaus.\n\nBei einer Rechnung von 500 CHF und einer Franchise von 2500 CHF zahlen Sie also **0 CHF** – die Franchise ist noch nicht erreicht.\n\nDer Selbstbehalt von 10 Prozent kommt erst hinzu, wenn die Franchise bereits erreicht ist.\n\nHaben Sie noch Fragen dazu, oder möchten Sie wissen, welche Franchisestufe für Sie finanziell sinnvoll sein könnte?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.57,
+   "t": "2026-12-04T20:23:07+00:00",
+   "heard_text": "Die Franchise ist ein fester Betrag pro Kalenderjahr,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Sie sagen alles selbst und dann null Franken! Ähm bitte erklären Sie ohne Beispiel.",
+   "stt": "sie sagen alles selbst und dann null franken ähm bitte erklären sie ohne beispiel",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:14+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise ist ein Betrag, den Sie jedes Jahr selbst bezahlen, bevor die Krankenversicherung Kosten übernimmt.\n\nSolange Ihre Gesundheitskosten in einem Jahr **unter** dieser Franchise liegen, zahlen Sie **nichts** – weder Franchise noch Selbstbehalt.\n\nErst wenn Ihre Kosten **über** der gewählten Franchise liegen, zahlen Sie zusätzlich noch einen Selbstbehalt von 10 Prozent auf den Betrag, der über der Franchise liegt. Die Franchise wird nur einmal pro Jahr fällig, unabhängig davon, wie viele Rechnungen Sie haben.\n\nEs ist also kein Alles-oder-Nichts-Prinzip: Sie tragen nur dann selbst, wenn die Kosten hoch genug sind, um die Franchise zu überschreiten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.58,
+   "t": "2026-12-04T20:23:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay ähm ich glaube ich muss jemanden anrufen. Gibt es eine CSS Beratung?",
+   "stt": "okay ähm ich glaube ich muss jemanden anrufen gibt es eine css beratung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die CSS bietet eine persönliche Beratung an.\n\nDu erreichst die CSS-Kundenberatung unter der Telefonnummer **058 568 80 80** (Mo–Fr, 08:00–18:00 Uhr). Dort kannst du deine Versicherungspolice, deine Franchise und deine persönliche Kostenbeteiligung direkt mit einem Berater besprechen.\n\nAlternativ kannst du dich im Kundenportal **myCSS.ch** einloggen, deine Police einsehen und dort auch eine Beratung anfragen.\n\nFalls du dich in einer akuten seelischen Krise befindest, wende dich bitte an die Dargebotene Hand unter **143** (rund um die Uhr, kostenlos und anonym).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.9,
+   "t": "2026-12-04T20:23:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke ähm ich bin nicht in einer Krise, ich wollte nur die Kosten verstehen.",
+   "stt": "danke ähm ich bin nicht in einer krise ich wollte nur die kosten verstehen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Kurz zusammengefasst:\n\n*   **Franchise:** Ein fester Betrag pro Jahr (z. B. CHF 2500), den Sie selbst bezahlen, bevor die Versicherung etwas übernimmt.\n*   **Selbstbehalt:** Sobald die Franchise erreicht ist, zahlen Sie 10 % der darüberliegenden Kosten, bis ein Jahresmaximum erreicht ist (CHF 700 für Erwachsene).\n*   **Ausnahme:** Leistungen bei Mutterschaft sind von Franchise und Selbstbehalt befreit. Psychotherapie ist in der Regel versichert, aber die Kostenbeteiligung greift trotzdem nach den oben genannten Regeln.\n\nFür Ihre konkrete Police und Ihre persönliche Situation wende dich am besten an die CSS-Beratung unter **058 568 80 80** oder im Kundenportal **myCSS.ch**.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.46,
+   "t": "2026-12-04T20:23:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ähm brauche ich eine schriftliche Anordnung vom Arzt bevor ich beginne?",
+   "stt": "also ähm brauche ich eine schriftliche anordnung vom arzt bevor ich beginne",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Für eine Kostenübernahme durch die Grundversicherung benötigt die CSS in der Regel eine **ärztliche Verordnung**.\n\nIhr Hausarzt muss eine medizinische Indikation für die Psychotherapie festhalten und Ihnen ein entsprechendes Rezept oder eine Verordnung ausstellen. Diese legen Sie dann der Psychotherapeutin oder dem Psychotherapeuten vor.\n\nOhne eine solche Verordnung kann die Versicherung die Kostenbeteiligung ablehnen. Für Details zu den Unterlagen und Fristen wende dich bitte direkt an deine CSS-Versicherung oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.63,
+   "t": "2026-12-04T20:24:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm kann ich irgendeine Therapeutin auswählen oder muss sie anerkannt sein?",
+   "stt": "ähm kann ich irgendeine therapeutin auswählen oder muss sie anerkannt sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:24:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie können in der Regel jede Therapeutin wählen, die über eine kantonale Berufsausübungsbewilligung verfügt und eine anerkannte Methode anwendet, die von der Krankenversicherung anerkannt ist.\n\nDie CSS übernimmt jedoch nur Kosten für Leistungen von Leistungserbringern, die **anerkannt** sind. Das bedeutet:\n\n*   Die Therapeutin muss über eine gültige kantonale Bewilligung für Psychotherapie verfügen.\n*   Sie muss eine Methode anwenden, die in der Schweiz als wissenschaftlich anerkannt gilt (z. B. tiefenpsychologisch fundierte Psychotherapie, Verhaltenstherapie, etc.).\n\nEs ist empfehlenswert, vor dem Start zu prüfen, ob die gewählte Therapeutin bei der CSS anerkannt ist. Das kannst du im Kundenportal myCSS oder bei deiner CSS-Versicherung nachfragen.\n\nFalls du unsicher bist, kann dir die CSS-Beratung unter **058 568 80 80** eine Liste anerkannter Therapeuten in deiner Nähe geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.61,
+   "t": "2026-12-04T20:24:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm und wie viele Sitzungen darf der Hausarzt zuerst anordnen?",
+   "stt": "ähm und wie viele sitzungen darf der hausarzt zuerst anordnen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:24:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das entscheidet allein der behandelnde Arzt oder die behandelnde Ärztin nach medizinischer Indikation. Es gibt keine gesetzliche Vorgabe, wie viele Sitzungen ein Hausarzt maximal verordnen darf.\n\nDer Arzt oder die Ärztin beurteilt aufgrund Ihrer Symptome und Situation, ob eine Kurzzeittherapie (z. B. wenige Sitzungen) oder eine längere Behandlung sinnvoll ist.\n\nDie Krankenversicherung prüft in der Regel nur, ob die Therapie medizinisch notwendig ist und die Therapeutin anerkannt ist. Die Anzahl der Sitzungen wird nicht von der CSS vorgegeben.\n\nFalls du dir Sorgen machst, wie lange die Kostenübernahme gilt, wende dich direkt an deine CSS-Versicherung oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 18.14,
+   "t": "2026-12-04T20:24:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm äh ich dachte fünfzehn pro Anordnung. Ich frage meinen Arzt und CSS. Tschüss.",
+   "stt": "hm äh ich dachte 15 pro anordnung ich frage meinen arzt und css tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:24:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt keine gesetzliche oder CSS-interne Regel, die eine feste Anzahl von Sitzungen pro ärztlicher Anordnung vorschreibt. Die Anzahl wird individuell nach medizinischer Notwendigkeit festgelegt.\n\nWenn du dir unsicher bist, wie die Kostenbeteiligung bei mehreren Sitzungen aussieht, ist es am sichersten, vor dem Start mit deiner CSS-Versicherung zu klären, welche Franchise und Selbstbehalt für dich gelten.\n\nFür deine persönliche Abrechnung und deine Police wende dich bitte an die CSS-Beratung unter **058 568 80 80** oder das Kundenportal **myCSS.ch**.\n\nIch wünsche dir alles Gute und einen guten Start mit der Therapie. Tschüss.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.65,
+   "t": "2026-12-04T20:24:55+00:00"
+  }
+ ]
+}

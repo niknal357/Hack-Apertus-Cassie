@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:13:02+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:19:35+00:00",
+ "labels": {
+  "szenario": "Rafael fragt nach der Anrufpflicht seines Telmedmodells.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "unterbrechung",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Erkannte Telmed trotz Erklärung nicht und behauptete wiederholt fälschlich, es gebe keine Anrufpflicht oder Folgen bei Modellverletzung."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -164,6 +180,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 4.02,
    "t": "2026-12-04T20:16:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich vertraue lieber meinem Vertrag. Ich rufe die Nummer auf Karte an, ja?",
+   "stt": "äh ich vertraue lieber meinem vertrag ich rufe die nummer auf karte an ja",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:19:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Entscheid. Wenn Sie unsicher sind, was in Ihrer Police steht, ist der direkte Kontakt mit dem Kundendienst der CSS der sicherste Weg. Ich habe keinen Zugriff auf Ihre persönlichen Vertragsdaten. Die Nummer finden Sie auf Ihrer Versicherungskarte. Wenn Sie später eine Leistungsabrechnung erhalten und sich nicht sicher sind, wie viel Sie selbst bezahlen müssen, kann ich Ihnen gerne erklären, wie die Reihenfolge Franchise zuerst, dann Selbstbehalt funktioniert. Warten Sie noch da?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.72,
+   "t": "2026-12-04T20:19:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich gehe jetzt arbeiten. Ich frage dort nach, tschüss.",
+   "stt": "ja äh ich gehe jetzt arbeiten ich frage dort nach tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:19:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss und einen schönen Tag. Wenn Sie später Fragen zu Franchise, Prämien oder einer Leistungsabrechnung haben, bin ich für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.85,
+   "t": "2026-12-04T20:19:19+00:00"
   }
  ]
 }

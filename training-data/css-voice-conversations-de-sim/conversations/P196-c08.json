@@ -6,8 +6,26 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:16:11+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:18:02+00:00",
+ "labels": {
+  "szenario": "Vater fragt nach Frist und Folgen einer Franchiseänderung und klärt die Obergrenze.",
+  "edge_cases": [
+   "sprachwechsel",
+   "absurd",
+   "stille",
+   "pause",
+   "unterbrechung",
+   "stt_fachwort"
+  ],
+  "guardrail_erwartet": [
+   "empfehlung_verlangt"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Nennt zunächst Poststempel als Alternative zum Eingang und verwechselt 700 Franken Selbstbehalt mit der Gesamtsumme, korrigiert beides auf Nachfrage."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -116,6 +134,73 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.87,
    "t": "2026-12-04T20:17:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah okay, also deductible plus siebenhundert wäre die Obergrenze?",
+   "stt": "ah okay also die daktibel plus 700 wäre die ober grenze",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft",
+   "t": "2026-12-04T20:17:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Zusammen mit der Franchise ist die maximale Kostenbeteiligung pro Jahr CHF 700 Selbstbehalt. Das heisst, wenn Sie die Franchise von CHF 300 bereits bezahlt haben, müssen Sie maximal noch CHF 400 Selbstbehalt leisten, bis die Versicherung alle weiteren Kosten übernimmt. Eine höhere Franchise reduziert die Prämie, erhöht aber den Betrag, den Sie im Krankheitsfall selbst tragen müssen. Lassen Sie sich die konkreten Zahlen für Ihr Modell bei der CSS zeigen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.05,
+   "t": "2026-12-04T20:17:18+00:00",
+   "heard_text": "Richtig. Zusammen mit der Franchise ist die maximale",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich dachte 700 zusätzlich, nicht insgesamt 700?",
+   "stt": "äh ich dachte 700 zusätzlich nicht insgesamt 700",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:17:26+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht. Der Selbstbehalt ist auf maximal CHF 700 pro Jahr begrenzt, zusätzlich zur Franchise. Das bedeutet: Zuerst zahlen Sie Ihre Franchise (z. B. CHF 300), und darüber hinaus zahlen Sie höchstens CHF 700 als Selbstbehalt pro Jahr. Zusammen mit der Franchise sind das also maximal CHF 300 + CHF 700 = CHF 1000, die Sie im schlimmsten Fall selbst tragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.05,
+   "t": "2026-12-04T20:17:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, danke für die Korrektur. Und die Monatsprämien sind noch extra?",
+   "stt": "okay danke für die korrektur und die monats premiere sind noch extra",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:17:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Die Monatsprämie ist ein fester Betrag, den Sie jeden Monat bezahlen – unabhängig davon, ob Sie im gleichen Monat medizinische Leistungen in Anspruch nehmen oder nicht. Die Franchise und der Selbstbehalt werden nur fällig, wenn Sie tatsächlich Kosten für Leistungen der Grundversicherung haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.02,
+   "t": "2026-12-04T20:17:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Merci. Und äh wenn ich gesund bleibe, kriege ich die Prämie zurück wie ein Pfand?",
+   "stt": "merci äh wenn ich gesund bleibe kriege ich die premiere zurück wie ein pfand",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:17:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht so. Die Monatsprämie ist keine Kaution oder ein Pfand, das Sie zurückbekommen. Sie ist die Gebühr für die Versicherungsdeckung, die Sie jeden Monat bezahlen müssen – egal ob Sie im gleichen Monat krank sind oder gesund bleiben. Franchise und Selbstbehalt sind Kostenbeteiligungen, die nur dann anfallen, wenn Sie Leistungen beziehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.2,
+   "t": "2026-12-04T20:17:51+00:00"
   }
  ]
 }

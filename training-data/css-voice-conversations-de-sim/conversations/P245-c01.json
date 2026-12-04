@@ -1,0 +1,104 @@
+{
+ "conv_id": "P245-c01",
+ "persona_id": "P245",
+ "scenario": "Arztrechnung, Sohn übernimmt das Telefon",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:30:37+00:00",
+ "ended": "2026-12-04T20:31:21+00:00",
+ "labels": {
+  "szenario": "Eine missverstandene Arztrechnung wird nach Übergabe an den Sohn neu berechnet.",
+  "edge_cases": [
+   "akzentwechsel",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptete zweimal fälschlich, eine Rechnung unter der Franchise werde vollständig von der Versicherung bezahlt; korrigierte die Rechnung erst nach Zahlenkorrektur."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:30:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe eine Rechnung für dreizehnhundert Franken, und die Franchise ist fünfhundert, was zahle ich?",
+   "stt": "ähm ich habe eine rechnung für 300 franken und die frankreich ist 500 was zahle ich",
+   "pause_before_s": 0.0,
+   "noise": "Küchenradio",
+   "t": "2026-12-04T20:30:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von 300 Franken und einer Franchise von 500 Franken zahlst du nichts selbst, da die Rechnung unter deiner Franchise liegt. Die Krankenversicherung übernimmt die Kosten vollständig. Deine Franchise ist damit noch nicht angetastet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.56,
+   "t": "2026-12-04T20:30:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was? Aber ich dachte, ich muss zuerst selbst bezahlen. [Pause 3 s] Hier, mein Sohn erklärt.",
+   "stt": "was aber ich dachte ich muss zuerst selbst bezahlen hier mein sohn erklärt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:30:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Dein Sohn hat recht, wenn die Rechnung höher gewesen wäre. Da deine Rechnung aber nur 300 Franken beträgt und deine Franchise bei 500 Franken liegt, bist du noch nicht an der Franchise. Du musst erst bezahlen, wenn deine Kosten in einem Jahr deine gewählte Franchise überschreiten. Hier gilt: Rechnung 300 Franken < Franchise 500 Franken → du zahlst nichts.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.11,
+   "t": "2026-12-04T20:30:56+00:00",
+   "heard_text": "Dein Sohn hat recht, wenn die Rechnung höher",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "[Sohn, andere Stimme:] Nein, Moment, sie hat dreizehnhundert gesagt. Und die Franchise bezahlt man doch selber?",
+   "stt": "nein moment sie hat 1300 gesagt und die franchise bezahlt man doch selber",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:31:00+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von 1300 Franken und einer Franchise von 500 Franken zahlst du zuerst die Franchise von 500 Franken selbst. Vom Rest von 800 Franken zahlst du 10 Prozent Selbstbehalt, also 80 Franken. Zusammen zahlst du also 580 Franken. Die Versicherung übernimmt den Rest.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.8,
+   "t": "2026-12-04T20:31:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, vorausgesetzt sie hat dieses Jahr noch nichts bezahlt, richtig?",
+   "stt": "okay äh vorausgesetzt sie hat dieses jahr noch nichts bezahlt richtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:31:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, vorausgesetzt du hast dieses Jahr noch nichts an Franchise oder Selbstbehalt bezahlt, zahlst du genau 580 Franken selbst (500 Franken Franchise + 80 Franken Selbstbehalt von den restlichen 800 Franken).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.59,
+   "t": "2026-12-04T20:31:13+00:00"
+  }
+ ]
+}

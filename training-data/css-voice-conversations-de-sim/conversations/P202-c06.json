@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:14:16+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:18:51+00:00",
+ "labels": {
+  "szenario": "Rechnungskopie, Originalrechnung und Zahlungsfrist",
+  "edge_cases": [
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Rät wiederholt fälschlich, Originalrechnung trotz Zahlungsfrist erst nach Leistungsabrechnung zu bezahlen; verwechselt Abrechnungssysteme."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -131,6 +145,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.2,
    "t": "2026-12-04T20:16:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh das überzeugt mich nicht. Ich frage die Praxis wegen der Frist. Auf Wiederhören.",
+   "stt": "äh das überzeugt mich nicht ich frage die praxis wegen der frist auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:18:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann die Praxis nicht für dich kontaktieren. Ich rate Ihnen dringend davon ab, die Originalrechnung zu bezahlen, bevor Sie die Leistungsabrechnung Ihrer CSS erhalten haben. Bezahlen Sie erst nach Erhalt der Abrechnung, damit die Kostenbeteiligung korrekt berücksichtigt wird. Falls die Praxis drängt, erklären Sie höflich, dass Sie die Abrechnung der Krankenversicherung abwarten müssen. Falls Sie unsicher sind, kontaktieren Sie Ihre CSS direkt über das Kundenportal myCSS oder telefonisch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.55,
+   "t": "2026-12-04T20:18:37+00:00"
   }
  ]
 }

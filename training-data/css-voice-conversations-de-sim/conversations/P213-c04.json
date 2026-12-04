@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:13:11+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:19:16+00:00",
+ "labels": {
+  "szenario": "Marlis sucht die Deckung für ein Zweierzimmer in ihrer Spitalzusatzversicherung.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "stille",
+   "sprachwechsel",
+   "absurd"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptete falsch, die Grundversicherung decke nur ein Einzelzimmer in der allgemeinen Abteilung, und übertrug die Grundversicherungsfranchise pauschal auf Halbprivat; verwechselt wiederholt Zwei- und Einzelzimmer."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -167,6 +184,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.59,
    "t": "2026-12-04T20:16:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, eben, ich frage die CSS nach dem Zuschlag. Haben die meine Police vor sich?",
+   "stt": "ähm eben ich frage die css nach dem zuschlag haben die meine polizei vor sich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:18:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die CSS Ihre Police direkt vor sich hat, können sie Ihnen verbindlich sagen, ob und wie viel für ein Einzelzimmer in der Allgemeinen Abteilung übernommen wird. Das ist die einzige verlässliche Quelle.\n\nIch habe keinen Zugriff auf Ihre persönlichen Daten und kann keine Auskunft aus Ihrer Police geben. Wenden Sie sich also direkt an Ihre CSS-Agentur oder den Kundendienst. Sie können auch im Kundenportal myCSS Ihre Versicherungsbedingungen nachschlagen.\n\nHaben Sie noch eine andere Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.12,
+   "t": "2026-12-04T20:19:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich meinte das Zweierzimmer. Ich rufe selber an, merci.",
+   "stt": "nein äh ich meinte das zweierzimmer ich rufe selber an merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:19:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Wenn Sie die CSS direkt anrufen, haben Sie die schnellste und verbindlichste Antwort zu Ihrer konkreten Zusatzversicherung.\n\nIch kann Ihnen nicht sagen, was in Ihrer Police steht, aber ich kann Ihnen gerne erklären, wie die Kostenbeteiligung in der Grundversicherung funktioniert, falls Sie das noch wissen möchten.\n\nMöchten Sie das?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.93,
+   "t": "2026-12-04T20:19:10+00:00"
   }
  ]
 }

@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:16:32+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:17:41+00:00",
+ "labels": {
+  "szenario": "Lina fragt nach Physiotherapie und ihrer Kostenbeteiligung.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Verweist sinnvoll auf Police und Ärztin, beantwortet Frage zur Sitzungszahl nur allgemein."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -83,6 +97,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 1.35,
    "t": "2026-12-04T20:17:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich kenne sie nicht, ähm wo finde ich die Zahl denn?",
+   "stt": "ich kenne sie nicht ähm wo finde ich die zahl denn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:17:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Deine Franchise findest du auf deiner Versicherungspolice oder im Kundenportal myCSS. Alternativ kannst du deine CSS-Agentur oder den Kundendienst unter der Nummer 058 860 86 86 anrufen. Ich habe keinen Zugriff auf deine persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.95,
+   "t": "2026-12-04T20:17:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh ich suche dort und frage die Ärztin wegen den Sitzungen. Danke, tschüss.",
+   "stt": "okay äh ich suche dort und frage die ärztin wegen den sitzungen danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:17:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Wenn du Fragen zur Kostenbeteiligung hast, wenn du die Franchise kennst, helfe ich dir gerne weiter. Tschüss und gute Besserung!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.79,
+   "t": "2026-12-04T20:17:25+00:00"
   }
  ]
 }

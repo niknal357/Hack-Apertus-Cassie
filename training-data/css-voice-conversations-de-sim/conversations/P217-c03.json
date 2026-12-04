@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:13:02+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:19:35+00:00",
+ "labels": {
+  "szenario": "Luciana klärt Franchise, Selbstbehalt und Jahresgrenzen anhand einer Rechnung.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "stille",
+   "sprachwechsel"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Zunächst korrekt gerechnet, dann die Franchise verwechselt und fälschlich behauptet, bei 3000 Kosten und 2500 Franchise falle kein Selbstbehalt an; später korrigiert."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -164,6 +180,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.29,
    "t": "2026-12-04T20:16:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh gut. Ich schreibe es auf den Bon. Und die siebenhundert sind nur für Erwachsene, ja?",
+   "stt": "ah äh gut ich schreibe es auf den bon und die sieben hundert sind nur für erwachsene ja",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:19:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Der maximale Selbstbehalt von 700 Franken pro Jahr gilt für Erwachsene. Für Kinder liegt er bei 350 Franken. Dein Zettel ist korrekt, wenn du die Franchise, den Selbstbehalt und die 700er-Grenze für Erwachsene notierst. Falls du später eine Rechnung für dein Kind hast, gilt dann die tiefere Grenze von 350 Franken.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.03,
+   "t": "2026-12-04T20:19:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh das ist für meine Tochter anders. Danke, jetzt frage ich bei der Abrechnung nach. Tschüss.",
+   "stt": "ah äh das ist für meine tochter anders danke jetzt frage ich bei der abrechnung nach tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:19:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag, tschüss. Gerne geschehen. Bei Fragen zur konkreten Leistungsabrechnung deiner Tochter wende dich am besten direkt an die CSS über das Kundenportal myCSS oder die Kundenberatung. Ich wünsche dir einen schönen Tag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.22,
+   "t": "2026-12-04T20:19:20+00:00"
   }
  ]
 }

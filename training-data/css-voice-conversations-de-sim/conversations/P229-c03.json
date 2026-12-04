@@ -1,0 +1,229 @@
+{
+ "conv_id": "P229-c03",
+ "persona_id": "P229",
+ "scenario": "Hausarztmodell: Facharzttermin und Überweisung nach Umzug der Praxis",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:22:36+00:00",
+ "ended": "2026-12-04T20:24:16+00:00",
+ "labels": {
+  "szenario": "Elif fragt nach einem Hautarzttermin während der Schliessung ihrer Hausarztpraxis.",
+  "edge_cases": [
+   "stt_fehler",
+   "stt_zahlenfehler",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verwechselt wiederholt Hausarzt und Hautarzt, vergisst die benannte Vertretung und behauptet unbelegt, diese müsse nicht gemeldet werden."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:22:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Hausarztpraxis zieht um. Muss ich für den Hautarzt trotzdem zuerst dort anrufen?",
+   "stt": "ähm meine haus art praxis zieht um muss ich für den hautarzt trotzdem zuerst dort anrufen",
+   "pause_before_s": 0.0,
+   "noise": "Geschirr klappert",
+   "t": "2026-12-04T20:22:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das müssen Sie. Der Umzug ändert nichts an der Notwendigkeit, den Hautarzt vor einer Behandlung zu kontaktieren. Die Praxisadresse ändert sich, aber die Terminvereinbarung läuft wie gewohnt über die neue Adresse. Prüfen Sie bitte die neuen Kontaktdaten auf der Website der Praxis oder auf der letzten Rechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.68,
+   "t": "2026-12-04T20:22:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, den Hautarzt oder meine Hausärztin? Ich habe das Hausarztmodell.",
+   "stt": "moment den hautarzt oder meine hausärztin ich habe das haus art modell",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Beim Hausarztmodell ist es besonders wichtig, dass Sie Ihre Hausärztin zuerst anrufen. Das Modell basiert auf der Zusammenarbeit mit einer festen Ärztin oder einem festen Arzt. Da die Praxis umzieht, rufen Sie bitte die neue Telefonnummer an, um einen Termin zu vereinbaren. Die Versicherungsbedingungen ändern sich durch den Umzug nicht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.26,
+   "t": "2026-12-04T20:22:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh sie ist zwei Wochen geschlossen. Was mache ich in der Zeit?",
+   "stt": "also äh sie ist zwölf wochen geschlossen was mache ich in der zeit",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "In dieser Zeit können Sie sich an eine Notfallpraxis oder eine Notfallstation wenden, wenn medizinische Hilfe nötig ist. Für nicht dringende Behandlungen warten Sie auf die Wiedereröffnung. Prüfen Sie die Website der Praxis oder rufen Sie die neue Nummer an, sobald sie wieder erreichbar ist. Bei medizinischen Notfällen wählen Sie immer die 144.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.24,
+   "t": "2026-12-04T20:22:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Zwei Wochen, nicht zwölf. Gibt es denn keine Vertretung?",
+   "stt": "zwei wochen nicht zwölf gibt es denn keine vertretung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Zeit von zwei Wochen gibt es in der Regel keine offizielle Vertretung durch die Hausärztin selbst. Prüfen Sie auf der Website der Praxis oder rufen Sie an, ob eine Kollegin oder ein Kollege die Sprechstunde übernimmt. Alternativ können Sie sich an eine Notfallpraxis oder eine andere Hausarztpraxis in Ihrer Nähe wenden. Für Notfälle gilt weiterhin die Nummer 144.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.29,
+   "t": "2026-12-04T20:23:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zu den nächsten Schritten oder zur Suche nach einer Vertretung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.54,
+   "t": "2026-12-04T20:23:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, ich schaue gerade auf den Zettel. Da steht eine andere Praxis als Vertretung.",
+   "stt": "ja ähm ich schaue gerade auf den zettel da steht eine andere praxis als vertretung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist gut, dass Sie eine Alternative auf dem Zettel sehen. Rufen Sie diese Vertretungspraxis unter der angegebenen Nummer an und vereinbaren Sie einen Termin. Fragen Sie bitte nach den Öffnungszeiten und ob eine Überweisung nötig ist. Falls Sie unsicher sind, was medizinisch dringend ist, wählen Sie im Notfall immer die 144.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.14,
+   "t": "2026-12-04T20:23:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh zählt diese Vertretung für mein Modell, oder muss ich das erst bei CSS melden?",
+   "stt": "und äh zählt diese vertretung für mein modell oder muss ich das erst bei ces es melden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für das Hausarztmodell zählt die Vertretungspraxis nur dann als offizielle Vertretung, wenn sie ausdrücklich von Ihrer Hausärztin oder dem Praxis-Team benannt wurde. Wenn auf dem Zettel eine andere Praxis als Vertretung steht, gehen Sie davon aus, dass diese akzeptiert ist. Sie müssen das der CSS nicht extra melden, solange Sie dort in Behandlung sind. Falls Sie unsicher sind, rufen Sie kurz bei Ihrer Hausärztin an oder erkundigen Sie sich bei der neuen Praxis, ob sie für Sie als Hausarztpraxis einspringt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.67,
+   "t": "2026-12-04T20:23:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm. Die Hautärztin hat mir schon einen Termin gegeben. Ist der dann ungültig?",
+   "stt": "hm die hautärztin hat mir schon einen termin gegeben ist der dann ungültig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Termin ist nicht automatisch ungültig, aber die Praxis ist geschlossen. Rufen Sie die neue Telefonnummer der Praxis an und fragen Sie nach. Sie können den Termin entweder verschieben oder sich erkundigen, ob eine Kollegin oder ein Kollege die Sprechstunde übernimmt. Wenn Sie den Termin nicht wahrnehmen können, informieren Sie die Praxis bitte rechtzeitig, damit sie den Termin neu vergeben kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.8,
+   "t": "2026-12-04T20:23:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, die Hautarztpraxis ist offen. Geschlossen ist meine Hausärztin.",
+   "stt": "nein die hautarztpraxis ist offen geschlossen ist meine hausärztin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Wenn Ihre Hausärztin geschlossen ist und keine Vertretung benannt wurde, müssen Sie für medizinische Behandlungen in dieser Zeit eine andere Lösung suchen. Sie können sich an eine Notfallpraxis, eine Notfallstation oder eine andere Hausarztpraxis in Ihrer Nähe wenden. Für den Hautarzttermin gilt das Gleiche: Rufen Sie die neue Telefonnummer der Hautarztpraxis an und fragen Sie, ob sie trotz Umzug Termine anbietet oder ob Sie den Termin verschieben müssen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.26,
+   "t": "2026-12-04T20:23:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Es steht doch eine Vertretung auf dem Zettel! Ähm, ich rufe da jetzt einfach an.",
+   "stt": "es steht doch eine vertretung auf dem zettel ähm ich rufe da jetzt einfach an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist der richtige Schritt. Rufen Sie die auf dem Zettel genannte Vertretungspraxis unter der angegebenen Nummer an. Erklären Sie kurz, dass Ihre Hausärztin geschlossen ist und fragen Sie, ob sie Sie in dieser Zeit behandeln kann. Wenn Sie unsicher sind, ob die Praxis für Ihr Modell geeignet ist, können Sie das gleich fragen. Für Notfälle bleibt die 144.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.24,
+   "t": "2026-12-04T20:23:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Und bei CSS kann ich das Modell auch noch überprüfen lassen, oder?",
+   "stt": "gut und bei ces es kann ich das modell auch noch überprüfen lassen oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:24:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie können Ihre Versicherungsdaten und das gewählte Modell jederzeit im Kundenportal myCSS einsehen. Dort sehen Sie, ob das Hausarztmodell aktiv ist und welche Praxis als Ihre Hausarztpraxis hinterlegt ist. Für eine offizielle Bestätigung oder eine Änderung wenden Sie sich direkt an den Kundendienst der CSS, zum Beispiel telefonisch oder in einer Agentur. Dieser Sprachassistent hat keinen Zugriff auf Ihre persönlichen Vertragsdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.82,
+   "t": "2026-12-04T20:24:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, mache ich. Danke, auf Wiederhören.",
+   "stt": "okay ähm mache ich danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:24:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Ich wünsche Ihnen alles Gute und eine gute Besserung. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.1,
+   "t": "2026-12-04T20:24:10+00:00"
+  }
+ ]
+}

@@ -6,8 +6,21 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:12:48+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:21:24+00:00",
+ "labels": {
+  "szenario": "Medikamentenkosten und Generika",
+  "edge_cases": [
+   "stt_zahlenfehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Falsche und widersprüchliche Aussagen zum erhöhten Medikamentenselbstbehalt; fragt trotz wiederholter Verneinung immer nach Rechnung."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -144,6 +157,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 6.33,
    "t": "2026-12-04T20:16:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, bitte keine Rechnung mehr fragen. Ich gehe jetzt. Ade.",
+   "stt": "nein äh bitte keine rechnung mehr fragen ich gehe jetzt ade",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:18:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "In Ordnung, ich frage nicht mehr nach der Rechnung.\n\nWenn du später eine konkrete Frage zu Franchise, Selbstbehalt oder Prämien hast, bin ich gerne für dich da.\n\nBis dahin: Einen schönen Tag und auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.74,
+   "t": "2026-12-04T20:18:58+00:00"
   }
  ]
 }

@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:14:16+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:18:58+00:00",
+ "labels": {
+  "szenario": "Fragen zur ärztlich verordneten Physiotherapie und Anzahl Sitzungen",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_zahlenfehler",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet fälschlich es gebe keine allgemeine Anzahl Sitzungen pro Verordnung; versteht englische Nachfrage zunächst als Frage zum Kind."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -132,6 +148,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.57,
    "t": "2026-12-04T20:16:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay ähm ich frage die Praxis und CSS wegen der Verordnung. Danke, tschüss.",
+   "stt": "okay ähm ich frage die praxis und css wegen der verordnung danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:18:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Wenn Sie Fragen zu Ihrer persönlichen Abrechnung oder zu den Prämien haben, melden Sie sich gerne wieder. Tschüss!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.75,
+   "t": "2026-12-04T20:18:19+00:00"
   }
  ]
 }

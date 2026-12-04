@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:15:19+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:20:52+00:00",
+ "labels": {
+  "szenario": "Deniz erklärt dem Vater eine Rechnung und fragt nach der Obergrenze des Selbstbehalts.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_zahlenfehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Das Beispiel mit 1300 und 300 ist korrekt; später behauptet Cassie zweimal falsch, bei 600 Franken sei der Selbstbehalt von 700 bereits ausgeschöpft."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -118,6 +133,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 1.73,
    "t": "2026-12-04T20:16:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh bei 600 Selbstbehalt bleiben doch noch 100 bis zum Maximum?",
+   "stt": "moment äh bei 600 selbstbehalt bleiben doch noch 100 bis zum maximum",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Genau. Wenn du bereits 600 Franken Selbstbehalt erreicht hast, zahlst du für jede weitere Rechnung in diesem Jahr nur noch die Franchise. Der Selbstbehalt ist dann aufgebraucht und du zahlst keinen zusätzlichen Prozentanteil mehr, bis das Kalenderjahr endet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.0,
+   "t": "2026-12-04T20:20:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh das sind doch erst 600 von 700. Ich frage lieber bei CSS nach. Tschüss.",
+   "stt": "nein äh das sind doch erst 600 von 700 ich frage lieber bei css nach tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Wiedersehen und viel Erfolg bei der Anfrage bei der CSS. Falls Sie später noch Fragen zu Prämien, Modellen oder offiziellen Informationen haben, bin ich gerne für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.43,
+   "t": "2026-12-04T20:20:46+00:00"
   }
  ]
 }
