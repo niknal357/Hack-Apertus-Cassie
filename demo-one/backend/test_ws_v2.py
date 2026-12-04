@@ -411,6 +411,68 @@ def test_legacy_voice_sessions_can_speak_concurrently():
     asyncio.run(run())
 
 
+def test_snapshot_failure_is_reported_once_on_commit():
+    calls.clear()
+    with patched(types.SimpleNamespace(create_engine=lambda send, cfg: StubEngine(send, dialect="be", mode="apertus")),
+                 engine="harness"), TestClient(main.app).websocket_connect("/ws") as ws:
+        recv_until(ws, "fillers")
+        ws.send_json({"type": "audio", "turn": 3, "final": False, "data": "?"})
+        ws.send_json({"type": "commit", "turn": 3})
+        frames = recv_until(ws, "done")
+        assert [m["type"] for m in frames] == ["error", "done"]
+        assert frames[0]["code"] == "stt_failed" and frames[0]["turn"] == 3
+        assert ("commit", 3) not in calls
+        ws.send_json({"type": "audio", "turn": 3, "final": False, "data": b64("retry")})
+        ws.send_json({"type": "commit", "turn": 3})
+        assert all(m["type"] != "error" for m in recv_until(ws, "done"))
+        assert ("commit", 3) in calls
+
+
+def test_stt_admission_orders_calls_and_drops_superseded_snapshots():
+    async def run():
+        entered, release = asyncio.Event(), asyncio.Event()
+        decoded = []
+        sent = []
+
+        async def stt(audio, mime):
+            decoded.append(audio.decode())
+            if audio == b"running":
+                entered.set()
+                await release.wait()
+            return audio.decode(), "de"
+
+        async def send(**frame):
+            sent.append(frame)
+
+        conns = [main.Connection(None) for _ in range(5)]
+        for c in conns:
+            c.engine, c.send = StubEngine(send, dialect="be", mode="apertus"), send
+
+        async def audio(i, words, final):
+            await conns[i].handle({"type": "audio", "turn": i, "final": final, "data": b64(words)})
+            await asyncio.sleep(0)
+
+        queue = main.STTDispatcher(1, 2)
+        with patch.object(main, "stt", stt), patch.object(main, "STT_QUEUE", queue):
+            await audio(0, "running", False)
+            await entered.wait()
+            await audio(1, "superseded", False)
+            await audio(1, "snapshot", False)
+            await audio(2, "final", True)
+            assert queue.depth == 2
+            await audio(3, "excess final", True)
+            assert [m["type"] for m in sent if m.get("turn") == 3] == ["status", "error", "done"]
+            assert next(m for m in sent if m["type"] == "error")["code"] == "busy"
+            await audio(4, "excess snapshot", False)
+            assert not any(m.get("turn") == 4 for m in sent)
+            await conns[4].commit(4)
+            assert next(m for m in sent if m.get("turn") == 4)["code"] == "busy"
+            release.set()
+            await asyncio.gather(*(c.stt_task for c in conns))
+        assert decoded == ["running", "final", "snapshot"] and queue.depth == 0
+    asyncio.run(asyncio.wait_for(run(), 3))
+
+
 if __name__ == "__main__":
     tests = [fn for name, fn in globals().items() if name.startswith("test_")]
     for test in tests:

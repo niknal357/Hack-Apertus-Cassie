@@ -32,6 +32,7 @@ import time
 import wave
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
+from dataclasses import dataclass
 from uuid import UUID
 from pathlib import Path
 from typing import AsyncIterator, Awaitable, Callable, Protocol
@@ -546,9 +547,82 @@ HOTWORDS = {"fr": "franchise quote-part facture médecin assurance prime"}
 STT_BACKEND = os.environ.get("STT_BACKEND", "").strip().lower() or stt_local.default_backend()  # mlx | faster-whisper
 LOCAL_STT = os.environ.get("LOCAL_STT_MODEL", "").strip() or stt_local.DEFAULT_MODEL
 whisper = None  # the loaded stt_local backend (local mode only), set at startup
-# One worker thread for every STT call: one transcription at a time (a cancelled turn's job cannot be stopped,
-# it checks `dropped` between steps), and MLX wants its arrays used on the thread that made them.
-STT_POOL = ThreadPoolExecutor(1, thread_name_prefix="stt")
+STT_WORKERS = stt_local.workers(STT_BACKEND)
+STT_POOL = ThreadPoolExecutor(STT_WORKERS, thread_name_prefix="stt")
+DECODE_POOL = ThreadPoolExecutor(2, thread_name_prefix="audio-decode")
+
+
+class STTBusy(Exception):
+    pass
+
+
+@dataclass(eq=False)
+class STTRequest:
+    owner: object
+    final: bool
+    recognize: Callable[[], Awaitable[tuple[str, str]]]
+    result: asyncio.Future
+
+
+class STTDispatcher:
+    """Admit audio before decoding. Running snapshots can finish and seed the next piece of their call."""
+
+    def __init__(self, workers: int, max_queue: int):
+        self.workers, self.max_queue = workers, max_queue
+        self.pending: list[STTRequest] = []
+        self.active: set[object] = set()
+        self.tasks: set[asyncio.Task] = set()
+
+    @property
+    def depth(self):
+        return len(self.pending)
+
+    async def run(self, owner, final, recognize):
+        future = asyncio.get_running_loop().create_future()
+        item = STTRequest(owner, final, recognize, future)
+        if len(self.active) < self.workers and owner not in self.active:
+            self._start(item)
+        elif self.depth < self.max_queue:
+            self.pending.append(item)
+        else:
+            raise STTBusy()
+        try:
+            return await future
+        finally:
+            # The connection cancels its previous request before submitting newer audio.
+            if item in self.pending:
+                self.pending.remove(item)
+
+    def _start(self, item: STTRequest):
+        future = item.result
+        self.active.add(item.owner)
+
+        async def work():
+            try:
+                result = await item.recognize()
+                if not future.done():
+                    future.set_result(result)
+            except asyncio.CancelledError:
+                future.cancel()
+                raise
+            except Exception as exc:
+                if not future.done():
+                    future.set_exception(exc)
+            finally:
+                self.active.remove(item.owner)
+                # FIFO within each priority. Never decode two snapshots of one call out of order.
+                available = (job for job in self.pending if job.owner not in self.active and not job.result.done())
+                following = max(available, key=lambda job: job.final, default=None)
+                if following is not None:
+                    self.pending.remove(following)
+                    self._start(following)
+
+        task = asyncio.create_task(work())
+        self.tasks.add(task)
+        task.add_done_callback(self.tasks.discard)
+
+
+STT_QUEUE = STTDispatcher(STT_WORKERS, max(0, int(os.getenv("STT_MAX_QUEUE", "8"))))
 
 
 def load_whisper():
@@ -631,7 +705,7 @@ async def stt(audio: bytes, mime: str) -> tuple[str, str]:
         return await stt_elevenlabs(audio, mime)
     if whisper is None:
         raise RuntimeError("local speech-to-text is not loaded")
-    x = decode_wav(audio)
+    x = await asyncio.get_running_loop().run_in_executor(DECODE_POOL, decode_wav, audio)
     dropped = threading.Event()
     try:
         return await asyncio.get_running_loop().run_in_executor(STT_POOL, transcribe, x, dropped)
@@ -662,6 +736,7 @@ class IncrementalSTT:
 
     def __init__(self, run: Callable[..., tuple[str, str]], pool: ThreadPoolExecutor):
         self.run, self.pool = run, pool
+        self.generation = 0
         self.done: tuple[int, int, bytes, str, str] | None = None  # (turn, samples, digest, text, lang) of the last snapshot
         self.job: tuple[int, asyncio.Future, threading.Event] | None = None  # the transcription running now
         self.reused_s = 0.0  # seconds of audio not decoded again in the last call (for tests and the log)
@@ -671,6 +746,7 @@ class IncrementalSTT:
         return hashlib.blake2b(x.tobytes(), digest_size=16).digest()
 
     def drop(self) -> None:
+        self.generation += 1
         if self.job:
             self.job[2].set()
         self.job, self.done = None, None
@@ -695,7 +771,8 @@ class IncrementalSTT:
     async def _compute(self, turn: int, x: np.ndarray, snapshot: bool, dropped: threading.Event) -> tuple[str, str]:
         loop = asyncio.get_running_loop()
         d, self.reused_s = self.done, 0.0
-        if d and d[0] == turn and d[1] <= len(x) and self.digest(x[: d[1]]) == d[2]:
+        if d and d[0] == turn and d[1] <= len(x) and (
+                await loop.run_in_executor(DECODE_POOL, self.digest, x[:d[1]])) == d[2]:
             tail, (_, n, _, head, head_lang) = x[d[1]:], d
             rest, rest_lang = ("", "")
             if len(tail) >= self.MIN_TAIL:
@@ -705,10 +782,12 @@ class IncrementalSTT:
             print(f"stt: reused {n / 16000:.1f}s already transcribed, decoded {len(tail) / 16000:.1f}s")
         else:
             text, lang = await loop.run_in_executor(self.pool, self.run, x, dropped, None)
+        if snapshot and not dropped.is_set():
+            digest = await loop.run_in_executor(DECODE_POOL, self.digest, x)
+            if not dropped.is_set():
+                self.done = (turn, len(x), digest, text, lang)
         if dropped.is_set():
             return "", ""
-        if snapshot:
-            self.done = (turn, len(x), self.digest(x), text, lang)
         return text, lang
 
 
@@ -1377,6 +1456,7 @@ class Connection:
             self.call_id = None
         self.intro_task: asyncio.Task | None = None
         self.engine: Engine | None = None
+        self.snapshot_errors: dict[int, str] = {}
         self.stt_task: asyncio.Task | None = None  # the newest audio's transcription (snapshot or final)
         self.stt_turn: int | None = None           # the turn stt_task belongs to
         self.inc = IncrementalSTT(transcribe, STT_POOL)  # local STT: decode each piece of a turn once
@@ -1406,6 +1486,7 @@ class Connection:
         # reaches the new engine
         await self.drop_stt()
         self.inc.drop()
+        self.snapshot_errors.clear()
         for job in list(self.jobs):
             job.cancel()
         if old:
@@ -1449,22 +1530,36 @@ class Connection:
             except BaseException:
                 pass
 
+    async def recognize(self, turn: int, data: str, mime: str, final: bool, generation: int):
+        loop = asyncio.get_running_loop()
+        audio = await loop.run_in_executor(DECODE_POOL, base64.b64decode, data, None, True)
+        if stt is _STT_DEFAULT and STT != "elevenlabs" and whisper is not None:
+            samples = await loop.run_in_executor(DECODE_POOL, decode_wav, audio)
+            if generation != self.inc.generation:
+                return "", ""
+            return await self.inc.transcribe(turn, samples, snapshot=not final)
+        if generation != self.inc.generation:
+            return "", ""
+        return await stt(audio, mime)
+
+    async def audio_error(self, turn: int, code: str):
+        message = "Spracherkennung ausgelastet" if code == "busy" else "Spracherkennung fehlgeschlagen"
+        await self.send(type="error", turn=turn, code=code, message=message)
+        await self.send(type="done", turn=turn)
+
     async def transcribe(self, turn: int, data: str, mime: str, final: bool) -> None:
+        generation = self.inc.generation
         try:
             if final:
                 await self.send(type="status", turn=turn, step="listen", text=tr(getattr(self.engine, "lang", ""))["s_listen"])
-            audio = base64.b64decode(data, validate=True)
-            if stt is _STT_DEFAULT and STT != "elevenlabs" and whisper is not None:
-                text, lang = await self.inc.transcribe(turn, decode_wav(audio), snapshot=not final)
-            else:
-                text, lang = await stt(audio, mime)
-        except asyncio.CancelledError:
-            raise
-        except Exception as e:  # bad base64 or WAV, model failure
-            print("stt failed:", repr(e)[:300])
+            text, lang = await STT_QUEUE.run(self, final, lambda: self.recognize(turn, data, mime, final, generation))
+        except Exception as exc:
+            code = "busy" if isinstance(exc, STTBusy) else "stt_failed"
+            print(f"call {self.call_id}: {code} ({type(exc).__name__})")
             if final:
-                await self.send(type="error", turn=turn, message=(str(e) or repr(e))[:300])
-                await self.send(type="done", turn=turn)
+                await self.audio_error(turn, code)
+            else:
+                self.snapshot_errors[turn] = code
             return
         text = text.strip()
         if (lang or getattr(self.engine, "lang", "")) in ("de", ""):
@@ -1488,7 +1583,11 @@ class Connection:
                 raise
             except Exception:
                 pass
-        await self.engine.on_commit(turn)
+        code = self.snapshot_errors.pop(turn, None)
+        if code:
+            await self.audio_error(turn, code)
+        else:
+            await self.engine.on_commit(turn)
 
     async def intro(self) -> None:
         if hasattr(self.engine, "intro_audio"):
@@ -1517,6 +1616,7 @@ class Connection:
                     # not be answered from the next one's profile.
                     await self.drop_stt()
                     self.inc.drop()
+                    self.snapshot_errors.clear()
                     for job in list(self.jobs):
                         job.cancel()
                     # the engine was created when the socket opened, before this message: tell it now
@@ -1540,20 +1640,25 @@ class Connection:
         elif kind == "reset":
             await self.drop_stt()
             self.inc.drop()
+            self.snapshot_errors.clear()
             if self.intro_task:
                 self.intro_task.cancel()
             await self.engine.reset()
         elif kind == "audio":
             await self.drop_stt()  # newer audio of the caller supersedes any transcription still running
             final = msg.get("final", True) is not False
-            self.stt_turn = int(msg.get("turn", 0))
+            if self.stt_turn != msg["turn"]:
+                self.inc.drop()
+            self.stt_turn = msg["turn"]
+            self.snapshot_errors.pop(self.stt_turn, None)
             self.stt_task = self.spawn(self.transcribe(self.stt_turn, str(msg.get("data") or ""),
                                                        msg.get("mime", "audio/wav"), final))
         elif kind == "commit":
             self.spawn(self.commit(int(msg.get("turn", 0))))
         elif kind == "resume":
             await self.drop_stt()
-            await self.engine.on_resume(int(msg.get("turn", 0)))
+            self.snapshot_errors.pop(msg["turn"], None)
+            await self.engine.on_resume(msg["turn"])
         elif kind == "text":
             await self.drop_stt()
             await self.engine.on_text(int(msg.get("turn", 0)), str(msg.get("text") or ""))
