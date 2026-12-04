@@ -1187,7 +1187,9 @@ def test_real_harness_rules_only():
         b = Browser()
         tts = FakeTTS()
         voice = DialectVoice(translators=[FakeTranslator()], tts=tts, prepared=lambda d: FakePrepared(d))
-        eng = HarnessEngine(b.send, dialect="be", deps=make_deps(), voice=voice, filler_after_s=5)
+        # reader=False: rules only by option. With the reader on, a model that fails is the fail-safe handover.
+        eng = HarnessEngine(b.send, dialect="be", deps=make_deps(), voice=voice, filler_after_s=5,
+                            harness_options={"reader": False})
         await eng.start()
         q = "Meine Franchise ist 300 Franken und die Arztrechnung 1000 Franken. Wie viel muss ich selber bezahlen?"
         await eng.on_transcript(1, q, "de", final=False)
