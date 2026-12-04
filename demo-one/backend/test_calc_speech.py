@@ -124,7 +124,7 @@ async def turns(*script) -> tuple[list[str], list[str], list[dict]]:
         tiers.append(tier)
         yield json.dumps(next(plans)) if "You route" in system else "Moment."
 
-    async def no_voice(text, lang=""): return None
+    async def no_voice(text, lang="", d="be"): return None
     main.llm_stream, main.tts = llm, no_voice
     phone, s, answers = Phone(), None, []
     s = main.Session(phone)

@@ -16,7 +16,7 @@ Built on 4 Dec 2026 during Hack Apertus Basel for the CSS challenge.
 - **Pictures on request or when they help.** Bill split, payment order, key figures, and a line chart that compares franchise levels.
 - **You can talk over it.** The assistant mutes at once, checks that it really was you, and remembers which of its words you had heard.
 - **It says what it is.** After the start it says and shows that it is an AI assistant giving general information; the notice stays on screen.
-- **Two engines** (DEV button): `Claude + ElevenLabs` or `Apertus + ElevenLabs`. ElevenLabs is the voice in both; speech-to-text is set on the server (see [Speech-to-text](#speech-to-text)).
+- **Two engines** (DEV button): `Claude + ElevenLabs` or `Apertus + ElevenLabs`. ElevenLabs is the voice in both with `TTS=elevenlabs`, otherwise css-tts; speech-to-text is set on the server (see [Speech-to-text](#speech-to-text)).
 
 Things to say:
 
@@ -94,10 +94,10 @@ What the harness engine uses, and its switches:
 - **Apertus:** the endpoint named by `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_NAME` / `LLM_FAST_NAME` answers first. If the team's Infomaniak key is found (`INFOMANIAK_API_KEY`, `INFOMANIAK_PRODUCT_ID` in a `.env`), Infomaniak is the failover; `BRIDGE_GATEWAY=infomaniak` puts it first instead.
 - **Medical-advice guard (`BRIDGE_GUARD=1`, off by default):** the team's `css_guard` reads every sentence the 70B wrote, while it is translated and voiced, so it adds no wait. A sentence it counts as medical advice is not spoken, nor what the model wrote after it; the harness's fixed "Das kann ich medizinisch nicht beurteilen …" takes its place, once, with the handover card. Its reading of the question (about someone's health, or only about insurance) goes to the log; what is answered is still decided by the harness's own request check, which also catches emergencies. Fixed texts are not put to the guard. It costs one 70B call per written sentence and one per question.
 - **Dialect text:** a sentence prepared in advance (137 per dialect, `translation/runtime`), else the translator: the local Apertus 1.5B with the team's LoRA when its weights are on the machine (`~/apertus-data/adapters/1.5b-mix`, or the folder named by `BRIDGE_ADAPTER`; Apple Silicon), else Apertus 70B over the `LLM_*` endpoint and Infomaniak, in the order above. A number guard checks every translation.
-- **Voice:** Piper dialect voices. With `TTS=css-tts` the team's css-tts service (`css-tts/`, Qwen3-TTS voice clone on an NVIDIA GPU, `TTS_URL`) speaks the answers, the prepared sentences and the fillers instead; Piper steps in while that service does not answer.
+- **Voice:** the team's css-tts service (`css-tts/`, Qwen3-TTS voice clone on an NVIDIA GPU, `TTS_URL`) speaks the answers, the prepared sentences and the fillers. Start it separately, see [`css-tts/README.md`](../css-tts/README.md#run). Piper dialect voices step in while it does not answer; `TTS=piper` uses them alone.
 - **Customer:** callers are anonymous. `PROFILE=lea` (or `?profile=lea` in the address) logs every caller in as a synthetic myCSS customer from `css_deps/profiles.json`; then "Wie viel von meiner Franchise habe ich schon bezahlt?" is answered from that profile.
 
-**Dialect voice for the legacy engine (opt-in).** With `TTS=css-tts` the legacy engine speaks through the team's local css-tts service (`css-tts/`, Qwen3-TTS voice clone, `TTS_URL`) instead of ElevenLabs. German answers are still shown in Standard German. For the voice, Apertus translates each sentence into the dialect chosen for the connection (ag be bs gr lu sg vs zh: `backend/dialect.py`, one file per dialect in `backend/dialects/`). A guard falls back to the Standard German sentence when the translation changes a number or a negation, fails or takes longer than 4 s. `dialect.for_voice` respells "ch" for the voice only ("Chind" as "chind", "ich" with a Cyrillic "х"), because the voice reads dialect spelling by Standard German and English rules. Nobody sees that spelling. French, Italian and English answers have captions but no voice in this mode. Without `TTS=css-tts` nothing changes.
+**Dialect voice for the legacy engine.** The legacy engine speaks through the same css-tts service, without a fallback voice. German answers are still shown in Standard German. For the voice, Apertus translates each sentence into the dialect chosen for the connection (ag be bs gr lu sg vs zh: `backend/dialect.py`, one file per dialect in `backend/dialects/`). A guard falls back to the Standard German sentence when the translation changes a number or a negation, fails or takes longer than 4 s. `dialect.for_voice` respells "ch" for the voice only ("Chind" as "chind", "ich" with a Cyrillic "х"), because the voice reads dialect spelling by Standard German and English rules. Nobody sees that spelling. French, Italian and English answers have captions but no voice in this mode. `TTS=elevenlabs` gives it the ElevenLabs voice instead, in all four languages.
 
 ## Fixed replies and personal numbers
 
@@ -129,8 +129,8 @@ Keys and settings go into `demo-one/.env` (git-ignored, never commit it). The ba
 | `CLAUDE_FAST_MODEL`, `CLAUDE_DEEP_MODEL` | no | `claude-haiku-5-5`, `claude-sonnet-5-5` | Models of Claude mode |
 | `ELEVENLABS_VOICE_ID` | no | `rf6om1hG105SScFBBLVW` | Voice |
 | `ELEVENLABS_TTS_MODEL`, `ELEVENLABS_STT_MODEL` | no | `eleven_flash_v2_5`, `scribe_v1` | Speech models |
-| `TTS` | no | Piper (harness), ElevenLabs (legacy) | `css-tts` makes both engines speak through the css-tts service in the connection's dialect |
-| `TTS_URL` | no | `http://127.0.0.1:8020` | Address of the css-tts service (with `TTS=css-tts`) |
+| `TTS` | no | `css-tts` | Both engines speak through the css-tts service in the connection's dialect. Any other value turns it off: Piper for the harness engine (`piper`), ElevenLabs for the legacy engine (`elevenlabs`) |
+| `TTS_URL` | no | `http://127.0.0.1:8020` | Address of the css-tts service |
 | `TTS_SPEED` | no | `1.2` | Speaking rate, 0.7 to 1.2 (1.2 is the fastest ElevenLabs allows) |
 
 `LLM_NAME`, `LLM_BASE_URL` and `LLM_API_KEY` are the names the hackathon template asks for.
@@ -144,7 +144,7 @@ Harness engine (the prototype):
 | Reading the question, writing, request check | Apertus v1.5 70B (and 8B for the fast request check where the endpoint has one) |
 | Speech-to-text | Flix-AI/flix-swissgerman-full (open weights, Apache-2.0, local) |
 | Dialect translation | prepared sentences; Apertus v1.1 1.5B + LoRA locally when its weights are there, else Apertus v1.5 70B |
-| Text-to-speech | Piper SwissDial dialect voices (open weights, CC BY-NC 4.0); optionally Qwen3-TTS 1.7B through css-tts |
+| Text-to-speech | Qwen3-TTS 1.7B voice clone through css-tts (open weights, Apache-2.0); Piper SwissDial dialect voices (open weights, CC BY-NC 4.0) while it does not answer |
 | Speech detection in the browser | Silero VAD v5 (open weights) |
 
 Legacy engine:
@@ -153,8 +153,8 @@ Legacy engine:
 | --- | --- | --- |
 | Instant phrase and routing | claude-haiku-5-5 | apertus-v1-5-8b |
 | Answer and pictures | claude-sonnet-5-5 | apertus-v1-5-70b |
-| Speech-to-text | gcoli/whisper-large-v3-swiss-german-mit (open weights, MIT, local with faster-whisper) | same |
-| Text-to-speech | ElevenLabs eleven_flash_v2_5 | ElevenLabs eleven_flash_v2_5 |
+| Speech-to-text | Flix-AI/flix-swissgerman-full (open weights, Apache-2.0, local) | same |
+| Text-to-speech | Qwen3-TTS 1.7B through css-tts; ElevenLabs eleven_flash_v2_5 with `TTS=elevenlabs` | same |
 | Speech detection in the browser | Silero VAD v5 (open weights) | Silero VAD v5 (open weights) |
 
 Claude and ElevenLabs are closed cloud APIs and are used for development only. With `STT=elevenlabs` speech-to-text is ElevenLabs scribe_v1 instead. The DEV sheet names the engine and the speech service that are active.
@@ -181,7 +181,7 @@ demo-one/
     replies.py              fixed replies: emergencies, changing the franchise, pregnancy
     calc_speech.py          the spoken sentences for a calculation or a franchise comparison
     test_stt.py             self-check of the speech-to-text
-    dialect.py, dialects/   Standard German to Swiss German for the css-tts voice (TTS=css-tts), one file per dialect
+    dialect.py, dialects/   Standard German to Swiss German for the css-tts voice, one file per dialect
     test_tts.py             self-check of the css-tts voice path, no model needed
     try_dialects.py         sample clips of every dialect from the css-tts voice, written down by the speech-to-text
     reference_speech.py     scores real speakers of every dialect the same way, to compare with
@@ -221,7 +221,8 @@ The only automated test is the speech-to-text self-check. The other checks were 
 | Only Apertus mode is offered | `ANTHROPIC_API_KEY` is missing. |
 | The server takes long to start, or stops at once | It loads the speech-to-text model first (the first start downloads it). If loading fails, the log names the cause. |
 | Transcription takes several seconds | `STT WARNING: running on CPU` in the log: no usable NVIDIA GPU. Otherwise another program is using the GPU. |
-| Captions but no voice | The ElevenLabs call failed (`TTS failed` in the log): key or quota. |
+| Captions but no voice | Legacy engine: `TTS failed` in the log. css-tts is not running (`TTS_URL`), or with `TTS=elevenlabs` the key or quota. French, Italian and English have no css-tts voice. |
+| Another voice than expected | `css-tts did not answer` in the log: Piper steps in. Start css-tts or check `TTS_URL`. |
 
 ## Known limits
 

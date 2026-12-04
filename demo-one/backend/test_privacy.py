@@ -58,7 +58,7 @@ async def turns() -> None:
         prompts.append(json.dumps([system, messages], ensure_ascii=False))
         yield '{"action": "calculate", "bill": 1000, "franchise": 300}' if "You route" in system else "Sie zahlen 370 Franken."
 
-    async def no_voice(text, lang=""): return None
+    async def no_voice(text, lang="", d="be"): return None
     main.llm_stream, main.tts = llm, no_voice
     phone = Phone()
     s = main.Session(phone)
