@@ -1,0 +1,114 @@
+<ion-app>
+  <ion-content [fullscreen]="true" [scrollY]="false">
+    <div class="screen">
+      <div class="screen__top">
+        <p class="badge">{{ t().mockBadge }}</p>
+        <button
+          #helpButton
+          type="button"
+          class="icon-button screen__help"
+          [attr.aria-label]="t().help"
+          aria-haspopup="dialog"
+          (click)="helpOpen.set(true)"
+        >
+          <svg viewBox="0 0 28 28" aria-hidden="true">
+            <circle cx="14" cy="14" r="12.2" />
+            <path
+              d="M10.6 11.2c.1-1.900 1.500-3.200 3.5-3.200 1.900 0 3.300 1.200 3.300 2.900 0 1.300-.6 2.100-1.800 2.900-1.100.7-1.500 1.300-1.500 2.400v.5"
+            />
+            <circle class="dot" cx="14.05" cy="19.800" r="0.9" />
+          </svg>
+        </button>
+      </div>
+
+      <img class="screen__logo" src="brand/css-logo.svg" alt="CSS" width="134" height="56" />
+      <h1 class="screen__title">{{ t().welcomeBack }}</h1>
+
+      <div class="screen__actions">
+        <button type="button" class="button button--primary" (click)="noticeOpen.set(true)">
+          {{ t().login }}
+        </button>
+        <button type="button" class="button button--secondary" (click)="noticeOpen.set(true)">
+          {{ t().register }}
+        </button>
+      </div>
+    </div>
+  </ion-content>
+
+  <!-- "We're here for you" sheet, opened by the question mark -->
+  <ion-modal
+    class="help-sheet"
+    [isOpen]="helpOpen()"
+    [backdropDismiss]="true"
+    (didDismiss)="helpOpen.set(false)"
+    aria-labelledby="help-title"
+  >
+    <ng-template>
+      <div class="help">
+        <h2 id="help-title" class="help__title">{{ t().appHelpTitle }}</h2>
+
+        <a class="help__row" [href]="phoneService.href">
+          <span class="help__text">
+            <span class="help__name">{{ t().appServiceCentre }}</span>
+            <span class="help__hours">{{ t().appServiceHours }}</span>
+            <span class="help__detail">{{ phoneService.label }}</span>
+          </span>
+          <svg class="help__chevron" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M6 3.5l4.500 4.500L6 12.5" />
+          </svg>
+        </a>
+
+        <a class="help__row" [href]="phoneMedical.href">
+          <span class="help__text">
+            <span class="help__name">{{ t().appMedicalAdvice }}</span>
+            <span class="help__detail">{{ phoneMedical.label }}</span>
+          </span>
+          <svg class="help__chevron" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M6 3.5l4.500 4.500L6 12.5" />
+          </svg>
+        </a>
+
+        <!-- The one addition of this prototype. -->
+        <button type="button" class="help__row" (click)="openAssistant()">
+          <span class="help__text">
+            <span class="help__name">{{ t().assistantTitle }}</span>
+            <span class="help__detail">{{ t().assistantHint }}</span>
+          </span>
+          <svg class="help__chevron" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M6 3.5l4.500 4.500L6 12.5" />
+          </svg>
+        </button>
+      </div>
+    </ng-template>
+  </ion-modal>
+
+  <!-- Voice assistant, full screen -->
+  <ion-modal
+    class="assistant-modal"
+    [isOpen]="assistantOpen()"
+    (didDismiss)="closeAssistant()"
+    [attr.aria-label]="t().assistantTitle"
+  >
+    <ng-template>
+      <div class="assistant">
+        <button
+          type="button"
+          class="icon-button assistant__close"
+          [attr.aria-label]="t().close"
+          (click)="assistantOpen.set(false)"
+        >
+          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 7l14 14M21 7L7 21" /></svg>
+        </button>
+        <css-voicebot [attr.locale]="locale()"></css-voicebot>
+      </div>
+    </ng-template>
+  </ion-modal>
+
+  <ion-toast
+    [isOpen]="noticeOpen()"
+    [message]="t().mockAction"
+    [duration]="3200"
+    position="bottom"
+    (didDismiss)="noticeOpen.set(false)"
+  ></ion-toast>
+</ion-app>

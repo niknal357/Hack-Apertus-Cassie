@@ -42,7 +42,7 @@ Inputs: [neon-ideas.md](neon-ideas.md), [astra-ideas.md](astra-ideas.md), [../..
 | Exact boundary | 1'300 | 1'300 | 700 | 1'300 | 0 |
 
 ## Recommended plan (one paragraph)
-Build Option A ("correctable conversation + bill ledger"). P0 by Fri 20:00: ASR on all 10 clips, structured read with Apertus, policy router, `kvg_calc`, ~15 dated source cards DE/FR, the four required outputs (bill calculation, Q7 factors, Q8 clarify, Q10 handover), number readback + repair. P1 by Sat 10:00: bill view with "next bill", tap-to-trace numbers, eval scoreboard (10 official + 12 own), dialect voice reply, teach-back with volunteers. P2 (cut first): myCSS mockup, what-if slider, local air-gapped 8B toggle, Italian, native-audio comparison. Feature freeze Sat 12:00, submit by 14:00.
+Build Option A ("correctable conversation + bill ledger"). P0 by Fri 20:00: ASR on all 10 clips, structured read with Apertus, policy router, `kvg_calc`, ~15 dated source cards DE/FR, the four required outputs (bill calculation, Q7 factors, Q8 clarify, Q10 handover), number readback + repair. P1 by Sat 10:00: bill view with "next bill", tap-to-trace numbers, eval scoreboard (10 official + 12 own), dialect voice reply, teach-back with volunteers. P2 (cut first): myCSS mockup, what-if slider, local air-gapped 8B toggle, Italian, native-audio comparison. Feature freeze Sat 12:00, submit by 14:30 (official deadline, see `partners/css/event-info-and-mycss-integration.md`).
 
 ## Questions for the CSS mentors
 1. The brief promised public CSS/BAG excerpts and guidance on citing sources: where are they?

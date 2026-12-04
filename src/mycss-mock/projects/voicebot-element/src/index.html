@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>css-voicebot element</title>
+    <base href="./" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="data:," />
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      css-voicebot {
+        display: block;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Standalone test page for the custom element. -->
+    <css-voicebot locale="en"></css-voicebot>
+    <script>
+      // ?lang=de|fr|it|en sets the element's locale attribute.
+      const lang = new URLSearchParams(location.search).get('lang');
+      if (lang) {
+        document.querySelector('css-voicebot').setAttribute('locale', lang);
+        document.documentElement.lang = lang.slice(0, 2);
+      }
+    </script>
+  </body>
+</html>

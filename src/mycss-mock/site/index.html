@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>myCSS voice assistant · Design mockups</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <style>
+      :root {
+        --navy: #00327d;
+        --soft: #4d70a4;
+        --surface: #f2f5f9;
+        --divider: #e6ebf2;
+        --blue: #00a4e0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #ffffff;
+        color: var(--navy);
+        font-family:
+          'Museo Sans',
+          'Mulish',
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          Arial,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 40px 16px 56px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(28px, 5vw, 40px);
+        font-weight: 300;
+        line-height: 1.2;
+      }
+      .lede {
+        margin: 12px 0 0;
+        max-width: 62ch;
+        color: var(--soft);
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 40px;
+        margin-top: 36px;
+        align-items: start;
+      }
+      .links {
+        display: grid;
+        gap: 12px;
+      }
+      .link {
+        display: block;
+        padding: 18px 16px;
+        border: 1px solid var(--divider);
+        border-radius: 4px;
+        color: var(--navy);
+        text-decoration: none;
+      }
+      .link:hover {
+        background: var(--surface);
+      }
+      .link:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+      .link strong {
+        display: block;
+        font-size: 17px;
+        font-weight: 500;
+      }
+      .link span {
+        display: block;
+        margin-top: 4px;
+        color: var(--soft);
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      .steps {
+        margin: 28px 0 0;
+        padding-left: 20px;
+        color: var(--soft);
+        font-size: 15px;
+        line-height: 1.6;
+      }
+      .note {
+        margin-top: 28px;
+        padding-top: 16px;
+        border-top: 1px solid var(--divider);
+        color: var(--soft);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .phone {
+        width: 390px;
+        height: min(800px, calc(100vh - 150px));
+        min-height: 560px;
+        border: 10px solid #101828;
+        border-radius: 44px;
+        overflow: hidden;
+        background: #fff;
+      }
+      .phone iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+      }
+      .phone-caption {
+        margin: 10px 0 0;
+        color: var(--soft);
+        font-size: 13px;
+        text-align: center;
+      }
+      @media (max-width: 900px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .preview {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>myCSS voice assistant: design mockups</h1>
+      <p class="lede">
+        Where a voice-first AI assistant would live in myCSS: as a third entry in the help panel,
+        next to the Customer Service Centre and the medical advice line. Static prototype for Hack
+        Apertus Basel.
+      </p>
+
+      <div class="layout">
+        <div>
+          <div class="links">
+            <a class="link" href="mobile/">
+              <strong>Mobile app (Ionic + Angular)</strong>
+              <span
+                >Open this one on your phone. Tap the question mark at the top right, then “AI voice
+                assistant”.</span
+              >
+            </a>
+            <a class="link" href="web/?lang=de">
+              <strong>Web portal (Angular)</strong>
+              <span
+                >The login page. Click “Benötigen Sie Hilfe?” at the bottom right, then
+                “KI-Sprachassistent”.</span
+              >
+            </a>
+            <a class="link" href="element/">
+              <strong>The &lt;css-voicebot&gt; element on its own</strong>
+              <span>The same custom element that both mockups embed, on an empty page.</span>
+            </a>
+          </div>
+          <ol class="steps">
+            <li>
+              Add <code>?lang=de</code>, <code>fr</code>, <code>it</code> or <code>en</code> to a
+              link to change the language.
+            </li>
+            <li>
+              The assistant shows an orb and a greeting only. It does not listen, speak or send
+              anything.
+            </li>
+          </ol>
+          <p class="note">
+            Hackathon design mockup, not an official CSS service. The CSS name and logo belong to
+            CSS Versicherung. Login is drawn but does not work, and no data is collected.
+          </p>
+        </div>
+        <div class="preview">
+          <div class="phone"><iframe src="mobile/" title="myCSS app mockup"></iframe></div>
+          <p class="phone-caption">Mobile app mockup</p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
