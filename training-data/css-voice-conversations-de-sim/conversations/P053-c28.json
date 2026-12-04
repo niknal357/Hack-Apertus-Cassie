@@ -1,0 +1,135 @@
+{
+ "conv_id": "P053-c28",
+ "persona_id": "P053",
+ "scenario": "Lea fragt wegen eines verlorenen Schlüsselbunds ob die CSS Schlüssel ersetzt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:36:00+00:00",
+ "ended": "2026-12-04T22:36:44+00:00",
+ "labels": {
+  "szenario": "Lea fragt nach ihrem verlorenen Schlüsselbund und einer beschädigten Brille.",
+  "edge_cases": [
+   "stt_fehler",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt falsch, Kinder zahlten keinen Selbstbehalt, und pauschalisiert das Einreichen und die Hausratdeckung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:36:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Schlüsselbund ist im Bus liegen geblieben. Zahlt die CSS einen neuen?",
+   "stt": "ähm mein schlüsselbund ist im fuss liegen geblieben zahlt die ces es einen neuen",
+   "pause_before_s": 0.0,
+   "noise": "Bruder ruft in der Küche",
+   "t": "2026-12-04T22:36:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die CSS übernimmt Kosten aus der Grundversicherung, zum Beispiel für Arztbesuche, Spitalaufenthalte oder Medikamente. Kosten für einen verlorenen Schlüsselbund gehören nicht dazu. Für solche Dinge hilft die Hausratversicherung oder Sie selbst. Haben Sie noch eine Frage zur Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.82,
+   "t": "2026-12-04T22:36:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, ähm [Pause 2 s] ich dachte Versicherung ist für alles Kaputte und Verlorene.",
+   "stt": "ah äh ich dachte die sicherung ist für alles kaputte und verloren",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:36:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung der CSS deckt medizinische Leistungen ab, also zum Beispiel Behandlung bei Krankheit, Unfall oder Mutterschaft. Sie zahlt keine Schäden an persönlichen Gegenständen wie Schlüssel, Handys oder Kleidung. Dafür gibt es separate Versicherungen wie die Hausratversicherung. Möchten Sie wissen, welche Leistungen die Grundversicherung genau abdeckt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.1,
+   "t": "2026-12-04T22:36:12+00:00",
+   "heard_text": "Grüezi. Die Grundversicherung der CSS deckt medizinische Leistungen ab, also",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, und wenn meine Brille kaputt geht, ist das auch nur Hausrat?",
+   "stt": "äh und wenn meine grille kaputt geht ist das auch nur hausrad",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:36:16+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, die Grundversicherung der CSS zahlt keine Kosten für Haushaltsgeräte wie eine kaputte Grill. Dafür benötigen Sie eine Hausratversicherung. Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien der Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.78,
+   "t": "2026-12-04T22:36:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, Brille, äh, zum Sehen! Nicht Grill zum Braten.",
+   "stt": "nein brille äh zum sehen nicht grill zum braten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:36:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung der CSS übernimmt Kosten für medizinische Leistungen wie Arztbesuche, Spitalaufenthalte oder verschriebene Medikamente. Für eine neue Brille zum Sehen oder andere Hilfsmittel gelten spezielle Regeln, die von Ihrer Franchise und Ihrem Selbstbehalt abhängen können. Haben Sie eine konkrete Frage dazu, zum Beispiel wie viel Sie selbst zahlen müssen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.0,
+   "t": "2026-12-04T22:36:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin zwölf. Muss ich erst Mama fragen, bevor ich da was einreiche?",
+   "stt": "äh ich bin zwölf muss ich erst meine fragen bevor ich da was einreiche",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:36:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Als 12-Jährige zahlen Sie in der Regel keine Franchise und keinen Selbstbehalt für ärztlich verordnete Leistungen der Grundversicherung. Ihre Eltern oder Ihr gesetzlicher Vertreter müssen die Rechnungen unterschreiben und einreichen. Für die Kostenbeteiligung gilt: Kinder bis 18 Jahre bezahlen weder Franchise noch Selbstbehalt für medizinisch notwendige Leistungen. Haben Sie noch eine Frage dazu, zum Beispiel wie Sie eine Rechnung einreichen oder was genau gedeckt ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.56,
+   "t": "2026-12-04T22:36:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Mama sagt Kinder haben trotzdem Selbstbehalt. Ich frage lieber sie. Tschüss.",
+   "stt": "äh mama sagt kinder haben trotzdem selbst behalten ich frage lieber sie tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:36:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ihre Mutter hat recht, wenn es um gewisse Leistungen geht. Für Kinder bis 18 Jahre bezahlt man in der Grundversicherung jedoch keine Franchise und keinen Selbstbehalt für ärztlich verordnete Leistungen. Es gibt Ausnahmen, zum Beispiel für nichtärztlich verordnete Leistungen oder bestimmte Hilfsmittel, wo eine Kostenbeteiligung möglich ist. Am besten fragen Sie Ihre Mutter oder Ihre CSS-Agentur direkt nach den Details Ihrer Police. Haben Sie sonst noch eine Frage zur Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.95,
+   "t": "2026-12-04T22:36:38+00:00"
+  }
+ ]
+}

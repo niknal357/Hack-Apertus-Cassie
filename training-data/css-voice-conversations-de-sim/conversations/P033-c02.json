@@ -1,0 +1,114 @@
+{
+ "conv_id": "P033-c02",
+ "persona_id": "P033",
+ "scenario": "Nadia möchte die Regeln zu Zusatzversicherung verstehen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:13+00:00",
+ "ended": "2026-12-04T19:12:01+00:00",
+ "labels": {
+  "szenario": "Grund- und Zusatzversicherung verglichen und Priminfo-Aussage korrigiert.",
+  "edge_cases": [
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Behauptet zunächst fälschlich Priminfo ermögliche Vergleich von Zusatzversicherungen; korrigiert sich auf Nachfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, was ist der Unterschied zwischen Grundversicherung und Zusatzversicherung?",
+   "stt": "ähm was ist der unterschied zwischen grundversicherung und zusatzversicherung",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:08:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung ist obligatorisch und deckt die medizinisch notwendigen Leistungen wie Arztbesuche, Spitalaufenthalte und Medikamente nach KVG. Du zahlst dafür eine Prämie und trägst Franchise und Selbstbehalt. Die Zusatzversicherung ist freiwillig und ergänzt die Grundversicherung. Sie bietet zusätzliche Komfortleistungen wie Einzelzimmer im Spital, freie Arztwahl oder alternative Heilmethoden. Diese Prämien sind nicht obligatorisch und werden nicht über die Krankenkassenprämienverbilligung unterstützt. Für Details zu deinen konkreten Versicherungsbedingungen wende dich an deine CSS-Police oder eine Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.59,
+   "t": "2026-12-04T19:08:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, darf die Zusatzversicherung einen Antrag ablehnen?",
+   "stt": "ähm darf die zusatzversicherung einen antrag ablehnen",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, eine Zusatzversicherung darf einen Antrag ablehnen. Im Gegensatz zur obligatorischen Grundversicherung gilt für Zusatzversicherungen das Versicherungsvertragsgesetz (VVG). Die Versicherer bewerten das Risiko individuell und können aufgrund von Vorerkrankungen, Alter oder anderen Faktoren den Antrag ablehnen oder Einschränkungen machen. Es gibt keinen Rechtsanspruch auf eine bestimmte Zusatzversicherung. Für eine persönliche Einschätzung deiner Möglichkeiten kannst du dich direkt an die CSS wenden oder verschiedene Angebote auf priminfo.admin.ch vergleichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.64,
+   "t": "2026-12-04T19:09:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Priminfo vergleicht auch Zusatzversicherungen?",
+   "stt": "ähm priminfo vergleicht auch zusatzversicherungen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, priminfo.admin.ch vergleicht ausschliesslich die Prämien für die obligatorische Krankenpflegeversicherung (Grundversicherung). Zusatzversicherungen sind freiwillig und werden auf priminfo nicht aufgeführt. Für einen Vergleich der Zusatzversicherungen musst du dich direkt an die Versicherer wenden oder auf deren Websites die Angebote prüfen. Ich kann dir gerne erklären, wie du die Prämien für deine Grundversicherung dort vergleichen kannst, wenn du das möchtest.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.86,
+   "t": "2026-12-04T19:09:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Verstehe. Ähm, dann war Ihre erste Empfehlung für Priminfo bei Zusatz falsch?",
+   "stt": "verstehe ähm dann war ihre erste empfehlung für priminfo bei zusatz falsch",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:10:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, meine erste Antwort war ungenau. priminfo.admin.ch vergleicht nur die obligatorische Grundversicherung. Für Zusatzversicherungen musst du direkt bei den Versicherern oder auf deren Websites die Angebote vergleichen. Danke für den Hinweis, das korrigiere ich gerne. Haben Sie noch Fragen zur Grundversicherung oder zu Franchise und Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.93,
+   "t": "2026-12-04T19:10:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, danke für die Korrektur.",
+   "stt": "gut ähm danke für die korrektur",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gern geschehen. Ich helfe Ihnen gerne weiter. Haben Sie noch Fragen zur Grundversicherung, zu Franchise, Selbstbehalt, Spitalbeitrag oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.35,
+   "t": "2026-12-04T19:10:41+00:00"
+  }
+ ]
+}

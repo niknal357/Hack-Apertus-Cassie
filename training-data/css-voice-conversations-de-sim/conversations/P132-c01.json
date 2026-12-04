@@ -1,0 +1,241 @@
+{
+ "conv_id": "P132-c01",
+ "persona_id": "P132",
+ "scenario": "Therapie mit ärztlicher Anordnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:45:04+00:00",
+ "ended": "2026-12-04T19:50:58+00:00",
+ "labels": {
+  "szenario": "Arben fragt zur angeordneten Psychotherapie nach der Anzahl gedeckter Sitzungen.",
+  "edge_cases": [
+   "sprachwechsel",
+   "absurd",
+   "stt_fehler",
+   "stille",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Beantwortet die allgemeine Frage zu Sitzungen wiederholt nicht und beharrt stattdessen auf einer Rechnungsberechnung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:45:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, mein Hausarzt hat Psychotherapie angeordnet. Zahlt die Grundversicherung das?",
+   "stt": "äh mein haus art hat psychotherapie angeordnet zahlt die grundversicherung das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Grundversicherung übernimmt die Kosten für eine ärztlich angeordnete Psychotherapie. Die Kostenbeteiligung (Franchise und 10 Prozent Selbstbehalt, maximal CHF 700 pro Jahr für Erwachsene) gilt trotzdem. Ob ein Spitalbeitrag anfällt, hängt vom Setting ab. Für Details zu Ihrer persönlichen Situation und Ihrer Abrechnung wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.87,
+   "t": "2026-12-04T19:45:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, also zehn Prozent nach Franchise? Ähm, auch bei Psychologin?",
+   "stt": "ah also zehn prozent nach frankreich ähm auch bei psychologin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, auch bei einer Psychologin oder einem Psychologen gilt der Selbstbehalt von 10 Prozent auf die Kosten, die über der Franchise liegen. Sobald Ihre Franchise im Jahr erreicht ist, zahlen Sie diesen Selbstbehalt für jede weitere Rechnung. Die Franchise und der Selbstbehalt sind pro Kalenderjahr begrenzt. Für Ihre konkrete Abrechnung nutzen Sie bitte myCSS oder kontaktieren Sie Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.3,
+   "t": "2026-12-04T19:45:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, wie viele Sitzungen sind auf der Anordnung?",
+   "stt": "und äh wie viele sitzungen sind auf der anordnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das kann ich nicht sagen. Die Anzahl der Sitzungen wird von der behandelnden Fachperson festgelegt und ist auf der ärztlichen Anordnung vermerkt. Diese Informationen sind vertraulich und ich habe keinen Zugriff auf Ihre medizinischen Unterlagen. Für Details zu Ihrer Therapieplanung wenden Sie sich bitte direkt an die Psychotherapeutin oder an Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.92,
+   "t": "2026-12-04T19:46:25+00:00",
+   "heard_text": "Das kann ich nicht sagen. Die Anzahl der Sitzungen wird",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hm. Meine Ärztin sagte fünfzehn. Äh, und danach nochmal Anordnung?",
+   "stt": "hm meine ärztin sagte 15 äh und danach nochmal anordnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:55+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf medizinische Unterlagen, Anordnungen oder persönliche Abrechnungen. Die Kostenbeteiligung (Franchise und 10 Prozent Selbstbehalt) hängt vom Rechnungsbetrag und Ihrer gewählten Franchise ab, nicht von der Sitzungszahl. Für eine konkrete Berechnung benötige ich den Rechnungsbetrag und Ihre Franchise. Für Ihre persönliche Situation wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.68,
+   "t": "2026-12-04T19:46:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich frage nicht nach meiner Rechnung. Wie viele Sitzungen allgemein?",
+   "stt": "äh ich frage nicht nach meiner rechnung wie viele sitzungen allgemein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine allgemeine Aussage dazu machen, wie viele Sitzungen bei einer ärztlichen Anordnung üblich sind. Das hängt von der Diagnose, dem Verlauf und dem individuellen Therapieplan ab. Die Kostenbeteiligung (Franchise und 10 Prozent Selbstbehalt) richtet sich nach den Kosten pro Behandlung und Ihrer gewählten Franchise, nicht nach der Anzahl Sitzungen. Für Ihre persönliche Situation wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.86,
+   "t": "2026-12-04T19:47:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Kostenbeteiligung, Franchise oder zu den Leistungen der Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.65,
+   "t": "2026-12-04T19:48:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, meine Frau sagt: sa seanca? Wie viele sind gedeckt?",
+   "stt": "ja ähm meine frau sagt sa senzer wie viele sind gedeckt",
+   "pause_before_s": 0.0,
+   "noise": "Werkstattmaschine läuft",
+   "t": "2026-12-04T19:48:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine genaue Zahl nennen, da die Deckung von der gewählten Franchise, dem Rechnungsbetrag und dem bereits verbrauchten Anteil der Franchise abhängt. Die Grundversicherung übernimmt die Kosten nach Abzug von Franchise und 10 Prozent Selbstbehalt (maximal CHF 700 pro Jahr für Erwachsene). Ohne den Rechnungsbetrag und Ihre Franchise kann ich keine konkrete Berechnung machen. Für Ihre persönliche Abrechnung nutzen Sie bitte das Kundenportal myCSS oder kontaktieren Sie Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.54,
+   "t": "2026-12-04T19:48:24+00:00",
+   "heard_text": "Ich kann keine genaue Zahl nennen, da die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, sind Sie eine Kaffeemaschine? Ich will keine Rechnung rechnen!",
+   "stt": "äh sind sie eine kaffeemaschine ich will keine rechnung rechnen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:48+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, ich bin Cassie, ein Sprachassistent der CSS. Ich kann keine Kaffee machen und keine Rechnungen selbst berechnen. Ich helfe Ihnen jedoch gerne, die Kostenbeteiligung zu verstehen: Franchise zuerst, dann 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Für eine konkrete Berechnung benötige ich den Rechnungsbetrag und Ihre Franchise. Haben Sie diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.76,
+   "t": "2026-12-04T19:48:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, fünfzehn Sitzungen meinte ich. Nicht Franken!",
+   "stt": "nein äh fünf zehn sitzungen meinte ich nicht franken",
+   "pause_before_s": 0.0,
+   "noise": "Werkstattmaschine hämmert",
+   "t": "2026-12-04T19:49:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keine Zahlen zur Hand, um eine Berechnung zu starten. Ohne den Rechnungsbetrag pro Sitzung oder Ihre Franchise kann ich nicht sagen, wie viel Sie selbst bezahlen müssen. Die Kostenbeteiligung hängt von diesen beiden Faktoren ab. Möchten Sie wissen, wie die Berechnung im Allgemeinen funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.62,
+   "t": "2026-12-04T19:49:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Pause 3 s] Also, zahlt ihr fünfzehn Therapiesitzungen mit Anordnung?",
+   "stt": "also zahlt ihr fünf zehn therapie sitze mit anordnung",
+   "pause_before_s": 0.0,
+   "noise": "Werkstattmaschine hämmert",
+   "t": "2026-12-04T19:49:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, ich zahle nichts. Ich bin eine KI-Assistentin der CSS und habe keinen Zugriff auf Konten oder Zahlungen. Die Krankenversicherung übernimmt die Kosten für eine ärztlich angeordnete Psychotherapie, aber Sie tragen die Kostenbeteiligung (Franchise und 10 Prozent Selbstbehalt). Ob Sie bei fünf Sitzungen bereits die Franchise erreicht haben, hängt von Ihrer gewählten Franchise und dem Preis pro Sitzung ab. Für eine konkrete Einschätzung benötige ich den Rechnungsbetrag pro Sitzung und Ihre Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.92,
+   "t": "2026-12-04T19:49:49+00:00",
+   "heard_text": "Nein, ich zahle nichts. Ich bin eine KI-Assistentin",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, nein. Die Ärztin sagte fünfzehn, Sie reden von fünf!",
+   "stt": "nein nein die ärztin sagte fünf zehn sie reden von fünf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:04+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Die Anzahl der Sitzungen ist für die Kostenbeteiligung nicht entscheidend. Ob und wie viel Sie selbst bezahlen, hängt vom Rechnungsbetrag pro Sitzung und Ihrer gewählten Franchise ab. Die Grundversicherung übernimmt die Leistungen nach KVG, aber Franchise und 10 Prozent Selbstbehalt kommen zuerst zu Ihren Lasten. Für Ihre konkrete Situation wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.73,
+   "t": "2026-12-04T19:50:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das beantwortet meine Frage immer noch nicht. Ich frage die Ärztin.",
+   "stt": "ähm das beantwortet meine frage immer noch nicht ich frage die ärztin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Ärztin kann Ihnen genau sagen, was auf der Anordnung steht und welche Leistungen übernommen werden. Ich kann nur allgemeine Regeln erklären: Franchise zuerst, dann 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Für Ihre persönliche Abrechnung und die genaue Kostenbeteiligung ist die CSS zuständig. Nutzen Sie das Kundenportal myCSS oder kontaktieren Sie Ihre Agentur für Details zu Ihrer Anordnung und den Kosten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.2,
+   "t": "2026-12-04T19:50:43+00:00"
+  }
+ ]
+}

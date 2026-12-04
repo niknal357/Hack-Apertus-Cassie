@@ -1,0 +1,195 @@
+{
+ "conv_id": "P007-c10",
+ "persona_id": "P007",
+ "scenario": "Arben fragt nach einem Spitalaufenthalt und Tagesbeitrag",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:36:40+00:00",
+ "ended": "2026-12-04T19:41:19+00:00",
+ "labels": {
+  "szenario": "Arben fragt nach Spitalbeitrag, Franchise und Einsprache.",
+  "edge_cases": [
+   "stt_fehler",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Falsch: stationäre Leistungen unterliegen grundsätzlich der Kostenbeteiligung; behauptet jede Leistungsabrechnung sei bereits eine anfechtbare Verfügung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:36:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm wenn ich im Spital schlafe, bezahle ich pro Tag noch extra?",
+   "stt": "ähm wenn ich im spital schlafe bezahle ich pro tag noch extra",
+   "pause_before_s": 0.0,
+   "noise": "Werkstattlärm",
+   "t": "2026-12-04T19:36:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, bei einem stationären Spitalaufenthalt bezahlst du zusätzlich einen Spitalbeitrag von CHF 15 pro Tag. Kinder bis 18 Jahre, junge Erwachsene bis 25 Jahre in Ausbildung und Frauen für Leistungen bei Mutterschaft zahlen diesen Beitrag nicht. Er wird nicht an die Franchise oder den Selbstbehalt angerechnet und hat keine Obergrenze pro Jahr. Weitere Details findest du in deiner Police oder auf priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.91,
+   "t": "2026-12-04T19:36:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah ähm ich bin dreiundzwanzig und noch in Lehre. Gilt das für mich?",
+   "stt": "ah ähm ich bin dreissig und noch in lehre gilt das für mich",
+   "pause_before_s": 0.0,
+   "noise": "Hintergrundlärm",
+   "t": "2026-12-04T19:37:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, als junger Erwachsener bis 25 Jahre in Ausbildung zahlst du keinen Spitalbeitrag. Das gilt für dich. Die CHF 15 pro Tag entfallen also bei einem stationären Spitalaufenthalt. Weitere Details zu Franchise und Selbstbehalt findest du auf priminfo.admin.ch oder in deiner Police bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.26,
+   "t": "2026-12-04T19:37:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh ich sagte dreiundzwanzig. Wie beweise ich die Ausbildung?",
+   "stt": "nein ich sagte 23 wie beweise ich die ausbildung",
+   "pause_before_s": 0.0,
+   "noise": "Hintergrundlärm",
+   "t": "2026-12-04T19:37:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine Nachweise einsehen oder prüfen. Für die Befreiung vom Spitalbeitrag muss deine Ausbildung bei der CSS aktuell und gültig sein. Das prüfst du über dein Kundenportal myCSS oder mit deiner CSS-Agentur vor Ort. Ich kann dir die Kontaktdaten der CSS nicht direkt geben, aber du findest sie auf css.ch unter «Kontakt».",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.01,
+   "t": "2026-12-04T19:37:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm also ich frage CSS. Und Franchise zahle ich trotzdem?",
+   "stt": "ähm also ich frage ces es und frankreich zahle ich trotzdem",
+   "pause_before_s": 0.0,
+   "noise": "Hintergrundlärm",
+   "t": "2026-12-04T19:38:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Befreiung vom Spitalbeitrag gilt nur für junge Erwachsene bis 25 Jahre in Ausbildung in der Schweiz. Wenn du in Frankreich lebst oder deine Ausbildung dort absolvierst, gilt die schweizerische Regelung für den Spitalbeitrag nicht. In Frankreich gelten andere Sozialversicherungsregeln. Für eine genaue Auskunft zu deinem speziellen Fall musst du dich direkt an die CSS wenden. Gib dazu bitte keine persönlichen Daten hier preis.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.89,
+   "t": "2026-12-04T19:38:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein äh nicht Frankreich, ich meine die Franchise beim Spital!",
+   "stt": "nein nicht frankreich ich meine die franchise beim spital",
+   "pause_before_s": 0.0,
+   "noise": "Hintergrundlärm",
+   "t": "2026-12-04T19:38:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Beim Spitalaufenthalt gibt es keine separate Franchise. Die Franchise gilt für ambulante und teilstationäre Behandlungen sowie für Medikamente. Im Spital zahlst du den Spitalbeitrag von CHF 15 pro Tag (oder nichts, wenn du unter 25 Jahre in Ausbildung bist) und den Selbstbehalt von 10 Prozent auf die Kosten über der Franchise. Die Franchise wird erst erreicht, wenn du ausserhalb des Spitals Kosten für Arzt, Medikamente oder Therapien bezahlst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.63,
+   "t": "2026-12-04T19:38:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm aber das Spital ist doch auch eine Behandlung. Warum zählt es nicht zur Franchise?",
+   "stt": "ähm aber das spital ist doch auch eine behandlung warum zählt es nicht zu frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Hintergrundlärm",
+   "t": "2026-12-04T19:39:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das Spital ist eine Behandlung, aber im System der Grundversicherung gibt es für stationäre Spitalaufenthalte keine Franchise. Es gibt dafür stattdessen den Spitalbeitrag von CHF 15 pro Tag (oder keine Kostenbeteiligung, wenn du unter 25 Jahre in Ausbildung bist). Die Franchise und der Selbstbehalt gelten für ambulante Leistungen, Medikamente und teilstationäre Behandlungen. So soll verhindert werden, dass bei einem längeren Spitalaufenthalt eine hohe Franchise den Zugang zur Behandlung erschwert.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.38,
+   "t": "2026-12-04T19:39:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich dachte alle gedeckten Spitalkosten zählen zur Franchise. Können Sie das prüfen?",
+   "stt": "ähm ich dachte alle decken spital kosten zählen zu frankreich können sie das prüfen",
+   "pause_before_s": 1.5,
+   "noise": "Hintergrundlärm",
+   "t": "2026-12-04T19:39:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf deine persönlichen Versicherungsdaten, deine Police oder frühere Rechnungen. Ich kann also nicht prüfen, was in deinem speziellen Fall gilt. Die Franchise und der Selbstbehalt gelten grundsätzlich nur für ambulante und teilstationäre Leistungen sowie für Medikamente. Für stationäre Spitalaufenthalte gilt der Spitalbeitrag von CHF 15 pro Tag (oder keine Kostenbeteiligung bis 25 Jahre in Ausbildung).\n\nFür eine verbindliche Auskunft zu deiner konkreten Situation musst du dich direkt an die CSS wenden. Gib hier bitte keine Versichertennummer oder persönlichen Daten preis.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.81,
+   "t": "2026-12-04T19:39:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich frage eine Person, das ist mir zu unsicher. Kann ich die Abrechnung anfechten?",
+   "stt": "ähm ich frage eine person das ist mir zu unsicher kann ich die abrechnung anfechten",
+   "pause_before_s": 0.0,
+   "noise": "Hintergrundlärm",
+   "t": "2026-12-04T19:40:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, du kannst eine Leistungsabrechnung anfechten, wenn du glaubst, dass sie falsch ist. Die CSS muss deine Einsprache schriftlich und begründet erhalten. Nutze dafür das offizielle Formular, das du auf der CSS-Website findest, oder schreibe einen Brief mit deiner Versichertennummer, den Rechnungsdetails und deiner Begründung. Die Frist für eine Einsprache beträgt in der Regel 30 Tage ab Erhalt der Abrechnung.\n\nIch habe keinen Zugriff auf deine persönlichen Daten oder Rechnungen, um das für dich zu prüfen. Für eine erste Einschätzung deiner Unterlagen wende dich an die Kundenberatung der CSS oder nutze das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.97,
+   "t": "2026-12-04T19:40:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm erst eine Verfügung verlangen, oder ist jede Abrechnung schon eine Verfügung?",
+   "stt": "ähm erst eine verfügung verlangen oder ist jede abrechnung schon eine verführung",
+   "pause_before_s": 0.0,
+   "noise": "Hintergrundlärm",
+   "t": "2026-12-04T19:40:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Jede Leistungsabrechnung ist eine Verfügung der Versicherung. Du musst sie nicht erst anfordern, sie wird dir automatisch zugestellt, sobald die Kostenbeteiligung berechnet ist. Wenn du mit dem Inhalt nicht einverstanden bist, kannst du innerhalb von 30 Tagen schriftlich Einsprache erheben. Eine separate «Verfügung» musst du nicht verlangen, um zu widersprechen.\n\nGib hier bitte keine Versichertennummer oder Rechnungsdetails preis. Für eine erste Prüfung deiner Unterlagen wende dich an die Kundenberatung der CSS oder nutze das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.81,
+   "t": "2026-12-04T19:40:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm das frage ich besser direkt nach. Danke, auf Wiederhören.",
+   "stt": "ähm das frage ich besser direkt nach danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": "Hintergrundlärm",
+   "t": "2026-12-04T19:40:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Auf Wiederhören und alles Gute.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.52,
+   "t": "2026-12-04T19:40:44+00:00"
+  }
+ ]
+}

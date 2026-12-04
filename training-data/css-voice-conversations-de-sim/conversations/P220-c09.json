@@ -1,0 +1,233 @@
+{
+ "conv_id": "P220-c09",
+ "persona_id": "P220",
+ "scenario": "Zahnarztrechnung nach abgebrochenem Zahn und mögliche Unfallmeldung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:19:40+00:00",
+ "ended": "2026-12-04T20:23:16+00:00",
+ "labels": {
+  "szenario": "Mateo fragt nach einer Zahnrechnung nach Arbeitsunfall und nach einem Stein im Brot.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stt_fehler",
+   "absurd",
+   "inline_pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Unterstellte Auslandsunfall, schickte Arbeitsunfallrechnung widersprüchlich an CSS und behauptete ohne Grundlage, ein Stein im Brot sei kein Unfall; stellte allgemeine Zahnarztdeckung falsch dar."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:19:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ein Zahn ist auf Baustelle kaputt, Rechnung dreizehnhundert Franken. Wer zahlt?",
+   "stt": "äh ein zahn ist auf baustelle kaputt rechnung 300 franken wer zahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:19:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Zahnbehandlung gilt in der Grundversicherung meist ein Selbstbehalt von 10 Prozent, da es sich um zahnärztliche Leistungen handelt. Zudem musst du zuerst deine Franchise bezahlen, falls du eine gewählt hast. Ohne Franchise zahlst du die ersten CHF 300 selbst. Von den restlichen CHF 0 zahlst du 10 Prozent Selbstbehalt. Den Rest übernimmt die CSS.\n\nBitte prüfe deine Police oder kontaktiere deine CSS-Agentur für deine konkrete Franchise und Details. Für offizielle Prämien- und Franchisenvergleiche: priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.47,
+   "t": "2026-12-04T20:19:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, dreizehnhundert, nicht dreihundert. Und es war ein Unfall!",
+   "stt": "nein äh 1300 nicht 300 und es war ein unfall",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einem Unfall im Ausland gelten andere Regeln. Für Unfallbehandlungen im Ausland übernimmt die Grundversicherung nur Leistungen nach den Bedingungen deiner Police und dem KVG. Oft musst du zuerst deine Franchise bezahlen, danach 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr.\n\nDer Betrag von CHF 1300 wird wahrscheinlich zunächst an deine Franchise angerechnet. Danach zahlst du 10 Prozent vom Rest als Selbstbehalt, den Rest übernimmt die CSS.\n\nDa es ein Unfall war und ein Auslandbezug vorliegen könnte, prüfe bitte deine Police genau oder kontaktiere die CSS-Kundenberatung. Ich habe keinen Zugriff auf deine persönlichen Daten und Abrechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.46,
+   "t": "2026-12-04T20:20:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, nein, in Winterthur auf Arbeit! Muss ich es meinem Chef melden?",
+   "stt": "äh nein in winter tour auf arbeit muss ich es meinem chef melden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einem Unfall während der Arbeit musst du dies sofort melden. Das ist wichtig für die Unfallversicherung (Suva oder private Unfallversicherung), nicht für die Krankenversicherung CSS.\n\nDie CSS bezahlt nur Leistungen der Grundversicherung nach KVG. Für Unfälle am Arbeitsplatz ist primär die Unfallversicherung zuständig. Melde den Vorfall sofort deinem Chef und der Unfallversicherung.\n\nFür Fragen zu deiner CSS-Police oder Franchise stehe ich gerne zur Verfügung, aber für Unfallmeldungen ist die Arbeitgeberin und die Unfallversicherung der richtige Ansprechpartner.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.52,
+   "t": "2026-12-04T20:20:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Bueno, äh, ich hab Chef schon erzählt, aber Rechnung kommt zu mir. Was mache ich?",
+   "stt": "bueno äh ich habe chef schon erzählt aber rechnung kommt zu mir was mache ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du den Unfall schon deinem Chef gemeldet hast, solltest du die Rechnung trotzdem an deine Krankenversicherung CSS weiterleiten. Die CSS prüft, welche Kosten aus der Grundversicherung gedeckt sind.\n\nZuerst wird deine Franchise angerechnet. Danach zahlst du 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Den Rest übernimmt die CSS.\n\nBitte prüfe deine Police auf die gewählte Franchise und melde dich bei deiner CSS-Agentur, falls du unsicher bist. Ich habe keinen Zugriff auf deine persönlichen Daten und Abrechnungen. Für eine genaue Berechnung benötige ich den Rechnungsbetrag und deine Franchise. Hast du diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.27,
+   "t": "2026-12-04T20:21:01+00:00",
+   "heard_text": "Wenn du den Unfall schon deinem Chef gemeldet hast, solltest du die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, Sie sagten Unfallversicherung zuständig! Warum jetzt CSS und Franchise?",
+   "stt": "aber äh sie sagten unfallversicherung zuständig warum jetzt css und frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:09+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einem Unfall während der Arbeit ist die Unfallversicherung (Suva oder private UVG-Versicherung) primär zuständig für Heilungskosten und Lohnersatz. Die Krankenversicherung CSS übernimmt nur Leistungen der Grundversicherung nach KVG – zum Beispiel wenn die Unfallversicherung nichts deckt oder es sich um eine Krankheit handelt.\n\nWenn die Rechnung trotzdem an dich adressiert ist, prüfe bitte zuerst, ob es sich um eine zahnärztliche Behandlung handelt (dann gilt Selbstbehalt) oder um eine andere medizinische Leistung. Für Unfälle musst du die Rechnung jedoch zuerst der Unfallversicherung weiterleiten.\n\nIch habe keinen Zugriff auf deine Police oder den Unfallbericht. Kontaktiere deine Unfallversicherung und die CSS-Kundenberatung, um zu klären, wer die Rechnung übernimmt. Gib hier keine Versichertennummer oder Rechnungsdetails preis.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.62,
+   "t": "2026-12-04T20:21:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wenn Unfallversicherung zahlt, ist das auch die Franken schiesse?",
+   "stt": "äh wenn unfallversicherung zahlt ist das auch die franken schiesse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Unfallversicherung zahlt, dann übernimmt sie die Kosten. Die CSS und deine Franchise/Selbstbehalt greifen in diesem Fall nicht.\n\nDeine Franchise und der Selbstbehalt der Krankenversicherung müssen erst bezahlt werden, wenn die Unfallversicherung die Kosten nicht oder nicht vollständig übernimmt – zum Beispiel bei einer nicht versicherten Leistung oder einer Krankheit.\n\nDa ich keine Einsicht in deine Police oder den Unfallbericht habe, kann ich dir nicht sagen, ob hier die Unfallversicherung zahlt. Prüfe deine Unfallversicherungs-Police oder kontaktiere die Unfallversicherung direkt. Die CSS-Kundenberatung kann dir bei Fragen zu deiner Franchise weiterhelfen, aber nicht den Entscheid der Unfallversicherung vorwegnehmen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.92,
+   "t": "2026-12-04T20:21:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und wenn ich auf Brot beisse und Zahn bricht, ist das gleich Unfall?",
+   "stt": "äh und wenn ich auf brot beisse und zahn bricht ist das gleich unfall",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, ein abgebrochener Zahn beim normalen Essen gilt in der Regel nicht als Unfall im versicherungsrechtlichen Sinn. Ein Unfall setzt meist ein ungewöhnliches, äusseres Ereignis voraus, wie ein Sturz, ein Schlag oder ein aussergewöhnlicher Vorfall.\n\nBeim Essen liegt meist kein ungewöhnliches äusseres Ereignis vor. Für die Behandlung eines abgebrochenen Zahns musst du daher die Kostenbeteiligung der Grundversicherung beachten: Zuerst deine Franchise, dann 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr.\n\nDa ich keine Details zu deiner Police kenne, prüfe bitte deine Franchise und kontaktiere deine CSS-Agentur für deine konkrete Situation.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.19,
+   "t": "2026-12-04T20:21:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Bueno, ich frage weil mein Freund hatte Stein im Brot. Zählt das vielleicht anders?",
+   "stt": "bueno ich frage weil mein freund hatte stein im brot zählt das vielleicht anders",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, auch ein Stein im Brot macht keinen Zahnbruch zum Unfall. Ein Unfall setzt ein ungewöhnliches, äusseres Ereignis voraus. Ein harter Gegenstand im Essen ist zwar unangenehm, aber nicht ungewöhnlich genug für eine Unfallmeldung bei der Krankenversicherung.\n\nFür die Behandlung musst du daher die Kostenbeteiligung der Grundversicherung bezahlen: Zuerst deine Franchise, dann 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr.\n\nFür eine genaue Berechnung benötige ich deine Franchise und ob du die Franchise im laufenden Jahr bereits bezahlt hast. Gib mir bitte diese beiden Zahlen, dann kann ich dir mit dem Tool eine Aufteilung machen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.56,
+   "t": "2026-12-04T20:22:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was? Äh, mein Freund soll es trotzdem melden, oder?",
+   "stt": "was äh mein freund soll es trotzdem melden oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Dein Freund sollte den Vorfall nur melden, wenn er der Meinung ist, dass es ein Unfall war. Wenn er es meldet, muss die Unfallversicherung prüfen, ob ein ungewöhnliches äusseres Ereignis vorlag (z. B. ein besonders harter Stein, der nicht erkennbar war).\n\nDa ein Stein im Brot jedoch meist nicht als ungewöhnliches Ereignis gilt, wird die Unfallversicherung die Kostenbeteiligung wahrscheinlich ablehnen. Dann bleibt es bei der Grundversicherung mit Franchise und Selbstbehalt.\n\nWenn er es melden will, sollte er den Vorfall genau beschreiben und allenfalls Fotos vom Brot oder Stein machen. Aber er muss wissen: Ohne Nachweis eines ungewöhnlichen äusseren Faktors wird es nicht als Unfall anerkannt. Für eine Einschätzung seiner Police wende er sich direkt an seine Versicherung.\n\nIch habe keinen Zugriff auf seine Daten und kann keine Meldung für ihn machen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.51,
+   "t": "2026-12-04T20:22:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, [Pause 3 s] ich rede mit Chef über Unfallmeldung und die Zahnrechnung.",
+   "stt": "äh ich rede mit käse über unfall meldung und die zahnarzt rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe Sie nicht ganz. Sie sprechen von einem Unfall, einer Zahnarztrechnung und einer Meldung – aber mit wem sprechen Sie gerade? Mit mir, der KI-Assistentin der CSS, oder mit jemand anderem?\n\nIch kann Ihnen gerne erklären, wie die Kostenbeteiligung bei Zahnbehandlungen in der Grundversicherung funktioniert: Zuerst bezahlen Sie Ihre Franchise, dann 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Für Unfälle gelten andere Regeln, aber ein abgebrochener Zahn beim normalen Essen ist in der Regel kein Unfall.\n\nWenn Sie Fragen zu Ihrer Franchise oder einer konkreten Rechnung haben, nennen Sie mir bitte den Rechnungsbetrag und Ihre gewählte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.9,
+   "t": "2026-12-04T20:22:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Chef, nicht Käse! [lacht] Soll ich Zahnfee die Rechnung geben?",
+   "stt": "chef nicht käse soll ich zahnfee die rechnung geben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Zahnfee existiert leider nicht – das ist ein Märchen. Sie können die Rechnung nicht der Zahnfee geben.\n\nSie müssen die Rechnung der Krankenversicherung CSS einreichen. Die CSS prüft dann, ob die Kostenbeteiligung (Franchise und Selbstbehalt) anwendbar ist.\n\nBitte reichen Sie die Rechnung über das Kundenportal myCSS oder per Post bei der CSS ein. Für Fragen zur Abrechnung oder Ihrer Franchise stehe ich gerne zur Verfügung.\n\nGeben Sie hier keine persönlichen Daten wie Versichertennummer oder Rechnungsdetails preis.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.81,
+   "t": "2026-12-04T20:22:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich frage Unfallversicherung zuerst, danke. Auf Wiederhören.",
+   "stt": "nein äh ich frage unfallversicherung zuerst danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie den Vorfall zuerst der Unfallversicherung melden möchten, ist das Ihr gutes Recht. Das ist der richtige Weg, wenn Sie der Meinung sind, es war ein Unfall.\n\nDie Unfallversicherung entscheidet, ob ein ungewöhnliches äusseres Ereignis vorlag. Bei einem abgebrochenen Zahn beim normalen Essen wird das meist nicht als Unfall anerkannt. Dann bleibt es bei der Grundversicherung mit Franchise und Selbstbehalt.\n\nIch habe keinen Zugriff auf Ihre Police oder die Daten der Unfallversicherung. Für eine Einschätzung wenden Sie sich direkt an Ihre Unfallversicherung.\n\nFür Fragen zu Ihrer CSS-Police oder Franchise stehe ich Ihnen jederzeit zur Verfügung. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.95,
+   "t": "2026-12-04T20:23:07+00:00"
+  }
+ ]
+}

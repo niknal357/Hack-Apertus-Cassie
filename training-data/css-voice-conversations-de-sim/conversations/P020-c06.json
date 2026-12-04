@@ -1,0 +1,204 @@
+{
+ "conv_id": "P020-c06",
+ "persona_id": "P020",
+ "scenario": "Martha prüft eine Behandlung über den Jahreswechsel und eine späte Rechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:50:19+00:00",
+ "ended": "2026-12-04T19:51:41+00:00",
+ "labels": {
+  "szenario": "Martha klärt die Zuordnung von Behandlungen über den Jahreswechsel und den jährlichen Selbstbehalt.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stt_fachwortfehler",
+   "unterbrechung",
+   "stille",
+   "lange_pausen",
+   "hoergeraet"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Spricht zunächst widersprüchlich vom alten und laufenden Jahr, formuliert den Selbstbehalt irreführend als Betrag, den man erreichen müsse, und duzt ungefragt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:50:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, Behandlung Dezember, Rechnung Januar. [Pause 3 s] Welches Jahr für die Franchise?",
+   "stt": "hm behandlung dezember rechnung januar welches jahr für die frankreich",
+   "pause_before_s": 3.0,
+   "noise": "Hörgerät pfeift kurz",
+   "t": "2026-12-04T19:50:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Franchise zählt das Behandlungsdatum, nicht das Rechnungsdatum. Eine Behandlung im Dezember wird dem Jahr zugeordnet, in dem sie stattgefunden hat – also dem alten Jahr. Der Betrag wird von deiner Franchise des laufenden Jahres abgezogen. Quelle: KVV Art. 103 Abs. 3 (Bundesrecht).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.35,
+   "t": "2026-12-04T19:50:27+00:00",
+   "heard_text": "Für die Franchise zählt das Behandlungsdatum, nicht das Rechnungsdatum. Eine Behandlung im",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also, altes Jahr oder laufendes? Das sind bei mir zwei verschiedene.",
+   "stt": "also altes jahr oder laufendes das sind bei mir zwei verschiedene",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:34+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Behandlung im Dezember zählt zum alten Kalenderjahr, auch wenn die Rechnung erst im Januar kommt. Das neue Jahr beginnt erst am 1. Januar.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.84,
+   "t": "2026-12-04T19:50:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich habe tausend Franchise. Zählt der Januarbesuch dann wieder neu?",
+   "stt": "hm ich habe 100 franchise zählt der januar besuch dann wieder neu",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Am 1. Januar beginnt ein neues Kalenderjahr. Deine Franchise wird dann wieder auf null zurückgesetzt. Der Januar-Besuch zählt dann zum neuen Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.11,
+   "t": "2026-12-04T19:50:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also auch wenn beide Termine auf einem Blatt stehen?",
+   "stt": "also auch wenn beide termine auf einem blatt stehen",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auch wenn beide Termine auf einem Blatt stehen, zählt das Behandlungsdatum. Wenn die Behandlung im Dezember stattfand, gehört sie zum alten Jahr. Im Januar beginnt deine Franchise neu.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.8,
+   "t": "2026-12-04T19:50:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Franchise oder zu Ihrer Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.19,
+   "t": "2026-12-04T19:50:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm ja, ich suche die Abrechnung. Was bedeutet da Selbstbehalt Vorjahr?",
+   "stt": "hm ja ich suche die abrechnung was bedeutet da selbst behalten vor jahr",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Selbstbehalt vor dem Jahr wird nicht angerechnet. Pro Kalenderjahr startest du mit null. Was im Vorjahr bereits bezahlt wurde, hat keinen Einfluss auf das aktuelle Jahr. Du musst den Selbstbehalt jedes Jahr neu erreichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.33,
+   "t": "2026-12-04T19:51:00+00:00",
+   "heard_text": "Der Selbstbehalt vor dem Jahr wird nicht angerechnet. Pro Kalenderjahr startest",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hm, muss ich die siebenhundert also jedes Jahr zahlen, auch ohne Arzt?",
+   "stt": "hm muss ich die 700 also jedes jahr zahlen auch ohne arzt",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:06+00:00",
+   "interrupted_cassie_after_words": 11
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der Selbstbehalt von maximal CHF 700 pro Jahr zahlst du nur, wenn du medizinische Leistungen beziehst, die über deiner Franchise liegen. Wenn du im Jahr keinen Arzt brauchst, zahlst du keinen Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.51,
+   "t": "2026-12-04T19:51:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ist das ein Höchstbetrag, keine Rechnung zum Jahresanfang?",
+   "stt": "also ist das ein höchstbetrag keine rechnung zum jahres anfang",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Der Selbstbehalt ist ein jährlicher Höchstbetrag. Er gilt nur für Kosten, die über deiner Franchise liegen. Wenn du im Jahr keine Leistungen brauchst, zahlst du keinen Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.01,
+   "t": "2026-12-04T19:51:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, zehn Prozent bis höchstens siebenhundert, richtig? Sagen Sie es langsam.",
+   "stt": "hm zehn prozent bis höchstens 700 richtig sagen sie es langsam",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Der Selbstbehalt beträgt 10 Prozent der Kosten, die über deiner Franchise liegen. Pro Kalenderjahr zahlst du höchstens CHF 700. Ist dieser Betrag erreicht, übernimmt die Versicherung den Rest des Jahres vollständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.63,
+   "t": "2026-12-04T19:51:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also gut, das habe ich. Auf Wiederhören.",
+   "stt": "also gut das habe ich auf wiederhören",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Wenn Sie später noch Fragen zu Prämien, Franchisen oder Ihrer Abrechnung haben, sind Sie bei der CSS willkommen. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.84,
+   "t": "2026-12-04T19:51:34+00:00"
+  }
+ ]
+}

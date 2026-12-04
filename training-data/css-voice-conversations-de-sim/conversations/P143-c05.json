@@ -1,0 +1,199 @@
+{
+ "conv_id": "P143-c05",
+ "persona_id": "P143",
+ "scenario": "Franchise und Selbstbehalt zu Hause",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:49:17+00:00",
+ "ended": "2026-12-04T19:51:03+00:00",
+ "labels": {
+  "szenario": "Studentin klärt Franchise, Selbstbehalt und Jahreswechsel anhand einer Rechnung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Missverstand 2500 als 2000 und behauptete ohne Kenntnis der bisherigen Jahreskosten, dass die Rechnung vollständig selbst zu zahlen sei; ungenaue Aussage zur Bezahlung des Spitalbeitrags."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:49:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich verstehe Selbstbehalt und Franchise nicht. Was kommt zuerst?",
+   "stt": "ähm ich verstehe selbst behalten und frankreich nicht was kommt zuerst",
+   "pause_before_s": 0.0,
+   "noise": "Zug fährt ein",
+   "t": "2026-12-04T19:49:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Zuerst zahlst du deine Franchise. Erst wenn du diese Summe im Jahr erreicht hast, zahlst du zusätzlich 10 Prozent Selbstbehalt auf die darüber liegenden Kosten, bis du maximal CHF 700 (Erwachsene) oder CHF 350 (Kinder) erreicht hast. Quelle: BAG, KVV.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.11,
+   "t": "2026-12-04T19:49:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, bei zweitausendfünfhundert Franchise zahle ich die ersten Rechnungen selbst?",
+   "stt": "also äh bei 2000 500 franchise zahle ich die ersten rechnungen selbst",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Bei einer Franchise von CHF 2000 trägst du die Kosten bis zu diesem Betrag pro Jahr selbst. Erst wenn deine Gesundheitskosten im Kalenderjahr die CHF 2000 übersteigen, kommt der Selbstbehalt von 10 Prozent auf den Restbetrag dazu. Quelle: BAG, KVV.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.05,
+   "t": "2026-12-04T19:49:34+00:00",
+   "heard_text": "Genau. Bei einer Franchise von CHF 2000 trägst",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, zweitausendfünfhundert! Ähm, was wenn ich nur eine Rechnung für 300 habe?",
+   "stt": "nein 2500 ähm was wenn ich nur eine rechnung für 300 habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:40+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2500 zahlst du die ersten CHF 2500 deiner medizinischen Kosten in diesem Jahr selbst. Eine Rechnung über CHF 300 wird also vollständig von dir getragen, da sie unter deiner Franchise liegt. Die Versicherung beteiligt sich erst, wenn deine Kosten im Jahr die CHF 2500 übersteigen. Quelle: BAG und CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.83,
+   "t": "2026-12-04T19:49:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, also wenn ich dieses Jahr vorher noch nichts hatte. [Pause 3 s] Und nächstes Jahr?",
+   "stt": "ah also wenn ich dieses jahr vorher noch nichts hatte und nächstes jahr",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du bisher noch nichts bezahlt hast und im neuen Jahr eine Rechnung über CHF 300 erhältst, zahlst du diese CHF 300 selbst. Deine Franchise von CHF 2500 beginnt jedes Jahr am 1. Januar wieder bei null. Erst wenn deine Kosten im aktuellen Jahr CHF 2500 erreichen, beteiligt sich die Versicherung an den darüber liegenden Kosten. Quelle: KVV (Art. 103).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.43,
+   "t": "2026-12-04T19:49:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zählt das Datum auf der Rechnung oder wann ich beim Arzt war?",
+   "stt": "ähm zählt das datum auf der rechnung oder wann ich beim arzt war",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das Behandlungsdatum zählt, nicht das Datum der Rechnung. Eine Behandlung im Dezember zählt zum alten Jahr, selbst wenn die Rechnung erst im Januar kommt. Die Franchise und der Selbstbehalt gelten pro Kalenderjahr und werden ab dem 1. Januar wieder bei null begonnen. Quelle: KVV Art. 103 Abs. 3.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.8,
+   "t": "2026-12-04T19:50:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, wenn das Spital direkt abrechnet, muss ich trotzdem etwas zahlen?",
+   "stt": "und äh wenn das spital direkt abrechnet muss ich trotzdem etwas zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Bei Tiers payant (Direktabrechnung) zahlt die Versicherung die Rechnung direkt an das Spital und stellt dir deine Kostenbeteiligung in Rechnung. Du musst trotzdem deine Franchise und den Selbstbehalt bezahlen, falls diese noch nicht erreicht sind. Zusätzlich fällt ein Spitalbeitrag von CHF 15 pro Tag an, den du direkt an das Spital zahlst. Quelle: KVV Art. 104 und BAG.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.96,
+   "t": "2026-12-04T19:50:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Fünfzehn pro Tag auch wenn ich nur für eine Kontrolle hingehe?",
+   "stt": "15 pro tag auch wenn ich nur für eine kontrolle hingehe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Der Spitalbeitrag von CHF 15 pro Tag gilt für jeden stationären Aufenthalt im Spital, auch für kurze Untersuchungen oder Kontrollen, solange du dort übernachtest. Er wird pro Tag berechnet und ist nicht davon abhängig, ob du operiert wirst oder nur zur Kontrolle gehst. Kinder bis 18 Jahre und junge Erwachsene in Ausbildung zahlen ihn nicht. Quelle: KVV Art. 104.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.4,
+   "t": "2026-12-04T19:50:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, ich bin 23 und studiere. Ähm, also keine 15 für mich?",
+   "stt": "ah ich bin 23 und studiere ähm also keine 15 für mich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Als Studierende oder in Ausbildung bis zum 25. Geburtstag zahlst du den Spitalbeitrag von CHF 15 pro Tag nicht. Quelle: KVV Art. 104. Für Franchise und Selbstbehalt gelten die normalen Regeln deines gewählten Modells.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.15,
+   "t": "2026-12-04T19:50:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, und meine Prämie, die zählt nicht zur Franchise, oder?",
+   "stt": "okay äh und meine prämie die zählt nicht zur franchise oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, die Prämie und die Kostenbeteiligung sind zwei verschiedene Dinge. Die Prämie zahlst du jeden Monat, egal ob du medizinische Leistungen brauchst oder nicht. Franchise und Selbstbehalt zahlst du nur dann, wenn du Leistungen beziehst. Eine höhere Franchise senkt zwar deine Prämie, erhöht aber deinen Anteil, wenn du krank wirst. Quelle: ch.ch (Bundesamt für Gesundheit).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.47,
+   "t": "2026-12-04T19:50:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, jetzt verstehe ich das besser. Merci!",
+   "stt": "gut ähm jetzt verstehe ich das besser merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Ich helfe Ihnen gerne weiter, wenn Sie noch Fragen zur Franchise, zum Selbstbehalt oder zu Ihrer Versicherung haben. Quelle: CSS und BAG.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.04,
+   "t": "2026-12-04T19:51:03+00:00"
+  }
+ ]
+}

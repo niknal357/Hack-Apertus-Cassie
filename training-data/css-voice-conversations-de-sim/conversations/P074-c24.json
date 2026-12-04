@@ -1,0 +1,151 @@
+{
+ "conv_id": "P074-c24",
+ "persona_id": "P074",
+ "scenario": "Grenzgänger mit Wohnsitz Italien und neuem Job in Graubünden",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:55:31+00:00",
+ "ended": "2026-12-04T22:56:29+00:00",
+ "labels": {
+  "szenario": "Daniel fragt für seinen nach Italien ziehenden und in Graubünden arbeitenden Bruder nach dem Optionsrecht.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Nennt den Wohnsitz trotz Korrektur falsch und beschreibt das Optionsrecht und die Folgen der Nichtausübung kategorisch und falsch."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:55:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, mein Bruder zieht nach Italien und arbeitet weiter in Graubünden. Was gilt für seine Versicherung?",
+   "stt": "äh mein bruder zieht nach italien und arbeitet weiter in grau bünden was gilt für seine versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:55:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für deinen Bruder gilt: Er bleibt in der Schweiz obligatorisch krankenversichert, solange er in der Schweiz wohnt und arbeitet. Der Wohnsitz ist entscheidend für die Versicherungspflicht nach KVG. Er sollte seine Versicherung informieren, dass er ins Ausland zieht. Prämien und Leistungen bleiben grundsätzlich gleich, aber bei medizinischen Behandlungen in Italien gelten andere Regeln (z.B. Rückerstattung nach ausländischen Tarifen). Für Details und Änderungen empfiehlt sich direkt Kontakt mit der CSS oder ein Blick auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.11,
+   "t": "2026-12-04T22:55:40+00:00",
+   "heard_text": "Für deinen Bruder gilt: Er bleibt in der Schweiz",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, er wohnt eben nicht mehr hier, sondern in Italien. Grenzgänger!",
+   "stt": "äh er wohnt eben nicht mehr hier sondern in italien grenzgänger",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:55:44+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Für einen Grenzgänger ändert sich die Versicherungspflicht: Er bleibt in der Regel in der Schweiz krankenversichert, solange er in der Schweiz arbeitet und seinen Wohnsitz hier behält. Sobald er seinen Wohnsitz nach Italien verlegt, muss er sich in Italien versichern lassen.\n\nEr sollte sich unbedingt bei der kantonalen Ausgleichskasse und seiner aktuellen CSS-Versicherung melden, um den Wechsel korrekt zu erfassen und Doppelversicherungen zu vermeiden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.98,
+   "t": "2026-12-04T22:55:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm [Pause 3 s] er sagt diritto di opzione. Heisst das Wahlrecht?",
+   "stt": "hm er sagt dirito di option heisst das wahlrecht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:55:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist das sogenannte «Wahlrecht» (diritto d'opzione). Es erlaubt Personen mit Wohnsitz in Italien, die in der Schweiz arbeiten, sich innerhalb von drei Monaten nach Aufnahme der Erwerbstätigkeit in der Schweiz freiwillig für die schweizerische Krankenversicherung zu entscheiden.\n\nWenn er dieses Wahlrecht ausübt, bleibt er in der Schweiz versichert. Nutzt er es nicht, muss er sich in Italien versichern lassen. Er muss dies unbedingt bei der kantonalen Ausgleichskasse und seiner CSS-Versicherung melden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.3,
+   "t": "2026-12-04T22:55:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, er arbeitet seit Jahren hier, nur Wohnsitz ändert. Läuft die Frist trotzdem?",
+   "stt": "äh er arbeitet seit jahren hier nur wohnsitz ändert läuft die frist trotzdem",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:56:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Frist läuft trotzdem.\n\nDas Wahlrecht muss innerhalb von drei Monaten nach dem Umzug des Wohnsitzes nach Italien ausgeübt werden. Es ist eine einmalige Frist, die nicht davon abhängt, wie lange er vorher in der Schweiz gearbeitet hat.\n\nEr muss sich also innerhalb dieser drei Monate bei der kantonalen Ausgleichskasse und seiner CSS-Versicherung melden, um das Wahlrecht geltend zu machen und weiterhin in der Schweiz versichert zu bleiben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.96,
+   "t": "2026-12-04T22:56:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh und wenn er es nicht meldet, ist das automatisch Italien?",
+   "stt": "äh und wenn er es nicht meldet ist das automatisch italien",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:56:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Wenn er das Wahlrecht nicht innerhalb dieser drei Monate geltend macht, ist er nicht mehr in der Schweiz krankenversichert.\n\nOhne gültige Versicherung in der Schweiz muss er sich in Italien versichern lassen. Er sollte sich also dringend bei der kantonalen Ausgleichskasse und seiner CSS-Versicherung melden, um den Wechsel korrekt zu regeln und eine Versicherungslücke zu vermeiden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.4,
+   "t": "2026-12-04T22:56:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, sicher? Er sagt umgekehrt, Schweiz ist Standard. Ich frage lieber Fachstelle.",
+   "stt": "äh sicher er sagt umgekehrt schweiz ist standard ich frage lieber fachstelle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:56:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig, fragen Sie lieber direkt bei der zuständigen kantonalen Ausgleichskasse oder bei der CSS-Versicherung Ihres Bruders nach. Diese kennen seinen konkreten Fall und können verbindliche Auskunft geben, da ich als KI nur allgemeine Informationen ohne Zugriff auf persönliche Daten geben darf.\n\nDie kantonale Ausgleichskasse oder die CSS-Kundenberatung können ihm genau sagen, welche Fristen und Schritte für seinen speziellen Umzug gelten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.91,
+   "t": "2026-12-04T22:56:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich leite es weiter. Tschüss.",
+   "stt": "gut äh ich leite es weiter tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:56:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss und alles Gute! Wenn Sie oder Ihr Bruder später noch Fragen haben, melden Sie sich gerne wieder bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.87,
+   "t": "2026-12-04T22:56:22+00:00"
+  }
+ ]
+}

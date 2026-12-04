@@ -1,0 +1,220 @@
+{
+ "conv_id": "P318-c05",
+ "persona_id": "P318",
+ "scenario": "Rechnungskopie und unklarer Selbstbehalt im lauten Gewächshaus",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:27:10+00:00",
+ "ended": "2026-12-04T21:28:42+00:00",
+ "labels": {
+  "szenario": "Elena klärt eine direkt ans Labor abgerechnete Rechnung und ihre Franchise bei lautem Headset.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stt_fehler",
+   "unterbrechung",
+   "pause",
+   "sprachwechsel"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Fordert zunächst trotz Rechnungskopie unnötige erneute Einreichung und nennt 2000 Franchise und 500 Selbstbehalt als Höchstwerte; korrigiert erst nach mehrfacher Nachfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:27:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich habe eine Rechnungskopie vom Labor, muss ich die noch einreichen?",
+   "stt": "äh ich habe eine rechnungsküche vom labor muss ich die noch ein reichen",
+   "pause_before_s": 0.0,
+   "noise": "Ventilator und Giessanlage",
+   "t": "2026-12-04T21:27:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, grundsätzlich musst du jede Rechnung einreichen, damit die CSS deine Kostenbeteiligung (Franchise und Selbstbehalt) berechnen kann. Schicke die Rechnung also ein. Falls du unsicher bist, ob die CSS die Leistung übernimmt oder was du selbst bezahlen musst, kannst du uns die Rechnung zeigen – ich kann dir aber keine verbindliche Auskunft geben. Für deine persönliche Abrechnung nutze am besten das Kundenportal myCSS oder kontaktiere die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.62,
+   "t": "2026-12-04T21:27:17+00:00",
+   "heard_text": "Ja, grundsätzlich musst du jede Rechnung einreichen, damit",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, da steht Kopie für Versicherte. Hat das Labor die nicht schon geschickt?",
+   "stt": "moment äh da steht kopie für versicherte hat das labor die nicht schon geschicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:27:21+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Genau, das ist eine Kopie für dich. Du musst die Originalrechnung trotzdem bei deiner CSS einreichen – die Kopie reicht für deine Unterlagen. Ohne das Original kann die Kostenbeteiligung nicht abgerechnet werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.44,
+   "t": "2026-12-04T21:27:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, aber ich habe gar kein Original, da steht direkt an Versicherer gesendet.",
+   "stt": "äh aber ich habe gar kein original da steht direkt an versicherer gesendet",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:27:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn auf der Rechnung «an Versicherer gesendet» oder «Tiers payant» steht, hat das Labor die Rechnung direkt an deine CSS geschickt. Du musst sie nicht nochmals einreichen. Lass dir aber eine Kopie für deine Unterlagen geben, damit du siehst, was abgerechnet wurde. Hast du Fragen zu deiner Leistungsabrechnung, die du von der CSS erhältst?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.59,
+   "t": "2026-12-04T21:27:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, meine Franchise ist zweitausendfünfhundert. Was kommt danach noch auf mich zu?",
+   "stt": "ja äh meine fran schiese ist 2000 500 was kommt danach noch auf mich zu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:27:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2000 zahlst du diese Summe selbst, bevor die Versicherung etwas übernimmt. Darüber hinaus kommt noch der Selbstbehalt von 10 Prozent auf die Kosten, die über der Franchise liegen. Dieser Selbstbehalt ist pro Jahr auf maximal CHF 700 begrenzt. Zusätzlich können Spitalbeiträge von CHF 15 pro Tag anfallen. Prüfe deine Leistungsabrechnung der CSS genau, um zu sehen, wie viel du tatsächlich bezahlen musst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.92,
+   "t": "2026-12-04T21:27:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, zweitausendfünfhundert! Äh, du bist heute sehr streng mit mir, Cassie.",
+   "stt": "nein 2000 500 äh du bist heute sehr eng mit mir kassi",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:27:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war ein Missverständnis. Ich meinte CHF 2000 Franchise und CHF 500 Selbstbehalt pro Jahr – das sind die maximalen Beträge, die du selbst tragen musst. Wenn du eine konkrete Rechnung hast, kann ich dir die Kostenbeteiligung nicht berechnen, da ich keine persönlichen Daten oder Rechnungsdetails verarbeiten darf. Du findest deine Aufteilung auf der Leistungsabrechnung der CSS oder nutzt myCSS. Brauchst du eine Erklärung zu Franchise und Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.99,
+   "t": "2026-12-04T21:27:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm nein, eine Zahl, zweitausendfünfhundert Franchise. Und Selbstbehalt siebenhundert, sagtest du?",
+   "stt": "ähm nein eine zahl 2500 fran schiese und selbst behalten sieben hundert sagtest du",
+   "pause_before_s": 0.0,
+   "noise": "Wasserrauschen",
+   "t": "2026-12-04T21:27:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das habe ich gesagt. Bei einer Wahlfranchise von CHF 2500 zahlst du diese Summe selbst, bevor die Versicherung Leistungen übernimmt. Zusätzlich trägst du maximal CHF 700 Selbstbehalt pro Jahr für die Kosten, die über der Franchise liegen. Spitalbeiträge von CHF 15 pro Tag werden separat dazugerechnet und zählen nicht zum Selbstbehalt. Prüfe deine Leistungsabrechnung der CSS, um zu sehen, wie viel du tatsächlich für eine bestimmte Behandlung bezahlen musst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.84,
+   "t": "2026-12-04T21:27:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, äh, sind das immer siebenhundert oder nur höchstens? [Pause 2 s]",
+   "stt": "aha äh sind das immer sieben hundert oder nur höchst tens",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:27:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist die Obergrenze pro Kalenderjahr. Du zahlst den 10-Prozent-Selbstbehalt nur auf die Kosten, die über deiner Franchise liegen. Sobald deine Selbstbehalte im Jahr zusammen CHF 700 erreicht haben, übernimmt die Versicherung die restlichen gedeckten Kosten für den Rest des Jahres vollständig. Bei CHF 2500 Franchise musst du also zuerst CHF 2500 selbst tragen, und erst danach kommen die 10 Prozent auf die verbleibenden Kosten bis zum Limit von CHF 700.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.88,
+   "t": "2026-12-04T21:28:03+00:00",
+   "heard_text": "Das ist die Obergrenze pro Kalenderjahr. Du zahlst den",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Und äh, wenn ich die Laborrechnung zweimal sende, wird dann doppelt bezahlt?",
+   "stt": "und äh wenn ich die labor rechnung zwei mal sende wird dann doppelt bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:28:07+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das wird nicht doppelt bezahlt. Ein Labor kann eine Rechnung nur einmal an deine Krankenversicherung senden. Wenn du sie versehentlich nochmals einreichst, wird die CSS die doppelte Abrechnung erkennen und korrigieren. Du musst nichts weiter unternehmen. Wichtig ist, dass du die Originalrechnung oder eine Kopie für deine Unterlagen behältst, bis die Abrechnung bei dir eingegangen ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.64,
+   "t": "2026-12-04T21:28:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, gut. Wie merke ich im myCSS, ob das Labor wirklich schon abgerechnet hat?",
+   "stt": "äh gut wie merke ich im mai css ob das labor wirklich schon ab gerechnet hat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:28:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Du erkennst es auf deiner Leistungsabrechnung der CSS. Suche dort nach der Position für das Labor und prüfe:\n\n- Den «Rechnungsbetrag» (wie hoch die Kosten waren)\n- Den «Anteil Franchise» (deine Franchise wird hier abgezogen)\n- Den «Selbstbehalt» (10 Prozent auf den Restbetrag über der Franchise)\n- Den «Anteil CSS» (was die Versicherung übernimmt)\n\nWenn du eine Franchise von CHF 2500 hast, wird zuerst dieser Betrag abgezogen, bevor der Selbstbehalt berechnet wird. Die Abrechnung zeigt dir genau, was du selbst zahlen musst und was die CSS übernimmt. Du findest die Abrechnungen im Kundenportal myCSS oder sie werden dir per Post zugeschickt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.93,
+   "t": "2026-12-04T21:28:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich muss weg vom Ventilator. Du hörst mich schlecht, oder?",
+   "stt": "okay äh ich muss weg vom ventilator du hörst mich schlecht oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:28:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich höre Sie gut. Ich bin eine KI, kein Mensch, und habe keinen Ventilator. Ich bin jederzeit verfügbar. Möchten Sie noch etwas zur Krankenversicherung wissen, oder soll ich Ihnen helfen, die nächste Schritte zu planen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.91,
+   "t": "2026-12-04T21:28:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich schaue in die Abrechnung und frage nach, wenn sie nicht erscheint. Grazie, ciao.",
+   "stt": "ähm ich schaue in die ab rechnung und frage nach wenn sie nicht erscheint grat sie ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:28:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn deine Leistungsabrechnung der CSS nicht erscheint, ist das kein Grund zur Sorge. Manchmal braucht die Bearbeitung etwas Zeit, besonders bei Laborleistungen oder wenn noch Unterlagen fehlen.\n\nSie können folgendes tun:\n\n1. **myCSS prüfen:** Loggen Sie sich auf myCSS.ch ein. Dort sehen Sie meist alle offenen und abgeschlossenen Leistungsabrechnungen.\n2. **Wartefrist:** Bei Laborrechnungen kann es bis zu einigen Wochen dauern, bis die Abrechnung bei Ihnen eintrifft.\n3. **Nachfragen:** Wenn nach 4–6 Wochen keine Abrechnung da ist, kontaktieren Sie die Kundenberatung der CSS. Sie können sie telefonisch oder über das Kontaktformular auf der Website erreichen.\n4. **Kopie behalten:** Bewahren Sie die Originalrechnung oder eine Kopie auf, bis die Abrechnung da ist.\n\nIch habe keinen Zugriff auf Ihre persönlichen Daten oder Abrechnungen, um den Status zu prüfen. Die CSS kann Ihnen aber genau sagen, ob die Rechnung bearbeitet wird.\n\nMöchten Sie noch etwas zu Franchise, Selbstbehalt oder Spitalbeitrag wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.59,
+   "t": "2026-12-04T21:28:36+00:00"
+  }
+ ]
+}

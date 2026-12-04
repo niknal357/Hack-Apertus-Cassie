@@ -1,0 +1,135 @@
+{
+ "conv_id": "P250-c02",
+ "persona_id": "P250",
+ "scenario": "Wechsel der Franchise und Frist",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:35:51+00:00",
+ "ended": "2026-12-04T20:36:36+00:00",
+ "labels": {
+  "szenario": "Arjun fragt nach Fristen für eine Franchiseänderung und zweifelt die Antwort an.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt fälschlich, eine Senkung sei jederzeit und unterjährig möglich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:35:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Guten Tag, ähm, wann kann ich meine Franchise für das nächste Jahr erhöhen?",
+   "stt": "guten tag ähm wann kann ich meine frankreich für das nächste jahr erhöhen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:35:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Sie können Ihre Franchise bis zum 31. Dezember erhöhen. Die neue Franchise gilt dann ab dem 1. Januar des nächsten Jahres. Prüfen Sie die genauen Fristen und Bedingungen bitte in Ihrer Police oder bei Ihrer Versicherung. Für eine persönliche Beratung wenden Sie sich an die CSS-Kundenberatung oder Ihr myCSS-Portal.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.4,
+   "t": "2026-12-04T20:35:55+00:00",
+   "heard_text": "Guten Tag. Sie können Ihre Franchise bis zum 31. Dezember erhöhen. Die neue Franchise gilt dann",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gilt der Poststempel oder muss die Mitteilung bis dann bei Ihnen eintreffen?",
+   "stt": "ähm gilt der post stempel oder muss die mitteilung bis dann bei ihnen eintreffen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:35:59+00:00",
+   "interrupted_cassie_after_words": 16
+  },
+  {
+   "role": "cassie",
+   "text": "Die Mitteilung muss bis zum 31. Dezember bei Ihrer Versicherung eintreffen, damit die Erhöhung ab dem 1. Januar gültig ist. Der Poststempel zählt nicht. Prüfen Sie die Fristen in Ihrer Police oder bei Ihrer CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.8,
+   "t": "2026-12-04T20:36:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und eine Senkung, äh, hat die dieselbe Frist?",
+   "stt": "und eine senkung äh hat die dieselbe frist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:36:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Senkung der Franchise ist jederzeit möglich, ohne Frist. Sie können sie jederzeit ändern, auch mitten im Jahr. Für eine Erhöhung gilt jedoch die Frist bis zum 31. Dezember.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.4,
+   "t": "2026-12-04T20:36:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Wirklich? [Pause 3 s] Ich dachte, die Senkung muss früher angemeldet werden.",
+   "stt": "wirklich ich dachte die senkung muss früher angemeldet werden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:36:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist ein häufiges Missverständnis. Für eine Senkung der Franchise gibt es keine Frist. Sie können die Franchise jederzeit reduzieren, auch mitten im Jahr. Nur für eine Erhöhung müssen Sie spätestens bis zum 31. Dezember bei Ihrer Versicherung melden, damit sie ab dem 1. Januar gilt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.36,
+   "t": "2026-12-04T20:36:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das werde ich separat prüfen. Äh, kann ich die Änderung online beantragen?",
+   "stt": "das werde ich separat prüfen äh kann ich die änderung online beantragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:36:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, bei der CSS können Sie Änderungen wie eine Franchise-Anpassung meist online im Kundenportal myCSS vornehmen. Alternativ können Sie sich auch an eine CSS-Agentur in Ihrer Nähe wenden oder die Kundenberatung anrufen. Prüfen Sie im Portal, ob die gewünschte Franchise verfügbar ist und ob die Änderung sofort gespeichert wird oder eine Bestätigung benötigt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.84,
+   "t": "2026-12-04T20:36:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, danke. Ich kontaktiere die CSS wegen der Frist. Auf Wiederhören.",
+   "stt": "gut danke ich kontaktiere die css wegen der frist auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:36:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Ich wünsche Ihnen viel Erfolg beim Kontakt mit der CSS. Auf wiederhören und bleiben Sie gesund.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.91,
+   "t": "2026-12-04T20:36:31+00:00"
+  }
+ ]
+}

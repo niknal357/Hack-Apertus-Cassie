@@ -1,0 +1,66 @@
+{
+ "conv_id": "P193-c04",
+ "persona_id": "P193",
+ "scenario": "Franchise nach Spital",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:00:12+00:00",
+ "ended": "2026-12-04T20:02:41+00:00",
+ "labels": {
+  "szenario": "Die Kundin klärt die Zuordnung einer Spitalbehandlung zum Kalenderjahr.",
+  "edge_cases": [
+   "stt_fachwort"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 5,
+  "cassie_probleme": "Keine wesentlichen Probleme."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:00:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, ähm, nach dem Spital: Zählt die Franchise jedes Kalenderjahr neu?",
+   "stt": "grüezi ähm nach dem spital zählt die fronschiese jedes kalenderjahr neu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:01:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist korrekt. Die Franchise gilt pro Kalenderjahr und beginnt jedes Jahr am 1. Januar wieder bei null. Das Behandlungsdatum ist entscheidend, nicht das Rechnungsdatum. Wenn Sie im Dezember im Spital waren, zählt das zum alten Jahr. Für Fragen zu Ihrer persönlichen Situation wenden Sie sich bitte an die Kundenberatung der CSS oder mein Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.83,
+   "t": "2026-12-04T20:01:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also Dezember zählt zum alten Jahr, auch wenn die Rechnung erst im Februar kommt?",
+   "stt": "also dezember zählt zum alten jahr auch wenn die rechnung erst im februar kommt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Das Behandlungsdatum ist massgeblich. Eine Behandlung im Dezember zählt zum alten Jahr, selbst wenn die Rechnung erst im Februar eintrifft. Die Franchise wird also nicht durch eine verspätete Rechnung ins neue Jahr verschoben. Haben Sie noch weitere Fragen zu Franchise oder Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.95,
+   "t": "2026-12-04T20:02:22+00:00"
+  }
+ ]
+}

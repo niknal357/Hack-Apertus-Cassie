@@ -1,0 +1,136 @@
+{
+ "conv_id": "P326-c06",
+ "persona_id": "P326",
+ "scenario": "Musik im Hintergrund, portugiesischer Anruf zur Deckung bei Ferien im Ausland",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:33:00+00:00",
+ "ended": "2026-12-04T21:33:43+00:00",
+ "labels": {
+  "szenario": "Elian schaltet Musik leiser und fragt gemischt auf Portugiesisch und Deutsch nach medizinischer Deckung in Portugal.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause",
+   "unterbrechung",
+   "musik"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Pauschalisiert Kostenbeteiligung nach Schweizer Regeln bei Behandlung über die europäische Karte und erklärt Zusatzversicherung als erforderlich; Abrechnung hängt vom Aufenthaltsstaat ab."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:33:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 3 s] warte, Musik leiser. Wir fahren nach Portugal, como funciona?",
+   "stt": "ähm warte musik leiser wir fahren nach portugal komm funktioniert",
+   "pause_before_s": 0.0,
+   "noise": "Musik",
+   "t": "2026-12-04T21:33:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS. Ich habe keinen Einfluss auf Ihr Handy oder Ihre Musik. Ich helfe Ihnen gerne mit Fragen zu Franchise, Prämien, Selbstbehalt oder anderen Themen der Grundversicherung. Was möchten Sie wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.4,
+   "t": "2026-12-04T21:33:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wenn ich dort krank werde, gilt meine Schweizer Versicherung?",
+   "stt": "äh wenn ich dort krank werde gilt meine schweizer versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:33:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Schweizer Grundversicherung gilt nur in der Schweiz und im Fürstentum Liechtenstein. Im Ausland greift sie nur bei Notfällen und nur unter bestimmten Bedingungen. Für eine Reise nach Portugal benötigen Sie eine zusätzliche Auslandskrankenversicherung. Für Details und Angebote wenden Sie sich an Ihre CSS-Versicherung oder besuchen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.03,
+   "t": "2026-12-04T21:33:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, auf der Rückseite der Karte ist doch diese europäische Karte?",
+   "stt": "aber äh auf der rückseite der karte ist doch diese europäische karte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:33:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Europäische Krankenversicherungskarte (EKVK) deckt nur Notfälle und notwendige medizinische Behandlungen während eines vorübergehenden Aufenthalts in einem EU/EWR-Land oder der Schweiz ab. Sie ersetzt nicht eine Zusatzversicherung. Sie müssen trotzdem selbst für Kosten aufkommen (Franchise, Selbstbehalt, Spitalbeitrag), und es gibt Lücken bei Rücktransporten, Behandlung in Privatkliniken oder bei geplanten Behandlungen. Für Portugal empfehle ich dringend eine separate Auslandskrankenversicherung. Fragen Sie Ihre CSS nach passenden Produkten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.8,
+   "t": "2026-12-04T21:33:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, gilt die auch bei einem öffentlichen Arzt, wenn ich eine Entzündung bekomme?",
+   "stt": "hm gilt die auch bei einem öffentlichen arzt wenn ich eine entzündung bekomme",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:33:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Europäische Krankenversicherungskarte gilt grundsätzlich auch bei einem öffentlichen Arzt im Ausland für Notfälle und notwendige medizinische Behandlungen. Wenn Sie eine akute Entzündung haben, die sofortige Behandlung erfordert, können Sie die Karte vorweisen.\n\nWichtig zu wissen: Sie müssen trotzdem Ihre Franchise und den Selbstbehalt aus der Schweiz bezahlen (10 Prozent der Kosten, maximal CHF 700 pro Jahr für Erwachsene). Zudem fällt in der Schweiz und im Ausland ein Spitalbeitrag von CHF 15 pro Tag an (Kinder und junge Erwachsene sind befreit).\n\nDie Karte deckt nicht alle Kosten ab und ersetzt keine Zusatzversicherung. Für Portugal ist eine separate Auslandskrankenversicherung ratsam, da die EKVK keine Rücktransporte oder private Kliniken abdeckt. Möchten Sie wissen, wie Sie eine solche Zusatzversicherung bei der CSS abschliessen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.46,
+   "t": "2026-12-04T21:33:25+00:00",
+   "heard_text": "Ja, die Europäische Krankenversicherungskarte gilt grundsätzlich auch bei einem öffentlichen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich wollte wissen, ob ich die Rechnung erst selber zahle.",
+   "stt": "nein äh ich wollte wissen ob ich die rechnung erst selber zahle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:33:29+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einem öffentlichen Arzt im EU-Ausland gilt oft das System Tiers payant: Die Rechnung geht direkt an die Versicherung. Sie zahlen meist nichts vor Ort. Die Kostenbeteiligung (Franchise, Selbstbehalt) wird Ihnen später mit der Leistungsabrechnung in Rechnung gestellt. Prüfen Sie dennoch vor der Reise die Details bei Ihrer CSS, da es je nach Land und Leistungserbringer Ausnahmen geben kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.76,
+   "t": "2026-12-04T21:33:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich kläre das vor der Reise mit der CSS. Danke, ciao.",
+   "stt": "okay äh ich kläre das vor der reise mit der css danke ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:33:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne, das ist der beste Weg. Klären Sie die Details unbedingt vor der Abreise mit Ihrer CSS. Dann wissen Sie genau, was auf Sie zukommt. Gute Reise und bleiben Sie gesund! Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.88,
+   "t": "2026-12-04T21:33:37+00:00"
+  }
+ ]
+}

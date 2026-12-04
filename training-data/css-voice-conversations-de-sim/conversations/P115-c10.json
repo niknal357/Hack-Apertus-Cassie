@@ -1,0 +1,135 @@
+{
+ "conv_id": "P115-c10",
+ "persona_id": "P115",
+ "scenario": "Prämienrechnung für Adoptivkind",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:50:45+00:00",
+ "ended": "2026-12-04T19:52:21+00:00",
+ "labels": {
+  "szenario": "Nora fragt nach einer offenbar doppelten Kinderprämienrechnung.",
+  "edge_cases": [
+   "stt_fehler",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Verwechselt Prämienrechnung zunächst mit Leistungsabrechnung und rät dann pauschal beide zu bezahlen, wenn kein Fehler vorliegt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:50:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 3 s] die Prämienrechnung fürs adoptierte Kind ist doppelt gekommen. Was mache ich?",
+   "stt": "ähm die premier rechnung fürs adaptierte kind ist doppelt gekommen was mache ich",
+   "pause_before_s": 0.0,
+   "noise": "Kinderlärm und Wasser",
+   "t": "2026-12-04T19:50:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das tut mir leid. Ich habe keinen Zugriff auf Ihre persönlichen Versicherungsdaten oder Abrechnungen. Prüfen Sie bitte zuerst auf der Rechnung, ob es sich um einen Tippfehler handelt oder ob es sich um zwei verschiedene Leistungen handelt. Falls es eindeutig doppelt ist, kontaktieren Sie bitte die Kundenberatung der CSS unter der Nummer auf Ihrer Police oder via myCSS. Geben Sie hier keine Versichertennummern oder Rechnungsdetails an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.67,
+   "t": "2026-12-04T19:51:01+00:00",
+   "heard_text": "Das tut mir leid. Ich habe keinen Zugriff auf Ihre",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, zwei gleiche Prämien, keine Behandlungen. Muss ich beide bezahlen?",
+   "stt": "nein äh zwei gleiche premieren keine behandlungen muss ich beide bezahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:10+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine Zahlungen bearbeiten oder Rechnungen korrigieren. Prüfen Sie bitte die beiden Rechnungen genau auf Versichertennummer, Datum und Leistung. Sollten beide tatsächlich doppelt sein, wenden Sie sich bitte direkt an Ihre CSS-Agentur oder den Kundendienst unter der Nummer auf Ihrer Police. Sie können auch das Kundenportal myCSS nutzen, um den Fall zu melden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.66,
+   "t": "2026-12-04T19:51:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, also kann ich im Portal beide Rechnungen vergleichen, bevor ich überweise?",
+   "stt": "ähm kann ich im portal beide rechnungen vergleichen bevor ich überweise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, im Kundenportal myCSS können Sie Ihre Leistungsabrechnungen einsehen und vergleichen. Prüfen Sie dort das Datum, die Versichertennummer und die Leistungen auf beiden Rechnungen. Falls Sie eine doppelte Belastung feststellen, melden Sie dies bitte über das Portal oder kontaktieren Sie den CSS-Kundendienst. Ich habe keinen Zugriff auf Ihr Konto und kann keine Zahlungen freigeben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.42,
+   "t": "2026-12-04T19:51:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, Sie sagen Leistungen. Das sind doch Prämien, ähm, keine Arztkosten.",
+   "stt": "hm sie sagen leistungen das sind doch premieren äh keine arztkosten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Rechnungen Prämien betreffen und keine medizinischen Leistungen, dann handelt es sich nicht um die Kostenbeteiligung (Franchise, Selbstbehalt). Prämien sind Ihre monatliche Versicherungsgebühr und werden separat abgerechnet. In diesem Fall bezahlen Sie beide Prämienrechnungen, es sei denn, die CSS hat einen Fehler gemacht. Prüfen Sie im Portal myCSS oder kontaktieren Sie den Kundendienst der CSS, um eine doppelte Prämienbelastung zu klären. Ich habe keinen Zugriff auf Ihre Zahlungsdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.26,
+   "t": "2026-12-04T19:51:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, ich frage erst nach, ob es wirklich dieselbe Periode ist.",
+   "stt": "okay äh ich frage nach ob es dieselbe periode ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf Ihre persönlichen Daten, Policen oder Rechnungen. Prüfen Sie bitte selbst auf beiden Rechnungen das Versicherungsjahr und die Abrechnungsperiode. Wenn Sie unsicher sind, wenden Sie sich direkt an den Kundendienst der CSS. Sie erreichen sie über die Nummer auf Ihrer Police oder im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.71,
+   "t": "2026-12-04T19:51:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, dann kläre ich das beim Kundendienst. Danke.",
+   "stt": "gut äh dann kläre ich das beim kunden dienst danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne, das ist der beste Weg. Die Mitarbeitenden der CSS können Ihre Police prüfen und die doppelte Belastung sofort klären. Sie erreichen den Kundendienst unter der Nummer auf Ihrer Versicherungspolice oder über das Portal myCSS. Ich wünsche Ihnen eine schnelle Klärung und einen schönen Tag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.49,
+   "t": "2026-12-04T19:52:09+00:00"
+  }
+ ]
+}

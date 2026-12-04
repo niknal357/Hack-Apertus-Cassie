@@ -1,0 +1,152 @@
+{
+ "conv_id": "P078-c07",
+ "persona_id": "P078",
+ "scenario": "Modellwechsel bei Baulärm",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:20:58+00:00",
+ "ended": "2026-12-04T19:22:54+00:00",
+ "labels": {
+  "szenario": "Arben fragt auf der Baustelle nach einem Wechsel ins Hausarztmodell.",
+  "edge_cases": [
+   "baulaerm",
+   "stt_fehler",
+   "unterbrechung",
+   "stille",
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verwechselt Modellwechsel mehrfach mit Franchiseänderung, behauptet pauschale Fristen und andere Selbstbehalte; beantwortet die Frage zum Hausarzt kaum."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:20:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich möchte anderes Modell, Hausarzt statt Standard. Wie geht das?",
+   "stt": "äh ich möchte anderes modell haus art statt standard wie geht das",
+   "pause_before_s": 0.0,
+   "noise": "Verkehr, Stimmen und Maschinen",
+   "t": "2026-12-04T19:21:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Um Ihr Modell zu wechseln, wenden Sie sich bitte direkt an Ihre CSS-Versicherung. Die Franchise und das Modell sind im Vertrag festgelegt und können nur durch eine schriftliche Mitteilung bis spätestens 30. November geändert werden. Prüfen Sie die genauen Fristen und die Prämienunterschiede auf priminfo.admin.ch oder kontaktieren Sie Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.95,
+   "t": "2026-12-04T19:21:11+00:00",
+   "heard_text": "Um Ihr Modell zu wechseln, wenden Sie sich bitte direkt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, nur schriftlich bis November? Gilt das für jedes Modell?",
+   "stt": "äh nur schriftlich bis november gilt das für jedes modell",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen und Hintergrundlärm",
+   "t": "2026-12-04T19:21:24+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Frist für eine Senkung der Franchise gilt bis zum 30. November des laufenden Jahres. Für eine Erhöhung können Sie das ganze Jahr über bis zum 31. Dezember ändern. Prüfen Sie die genauen Bedingungen und die Prämienunterschiede bitte auf priminfo.admin.ch oder bei Ihrer CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.46,
+   "t": "2026-12-04T19:21:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich meine Modell wechseln, nicht Franchise. Was muss ich beachten?",
+   "stt": "nein äh ich meine modell wechseln nicht frankreich was muss ich beachten",
+   "pause_before_s": 1.0,
+   "noise": "Hintergrundlärm",
+   "t": "2026-12-04T19:21:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie meinen das Versicherungsmodell wechseln. Wichtig ist: Ein Wechsel ist nur per 1. Januar möglich. Für eine Senkung muss die Mitteilung bis spätestens 30. November bei der CSS eingehen. Für eine Erhöhung können Sie das bis zum 31. Dezember tun. Beachten Sie zudem: Je höher die Franchise, desto tiefer die Prämie, aber desto mehr tragen Sie selbst bei Krankheit. Zudem gelten bei besonderen Modellen wie Multimed andere Selbstbehalte. Prüfen Sie die konkreten Prämien und Bedingungen auf priminfo.admin.ch oder bei Ihrer CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.28,
+   "t": "2026-12-04T19:21:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Sie reden von Senkung. Ich möchte wissen, ob ich dann immer zuerst zum Hausarzt gehe.",
+   "stt": "äh sie reden von senkung ich möchte wissen ob ich dann immer zuerst zum haus art gehe",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen und Geräusche",
+   "t": "2026-12-04T19:21:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Reihenfolge der Kostenbeteiligung bleibt immer gleich: Zuerst wird Ihre Franchise abgezogen, erst danach kommt der Selbstbehalt. Das Versicherungsmodell (Standard oder Hausarzt etc.) beeinflusst nur die Franchise-Höhe und den Selbstbehalt (bei Modellen wie Multimed). Ob Sie zum Hausarzt gehen müssen, hängt vom gewählten Modell ab – nicht von der Franchise-Senkung. Prüfen Sie die Details zu Ihrem gewünschten Modell und die Franchise-Stufen bitte auf priminfo.admin.ch oder bei Ihrer CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.13,
+   "t": "2026-12-04T19:22:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": "Umgebungsgeräusche",
+   "t": "2026-12-04T19:22:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zur Franchise oder zum Modellwechsel?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.7,
+   "t": "2026-12-04T19:22:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, Maschine laut. Ich frage direkt bei CSS, das ist mir zu unklar.",
+   "stt": "ja äh maschine laut ich frage direkt bei css das ist mir zu unklar",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen und Lärm",
+   "t": "2026-12-04T19:22:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Schritt. Die CSS-Agentur vor Ort oder die Kundenberatung per Telefon kann Ihre konkrete Situation und die Zahlen anhand Ihrer Police prüfen. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Verträge und kann keine verbindliche Auskunft geben. Wenn Sie möchten, kann ich Ihnen die Telefonnummer der CSS-Kundenberatung oder den Link zum Online-Termin buchen auf der CSS-Website nennen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.3,
+   "t": "2026-12-04T19:22:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, äh, ich muss wieder arbeiten.",
+   "stt": "nein danke äh ich muss wieder arbeiten",
+   "pause_before_s": 0.0,
+   "noise": "Hintergrundlärm",
+   "t": "2026-12-04T19:22:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Auf Wiedersehen und viel Erfolg bei der Arbeit!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.03,
+   "t": "2026-12-04T19:22:35+00:00"
+  }
+ ]
+}

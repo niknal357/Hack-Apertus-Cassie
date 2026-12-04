@@ -1,0 +1,154 @@
+{
+ "conv_id": "P079-c06",
+ "persona_id": "P079",
+ "scenario": "Versicherung im Ausland im Café",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:18:54+00:00",
+ "ended": "2026-12-04T19:20:51+00:00",
+ "labels": {
+  "szenario": "Miriam fragt im Café nach der europäischen Karte und medizinischer Deckung in Italien.",
+  "edge_cases": [
+   "cafelaerm",
+   "pause",
+   "unterbrechung",
+   "stille",
+   "nebengespraech"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Anfangs missverständlich, Grundversicherung gelte in Italien nicht automatisch; beschreibt Karte und Rücktransport pauschal, verweist auf individuelle Prüfung. Ungefragtes Duzen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:18:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich fahre nach Italien. Gilt die Grundversicherung dort bei einem Notfall?",
+   "stt": "hm ich fahre nach italien gilt die grundversicherung dort bei einem notfall",
+   "pause_before_s": 0.0,
+   "noise": "Geschirr klappert",
+   "t": "2026-12-04T19:19:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung nach KVG gilt in der Schweiz. In Italien gilt sie nicht automatisch. Bei einem medizinischen Notfall im Ausland übernimmt die Grundversicherung nur die Kosten für eine Notfallbehandlung, die nicht aufgeschoben werden kann und bis zur Rückkehr in die Schweiz notwendig ist. Die Leistungen sind begrenzt und du musst die Rechnung zunächst meist selbst bezahlen und dann bei deiner CSS einreichen. Für umfassende Deckung empfiehlt sich eine Zusatzversicherung für Auslandreisen. Hast du eine solche abgeschlossen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.46,
+   "t": "2026-12-04T19:19:14+00:00",
+   "heard_text": "Grüezi. Die Grundversicherung nach KVG gilt in der Schweiz. In Italien gilt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich weiss nicht, ob ich eine Reiseversicherung habe. [Pause 3 s] Was steht auf der Karte?",
+   "stt": "hm ich weiss nicht ob ich reiseversicherung habe was steht auf der karte",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen und Hintergrundlärm",
+   "t": "2026-12-04T19:19:22+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keinen Zugriff auf Ihre persönlichen Dokumente oder Versicherungskarten. Schauen Sie auf Ihrer Karte nach dem Produktnamen und der Policennummer oder loggen Sie sich in myCSS ein. Für eine verbindliche Auskunft kontaktieren Sie bitte die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.37,
+   "t": "2026-12-04T19:19:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also hm, auf der Karte steht ja die europäische Karte. Ist das schon eine Zusatzversicherung?",
+   "stt": "also hm auf der karte steht die europäische karte ist das schon eine zusatz versicherung",
+   "pause_before_s": 0.0,
+   "noise": "Hintergrundlärm",
+   "t": "2026-12-04T19:19:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Europäische Krankenversicherungskarte (EKVK) ist kein Zusatzprodukt, sondern ein Nachweis für Ihr bestehendes KVG-Recht. Sie berechtigt zu medizinisch notwendigen Leistungen in EU/EWR-Staaten und der Schweiz nach den dortigen Regeln. Sie ersetzt keine Reiseversicherung für Rücktransport, Bergung oder Zusatzleistungen. Ob Sie eine separate Reiseversicherung haben, sehen Sie auf Ihrer Karte nicht – diese ist ein eigenständiges Produkt. Prüfen Sie auf Ihrer Karte den Produktnamen oder fragen Sie Ihre Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.7,
+   "t": "2026-12-04T19:19:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, Rücktransport also nicht automatisch. Muss ich im Spital dort zuerst alles bezahlen?",
+   "stt": "hm rück transport also nicht automatisch muss ich im spital dort zuerst alles bezahlen",
+   "pause_before_s": 1.5,
+   "noise": "Hintergrundlärm",
+   "t": "2026-12-04T19:19:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig. Die Grundversicherung mit der Europäischen Krankenversicherungskarte deckt medizinisch notwendige Behandlungen im Ausland, aber kein Rücktransport in die Schweiz. Dafür benötigen Sie entweder eine separate Reiseversicherung oder müssen die Kosten für den Rücktransport selbst tragen. Im Ausland müssen Sie oft zuerst einen Teil der Kosten vorstrecken (je nach Land und Spital), bevor die Grundversicherung ihre Leistungen übernimmt. Prüfen Sie Ihre Zusatzversicherungen oder lassen Sie sich von der CSS persönlich beraten, welche Option für Ihre Reise am besten passt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.69,
+   "t": "2026-12-04T19:20:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": "Umgebungsgeräusche und Stimmen",
+   "t": "2026-12-04T19:20:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da – haben Sie noch eine Frage zu Franchise, Prämien oder Leistungen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.66,
+   "t": "2026-12-04T19:20:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, entschuldigen Sie, ein Gast. Also hm, die Karte nehme ich mit und frage vorher nach der Deckung.",
+   "stt": "ja entschuldigen sie ein gast also hm die karte nehme ich mit und frage vorher nach deckung",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen und Lärm",
+   "t": "2026-12-04T19:20:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein sehr guter Schritt. Mit der Europäischen Krankenversicherungskarte haben Sie einen Nachweis für Ihr KVG-Recht im EU-Raum. Dennoch ist es klug, vor der Reise bei Ihrer CSS anzurufen oder im Kundenportal myCSS zu prüfen, welche Leistungen genau übernommen werden und ob Sie eine Zusatzversicherung für Rücktransport oder höhere Kosten benötigen. So sind Sie vorbereitet und wissen im Notfall, was auf Sie zukommt. Haben Sie noch eine Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.89,
+   "t": "2026-12-04T19:20:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, hm, ich muss wieder an die Theke. Auf Wiederhören.",
+   "stt": "nein danke hm ich muss wieder an die theke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": "Hintergrundlärm",
+   "t": "2026-12-04T19:20:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Wiederhören und eine gute Reise. Wenn Sie später noch Fragen zur Krankenversicherung haben, sind wir für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.04,
+   "t": "2026-12-04T19:20:34+00:00"
+  }
+ ]
+}

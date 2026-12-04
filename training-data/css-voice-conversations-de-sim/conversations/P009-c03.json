@@ -1,0 +1,116 @@
+{
+ "conv_id": "P009-c03",
+ "persona_id": "P009",
+ "scenario": "Rechnung mit Korrektur",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:38+00:00",
+ "ended": "2026-12-04T19:13:20+00:00",
+ "labels": {
+  "szenario": "Mika korrigiert eine Rechnungszahl und fragt nach einer zweiten Rechnung.",
+  "edge_cases": [
+   "zahlen_korrigieren",
+   "rechnung",
+   "rechenfehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Ignoriert zuerst die Korrektur auf 500 und vergisst danach die frühere Rechnung; behauptet 2800 sei weniger als 2500, korrigiert erst nach Hinweis."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also Rechnung 1500 Franken, nein 500, und Franchise 2500, noch nichts bezahlt.",
+   "stt": "also rechnung 1500 franken nein 500 und franchise 2500 noch nichts bezahlt",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von 2500 Franken und noch keiner bezahlten Franchise oder keinem Selbstbehalt im Jahr gilt: Du zahlst die ersten 2500 Franken selbst. Für diese Rechnung von 1500 Franken trägst du also die vollen 1500 Franken. Der Selbstbehalt kommt erst zum Tragen, wenn deine Franchise im Jahr überschritten ist. Möchten Sie wissen, wie es bei einer höheren Rechnung aussieht, oder haben Sie eine andere Frage zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 20.76,
+   "t": "2026-12-04T19:08:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, stopp, äh, fünfhundert! Nicht fünfzehnhundert, ich habe mich korrigiert.",
+   "stt": "nein stopp äh fünfhundert nicht fünfzehnhundert ich habe mich korrigiert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Bei einer Franchise von 2500 Franken und noch keiner bezahlten Franchise trägst du die ersten 2500 Franken selbst. Bei einer Rechnung von 500 Franken zahlst du also die vollen 500 Franken selbst. Franchise und Selbstbehalt werden erst überschritten, wenn die Kosten im Jahr die Franchise übersteigen. Haben Sie noch eine Frage dazu oder möchten Sie etwas anderes wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.94,
+   "t": "2026-12-04T19:10:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Äh, und wenn später nochmal eine Rechnung über 2300 kommt?",
+   "stt": "gut äh und wenn später nochmal eine rechnung über 2300 kommt",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:11:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Dann hast du die Franchise von 2500 Franken noch nicht erreicht. Du zahlst die ersten 2500 Franken pro Jahr selbst. Für die Rechnung von 2300 Franken trägst du also die vollen 2300 Franken. Erst wenn eine Rechnung die Franchise von 2500 Franken überschreitet, zahlst du zusätzlich 10 Prozent Selbstbehalt auf den Betrag über der Franchise. Möchten Sie wissen, wie der Selbstbehalt bei einer Rechnung über 2500 Franken berechnet wird, oder haben Sie eine andere Frage?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.13,
+   "t": "2026-12-04T19:11:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, du vergisst die 500 von vorhin. Insgesamt sind das 2800.",
+   "stt": "moment äh du vergisst die 500 von vorhin insgesamt sind das 2800",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig, du addierst die Beträge über das Jahr. Bei einer Franchise von 2500 Franken trägst du die Kosten bis zu diesem Betrag selbst. Deine bisherige Rechnung von 500 Franken und die neue von 2300 Franken ergeben zusammen 2800 Franken. Da die Franchise bei 2500 Franken liegt, hast du sie noch nicht erreicht. Du zahlst also die vollen 2800 Franken selbst. Erst wenn eine Rechnung die 2500 Franken überschreitet, kommt der Selbstbehalt von 10 Prozent auf den überschreitenden Betrag dazu. Möchten Sie wissen, wie es bei einer Rechnung von z. B. 3000 Franken aussieht?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.3,
+   "t": "2026-12-04T19:12:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Wie bitte? 2800 ist doch mehr als 2500. Äh, ich rufe lieber die Beratung an.",
+   "stt": "wie bitte 2800 ist doch mehr als 2500 äh ich rufe lieber die beratung an",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "2800 Franken übersteigt die Franchise von 2500 Franken tatsächlich. Das bedeutet, du hast die Franchise erreicht. Für den Betrag über der Franchise (300 Franken) zahlst du zusätzlich 10 Prozent Selbstbehalt, also 30 Franken. Der Rest wird von der Versicherung übernommen. Aber da ich keine persönlichen Daten oder deine Police habe, kann ich keine verbindliche Berechnung für deine konkrete Situation liefern. Am besten wendest du dich für deine persönliche Abrechnung an die CSS-Beratung oder das Kundenportal myCSS. Möchten Sie die Telefonnummer der CSS-Kundenberatung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.12,
+   "t": "2026-12-04T19:12:45+00:00"
+  }
+ ]
+}

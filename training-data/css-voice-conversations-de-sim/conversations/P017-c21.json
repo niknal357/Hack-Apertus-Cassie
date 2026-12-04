@@ -1,0 +1,103 @@
+{
+ "conv_id": "P017-c21",
+ "persona_id": "P017",
+ "scenario": "Walter fragt nach Kostenbeteiligung bei Pflege zu Hause und verwechselt sie mit Haushaltshilfe",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:49:20+00:00",
+ "ended": "2026-12-04T21:49:54+00:00",
+ "labels": {
+  "szenario": "Walter fragt nach Spitex und der Deckung reiner Haushaltshilfe.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "trauer"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Zunächst pauschale und irreführende Aussage zu Tiers payant und Spitex, ohne Voraussetzungen der Deckung zu erklären; danach Haushaltshilfe beantwortet."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:49:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, zahlt die Kasse die Spitex, wenn jemand zu mir nach Hause kommt?",
+   "stt": "also äh zahlt die kasse die spitze wenn jemand zu mir nach hause kommt",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T21:49:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für einen Hausbesuch der Grundversicherung gilt grundsätzlich das Tiers payant-System: Die Versicherung bezahlt die Leistung direkt beim Leistungserbringer (zum Beispiel beim Arzt oder der Spitex), und du erhältst eine Leistungsabrechnung von der CSS.\n\nDeine Kostenbeteiligung (Franchise und Selbstbehalt) wird dann wie bei jeder anderen Behandlung berechnet und dir in Rechnung gestellt. Die Franchise und der Selbstbehalt werden also nicht direkt bei der Leistung bezahlt, sondern erscheinen auf deiner Leistungsabrechnung.\n\nFalls du eine spezifische Situation hast, bei der du unsicher bist, was genau abgerechnet wird, kannst du deine Leistungsabrechnung mit der Versichertennummer bei uns einreichen oder dich im myCSS-Portal einloggen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.93,
+   "t": "2026-12-04T21:49:28+00:00",
+   "heard_text": "Für einen Hausbesuch der Grundversicherung gilt grundsätzlich das",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, auch wenn die Frau nur putzt? [Pause 3 s] Meine Frau hat das immer gemacht.",
+   "stt": "moment äh auch wenn die frau nur putzt meine frau hat das immer gemacht",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:49:32+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe Ihre vorherige Frage nicht vollständig verstanden. Könnten Sie bitte kurz wiederholen, was Sie genau wissen möchten? Zum Beispiel: Welche Kostenbeteiligung (Franchise, Selbstbehalt) gilt bei einem Hausbesuch der Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.22,
+   "t": "2026-12-04T21:49:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich meine nur das Putzen. Bezahlt die Grundversicherung das?",
+   "stt": "ich meine nur das putzen bezahlt die grundversicherung das",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T21:49:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Grundversicherung übernimmt Kosten nur für Leistungen, die von Ärztinnen, Spitälern oder anderen zugelassenen Leistungserbringern erbracht werden. Haushaltshilfen oder Reinigungsdienste gehören nicht dazu. Diese Kosten müssen Sie selbst tragen oder über eine Zusatzversicherung abdecken, falls vorhanden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.39,
+   "t": "2026-12-04T21:49:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, äh, das muss ich dann mit jemandem anschauen. Auf Wiederhören.",
+   "stt": "aha äh das muss ich dann mit jemandem anschauen auf wiederhören",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T21:49:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Wenn Sie Fragen zu Ihrer Versicherungspolice, den Prämien oder einem konkreten Leistungsbegehren haben, können Sie sich jederzeit an den Kundendienst der CSS wenden oder das Portal myCSS nutzen. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.36,
+   "t": "2026-12-04T21:49:47+00:00"
+  }
+ ]
+}

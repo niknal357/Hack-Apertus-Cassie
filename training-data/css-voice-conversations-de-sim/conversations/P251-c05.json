@@ -1,0 +1,152 @@
+{
+ "conv_id": "P251-c05",
+ "persona_id": "P251",
+ "scenario": "Spitalbeitrag nach stationärem Aufenthalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:38:57+00:00",
+ "ended": "2026-12-04T20:39:35+00:00",
+ "labels": {
+  "szenario": "Maria erkundigt sich nach Spitalbeitrag und scherzt über die Spitalsuppe.",
+  "edge_cases": [
+   "absurd",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Rechnet drei Aufenthaltstage ohne Klärung der konkreten Abrechnungsregeln; Erklärung zum Zweck des Spitalbeitrags unklar."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:38:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi äh, Spital drei Tage und jetzt fünfzehn Franken jeden Tag? Warum?",
+   "stt": "grüezi äh spital drei tage und jetzt fünfzig franken jeden tag warum",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:38:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist der Spitalbeitrag. Er beträgt CHF 15 pro Tag für stationäre Spitalaufenthalte und wird zusätzlich zur Franchise und zum Selbstbehalt fällig. Er wird nicht an die Franchise oder den Selbstbehalt angerechnet und hat keine Obergrenze. Kinder bis 18 Jahre und junge Erwachsene in Ausbildung zahlen ihn nicht. Haben Sie noch Fragen dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.27,
+   "t": "2026-12-04T20:39:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also fünfzehn, ja. [Pause 3 s] Drei Tage macht fünfundvierzig?",
+   "stt": "also fünfzehn ja drei tage macht fünfundvierzig",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:39:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau, das stimmt so. Drei Tage stationärer Aufenthalt ergeben einen Spitalbeitrag von CHF 45. Dieser wird zusätzlich zu Ihrer Franchise und dem Selbstbehalt fällig. Er wird nicht angerechnet. Haben Sie noch weitere Fragen zu den Kostenbeteiligungen oder zur Abrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.32,
+   "t": "2026-12-04T20:39:12+00:00",
+   "heard_text": "Genau, das stimmt so. Drei Tage stationärer Aufenthalt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, und wenn ich schon Franchise voll, muss ich trotzdem?",
+   "stt": "äh und wenn ich schon frankreich voll muss ich trotzdem",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:39:12+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Die Franchise wird pro Kalenderjahr nur einmal fällig. Sobald du deine Franchise erreicht hast, zahlst du nur noch den Selbstbehalt von 10 % auf die darüber liegenden Kosten – bis zum jährlichen Höchstbetrag von CHF 700 (Erwachsene) bzw. CHF 350 (Kinder). Der Spitalbeitrag von CHF 15 pro Tag fällt zusätzlich an, wird aber nicht an die Franchise angerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.69,
+   "t": "2026-12-04T20:39:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich war zwei Nächte, drei Tage. Zählen Tage oder Nächte?",
+   "stt": "hm ich war zwei nächte drei tage zählen tage oder nächte",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T20:39:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Berechnung zählen die Tage des stationären Aufenthalts, nicht die Nächte. Drei Tage Spitalaufenthalt bedeuten also drei Mal den Spitalbeitrag von CHF 15 pro Tag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.32,
+   "t": "2026-12-04T20:39:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, gut, ich frage Spital mit Rechnung. Danke für erklären.",
+   "stt": "äh gut ich frage spital mit rechnung danke für erklären",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:39:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Wenn Sie eine konkrete Spitalrechnung haben und wissen möchten, wie sich Franchise, Selbstbehalt und Spitalbeitrag genau aufteilen, nennen Sie mir bitte den Rechnungsbetrag und Ihre gewählte Franchise. Ich kann Ihnen dann mit dem offiziellen Schema helfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.75,
+   "t": "2026-12-04T20:39:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach, äh, ist Essen auch fünfzehn extra? Spital Suppe war Wasser! [lacht]",
+   "stt": "ach äh ist essen auch fünfzehn extra spital suppe war wasser",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:39:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der Spitalbeitrag von CHF 15 pro Tag gilt nur für die stationäre Behandlung und die medizinische Versorgung im Spital. Verpflegung wie Suppe, Wasser oder Essen ist Teil der Behandlungskosten und wird nicht zusätzlich mit dem Spitalbeitrag belegt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.39,
+   "t": "2026-12-04T20:39:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha. Ist Roboter auch Suppe essen? [lacht] Danke, tschüss.",
+   "stt": "aha ist roboter auch suppe essen danke tschüss",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:39:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, ich esse keine Suppe – ich bin eine KI und habe keinen Hunger. Tschüss und auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.71,
+   "t": "2026-12-04T20:39:35+00:00"
+  }
+ ]
+}

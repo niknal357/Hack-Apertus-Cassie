@@ -4,8 +4,11 @@ Nothing in here is raw caller text: only cleaned text (see sanitize.py) and stru
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Any
+
+_PHONE = re.compile(r"(?<!\d)0\d{2,3}(?:[ ’']?\d{2,3}){2,3}(?!\d)")
 
 
 @dataclass(frozen=True)
@@ -92,6 +95,7 @@ class State:
             heard = " ".join((s.sentence.text if s.status == "finished" else s.heard) for s in t.says
                              if s.status in ("finished", "interrupted") and s.sentence.layer == "deep").strip()
             if heard:
+                heard = _PHONE.sub("(phone number)", heard)  # contact numbers are no figures of the caller
                 lines.append(f"ASSISTANT: {heard[-400:]}")
             if t.cancelled:
                 lines.append("(The customer interrupted the assistant here.)")

@@ -1,0 +1,150 @@
+{
+ "conv_id": "P228-c03",
+ "persona_id": "P228",
+ "scenario": "Franchise bei Jahreswechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:24:13+00:00",
+ "ended": "2026-12-04T20:26:59+00:00",
+ "labels": {
+  "szenario": "Baran klärt, welchem Kalenderjahr eine verspätete Laborrechnung zugerechnet wird.",
+  "edge_cases": [
+   "stt_wortfehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet zunächst fälschlich, ein Rest werde ins neue Jahr übertragen; korrigiert sich nach Nachfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:24:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Behandlung war im Dezember, die Rechnung kam im Januar. Welches Jahr zählt für die Franchise?",
+   "stt": "äh meine behandlung war im dezember die rechnung kam im januar welches jahr zählt für die frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:24:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Franchise zählt das Behandlungsdatum, nicht das Datum der Rechnung. Eine Behandlung im Dezember zählt zum alten Kalenderjahr, auch wenn die Rechnung erst im Januar eintrifft.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.05,
+   "t": "2026-12-04T20:24:35+00:00",
+   "heard_text": "Für die Franchise zählt das Behandlungsdatum, nicht das Datum",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh und wenn ich im Januar nochmals gehe, beginnt die Franchise neu?",
+   "stt": "okay äh und wenn ich im januar nochmals gehe beginnt die frankreich neu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:24:55+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Die Franchise beginnt jedes Jahr am 1. Januar neu bei null. Was im Dezember behandelt wurde, zählt zum alten Jahr. Im Januar startest du mit einer neuen Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.43,
+   "t": "2026-12-04T20:24:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh und der Selbstbehalt, beginnt der auch von vorne?",
+   "stt": "äh und der selbst behalten beginnt der auch von vorne",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, auch der Selbstbehalt beginnt am 1. Januar jedes Jahres neu bei null. Er läuft separat von der Franchise, wird aber erst fällig, wenn deine Franchise im laufenden Jahr bereits erreicht ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.77,
+   "t": "2026-12-04T20:25:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, wenn ich im Dezember noch nicht durch bin, verfällt der Rest?",
+   "stt": "also wenn ich im dezember noch nicht durch bin verfällt der rest",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der Rest verfällt nicht. Er wird auf das neue Jahr übertragen. Sobald deine Franchise im neuen Jahr erreicht ist, zahlst du den verbleibenden Betrag als Selbstbehalt weiter, bis das Jahresmaximum erreicht ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.21,
+   "t": "2026-12-04T20:25:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä? Sie sagten doch gerade, alles beginnt bei null. Was wird übertragen?",
+   "stt": "hä sie sagten doch gerade alles beginnt bei null was wird übertragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Es wird nichts übertragen. Die Franchise und der Selbstbehalt werden am 1. Januar jedes Jahres bei null zurückgesetzt.\n\nDer Rest aus dem alten Jahr ist also weg. Im neuen Jahr musst du die Franchise und den Selbstbehalt neu ansparen, bis du die jeweiligen Grenzen erreichst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.26,
+   "t": "2026-12-04T20:25:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh danke. Noch was: gilt das auch für eine Rechnung vom Labor?",
+   "stt": "okay äh danke noch was gilt das auch für eine rechnung vom labor",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das gilt für alle medizinischen Leistungen der Grundversicherung.\n\nOb Arztpraxis, Spital, Labor, Apotheke oder Physiotherapie: Das Behandlungsdatum entscheidet, in welches Jahr die Kosten fallen. Die Franchise und der Selbstbehalt werden jedes Jahr am 1. Januar wieder bei null begonnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.97,
+   "t": "2026-12-04T20:26:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh ich hatte beide Daten verwechselt. Ich schaue auf die Laborrechnung. Danke.",
+   "stt": "gut äh ich hatte beide daten verwechselt ich schaue auf die labor rechnung danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Schauen Sie auf das Datum der Behandlung auf der Laborrechnung. Das ist entscheidend für die Franchise und den Selbstbehalt. Alles andere ist nur verwirrend.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.53,
+   "t": "2026-12-04T20:26:41+00:00"
+  }
+ ]
+}

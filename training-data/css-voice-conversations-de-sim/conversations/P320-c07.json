@@ -1,0 +1,83 @@
+{
+ "conv_id": "P320-c07",
+ "persona_id": "P320",
+ "scenario": "Zahlungsschwierigkeiten und stille Pause",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:30:29+00:00",
+ "ended": "2026-12-04T21:30:51+00:00",
+ "labels": {
+  "szenario": "Enzo fragt wegen Zahlungsschwierigkeiten nach Raten und schweigt kurz.",
+  "edge_cases": [
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Verweist sinnvoll an die Kundenberatung; wünscht ohne Anlass gute Besserung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:30:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich kann die Rechnung diesen Monat nicht ganz bezahlen. Kann ich Raten abmachen?",
+   "stt": "äh ich kann die rechnung diesen monat nicht ganz bezahlen kann ich raten abmachen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:30:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine Ratenvereinbarungen treffen oder Zahlungspläne aushandeln. Das muss direkt mit Ihrer Versicherung besprochen werden. Melden Sie sich bitte bei der CSS-Kundenberatung oder nutzen Sie das Portal myCSS, um eine Lösung zu finden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.42,
+   "t": "2026-12-04T21:30:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:30:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.53,
+   "t": "2026-12-04T21:30:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, entschuldige. Ich rufe dort an. Es tut gut, dass du zuhörst, ciao.",
+   "stt": "ja äh entschuldige ich rufe dort an es tut gut dass du zuhörst ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:30:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, ich bin für Sie da. Sie können jederzeit wieder anrufen. Ich wünsche Ihnen einen schönen Tag und gute Besserung. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.45,
+   "t": "2026-12-04T21:30:45+00:00"
+  }
+ ]
+}

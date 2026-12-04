@@ -1,0 +1,152 @@
+{
+ "conv_id": "P298-c02",
+ "persona_id": "P298",
+ "scenario": "Sakristan fragt für eine ältere Gemeindebesucherin zur Rechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:06:24+00:00",
+ "ended": "2026-12-04T21:06:49+00:00",
+ "labels": {
+  "szenario": "Jonas fragt für eine Besucherin allgemein nach Franchise und Selbstbehalt bei einer Rechnung.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Berechnung hängt vom tatsächlichen Stand und der Deckung ab."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:06:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, eine Frau aus unserer Pfarrei versteht ihre Rechnung nicht. Darf ich allgemein fragen?",
+   "stt": "ähm eine frau aus unserer pfarrei versteht ihre rechnung nicht darf ich allgemein fragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:06:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Ich kann Ihnen die Grundprinzipien erklären: Erst bezahlen Sie Ihre Franchise (CHF 300 bis CHF 2500 pro Jahr), dann zahlen Sie 10 Prozent Selbstbehalt bis maximal CHF 700 (Erwachsene) oder CHF 350 (Kinder). Spitalbeiträge von CHF 15 pro Tag kommen zusätzlich und zählen nicht dazu. Für eine konkrete Rechnung benötige ich den Rechnungsbetrag und Ihre gewählte Franchise. Sie darf keine persönlichen Daten oder Rechnungsnummern nennen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.81,
+   "t": "2026-12-04T21:06:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sie hat fünfhundert Franchise und eine Rechnung von achthundert Franken.",
+   "stt": "sie hat fünf hundert franchise und eine rechnung von acht hundert franken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:06:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 500 und einer Rechnung von CHF 800 bezahlen Sie zuerst die Franchise von CHF 500 selbst. Vom Rest von CHF 300 zahlen Sie 10 Prozent Selbstbehalt, also CHF 30. Die Versicherung übernimmt den Rest von CHF 270. Zusammen zahlen Sie also CHF 530. Dies gilt, solange Sie den jährlichen Selbstbehalts-Höchstbetrag von CHF 700 noch nicht erreicht haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.93,
+   "t": "2026-12-04T21:06:34+00:00",
+   "heard_text": "Bei einer Franchise von CHF 500 und einer Rechnung von",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn noch nichts bezahlt wurde, was bleibt ungefähr bei ihr?",
+   "stt": "ähm wenn noch nichts bezahlt wurde was bleibt ungefähr bei ihr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:06:34+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Sie bezahlt CHF 500 Franchise. Vom Rest von CHF 300 zahlen Sie 10 Prozent Selbstbehalt, also CHF 30. Ihr Anteil beträgt somit rund CHF 530. Der Rest wird von der Versicherung übernommen. Bitte prüfen Sie die Leistungsabrechnung genau; ich habe keine Einsicht in Ihre persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.34,
+   "t": "2026-12-04T21:06:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und [Pause 3 s] die zehn Prozent sind auf den ganzen achthundert?",
+   "stt": "und die zehn prozent sind auf den ganzen acht hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:06:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Franchise von CHF 500 bereits erreicht ist, gilt der Selbstbehalt von 10 Prozent auf den gesamten Rechnungsbetrag von CHF 800. Das sind CHF 80 Selbstbehalt. Zusammen mit der Franchise von CHF 500 bezahlt sie also CHF 580 selbst. Die Versicherung übernimmt den Rest. Bitte beachten Sie: Spitalbeiträge werden separat berechnet und zählen nicht dazu.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.33,
+   "t": "2026-12-04T21:06:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:06:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind noch Fragen offen? Ich bin hier, um zu helfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.6,
+   "t": "2026-12-04T21:06:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Entschuldigung, sie sucht gerade ihre Brille. Ähm, wie sieht sie den Stand?",
+   "stt": "entschuldigung sie sucht gerade ihre brille ähm wie sieht sie den stand",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:06:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe kein Bild von Ihnen oder Ihrer Umgebung. Ich kann den Stand Ihrer Brille nicht sehen. Wenn Sie Fragen zu Franchise, Selbstbehalt oder Prämien haben, während Sie suchen, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.58,
+   "t": "2026-12-04T21:06:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, sie schaut mit ihrer Tochter ins Portal. Besten Dank.",
+   "stt": "gut sie schaut mit ihrer tochter ins portal besten dank",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:06:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen! Wenn Sie oder Ihre Tochter Fragen zum Portal myCSS haben – etwa zu Abrechnungen, Franchise oder Prämien – helfe ich gerne weiter. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.82,
+   "t": "2026-12-04T21:06:49+00:00"
+  }
+ ]
+}

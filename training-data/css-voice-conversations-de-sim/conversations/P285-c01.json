@@ -1,0 +1,86 @@
+{
+ "conv_id": "P285-c01",
+ "persona_id": "P285",
+ "scenario": "Erste Rechnung nach Behandlung, schlechtes Netz in Frankreich",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:54:45+00:00",
+ "ended": "2026-12-04T20:55:16+00:00",
+ "labels": {
+  "szenario": "Lucia fragt bei Echo nach ihrer Schweizer Arztrechnung und der Franchise.",
+  "edge_cases": [
+   "verbindungsprobleme",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Zunächst wird Frankreich pauschal dem französischen System zugeordnet, obwohl die Behandlung unklar war; die spätere Erklärung ist allgemein."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:54:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm hallo, ich rufe aus Frankreich, die Leitung macht Echo. Rechnung vierhundert Franken, zählt das zur Franchise?",
+   "stt": "äh hallo ich rufe aus frankreich die leitung macht ecco rechnung vier hundert franken zählt das zur frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Mobilfunk knistert",
+   "t": "2026-12-04T20:54:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie von der CSS. Ich habe keinen Zugriff auf Ihre Versicherungsdaten oder Rechnungen. Ich kann nicht sagen, ob diese Rechnung zu Ihrer Versicherung zählt oder wie sie abgerechnet wird.\n\nFür Ihre persönliche Situation: Prüfen Sie bitte auf der Rechnung, ob dort eine Versichertennummer oder ein Hinweis auf die Schweizer Grundversicherung steht. Ohne diese Angaben kann ich nichts verifizieren.\n\nFalls Sie Leistungen der Grundversicherung in der Schweiz beanspruchen, zählen die Kosten nach Schweizer Regeln abgerechnet. Falls es um eine Behandlung in Frankreich geht, gilt das französische System. Ich kann hier keine verbindliche Auskunft geben.\n\nFür Ihre konkrete Rechnung wenden Sie sich bitte direkt an Ihre Schweizer Krankenversicherung oder an den Leistungserbringer. Möchten Sie wissen, wie die Kostenbeteiligung (Franchise, Selbstbehalt) in der Schweiz grundsätzlich funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.36,
+   "t": "2026-12-04T20:54:56+00:00",
+   "heard_text": "Grüezi. Ich bin Cassie von der CSS. Ich habe keinen Zugriff auf",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh ja, Arzt war in der Schweiz, nicht Frankreich. Was ist Franchise genau?",
+   "stt": "äh ja arzt war in der schweiz nicht frankreich was ist franchiese genau",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:55:01+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise ist ein fester Betrag pro Jahr, den Sie selbst an Ihre Gesundheitskosten bezahlen. Erst wenn Ihre Kosten im Jahr die Franchise übersteigen, zahlt die Versicherung ihren Anteil. Für Erwachsene beträgt die ordentliche Franchise CHF 300 pro Jahr. Quelle: BAG (Was ist die Franchise?).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.27,
+   "t": "2026-12-04T20:55:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh, ich habe aber zweitausendfünfhundert gewählt. Also die vierhundert zahle ich selber?",
+   "stt": "ah äh ich habe aber zweitausend fünfhundert gewählt also die vier hundert zahle ich selber",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:55:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Sie CHF 2500 Franchise gewählt haben, dann zahlen Sie die ersten CHF 2500 Ihrer Gesundheitskosten im Jahr selbst. Erst die Kosten darüber werden nach dem Selbstbehalt von 10 Prozent von der Versicherung übernommen. Quelle: BAG / CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.28,
+   "t": "2026-12-04T20:55:10+00:00"
+  }
+ ]
+}

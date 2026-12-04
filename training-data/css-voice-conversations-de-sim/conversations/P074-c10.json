@@ -1,0 +1,221 @@
+{
+ "conv_id": "P074-c10",
+ "persona_id": "P074",
+ "scenario": "Spitalaufenthalt und täglicher Beitrag bei knapper Kasse",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:22:39+00:00",
+ "ended": "2026-12-04T19:24:21+00:00",
+ "labels": {
+  "szenario": "Daniel fragt nach Spitalbeitrag, ambulanter Behandlung und seinem Franchisestand.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stt_fehler",
+   "unterbrechung",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Grundlagen zum Spitalbeitrag stimmen, Formulierung zum Abzug der Franchise verwirrend; Zusage zum Postversand und konkrete Telefonnummer nicht überprüfbar."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:22:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wenn ich ins Spital muss, was ist dieser Beitrag pro Tag noch zusätzlich?",
+   "stt": "äh wenn ich ins spital muss was ist dieser beitrag pro tag noch zusätzlich",
+   "pause_before_s": 0.0,
+   "noise": "Natel rauscht",
+   "t": "2026-12-04T19:22:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du stationär im Spital bist, zahlst du zusätzlich zum Franchise und Selbstbehalt einen Spitalbeitrag von CHF 15 pro Tag. Dieser Beitrag wird nicht an die Franchise oder den jährlichen Selbstbehalts-Höchstbetrag angerechnet. Kinder bis 18 Jahre, junge Erwachsene bis 25 Jahre in Ausbildung sowie Frauen für Leistungen bei Mutterschaft zahlen diesen Beitrag nicht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.0,
+   "t": "2026-12-04T19:22:45+00:00",
+   "heard_text": "Wenn du stationär im Spital bist, zahlst du",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, [Pause 3 s] fünfzehn am Tag? Also bei vier Tagen sechzig?",
+   "stt": "äh fünfzig am tag also bei vier tagen sechzig",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:50+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, der Spitalbeitrag beträgt CHF 15 pro Tag. Bei vier Tagen wären das CHF 60. Dieser Betrag wird zusätzlich zur Franchise und zum Selbstbehalt fällig und ist nicht an die Obergrenze des Selbstbehalts geknüpft. Kinder bis 18 Jahre sowie junge Erwachsene bis 25 in Ausbildung und Frauen bei Mutterschaft zahlen keinen Spitalbeitrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.47,
+   "t": "2026-12-04T19:22:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, zählt das zu meinen dreihundert Franchise?",
+   "stt": "und äh zählt das zu meinen drei hundert frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Verbindung knistert",
+   "t": "2026-12-04T19:23:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der Spitalbeitrag von CHF 15 pro Tag wird **nicht** auf deine Franchise von CHF 300 angerechnet. Er ist eine separate Kostenbeteiligung, die du zusätzlich zu Franchise und Selbstbehalt bezahlst. Erst wenn du die Franchise von CHF 300 im Jahr erreicht hast, wird sie abgezogen; der Spitalbeitrag läuft daneben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.58,
+   "t": "2026-12-04T19:23:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, was wird abgezogen? Die Franchise oder der Beitrag?",
+   "stt": "äh was wird abgezogen die frankreich oder der beitrag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Beides wird **separat** abgezogen:\n\n*   **Die Franchise** (z. B. CHF 300 pro Jahr): Du bezahlst sie zuerst, bis sie erreicht ist.\n*   **Der Spitalbeitrag** (CHF 15 pro Tag): Er wird zusätzlich zu deiner Franchise fällig, sobald du stationär im Spital bist.\n\nSie werden also **nicht miteinander verrechnet**. Du zahlst zuerst die Franchise und zusätzlich den Spitalbeitrag pro Tag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.23,
+   "t": "2026-12-04T19:23:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Selbstbehalt oder Spitalbeitrag?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.99,
+   "t": "2026-12-04T19:23:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, und wenn ich nur ambulant hingehe und am Abend heim?",
+   "stt": "ja äh und wenn ich nur ambulant hingehe und am abend heim",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer rein ambulanten Behandlung (z. B. Arztpraxis, Notfallstation ohne Übernachtung) fällt **kein Spitalbeitrag** an. Du zahlst nur die Franchise und den Selbstbehalt – also die Kostenbeteiligung, die du für die Grundversicherung pro Jahr selbst trägst. Der CHF 15‑Beitrag pro Tag gilt ausschliesslich für **stationäre** Aufenthalte im Spital.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.06,
+   "t": "2026-12-04T19:23:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und kann ich sehen, wie viel Franchise schon verbraucht ist?",
+   "stt": "äh und kann ich sehen wie viel frankreich schon verbraucht ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Du kannst den Stand deiner Franchise jederzeit einsehen:\n\n*   **myCSS** – im Online‑Portal oder in der CSS‑App: Unter „Meine Versicherung“ → „Franchise & Selbstbehalt“ siehst du, wie viel deiner Jahresfranchise bereits verbraucht ist.\n*   **Leistungsabrechnungen** – jede Rechnung zeigt an, welcher Betrag an deine Franchise angerechnet wurde.\n*   **Kundenberatung** – telefonisch oder in einer CSS‑Agentur in deiner Nähe: Dort kann man dir den aktuellen Stand sofort nennen.\n\nDer Assistent selbst hat keinen Zugriff auf deine persönlichen Daten und kann den genauen Betrag nicht auslesen. Nutze einen der genannten Wege, um den aktuellen Stand zu erfahren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.13,
+   "t": "2026-12-04T19:23:38+00:00",
+   "heard_text": "Du kannst den Stand deiner Franchise jederzeit einsehen: * **myCSS** –",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, auf dem alten Handy geht die App nicht. Schicken die das auch per Post?",
+   "stt": "äh auf dem alten handy geht die ab nicht schicken die das auch per post",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:43+00:00",
+   "interrupted_cassie_after_words": 11
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Wenn du keinen Zugang zu myCSS hast, kannst du deine aktuelle Franchise‑Auslastung auch per Post anfordern. Schreibe eine kurze Nachricht an deine CSS mit deiner Versichertennummer und bitte um den aktuellen Stand der Franchise. Die CSS schickt dir den Betrag, der im laufenden Kalenderjahr bereits abgezogen wurde, per Post zu.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.19,
+   "t": "2026-12-04T19:23:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, geht das auch telefonisch? Ich möchte jetzt keinen Brief schreiben.",
+   "stt": "äh geht das auch telefonisch ich möchte jetzt keinen brief schreiben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, du kannst den aktuellen Stand deiner Franchise auch telefonisch erfragen. Ruf die Kundenberatung der CSS unter der Nummer 058 860 00 00 an und gib deine Versichertennummer sowie ein paar persönliche Daten zur Identifikation an. Die Beraterin oder der Berater zeigt dir sofort, wie viel deiner Franchise im laufenden Jahr bereits verbraucht wurde.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.21,
+   "t": "2026-12-04T19:23:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, die Nummer habe ich nicht mitgekriegt. Steht die auf der Karte?",
+   "stt": "äh die nummer habe ich nicht mitgekriegt steht die auf karte",
+   "pause_before_s": 0.0,
+   "noise": "Leitung knistert",
+   "t": "2026-12-04T19:24:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Telefonnummer der CSS‑Kundenberatung findest du auf deiner Versicherungskarte (in der Regel auf der Rückseite). Wenn du die Karte gerade nicht zur Hand hast, kannst du sie auch auf der offiziellen CSS‑Webseite unter „Kontakt“ oder in deiner letzten Prämienrechnung nachschauen. Alternativ kannst du die Nummer auch über myCSS einsehen, sobald du dich eingeloggt hast.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.21,
+   "t": "2026-12-04T19:24:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, dann suche ich die Karte. Danke.",
+   "stt": "gut äh dann suche ich karte danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Wenn du die Karte gefunden hast und noch Fragen hast – zum Beispiel, wie du den Franchise‑Stand telefonisch erfährst oder wie die Kostenbeteiligung bei einer Rechnung berechnet wird – melde dich einfach wieder. Ich helfe dir gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.17,
+   "t": "2026-12-04T19:24:14+00:00"
+  }
+ ]
+}

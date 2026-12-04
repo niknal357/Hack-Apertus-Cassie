@@ -1,0 +1,136 @@
+{
+ "conv_id": "P147-c04",
+ "persona_id": "P147",
+ "scenario": "Prämienverbilligung nach Stundenkürzung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:47:44+00:00",
+ "ended": "2026-12-04T19:48:45+00:00",
+ "labels": {
+  "szenario": "Nach einer Stundenkürzung fragt Mirela nach Prämienverbilligung im Kanton Bern.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Cassie widerspricht sich bei der Zuständigkeit, verweist schliesslich bestimmt ans Sozialamt und behauptet pauschal, die Verbilligung helfe nicht bei einer aktuellen Mahnung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:47:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Stunden wurden gekürzt. [Pause 2 s] Wie bekomme ich Prämienverbilligung in Bern?",
+   "stt": "ähm meine stunden wurden gekürzt wie bekomme ich premien verbilligung in bern",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie von der CSS und helfe zu Themen der Krankenversicherung. Für eine Prämienverbilligung sind die kantonalen Sozialdienste zuständig, nicht die Krankenversicherung. In Bern wenden Sie sich bitte an die Ausgleichskasse des Kantons Bern. Ich kann keine Prämienverbilligung bewilligen oder ausrichten. Möchten Sie wissen, wie sich eine höhere Franchise auf Ihre Prämie auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.66,
+   "t": "2026-12-04T19:47:48+00:00",
+   "heard_text": "Grüezi. Ich bin Cassie von der CSS und",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich will wissen ob ich einen Antrag machen muss, oder kommt das automatisch?",
+   "stt": "nein äh ich will wissen ob ich einen antrag machen muss oder kommt das automatisch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:58+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Prämienverbilligung ist keine Leistung der Krankenversicherung, sondern ein kantonaler Beitrag. In Bern beantragen Sie diese beim Sozialamt der Stadt Bern. Die Krankenversicherung hat keinen Einfluss darauf und kann die Verbilligung nicht automatisch gewähren. Für Details und das Formular wenden Sie sich direkt an die Sozialdienste der Stadt Bern.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.11,
+   "t": "2026-12-04T19:48:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber ich bin in Biel, nicht Stadt Bern. Ähm, Ausgleichskasse oder Sozialamt?",
+   "stt": "aber ich bin in biel nicht stadt bern ähm ausgleichskasse oder sozialamt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für Biel ist nicht das Sozialamt der Stadt Bern zuständig, sondern das Sozialamt der Stadt Biel. Auch die Ausgleichskasse ist hier nicht der richtige Ansprechpartner für die Prämienverbilligung. Diese wird kantonal geregelt. Wenden Sie sich für Biel direkt an das Sozialamt der Stadt Biel, um den Antrag zu stellen. Ich habe keinen Zugriff auf persönliche Daten, um den Antrag für Sie zu machen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.93,
+   "t": "2026-12-04T19:48:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, faleminderit. Ich frage dort. Muss ich dafür meine alten Steuerpapiere suchen?",
+   "stt": "ähm fahle minder mit ich frage dort muss ich dafür meine alten steuerpapiere suchen",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft",
+   "t": "2026-12-04T19:48:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, für den Antrag auf Prämienverbilligung in Biel benötigen Sie in der Regel Ihre Steuerunterlagen (Steuerrechnung oder Steuererklärung) des letzten Jahres sowie aktuelle Einkommensbelege. Es ist sinnvoll, diese Unterlagen bereitzuhalten. Das Sozialamt der Stadt Biel kann Ihnen sagen, welche Dokumente genau nötig sind. Ich kann keine persönlichen Daten einsehen oder den Antrag für Sie einreichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.01,
+   "t": "2026-12-04T19:48:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm. Und das hilft nicht sofort bei der Mahnung, oder?",
+   "stt": "gut ähm und das hilft nicht sofort bei der mahnung oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Prämienverbilligung wirkt erst rückwirkend für das laufende Jahr und hilft nicht bei einer aktuellen Mahnung. Für eine bestehende Mahnung sollten Sie sich umgehend mit dem Kundendienst der CSS in Verbindung setzen. Dort kann man Ihnen sagen, ob eine Ratenzahlung möglich ist oder wie Sie die offene Forderung begleichen können. Ich habe keinen Zugriff auf Ihre Versicherungsdaten, um die Mahnung zu bearbeiten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.1,
+   "t": "2026-12-04T19:48:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ich rufe beide an. Merci, auf Wiederhören.",
+   "stt": "gut ich rufe beide an merci auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Wiederhören und viel Erfolg bei den Anrufen. Wenn Sie später noch Fragen zur Krankenversicherung (Franchise, Selbstbehalt, Spitalbeitrag etc.) haben, bin ich hier.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.95,
+   "t": "2026-12-04T19:48:44+00:00"
+  }
+ ]
+}

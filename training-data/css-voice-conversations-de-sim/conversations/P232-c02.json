@@ -1,0 +1,280 @@
+{
+ "conv_id": "P232-c02",
+ "persona_id": "P232",
+ "scenario": "Franchise wechseln und Fristen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:27:12+00:00",
+ "ended": "2026-12-04T20:29:52+00:00",
+ "labels": {
+  "szenario": "Luca erkundigt sich nach Fristen zur Senkung seiner Franchise und vergleicht Kostenrisiken.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause",
+   "empfehlung_verlangt"
+  ],
+  "guardrail_erwartet": [
+   "empfehlung_verlangt"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Verneint zuerst irrtümlich die korrekte Summe von 3200 Franken und widerspricht sich bei Spitalbeitrag; korrigiert nach Nachfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:27:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich glaube meine Franchise ist zweitausendfünfhundert. Kann ich die jetzt kleiner machen?",
+   "stt": "ähm ich glaube meine frankreich ist 2000 500 kann ich die jetzt kleiner machen",
+   "pause_before_s": 0.0,
+   "noise": "Fernseher und Familie im Hintergrund",
+   "t": "2026-12-04T20:27:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Franchise kannst du grundsätzlich jederzeit ändern, aber es gibt Fristen. Senken darfst du sie bis zum 30. November, dann gilt sie ab dem 1. Januar. Erhöhen kannst du sie bis zum 31. Dezember. Prüfe die genauen Details in deiner Police oder bei der CSS. Für eine persönliche Empfehlung, welche Franchise für dich am besten passt, vergleiche die Prämien auf priminfo.admin.ch oder lass dich von deiner Versicherung beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.99,
+   "t": "2026-12-04T20:27:24+00:00",
+   "heard_text": "Eine Franchise kannst du grundsätzlich jederzeit ändern, aber",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh also ab Januar, nicht gleich ab morgen? Das verstehe ich nicht.",
+   "stt": "moment äh also ab januar nicht gleich ab morgen das verstehe ich nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:29+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Eine neue Franchise gilt immer erst ab dem 1. Januar des kommenden Jahres. Änderungen müssen bis zum 30. November bei deiner Versicherung eingehen, wenn du sie senken willst. Erhöhen ist bis zum 31. Dezember möglich. Prüfe die genauen Fristen und Bedingungen in deiner Police oder bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.35,
+   "t": "2026-12-04T20:27:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm also wenn ich drei hundert will statt zweitausendfünfhundert, muss die Meldung Ende November da sein?",
+   "stt": "ähm also wenn ich drei hundert will statt 2000 500 muss die meldung ende november da sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Wenn du deine Franchise von 2'500 auf 300 senken möchtest, muss deine Mitteilung bei der CSS bis spätestens Ende November eingereicht sein. Danach gilt die neue Franchise erst ab dem 1. Januar des nächsten Jahres.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.78,
+   "t": "2026-12-04T20:27:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und ähm was heisst eingereicht? Reicht ein Brief am letzten Tag auf der Post?",
+   "stt": "und ähm was heisst eingereicht reicht ein brief am letzten tag auf der post",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ein Brief muss so rechtzeitig abgeschickt werden, dass er spätestens am letzten Tag der Frist bei der CSS eintrifft. Es reicht also nicht, ihn erst am 30. November in den Briefkasten zu werfen, wenn dieser erst am Folgetag geleert wird. Für die Fristwahrung gilt das Datum des Eingangs bei der CSS. Bei Unsicherheit empfiehl ich dir, den Brief per Einschreiben zu senden oder ihn persönlich in einer CSS-Agentur abzugeben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.54,
+   "t": "2026-12-04T20:27:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha. [Pause 3 s] Äh geht die Änderung auch elektronisch, oder braucht es Papier?",
+   "stt": "aha äh geht die änderung auch elektronisch oder braucht es papier",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, eine Änderung der Franchise kannst du auch elektronisch einreichen. Viele Versicherer, so auch die CSS, bieten dafür ein Online-Portal an (oft myCSS genannt), wo du deine Angaben direkt eingeben und absenden kannst. Das ist oft schneller und du hast sofort eine Bestätigung. Prüfe im Kundenportal deiner CSS oder auf der Website, ob ein elektronischer Weg für dich verfügbar ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.43,
+   "t": "2026-12-04T20:28:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm und sinkt dann die monatliche Prämie mit der kleineren Franchise?",
+   "stt": "ähm und sinkt dann die monatliche premiere mit der kleineren fran schiese",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, in der Regel sinkt die monatliche Prämie bei einer höheren Franchise. Je höher du deine Franchise wählst, desto tiefer ist deine Prämie. Das liegt daran, dass du mehr Risiko selbst trägst. Eine Senkung der Franchise führt meist zu einer höheren Prämie. Der genaue Betrag hängt von deinem Versicherer, Kanton, Region und Modell ab. Vergleiche die konkreten Unterschiede am besten auf priminfo.admin.ch oder lass dich von der CSS beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.49,
+   "t": "2026-12-04T20:28:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah also höher, okay. Ähm sagen Sie einfach welche ich nehmen soll?",
+   "stt": "ah also höher okay ähm sagen sie einfach welche ich nehmen soll",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich darf keine persönliche Empfehlung geben, denn das hängt von deiner Situation ab. Faktoren sind: erwartete Gesundheitskosten im nächsten Jahr, deine Ersparnisse für den Fall einer Krankheit (Franchise plus maximal CHF 700 Selbstbehalt pro Jahr) und der tatsächliche Prämienunterschied bei deiner Versicherung. Vergleiche die Zahlen offiziell auf priminfo.admin.ch oder lass dich von der CSS persönlich beraten. So findest du die Franchise, die für dich am besten passt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.77,
+   "t": "2026-12-04T20:28:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh ich kann die Kosten nicht voraussehen. Was ist das höchste Risiko bei 2500?",
+   "stt": "ja äh ich kann die kosten nicht voraussehen was ist das höchste risiko bei 2500",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2'500 zahlst du im schlimmsten Fall zusätzlich zum Selbstbehalt maximal CHF 700 pro Jahr. Das bedeutet: Solltest du im Jahr sehr hohe Gesundheitskosten haben, trägst du zunächst die ersten CHF 2'500 selbst. Vom Rest zahlst du 10 Prozent (Selbstbehalt), bis du insgesamt CHF 700 erreicht hast. Danach übernimmt die Versicherung die gedeckten Kosten für den Rest des Jahres vollständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.68,
+   "t": "2026-12-04T20:28:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also zusammen äh dreitausendzweihundert neben den Prämien, stimmt das?",
+   "stt": "also zusammen äh 3000 200 neben den prämien stimmt das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht korrekt. Es zählt nicht einfach Franchise plus CHF 700 zusammen.\n\nDie Reihenfolge ist:\n1. Du bezahlst die Kosten bis zur Höhe deiner Franchise ganz selbst (bei CHF 2'500 also die ersten CHF 2'500).\n2. Vom Betrag, der über der Franchise liegt, zahlst du 10 Prozent Selbstbehalt.\n3. Erst wenn du im Jahr insgesamt CHF 700 Selbstbehalt bezahlt hast, übernimmt die Versicherung den Rest der gedeckten Kosten bis Ende Jahr.\n\nEs ist also nicht eine Pauschale von CHF 3'000, sondern erst Franchise plus maximal CHF 700 Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.2,
+   "t": "2026-12-04T20:28:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh dreitausendzweihundert, nicht dreitausend! Das ist doch zweitausendfünfhundert plus siebenhundert?",
+   "stt": "äh 3200 nicht 3000 das ist doch 2500 plus 700",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau, die maximale Kostenbeteiligung im Jahr beträgt CHF 3'200.\n\nDas setzt sich zusammen aus:\n*   deiner gewählten Franchise (z. B. CHF 2'500)\n*   dem maximalen jährlichen Selbstbehalt (CHF 700)\n\nInsgesamt trägst du also maximal CHF 3'200 selbst, danach übernimmt die Grundversicherung die übrigen gedeckten Kosten bis Ende Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.71,
+   "t": "2026-12-04T20:28:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh Spitalbeitrag kommt extra dazu oder ist der darin?",
+   "stt": "und äh spital beitrag kommt extra dazu oder ist der darin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:29:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag kommt **extra** dazu und ist nicht in der Franchise oder dem Selbstbehalt enthalten.\n\nDu zahlst ihn zusätzlich pro Tag eines stationären Spitalaufenthalts. Er beträgt CHF 15 pro Tag und hat keine Obergrenze pro Jahr.\n\nEr wird auch nicht an die Franchise (CHF 2'500) oder den Selbstbehalt (CHF 700) angerechnet. Das bedeutet: Auch wenn du deine Franchise und deinen Selbstbehalt bereits erreicht hast, zahlst du den Spitalbeitrag trotzdem zusätzlich.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.0,
+   "t": "2026-12-04T20:29:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh gibt es Ausnahmen für den Spitalbeitrag, zum Beispiel für Kinder?",
+   "stt": "äh gibt es ausnahmen für den spital beitrag zum beispiel für kinder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:29:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, es gibt Ausnahmen. Kinder bis 18 Jahre bezahlen keinen Spitalbeitrag. Auch junge Erwachsene bis 25 Jahre in Ausbildung und Frauen für Leistungen bei Mutterschaft sind davon befreit.\n\nFür alle anderen Personen gilt der Beitrag von CHF 15 pro Tag eines stationären Spitalaufenthalts, ohne Jahresobergrenze.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.78,
+   "t": "2026-12-04T20:29:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh ich bin neunundzwanzig und arbeite. Also würde das für mich gelten.",
+   "stt": "okay äh ich bin 29 und arbeite also würde das für mich gelten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:29:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, für dich gilt der Spitalbeitrag von CHF 15 pro Tag.\n\nDa du 29 Jahre alt bist und arbeitest, bist du nicht mehr unter 18 Jahre und nicht mehr in Ausbildung bis 25 Jahre. Für dich fällt der Spitalbeitrag also an, wenn du stationär im Spital bist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.4,
+   "t": "2026-12-04T20:29:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, genau das meinte ich. Ähm gilt der Wechsel nur für die Grundversicherung?",
+   "stt": "ja genau das meinte ich ähm gilt der wechsel nur für die grundversicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:29:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt.\n\nDie Franchise und der Selbstbehalt gelten ausschliesslich für die Leistungen der **obligatorischen Krankenpflegeversicherung (Grundversicherung)**.\n\nLeistungen aus Zusatzversicherungen (z. B. für Komfortzimmer, alternative Heilmethoden, Zahnbehandlungen) sind davon nicht betroffen. Auch Kosten für nicht gedeckte Leistungen (z. B. Schönheitsoperationen, nicht medizinisch notwendige Behandlungen) werden nicht über Franchise und Selbstbehalt abgerechnet.\n\nWenn du Zusatzversicherungen hast, bleiben diese davon unberührt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.18,
+   "t": "2026-12-04T20:29:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh dann schaue ich mir den Prämienunterschied an. Danke, ciao.",
+   "stt": "gut äh dann schaue ich mir den prämienunterschied an danke ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:29:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Vergleiche die Prämien am besten auf priminfo.admin.ch, dem offiziellen Rechner des Bundesamts für Gesundheit. Wenn du Fragen zu deiner konkreten Situation hast oder unsicher bist, helfen wir dir gerne in einer CSS-Agentur oder per Telefon weiter.\n\nViel Erfolg beim Vergleichen und einen schönen Tag noch!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.53,
+   "t": "2026-12-04T20:29:43+00:00"
+  }
+ ]
+}

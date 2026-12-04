@@ -1,0 +1,157 @@
+{
+ "conv_id": "P062-c08",
+ "persona_id": "P062",
+ "scenario": "Versicherungsmodell wechseln und unterscheiden, was bei einem Spezialistentermin gilt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:21:02+00:00",
+ "ended": "2026-12-04T19:22:24+00:00",
+ "labels": {
+  "szenario": "Arben fragt nach einem Wechsel vom Standard- ins Hausarztmodell und zweifelt an der Antwort zur Franchise.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "stille",
+   "pause",
+   "strassenlaerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Schwerwiegend falsch: behauptet mehrfach, Erwachsene hätten im Hausarztmodell null Franchise und zunächst auch keinen Selbstbehalt beim Hausarzt. Wechselt bei der Frage zum Modellwechsel auf Franchisefristen und gibt spekulative Aussagen zur Wirtschaftlichkeit."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:21:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich habe Standard. Was ändert sich, wenn ich nächstes Jahr ins Hausarztmodell gehe?",
+   "stt": "äh ich habe standard was ändert sich wenn ich nächstes jahr ins haus art modell gehe",
+   "pause_before_s": 0.0,
+   "noise": "Strassenverkehr",
+   "t": "2026-12-04T19:21:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Im Hausarztmodell (Art) bezahlt die CSS die Kosten für Leistungen beim gewählten Hausarzt oder der gewählten Hausärztin direkt. Das heisst: Du musst keine Franchise und keinen Selbstbehalt bezahlen, wenn du deine medizinische Grundversorgung über deinen Art-Arzt oder deine Art-Ärztin abwickelst.\n\nDie Franchise und der Selbstbehalt gelten weiterhin, wenn du andere Leistungserbringer wählst, zum Beispiel eine Spezialistin, ein Spital oder eine Apotheke, die nicht im Art-Netzwerk sind. Auch Spitalbeiträge werden wie gewohnt erhoben.\n\nDie Prämie im Art-Modell ist tiefer als in der Grundversicherung, weil du auf die freie Arztwahl verzichtest und die Versicherung die Kosten effizienter koordiniert. Ob das Modell für dich finanziell günstiger ist, hängt von deinen Gesundheitskosten ab: Wenn du häufig zum Arzt gehst, lohnt sich das oft. Wenn du selten medizinische Leistungen brauchst, kann die Grundversicherung günstiger sein.\n\nDie genauen Franchisestufen und Prämien für dein Alter und deinen Kanton findest du auf priminfo.admin.ch oder in deinem Kundenportal myCSS. Möchten Sie wissen, wie sich das finanziell bei Ihrer aktuellen Franchise vergleichen lässt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.72,
+   "t": "2026-12-04T19:21:20+00:00",
+   "heard_text": "Im Hausarztmodell (Art) bezahlt die CSS die Kosten für Leistungen beim gewählten",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, gar keine Franchise beim Hausarzt? Auch wenn ich dauernd hinmuss?",
+   "stt": "moment äh gar keine frankreich beim hausarzt auch wenn ich dauernd hin muss",
+   "pause_before_s": 0.0,
+   "noise": "Tram fährt vorbei",
+   "t": "2026-12-04T19:21:27+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Im Hausarztmodell gilt für Erwachsene eine Franchise von CHF 0. Das heisst: Du bezahlst keine Franchise für Arztbesuche bei deinem gewählten Hausarzt oder der gewählten Hausärztin. Der Selbstbehalt von 10 Prozent bleibt jedoch bestehen, bis du maximal CHF 700 pro Jahr erreicht hast. Für Kinder bis 18 Jahre gilt je nach gewählter Franchise eine andere Regelung. Prüfe die Details in deiner Police oder auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.03,
+   "t": "2026-12-04T19:21:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, meine Kollegin sagt, die Franchise bleibt. [Pause 3 s] Sind Sie sicher?",
+   "stt": "aber meine kollegin sagt die franchise bleibt sind sie sicher",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin eine KI und gebe keine verbindliche Auskunft zu deiner persönlichen Police. Die Franchise hängt vom gewählten Modell und deiner Altersgruppe ab. Im Hausarztmodell beträgt die ordentliche Franchise für Erwachsene CHF 0. Für Kinder gelten andere Werte. Prüfe deine aktuellen Vertragsbedingungen auf myCSS oder kontaktiere die Kundenberatung der CSS unter 0848 803 803.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.75,
+   "t": "2026-12-04T19:21:43+00:00",
+   "heard_text": "Ich bin eine KI und gebe keine",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, und mein Diabetologe? Kann ich einfach zu dem gehen?",
+   "stt": "also und mein diabetologe kann ich einfach zu dem gehen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:48+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Im Hausarztmodell musst du in der Regel zuerst deinen gewählten Hausarzt oder deine gewählte Hausärztin aufsuchen. Dieser überweist dich dann an Spezialisten wie deinen Diabetologen. Ohne Überweisung können zusätzliche Kosten anfallen oder die Leistung wird nicht von der Grundversicherung übernommen. Prüfe deine Police oder kontaktiere die CSS-Kundenberatung, um die genauen Regeln für dein Modell zu erfahren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.32,
+   "t": "2026-12-04T19:21:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zur Franchise, zum Selbstbehalt oder zu einem anderen Thema rund um Ihre Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.95,
+   "t": "2026-12-04T19:22:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich überlege. Ist der Wechsel einfach sofort möglich?",
+   "stt": "ja äh ich überlege ist der wechsel einfach sofort möglich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Wechsel der Franchise ist nicht sofort möglich. Eine neue Franchise gilt immer erst ab dem 1. Januar des nächsten Jahres. Für eine Senkung musst du deine Mitteilung bis spätestens am 30. November bei deiner Versicherung einreichen. Für eine Erhöhung ist es egal, wann du dich entscheidest; du kannst das bis zum 31. Dezember tun. Prüfe die genauen Fristen und Bedingungen in deiner Police oder auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.2,
+   "t": "2026-12-04T19:22:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, das Modell, nicht die Franchise! Ich frag lieber jemand anderen.",
+   "stt": "nein äh das modell nicht die franchise ich frage lieber jemand anderen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Wenn Sie Fragen zum Hausarztmodell haben, wenden Sie sich am besten direkt an den Kundendienst der CSS oder nutzen Sie das Kundenportal myCSS. Dort erhalten Sie verbindliche Auskünfte zu Ihrer Police und den aktuellen Bedingungen. Ich bin hier, falls Sie später noch Fragen zu Franchise, Selbstbehalt oder anderen allgemeinen Themen der Grundversicherung haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.49,
+   "t": "2026-12-04T19:22:16+00:00"
+  }
+ ]
+}

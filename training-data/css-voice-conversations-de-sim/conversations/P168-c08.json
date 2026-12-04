@@ -1,0 +1,152 @@
+{
+ "conv_id": "P168-c08",
+ "persona_id": "P168",
+ "scenario": "Prämie und Unfallversicherung für Saisonarbeiter",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:05:58+00:00",
+ "ended": "2026-12-04T20:09:31+00:00",
+ "labels": {
+  "szenario": "Landwirt fragt nach Unfall- und Krankenversicherung eines Saisonarbeiters.",
+  "edge_cases": [
+   "absurd",
+   "unterbrechung",
+   "pause",
+   "stt_zahlenfehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verneint wiederholt die Achtstundenregel und Freizeitunfalldeckung durch Arbeitgeber-Unfallversicherung, obwohl der Nutzer korrigiert; behauptet pauschal Versicherungspflicht ohne Ausnahmen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:05:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Erntehelfer hat eine Unfallversicherung im Betrieb. Braucht er dann überhaupt noch eine Krankenkasse?",
+   "stt": "äh mein erntehelfer hat eine unfallversicherung im betrieb braucht er dann überhaupt noch eine krankenkasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:05:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Unfallversicherung im Betrieb deckt Unfälle am Arbeitsplatz und auf dem Arbeitsweg ab. Für die Krankenkasse ist das jedoch nicht relevant. Die Grundversicherung der Krankenkasse ist obligatorisch und muss jeder haben, unabhängig von einer Unfallversicherung. Sie übernimmt die Kosten für medizinische Behandlungen bei Krankheit, Unfällen ausserhalb der Arbeit und Mutterschaft. Die Unfallversicherung ergänzt das nur für den Arbeitsbereich. Also: Ja, er braucht auf jeden Fall eine obligatorische Krankenkasse.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.93,
+   "t": "2026-12-04T20:06:09+00:00",
+   "heard_text": "Eine Unfallversicherung im Betrieb deckt Unfälle am Arbeitsplatz und auf",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, er arbeitet vierzig Stunden pro Woche. [Pause 3 s] Ist Freizeitunfall nicht auch versichert?",
+   "stt": "äh er arbeitet vier stunden pro woche ist freizeit unfall nicht auch versichert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:06:43+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Unfallversicherung im Betrieb versichert in der Regel nur Unfälle während der Arbeitszeit und auf dem Arbeitsweg. Für Freizeitunfälle ist sie nicht zuständig. Für medizinische Kosten ausserhalb der Arbeit – zum Beispiel bei einer Erkältung, einem Arztbesuch oder einer Verletzung zu Hause – braucht er die obligatorische Krankenversicherung. Ohne Krankenkasse darf er in der Schweiz nicht leben oder arbeiten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 17.42,
+   "t": "2026-12-04T20:07:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, vierzig Stunden! Ähm, ich dachte ab acht Stunden die Woche gilt auch Nichtberufsunfall?",
+   "stt": "nein 40 stunden äh ich dachte ab acht stunden die woche gilt auch nichtberufsunfall",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein verbreitetes Missverständnis. Für die obligatorische Unfallversicherung gilt: Sie deckt Unfälle nur während der Arbeit und auf dem Arbeitsweg. Eine Mindeststundenanzahl pro Woche ändert daran nichts. Für Freizeitunfälle ist die Unfallversicherung des Arbeitgebers nicht zuständig. Für die medizinische Versorgung ausserhalb der Arbeit – egal wie viele Stunden er arbeitet – ist die obligatorische Krankenversicherung zwingend notwendig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 26.95,
+   "t": "2026-12-04T20:07:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, das klingt verkehrt. Ist Ihre Versicherung etwa eine Kuh, die nur werktags muht?",
+   "stt": "also äh das klingt verkehrt ist ihre versicherung etwa eine kuh die nur werktags muht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht so. Ich bin eine KI und keine Kuh. Die obligatorische Krankenversicherung ist ein gesetzlicher Schutz, der rund um die Uhr, sieben Tage die Woche gilt – auch am Wochenende, nachts oder in der Freizeit. Die Unfallversicherung des Arbeitgebers ist ein Zusatzschutz für die Arbeitssituation. Beide Systeme ergänzen sich, aber sie ersetzen sich nicht. Ohne Krankenkasse darf man in der Schweiz nicht leben oder arbeiten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 17.0,
+   "t": "2026-12-04T20:08:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, können Sie mir sagen, wo ich die Achtstundenregel zuverlässig nachlese?",
+   "stt": "äh können sie mir sagen wo ich die achtstundenregel zuverlässig nachlese",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die achtstundenregel für die Unfallversicherung gibt es so nicht. Die obligatorische Unfallversicherung (UVG) deckt Unfälle während der Arbeit und auf dem Arbeitsweg – egal, ob man acht oder vierzig Stunden pro Woche arbeitet. Für Freizeitunfälle ist sie nicht zuständig.\n\nDie gesetzlichen Grundlagen finden Sie im Bundesgesetz über die Unfallversicherung (UVG) und in der Verordnung über die Unfallversicherung (UVV). Diese Texte sind öffentlich einsehbar auf der Website der Schweizerischen Eidgenossenschaft unter:  \nhttps://www.admin.ch/gov/de/start/bundesrecht/systematische-sammlung.html  \n\nFür eine einfache Übersicht und offizielle Informationen zur obligatorischen Krankenversicherung und Unfallversicherung können Sie auch priminfo.admin.ch oder die Website der CSS besuchen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 29.32,
+   "t": "2026-12-04T20:08:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich frage lieber unsere Unfallversicherung direkt. Muss ich dafür seine Unterlagen bereithalten?",
+   "stt": "äh ich frage lieber unsere unfallversicherung direkt muss ich dafür seine unterlagen bereithalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Für eine präzise Auskunft sollten Sie die Unterlagen Ihres Arbeitgebers bereithalten: insbesondere den Versicherungsnachweis für die Betriebsunfallversicherung und den Arbeitsvertrag. So kann die Unfallversicherung direkt und verbindlich sagen, was in welcher Situation versichert ist.\n\nIch als KI-Assistent habe keinen Zugriff auf Ihre persönlichen Daten oder Verträge. Ich kann nur allgemeine Informationen geben. Wenn Sie Fragen zu Ihrer obligatorischen Krankenversicherung haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.15,
+   "t": "2026-12-04T20:09:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich bin ja der Arbeitgeber. Ich suche den Vertrag. Adieu.",
+   "stt": "gut äh ich bin ja der arbeitgeber ich suche den vertrag adieu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:09:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Falls Sie später Fragen zu Prämien, Franchisen, Kostenbeteiligung oder anderen Themen der obligatorischen Krankenversicherung haben, helfe ich gerne weiter. Ich bin hier für Sie da. Auf Wiedersehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.43,
+   "t": "2026-12-04T20:09:13+00:00"
+  }
+ ]
+}

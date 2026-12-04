@@ -1,0 +1,86 @@
+{
+ "conv_id": "P172-c01",
+ "persona_id": "P172",
+ "scenario": "Erste Arztrechnung und hohe Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:53:34+00:00",
+ "ended": "2026-12-04T19:53:59+00:00",
+ "labels": {
+  "szenario": "Daniel fragt nach seiner ersten Rechnung bei hoher Franchise und korrigiert eine falsch erkannte Zahl.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Franchise durch STT falsch erkannt und ohne Rückfrage als 2000 interpretiert."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:53:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, meine Fran... Franchise ist zweitausendfünfhundert. Rechnung achthundert. Wer zahlt?",
+   "stt": "äh meine frankreich ist 2000 500 rechnung 800 wer zahlt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:53:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2000 und einer Rechnung von CHF 800 zahlst du die ersten CHF 2000 deiner Gesundheitskosten selbst. Da die Rechnung CHF 800 beträgt, musst du diese voll selbst bezahlen – die Franchise ist noch nicht erreicht. Die Krankenversicherung übernimmt hier nichts. Die Quelle ist die Verordnung über die Krankenversicherung (KVV).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.04,
+   "t": "2026-12-04T19:53:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, ich muss die achthundert selber zahlen?",
+   "stt": "also äh ich muss die 800 selber zahlen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:53:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Bei einer Franchise von CHF 2000 zahlst du die ersten CHF 2000 deiner Kosten pro Jahr selbst. Da die Rechnung CHF 800 beträgt, musst du diesen Betrag voll selbst übernehmen. Die Versicherung beteiligt sich erst, sobald die Franchise im laufenden Jahr überschritten ist. Quelle: KVV Art. 93 ff.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.75,
+   "t": "2026-12-04T19:53:43+00:00",
+   "heard_text": "Richtig. Bei einer Franchise von CHF 2000",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, zweitausendfünfhundert! Nicht zweitausend.",
+   "stt": "nein äh 2500 nicht 2000",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:53:51+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war ein Missverständnis. Bei einer Franchise von CHF 2500 zahlst du die ersten CHF 2500 deiner Gesundheitskosten selbst. Da die Rechnung CHF 800 beträgt, musst du diese voll selbst übernehmen – die Franchise ist noch nicht erreicht. Die Krankenversicherung übernimmt hier nichts. Quelle: Verordnung über die Krankenversicherung (KVV).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.39,
+   "t": "2026-12-04T19:53:59+00:00"
+  }
+ ]
+}

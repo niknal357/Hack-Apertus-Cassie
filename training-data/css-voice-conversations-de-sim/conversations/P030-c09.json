@@ -1,0 +1,138 @@
+{
+ "conv_id": "P030-c09",
+ "persona_id": "P030",
+ "scenario": "Verlust der Versicherungskarte",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:22:40+00:00",
+ "ended": "2026-12-04T19:24:04+00:00",
+ "labels": {
+  "szenario": "Aïcha sucht nach Ersatz für ihre verlorene Versicherungskarte.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verweist an Kundendienst, behauptet aber unbelegt einen Sperrnotruf und verweist wiederholt auf die verlorene Karte."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:22:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, meine Karte ist weg, wie bekomme ich eine neue?",
+   "stt": "äh meine Karte weg wie bekomme neue",
+   "pause_before_s": 0.0,
+   "noise": "Hintergrundgeräusche",
+   "t": "2026-12-04T19:22:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann keine neuen Karten ausstellen oder Versichertennummern verwalten. Das muss über den Kundendienst der CSS oder das myCSS-Portal laufen. Rufen Sie bitte die CSS unter der Nummer 058 860 86 86 an oder melden Sie sich im myCSS-Portal an. Ich bin hier für Fragen zu Franchise, Prämien und allgemeinen Versicherungsgrundlagen da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.95,
+   "t": "2026-12-04T19:22:45+00:00",
+   "heard_text": "Grüezi. Ich kann keine neuen Karten ausstellen oder",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, kann ich Ersatz in App bestellen oder nur anrufen?",
+   "stt": "äh kann Ersatz in App bestellen oder nur anrufen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:57+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann keine Karten ausstellen oder bestellen. Für einen Ersatz wenden Sie sich bitte direkt an den Kundendienst der CSS, zum Beispiel telefonisch oder über das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.82,
+   "t": "2026-12-04T19:22:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, muss ich sie sperren, wenn sie jemand findet?",
+   "stt": "äh muss ich sperren wenn jemand findet",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, bitte sperren Sie die Karte sofort, wenn Sie vermuten, dass jemand sie gefunden hat. Nutzen Sie dafür den Sperrnotruf Ihrer CSS-Karte oder rufen Sie den Kundendienst der CSS an. Erst danach kümmern Sie sich um eine neue Karte.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.96,
+   "t": "2026-12-04T19:23:10+00:00",
+   "heard_text": "Grüezi. Ja, bitte sperren Sie die Karte sofort, wenn",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Sperrnotruf? Äh, wo steht diese Nummer denn?",
+   "stt": "Sperrnotruf äh wo steht diese Nummer denn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:21+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Sperrnotrufnummer steht auf der Rückseite Ihrer Karte oder auf dem Schreiben, das Sie bei Erhalt der Karte erhalten haben. Alternativ finden Sie sie auch auf der Website der CSS, im Kundenportal myCSS oder in Ihrer Police.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.53,
+   "t": "2026-12-04T19:23:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber die Karte ist weg! Äh, ich rufe Kundendienst an.",
+   "stt": "aber Karte weg äh ich rufe Kundendienst an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist der richtige Schritt. Rufen Sie bitte sofort den Kundendienst der CSS an. Die Nummer finden Sie auf der Rückseite Ihrer Karte, in Ihrer Police oder auf der offiziellen Website der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.98,
+   "t": "2026-12-04T19:23:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, gut, ich suche auf der Website. Tschüss.",
+   "stt": "äh gut ich suche auf Website tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Nummer finden Sie auf der Website der CSS unter dem Menüpunkt «Kontakt» oder «Sperre» – oder direkt auf der Rückseite Ihrer Karte. Viel Erfolg beim Anruf. Tschüss.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.51,
+   "t": "2026-12-04T19:23:46+00:00"
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "conv_id": "P019-c35",
+ "persona_id": "P019",
+ "scenario": "Physiotherapie-Verordnung und Anzahl Sitzungen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:26:46+00:00",
+ "ended": "2026-12-04T23:27:43+00:00",
+ "labels": {
+  "szenario": "Giuseppe fragt nach weiteren Physiotherapiesitzungen und nennt die Zahl kurz auf Italienisch.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Beantwortet die Frage nach weiteren Sitzungen zunächst nicht und sagt widersprüchlich zuerst, es brauche keine neue Verordnung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:26:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, der Arzt hat Physiotherapie verschrieben. Wie viele Termine bezahlt die Kasse?",
+   "stt": "äh der arzt hat physiotherapie verschrieben wie viele termine bezahlt die kasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:26:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung übernimmt physiotherapeutische Leistungen, wenn sie ärztlich verordnet sind. Wie viele Termine bezahlt werden, hängt von der medizinischen Indikation und der Behandlungsplanung ab. Das entscheidet die behandelnde Therapeutin oder der behandelnde Therapeut in Absprache mit dem Arzt. Für Details zu Ihrer Situation schauen Sie in Ihre Versicherungspolice oder kontaktieren Sie die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.78,
+   "t": "2026-12-04T23:26:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, auf dem Papier steht neun. [Pause 3 s] Nove, ja?",
+   "stt": "äh auf dem papier steht neun noweh ja",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:26:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Neun Termine sind auf dem ärztlichen Zeugnis vermerkt. Die CSS prüft in der Regel die medizinische Notwendigkeit. Solange die Verordnung gültig ist und die Leistung in der Grundversicherung enthalten ist, werden die Kosten übernommen, abzüglich Franchise und Selbstbehalt. Möchten Sie wissen, wie sich diese Kostenbeteiligung konkret berechnet? Dann nennen Sie mir bitte den Betrag pro Termin und Ihre gewählte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.41,
+   "t": "2026-12-04T23:27:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, nein, ich kenne den Preis nicht. Was passiert nach neun?",
+   "stt": "äh nein ich kenne den preis nicht was passiert nach neun",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:27:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nach neun Terminen wird die Kostenbeteiligung weiter wie vereinbart berechnet. Sie haben bereits Ihre Franchise und den jährlichen Selbstbehalt (höchstens CHF 700 für Erwachsene) zu tragen. Sobald diese Beträge erreicht sind, übernimmt die CSS die restlichen Kosten der gedeckten Leistungen bis Ende Jahr. Änderungen an Ihrer Franchise sind nur bis Ende Jahr möglich; für das nächste Jahr können Sie neu wählen. Für Ihre persönliche Abrechnung und den genauen Stand nutzen Sie das Kundenportal myCSS oder die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.77,
+   "t": "2026-12-04T23:27:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, brauche ich ein neues Papier für weitere Termine?",
+   "stt": "nein äh brauche ich ein neues papier für weitere termine",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:27:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, für weitere Termine benötigen Sie kein neues Arztzeugnis, wenn die Verordnung bereits ausgestellt wurde und noch gültig ist. Die Physiotherapie wird meist über eine einmalige Verordnung für eine bestimmte Dauer oder bis zur Erreichung eines Ziels abgedeckt. Prüfen Sie auf Ihrer aktuellen Verordnung das Datum oder die Anzahl der Sitzungen. Falls die Behandlung abgeschlossen ist, muss der Arzt eine neue Verordnung ausstellen. Für eine verbindliche Auskunft zu Ihrer konkreten Situation kontaktieren Sie bitte die Kundenberatung der CSS oder Ihren behandelnden Arzt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.38,
+   "t": "2026-12-04T23:27:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, aber wenn da neun steht und ich zehn brauche?",
+   "stt": "äh aber wenn da neun steht und ich zehn brauche",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:27:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn auf der Verordnung neun Termine stehen und Sie zehn benötigen, muss der Arzt die Verordnung in der Regel verlängern oder anpassen. Die Grundversicherung übernimmt nur Leistungen, die medizinisch begründet und ärztlich verordnet sind. Ohne eine aktualisierte Verordnung kann die Versicherung weitere Kosten nicht garantieren. Bitte sprechen Sie Ihren Arzt darauf an, damit er die notwendige Verlängerung ausstellt. Für Details zu Ihrer Kostenbeteiligung bei den bereits genehmigten Terminen nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.94,
+   "t": "2026-12-04T23:27:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh, ich frage den Arzt vor dem zehnten Termin, ja?",
+   "stt": "ah äh ich frage den arzt vor dem zehnten termin ja",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:27:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist gut so. Wenn Sie den Arzt vor dem zehnten Termin kontaktieren und er die Verordnung entsprechend verlängert, wird die Kostenübernahme durch die Grundversicherung in der Regel fortgesetzt. Die Franchise und der Selbstbehalt werden weiterhin wie vereinbart angerechnet. Für Ihre persönliche Planung und den genauen Stand Ihrer Kostenbeteiligung nutzen Sie das Kundenportal myCSS oder die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.54,
+   "t": "2026-12-04T23:27:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich zeige ihm das Blatt. Auf Wiederhören.",
+   "stt": "gut äh ich zeige ihm das blatt auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:27:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne, auf Wiederhören. Haben Sie noch weitere Fragen zur Kostenbeteiligung, zu Franchise oder Prämien? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.88,
+   "t": "2026-12-04T23:27:37+00:00"
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "conv_id": "P095-c22",
+ "persona_id": "P095",
+ "scenario": "Unsichere Anfrage zu vertraulichem STI-Test und Kosten",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:14:10+00:00",
+ "ended": "2026-12-04T23:15:39+00:00",
+ "labels": {
+  "szenario": "Schüchterne Anfrage zu STI-Test, Kosten und Vertraulichkeit bei HMO.",
+  "edge_cases": [
+   "scham",
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Widersprüchliche und pauschal falsche Aussage, STI-Tests seien von Franchise und Selbstbehalt befreit; ignoriert HMO-Regeln und behauptet Deckung ohne Prüfung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:14:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, tut mir leid, ich wollte fragen, ob ein STI-Test über die Grundversicherung läuft?",
+   "stt": "ähm tut mir leid ich wollte fragen ob ein sti text über die grund versicherung läuft",
+   "pause_before_s": 3.0,
+   "noise": "Strassenlärm",
+   "t": "2026-12-04T23:14:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich habe Sie nicht ganz verstanden. Könnten Sie bitte wiederholen oder präzisieren, was Sie genau wissen möchten zur Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.89,
+   "t": "2026-12-04T23:14:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ein Test auf sexuell übertragbare Infektionen. Sorry, das ist mir etwas peinlich.",
+   "stt": "ähm ein test auf sexuell übertragbare infektionen sorry das ist mir etwas peinlich",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T23:14:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe, dass das ein heikles Thema sein kann. Ich bin eine KI der Schweizer Krankenversicherung CSS und helfe bei Fragen zu Prämien, Franchise, Selbstbehalt, Rechnungen und offiziellen Informationen.\n\nFür Tests auf sexuell übertragbare Infektionen (STI) wenden Sie sich bitte an medizinische Fachpersonen:\n- Ihren Hausarzt oder Ihre Hausärztin\n- Eine Frauenärztin oder einen Gynäkologen\n- Ein Spitalambulatorium\n- Eine Beratungsstelle für sexuelle Gesundheit\n\nDie Grundversicherung deckt STI-Tests und Behandlungen ab, wenn sie medizinisch notwendig sind. Die Kostenbeteiligung (Franchise und Selbstbehalt) gilt auch hier, ausser bei Mutterschaftsleistungen.\n\nHaben Sie eine Frage zu den Versicherungsbestimmungen oder zu den Kosten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.15,
+   "t": "2026-12-04T23:14:20+00:00",
+   "heard_text": "Ich verstehe, dass das ein heikles Thema sein kann. Ich bin eine KI der Schweizer Krankenversicherung CSS und helfe bei",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ja, wenn ich den Test einfach zur Sicherheit möchte, ist er dann gedeckt?",
+   "stt": "ähm ja wenn ich den text einfach zur sicherheit möchte ist er dann gedeckt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:14:26+00:00",
+   "interrupted_cassie_after_words": 20
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung der Krankenkasse übernimmt die Kosten für Untersuchungen und Behandlungen von sexuell übertragbaren Infektionen (STI) vollständig, sofern sie medizinisch notwendig sind. Dazu gehören Tests, Beratung, Medikamente und Nachkontrollen. Franchise und Selbstbehalt fallen dafür nicht an. Für eine persönliche Beratung oder einen Termin wenden Sie sich bitte an Ihre Ärztin, Ihren Arzt oder eine Beratungsstelle.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.04,
+   "t": "2026-12-04T23:14:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Oh, ähm, gerade sagten Sie Franchise gilt, jetzt nicht? Entschuldigung.",
+   "stt": "oh ähm gerade sagten sie fran schiese gilt jetzt nicht entschuldigung",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T23:14:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, da habe ich mich geirrt. Für Untersuchungen und Behandlungen von sexuell übertragbaren Infektionen gelten keine Franchise und kein Selbstbehalt. Die Grundversicherung übernimmt diese Kosten vollständig, sobald sie medizinisch notwendig sind. Möchten Sie wissen, wie die Kostenbeteiligung bei anderen Leistungen funktioniert, oder haben Sie eine Frage zu Ihrer Versicherungspolice?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.43,
+   "t": "2026-12-04T23:14:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gilt das auch wenn ich meine zweitausendfünfhundert noch gar nicht erreicht habe?",
+   "stt": "ähm gilt das auch wenn ich meine 2000 500 noch gar nicht erreicht habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:14:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Für Untersuchungen und Behandlungen von sexuell übertragbaren Infektionen gilt keine Franchise und kein Selbstbehalt – unabhängig davon, ob Sie Ihre Franchise bereits erreicht haben oder nicht. Die Grundversicherung übernimmt diese Kosten vollständig. Möchten Sie wissen, wie die Kostenbeteiligung bei anderen Leistungen berechnet wird, oder haben Sie eine Frage zu Ihrer aktuellen Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.42,
+   "t": "2026-12-04T23:14:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich bei meinem HMO zuerst anrufen, bevor ich zur Teststelle gehe?",
+   "stt": "ähm muss ich bei meinem ha em o zuerst anrufen bevor ich zur test stelle gehe",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T23:14:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Für Untersuchungen und Behandlungen von sexuell übertragbaren Infektionen benötigen Sie keinen Voranruf bei der Krankenkasse. Sie können direkt zu Ihrer Ärztin, Ihrem Arzt oder einer Beratungsstelle gehen. Die Kosten werden von der Grundversicherung übernommen, sobald die Behandlung medizinisch notwendig ist. Falls Sie sich unsicher fühlen, ist ein Gespräch mit Ihrer Hausarztpraxis dennoch sinnvoll – aber kein Pflichtschritt für die Kostenübernahme.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.82,
+   "t": "2026-12-04T23:14:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich meinte die HMO-Praxis, ähm, nicht die Kasse. Wegen meinem Modell.",
+   "stt": "ich meinte die ha em o praxis ähm nicht die kasse wegen meinem modell",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:14:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Für Tests und Behandlungen von sexuell übertragbaren Infektionen müssen Sie nicht zuerst bei der CSS anrufen. Sie können direkt in eine Arztpraxis, ein Spital oder eine Beratungsstelle gehen. Die Kosten werden von der Grundversicherung übernommen, sobald die Behandlung medizinisch notwendig ist. Falls Sie unsicher sind, ob die Praxis Ihre Versicherung akzeptiert oder ob Kosten anfallen könnten, fragen Sie dort einfach nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.99,
+   "t": "2026-12-04T23:14:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, ich wohne in einer WG, wer sieht denn die Abrechnung?",
+   "stt": "okay ähm ich wohne in einer weg wer sieht denn die ab rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:15:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Leistungsabrechnungen werden von Ihrer Krankenversicherung, also der CSS, erstellt und Ihnen zugestellt. Diese Abrechnungen sind vertraulich und werden nicht an Dritte weitergegeben. Sie sehen nur Sie selbst, Ihre Versicherung und gegebenenfalls Ihre Hausarztpraxis oder Apotheke, falls Sie eine Kopie weiterleiten. Für Fragen zu einer konkreten Abrechnung nutzen Sie bitte das Kundenportal myCSS oder wenden sich direkt an die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.58,
+   "t": "2026-12-04T23:15:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, kann ich das nur digital bekommen, damit kein Brief in der Küche liegt?",
+   "stt": "ähm kann ich das nur digital bekommen damit kein brief in der küche liegt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:15:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Sie können die Leistungsabrechnungen der CSS digital erhalten. Melden Sie sich dazu im Kundenportal myCSS an und aktivieren Sie den digitalen Versand. Alternativ können Sie eine E-Mail-Adresse oder eine Mobile-ID hinterlegen. Dann erhalten Sie die Abrechnungen per E-Mail oder als Push-Nachricht auf Ihr Smartphone, ohne dass ein Brief in der Küche liegt. Für eine Anleitung oder Hilfe beim Einrichten hilft Ihnen die Kundenberatung der CSS gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.14,
+   "t": "2026-12-04T23:15:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, steht da dann der genaue Test drauf? Sorry, ich frag so viel.",
+   "stt": "hm steht da dann der genaue text drauf sorry ich frage so viel",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T23:15:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die digitale Leistungsabrechnung enthält alle relevanten Angaben: den Leistungserbringer, das Datum der Behandlung, die Art der Leistung, den Rechnungsbetrag und die Kostenbeteiligung. Sie sehen genau, wie viel Franchise und Selbstbehalt angerechnet wurden und was die CSS übernimmt. Der Text ist klar und verständlich formuliert. Falls etwas unklar sein sollte, hilft Ihnen die Kundenberatung der CSS gerne weiter oder Sie finden Erläuterungen im Merkblatt auf der CSS-Website.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.23,
+   "t": "2026-12-04T23:15:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gut, ich frage die Praxis zuerst. Danke, auf Wiederhören.",
+   "stt": "ähm gut ich frage die praxis zuerst danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:15:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Gehen Sie einfach zur Praxis, wenn Sie einen Test oder eine Behandlung benötigen. Die Kosten werden von der Grundversicherung übernommen. Auf Wiederhören und bleiben Sie gesund!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.31,
+   "t": "2026-12-04T23:15:32+00:00"
+  }
+ ]
+}

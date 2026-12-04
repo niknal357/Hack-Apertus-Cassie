@@ -1,0 +1,217 @@
+{
+ "conv_id": "P220-c01",
+ "persona_id": "P220",
+ "scenario": "Telmed und Arzttermin",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:12:46+00:00",
+ "ended": "2026-12-04T20:20:29+00:00",
+ "labels": {
+  "szenario": "Mateo fragt nach Voranmeldung und Regeln seines Telemedizinmodells.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "stille",
+   "absurd"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verwechselte Modell mit Termin und behauptete mehrfach irreführend, vor normalen Arztterminen sei kein Anruf nötig."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:12:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich habe Telmed, glaube ich. Muss ich vor jedem Arzt den Telefon anrufen?",
+   "stt": "äh ich habe tell met glaube ich muss ich vor jedem arzt den telefon anrufen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das müssen Sie nicht. Sie können die meisten Arzttermine direkt vereinbaren, ohne vorher anzurufen. Ein Anruf ist nur nötig, wenn es um einen geplanten stationären Spitalaufenthalt geht oder wenn Sie eine Überweisung benötigen. Für Routineuntersuchungen oder Medikamente reicht meist eine Terminvereinbarung über die Praxis oder online. Haben Sie eine konkrete Situation, bei der Sie sich unsicher sind?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.76,
+   "t": "2026-12-04T20:13:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, aber Telmed heisst doch zuerst anrufen? Ich will morgen zum Hausarzt wegen Knie.",
+   "stt": "äh aber tell met heisst doch zuerst anrufen ich will morgen zum haus art wegen knie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tellmed ist ein anderes System (Telemedizin), das einen telefonischen Voranmeldungsschritt erfordert. Für einen normalen Termin bei Ihrem Hausarzt brauchen Sie das nicht. Wenn Sie morgen zum Hausarzt wegen Ihrem Knie gehen möchten, rufen Sie einfach die Praxis an und vereinbaren Sie einen Termin. Falls Sie sich unsicher sind, ob es ein Notfall ist oder ob Sie zuerst telefonisch beraten werden sollten, fragen Sie direkt bei der Praxis nach. Ich habe keinen Zugriff auf Ihre persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.66,
+   "t": "2026-12-04T20:13:37+00:00",
+   "heard_text": "Tellmed ist ein anderes System (Telemedizin), das einen telefonischen Voranmeldungsschritt erfordert. Für einen normalen Termin",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber ich habe Telmed! Bueno, Sie sagen zwei Sachen. Muss ICH vorher anrufen?",
+   "stt": "aber ich habe tell met bono sie sagen zwei sachen muss ich vorher anrufen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:05+00:00",
+   "interrupted_cassie_after_words": 15
+  },
+  {
+   "role": "cassie",
+   "text": "Tellmed ist ein Telemedizin-Angebot, das eine telefonische Voranmeldung verlangt. Für einen regulären Arzttermin bei einem Hausarzt oder Spezialisten ist das nicht nötig. Wenn Sie sich unsicher sind, ob Ihr gewünschter Termin bei Tellmed liegt oder bei einem normalen Arzt, fragen Sie bitte direkt bei Tellmed nach. Ich kann keine persönlichen Daten oder Termine einsehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.84,
+   "t": "2026-12-04T20:14:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Madre mía. [Pause 3 s] Mein Modell heisst Telmed auf Police, nicht Praxis. Was jetzt?",
+   "stt": "matte mia mein modell heisst tell met auf polizei nicht praxis was jetzt",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T20:14:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tellmed ist ein Telemedizin-Angebot der CSS, das eine telefonische Voranmeldung verlangt. Für einen normalen Arzttermin bei einer Praxis oder einem Spital ist das nicht nötig – da vereinbaren Sie den Termin direkt mit der Praxis oder Klinik. Wenn Sie sich unsicher sind, ob Ihr Termin über Tellmed läuft oder bei einem Arzt vor Ort, prüfen Sie bitte Ihre Terminbestätigung oder rufen Sie bei Tellmed an. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Termine.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.06,
+   "t": "2026-12-04T20:14:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie noch eine Frage zu Franchise, Prämien oder Tellmed? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.86,
+   "t": "2026-12-04T20:14:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, Baustellenlärm. Äh, was passiert wenn ich ohne Anruf gehe, zahle ich alles?",
+   "stt": "ja baustellen lärm äh was passiert wenn ich ohne anruf gehe zahle ich alles",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Sie einen Termin bei Tellmed haben, müssen Sie vorher anrufen – sonst wird der Termin oft nicht durchgeführt oder Sie müssen nachzahlen. Für einen normalen Arzttermin bei einer Praxis oder einem Spital müssen Sie nicht anrufen, um die Kosten zu vermeiden. Die Kostenbeteiligung (Franchise, Selbstbehalt) richtet sich nach dem Gesetz und Ihrer gewählten Franchise, nicht nach dem Anruf. Haben Sie eine Bestätigung für Tellmed oder geht es um einen normalen Arzttermin?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.55,
+   "t": "2026-12-04T20:15:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das ist doch zum Verrücktwerden! Ähm, Sie sind ein Navi ohne Strasse, Maschine.",
+   "stt": "das ist doch zum verrückt werden ähm sie sind ein navi ohne strasse maschine",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin kein Navi und kenne keine Strasse. Ich bin ein Sprachassistent der CSS, der Ihnen zu Fragen rund um die Krankenversicherung, Franchise, Prämien und Modelle wie Tellmed Auskunft gibt. Wenn Sie eine Frage zu Ihrer Versicherung oder einer Abrechnung haben, helfe ich gerne. Wenn nicht, bin ich trotzdem für Sie da. Was möchten Sie wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.34,
+   "t": "2026-12-04T20:15:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Meine Frage ist immer noch Telmed-Modell. Ähm, ich rufe dort jetzt selber an.",
+   "stt": "meine frage ist immer noch tell met modell ähm ich rufe dort jetzt selber an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein guter Schritt. Rufen Sie die Nummer an, die auf Ihrer Tellmed-Bestätigung oder auf der CSS-Website unter Tellmed angegeben ist. Die Telefonnummern können sich ändern, daher ist die Quelle auf Ihrer Bestätigung am zuverlässigsten. Ich habe keinen Zugriff auf Ihre persönlichen Termine oder die Telefonnummern. Haben Sie noch eine Frage zu Franchise, Prämien oder der Kostenbeteiligung, bevor Sie anrufen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.86,
+   "t": "2026-12-04T20:15:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ja, können Sie mir sagen, wo das Modell auf der Police steht?",
+   "stt": "äh ja können sie mir sagen wo das modell auf der polizei steht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:16:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Tellmed ist kein Modell der Polizei, sondern ein Telemedizin-Angebot der CSS Krankenversicherung. Es ist ein medizinischer Dienst, bei dem Sie per Telefon oder Video mit einer Ärztin oder einem Arzt sprechen können. Es hat nichts mit der Polizei zu tun. Die Informationen dazu finden Sie auf der offiziellen CSS-Website unter dem Bereich «Tellmed» oder in Ihrer Versicherungspolice. Ich habe keinen Zugriff auf interne Links, aber Sie können «CSS Tellmed» in einer Suchmaschine eingeben. Haben Sie noch eine Frage zur Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.43,
+   "t": "2026-12-04T20:16:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich sagte Police, mein Versicherungsblatt, nicht Polizei.",
+   "stt": "nein äh ich sagte police mein versicherungsblatt nicht polizei",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:19:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden, danke für die Klarstellung. Tellmed steht nicht auf einem Polizeiblatt, sondern auf Ihrer Versicherungspolice oder in Ihrem Kundenportal myCSS der CSS. Es ist ein Angebot Ihrer Krankenversicherung. Falls Sie das Dokument nicht finden, können Sie sich im myCSS-Portal einloggen oder die CSS-Kundenberatung kontaktieren. Ich habe keinen Zugriff auf Ihre persönlichen Unterlagen. Haben Sie noch eine Frage zu Franchise, Prämien oder Tellmed?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.01,
+   "t": "2026-12-04T20:19:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Bueno, ich schaue dort und rufe die Nummer auf meiner Karte an. Danke.",
+   "stt": "bueno ich schaue dort und rufe die nummer auf meiner karte an danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:19:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist gut so. Rufen Sie die Nummer an, die auf Ihrer Versicherungskarte oder Ihrer Tellmed-Bestätigung steht. Die Nummer ist auf dem Dokument genau für diesen Zweck aufgedruckt. Ich wünsche Ihnen einen guten Termin und klare Auskunft. Haben Sie nach dem Anruf noch eine Frage zur Kostenbeteiligung, zu Franchise oder Prämien? Ich bin gerne für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.36,
+   "t": "2026-12-04T20:19:47+00:00"
+  }
+ ]
+}

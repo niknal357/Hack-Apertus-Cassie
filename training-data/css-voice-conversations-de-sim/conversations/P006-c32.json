@@ -1,0 +1,230 @@
+{
+ "conv_id": "P006-c32",
+ "persona_id": "P006",
+ "scenario": "Lena möchte wissen, ob ein Hörgerät und Batterien von der Grundversicherung bezahlt werden",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:16:34+00:00",
+ "ended": "2026-12-04T23:18:13+00:00",
+ "labels": {
+  "szenario": "Lena erkundigt sich nach Hörgerätefinanzierung, IV und Hausarztmodell.",
+  "edge_cases": [
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Erfindet jährliche Grundversicherungsbeträge und behauptet widersprüchlich, es gebe keine fixe IV-Pauschale; gibt pauschal direkten Facharztzugang trotz Hausarztmodell an."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:16:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich höre schlecht und ein Hörgerät kostet mega viel. Zahlt die Grundversicherung da etwas?",
+   "stt": "ähm ich höre schlecht und ein hör gerät kostet mega viel zahlt die grund versicherung da etwas",
+   "pause_before_s": 0.0,
+   "noise": "Bus fährt vorbei",
+   "t": "2026-12-04T23:16:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung übernimmt ein einfaches, medizinisch notwendiges Hörgerät. Der Beitrag hängt von der Art und dem Modell ab. Für ein einfaches Gerät gibt es einen Pauschalbeitrag von aktuell 700 Franken pro Ohr, maximal 1'400 Franken pro Jahr. Für aufwändigere Geräte wird der Beitrag individuell berechnet. Prüfen Sie die Details in Ihrer Police oder fragen Sie direkt bei Ihrer CSS-Agentur nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.82,
+   "t": "2026-12-04T23:16:42+00:00",
+   "heard_text": "Grüezi. Die Grundversicherung übernimmt ein einfaches, medizinisch notwendiges Hörgerät.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, jährlich? Meine Kollegin sagt, man muss zuerst zur IV, stimmt das?",
+   "stt": "moment äh jährlich meine kollegin sagt man muss zuerst zur ei weh stimmt das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:16:47+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für ein Hörgerät musst du zuerst zur Eidgenössischen Invalidenversicherung (IV) gehen. Die IV prüft den Anspruch und übernimmt einen Teil der Kosten. Erst danach kann die Krankenversicherung einen Restbetrag übernehmen, falls medizinisch notwendig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.35,
+   "t": "2026-12-04T23:16:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, was muss ich denn als Erstes machen, einfach so ein Formular suchen?",
+   "stt": "äh was muss ich denn als erstes machen einfach so ein formular suchen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:16:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Als erstes suchst du auf der Website der IV-Stelle deines Kantons nach einem Gesuchsformular für ein Hörgerät. Du findest es meist unter \"Hilfsmittel\" oder \"Gesuche\". Du kannst auch direkt bei der IV-Stelle deines Wohnkantons anrufen und nach dem Formular fragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.33,
+   "t": "2026-12-04T23:16:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, muss ich vorher zu einem Ohrenarzt? Ich habe das Hausarztmodell.",
+   "stt": "und äh muss ich vorher zu einem ohren art ich habe das haus art modell",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:16:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für das Gesuch bei der IV musst du dich zuerst von einer Fachperson untersuchen lassen. Das kann ein Hals-Nasen-Ohren-Arzt (HNO) oder eine entsprechende Fachperson sein. Diese stellt fest, ob ein medizinischer Bedarf besteht und welche Art von Hörgerät nötig ist. Erst mit diesem Bericht kannst du das Gesuch bei der IV einreichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.55,
+   "t": "2026-12-04T23:17:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja aber äh, brauche ich die Überweisung von meiner Hausärztin wegen dem Modell?",
+   "stt": "ja aber äh brauche ich die über weisung von meiner haus ärztin wegen dem modell",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:17:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für das IV-Gesuch ist der Bericht eines Facharztes für Ohren (HNO) oder einer entsprechend qualifizierten Fachperson erforderlich. Der Bericht deiner Hausärztin reicht dafür in der Regel nicht aus. Lass dich also von einem HNO-Arzt untersuchen und mit dem entsprechenden Bericht bei der IV-Stelle deines Kantons anmelden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.61,
+   "t": "2026-12-04T23:17:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ob ich zuerst zur Hausärztin muss, bevor ich den Spezialisten besuche?",
+   "stt": "nein äh ob ich zuerst zur haus ärztin muss bevor ich den spezial isten besuche",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:17:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das ist nicht nötig. Du kannst direkt zum Hals-Nasen-Ohren-Arzt (HNO) gehen. Deine Hausärztin muss dich nicht zuerst überweisen. Der HNO-Arzt kann dich untersuchen und den Bericht für die IV ausstellen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.08,
+   "t": "2026-12-04T23:17:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, auch im Hausarztmodell? Ich will keine Rechnung kassieren, weil ich die Regel verletzt habe.",
+   "stt": "hm auch im haus art modell ich will keine rechnung kassieren weil ich die regel verletzt habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:17:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann keine verbindliche Auskunft zu deinem konkreten Vertrag geben. Bitte wende dich für eine korrekte Abrechnung direkt an deine Krankenversicherung CSS oder nutze das Kundenportal myCSS. Ich habe keinen Zugriff auf persönliche Daten oder Verträge.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.65,
+   "t": "2026-12-04T23:17:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, okay, die Batterien fürs Gerät, zahlt die IV die auch oder muss ich sparen?",
+   "stt": "äh okay die batterie für das gerät zahlt die ei weh die auch oder muss ich sparen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:17:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Invalidenversicherung (IV) übernimmt die Kosten für das Gerät und die wesentlichen Zubehörteile, wie zum Beispiel Batterien für ein Jahr. Danach musst du die Kosten für Ersatzbatterien und Zubehör in der Regel selbst tragen. Prüfe dies aber genau in deinem IV-Bescheid oder frage direkt bei der IV-Stelle nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.05,
+   "t": "2026-12-04T23:17:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, wenn das kaputtgeht, gibt es für Reparaturen extra Geld oder ist das alles in der Pauschale?",
+   "stt": "und äh wenn das kaputt geht gibt es für reparaturen extra geld oder ist das alles in der pauschale",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:17:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die IV übernimmt in der Regel die Kosten für eine Reparatur, wenn das Gerät defekt ist und eine Reparatur sinnvoll und wirtschaftlich ist. Es gibt jedoch keine unbegrenzte Pauschale für alle Reparaturen. Die IV prüft jeden Reparaturfall einzeln. Für Verschleiss oder unsachgemässe Behandlung musst du unter Umständen selbst aufkommen. Genauere Infos findest du im IV-Bescheid oder bei deiner IV-Stelle.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.41,
+   "t": "2026-12-04T23:17:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und wenn ich nur ein Ohr versorgen lasse, kriege ich dann weniger als bei beiden?",
+   "stt": "ähm und wenn ich nur ein ohr versorgen lasse kriege ich dann weniger als bei beiden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:17:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn du nur ein Ohr versorgen lässt, erhältst du in der Regel die Hälfte der Kosten für ein Gerät für zwei Ohren. Die IV übernimmt die Kosten für die medizinisch notwendige Versorgung, aber bei einseitiger Versorgung wird der Anspruch entsprechend gekürzt. Prüfe dies genau in deinem IV-Bescheid oder frage direkt bei der IV-Stelle deines Kantons nach, da es auf die medizinische Indikation ankommt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.76,
+   "t": "2026-12-04T23:17:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, ist es eine feste Pauschale oder zahlen die die Hälfte des Preises?",
+   "stt": "also äh ist es eine feste pauschale oder zahlen die die hälfte des preises",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:17:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Es gibt keine fixe Pauschale, die für alle gilt. Die IV übernimmt die Kosten für das medizinisch notwendige Hilfsmittel. Bei einseitiger Versorgung wird der Anspruch auf die Hälfte der Kosten für ein Gerät für beide Ohren gekürzt. Der exakte Betrag hängt vom Modell, den Tarifen und deinem individuellen Fall ab. Die IV-Stelle berechnet den Beitrag anhand ihrer Richtlinien und der Kostenvoranschläge.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.63,
+   "t": "2026-12-04T23:17:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, das frage ich lieber direkt die IV und die CSS wegen der Hausarztregel. Tschüss.",
+   "stt": "äh das frage ich lieber direkt die ei weh und die c s s wegen der haus art regel tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:18:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein guter Entscheid. Die IV-Stelle und die CSS können dir genau sagen, was in deinem Fall gilt. Ich habe keinen Zugriff auf deine persönlichen Daten oder Verträge. Wenn du Fragen zu allgemeinen Themen hast, bin ich gerne für dich da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.18,
+   "t": "2026-12-04T23:18:05+00:00"
+  }
+ ]
+}

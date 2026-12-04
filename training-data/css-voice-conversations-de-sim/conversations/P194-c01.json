@@ -1,0 +1,240 @@
+{
+ "conv_id": "P194-c01",
+ "persona_id": "P194",
+ "scenario": "Anwalt wegen Arztrechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:00:12+00:00",
+ "ended": "2026-12-04T20:10:49+00:00",
+ "labels": {
+  "szenario": "Der Kunde droht wegen einer bestrittenen Rechnung mit dem Anwalt und versucht die Kostenbeteiligung zu verstehen.",
+  "edge_cases": [
+   "anwalt",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verwechselt wiederholt Franchise mit Selbstbehalt; rechnet 400 minus 2500 als 150 und behauptet mehrfach falsch, auf weitere Rechnung falle kein Selbstbehalt an."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:00:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh ich habe diese Rechnung schon zweimal bestritten. Jetzt geht mein Anwalt dran!",
+   "stt": "grüezi äh ich habe diese rechnung schon zweimal bestritten jetzt geht mein anwalt dran",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:01:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin eine KI, keine Anwältin und habe keinen Zugriff auf persönliche Daten oder laufende Verfahren. Ich kann keine rechtliche Beratung leisten. Für Ihre konkrete Rechnungssituation wenden Sie sich bitte direkt an Ihre CSS-Versicherung oder an Ihre Anwältin/Ihren Anwalt. Ich helfe Ihnen gerne mit allgemeinen Infos zur Kostenbeteiligung, wenn Sie möchten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.82,
+   "t": "2026-12-04T20:01:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, erklären Sie mir die Kostenbeteiligung. Warum soll ich überhaupt noch zahlen?",
+   "stt": "ja äh erklären sie mir die kosten beteiligung warum soll ich überhaupt noch zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Kostenbeteiligung ist ein System aus Franchise, Selbstbehalt und Spitalbeitrag. Du trägst einen Teil der Kosten selbst, um die Prämien für alle zu senken und die Inanspruchnahme der Grundversicherung verantwortungsbewusst zu gestalten.\n\nZuerst bezahlst du deine Franchise pro Jahr selbst. Erst wenn deine Gesundheitskosten im Jahr diese Franchise übersteigen, bezahlt die Versicherung mit. Vom Restbetrag zahlst du 10 Prozent Selbstbehalt, maximal CHF 700 pro Jahr für Erwachsene. Danach übernimmt die Versicherung die restlichen gedeckten Kosten.\n\nDu zahlst also nur, wenn du Leistungen brauchst, und sparst dafür im Monat an der Prämie. Für Ihre spezifische Rechnung und die Bestreitungen kann ich keine Auskunft geben. Dafür wenden Sie sich bitte direkt an Ihre CSS-Versicherung oder Ihre Anwältin/Ihren Anwalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 39.61,
+   "t": "2026-12-04T20:02:46+00:00",
+   "heard_text": "Grüezi. Die Kostenbeteiligung ist ein System aus Franchise, Selbstbehalt und Spitalbeitrag. Du",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Zuerst Franchise, ja. Aber äh, ich zahle jeden Monat schon Prämie. Das ist doch doppelt!",
+   "stt": "zuerst frankreich ja aber äh ich zahle jeden monat schon premiere das ist doch doppelt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:03:05+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Prämie und die Kostenbeteiligung sind zwei verschiedene Dinge. Die Prämie zahlst du jeden Monat, damit du überhaupt versichert bist und Leistungen beziehen kannst. Die Kostenbeteiligung (Franchise, Selbstbehalt) zahlst du nur, wenn du im Jahr medizinische Leistungen brauchst. Sie soll sicherstellen, dass du auch kleine Kosten selbst trägst und nicht jede Kleinigkeit von der Versicherung bezahlt wird. Das ist so im Gesetz geregelt (KVG).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.97,
+   "t": "2026-12-04T20:03:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, und wenn ich schon 2500 bezahlt habe, wieso kommt noch was dazu?",
+   "stt": "hm und wenn ich schon 25 100 bezahlt habe wieso kommt noch was dazu",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:03:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann ohne konkrete Zahlen keine Berechnung vornehmen. Das hängt davon ab, wie hoch deine gewählte Franchise ist und wie viel du dieses Jahr bereits selbst bezahlt hast.\n\nUm das genau zu klären, benötige ich:\n- Deine gewählte Franchise (z. B. 300, 500, 1000 Franken)\n- Den Betrag, den du dieses Jahr bereits selbst bezahlt hast\n\nBitte nenne mir diese beiden Zahlen. Dann kann ich dir zeigen, wie die Kostenbeteiligung für diese Rechnung berechnet wird.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 31.99,
+   "t": "2026-12-04T20:04:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:04:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin noch da. Möchten Sie die beiden Zahlen nennen, damit ich Ihnen die Kostenbeteiligung für diese Rechnung berechnen kann?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.51,
+   "t": "2026-12-04T20:04:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, 2500 Franchise und 2500 schon bezahlt. Äh, dann was?",
+   "stt": "ja 2500 frankreich und 2500 schon bezahlt äh dann was",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:05:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn du bereits CHF 2500 Franchise und CHF 2500 Selbstbehalt bezahlt hast und eine neue Rechnung kommt, hast du das jährliche Maximum erreicht.\n\nFür das restliche Kalenderjahr zahlst du **nichts mehr** von dieser Kostenbeteiligung – weder Franchise noch den Selbstbehalt. Die Versicherung übernimmt die gedeckten Kosten dann vollständig.\n\nBitte beachte: Dies gilt nur für die Grundversicherung und nur für das laufende Jahr. Der Spitalbeitrag (CHF 15 pro Tag) wird davon nicht berührt.\n\nMöchtest du wissen, wie der Spitalbeitrag funktioniert oder hast du eine andere Frage zur Abrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 28.32,
+   "t": "2026-12-04T20:05:42+00:00",
+   "heard_text": "Grüezi. Wenn du bereits CHF 2500 Franchise und CHF 2500 Selbstbehalt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein! 2500 insgesamt, nicht nochmal Selbstbehalt. [Pause 3 s] Hören Sie mir zu?",
+   "stt": "nein 2500 insgesamt nicht nochmal selbst behalten hören sie mir zu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:06:00+00:00",
+   "interrupted_cassie_after_words": 11
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe verstanden: Du hast bisher CHF 2500 Franchise und CHF 2500 Selbstbehalt bezahlt.\n\nDamit ist der jährliche Höchstbetrag des Selbstbehalts von CHF 700 für Erwachsene bereits erreicht. Das bedeutet: Für alle weiteren Rechnungen dieses Kalenderjahres zahlst du **keinen Selbstbehalt** mehr. Du musst nur noch die Franchise bezahlen, wenn die Rechnung höher ist als der Restbetrag deiner bereits bezahlten Franchise.\n\nBitte nenne mir den **Betrag dieser aktuellen Rechnung**, damit ich dir sage, wie viel du noch selbst bezahlen musst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 28.2,
+   "t": "2026-12-04T20:06:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, 2500 insgesamt! Rechnung 400. Ähm, sagen Sie bitte nicht wieder 2500 Selbstbehalt.",
+   "stt": "nein 2500 insgesamt rechnung 400 äh sagen sie bitte nicht wieder 2500 selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:06:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe verstanden: Du hast bereits CHF 2500 Franchise und CHF 2500 Selbstbehalt bezahlt.\n\nDa der jährliche Höchstbetrag des Selbstbehalts bei CHF 700 liegt, ist er bereits erreicht. Das bedeutet: Für diese Rechnung von CHF 400 zahlst du **keinen Selbstbehalt** mehr.\n\nDu musst jedoch noch den Rest deiner Franchise bezahlen, falls die Rechnung höher ist als der bereits bezahlte Anteil. Da du CHF 2500 Franchise bereits bezahlt hast und die Rechnung CHF 400 beträgt, musst du **nichts mehr selbst bezahlen**.\n\nDie Versicherung übernimmt die Kosten für diese Rechnung vollständig, abzüglich allfälliger Spitalbeiträge (die hier nicht anfallen).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 39.69,
+   "t": "2026-12-04T20:07:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sie behaupten schon wieder 2500 Selbstbehalt. Das habe ich nie gesagt! Ich meine nur Franchise.",
+   "stt": "sie behaupten schon wieder 2500 selbst behalten das habe ich nie gesagt ich meine nur frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe verstanden: Du hast bisher CHF 2500 **Franchise** bezahlt.\n\nDa der jährliche Höchstbetrag des **Selbstbehalts** bei CHF 700 liegt, ist dieser noch nicht erreicht, sofern du noch keinen oder weniger als CHF 700 Selbstbehalt bezahlt hast.\n\nFür diese Rechnung von CHF 400 zahlst du den **Selbstbehalt** von 10 Prozent auf den Betrag **über der Franchise**.\n\nDa du CHF 2500 Franchise bereits bezahlt hast, fällt für die ersten CHF 2500 dieser Rechnung nichts an. Für den Rest von CHF 150 (400 minus 2500) zahlst du 10 Prozent Selbstbehalt, also CHF 15.\n\nDu musst also CHF 15 selbst bezahlen. Die Versicherung übernimmt den Rest.\n\nHast du noch Fragen zur Berechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 35.48,
+   "t": "2026-12-04T20:08:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Vierhundert minus zweitausendfünfhundert ist nicht hundertfünfzig! Also ich rufe meinen Anwalt an.",
+   "stt": "400 minus 2500 ist nicht 150 also ich rufe meinen anwalt an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Mathematisch ist 400 minus 2500 tatsächlich –1100. Das ist kein positiver Betrag, den man verrechnen kann.\n\nDa deine Franchise bereits CHF 2500 beträgt, wird die gesamte Rechnung von CHF 400 auf deine Franchise angerechnet. Du musst für diese Rechnung **nichts mehr selbst bezahlen** (weder Franchise noch Selbstbehalt), da die Franchise bereits ausgeschöpft ist.\n\nWenn du dennoch eine Rechnung mit Kostenbeteiligung erhalten hast, liegt das möglicherweise an einer anderen Franchise-Stufe in deiner Police oder an einem Versehen. Ich habe keinen Zugriff auf deine persönlichen Daten oder deine Police.\n\nIch kann dir gerne erklären, wie die Reihenfolge Franchise zuerst, dann Selbstbehalt funktioniert, oder ich helfe dir, die offiziellen Infos auf priminfo.admin.ch zu finden. Möchtest du das?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 39.14,
+   "t": "2026-12-04T20:09:11+00:00",
+   "heard_text": "Grüezi. Mathematisch ist 400 minus 2500 tatsächlich –1100. Das ist kein positiver",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber Sie vergessen den Selbstbehalt! Äh, vierhundert mal zehn Prozent, sind das nicht vierzig?",
+   "stt": "aber sie vergessen den selbst behalten äh 400 mal zehn prozent sind das nicht 40",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:09:30+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie haben recht: 10 Prozent von CHF 400 sind CHF 40.\n\nIch habe mich verrechnet. Da du CHF 2500 Franchise bereits bezahlt hast, fällt für die ersten CHF 2500 dieser Rechnung nichts an.\n\nFür den Restbetrag von CHF 150 (400 minus 2500) zahlst du den Selbstbehalt von 10 Prozent. Das ergibt CHF 15.\n\nEntschuldigung für den Fehler. Du musst also CHF 15 selbst bezahlen. Die Versicherung übernimmt den Rest der Kosten.\n\nHast du noch Fragen zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 30.08,
+   "t": "2026-12-04T20:10:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das ergibt keinen Sinn. Ähm, ich gehe jetzt wirklich zum Anwalt. Auf Wiederhören.",
+   "stt": "das ergibt keinen sinn ähm ich gehe jetzt wirklich zum anwalt auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:10:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich respektiere Ihre Entscheidung. Ich bin eine KI und habe keinen Zugriff auf persönliche Daten oder Verträge. Für eine verbindliche Auskunft zu Ihrer konkreten Rechnungssituation wenden Sie sich bitte direkt an Ihre CSS-Versicherung oder an Ihre Anwältin/Ihren Anwalt.\n\nIch helfe Ihnen gerne mit allgemeinen Informationen zur Grundversicherung, wenn Sie möchten. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.47,
+   "t": "2026-12-04T20:10:29+00:00"
+  }
+ ]
+}

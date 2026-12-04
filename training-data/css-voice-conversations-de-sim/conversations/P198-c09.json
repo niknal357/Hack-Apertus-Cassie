@@ -1,0 +1,133 @@
+{
+ "conv_id": "P198-c09",
+ "persona_id": "P198",
+ "scenario": "Arztrechnung bei lauter Strasse",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:13:36+00:00",
+ "ended": "2026-12-04T20:15:19+00:00",
+ "labels": {
+  "szenario": "Arztrechnung und Selbstbehalt",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stt_fachwort",
+   "pause",
+   "lärm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Falsche erste Berechnung; korrigiert nach Nachfrage, berücksichtigt vorherige Rechnungen zuletzt nicht."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:13:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, ähm, ich habe eine Rechnung über dreihundertzwanzig Franken. Wie viel zahle ich bei Franchise dreihundert?",
+   "stt": "grüezi ähm ich habe eine rechnung über 320 franken wie viel zahle ich bei frankreich 1300",
+   "pause_before_s": 0.0,
+   "noise": "Verkehr und Stimmen im Hintergrund",
+   "t": "2026-12-04T20:13:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von 320 Franken und einer Franchise von 1300 Franken zahlst du nichts selbst, da die Rechnung unter deiner Franchise liegt. Die Versicherung übernimmt die Kosten vollständig. Die Franchise gilt pro Kalenderjahr und beginnt am 1. Januar bei null. Quelle: BAG / CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.47,
+   "t": "2026-12-04T20:13:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, ich sagte dreihundert Franchise, nicht dreizehnhundert. [Pause 3 s] Verstehen Sie mich?",
+   "stt": "moment ich sagte 300 frankreich nicht 1300 verstehen sie mich",
+   "pause_before_s": 0.0,
+   "noise": "Verkehr und Stimmen im Hintergrund",
+   "t": "2026-12-04T20:14:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Bei einer Rechnung von 320 Franken und einer Franchise von 300 Franken zahlst du 320 Franken minus 300 Franken Franchise, also 20 Franken Selbstbehalt. Die Versicherung übernimmt den Rest. Quelle: BAG / CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.16,
+   "t": "2026-12-04T20:14:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, aber zwanzig Franken Selbstbehalt? Sind das nicht zehn Prozent von zwanzig?",
+   "stt": "hm aber 20 franken selbst behalten sind das nicht zehn prozent von 20",
+   "pause_before_s": 0.0,
+   "noise": "Radio und Stimmen",
+   "t": "2026-12-04T20:14:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Von den 20 Franken, die über deiner Franchise liegen, zahlst du 10 Prozent selbst. Das sind 2 Franken Selbstbehalt. Die restlichen 18 Franken übernimmt die Versicherung. Quelle: BAG.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.43,
+   "t": "2026-12-04T20:14:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, dann zahle ich dreihundert und zwei, also dreihundertzwei zusammen?",
+   "stt": "aha dann zahle ich 300 und zwei also 302 zusammen",
+   "pause_before_s": 0.0,
+   "noise": "Radio und Stimmen",
+   "t": "2026-12-04T20:14:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Bei einer Rechnung von 320 Franken und einer Franchise von 300 Franken zahlst du insgesamt 302 Franken. Das sind 300 Franken Franchise plus 2 Franken Selbstbehalt (10 Prozent von 20 Franken). Quelle: BAG / CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.47,
+   "t": "2026-12-04T20:14:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, danke. Ähm, das gilt nur wenn dieses Jahr noch keine Rechnung war, oder?",
+   "stt": "gut danke ähm das gilt nur wenn dieses jahr noch keine rechnung war oder",
+   "pause_before_s": 0.0,
+   "noise": "Radio und Stimmen",
+   "t": "2026-12-04T20:14:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Das gilt unabhängig davon, ob du dieses Jahr schon andere Rechnungen hattest. Die Franchise wird pro Kalenderjahr nur einmal verbraucht. Sobald du die Franchise erreicht hast, zahlst du für jede weitere Rechnung des Jahres noch 10 Prozent Selbstbehalt – bis zum jährlichen Höchstbetrag von 700 Franken (Erwachsene). Quelle: BAG.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.62,
+   "t": "2026-12-04T20:14:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich prüfe die Abrechnung lieber selbst. Danke und auf Wiederhören.",
+   "stt": "hm ich prüfe die abrechnung lieber selbst danke und auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.28,
+   "t": "2026-12-04T20:15:04+00:00"
+  }
+ ]
+}

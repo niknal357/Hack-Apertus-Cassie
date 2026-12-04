@@ -1,0 +1,205 @@
+{
+ "conv_id": "P099-c08",
+ "persona_id": "P099",
+ "scenario": "Rechnung für Medikamente nach Jahreswechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:41:44+00:00",
+ "ended": "2026-12-04T19:43:02+00:00",
+ "labels": {
+  "szenario": "Ernst fragt nach Medikamentenbezug über den Jahreswechsel und versteht die Franchise als Guthaben.",
+  "edge_cases": [
+   "ausschweifend",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet zunächst falsch, Kosten unter der Franchise seien nicht zu zahlen, und korrigiert sich erst nach Nachfrage; nennt Franchise irreführend Selbstbehalt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:41:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich hab im Dezember die Medikamente geholt, und dann kam die Rechnung erst jetzt im Januar. [Pause 3 s] Meine Frau meint, das gehöre zum alten Jahr, aber der Nachbar sagt etwas anderes. Welches Datum zählt?",
+   "stt": "äh ich hab im dezember die medikamente geholt dann kam die rechnung im januar meine frau meint altes jahr aber nachbar sagt was anderes welches datum",
+   "pause_before_s": 0.0,
+   "noise": "Radio, Festnetz knackt",
+   "t": "2026-12-04T19:41:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Zuordnung zu einem Jahr zählt das Datum der medizinischen Behandlung, nicht das Datum der Rechnung. Eine Behandlung im Dezember gehört zum alten Kalenderjahr, auch wenn die Rechnung erst im Januar kommt. Ihre Frau hat recht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.71,
+   "t": "2026-12-04T19:41:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm also bei den Medikamenten zählt der Tag, an dem ich sie abgeholt habe?",
+   "stt": "äh also bei den medikamenten zählt der tag wo ich sie abgeholt habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:41:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Für Franchise und Selbstbehalt zählt das Behandlungsdatum, also der Tag, an dem Sie die Medikamente abgeholt haben. Das ist im Dezember, also im alten Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.88,
+   "t": "2026-12-04T19:41:51+00:00",
+   "heard_text": "Genau. Für Franchise und Selbstbehalt zählt das",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Und äh wenn es im neuen Jahr wieder welche braucht, fängt die Franchise wieder neu an?",
+   "stt": "und wenn es im neuen jahr wieder welche braucht fängt die frankreich wieder an",
+   "pause_before_s": 0.0,
+   "noise": "Radio",
+   "t": "2026-12-04T19:41:56+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Die Franchise beginnt am 1. Januar jedes Kalenderjahres wieder bei null.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.9,
+   "t": "2026-12-04T19:41:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich dachte, das Geld vom letzten Jahr sei dann weg. Ich habe ja nicht alles gebraucht.",
+   "stt": "ich dachte das geld vom letzten jahr sei weg ich habe nicht alles gebraucht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:42:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein verbreitetes Missverständnis. Die Franchise wird nicht übertragen oder verfällt am Jahresende. Sie wird nicht zurückgezahlt, wenn du sie nicht voll ausgeschöpft hast. Im neuen Jahr startest du wieder bei null, egal wie viel du im Vorjahr bezahlt hast.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.08,
+   "t": "2026-12-04T19:42:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich habe also kein Konto, auf das ich diese dreihundert Franken einzahle?",
+   "stt": "äh ich habe also kein konto auf das ich diese 1300 franken einzahle",
+   "pause_before_s": 0.0,
+   "noise": "Knacken auf Leitung",
+   "t": "2026-12-04T19:42:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Franchise ist kein Sparkonto, auf das du Geld einzahlst. Es ist ein Selbstbehalt, den du selbst trägst, sobald deine Gesundheitskosten im Jahr die Höhe deiner gewählten Franchise überschreiten. Du zahlst sie nicht im Voraus ein.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.87,
+   "t": "2026-12-04T19:42:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh wenn ich nur hundert Franken Kosten habe, zahle ich die hundert?",
+   "stt": "also wenn ich nur 100 franken habe zahle ich die 100",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:42:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Franchise ist kein Betrag, den du im Voraus bezahlst. Sie ist ein Selbstbehalt, den du erst dann bezahlst, wenn deine Gesundheitskosten im laufenden Kalenderjahr deine gewählte Franchisehöhe überschreiten. Du zahlst sie nicht im Voraus ein.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.97,
+   "t": "2026-12-04T19:42:30+00:00",
+   "heard_text": "Nein. Die Franchise ist kein Betrag, den",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber ähm, ich muss doch die Rechnung bezahlen, auch wenn sie kleiner ist?",
+   "stt": "aber äh ich muss doch die rechnung bezahlen auch wenn sie kleiner ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:42:34+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist richtig. Du musst die Rechnung für die medizinische Leistung selbst bezahlen, bis du deine gewählte Franchise pro Kalenderjahr erreicht hast. Ist die Rechnung kleiner als deine Franchise, zahlst du den gesamten Betrag selbst. Erst wenn deine Kosten im Jahr zusammen die Franchise überschreiten, übernimmt die Versicherung einen Teil der weiteren Kosten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.92,
+   "t": "2026-12-04T19:42:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:42:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.06,
+   "t": "2026-12-04T19:42:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, ich überlege noch. [Pause 2 s] Ist das bei meiner Frau auch separat?",
+   "stt": "ja ich überlege noch ist das bei meiner frau auch separat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:42:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Jede versicherte Person hat ihre eigene Franchise und ihren eigenen Selbstbehalt. Das gilt für Ehepartner, Partnerinnen oder Familienmitglieder. Jeder trägt seine Kostenbeteiligung selbst, unabhängig vom anderen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.05,
+   "t": "2026-12-04T19:42:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich schau mit ihr die Abrechnung an. Danke und auf Wiederhören.",
+   "stt": "gut ich schau mit ihr die abrechnung an danke und auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:42:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Schauen Sie die Abrechnung gemeinsam durch. Wenn Sie Fragen zu einem konkreten Betrag haben, melden Sie sich jederzeit. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.16,
+   "t": "2026-12-04T19:42:56+00:00"
+  }
+ ]
+}

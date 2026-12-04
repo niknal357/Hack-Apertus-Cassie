@@ -270,8 +270,14 @@ What a host ships for the live voice: `css-voicebot.js` and its `chunk-*.js` fil
 
 Live, the element uses the voice session of the demo (`projects/voicebot-element/src/app/live/`, from `demo-one/frontend`): the microphone with the Silero speech detector (`@ricky0123/vad-web`, its model and runtime under `/assets/vad/` and `/assets/onnx/`), turn-taking, fillers, talking over the assistant. The look stays the element's:
 
+<<<<<<< HEAD
 - The service's spoken AI notice replaces the recorded welcome. A page opened directly asks for one tap first ("Zum Starten tippen"), because browsers allow the microphone and sound only after a press; opened from a button of the mockups it starts at once.
 - The captions show the words that are heard, as they are heard. The service sends each sentence's text and sound but not when a word falls, so the element looks at the sound (`live/word-times.ts`): no word appears during the silence at the start of a clip, the longest pauses are matched to the commas and full stops, and inside a phrase the words share the time by how long they take to say (a number counts as its spoken words). The greeting's captions are the dialect words of its sound (`spoken` in the `intro` message).
+=======
+- The service's spoken AI notice replaces the recorded welcome. A page opened directly asks for one tap first ("Zum Starten tippen", the one filled button of the screen), because browsers allow the microphone and sound only after a press; opened from a button of the mockups it starts at once.
+- Once the notice is over it is the customer's turn, and the screen says so, below the orb in its resting place: one quiet line ("Fragen Sie einfach, so wie Sie reden") and three first questions to press instead of saying one. The second names a deductible and a bill, so it is answered with a figure at once. They are offered until the first question, by voice or by a press, and not again in that conversation.
+- While the microphone hears the customer, the mute button wears a ring in the logo blue.
+>>>>>>> origin/main
 - The orb follows the microphone while the customer speaks and the voice while Cassie answers, stirs while she thinks, and rises when there is something to show below it.
 - Captions show two or three words at a time, in step with the voice. They carry Cassie's words only: what the customer said is never put on the screen ([`live/captions.ts`](projects/voicebot-element/src/app/live/captions.ts)). A word that is not her speech (the press that starts her, no microphone, no connection) is shown lower, below the orb, which then stays in the middle of the screen.
 - The backend's pictures become figures of the orb ([`live/cards.ts`](projects/voicebot-element/src/app/live/cards.ts), tested in `scripts/test-live.mjs`): the bill split (`cost_split`) as a split bar, `progress` as a meter, `flow` as a row with arrows, `key_facts` as an amount, a franchise comparison (`line_chart`) as the amount where it tips (none without that point). The sources (`sources` card) are one faint line in the bottom left corner, never more than one line; each name is a link to the page the source can be read on where the backend sends its `url`.
@@ -281,6 +287,7 @@ Live, the element uses the voice session of the demo (`projects/voicebot-element
 
 - The layouts were rebuilt from the public myCSS login page (`id.css.ch`) and a screenshot of the app's start screen. Sizes and colours were measured there; see [`css-brand-style-guide.md`](../../hackathon/partners/css/css-brand-style-guide.md).
 - The login fields are drawn, not real inputs. Nothing can be typed, stored or sent.
+- The third entry of the help panel, with its "New" mark, is our addition: the real panels have two entries.
 - The app's "Login" and "Register" buttons and its loading screen are our estimate: the real ones were not visible in our reference.
 - The welcome and the example stories are fixed examples. Answers to questions come from Apertus through the gen-ui demo server, or from its recorded answers in the showcase; the figures and amounts of an answer are worked out by the element.
 - On its own (`npm start`) the prototype has no speech recognition: the customer's words are typed and the microphone is not used. Served by the Java backend ([`src/voicebot-api`](../voicebot-api/README.md), started with the pipeline by `./start.sh`), the element talks for real (see [Live](#live-talking-for-real-with-the-voice-backend)).

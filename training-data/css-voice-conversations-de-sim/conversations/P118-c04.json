@@ -1,0 +1,133 @@
+{
+ "conv_id": "P118-c04",
+ "persona_id": "P118",
+ "scenario": "Unfall auf Arbeitsweg",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:46:34+00:00",
+ "ended": "2026-12-04T19:49:39+00:00",
+ "labels": {
+  "szenario": "Sturz auf Arbeitsweg bei sieben Wochenstunden",
+  "edge_cases": [
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Fälschlich kein UVG-Schutz auf Arbeitsweg unter acht Stunden; rät von Meldung ab."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:46:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, ich bin auf dem Arbeitsweg gestürzt. Ähm, ist das beruflich oder privat?",
+   "stt": "grüezi ich bin auf dem arbeitsweg gestürzt ähm ist das beruflich oder privat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Unterscheidung hängt davon ab, ob der Sturz während einer beruflichen Tätigkeit passiert ist oder auf dem Weg zwischen Wohnort und Arbeitsort. Für die Krankenversicherung ist entscheidend, ob die Behandlung in der Grundversicherung gedeckt ist – das ist sie bei Unfällen auf dem Arbeitsweg oder bei der Arbeit meistens. Für die Kostenbeteiligung (Franchise, Selbstbehalt) gilt das Gleiche wie bei jeder anderen medizinischen Behandlung. Möchten Sie wissen, wie die Kostenbeteiligung bei einer Behandlung nach einem Sturz berechnet wird, oder haben Sie eine andere Frage zur Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.68,
+   "t": "2026-12-04T19:46:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich arbeite nur sieben Stunden wöchentlich. Ist der Arbeitsweg trotzdem UVG?",
+   "stt": "ähm ich arbeite nur sieben stunden wöchentlich ist der arbeitsweg trotzdem uvg",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, der Weg von und zur Arbeit ist grundsätzlich versichert, egal wie viele Stunden Sie pro Woche arbeiten. Die Unfallversicherung (UVG) gilt für alle Arbeitnehmenden, die mindestens acht Stunden pro Woche bei einem Arbeitgeber tätig sind. Für Unfälle auf dem Arbeitsweg greift jedoch die Krankenversicherung (KVG), weil der UVG-Schutz nur während der Arbeitszeit und auf direktem Weg besteht. Die Kostenbeteiligung (Franchise, Selbstbehalt) wird wie bei jeder anderen medizinischen Behandlung berechnet. Möchten Sie wissen, wie die Kostenbeteiligung konkret funktioniert, oder haben Sie eine Frage zu einer bestimmten Rechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.55,
+   "t": "2026-12-04T19:47:26+00:00",
+   "heard_text": "Grüezi. Ja, der Weg von und zur Arbeit ist",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, ich lese, unter acht Stunden ist der Arbeitsweg ein Berufsunfall?",
+   "stt": "aber äh ich lese unter acht stunden ist der arbeitsweg ein berufsunfall",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:58+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig, wenn Sie weniger als acht Stunden pro Woche arbeiten, gilt der Weg von und zur Arbeit nicht als unfallversichert nach UVG. Die Behandlung eines Sturzes auf dem Arbeitsweg wird dann über die Krankenversicherung (Grundversicherung) abgerechnet. Franchise und Selbstbehalt kommen wie bei jeder anderen medizinischen Behandlung zur Anwendung. Möchten Sie wissen, wie die Kostenbeteiligung konkret berechnet wird, oder haben Sie eine andere Frage zur Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.13,
+   "t": "2026-12-04T19:48:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Oh. Ähm, also melde ich das besser trotzdem meiner Arbeitgeberin?",
+   "stt": "oh ähm also melde ich das besser trotzdem meiner arbeitgeberin",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das hängt davon ab, was Sie erreichen möchten. Da der Sturz nicht als Berufsunfall nach UVG gilt, ist eine Meldung an die Arbeitgeberin für die Unfallversicherung nicht zwingend nötig. Für die Krankenversicherung braucht Ihre Arbeitgeberin keine Information – die Rechnung wird direkt mit Ihrer Krankenkasse abgerechnet. Melden Sie den Vorfall dennoch, wenn Ihre Arbeitgeberin eine interne Dokumentationspflicht hat oder Sie eine Entschädigung für Arbeitsausfall erwarten (das ist jedoch meist Sache der Lohnfortzahlung im Krankheitsfall, geregelt im OR oder im Arbeitsvertrag). Möchten Sie wissen, wie die Kostenbeteiligung bei der Behandlung berechnet wird, oder haben Sie eine andere Frage zur Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.83,
+   "t": "2026-12-04T19:48:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das widerspricht dem, was ich gelesen habe. Können Sie jemanden verbinden?",
+   "stt": "ähm das widerspricht dem was ich gelesen habe können sie jemanden verbinden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann keine Telefonverbindungen herstellen. Ich bin eine Sprach-KI und habe keinen Zugang zu Telefonanlagen oder externen Diensten. Wenn Sie eine Frage haben, die ich nicht beantworten kann, helfe ich Ihnen gerne so gut wie möglich mit den Fakten aus den Quellen weiter. Möchten Sie wissen, wie die Kostenbeteiligung bei einer Behandlung nach einem Sturz berechnet wird, oder haben Sie eine andere Frage zur Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.56,
+   "t": "2026-12-04T19:49:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Dann ähm, rufe ich den Kundendienst an. Danke.",
+   "stt": "dann ähm rufe ich den kundendienst an danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein guter Schritt, um eine persönliche und verbindliche Auskunft zu erhalten. Der Kundendienst der CSS kann Ihre Situation genau prüfen und Ihre Versicherungspolice einsehen. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Verträge. Möchten Sie noch wissen, wo Sie den Kundendienst der CSS erreichen, oder haben Sie eine letzte Frage zu Franchise und Selbstbehalt, bevor Sie anrufen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.26,
+   "t": "2026-12-04T19:49:27+00:00"
+  }
+ ]
+}

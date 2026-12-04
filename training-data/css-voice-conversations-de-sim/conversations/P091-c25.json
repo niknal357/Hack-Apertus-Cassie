@@ -1,0 +1,163 @@
+{
+ "conv_id": "P091-c25",
+ "persona_id": "P091",
+ "scenario": "Geltung der Versicherung bei Umzug in einen anderen Kanton",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:01:18+00:00",
+ "ended": "2026-12-04T23:02:19+00:00",
+ "labels": {
+  "szenario": "Lea fragt bei geplantem Umzug nach Freiburg nach Adresse, Prämie und Hausarztmodell und wechselt kurz ins Französische.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet fälschlich, die Prämie ändere sich bei Umzug erst im nächsten Jahr; Arztwahl zu pauschal dargestellt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:01:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich ziehe vielleicht nach Freiburg. [Pause 3 s] Muss ich meine Versicherung kündigen?",
+   "stt": "ähm ich ziehe vielleicht nach freiburg muss ich meine versicherung kündigen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T23:01:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie nach Freiburg ziehen, ändert das allein nichts an Ihrer Versicherungspflicht in der Schweiz. Sie müssen die Versicherung nicht kündigen. Sie können aber prüfen, ob sich ein Wechsel zu einem anderen Versicherer lohnt, weil die Prämien je nach Kanton variieren. Für eine persönliche Beratung und den Wechsel bis zum 30. November wenden Sie sich an Ihre aktuelle CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.4,
+   "t": "2026-12-04T23:01:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Fribourg en Suisse, oui? Nicht Freiburg in Deutschland, entschuldigung.",
+   "stt": "ähm friburg an süss wie nicht freiburg in deutschland entschuldigung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:01:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden, Sie ziehen nach Freiburg in der Schweiz. Das ändert nichts an Ihrer Versicherungspflicht hierzulande. Sie müssen die Versicherung nicht kündigen. Prüfen Sie aber, ob sich ein Wechsel zu einem anderen Versicherer lohnt, da die Prämien je nach Kanton unterschiedlich sind. Für eine persönliche Beratung und den Wechsel bis zum 30. November wenden Sie sich an Ihre aktuelle CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.85,
+   "t": "2026-12-04T23:01:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, wem melde ich denn die neue Adresse?",
+   "stt": "gut ähm wem melde ich denn die neue adresse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:01:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Änderung Ihrer Adresse bei der CSS melden Sie sich am einfachsten im Kundenportal myCSS an oder kontaktieren Sie Ihre aktuelle CSS-Agentur direkt. Alternativ können Sie eine formlose Mitteilung mit Ihrer neuen Adresse an die CSS schicken. Es ist wichtig, dass die Versicherung Ihre aktuelle Adresse kennt, damit Dokumente wie Policen oder Abrechnungen korrekt zugestellt werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.78,
+   "t": "2026-12-04T23:01:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und ändert sich die Prämie gleich beim Umzug oder erst nächstes Jahr?",
+   "stt": "ähm und ändert sich die prämie gleich beim umzug oder erst nächstes jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:01:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämie ändert sich nicht automatisch durch den Umzug. Sie bleibt für das laufende Jahr gleich. Sie können die Franchise jedoch jährlich wechseln: Eine Senkung muss bis zum 30. November bei der Versicherung eingehen, eine Erhöhung bis zum 31. Dezember. Einen Wechsel des Versicherers können Sie jeweils per 1. Januar vornehmen. Für eine individuelle Prämienübersicht nach dem Umzug nutzen Sie priminfo.admin.ch oder lassen sich von der CSS beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.73,
+   "t": "2026-12-04T23:01:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Oh, ich dachte, die Region macht einen Unterschied, auch mitten im Jahr?",
+   "stt": "oh ich dachte die region macht einen unterschied auch mitten im jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:01:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämien richten sich nach Ihrem Wohnkanton und Ihrer Region, aber nicht nach einem Umzug mitten im Jahr. Änderungen der Prämien treten jeweils nur per 1. Januar in Kraft. Ein Umzug im Sommer ändert also nichts an Ihrer aktuellen Prämie für das restliche Jahr. Wenn Sie im nächsten Jahr wechseln möchten, können Sie dann auf eine Versicherung in Ihrem neuen Kanton ausweichen. Für eine genaue Vergleichsübersicht nutzen Sie priminfo.admin.ch oder Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.58,
+   "t": "2026-12-04T23:01:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Entschuldigung, ähm, und mein Hausarztmodell, kann ich den bisherigen Arzt behalten?",
+   "stt": "entschuldigung ähm und mein hausarztmodell kann ich den bisherigen arzt behalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:01:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie können Ihren bisherigen Hausarzt grundsätzlich behalten. Bei einem Wechsel des Versicherers bleibt Ihr Arzt nicht automatisch erhalten, aber Sie können ihn weiterhin frei wählen. Achten Sie darauf, dass Ihr neuer Versicherer ihn im Netzwerk führt. Für Details zu den Leistungen und Kostenbeteiligung Ihres Hausarztmodells prüfen Sie Ihre Police oder fragen direkt bei Ihrer aktuellen CSS-Agentur nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.38,
+   "t": "2026-12-04T23:02:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, falls er zu weit weg ist, frage ich CSS nach einer neuen Praxis?",
+   "stt": "äh falls er zu weit weg ist frage ich css nach einer neuen praxis",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:02:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Plan. Wenn Ihr aktueller Arzt zu weit entfernt ist, kann die CSS Ihnen keine neue Praxis zuweisen oder verpflichtend zuweisen. Sie können jedoch bei der CSS nach Empfehlungen für Ärzte in Ihrer neuen Umgebung fragen oder im myCSS-Portal nach Ärzten in Ihrer Nähe suchen. Die Auswahl und der Wechsel bleiben jedoch bei Ihnen. Für eine persönliche Beratung wenden Sie sich direkt an Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.78,
+   "t": "2026-12-04T23:02:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Merci, ähm, dann melde ich mich dort. Auf Wiederhören.",
+   "stt": "merci ähm dann melde ich mich dort auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:02:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Melden Sie sich dort, wenn Sie Fragen haben. Ich wünsche Ihnen alles Gute und bis bald. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.72,
+   "t": "2026-12-04T23:02:13+00:00"
+  }
+ ]
+}

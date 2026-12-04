@@ -1,0 +1,217 @@
+{
+ "conv_id": "P265-c05",
+ "persona_id": "P265",
+ "scenario": "Rechnung und Selbstbehalt, erschöpft in lauter Küche",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:49:04+00:00",
+ "ended": "2026-12-04T20:50:45+00:00",
+ "labels": {
+  "szenario": "Lena lässt eine hohe Rechnung und weitere Kosten mit Franchise und Selbstbehalt durchrechnen.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Anfangs grobe falsche Berechnung und falsche Reihenfolge; nach Korrektur der Zahl plausibles Beispiel."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:49:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich blick nicht durch. Meine Franchise ist zweitausendfünfhundert und ich hab eine Rechnung über dreitausend.",
+   "stt": "ähm ich blick nicht durch meine frankreich ist zwei tausend fünf hundert und ich hab eine rechnung über drei hundert",
+   "pause_before_s": 0.0,
+   "noise": "Kind und Abzugshaube",
+   "t": "2026-12-04T20:49:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 300 und einer Franchise von CHF 2'500 zahlst du nichts aus deiner Franchise. Du trägst den vollen Betrag von CHF 300 als Selbstbehalt (10 Prozent von CHF 300). Die Versicherung übernimmt CHF 0. \n\nDa deine Franchise noch nicht erreicht ist, gilt der Selbstbehalt von 10 Prozent, bis du CHF 700 Selbstbehalt im Jahr erreicht hast. Prüfe deine Leistungsabrechnung genau auf die Anrechnung.\n\nFür eine persönliche Einschätzung deiner Situation und einen Prämienvergleich empfiehlt sich priminfo.admin.ch oder die Beratung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.14,
+   "t": "2026-12-04T20:49:10+00:00",
+   "heard_text": "Bei einer Rechnung von CHF 300 und einer Franchise von CHF 2'500 zahlst du",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, dreitausend! Ähm, und dreihundert sind nicht zehn Prozent von dreihundert, oder?",
+   "stt": "nein drei tausend ähm und drei hundert sind nicht zehn prozent von drei hundert oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:15+00:00",
+   "interrupted_cassie_after_words": 14
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das habe ich falsch verstanden. Bei CHF 3'000 Rechnung und CHF 2'500 Franchise: Die Franchise wird zuerst abgezogen. Du trägst CHF 2'500 selbst. Vom Rest von CHF 500 zahlst du 10 Prozent Selbstbehalt, also CHF 50. Insgesamt zahlst du CHF 2'550. Die Versicherung übernimmt den Rest.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.35,
+   "t": "2026-12-04T20:49:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, das ist die erste Rechnung dieses Jahr. Und die fünfzig kommen also noch dazu?",
+   "stt": "okay ähm das ist die erste rechnung dieses jahr und die fünfzig kommen also noch dazu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Bei der ersten Rechnung des Jahres trägst du die gesamte Franchise von CHF 2'500 und zusätzlich den Selbstbehalt von CHF 50. Das sind zusammen CHF 2'550, die du selbst bezahlst. Die Versicherung übernimmt den Rest.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.01,
+   "t": "2026-12-04T20:49:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und wenn danach, äh, nochmal zweihundert kommen, [Pause 3 s] was dann?",
+   "stt": "und wenn danach äh noch mal zwei hundert kommen was dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn danach eine weitere Rechnung von CHF 200 kommt, hast du die Franchise von CHF 2'500 bereits erreicht. Du zahlst also keinen Teil der Franchise mehr. Du bezahlst aber den 10 Prozent Selbstbehalt auf den Betrag über der Franchise: CHF 200 × 10 % = CHF 20. Insgesamt zahlst du also CHF 20 für diese zweite Rechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.82,
+   "t": "2026-12-04T20:49:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zu Franchise, Selbstbehalt oder einer konkreten Rechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.09,
+   "t": "2026-12-04T20:49:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, mein Sohn hat gerade gerufen. Ist der Selbstbehalt auch irgendwann gedeckelt?",
+   "stt": "ja äh mein sohn hat gerade gerufen ist der selbst behalten auch irgendwann gedeckelt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, der Selbstbehalt ist pro Kalenderjahr gedeckelt. Erwachsene zahlen höchstens CHF 700 Selbstbehalt pro Jahr, Kinder höchstens CHF 350. Sobald dieser Betrag erreicht ist, übernimmt die Versicherung die gedeckten Kosten der Grundversicherung für den Rest des Jahres vollständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.73,
+   "t": "2026-12-04T20:49:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, äh, und diese fünfzig zählen dann in die siebenhundert rein?",
+   "stt": "aha äh und diese fünfzig zählen dann in die sieben hundert rein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Die CHF 50 Selbstbehalt zählen zum jährlichen Höchstbetrag von CHF 700 (für Erwachsene). Sobald du in einem Kalenderjahr insgesamt CHF 700 Selbstbehalt bezahlt hast, zahlst du für alle weiteren gedeckten Leistungen der Grundversicherung keinen Selbstbehalt mehr bis zum Jahresende.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.73,
+   "t": "2026-12-04T20:50:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und die zweitausendfünfhundert Franchise, äh, die sind ein anderer Topf?",
+   "stt": "und die zwei tausend fünfhundert frankreich äh die sind ein anderer topf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Die Franchise (hier CHF 2'500) und der Selbstbehalt (hier CHF 50) sind zwei verschiedene Kostenbeteiligungen.\n\n*   Die **Franchise** ist ein fester Betrag pro Jahr, den du selbst trägst, bevor die Versicherung überhaupt etwas zahlt.\n*   Der **Selbstbehalt** ist ein Prozentsatz (10 %) auf den Kosten, die über der Franchise liegen. Er wird separat gezählt und ist auf CHF 700 pro Jahr begrenzt.\n\nDie CHF 2'500 Franchise sind bereits verbraucht, sobald du diese Summe an Kosten selbst bezahlt hast. Die CHF 50 Selbstbehalt werden separat zum Höchstbetrag von CHF 700 addiert.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.58,
+   "t": "2026-12-04T20:50:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, wann fängt das wieder bei null an? In Deutschland läuft das anders.",
+   "stt": "gut ähm wann fängt das wieder bei null an in deutschland läuft das anders",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "In der Schweiz fängt die Franchise und der Selbstbehalt jedes Jahr **am 1. Januar wieder bei null an**.\n\nDas ist ein Unterschied zu Deutschland. In der Schweiz gilt das Kalenderjahr als Zeitraum für die Kostenbeteiligung. Sobald der 31. Dezember vorbei ist, beginnt der neue Jahreszähler am 1. Januar wieder von vorne.\n\nIn Deutschland ist das System anders aufgebaut (z. B. Jahresfristen für bestimmte Leistungen oder andere Begrenzungen), aber für die Grundversicherung in der Schweiz ist es eindeutig: Jedes Jahr ein neuer Start.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.98,
+   "t": "2026-12-04T20:50:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und wenn die Rechnung erst im Januar kommt, die Behandlung aber im Dezember war?",
+   "stt": "ähm und wenn die rechnung erst im januar kommt die behandlung aber im dezember war",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das spielt keine Rolle. Für die Zuordnung zählt das **Behandlungsdatum**, nicht das Datum der Rechnung.\n\nWenn du im Dezember behandelt wurdest, zählen die Kosten zu deinem Franchise- und Selbstbehalt-Jahr des Dezembers, auch wenn die Rechnung erst im Januar bei dir eintrifft oder bei der Versicherung bearbeitet wird.\n\nDas Jahr läuft also immer vom 1. Januar bis zum 31. Dezember.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.98,
+   "t": "2026-12-04T20:50:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Alles klar. Ähm, Ihre erste Rechnung war aber falsch, ich prüfe das lieber noch. Danke.",
+   "stt": "alles klar ähm ihre erste rechnung war aber falsch ich prüfe das lieber noch danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, gerne. Ich habe keine Einsicht in Ihre persönlichen Daten oder Abrechnungen, daher kann ich keine Prüfung vornehmen. Meine Antworten basieren auf den allgemeinen Regeln des Krankenversicherungsgesetzes (KVG).\n\nWenn Sie unsicher sind, nutzen Sie das Kundenportal myCSS oder kontaktieren Sie die CSS-Kundenberatung. Dort können Sie Ihre konkrete Situation und Ihre Policen-Nummer verwenden, um eine verbindliche Auskunft zu erhalten.\n\nGibt es noch etwas anderes, bei dem ich Ihnen helfen kann?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.79,
+   "t": "2026-12-04T20:50:45+00:00"
+  }
+ ]
+}

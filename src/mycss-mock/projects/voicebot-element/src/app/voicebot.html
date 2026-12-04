@@ -96,7 +96,8 @@
     </div>
     <!--
       Live: words that are not Cassie's speech (no microphone, no connection, the press that
-      starts her) sit lower, below the orb in its resting place, and the orb stays there.
+      starts her, the invitation to ask a first question) sit lower, below the orb in its
+      resting place, and the orb stays there.
     -->
     <div class="notice" [attr.lang]="current()">
       <p class="notice__words" role="status">
@@ -107,7 +108,17 @@
       <!-- Browsers allow the microphone and sound only after a press on the page. -->
       @if (needsTap()) {
         <div class="chips">
-          <button type="button" class="chip" (click)="startLive()">{{ text().start }}</button>
+          <button type="button" class="chip chip--start" (click)="startLive()">
+            {{ text().start }}
+          </button>
+        </div>
+      }
+      <!-- The customer's turn for the first time: first questions to press instead of saying one. -->
+      @if (invites()) {
+        <div class="chips chips--stack" role="group" [attr.aria-label]="text().invite">
+          @for (option of text().starters; track option) {
+            <button type="button" class="chip" (click)="pickStarter(option)">{{ option }}</button>
+          }
         </div>
       }
     </div>
@@ -154,6 +165,7 @@
       type="button"
       class="mute"
       [class.mute--on]="muted()"
+      [class.mute--hearing]="hearing()"
       [attr.aria-label]="text().mute"
       [attr.title]="text().mute"
       [attr.aria-pressed]="muted()"

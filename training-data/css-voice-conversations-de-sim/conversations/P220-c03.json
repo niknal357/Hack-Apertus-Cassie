@@ -1,0 +1,167 @@
+{
+ "conv_id": "P220-c03",
+ "persona_id": "P220",
+ "scenario": "Prämienzahlung bei Geldmangel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:12:46+00:00",
+ "ended": "2026-12-04T20:16:14+00:00",
+ "labels": {
+  "szenario": "Mateo fragt nach einer Mahnung und möglichen Zahlungslösungen.",
+  "edge_cases": [
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Pauschale Aussage, Ärzte dürften wegen offener Prämien nicht ablehnen, ist rechtlich zu weitgehend."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:12:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich kann die Prämie diesen Monat nicht zahlen. Was passiert jetzt mit Versicherung?",
+   "stt": "ähm ich kann die premiere diesen monat nicht zahlen was passiert jetzt mit versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Sie die Prämie nicht zahlen können, ist das ernst zu nehmen. Die Versicherungspflicht bleibt bestehen. Bitte wenden Sie sich umgehend an Ihre CSS-Agentur oder den Kundendienst der CSS. Es gibt Lösungen wie Ratenzahlungen oder ein Prämienverbilligung (Subsidiens) zu prüfen. Dieser Assistent kann keine Zahlungen entgegennehmen oder Verträge ändern.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.63,
+   "t": "2026-12-04T20:13:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Raten, ja. Ähm, ich habe schon Mahnung. Muss ich gleich alles zahlen?",
+   "stt": "raten ja ähm ich habe schon mahnung muss ich gleich alles zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Mahnung bedeutet, dass die Prämie noch offen ist. Ob Sie alles auf einmal zahlen müssen oder eine Ratenzahlung vereinbaren können, hängt von der aktuellen Situation ab. Bitte kontaktieren Sie unverzüglich Ihre CSS-Agentur oder den Kundendienst der CSS unter der Nummer auf Ihrer Police. Nur sie können eine Lösung wie Ratenzahlung bewilligen oder Ihnen den aktuellen Stand sagen. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Rechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.39,
+   "t": "2026-12-04T20:13:38+00:00",
+   "heard_text": "Grüezi. Eine Mahnung bedeutet, dass die Prämie noch offen ist. Ob Sie alles auf einmal",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, kann ich irgendwie Prämienverbilligung beantragen wenn ich Lohn habe?",
+   "stt": "okay äh kann ich irgendwie prämien verbilligung beantragen wenn ich lohn habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:05+00:00",
+   "interrupted_cassie_after_words": 15
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Prämienverbilligung hängt nicht nur vom Lohn ab, sondern auch von Ihrem steuerbaren Einkommen und Vermögen sowie der Kantonszugehörigkeit. Auch mit einem Lohn können Sie Anspruch haben, wenn Ihr Einkommen unter einer bestimmten Grenze liegt. Die Anmeldung erfolgt direkt bei Ihrer Wohngemeinde oder dem kantonalen Amt für Sozialversicherung. Ich kann die Berechnung nicht vornehmen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.81,
+   "t": "2026-12-04T20:14:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Zürich also. Ich habe Angst, Arzt nimmt mich nicht mehr wegen Mahnung.",
+   "stt": "ähm zürich also ich habe angst arzt nimmt mich nicht mehr wegen mahnung",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T20:14:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ärzte dürfen Sie wegen einer offenen Prämienrechnung nicht ablehnen. Das ist gesetzlich verboten. Ihre Versicherungspflicht bleibt bestehen, auch wenn die Prämie noch offen ist. Die CSS kümmert sich um die Prämienfrage, nicht die Ärzte. Bitte kontaktieren Sie Ihre CSS-Agentur oder den Kundendienst, um eine Lösung für die Zahlung zu finden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.46,
+   "t": "2026-12-04T20:14:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zur Prämienverbilligung, zur Zahlungslösung oder zu etwas anderem rund um Ihre Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.92,
+   "t": "2026-12-04T20:14:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, [Pause 3 s] Sohn weint. Also kann ich die offene Rechnung im Portal sehen?",
+   "stt": "ja sohn weint also kann ich die offene rechnung im portal sehen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, im Kundenportal myCSS können Sie Ihre offenen Rechnungen und Prämien einsehen. Melden Sie sich mit Ihrer Versichertennummer und dem Passwort an. Dort sehen Sie den aktuellen Saldo und können auch Zahlungen einleiten. Ich habe keinen Zugriff auf Ihr Konto, um das direkt zu prüfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.81,
+   "t": "2026-12-04T20:15:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, kann ich dort Raten anfragen oder muss ich anrufen?",
+   "stt": "ähm kann ich dort raten anfragen oder muss ich anrufen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für eine Ratenzahlung müssen Sie sich direkt an die CSS wenden. Das geht am einfachsten per Telefon oder über das Kundenportal myCSS. Im Portal können Sie oft eine Nachricht an den Kundendienst senden, um eine Ratenvereinbarung anzufragen. Ich kann die Anfrage nicht für Sie stellen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.94,
+   "t": "2026-12-04T20:15:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Ähm, dann schreibe ich denen heute, danke. Auf Wiederhören.",
+   "stt": "gut ähm dann schreibe ich denen heute danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein guter Schritt. Ich wünsche Ihnen viel Erfolg bei der Klärung. Wenn Sie später noch Fragen zu Franchise, Selbstbehalt oder der Kostenbeteiligung haben, bin ich für Sie da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.56,
+   "t": "2026-12-04T20:15:55+00:00"
+  }
+ ]
+}

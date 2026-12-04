@@ -1,0 +1,153 @@
+{
+ "conv_id": "P082-c09",
+ "persona_id": "P082",
+ "scenario": "Klient erhält eine Rechnungskopie und verwechselt sie mit einer Zahlungsaufforderung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:29:28+00:00",
+ "ended": "2026-12-04T19:30:50+00:00",
+ "labels": {
+  "szenario": "Reto klärt, ob sein Klient eine Rechnungskopie bezahlen muss und wie er sie prüft.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Wechselt unvermittelt zum Du und erklärt zunächst nur Tiers garant, obwohl die Kopie auf Tiers payant hindeuten kann."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:29:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, mein Klient hat eine Rechnungskopie vom Arzt. Muss er die jetzt überweisen?",
+   "stt": "äh mein klient hat eine rechnung vom arzt muss er die jetzt überweisen",
+   "pause_before_s": 0.0,
+   "noise": "Telefonlautsprecher im Büro",
+   "t": "2026-12-04T19:29:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, nicht automatisch. Im System Tiers garant bezahlst du die Rechnung zunächst selbst. Du reichst die Originalrechnung dann bei deiner CSS ein. Die CSS prüft sie und erstattet dir ihren Anteil zurück, abzüglich Franchise und Selbstbehalt. Gib keine Versichertennummer oder Rechnungsdetails hier preis.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.76,
+   "t": "2026-12-04T19:29:37+00:00",
+   "heard_text": "Nein, nicht automatisch. Im System Tiers garant bezahlst",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, es steht Rechnungskopie, nicht eine Rechnung an ihn. Kann es direkt an CSS gehen?",
+   "stt": "äh es steht rechnungskopie nicht eine rechnung an ihn kann es direkt an ces es gehen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:29:43+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Im System Tiers payant kann der Leistungserbringer die Rechnung direkt an die CSS schicken. Du musst nichts überweisen. Die CSS prüft die Kostenbeteiligung und stellt dir deine Anteile (Franchise, Selbstbehalt, Spitalbeitrag) in Rechnung. Erhalte die Leistungsabrechnung der CSS abzuwarten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.26,
+   "t": "2026-12-04T19:29:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, erst klären, welches System auf dem Beleg steht? [Pause 3 s] Richtig?",
+   "stt": "also äh erst klären welches system auf dem beleg steht richtig",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:29:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Schau auf dem Arztbeleg nach dem Vermerk: «Tiers garant» bedeutet, du bezahlst die Rechnung zuerst und reichst sie bei der CSS ein. «Tiers payant» bedeutet, die Rechnung geht direkt an die CSS, und du erhältst später eine Abrechnung von der CSS mit deiner Kostenbeteiligung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.76,
+   "t": "2026-12-04T19:30:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:30:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Noch da? Haben Sie weitere Fragen zu Franchise, Selbstbehalt oder der Abrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.56,
+   "t": "2026-12-04T19:30:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich sehe den Vermerk nicht. Kann die Praxis bestätigen, an wen sie fakturiert hat?",
+   "stt": "ja äh ich sehe den vermerk nicht kann die praxis bestätigen an wen sie fakturiert hat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:30:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Arztpraxis kann dir bestätigen, ob sie die Rechnung an dich (Tiers garant) oder direkt an die CSS (Tiers payant) versendet hat. Frage dort nach: «Fakturieren Sie die Rechnung an mich persönlich oder direkt an meine Krankenversicherung?» So weisst du, was du tun musst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.13,
+   "t": "2026-12-04T19:30:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und die Kopie sollte mein Klient auf Fehler prüfen, selbst wenn die CSS zahlt?",
+   "stt": "äh und die kopie sollte mein klient auf fehler prüfen selbst wenn die ces es zahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:30:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Er sollte die Rechnungskopie trotzdem prüfen. Kontrolliere:\n- Name, Geburtsdatum, Versichertennummer stimmen.\n- Datum der Behandlung und Rechnungsdatum sind korrekt.\n- Leistungen sind aufgeführt und nachvollziehbar.\n- Beträge und Mengen sind plausibel.\nWenn er einen Fehler findet, muss er sich direkt mit der Arztpraxis in Verbindung setzen. Die CSS prüft die Rechnung ebenfalls, aber eine Korrektur muss oft zuerst bei der Leistungserbringerin erfolgen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.08,
+   "t": "2026-12-04T19:30:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut äh, ich gehe das mit ihm durch und frage die Praxis. Merci.",
+   "stt": "gut äh ich gehe das mit ihm durch und frage die praxis merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:30:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Das ist der beste Weg. Vielen Dank für das Gespräch. Wenn Sie oder Ihr Klient später noch Fragen zur Kostenbeteiligung haben, sind wir für Sie da. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.15,
+   "t": "2026-12-04T19:30:44+00:00"
+  }
+ ]
+}

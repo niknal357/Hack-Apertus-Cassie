@@ -1,0 +1,167 @@
+{
+ "conv_id": "P013-c33",
+ "persona_id": "P013",
+ "scenario": "Franchise bei Kalenderjahreswechsel während laufender Behandlung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:25:30+00:00",
+ "ended": "2026-12-04T23:26:24+00:00",
+ "labels": {
+  "szenario": "Selin fragt nach der Zuordnung einer Dezemberbehandlung und Franchise beim Jahreswechsel.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet zuerst eine Übertragung offener Franchise ins neue Jahr und verwechselt bei der Beispielrechnung die Jahre."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:25:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, meine Behandlung läuft über Silvester. Wie wird die Franchise über den Jahreswechsel gerechnet?",
+   "stt": "hm meine behandlung läuft über silvester wie wird die fran schiese über den jahres wechsel gerechnet",
+   "pause_before_s": 0.0,
+   "noise": "Tram rattert",
+   "t": "2026-12-04T23:25:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Behandlung über Silvester zählt das Behandlungsdatum, nicht das Rechnungsdatum. Die Kosten werden dem Kalenderjahr zugeordnet, in dem die Behandlung stattgefunden hat. Franchise und Selbstbehalt werden pro Kalenderjahr abgerechnet und beginnen am 1. Januar wieder bei null.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.13,
+   "t": "2026-12-04T23:25:37+00:00",
+   "heard_text": "Bei einer Behandlung über Silvester zählt das Behandlungsdatum,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, auch wenn die Rechnung für Dezember erst im Februar kommt?",
+   "stt": "moment äh auch wenn die rechnung für dezember erst im februar kommt",
+   "pause_before_s": 0.0,
+   "noise": "Tram klingelt",
+   "t": "2026-12-04T23:25:41+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, auch wenn die Rechnung erst im Februar eintrifft, zählt das Datum der Behandlung. Die Kosten werden dem Kalenderjahr zugeordnet, in dem die Behandlung stattfand.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.23,
+   "t": "2026-12-04T23:25:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich habe dreihundert Franchise und im alten Jahr schon zweihundert bezahlt.",
+   "stt": "hm ich habe drei hundert fran schiese und im alten jahr schon zwei hundert bezahlt",
+   "pause_before_s": 0.0,
+   "noise": "Tram rattert",
+   "t": "2026-12-04T23:25:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Dann hast du im alten Jahr noch CHF 100 deiner Franchise offen. Diese CHF 100 werden zuerst im neuen Jahr verbraucht, bevor die Versicherung bei weiteren Kosten beginnt, den Selbstbehalt zu übernehmen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.36,
+   "t": "2026-12-04T23:25:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, Sie sagten doch am ersten Januar beginnt alles neu?",
+   "stt": "nein ähm sie sagten doch am ersten januar beginnt alles neu",
+   "pause_before_s": 0.0,
+   "noise": "Tram fährt",
+   "t": "2026-12-04T23:25:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig, am 1. Januar beginnt die Franchise wieder bei null. Was du im alten Jahr bereits bezahlt hast, wird nicht ins neue Jahr übertragen. Du musst die Franchise im neuen Jahr also erneut von vorne aufbauen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.69,
+   "t": "2026-12-04T23:25:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Eben. Und die alte Dezemberrechnung nimmt dann die alten hundert Franken, richtig?",
+   "stt": "eben und die alte dezember rechnung nimmt dann die alten hundert franken richtig",
+   "pause_before_s": 0.0,
+   "noise": "Tram klingelt",
+   "t": "2026-12-04T23:25:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die bereits bezahlten CHF 200 im alten Jahr zählen nicht mehr für das neue Jahr. Am 1. Januar beginnt deine Franchise wieder bei null. Die Kosten aus der alten Dezember-Rechnung werden dem alten Kalenderjahr zugeordnet, auch wenn die Rechnung erst später kommt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.48,
+   "t": "2026-12-04T23:26:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, das meinte ich. Hm, wenn die Rechnung zweihundert ist, wie viel wäre mein Anteil?",
+   "stt": "ja das meinte ich hm wenn die rechnung zwei hundert ist wie viel wäre mein an teil",
+   "pause_before_s": 0.0,
+   "noise": "Tram rattert",
+   "t": "2026-12-04T23:26:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann das nicht genau berechnen, ohne den Betrag zu kennen, den du über die Franchise hinaus bezahlst. Bitte sag mir den Gesamtbetrag der Rechnung. Dann kann ich dir mit dem Werkzeug die Kostenbeteiligung exakt berechnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.82,
+   "t": "2026-12-04T23:26:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Zweihundert, habe ich gesagt. Ähm, hundert offen, keine anderen Rechnungen.",
+   "stt": "zwei hundert habe ich gesagt ähm hundert offen keine anderen rechnungen",
+   "pause_before_s": 0.0,
+   "noise": "Tram rattert",
+   "t": "2026-12-04T23:26:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn deine Franchise CHF 300 beträgt und du im neuen Jahr noch CHF 100 offen hast, zahlst du bei einer Rechnung von CHF 200 zuerst die restlichen CHF 100 Franchise selbst. Von den verbleibenden CHF 100 zahlst du 10 Prozent Selbstbehalt, also CHF 10. Dein Anteil beträgt insgesamt CHF 110, die Versicherung übernimmt CHF 90.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.5,
+   "t": "2026-12-04T23:26:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Im alten Jahr, nicht im neuen. Hm, ich prüfe die Abrechnung lieber selber, danke.",
+   "stt": "im alten jahr nicht im neuen hm ich prüfe die ab rechnung lieber selber danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:26:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist sehr vernünftig. Die Abrechnung prüfen Sie am besten anhand Ihrer Leistungsabrechnung der Versicherung oder im Kundenportal myCSS. Falls Sie Fragen zu Begriffen oder einer konkreten Abrechnung haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.06,
+   "t": "2026-12-04T23:26:19+00:00"
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "conv_id": "P230-c09",
+ "persona_id": "P230",
+ "scenario": "Doppelte Rechnung und Rückerstattung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:40:40+00:00",
+ "ended": "2026-12-04T20:41:34+00:00",
+ "labels": {
+  "szenario": "Baran hat eine Arztrechnung doppelt bezahlt und fragt nach Rückzahlung und Einreichung.",
+  "edge_cases": [
+   "stt_wortfehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Unterstellt ohne Einsicht, dass die eingereichte Rechnung bereits im CSS-System vorhanden ist."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:40:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe dieselbe Rechnung zweimal bezahlt, hundertvierzig Franken. Wie bekomme ich das zurück?",
+   "stt": "äh ich habe dieselbe rechnung zweimal bezahlt hundert vierzig rappen wie bekomme ich das zurück",
+   "pause_before_s": 0.0,
+   "noise": "Werkstattlärm",
+   "t": "2026-12-04T20:40:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich kann keine Rückbuchungen auslösen oder Kontobewegungen prüfen. Das muss über den Kundendienst Ihrer CSS-Versicherung laufen. Bitte melden Sie sich mit Ihrer Versichertennummer und den Rechnungsdetails im Kundenportal myCSS oder telefonisch bei der CSS. Ich habe keinen Zugriff auf persönliche Daten oder Abrechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.69,
+   "t": "2026-12-04T20:40:46+00:00",
+   "heard_text": "Entschuldigung, ich kann keine Rückbuchungen auslösen oder Kontobewegungen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, das waren Franken, keine Rappen. Die Rechnung war direkt vom Arzt, nicht von CSS.",
+   "stt": "äh das waren franken keine rappen die rechnung war direkt vom arzt nicht von css",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:40:51+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine Rückbuchungen auslösen oder Kontobewegungen vornehmen. Für doppelte Zahlungen an einen Arzt wenden Sie sich bitte direkt an die Arztpraxis oder die Buchhaltung der Praxis. Diese kann Ihnen eine Gutschrift ausstellen oder eine Rücküberweisung veranlassen. Für Fragen zu CSS-Leistungen stehe ich gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.72,
+   "t": "2026-12-04T20:40:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, brauche ich beide Zahlungsbelege oder reicht die Rechnungsnummer?",
+   "stt": "okay äh brauche ich beide zahlungsbelege oder reicht die rechnungsnummer",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:40:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Erstattung benötigt die Arztpraxis in der Regel den Zahlungsbeleg (z. B. Bankauszug oder Einzahlungsbeleg), um die doppelte Zahlung nachzuweisen. Die Rechnungsnummer allein reicht meist nicht aus. Bewahren Sie beide Dokumente gut auf und kontaktieren Sie die Praxis direkt, um das weitere Vorgehen zu besprechen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.73,
+   "t": "2026-12-04T20:41:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich habe die Rechnung schon eingereicht. [Pause 3 s] Soll ich sie jetzt nochmals schicken?",
+   "stt": "äh ich habe die rechnung schon eingereicht soll ich sie jetzt nochmals schicken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, schicken Sie die Rechnung nicht nochmals ein. Wenn Sie die Rechnung bereits eingereicht haben, ist sie im System der CSS vorhanden. Ein erneutes Senden könnte zu Verwirrung führen oder doppelte Verbuchungen verursachen. Warten Sie das normale Abrechnungsverfahren ab oder melden Sie sich bei Ihrer CSS-Agentur, falls Sie eine Korrektur benötigen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.23,
+   "t": "2026-12-04T20:41:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, kann man in myCSS sehen, ob die Rechnung angekommen ist?",
+   "stt": "hm kann man in mein css sehen ob die rechnung angekommen ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, in Ihrem myCSS-Portal können Sie den Status Ihrer eingereichten Rechnungen einsehen. Loggen Sie sich ein, gehen Sie in den Bereich «Meine Leistungen» oder «Meine Rechnungen», und dort sehen Sie, ob eine Rechnung bereits eingegangen und bearbeitet wurde. Für eine persönliche Bestätigung wenden Sie sich auch gerne an Ihre CSS-Agentur in Ihrer Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.25,
+   "t": "2026-12-04T20:41:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, falls sie nicht auftaucht, soll ich zuerst nachfragen bevor ich sie noch einmal sende?",
+   "stt": "äh falls sie nicht auftaucht soll ich zuerst nachfragen bevor ich sie noch einmal sende",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Wenn die Rechnung im myCSS-Portal nicht sichtbar ist, warten Sie bitte ab oder kontaktieren Sie Ihre CSS-Agentur, bevor Sie sie erneut senden. Ein doppeltes Senden könnte zu Fehlern in der Abrechnung führen. Die CSS-Agentur kann Ihnen den aktuellen Stand mitteilen und Ihnen sagen, ob eine Nachreichung nötig ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.22,
+   "t": "2026-12-04T20:41:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Alles klar, äh, zuerst Praxis wegen dem doppelten Geld und CSS wegen der Einreichung. Danke.",
+   "stt": "alles klar äh zuerst praxis wegen dem doppelten geld und css wegen der einreichung danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Alles klar, das ist ein guter Plan. Zuerst die Arztpraxis wegen der doppelten Zahlung und danach Ihre CSS-Agentur für die korrekte Verbuchung. Vielen Dank für das Gespräch. Haben Sie noch weitere Fragen zur Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.45,
+   "t": "2026-12-04T20:41:28+00:00"
+  }
+ ]
+}

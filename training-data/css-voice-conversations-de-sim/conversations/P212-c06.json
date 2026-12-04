@@ -1,0 +1,69 @@
+{
+ "conv_id": "P212-c06",
+ "persona_id": "P212",
+ "scenario": "Modellwechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:10:54+00:00",
+ "ended": "2026-12-04T20:12:08+00:00",
+ "labels": {
+  "szenario": "Frist für Modellwechsel",
+  "edge_cases": [
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Antwortete wiederholt über Franchise statt Modellwechsel."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:10:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hallo, äh, wann kann ich vom Telmed ins Hausarztmodell wechseln?",
+   "stt": "hallo wann kann ich vom tell med ins haus art modell wechseln",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keinen Zugriff auf Ihre persönlichen Vertragsdetails. Prüfen Sie Ihre Police oder fragen Sie direkt bei Ihrer CSS-Agentur oder im myCSS-Portal nach den genauen Fristen für einen Modellwechsel. Üblicherweise gilt für eine Senkung der Franchise der 30. November als Stichtag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.15,
+   "t": "2026-12-04T20:11:22+00:00",
+   "heard_text": "Grüezi. Ich habe keinen Zugriff auf Ihre persönlichen Vertragsdetails.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich meinte das Modell, nicht die Franchise. Ist das dieselbe Frist?",
+   "stt": "äh ich meinte das modell nicht die frankreich ist das dieselbe frist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:47+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für den Wechsel zu einer anderen Franchise gilt: Senken ist bis spätestens 30. November möglich, Erhöhen bis 31. Dezember. Die Frist hängt nicht vom Modell ab. Für Ihre konkrete Situation und die aktuellen Prämien vergleichen Sie auf priminfo.admin.ch oder wenden Sie sich an die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.87,
+   "t": "2026-12-04T20:11:50+00:00"
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "conv_id": "P088-c09",
+ "persona_id": "P088",
+ "scenario": "Aylin fragt während des Mittagsservice nach Mutterschaft und Kostenbeteiligung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:44:15+00:00",
+ "ended": "2026-12-04T19:45:54+00:00",
+ "labels": {
+  "szenario": "Aylin fragt für eine Kollegin nach Kostenbeteiligung bei Mutterschaft.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "stt_fehler",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Widersprüchliche Aussagen zu speziellen Mutterschaftsleistungen vor Woche 13, später korrigiert; pauschale Achtwochenbegrenzung der Stillberatung fraglich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:44:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm eine Kollegin ist schwanger. Muss sie Franchise für Kontrollen zahlen?",
+   "stt": "äh eine kollegin ist schwanger muss sie frankreich für kontrollen zahlen",
+   "pause_before_s": 0.0,
+   "noise": "Küche, Töpfe",
+   "t": "2026-12-04T19:44:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die besonderen Leistungen bei Mutterschaft – das sind Kontrolluntersuchungen, die Geburt, Geburtsvorbereitung und Stillberatung – bezahlst du keine Franchise und keinen Selbstbehalt. Vor der 13. Schwangerschaftswoche gelten die normalen Regeln (Franchise und Selbstbehalt), ab der 13. Woche bis acht Wochen nach der Geburt bist du für alle Leistungen der Grundversicherung von der Kostenbeteiligung befreit. Ob deine Kollegin eine Franchise bezahlen muss, hängt also vom Zeitpunkt der ersten Kontrolle ab. Für Details zu ihrer konkreten Police und Situation empfehle ich den persönlichen Kontakt zur CSS oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.62,
+   "t": "2026-12-04T19:44:24+00:00",
+   "heard_text": "Grüezi. Für die besonderen Leistungen bei",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment äh, besondere Kontrollen auch vor Woche dreizehn gratis oder nicht?",
+   "stt": "moment äh besondere kontrollen auch vor woche drei zehn gratis oder nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:29+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die besonderen Leistungen bei Mutterschaft zahlst du erst ab der 13. Schwangerschaftswoche Franchise und Selbstbehalt. Vor der 13. Woche werden Kontrolluntersuchungen wie bei jeder anderen Krankheit abgerechnet. Für die Leistungen ab der 13. Woche bis acht Wochen nach der Geburt fallen keine Kostenbeteiligungen an. Details zu deiner konkreten Situation findest du in deiner Police oder bei deiner CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.86,
+   "t": "2026-12-04T19:44:33+00:00",
+   "heard_text": "Grüezi. Für die besonderen Leistungen bei",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh was? Erst ab Woche dreizehn zahlen und gleichzeitig nicht zahlen?",
+   "stt": "äh was erst ab woche 13 zahlen und gleichzeitig nicht zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:39+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Vor der 13. Schwangerschaftswoche werden Krankheiten oder Komplikationen normal mit Franchise und Selbstbehalt abgerechnet. Ab der 13. Woche und bis 8 Wochen nach der Geburt zahlst du für die medizinischen Leistungen der Grundversicherung keine Franchise und keinen Selbstbehalt mehr. Für die speziellen Mutterschaftsleistungen gilt das bereits ab Beginn der Schwangerschaft.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.65,
+   "t": "2026-12-04T19:44:42+00:00",
+   "heard_text": "Grüezi. Vor der 13. Schwangerschaftswoche",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, besondere Leistungen ab Anfang. [Pause 2 s] Und Zahnarzt auch?",
+   "stt": "gut äh besondere leistungen ab anfang und zahnarzt auch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:47+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die besonderen Leistungen bei Mutterschaft (wie Kontrolluntersuchungen, Geburt, Stillberatung) sind ab Beginn der Schwangerschaft von Franchise und Selbstbehalt befreit. Für die zahnärztliche Behandlung gilt die Grundversicherung jedoch nicht – Zahnbehandlungen sind in der obligatorischen Krankenversicherung nur in Ausnahmefällen versichert (z. B. bei schweren Erkrankungen des Kausystems). Prüfen Sie in Ihrer Police oder bei der CSS, ob und in welchem Umfang Zahnbehandlungen bei Ihnen gedeckt sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.6,
+   "t": "2026-12-04T19:44:54+00:00",
+   "heard_text": "Grüezi. Die besonderen Leistungen bei",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh also nicht plötzlich gedeckt, verstanden. Und Prämie läuft weiter?",
+   "stt": "äh also nicht plötzlich gedeckt verstanden und premiere läuft weiter",
+   "pause_before_s": 0.0,
+   "noise": "Mixer",
+   "t": "2026-12-04T19:45:00+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist korrekt. Die besonderen Leistungen bei Mutterschaft sind ab Beginn der Schwangerschaft (inklusive Kontrollen) ohne Franchise und Selbstbehalt gedeckt. Die Prämie für die Grundversicherung läuft währenddessen unverändert weiter. Für allgemeine medizinische Leistungen vor der 13. Schwangerschaftswoche gelten jedoch die normalen Franchise und Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.15,
+   "t": "2026-12-04T19:45:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": "Küchenruf",
+   "t": "2026-12-04T19:45:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Selbstbehalt oder der Versicherung bei einer Schwangerschaft?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.55,
+   "t": "2026-12-04T19:45:18+00:00",
+   "heard_text": "Sind Sie noch da? Haben",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja ähm, und nach acht Wochen, was ist dann?",
+   "stt": "ja äh und nach acht wochen was ist dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:23+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nach der Geburt bist du für die allgemeinen medizinischen Leistungen noch bis 8 Wochen nach der Geburt von Franchise und Selbstbehalt befreit. Danach gelten wieder die normalen Kostenbeteiligungen. Für die besonderen Leistungen bei Mutterschaft ändert sich nichts; diese sind während der gesamten Schwangerschaft und bis 8 Wochen nach der Geburt ohne Franchise und Selbstbehalt gedeckt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.1,
+   "t": "2026-12-04T19:45:26+00:00",
+   "heard_text": "Grüezi. Nach der Geburt bist du",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm Stillberatung auch nur acht Wochen? Sie stillt vielleicht länger.",
+   "stt": "äh still beratung auch nur acht wochen sie stillt vielleicht länger",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:31+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, die Stillberatung ist Teil der besonderen Leistungen bei Mutterschaft und gilt bis acht Wochen nach der Geburt. Stillt deine Kollegin länger, werden die Kosten für die Stillberatung ab der neunten Woche wieder nach den normalen Regeln der Grundversicherung abgerechnet (Franchise und Selbstbehalt kommen zur Anwendung). Für die medizinische Betreuung rund um die Geburt und die ersten acht Wochen sind die Kosten jedoch weiterhin gedeckt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.82,
+   "t": "2026-12-04T19:45:37+00:00",
+   "heard_text": "Grüezi. Ja, die Stillberatung ist",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hm, äh das soll sie direkt prüfen. Muss an den Pass, danke.",
+   "stt": "hm äh das soll sie direkt prüfen muss an den pass danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:44+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Prüfen Sie das in Ihrer Police oder im Kundenportal myCSS, da die genauen Leistungen je nach Modell variieren können. Für eine persönliche Bestätigung Ihrer Situation wenden Sie sich direkt an die Kundenberatung der CSS. Danke und einen schönen Tag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.26,
+   "t": "2026-12-04T19:45:48+00:00"
+  }
+ ]
+}

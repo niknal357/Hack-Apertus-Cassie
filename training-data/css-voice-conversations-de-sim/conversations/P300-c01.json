@@ -1,0 +1,101 @@
+{
+ "conv_id": "P300-c01",
+ "persona_id": "P300",
+ "scenario": "Müde nach Nachtdienst, Frage zur Rechnung für Physiotherapie",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:04:53+00:00",
+ "ended": "2026-12-04T21:05:28+00:00",
+ "labels": {
+  "szenario": "Nach dem Nachtdienst klärt Nadia die Kostenbeteiligung an einer verordneten Physiotherapie.",
+  "edge_cases": [
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Die Rechnung setzt voraus, dass die Franchise noch offen und die Leistung gedeckt ist; das wird erst auf Nachfrage klar."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:04:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe eine Physiorechnung über vierhundert Franken, meine Franchise ist dreihundert. Wie läuft das?",
+   "stt": "ähm ich habe eine physio rechnung über vierhundert franken meine franchise ist dreihundert wie läuft das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:04:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 400 und einer Franchise von CHF 300 zahlst du zuerst die Franchise selbst: CHF 300. Vom Rest von CHF 100 zahlst du 10 Prozent Selbstbehalt, also CHF 10. Die CSS übernimmt den Rest von CHF 90. Das wären also total CHF 310 zu deinen Lasten. Die Franchise wird pro Kalenderjahr nur einmal fällig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.18,
+   "t": "2026-12-04T21:04:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh, aber nur wenn die dreihundert noch ganz offen sind, richtig?",
+   "stt": "ah äh aber nur wenn die dreihundert noch ganz offen sind richtig",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:05:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Die Franchise von CHF 300 gilt pro Kalenderjahr und wird nur einmal fällig. Solange du im laufenden Jahr noch keine CHF 300 selbst bezahlt hast, trägst du den vollen Betrag einer Rechnung bis zur Höhe der Franchise selbst. Erst wenn die CHF 300 erreicht sind, zahlst du nur noch den 10% Selbstbehalt auf die Kosten darüber.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.48,
+   "t": "2026-12-04T21:05:10+00:00",
+   "heard_text": "Genau. Die Franchise von CHF 300 gilt pro Kalenderjahr und",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, und die Physio muss ja verordnet sein, oder?",
+   "stt": "okay ähm und die physio muss ja verordnet sein oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:05:14+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Für Leistungen der Grundversicherung muss eine medizinische Indikation vorliegen; eine Physiotherapie ist nur dann gedeckt, wenn sie von einer Ärztin oder einem Arzt verordnet wurde. Ohne ärztliche Verordnung übernimmt die Grundversicherung die Kosten in der Regel nicht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.72,
+   "t": "2026-12-04T21:05:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, die hab ich. Ähm, merci, ich muss jetzt schlafen.",
+   "stt": "gut die habe ich ähm merci ich muss jetzt schlafen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:05:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gute Nacht und eine schnelle Genesung! Wenn Sie Fragen zu Ihrer Versicherung oder Abrechnungen haben, helfe ich Ihnen gerne wieder. Schlaf gut.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.47,
+   "t": "2026-12-04T21:05:21+00:00"
+  }
+ ]
+}

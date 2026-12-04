@@ -1,0 +1,151 @@
+{
+ "conv_id": "P267-c06",
+ "persona_id": "P267",
+ "scenario": "Rechnung für Kind und österreichische Ausdrücke",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:53:39+00:00",
+ "ended": "2026-12-04T20:54:23+00:00",
+ "labels": {
+  "szenario": "Franchise und Selbstbehalt bei der Kinderarztrechnung und Impfungen.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "akzentwechsel"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Sagt pauschal alle empfohlenen Impfungen seien von Franchise und Selbstbehalt befreit; spricht zudem missverständlich von erhöhtem Selbstbehalt bei Wahlfranchise."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:53:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüß Gott, ähm, mein Mädel war beim Kinderarzt. Hat sie eigentlich dieselbe Franchise wie ich?",
+   "stt": "grüß gott ähm mein mädel war beim kinderarzt hat sie eigentlich dieselbe franchise wie ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:53:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das ist nicht automatisch so. Kinder bis 18 Jahre haben eine tiefere Franchise als Erwachsene. Die ordentliche Franchise für Kinder beträgt CHF 0 bis CHF 600, für Erwachsene CHF 300 bis CHF 2500. Welche Franchise für Ihr Kind genau gilt, hängt von der gewählten Versicherung ab. Prüfen Sie die Police Ihres Kindes oder fragen Sie bei Ihrer CSS-Agentur nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.77,
+   "t": "2026-12-04T20:53:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, null bis sechshundert? Kann es wirklich auch null sein?",
+   "stt": "ähm null bis sechshundert kann es wirklich auch null sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:53:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Für Kinder bis 18 Jahre beträgt die ordentliche Franchise CHF 0. Das bedeutet, die Krankenversicherung übernimmt die Kosten ab der ersten Leistung im Kalenderjahr, ohne dass das Kind zuerst etwas selbst bezahlen muss. Sie können jedoch auch eine höhere Wahlfranchise wählen (bis CHF 600), was die Prämie monatlich senkt, aber den Selbstbehalt (10 Prozent, max. CHF 350 pro Jahr) erhöht, sobald Kosten entstehen. Welche Franchise für Ihr Kind gilt, steht in der Police.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.47,
+   "t": "2026-12-04T20:53:49+00:00",
+   "heard_text": "Ja, das ist korrekt. Für Kinder bis 18",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, gerade haben Sie gesagt ohne dass man was zahlen muss, aber der Selbstbehalt bleibt?",
+   "stt": "moment äh gerade haben sie gesagt ohne dass man was zahlen muss aber der selbstbehalt bleibt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:53:53+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Genau. Wenn für Ihr Kind eine Franchise von CHF 0 gewählt ist, müssen Sie für medizinische Leistungen keine Franchise bezahlen. Der Selbstbehalt von 10 Prozent auf die Kosten über der Franchise bleibt jedoch bestehen, bis das jährliche Maximum erreicht ist. Für Kinder liegt dieses Maximum bei CHF 350 pro Kalenderjahr. Erst wenn dieser Betrag erreicht ist, übernimmt die Grundversicherung die Kosten vollständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.2,
+   "t": "2026-12-04T20:53:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, [Pause 3 s] also bei hundert Franken zehn Franken, wenn noch nichts bezahlt wurde?",
+   "stt": "aha also bei hundert franken zehn franken wenn noch nichts bezahlt wurde",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:53:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist korrekt. Wenn noch keine Franchise bezahlt wurde und die Rechnung CHF 100 beträgt, zahlen Sie CHF 10 Selbstbehalt. Die Franchise von CHF 0 bedeutet, dass Sie nichts an die Franchise anrechnen müssen. Der Rest der Kosten wird von der Versicherung übernommen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.01,
+   "t": "2026-12-04T20:54:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, beim Impfen auch, oder gibt es Ausnahmen?",
+   "stt": "und äh beim impfen auch oder gibt es ausnahmen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:54:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei Impfungen im Rahmen der obligatorischen Impfempfehlungen des Bundesamts für Gesundheit (BAG) bezahlen Sie weder Franchise noch Selbstbehalt. Das gilt für Kinder und Erwachsene. Auch Spitalbeiträge fallen hier nicht an. Prüfen Sie aber bitte auf der Rechnung, ob es sich um eine empfohlene Impfung handelt; sonst gelten die normalen Kostenbeteiligungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.58,
+   "t": "2026-12-04T20:54:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das ist fein. Ähm, wie finde ich denn heraus, welche Impfung das betrifft?",
+   "stt": "das ist fein ähm wie finde ich denn heraus welche impfung das betrifft",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:54:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Impfempfehlungen des BAG finden Sie auf bag.admin.ch unter «Impfungen». Dort sind die kostenfreien Impfungen für Kinder und Erwachsene aufgelistet. Alternativ können Sie Ihre Ärztin oder Ihren Arzt fragen, ob die Impfung im Rahmen der offiziellen Empfehlung durchgeführt wird. Die CSS stellt Ihnen diese Informationen auch gerne in einer Agentur oder telefonisch zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.71,
+   "t": "2026-12-04T20:54:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke, ich frage beim Kinderarzt nach. Pfiat Gott!",
+   "stt": "danke ich frage beim kinderarzt nach vier gott",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:54:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Das ist der beste Weg. Ihr Kinderarzt weiss genau, welche Impfungen er verabreicht und ob diese von der Grundversicherung ohne Kostenbeteiligung übernommen werden. Alles Gute für Ihr Kind. Haben Sie sonst noch Fragen zur Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.9,
+   "t": "2026-12-04T20:54:23+00:00"
+  }
+ ]
+}

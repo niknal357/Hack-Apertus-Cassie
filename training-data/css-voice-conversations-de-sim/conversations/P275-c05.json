@@ -1,0 +1,216 @@
+{
+ "conv_id": "P275-c05",
+ "persona_id": "P275",
+ "scenario": "Umzug und Anpassung des Hausarztmodells, Nachfrage per Sprachcomputer",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:53:57+00:00",
+ "ended": "2026-12-04T20:55:27+00:00",
+ "labels": {
+  "szenario": "Nach Umzug fragt Mara nach Hausarztwechsel und Adresse, teilweise auf Englisch.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "pause",
+   "sprachcomputer"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Widersprüchliche Aussagen zur freien Arztwahl und Anerkennung; sofortige Gültigkeit und Portalpfad unbelegt; verwechselt am Ende Arztwechsel mit Franchisefristen und nennt ungeprüfte Kontaktdaten."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:53:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hallo. Ähm, ich ziehe um. Mein Hausarzt ist dann weit weg. Was mache ich?",
+   "stt": "hallo ähm ich ziehe um mein hausarzt ist dann weit weg was mache ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:54:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ihr Hausarzt ist dann weiter weg – das ist verständlich. Sie können sich einen neuen Hausarzt in Ihrer Nähe suchen und diesen bei Ihrer CSS-Krankenversicherung als neuen Leistungserbringer angeben. Gehen Sie dafür ins Kundenportal myCSS oder kontaktieren Sie die Kundenberatung der CSS. Für Notfälle bleibt die Notrufnummer 144 jederzeit erreichbar. Brauchen Sie Hilfe beim Finden einer Praxis in Ihrer neuen Umgebung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.29,
+   "t": "2026-12-04T20:54:05+00:00",
+   "heard_text": "Grüezi. Ihr Hausarzt ist dann weiter weg –",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss diese Praxis auf einer Liste sein?",
+   "stt": "ähm muss diese praxis auf einer liste sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:54:09+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, eine Liste ist nicht nötig. Sie können jede zugelassene Arztpraxis in der Schweiz wählen. Prüfen Sie auf myCSS oder bei Ihrer CSS-Agentur, ob die Praxis in Ihrem gewünschten Versicherungsmodell und Kanton anerkannt ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.09,
+   "t": "2026-12-04T20:54:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, jede Praxis, aber anerkannt? Das verstehe ich nicht.",
+   "stt": "äh jede praxis aber anerkannt das verstehe ich nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:54:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Jeder zugelassene Leistungserbringer in der Schweiz ist grundsätzlich anerkannt – aber für Ihre Grundversicherung müssen Arztpraxen, Spitäler und Apotheken bestimmte Voraussetzungen erfüllen und mit der Versicherung zusammenarbeiten. Ob eine Praxis für Sie passt, hängt von Ihrem Versicherungsmodell und Kanton ab. Prüfen Sie das am besten direkt auf myCSS oder fragen Sie Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.39,
+   "t": "2026-12-04T20:54:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, how do I change my doctor? Ich tippe Englisch schneller.",
+   "stt": "okay ähm hau du ei tscheindsch mai doktor ich tippe englisch schneller",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:54:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich spreche ausschliesslich Schweizer Hochdeutsch. Falls Sie lieber Englisch sprechen möchten, kann ich das gerne tun. Wie kann ich Ihnen sonst helfen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.17,
+   "t": "2026-12-04T20:54:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, Deutsch ist gut. Ähm, kann ich den Wechsel selber in myCSS machen?",
+   "stt": "nein deutsch ist gut ähm kann ich den wechsel selber in my css machen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:54:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, Sie können den Wechsel meist selbst im Kundenportal myCSS vornehmen. Gehen Sie dort unter «Meine Versicherung» oder «Meine Daten», wählen Sie «Ärzte & Leistungserbringer» und fügen Sie die neue Praxis hinzu. Prüfen Sie vorher, ob die Praxis für Ihr Versicherungsmodell und Ihren Kanton anerkannt ist – das steht im Portal oder Ihre CSS-Agentur hilft gerne.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.46,
+   "t": "2026-12-04T20:54:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich zuerst bei der Praxis fragen, ob sie mich nimmt?",
+   "stt": "ähm muss ich zuerst bei der praxis fragen ob sie mich nimmt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:54:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, genau. Bevor Sie die Praxis in myCSS erfassen, sollten Sie dort nachfragen, ob sie Sie als Patientin oder Patienten aufnimmt und mit Ihrer Krankenversicherung zusammenarbeitet. Das klärt Sie direkt und erspart spätere Rückfragen. Danach können Sie die Praxis im Portal eintragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.18,
+   "t": "2026-12-04T20:54:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. [Pause 3 s] Ähm, gilt der neue Arzt sofort?",
+   "stt": "gut ähm gilt der neue arzt sofort",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:54:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, sobald Sie den neuen Arzt im Kundenportal myCSS erfassen und die Änderung gespeichert haben, gilt er sofort für Ihre Grundversicherung. Bitte informieren Sie den bisherigen Arzt rechtzeitig, damit er Ihre Unterlagen übermittelt und Sie keine Behandlungspausen erleiden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.32,
+   "t": "2026-12-04T20:54:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, auch mitten im Jahr? Ohne neue Police?",
+   "stt": "äh auch mitten im jahr ohne neue police",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:54:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist möglich. Sie können den Arzt mitten im Jahr wechseln, ohne eine neue Police zu erhalten. Der Wechsel gilt sofort, sobald er in myCSS aktualisiert ist. Informieren Sie den bisherigen Arzt und den neuen Arzt rechtzeitig, damit die medizinischen Unterlagen korrekt übergeben werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.85,
+   "t": "2026-12-04T20:54:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und ähm die Adresse bei CSS, muss ich die extra ändern?",
+   "stt": "und ähm die adresse bei css muss ich die extra ändern",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:55:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, bitte ändern Sie auch Ihre Adresse in myCSS, falls sie sich ändert. Die Versicherung muss Ihre aktuelle Adresse kennen, damit Leistungsabrechnungen, Policen und wichtige Mitteilungen korrekt ankommen. Gehen Sie dazu im Kundenportal unter «Meine Daten» oder «Adresse».",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.1,
+   "t": "2026-12-04T20:55:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ändert ein anderer Wohnort auch meine Prämie?",
+   "stt": "ähm ändert ein anderer wohnort auch meine prämie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:55:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, ein Umzug in einen anderen Kanton oder eine andere Region kann Ihre Prämie ändern. Die Prämien richten sich nach Ihrem Wohnkanton und Ihrer Wohngemeinde. Prüfen Sie die aktualisierte Prämie im offiziellen Prämienrechner priminfo.admin.ch oder in myCSS, sobald Sie den neuen Wohnort eingetragen haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.41,
+   "t": "2026-12-04T20:55:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich frage zur Liste und zum Datum schriftlich nach. Danke.",
+   "stt": "gut ähm ich frage zur liste und zum datum schriftlich nach danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:55:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Sie können die CSS schriftlich kontaktieren – per Post an CSS Versicherung, Abteilung Kundendienst, Abteilung Leistungen, Postfach, 6002 Luzern oder per E-Mail an kundenberatung@css.ch. Fragen Sie explizit nach der Anerkennung von Leistungserbringern für Ihr Versicherungsmodell und nach den aktuellen Fristen für Franchise-Wechsel. Das Datum Ihrer Anfrage ist für die Fristen relevant.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.53,
+   "t": "2026-12-04T20:55:20+00:00"
+  }
+ ]
+}

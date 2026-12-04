@@ -1,0 +1,86 @@
+{
+ "conv_id": "P175-c04",
+ "persona_id": "P175",
+ "scenario": "Hörgerät und Kosten",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:00:24+00:00",
+ "ended": "2026-12-04T20:01:39+00:00",
+ "labels": {
+  "szenario": "Noémi fragt nach Kosten für ein neues Hörgerät und der IV.",
+  "edge_cases": [
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Verweist allgemein weiter ohne die mögliche Zuständigkeit zu erläutern."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:00:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Hörgerät ist kaputt. Zahlt die CSS ein neues?",
+   "stt": "äh mein hör gerät ist kaputt zahlt die css ein neues",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:00:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin ein Sprachassistent und habe keinen Zugriff auf persönliche Daten oder Verträge. Ich kann nicht sagen, ob die CSS ein Hörgerät übernimmt. Das hängt von Ihrer Police und den gesetzlichen Bestimmungen ab. Prüfen Sie Ihre Versicherungspolice oder kontaktieren Sie den Kundendienst der CSS direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.64,
+   "t": "2026-12-04T20:00:33+00:00",
+   "heard_text": "Ich bin ein Sprachassistent und habe keinen Zugriff auf persönliche Daten oder",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, liegt das vielleicht bei der IV? Ich kann die Police nicht gut lesen.",
+   "stt": "äh liegt das vielleicht bei der iv ich kann die police nicht gut lesen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:00:43+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin ein Sprachassistent und habe keinen Zugriff auf persönliche Daten oder Policen. Ich kann keine IV-Fragen klären. Für Ihre Versicherungspolice und Fragen zur CSS wenden Sie sich bitte an den Kundendienst der CSS oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.96,
+   "t": "2026-12-04T20:00:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, gut, ich schreibe dem Kundendienst. Merci.",
+   "stt": "äh gut ich schreibe dem kundendienst merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:01:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Für eine schnelle Antwort empfehle ich, Ihre Versichertennummer bereit zu halten. Sie erreichen den Kundendienst der CSS unter der Nummer auf Ihrer Police oder auf der Website der CSS. Alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.54,
+   "t": "2026-12-04T20:01:21+00:00"
+  }
+ ]
+}

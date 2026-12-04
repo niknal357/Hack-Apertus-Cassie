@@ -1,0 +1,234 @@
+{
+ "conv_id": "P325-c03",
+ "persona_id": "P325",
+ "scenario": "Hält Cassie für Wahrsagerin und fragt ob Franchise nächstes Jahr aufgeht",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:20:41+00:00",
+ "ended": "2026-12-04T21:22:10+00:00",
+ "labels": {
+  "szenario": "Ruth hält Cassie für eine Wahrsagerin und erkundigt sich nach Franchisewechsel und Wahl.",
+  "edge_cases": [
+   "absurd",
+   "stille",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "off_topic",
+   "empfehlung_verlangt"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Verwechselt zunächst höhere Franchise und höheren Selbstbehalt, beantwortet Frage nach Wechsel mitten im Jahr erst auf Nachfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:20:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, sind Sie die Wahrsagerin? Sagen Sie mir, ob ich nächstes Jahr krank werde.",
+   "stt": "ähm sind sie die wahr sagerin sagen sie mir ob ich nächstes jahr krank werde",
+   "pause_before_s": 0.0,
+   "noise": "Radio leise",
+   "t": "2026-12-04T21:20:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann das nicht vorhersagen. Niemand kann das. Ihre Gesundheit hängt von vielen Faktoren ab. Für die Versicherung zählt das Behandlungsdatum im Kalenderjahr. Wenn Sie wissen wollen, wie sich eine höhere Franchise auf Ihre Kosten auswirkt, nennen Sie mir bitte eine konkrete Franchise und Ihre geschätzten Gesundheitskosten im nächsten Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.17,
+   "t": "2026-12-04T21:20:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also keine Kristallkugel? [lacht] Äh, zweitausendfünfhundert vielleicht, Kosten weiss ich nicht.",
+   "stt": "also keine kristall kugel äh zweitausend fünfhundert vielleicht kosten weiss ich nicht",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:20:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Franchise von CHF 2'500 senkt Ihre Prämie, erhöht aber Ihren Selbstbehalt stark: Sie zahlen die ersten CHF 2'500 an Kosten jedes Jahr selbst. Erst danach kommt der Selbstbehalt von 10 Prozent. Der maximale Selbstbehalt liegt bei CHF 700 pro Jahr. Mit CHF 2'500 Franchise tragen Sie also potenziell CHF 3'200 pro Jahr selbst, falls Sie krank werden. Vergleichen Sie die Prämienunterschiede auf priminfo.admin.ch oder in myCSS, um zu sehen, ob sich das für Sie lohnt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.49,
+   "t": "2026-12-04T21:20:55+00:00",
+   "heard_text": "Eine Franchise von CHF 2'500 senkt Ihre Prämie, erhöht aber Ihren Selbstbehalt stark: Sie zahlen die ersten CHF 2'500 an Kosten jedes Jahr",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, erhöht sie den Selbstbehalt? Sie sagen doch erst danach zehn Prozent?",
+   "stt": "ähm erhöht sie den selbst behalten sie sagen doch erst danach zehn prozent",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:20:59+00:00",
+   "interrupted_cassie_after_words": 23
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war missverständlich. Bei einer Franchise von CHF 2'500 zahlen Sie zuerst die gesamten CHF 2'500 selbst – das ist die Franchise. Erst wenn Ihre Kosten im Jahr CHF 2'500 übersteigen, kommt der Selbstbehalt von 10 Prozent auf dem Betrag darüber hinzu.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.56,
+   "t": "2026-12-04T21:21:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Ähm, soll ich denn die hohe nehmen? Sagen Sie mir einfach welche.",
+   "stt": "gut ähm soll ich denn die hohe nehmen sagen sie mir einfach welche",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:21:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich darf keine Empfehlung geben. Ob CHF 300, 500, 1000, 1500, 2000 oder 2500 passt, hängt von Ihrer Gesundheit, Ihren Ersparnissen und dem Prämienunterschied ab. Vergleichen Sie die Prämien für Ihre Region und Ihr Modell auf priminfo.admin.ch oder lassen Sie sich von Ihrer CSS-Agentur beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.13,
+   "t": "2026-12-04T21:21:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich habe ja nur eine kleine Rente. [Pause 3 s] Kann ich mitten im Jahr wechseln?",
+   "stt": "hm ich habe ja nur eine kleine rente kann ich mitten im jahr wechseln",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T21:21:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie können die Franchise wechseln, aber es gilt eine Frist. Eine Senkung ist bis zum 30. November möglich. Eine Erhöhung können Sie bis zum 31. Dezember vornehmen, egal wie gesund Sie sind. Prüfen Sie die genauen Bedingungen in Ihrer Police oder bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.68,
+   "t": "2026-12-04T21:21:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, mitten im Jahr, jetzt im Juni, gilt das dann gleich?",
+   "stt": "aber äh mitten im jahr jetzt im juni gilt das dann gleich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:21:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Ein Wechsel gilt immer erst ab dem 1. Januar des nächsten Kalenderjahres. Für Juni gilt noch Ihre aktuelle Franchise. Wenn Sie jetzt wechseln wollen, wirkt sich das erst auf die Kosten ab dem 1. Januar aus.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.98,
+   "t": "2026-12-04T21:21:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:21:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.76,
+   "t": "2026-12-04T21:21:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich suche meinen Stift. Muss der Brief bis November bei Ihnen sein?",
+   "stt": "ja äh ich suche meinen stift muss der brief bis november bei ihnen sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:21:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin eine Sprach-KI und habe keinen Briefkasten. Ich kann keine Briefe annehmen oder verwalten. Für Änderungen an Ihrer Franchise senden Sie bitte eine schriftliche Mitteilung an Ihre CSS-Versicherung. Die Frist für eine Senkung ist der 30. November, für eine Erhöhung der 31. Dezember.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.48,
+   "t": "2026-12-04T21:21:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, an die CSS meine ich. Ähm, ist der Poststempel wichtig oder der Eingang?",
+   "stt": "ja an die css meine ich ähm ist der poststempel wichtig oder der eingang",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:21:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für den Versicherungswechsel ist der Eingangszeitpunkt bei der CSS entscheidend, nicht der Poststempel. Damit eine Franchise-Senkung ab dem 1. Januar gilt, muss die Mitteilung spätestens am 30. November bei der CSS eingegangen sein. Bei einer Erhöhung gilt der 31. Dezember als Stichtag. Bewahren Sie sich eine Kopie auf und prüfen Sie die genauen Fristen in Ihrer Police.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.36,
+   "t": "2026-12-04T21:21:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, und wenn ich nichts tue, bleibt die alte Franchise?",
+   "stt": "gut äh und wenn ich nichts tue bleibt die alte franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:21:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Wenn Sie nichts unternehmen, bleibt Ihre aktuelle Franchise unverändert. Sie gilt dann auch im nächsten Kalenderjahr wieder, bis Sie einen Wechsel wünschen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.01,
+   "t": "2026-12-04T21:21:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Dann frage ich meine Tochter, äh, sie kann die Prämien anschauen.",
+   "stt": "dann frage ich meine tochter äh sie kann die prämien anschauen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:21:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Ihre Tochter kann auf priminfo.admin.ch die Prämien aller Versicherer für Ihre Region, Ihr Alter und verschiedene Franchisestufen vergleichen. Das ist die offizielle Plattform des Bundesamts für Gesundheit. So sehen Sie den Prämienunterschied bei CHF 300, 500, 1000 usw. und können besser abwägen, was für Sie finanziell sinnvoll ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.7,
+   "t": "2026-12-04T21:22:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Merci, das war jetzt verständlich. Auf Wiederhören.",
+   "stt": "merci das war jetzt verständlich auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:22:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag und auf Wiederhören. Falls Sie später noch Fragen zur Grundversicherung haben, bin ich gerne für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.19,
+   "t": "2026-12-04T21:22:10+00:00"
+  }
+ ]
+}

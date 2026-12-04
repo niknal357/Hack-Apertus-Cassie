@@ -1,0 +1,100 @@
+{
+ "conv_id": "P126-c07",
+ "persona_id": "P126",
+ "scenario": "Hebammenkontrolle und Rechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:53:42+00:00",
+ "ended": "2026-12-04T19:54:26+00:00",
+ "labels": {
+  "szenario": "Nora fragt scherzend nach Hebammenbesuchen und Kostenbeteiligung nach der Geburt.",
+  "edge_cases": [
+   "absurd",
+   "stt_fehler",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet pauschal eine ärztliche Verordnung als Voraussetzung für Hebammenbetreuung und beantwortet die Frage zur Anzahl nicht."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:53:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zahlt ihr die Hebamme nach der Geburt, oder muss ich die Franchise erst erreichen?",
+   "stt": "ähm zahlt die hebe amme nach der geburt oder muss ich frankreich erst reichen",
+   "pause_before_s": 0.0,
+   "noise": "Strassenbahn vor dem Fenster",
+   "t": "2026-12-04T19:53:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nach der Geburt übernimmt die Grundversicherung die Kosten für die Leistungen bei Mutterschaft – das sind unter anderem die Schwangerschaftskontrollen, die Geburt und die Stillberatung – ohne Franchise und ohne Selbstbehalt. Für andere medizinische Leistungen, die vor der 13. Schwangerschaftswoche entstanden sind, gilt die normale Kostenbeteiligung (Franchise und Selbstbehalt). Ab der 13. Schwangerschaftswoche bis acht Wochen nach der Geburt zahlst du auch für allgemeine medizinische Leistungen nichts mehr von Franchise und Selbstbehalt. Für Details zu deiner persönlichen Situation wende dich am besten an deine Versicherung oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.57,
+   "t": "2026-12-04T19:53:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, konkret die Hebamme zu Hause? Oder muss ich einen Storch engagieren?",
+   "stt": "äh konkret die hebe amme zu hause oder muss ich einen storch organisieren",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Hebamme zu Hause wird von der Grundversicherung übernommen, wenn sie medizinisch notwendig ist und von einer Ärztin oder einem Arzt verordnet wurde. Die Kostenbeteiligung (Franchise und Selbstbehalt) entfällt für die Leistungen bei Mutterschaft – also auch für die Hebammenbetreuung während der Schwangerschaft, bei der Geburt und in der Stillzeit. Du musst also weder einen Storch organisieren noch für die Hebamme selbst bezahlen, sofern die Leistung medizinisch begründet ist. Für die Übernahme musst du die Rechnung bei deiner Versicherung einreichen (Tiers garant oder Tiers payant, je nach Vereinbarung). Details zu deinem Tarif und zur Verrechnung findest du in deiner Police oder im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.37,
+   "t": "2026-12-04T19:54:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und wie viele Besuche? [Pause 2 s] Ich meine ohne Selbstbehalt.",
+   "stt": "und wie viele besuche ich meine ohne selbst behalten",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Leistungen bei Mutterschaft – dazu gehören auch die Besuche der Hebamme während der Schwangerschaft, bei der Geburt und in der Stillzeit – zahlst du keine Franchise und keinen Selbstbehalt. Die Kostenbeteiligung entfällt vollständig, solange die Leistungen medizinisch notwendig sind und von einer Ärztin oder einem Arzt verordnet werden. Du musst also für die Hebammenbesuche nichts aus eigener Tasche bezahlen. Für andere medizinische Leistungen gelten Franchise und Selbstbehalt wie gewohnt. Details zu deinem Vertrag findest du in deiner Police oder im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.72,
+   "t": "2026-12-04T19:54:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke, ich frage die Hebamme direkt.",
+   "stt": "danke ich frage die hebe amme direkt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine gute Idee. Die Hebamme kennt sich am besten mit der Betreuung aus und kann dir sagen, wie viele Besuche medizinisch sinnvoll sind und was für dich persönlich passt. Sie kann dir auch erklären, welche Leistungen von der Grundversicherung übernommen werden und was du beachten musst. Wenn du Fragen zur Kostenübernahme oder zur Abrechnung hast, helfen dir die CSS oder das Kundenportal myCSS gerne weiter. Alles Gute für die Zeit mit deinem Baby!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.07,
+   "t": "2026-12-04T19:54:12+00:00"
+  }
+ ]
+}

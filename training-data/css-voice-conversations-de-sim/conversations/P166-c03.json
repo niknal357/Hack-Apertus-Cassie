@@ -1,0 +1,150 @@
+{
+ "conv_id": "P166-c03",
+ "persona_id": "P166",
+ "scenario": "Prämien für Geschäft und Privatperson",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:51:25+00:00",
+ "ended": "2026-12-04T19:55:49+00:00",
+ "labels": {
+  "szenario": "Trennt Geschäftsdeckung von privater Absicherung",
+  "edge_cases": [
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Antwort zur eigenen Deckung geht zunächst an Frage zur Betriebspolice vorbei."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:51:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ist meine private Krankenkassenprämie eigentlich auch die Versicherung für meinen Salon?",
+   "stt": "ähm ist meine private krankenkassenprämie eigentlich auch die versicherung für meinen salon",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die private Krankenkassenprämie ist nicht automatisch die Versicherung für Ihren Salon. Für einen Coiffeursalon, Nagelstudio oder ähnliche Betriebe brauchen Sie eine Betriebsversicherung, meist eine Haftpflichtversicherung für den Betrieb sowie eine Versicherung für Berufs- und Sachwerte. Diese sind nicht im Standardangebot der obligatorischen Krankenversicherung enthalten. Fragen Sie direkt bei Ihrer CSS nach einer Betriebs- oder Betriebs-Haftpflichtversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.5,
+   "t": "2026-12-04T19:52:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach so. Und ähm das Krankentaggeld für meine Leute, ist das eine eigene Police?",
+   "stt": "ach so und ähm das krankentagegeld für meine leute ist das eine eigene police",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Ein Krankentaggeld für Ihre Angestellten ist in der Regel keine Leistung der obligatorischen Krankenversicherung. Die Grundversicherung deckt medizinische Kosten, nicht den Lohnausfall. Für ein Taggeld brauchen Sie eine separate Taggeldversicherung nach dem Bundesgesetz über den Versicherungsvertrag (VVG). Diese können Sie bei Ihrer CSS oder anderen Versicherern abschliessen. Für eine konkrete Offerte und die Bedingungen wenden Sie sich bitte direkt an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.86,
+   "t": "2026-12-04T19:52:35+00:00",
+   "heard_text": "Ja. Ein Krankentaggeld für Ihre Angestellten ist in der Regel",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und ist meine eigene Arbeitsunfähigkeit dort automatisch mit drin?",
+   "stt": "ähm und ist meine eigene arbeitsunfähigkeit dort automatisch mit drin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:57+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die obligatorische Krankenversicherung deckt keine Lohnfortzahlung bei Ihrer eigenen Arbeitsunfähigkeit. Dafür brauchen Sie eine separate Taggeldversicherung. Diese ist nicht automatisch in der Grundversicherung enthalten. Prüfen Sie bei Ihrer CSS, welche Taggeldprodukte angeboten werden und welche Leistungen sie abdecken.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.63,
+   "t": "2026-12-04T19:53:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich meinte in der Betriebspolice für die Angestellten, nicht in der Grundversicherung.",
+   "stt": "nein äh ich meinte in der betriebspolice für die angestellten nicht in der grundversicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:53:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. In einer Betriebsversicherung für Ihre Angestellten ist ein Krankentaggeld für die Mitarbeitenden meist als Zusatzbaustein möglich, aber nicht automatisch inbegriffen. Es muss explizit vertraglich vereinbart und abgeschlossen werden. Die obligatorische Grundversicherung deckt Ihr eigenes Einkommen bei Arbeitsunfähigkeit nicht. Fragen Sie bei Ihrer CSS nach den Möglichkeiten für eine Betriebsversicherung mit Krankentaggeld für Ihre Angestellten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.15,
+   "t": "2026-12-04T19:53:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm [Pause 3 s], kann ich also eine separate Deckung für mich hinzufügen?",
+   "stt": "ähm kann ich also eine separate deckung für mich hinzufügen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:53:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Für Ihr eigenes Einkommen bei Arbeitsunfähigkeit können Sie eine freiwillige Taggeldversicherung abschliessen. Diese ist separat von der obligatorischen Grundversicherung und muss zusätzlich abgeschlossen werden. Die CSS bietet entsprechende Produkte an. Prüfen Sie die Leistungen, die Wartefristen und die Prämien. Für eine genaue Berechnung und Empfehlung wenden Sie sich direkt an die CSS-Beratung oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.2,
+   "t": "2026-12-04T19:54:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Ähm, ich schau nach, was schon abgeschlossen ist. Wo steht die versicherte Person?",
+   "stt": "gut äh ich schau nach was schon abgeschlossen ist wo steht die versicherte person",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Angabe der versicherten Person finden Sie in Ihrer Versicherungspolice oder im Kundenportal myCSS. Als KI-Assistent habe ich keinen Zugriff auf persönliche Daten oder Ihre Police. Loggen Sie sich auf myCSS ein oder rufen Sie den Kundendienst der CSS unter der Nummer auf Ihrer Versicherungskarte an. Dort können Sie nachschauen, welche Policen auf Ihren Namen laufen und welche Person versichert ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.99,
+   "t": "2026-12-04T19:54:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, dann suche ich die Police. Ähm, danke und auf Wiederhören.",
+   "stt": "okay dann suche ich die police ähm danke und auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Viel Erfolg beim Finden Ihrer Police. Wenn Sie später noch Fragen zu Franchise, Selbstbehalt oder Prämien der Grundversicherung haben, helfe ich Ihnen gerne weiter. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.15,
+   "t": "2026-12-04T19:55:00+00:00"
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "conv_id": "P327-c02",
+ "persona_id": "P327",
+ "scenario": "Kleinkind plappert ins Telefon während Frage zur Kinderversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:20:02+00:00",
+ "ended": "2026-12-04T21:20:29+00:00",
+ "labels": {
+  "szenario": "Ein Kleinkind plappert am Telefon, bevor die Mutter nach Kinderfranchise fragt.",
+  "edge_cases": [
+   "kind",
+   "unterbrechung",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Deutete die Ansprache an das Kind zunächst wörtlich und wechselte zwischen Sie und du."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:20:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Kind:] Bada dada! Mami, wauwau! [Mara:] Ähm nein, gib mir das Natel.",
+   "stt": "bada dada mami wauwau äh nein gib mir das natel",
+   "pause_before_s": 0.0,
+   "noise": "Kind plappert nah am Mikrofon",
+   "t": "2026-12-04T21:20:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein Sprachassistent der CSS. Ich habe kein Natel und kann Ihnen kein Handy geben. Ich helfe Ihnen gerne mit Fragen zur Krankenversicherung, Franchise, Prämien oder Abrechnungen. Was möchten Sie wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.5,
+   "t": "2026-12-04T21:20:09+00:00",
+   "heard_text": "Grüezi. Ich bin Cassie, ein Sprachassistent",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, mein Kleiner hatte es. Ähm, hat ein Kind auch eine Franchise?",
+   "stt": "nein mein kleiner hatte es ähm hat ein kind auch eine franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:20:14+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, Kinder haben ebenfalls eine Franchise. Für Kinder bis 18 Jahre beträgt die ordentliche Franchise CHF 0. Es gibt jedoch wählbare Franchisen bis CHF 600 pro Jahr. Je höher die Franchise, desto tiefer die Prämie, aber desto mehr trägst du selbst, wenn Leistungen benötigt werden. Quelle: BAG und CSS. Möchten Sie wissen, wie sich das auf die Kosten auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.57,
+   "t": "2026-12-04T21:20:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah null, okay. [zum Kind:] Nein, nicht beissen! Äh, merci, ich muss.",
+   "stt": "ah null okay nein nicht beissen äh merci ich muss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:20:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Wenn Sie Fragen zu Franchise, Prämien oder Selbstbehalt haben, helfe ich gerne weiter. Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.56,
+   "t": "2026-12-04T21:20:24+00:00"
+  }
+ ]
+}

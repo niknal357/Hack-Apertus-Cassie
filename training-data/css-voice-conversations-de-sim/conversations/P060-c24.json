@@ -1,0 +1,151 @@
+{
+ "conv_id": "P060-c24",
+ "persona_id": "P060",
+ "scenario": "Auslandnotfall und Anteil an einer Rechnung in Euro",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:36:33+00:00",
+ "ended": "2026-12-04T22:37:22+00:00",
+ "labels": {
+  "szenario": "Noah fragt nach dem Umrechnungskurs einer französischen Notfallrechnung und rechnet ein Beispiel nach.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "arithmetik_pruefen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Vergisst zunächst den Selbstbehalt, verliert später die bereits genannten Zahlen und nennt fragwürdige BAG-Wechselkursliste."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:36:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, eine Notfallrechnung aus Frankreich: dreihundert Euro. Wie wird die umgerechnet?",
+   "stt": "ähm eine notfallrechnung aus frankreich dreihundert euro wie wird die umgerechnet",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:36:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine Währungsrechner-Funktionen bereitstellen und habe keinen Zugriff auf aktuelle Wechselkurse. Für die Umrechnung von Euro in Schweizer Franken verwenden Sie bitte einen seriösen Online-Währungsrechner oder fragen Ihre Bank. Für die Abrechnung mit Ihrer Krankenversicherung ist zudem entscheidend, ob die Behandlung in Frankreich von der Grundversicherung gedeckt ist. Das hängt von Ihrer Versicherungspolice und den geltenden Versicherungsbedingungen ab. Fragen Sie dazu bitte direkt bei Ihrer CSS-Kundenberatung nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.02,
+   "t": "2026-12-04T22:36:36+00:00",
+   "heard_text": "Ich kann keine Währungsrechner-Funktionen bereitstellen und habe keinen Zugriff auf aktuelle Wechselkurse. Für die Umrechnung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Warten Sie, äh, ich meine den Abrechnungskurs der CSS, nicht den heutigen Bankkurs.",
+   "stt": "warten sie äh ich meine den abrechnungskurs der css nicht den heutigen bankkurs",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:36:40+00:00",
+   "interrupted_cassie_after_words": 15
+  },
+  {
+   "role": "cassie",
+   "text": "Der Abrechnungskurs für die Umrechnung von Fremdwährungen in die Schweizer Franken auf einer Arztrechnung wird nicht von mir festgelegt und ist mir nicht bekannt. Für eine genaue Umrechnung müssen Sie die aktuelle Wechselkursliste Ihrer Krankenversicherung CSS oder die offizielle Kursliste des Bundesamts für Gesundheit (BAG) konsultieren. Die CSS verwendet für die Abrechnung einen spezifischen Kurs, der von den Bankkursen abweichen kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.62,
+   "t": "2026-12-04T22:36:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "D’accord, quel taux pour la facture? Ähm, ich brauche nur, wo ich ihn finde.",
+   "stt": "da kor kell tau für la faktür ähm ich brauche nur wo ich ihn finde",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:36:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Den genauen Umrechnungskurs für Ihre Rechnung aus Frankreich finden Sie direkt bei Ihrer Krankenversicherung CSS. Loggen Sie sich im Kundenportal myCSS ein oder rufen Sie die CSS-Kundenberatung an. Alternativ finden Sie die offiziellen Wechselkurse des Bundesamts für Gesundheit (BAG) auf dessen Webseite, wobei diese Kurse für die Versicherungsabrechnung nicht zwingend identisch sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.49,
+   "t": "2026-12-04T22:36:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, wenn CSS zweihundertachtzig Franken anerkennt und noch hundert Franchise offen sind, wie viel ist mein Anteil?",
+   "stt": "hm wenn css zweihundertachtzig franken anerkennt und noch hundert franchise offen sind wie viel ist mein anteil",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:36:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn noch CHF 100 Franchise offen sind und die CSS CHF 280 anerkennt, dann zahlst du die offenen CHF 100 Franchise selbst. Der Rest wird von der CSS übernommen. Also bist du für CHF 100 selbst verantwortlich.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.97,
+   "t": "2026-12-04T22:36:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und zehn Prozent auf die übrigen hundertachtzig? Das wären achtzehn zusätzlich.",
+   "stt": "ähm und zehn prozent auf die übrigen hundertachtzig das wären achtzehn zusätzlich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn CHF 180 über der Franchise liegen, zahlst du zusätzlich 10 Prozent Selbstbehalt darauf. Das sind CHF 18. Zusammen sind das CHF 100 Franchise plus CHF 18 Selbstbehalt, also CHF 118 zu deinen Lasten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.25,
+   "t": "2026-12-04T22:37:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, und äh, sind nicht gedeckte Kosten in dieser Rechnung schon in den zweihundertachtzig drin?",
+   "stt": "gut und äh sind nicht gedeckte kosten in dieser rechnung schon in den zweihundertachtzig drin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist nicht eindeutig aus Ihrer Nachricht ersichtlich. Die CHF 280, die die CSS anerkennt, umfassen in der Regel die Kosten nach Abzug von Franchise und Selbstbehalt. Wenn die CHF 280 bereits die Summe nach Franchise und Selbstbehalt darstellen, dann sind keine weiteren Kosten zu deinen Lasten offen.\n\nFalls die CHF 280 jedoch den vollen Rechnungsbetrag vor Abzug der Franchise und des Selbstbehalts bedeuten, müsste ich die Berechnung neu durchführen. Können Sie bitte bestätigen: Handelt es sich bei den CHF 280 um den Betrag nach Abzug von Franchise und Selbstbehalt, oder um den ursprünglichen Rechnungsbetrag?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.32,
+   "t": "2026-12-04T22:37:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Vor Abzug, ähm, nur als Annahme. Die eigentliche Rechnung reiche ich ein. Merci.",
+   "stt": "vor abzug ähm nur als annahme die eigentliche rechnung reiche ich ein merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn es sich um den ursprünglichen Rechnungsbetrag handelt, muss die Kostenbeteiligung erst berechnet werden. Ohne genaue Zahlen kann ich keine Berechnung starten. Bitte nennen Sie mir den vollen Betrag der Rechnung aus Frankreich und Ihre gewählte Franchise, damit ich die Kostenbeteiligung (Franchise plus 10 Prozent Selbstbehalt bis zum Jahresmaximum) für Sie prüfen kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.56,
+   "t": "2026-12-04T22:37:17+00:00"
+  }
+ ]
+}

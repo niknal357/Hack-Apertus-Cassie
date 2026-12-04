@@ -1,0 +1,86 @@
+{
+ "conv_id": "P061-c28",
+ "persona_id": "P061",
+ "scenario": "Zahnbehandlung nach Bestrahlung und Deckung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:40:12+00:00",
+ "ended": "2026-12-04T22:40:45+00:00",
+ "labels": {
+  "szenario": "Marianne fragt nach Zahnarztkosten als möglicher Folge einer Bestrahlung und wechselt kurz ins Französische.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Erste Aussage zur Deckung nach Strahlentherapie zu pauschal; anschliessend differenziert und an Beratung verwiesen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:40:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nach der Bestrahlung muss ich zum Zahnarzt. Ist das versichert?",
+   "stt": "ähm nach der bestrahlung muss ich zum zahnarzt ist das versichert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:40:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Leistungen beim Zahnarzt sind in der obligatorischen Grundversicherung nur bei bestimmten medizinischen Gründen versichert, zum Beispiel bei Unfall, bestimmten schweren Erkrankungen oder als Folge einer schweren Allgemeinerkrankung. Nach einer Strahlentherapie gehört eine zahnärztliche Behandlung meist nicht zu den Pflichtleistungen der Grundversicherung.\n\nFür eine verbindliche Auskunft zu Ihrer konkreten Situation benötige ich Ihre Versichertennummer und Details zur Behandlung. Diese Daten darf ich nicht entgegennehmen. Bitte kontaktieren Sie Ihre CSS direkt über das Kundenportal myCSS oder die Kundenberatung, damit wir Ihre Police prüfen können.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.8,
+   "t": "2026-12-04T22:40:23+00:00",
+   "heard_text": "Leistungen beim Zahnarzt sind in der obligatorischen Grundversicherung nur bei bestimmten medizinischen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, c’est à cause du traitement, verstehen Sie? Wegen der Behandlung.",
+   "stt": "aber äh sie ist akus du tretma verstehen sie wegen der behandlung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:40:27+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Nach einer Strahlentherapie sind zahnärztliche Behandlungen unter Umständen versichert, wenn sie medizinisch notwendig sind, zum Beispiel zur Behandlung von Strahlenfolgen im Mund oder zur Vorbereitung der Therapie. Das hängt vom konkreten Befund und der ärztlichen Indikation ab. Für eine verbindliche Auskunft über Ihre Kostenbeteiligung wenden Sie sich bitte an die CSS-Kundenberatung oder nutzen Sie das Portal myCSS mit Ihren Versicherungsdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.99,
+   "t": "2026-12-04T22:40:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm gut, ich lasse den Zahnarzt nachfragen. Merci, auf Wiederhören.",
+   "stt": "ähm gut ich lasse den zahnarzt nachfragen merci auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:40:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Auf Wiederhören und gute Besserung!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.06,
+   "t": "2026-12-04T22:40:38+00:00"
+  }
+ ]
+}

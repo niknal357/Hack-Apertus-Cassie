@@ -1,0 +1,127 @@
+{
+ "conv_id": "P089-c02",
+ "persona_id": "P089",
+ "scenario": "Franchisewechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:11:46+00:00",
+ "ended": "2026-12-04T19:13:48+00:00",
+ "labels": {
+  "szenario": "Patrick fragt nach Fristen für Franchise und Kassenwechsel.",
+  "edge_cases": [
+   "unterbrechung",
+   "zeitdruck"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Zur Kündigungsfrage zunächst ausweichend; spätere Behauptung, die neue Versicherung beginne bis 31. Dezember, ist falsch oder missverständlich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:11:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also bis wann kann ich die Franchise senken, und wann gilt das?",
+   "stt": "also bis wann kann ich die franchise senken, und wann gilt das?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Senkung der Franchise gilt immer ab dem 1. Januar. Damit sie für das neue Jahr wirksam wird, muss die Mitteilung bis spätestens 30. November bei Ihrer Versicherung eingegangen sein. Eine Erhöhung können Sie bis zum 31. Dezember vornehmen. Quelle: CSS, Reglement Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.18,
+   "t": "2026-12-04T19:11:51+00:00",
+   "heard_text": "Eine Senkung der Franchise gilt immer ab",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, also muss es ankommen, nicht nur abgeschickt sein?",
+   "stt": "äh, also muss es ankommen, nicht nur abgeschickt sein?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:11+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Senkung der Franchise gilt ab dem 1. Januar, wenn die Mitteilung bis zum 30. November bei der CSS eintrifft. Das Datum der Absendung zählt nicht, sondern das Eingangsdatum bei der Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.77,
+   "t": "2026-12-04T19:12:18+00:00",
+   "heard_text": "Eine Senkung der Franchise gilt ab",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Gut. Ähm und erhöhen geht später, richtig?",
+   "stt": "gut. ähm und erhöhen geht später, richtig?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:35+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, erhöhen ist bis zum 31. Dezember möglich, unabhängig von deinem Gesundheitszustand. Die Änderung gilt dann ab dem 1. Januar des nächsten Jahres.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.62,
+   "t": "2026-12-04T19:12:41+00:00",
+   "heard_text": "Ja, erhöhen ist bis zum 31. Dezember",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, welche Frist gilt beim Wechsel der Kasse? Kurz.",
+   "stt": "ähm, welche frist gilt beim wechsel der kasse? kurz.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:56+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Beim Wechsel der Krankenkasse gelten die Fristen der neuen Kasse für die Franchise; die alten Fristen enden nicht automatisch. Prüfen Sie die Bedingungen Ihrer neuen Kasse.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.33,
+   "t": "2026-12-04T19:13:03+00:00",
+   "heard_text": "Beim Wechsel der Krankenkasse gelten die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich frage nach der Kündigungsfrist! Wie lange?",
+   "stt": "nein, äh, ich frage nach der kündigungsfrist! wie lange?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:13:19+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine ordentliche Kündigung deines Krankenversicherers ist die Frist der 30. November. Die neue Versicherung muss spätestens bis zum 31. Dezember beginnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.84,
+   "t": "2026-12-04T19:13:22+00:00"
+  }
+ ]
+}

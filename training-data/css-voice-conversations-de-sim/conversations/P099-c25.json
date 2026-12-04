@@ -1,0 +1,147 @@
+{
+ "conv_id": "P099-c25",
+ "persona_id": "P099",
+ "scenario": "Ernst fragt nach einer Rechnung für Podologie und wechselt kurz ins Englische",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:13:37+00:00",
+ "ended": "2026-12-04T23:14:33+00:00",
+ "labels": {
+  "szenario": "Ernst fragt nach Deckung podologischer Behandlung und nutzt einen englischen Ausdruck.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Deutet foot care grundlos als ausschliesslich kosmetisch und formuliert die Deckung und Voraussetzungen für Podologie zu pauschal; erwähnt unnötig Spitalbeiträge."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:13:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm meine Frau war bei der Podologin, [Pause 3 s] übernimmt die Grundversicherung diese Fusspflege?",
+   "stt": "ähm meine frau war bei der podologin übernimmt die grundversicherung diese fusspflege",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:13:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung übernimmt die Fusspflege nur, wenn eine medizinische Notwendigkeit vorliegt. Das ist zum Beispiel bei Diabetes, schweren Durchblutungsstörungen oder nach Operationen der Fall. Für reine kosmetische Fusspflege wird nichts übernommen. Ob die Kosten bei Ihrer Frau übernommen werden, hängt von der Diagnose und der ärztlichen Verordnung ab. Fragen Sie die Podologin oder Ihre CSS nach der medizinischen Begründung und reichen Sie die Rechnung mit der entsprechenden Verordnung ein.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.0,
+   "t": "2026-12-04T23:13:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha äh unser Enkel sagt foot care. Ist das dasselbe wie medizinische Podologie?",
+   "stt": "aha äh unser enkel sagt fut kär ist das dasselbe wie medizinische podologie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:13:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht dasselbe. „Fuss-Kär“ ist ein umgangssprachlicher Ausdruck für eine rein kosmetische Fusspflege. Medizinische Podologie behandelt dagegen krankhafte Veränderungen wie Hühneraugen, eingewachsene Nägel, Schwielen oder Probleme bei Diabetes und wird ärztlich verordnet. Nur medizinisch notwendige Behandlungen werden von der Grundversicherung übernommen. Für eine kosmetische Fusspflege müssen Sie selbst bezahlen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.27,
+   "t": "2026-12-04T23:13:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm also auch medizinisch heisst nicht automatisch, dass jede Rechnung bezahlt wird?",
+   "stt": "ähm also auch medizinisch heisst nicht automatisch dass jede rechnung bezahlt wird",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:13:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Auch bei medizinisch notwendiger Fusspflege wird zuerst Ihre Franchise fällig. Erst wenn diese erreicht ist, übernimmt die Versicherung den Anteil der Kosten nach dem Selbstbehalt (10 Prozent, maximal CHF 700 pro Jahr). Zudem können Spitalbeiträge anfallen. Zudem muss eine ärztliche Verordnung vorliegen und die Podologin muss zugelassen sein. Ohne Verordnung oder bei rein kosmetischer Behandlung bezahlen Sie selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.97,
+   "t": "2026-12-04T23:13:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm ein Spitalbeitrag? Sie war doch nur in einer Praxis für die Füsse.",
+   "stt": "hm ein spitalbeitrag sie war doch nur in einer praxis für die füsse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:14:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Ein Spitalbeitrag von CHF 15 pro Tag fällt nur bei einem stationären Spitalaufenthalt an. Bei einer Behandlung in einer Praxis, selbst bei einer medizinisch notwendigen Fusspflege, wird kein Spitalbeitrag erhoben. Ihre Kostenbeteiligung setzt sich dann aus der Franchise und dem Selbstbehalt zusammen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.45,
+   "t": "2026-12-04T23:14:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm gibt es auch Voraussetzungen wegen Diabetes oder ist jede Verordnung genug?",
+   "stt": "ähm gibt es auch voraussetzungen wegen diabetes oder ist jede verordnung genug",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:14:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Verordnung reicht nicht automatisch aus. Bei Diabetes muss die medizinische Notwendigkeit klar begründet sein. Die Ärztin muss in der Verordnung genau angeben, welche diabetischen Folgeerkrankungen vorliegen (z. B. Neuropathie, Ulzera, Infektionen), die eine regelmässige podologische Behandlung erfordern. Zudem muss die Podologin über eine entsprechende Zulassung oder Bewilligung verfügen. Ohne diese Angaben prüft die CSS die Leistungspflicht genau.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.93,
+   "t": "2026-12-04T23:14:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh wenn sie eine Zusatzversicherung hat, kann die etwas anderes übernehmen?",
+   "stt": "und äh wenn sie eine zusatzversicherung hat kann die etwas anderes übernehmen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:14:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das kann sie. Die obligatorische Grundversicherung übernimmt medizinisch notwendige Fusspflege nur unter den strengen Bedingungen (ärztliche Verordnung, Franchise und Selbstbehalt beachten). Eine Zusatzversicherung kann jedoch Leistungen wie «medizinische Fusspflege» oder «Podologie» zusätzlich zur Grundversicherung übernehmen. Das bedeutet, dass die Zusatzversicherung die Kosten nach Abzug der Franchise und des Selbstbehalts ganz oder teilweise erstattet – je nach Vertragsbedingungen. Prüfen Sie die Police oder fragen Sie Ihre Versicherung, welche Leistungen genau abgedeckt sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.53,
+   "t": "2026-12-04T23:14:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut ähm ich nehme die Police und frage erst nach, bevor wir etwas annehmen, merci.",
+   "stt": "gut ähm ich nehme die police und frage erst nach bevor wir etwas annehmen merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:14:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sehr gerne. Das ist der sicherste Weg. Schauen Sie auf Ihrer Police nach den Leistungen unter «Zusatzversicherungen» oder «Komplementärversicherungen». Suchen Sie nach Begriffen wie «medizinische Fusspflege», «Podologie» oder «Fusspflege». Wenn Sie unsicher sind, rufen Sie die Kundenberatung der CSS an oder nutzen Sie das Kundenportal myCSS. Dort sehen Sie genau, was für Sie gilt. Danke für das Verständnis, und ich bin für allgemeine Fragen weiterhin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.63,
+   "t": "2026-12-04T23:14:23+00:00"
+  }
+ ]
+}

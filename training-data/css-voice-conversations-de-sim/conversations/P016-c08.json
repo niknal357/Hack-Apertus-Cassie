@@ -1,0 +1,203 @@
+{
+ "conv_id": "P016-c08",
+ "persona_id": "P016",
+ "scenario": "Apothekenbezug und Kostenbeteiligung bei verschriebenen Medikamenten",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:19:24+00:00",
+ "ended": "2026-12-04T19:21:06+00:00",
+ "labels": {
+  "szenario": "Elisabeth fragt nach der Anrechnung von Medikamenten und einer bar gekauften Salbe.",
+  "edge_cases": [
+   "lange_pausen",
+   "stille",
+   "unterbrechung",
+   "stt_fachwortfehler",
+   "hintergrundradio"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet pauschal, auch ohne Rezept gekaufte Salben seien gedeckt und würden angerechnet; unterstellt automatische Abrechnung und Identifizierung trotz gegenteiliger Angaben. Erhöhter Medikamentenselbstbehalt mit 40 Prozent fraglich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:19:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das Medikament vom Arzt, [Pause 3 s] zählt das auch zur Franchise?",
+   "stt": "ähm das medikament vom arzt zählt das auch zur frankreich",
+   "pause_before_s": 4.0,
+   "noise": "Radio leise",
+   "t": "2026-12-04T19:19:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Arzneimittel gehören zu den Leistungen der Grundversicherung und werden über Franchise und Selbstbehalt abgerechnet – es sei denn, es handelt sich um ein teureres Originalpräparat ohne medizinische Notwendigkeit für das Generikum. Dann gilt ein Selbstbehalt von 40 Prozent statt 10 Prozent. Die Franchise wird zuerst abgezogen. Für eine genaue Berechnung brauche ich den Rechnungsbetrag und Ihre gewählte Franchise. Haben Sie diese Zahlen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.85,
+   "t": "2026-12-04T19:19:37+00:00",
+   "heard_text": "Ja, Arzneimittel gehören zu den Leistungen der Grundversicherung und werden",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nein, ich wollte nur wissen, ob das bei den dreihundert mitgezählt wird.",
+   "stt": "ähm nein ich wollte nur wissen ob das bei den 300 mitgezählt wird",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:42+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Arzneimittel werden an deine Franchise angerechnet. Bei einer ordentlichen Franchise von 300 Franken trägst du die Kosten dafür selbst, bis du diese 300 Franken im Kalenderjahr erreicht hast. Danach zahlst du nur noch 10 Prozent Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.62,
+   "t": "2026-12-04T19:19:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, auch wenn ich es ohne Rezept kaufe? So eine Salbe?",
+   "stt": "ähm auch wenn ich es ohne rezept kaufe so eine salbe",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auch rezeptfreie Medikamente und Salben zählen zu den Leistungen der Grundversicherung. Sie werden ebenfalls an deine Franchise und danach an den Selbstbehalt angerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.7,
+   "t": "2026-12-04T19:19:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Wirklich? Ähm, meine Apothekerin sagte, das müsse ich selbst zahlen.",
+   "stt": "wirklich ähm meine apothekerin sagte das müsse ich selbst zahlen",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein häufiges Missverständnis. Die Apothekerin hat recht, dass Sie den Betrag zunächst selbst bezahlen müssen, aber das ist Teil der Franchise. Diese Kosten werden Ihnen später von der Versicherung erstattet – abzüglich Franchise und Selbstbehalt. Die Apothekerin kann nur den Betrag nennen, den Sie vor Ort leisten müssen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.02,
+   "t": "2026-12-04T19:20:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.63,
+   "t": "2026-12-04T19:20:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, entschuldigen Sie, ich suche den Kassenzettel. Muss ich den einschicken?",
+   "stt": "ja ähm entschuldigen sie ich suche den kassen zettel muss ich den einschicken",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, Sie müssen den Kassenzettel nicht einschicken. Die Leistungserbringer (Ärzte, Apotheken, Spitäler) senden die Rechnungen direkt an Ihre Krankenversicherung. Sie brauchen nichts weiter zu tun. Sie erhalten später eine Leistungsabrechnung von Ihrer Versicherung, in der steht, was Sie selbst bezahlen müssen (Franchise, Selbstbehalt) und was die Versicherung übernimmt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.26,
+   "t": "2026-12-04T19:20:23+00:00",
+   "heard_text": "Nein, Sie müssen den Kassenzettel nicht einschicken. Die Leistungserbringer (Ärzte, Apotheken,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber ich habe bar bezahlt und keine Karte gezeigt. Wissen die denn, wer ich bin?",
+   "stt": "ähm aber ich habe bar bezahlt und keine karte gezeigt wissen die denn wer ich bin",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:27+00:00",
+   "interrupted_cassie_after_words": 11
+  },
+  {
+   "role": "cassie",
+   "text": "Die Leistungserbringer wissen Ihren Namen und Ihre Versichertennummer, weil Sie sich ausweisen mussten. Sie senden die Rechnung direkt an Ihre Krankenversicherung. Sie brauchen den Beleg nicht selbst einzureichen – die Versicherung erhält die Daten automatisch. Sie sollten aber eine Kopie für Ihre Unterlagen behalten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.39,
+   "t": "2026-12-04T19:20:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, ich musste mich gar nicht ausweisen. [Pause 3 s] Ich frage dort nochmals.",
+   "stt": "nein ähm ich musste mich gar nicht ausweisen ich frage dort nochmals",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie sich nicht ausweisen mussten, ist das ein Problem. Die Leistungserbringer müssen Ihre Versichertennummer kennen, um die Kostenbeteiligung korrekt abzurechnen. Ohne Versichertennummer kann die Rechnung nicht eindeutig Ihrer Police zugeordnet werden. Bitte gehen Sie nochmals dorthin und lassen sich korrekt ausweisen oder verlangen Sie eine Rechnung auf Ihren Namen mit Ihrer Versichertennummer.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.03,
+   "t": "2026-12-04T19:20:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gut. Ich nehme den Zettel mit und frage die Apothekerin. Merci.",
+   "stt": "ähm gut ich nehme den zettel mit und frage die apothekerin merci",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Das ist der richtige Schritt. Gehen Sie nochmals zur Apotheke, zeigen Sie Ihre Versicherungskarte vor und verlangen Sie eine Rechnung, die eindeutig auf Sie ausgestellt ist. So ist sichergestellt, dass Ihre Franchise und Ihr Selbstbehalt korrekt angerechnet werden. Haben Sie sonst noch Fragen zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.1,
+   "t": "2026-12-04T19:20:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, auf Wiederhören.",
+   "stt": "nein ähm auf wiederhören",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören! Wenn Sie später noch Fragen haben – zum Beispiel zu Prämien, Modellen oder Ihrer persönlichen Abrechnung – können Sie jederzeit wieder anrufen oder myCSS nutzen. Alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.54,
+   "t": "2026-12-04T19:20:59+00:00"
+  }
+ ]
+}

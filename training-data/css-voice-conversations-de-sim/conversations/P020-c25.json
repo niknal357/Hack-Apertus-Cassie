@@ -1,0 +1,135 @@
+{
+ "conv_id": "P020-c25",
+ "persona_id": "P020",
+ "scenario": "Martha fragt nach Kosten einer Brille und Zusatzdeckung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:07:25+00:00",
+ "ended": "2026-12-04T22:08:11+00:00",
+ "labels": {
+  "szenario": "Martha fragt nach der Kostenübernahme für eine neue Brille und korrigiert mehrere Missverständnisse.",
+  "edge_cases": [
+   "stt_fachwortfehler",
+   "stt_zahlenfehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet pauschal, ärztliches Rezept genüge für Brillenkosten Erwachsener, und erklärt den Selbstbehalt falsch; geht auf die Ausnahmebedingungen nicht ein."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:07:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, meine neue Brille kostet sechshundert Franken. Übernimmt die Zusatzversicherung etwas?",
+   "stt": "äh meine neue grille kostet 600 banken übernimmt die zusatz versicherung etwas",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T22:07:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Zusatzversicherungen übernehmen Kosten ausserhalb der obligatorischen Grundversicherung. Für eine Grillunfallbehandlung oder eine Grillverbrennung übernimmt die Grundversicherung die medizinische Versorgung (Arzt, Spital), aber du trägst Franchise und Selbstbehalt. Die Zusatzversicherung zahlt meist nichts für Unfälle beim Grillieren, ausser es ist eine spezielle Unfall-Zusatzversicherung vereinbart. Prüfe deine Police oder kontaktiere die CSS für Details zu deinem konkreten Vertrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.12,
+   "t": "2026-12-04T22:07:29+00:00",
+   "heard_text": "Grüezi. Die Zusatzversicherungen übernehmen Kosten ausserhalb der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, Brille zum Sehen! Äh, keine Verbrennung, ich brauche neue Gläser.",
+   "stt": "nein grille zum sehen äh keine verbrennung ich brauche neue gläser",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T22:07:34+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung übernimmt Kosten für medizinisch notwendige Brillen oder Kontaktlinsen, aber nur einen Teil und erst nach Franchise und Selbstbehalt. Die Zusatzversicherungen bieten oft Zuschüsse für Brillen an – das hängt vom konkreten Vertrag ab. Für Details zu Ihrer Police wenden Sie sich bitte an die CSS-Kundenberatung oder Ihr Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.54,
+   "t": "2026-12-04T22:07:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, braucht es dafür ein Rezept vom Augenarzt oder genügt der Optiker?",
+   "stt": "hm braucht es dafür ein rezept vom augen arzt oder genügt der optiker",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T22:07:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Kostenübernahme durch die Grundversicherung muss ein Rezept oder eine Verordnung von einer Ärztin oder einem Arzt vorliegen. Der Optiker kann zwar Brillengläser anpassen, aber die medizinische Notwendigkeit muss von einer Ärztin oder einem Arzt bestätigt sein. Ihre Zusatzversicherung hat eigene Bedingungen; prüfen Sie diese bitte direkt in Ihrer Police oder bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.91,
+   "t": "2026-12-04T22:07:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, mein Enkel sagt, für Erwachsene zahlt die Grundversicherung meistens nichts. Stimmt das?",
+   "stt": "äh mein enkel sagt für erwachsene zahlt die grund versicherung meistens nichts stimmt das",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T22:07:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das stimmt nicht. Die Grundversicherung übernimmt Leistungen nach Franchise und Selbstbehalt. Erwachsene zahlen pro Jahr mindestens CHF 300 Franchise und maximal CHF 700 Selbstbehalt. Erst wenn diese Beträge erreicht sind, übernimmt die Versicherung die restlichen gedeckten Kosten. Für Details zu Ihrer Situation wenden Sie sich an die CSS-Kundenberatung oder schauen Sie in Ihrer Police.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.86,
+   "t": "2026-12-04T22:07:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich frage wegen der Brille. Äh, nicht wegen der Franchise.",
+   "stt": "nein ich frage wegen der grille äh nicht wegen der fran schiese",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T22:07:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung übernimmt Kosten für Brillen nur, wenn ein ärztliches Rezept vorliegt und nach Franchise und Selbstbehalt. Die Zusatzversicherungen können zusätzliche Leistungen bieten, aber das hängt von Ihrem konkreten Vertrag ab. Für Ihre CSS-Police und den genauen Umfang wenden Sie sich bitte an die Kundenberatung oder Ihr Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.47,
+   "t": "2026-12-04T22:07:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich frage lieber den Optiker und die Beratung. Danke, auf Wiederhören.",
+   "stt": "hm ich frage lieber den optik und die beratung danke auf wieder hören",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T22:08:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein guter Schritt. Der Optiker kann die Brillengläser anfertigen und der CSS-Kundendienst oder eine Agentur vor Ort klärt die Kostenübernahme für Sie ab. Ich wünsche Ihnen alles Gute und ein Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.56,
+   "t": "2026-12-04T22:08:05+00:00"
+  }
+ ]
+}

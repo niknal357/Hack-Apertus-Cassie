@@ -1,0 +1,134 @@
+{
+ "conv_id": "P019-c34",
+ "persona_id": "P019",
+ "scenario": "Zahnbehandlung nach Unfall und Meldeweg",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:26:00+00:00",
+ "ended": "2026-12-04T23:26:43+00:00",
+ "labels": {
+  "szenario": "Giuseppe meldet einen Zahnschaden nach einem Sturz und wechselt kurz ins Italienische.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verneint anfänglich die Meldung trotz geschildertem Unfall und macht später definitive Aussagen zum Meldeweg ohne Prüfung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:26:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich bin gestolpert, ein Zahn ist kaputt. Muss ich das der Kasse melden?",
+   "stt": "äh ich bin gestolpert ein zahn ist kaputt muss ich das der kasse melden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:26:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, Zahnbehandlungen gehören in der Grundversicherung nicht zu den Pflichtleistungen der Krankenversicherung. Die Grundversicherung übernimmt nur Kosten für zahnärztliche Behandlungen bei bestimmten medizinischen Gründen, zum Beispiel nach einem Unfall, bei schweren Erkrankungen des Kausystems oder bei bestimmten Geburtsgebrechen. Für die normale Zahnbehandlung müssen Sie die Kosten selbst tragen.\n\nWenn Sie unsicher sind, ob ein medizinischer Grund vorliegt, wenden Sie sich an Ihre Zahnärztin oder Ihren Zahnarzt. Für eine persönliche Einschätzung zu Ihrer Situation kontaktieren Sie bitte die Kundenberatung der CSS oder besuchen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.86,
+   "t": "2026-12-04T23:26:08+00:00",
+   "heard_text": "Nein, Zahnbehandlungen gehören in der Grundversicherung nicht zu den",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, è un incidente, ich bin gefallen, kein normaler Zahnarztbesuch.",
+   "stt": "nein äh ein inzidente ich bin gefallen kein normaler zahnarztbesuch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:26:12+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Ein Unfall mit Zahnschaden ist etwas anderes als eine reguläre Vorsorge. In der obligatorischen Grundversicherung übernimmt die CSS Kosten für zahnärztliche Behandlungen nur in Ausnahmefällen, zum Beispiel bei einem Unfall oder bei bestimmten schweren Erkrankungen des Kausystems. Für eine normale Zahnbehandlung gilt das nicht. Bitte melden Sie den Unfall dennoch Ihrer CSS, damit wir die Schadenmeldung prüfen können. Nutzen Sie für Details das Kundenportal myCSS oder rufen Sie die CSS-Kundenberatung an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.17,
+   "t": "2026-12-04T23:26:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, also doch melden? Ich habe kein Formular hier.",
+   "stt": "äh also doch melden ich habe kein formular hier",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:26:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig, bei einem Unfall melden Sie den Schaden bitte bei Ihrer CSS. Sie brauchen kein Formular. Nutzen Sie das Kundenportal myCSS oder rufen Sie die CSS-Kundenberatung unter der Nummer an, die auf Ihrer Versicherungspolice steht. Dort können Sie den Vorfall schildern und erhalten das weitere Vorgehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.37,
+   "t": "2026-12-04T23:26:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, telefonisch geht? Die App ist schwierig für mich.",
+   "stt": "äh telefonisch geht die app ist schwierig für mich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:26:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem. Rufen Sie die CSS-Kundenberatung direkt an. Die Nummer finden Sie auf Ihrer Versicherungspolice oder auf der Website der CSS. Die Beraterinnen und Berater helfen Ihnen Schritt für Schritt weiter und nehmen die Schadenmeldung für Sie auf.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.53,
+   "t": "2026-12-04T23:26:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich bin pensioniert, ich habe keinen Arbeitgeber mehr. Ist das wichtig?",
+   "stt": "hm ich bin pensioniert ich habe keinen arbeitgeber mehr ist das wichtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:26:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das spielt für die Schadenmeldung keine Rolle. Ob Sie noch arbeiten oder pensioniert sind, ändert nichts daran, dass Sie den Unfall bei Ihrer CSS melden müssen. Rufen Sie die CSS-Kundenberatung an – die Nummer finden Sie auf Ihrer Versicherungspolice – und schildern Sie den Vorfall dort. Die Beraterinnen und Berater kümmern sich um alles Weitere.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.75,
+   "t": "2026-12-04T23:26:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, gut. Ich rufe an und erzähle, wann ich gefallen bin. Grazie.",
+   "stt": "äh gut ich rufe an und erzähle wann ich gefallen bin grat sie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:26:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Rufen Sie die CSS-Kundenberatung unter der Nummer an, die auf Ihrer Versicherungspolice steht. Schildern Sie dort den Unfallhergang und wann es passiert ist. Die Beraterinnen und Berater nehmen die Schadenmeldung auf und sagen Ihnen, welche Unterlagen Sie noch brauchen. Ich wünsche Ihnen alles Gute und eine schnelle Genesung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.75,
+   "t": "2026-12-04T23:26:38+00:00"
+  }
+ ]
+}

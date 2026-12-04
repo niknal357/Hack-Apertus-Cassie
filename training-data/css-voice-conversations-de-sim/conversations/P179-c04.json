@@ -1,0 +1,219 @@
+{
+ "conv_id": "P179-c04",
+ "persona_id": "P179",
+ "scenario": "Franchise und Selbstbehalt bei einer geplanten Hautarztbehandlung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:08:08+00:00",
+ "ended": "2026-12-04T20:11:51+00:00",
+ "labels": {
+  "szenario": "Lina fragt zur Kostenbeteiligung bei einem Hautarztbesuch und verwechselt englische Begriffe.",
+  "edge_cases": [
+   "stt_fehler",
+   "sprachwechsel",
+   "unterbrechung",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet zunächst widersprüchlich, die erste Konsultation koste nichts; behauptet zunächst, eine nicht gedeckte Creme zähle zur Kostenbeteiligung, korrigiert das später. Kinderfranchise wird ohne Police als sicher vorausgesetzt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:08:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich will wegen Akne zum Hautarzt, aber was ist diese Franchise überhaupt?",
+   "stt": "ähm ich will wegen akne zum hausarzt aber was ist diese fran schiese überhaupt",
+   "pause_before_s": 0.0,
+   "noise": "Freundinnen kichern, Wind am Mikrofon",
+   "t": "2026-12-04T20:08:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise ist ein fester Betrag pro Jahr, den Sie selbst bezahlen, bevor die Krankenversicherung Kosten übernimmt. Erst wenn Ihre Gesundheitskosten im Jahr die Franchise überschreiten, beteiligt sich die CSS. Für Erwachsene beträgt die ordentliche Franchise CHF 300 pro Jahr; Sie können auch eine höhere wählen (bis CHF 2500), was die Prämie senkt, aber Ihren Anteil bei einer Behandlung erhöht. Kinder zahlen bis 18 Jahre meist CHF 0. Für eine persönliche Empfehlung zu Ihrer Situation kontaktieren Sie am besten die CSS-Beratung oder prüfen Sie die Prämien auf priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 25.07,
+   "t": "2026-12-04T20:08:38+00:00",
+   "heard_text": "Grüezi. Die Franchise ist ein fester Betrag pro Jahr, den Sie selbst bezahlen, bevor die Krankenversicherung Kosten übernimmt. Erst wenn Ihre Gesundheitskosten im Jahr die Franchise überschreiten, beteiligt sich die CSS. Für Erwachsene beträgt die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh ich bin sechzehn. Und was ist dann der Selbstbehalt, kommt der noch dazu?",
+   "stt": "okay äh ich bin sechzehn und was ist dann das selbst behalten kommt der noch dazu",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen auf dem Pausenplatz",
+   "t": "2026-12-04T20:08:44+00:00",
+   "interrupted_cassie_after_words": 35
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei Ihnen als sechzehnjährige Person gilt eine Franchise von CHF 0. Zusätzlich zahlen Sie einen Selbstbehalt von 10 Prozent auf die Kosten, die über der Franchise liegen. Dieser Selbstbehalt ist pro Jahr auf maximal CHF 350 begrenzt. Erst wenn dieser Betrag erreicht ist, übernimmt die Versicherung die restlichen Kosten vollständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.25,
+   "t": "2026-12-04T20:08:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also bei hundert Franken wären das zehn? Äh, auch wenn meine Mutter ihre Franchise schon voll hat?",
+   "stt": "also bei hundert franken wären das zehn äh auch wenn meine mutter ihre fran schiese schon voll hat",
+   "pause_before_s": 0.0,
+   "noise": "Freundin ruft dazwischen",
+   "t": "2026-12-04T20:08:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Genau. Der Selbstbehalt von 10 Prozent wird immer pro Rechnung und pro Person separat berechnet, unabhängig davon, ob Ihre Mutter ihre Franchise bereits erreicht hat. Bei einer Rechnung von CHF 100 zahlen Sie CHF 10 Selbstbehalt. Die Franchise Ihrer Mutter hat keinen Einfluss auf Ihre Kostenbeteiligung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.02,
+   "t": "2026-12-04T20:09:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, meine Freundin sagt deductible, ist das einfach das gleiche Wort?",
+   "stt": "äh meine freundin sagt die daktibel ist das einfach das gleiche wort",
+   "pause_before_s": 0.0,
+   "noise": "Kichern neben dem Natel",
+   "t": "2026-12-04T20:09:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das ist nicht dasselbe Wort. Es gibt kein Versicherungsbegriff namens «Daktibel». Die Franchise ist der Betrag, den Sie selbst bezahlen müssen, bevor die Versicherung einspringt. Möglicherweise meint Ihre Freundin die «Daktylitis» oder sie hat sich verhört. Falls Sie eine medizinische Behandlung oder ein Medikament meinen, fragen Sie am besten direkt bei Ihrer Ärztin oder im Apothekenpersonal nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 18.4,
+   "t": "2026-12-04T20:09:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, englisch deductible, nicht eine Krankheit. Ähm egal. Muss ich zuerst zum Hausarzt?",
+   "stt": "nein englisch die daktibel nicht eine krankheit ähm egal muss ich zuerst zum haus art",
+   "pause_before_s": 0.0,
+   "noise": "Freundin lacht laut",
+   "t": "2026-12-04T20:09:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für Akne ist der Hausarzt ein guter erster Schritt. Er kann beurteilen, ob eine Behandlung nötig ist und Sie gegebenenfalls an eine Dermatologin überweisen. Die Franchise und der Selbstbehalt gelten erst, wenn Sie Leistungen beziehen. Für den ersten Schritt beim Arzt bezahlen Sie also nichts zusätzlich, ausser Ihre Prämie. Haben Sie noch Fragen zu Franchise oder Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.39,
+   "t": "2026-12-04T20:10:00+00:00",
+   "heard_text": "Grüezi. Für Akne ist der Hausarzt ein guter erster Schritt. Er kann beurteilen, ob eine Behandlung nötig ist und",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hä, der erste Arztbesuch kostet mich nichts? Auch wenn eine Rechnung kommt?",
+   "stt": "hä der erste arzt besuch kostet mich nichts auch wenn eine rechnung kommt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:10:04+00:00",
+   "interrupted_cassie_after_words": 19
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die erste Beratung beim Hausarzt bezahlen Sie nichts, wenn Sie eine gültige Versicherungskarte vorweisen. Eine Rechnung vom Arzt wird dennoch ausgestellt, doch Ihre Krankenversicherung übernimmt die Kosten für die Konsultation nach Abzug von Franchise und Selbstbehalt. Da Sie sechzehn Jahre alt sind, gilt eine Franchise von CHF 0 und ein maximaler Selbstbehalt von CHF 350 pro Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.53,
+   "t": "2026-12-04T20:10:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber das widerspricht sich doch, äh wenn zehn Prozent abgezogen werden?",
+   "stt": "aber das widerspricht sich doch äh wenn zehn prozent abgezogen werden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:10:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Es widerspricht sich nicht. Wenn Sie sechzehn Jahre alt sind, beträgt Ihre Franchise CHF 0. Das bedeutet, dass die Versicherung erst nach dieser Null-Franchise beginnt, Kosten zu übernehmen.\n\nDer Selbstbehalt von 10 Prozent kommt erst dann zum Tragen, wenn die Franchise bereits erreicht ist. Da Ihre Franchise bei CHF 0 liegt, müssen Sie keine Franchise bezahlen. Der Selbstbehalt von 10 Prozent wird nur auf den Teil der Rechnung fällig, der über der Franchise liegt – hier also direkt auf den gesamten Rechnungsbetrag, sobald dieser entsteht.\n\nBeispiel: Eine Behandlung kostet CHF 100. Da Ihre Franchise bei CHF 0 liegt, zahlen Sie 10 Prozent Selbstbehalt, also CHF 10. Die Versicherung übernimmt CHF 90.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 27.24,
+   "t": "2026-12-04T20:10:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay also doch zehn. Ähm, wenn die Creme nicht bezahlt wird, zählt das auch?",
+   "stt": "okay also doch zehn ähm wenn die creme nicht bezahlt wird zählt das auch",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T20:10:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das zählt. Wenn der Arzt Ihnen eine Creme verschreibt und Sie diese in der Apotheke kaufen, wird der Betrag dieser Creme auf Ihre Franchise und Ihren Selbstbehalt angerechnet.\n\nDa Sie sechzehn Jahre alt sind, gilt eine Franchise von CHF 0 und ein maximaler Selbstbehalt von CHF 350 pro Jahr. Das bedeutet, Sie müssen zuerst die Franchise bezahlen – hier also nichts – und dann 10 Prozent des Rechnungsbetrags als Selbstbehalt, bis der Maximalbetrag von CHF 350 erreicht ist.\n\nErst wenn diese Summe erreicht ist, übernimmt die Versicherung die restlichen Kosten für die Grundversicherung vollständig bis Ende Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 21.38,
+   "t": "2026-12-04T20:11:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Auch wenn sie gar nicht gedeckt ist? Ähm meine Freundin meint nein.",
+   "stt": "auch wenn sie gar nicht gedeckt ist äh meine freundin meint nein",
+   "pause_before_s": 0.0,
+   "noise": "Freundin spricht gleichzeitig",
+   "t": "2026-12-04T20:11:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein wichtiges Missverständnis. Die Franchise und der Selbstbehalt gelten nur für Leistungen, die von der obligatorischen Grundversicherung gedeckt sind.\n\nWenn eine Creme nicht von der Grundversicherung übernommen wird – zum Beispiel weil es sich um eine kosmetische Pflegecreme ohne medizinische Indikation handelt – dann zahlen Sie den gesamten Betrag selbst. In diesem Fall werden keine Franchise und kein Selbstbehalt angerechnet.\n\nFür Aknebehandlungen, die medizinisch notwendig sind und vom Arzt verschrieben werden, übernimmt die Versicherung in der Regel einen Teil oder den ganzen Betrag. Fragen Sie den Arzt oder die Apotheke am besten direkt, ob die Kosten für die Creme von der Grundversicherung gedeckt sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.44,
+   "t": "2026-12-04T20:11:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah okay. Und äh wo sehe ich eigentlich welches Modell ich habe?",
+   "stt": "ah okay und äh wo sehe ich eigentlich welches modell ich habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Details zu Ihrem Versicherungsmodell finden Sie in Ihrer Police oder auf Ihrem Versicherungsausweis. Beide Dokumente erhalten Sie von der CSS.\n\nAlternativ können Sie sich jederzeit im Kundenportal myCSS einloggen oder die CSS-Kundenberatung kontaktieren. Dort kann man Ihnen genau sagen, welche Franchise und welche Regelungen für Sie gelten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.62,
+   "t": "2026-12-04T20:11:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm ich schaue die Police an und frage wegen der Creme. Danke, tschüss.",
+   "stt": "okay ähm ich schaue die police an und frage wegen der creme danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Schauen Sie in Ihrer Police nach dem Modellnamen und den Franchisestufen, das hilft für die Kostenbeteiligung.\n\nFalls Sie später Fragen zur Abrechnung haben oder unsicher sind, ob eine Leistung gedeckt ist, melden Sie sich einfach wieder. Tschüss und gute Besserung!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.94,
+   "t": "2026-12-04T20:11:44+00:00"
+  }
+ ]
+}

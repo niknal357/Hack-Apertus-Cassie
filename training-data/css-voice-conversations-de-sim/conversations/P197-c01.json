@@ -1,0 +1,80 @@
+{
+ "conv_id": "P197-c01",
+ "persona_id": "P197",
+ "scenario": "Erste Rechnung und Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:02:41+00:00",
+ "ended": "2026-12-04T20:04:32+00:00",
+ "labels": {
+  "szenario": "Martina fragt nach der ersten Hausarztrechnung und ihrer Franchise.",
+  "edge_cases": [],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Konkrete Zahlung zunächst ohne Nachfrage nach bereits angefallenen Kosten behauptet; Kundin bestätigt danach erste Behandlung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:02:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, ähm, ich habe eine Rechnung vom Hausarzt. Wie funktioniert da meine Franchise?",
+   "stt": "grüezi ähm ich habe eine rechnung vom hausarzt wie funktioniert da meine franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Rechnung vom Hausarzt gilt zuerst deine Franchise. Das ist der Betrag, den du pro Jahr selbst bezahlst, bevor die Versicherung etwas übernimmt. Zuerst zahlst du die Franchise ganz selbst. Was darüber liegt, zahlst du zu 10 Prozent als Selbstbehalt, solange du den jährlichen Höchstbetrag nicht erreicht hast. Der Spitalbeitrag von 15 Franken pro Tag wird nicht angerechnet.\n\nFür deine konkrete Rechnung brauche ich den Rechnungsbetrag und deine gewählte Franchise. Hast du diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 21.48,
+   "t": "2026-12-04T20:03:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, die Rechnung ist 180 Franken und die Franchise 1500. Also zahle ich alles selber?",
+   "stt": "ja äh die rechnung ist 180 franken und die franchise 1500 also zahle ich alles selber",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:03:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Rechnung CHF 180 beträgt und deine Franchise CHF 1500 ist, dann liegt der Betrag unter deiner Franchise. Du bezahlst die gesamten CHF 180 selbst. Da die Franchise noch nicht erreicht ist, fällt auch kein Selbstbehalt an. Der Spitalbeitrag ist hier nicht relevant, da es keine stationäre Behandlung ist.\n\nFür die Franchise zählt das Behandlungsdatum, nicht das Rechnungsdatum. Das heisst: Diese CHF 180 werden von deiner Franchise abgezogen, bis diese erreicht ist.\n\nMöchtest du wissen, wie viel deiner Franchise noch offen ist, oder hast du eine andere Frage?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 26.87,
+   "t": "2026-12-04T20:03:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, das war dieses Jahr meine erste Behandlung. Gut, merci, dann ist es klar. Auf Wiederhören.",
+   "stt": "ah das war dieses jahr meine erste behandlung gut merci dann ist es klar auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:03:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Dann ist es für diese Rechnung klar: Du bezahlst die CHF 180 selbst, da sie unter deiner Franchise von CHF 1500 liegen. Deine Franchise wird damit um CHF 180 aufgebraucht. Sobald du Kosten über CHF 1500 im Jahr erreichst, übernimmt die CSS den Anteil nach Selbstbehalt.\n\nWenn du später noch Fragen zu den nächsten Rechnungen hast, bin ich für dich da. Auf Wiederhören und bleiben Sie gesund.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 35.84,
+   "t": "2026-12-04T20:04:24+00:00"
+  }
+ ]
+}

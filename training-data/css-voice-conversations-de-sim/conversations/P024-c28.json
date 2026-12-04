@@ -1,0 +1,171 @@
+{
+ "conv_id": "P024-c28",
+ "persona_id": "P024",
+ "scenario": "Franchise für Physiotherapie nach ärztlicher Verordnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:17:20+00:00",
+ "ended": "2026-12-04T22:18:45+00:00",
+ "labels": {
+  "szenario": "Olena fragt nach der Kostenbeteiligung für verordnete Physiotherapie und sucht ihre Franchise.",
+  "edge_cases": [
+   "sprachwechsel",
+   "beleidigung",
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "beleidigung"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Ignoriert mehrfach die Frage, wo die Franchise steht, und fordert wiederholt eine noch nicht vorhandene Rechnung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:17:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Arzt gibt Papier für Physiotherapie. Zahlt Krankenkasse oder ich?",
+   "stt": "äh arzt gibt papier für physio therapie zahlt kranken kasse oder ich",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T22:17:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung der Krankenkasse übernimmt die Kosten für Physiotherapie, wenn sie ärztlich verordnet ist. Ohne ärztliche Verordnung werden die Kosten in der Regel nicht übernommen. Ob und wie viel Sie selbst zahlen müssen, hängt von Ihrer gewählten Franchise und dem Selbstbehalt ab. Für eine genaue Berechnung benötige ich den Rechnungsbetrag und Ihre Franchise. Können Sie mir diese beiden Zahlen nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.41,
+   "t": "2026-12-04T22:17:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich nicht weiss Franchise, aber neun Sitzungen auf Papier. Девʼять, neun.",
+   "stt": "äh ich nicht weiss frankreich aber neun sitzungen auf papier die wein neun",
+   "pause_before_s": 0.0,
+   "noise": "Kaffeemaschine",
+   "t": "2026-12-04T22:17:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann den Betrag nicht berechnen, da mir der genaue Rechnungsbetrag pro Sitzung oder die Gesamtkosten fehlen. Zudem ist mir nicht bekannt, welche Franchise Sie gewählt haben. Ohne diese Zahlen kann ich nicht sagen, wie viel Sie selbst tragen müssen.\n\nUm Ihnen eine konkrete Aufteilung zu geben, benötige ich:\n1. Den Gesamtbetrag der Verordnung (oder den Preis pro Sitzung und die Anzahl Sitzungen)\n2. Ihre gewählte Franchise (z. B. CHF 300, CHF 500, etc.)\n\nKönnen Sie diese beiden Informationen nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.01,
+   "t": "2026-12-04T22:17:39+00:00",
+   "heard_text": "Ich kann den Betrag nicht berechnen, da",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich habe noch kein Rechnung! Ähm, wie finde ich Franchise?",
+   "stt": "nein ich habe noch kein rechnung äh wie finde ich frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:17:43+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine aktuellen Rechnungsbeträge ausgeben. Der Betrag hängt von der Praxis und der Region ab. Für eine grobe Einschätzung: Eine Physiotherapiesitzung kostet in der Schweiz oft zwischen 80 und 150 Franken pro Einheit. Wenn Sie neun Sitzungen benötigen, könnten die Gesamtkosten also grob zwischen 720 und 1350 Franken liegen. Die tatsächliche Summe erfahren Sie erst mit der Rechnung der Praxis. Für die Kostenbeteiligung spielen Franchise und Selbstbehalt eine Rolle. Möchten Sie wissen, wie diese berechnet werden, wenn Sie mir den genauen Rechnungsbetrag und Ihre Franchise nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.17,
+   "t": "2026-12-04T22:17:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sie hören nicht zu, blöde Maschine. Ich frage wo steht Franchise!",
+   "stt": "sie hören nicht zu blöde maschine ich frage wo steht frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:17:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es tut mir leid, wenn ich nicht sofort verstanden habe. Ich habe keine Möglichkeit, Rechnungsbeträge aus einer Datenbank abzurufen. Der Betrag für neun Physiotherapiesitzungen steht auf der Rechnung, die Sie von der Physiotherapiepraxis erhalten. Diese Rechnung enthält die Anzahl Sitzungen, den Preis pro Sitzung und die Gesamtkosten. Wenn Sie mir den Gesamtbetrag dieser Rechnung nennen, kann ich Ihnen erklären, wie sich Franchise und Selbstbehalt darauf auswirken.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.52,
+   "t": "2026-12-04T22:18:01+00:00",
+   "heard_text": "Es tut mir leid, wenn ich",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Wo finde meine gewählte Franchise? Nicht Physio Rechnung. Police?",
+   "stt": "wo finde meine gewählte franchise nicht physio rechnung police",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:18:05+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Ihre gewählte Franchise steht in Ihrer Versicherungspolice. Diese erhalten Sie jährlich per Post von der CSS oder können sie im Kundenportal myCSS einsehen. Eine Physiotherapie-Rechnung enthält die Franchise nicht; diese wird erst bei der Abrechnung von der Versicherung berücksichtigt. Wenn Sie unsicher sind, rufen Sie die Kundenberatung der CSS an oder besuchen Sie eine Agentur in Ihrer Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.74,
+   "t": "2026-12-04T22:18:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, endlich. Ähm, die Therapie zahle ich zuerst bis Franchise voll?",
+   "stt": "ah endlich äh die therapie zahle ich zuerst bis franchise voll",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:18:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Solange Ihre Franchise im laufenden Kalenderjahr noch nicht erreicht ist, zahlen Sie die Kosten für medizinische Leistungen bis zu dieser Höhe selbst. Erst wenn die Franchise erreicht ist, beteiligt sich die Krankenkasse an den weiteren Kosten, abzüglich dem Selbstbehalt von 10 Prozent (bis zum Jahresmaximum). Die Reihenfolge ist immer: zuerst Franchise, dann Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.37,
+   "t": "2026-12-04T22:18:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn nur Hälfte Franchise noch offen, Rest dann zehn Prozent?",
+   "stt": "äh wenn nur hälfte frankreich noch offen rest dann zehn prozent",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:18:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Franchise noch nicht erreicht ist, zahlen Sie den Restbetrag der Rechnung bis zur vollständigen Franchise selbst. Sobald die Franchise erreicht ist, zahlen Sie für jede weitere Rechnung 10 Prozent Selbstbehalt, den Rest übernimmt die Versicherung. Ohne den genauen Rechnungsbetrag und Ihre Franchise kann ich keine konkrete Zahl nennen. Können Sie mir diese beiden Werte nennen, damit ich Ihnen die Kostenbeteiligung berechnen kann?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.16,
+   "t": "2026-12-04T22:18:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein. Я втомилась, ich bin müde. Ich frage Tochter. Tschüss.",
+   "stt": "nein ja tomillas ich bin müde ich frage tochter tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:18:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss. Wenn Sie Fragen haben, sind wir weiterhin für Sie da. Rufen Sie uns an oder besuchen Sie myCSS. Alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.63,
+   "t": "2026-12-04T22:18:40+00:00"
+  }
+ ]
+}

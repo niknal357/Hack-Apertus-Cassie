@@ -1,0 +1,150 @@
+{
+ "conv_id": "P307-c08",
+ "persona_id": "P307",
+ "scenario": "Prämie und Arztbesuch nach Produktionspause",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:24:42+00:00",
+ "ended": "2026-12-04T21:25:42+00:00",
+ "labels": {
+  "szenario": "Mara erkundigt sich bei Einkommensausfall nach Prämienverbilligung und einer unbezahlten Arztrechnung.",
+  "edge_cases": [
+   "unterbrechung",
+   "geldsorgen"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet pauschal, die Praxis könne keinen Zahlungsplan vereinbaren, und widerspricht sich zum Versand und zur Zahlung einer Tiers-garant-Rechnung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:24:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe ein paar Monate keine Arbeit. Kann ich die Prämie vorübergehend aussetzen?",
+   "stt": "ähm ich habe ein paar monate keine arbeit kann ich die prämie vorübergehend aussetzen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:24:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Krankenversicherungsprämien können leider nicht vorübergehend ausgesetzt werden. Das ist gesetzlich so geregelt. Wenn Sie Schwierigkeiten haben, die Prämien zu bezahlen, wenden Sie sich bitte direkt an die CSS-Kundenberatung oder schauen Sie im Kundenportal myCSS nach Unterstützungsmöglichkeiten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.54,
+   "t": "2026-12-04T21:24:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, und äh, gibt es so eine Prämienverbilligung? Wie läuft das?",
+   "stt": "okay und äh gibt es so eine prämienverbilligung wie läuft das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:24:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, es gibt Prämienverbilligungen für Personen mit tiefem Einkommen. Diese werden von Ihrem Kanton ausbezahlt. Die Höhe hängt von Ihrem steuerbaren Einkommen, Ihrem Vermögen und Ihrer Familiensituation ab. Jeder Kanton hat eigene Fristen und Formulare. Melden Sie sich direkt bei Ihrer Wohngemeinde oder auf der Website Ihres Kantons, um herauszufinden, ob Sie Anspruch haben und wie Sie ein Gesuch stellen. Die CSS kann Sie dabei nicht vertreten, aber gerne verweisen wir Sie an die richtige Stelle.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.12,
+   "t": "2026-12-04T21:24:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, bei mir schwankt das Einkommen, dieses Jahr ist es viel weniger. Zählt das aktuelle?",
+   "stt": "äh bei mir schwankt das einkommen dieses jahr ist es viel weniger zählt das aktuelle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:25:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Prämienverbilligung zählt in der Regel das steuerbare Einkommen des Vorjahres. Wenn Ihr Einkommen dieses Jahr deutlich niedriger ist, können Sie trotzdem einen Antrag stellen, aber die Berechnung basiert meist auf den Steuerdaten des letzten abgeschlossenen Jahres. Es lohnt sich, trotzdem ein Gesuch bei Ihrer Wohngemeinde einzureichen, da sich die Situation bei der Prüfung berücksichtigen lässt. Für eine genaue Auskunft wenden Sie sich bitte direkt an Ihre kantonale Ausgleichskasse oder Ihre Gemeinde.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.16,
+   "t": "2026-12-04T21:25:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, gut, ich frage dort. [Pause 3 s] Was passiert, wenn ich eine Rechnung nicht sofort zahlen kann?",
+   "stt": "hm gut ich frage dort was passiert wenn ich eine rechnung nicht sofort zahlen kann",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:25:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Sie eine Rechnung nicht sofort zahlen können, kontaktieren Sie bitte umgehend die CSS-Kundenberatung oder Ihre Versicherungsagentur. Gemeinsam können Sie eine Ratenzahlung vereinbaren oder eine Stundung prüfen. Wichtig ist, dass Sie nicht einfach untätig bleiben, denn unbezahlte Rechnungen können zu Mahngebühren und im schlimmsten Fall zu einem Betreibungsverfahren führen. Die CSS ist in solchen Situationen meist kulant, wenn Sie frühzeitig das Gespräch suchen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.57,
+   "t": "2026-12-04T21:25:11+00:00",
+   "heard_text": "Grüezi. Wenn Sie eine Rechnung nicht sofort zahlen können, kontaktieren Sie bitte umgehend die CSS-Kundenberatung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Und äh, gilt das auch bei einer Arztpraxis, die direkt mir geschrieben hat?",
+   "stt": "und äh gilt das auch bei einer arztpraxis die direkt mir geschrieben hat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:25:15+00:00",
+   "interrupted_cassie_after_words": 15
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das gilt auch für Rechnungen von Ärztinnen, Spitälern oder Apotheken. Auch wenn die Rechnung direkt an Sie geschickt wird (Tiers garant), müssen Sie die Kostenbeteiligung (Franchise, Selbstbehalt) selbst tragen. Wenn Sie die Zahlung nicht sofort bewältigen können, wenden Sie sich bitte direkt an die CSS-Kundenberatung, um eine Lösung zu besprechen. Die Leistungserbringer haben keinen Einfluss auf die Versicherungsbedingungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.64,
+   "t": "2026-12-04T21:25:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber die Praxis will das Geld, nicht die CSS. Soll ich die Praxis fragen?",
+   "stt": "aber die praxis will das geld nicht die css soll ich die praxis fragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:25:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Arztpraxis ist nicht Ihre Versicherung. Sie schickt Ihnen die Rechnung, weil Sie im System Tiers garant sind. Die CSS ist für die Abrechnung und die Kostenbeteiligung zuständig. Sie müssen die Rechnung nicht direkt an die CSS schicken, aber die CSS muss sie sehen, damit Ihre Franchise und Ihr Selbstbehalt korrekt angerechnet werden. Wenn Sie die Zahlung nicht sofort leisten können, sprechen Sie bitte mit der CSS-Kundenberatung. Die Praxis kann Ihre Versicherung nicht vertreten oder Zahlungspläne vereinbaren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.16,
+   "t": "2026-12-04T21:25:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das klingt komisch. Ich frage die Praxis und CSS selbst. Danke.",
+   "stt": "das klingt komisch ich frage die praxis und css selbst danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:25:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist der normale Ablauf. Die Praxis stellt Ihnen die Rechnung aus und die CSS berechnet Ihre Kostenbeteiligung. Wenn Sie unsicher sind, können Sie die Praxis fragen, wie hoch der Betrag ist, den Sie selbst übernehmen müssen, aber die Zahlung und die Abrechnung laufen über die CSS. Kontaktieren Sie also die CSS-Kundenberatung, um eine Lösung zu finden. Ich wünsche Ihnen alles Gute.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.52,
+   "t": "2026-12-04T21:25:37+00:00"
+  }
+ ]
+}

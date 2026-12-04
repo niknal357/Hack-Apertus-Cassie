@@ -1,0 +1,188 @@
+{
+ "conv_id": "P084-c11",
+ "persona_id": "P084",
+ "scenario": "Daniel fragt für seinen Sohn nach Prämienverbilligung bei niedrigem Einkommen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:31:34+00:00",
+ "ended": "2026-12-04T19:33:11+00:00",
+ "labels": {
+  "szenario": "Daniel fragt für seinen Sohn in der Waadt nach Prämienverbilligung und ihrer Wirkung auf die Franchise.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Verweist allgemein an die Ausgleichskasse und nennt ungesichert pauschale Fristen und jährliche Antragspflicht, statt die zuständige kantonale Stelle und deren Regeln offenzulassen. Missversteht zunächst die Frage zur Franchise."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:31:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, mein Sohn verdient wenig. Kann er Prämienverbilligung bekommen?",
+   "stt": "äh mein sohn verdient wenig kann er prämien verteilung bekommen",
+   "pause_before_s": 0.0,
+   "noise": "Werkstattlärm und Metallklappern",
+   "t": "2026-12-04T19:31:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Prämienverbilligung ist nicht die CSS zuständig, sondern die kantonalen Ausgleichskassen.\n\nDie Prämienverbilligung hängt vom Einkommen, der Familiengrösse und Ihrem Wohnkanton ab. Jeder Kanton hat eigene Regeln und Fristen.\n\nBitte wenden Sie sich direkt an die Ausgleichskasse Ihres Kantons oder informieren Sie sich auf der kantonalen Website. Dort finden Sie auch das Antragsformular.\n\nMöchten Sie wissen, wo Sie die Kontaktdaten für Ihren Kanton finden?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.28,
+   "t": "2026-12-04T19:31:47+00:00",
+   "heard_text": "Für Prämienverbilligung ist nicht die CSS zuständig, sondern die kantonalen Ausgleichskassen.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh ja, er wohnt bei uns in Lausanne, Kanton Waadt. Wo fragt er?",
+   "stt": "äh ja er wohnt bei uns in los an kanton wart wo fragt er",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:55+00:00",
+   "interrupted_cassie_after_words": 11
+  },
+  {
+   "role": "cassie",
+   "text": "Jeder Kanton hat eine eigene Ausgleichskasse für Prämienverbilligung. Er muss sich an die Ausgleichskasse seines Wohnkantons wenden. Die Kontaktdaten und Formulare finden Sie auf der Website des Kantons oder auf ch.ch unter «Prämienverbilligung».",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.44,
+   "t": "2026-12-04T19:31:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, Waadt, nicht warten. [Pause 3 s] Muss er das jedes Jahr neu beantragen?",
+   "stt": "also äh wart nicht warten muss er das jedes jahr neu beantragen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, der Anspruch muss in der Regel jedes Jahr neu beantragt werden. Die Fristen und Unterlagen unterscheiden sich je nach Kanton. Er sollte sich frühzeitig informieren, oft muss die Anmeldung bis Ende April oder Anfang Mai für das laufende Jahr eingereicht werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.46,
+   "t": "2026-12-04T19:32:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, sind Sie sicher für Waadt? Mein Sohn hat noch keinen Brief bekommen.",
+   "stt": "äh sind sie sicher für wart mein sohn hat noch keinen brief bekommen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann nicht wissen, ob Ihr Sohn einen Brief erhalten hat. Ich habe keinen Zugriff auf persönliche Dokumente oder Post. Er muss sich direkt an die Ausgleichskasse seines Wohnkantons wenden, um zu klären, ob ein Anspruch besteht und welche Unterlagen benötigt werden. ch.ch oder die kantonale Website geben die aktuelle Adresse und Telefonnummer der Ausgleichskasse.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.74,
+   "t": "2026-12-04T19:32:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Krankenversicherung oder zur Prämienverbilligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.09,
+   "t": "2026-12-04T19:32:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, wenn er Geld bekommt, geht das an ihn oder direkt an CSS?",
+   "stt": "ja äh wenn er geld bekommt geht das an ihn oder direkt an ces es",
+   "pause_before_s": 0.0,
+   "noise": "Maschine läuft an",
+   "t": "2026-12-04T19:32:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämienverbilligung wird in der Regel direkt an die Krankenversicherung überwiesen, nicht an die versicherte Person. Das heisst: Der Kanton bezahlt den Beitrag direkt an die CSS oder an die Versicherung Ihres Sohnes. Dadurch reduziert sich seine monatliche Prämienrechnung automatisch. Er muss nichts weiter unternehmen, aber er sollte sicherstellen, dass die Versicherung korrekt bei der Ausgleichskasse gemeldet ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.37,
+   "t": "2026-12-04T19:32:41+00:00",
+   "heard_text": "Die Prämienverbilligung wird in der Regel direkt an die Krankenversicherung überwiesen, nicht an",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, und Franchise wird auch kleiner oder nur die Prämie?",
+   "stt": "äh und frankreich wird auch kleiner oder nur die premiere",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:47+00:00",
+   "interrupted_cassie_after_words": 13
+  },
+  {
+   "role": "cassie",
+   "text": "Der Betrag der Prämienverbilligung hängt vom Einkommen, der Steuergemeinde und der Familiengrösse ab. Er kann sich von Jahr zu Jahr ändern, wird aber nicht automatisch kleiner. Ob und wie stark er steigt oder sinkt, hängt von den kantonalen Richtlinien und der individuellen Berechnung ab.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.33,
+   "t": "2026-12-04T19:32:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein äh, die Franchise für die Arztrechnung, wird die reduziert?",
+   "stt": "nein äh die frankreich für die arzt rechnung wird die reduziert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämienverbilligung reduziert Ihre monatliche Krankenkassenprämie. Sie ändert nichts an der Kostenbeteiligung bei Arztrechnungen (Franchise, Selbstbehalt, Spitalbeitrag). Diese zahlen Sie immer selbst, bis Franchise und Selbstbehalt erreicht sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.11,
+   "t": "2026-12-04T19:32:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut äh, er schaut mit Kanton die Frist an. Merci, tschüss.",
+   "stt": "gut äh er schaut mit kanton die frist an merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Wenn Sie noch Fragen zur Franchise, zum Selbstbehalt oder zur Kostenbeteiligung haben, bin ich da. Tschüss!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.23,
+   "t": "2026-12-04T19:33:05+00:00"
+  }
+ ]
+}

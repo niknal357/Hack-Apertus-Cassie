@@ -1,0 +1,136 @@
+{
+ "conv_id": "P197-c12",
+ "persona_id": "P197",
+ "scenario": "Prämienverbilligung und Antrag bei Wohnkanton klären",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:21:19+00:00",
+ "ended": "2026-12-04T20:22:22+00:00",
+ "labels": {
+  "szenario": "Martina erkundigt sich zur Aargauer Prämienverbilligung und will Anspruch und Frist bei der SVA nachprüfen.",
+  "edge_cases": [
+   "stt_fachwortfehler",
+   "unterbrechung",
+   "pause",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Die Angaben zu Vermögen und massgebendem Steuerjahr sind ohne Prüfung der kantonalen Regeln zu pauschal und möglicherweise falsch; Verweis auf SVA hilft bei Klärung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:21:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, ähm, wie funktioniert eine Prämienverbilligung im Aargau? Muss ich dafür selber einen Antrag stellen?",
+   "stt": "grüezi ähm wie funktioniert eine prämien ver billigung im aargau muss ich dafür selber einen antrag stellen",
+   "pause_before_s": 0.0,
+   "noise": "Wasser läuft in der Küche",
+   "t": "2026-12-04T20:21:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, für eine Prämienverbilligung im Kanton Aargau müssen Sie in der Regel ein Gesuch beim Kanton einreichen. Die Versicherung ändert die Prämie nicht automatisch. Die genauen Schritte und Fristen finden Sie auf der Website des Kantons Aargau oder bei der AHV-Zweigstelle vor Ort. Haben Sie noch eine Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.54,
+   "t": "2026-12-04T20:21:29+00:00",
+   "heard_text": "Grüezi. Ja, für eine Prämienverbilligung im Kanton Aargau müssen Sie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Danke. Ähm, wird das aufgrund des Einkommens entschieden oder auch wegen des Vermögens?",
+   "stt": "danke ähm wird das aufgrund des einkommens entschieden oder auch wegen des vermögens",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:34+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Der Kanton Aargau berechnet die Prämienverbilligung hauptsächlich aufgrund Ihres steuerbaren Einkommens und der Familiengrösse. Vermögen wird in der Regel nicht berücksichtigt. Die genauen Regeln und das Antragsformular finden Sie auf der Website des Kantons Aargau oder bei Ihrer Wohngemeinde.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.72,
+   "t": "2026-12-04T20:21:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich schaue das lieber nach. [Pause 2 s] Betrifft das nur die Grundversicherung?",
+   "stt": "hm ich schaue das lieber nach betrifft das nur die grund versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, die Prämienverbilligung gilt ausschliesslich für die obligatorische Krankenpflege-Grundversicherung. Zusatzversicherungen sind davon nicht betroffen. Für Details und das Antragsformular wenden Sie sich bitte an die Sozialversicherungsanstalt des Kantons Aargau oder Ihre Wohngemeinde.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.2,
+   "t": "2026-12-04T20:21:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und ähm, wird die Verbilligung mir ausbezahlt oder direkt von der Prämie abgezogen?",
+   "stt": "und ähm wird die verbildung mir ausbezahlt oder direkt von der premiere abgezogen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Auszahlung hängt vom Kanton ab. Im Kanton Aargau wird die Prämienverbilligung in der Regel direkt von der Krankenversicherung von Ihrer Monatsprämie abgezogen. Sie erhalten also keine separate Auszahlung, sondern zahlen weniger Prämien. Für die definitive Regelung und Details konsultieren Sie bitte die Website des Kantons Aargau oder Ihre Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.33,
+   "t": "2026-12-04T20:21:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah gut. Wenn mein Einkommen dieses Jahr sinkt, äh, welche Steuerdaten zählen dann?",
+   "stt": "ah gut wenn mein einkommen dieses jahr singt äh welche steuer daten zählen dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Prämienverbilligung wird in der Regel das steuerbare Einkommen des Vorjahres berücksichtigt. Das bedeutet, für die Verbilligung im Jahr 2025 zählen die Steuerdaten aus dem Jahr 2024. Der Kanton Aargau prüft anhand dieser Zahlen, ob Sie Anspruch auf eine Reduktion haben. Änderungen im aktuellen Jahr wirken sich erst auf die Verbilligung im nächsten Jahr aus. Für verbindliche Auskünfte wenden Sie sich bitte an die Sozialversicherungsanstalt des Kantons Aargau.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.11,
+   "t": "2026-12-04T20:22:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, ich prüfe die Frist und die Berechnung bei der SVA. Merci, auf Wiederhören.",
+   "stt": "okay ähm ich prüfe die frist und die berechnung bei der es fa merci auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Prüfen Sie die Fristen und die Berechnung auf der offiziellen Website der Sozialversicherungsanstalt des Kantons Aargau oder kontaktieren Sie diese direkt. Für Fragen zu Ihrer konkreten Situation oder zur Antragstellung hilft Ihnen auch die Kundenberatung der CSS unter der Nummer auf Ihrer Versicherungspolice weiter. Auf Wiederhören und alles Gute.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.56,
+   "t": "2026-12-04T20:22:15+00:00"
+  }
+ ]
+}

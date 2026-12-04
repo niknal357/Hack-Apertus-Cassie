@@ -1,0 +1,221 @@
+{
+ "conv_id": "P122-c02",
+ "persona_id": "P122",
+ "scenario": "Ambulanzrechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:45:08+00:00",
+ "ended": "2026-12-04T19:49:50+00:00",
+ "labels": {
+  "szenario": "Kunde hinterfragt Ambulanzkosten und die gesetzliche Transportlimite.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "stille",
+   "pause",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verneint wiederholt die spezielle Beteiligung und Limite für Transporte; behauptet zunächst einen Spitalbeitrag für die Fahrt und korrigiert sich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:45:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, die Ambulanz hat mir 2400 Franken berechnet. Warum zahlt die Kasse nicht alles?",
+   "stt": "äh die ambulanz hat mir 2400 franken berechnet warum zahlt die kasse nicht alles",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung zahlt nicht den ganzen Betrag, weil du eine Franchise und einen Selbstbehalt trägst. Die Ambulanzrechnung wird zuerst auf deine Franchise angerechnet und danach kommt der Selbstbehalt von 10 Prozent auf den Rest. Ich kann die genaue Aufteilung nur machen, wenn ich deine gewählte Franchise kenne. Welche Franchise hast du in diesem Jahr gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.79,
+   "t": "2026-12-04T19:45:12+00:00",
+   "heard_text": "Die Grundversicherung zahlt nicht den ganzen Betrag, weil",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, tausend Franken Franchise. [Pause 3 s] Aber Transport hat doch einen Höchstbetrag?",
+   "stt": "äh 1000 franken frankreich aber transport hat doch einen höchstbetrag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:34+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitaltransport hat keinen Höchstbetrag, aber für deine Kostenbeteiligung zählen zuerst die Franchise und dann der Selbstbehalt. Wenn du im laufenden Jahr bereits CHF 300 Franchise bezahlt hast, zahlst du vom Rest 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Wie hoch war deine Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.71,
+   "t": "2026-12-04T19:45:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Tausend, sagte ich! Äh, sind Sie sicher, dass Transport keinen Höchstbetrag hat?",
+   "stt": "tausend sagte ich äh sind sie sicher dass transport keinen höchstbetrag hat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin eine KI und habe keine Einsicht in deine persönliche Police. Nach den gesetzlichen Grundlagen der Grundversicherung (KVG/KVV) gibt es für den Spitaltransport keinen zusätzlichen Höchstbetrag über den jährlichen Selbstbehalt von CHF 700 hinaus, sofern er medizinisch notwendig war. Der Spitalbeitrag von CHF 15 pro Tag wird jedoch separat und unbegrenzt fällig. Prüfe bitte deine Police oder kontaktiere die CSS-Kundenberatung für deine konkrete Situation.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.75,
+   "t": "2026-12-04T19:46:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das stimmt doch nicht. Ähm, ich glaube, das sind höchstens 500 Franken im Jahr?",
+   "stt": "das stimmt doch nicht äh ich glaube das sind höchstens 500 franken im jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keine Einsicht in deine Police und kann keine verbindliche Auskunft zu deinem Vertrag geben. Gesetzlich beträgt der Selbstbehalt maximal CHF 700 pro Jahr für Erwachsene. Bei besonderen Versicherungsmodellen oder Zusatzversicherungen können andere Regeln gelten. Für deine konkrete Abrechnung empfehle ich, die Details in deinem Kundenportal myCSS zu prüfen oder direkt bei der CSS-Kundenberatung anzurufen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.5,
+   "t": "2026-12-04T19:46:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.68,
+   "t": "2026-12-04T19:46:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. Ähm, ich meine nicht Selbstbehalt, sondern den Beitrag für den Transport selbst.",
+   "stt": "ja äh ich meine nicht selbst behalten sondern den beitrag für den transport selbst",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag von CHF 15 pro Tag wird nicht an die Franchise oder den Selbstbehalt angerechnet. Er wird zusätzlich fällig, egal wie hoch deine Franchise ist. Er wird auch nicht vom jährlichen Höchstbetrag des Selbstbehalts (CHF 700 für Erwachsene) abgezogen. Wenn du also einen Transport hattest, zahlst du zusätzlich zu deiner Franchise und deinem Selbstbehalt CHF 15 pro Tag für diesen Beitrag. Hast du eine Leistungsabrechnung vorliegen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.91,
+   "t": "2026-12-04T19:47:29+00:00",
+   "heard_text": "Der Spitalbeitrag von CHF 15 pro Tag",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, ich war nicht stationär. Transport, ambulance bill, verstehen Sie?",
+   "stt": "nein äh ich war nicht stationär transport ambulanz bild verstehen sie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:47+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Für einen ambulanten Transport übernimmt die Grundversicherung die Kosten für medizinisch notwendige Transporte, aber du trägst einen Teil davon selbst. Dieser Teil wird als Spitalbeitrag bezeichnet und beträgt CHF 15 pro Tag, den du selbst bezahlst. Er wird nicht an die Franchise angerechnet und hat keine jährliche Obergrenze. Für die Berechnung deiner Kostenbeteiligung zählen zuerst deine Franchise und dann der Selbstbehalt. Haben Sie eine Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.02,
+   "t": "2026-12-04T19:47:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Sie behaupten, ich bezahle 15 Franken pro Tag für eine Fahrt? Das klingt komisch.",
+   "stt": "äh sie behaupten ich bezahle 15 franken pro tag für eine fahrt das klingt komisch",
+   "pause_before_s": 0.0,
+   "noise": "Treppenhaus und Stimmen",
+   "t": "2026-12-04T19:48:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag von CHF 15 pro Tag gilt für stationäre Spitalaufenthalte, nicht für einzelne Fahrten. Für einen ambulanten Transport gelten andere Regeln; die Kostenbeteiligung richtet sich nach Franchise und Selbstbehalt. Falls die Rechnung ungewöhnlich hoch erscheint, prüfen Sie bitte die Leistungsabrechnung genau oder kontaktieren Sie die CSS-Kundenberatung mit Ihrer Versichertennummer, damit wir Ihre konkrete Situation klären können.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.38,
+   "t": "2026-12-04T19:48:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, danke für die Korrektur. Ähm, zahlt die Grundversicherung denn die Hälfte der Fahrt?",
+   "stt": "aha danke für die korrektur äh zahlt die grundversicherung denn die hälfte der fahrt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung übernimmt die Kosten für medizinisch notwendige Transporte, aber du trägst einen Anteil davon selbst. Dieser Anteil richtet sich nach deiner gewählten Franchise und dem Selbstbehalt. Es gibt keinen festen Prozentsatz wie «die Hälfte», sondern die Reihenfolge ist: zuerst Franchise, dann 10 Prozent Selbstbehalt auf dem Restbetrag. Wie hoch ist Ihre Franchise und wie viel haben Sie im laufenden Jahr bereits selbst bezahlt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.74,
+   "t": "2026-12-04T19:49:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Meine Franchise ist tausend, sagte ich. Ähm [Pause 3 s] Können Sie die Transportregel nachschauen?",
+   "stt": "meine franchise ist 1000 sagte ich äh können sie die transportregel nachschauen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf persönliche Versicherungsdaten oder Abrechnungen. Nach den gesetzlichen Grundlagen der Grundversicherung (KVG/KVV) gibt es für Transporte keine separate Regelung, die von Franchise und Selbstbehalt abweicht, wenn sie medizinisch notwendig waren. Der Spitalbeitrag von CHF 15 pro Tag gilt nur für stationäre Spitalaufenthalte. Für Ihre konkrete Abrechnung empfehle ich, die Details im Kundenportal myCSS zu prüfen oder die CSS-Kundenberatung unter der Nummer auf Ihrer Police zu kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.55,
+   "t": "2026-12-04T19:49:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wir drehen uns im Kreis. Ich rufe die Beratung an. Auf Wiederhören.",
+   "stt": "äh wir drehen uns im kreis ich rufe die beratung an auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören. Wenn Sie Fragen zur Franchise, zum Selbstbehalt oder zu allgemeinen Versicherungsfragen haben, helfe ich Ihnen gerne weiter. Rufen Sie die CSS-Kundenberatung an – die Nummer finden Sie auf Ihrer Versicherungspolice oder im Kundenportal myCSS. Ich wünsche Ihnen alles Gute.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.0,
+   "t": "2026-12-04T19:49:34+00:00"
+  }
+ ]
+}

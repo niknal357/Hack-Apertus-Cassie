@@ -1,0 +1,112 @@
+{
+ "conv_id": "P013-c04",
+ "persona_id": "P013",
+ "scenario": "Selbstbehalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:43+00:00",
+ "ended": "2026-12-04T19:11:59+00:00",
+ "labels": {
+  "szenario": "Selbstbehalt von Kind und Mutter.",
+  "edge_cases": [
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Erste Antwort missversteht Frage und duzt ungefragt; korrigiert nach Rückfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zählt der Selbstbehalt meines Kindes zu meinem jährlichen Maximum?",
+   "stt": "ähm zählt der selbstbehalt meines kindes zu meinem jährlichen maximum",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, der Selbstbehalt deines Kindes zählt zum jährlichen Höchstbetrag von CHF 350. Sobald du diesen Betrag erreicht hast, übernimmt die Grundversicherung die Kosten für den Rest des Jahres vollständig. Die Franchise wird separat berechnet. Quelle: BAG, Kostenbeteiligung in der Grundversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.53,
+   "t": "2026-12-04T19:09:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, ich fragte ob sein Selbstbehalt zu meinem Maximum zählt, nicht zu seinem.",
+   "stt": "moment ich fragte ob sein selbstbehalt zu meinem maximum zählt nicht zu seinem",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der jährliche Höchstbetrag des Selbstbehalts gilt pro Person und pro Kalenderjahr. Dein Kind hat ein eigenes jährliches Maximum von CHF 350. Dein eigenes Maximum von CHF 700 bleibt davon unberührt. Jede Person in der Grundversicherung bildet hierfür eine eigene Rechnung. Quelle: BAG, Verordnung über die Krankenversicherung (KVV).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.86,
+   "t": "2026-12-04T19:09:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, jetzt ist es klar. Ähm, was passiert wenn der Selbstbehalt erreicht ist?",
+   "stt": "ah jetzt ist es klar ähm was passiert wenn der selbstbehalt erreicht ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ist der Selbstbehalt erreicht, übernimmt die Grundversicherung die Kosten für die restlichen medizinischen Leistungen dieses Jahres vollständig. Du musst dann keinen Selbstbehalt mehr bezahlen, bis das neue Kalenderjahr beginnt. Die Franchise läuft parallel weiter; sie wird erst bei den Kosten fällig, bevor der Selbstbehalt überhaupt berechnet wird. Quelle: BAG, KVV Art. 103 ff.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.59,
+   "t": "2026-12-04T19:10:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und ab Januar beginnt das wieder von vorne?",
+   "stt": "ähm und ab januar beginnt das wieder von vorne",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Am 1. Januar beginnt das Kalenderjahr neu. Franchise und Selbstbehalt werden auf null zurückgesetzt. Du musst im neuen Jahr wieder zuerst die Franchise bezahlen, bevor der Selbstbehalt greift. Quelle: KVV Art. 103 Abs. 3 (Behandlungsdatum zählt zum Jahr, Franchise und Selbstbehalt pro Kalenderjahr).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.1,
+   "t": "2026-12-04T19:10:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, hm, dann habe ich es verstanden. Danke.",
+   "stt": "gut hm dann habe ich es verstanden danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Wenn Sie später noch Fragen zu Prämien, Modellen oder Ihrer persönlichen Abrechnung haben, helfe ich Ihnen gerne weiter. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.3,
+   "t": "2026-12-04T19:11:17+00:00"
+  }
+ ]
+}

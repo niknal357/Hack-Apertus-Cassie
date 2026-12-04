@@ -1,0 +1,154 @@
+{
+ "conv_id": "P245-c08",
+ "persona_id": "P245",
+ "scenario": "Rechnung für Physiotherapie und sprachliche Überforderung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:40:52+00:00",
+ "ended": "2026-12-04T20:42:00+00:00",
+ "labels": {
+  "szenario": "Eine Physiotherapierechnung wird bei Lärm und kurz wechselnder Sprache besprochen.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Ging zunächst nicht auf die Frage nach der Verordnung ein und behauptete pauschal, die Kundin müsse einreichen; später relativiert."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:40:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe eine Rechnung für die Physiotherapie, dreihundertachtzig Franken. Zählt das zur Franchise?",
+   "stt": "ähm ich habe eine rechnung für die physio therapie 83 franken zählt das zur frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Strassenlärm",
+   "t": "2026-12-04T20:40:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise ist ein fester Betrag pro Jahr, den du selbst trägst. Bei einer Rechnung von 83 Franken kommt es darauf an, wie viel deiner Franchise im laufenden Jahr bereits aufgebraucht ist. Ich kann nicht berechnen, wie viel genau du bezahlst, ohne den bereits bezahlten Teil deiner Franchise zu kennen. Wie viel haben Sie dieses Jahr bereits für Franchise bezahlt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.13,
+   "t": "2026-12-04T20:41:00+00:00",
+   "heard_text": "Grüezi. Die Franchise ist ein fester Betrag pro Jahr, den du selbst",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, dreihundertachtzig! [Pause 3 s] Und äh, ich weiss nicht mehr was ich bezahlt habe.",
+   "stt": "nein 380 und äh ich weiss nicht mehr was ich bezahlt habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:06+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann dir nicht sagen, wie viel du bereits bezahlt hast, da ich keinen Zugriff auf deine persönlichen Versicherungsdaten habe. Für deine konkrete Abrechnung nutze bitte das Kundenportal myCSS oder kontaktiere die CSS-Kundenberatung. Generell gilt: Zuerst wird deine Franchise abgezogen, erst danach kommt der Selbstbehalt von 10 Prozent auf den Restbetrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.0,
+   "t": "2026-12-04T20:41:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber zahlt Versicherung überhaupt Physio? Doktor hat verordnet, äh, neun Sitzungen.",
+   "stt": "aber zahlt versicherung überhaupt fieso doktor hat verordnet äh neun sitzungen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, wenn der Arzt eine Physiotherapie verordnet, übernimmt die Grundversicherung die Kosten für die Leistungen, die medizinisch notwendig sind – abzüglich Franchise und Selbstbehalt. Ob und wie viel die CSS direkt zahlt, hängt von deiner gewählten Franchise und davon ab, wie viel du dieses Jahr bereits an Franchise und Selbstbehalt bezahlt hast. Für deine konkrete Abrechnung von 380 Franken brauche ich deine Franchise und den bereits bezahlten Betrag. Hast du diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.93,
+   "t": "2026-12-04T20:41:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ne, nemam, ich habe nicht hier. Ähm, muss ich die Verordnung mitschicken?",
+   "stt": "nein nehmen ich habe nicht hier ähm muss ich die verordnung mit schicken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf Dokumente, die du mir schickst, und darf keine persönlichen Daten wie Verordnungen oder Versichertennummern entgegennehmen. Für deine Abrechnung benötige ich deine Franchise und den Betrag, den du dieses Jahr bereits an Franchise und Selbstbehalt bezahlt hast. Ohne diese Zahlen kann ich dir nicht sagen, wie viel du selbst zahlen musst. Nutze das Kundenportal myCSS oder rufe die CSS-Kundenberatung an, um deine Abrechnung zu prüfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.96,
+   "t": "2026-12-04T20:41:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Möchten Sie noch etwas zur Franchise, zum Selbstbehalt oder zu Ihrer Physiotherapieabrechnung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.24,
+   "t": "2026-12-04T20:41:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ich bin da. Ich meinte ob ich sie bei der CSS einreichen muss, nicht bei Ihnen.",
+   "stt": "ja ich bin da ich meinte ob ich sie bei der css einreichen muss nicht bei ihnen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist richtig. Du musst die Rechnung nicht mir einreichen. Die Physiotherapiekosten musst du bei deiner Krankenversicherung, also der CSS, einreichen. Du findest die Details zur Einreichung in deinem Kundenportal myCSS oder erfährst es bei der CSS-Kundenberatung. Ich habe keinen Zugriff auf deine persönlichen Daten oder Abrechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.87,
+   "t": "2026-12-04T20:41:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ich frage die Physio, ob sie das direkt macht. Danke.",
+   "stt": "gut ich frage die physio ob sie das direkt macht danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Wenn die Physiotherapiepraxis das System «Tiers payant» anbietet, kann sie die Rechnung direkt an die CSS senden. Das erspart dir das Einreichen. Frag einfach in der Praxis nach, ob sie das für dich übernehmen kann. Ansonsten kannst du die Rechnung auch selbst bei der CSS einreichen – die Infos dazu findest du im Portal myCSS oder bei der Kundenberatung. Alles Gute und gute Besserung!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.46,
+   "t": "2026-12-04T20:41:51+00:00"
+  }
+ ]
+}

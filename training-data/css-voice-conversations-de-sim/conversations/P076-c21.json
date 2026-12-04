@@ -1,0 +1,102 @@
+{
+ "conv_id": "P076-c21",
+ "persona_id": "P076",
+ "scenario": "Apothekenrechnung und Rabatt im Hausarztmodell am Supermarkt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:51:24+00:00",
+ "ended": "2026-12-04T22:51:56+00:00",
+ "labels": {
+  "szenario": "Lukas fragt an der Supermarktkasse nach Kostenbeteiligung für Medikamente.",
+  "edge_cases": [
+   "kassenlärm",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verallgemeinert Erstattung verschriebener Medikamente und berücksichtigt Voraussetzungen nicht ausreichend."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:51:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich steh an der Kasse. Zählt ein rezeptfreies Schmerzmittel zur Franchise?",
+   "stt": "äh ich steh an der kasse zählt ein rezeptfreies schmerzmittel zur franchise",
+   "pause_before_s": 0.0,
+   "noise": "Kassenpiepen",
+   "t": "2026-12-04T22:51:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Rezeptfreie Arzneimittel zählen zur Franchise, wenn sie von der Grundversicherung übernommen werden. Du bezahlst sie also selbst, bis deine Franchise erreicht ist. Danach zahlst du pro Rechnung zusätzlich 10 Prozent Selbstbehalt, maximal CHF 700 pro Jahr. Quelle: BAG, KVV. Für deine konkrete Franchise und deine Prämienfrage lohnt sich ein Blick auf priminfo.admin.ch oder ein Anruf bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.79,
+   "t": "2026-12-04T22:51:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ohne Rezept gekauft. Wo sehe ich, ob es gedeckt ist?",
+   "stt": "äh ohne rezept gekauft wo sehe ich ob es gedeckt ist",
+   "pause_before_s": 0.0,
+   "noise": "Kassenpiepen",
+   "t": "2026-12-04T22:51:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ohne Rezept bist du als Kundin oder Kunde selbst verantwortlich. Die Grundversicherung übernimmt nur Arzneimittel, die von einer Ärztin oder einem Arzt verschrieben wurden. Ohne Rezept übernimmt sie nichts. Deshalb siehst du auf einer solchen Rechnung auch keine Abrechnung über die Grundversicherung – du musst den vollen Betrag selbst bezahlen. Für Details zu deiner persönlichen Situation kontaktiere deine CSS-Agentur oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.12,
+   "t": "2026-12-04T22:51:34+00:00",
+   "heard_text": "Ohne Rezept bist du als Kundin oder Kunde",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, und wenn der Arzt es verschreibt, ist jedes Mittel drin?",
+   "stt": "okay äh und wenn der arzt es verschreibt ist jedes mittel drin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:51:38+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn der Arzt ein Arzneimittel verschreibt, übernimmt die Grundversicherung es grundsätzlich. Die Kostenbeteiligung (Franchise plus Selbstbehalt) bleibt jedoch bestehen, sofern keine Ausnahmen gelten. Quelle: BAG, KVG. Für eine konkrete Abrechnung und deine Franchise-Übersicht empfehle ich das Kundenportal myCSS oder eine Beratung bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.16,
+   "t": "2026-12-04T22:51:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ich frage die Apotheke. Äh, ich bin dran, tschüss.",
+   "stt": "gut ich frage die apotheke äh ich bin dran tschüss",
+   "pause_before_s": 0.0,
+   "noise": "Kassenpiepen",
+   "t": "2026-12-04T22:51:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss! Wenn Sie Fragen zur Abrechnung haben, sind die Mitarbeitenden in der Apotheke oder die CSS-Kundenberatung gerne für Sie da. Viel Erfolg!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.19,
+   "t": "2026-12-04T22:51:47+00:00"
+  }
+ ]
+}

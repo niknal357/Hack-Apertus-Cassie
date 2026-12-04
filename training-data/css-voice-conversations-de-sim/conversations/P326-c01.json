@@ -1,0 +1,66 @@
+{
+ "conv_id": "P326-c01",
+ "persona_id": "P326",
+ "scenario": "Taschenanruf beim Velofahren",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:19:33+00:00",
+ "ended": "2026-12-04T21:19:44+00:00",
+ "labels": {
+  "szenario": "Elians Natel löst beim Velofahren einen Taschenanruf aus.",
+  "edge_cases": [
+   "taschenanruf",
+   "stt_fehler",
+   "wind"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Keine wesentlichen Fehler."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:19:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Wind, undeutlich] Äh, hallo? Das Natel ist in meiner Tasche.",
+   "stt": "äh hallo das mittel ist in meiner flasche",
+   "pause_before_s": 0.0,
+   "noise": "Wind und Verkehr",
+   "t": "2026-12-04T21:19:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Hallo. Ich bin Cassie von der CSS. Ich habe keinen Zugriff auf Ihre persönlichen Daten, Medikamente oder Flaschen. Für Fragen zu Ihrer Krankenversicherung, Prämien, Franchise oder Abrechnungen helfe ich gerne. Haben Sie eine Frage zu Ihrer Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.24,
+   "t": "2026-12-04T21:19:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, das war ein Taschenanruf. Sorry, ich fahre gerade.",
+   "stt": "nein äh das war ein taschen anruf sorry ich fahre gerade",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:19:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, danke für die Rückmeldung. Fahren Sie vorsichtig. Wenn Sie später Fragen zu Ihrer Krankenversicherung haben – zum Beispiel zu Franchise, Prämien oder Abrechnungen – bin ich gerne für Sie da. Bis bald!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.19,
+   "t": "2026-12-04T21:19:44+00:00"
+  }
+ ]
+}

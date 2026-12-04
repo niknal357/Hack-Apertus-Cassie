@@ -1,0 +1,116 @@
+{
+ "conv_id": "P073-c03",
+ "persona_id": "P073",
+ "scenario": "Franchise verstehen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:21+00:00",
+ "ended": "2026-12-04T19:12:32+00:00",
+ "labels": {
+  "szenario": "Kundin verwechselt Franchise, Selbstbehalt und Prämie und bittet um einfache Erklärung.",
+  "edge_cases": [
+   "sprachbarriere",
+   "pause",
+   "begriffsverwechslung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Bezeichnet Franchise zunächst irreführend als Selbstbehalt; korrigiert auf Nachfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Franchise ist Geld, was Versicherung mir gibt? Ich verstehe nicht.",
+   "stt": "ähm, franchise ist geld, was versicherung mir gibt? ich verstehe nicht.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise ist kein Geld, das die Versicherung Ihnen gibt. Es ist ein Betrag, den Sie pro Jahr selbst bezahlen müssen, bevor die Versicherung beginnt, Leistungen zu übernehmen. Erst wenn Ihre Gesundheitskosten im Jahr die gewählte Franchise übersteigen, bezahlt die CSS den Rest der Kosten gemäss Vertrag. Sie tragen also den Betrag der Franchise selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.64,
+   "t": "2026-12-04T19:08:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, langsam bitte. Wenn ich nicht zum Arzt gehe, zahle ich Franchise nicht?",
+   "stt": "ähm langsam bitte wenn ich nicht zum arzt gehe zahle ich franchise nicht",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Die Franchise ist ein Selbstbehalt pro Kalenderjahr. Wenn Sie im Jahr keine medizinischen Leistungen in Anspruch nehmen, die von der Grundversicherung gedeckt sind, dann erreichen Sie die Franchise nicht und müssen diesen Betrag nicht bezahlen. Sie zahlen die Franchise nur dann, wenn Sie Arzt, Spital oder Apotheke aufsuchen und die Kosten von der Versicherung übernommen werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.95,
+   "t": "2026-12-04T19:09:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Franchise und Selbstbehalt sind gleiche Sache?",
+   "stt": "äh franchise und selbstbehalt sind gleiche sache",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das sind zwei verschiedene Dinge. Die Franchise ist ein fester Betrag pro Jahr, den Sie zuerst selbst bezahlen. Erst wenn diese Franchise erreicht ist, bezahlen Sie 10 Prozent der darüberliegenden Kosten – das ist der Selbstbehalt. Sobald der Selbstbehalt pro Jahr CHF 700 (bei Erwachsenen) erreicht hat, übernehmen Sie keine Kosten mehr bis Ende Jahr. Kurz gesagt: Franchise zuerst, dann Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.31,
+   "t": "2026-12-04T19:10:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, ähm, und Prämie ist noch extra jeden Monat?",
+   "stt": "ah ähm und prämie ist noch extra jeden monat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Die Prämie ist etwas anderes. Das ist der monatliche Beitrag, den Sie unabhängig von Arztbesuchen zahlen müssen, um versichert zu sein. Die Franchise und der Selbstbehalt hingegen sind Kosten, die Sie nur tragen, wenn Sie tatsächlich Leistungen in Anspruch nehmen. Eine hohe Franchise kann die Prämie senken, erhöht aber Ihren Anteil bei Krankheit.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.94,
+   "t": "2026-12-04T19:10:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, merci, äh, jetzt ist besser.",
+   "stt": "ah merci äh jetzt ist besser",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen! Wenn Sie noch Fragen zur Franchise, zum Selbstbehalt oder zu den Prämien haben – zum Beispiel, wie Sie die passende Franchise für Ihre Situation wählen oder wo Sie die Prämien vergleichen können –, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.12,
+   "t": "2026-12-04T19:11:36+00:00"
+  }
+ ]
+}

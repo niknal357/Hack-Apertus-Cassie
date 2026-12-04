@@ -1,0 +1,236 @@
+{
+ "conv_id": "P153-c07",
+ "persona_id": "P153",
+ "scenario": "Notfall auf Reisen und Nachfragen zur Kostenbeteiligung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:02:39+00:00",
+ "ended": "2026-12-04T20:07:04+00:00",
+ "labels": {
+  "szenario": "Erika fragt nach einer spanischen Notfallrechnung und verlangt wegen widersprüchlicher Antworten einen Menschen.",
+  "edge_cases": [
+   "stt_fehler",
+   "pause",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Pauschal falsche Aussagen zu Auslandsdeckung und Franchise, unbelegte Forderungen nach Notfallzeugnis, missversteht wiederholt Schwester und Mensch-Anfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:02:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, in Spanien hatte ich eine Notfallbehandlung. Zählt das bei meiner Franchise?",
+   "stt": "ähm in spanien hatte ich eine notfallbehandlung zählt das bei meiner frankreich",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, Leistungen im Ausland zählen nicht für die Franchise und den Selbstbehalt der Schweizer Grundversicherung. Diese gelten nur für Behandlungen in der Schweiz. Für Notfälle im Ausland wendet sich bitte an Ihre Reiseversicherung oder an Ihre Krankenkasse für Details zur Rückerstattung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.16,
+   "t": "2026-12-04T20:02:51+00:00",
+   "heard_text": "Grüezi. Nein, Leistungen im Ausland zählen nicht für",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Gar nicht? Ähm, aber ich bin dort nur im Winter und habe Schweizer Versicherung.",
+   "stt": "gar nicht ähm aber ich bin dort nur im winter und habe schweizer versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:56+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Leistungen im Ausland sind in der obligatorischen Grundversicherung nach KVG nicht versichert. Nur Notfälle auf der Durchreise sind eingeschränkt gedeckt. Für den Winterurlaub in Spanien benötigen Sie eine Zusatzversicherung. Fragen Sie bei Ihrer CSS nach den Angeboten für Auslandskrankenversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.2,
+   "t": "2026-12-04T20:03:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber es war doch ein Notfall! Ähm, Krankenhaus hat meine Karte genommen.",
+   "stt": "aber es war doch ein notfall ähm krankenhaus hat meine karte genommen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:03:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ein Notfall im Ausland wird nur sehr eingeschränkt von der Grundversicherung übernommen. Die Karte allein garantiert keine Kostenübernahme. Die CSS prüft im Einzelfall, ob die Behandlung medizinisch notwendig war und ob die Rückreise in die Schweiz nicht zumutbar war. Für den Winterurlaub in Spanien empfehle ich dringend eine private Auslandskrankenversicherung. Fragen Sie bei Ihrer CSS nach den passenden Produkten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.96,
+   "t": "2026-12-04T20:03:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm. [Pause 3 s] Die Behandlung ist vorbei. Ich will wissen was ich jetzt einreichen soll.",
+   "stt": "hm die behandlung ist vorbei ich will wissen was ich jetzt einreichen soll",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:03:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann keine verbindliche Rechtsauskunft geben, aber allgemein gilt: Bewahren Sie alle Originalrechnungen, Quittungen, Arztberichte und das Notfallzeugnis gut auf. Prüfen Sie auf der Leistungsabrechnung des Spitals, ob bereits etwas angerechnet wurde. Reichen Sie die Unterlagen bei Ihrer CSS ein, sobald Sie wieder in der Schweiz sind. Für eine konkrete Prüfung Ihrer Situation und was genau eingereicht werden muss, wenden Sie sich bitte an den Kundendienst der CSS oder nutzen Sie das Portal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 18.49,
+   "t": "2026-12-04T20:03:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin jetzt in Thun. Muss ich alles übersetzen lassen? Das steht auf Spanisch.",
+   "stt": "ähm ich bin jetzt in thun muss ich alles übersetzen lassen das steht auf spanisch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:03:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die CSS verlangt keine Übersetzungen von Ihnen. Reichen Sie die Originaldokumente in der Sprache des Leistungserbringers ein. Die CSS prüft die Rechnung. Falls nötig, fordert sie eine Übersetzung an. Für Ihre persönliche Abrechnung und den Einreichungsprozess wenden Sie sich am besten direkt an Ihre CSS-Agentur in Thun oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 28.34,
+   "t": "2026-12-04T20:04:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Ähm, ich habe nur eine Quittung, keine Rechnung mit Einzelheiten. Reicht das?",
+   "stt": "gut ähm ich habe nur eine quittung keine rechnung mit einzelheiten reicht das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:04:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine reine Quittung ohne Details reicht in der Regel nicht aus, um die Kostenbeteiligung korrekt zu berechnen. Die CSS benötigt eine detaillierte Rechnung mit Art der Leistung, Datum, Kosten und dem Namen des Leistungserbringers. Fordern Sie beim Spital in Spanien eine detaillierte Rechnung an. Ohne diese Unterlagen kann die CSS den Anspruch nicht prüfen. Wenden Sie sich für den konkreten Ablauf an Ihre CSS-Agentur in Thun oder das Portal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 22.63,
+   "t": "2026-12-04T20:04:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:04:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder den nächsten Schritten für Ihre Abrechnung? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.85,
+   "t": "2026-12-04T20:05:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich suche gerade die Papiere. Kann meine Schwester dort für mich nachfragen?",
+   "stt": "äh ich suche gerade die papiere kann meine schwester dort für mich nachfragen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:05:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ihre Schwester kann für Sie nicht im Namen der CSS handeln, da dies eine persönliche Angelegenheit ist. Sie kann Ihnen aber helfen, die Dokumente zu finden oder zu organisieren. Für die Abrechnung und die Kommunikation mit der CSS müssen Sie selbst aktiv werden: Nutzen Sie das Portal myCSS oder wenden Sie sich an den Kundendienst der CSS. Ihre Schwester kann Sie begleiten, aber die Anfrage muss von Ihnen kommen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.5,
+   "t": "2026-12-04T20:05:18+00:00",
+   "heard_text": "Grüezi. Ihre Schwester kann für Sie nicht",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nicht bei CSS, beim Spital in Spanien, äh, ob sie mir die Rechnung besorgt!",
+   "stt": "nicht bei css beim spital in spanien äh ob sie mir die rechnung besorgt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:05:25+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die CSS kann die Rechnung nicht direkt vom spanischen Spital besorgen. Das müssen Sie selbst veranlassen. Fordern Sie beim Spital eine detaillierte Rechnung an, am besten auf Englisch oder in spanischer Sprache mit klarer Auflistung der Leistungen und Kosten. Sobald Sie die Rechnung haben, reichen Sie sie bei Ihrer CSS ein. Für den Einreichungsprozess wenden Sie sich an Ihre CSS-Agentur in Thun oder nutzen Sie das Portal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 17.21,
+   "t": "2026-12-04T20:05:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sie hören überhaupt nicht zu. Äh, kann ich jemand Menschliches sprechen?",
+   "stt": "sie hören überhaupt nicht zu äh kann ich jemand menschliches sprechen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:05:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin eine KI und kein Mensch. Ich kann keine persönlichen Gespräche führen, aber ich helfe Ihnen gerne weiter mit konkreten Informationen zu Franchise, Selbstbehalt und Ihrer Abrechnung. Möchten Sie wissen, wie Sie die Rechnung aus Spanien bei der CSS einreichen oder wie die Kostenbeteiligung in der Schweiz berechnet wird?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.48,
+   "t": "2026-12-04T20:06:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein! Wie erreiche ich einen Menschen bei CSS, ähm, per Telefon?",
+   "stt": "nein wie erreiche ich einen menschen bei css ähm per telefon",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:06:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie erreichen die Kundenberatung der CSS unter der Telefonnummer 058 860 00 00. Die Beratung ist werktags von 08:00 bis 18:00 Uhr erreichbar. Für dringende medizinische Fragen wählen Sie bitte die Notrufnummer 144. Für seelische Notlagen steht die Dargebotene Hand unter der Nummer 143 zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 32.54,
+   "t": "2026-12-04T20:06:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, das mache ich. Auf Wiederhören.",
+   "stt": "gut ähm das mache ich auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:06:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Wiederhören. Wenn Sie später noch Fragen zur Franchise, zum Selbstbehalt oder zu Ihrer Versicherung haben, sind wir für Sie da. Alles Gute.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.85,
+   "t": "2026-12-04T20:07:04+00:00"
+  }
+ ]
+}

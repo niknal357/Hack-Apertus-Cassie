@@ -1,0 +1,188 @@
+{
+ "conv_id": "P018-c08",
+ "persona_id": "P018",
+ "scenario": "Rosa fragt zu einem unklaren Apothekenbeleg und generischen Medikamenten",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:37:17+00:00",
+ "ended": "2026-12-04T19:38:54+00:00",
+ "labels": {
+  "szenario": "Rosa fragt nach einem erhöhten Medikamentenselbstbehalt und will ihre Apothekerin um Erklärung bitten.",
+  "edge_cases": [
+   "stt_fachwortfehler",
+   "unterbrechung",
+   "stille",
+   "lange_pausen",
+   "radio",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Nennt wiederholt einen fraglichen Satz von 40 Prozent und widersprüchliche Bedingungen; erklärt irreführend die ganze Summe über der Franchise als Selbstbehalt und erfindet den Ablauf der Zahlung in der Apotheke."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:37:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, auf meinem Apothekenbeleg steht ein höherer Selbstbehalt. [Pause 3 s] Was heisst das?",
+   "stt": "äh auf meinem apotheken beleg steht ein höherer selbst behalten was heisst das",
+   "pause_before_s": 4.0,
+   "noise": "Küchenradio",
+   "t": "2026-12-04T19:37:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ein höherer Selbstbehalt bedeutet, dass Sie bei dieser Rechnung mehr selbst bezahlen müssen. Bei der Grundversicherung zahlen Sie 10 Prozent der Kosten, die über Ihrer Franchise liegen. Dieser Anteil ist pro Jahr auf maximal CHF 700 begrenzt. Wenn auf dem Beleg ein höherer Betrag als 10 Prozent aufgeführt ist, könnte es sich um ein Medikament handeln, bei dem ein Selbstbehalt von 40 Prozent gilt – das ist bei bestimmten teuren Originalpräparaten möglich, wenn ein gleichwertiges Generikum existiert. Prüfen Sie die Leistungsabrechnung Ihrer Versicherung genau oder fragen Sie direkt bei Ihrer CSS nach, um sicherzugehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.23,
+   "t": "2026-12-04T19:37:29+00:00",
+   "heard_text": "Ein höherer Selbstbehalt bedeutet, dass Sie bei dieser Rechnung mehr selbst bezahlen müssen. Bei der Grundversicherung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh vierzig? Ich höre schlecht. Meine Schwester sagt zwanzig.",
+   "stt": "äh 40 ich höre schlecht meine schwester sagt 20",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:37:34+00:00",
+   "interrupted_cassie_after_words": 16
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich habe Sie nicht verstanden. Könnten Sie bitte den Betrag nochmals nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.67,
+   "t": "2026-12-04T19:37:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Sie sagten vierzig Prozent. Ist das sicher? Sie meinte zwanzig.",
+   "stt": "äh sie sagten 40 prozent ist das sicher sie meinte 20",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:37:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es ist möglich, dass Ihre Schwester sich geirrt hat. Der übliche Selbstbehalt in der Grundversicherung beträgt 10 Prozent der Kosten über der Franchise. Ein Selbstbehalt von 40 Prozent kommt nur bei bestimmten, deutlich teureren Medikamenten vor, wenn kein gleichwertiges günstigeres Präparat verfügbar ist. Lassen Sie sich die Rechnung genau erklären oder fragen Sie direkt bei Ihrer Krankenkasse nach, um sicherzugehen, wie viel Sie tatsächlich bezahlen müssen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.85,
+   "t": "2026-12-04T19:37:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:37:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Möchten Sie noch etwas zur Franchise, zum Selbstbehalt oder zu Ihrer Rechnung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.3,
+   "t": "2026-12-04T19:37:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, meine Schwester schüttelt den Kopf. [Pause 3 s] Ich frage lieber die Apothekerin.",
+   "stt": "ja äh meine schwester schüttelt den kopf ich frage lieber die apothekerin",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:37:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Schritt. Die Apothekerin kann Ihnen genau erklären, warum dieser Betrag auf der Rechnung steht und ob es sich um den üblichen Selbstbehalt von 10 Prozent oder um eine Ausnahmeregelung handelt. Wenn Sie danach noch Fragen haben, helfe ich Ihnen gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.04,
+   "t": "2026-12-04T19:38:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Eben, und die Franchise muss ich vorher auch bezahlen, oder?",
+   "stt": "eben und die frankreich muss ich vorher auch bezahlen oder",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:38:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise bezahlen Sie zuerst immer selbst. Erst wenn Ihre Gesundheitskosten im Jahr die Höhe Ihrer gewählten Franchise überschreiten, kommt die Krankenkasse für die Kosten auf. Den Anteil über der Franchise bezahlen Sie dann zusätzlich als Selbstbehalt. Die Apothekerin kann Ihnen anhand Ihrer konkreten Rechnung zeigen, wie viel Franchise und wie viel Selbstbehalt anfallen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.29,
+   "t": "2026-12-04T19:38:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, alles über der Franchise auch noch selber? Das klingt nach sehr viel.",
+   "stt": "äh alles über der franchise auch noch selber das klingt nach sehr viel",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:38:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist richtig. Über der Franchise tragen Sie pro Jahr maximal 10 Prozent der Kosten selbst – das sind höchstens CHF 700 für Erwachsene. Erst wenn dieser Betrag erreicht ist, übernimmt die Versicherung die restlichen Kosten bis Ende Jahr vollständig. Wenn Sie befürchten, dass Sie diesen Betrag schnell erreichen, lohnt sich ein Blick auf die Prämien bei einer tieferen Franchise oder auf Ihre persönliche Situation. Für eine genaue Einschätzung Ihrer Kosten empfehle ich eine Beratung bei Ihrer Versicherung oder den Prämienrechner auf priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.66,
+   "t": "2026-12-04T19:38:26+00:00",
+   "heard_text": "Das ist richtig. Über der Franchise tragen Sie pro Jahr maximal 10",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, nur zehn Prozent also? [Pause 3 s] Ich nehme die Rechnung zur Apotheke.",
+   "stt": "äh nur zehn prozent also ich nehme die rechnung zur apotheke",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:38:31+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Wenn Sie die Rechnung zur Apotheke nehmen, bezahlen Sie dort zuerst Ihren Anteil: Ihre Franchise plus den 10 Prozent-Selbstbehalt auf dem Restbetrag. Die Apotheke sendet die Rechnung dann an Ihre Krankenkasse, und die CSS erstattet Ihnen den restlichen Anteil der gedeckten Kosten zurück. So haben Sie die Kontrolle über Ihre Zahlungen und können die Abrechnung direkt mit der Apotheke klären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.39,
+   "t": "2026-12-04T19:38:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich wollte dort nur nachfragen, nicht nochmals bezahlen. Auf Wiederhören.",
+   "stt": "äh ich wollte dort nur nachfragen nicht nochmals bezahlen auf wiederhören",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:38:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Gehen Sie zur Apotheke und fragen Sie dort direkt nach. Sie müssen dort nicht nochmals bezahlen, sondern nur Ihren Anteil (Franchise plus 10 Prozent Selbstbehalt auf dem Restbetrag) leisten. Die Apotheke kann Ihnen genau sagen, wie hoch Ihr Anteil ist und was sie an die CSS weiterleitet. Auf wiederhören und viel Erfolg beim Nachfragen!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.85,
+   "t": "2026-12-04T19:38:47+00:00"
+  }
+ ]
+}

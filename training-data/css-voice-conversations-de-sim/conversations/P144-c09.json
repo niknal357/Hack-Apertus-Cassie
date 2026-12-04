@@ -1,0 +1,154 @@
+{
+ "conv_id": "P144-c09",
+ "persona_id": "P144",
+ "scenario": "Servicetechniker fragt bei Arbeitsunfall im Ausland nach Unfallversicherung und Ausschluss bei CSS",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:11:48+00:00",
+ "ended": "2026-12-04T20:13:08+00:00",
+ "labels": {
+  "szenario": "Entsandter Servicetechniker fragt nach Meldung eines Arbeitsunfalls und Unfallabdeckung bei Stellenverlust.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verweist zunächst trotz Entsendung pauschal an deutsche Unfallversicherung; korrigiert Meldestelle später. Behauptet falsch, Unfalldeckung könne nicht in der Grundversicherung eingeschlossen werden, und nennt private Versicherung als notwendig; vermischt Grund- und Zusatzversicherung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:11:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich bin in Deutschland bei der Montage gestürzt. Läuft das über den Unfallversicherer vom Betrieb?",
+   "stt": "äh ich bin in deutschland bei der montage gestürzt läuft das über den unfall versicherer vom betrieb",
+   "pause_before_s": 0.0,
+   "noise": "Wind und Maschinenlärm",
+   "t": "2026-12-04T20:11:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin ein Sprachassistent der Schweizer Krankenversicherung CSS. Für Unfälle am Arbeitsplatz in Deutschland ist in der Regel die deutsche Unfallversicherung zuständig, nicht die Schweizer Krankenversicherung. Ich kann keine Auskunft zu deutschen Sozialversicherungssystemen geben. Für Fragen zu Ihrer Behandlung in der Schweiz oder zu Ihrer CSS-Versicherung helfe ich gerne.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.67,
+   "t": "2026-12-04T20:11:55+00:00",
+   "heard_text": "Grüezi. Ich bin ein Sprachassistent der Schweizer Krankenversicherung CSS. Für Unfälle am Arbeitsplatz",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, ich bin von einem Schweizer Betrieb entsandt. Ich bin dort unfallversichert.",
+   "stt": "moment äh ich bin von einem schweizer betrieb entsandt ich bin dort unfall versichert",
+   "pause_before_s": 0.0,
+   "noise": "Maschinen brummen",
+   "t": "2026-12-04T20:12:07+00:00",
+   "interrupted_cassie_after_words": 13
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einem Arbeitsunfall in der Schweiz sind Sie über die obligatorische Unfallversicherung (Suva oder privater Unfallversicherer des Betriebs) abgesichert. Die Krankenversicherung CSS übernimmt nur Leistungen der Grundversicherung nach KVG, wenn keine Unfallversicherung greift oder für nicht versicherte Risiken. Für Ihre Behandlung wenden Sie sich bitte direkt an den Unfallversicherer des Betriebs oder die Suva.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.52,
+   "t": "2026-12-04T20:12:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, in Deutschland, nicht Schweiz. [Pause 2 s] Ich war schon beim Arzt. Wem melde ich es zuerst?",
+   "stt": "äh in deutschland nicht schweiz ich war schon beim arzt wem melde ich es zuerst",
+   "pause_before_s": 0.0,
+   "noise": "Funk rauscht",
+   "t": "2026-12-04T20:12:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin ein Assistent der Schweizer Krankenversicherung CSS. Für Unfälle in Deutschland gilt das deutsche Recht und die deutsche Unfallversicherung. Ich kann hier keine verbindliche Auskunft für Deutschland geben. Bitte wenden Sie sich direkt an Ihren deutschen Unfallversicherer, den Betriebsservice oder die zuständige Stelle in Deutschland.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.61,
+   "t": "2026-12-04T20:12:21+00:00",
+   "heard_text": "Grüezi. Ich bin ein Assistent der Schweizer Krankenversicherung CSS. Für Unfälle in",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ich habe keinen deutschen Arbeitgeber, äh. Soll ich es meinem Schweizer Chef melden?",
+   "stt": "ich habe keinen deutschen arbeitgeber äh soll ich es meinem schweizer chef melden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:26+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für Unfälle während einer Entsendung in Deutschland sind Sie in der Regel über den Unfallversicherer Ihres Schweizer Betriebs versichert. Melden Sie den Vorfall deshalb zuerst dem Arbeitgeber in der Schweiz oder direkt dem zuständigen Unfallversicherer (Suva oder privater Versicherer). Die CSS ist für die Grundversicherung in der Schweiz zuständig, nicht für Auslandunfälle.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.86,
+   "t": "2026-12-04T20:12:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, auf meiner CSS-Police steht Unfall ausgeschlossen. Heisst das, ich habe gar keinen Schutz?",
+   "stt": "gut ähm auf meiner css polizei steht unfall ausgeschlossen heisst das ich habe gar keinen schutz",
+   "pause_before_s": 0.0,
+   "noise": "Wind im Mikrofon",
+   "t": "2026-12-04T20:12:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn auf Ihrer CSS-Police bei den Zusatzversicherungen oder den besonderen Bedingungen «Unfall ausgeschlossen» steht, bedeutet das: Die CSS übernimmt bei Unfällen keine Leistungen aus der obligatorischen Grundversicherung (KVG) und auch nicht aus einer Zusatzversicherung nach VVG. Für Unfälle sind Sie dann nicht über diese Police versichert. Prüfen Sie bitte genau, ob Sie anderweitig versichert sind (z. B. über den Unfallversicherer Ihres Arbeitgebers oder eine private Unfallversicherung). Für eine verbindliche Auskunft wenden Sie sich direkt an Ihre CSS-Agentur oder den Kundendienst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.92,
+   "t": "2026-12-04T20:12:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn ich den Job einmal verliere, muss ich den Unfall bei der Krankenkasse wieder einschliessen?",
+   "stt": "ähm wenn ich den job einmal verliere muss ich den un fall bei der kranken kasse wieder einschliessen",
+   "pause_before_s": 0.0,
+   "noise": "Funkrauschen",
+   "t": "2026-12-04T20:12:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Unfallversicherung ist in der Schweiz nicht über die Krankenkasse CSS eingeschlossen. Sie ist eine separate Versicherung, die in der Regel über den Arbeitgeber läuft (Suva oder privater Versicherer). Verlieren Sie den Job, endet dieser Versicherungsschutz automatisch. Um wieder für Unfälle versichert zu sein, müssen Sie eine private Unfallversicherung abschliessen oder sich beim neuen Arbeitgeber versichern lassen. Die CSS übernimmt bei Unfällen nur Leistungen der Grundversicherung, wenn keine Unfallversicherung greift – aber das ist nicht der Standard. Für eine konkrete Lösung prüfen Sie private Angebote oder den Versicherungsschutz Ihres neuen Arbeitgebers.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.35,
+   "t": "2026-12-04T20:12:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä, äh, ich dachte, ich kann das bei der Grundversicherung einschliessen. Ich frage lieber meinen Chef und die CSS. Tschüss.",
+   "stt": "hä äh ich dachte ich kann das bei der grund versicherung einschliessen ich frage lieber meinen chef und die cs es tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die obligatorische Grundversicherung nach KVG deckt Unfälle nur sehr begrenzt ab (z. B. bei Mutterschaft oder bestimmten medizinischen Notfällen). Einen umfassenden Unfallschutz bietet sie nicht. Für Unfälle ist in der Schweiz die Unfallversicherung zuständig, nicht die Krankenkasse. Wenn Sie sichergehen wollen, fragen Sie Ihren Chef nach dem Unfallversicherer des Betriebs und kontaktieren Sie Ihre CSS für Fragen zur Grundversicherung. Tschüss und bleiben Sie gesund.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.15,
+   "t": "2026-12-04T20:12:58+00:00"
+  }
+ ]
+}

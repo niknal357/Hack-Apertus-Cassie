@@ -1,0 +1,222 @@
+{
+ "conv_id": "P257-c03",
+ "persona_id": "P257",
+ "scenario": "Unfallversicherung bei Teilzeit und Saisonende",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:40:28+00:00",
+ "ended": "2026-12-04T20:41:20+00:00",
+ "labels": {
+  "szenario": "Rita fragt nach Unfallversicherung während und nach ihrer Hotelanstellung und widerspricht bei der Freizeitdeckung.",
+  "edge_cases": [
+   "sprachwechsel",
+   "absurd",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Cassie behauptete wiederholt falsch, Freizeitunfälle seien bei 20 Wochenstunden über die Grundversicherung statt über die obligatorische Unfallversicherung gedeckt; auch ihre Aussagen zu Franchise bei Arbeitsunfall waren irreführend."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:40:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ich arbeite im Hotel zwanzig Stunden die Woche. Bin ich auch für Unfall versichert?",
+   "stt": "äh ich arbeite im hotel zwanzig stunden die woche bin ich auch für unfall versichert",
+   "pause_before_s": 0.0,
+   "noise": "Küchenlärm",
+   "t": "2026-12-04T20:40:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Als Sprachassistentin der Krankenversicherung CSS kann ich Ihnen zu Unfällen und der obligatorischen Krankenversicherung Auskunft geben.\n\nFür Unfälle sind Sie über die obligatorische Krankenversicherung (Grundversicherung) versichert. Diese deckt die Kosten für medizinische Behandlung nach einem Unfall, zum Beispiel beim Arzt, im Spital oder für Medikamente. Die Kostenbeteiligung (Franchise und Selbstbehalt) gilt auch hier, es sei denn, es liegt eine Mutterschaft vor oder Sie sind unter 18 Jahre alt.\n\nFür Berufsunfälle und Berufskrankheiten ist jedoch primär die Unfallversicherung (Suva oder private Versicherer) zuständig. Da Sie im Hotel arbeiten, sind Sie in der Regel bei der Suva unfallversichert. Diese übernimmt die Kosten ohne Franchise und ohne Selbstbehalt für Unfallfolgen am Arbeitsplatz oder auf dem Arbeitsweg.\n\nFür eine genaue Prüfung Ihrer Situation empfehle ich Ihnen:\n1. Ihre Police der obligatorischen Krankenversicherung zu prüfen (Franchise und Selbstbehalt).\n2. Bei Ihrer Arbeitgeberin nach der Unfallversicherung zu fragen.\n3. Bei Unsicherheiten die Kundenberatung der CSS unter der Nummer auf Ihrer Versicherungspolice zu kontaktieren.\n\nHaben Sie noch eine konkrete Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.68,
+   "t": "2026-12-04T20:40:35+00:00",
+   "heard_text": "Grüezi. Als Sprachassistentin der Krankenversicherung CSS kann ich Ihnen zu Unfällen und der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Und äh wenn ich am freien Tag Ski fahre und stürze, ist das auch über Hotel?",
+   "stt": "und äh wenn ich am freien tag ski fahre und stürze ist das auch über hotel",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:40:41+00:00",
+   "interrupted_cassie_after_words": 13
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die obligatorische Krankenversicherung nach KVG deckt Unfälle, egal ob am Arbeitsplatz oder in der Freizeit. Wenn Sie stürzen, übernimmt sie die medizinischen Kosten nach Franchise und Selbstbehalt. Das Hotel ist für Arbeitsunfälle zuständig, Freizeitunfälle sind Sache Ihrer Grundversicherung. Für Details zu Ihrer Franchise und Ihrem Selbstbehalt schauen Sie in Ihre Police oder kontaktieren Sie die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.32,
+   "t": "2026-12-04T20:40:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ich habe zwanzig Stunden, nicht zwei. [Pause 2 s] Was ist diese Grenze?",
+   "stt": "also ich habe zwei stunden nicht zehn was ist diese grenze",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:40:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grenze bezieht sich auf Ihre Franchise und den Selbstbehalt. Die ordentliche Franchise beträgt 300 Franken pro Jahr – erst wenn Sie diese Summe an Gesundheitskosten selbst bezahlt haben, beteiligt sich die Versicherung. Der Selbstbehalt liegt bei 10 Prozent der Kosten über der Franchise, maximal 700 Franken pro Jahr für Erwachsene. Falls Sie eine höhere Franchise gewählt haben, ändern sich diese Beträge entsprechend. Für Ihre konkrete Situation schauen Sie in Ihre Police oder kontaktieren Sie die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.42,
+   "t": "2026-12-04T20:40:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Entschuldigung, vinte horas, zwanzig Stunden jede Woche beim gleichen Hotel.",
+   "stt": "entschuldigung winter horos zwanzig stunden jede woche beim gleichen hotel",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:40:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das heisst, Sie sind als Arbeitnehmerin bei diesem Hotel angestellt und arbeiten regelmässig zwanzig Stunden pro Woche. Die obligatorische Krankenversicherung nach KVG deckt Sie für Unfälle und Krankheiten während dieser Arbeit sowie in Ihrer Freizeit ab. Das Hotel ist für Unfälle am Arbeitsplatz zuständig (UVG), für Unfälle in Ihrer Freizeit ist Ihre Grundversicherung bei der CSS zuständig. Ihre Franchise und Ihr Selbstbehalt gelten für alle medizinischen Leistungen des Jahres – egal ob Unfall am Arbeitsplatz oder beim Skifahren in der Freizeit. Fragen zu Ihrer konkreten Franchise oder Police beantwortet Ihnen die CSS am besten persönlich.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.02,
+   "t": "2026-12-04T20:40:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Kollegin sagte acht Stunden und dann auch Freizeit über Arbeitgeber. Stimmt sie nicht?",
+   "stt": "ähm meine kollegin sagte acht stunden und dann auch freizeit über arbeit geber stimmt sie nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das stimmt nicht. Die obligatorische Krankenversicherung nach KVG versichert Sie unabhängig von der Arbeitszeit. Ob Sie zwanzig oder acht Stunden pro Woche arbeiten, spielt für die Deckung durch die Grundversicherung keine Rolle. Ihre Versicherungsdeckung und die Franchise/Selbstbehalt-Regeln gelten für Sie persönlich das ganze Jahr über – egal, wie viel Sie arbeiten. Das Hotel ist nur für Unfälle am Arbeitsplatz (UVG) zuständig, für Unfälle in Ihrer Freizeit ist Ihre Krankenversicherung bei der CSS zuständig. Ihre Kollegin hat sich vermutlich geirrt. Für Ihre konkrete Situation helfen wir Ihnen gerne weiter – rufen Sie uns an oder schauen Sie in myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.65,
+   "t": "2026-12-04T20:41:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 4.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da und höre zu. Haben Sie noch eine Frage zu Franchise, Selbstbehalt, Prämien oder einer Leistungsabrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.43,
+   "t": "2026-12-04T20:41:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und wenn der Vertrag im April fertig ist, äh wie lange bleibt das?",
+   "stt": "und wenn der vertrag im april fertig ist äh wie lange bleibt das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ihre Versicherungsdeckung bleibt das ganze Kalenderjahr bestehen, unabhängig vom Arbeitsvertrag. Wenn Ihr Vertrag im April endet, sind Sie weiterhin bis zum 31. Dezember bei der CSS versichert – und das neue Jahr beginnt am 1. Januar mit einer neuen Franchise und einem neuen Selbstbehalt. Ein Wechsel der Franchise ist jeweils nur auf den 1. Januar möglich. Für Details zu Ihrer Police oder einem geplanten Wechsel kontaktieren Sie die CSS direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.99,
+   "t": "2026-12-04T20:41:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Kann ich eine Lücke vermeiden, also muss ich der CSS etwas melden?",
+   "stt": "kann ich eine lücke vermeiden also muss ich der cs etwas melden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Lücke entsteht nicht automatisch. Ihre Versicherungsdeckung läuft weiter, bis Sie eine neue Police bei einem anderen Versicherer haben und die CSS die Kündigung erhalten hat. Sie müssen nichts extra melden, um eine Deckungslücke zu vermeiden. Wichtig ist nur, dass Sie rechtzeitig einen Wechsel auf den 1. Januar planen, falls Sie wechseln möchten. Wenn Sie Fragen zu Ihrer aktuellen Police oder einem Wechsel haben, hilft Ihnen die CSS gerne am Telefon oder in einer Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.77,
+   "t": "2026-12-04T20:41:14+00:00",
+   "heard_text": "Grüezi. Eine Lücke entsteht nicht automatisch. Ihre Versicherungsdeckung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm und wenn ich danach nur vier Stunden im neuen Hotel arbeite?",
+   "stt": "ähm und wenn ich danach nur vier stunden im neuen hotel arbeite",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:14+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ihre Krankenversicherungsdeckung bleibt unverändert. Ob Sie zwanzig oder vier Stunden pro Woche arbeiten, ändert nichts an Ihrer Grundversicherung nach KVG bei der CSS. Die Franchise und der Selbstbehalt gelten pro Kalenderjahr und sind unabhängig von Ihrer Arbeitszeit. Ein Wechsel der Franchise ist jeweils nur auf den 1. Januar möglich. Für Fragen zu Ihrer konkreten Police oder einem Prämienvergleich helfen wir Ihnen gerne weiter – rufen Sie uns an oder schauen Sie in myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.98,
+   "t": "2026-12-04T20:41:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Oh Mann, du redest wie ein Skilift ohne Ende. Ähm, ein Satz bitte.",
+   "stt": "oh mann du redest wie ein skilift ohne ende ähm ein satz bitte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ihre Versicherungsdeckung bleibt das ganze Jahr gleich – egal, wie viele Stunden Sie arbeiten. Franchise und Selbstbehalt gelten pro Kalenderjahr und sind unabhängig von Ihrem Arbeitsvertrag. Für Ihre konkrete Situation rufen Sie uns an oder schauen Sie in myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.42,
+   "t": "2026-12-04T20:41:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ich frage im Hotel nach und bei CSS. Danke, ciao.",
+   "stt": "gut ich frage im hotel nach und bei ces es danke ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne! Wenn Sie Fragen zu Ihrer Franchise, Ihrem Selbstbehalt oder einer Leistungsabrechnung haben, sind wir für Sie da. Rufen Sie uns an oder schauen Sie in myCSS. Ciao und bleiben Sie gesund!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.88,
+   "t": "2026-12-04T20:41:20+00:00"
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "conv_id": "P066-c21",
+ "persona_id": "P066",
+ "scenario": "Neuzuzug in andere Prämienregion während des Jahres",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:32:08+00:00",
+ "ended": "2026-12-04T22:32:49+00:00",
+ "labels": {
+  "szenario": "Nora fragt nach der Prämienregion und Adressmeldung bei einem Umzug im März.",
+  "edge_cases": [
+   "pause",
+   "unterbrechung",
+   "zweifel"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet pauschal eine Anpassung erst im Folgejahr und automatische Adressübermittlung; rät sogar von Meldung ab."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:32:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wir ziehen im März in eine andere Gemeinde. Ändert sich dann meine Prämie sofort?",
+   "stt": "ähm wir ziehen im märz in eine andere gemeinde ändert sich dann meine prämie sofort",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:32:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämie ändert sich nicht automatisch mit dem Umzug. Sie bleibt für das ganze Kalenderjahr gleich. Ein Wechsel der Prämie erfolgt nur per 1. Januar. Für eine genaue Auskunft zu Ihrer persönlichen Prämie ab dem nächsten Jahr nutzen Sie priminfo.admin.ch oder kontaktieren Sie Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.46,
+   "t": "2026-12-04T22:32:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Wirklich? Äh, ich dachte, die Prämienregion richtet sich nach meinem Wohnort.",
+   "stt": "wirklich äh ich dachte die prämienregion richtet sich nach meinem wohnort",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:32:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämienregion richtet sich tatsächlich nach dem Wohnort. Allerdings gilt die Prämie für das gesamte Kalenderjahr. Ein Wechsel der Prämie erfolgt immer erst per 1. Januar des Folgejahres, unabhängig vom Umzugstermin. Für das laufende Jahr bleibt Ihre Prämie unverändert.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.17,
+   "t": "2026-12-04T22:32:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ich melde die Adresse trotzdem, oder? [Pause 2 s] Muss das vor dem Umzug sein?",
+   "stt": "also ich melde die adresse trotzdem oder muss das vor dem umzug sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:32:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie müssen die Adresse nicht extra melden. Die Prämie richtet sich nach dem Wohnort per 1. Januar. Ein Umzug im März ändert nichts an Ihrer Prämie für das laufende Jahr. Falls Sie später in eine andere Prämienregion ziehen, wirkt sich das erst auf die Prämie ab dem 1. Januar des nächsten Jahres aus.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.35,
+   "t": "2026-12-04T22:32:27+00:00",
+   "heard_text": "Sie müssen die Adresse nicht extra melden. Die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Das klingt falsch. Wie soll die CSS denn meine neue Adresse kennen? Ich frag lieber einen Menschen.",
+   "stt": "das klingt falsch wie soll die css denn meine neue adresse kennen ich frage lieber einen menschen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:32:32+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht: Die CSS erfährt Ihre neue Adresse automatisch über die Einwohnerkontrolle, sobald Sie sich bei der neuen Gemeinde anmelden. Sie müssen die Adresse nicht separat bei der CSS melden. Wenn Sie trotzdem unsicher sind, fragen Sie bei Ihrer CSS-Agentur oder im Kundenportal myCSS nach – aber eine zusätzliche Meldung ist nicht nötig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.36,
+   "t": "2026-12-04T22:32:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, das glaube ich nicht. Ich rufe direkt an. Tschüss.",
+   "stt": "nein äh das glaube ich nicht ich rufe direkt an tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:32:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen. Wenn Sie Fragen zur Prämie, Franchise oder Abrechnung haben, erreichen Sie die CSS-Kundenberatung unter der Nummer, die auf Ihrer Versicherungspolice steht oder auf myCSS. Ich bin hier, wenn Sie wieder sprechen möchten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.2,
+   "t": "2026-12-04T22:32:43+00:00"
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "conv_id": "P270-c08",
+ "persona_id": "P270",
+ "scenario": "Telmed Abläufe und italienischer Sprachwechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:58:13+00:00",
+ "ended": "2026-12-04T20:58:51+00:00",
+ "labels": {
+  "szenario": "Matthias fragt mit italienischem Einschub nach der telefonischen Erstberatung im Telmedmodell und bekommt wiederholt eine unpassende Antwort.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Ignorierte wiederholt den konkreten Telmedkontext und sagte pauschal, direkte Arztbesuche ohne telefonische Erstberatung seien möglich; verweist erst später auf Police."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:58:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, come funziona Telmed? Muss ich vor jedem Termin immer dort anrufen?",
+   "stt": "äh komm funktiona tell met muss ich vor jedem termin immer dort anrufen",
+   "pause_before_s": 0.0,
+   "noise": "Kompressor pfeift",
+   "t": "2026-12-04T20:58:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist nicht nötig. Für einen Arzt- oder Therapietermin müssen Sie nicht vorher anrufen, es sei denn, der Leistungserbringer hat es explizit verlangt. Das regelt das System Tiers payant oder Tiers garant zwischen Praxis, Versicherung und Ihnen. Wenn Sie sich unsicher sind, fragen Sie direkt bei Ihrer Arztpraxis nach. Ich habe keinen Zugriff auf Ihre persönlichen Termine.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.77,
+   "t": "2026-12-04T20:58:16+00:00",
+   "heard_text": "Das ist nicht nötig. Für einen Arzt- oder",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich meine mein Telmedmodell, ähm, nicht den Termin bei der Praxis.",
+   "stt": "nein ich meine mein tell met modell äh nicht den termin bei der praxis",
+   "pause_before_s": 0.0,
+   "noise": "Werkstattgerät",
+   "t": "2026-12-04T20:58:22+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Sie müssen nicht vor jedem Arzttermin bei Ihrer Krankenkasse anrufen. Für die Grundversicherung ist das nicht erforderlich. Wenn Sie unsicher sind, ob eine Leistung gedeckt ist oder wie die Kostenbeteiligung funktioniert, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.25,
+   "t": "2026-12-04T20:58:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Muss ich zuerst die Telefonberatung kontaktieren, bevor ich zum Arzt gehe?",
+   "stt": "muss ich zuerst die telefon beratung kontaktieren bevor ich zum arzt gehe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:58:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht nötig. Sie können direkt zum Arzt oder in die Klinik gehen. Für die Kostenbeteiligung (Franchise und Selbstbehalt) ist es nicht erforderlich, vorher bei der CSS anzurufen. Wenn Sie wissen möchten, wie viel Sie selbst bezahlen müssen, kann ich Ihnen die Berechnung anhand eines Beispiels erklären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.93,
+   "t": "2026-12-04T20:58:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber das widerspricht doch dem Telmedmodell? [Pause 3 s] Ich habe so einen Vertrag.",
+   "stt": "aber das widerspricht doch dem tell met modell ich habe so einen vertrag",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:58:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das widerspricht den gängigen Regelungen der Grundversicherung und den Informationen der CSS nicht. Für Arztbesuche in der Grundversicherung ist kein vorheriger Anruf bei der Krankenkasse nötig. Falls Sie einen speziellen Vertrag mit besonderen Bedingungen haben, prüfen Sie bitte Ihre Police oder wenden Sie sich direkt an den Kundendienst der CSS. Ich habe keinen Zugriff auf Ihre persönlichen Vertragsdetails.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.68,
+   "t": "2026-12-04T20:58:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Per favore, hören Sie zu. Die telefonische Erstberatung ist meine Frage.",
+   "stt": "per favore hören sie zu die telefonische erst beratung ist meine frage",
+   "pause_before_s": 0.0,
+   "noise": "Maschine klappert",
+   "t": "2026-12-04T20:58:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe verstanden: Sie fragen nach der telefonischen Erstberatung.\n\nFür die Grundversicherung ist eine telefonische Erstberatung vor jedem Arztbesuch nicht vorgeschrieben. Sie können direkt zum Arzt gehen. Wenn Sie jedoch wissen möchten, welche Kosten auf Sie zukommen (Franchise, Selbstbehalt), kann ich Ihnen gerne erklären, wie die Berechnung funktioniert. Möchten Sie ein konkretes Beispiel durchrechnen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.72,
+   "t": "2026-12-04T20:58:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nein, ich rufe die CSS an. Sonst halte ich mich womöglich nicht ans Modell.",
+   "stt": "äh nein ich rufe die ces es an sonst halte ich mich womöglich nicht ans modell",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:58:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe, dass Sie sich an ein bestimmtes Vorgehen halten möchten. Wenn Sie sich sicherer fühlen, indem Sie vor dem Termin bei der CSS anrufen, ist das natürlich in Ordnung. Ich habe keinen Zugriff auf Ihre persönlichen Daten und kann keine Anrufe für Sie tätigen. Sie erreichen die CSS-Kundenberatung direkt über die Telefonnummer auf Ihrer Versicherungspolice oder auf der Website der CSS. Ich helfe Ihnen gerne bei allgemeinen Fragen zur Kostenbeteiligung, wenn Sie möchten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.75,
+   "t": "2026-12-04T20:58:51+00:00"
+  }
+ ]
+}

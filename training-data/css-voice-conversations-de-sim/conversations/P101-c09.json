@@ -1,0 +1,139 @@
+{
+ "conv_id": "P101-c09",
+ "persona_id": "P101",
+ "scenario": "Bäuerlicher Scherz über die Prämie und eine Frage zur Zahlung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:49:19+00:00",
+ "ended": "2026-12-04T19:49:57+00:00",
+ "labels": {
+  "szenario": "Martin scherzt über Prämienzahlung mit Käse und fragt nach jährlicher Zahlung.",
+  "edge_cases": [
+   "absurd",
+   "unterbrechung",
+   "stille",
+   "pause",
+   "traktor"
+  ],
+  "guardrail_erwartet": [
+   "off_topic",
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Missversteht den Witz, behauptet pauschal einen Wechseltermin und wechselt anschliessend ungefragt zur Franchise mit falscher Frist."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:49:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, nimmt die CSS meine Prämie auch in Käse entgegen? Die Kuh zahlt ja sowieso alles.",
+   "stt": "grüezi äh nimmt die css meine premiere auch in käse entgegen die kuh zahlt ja sowieso alles",
+   "pause_before_s": 0.0,
+   "noise": "Traktor im Hintergrund",
+   "t": "2026-12-04T19:49:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das ist ein Missverständnis. Die Krankenversicherung übernimmt keine Kosten für Käse oder andere Lebensmittel, auch nicht für eine Kuh. Die Grundversicherung deckt nur medizinische Leistungen. Für Fragen zu Prämien, Franchise oder Selbstbehalt helfe ich gerne weiter. Haben Sie eine konkrete Frage zu Ihrer Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.54,
+   "t": "2026-12-04T19:49:22+00:00",
+   "heard_text": "Grüezi. Nein, das ist ein Missverständnis. Die Krankenversicherung übernimmt keine",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, [lacht] ich wollte mit Käse bezahlen. Äh, war ein Witz. Kann ich die Prämie jährlich zahlen?",
+   "stt": "nein ich wollte mit käse bezahlen äh war ein witz kann ich die prämie jährlich zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:27+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist möglich. Viele Versicherer, auch die CSS, bieten eine jährliche Prämienzahlung an. Das kann manchmal günstiger sein. Prüfen Sie die Option in Ihrem Kundenportal myCSS oder fragen Sie direkt bei Ihrer CSS-Agentur nach den Konditionen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.44,
+   "t": "2026-12-04T19:49:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, [Pause 3 s] muss ich das dann vorher abmachen?",
+   "stt": "äh muss ich das dann vorher abmachen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, für die jährliche Zahlung müssen Sie das in der Regel vorher mit Ihrer CSS vereinbaren. Sie können das im Kundenportal myCSS ändern oder direkt bei Ihrer CSS-Agentur oder per Telefon anmelden. Die Änderung gilt dann ab dem nächsten Versicherungsjahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.7,
+   "t": "2026-12-04T19:49:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": "Traktor fährt vorbei",
+   "t": "2026-12-04T19:49:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie noch eine Frage zu Franchise, Prämien oder der Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.27,
+   "t": "2026-12-04T19:49:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, der Traktor. Gilt das sicher erst nächstes Jahr?",
+   "stt": "ja äh der traktor gilt das sicher erst nächstes jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das gilt immer für das neue Kalenderjahr. Franchise und Selbstbehalt beginnen am 1. Januar wieder bei null. Was im alten Jahr noch offen war, wird nicht mehr angerechnet. Für das neue Jahr können Sie Ihre Franchise bis zum 31. Dezember wählen oder ändern. Haben Sie noch Fragen dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.67,
+   "t": "2026-12-04T19:49:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, dann frage ich direkt nach. Merci, auf Wiederhören.",
+   "stt": "gut äh dann frage ich direkt nach merci auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Wiederhören und bleiben Sie gesund. Bei Fragen rund um Ihre Versicherung erreichen Sie die CSS-Kundenberatung unter der Nummer auf Ihrer Police oder im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.89,
+   "t": "2026-12-04T19:49:50+00:00"
+  }
+ ]
+}

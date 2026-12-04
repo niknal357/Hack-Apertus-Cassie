@@ -1,0 +1,151 @@
+{
+ "conv_id": "P284-c04",
+ "persona_id": "P284",
+ "scenario": "Jahreswechsel und offene Rechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:59:08+00:00",
+ "ended": "2026-12-04T20:59:55+00:00",
+ "labels": {
+  "szenario": "Luca fragt nach einer Behandlung und Rechnung über den Jahreswechsel.",
+  "edge_cases": [
+   "inline_pause",
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Erklärt Behandlungsdatum richtig, widerspricht sich aber bei der Aufteilung einer jahresübergreifenden Rechnung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:59:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Behandlung im Dezember, Rechnung im Januar. Welches Jahr zählt für Franchise?",
+   "stt": "äh behandlung im dezember rechnung im januar welches jahr zählt für frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Zuglärm, Verzögerung",
+   "t": "2026-12-04T20:59:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Franchise zählt das Behandlungsdatum, nicht das Rechnungsdatum. Eine Behandlung im Dezember gehört also zum alten Kalenderjahr, auch wenn die Rechnung erst im Januar kommt. Das Jahr beginnt am 1. Januar wieder bei null.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.09,
+   "t": "2026-12-04T20:59:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, und äh, wenn dieselbe Therapie im Januar weitergeht?",
+   "stt": "ah und äh wenn dieselbe therapie im januar weiter geht",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:59:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Dann beginnt für die Behandlung im Januar ein neues Kalenderjahr. Die Franchise wird pro Jahr getrennt berechnet. Was im Dezember bezahlt wurde, zählt nicht mehr für die Kostenbeteiligung im Januar.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.2,
+   "t": "2026-12-04T20:59:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. [Pause 2 s] Und wenn alles auf einer Rechnung steht, äh, trennen die das?",
+   "stt": "okay und wenn alles auf einer rechnung steht äh trennen die das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:59:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Versicherung teilt die Kosten nicht selbständig auf, wenn sie auf einer einzigen Rechnung stehen. Sie rechnet nach dem Behandlungsdatum ab. Wenn eine Behandlung im Dezember begonnen und im Januar fortgesetzt wurde, wird der Teil bis zum 31. Dezember dem alten Jahr zugeordnet und die Franchise dort verbraucht. Der Teil ab dem 1. Januar gehört zum neuen Jahr. Du musst die Rechnung nicht aufteilen; die CSS prüft die Daten anhand des Behandlungsdatums.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.35,
+   "t": "2026-12-04T20:59:23+00:00",
+   "heard_text": "Die Versicherung teilt die Kosten nicht selbständig auf, wenn sie auf einer",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, Sie sagen nicht aufteilen und dann doch aufteilen? Ich bin verwirrt.",
+   "stt": "äh sie sagen nicht aufteilen und dann doch aufteilen ich bin verwirrt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:59:28+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Die Versicherung muss die Kostenbeteiligung korrekt berechnen, aber sie teilt die Rechnung nicht willkürlich auf. Sie prüft zuerst, ob die Franchise noch nicht erreicht ist und berechnet dann den Selbstbehalt von 10 Prozent auf den Betrag über der Franchise. Sie rechnet in der Reihenfolge, in der die Rechnungen eingehen. Wenn alles auf einer Rechnung steht, wird der gesamte Betrag nach den Regeln verrechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.0,
+   "t": "2026-12-04T20:59:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also nach Eingang oder Datum? Ähm, ich meine die zwei verschiedenen Jahre.",
+   "stt": "also nach eingang oder datum äh ich meine die zwei verschiedenen jahre",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:59:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es zählt das Behandlungsdatum, nicht der Eingang der Rechnung. Eine Behandlung im Dezember gehört zum alten Jahr, auch wenn die Rechnung erst im Januar bei der Versicherung eintrifft. Die Franchise wird pro Kalenderjahr separat berechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.01,
+   "t": "2026-12-04T20:59:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, gut. Und der Selbstbehalt startet auch wieder bei null?",
+   "stt": "ah gut und der selbst behalten startet auch wieder bei null",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:59:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Die Franchise und der Selbstbehalt werden jedes Jahr am 1. Januar wieder auf null gesetzt. Was du im letzten Jahr bezahlt hast, zählt nicht mehr für das neue Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.91,
+   "t": "2026-12-04T20:59:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke, äh, ich schaue mir die einzelnen Daten an. Ciao.",
+   "stt": "danke äh ich schaue mir die einzelnen daten an ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:59:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Schauen Sie die Behandlungsdaten genau an. Wenn Sie später eine konkrete Rechnung haben und wissen möchten, wie sich Franchise und Selbstbehalt darauf verteilen, rufen Sie mich gerne wieder. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.04,
+   "t": "2026-12-04T20:59:48+00:00"
+  }
+ ]
+}

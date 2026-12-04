@@ -1,0 +1,155 @@
+{
+ "conv_id": "P314-c04",
+ "persona_id": "P314",
+ "scenario": "Italienische Mutprobe und Frage zu Selbstbehalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:17:42+00:00",
+ "ended": "2026-12-04T21:18:18+00:00",
+ "labels": {
+  "szenario": "Nicos italienische Pizza-Mutprobe führt zu einer Selbstbehaltrechnung.",
+  "edge_cases": [
+   "sprachwechsel",
+   "absurd",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Fragte trotz genanntem Rechnungsbetrag erneut danach; Aussage danach alles zu übernehmen ist pauschal."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:17:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ciao bella, sei una pizza? [lacht] Was heisst Selbstbehalt bei einer Rechnung?",
+   "stt": "ähm ciao bella sei eine pizza was heisst selbst behalten bei einer richtung",
+   "pause_before_s": 0.0,
+   "noise": "Bass und Stimmen",
+   "t": "2026-12-04T21:17:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ciao, aber ich bin Cassie, die Sprachassistentin der CSS, keine Pizza. Der Begriff \"Selbstbehalt\" bedeutet: Wenn du medizinische Leistungen in der Grundversicherung nutzt, zahlst du pro Jahr 10 Prozent der Kosten selbst, sobald deine Franchise erreicht ist. Im Jahr sind es maximal CHF 700 für Erwachsene, CHF 350 für Kinder. Nach Erreichen dieses Betrags übernimmt die Versicherung die restlichen Kosten ganz. Möchten Sie wissen, wie das konkret bei einer Rechnung berechnet wird?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.32,
+   "t": "2026-12-04T21:17:46+00:00",
+   "heard_text": "Ciao, aber ich bin Cassie, die Sprachassistentin der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja äh angenommen meine Franchise ist schon voll und die Rechnung tausend Franken.",
+   "stt": "ja äh angenommen meine frankreich ist schon voll und die richtung tausend franken",
+   "pause_before_s": 0.0,
+   "noise": "Freund ruft dazwischen",
+   "t": "2026-12-04T21:17:51+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine Berechnung durchführen, ohne den genauen Betrag zu kennen, der über der Franchise liegt. Bitte nennen Sie den Rechnungsbetrag in Franken. Dann sage ich Ihnen, wie viel Sie selbst bezahlen müssen (10 Prozent Selbstbehalt, maximal CHF 700 pro Jahr für Erwachsene).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.72,
+   "t": "2026-12-04T21:17:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also hundert selbst? [Pause 3 s] Ähm und wenn ich vorher schon sechshundert Selbstbehalt hatte?",
+   "stt": "also hundert selbst ähm und wenn ich vorher schon siebenhundert selbst behalten hatte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie im laufenden Jahr bereits CHF 700 Selbstbehalt erreicht haben, müssen Sie für weitere Leistungen keinen Selbstbehalt mehr bezahlen. Die Kostenbeteiligung endet, sobald der jährliche Höchstbetrag erreicht ist. Bei einer Rechnung von CHF 1'000 würden Sie also nichts mehr selbst tragen, da Sie bereits CHF 700 Selbstbehalt geleistet haben. Die Franchise wurde bereits erreicht, das spielt hier keine Rolle mehr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.82,
+   "t": "2026-12-04T21:17:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, sechs hundert, nicht sieben! Ähm, wie viel bleibt bis zum Maximum?",
+   "stt": "nein sechs hundert nicht sieben ähm wie viel bleibt bis zum maximum",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben bereits CHF 600 Selbstbehalt bezahlt. Bis zum jährlichen Maximum von CHF 700 für Erwachsene fehlen noch CHF 100. Das bedeutet: Bei der nächsten Rechnung zahlen Sie noch 10 Prozent von dem Betrag, der über der Franchise liegt – bis dieser Rest-Selbstbehalt von CHF 100 erreicht ist. Danach übernehmen wir alles.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.85,
+   "t": "2026-12-04T21:18:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.69,
+   "t": "2026-12-04T21:18:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh und im Januar fängt das wieder von vorne an?",
+   "stt": "ja äh und im januar fängt das wieder von vorne an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Am 1. Januar beginnt das neue Kalenderjahr. Ihre Franchise und Ihr Selbstbehalt werden wieder auf null zurückgesetzt. Sie müssen im neuen Jahr wieder zuerst die Franchise bezahlen, bevor sich die Versicherung an den Kosten beteiligt, und danach den Selbstbehalt bis zum jährlichen Maximum von CHF 700 (bei Erwachsenen).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.47,
+   "t": "2026-12-04T21:18:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, danke. [zu Freund:] Sie ist keine Pizza! Tschüss.",
+   "stt": "okay danke sie ist keine pizza tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss! Ich bin Cassie, die Sprachassistentin der CSS – und ich bin keine Pizza. Wenn Sie später noch Fragen zur Krankenversicherung haben, rufen Sie mich gerne wieder an oder besuchen Sie myCSS. Einen schönen Abend!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.27,
+   "t": "2026-12-04T21:18:12+00:00"
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "conv_id": "P068-c08",
+ "persona_id": "P068",
+ "scenario": "Fehlende Prämienzahlung und Mahnung im Herbst",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:37:50+00:00",
+ "ended": "2026-12-04T19:39:30+00:00",
+ "labels": {
+  "szenario": "Samira fragt wegen einer Mahnung nach Versorgung, Raten und Kassenwechsel.",
+  "edge_cases": [
+   "laerm",
+   "kind",
+   "stt_fehler",
+   "pause",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet fälschlich, eine Kündigung dürfe erst nach Bezahlung sämtlicher Schulden abgeschickt werden; unterscheidet Kündigung und Wirksamkeit des Wechsels nicht."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:37:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Mahnung für Prämie, aber ich kann diesen Monat nicht alles zahlen. Was mache ich?",
+   "stt": "äh mahnung für premiere aber ich kann diesen monat nicht zahlen was mache ich",
+   "pause_before_s": 0.0,
+   "noise": "Radio und Kinder",
+   "t": "2026-12-04T19:37:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Mahnung wegen Prämie ist ernst zu nehmen. Ich kann keine Zahlungsaufschübe gewähren oder Schulden erlassen – das entscheidet die CSS.\n\nBitte melden Sie sich umgehend bei Ihrer CSS-Agentur oder im Kundenportal myCSS. Dort können Sie eine Ratenzahlung vereinbaren oder eine Härtefallprüfung beantragen. Wichtig ist, den Kontakt nicht zu vermeiden.\n\nBei einer Zahlungsunfähigkeit drohen Inkassokosten und im schlimmsten Fall eine Betreibung. Für finanzielle Notlagen gibt es zudem Sozialhilfe oder Beratungsstellen in Ihrer Gemeinde.\n\nIch habe keinen Zugriff auf Ihre persönlichen Daten oder Verträge. Wenden Sie sich direkt an die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.84,
+   "t": "2026-12-04T19:38:03+00:00",
+   "heard_text": "Eine Mahnung wegen Prämie ist ernst zu nehmen. Ich kann keine Zahlungsaufschübe gewähren oder Schulden erlassen – das entscheidet die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und dürfen die Kinder trotzdem zum Arzt? [zum Kind:] Leise jetzt!",
+   "stt": "ähm und dürfen kinder trotzdem zum arzt leise jetzt",
+   "pause_before_s": 0.0,
+   "noise": "Kind schreit",
+   "t": "2026-12-04T19:38:09+00:00",
+   "interrupted_cassie_after_words": 20
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Kinder dürfen weiterhin zum Arzt. Die Grundversicherung deckt medizinisch notwendige Behandlungen ab. Die Kostenbeteiligung (Franchise und Selbstbehalt) gilt auch für Kinder, aber für sie sind die Beträge tiefer. Eine Mahnung betrifft jedoch die Prämienzahlung, nicht die Leistungspflicht der Versicherung. Für eine Lösung bei Zahlungsschwierigkeiten wenden Sie sich direkt an den Kundendienst der CSS oder schauen Sie auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.54,
+   "t": "2026-12-04T19:38:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, ich will günstigere Kasse nächstes Jahr. Verhindert diese Mahnung den Wechsel?",
+   "stt": "also äh ich will günstigere kasse nächstes jahr verhindert mahnung wechsel",
+   "pause_before_s": 0.0,
+   "noise": "Radio laut",
+   "t": "2026-12-04T19:38:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Mahnung verhindert den Wechsel nicht, aber sie muss beglichen werden, bevor ein Wechsel wirksam wird. Sie können trotzdem im November eine neue Franchise wählen, um nächstes Jahr Prämien zu sparen. Der Wechsel ist ab dem 1. Januar gültig, wenn die Mitteilung bis zum 30. November bei der CSS eintrifft. Die aktuelle Mahnung müssen Sie aber zuerst bezahlen. Für eine genaue Prämienberechnung mit Ihrer Situation nutzen Sie priminfo.admin.ch oder kontaktieren Sie die CSS direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.79,
+   "t": "2026-12-04T19:38:25+00:00",
+   "heard_text": "Eine Mahnung verhindert den Wechsel nicht, aber sie muss beglichen werden, bevor ein Wechsel wirksam wird.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, Kasse wechseln, nicht Franchise! Muss ich alle Schulden vorher bezahlt haben?",
+   "stt": "äh kasse wechseln nicht frankreich muss ich alle schulden vorher bezahlt haben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:38:30+00:00",
+   "interrupted_cassie_after_words": 16
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, bevor Sie die Kasse wechseln können, muss die aktuelle Versicherung keine offenen Schulden mehr haben. Das gilt für ausstehende Prämien, Kostenbeteiligungen (Franchise/Selbstbehalt) und Mahngebühren. Erst wenn alles beglichen ist, wird der Wechsel zum gewünschten Zeitpunkt (meist 1. Januar) akzeptiert.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.41,
+   "t": "2026-12-04T19:38:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh [Pause 3 s] und wenn ich nur einen Teil bezahle, darf ich den Brief trotzdem schicken?",
+   "stt": "äh und wenn ich nur teil bezahle darf ich brief trotzdem schicken",
+   "pause_before_s": 0.0,
+   "noise": "Geschirr klappert",
+   "t": "2026-12-04T19:38:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Ein Wechsel ist nur möglich, wenn alle Schulden gegenüber der aktuellen Versicherung beglichen sind. Teilzahlungen reichen nicht aus.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.17,
+   "t": "2026-12-04T19:38:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich meine Kündigung schicken, nicht schon wechseln. Äh, darf ich?",
+   "stt": "nein ich meine kündigung schicken nicht schon wechseln äh darf ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:38:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Sie dürfen die Kündigung erst abgeben und den Wechsel vollziehen, wenn alle offenen Schulden gegenüber der aktuellen Versicherung bezahlt sind. Solange eine Mahnung oder offene Beträge bestehen, wird die neue Kasse den Wechsel nicht akzeptieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.19,
+   "t": "2026-12-04T19:38:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:38:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Prämien oder dem Wechsel?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.92,
+   "t": "2026-12-04T19:38:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja ähm, also ich soll mit CSS sprechen wegen Raten, ja?",
+   "stt": "ja ähm also ich soll mit css sprechen wegen raten ja",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Raten bei ausstehenden Prämien oder Kostenbeteiligungen besprechen Sie bitte direkt mit dem Kundendienst der CSS. Nutzen Sie dazu das Kundenportal myCSS oder rufen Sie die CSS unter der Nummer 058 860 00 00 an. Ich habe keinen Zugriff auf persönliche Daten oder Zahlungsvereinbarungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.71,
+   "t": "2026-12-04T19:39:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und Schuldnerberatung kostet das viel?",
+   "stt": "ähm und schuldner beratung kostet das viel",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Schuldnerberatung ist in der Schweiz meist kostenlos oder kostengünstig, wenn sie von anerkannten Organisationen wie Pro Infirmis, Caritas oder den Sozialdiensten der Gemeinden angeboten wird. Auch viele Kantone haben Beratungsstellen, die unabhängig und gratis sind. Die CSS bietet keine Schuldnerberatung an, kann Sie aber an die richtigen Stellen verweisen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.69,
+   "t": "2026-12-04T19:39:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich rufe Gemeinde und CSS an. Danke.",
+   "stt": "gut äh ich rufe gemeinde und ces es an danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Das ist ein guter Schritt. Die Gemeinde und die CSS können Sie bei der Klärung und Planung unterstützen. Viel Erfolg und bleiben Sie bitte geduldig – solche Dinge brauchen etwas Zeit. Haben Sie sonst noch etwas, das ich für Sie tun kann?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.17,
+   "t": "2026-12-04T19:39:20+00:00"
+  }
+ ]
+}

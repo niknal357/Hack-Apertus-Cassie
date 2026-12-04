@@ -1,0 +1,154 @@
+{
+ "conv_id": "P227-c03",
+ "persona_id": "P227",
+ "scenario": "Kind, Franchise und Spital",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:14:56+00:00",
+ "ended": "2026-12-04T20:15:48+00:00",
+ "labels": {
+  "szenario": "Elif fragt nach Franchise, Selbstbehalt und Spitalbeitrag ihres Sohnes.",
+  "edge_cases": [
+   "absurd",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "stille",
+   "kind"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Unpassender und sachlich fragwürdiger Einschub zur Schwangerschaft; Kinder können eine Wahlfranchise haben."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:14:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Sohn musste ins Spital, hat er eigentlich dieselbe Franchise wie ich?",
+   "stt": "ähm mein sohn musste ins spital hat er eigentlich dieselbe frankreich wie ich",
+   "pause_before_s": 0.0,
+   "noise": "Kind spielt laut",
+   "t": "2026-12-04T20:14:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, Kinder haben eine andere Regelung. Für Kinder bis 18 Jahre beträgt die ordentliche Franchise CHF 0. Es gibt jedoch Wahlfranchisen von CHF 100 bis CHF 600. Bei Ihrer Versicherung (CSS) sind die Kinderfranchisen CHF 100, 200, 300, 400 oder 600. Ihr Sohn hat also eine andere Franchise als Sie, es sei denn, er hat eine höhere Wahlfranchise gewählt. Für eine genaue Auskunft zu seiner Police wenden Sie sich bitte an die CSS oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.74,
+   "t": "2026-12-04T20:15:00+00:00",
+   "heard_text": "Grüezi. Nein, Kinder haben eine andere Regelung. Für Kinder bis 18 Jahre beträgt die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ah, null, glaube ich. Und äh Selbstbehalt gibt es bei ihm trotzdem?",
+   "stt": "ah null glaube ich und äh selbst behalten gibt es bei ihm trotzdem",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:07+00:00",
+   "interrupted_cassie_after_words": 14
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, auch Kinder haben einen Selbstbehalt von 10 Prozent, aber der ist pro Jahr auf maximal CHF 350 begrenzt. Die Franchise ist bei Kindern bis 18 Jahre CHF 0. Für Leistungen bei Mutterschaft und bis zur 13. Schwangerschaftswoche gibt es zudem keine Kostenbeteiligung. Für Details zu seiner Abrechnung wenden Sie sich bitte an myCSS oder die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.52,
+   "t": "2026-12-04T20:15:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh Schwangerschaft bei meinem Sohn? [lacht] Egal. Bei achthundert wären das achtzig?",
+   "stt": "äh schwangerschaft bei meinem sohn egal bei acht hundert wären das achtzig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einem Kind bis 18 Jahre gilt der Selbstbehalt von 10 Prozent, aber höchstens CHF 350 pro Jahr. Bei CHF 800 Kosten würde er also CHF 80 Selbstbehalt zahlen (10 Prozent von CHF 800), und die Versicherung übernimmt den Rest nach Abzug der Franchise (hier CHF 0). Die Franchise bei Kindern ist CHF 0. Für eine genaue Abrechnung nutzen Sie bitte myCSS oder die CSS Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.01,
+   "t": "2026-12-04T20:15:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, vorausgesetzt es ist gedeckt, ja? [zum Kind:] Nicht auf den Tisch!",
+   "stt": "okay vorausgesetzt es ist gedeckt ja nicht auf den tisch",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn die Leistung von der Grundversicherung gedeckt ist, gilt die Franchise und der Selbstbehalt. Bei einem Kind bis 18 Jahre ist die Franchise CHF 0 und der Selbstbehalt pro Jahr auf maximal CHF 350 begrenzt. Bei CHF 800 Kosten würde er also CHF 80 Selbstbehalt zahlen (10 Prozent von CHF 800), die Versicherung übernimmt den Rest. Für die konkrete Abrechnung wenden Sie sich bitte an myCSS oder die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.52,
+   "t": "2026-12-04T20:15:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ist noch alles klar? Haben Sie weitere Fragen zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.6,
+   "t": "2026-12-04T20:15:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, Entschuldigung. Hat er im Spital auch noch diese fünfzehn Franken pro Tag?",
+   "stt": "ja entschuldigung hat er im spital auch noch diese fünfzig franken pro tag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für den Spitalbeitrag gilt: Bei einem stationären Spitalaufenthalt zahlst du zusätzlich CHF 15 pro Tag. Kinder bis 18 Jahre und junge Erwachsene bis 25 Jahre in Ausbildung zahlen keinen Spitalbeitrag. Ihr Sohn ist noch ein Kind, also fällt für ihn kein Spitalbeitrag an. Der Spitalbeitrag wird nicht an die Franchise oder den Selbstbehalt angerechnet. Für Details zu seiner Abrechnung wenden Sie sich bitte an myCSS oder die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.41,
+   "t": "2026-12-04T20:15:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, das mit der Police schaue ich nach. Merci, tschüss.",
+   "stt": "gut äh das mit der police schaue ich nach merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne! Schauen Sie gerne in Ihrer Police nach. Wenn Sie später noch Fragen haben – zum Beispiel zu Prämien, zu Wahlfranchisen oder zu einer Leistungsabrechnung – helfe ich Ihnen weiter. Einen schönen Tag und auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.61,
+   "t": "2026-12-04T20:15:48+00:00"
+  }
+ ]
+}

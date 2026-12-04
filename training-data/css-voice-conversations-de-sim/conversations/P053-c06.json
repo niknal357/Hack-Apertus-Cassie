@@ -1,0 +1,175 @@
+{
+ "conv_id": "P053-c06",
+ "persona_id": "P053",
+ "scenario": "Katze und Tierarzt, danach Frage zu Impfkosten für Kinder",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:20:17+00:00",
+ "ended": "2026-12-04T19:21:35+00:00",
+ "labels": {
+  "szenario": "Lea fragt nach Versicherung der Katze und nach Kosten einer Impfung für ein Kind.",
+  "edge_cases": [
+   "off_topic",
+   "kind_am_telefon",
+   "nebengeraeusche",
+   "pause",
+   "stille",
+   "unterbrechung",
+   "stt_wortfehler"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet pauschal Kinder hätten immer Franchise null und müssten zunächst sämtliche Kosten bis 350 Franken selbst tragen; korrigiert die Selbstbehaltregel später teilweise."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:20:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ist meine Katze auch bei euch versichert? Die muss zum Tierarzt.",
+   "stt": "ähm ist meine katze auch bei euch versichert die muss zum tierarzt",
+   "pause_before_s": 0.0,
+   "noise": "Bruder redet in der Küche",
+   "t": "2026-12-04T19:20:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, die CSS versichert nur Menschen für die obligatorische Krankenpflegeversicherung. Ihre Katze ist nicht in der Grundversicherung eingeschlossen. Für Haustiere gibt es separate Tierversicherungen. Fragen Sie direkt bei einem Anbieter von Tierversicherungen nach. Für Fragen zu Ihrer eigenen Krankenversicherung bin ich gerne für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.46,
+   "t": "2026-12-04T19:20:26+00:00",
+   "heard_text": "Grüezi. Nein, die CSS versichert nur Menschen für die obligatorische Krankenpflegeversicherung. Ihre Katze ist nicht in der Grundversicherung eingeschlossen. Für Haustiere gibt es separate",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "[lacht] Ähm okay. Und wenn ich eine Impfung kriege, muss Mama das zahlen?",
+   "stt": "ähm okay und wenn ich eine impfung kriege muss mama das zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:31+00:00",
+   "interrupted_cassie_after_words": 24
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für Impfungen, die in der obligatorischen Grundversicherung enthalten sind, übernimmt die CSS die Kosten nach Abzug von Franchise und Selbstbehalt. Ihre Mutter muss nur diese Kostenbeteiligung bezahlen, nicht die gesamte Rechnung. Für Details zu Ihrer persönlichen Franchise und Ihrem Selbstbehalt schauen Sie bitte in Ihre Police oder auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.5,
+   "t": "2026-12-04T19:20:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, was heisst denn Kostenbeteiligung? Ist das wie Eintritt im Schwimmbad?",
+   "stt": "äh was heisst denn kosten beteiligung ist das wie eintritt im schwimmbad",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das ist nicht wie ein Eintritt im Schwimmbad. Die Kostenbeteiligung bedeutet, dass Sie einen Teil der Rechnung selbst tragen, bevor die Versicherung einspringt: zuerst die Franchise bis zu einem bestimmten Betrag pro Jahr, dann zusätzlich 10 Prozent Selbstbehalt auf den Restbetrag, bis ein Jahresmaximum erreicht ist. Erst danach bezahlt die CSS die Leistungen vollständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.65,
+   "t": "2026-12-04T19:20:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber ich bin erst zwölf. [Pause 3 s] Habe ich auch so eine Franchise?",
+   "stt": "ähm aber ich bin erst zwölf habe ich auch so eine frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Bruder ruft dazwischen",
+   "t": "2026-12-04T19:20:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für Kinder bis 18 Jahre gilt eine tiefere Franchise von CHF 0. Sie zahlen also keine Franchise. Es gibt jedoch einen Selbstbehalt von maximal CHF 350 pro Jahr, den Sie oder Ihre Eltern tragen, bis dieser Betrag erreicht ist. Danach übernimmt die CSS die Kosten für die Grundversicherung vollständig. Für Ihre persönliche Situation schauen Sie bitte in Ihre Police oder auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.15,
+   "t": "2026-12-04T19:20:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Null? Äh, dann ist es ganz gratis für mich?",
+   "stt": "null äh dann ist es ganz gratis für mich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nicht ganz gratis. Als Kind bis 18 Jahre zahlen Sie keine Franchise, aber einen Selbstbehalt von maximal CHF 350 pro Jahr. Das heisst, Sie tragen die Kosten für Arztbesuche, Medikamente und Spitalaufenthalte selbst, bis diese CHF 350 erreicht haben. Erst danach übernimmt die CSS die Kosten der Grundversicherung vollständig. Für Details zu Ihrer konkreten Police schauen Sie auf myCSS oder kontaktieren Sie die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.24,
+   "t": "2026-12-04T19:21:02+00:00",
+   "heard_text": "Grüezi. Nicht ganz gratis. Als Kind bis 18 Jahre zahlen Sie keine Franchise, aber einen Selbstbehalt von maximal CHF",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hä? Ähm, alles bis dreihundertfünfzig? Oder nur ein Teil?",
+   "stt": "hä ähm alles bis 350 oder nur ein teil",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:09+00:00",
+   "interrupted_cassie_after_words": 19
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Der Selbstbehalt von 10 Prozent gilt erst ab dem Betrag, der über der Franchise liegt. Da Sie als Kind bis 18 Jahre eine Franchise von CHF 0 haben, zahlen Sie 10 Prozent Selbstbehalt auf die Kosten, die über CHF 0 liegen. Dieser Anteil kumuliert sich, bis Sie im Jahr maximal CHF 350 Selbstbehalt erreicht haben. Erst dann übernimmt die CSS die Leistungen vollständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.61,
+   "t": "2026-12-04T19:21:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da. Brauchen Sie noch etwas zur Franchise, zum Selbstbehalt oder zu Ihrer Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.75,
+   "t": "2026-12-04T19:21:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[zum Bruder:] Hör auf! Ähm, ich frag Mama, welche Franchise ich habe. Tschüss.",
+   "stt": "hör auf ähm ich frag mama welche franchise ich habe tschüss",
+   "pause_before_s": 0.0,
+   "noise": "Bruder lacht laut",
+   "t": "2026-12-04T19:21:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein guter Schritt. Fragen Sie Ihre Mutter nach Ihrer Franchise in der Police oder auf myCSS. Ich bin hier, falls Sie später noch Fragen zur Kostenbeteiligung haben. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.7,
+   "t": "2026-12-04T19:21:29+00:00"
+  }
+ ]
+}

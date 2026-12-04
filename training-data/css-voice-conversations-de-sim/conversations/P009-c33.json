@@ -1,0 +1,150 @@
+{
+ "conv_id": "P009-c33",
+ "persona_id": "P009",
+ "scenario": "Mika fragt nach Kostenbeteiligung bei ärztlich verordneter Psychotherapie",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:25:58+00:00",
+ "ended": "2026-12-04T23:27:03+00:00",
+ "labels": {
+  "szenario": "Mika fragt zur normalen Zahnkontrolle und zur Deckung eines Zahnschadens nach Unfall.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet fälschlich, ein Unfallzahnschaden sei nur bei vorgeschädigten Zähnen gedeckt und UVG gelte nur bei Arbeitsunfällen oder Arbeitsweg."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:25:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hey, äh, zahlt die Grundversicherung eine jährliche Zahnkontrolle, wenn ich keine Beschwerden habe?",
+   "stt": "hey äh zahlt die grund versicherung eine jährliche zahn kontrolle wenn ich keine beschwerden habe",
+   "pause_before_s": 0.0,
+   "noise": "Verkehrslärm",
+   "t": "2026-12-04T23:26:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die obligatorische Grundversicherung nach KVG übernimmt keine regelmässigen Vorsorgeuntersuchungen ohne medizinische Indikation – also auch keine jährliche Zahnkontrolle ohne Beschwerden. Zahnbehandlungen werden nur bei Krankheit, Unfall oder angeborenen Fehlbildungen übernommen. Für Vorsorge empfehle ich eine Zusatzversicherung oder die Kostenübernahme bei einer privaten Zahnarztpraxis. Für Details zu Ihrer Versicherung wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.12,
+   "t": "2026-12-04T23:26:07+00:00",
+   "heard_text": "Die obligatorische Grundversicherung nach KVG übernimmt keine regelmässigen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Warte, äh, jede Zahnkrankheit ist gedeckt? Auch ein normales Loch?",
+   "stt": "warte äh jede zahn krankheit ist gedeckt auch ein normales loch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:26:11+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Grundversicherung deckt nur die Kosten für zahnärztliche Behandlungen, die durch eine schwere, nicht vermeidbare Erkrankung des Kausystems verursacht wurden, zum Beispiel eine schwere Parodontitis oder eine schwere Kiefererkrankung. Eine normale Karies, ein normales Loch oder eine Routine-Kontrolle ohne Beschwerden werden nicht übernommen. Für die zahnärztliche Vorsorge und Behandlung von Karies müssen Sie selbst aufkommen. Fragen Sie für Details Ihre CSS-Police oder die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.67,
+   "t": "2026-12-04T23:26:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, okay. Äh, zählt so eine selbst bezahlte Kontrolle trotzdem an meine Franchise?",
+   "stt": "ah okay äh zählt so eine selbst bezahlte kontrolle trotzdem an meine fran schiese",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:26:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Franchise wird nur dann verbraucht, wenn Sie Leistungen der Grundversicherung beanspruchen. Eine private Vorsorgeuntersuchung oder eine Behandlung, die nicht von der Grundversicherung gedeckt ist, zählt nicht an Ihre Franchise oder den Selbstbehalt an. Nur Kosten für ärztliche oder zahnärztliche Behandlungen, die im KVG als Pflichtleistung definiert sind (wie bei einer schweren Erkrankung), werden angerechnet. Für die Franchise zählen nur die Kosten, die die Grundversicherung übernimmt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.02,
+   "t": "2026-12-04T23:26:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich habe kein Zusatzpaket. Kann ich für die Kontrolle vorher einen Kostenvoranschlag verlangen?",
+   "stt": "hm ich habe kein zusatz paket kann ich für die kontrolle vorher einen kosten vor anschlag verlangen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:26:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie können jederzeit bei Ihrer Zahnärztin oder Ihrem Zahnarzt einen Kostenvoranschlag verlangen. Das ist unabhängig von der Grundversicherung möglich und hilft Ihnen zu wissen, was die Behandlung voraussichtlich kostet. Die Grundversicherung übernimmt diese Kosten aber nur, wenn eine schwere, nicht vermeidbare Erkrankung vorliegt. Für eine reine Vorsorgeuntersuchung oder eine einfache Kariesbehandlung müssen Sie selbst bezahlen. Fragen Sie bei Ihrer CSS-Police nach oder rufen Sie die Kundenberatung an, wenn Sie wissen möchten, welche Leistungen genau gedeckt sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.41,
+   "t": "2026-12-04T23:26:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und wenn ich mir beim Velofahren einen Zahn ausschlage, ist das dieselbe Regel?",
+   "stt": "äh und wenn ich mir beim velo fahren einen zahn ausschlage ist das die selbe regel",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:26:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, grundsätzlich gilt dieselbe Regel. Die Grundversicherung übernimmt die Kosten für die Behandlung nur, wenn eine schwere, nicht vermeidbare Erkrankung des Kausystems vorliegt. Ein durch einen Unfall (wie beim Velo fahren) ausgeschlagener Zahn wird meist als Unfall behandelt. Die obligatorische Grundversicherung deckt dabei in der Regel nur die Kosten für die Wiederherstellung, wenn der Zahn durch eine schwere Erkrankung vorgeschädigt war und der Unfall die Behandlung nötig machte. Bei einem gesunden Zahn, der durch einen Unfall beschädigt wird, übernimmt die Grundversicherung oft nichts. Für Unfallfolgen ist zudem die Unfallversicherung (UVG) zuständig, wenn Sie über eine solche verfügen. Lassen Sie sich für Ihre konkrete Situation von Ihrer CSS-Police oder der CSS-Kundenberatung beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.24,
+   "t": "2026-12-04T23:26:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, sicher? Ich dachte, ein versicherter Unfall wäre gerade eine Ausnahme.",
+   "stt": "äh sicher ich dachte ein versicherter unfall wäre gerade eine aus nahme",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:26:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, dass ein Unfall ein versichertes Ereignis ist. Allerdings gilt für die zahnärztliche Behandlung bei einem Unfall eine Besonderheit: Die obligatorische Grundversicherung (KVG) übernimmt die Kosten nur, wenn der ausgeschlagene oder beschädigte Zahn durch eine schwere, nicht vermeidbare Erkrankung vorgeschädigt war und der Unfall die Behandlung nötig machte. Bei einem völlig gesunden Zahn, der durch den Unfall beschädigt wird, bezahlt die Grundversicherung meist nichts. Die Unfallversicherung (UVG) kommt nur zum Tragen, wenn der Unfall am Arbeitsplatz oder auf dem Arbeitsweg passiert ist und der Arbeitgeber eine UVG-Versicherung hat. Für die meisten Alltagsunfälle (z. B. beim Velo fahren) ist die UVG nicht zuständig. Lassen Sie sich für Ihren speziellen Fall von der CSS-Kundenberatung oder Ihrem Zahnarzt beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.65,
+   "t": "2026-12-04T23:26:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das klingt falsch. Ähm, ich kläre das direkt bei der Unfallversicherung. Tschüss.",
+   "stt": "das klingt falsch ähm ich kläre das direkt bei der unfall versicherung tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:26:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich wünsche Ihnen viel Erfolg bei der Klärung mit Ihrer Unfallversicherung. Falls Sie später noch Fragen zur obligatorischen Krankenversicherung (Grundversicherung), zu Franchise, Selbstbehalt oder Prämien haben, helfe ich Ihnen gerne weiter. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.52,
+   "t": "2026-12-04T23:26:57+00:00"
+  }
+ ]
+}

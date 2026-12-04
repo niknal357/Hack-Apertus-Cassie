@@ -1,0 +1,154 @@
+{
+ "conv_id": "P289-c04",
+ "persona_id": "P289",
+ "scenario": "Hausarztmodell und Spezialistin",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:59:34+00:00",
+ "ended": "2026-12-04T21:00:30+00:00",
+ "labels": {
+  "szenario": "Martha fragt nach direktem Zugang zur Augenärztin im Hausarztmodell und erhält widersprüchliche Antworten.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stille",
+   "pause",
+   "unterbrechung",
+   "sehbehinderung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptete zunächst ausdrücklich, auch im Hausarztmodell bestehe keine Erstkontaktpflicht; korrigierte sich später und nannte Ausnahmen ohne Vertragsprüfung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:59:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe Hausarztmodell. Darf ich direkt zu meiner Augenärztin gehen?",
+   "stt": "äh ich habe haus art modell darf ich direkt zu meiner augen ärztin gehen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:59:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für Leistungen der Grundversicherung dürfen Sie grundsätzlich jede zugelassene Leistungserbringerin wählen, also auch Ihre Augenärztin. Die Kostenbeteiligung (Franchise und Selbstbehalt) richtet sich nach Ihrer gewählten Franchise, nicht nach dem Arzt oder der Ärztin. Prüfen Sie jedoch in Ihrer Police, ob Ihr Versicherungsmodell besondere Regeln hat. Für eine Abrechnung reichen Sie die Rechnung bei Ihrer CSS ein oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.9,
+   "t": "2026-12-04T20:59:40+00:00",
+   "heard_text": "Ja, für Leistungen der Grundversicherung dürfen Sie grundsätzlich jede zugelassene Leistungserbringerin",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber ich sagte doch Hausarztmodell. Äh, gilt da nicht zuerst der Hausarzt?",
+   "stt": "aber ich sagte doch haus art modell äh gilt da nicht zuerst der hausarzt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:59:44+00:00",
+   "interrupted_cassie_after_words": 11
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Bei der Grundversicherung gilt kein Hausarztzwang. Sie dürfen direkt zu Ihrer Augenärztin gehen, auch wenn Sie ein Hausarztmodell haben. Das Modell betrifft meist nur die Kostenbeteiligung oder die Prämie, nicht die Wahl der Fachärztin. Fragen Sie bei Ihrer Versicherung nach, ob Ihr Modell spezielle Regeln hat.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.39,
+   "t": "2026-12-04T20:59:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Mon Dieu, das erstaunt mich. [Pause 3 s] Was heisst denn Hausarztmodell dann überhaupt?",
+   "stt": "mondieu das erstaunt mich was heisst denn haus art modell dann überhaupt",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:59:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ein Hausarztmodell (oder Hausarztversicherung) ist ein Versicherungsmodell, das oft tiefere Prämien bietet. Im Gegenzug müssen Sie bei nicht dringenden medizinischen Problemen zuerst Ihren Hausarzt aufsuchen. Dieser koordiniert dann die weitere Behandlung, zum Beispiel Überweisungen zu Spezialisten wie Ihrer Augenärztin.\n\nFür dringende Fälle, Notfälle oder bei Fachärzten, die Sie aus medizinischen Gründen direkt aufsuchen müssen, entfällt dieser Schritt. Das Modell beeinflusst die Kostenbeteiligung (Franchise/Selbstbehalt) und die Prämie, nicht aber die Zulassung von Fachärzten. Ihre Augenärztin ist eine zugelassene Leistungserbringerin der Grundversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.87,
+   "t": "2026-12-04T20:59:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also zuerst Hausarzt, ausser Ausnahmen? Das widerspricht dem von eben, äh, oder?",
+   "stt": "also zuerst hausarzt ausser ausnahmen das widerspricht dem von eben äh oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:59:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, ich habe mich verallgemeinert. Es gibt Ausnahmen vom Hausarztmodell.\n\nIm Hausarztmodell müssen Sie bei nicht dringenden Fragen zuerst Ihren Hausarzt aufsuchen. Ausnahmen sind unter anderem:\n- Notfälle,\n- akute Schmerzen oder Verletzungen,\n- gynäkologische Untersuchungen,\n- Schwangerschaft und Geburt,\n- sowie Fachärzte, die Sie aus medizinischen Gründen direkt aufsuchen müssen.\n\nFür eine Augenärztin gilt: Wenn es dringend ist (zum Beispiel starke Schmerzen, Sehverlust, Unfall) oder aus medizinischen Gründen nötig, dürfen Sie sie direkt aufsuchen. Bei einem Routine-Check ohne akute Probleme sollten Sie im Hausarztmodell zuerst Ihren Hausarzt konsultieren.\n\nPrüfen Sie Ihre Versicherungspolice oder fragen Sie bei Ihrer CSS nach, was genau in Ihrem Vertrag als Ausnahme gilt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.42,
+   "t": "2026-12-04T21:00:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:00:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Prämien oder Ihrem Versicherungsmodell?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.42,
+   "t": "2026-12-04T21:00:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich muss das erst verdauen. Sagen Sie bitte den ersten Schritt noch einmal langsam.",
+   "stt": "ja äh ich muss das erst verdauen sagen sie bitte den ersten schritt noch einmal langsam",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:00:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Hier ist der Ablauf im Hausarztmodell noch einmal einfach erklärt:\n\n1.  **Regel:** Bei nicht dringenden medizinischen Problemen müssen Sie zuerst Ihren Hausarzt aufsuchen.\n2.  **Ausnahmen:** Sie dürfen direkt zu einem Facharzt wie der Augenärztin gehen, wenn:\n    *   Es ein **Notfall** ist (starke Schmerzen, Sehverlust, Unfall).\n    *   Es **akute Beschwerden** sind, die sofortige fachärztliche Behandlung erfordern.\n    *   Es sich um **gynäkologische Untersuchungen** oder **Schwangerschaft** handelt.\n    *   Der Hausarzt Sie bereits zu dieser Fachärztin überwiesen hat.\n3.  **Ihr nächster Schritt:** Schauen Sie in Ihrer Police nach, welche **Ausnahmen** genau dort aufgelistet sind. Oder rufen Sie die **CSS-Kundenberatung** an (Telefonnummern finden Sie auf myCSS). So wissen Sie genau, ob Sie für Ihren Termin bei der Augenärztin eine Überweisung brauchen oder direkt gehen dürfen.\n\nMöchten Sie wissen, wo Sie Ihre Police online einsehen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.75,
+   "t": "2026-12-04T21:00:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich kann die nicht lesen. Ich lasse meine Tochter bei CSS fragen. Merci.",
+   "stt": "nein äh ich kann die nicht lesen ich lasse meine tochter bei css fragen merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:00:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, das ist eine gute Idee. Ihre Tochter kann im **myCSS-Portal** oder per Telefon bei der CSS-Kundenberatung nachfragen. Dort haben sie direkten Zugriff auf Ihre Versicherungsdaten und können genau sagen, welche Ausnahmen in Ihrem Vertrag stehen.\n\nIch habe keinen Zugriff auf persönliche Daten und kann keine konkreten Auszüge aus Ihrer Police zeigen. Die CSS-Mitarbeitenden sind dafür da und helfen gerne weiter.\n\nHaben Sie sonst noch eine Frage, die ich ohne persönliche Daten beantworten kann?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.67,
+   "t": "2026-12-04T21:00:24+00:00"
+  }
+ ]
+}
