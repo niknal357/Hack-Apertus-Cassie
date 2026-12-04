@@ -22,50 +22,54 @@ import { KeyFactsCard } from '../../models/protocol';
   styles: [
     `
       .key-facts-card {
-        background: rgba(13, 28, 49, 0.94);
-        border: 1px solid rgba(148, 163, 184, 0.16);
-        border-radius: 20px;
-        padding: 16px 18px;
+        background: var(--css-paper);
+        border: 1px solid var(--css-border-card);
+        border-radius: var(--css-radius-card);
+        box-shadow: var(--css-shadow-card);
+        padding: 20px;
+        color: var(--css-ink);
       }
 
       .card-title {
-        margin: 0 0 12px;
-        font-size: 0.85rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: #94a3b8;
+        margin: 0 0 16px;
+        font-size: 18px;
+        line-height: 25.2px;
+        font-weight: var(--css-weight-medium);
+        color: var(--css-ink);
+        overflow-wrap: anywhere;
       }
 
       .tiles {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: 8px;
       }
 
       .tile {
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(148, 163, 184, 0.12);
-        border-radius: 14px;
-        padding: 12px 13px;
+        background: var(--css-navy-5);
+        border-radius: var(--css-radius-control);
+        padding: 16px;
         display: flex;
         flex-direction: column;
         gap: 4px;
+        min-width: 0;
       }
 
       .tile-value {
-        font-size: 1.2rem;
-        font-weight: 700;
-        color: #f8fafc;
-        line-height: 1.2;
+        font-size: 24px;
+        line-height: 33.6px;
+        font-weight: var(--css-weight-light);
+        color: var(--css-ink);
         font-variant-numeric: tabular-nums;
-        word-break: break-word;
+        overflow-wrap: anywhere;
       }
 
       .tile-label {
-        font-size: 0.78rem;
-        color: #94a3b8;
-        line-height: 1.3;
+        font-size: 14px;
+        line-height: 22.4px;
+        font-weight: var(--css-weight-light);
+        color: var(--css-ink-secondary);
+        overflow-wrap: anywhere;
       }
     `,
   ],

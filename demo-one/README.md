@@ -15,6 +15,14 @@ A quick demo (built 4 Dec 2026, during the event) of a hands-free voice assistan
   2. *Deep layer* (large model): reads the knowledge base (`backend/knowledge/passages.json`, 27 BAG/CSS passages), routes the request (answer, calculate, clarify, recommendation, handover), does the arithmetic **in code**, generates the UI cards and speaks the answer sentence by sentence.
 - **Dev toggle** (DEV button): `Claude + ElevenLabs` or `Apertus + ElevenLabs`.
 
+## Look
+The screen follows the team's CSS brand guide (`hackathon/partners/css/css-brand-style-guide.md` on `main`) and the myCSS mockups in `src/mycss-mock`: white screen, cyan wordmark, navy type in a light and a medium weight, quiet controls.
+- **Tokens:** all colours, radii, shadows and motion values are custom properties in `frontend/src/styles.scss`. Components use the tokens and contain no colour values of their own.
+- **Font:** Mulish (SIL Open Font License, bundled with `@fontsource-variable/mulish`) stands in for the commercial Museo Sans, which is not included.
+- **Orb:** one brand-blue sphere. Listening is brighter, speaking sends out rings, thinking moves the highlight, muted or disconnected is grey.
+- **Logo:** `frontend/public/brand/css-logo.svg` is the CSS wordmark from the public website. "CSS" and the logo are trademarks of CSS Versicherung, shown only to illustrate the idea; the start screen says "Hackathon-Prototyp · kein CSS-Service". They are not covered by this repository's licence.
+- **Preview without a microphone:** `npx ng serve --port 4310` in `frontend/`; `/ws` and `/api` are proxied to the backend on 8787.
+
 ## Models
 | Role | Claude mode | Apertus mode |
 | --- | --- | --- |

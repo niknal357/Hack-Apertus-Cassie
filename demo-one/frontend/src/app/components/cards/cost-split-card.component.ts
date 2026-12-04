@@ -20,9 +20,18 @@ interface NormalizedPart {
         @if (card().title) {
           <h3 class="card-title">{{ card().title }}</h3>
         }
-        <div class="total-row">
-          <span class="total-amount">{{ formattedTotal() }}</span>
-        </div>
+        @if (customerShare(); as share) {
+          <!-- The answer to "what do I pay?" is the large figure; the bill is the context -->
+          <div class="total-row">
+            <span class="total-kicker">Sie zahlen</span>
+            <span class="total-amount">{{ share }}</span>
+            <span class="total-context">von {{ formattedTotal() }}</span>
+          </div>
+        } @else {
+          <div class="total-row">
+            <span class="total-amount">{{ formattedTotal() }}</span>
+          </div>
+        }
       </div>
 
       <div class="bar-track" role="img" [attr.aria-label]="card().title || 'Kostenaufteilung'">
@@ -56,75 +65,84 @@ interface NormalizedPart {
   styles: [
     `
       .cost-split-card {
-        background: linear-gradient(160deg, rgba(16, 35, 62, 0.96), rgba(10, 22, 41, 0.98));
-        border: 1px solid rgba(251, 191, 36, 0.22);
-        border-radius: 22px;
-        padding: 18px 18px 16px;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
-      }
-
-      .card-header {
-        margin-bottom: 14px;
+        background: var(--css-paper);
+        border: 1px solid var(--css-border-card);
+        border-radius: var(--css-radius-card);
+        box-shadow: var(--css-shadow-card);
+        padding: 20px;
+        color: var(--css-ink);
       }
 
       .card-title {
-        margin: 0 0 6px;
-        font-size: 0.85rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: #94a3b8;
+        margin: 0 0 16px;
+        font-size: 18px;
+        line-height: 25.2px;
+        font-weight: var(--css-weight-medium);
+        color: var(--css-ink);
+        overflow-wrap: anywhere;
+      }
+
+      .card-header {
+        margin-bottom: 16px;
+      }
+
+      .card-header .card-title {
+        margin-bottom: 4px;
+      }
+
+      .total-row {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .total-kicker,
+      .total-context {
+        font-size: 14px;
+        line-height: 22.4px;
+        color: var(--css-ink-secondary);
+        font-variant-numeric: tabular-nums;
       }
 
       .total-amount {
-        font-size: 1.85rem;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        color: #f8fafc;
+        font-size: 32px;
+        line-height: 38.4px;
+        font-weight: var(--css-weight-light);
+        color: var(--css-ink);
         font-variant-numeric: tabular-nums;
+        white-space: nowrap;
       }
 
       .bar-track {
         display: flex;
         width: 100%;
         height: 16px;
-        border-radius: 999px;
+        border-radius: var(--css-radius-control);
         overflow: hidden;
-        background: rgba(148, 163, 184, 0.14);
+        background: var(--css-data-track);
         gap: 2px;
-        margin-bottom: 16px;
+        margin-bottom: 24px;
       }
 
       .bar-segment {
         height: 100%;
-        transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
         min-width: 0;
-      }
-
-      .bar-segment:first-child {
-        border-top-left-radius: 999px;
-        border-bottom-left-radius: 999px;
-      }
-
-      .bar-segment:last-child {
-        border-top-right-radius: 999px;
-        border-bottom-right-radius: 999px;
+        transition: width var(--css-duration-slow) var(--css-ease);
       }
 
       .kind-franchise {
-        background: #f59e0b;
+        background: var(--css-data-franchise);
       }
 
       .kind-copay {
-        background: #fb7185;
+        background: var(--css-data-copay);
       }
 
       .kind-insurer {
-        background: #10b981;
+        background: var(--css-data-insurer);
       }
 
       .kind-other {
-        background: #38bdf8;
+        background: var(--css-data-other);
       }
 
       .legend {
@@ -133,52 +151,69 @@ interface NormalizedPart {
         padding: 0;
         display: flex;
         flex-direction: column;
-        gap: 9px;
       }
 
       .legend-item {
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         justify-content: space-between;
-        gap: 12px;
-        font-size: 0.95rem;
+        gap: 16px;
+        padding: 8px 0;
+        border-top: 1px solid var(--css-border-card);
+        font-size: 16px;
+        line-height: 25.6px;
+      }
+
+      .legend-item:first-child {
+        border-top: none;
+        padding-top: 0;
       }
 
       .legend-left {
         display: flex;
-        align-items: center;
-        gap: 9px;
+        align-items: flex-start;
+        gap: 8px;
+        flex: 1;
         min-width: 0;
       }
 
       .dot {
-        width: 10px;
-        height: 10px;
+        width: 12px;
+        height: 12px;
+        margin-top: calc((25.6px - 12px) / 2);
         border-radius: 50%;
         flex-shrink: 0;
       }
 
       .legend-label {
-        color: #cbd5e1;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+        min-width: 0;
+        font-weight: var(--css-weight-light);
+        color: var(--css-ink);
+        overflow-wrap: anywhere;
       }
 
       .legend-amount {
-        color: #f8fafc;
-        font-weight: 600;
-        font-variant-numeric: tabular-nums;
         flex-shrink: 0;
+        font-weight: var(--css-weight-medium);
+        color: var(--css-ink);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
       }
 
       .card-note {
-        margin: 13px 0 0;
-        padding-top: 10px;
-        border-top: 1px solid rgba(148, 163, 184, 0.14);
-        font-size: 0.82rem;
-        line-height: 1.4;
-        color: #94a3b8;
+        margin: 16px 0 0;
+        padding-top: 16px;
+        border-top: 1px solid var(--css-border-card);
+        font-size: 14px;
+        line-height: 22.4px;
+        font-weight: var(--css-weight-light);
+        color: var(--css-ink-secondary);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .bar-segment {
+          transition: none;
+        }
       }
     `,
   ],
@@ -190,6 +225,18 @@ export class CostSplitCardComponent implements OnInit {
   readonly formattedTotal = computed(() => {
     const c = this.card();
     return formatSwissCurrency(Number(c.total) || 0, c.currency || 'CHF');
+  });
+
+  /** What the customer pays (franchise and copay parts), or null if the card has no such parts. */
+  readonly customerShare = computed<string | null>(() => {
+    const mine = this.parts().filter(
+      (p) => p.colorClass === 'kind-franchise' || p.colorClass === 'kind-copay',
+    );
+    if (mine.length === 0 || mine.length === this.parts().length) {
+      return null;
+    }
+    const sum = mine.reduce((acc, p) => acc + p.amount, 0);
+    return formatSwissCurrency(sum, this.card().currency || 'CHF');
   });
 
   readonly parts = computed<NormalizedPart[]>(() => {

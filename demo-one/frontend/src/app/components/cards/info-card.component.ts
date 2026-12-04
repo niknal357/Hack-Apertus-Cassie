@@ -17,25 +17,35 @@ import { InfoCard } from '../../models/protocol';
   styles: [
     `
       .info-card {
-        background: rgba(13, 28, 49, 0.94);
-        border: 1px solid rgba(148, 163, 184, 0.16);
-        border-radius: 20px;
-        padding: 16px 18px;
+        background: var(--css-paper);
+        border: 1px solid var(--css-border-card);
+        border-radius: var(--css-radius-card);
+        box-shadow: var(--css-shadow-card);
+        padding: 20px;
+        color: var(--css-ink);
       }
 
       .card-title {
-        margin: 0 0 8px;
-        font-size: 0.95rem;
-        font-weight: 600;
-        color: #f8fafc;
+        margin: 0 0 16px;
+        font-size: 18px;
+        line-height: 25.2px;
+        font-weight: var(--css-weight-medium);
+        color: var(--css-ink);
+        overflow-wrap: anywhere;
+      }
+
+      .info-card .card-title {
+        margin-bottom: 8px;
       }
 
       .card-body {
         margin: 0;
-        font-size: 0.9rem;
-        line-height: 1.48;
-        color: #cbd5e1;
+        font-size: 16px;
+        line-height: 25.6px;
+        font-weight: var(--css-weight-light);
+        color: var(--css-ink);
         white-space: pre-line;
+        overflow-wrap: anywhere;
       }
     `,
   ],

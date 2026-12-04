@@ -10,6 +10,10 @@ import {
 import { CostSplitCardComponent } from '../cards/cost-split-card.component';
 import { FlowCardComponent } from '../cards/flow-card.component';
 import { KeyFactsCardComponent } from '../cards/key-facts-card.component';
+import {
+  LineChartCardComponent,
+  LineChartCardData,
+} from '../cards/line-chart-card.component';
 import { ProgressCardComponent } from '../cards/progress-card.component';
 import { SourcesCardComponent } from '../cards/sources-card.component';
 
@@ -22,6 +26,7 @@ import { SourcesCardComponent } from '../cards/sources-card.component';
     KeyFactsCardComponent,
     FlowCardComponent,
     SourcesCardComponent,
+    LineChartCardComponent,
   ],
   template: `
     @switch (card().type) {
@@ -39,6 +44,9 @@ import { SourcesCardComponent } from '../cards/sources-card.component';
       }
       @case ('sources') {
         <app-sources-card [card]="asSources(card())" />
+      }
+      @case ('line_chart') {
+        <app-line-chart-card [card]="asLineChart(card())" />
       }
     }
   `,
@@ -60,5 +68,8 @@ export class StageCardHostComponent {
   }
   asSources(c: StageCard): SourcesCard {
     return c as SourcesCard;
+  }
+  asLineChart(c: StageCard): LineChartCardData {
+    return c as unknown as LineChartCardData;
   }
 }

@@ -1,7 +1,16 @@
+/*
+ * Main screen in the CSS look (tokens: src/styles.scss, source: css-brand-style-guide.md).
+ * White screen, cyan wordmark top left, navy type in two weights, quiet controls.
+ */
 :host {
   display: block;
   width: 100%;
   height: 100dvh;
+
+  /* Shared geometry: the orb's centre line and the distance from there to the text below it */
+  --orb-center: 38%;
+  --orb-text-offset: min(31vw, 128px);
+  --bar-top: max(12px, env(safe-area-inset-top));
 }
 
 .phone-shell {
@@ -13,11 +22,12 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 18%, #102442 0%, #07111f 58%, #050c17 100%);
-  box-shadow: 0 0 60px rgba(0, 0, 0, 0.55);
+  background: var(--css-paper);
+  color: var(--css-ink);
+  box-shadow: var(--css-shadow-help);
 }
 
-/* Top bar floating cleanly over the stage */
+/* Top bar */
 .top-bar {
   position: absolute;
   top: 0;
@@ -27,151 +37,171 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: max(12px, env(safe-area-inset-top)) 16px 8px;
+  min-height: 44px;
+  padding: var(--bar-top) 16px 8px;
+  box-sizing: content-box;
   pointer-events: none;
 }
 
-.top-left {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  pointer-events: auto;
-}
-
+.top-left,
 .top-right {
   display: flex;
   align-items: center;
-  gap: 8px;
   pointer-events: auto;
 }
 
+.top-left {
+  gap: 12px;
+  min-width: 0;
+}
+
+.top-right {
+  gap: 8px;
+}
+
+/* 50 px on a narrow phone (the width css.ch uses at 390 px), up to 64 px */
+.brand-logo {
+  display: block;
+  flex: none;
+  width: clamp(50px, 14vw, 64px);
+  height: auto;
+}
+
+/* Marker on the start screen that this is a prototype */
+.proto-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--css-action-subtle);
+  color: var(--css-ink);
+  font-size: 12px;
+  font-weight: var(--css-weight-medium);
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+/* Developer label for the engine: plain quiet text, away from the wordmark */
 .mode-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  background: rgba(15, 29, 52, 0.82);
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  color: #fde68a;
-  backdrop-filter: blur(10px);
+  margin-right: 4px;
+  color: var(--css-ink-secondary);
+  font-size: 12px;
+  font-weight: var(--css-weight-light);
+  line-height: 20px;
+  white-space: nowrap;
 }
 
 .mode-badge .mode-dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: #f59e0b;
-}
-
-.mode-badge.apertus {
-  border-color: rgba(56, 189, 248, 0.42);
-  color: #bae6fd;
+  background: var(--css-navy-40);
 }
 
 .mode-badge.apertus .mode-dot {
-  background: #38bdf8;
+  background: var(--css-logo);
 }
 
-.offline-hint {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: rgba(244, 63, 94, 0.18);
-  border: 1px solid rgba(244, 63, 94, 0.36);
-  color: #fda4af;
+.mode-badge.is-offline {
+  color: var(--css-error-text);
+  font-weight: var(--css-weight-medium);
+}
+
+.mode-badge.is-offline .mode-dot {
+  background: var(--css-error);
 }
 
 .mic-btn {
   appearance: none;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  background: rgba(15, 29, 52, 0.78);
-  color: #e2e8f0;
+  background: transparent;
+  color: var(--css-ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
+  font-size: 24px;
   cursor: pointer;
-  backdrop-filter: blur(10px);
-  transition: transform 140ms ease, background 180ms ease, border-color 180ms ease, color 180ms ease;
+  transition:
+    background var(--css-duration-fast) var(--css-ease),
+    color var(--css-duration-fast) var(--css-ease);
 }
 
 .mic-btn:active {
-  transform: scale(0.92);
+  background: var(--css-action-subtle);
 }
 
 .mic-btn.is-muted {
-  background: rgba(244, 63, 94, 0.2);
-  border-color: rgba(244, 63, 94, 0.5);
-  color: #fda4af;
+  background: var(--css-error-soft);
+  color: var(--css-error);
 }
 
+/* Developer control: quiet text with a full 44 px touch area */
 .dev-btn {
   appearance: none;
-  width: 52px;
-  height: 32px;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  background: rgba(15, 29, 52, 0.78);
-  color: #cbd5e1;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  padding: 0;
-  border-radius: 999px;
+  height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  color: var(--css-ink-secondary);
+  font: inherit;
+  font-size: 12px;
+  font-weight: var(--css-weight-medium);
+  letter-spacing: 0.04em;
   cursor: pointer;
-  backdrop-filter: blur(10px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background 150ms ease, color 150ms ease;
+  transition: background var(--css-duration-fast) var(--css-ease);
 }
 
 .dev-btn:active {
-  background: rgba(245, 158, 11, 0.22);
-  color: #fde68a;
+  background: var(--css-action-subtle);
 }
 
-/* Orb: big & centered when no cards; tiny in top bar immediately left of mic button when cards are present */
+/* Orb: large and centred without cards; small in the top bar, left of the microphone, with cards.
+   z-index 31 lifts it above the start screen (30) so the same orb is visible before and after
+   the start. It never takes pointer events. */
 .orb-anchor {
   position: absolute;
-  z-index: 11;
+  z-index: 31;
   pointer-events: none;
   width: min(61.7vw, 265px);
   height: min(61.7vw, 265px);
   left: 50%;
-  top: 38%;
+  top: var(--orb-center);
   transform: translate(-50%, -50%);
   transition:
-    top 450ms cubic-bezier(0.22, 1, 0.36, 1),
-    left 450ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 450ms cubic-bezier(0.22, 1, 0.36, 1),
-    height 450ms cubic-bezier(0.22, 1, 0.36, 1);
+    top var(--css-duration-slow) var(--css-ease),
+    left var(--css-duration-slow) var(--css-ease),
+    width var(--css-duration-slow) var(--css-ease),
+    height var(--css-duration-slow) var(--css-ease);
 }
 
 .orb-anchor.compact {
-  width: 40px;
-  height: 40px;
-  /* Right edge of shell: 16px pad + 52px DEV + 8px gap + 32px mic = 108px; + 20px half-orb = 128px */
-  left: calc(100% - 128px);
-  top: calc(max(12px, env(safe-area-inset-top)) + 16px);
+  width: 44px;
+  height: 44px;
+  /* Right of the wordmark, one mark-height (27 px) of clear space away: 16 px inset + logo
+     + 27 px + half the orb box (22 px). The sphere is drawn smaller than its box. */
+  left: calc(16px + clamp(50px, 14vw, 64px) + 49px);
+  top: calc(var(--bar-top) + 22px);
 }
 
-/* Main stage takes all remaining height above captions + docked notice */
+/* Stage: all remaining height above the captions and the docked notice */
 .stage {
   position: relative;
   flex: 1 1 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  padding-top: calc(max(12px, env(safe-area-inset-top)) + 44px);
+  padding-top: calc(var(--bar-top) + 60px);
   padding-bottom: 4px;
   overflow: hidden;
 }
@@ -180,21 +210,48 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(38% + min(23vw, 100px));
+  top: calc(var(--orb-center) + var(--orb-text-offset));
   z-index: 8;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 0 20px;
+  gap: 8px;
+  padding: 0 var(--css-screen-inset);
   pointer-events: none;
 }
 
+/* Two-line greeting: a light line and a medium line, as in the assistant mockup */
+.greeting {
+  margin: 0;
+  color: var(--css-ink);
+  font-size: 20px;
+  font-weight: var(--css-weight-light);
+  line-height: 28px;
+  letter-spacing: 0.005em;
+  text-align: center;
+  text-wrap: balance;
+  animation: quietReveal var(--css-duration-slow) var(--css-ease) both;
+}
+
+.greeting span {
+  display: block;
+}
+
+.greeting .greeting-question {
+  font-weight: var(--css-weight-medium);
+}
+
+.nowrap {
+  display: inline !important;
+  white-space: nowrap;
+}
+
 .state-hint {
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: #94a3b8;
-  letter-spacing: 0.01em;
+  text-wrap: balance;
+  color: var(--css-ink-secondary);
+  font-size: 16px;
+  font-weight: var(--css-weight-light);
+  line-height: 25.6px;
   text-align: center;
 }
 
@@ -202,21 +259,20 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  max-width: calc(100% - 24px);
-  padding: 6px 13px;
-  border-radius: 999px;
-  background: rgba(15, 31, 56, 0.9);
-  border: 1px solid rgba(245, 158, 11, 0.3);
-  color: #fde68a;
-  font-size: 0.8rem;
-  font-weight: 500;
-  line-height: 1.2;
+  max-width: 100%;
+  padding: 5px 14px;
+  border-radius: 16px;
+  background: var(--css-action-subtle);
+  color: var(--css-ink);
+  font-size: 16px;
+  font-weight: var(--css-weight-light);
+  line-height: 25.6px;
 }
 
 .status-spinner {
-  width: 14px;
-  height: 14px;
-  color: #f59e0b;
+  width: 16px;
+  height: 16px;
+  color: var(--css-logo);
   flex-shrink: 0;
 }
 
@@ -231,60 +287,60 @@
   min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 6px 16px 12px;
+  padding: 4px 16px 56px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   scrollbar-width: none;
-  /* cards that do not fit fade out above the captions instead of being cut by a hard edge */
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  /* Cards that do not fit fade out above the captions instead of being cut by a hard edge. The
+     bottom padding is as long as the fade, so the last card can be scrolled fully clear of it. */
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent);
 }
 
 .cards-scroll::-webkit-scrollbar {
   display: none;
 }
 
-/* Single-element AI legal notice: centered below orb during intro, then animates down to bottom */
+/* AI notice: one element that sits centred below the orb during the intro and then moves down */
 .legal-notice {
   position: absolute;
   left: 50%;
   z-index: 12;
   pointer-events: none;
   text-align: center;
-  animation: noticeFadeIn 320ms ease-out;
+  animation: quietReveal var(--css-duration) var(--css-ease);
   transition:
-    top 900ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 900ms cubic-bezier(0.22, 1, 0.36, 1),
-    font-size 900ms cubic-bezier(0.22, 1, 0.36, 1),
-    line-height 900ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    top 900ms var(--css-ease),
+    transform 900ms var(--css-ease),
+    width 900ms var(--css-ease),
+    font-size 900ms var(--css-ease),
+    line-height 900ms var(--css-ease),
+    color 900ms var(--css-ease);
 }
 
 .legal-notice.is-centered {
-  top: calc(38% + min(23vw, 100px));
+  top: calc(var(--orb-center) + var(--orb-text-offset));
   transform: translate(-50%, 0);
-  width: 82%;
-  font-size: 1.25rem;
-  line-height: 1.4;
-  font-weight: 500;
-  color: #f1f5f9;
-  letter-spacing: -0.01em;
+  width: calc(100% - 2 * var(--css-screen-inset));
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: var(--css-weight-light);
+  color: var(--css-ink);
+  text-wrap: balance;
 }
 
 .legal-notice.is-docked {
   top: calc(100% - max(10px, env(safe-area-inset-bottom)));
   transform: translate(-50%, -100%);
-  width: calc(100% - 28px);
-  font-size: 0.66rem;
-  line-height: 1.3;
-  font-weight: 400;
-  color: #64748b;
-  letter-spacing: 0.01em;
+  width: calc(100% - 2 * var(--css-screen-inset));
+  font-size: 12px;
+  line-height: 16.8px;
+  font-weight: var(--css-weight-light);
+  color: var(--css-ink-secondary);
 }
 
-@keyframes noticeFadeIn {
+@keyframes quietReveal {
   from {
     opacity: 0;
   }
@@ -293,14 +349,15 @@
   }
 }
 
-/* Two-line karaoke captions, centred in the lower third of the screen (their middle sits one
-   sixth of the screen height above the bottom edge), above the docked legal notice */
+/* Two caption lines, centred in the lower third of the screen (their middle sits one sixth of
+   the screen height above the bottom edge), above the docked notice. 27 px is half the height
+   of the caption strip. */
 .captions-bar {
   flex: 0 0 auto;
-  padding: 6px 0 max(calc(16.6dvh - 25px), calc(max(10px, env(safe-area-inset-bottom)) + 36px));
+  padding: 6px 0 max(calc(16.6dvh - 27px), calc(max(10px, env(safe-area-inset-bottom)) + 44px));
 }
 
-/* First-visit full-screen Tap to start overlay */
+/* Start screen: white, centred wordmark, the orb with a greeting, one action at the bottom */
 .start-overlay {
   position: absolute;
   inset: 0;
@@ -308,112 +365,115 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding: calc(max(24px, env(safe-area-inset-top)) + 24px) 28px
-    max(16px, env(safe-area-inset-bottom));
-  background: radial-gradient(circle at 50% 35%, rgba(16, 38, 68, 0.98) 0%, rgba(5, 12, 23, 0.99) 70%);
+  padding: calc(var(--bar-top) + 8px) 16px max(16px, env(safe-area-inset-bottom));
+  background: var(--css-paper);
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-.start-content {
-  margin: auto 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 16px;
+.start-overlay:focus-visible {
+  outline-offset: -4px;
 }
 
-.start-orb-ring {
-  width: 128px;
-  height: 128px;
-  border-radius: 50%;
+.start-top {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: transparent;
-  animation: gentlePulse 2.8s ease-in-out infinite;
-  margin-bottom: 6px;
+  width: 100%;
+  min-height: 28px;
 }
 
-.start-orb-core {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(45, 212, 191, 0.95) 0%, rgba(45, 212, 191, 0.9) 50%, rgba(45, 212, 191, 0) 100%);
+.start-logo {
+  display: block;
+  flex: none;
+  width: clamp(104px, 31vw, 134px);
+  height: auto;
+  margin-top: 24px;
 }
 
-@keyframes gentlePulse {
-  0%,
-  100% {
-    transform: scale(0.96);
-    opacity: 0.9;
-  }
-  50% {
-    transform: scale(1.06);
-    opacity: 1;
-  }
+.start-greeting {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--orb-center) + var(--orb-text-offset));
+  padding: 0 var(--css-screen-inset);
 }
 
-.start-title {
-  margin: 0;
-  font-size: 1.55rem;
-  font-weight: 700;
-  color: #f8fafc;
-  letter-spacing: -0.02em;
-}
-
-.start-subtitle {
-  margin: 0;
-  max-width: 280px;
-  font-size: 0.95rem;
-  line-height: 1.45;
-  color: #94a3b8;
-}
-
-.start-cta {
-  margin-top: 14px;
-  display: inline-flex;
+.start-actions {
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: auto;
+}
+
+/* Primary action as on the myCSS login: 48 px high, 4 px corners, left-to-right gradient */
+.start-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 10px;
-  padding: 13px 28px;
-  border-radius: 999px;
-  background: #f59e0b;
-  color: #07111f;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  box-shadow: 0 10px 28px rgba(245, 158, 11, 0.34);
+  width: 100%;
+  height: var(--css-height-action);
+  border-radius: var(--css-radius-control);
+  background: var(--css-gradient-login);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: var(--css-weight-medium);
+  line-height: 22.4px;
 }
 
 .start-spinner {
   width: 18px;
   height: 18px;
-  color: #07111f;
+  color: #ffffff;
 }
 
 .start-disclosure {
-  font-size: 0.68rem;
-  color: #64748b;
+  margin: 0;
+  color: var(--css-ink-secondary);
+  font-size: 12px;
+  line-height: 16.8px;
   text-align: center;
+  text-wrap: balance;
 }
 
-/* Visible microphone problem with a tap-to-retry (errors must not hide in the DEV sheet). */
+/* Visible microphone problem with a tap to retry (errors must not hide in the DEV sheet) */
 .mic-error {
   flex-shrink: 0;
-  align-self: center;
+  align-self: stretch;
   z-index: 9;
-  margin: 4px 16px 6px;
-  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 16px 8px;
+  padding: 12px 16px;
   border: 0;
-  border-radius: 14px;
-  background: rgba(244, 63, 94, 0.16);
-  color: #fecdd3;
+  border-radius: var(--css-radius-card);
+  background: var(--css-error-soft);
+  color: var(--css-ink);
   font: inherit;
-  font-size: 0.82rem;
-  line-height: 1.35;
-  text-align: center;
+  font-size: 14px;
+  line-height: 22.4px;
+  text-align: left;
   cursor: pointer;
+}
+
+.mic-error-action {
+  color: var(--css-error-text);
+  font-weight: var(--css-weight-medium);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-anchor,
+  .legal-notice {
+    transition: none;
+  }
+
+  .greeting,
+  .legal-notice {
+    animation: none;
+  }
 }

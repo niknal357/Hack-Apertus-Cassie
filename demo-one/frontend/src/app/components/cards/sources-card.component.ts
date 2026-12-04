@@ -15,32 +15,42 @@ import { SourcesCard } from '../../models/protocol';
   styles: [
     `
       .sources-row {
+        background: var(--css-paper);
+        border: 1px solid var(--css-border-card);
+        border-radius: var(--css-radius-card);
+        box-shadow: var(--css-shadow-card);
+        padding: 20px;
+        color: var(--css-ink);
+      }
+
+
+      .sources-row {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 6px;
-        padding: 2px 4px;
+        gap: 8px;
       }
 
       .sources-label {
-        font-size: 0.72rem;
-        font-weight: 600;
-        letter-spacing: 0.03em;
-        color: #64748b;
-        margin-right: 2px;
+        flex-basis: 100%;
+        font-size: 14px;
+        line-height: 22.4px;
+        font-weight: var(--css-weight-medium);
+        color: var(--css-ink-secondary);
       }
 
       .source-pill {
         display: inline-flex;
         align-items: center;
-        padding: 2px 9px;
-        border-radius: 999px;
-        background: rgba(148, 163, 184, 0.1);
-        border: 1px solid rgba(148, 163, 184, 0.22);
-        color: #94a3b8;
-        font-size: 0.72rem;
-        font-weight: 600;
-        line-height: 1.35;
+        max-width: 100%;
+        padding: 4px 8px;
+        border-radius: var(--css-radius-control);
+        background: var(--css-action-subtle);
+        color: var(--css-ink);
+        font-size: 14px;
+        line-height: 22.4px;
+        font-weight: var(--css-weight-light);
+        overflow-wrap: anywhere;
       }
     `,
   ],

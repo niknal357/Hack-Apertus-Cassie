@@ -26,62 +26,59 @@ import { CaptionStripState } from '../../models/protocol';
         width: 100%;
       }
 
+      /* Two lines of 18 / 27 px: 54 px high. The upper line is quieter than the lower one. */
       .caption-viewport {
         box-sizing: content-box;
-        height: calc(1.06rem * 1.44 * 2);
-        padding: 0 20px;
+        height: 54px;
+        padding: 0 var(--css-screen-inset);
         overflow: hidden;
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
+        /* Navy at 70 % is exactly the secondary text blue (5:1 on white), so the quieter
+           upper line still passes contrast and the lower line is full navy. */
         -webkit-mask-image: linear-gradient(
           to bottom,
-          rgba(0, 0, 0, 0.24) 0%,
-          rgba(0, 0, 0, 0.56) 42%,
-          rgba(0, 0, 0, 1) 58%,
+          rgba(0, 0, 0, 0.7) 0%,
+          rgba(0, 0, 0, 0.7) 46%,
+          rgba(0, 0, 0, 1) 54%,
           rgba(0, 0, 0, 1) 100%
         );
         mask-image: linear-gradient(
           to bottom,
-          rgba(0, 0, 0, 0.24) 0%,
-          rgba(0, 0, 0, 0.56) 42%,
-          rgba(0, 0, 0, 1) 58%,
+          rgba(0, 0, 0, 0.7) 0%,
+          rgba(0, 0, 0, 0.7) 46%,
+          rgba(0, 0, 0, 1) 54%,
           rgba(0, 0, 0, 1) 100%
         );
       }
 
       .caption-inner {
-        font-size: 1.06rem;
-        line-height: 1.44;
-        letter-spacing: -0.005em;
-        word-break: break-word;
+        font-size: 18px;
+        line-height: 27px;
+        font-weight: var(--css-weight-light);
+        text-align: center;
+        overflow-wrap: anywhere;
         will-change: transform;
       }
 
-      .caption-user {
-        color: rgba(186, 230, 253, 0.72);
-        font-weight: 400;
+      .caption-user,
+      .caption-word {
+        color: var(--css-ink);
       }
 
       .caption-word {
-        color: rgba(226, 232, 240, 0.56);
-        font-weight: 400;
-        transition: color 110ms ease;
+        text-decoration: underline 2px transparent;
+        text-underline-offset: 5px;
+        transition: text-decoration-color 110ms ease;
         animation: wordFadeIn 100ms ease-out;
       }
 
-      .caption-word.layer-fast {
-        color: rgba(253, 230, 138, 0.54);
-      }
-
+      /* The word being spoken: a little heavier with a cyan underline. A text stroke instead of
+         a heavier font weight keeps the word's width, so the line does not shift while it is read. */
       .caption-word.is-active {
-        color: #fbbf24;
-        font-weight: 600;
-      }
-
-      .caption-word.layer-fast.is-active {
-        color: #fde047;
-        font-weight: 600;
+        -webkit-text-stroke: 0.4px currentColor;
+        text-decoration-color: var(--css-logo);
       }
 
       @keyframes wordFadeIn {

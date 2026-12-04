@@ -42,7 +42,12 @@ import { VoiceSessionService } from '../../services/voice-session.service';
                 {{ session.connected() ? 'WS verbunden' : 'Offline (reconnecting)' }}
               </span>
             </div>
-            <ion-button fill="clear" size="small" class="close-btn" (click)="closed.emit()">
+            <ion-button
+              fill="clear"
+              class="close-btn"
+              aria-label="Close"
+              (click)="closed.emit()"
+            >
               <ion-icon name="close-outline" slot="icon-only"></ion-icon>
             </ion-button>
           </div>
@@ -88,7 +93,7 @@ import { VoiceSessionService } from '../../services/voice-session.service';
                 name="devText"
                 [ngModel]="draftText()"
                 (ngModelChange)="draftText.set($event)"
-                placeholder="z. B. Meine Rechnung ist 1240 Franken..."
+                placeholder="Frage eintippen"
                 autocomplete="off"
               />
               <ion-button
@@ -145,8 +150,6 @@ import { VoiceSessionService } from '../../services/voice-session.service';
           <div class="actions">
             <ion-button
               expand="block"
-              fill="outline"
-              color="warning"
               class="reset-btn"
               (click)="onReset()"
             >
@@ -166,54 +169,91 @@ import { VoiceSessionService } from '../../services/voice-session.service';
     `
       .sheet-body {
         height: 100%;
-        padding: 18px 18px calc(24px + env(safe-area-inset-bottom));
-        background: #0b182b;
-        color: #f1f5f9;
+        padding: 12px var(--css-screen-inset)
+          calc(var(--css-screen-inset) + env(safe-area-inset-bottom));
+        background: var(--css-paper);
+        color: var(--css-ink);
+        font-family: var(--css-font);
+        font-weight: var(--css-weight-light);
         overflow-y: auto;
         display: flex;
         flex-direction: column;
-        gap: 18px;
+        gap: 16px;
+        box-sizing: border-box;
       }
 
       .sheet-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
+        gap: 12px;
       }
 
       .sheet-title-group {
         display: flex;
         align-items: center;
-        gap: 10px;
+        flex-wrap: wrap;
+        gap: 8px;
+        min-width: 0;
       }
 
       .sheet-header h2 {
         margin: 0;
-        font-size: 1.05rem;
-        font-weight: 700;
-        letter-spacing: 0.01em;
+        font-size: 18px;
+        line-height: 25.2px;
+        font-weight: var(--css-weight-medium);
+        color: var(--css-ink);
+        letter-spacing: 0;
       }
 
       .conn-pill {
-        font-size: 0.72rem;
-        font-weight: 600;
-        padding: 3px 9px;
-        border-radius: 999px;
-        background: rgba(251, 113, 133, 0.16);
-        color: #fda4af;
-        border: 1px solid rgba(251, 113, 133, 0.3);
+        display: inline-flex;
+        align-items: center;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: var(--css-weight-medium);
+        padding: 3px 10px;
+        border-radius: 10px;
+        border: none;
+        background: var(--css-error-soft);
+        color: var(--css-error-text);
+        letter-spacing: 0;
+        white-space: nowrap;
       }
 
       .conn-pill.online {
-        background: rgba(16, 185, 129, 0.16);
-        color: #6ee7b7;
-        border-color: rgba(16, 185, 129, 0.32);
+        background: var(--css-success-soft);
+        color: var(--css-success);
       }
 
       .close-btn {
-        --color: #94a3b8;
+        --color: var(--css-ink);
+        --color-hover: var(--css-interactive);
+        --color-activated: var(--css-ink);
+        --color-focused: var(--css-ink);
+        --background-hover: var(--css-action-subtle);
+        --background-hover-opacity: 1;
+        --background-activated: var(--css-action-subtle-hover);
+        --background-activated-opacity: 1;
+        --background-focused: var(--css-action-subtle);
+        --background-focused-opacity: 1;
+        --border-radius: var(--css-radius-control);
+        --padding-top: 0;
+        --padding-bottom: 0;
+        --padding-start: 0;
+        --padding-end: 0;
+        --transition: background-color var(--css-duration-fast) var(--css-ease),
+          color var(--css-duration-fast) var(--css-ease);
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
         margin: 0;
+        flex-shrink: 0;
+      }
+
+      .close-btn ion-icon {
+        font-size: 24px;
       }
 
       .section {
@@ -223,27 +263,96 @@ import { VoiceSessionService } from '../../services/voice-session.service';
       }
 
       .section-label {
-        font-size: 0.74rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: #94a3b8;
+        font-size: 14px;
+        line-height: 22.4px;
+        font-weight: var(--css-weight-medium);
+        color: var(--css-ink-secondary);
+        text-transform: none;
+        letter-spacing: 0;
       }
 
       .mode-segment {
-        --background: rgba(255, 255, 255, 0.06);
-        border-radius: 12px;
-        padding: 3px;
+        --background: var(--css-action-subtle);
+        background: var(--css-action-subtle);
+        border-radius: var(--css-radius-control);
+        height: auto;
+        min-height: var(--css-height-action);
+        padding: 4px;
+        box-sizing: border-box;
+        grid-auto-columns: 1fr;
       }
 
       ion-segment-button {
-        --color: #94a3b8;
-        --color-checked: #07111f;
-        --indicator-color: #f59e0b;
-        --border-radius: 9px;
-        font-size: 0.8rem;
-        font-weight: 600;
-        min-height: 36px;
+        --color: var(--css-ink-secondary);
+        --color-hover: var(--css-ink);
+        --color-checked: var(--css-ink);
+        --color-focused: var(--css-ink);
+        --background: transparent;
+        --background-checked: transparent;
+        --background-hover: transparent;
+        --background-hover-opacity: 0;
+        --background-focused: transparent;
+        --background-focused-opacity: 0;
+        --indicator-color: var(--css-paper);
+        --indicator-height: 100%;
+        --indicator-box-shadow: var(--css-shadow-card);
+        --indicator-transition: transform var(--css-duration-fast) var(--css-ease);
+        --border-radius: var(--css-radius-control);
+        --border-width: 0;
+        --border-color: transparent;
+        --padding-top: 0;
+        --padding-bottom: 0;
+        --padding-start: 8px;
+        --padding-end: 8px;
+        --transition: color var(--css-duration-fast) var(--css-ease);
+        margin: 0;
+        min-width: 0;
+        min-height: 0;
+        height: 100%;
+        font-family: inherit;
+        font-size: 14px;
+        line-height: 1.25;
+        font-weight: var(--css-weight-light);
+        text-transform: none;
+        letter-spacing: 0;
+      }
+
+      ion-segment-button.segment-button-checked {
+        font-weight: var(--css-weight-medium);
+      }
+
+      ion-segment-button::part(native) {
+        text-transform: none;
+        letter-spacing: 0;
+      }
+
+      ion-segment-button:hover::part(native) {
+        opacity: 1;
+      }
+
+      ion-segment-button::part(indicator) {
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 0;
+      }
+
+      ion-segment-button::part(indicator-background) {
+        border-radius: var(--css-radius-control);
+        background: var(--css-paper);
+        border: 1px solid var(--css-border-input);
+        box-shadow: var(--css-shadow-card);
+        box-sizing: border-box;
+      }
+
+      ion-segment-button ion-label {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.25;
+        white-space: normal;
+        text-transform: none;
+        letter-spacing: 0;
       }
 
       .text-form {
@@ -255,98 +364,199 @@ import { VoiceSessionService } from '../../services/voice-session.service';
       .text-input {
         flex: 1;
         min-width: 0;
-        height: 44px;
-        padding: 0 14px;
-        border-radius: 12px;
-        border: 1px solid rgba(148, 163, 184, 0.24);
-        background: rgba(7, 17, 31, 0.85);
-        color: #f8fafc;
-        font-size: 0.92rem;
+        height: var(--css-height-action);
+        padding: 0 16px;
+        box-sizing: border-box;
+        border-radius: var(--css-radius-control);
+        border: 1px solid var(--css-border-input);
+        background: var(--css-paper);
+        color: var(--css-ink);
+        font-family: inherit;
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: var(--css-weight-light);
+        outline: none;
+        transition:
+          border-color var(--css-duration-fast) var(--css-ease),
+          box-shadow var(--css-duration-fast) var(--css-ease);
+      }
+
+      .text-input::placeholder {
+        color: var(--css-ink-secondary);
+        opacity: 1;
+      }
+
+      .text-input:focus,
+      .text-input:focus-visible {
+        border-color: var(--css-ink);
+        box-shadow: inset 0 0 0 1px var(--css-ink);
         outline: none;
       }
 
-      .text-input:focus {
-        border-color: #f59e0b;
+      .send-btn {
+        --background: var(--css-gradient-login);
+        --background-hover: var(--css-ink);
+        --background-hover-opacity: 1;
+        --background-activated: var(--css-ink);
+        --background-activated-opacity: 1;
+        --background-focused: var(--css-ink);
+        --background-focused-opacity: 0.2;
+        --color: var(--css-paper);
+        --color-hover: var(--css-paper);
+        --color-activated: var(--css-paper);
+        --color-focused: var(--css-paper);
+        --border-radius: var(--css-radius-control);
+        --box-shadow: none;
+        --padding-top: 0;
+        --padding-bottom: 0;
+        --padding-start: 0;
+        --padding-end: 0;
+        --transition: opacity var(--css-duration-fast) var(--css-ease);
+        width: var(--css-height-action);
+        height: var(--css-height-action);
+        min-width: var(--css-height-action);
+        min-height: var(--css-height-action);
+        margin: 0;
+        flex-shrink: 0;
       }
 
-      .send-btn {
-        --background: #f59e0b;
-        --color: #07111f;
-        --border-radius: 12px;
-        height: 44px;
-        width: 48px;
-        margin: 0;
+      .send-btn::part(native) {
+        background: var(--css-gradient-login);
+        box-shadow: none;
+      }
+
+      .send-btn ion-icon {
+        font-size: 20px;
+      }
+
+      .send-btn[disabled],
+      .send-btn.button-disabled {
+        opacity: 0.65;
       }
 
       .models-grid {
-        background: rgba(7, 17, 31, 0.72);
-        border: 1px solid rgba(148, 163, 184, 0.14);
-        border-radius: 14px;
-        padding: 10px 12px;
         display: flex;
         flex-direction: column;
-        gap: 7px;
       }
 
       .model-row {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
-        gap: 12px;
-        font-size: 0.8rem;
+        gap: var(--css-gap);
+        padding: 6px 0;
+        border-bottom: 1px solid var(--css-border-card);
+        font-size: 14px;
+        line-height: 22.4px;
+      }
+
+      .model-row:last-child {
+        border-bottom: none;
       }
 
       .model-k {
-        color: #94a3b8;
+        color: var(--css-ink-secondary);
+        font-weight: var(--css-weight-light);
         flex-shrink: 0;
       }
 
       .model-v {
-        color: #e2e8f0;
+        color: var(--css-ink);
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.76rem;
+        font-size: 14px;
+        line-height: 22.4px;
+        font-weight: var(--css-weight-light);
         text-align: right;
-        word-break: break-all;
+        overflow-wrap: anywhere;
       }
 
       .muted-note {
         margin: 0;
-        font-size: 0.84rem;
-        color: #64748b;
+        font-size: 14px;
+        line-height: 22.4px;
+        color: var(--css-ink-secondary);
       }
 
       .error-label {
-        color: #fda4af;
+        color: var(--css-error);
       }
 
       .error-box {
-        background: rgba(244, 63, 94, 0.14);
-        border: 1px solid rgba(244, 63, 94, 0.35);
-        border-radius: 12px;
-        padding: 10px 12px;
-        font-size: 0.82rem;
-        line-height: 1.4;
-        color: #fecdd3;
+        background: var(--css-error-soft);
+        border: none;
+        border-radius: var(--css-radius-card);
+        padding: 12px 16px;
+        font-size: 14px;
+        line-height: 22.4px;
+        font-weight: var(--css-weight-light);
+        color: var(--css-ink);
         word-break: break-word;
       }
 
       .actions {
         margin-top: auto;
-        padding-top: 4px;
+        display: flex;
+        flex-direction: column;
+        gap: var(--css-gap);
       }
 
       .reset-btn {
-        --border-radius: 14px;
-        font-weight: 600;
+        --background: var(--css-action-subtle);
+        --background-hover: var(--css-action-subtle-hover);
+        --background-hover-opacity: 1;
+        --background-activated: var(--css-action-subtle-hover);
+        --background-activated-opacity: 1;
+        --background-focused: var(--css-action-subtle-hover);
+        --background-focused-opacity: 1;
+        --color: var(--css-ink);
+        --color-hover: var(--css-ink);
+        --color-activated: var(--css-ink);
+        --color-focused: var(--css-ink);
+        --border-radius: var(--css-radius-control);
+        --border-width: 0;
+        --box-shadow: none;
+        --padding-top: 0;
+        --padding-bottom: 0;
+        --padding-start: var(--css-screen-inset);
+        --padding-end: var(--css-screen-inset);
+        --transition: background-color var(--css-duration-fast) var(--css-ease),
+          opacity var(--css-duration-fast) var(--css-ease);
+        height: var(--css-height-action);
+        min-height: var(--css-height-action);
+        margin: 0;
+        font-size: 14px;
+        line-height: 22.4px;
+        font-weight: var(--css-weight-medium);
+        text-transform: none;
+        letter-spacing: 0;
+      }
+
+      .reset-btn::part(native) {
+        line-height: 22.4px;
+        text-transform: none;
+        letter-spacing: 0;
+        box-shadow: none;
       }
 
       .dev-disclosure {
-        margin-top: 12px;
         text-align: center;
-        font-size: 0.68rem;
-        line-height: 1.35;
-        color: #64748b;
-        letter-spacing: 0.01em;
+        font-size: 12px;
+        line-height: 18px;
+        font-weight: var(--css-weight-light);
+        color: var(--css-ink-secondary);
+        letter-spacing: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .text-input,
+        .close-btn,
+        .send-btn,
+        .reset-btn,
+        ion-segment-button {
+          transition: none;
+          --transition: none;
+          --indicator-transition: none;
+        }
       }
     `,
   ],

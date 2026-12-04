@@ -29,9 +29,29 @@ export class App {
 
   readonly modeLabel = computed(() => (this.session.mode() === 'apertus' ? 'Apertus' : 'Claude'));
 
+  /** The session runs but the link to the server is down. */
+  readonly isOffline = computed(() => this.session.started() && !this.session.connected());
+
+  /** Something is wrong (microphone or link): the orb loses its colour and makes no promise. */
+  readonly hasProblem = computed(() => !!this.session.lastError() || this.isOffline());
+
+  readonly orbMuted = computed(() => this.session.muted() || this.hasProblem());
+
+  /** Idle, unmuted and healthy: the two-line greeting stands in for the one-line hint. */
+  readonly showGreeting = computed(
+    () => !this.session.muted() && !this.hasProblem() && this.session.orbState() === 'idle',
+  );
+
   readonly stateHint = computed(() => {
+    if (this.session.lastError()) {
+      // The banner at the top already says what is wrong and how to retry.
+      return '';
+    }
+    if (this.isOffline()) {
+      return 'Verbindung wird wiederhergestellt…';
+    }
     if (this.session.muted()) {
-      return 'Mikrofon stumm';
+      return 'Mikrofon ist stumm';
     }
     switch (this.session.orbState()) {
       case 'listening':
@@ -39,9 +59,9 @@ export class App {
       case 'thinking':
         return 'Einen Moment…';
       case 'speaking':
-        return 'Spricht… einfach dazwischenreden oder tippen';
+        return 'Zum Unterbrechen sprechen oder tippen';
       default:
-        return 'Bereit — einfach sprechen';
+        return 'Wie kann ich Ihnen helfen?';
     }
   });
 

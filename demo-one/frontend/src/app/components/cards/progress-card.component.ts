@@ -38,65 +38,85 @@ interface NormalizedProgress {
   styles: [
     `
       .progress-card {
-        background: rgba(13, 28, 49, 0.94);
-        border: 1px solid rgba(148, 163, 184, 0.16);
-        border-radius: 20px;
-        padding: 16px 18px;
+        background: var(--css-paper);
+        border: 1px solid var(--css-border-card);
+        border-radius: var(--css-radius-card);
+        box-shadow: var(--css-shadow-card);
+        padding: 20px;
+        color: var(--css-ink);
       }
 
       .card-title {
-        margin: 0 0 12px;
-        font-size: 0.85rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: #94a3b8;
+        margin: 0 0 16px;
+        font-size: 18px;
+        line-height: 25.2px;
+        font-weight: var(--css-weight-medium);
+        color: var(--css-ink);
+        overflow-wrap: anywhere;
       }
 
       .meters {
         display: flex;
         flex-direction: column;
-        gap: 14px;
+        gap: 24px;
       }
 
       .meter-head {
         display: flex;
         justify-content: space-between;
-        align-items: baseline;
-        gap: 10px;
-        margin-bottom: 7px;
+        align-items: flex-end;
+        gap: 16px;
+        margin-bottom: 8px;
       }
 
       .meter-label {
-        font-size: 0.92rem;
-        color: #e2e8f0;
-        font-weight: 500;
+        min-width: 0;
+        font-size: 16px;
+        line-height: 25.6px;
+        font-weight: var(--css-weight-light);
+        color: var(--css-ink);
+        overflow-wrap: anywhere;
       }
 
       .meter-nums {
-        font-size: 0.86rem;
-        color: #f8fafc;
+        flex-shrink: 0;
+        white-space: nowrap;
         font-variant-numeric: tabular-nums;
       }
 
+      .meter-nums strong {
+        font-size: 16px;
+        line-height: 25.6px;
+        font-weight: var(--css-weight-medium);
+        color: var(--css-ink);
+      }
+
       .meter-max {
-        color: #94a3b8;
-        font-weight: 400;
+        font-size: 14px;
+        line-height: 22.4px;
+        font-weight: var(--css-weight-light);
+        color: var(--css-ink-secondary);
       }
 
       .track {
         width: 100%;
-        height: 10px;
-        border-radius: 999px;
-        background: rgba(148, 163, 184, 0.16);
+        height: 8px;
+        border-radius: var(--css-radius-control);
+        background: var(--css-data-track);
         overflow: hidden;
       }
 
       .fill {
         height: 100%;
-        border-radius: 999px;
-        background: linear-gradient(90deg, #f59e0b, #fb923c);
-        transition: width 650ms cubic-bezier(0.22, 1, 0.36, 1);
+        border-radius: var(--css-radius-control);
+        background: var(--css-interactive);
+        transition: width var(--css-duration-slow) var(--css-ease);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .fill {
+          transition: none;
+        }
       }
     `,
   ],

@@ -36,19 +36,21 @@ import { ComparisonCard } from '../../models/protocol';
   styles: [
     `
       .comparison-card {
-        background: rgba(13, 28, 49, 0.94);
-        border: 1px solid rgba(148, 163, 184, 0.16);
-        border-radius: 20px;
-        padding: 16px 16px 14px;
+        background: var(--css-paper);
+        border: 1px solid var(--css-border-card);
+        border-radius: var(--css-radius-card);
+        box-shadow: var(--css-shadow-card);
+        padding: 20px;
+        color: var(--css-ink);
       }
 
       .card-title {
-        margin: 0 0 11px;
-        font-size: 0.85rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: #94a3b8;
+        margin: 0 0 16px;
+        font-size: 18px;
+        line-height: 25.2px;
+        font-weight: var(--css-weight-medium);
+        color: var(--css-ink);
+        overflow-wrap: anywhere;
       }
 
       .table-wrap {
@@ -59,31 +61,45 @@ import { ComparisonCard } from '../../models/protocol';
       table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 0.84rem;
       }
 
       th {
         text-align: left;
-        padding: 7px 8px;
-        color: #94a3b8;
-        font-weight: 600;
-        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-        white-space: nowrap;
+        vertical-align: bottom;
+        padding: 0 8px 8px;
+        font-size: 14px;
+        line-height: 22.4px;
+        font-weight: var(--css-weight-medium);
+        color: var(--css-ink-secondary);
+        border-bottom: 1px solid var(--css-border-card);
+        overflow-wrap: anywhere;
       }
 
       td {
+        vertical-align: top;
         padding: 8px;
-        color: #e2e8f0;
-        border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+        font-size: 16px;
+        line-height: 25.6px;
+        font-weight: var(--css-weight-light);
+        color: var(--css-ink);
+        border-bottom: 1px solid var(--css-border-card);
         font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
       }
 
-      tr:last-child td {
+      th:first-child,
+      td:first-child {
+        padding-left: 0;
+      }
+
+      th:last-child,
+      td:last-child {
+        padding-right: 0;
+      }
+
+      tbody tr:last-child td {
         border-bottom: none;
-      }
-
-      tbody tr:nth-child(even) {
-        background: rgba(255, 255, 255, 0.025);
+        padding-bottom: 0;
       }
     `,
   ],

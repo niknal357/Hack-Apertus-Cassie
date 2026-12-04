@@ -3,16 +3,19 @@
     <!-- Top bar floating over the stage -->
     <header class="top-bar">
       <div class="top-left">
-        <span class="mode-badge" [class.apertus]="session.mode() === 'apertus'">
-          <span class="mode-dot"></span>
-          {{ modeLabel() }}
-        </span>
-        @if (session.started() && !session.connected()) {
-          <span class="offline-hint">offline</span>
-        }
+        <img class="brand-logo" src="brand/css-logo.svg" alt="CSS" width="64" height="27" />
       </div>
 
       <div class="top-right">
+        <!-- Developer label: which engine answers. It turns into "offline" when the link drops. -->
+        <span
+          class="mode-badge"
+          [class.apertus]="session.mode() === 'apertus'"
+          [class.is-offline]="isOffline()"
+        >
+          <span class="mode-dot"></span>
+          {{ isOffline() ? 'offline' : modeLabel() }}
+        </span>
         <button
           type="button"
           class="mic-btn"
@@ -23,26 +26,28 @@
           <ion-icon [name]="session.muted() ? 'mic-off-outline' : 'mic-outline'"></ion-icon>
         </button>
 
-        <button type="button" class="dev-btn" (click)="openDev()">
-          DEV
-        </button>
+        <button type="button" class="dev-btn" (click)="openDev()">DEV</button>
       </div>
     </header>
 
-    <!-- Animated orb: centered big when no cards, tiny in top bar left of mic/DEV when cards exist -->
+    <!-- Orb: large and centred when no cards are shown, small in the top bar left of the
+         microphone button when cards fill the stage. It also shows through the start screen. -->
     <div class="orb-anchor" [class.compact]="session.hasCards()">
       <app-voice-orb
         [state]="session.orbState()"
         [compact]="session.hasCards()"
-        [muted]="session.muted()"
+        [muted]="orbMuted()"
         [getLevel]="levelProvider"
       />
     </div>
 
-    <!-- Main stage: takes all remaining height above the 2-line caption strip -->
+    <!-- Main stage: takes all remaining height above the two-line caption strip -->
     <main class="stage" [class.has-cards]="session.hasCards()" (click)="onStageTap()">
       @if (session.lastError(); as micError) {
-        <button type="button" class="mic-error" (click)="onToggleMute()">{{ micError }}</button>
+        <button type="button" class="mic-error" (click)="onToggleMute()">
+          <span>{{ micError }}</span>
+          <span class="mic-error-action">Erneut versuchen</span>
+        </button>
       }
 
       @if (session.hasCards()) {
@@ -54,7 +59,7 @@
       }
     </main>
 
-    <!-- Status chip and state hint under the big centered orb (hidden while cards are shown) -->
+    <!-- Status chip and state hint under the large orb (hidden while cards are shown) -->
     @if (!session.hasCards()) {
       <div class="orb-below">
         @if (session.statusText(); as status) {
@@ -63,12 +68,19 @@
             <span class="status-text">{{ status }}</span>
           </div>
         } @else if (session.introPhase() !== 'centered') {
-          <div class="state-hint">{{ stateHint() }}</div>
+          @if (showGreeting()) {
+            <p class="greeting">
+              <span>Ich bin bereit.</span>
+              <span class="greeting-question">Wie kann ich Ihnen helfen?</span>
+            </p>
+          } @else if (stateHint(); as hint) {
+            <div class="state-hint">{{ hint }}</div>
+          }
         }
       </div>
     }
 
-    <!-- Single-element AI legal notice: centered under big orb during intro, then docks at bottom -->
+    <!-- AI notice: centred under the large orb during the spoken intro, then docked at the bottom -->
     @if (session.introPhase() !== 'idle') {
       <div
         class="legal-notice"
@@ -79,43 +91,46 @@
       </div>
     }
 
-    <!-- Two-line karaoke caption strip above the docked legal notice -->
+    <!-- Two-line caption strip above the docked notice -->
     <section class="captions-bar" aria-label="Untertitel">
       <app-caption-strip [state]="session.captionState()" />
     </section>
 
-    <!-- First-visit full-screen Tap to start overlay -->
+    <!-- Start screen: the whole surface starts the session (the microphone must be requested
+         inside this tap) -->
     @if (!session.started()) {
       <div
         class="start-overlay"
         role="button"
         tabindex="0"
+        aria-label="Gespräch starten"
         (click)="onTapStart()"
         (keydown.enter)="onTapStart()"
         (keydown.space)="onTapStart()"
       >
-        <div class="start-content">
-          <div class="start-orb-ring">
-            <div class="start-orb-core"></div>
-          </div>
+        <div class="start-top">
+          <span class="proto-badge">Hackathon-Prototyp · kein CSS-Service</span>
+        </div>
 
-          <h1 class="start-title">CSS Sprachassistent</h1>
-          <p class="start-subtitle">
-            Freihändiger Assistent für Fragen zu Franchise, Selbstbehalt und Leistungen.
-          </p>
+        <img class="start-logo" src="brand/css-logo.svg" alt="CSS" width="134" height="56" />
 
+        <p class="greeting start-greeting">
+          <span>Grüezi, ich bin der <span class="nowrap">KI-Assistent</span> von CSS.</span>
+          <span class="greeting-question">Wie kann ich Ihnen helfen?</span>
+        </p>
+
+        <div class="start-actions">
           <div class="start-cta">
             @if (session.starting()) {
               <ion-spinner name="crescent" class="start-spinner"></ion-spinner>
-              <span>Startet Mikrofon…</span>
+              <span>Mikrofon wird gestartet…</span>
             } @else {
-              <span>Tap to start</span>
+              <span>Gespräch starten</span>
             }
           </div>
-        </div>
-
-        <div class="start-disclosure">
-          Voice &amp; transcription: ElevenLabs (closed cloud API, development only)
+          <p class="start-disclosure">
+            Stimme und Transkription: ElevenLabs (geschlossene Cloud-API, nur für die Entwicklung)
+          </p>
         </div>
       </div>
     }

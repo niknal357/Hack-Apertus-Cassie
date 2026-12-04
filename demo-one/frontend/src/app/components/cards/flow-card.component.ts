@@ -20,10 +20,10 @@ interface NormalizedFlowNode {
           <div class="flow-node" [class]="node.kindClass">
             <span class="node-accent"></span>
             <div class="node-content">
+              <div class="node-label" [class.label-only]="!node.value">{{ node.label }}</div>
               @if (node.value) {
                 <div class="node-value">{{ node.value }}</div>
               }
-              <div class="node-label" [class.label-only]="!node.value">{{ node.label }}</div>
             </div>
           </div>
           @if (!last) {
@@ -46,20 +46,21 @@ interface NormalizedFlowNode {
   styles: [
     `
       .flow-card {
-        background: linear-gradient(160deg, rgba(16, 35, 62, 0.96), rgba(10, 22, 41, 0.98));
-        border: 1px solid rgba(148, 163, 184, 0.18);
-        border-radius: 22px;
-        padding: 16px 18px 18px;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        background: var(--css-paper);
+        border: 1px solid var(--css-border-card);
+        border-radius: var(--css-radius-card);
+        box-shadow: var(--css-shadow-card);
+        padding: 20px;
+        color: var(--css-ink);
       }
 
       .card-title {
-        margin: 0 0 12px;
-        font-size: 0.85rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: #94a3b8;
+        margin: 0 0 16px;
+        font-size: 18px;
+        line-height: 25.2px;
+        font-weight: var(--css-weight-medium);
+        color: var(--css-ink);
+        overflow-wrap: anywhere;
       }
 
       .flow-pipeline {
@@ -69,95 +70,76 @@ interface NormalizedFlowNode {
         gap: 4px;
       }
 
+      /* One row per step: accent, label on the left, amount on the right */
       .flow-node {
         display: flex;
-        align-items: center;
+        align-items: stretch;
         gap: 12px;
-        border-radius: 15px;
-        padding: 12px 14px;
-        border: 1px solid rgba(56, 189, 248, 0.35);
-        background: rgba(56, 189, 248, 0.1);
+        padding: 12px 16px 12px 12px;
+        background: var(--css-navy-5);
+        border-radius: var(--css-radius-control);
       }
 
       .node-accent {
-        width: 5px;
-        align-self: stretch;
-        border-radius: 999px;
+        width: 4px;
+        border-radius: var(--css-radius-control);
         flex-shrink: 0;
-        background: #38bdf8;
+        background: var(--css-data-other);
       }
 
       .node-content {
+        flex: 1;
         display: flex;
-        flex-direction: column;
-        gap: 2px;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
         min-width: 0;
       }
 
       .node-value {
-        font-size: 1.32rem;
-        font-weight: 700;
-        line-height: 1.18;
-        letter-spacing: -0.015em;
-        color: #f8fafc;
+        flex-shrink: 0;
+        font-size: 18px;
+        line-height: 25.6px;
+        font-weight: var(--css-weight-medium);
+        color: var(--css-ink);
         font-variant-numeric: tabular-nums;
+        white-space: nowrap;
       }
 
       .node-label {
-        font-size: 0.78rem;
-        font-weight: 500;
-        color: #cbd5e1;
-        line-height: 1.25;
+        font-size: 16px;
+        line-height: 25.6px;
+        font-weight: var(--css-weight-light);
+        color: var(--css-ink);
+        overflow-wrap: anywhere;
       }
 
       .node-label.label-only {
-        font-size: 1.05rem;
-        font-weight: 600;
-        color: #f8fafc;
-      }
-
-      .flow-node.kind-franchise {
-        background: rgba(245, 158, 11, 0.13);
-        border-color: rgba(245, 158, 11, 0.42);
+        font-weight: var(--css-weight-medium);
       }
 
       .flow-node.kind-franchise .node-accent {
-        background: #f59e0b;
-      }
-
-      .flow-node.kind-copay {
-        background: rgba(251, 113, 133, 0.13);
-        border-color: rgba(251, 113, 133, 0.42);
+        background: var(--css-data-franchise);
       }
 
       .flow-node.kind-copay .node-accent {
-        background: #fb7185;
-      }
-
-      .flow-node.kind-insurer {
-        background: rgba(16, 185, 129, 0.13);
-        border-color: rgba(16, 185, 129, 0.42);
+        background: var(--css-data-copay);
       }
 
       .flow-node.kind-insurer .node-accent {
-        background: #10b981;
-      }
-
-      .flow-node.kind-other {
-        background: rgba(56, 189, 248, 0.12);
-        border-color: rgba(56, 189, 248, 0.38);
+        background: var(--css-data-insurer);
       }
 
       .flow-node.kind-other .node-accent {
-        background: #38bdf8;
+        background: var(--css-data-other);
       }
 
       .flow-arrow {
         display: flex;
         justify-content: center;
         align-items: center;
-        height: 20px;
-        color: #64748b;
+        height: 24px;
+        color: var(--css-ink-muted);
       }
     `,
   ],

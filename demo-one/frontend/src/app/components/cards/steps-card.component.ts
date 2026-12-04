@@ -27,19 +27,21 @@ import { StepsCard } from '../../models/protocol';
   styles: [
     `
       .steps-card {
-        background: rgba(13, 28, 49, 0.94);
-        border: 1px solid rgba(148, 163, 184, 0.16);
-        border-radius: 20px;
-        padding: 16px 18px;
+        background: var(--css-paper);
+        border: 1px solid var(--css-border-card);
+        border-radius: var(--css-radius-card);
+        box-shadow: var(--css-shadow-card);
+        padding: 20px;
+        color: var(--css-ink);
       }
 
       .card-title {
-        margin: 0 0 13px;
-        font-size: 0.85rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: #94a3b8;
+        margin: 0 0 16px;
+        font-size: 18px;
+        line-height: 25.2px;
+        font-weight: var(--css-weight-medium);
+        color: var(--css-ink);
+        overflow-wrap: anywhere;
       }
 
       .steps-list {
@@ -48,29 +50,40 @@ import { StepsCard } from '../../models/protocol';
         padding: 0;
         display: flex;
         flex-direction: column;
-        gap: 12px;
       }
 
       .step-item {
         display: flex;
         align-items: flex-start;
-        gap: 12px;
+        gap: 16px;
+        padding: 16px 0;
+        border-top: 1px solid var(--css-border-card);
+      }
+
+      .step-item:first-child {
+        border-top: none;
+        padding-top: 0;
+      }
+
+      .step-item:last-child {
+        padding-bottom: 0;
       }
 
       .step-num {
         width: 24px;
         height: 24px;
+        margin-top: 1px;
         border-radius: 50%;
-        background: rgba(245, 158, 11, 0.18);
-        border: 1px solid rgba(245, 158, 11, 0.45);
-        color: #fbbf24;
-        font-size: 0.78rem;
-        font-weight: 700;
+        background: var(--css-ink);
+        color: var(--css-paper);
+        font-size: 14px;
+        line-height: 1;
+        font-weight: var(--css-weight-medium);
+        font-variant-numeric: tabular-nums;
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        margin-top: 1px;
       }
 
       .step-content {
@@ -79,17 +92,20 @@ import { StepsCard } from '../../models/protocol';
       }
 
       .step-title {
-        font-size: 0.94rem;
-        font-weight: 600;
-        color: #f1f5f9;
-        line-height: 1.3;
+        font-size: 16px;
+        line-height: 25.6px;
+        font-weight: var(--css-weight-medium);
+        color: var(--css-ink);
+        overflow-wrap: anywhere;
       }
 
       .step-text {
-        margin: 3px 0 0;
-        font-size: 0.84rem;
-        color: #94a3b8;
-        line-height: 1.4;
+        margin: 4px 0 0;
+        font-size: 14px;
+        line-height: 22.4px;
+        font-weight: var(--css-weight-light);
+        color: var(--css-ink-secondary);
+        overflow-wrap: anywhere;
       }
     `,
   ],
