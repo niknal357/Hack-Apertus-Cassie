@@ -218,6 +218,11 @@ CALC: dict[str, dict[str, str]] = {
         "fr": "Mais la quote-part est plafonnée à {cap} francs par an. Vous ne payez donc plus que {copay} francs de quote-part.",
         "en": "But the co-payment is capped at {cap} francs per year. So you pay only {copay} francs of co-payment.",
     },
+    "hospital_exempt": {
+        "de": "Ich nehme an, dass Sie in Ausbildung und höchstens 25 Jahre alt sind. Dann entfällt der Spitalbeitrag.",
+        "fr": "Je suppose que vous êtes en formation et avez au plus 25 ans. Dans ce cas, la contribution hospitalière ne s’applique pas.",
+        "en": "I’m assuming you are in education and aged 25 or younger. In that case, you pay no daily hospital contribution.",
+    },
     "hospital": {
         "de": "Dazu kommt der Spitalbeitrag von 15 Franken pro Tag, das sind {hospital} Franken.",
         "fr": "S'y ajoute la contribution hospitalière de 15 francs par jour, soit {hospital} francs.",
@@ -258,6 +263,21 @@ CALC: dict[str, dict[str, str]] = {
 # ------------------------------------------------------------------ clarifying questions
 
 CLARIFY: dict[str, dict[str, str]] = {
+    "invalid_franchise": {
+        "de": "Die gesetzlichen Jahresfranchisen sind {levels} Franken. Welche Franchise steht auf Ihrer Police?",
+        "fr": "Les franchises annuelles prévues par la loi sont de {levels} francs. Laquelle figure sur votre police ?",
+        "en": "The legal annual deductible levels are {levels} francs. Which deductible is on your policy?",
+    },
+    "contradictory_used": {
+        "de": "Der bereits bezahlte Betrag liegt über der Jahresgrenze.",
+        "fr": "Le montant déjà payé dépasse le plafond annuel.",
+        "en": "The amount already paid exceeds the annual limit.",
+    },
+    "ask_copay_used": {
+        "de": "Wie viel Selbstbehalt haben Sie dieses Jahr schon bezahlt?",
+        "fr": "Quel montant de quote-part avez-vous déjà payé cette année ?",
+        "en": "How much co-payment have you already paid this year?",
+    },
     "depends": {
         "de": "Das hängt davon ab, wie viel Sie dieses Jahr schon an Ihre Franchise bezahlt haben.",
         "fr": "Cela dépend de ce que vous avez déjà payé de votre franchise cette année.",
@@ -418,7 +438,8 @@ TOPICS: dict[str, list[tuple[tuple[str, ...], dict[str, str]]]] = {
             "en": "For some medicines the co-payment is 40 percent instead of 10 percent."}),
     ],
     "maternity": [
-        ((r"mutterschaft|maternité|maternity|schwangerschaft|grossesse|pregnan",), {
+        ((r"leistungen bei mutterschaft|prestations de maternité|maternity services",
+          r"keine kostenbeteiligung|weder franchise|keine franchise|pas de participation|no deductible|no cost sharing"), {
             "de": "Auf Leistungen bei Mutterschaft, zum Beispiel Kontrollen und Geburt, zahlen Sie keine Kostenbeteiligung.",
             "fr": "Pour les prestations de maternité, par exemple les contrôles et l'accouchement, vous ne payez pas de participation aux coûts.",
             "en": "For maternity services, such as check-ups and the birth, you pay no cost sharing."}),
@@ -426,7 +447,7 @@ TOPICS: dict[str, list[tuple[tuple[str, ...], dict[str, str]]]] = {
             "de": "Bei Behandlungen bis zum 31. Dezember 2026 gilt das für Krankheit ab der dreizehnten Schwangerschaftswoche bis 8 Wochen nach der Geburt.",
             "fr": "Pour les traitements jusqu'au 31 décembre 2026, cela vaut pour la maladie dès la treizième semaine de grossesse et jusqu'à 8 semaines après l'accouchement.",
             "en": "For treatments until 31 December 2026, this applies to illness from the thirteenth week of pregnancy until 8 weeks after the birth."}),
-        ((r"schwangerschaft|grossesse|pregnan", r"2027", r"\b8\b"), {
+        ((r"ab beginn|dès le début|from the start", r"schwangerschaft|grossesse|pregnan", r"2027", r"\b8\b"), {
             "de": "Bei Behandlungen ab dem 1. Januar 2027 gilt es ab Beginn der Schwangerschaft bis 8 Wochen nach der Geburt.",
             "fr": "Pour les traitements dès le premier janvier 2027, cela vaut dès le début de la grossesse et jusqu'à 8 semaines après l'accouchement.",
             "en": "For treatments from 1 January 2027, it applies from the start of the pregnancy until 8 weeks after the birth."}),

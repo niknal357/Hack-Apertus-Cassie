@@ -14,6 +14,7 @@ from dataclasses import dataclass
 
 ADULT_CAP = 700
 CHILD_CAP = 350
+# fact-F1 and KVV Art. 93: ordinary and optional annual deductible levels.
 ADULT_FRANCHISES = (300, 500, 1000, 1500, 2000, 2500)
 CHILD_FRANCHISES = (0, 100, 200, 300, 400, 500, 600)
 HOSPITAL_DAY = 15
@@ -51,6 +52,7 @@ class Split:
     insurer: int
     assumed_franchise_used: bool  # the caller did not say what was already used
     assumed_copay_used: bool
+    hospital_exempt: bool = False
 
     def amounts(self) -> dict[str, str]:
         """Every amount as it may appear in a sentence."""
@@ -70,6 +72,8 @@ class Split:
             a.append("franchise_used_0")
         if self.assumed_copay_used:
             a.append("copay_used_0")
+        if self.hospital_exempt:
+            a.append("hospital_exempt_education")
         return a
 
     def steps(self) -> list[dict]:
@@ -95,26 +99,39 @@ class Split:
         return steps
 
 
+class UsedAmountError(ValueError):
+    def __init__(self, field: str):
+        self.field = field
+        super().__init__(f"{field} exceeds its annual limit")
+
+
 def split(bill: float, franchise: float, franchise_used: float | None = None, copay_used: float | None = None,
-          cap: float | None = None, child: bool = False, hospital_days: int = 0) -> Split:
+          cap: float | None = None, child: bool = False, hospital_days: int = 0, hospital_exempt: bool = False) -> Split:
     """All inputs in CHF. `None` for the used amounts means "not stated", calculated as 0 and flagged."""
     b, f = rappen(bill), rappen(franchise)
     if b < 0 or f < 0:
         raise ValueError("negative amount")
-    fu = min(max(0, rappen(franchise_used or 0)), f)
+    fu = max(0, rappen(franchise_used or 0))
     cap_rp = rappen(cap if cap is not None else (CHILD_CAP if child else ADULT_CAP))
-    cu = min(max(0, rappen(copay_used or 0)), cap_rp)
+    cu = max(0, rappen(copay_used or 0))
+    # fact-F1 and fact-F3: neither annual balance can have used more than its limit.
+    if fu > f:
+        raise UsedAmountError("franchise_used")
+    if cu > cap_rp:
+        raise UsedAmountError("copay_used")
     f_open = max(0, f - fu)
     f_part = min(b, f_open)
     rest = b - f_part
     co_raw = (rest + 5) // 10  # 10 %, half a Rappen rounds up
     co = min(co_raw, max(0, cap_rp - cu))
-    days = max(0, int(hospital_days)) if not child else 0
+    # fact-F6 (KVV Art. 104): children and young adults in education pay no daily contribution.
+    days = 0 if child or hospital_exempt else max(0, int(hospital_days))
     hosp = days * HOSPITAL_DAY * 100
     return Split(bill=b, franchise=f, franchise_used=fu, copay_used=cu, cap=cap_rp, franchise_open=f_open,
                  franchise_part=f_part, rest=rest, copay_raw=co_raw, copay=co, capped=co < co_raw,
                  hospital_days=days, hospital=hosp, patient=f_part + co + hosp, insurer=max(0, b - f_part - co - hosp),
-                 assumed_franchise_used=franchise_used is None, assumed_copay_used=copay_used is None)
+                 assumed_franchise_used=franchise_used is None, assumed_copay_used=copay_used is None,
+                 hospital_exempt=hospital_exempt and hospital_days > 0 and not child)
 
 
 def compare(bill: float, child: bool = False, franchise_used: float | None = None,

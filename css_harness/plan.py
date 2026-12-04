@@ -8,7 +8,7 @@ A Plan is everything a turn will emit, except when `writer` is set: then the ses
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 from typing import Any
 
@@ -101,6 +101,30 @@ def _source_line(card: Any, lang: str) -> Sentence | None:
 # ------------------------------------------------------------------ figures
 
 
+@dataclass
+class BillFigures(Figures):
+    hospital_exempt: bool = False
+
+
+_EDUCATION = re.compile(r"\b(?:in (?:der |einer )?ausbildung|studium|student(?:in|en|innen|s)?|studiere|lehre|"
+                        r"lernende[nr]?|[ée]tudiante?s?|[ée]tudes|en formation|apprentie?s?|apprentissage|"
+                        r"apprentice(?:ship)?|in (?:full[- ]time )?(?:education|training)|studying)\b", re.I)
+_NEGATED_EDUCATION = re.compile(r"\b(?:kein(?:e[nr]?)?|nicht(?: mehr)?|pas|plus|no longer|not)"
+                                r"(?: (?:a|an|un|une|im|in|der))*\s+$", re.I)
+_AGE = re.compile(r"\b(\d{1,3})[- ](?:jahre?\b|jährig\w*|ans\b|years?[- ]old\b|yo\b)"
+                  r"|\b(?:ich bin|i am|i['’]m|aged?) (\d{1,3})(?=[.,!?]|$| (?:und|and)\b)", re.I)
+
+
+def _hospital_exempt(text: str, previous: bool) -> bool:
+    education = _EDUCATION.search(text)
+    if education and _NEGATED_EDUCATION.search(text[:education.start()]):
+        return False
+    age = _AGE.search(text)
+    if age and int(age[1] or age[2]) > 25:
+        return False
+    return bool(education) or previous
+
+
 _WHAT_IF = re.compile(r"\b(und|was|aber) (wenn|wänn|falls)\b|\bet si\b|\bwhat if\b|\band if\b|\bund bei\b|stattdessen|au lieu|instead|"
                       r"^\W*(nein|nei|non|no|halt|stopp?|moment|entschuldigung|sorry|pardon)\b|\bsondern\b|\bich meine\b|\bje veux dire\b|"
                       r"\bi mean\b|korrigier|\bmais plutôt\b", re.I)  # a follow-up or a correction keeps the other figures
@@ -118,7 +142,6 @@ def merge_figures(st: State, r: Reading, text: str = "") -> Figures:
     m = _NOT_THAT.search(text)
     if m:
         new, was = (float(m[1]), float(m[2])) if m[1] else (float(m[4]), float(m[3]))
-        from dataclasses import replace
         if was == old.franchise and new != old.franchise:
             r, what_if = replace(r, franchise=new, bill=None if r.bill == new else r.bill), True
         elif was == old.bill and new != old.bill:
@@ -131,37 +154,47 @@ def merge_figures(st: State, r: Reading, text: str = "") -> Figures:
     if what_if and old.example:
         r = _as_example(r)
     base = old if keep_old else Figures()
-    f = Figures(
+    another_bill = bool(guards.ANOTHER_BILL.search(text))
+    same_bill = r.bill is None or (not another_bill and (what_if or (old.bill is None and "bill" in st.open_question)))
+    f = BillFigures(
         bill=r.bill if r.bill is not None else base.bill,
         franchise=r.franchise if r.franchise is not None else base.franchise,
         franchise_used=r.franchise_used if r.franchise_used is not None else base.franchise_used,
         franchise_left=r.franchise_left if r.franchise_left is not None else base.franchise_left,
-        franchise_all_used=r.franchise_all_used or base.franchise_all_used,
+        franchise_all_used=r.franchise_all_used or (base.franchise_all_used and r.franchise_used is None
+                                                    and r.franchise_left is None),
         copay_used=r.copay_used if r.copay_used is not None else base.copay_used,
-        hospital_days=r.hospital_days if r.hospital_days is not None else base.hospital_days,
+        hospital_days=r.hospital_days if r.hospital_days is not None else (base.hospital_days if same_bill else None),
+        hospital_exempt=_hospital_exempt(text, same_bill and isinstance(base, BillFigures) and base.hospital_exempt),
         child=r.child or base.child,
         example=r.example if (r.bill is not None or r.franchise is not None or not keep_old) else base.example,
     )
+    if "franchise" in st.open_question and r.franchise_left is not None and r.franchise is None:
+        # "I meant 750 left" corrects what was previously read as an annual level.
+        f.franchise, f.franchise_used = None, r.franchise_used
     if r.franchise is not None and r.franchise_used is None and not r.franchise_all_used and r.franchise != base.franchise:
         if not st.open_question:
             f.franchise_used, f.franchise_left, f.franchise_all_used = None, r.franchise_left, False
     # a further bill in the same year: the bill calculated before has used up deductible and co-payment
     a = st.after_bill
-    if (a and keep_old and not what_if and r.bill is not None and old.bill is not None and r.franchise_used is None
+    if (a and keep_old and another_bill and r.bill is not None and old.bill is not None and r.franchise_used is None
             and r.franchise_left is None and not r.franchise_all_used and r.copay_used is None
-            and (r.franchise is None or r.franchise == a["franchise"]) and guards.ANOTHER_BILL.search(text)):
+            and (r.franchise is None or r.franchise == a["franchise"])):
         f.franchise, f.franchise_used, f.copay_used = a["franchise"], a["franchise_used"], a["copay_used"]
         f.franchise_left, f.franchise_all_used, f.example = None, False, old.example
+        if old.franchise is None and r.franchise is None:
+            # The previous split may have used only a remaining balance, not an annual level.
+            f.franchise_left = (calc.rappen(f.franchise) - calc.rappen(f.franchise_used)) / 100
+            f.franchise = f.franchise_used = None
     return f
 
 
 def _as_example(r: Reading) -> Reading:
-    from dataclasses import replace
     return replace(r, example=True)
 
 
-def _calc_inputs(f: Figures, st: State) -> tuple[dict | None, list[str], bool]:
-    """-> (arguments for calc.split or None, missing figures, used_profile)."""
+def _calc_inputs(f: Figures, st: State) -> tuple[dict, list[str], bool]:
+    """Return the split arguments, missing figures and whether profile data was used."""
     p = st.profile if not f.example else None
     used_profile = False
     franchise, used, copay_used, cap = f.franchise, f.franchise_used, f.copay_used, None
@@ -169,11 +202,12 @@ def _calc_inputs(f: Figures, st: State) -> tuple[dict | None, list[str], bool]:
     if p is not None:
         if franchise is None:
             franchise, used_profile = float(p.franchise), True
-        if used is None and f.franchise_left is None and not f.franchise_all_used and franchise == float(p.franchise):
-            used, used_profile = float(p.franchise_used), True
-        if copay_used is None:
-            copay_used, used_profile = float(p.copay_used), True
-        cap, child = float(p.copay_cap), child or p.is_child
+        if franchise == p.franchise:
+            if used is None and f.franchise_left is None and not f.franchise_all_used:
+                used, used_profile = float(p.franchise_used), True
+            if copay_used is None:
+                copay_used, used_profile = float(p.copay_used), True
+            cap, child = float(p.copay_cap), child or p.is_child
     missing: list[str] = []
     if f.bill is None:
         missing.append("bill")
@@ -191,10 +225,8 @@ def _calc_inputs(f: Figures, st: State) -> tuple[dict | None, list[str], bool]:
             missing.append("franchise_used")
     elif used is None and not f.example:
         missing.append("franchise_used")
-    if "bill" in missing or "franchise" in missing:
-        return None, missing, used_profile
     args = dict(bill=f.bill, franchise=franchise, franchise_used=used, copay_used=copay_used, cap=cap, child=child,
-                hospital_days=f.hospital_days or 0)
+                hospital_days=f.hospital_days or 0, hospital_exempt=isinstance(f, BillFigures) and f.hospital_exempt)
     return args, missing, used_profile
 
 
@@ -202,7 +234,7 @@ def _calc_inputs(f: Figures, st: State) -> tuple[dict | None, list[str], bool]:
 
 
 def _calc_sentences(s: calc.Split, f: Figures, lang: str, detail: str, used_profile: bool, redo: bool,
-                    cite: tuple[str, ...]) -> list[Sentence]:
+                    cite: tuple[str, ...], hospital_cite: tuple[str, ...]) -> list[Sentence]:
     a = s.amounts()
     out: list[Sentence] = []
 
@@ -241,6 +273,9 @@ def _calc_sentences(s: calc.Split, f: Figures, lang: str, detail: str, used_prof
             add("hospital", True)
     elif s.assumed_franchise_used and s.franchise_open > 0:
         add("assume")
+    if s.hospital_exempt:
+        out.extend(_sents(_t(texts.CALC, "hospital_exempt", lang), source_ids=hospital_cite,
+                          kind="calc.hospital_exempt"))
     add("total")
     out.extend(_fixed("calc_disclaimer", lang))
     if redo and not brief:
@@ -265,10 +300,16 @@ def _calculate(args: dict, f: Figures, st: State, ctx: Ctx, detail: str, used_pr
     rule = ctx.sources.support((texts._FR, texts._SB, texts._P10), ctx.lang) or \
         ctx.sources.support((texts._SB, texts._P10), ctx.lang)
     cite = (rule.id,) if rule is not None else ()
-    sentences = _calc_sentences(s, f, ctx.lang, detail, used_profile, redo, cite)
+    hospital_rule = None
+    if s.hospital_exempt:
+        hospital_rule = ctx.sources.support((r"spital|hospital|hôpital", r"ausbildung|education|formation"), ctx.lang)
+        if hospital_rule is None:
+            return _handover(_fixed("no_source", ctx.lang), "no_source", "calc.no_source", "hospital contribution")
+    hospital_cite = (hospital_rule.id,) if hospital_rule else ()
+    sentences = _calc_sentences(s, f, ctx.lang, detail, used_profile, redo, cite, hospital_cite)
     cards: list[tuple[str, dict]] = [("cost_split", _cost_card(s, ctx.now.year)), ("calc_steps", {"steps": s.steps()})]
-    if rule is not None:
-        cards.append(_sources_card([rule]))
+    if rule or hospital_rule:
+        cards.append(_sources_card([rule, hospital_rule]))
     allowed = {checker.norm(v) for v in s.amounts().values()} | {"15"}
     card = cards[0][1]
     after = {"franchise": card["inputs"]["franchise"],
@@ -296,10 +337,30 @@ def _clarify(f: Figures, missing: list[str], st: State, ctx: Ctx, r: Reading) ->
                 substantive=False)
 
 
+def _correct_figure(f: Figures, ctx: Ctx, field: str, *, levels: tuple[int, ...] = ()) -> Plan:
+    key = "invalid_franchise" if levels else "contradictory_used"
+    citations = []
+    if levels:
+        # bag-legal-deductible-levels, KVV Art. 93 and 103: an insurer may offer fewer levels.
+        level_text = ", ".join(map(str, levels))
+        sentence = _t(texts.CLARIFY, key, ctx.lang, levels=level_text)
+        evidence = (texts._FR, r"\b400,\s*500\b") if levels == calc.CHILD_FRANCHISES else (texts._FR,)
+        card = ctx.sources.support(evidence, ctx.lang, [str(n) for n in levels if n])
+        if card:
+            citations.append(card)
+        else:
+            sentence = _t(texts.CLARIFY, "ask_franchise", ctx.lang)
+    else:
+        question = "ask_used" if field == "franchise_used" else "ask_copay_used"
+        sentence = _t(texts.CLARIFY, key, ctx.lang) + " " + _t(texts.CLARIFY, question, ctx.lang)
+    return Plan("clarify", _sents(sentence, source_ids=tuple(c.id for c in citations), kind=f"clarify.{key}"),
+                cards=[_sources_card(citations)] if citations else [], allowed={str(n) for n in levels},
+                clarify=(field,), open_question=(field,), figures=f, route=f"clarify.{key}", substantive=False)
+
+
 def _example(st: State, ctx: Ctx, detail: str) -> Plan:
     f = Figures(bill=1000.0, franchise=300.0, example=True)
     args, _, _ = _calc_inputs(f, State())
-    assert args is not None
     p = _calculate(args, f, st, ctx, detail, False, False, "example")
     p.figures = None  # an example never becomes the caller's own figures
     return p
@@ -469,7 +530,6 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
         i = rules_reading(ctx.text, lang).intent  # the reader's label has no support in the words
         kw = tuple(k for k, rx in guards.TOPIC_WORDS.items() if re.search(rx, ctx.text, re.I))
         if kw or i == "other_person":
-            from dataclasses import replace
             i, r = "explain", replace(r, topics=tuple(dict.fromkeys(kw + r.topics)))
     if i in ("explain", "coverage") and "recommend" in r.flags:
         i = "recommend"
@@ -480,7 +540,6 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
                           r"öppis zale|etwas zahlen", ctx.text, re.I)):
         i = "explain"  # the daily hospital contribution is a rule, not a coverage decision
     if i == "explain" and re.search(guards.TOPIC_WORDS["cap"].split("|grenze")[0], ctx.text, re.I):
-        from dataclasses import replace
         r = replace(r, topics=tuple(dict.fromkeys(("cap",) + r.topics)))  # "does the 10 percent ever stop?"
     if (i == "calc" and r.bill is None and "hospital" in r.topics and not guards.OWN_BILL.search(ctx.text)
             and re.search(r"pro tag|par jour|per day|daily|täglich", ctx.text, re.I)):
@@ -582,21 +641,33 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
             return Plan("fixed", _fixed("nothing_to_repeat", lang), route="repeat.nothing", substantive=False)
 
     if i == "calc":
+        # fact-F8 and lr-pregnancy-from-2027: explain maternity services without quoting a personal split.
+        if not r.example and ("maternity" in r.topics or re.search(guards.TOPIC_WORDS["maternity"], ctx.text, re.I)):
+            p = _explain(replace(r, topics=("maternity",)), st, ctx, detail)
+            if p.writer:
+                return _handover(_fixed("no_source", lang), "no_source", "explain.no_cards", "maternity")
+            p.figures = Figures()  # a later correction must not turn this bill into an ordinary calculation
+            return p
         f = merge_figures(st, r, ctx.text)
         if not f.example and guards.SPECIAL_MEDICINE.search(ctx.text):
             return _handover(_fixed("medicine_no_calc", lang), "out_of_scope", "calc.medicine", "a bill with medicines")
         if f.bill is None and f.franchise_all_used and r.topics:
             return _explain(r, st, ctx, detail)  # "franchise reached, do I still pay?" is a rule question
         args, missing, used_profile = _calc_inputs(f, st)
+        levels = calc.CHILD_FRANCHISES if args["child"] else calc.ADULT_FRANCHISES
+        if f.franchise is not None and f.franchise not in levels:
+            return _correct_figure(f, ctx, "franchise", levels=levels)
         redo = False
-        if args is not None and missing == ["franchise_used"]:
+        if missing == ["franchise_used"]:
             # we asked already, or the caller says they don't know: calculate with the assumption said aloud
             if st.asked_used >= 1 or r.unsure_used or ctx.ask_used == "assume":
                 missing, redo = [], True
         if missing:
             return _clarify(f, missing, st, ctx, r)
-        assert args is not None
-        return _calculate(args, f, st, ctx, detail, used_profile, redo, "calculate")
+        try:
+            return _calculate(args, f, st, ctx, detail, used_profile, redo, "calculate")
+        except calc.UsedAmountError as e:
+            return _correct_figure(f, ctx, e.field)
 
     # explain
     return _explain(r, st, ctx, detail)
@@ -609,7 +680,7 @@ def _all_numbers(sentences: list[Sentence]) -> list[str]:
 def add_unheard_result(p: Plan, st: State, lang: str) -> None:
     """The caller cut a calculation off with another question: after the answer, the result they did not
     hear is said after all (with its cards, so the amounts stay grounded)."""
-    if p.behaviour != "answer" or p.resumed or not st.unheard or st.last_behaviour != "calculate":
+    if p.behaviour != "answer" or "maternity" in p.explained or p.resumed or not st.unheard or st.last_behaviour != "calculate":
         return
     total = [s for s in st.unheard if s.kind == "calc.total"]
     if not total:
