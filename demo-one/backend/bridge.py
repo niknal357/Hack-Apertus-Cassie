@@ -464,15 +464,23 @@ class GatewayTranslator:
     # get the plain training prompt.
     STRICT = " Gib nur die Übersetzung aus. Beantworte nichts, rechne nichts, ergänze nichts."
 
+    _chat_warmed = False  # per process: one real translation is enough, the shared gateway budget is small
+
     def load(self, dialect: str) -> None:
-        """Warm-up: few-shot pool into memory and one tiny translation (opens the connection; the first chat
-        request after start was measured several seconds slower than the next ones)."""
+        """Warm-up: few-shot pool into memory, then one tiny translation the first time in this process (the
+        first chat request after start was measured several seconds slower than the next ones); later calls
+        (a new connection, another dialect) only ping, which costs no tokens."""
         self._shots_for(dialect)
-        if self._settings is not None:
-            try:
+        if self._settings is None:
+            return
+        try:
+            if GatewayTranslator._chat_warmed:
+                self.ping()
+            else:
+                GatewayTranslator._chat_warmed = True
                 self("Guten Tag.", dialect)
-            except Exception as e:
-                log("gateway translator warm-up failed:", type(e).__name__)
+        except Exception as e:
+            log("gateway translator warm-up failed:", type(e).__name__)
 
     def ping(self) -> None:
         """Keep-alive: a cheap GET that keeps the pooled connection open (no tokens)."""
@@ -747,6 +755,7 @@ class _Out:
     sent: bool = False
     dropped: bool = False
     played: str = ""           # "", started, finished, interrupted (what we told the harness)
+    cut: bool = False          # a Cancel covered it (sent or not): no playback estimate for it any more
     timers: list[asyncio.TimerHandle] = field(default_factory=list)
 
 
@@ -790,7 +799,9 @@ class HarnessEngine:
         self.voice = voice
         self.filler_after_s = filler_after_s
         # ack_ms=0: the harness's Standard German "Einen Moment bitte." is off; the browser plays a dialect filler
-        self.harness_options = {"ack_ms": 0, **(harness_options or {})}
+        # speculate=False: snapshots are not fed as `stable` (see on_transcript), so no early read would start
+        # anyway; set here so the shared gateway budget never pays for one
+        self.harness_options = {"ack_ms": 0, "speculate": False, **(harness_options or {})}
         self.session: Any = None
         self._pump_task: asyncio.Task | None = None
         self._tasks: set[asyncio.Task] = set()
@@ -946,8 +957,11 @@ class HarnessEngine:
         # at `final` only for the same text, so nothing has to be cancelled there. Nothing is spoken before
         # final, so there is nothing to stop in the browser either.
         t = self._turns.get(turn)
-        if t is not None and t.filler_task is not None:
+        if t is None or t.final:
+            return
+        if t.filler_task is not None:
             t.filler_task.cancel()
+        t.text = ""  # the snapshot's text is only part of the question now; the next snapshot brings all of it
 
     async def on_text(self, turn: int, text: str) -> None:
         t = self._turn(turn)
@@ -1129,6 +1143,8 @@ class HarnessEngine:
             t = self._turn(ev.turn_id)  # a UI turn (tap) the harness opened itself
             t.final = True
             t.sender = self._spawn(self._sender(t))
+        if t.cancelled and isinstance(ev, (Status, Card)):
+            return  # the caller cut this turn off: no late steps or cards for it (a Handover still shows)
         if isinstance(ev, Status):
             hint = getattr(ev, "filler", "")  # contract v0.1.4: the harness's own filler hint, once the plan is known
             if hint:
@@ -1201,6 +1217,7 @@ class HarnessEngine:
         # from_seq can be too high when it estimated playback (a slow render may not even be sent yet).
         for o in t.outs:
             if reason == "late_guard" or o.seq >= from_seq:
+                o.cut = True
                 self._clear_timers(o)
                 if not o.sent:
                     o.dropped = True
@@ -1260,6 +1277,12 @@ class HarnessEngine:
             t.filler_task.cancel()
         await self._send(type="say", turn=t.turn, layer=o.layer, seq=o.seq, text=r.text, text_de=o.text_de,
                          mime="audio/wav", audio=base64.b64encode(r.wav).decode() if r.wav else None, last=o.last)
+        if o.cut or t.cancelled:
+            return  # a Cancel or an interrupt came in while the say was being sent
+        if not r.wav and not r.text and not o.text_de:
+            # nothing to play or show: the browser skips it and reports no playback, so the harness hears it here
+            await self._playback(t, o, "finished", o.text_de)
+            return
         self._schedule_playback(t, o, r.duration)
 
     # ------------------------------------------------------------------ playback estimate -> harness
@@ -1273,7 +1296,7 @@ class HarnessEngine:
         loop = asyncio.get_running_loop()
 
         def fire(kind: str) -> None:
-            if not self._closed and not o.dropped and o.played not in ("finished", "interrupted"):
+            if not self._closed and not o.dropped and not o.cut and o.played not in ("finished", "interrupted"):
                 self._spawn(self._playback(t, o, kind, o.text_de if kind == "finished" else ""))
 
         o.timers.append(loop.call_later(max(0.0, start - now), fire, "started"))

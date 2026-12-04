@@ -187,6 +187,7 @@ export class VoiceSessionService implements OnDestroy {
   private cancelledTurns = new Set<number>(); // `cancel` without reason: later `say`s of the turn are dropped
   private committedUtterance: { turn: number; frames: Float32Array[] } | null = null; // until its first `say`
   private fillers: Record<string, FillerClipBuffer[]> = {};
+  private fillerPackSeq = 0; // packs decode asynchronously: only the newest one (the current dialect) is kept
   private recentFillerIds: string[] = [];
   private fillerTurn: number | null = null; // the turn that already got its one ack
   private ackTimer: ReturnType<typeof setTimeout> | null = null;
@@ -601,6 +602,11 @@ export class VoiceSessionService implements OnDestroy {
         // begins inside a VAD segment after a commit.
       },
       onVADMisfire: () => {
+        if (this.utterance?.phase === 'held') {
+          // a snapshot of it was sent already: the server holds the turn open until a commit
+          this.endUtterance();
+          return;
+        }
         this.utterance = null;
         this.utteranceStartedDuringIntro = false;
         this.segmentSuspect = false;
@@ -1155,6 +1161,11 @@ export class VoiceSessionService implements OnDestroy {
     const ms = Math.round((u.frames.length * VAD_FRAME_SAMPLES) / 16);
     if (this.muted() || this.isIntroActive() || startedDuringIntro) {
       this.framesSinceClean = null;
+      if (u.phase === 'held') {
+        // said before the mute, and the server has its snapshot: close the turn, the server answers or ends it
+        this.commitUtterance(u);
+        return;
+      }
       this.debugLog(
         `vad: ${ms} ms segment ignored (${this.muted() ? 'muted' : this.isIntroActive() ? 'intro still playing' : 'began during the intro'})`
       );
@@ -1238,6 +1249,7 @@ export class VoiceSessionService implements OnDestroy {
 
   /** The server's filler pack: decoded once, kept until the next pack (dialect change). */
   private async loadFillers(clips: Record<string, { id: string; text: string; audio: string }[]>): Promise<void> {
+    const seq = ++this.fillerPackSeq;
     const decoded: Record<string, FillerClipBuffer[]> = {};
     for (const [kind, list] of Object.entries(clips ?? {})) {
       for (const c of list ?? []) {
@@ -1246,6 +1258,9 @@ export class VoiceSessionService implements OnDestroy {
           (decoded[kind] ??= []).push({ id: c.id, text: c.text, buffer });
         }
       }
+    }
+    if (seq !== this.fillerPackSeq) {
+      return; // a newer pack (another dialect) arrived while this one was decoding
     }
     this.fillers = decoded;
     this.debugLog(`fillers: ${Object.entries(decoded).map(([k, v]) => `${k}=${v.length}`).join(' ') || 'none'}`);
@@ -1471,7 +1486,9 @@ export class VoiceSessionService implements OnDestroy {
         this.playingSay = null;
         if (msg.reason === 'late_guard') {
           this.playback.cancelFrom(msg.turn, msg.from_seq ?? 0);
-          this.clearWordTimers(false);
+          // the withdrawn answer leaves the screen; the handover sentences that follow start a fresh caption
+          this.clearCaptions();
+          this.captionTextDe.set(null);
         } else {
           this.cancelledTurns.add(msg.turn);
           this.playback.stopAll();

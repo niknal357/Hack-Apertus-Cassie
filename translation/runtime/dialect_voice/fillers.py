@@ -73,15 +73,16 @@ FILLERS: dict[str, dict[str, str]] = {
 _D = ("ag", "be", "bs", "gr", "lu", "sg", "vs", "zh")
 
 # Filler kinds for protocol v2 (docs/fast-voice-plan.md): the browser plays an `ack` right after
-# commit, `think` / `calc` / `handover` when the server sends `filler {kind}`. 4 variants each, so
-# the browser can avoid repeating one id within 3 turns. `ack` clips must stay <= 0.6 s (they are
+# commit, `think` / `calc` / `handover` when the server sends `filler {kind}`. 3-4 variants each, so
+# the browser can avoid repeating one id in a row. `ack` clips must stay <= 0.6 s (they are
 # rendered with leading/trailing silence trimmed, see `trim_silence`).
 FILLERS.update({
     # ---- ack: very short backchannels
     "ack_mhm": {d: "Mhm." for d in _D},
     "ack_jo": {d: "Jo." if d in ("bs", "be", "vs") else "Ja." for d in _D},
-    "ack_genau": {d: "Genau." for d in _D},
-    "ack_guet": {d: "Guat." if d == "gr" else "Guet." for d in _D},
+    # no "Genau." / "Guet.": the ack plays before the question is understood, and agreeing with
+    # "my card was stolen" sounds wrong; only neutral "I'm listening" sounds
+    "ack_okay": {d: "Okay." for d in _D},
     # ---- think
     "think_lueg": {
         "ag": "Momänt, ech luege schnäll.",
@@ -149,7 +150,7 @@ FILLERS.update({
 
 # kind -> filler ids (the five original ids are reused where they fit).
 FILLER_KINDS: dict[str, tuple[str, ...]] = {
-    "ack": ("ack_mhm", "ack_jo", "ack_genau", "ack_guet"),
+    "ack": ("ack_mhm", "ack_jo", "ack_okay"),
     "think": ("luege", "guetfrog", "think_lueg", "think_sekunde"),
     "calc": ("rechne", "calc_moment", "calc_grad"),
     "handover": ("verbinde", "handover_moment", "handover_draa"),

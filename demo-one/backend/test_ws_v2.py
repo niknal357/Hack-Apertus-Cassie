@@ -7,6 +7,7 @@ fails to load, and the legacy Session's snapshot/commit rules.
 """
 import asyncio
 import base64
+import contextlib
 import json
 import sys
 import time
@@ -89,11 +90,34 @@ def wait_for(pred, seconds: float = 2.0) -> None:
     raise AssertionError(f"timed out; calls={calls}")
 
 
+_MISSING = object()
+
+
+@contextlib.contextmanager
+def patched(bridge_module):
+    """A stand-in `bridge` module and the fake STT, put back afterwards: other tests in the same run import the
+    real bridge and must not get the stub (or None)."""
+    old_bridge, old_stt = sys.modules.get("bridge", _MISSING), main.stt
+    sys.modules["bridge"] = bridge_module
+    main.stt = fake_stt
+    try:
+        yield
+    finally:
+        if old_bridge is _MISSING:
+            sys.modules.pop("bridge", None)
+        else:
+            sys.modules["bridge"] = old_bridge
+        main.stt = old_stt
+
+
 def test_v2_flow_with_stub_engine():
     calls.clear()
-    sys.modules["bridge"] = types.SimpleNamespace(
-        create_engine=lambda send, cfg: StubEngine(send, dialect=cfg["dialect"], mode="apertus"))
-    main.stt = fake_stt
+    with patched(types.SimpleNamespace(
+            create_engine=lambda send, cfg: StubEngine(send, dialect=cfg["dialect"], mode="apertus"))):
+        _v2_flow()
+
+
+def _v2_flow():
     client = TestClient(main.app)  # no `with`: the lifespan (model loading) does not run
     with client.websocket_connect("/ws") as ws:
         first = json.loads(ws.receive_text())
@@ -162,14 +186,33 @@ def test_v2_flow_with_stub_engine():
 
 
 def test_harness_missing_falls_back_to_legacy():
-    sys.modules["bridge"] = None  # import bridge -> ImportError
-    main.stt = fake_stt
-    with TestClient(main.app).websocket_connect("/ws") as ws:
-        json.loads(ws.receive_text())
-        ws.send_text(json.dumps({"type": "config", "mode": "apertus", "engine": "harness"}))
-        got = recv_until(ws, "ready")
-        assert got[-1]["engine"] == "legacy" and any(m["type"] == "error" for m in got), got
+    with patched(None):  # import bridge -> ImportError
+        with TestClient(main.app).websocket_connect("/ws") as ws:
+            json.loads(ws.receive_text())
+            ws.send_text(json.dumps({"type": "config", "mode": "apertus", "engine": "harness"}))
+            got = recv_until(ws, "ready")
+            assert got[-1]["engine"] == "legacy" and any(m["type"] == "error" for m in got), got
     print("missing harness -> legacy fallback: ok")
+
+
+class FailingStart(StubEngine):
+    async def start(self):
+        calls.append(("start_failed", self.dialect))
+        raise RuntimeError("no dialect voice here")
+
+
+def test_harness_start_failure_falls_back_to_legacy():
+    calls.clear()
+    with patched(types.SimpleNamespace(
+            create_engine=lambda send, cfg: FailingStart(send, dialect=cfg["dialect"], mode="apertus"))):
+        with TestClient(main.app).websocket_connect("/ws") as ws:
+            json.loads(ws.receive_text())
+            ws.send_text(json.dumps({"type": "config", "mode": "apertus", "engine": "harness", "dialect": "bs"}))
+            got = recv_until(ws, "error")
+            got += recv_until(ws, "ready")
+            assert got[-1]["engine"] == "legacy", got
+    assert ("start_failed", "bs") in calls and ("close",) in calls  # the half-started engine was closed
+    print("harness start failure -> legacy fallback: ok")
 
 
 def test_legacy_session_snapshot_rules():
@@ -217,3 +260,4 @@ if __name__ == "__main__":
     test_legacy_session_snapshot_rules()
     test_v2_flow_with_stub_engine()
     test_harness_missing_falls_back_to_legacy()
+    test_harness_start_failure_falls_back_to_legacy()

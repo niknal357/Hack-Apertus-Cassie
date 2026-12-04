@@ -1292,6 +1292,7 @@ class Connection:
         self.profile_token: str | None = None  # myCSS demo profile, passed to the harness engine
         self.engine: Engine | None = None
         self.stt_task: asyncio.Task | None = None  # the newest audio's transcription (snapshot or final)
+        self.stt_turn: int | None = None           # the turn stt_task belongs to
         self.inc = IncrementalSTT(transcribe, STT_POOL)  # local STT: decode each piece of a turn once
         self.jobs: set[asyncio.Task] = set()
 
@@ -1323,14 +1324,24 @@ class Connection:
             await old.close()
         try:
             self.engine = make_engine(name, self.send, self.mode, dialect, self.profile_token)
-            self.engine_name = name
-        except Exception as e:  # e.g. css_harness missing: say so and keep the fallback
-            print(f"engine {name} failed to load: {e!r:.300}; using legacy")
+            self.engine_name, self.dialect = name, dialect
+            await self.send(**self.ready())
+            await self.engine.start()
+        except Exception as e:  # e.g. css_harness or the dialect voice missing: say so and use the fallback
+            if name == "legacy":
+                raise
+            print(f"engine {name} failed to start: {e!r:.300}; using legacy")
+            failed, self.engine = self.engine, None
+            if failed is not None:
+                try:
+                    await failed.close()
+                except Exception:
+                    pass
             await self.send(type="error", turn=None, message=f"Engine {name} nicht verfügbar, Fallback legacy")
-            self.engine, self.engine_name = make_engine("legacy", self.send, self.mode, dialect), "legacy"
-        self.dialect = dialect
-        await self.send(**self.ready())
-        await self.engine.start()
+            self.engine = make_engine("legacy", self.send, self.mode, dialect)
+            self.engine_name, self.dialect = "legacy", dialect
+            await self.send(**self.ready())
+            await self.engine.start()
 
     def spawn(self, coro) -> asyncio.Task:
         t = asyncio.create_task(coro)
@@ -1377,7 +1388,7 @@ class Connection:
 
     async def commit(self, turn: int) -> None:
         pending = self.stt_task
-        if pending and not pending.done():
+        if pending and not pending.done() and self.stt_turn == turn:  # another turn's audio does not hold this one
             try:
                 await asyncio.shield(pending)  # the snapshot's transcript must reach the engine first
             except asyncio.CancelledError:
@@ -1426,7 +1437,8 @@ class Connection:
         elif kind == "audio":
             await self.drop_stt()  # newer audio of the caller supersedes any transcription still running
             final = msg.get("final", True) is not False
-            self.stt_task = self.spawn(self.transcribe(int(msg.get("turn", 0)), str(msg.get("data") or ""),
+            self.stt_turn = int(msg.get("turn", 0))
+            self.stt_task = self.spawn(self.transcribe(self.stt_turn, str(msg.get("data") or ""),
                                                        msg.get("mime", "audio/wav"), final))
         elif kind == "commit":
             self.spawn(self.commit(int(msg.get("turn", 0))))

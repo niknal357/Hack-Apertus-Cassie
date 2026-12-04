@@ -354,6 +354,8 @@ class GatewayLLM:
                 ra = self._retry_after(r) if r.status_code in TRANSIENT else None
                 if ra:
                     gw.push_back(ra)  # also when no retry is left: the next call must respect the cooldown
+                elif r.status_code == 429:
+                    gw.push_back(self._backoff(attempt, None))  # no Retry-After: the other calls wait as well
                 if r.status_code in TRANSIENT and attempt < self.retries:
                     gw.stats["retry"] += 1
                     await asyncio.sleep(self._backoff(attempt, ra))
@@ -373,9 +375,9 @@ class GatewayLLM:
                 gw._ensure()
                 assert gw._sem is not None
                 await gw._sem.acquire()
-                await gw.wait_slot()
                 yielded = False
                 try:
+                    await gw.wait_slot()  # inside the try: a cancel while waiting must release the slot too
                     async with self._http().stream("POST", gw.base_url + "/chat/completions",
                                                    headers=self._headers(gw), content=json.dumps(body)) as r:
                         last_status = r.status_code
@@ -383,8 +385,12 @@ class GatewayLLM:
                             await r.aread()
                             attempts.append({"gateway": gw.name, "status": r.status_code})
                             ra = self._retry_after(r) if r.status_code in TRANSIENT else None
+                            if r.status_code == 429:
+                                gw.stats["429"] += 1
                             if ra:
                                 gw.push_back(ra)
+                            elif r.status_code == 429:
+                                gw.push_back(self._backoff(attempt, None))  # no Retry-After: still slow everyone down
                             if r.status_code in TRANSIENT and attempt < self.retries:
                                 gw.stats["retry"] += 1
                                 await asyncio.sleep(self._backoff(attempt, ra))

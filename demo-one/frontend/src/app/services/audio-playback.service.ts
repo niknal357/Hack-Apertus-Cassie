@@ -269,13 +269,27 @@ export class AudioPlaybackService {
   cancelFrom(turn: number, _fromSeq: number): void {
     this.cutBefore.set(turn, this.enqueueOrder);
     this.queue = this.queue.filter((e) => !e.filler && !(e.tag && e.tag.turn === turn));
-    if ((this.fillerPlaying || this.currentTag?.turn === turn) && this.skipCurrent) {
+    if (!this.fillerPlaying && this.currentTag?.turn !== turn) {
+      return;
+    }
+    this.duck(1);
+    if (this.paused) {
+      // paused for a talk-over check: the stopped sentence's promise is in pausedPlayback; end it, never resume it
+      const p = this.pausedPlayback;
       this.paused = false;
       this.pausedPlayback = null;
-      this.duck(1);
-      this.skipCurrent();
-      this.releasePauseWaiters();
+      p?.resolve();
+    } else if (this.currentDelayTimer !== null) {
+      // a caption-only sentence (no audio) is being shown for its reading time
+      clearTimeout(this.currentDelayTimer);
+      this.currentDelayTimer = null;
+      const resolve = this.currentFinishResolve;
+      this.currentFinishResolve = null;
+      resolve?.();
+    } else {
+      this.skipCurrent?.(); // the playing source: its onended ends the entry
     }
+    this.releasePauseWaiters();
   }
 
   private isCut(entry: InternalQueueEntry): boolean {
@@ -456,7 +470,7 @@ export class AudioPlaybackService {
           this.skipCurrent = null;
         } else if (audioBuffer && this.analyser) {
           await this.playBuffer(ctx, audioBuffer, entry.generation);
-          if (this.chunkGapMs > 0 && entry.generation === this.generation) {
+          if (this.chunkGapMs > 0 && entry.generation === this.generation && !this.isCut(entry)) {
             // Listening window: a short silence in which the user can cut in by voice.
             await this.waitReadingDelay(this.chunkGapMs, entry.generation);
           }
@@ -465,6 +479,8 @@ export class AudioPlaybackService {
           await this.waitReadingDelay(readingMs, entry.generation);
         }
 
+        this.currentTag = undefined;
+        this.skipCurrent = null; // the entry is over: a later cancel or stopFiller must not reach its source
         if (entry.generation === this.generation) {
           entry.onEnd?.();
         }

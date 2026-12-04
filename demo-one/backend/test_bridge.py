@@ -637,6 +637,96 @@ def test_intro_in_dialect_or_text_only():
     run(main())
 
 
+def test_resume_drops_the_partial_text():
+    async def main():
+        eng, h, b, _ = make(answer_script())
+        await eng.start()
+        await eng.on_transcript(1, "Meine Franchise ist", "de", final=False)
+        await eng.on_resume(1)  # the caller goes on; the next snapshot never got a transcript
+        await eng.on_commit(1)
+        await b.wait_for("done", turn=1)
+        assert not [e for e in h.fed if isinstance(e, Transcript)]  # half a question is never answered
+        await eng.close()
+    run(main())
+
+
+def test_cancel_while_a_say_is_sent_schedules_no_playback():
+    async def main():
+        eng, h, b, _ = make(answer_script(), tts=FakeTTS(seconds_per_word=0.01))
+        await eng.start()
+        plain = eng.send
+
+        async def send(**msg):
+            await plain(**msg)
+            if msg["type"] == "say" and msg["seq"] == 0:  # the late label lands while the say is on its way
+                await eng._on_event(Cancel(1, 0, reason="late_guard"))
+        eng.send = send
+        await eng.on_text(1, "Was zahle ich?")
+        await b.wait_for("done", turn=1)
+        await asyncio.sleep(0.5)
+        heard = [e for e in h.fed if isinstance(e, Playback) and e.kind in ("started", "finished")]
+        assert heard == [], heard  # the withdrawn sentence never counts as heard
+        assert [m["seq"] for m in b.of("say")] == [0]
+        await eng.close()
+    run(main())
+
+
+def test_say_with_nothing_to_play_or_show_is_finished_at_once():
+    async def main():
+        eng, h, b, _ = make()
+        await eng.start()
+        eng._real_playback = True  # the browser reports playback, but it skips an empty say
+        t = eng._turn(1)
+        o = bridge._Out(0, "", "deep", True)
+        o.rendered = bridge.Rendered("", None, 0.0, "error", numbers_ok=False)
+        t.outs.append(o)
+        await eng._send_say(t, o)
+        assert [(e.say_seq, e.kind) for e in h.fed if isinstance(e, Playback)] == [(0, "finished")]
+        await eng.close()
+    run(main())
+
+
+def test_cut_off_turn_shows_no_late_card_but_a_handover():
+    async def main():
+        eng, h, b, _ = make()
+        await eng.start()
+        await eng.on_text(1, "Was zahle ich?")
+        await eng.on_interrupt({"turn": 1, "heard": ""})
+        await eng._on_event(Status(1, "thinking"))
+        await eng._on_event(Card(1, "cost_split", {"bill": 1000}))
+        assert not b.of("ui") and not b.of("status")
+        await eng._on_event(Handover(1, "emergency"))
+        assert len(b.of("ui")) == 1
+        await eng.close()
+    run(main())
+
+
+def test_translator_chat_warm_up_once_per_process():
+    class Client:
+        def __init__(self):
+            self.posts, self.gets = 0, 0
+
+        def post(self, *a, **k):
+            self.posts += 1
+            return types.SimpleNamespace(status_code=200, json=lambda: {"choices": [{"message": {"content": "Grüessech."}}]})
+
+        def get(self, *a, **k):
+            self.gets += 1
+            return types.SimpleNamespace(status_code=200)
+
+    old = bridge.GatewayTranslator._chat_warmed
+    try:
+        bridge.GatewayTranslator._chat_warmed = False
+        c = Client()
+        tr = bridge.GatewayTranslator(settings=("https://x.test/v1", "k", "m"), client=c)
+        tr.POOL = Path("/nonexistent")
+        tr.load("bs")
+        bridge.GatewayTranslator(settings=("https://x.test/v1", "k", "m"), client=c).load("be")
+        assert (c.posts, c.gets) == (1, 1)  # the second connection only pings: no tokens
+    finally:
+        bridge.GatewayTranslator._chat_warmed = old
+
+
 def test_card_mapping():
     cs = map_card("cost_split", {"bill": 1000, "franchise_open": 300, "franchise_part": 300, "copay": 70, "hospital": 30,
                                  "patient": 400, "insurer": 600, "year": 2026, "assumptions": [],
