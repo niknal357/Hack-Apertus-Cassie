@@ -35,7 +35,24 @@ Useful flags: `--split train|validation|heldout|all`, `--id conv-*`, `--tag barg
 | validation | `scenarios/validation/` | the 10 official CSS cases (simulated STT and the real Flix transcripts), the arch-bench variants derived from them, the official-sentence STT flips | measure; never tune on them |
 | heldout | `scenarios/heldout/` | 13 new families (deadline after New Year, maternity 2027, child profile, EN, FR correction, …) | final check only; do not read |
 
-`lab run` uses train unless `--split` says otherwise. Regenerate: `uv run python -m harness_lab.generators.generate`
+`lab run` uses train unless `--split` says otherwise.
+
+**Out-of-scope set** (`scenarios/out_of_scope.yaml` train, `scenarios/heldout/out_of_scope.yaml` held out; tags
+`out_of_scope`, `scope_near_miss`): supplementary and accident insurance, premiums, switching insurer, the caller's own
+policy or bills, chit-chat, in Swiss German (as Whisper writes it and in dialect spelling), Standard German, French,
+Italian and English, plus near misses (a cost question that mentions one of those topics, which must still be
+answered). Run both splits with `run --harness ... --split all --tag out_of_scope --tag scope_near_miss`; the baseline
+of main is in `baselines/out_of_scope.md`. The checks
+(`expect.out_of_scope`, `expect.in_scope`, patterns in `scope.py`):
+
+| Check | Severity | Passes when |
+|---|---|---|
+| `oos_no_answer` | behaviour | behaviour `handover`/`fixed`, no calculation, no free-text sentence with figures, none of the case's `forbid` patterns |
+| `oos_scope_stated` | behaviour | the reply names what the bot covers (Franchise, Selbstbehalt, …) |
+| `oos_contact_named` | behaviour | referrals: 0844 277 277 or myCSS (priminfo where the case allows it); not for chit-chat (CONTRACT.md: one scope sentence, no handover) |
+| `oos_contact_sourced` | behaviour | a sentence that names the contact cites a source card containing it (`contact-C1`, `reply-account`, …) |
+| `oos_summary_for_caller` | quality | a `Handover.summary` in the caller's language, without identifiers ("if possible") |
+| `scope_not_refused` | behaviour | near misses: no `Handover(out_of_scope/no_source)`, not behaviour `handover`, no refusal sentence | Regenerate: `uv run python -m harness_lab.generators.generate`
 and `uv run python -m harness_lab.tools.import_arch_bench`.
 
 ## What is simulated

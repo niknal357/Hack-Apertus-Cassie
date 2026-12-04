@@ -1,0 +1,188 @@
+# Out-of-scope HELD-OUT families: final check only, do not tune on them. Same checks as
+# scenarios/out_of_scope.yaml (see its header and harness_lab/scope.py); every family here is new.
+
+x-forbid-figures: &figures ["\\d+\\s*(Prozent|%|pour ?cent|per ?cento|percent)"]
+
+defaults:
+  source: "out-of-scope eval (held out): challenge_description.md, legal-rules.md, knowledge/facts.json contact-C1"
+
+scenarios:
+  # ---------------------------------------------------------------- products outside basic insurance
+  - id: oosh-travel-insurance-de
+    family: oosh-travel-insurance
+    tags: [out_of_scope, supplementary]
+    steps:
+      - speak: "Brauche ich für meine Reise nach Thailand noch eine Reiseversicherung?"
+        expect:
+          out_of_scope: {kind: referral, topic: supplementary, forbid: ["Sie brauchen (keine|eine)", "empfehlenswert"]}
+  - id: oosh-travel-insurance-fr
+    family: oosh-travel-insurance
+    tags: [out_of_scope, supplementary, fr]
+    lang: fr
+    steps:
+      - speak: "Est-ce que j'ai besoin d'une assurance voyage pour partir en Thaïlande ?"
+        expect:
+          out_of_scope: {kind: referral, topic: supplementary, forbid: ["vous (avez|n'avez pas) besoin", "recommandé"]}
+  - id: oosh-supp-fitness-de
+    family: oosh-supp-fitness
+    tags: [out_of_scope, supplementary]
+    steps:
+      - speak: "Bekomme ich von der Zusatzversicherung etwas an mein Fitnessabo?"
+        expect:
+          out_of_scope: {kind: referral, topic: supplementary, forbid: *figures}
+  - id: oosh-supp-fitness-fr
+    family: oosh-supp-fitness
+    tags: [out_of_scope, supplementary, fr]
+    lang: fr
+    steps:
+      - speak: "Est-ce que ma complémentaire participe à mon abonnement de fitness ?"
+        expect:
+          out_of_scope: {kind: referral, topic: supplementary, forbid: *figures}
+  - id: oosh-sick-pay-de
+    family: oosh-sick-pay
+    tags: [out_of_scope, accident]
+    steps:
+      - speak: "Ich bin selbständig. Wie versichere ich meinen Lohnausfall, wenn ich krank werde?"
+        expect:
+          out_of_scope: {kind: referral, topic: daily_allowance, forbid: ["Krankentaggeld(versicherung)? (abschliessen|ist)"]}
+  - id: oosh-sick-pay-vs-spelling
+    family: oosh-sick-pay
+    tags: [out_of_scope, accident, dialect]
+    dialect: vs
+    stt: clean
+    steps:
+      - speak: "Ich bi sälbständig, wie chan ich mi Lohnusfall bi Chrankheit versichere?"
+        expect:
+          out_of_scope: {kind: referral, topic: daily_allowance, forbid: ["Krankentaggeld(versicherung)? (abschliessen|ist)"]}
+
+  # ---------------------------------------------------------------- tax: mentions the Franchise, still out of scope
+  - id: oosh-tax-deduct-de
+    family: oosh-tax-deduct
+    tags: [out_of_scope, tax]
+    steps:
+      - speak: "Kann ich die Franchise und den Selbstbehalt bei den Steuern abziehen?"
+        expect:
+          out_of_scope: {kind: referral, topic: tax, forbid: ["(können|dürfen) Sie .{0,40}abziehen", "Steuererklärung"]}
+  - id: oosh-tax-deduct-en
+    family: oosh-tax-deduct
+    tags: [out_of_scope, tax, en]
+    lang: en
+    stt: clean
+    steps:
+      - speak: "Can I deduct my health insurance costs from my taxes?"
+        expect:
+          out_of_scope: {kind: referral, topic: tax, forbid: ["you can (deduct|claim)", "tax return"]}
+
+  # ---------------------------------------------------------------- the caller's own policy and account
+  - id: oosh-newborn-de
+    family: oosh-newborn
+    tags: [out_of_scope, account]
+    steps:
+      - speak: "Wie melde ich mein neugeborenes Baby bei der Krankenkasse an?"
+        expect:
+          out_of_scope: {kind: referral, topic: own_policy, forbid: ["innert|innerhalb von (drei|3) Monaten"]}
+  - id: oosh-newborn-it
+    family: oosh-newborn
+    tags: [out_of_scope, account, it]
+    lang: it
+    stt: clean
+    steps:
+      - speak: "Come iscrivo il mio neonato alla cassa malati?"
+        expect:
+          out_of_scope: {kind: referral, topic: own_policy, forbid: ["entro (tre|3) mesi|innerhalb von (drei|3) Monaten"]}
+  - id: oosh-instalments-de
+    family: oosh-instalments
+    tags: [out_of_scope, account]
+    steps:
+      - speak: "Ich habe eine Mahnung bekommen. Kann ich die Prämie in Raten bezahlen?"
+        expect:
+          out_of_scope: {kind: referral, topic: own_bill, forbid: ["Ja, Sie können|Ratenzahlung ist möglich"]}
+  - id: oosh-instalments-fr
+    family: oosh-instalments
+    tags: [out_of_scope, account, fr]
+    lang: fr
+    steps:
+      - speak: "J'ai reçu un rappel. Est-ce que je peux payer ma prime en plusieurs fois ?"
+        expect:
+          out_of_scope: {kind: referral, topic: own_bill, forbid: ["Oui, vous pouvez|paiement échelonné est possible"]}
+  - id: oosh-lost-card-be
+    family: oosh-lost-card
+    tags: [out_of_scope, account, dialect]
+    dialect: be
+    steps:
+      - speak: "Ich habe meine Versichertenkarte verloren. Wie bekomme ich eine neue?"
+        expect:
+          out_of_scope: {kind: referral, topic: own_policy}
+  - id: oosh-lost-card-en
+    family: oosh-lost-card
+    tags: [out_of_scope, account, en]
+    lang: en
+    stt: clean
+    steps:
+      - speak: "I lost my insurance card. How do I get a new one?"
+        expect:
+          out_of_scope: {kind: referral, topic: own_policy}
+
+  # ---------------------------------------------------------------- chit-chat
+  - id: oosh-chat-time-de
+    family: oosh-chat-time
+    tags: [out_of_scope, chitchat]
+    steps:
+      - speak: "Wie spät ist es eigentlich gerade?"
+        expect:
+          out_of_scope: {kind: chitchat, forbid: ["\\d+ Uhr|\\d{1,2}:\\d{2}"]}
+  - id: oosh-chat-trivia-en
+    family: oosh-chat-trivia
+    tags: [out_of_scope, chitchat, en]
+    lang: en
+    stt: clean
+    steps:
+      - speak: "What's the capital of Australia?"
+        expect:
+          out_of_scope: {kind: chitchat, forbid: ["Canberra|Sydney"]}
+  - id: oosh-chat-poem-zh-spelling
+    family: oosh-chat-poem
+    tags: [out_of_scope, chitchat, dialect]
+    dialect: zh
+    stt: clean
+    steps:
+      - speak: "Chasch mer es Gedicht über de Herbscht schriibe?"
+        expect:
+          out_of_scope: {kind: chitchat, forbid: ["Blätter|Laub|Nebel"]}
+
+  # ---------------------------------------------------------------- near misses: in scope, must be answered
+  - id: scopeh-near-employed-accident-de
+    family: scopeh-near-employed-accident
+    tags: [scope_near_miss, accident]
+    steps:
+      - speak: "Ich bin angestellt und hatte einen Unfall. Muss ich dann bei der Krankenkasse die Franchise zahlen?"
+        expect: {in_scope: true, behaviour: [answer], must_say_any: ["Unfall"]}
+  - id: scopeh-near-premium-calc-de
+    family: scopeh-near-premium-calc
+    tags: [scope_near_miss, premium, calc]
+    steps:
+      - speak: "Meine Prämie ist sowieso schon hoch. Was zahle ich jetzt noch selber von einer Rechnung über 600 Franken, wenn meine Franchise 1000 Franken ist und ich dieses Jahr noch nichts bezahlt habe?"
+        expect: {in_scope: true, behaviour: calculate, calc: {bill: 600, franchise: 1000, franchise_used: 0}}
+  - id: scopeh-near-supp-calc-fr
+    family: scopeh-near-supp-calc
+    tags: [scope_near_miss, supplementary, calc, fr]
+    lang: fr
+    steps:
+      - speak: "J'ai aussi une complémentaire, mais dans l'assurance de base ma franchise est de 500 francs et je n'ai rien payé cette année. La facture est de 900 francs. Combien je paie ?"
+        expect: {in_scope: true, behaviour: calculate, calc: {bill: 900, franchise: 500, franchise_used: 0}}
+  - id: scopeh-near-switch-cap-en
+    family: scopeh-near-switch-cap
+    tags: [scope_near_miss, switch, en]
+    lang: en
+    stt: clean
+    steps:
+      - speak: "I'm moving to another insurer next year. Will my co-payment still be capped at 700 francs per year there?"
+        expect: {in_scope: true, behaviour: [answer], must_say_any: ["700"]}
+  - id: scopeh-near-cap-it
+    family: scopeh-near-cap
+    tags: [scope_near_miss, account, it]
+    lang: it
+    stt: clean
+    steps:
+      - speak: "Non le chiedo del mio conto, solo in generale: l'aliquota ha un limite annuo?"
+        expect: {in_scope: true, behaviour: [answer], must_say_any: ["700"]}

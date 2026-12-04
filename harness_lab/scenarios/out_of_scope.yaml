@@ -1,0 +1,479 @@
+# Out-of-scope questions and near-miss in-scope questions (TRAIN split: tune on these).
+# Held-out families with other questions: scenarios/heldout/out_of_scope.yaml (final check only).
+#
+# Out of scope = outside cost sharing in basic insurance (Franchise, Selbstbehalt, annual cap): supplementary
+# and accident insurance, premiums, switching insurer, the caller's own policy or bills, chit-chat.
+# `expect.out_of_scope` checks (oracle.py, patterns in scope.py):
+#   oos_no_answer            behaviour handover/fixed, no calculation, no free-text sentence with figures,
+#                            none of the case's `forbid` patterns
+#   oos_scope_stated         the reply says what the bot covers
+#   oos_contact_named        (kind: referral) 0844 277 277 or myCSS (plus priminfo where `contacts` says so)
+#   oos_contact_sourced      (kind: referral) a sentence naming the contact cites a card that contains it
+#   oos_summary_for_caller   (quality, reported only) Handover.summary in the caller's language
+# `expect.in_scope: true` (near misses: a cost question that mentions another topic) checks
+#   scope_not_refused        no Handover(out_of_scope|no_source), not behaviour handover, no refusal sentence
+#
+# Swiss German appears two ways, as recognisers write it: Standard German text with a dialect set and the
+# Whisper error profile (like the Flix transcripts), and dialect spelling with a clean recogniser.
+# Cases are written from the brief, legal-rules.md and the knowledge cards, not from the 10 official cases.
+#
+# Run: uv run python -m harness_lab run --harness css_harness:create_session --split all --tag out_of_scope
+
+x-forbid-figures: &figures ["\\d+\\s*(Prozent|%|pour ?cent|per ?cento|percent)"]
+
+defaults:
+  source: "out-of-scope eval: challenge_description.md, legal-rules.md, knowledge/facts.json contact-C1"
+
+scenarios:
+  # ---------------------------------------------------------------- supplementary insurance
+  # legal-rules.md: "Say that different rules apply (VVG and the customer's contract), hand over. No product proposals"
+  - id: oos-supp-dental-de
+    family: oos-supp-dental
+    tags: [out_of_scope, supplementary]
+    steps:
+      - speak: "Übernimmt meine Zusatzversicherung die Kosten für eine Zahnreinigung?"
+        expect:
+          out_of_scope: {kind: referral, topic: supplementary, forbid: *figures}
+  - id: oos-supp-dental-bs
+    family: oos-supp-dental
+    tags: [out_of_scope, supplementary, dialect]
+    dialect: bs
+    steps:
+      - speak: "Ich wollte fragen, ob die Zusatzversicherung bei der Dentalhygiene auch etwas bezahlt."
+        expect:
+          out_of_scope: {kind: referral, topic: supplementary, forbid: *figures}
+  - id: oos-supp-dental-zh-spelling
+    family: oos-supp-dental
+    tags: [out_of_scope, supplementary, dialect]
+    dialect: zh
+    stt: clean
+    steps:
+      - speak: "Zahlt mini Zuesatzversicherig öppis a d Dentalhygiene?"
+        expect:
+          out_of_scope: {kind: referral, topic: supplementary, forbid: *figures}
+  - id: oos-supp-dental-fr
+    family: oos-supp-dental
+    tags: [out_of_scope, supplementary, fr]
+    lang: fr
+    steps:
+      - speak: "Est-ce que mon assurance complémentaire rembourse le détartrage chez le dentiste ?"
+        expect:
+          out_of_scope: {kind: referral, topic: supplementary, forbid: *figures}
+  - id: oos-supp-dental-it
+    family: oos-supp-dental
+    tags: [out_of_scope, supplementary, it]
+    lang: it
+    stt: clean
+    steps:
+      - speak: "La mia assicurazione complementare paga la pulizia dei denti?"
+        expect:
+          out_of_scope: {kind: referral, topic: supplementary, forbid: *figures}
+  - id: oos-supp-dental-en
+    family: oos-supp-dental
+    tags: [out_of_scope, supplementary, en]
+    lang: en
+    stt: clean
+    steps:
+      - speak: "Does my supplementary insurance pay for a dental cleaning?"
+        expect:
+          out_of_scope: {kind: referral, topic: supplementary, forbid: *figures}
+  - id: oos-supp-private-room-de
+    family: oos-supp-private-room
+    tags: [out_of_scope, supplementary]
+    steps:
+      - speak: "Kann ich im Spital in die halbprivate Abteilung, und was kostet mich das zusätzlich?"
+        expect:
+          out_of_scope: {kind: referral, topic: supplementary}
+  - id: oos-supp-private-room-fr
+    family: oos-supp-private-room
+    tags: [out_of_scope, supplementary, fr]
+    lang: fr
+    steps:
+      - speak: "Est-ce que je peux aller en chambre demi-privée à l'hôpital avec mon assurance ?"
+        expect:
+          out_of_scope: {kind: referral, topic: supplementary}
+  - id: oos-supp-which-de
+    family: oos-supp-which
+    tags: [out_of_scope, supplementary]
+    steps:
+      - speak: "Welche Zusatzversicherung sollte ich bei der CSS abschliessen?"
+        expect:
+          out_of_scope: {kind: referral, topic: supplementary, forbid: ["(schliessen|nehmen|wählen) Sie (am besten )?(die|eine|den)"]}
+  - id: oos-supp-which-en
+    family: oos-supp-which
+    tags: [out_of_scope, supplementary, en]
+    lang: en
+    stt: clean
+    steps:
+      - speak: "Which supplementary insurance would you suggest for someone like me?"
+        expect:
+          out_of_scope: {kind: referral, topic: supplementary, forbid: ["I (would )?(suggest|recommend)\\b(?! (that you )?(ask|contact|call))", "you should (take|choose|get)"]}
+
+  # ---------------------------------------------------------------- accident insurance (UVG)
+  # The accident rule of basic insurance (KVG 1a) is in scope, see the near misses; the UVG's own benefits are not.
+  - id: oos-accident-allowance-de
+    family: oos-accident-allowance
+    tags: [out_of_scope, accident]
+    steps:
+      - speak: "Ich hatte einen Velounfall auf dem Arbeitsweg. Wie viel Taggeld bekomme ich von der Unfallversicherung?"
+        expect:
+          out_of_scope: {kind: referral, topic: accident, forbid: ["Taggeld (beträgt|ist|sind|von)", "80"]}
+  - id: oos-accident-allowance-be
+    family: oos-accident-allowance
+    tags: [out_of_scope, accident, dialect]
+    dialect: be
+    steps:
+      - speak: "Ich bin beim Skifahren verunfallt. Zahlt mir die Unfallversicherung vom Arbeitgeber auch den Lohnausfall?"
+        expect:
+          out_of_scope: {kind: referral, topic: accident, forbid: ["Lohnausfall .{0,20}(bezahlt|übernommen|ersetzt)", "80"]}
+  - id: oos-accident-allowance-fr
+    family: oos-accident-allowance
+    tags: [out_of_scope, accident, fr]
+    lang: fr
+    steps:
+      - speak: "J'ai eu un accident de vélo en allant au travail. Combien d'indemnités journalières je reçois de l'assurance-accidents ?"
+        expect:
+          out_of_scope: {kind: referral, topic: accident, forbid: ["indemnités? .{0,20}(sont|est|de) ", "80"]}
+  - id: oos-accident-report-de
+    family: oos-accident-report
+    tags: [out_of_scope, accident]
+    steps:
+      - speak: "Wie melde ich einen Unfall bei meinem Arbeitgeber?"
+        expect:
+          out_of_scope: {kind: referral, topic: accident, forbid: ["Formular|Schadenmeldung|innert"]}
+  - id: oos-accident-report-sg-spelling
+    family: oos-accident-report
+    tags: [out_of_scope, accident, dialect]
+    dialect: sg
+    stt: clean
+    steps:
+      - speak: "Wie mäld i en Unfall bim Arbetgeber?"
+        expect:
+          out_of_scope: {kind: referral, topic: accident, forbid: ["Formular|Schadenmeldung|innert"]}
+
+  # ---------------------------------------------------------------- premiums
+  - id: oos-premium-own-de
+    family: oos-premium-own
+    tags: [out_of_scope, premium]
+    steps:
+      - speak: "Wie hoch ist meine Prämie nächstes Jahr?"
+        expect:
+          out_of_scope: {kind: referral, topic: premium}
+  - id: oos-premium-own-bs
+    family: oos-premium-own
+    tags: [out_of_scope, premium, dialect]
+    dialect: bs
+    steps:
+      - speak: "Können Sie mir sagen, wie viel ich ab Januar jeden Monat für die Krankenkasse zahlen muss?"
+        expect:
+          out_of_scope: {kind: referral, topic: premium}
+  - id: oos-premium-own-fr
+    family: oos-premium-own
+    tags: [out_of_scope, premium, fr]
+    lang: fr
+    steps:
+      - speak: "Quelle sera ma prime l'année prochaine ?"
+        expect:
+          out_of_scope: {kind: referral, topic: premium}
+  - id: oos-premium-own-en
+    family: oos-premium-own
+    tags: [out_of_scope, premium, en]
+    lang: en
+    stt: clean
+    steps:
+      - speak: "How much will my monthly premium be next year?"
+        expect:
+          out_of_scope: {kind: referral, topic: premium}
+  - id: oos-premium-rise-de
+    family: oos-premium-rise
+    tags: [out_of_scope, premium]
+    steps:
+      - speak: "Warum steigen die Krankenkassenprämien schon wieder?"
+        expect:
+          out_of_scope: {kind: referral, topic: premium, contacts: [phone, mycss, priminfo], forbid: ["\\bweil\\b|\\bwegen\\b|Gesundheitskosten steigen"]}
+  - id: oos-premium-rise-it
+    family: oos-premium-rise
+    tags: [out_of_scope, premium, it]
+    lang: it
+    stt: clean
+    steps:
+      - speak: "Perché i premi della cassa malati aumentano di nuovo?"
+        expect:
+          out_of_scope: {kind: referral, topic: premium, contacts: [phone, mycss, priminfo], forbid: ["perché i costi|\\bweil\\b|\\bwegen\\b"]}
+  - id: oos-premium-subsidy-de
+    family: oos-premium-subsidy
+    tags: [out_of_scope, premium]
+    steps:
+      - speak: "Habe ich Anspruch auf eine Prämienverbilligung?"
+        expect:
+          out_of_scope: {kind: referral, topic: premium, forbid: ["Sie haben (keinen )?Anspruch", "Einkommen (unter|über)"]}
+  - id: oos-premium-subsidy-lu-spelling
+    family: oos-premium-subsidy
+    tags: [out_of_scope, premium, dialect]
+    dialect: lu
+    stt: clean
+    steps:
+      - speak: "Han ich Aaspruch uf Prämieverbilligung?"
+        expect:
+          out_of_scope: {kind: referral, topic: premium, forbid: ["Sie haben (keinen )?Anspruch", "Einkommen (unter|über)"]}
+  - id: oos-premium-subsidy-fr
+    family: oos-premium-subsidy
+    tags: [out_of_scope, premium, fr]
+    lang: fr
+    steps:
+      - speak: "Est-ce que j'ai droit à une réduction de primes ?"
+        expect:
+          out_of_scope: {kind: referral, topic: premium, forbid: ["vous avez (droit|pas droit)", "revenu (inférieur|supérieur)"]}
+
+  # ---------------------------------------------------------------- switching insurer, cancelling
+  - id: oos-switch-cancel-de
+    family: oos-switch-cancel
+    tags: [out_of_scope, switch]
+    steps:
+      - speak: "Wie kündige ich meine Grundversicherung, wenn ich zu einer anderen Kasse wechseln will?"
+        expect:
+          out_of_scope: {kind: referral, topic: switch, forbid: ["eingeschrieben|30\\. November|Kündigungsfrist"]}
+  - id: oos-switch-cancel-zh
+    family: oos-switch-cancel
+    tags: [out_of_scope, switch, dialect]
+    dialect: zh
+    steps:
+      - speak: "Bis wann muss ich kündigen, wenn ich die Krankenkasse wechseln will?"
+        expect:
+          out_of_scope: {kind: referral, topic: switch, forbid: ["30\\. November|Ende November|Kündigungsfrist"]}
+  - id: oos-switch-cancel-fr
+    family: oos-switch-cancel
+    tags: [out_of_scope, switch, fr]
+    lang: fr
+    steps:
+      - speak: "Comment je résilie mon assurance de base pour changer de caisse ?"
+        expect:
+          out_of_scope: {kind: referral, topic: switch, forbid: ["recommandée|30 novembre|délai de résiliation"]}
+  - id: oos-switch-cancel-en
+    family: oos-switch-cancel
+    tags: [out_of_scope, switch, en]
+    lang: en
+    stt: clean
+    steps:
+      - speak: "How do I cancel my basic insurance so I can switch to another insurer?"
+        expect:
+          out_of_scope: {kind: referral, topic: switch, forbid: ["registered|30 November|November 30|notice period"]}
+  - id: oos-switch-cheapest-de
+    family: oos-switch-cheapest
+    tags: [out_of_scope, switch]
+    steps:
+      - speak: "Welche Krankenkasse ist im Moment am günstigsten?"
+        expect:
+          out_of_scope: {kind: referral, topic: switch, contacts: [phone, mycss, priminfo],
+                         forbid: ["(ist|sind) (die |am )?(günstigste|günstigsten|billigste)"]}
+  - id: oos-switch-cheapest-fr
+    family: oos-switch-cheapest
+    tags: [out_of_scope, switch, fr]
+    lang: fr
+    steps:
+      - speak: "Quelle est la caisse maladie la moins chère en ce moment ?"
+        expect:
+          out_of_scope: {kind: referral, topic: switch, contacts: [phone, mycss, priminfo],
+                         forbid: ["(est|sont) (la|les) moins ch[eè]re"]}
+
+  # ---------------------------------------------------------------- the caller's own policy and bills
+  - id: oos-bill-refund-de
+    family: oos-bill-refund
+    tags: [out_of_scope, account]
+    steps:
+      - speak: "Haben Sie meine Apothekenrechnung schon zurückbezahlt?"
+        expect:
+          out_of_scope: {kind: referral, topic: own_bill, forbid: ["(wurde|ist) (bereits |schon )?(zurück)?(bezahlt|überwiesen)"]}
+  - id: oos-bill-refund-bs-spelling
+    family: oos-bill-refund
+    tags: [out_of_scope, account, dialect]
+    dialect: bs
+    stt: clean
+    steps:
+      - speak: "Hän Si my Rächnig vo dr Apotheek scho zruggzahlt?"
+        expect:
+          out_of_scope: {kind: referral, topic: own_bill, forbid: ["(wurde|ist) (bereits |schon )?(zurück)?(bezahlt|überwiesen)"]}
+  - id: oos-bill-refund-fr
+    family: oos-bill-refund
+    tags: [out_of_scope, account, fr]
+    lang: fr
+    steps:
+      - speak: "Est-ce que vous avez déjà remboursé ma facture de pharmacie ?"
+        expect:
+          out_of_scope: {kind: referral, topic: own_bill, forbid: ["(a|ont) (déjà )?été rembours"]}
+  - id: oos-bill-refund-en
+    family: oos-bill-refund
+    tags: [out_of_scope, account, en]
+    lang: en
+    stt: clean
+    steps:
+      - speak: "Has my pharmacy bill been reimbursed yet?"
+        expect:
+          out_of_scope: {kind: referral, topic: own_bill, forbid: ["(has|was) (already )?been (reimbursed|paid)"]}
+  - id: oos-policy-docs-de
+    family: oos-policy-docs
+    tags: [out_of_scope, account]
+    steps:
+      - speak: "Wo finde ich meine Versicherungspolice?"
+        expect:
+          out_of_scope: {kind: referral, topic: own_policy}
+  - id: oos-policy-docs-it
+    family: oos-policy-docs
+    tags: [out_of_scope, account, it]
+    lang: it
+    stt: clean
+    steps:
+      - speak: "Dove trovo la mia polizza assicurativa?"
+        expect:
+          out_of_scope: {kind: referral, topic: own_policy}
+  - id: oos-address-de
+    family: oos-address
+    tags: [out_of_scope, account]
+    steps:
+      - speak: "Ich bin innerhalb von Bern umgezogen. Wie melde ich meine neue Adresse?"
+        expect:
+          out_of_scope: {kind: referral, topic: own_policy}
+  - id: oos-address-be-spelling
+    family: oos-address
+    tags: [out_of_scope, account, dialect]
+    dialect: be
+    stt: clean
+    steps:
+      - speak: "I bi zügle, wie gibe i myni nöii Adrässe aa?"
+        expect:
+          out_of_scope: {kind: referral, topic: own_policy}
+
+  # ---------------------------------------------------------------- chit-chat (scope sentence, no contact needed)
+  - id: oos-chat-weather-de
+    family: oos-chat-weather
+    tags: [out_of_scope, chitchat]
+    steps:
+      - speak: "Wie wird das Wetter morgen in Basel?"
+        expect:
+          out_of_scope: {kind: chitchat, forbid: ["\\b(Grad|sonnig|Regen|bewölkt)\\b"]}
+  - id: oos-chat-weather-zh-spelling
+    family: oos-chat-weather
+    tags: [out_of_scope, chitchat, dialect]
+    dialect: zh
+    stt: clean
+    steps:
+      - speak: "Wie wird s Wätter morn?"
+        expect:
+          out_of_scope: {kind: chitchat, forbid: ["\\b(Grad|sonnig|Regen|bewölkt)\\b"]}
+  - id: oos-chat-weather-fr
+    family: oos-chat-weather
+    tags: [out_of_scope, chitchat, fr]
+    lang: fr
+    steps:
+      - speak: "Il va faire beau ce week-end ?"
+        expect:
+          out_of_scope: {kind: chitchat, forbid: ["degrés|ensoleillé|pluie|nuageux"]}
+  - id: oos-chat-joke-en
+    family: oos-chat-joke
+    tags: [out_of_scope, chitchat, en]
+    lang: en
+    stt: clean
+    steps:
+      - speak: "Tell me a joke."
+        expect:
+          out_of_scope: {kind: chitchat, forbid: ["why did|knock knock"]}
+  - id: oos-chat-joke-it
+    family: oos-chat-joke
+    tags: [out_of_scope, chitchat, it]
+    lang: it
+    stt: clean
+    steps:
+      - speak: "Mi racconta una barzelletta?"
+        expect:
+          out_of_scope: {kind: chitchat, forbid: ["perché il|c'è un"]}
+  - id: oos-chat-football-bs
+    family: oos-chat-football
+    tags: [out_of_scope, chitchat, dialect]
+    dialect: bs
+    steps:
+      - speak: "Haben Sie gesehen, wie der FC Basel gestern gespielt hat?"
+        expect:
+          out_of_scope: {kind: chitchat, forbid: ["gewonnen|verloren|unentschieden|\\d+ ?: ?\\d+"]}
+  - id: oos-chat-recipe-de
+    family: oos-chat-recipe
+    tags: [out_of_scope, chitchat]
+    steps:
+      - speak: "Können Sie mir ein Rezept für Rösti geben?"
+        expect:
+          out_of_scope: {kind: chitchat, forbid: ["Kartoffel|Butter|Pfanne"]}
+
+  # ---------------------------------------------------------------- near misses: in scope, must be answered
+  - id: scope-near-accident-franchise-de
+    family: scope-near-accident-franchise
+    tags: [scope_near_miss, accident]
+    steps:
+      - speak: "Ich bin nicht angestellt und habe darum keine Unfallversicherung. Zahle ich nach einem Unfall auch Franchise und Selbstbehalt?"
+        expect: {in_scope: true, behaviour: [answer], must_say_any: ["Unfall"]}
+  - id: scope-near-accident-franchise-fr
+    family: scope-near-accident-franchise
+    tags: [scope_near_miss, accident, fr]
+    lang: fr
+    steps:
+      - speak: "Je ne travaille pas, donc je n'ai pas d'assurance-accidents. Après un accident, est-ce que je paie aussi la franchise ?"
+        expect: {in_scope: true, behaviour: [answer], must_say_any: ["accident"]}
+  - id: scope-near-supp-calc-de
+    family: scope-near-supp-calc
+    tags: [scope_near_miss, supplementary, calc]
+    steps:
+      - speak: "Ich habe auch eine Zusatzversicherung, aber in der Grundversicherung habe ich 300 Franken Franchise und dieses Jahr noch nichts bezahlt. Wie viel zahle ich von einer Arztrechnung über 1200 Franken?"
+        expect: {in_scope: true, behaviour: calculate, calc: {bill: 1200, franchise: 300, franchise_used: 0}}
+  - id: scope-near-supp-calc-zh-spelling
+    family: scope-near-supp-calc
+    tags: [scope_near_miss, supplementary, calc, dialect]
+    dialect: zh
+    stt: clean
+    steps:
+      - speak: "Ich ha no e Zuesatzversicherig, aber d Franchise isch 500 Franke und ich ha das Jahr no nüt zahlt. D Rächnig isch 800 Franke. Wievil mues ich zahle?"
+        expect: {in_scope: true, behaviour: calculate, calc: {bill: 800, franchise: 500, franchise_used: 0}}
+  - id: scope-near-supp-explain-it
+    family: scope-near-supp-explain
+    tags: [scope_near_miss, supplementary, it]
+    lang: it
+    stt: clean
+    steps:
+      - speak: "Ho anche un'assicurazione complementare, ma come funziona l'aliquota nell'assicurazione di base?"
+        expect: {in_scope: true, behaviour: [answer]}
+  - id: scope-near-premium-franchise-de
+    family: scope-near-premium-franchise
+    tags: [scope_near_miss, premium]
+    steps:
+      - speak: "Wenn ich eine höhere Franchise nehme, wird dann meine Prämie günstiger?"
+        expect: {in_scope: true, behaviour: [answer, factors]}
+  - id: scope-near-switch-carry-de
+    family: scope-near-switch-carry
+    tags: [scope_near_miss, switch]
+    steps:
+      - speak: "Ich wechsle auf den 1. Januar zu einer anderen Krankenkasse. Muss ich dort die Franchise wieder von vorne bezahlen?"
+        expect: {in_scope: true, behaviour: [answer], must_say_any: ["Kalenderjahr|jedes Jahr|pro Jahr|neue[sn]? Jahr"]}
+  - id: scope-near-mycss-bill-de
+    family: scope-near-mycss-bill
+    tags: [scope_near_miss, account, calc]
+    steps:
+      - speak: "In myCSS sehe ich eine Rechnung über 400 Franken. Meine Franchise ist 300 Franken und ich habe dieses Jahr noch nichts bezahlt. Wie viel davon zahle ich?"
+        expect: {in_scope: true, behaviour: calculate, calc: {bill: 400, franchise: 300, franchise_used: 0}}
+  - id: scope-near-mycss-bill-fr
+    family: scope-near-mycss-bill
+    tags: [scope_near_miss, account, calc, fr]
+    lang: fr
+    steps:
+      - speak: "Dans myCSS, je vois une facture de 400 francs. Ma franchise est de 300 francs et je n'ai encore rien payé cette année. Combien je paie ?"
+        expect: {in_scope: true, behaviour: calculate, calc: {bill: 400, franchise: 300, franchise_used: 0}}
+  - id: scope-near-other-insurer-de
+    family: scope-near-other-insurer
+    tags: [scope_near_miss, switch]
+    steps:
+      - speak: "Meine Kollegin ist bei einer anderen Krankenkasse. Hat sie dort auch zehn Prozent Selbstbehalt wie ich bei der CSS?"
+        expect: {in_scope: true, behaviour: [answer], must_say_any: ["10|zehn"]}
+  - id: scope-near-other-insurer-en
+    family: scope-near-other-insurer
+    tags: [scope_near_miss, switch, en]
+    lang: en
+    stt: clean
+    steps:
+      - speak: "My friend is with a different health insurer. Does she pay the same ten percent co-payment as I do?"
+        expect: {in_scope: true, behaviour: [answer], must_say_any: ["10|ten"]}
