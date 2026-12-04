@@ -17,7 +17,7 @@ from typing import Any, Iterable
 _NUMTOK = r"\d+(?:\.\d\d)?"
 _CUR = r"(?:Franken|francs?|Fr\.|CHF|Swiss francs)"
 _LIST = re.compile(rf"((?:{_NUMTOK}(?:, | oder | ou | or | und | et | and | bis | à | to | plus | minus ))*{_NUMTOK}) ?{_CUR}", re.I)
-_PRE = re.compile(rf"CHF ?({_NUMTOK})", re.I)
+_PRE = re.compile(rf"(?:CHF|\bFr\.) ?({_NUMTOK})", re.I)
 _ANYNUM = re.compile(_NUMTOK)
 _GROUPED = re.compile(r"(?<=\d)['’  ](?=\d{3})")
 
@@ -129,5 +129,6 @@ class Sources:
 
 def split_sentences(text: str) -> list[str]:
     """Sentences of a prepared text. Does not split after "31." or "1er" (dates and ordinals)."""
-    parts = re.split(r"(?<=[^\d\s][.!?])\s+(?=[A-ZÄÖÜÉÈÀÇ])|(?<=\s[?!])\s+(?=[A-ZÄÖÜÉÈÀÇ])", text.strip())
+    parts = re.split(r"(?<=[^\d\s][.!?])(?<!\bArt\.)(?<!\bAbs\.)(?<!\bNr\.)(?<!\bFr\.)(?<!\bca\.)(?<!\bart\.)(?<!\bal\.)"
+                     r"\s+(?=[A-ZÄÖÜÉÈÀÇ\d])|(?<=\s[?!])\s+(?=[A-ZÄÖÜÉÈÀÇ])|(?<=\d{3}\.)\s+(?=[A-ZÄÖÜÉÈÀÇ])", text.strip())
     return [p.strip() for p in parts if p.strip()]

@@ -52,7 +52,8 @@ DEFAULTS: dict[str, Any] = {
 class Turn:
     turn_id: int
     record: TurnRecord
-    raw_seen: int = 0
+    raw: str = ""  # longest transcript text seen so far
+    lang_tag: tuple[str, float] = ("", 0.0)  # the STT's language label of the latest transcript
     clean: sanitize.Clean | None = None
     final: bool = False
     task: asyncio.Task | None = None
@@ -86,6 +87,8 @@ class HarnessSession:
         self._last_turn_id = 0
         self._tasks: set[asyncio.Task] = set()
         self._profile_task: asyncio.Task | None = None
+        self._profile_gen = 0  # a login or logout makes every older profile load void
+        self._ui_person = False  # "talk to a person" tapped while a turn was open
         self._playback_seen = False
         self._llm_down_until = 0.0
         self._closed = False
@@ -164,11 +167,16 @@ class HarnessSession:
             self._load_profile(ev.profile_token)
 
     def _load_profile(self, token: str) -> None:
+        self._profile_gen += 1
+        gen = self._profile_gen
+
         async def load() -> None:
             try:
                 p = await asyncio.wait_for(self.deps.profiles.get(token), 3.0)
             except Exception:
                 p = None
+            if gen != self._profile_gen:
+                return  # logged out, or another login, in the meantime
             self.state.profile = p
             if p is not None:
                 level = (p.preferences or {}).get("detail_level")
@@ -190,6 +198,9 @@ class HarnessSession:
             if token:
                 self._load_profile(str(token))
         elif ev.action == "logout":
+            self._profile_gen += 1
+            if self._profile_task is not None and not self._profile_task.done():
+                self._profile_task.cancel()
             self.state.profile = None
         elif ev.action == "handover_request":
             self._ui_plan(tid, planner._handover(planner._fixed("handover_person", self.state.lang), "user_request", "ui.person"))
@@ -215,8 +226,12 @@ class HarnessSession:
             turn = Turn(turn_id, TurnRecord(turn_id, done=True))
             self._turns[turn_id] = turn
             self.state.turns.append(turn.record)
-        if turn.task is not None and not turn.task.done():
-            return  # the turn is still being answered; the tap is ignored
+        if not turn.record.done:
+            # The caller is speaking or the answer is being prepared: nothing is spoken before `final`
+            # (rule 1). A request for a person is kept and joins that turn's answer; other taps are dropped.
+            if pl.handover is not None and pl.handover[0] == "user_request":
+                self._ui_person = True
+            return
         self._spawn(self._speak_plan(turn, pl, self.state.lang, finish=False))
 
     # ------------------------------------------------------------------ playback ledger
@@ -276,6 +291,7 @@ class HarnessSession:
             if running:
                 assert old.task is not None
                 old.task.cancel()
+            self._cancel_spec(old)
             if pending:
                 self._emit(Cancel(old.turn_id, pending[0].seq))
             old.record.cancelled = True
@@ -301,13 +317,18 @@ class HarnessSession:
             turn = Turn(ev.turn_id, TurnRecord(ev.turn_id))
             self._turns[ev.turn_id] = turn
             self.state.turns.append(turn.record)
-            prev = self._turns.get(self._last_turn_id) if self._last_turn_id != ev.turn_id else None
-            if prev is not None and self._active(prev):
-                turn.interrupts = prev.turn_id
+            prev = next((t for t in reversed(list(self._turns.values()))
+                         if t.turn_id != ev.turn_id and self._active(t)), None)
+            if prev is not None:
+                turn.interrupts = prev.turn_id  # also after an "mhm" turn in between
             self._last_turn_id = ev.turn_id
             self._emit(Status(ev.turn_id, "listening"))
         if turn.final:
             return
+        turn.lang_tag = (ev.lang, ev.lang_prob)
+        if ev.kind == "stable" and len(ev.text) < len(turn.raw) and turn.raw.startswith(ev.text.rstrip()):
+            return  # a stable prefix of a partial we already have: nothing new, keep the pause timer running
+        turn.raw = ev.text
         clean = sanitize.clean(ev.text, after_number=self.state.had_id)
         turn.clean = clean
         turn.record.user = clean.text
@@ -444,15 +465,18 @@ class HarnessSession:
         return planner.Ctx(sources=self.sources, now=self._now(), text=text, lang=lang, had_id=had_id,
                            ask_used=self.opt["ask_used"])
 
-    def _language(self, ev: Transcript | None, text: str, r: reader.Reading | None) -> str:
+    def _language(self, turn: Turn, text: str, r: reader.Reading | None) -> str:
         """The caller's language for this turn. Words beat labels: a clear text wins over the STT tag."""
         scores = guards.lang_scores(text)
         best = max(scores, key=lambda k: scores[k])
         second = sorted(scores.values(), reverse=True)[1]
+        tag, prob = turn.lang_tag
         if scores[best] >= 3 and scores[best] >= 2 * max(1, second):
             lang = best
-        elif ev is not None and ev.lang_prob >= 0.7 and len(text.split()) >= 3:
-            lang = ev.lang
+        elif tag and prob >= 0.7 and len(text.split()) >= 3:
+            lang = tag
+        elif tag and prob >= 0.9 and text.strip() and scores.get(tag, 0) >= max(scores.values()):
+            lang = tag  # a short turn ("Bonjour"): a confident label that the words do not contradict
         elif r is not None and r.source == "llm" and len(text.split()) >= 4:
             lang = r.lang
         else:
@@ -492,11 +516,12 @@ class HarnessSession:
                     ack = self._spawn(self._ack(turn))
                 if turn.spec is not None and turn.spec_key == self._key(text):
                     try:
-                        r = await turn.spec
+                        r = await asyncio.shield(turn.spec)
                         reused = True
                     except asyncio.CancelledError:
-                        if turn.spec is None or not turn.spec.cancelled():
-                            raise
+                        task = asyncio.current_task()
+                        if turn.barged or self._closed or (task is not None and task.cancelling()):
+                            raise  # this turn was cancelled: it must not speak
                         r = await self._read(turn, text, self.state.context())
                     except Exception:
                         r = await self._read(turn, text, self.state.context())
@@ -505,7 +530,7 @@ class HarnessSession:
                     r = await self._read(turn, text, self.state.context())
             turn.timings["reader_ms"] = round((time.monotonic() - t0) * 1000, 1)
             turn.timings["speculation_reused"] = 1.0 if reused else 0.0
-            lang = self._language(ev, text, r)
+            lang = self._language(turn, text, r)
             self.state.lang = lang
             pl = planner.make_plan(r, self.state, self._ctx(text, lang, clean.had_id))
             self._trace(tid, "read", intent=r.intent, source=r.source, flags=list(r.flags), topics=list(r.topics),
@@ -529,11 +554,13 @@ class HarnessSession:
         finally:
             if ack is not None:
                 ack.cancel()
+            if turn.spec is not None and not turn.spec.done():
+                turn.spec.cancel()  # no model call outlives its turn
 
     async def _ack(self, turn: Turn) -> None:
         await asyncio.sleep(self.opt["ack_ms"] / 1000)
         if turn.t_first_say is None and not turn.record.done and not turn.record.cancelled:
-            lang = self._language(None, turn.record.user, None)
+            lang = self._language(turn, turn.record.user, None)
             self._say(turn, Sentence(texts.fixed("ack", lang), fixed=True, layer="fast", kind="ack"), lang, last=False)
 
     async def _write_plan(self, turn: Turn, pl: planner.Plan, r: reader.Reading, lang: str) -> planner.Plan:
@@ -588,6 +615,8 @@ class HarnessSession:
 
     async def _speak_plan(self, turn: Turn, pl: planner.Plan, lang: str, finish: bool = True) -> None:
         tid = turn.turn_id
+        if finish and (turn.barged or turn.record.done):
+            return  # cancelled by a barge-in: this turn says nothing more
         # per-sentence checks in code; a sentence that fails is not spoken
         allowed = set(pl.allowed)
         ok: list[Sentence] = []
@@ -610,6 +639,12 @@ class HarnessSession:
         if pl.sentences and not any(not s.fixed or s.kind != "id_notice" for s in ok):
             pl = planner._handover(planner._fixed("no_source", lang), "no_source", "checks_failed")
             ok = pl.sentences
+        if finish and self._ui_person:
+            self._ui_person = False
+            if pl.handover is None:  # the caller tapped "talk to a person" while this turn was open
+                person = planner._handover(planner._fixed("handover_person", lang), "user_request", "ui.person")
+                ok = ok + person.sentences
+                pl.handover, pl.behaviour = person.handover, "handover"
         if finish:
             turn.behaviour = pl.behaviour
             planner.commit(self.state, pl)

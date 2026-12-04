@@ -345,3 +345,131 @@ def test_sanitized_text_is_the_only_text_kept():
     s, _ = start()
     run(say(s, 1, "Meine AHV-Nummer ist 756.9217.0769.85, was ist eine Franchise?"))
     assert "9217" not in s.state.context() and sanitize.MARK in s.state.turns[0].user
+
+
+# ------------------------------------------------------------------ findings of the reviews and the lab
+
+
+def test_second_backchannel_after_an_mhm_is_still_a_backchannel():
+    s, _ = start()
+
+    async def go():
+        await say(s, 1, "Nehmen wir an, meine Franchise ist 300 Franken und die Rechnung 1000 Franken. Was zahle ich?")
+        await s.feed(Playback(1, 0, "started"))
+        await s.feed(Transcript(2, 1, "final", "mhm"))
+        b = await collect(s, 2)
+        await s.feed(Transcript(3, 1, "final", "genau"))
+        c = await collect(s, 3)
+        await s.feed(Transcript(4, 1, "final", "Nein, die Rechnung ist 2000 Franken."))
+        return b, c, await collect(s, 4)
+    b, c, d = run(go())
+    for out in (b, c):
+        assert not of(out, "cancel") and not of(out, "say")
+        assert of(out, "turn_done")[0].checks == {"backchannel": True}
+    assert [e.turn_id for e in of(d, "cancel")] == [1]  # the real barge-in still finds the playing turn
+    assert of(d, "turn_done")[0].behaviour == "calculate"
+
+
+def test_ui_request_while_the_caller_speaks_says_nothing_before_final():
+    s, deps = start()
+
+    async def go():
+        await s.feed(Transcript(1, 0, "partial", "ich habe eine"))
+        await s.feed(UiEvent("handover_request", {}))
+        await s.feed(UiEvent("repeat", {}))
+        await asyncio.sleep(0.05)
+        early = []
+        while not s._out.empty():
+            early.append(s._out.get_nowait())
+        await s.feed(Transcript(1, 1, "final", "Was ist die Franchise?"))
+        return early, await collect(s, 1)
+    early, out = run(go())
+    assert not of(early, "say") and not of(early, "handover")
+    check_rules(out)
+    assert of(out, "handover")[0].reason == "user_request" and of(out, "turn_done")[0].behaviour == "handover"
+
+
+def test_logout_wins_over_a_login_that_is_still_loading():
+    s, deps = start()
+    get = deps.profiles.get
+
+    async def slow(token):
+        await asyncio.sleep(0.05)
+        return await get(token)
+    deps.profiles.get = slow
+
+    async def go():
+        await s.feed(UiEvent("login", {"profile_token": "lea"}))
+        await s.feed(UiEvent("logout", {}))
+        await asyncio.sleep(0.15)
+    run(go())
+    assert s.state.profile is None
+
+
+def test_turn_cut_while_waiting_for_the_early_read_stays_silent():
+    llm = FakeLLM(delay=0.15)
+    s, _ = start(llm, speculate_pause_ms=1, speculate_min_words=3)
+    q = "Nehmen wir an, meine Franchise ist 300 Franken und die Rechnung 1000 Franken. Was zahle ich?"
+
+    async def go():
+        await s.feed(Transcript(1, 0, "partial", q))
+        await asyncio.sleep(0.03)  # the early read is running
+        await s.feed(Transcript(1, 1, "final", q))
+        await asyncio.sleep(0.02)
+        await s.feed(Transcript(2, 1, "final", "Halt, was ist der Selbstbehalt?"))
+        out = await collect(s, 2)
+        await asyncio.sleep(0.3)
+        while not s._out.empty():
+            out.append(s._out.get_nowait())
+        return out
+    out = run(go())
+    assert not [e for e in of(out, "say") if e.turn_id == 1]
+    assert [e.checks.get("completed") for e in of(out, "turn_done") if e.turn_id == 1] == [False]
+
+
+def test_lagging_stable_does_not_discard_the_early_read():
+    llm = FakeLLM(delay=0.05)
+    s, _ = start(llm, speculate_pause_ms=20, speculate_min_words=3)
+    q = "Nehmen wir an, meine Franchise ist 300 Franken und die Rechnung 1000 Franken. Was zahle ich?"
+
+    async def go():
+        await s.feed(Transcript(1, 0, "partial", q))
+        await asyncio.sleep(0.03)
+        await s.feed(Transcript(1, 1, "stable", q[:40]))
+        await asyncio.sleep(0.05)
+        await s.feed(Transcript(1, 2, "final", q))
+        return await collect(s, 1)
+    out = run(go())
+    assert of(out, "turn_done")[0].timings["speculation_reused"] == 1.0
+
+
+def test_repeat_brings_the_cards_again():
+    s, _ = start()
+
+    async def go():
+        await say(s, 1, "Nehmen wir an, meine Franchise ist 300 Franken und die Rechnung 1000 Franken. Was zahle ich?")
+        for i in range(12):
+            await s.feed(Playback(1, i, "finished"))
+        return await say(s, 2, "Können Sie das bitte wiederholen?")
+    out = run(go())
+    check_rules(out)
+    assert any(c.kind == "cost_split" for c in of(out, "card")) and "370" in text_of(out)
+
+
+def test_emergency_is_answered_without_consent():
+    s, _ = start(consent=False)
+    out = run(say(s, 1, "Mein Mann atmet nicht mehr, was soll ich tun?"))
+    assert "144" in text_of(out) and of(out, "handover")[0].reason == "emergency"
+
+
+def test_spoken_identifiers_and_amount_formats():
+    for t in ("seven five six one two zero three four five six zero seven eight", "sieben fünf sechs acht neun",
+              "meine AHV Nummer ist sieben fünf sechs eins zwei, drei vier fünf sechs, sieben acht neun null",
+              "meine Versichertennummer für 2026 ist 123 456"):
+        c = sanitize.clean(t)
+        assert c.had_id and not re.search(r"\d{3}", c.text.replace("2026", "")), c
+    for t, keep in (("die Rechnung beträgt 7560.50 Franken", "7560.50"), ("die Rechnung ist 65,50 Franken", "65.50"),
+                    ("meine Nummer habe ich nicht, aber die Rechnung ist 1200.50 Franken", "1200.50"),
+                    ("three hundred and fifty francs", "350"), ("j'ai dix pour cent de quote-part", "10 pourcent")):
+        c = sanitize.clean(t)
+        assert keep in c.text and not c.had_id, c

@@ -158,7 +158,7 @@ async def write(chat: Chat, stream: Stream, question: str, cards: list, lang: st
                 gate_task = None
             m = _LINE.match(line)
             text, cited = (m.group(1), m.group(2)) if m else (line.strip(), None)
-            text = re.sub(r"\s*\[[^\]\s]+\]", "", text).strip().strip('"')
+            text = sanitize.amount_formats(re.sub(r"\s*\[[^\]\s]+\]", "", text).strip().strip('"'))  # "1'000" -> "1000"
             if not text or count >= 5:
                 continue
             for sent in checker.split_sentences(text) or [text]:
@@ -174,7 +174,7 @@ async def write(chat: Chat, stream: Stream, question: str, cards: list, lang: st
                         raise
                     except Exception:
                         fixed = ""
-                    fixed = re.sub(r"\s*\[[^\]\s]+\]", "", fixed.split("\n")[0]).strip().strip('"')
+                    fixed = sanitize.amount_formats(re.sub(r"\s*\[[^\]\s]+\]", "", fixed.split("\n")[0]).strip().strip('"'))
                     if fixed and "NO_ANSWER" not in fixed:
                         again = check_written(fixed, card, lang)
                         if all(again.values()):

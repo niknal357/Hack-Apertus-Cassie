@@ -58,7 +58,7 @@ _MEDICAL = re.compile(
     r"hilft (mir )?(das|die|der|diese|physio|eine)|nebenwirkung|symptom|diagnos|"
     r"est-ce (grave|dangereux|normal)|dois-je (aller|consulter|attendre|prendre)|faut-il (que j|consulter|attendre)|"
     r"(reporter|repousser|attendre).{0,30}(traitement|opération|rendez-vous|consultation)|est-ce (vraiment )?nécessaire|ai-je (vraiment )?besoin|quel médicament|effets? secondaires?|symptôme|"
-    r"should i (see|go to|wait|take|skip|delay|postpone)|is (it|this|that) (serious|dangerous|normal)|do i (really )?need (the|this|that|a|an|to)|"
+    r"should i (see|go to|wait|take|skip|delay|postpone)|is (it|this|that) (serious|dangerous|normal)|do i (really )?need (the|this|that|a|an) (?!bill|invoice|franchise|deductible|form|card|insurance|policy|number|receipt)|do i (really )?need to (see|go|take|get|have|do|undergo|stay|rest|worry)|"
     r"(delay|postpone|skip|wait with).{0,30}(treatment|surgery|appointment|therapy)|side effects?|symptoms?\b|which (medicine|medication|drug)|what helps (against|with)",
     re.I)
 _ACCOUNT = re.compile(
@@ -90,7 +90,7 @@ _CHANGE = re.compile(
     r"(changer|modifier|augmenter|baisser).{0,25}(de |ma |la )?franchise.{0,40}(encore|jusqu|délai|puis)|(puis-je|peut-on|est-ce que je peux).{0,30}(changer|modifier).{0,20}franchise|jusqu'à quand.{0,40}franchise|"
     r"(can|may) i (still )?(change|switch|raise|lower).{0,20}deductible|deadline.{0,30}deductible|until when.{0,40}deductible", re.I)
 _REPEAT = re.compile(
-    r"^(wie bitte|nochmal|noch ?einmal|nomol|bitte nochmal|können sie das (nochmals?|noch einmal) (sagen|wiederholen|erklären)|das habe ich nicht verstanden|"
+    r"^(wie bitte|nochmal|noch ?einmal|nomol|bitte nochmal|(können|könnten|würden) sie (das|es) (bitte )?((nochmals?|noch ?einmal) )?(bitte )?(sagen|wiederholen|erklären)( bitte)?|(bitte )?wiederholen( sie( das)?)?( bitte)?|das habe ich nicht verstanden|"
     r"pardon|comment|pouvez-vous répéter|encore une fois|je n'ai pas compris|sorry\??|what\??|again please|can you (repeat|say) that( again)?|i didn'?t (get|understand) that)[\s.?!]*$",
     re.I)
 _SIMPLER = re.compile(r"einfacher|eifacher|langsamer|verwirr|verstehe (das |es )?nicht|verstah.{0,10}nöd|zu kompliziert|plus simple|plus lentement|trop compliqué|je ne comprends pas|"

@@ -95,7 +95,9 @@ def _source_line(card: Any, lang: str) -> Sentence | None:
 # ------------------------------------------------------------------ figures
 
 
-_WHAT_IF = re.compile(r"\b(und|was|aber) (wenn|wänn|falls)\b|\bet si\b|\bwhat if\b|\band if\b|\bund bei\b|stattdessen|au lieu|instead", re.I)
+_WHAT_IF = re.compile(r"\b(und|was|aber) (wenn|wänn|falls)\b|\bet si\b|\bwhat if\b|\band if\b|\bund bei\b|stattdessen|au lieu|instead|"
+                      r"^\W*(nein|nei|non|no|halt|stopp?|moment|entschuldigung|sorry|pardon)\b|\bsondern\b|\bich meine\b|\bje veux dire\b|"
+                      r"\bi mean\b|korrigier|\bmais plutôt\b", re.I)  # a follow-up or a correction keeps the other figures
 
 
 def merge_figures(st: State, r: Reading, text: str = "") -> Figures:
@@ -486,7 +488,7 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
         if st.unheard:
             lead = [Sentence(texts.RESUME[texts.lang_of(lang)], kind="resume")]
             return Plan(st.last_behaviour or "answer", lead + list(st.unheard), route="resume", resumed=True,
-                        allowed=set(_all_numbers(st.unheard)), substantive=False)
+                        cards=list(st.last_cards), allowed=set(_all_numbers(st.unheard)), substantive=False)
         i = "repeat"
     if i == "repeat":
         if r.detail == "simpler" and st.figures.bill is not None and st.last_behaviour == "calculate":
@@ -494,6 +496,7 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
         elif st.last_answer or st.unheard:
             again = list(st.last_answer) or list(st.unheard)
             return Plan(st.last_behaviour or "answer", again, route="repeat", allowed=set(_all_numbers(again)),
+                        cards=list(st.last_cards),
                         substantive=False)
         else:
             return Plan("fixed", _fixed("nothing_to_repeat", lang), route="repeat.nothing", substantive=False)
@@ -547,6 +550,7 @@ def commit(st: State, p: Plan) -> None:
             st.explained.append(t)
     if p.substantive and p.sentences:
         st.last_answer = [s for s in p.sentences if s.kind not in ("resume", "id_notice")]
+        st.last_cards = list(p.cards)
         st.last_behaviour = p.behaviour
     if p.resumed or p.route == "repeat":
         st.unheard = []

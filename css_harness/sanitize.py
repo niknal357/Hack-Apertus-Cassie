@@ -21,7 +21,7 @@ MARK = "[Nummer entfernt]"
 
 _UNITS = {
     # German / Swiss German
-    "null": 0, "ein": 1, "eins": 1, "eine": 1, "eis": 1, "ei": 1, "zwei": 2, "zwöi": 2, "zwo": 2, "zwoi": 2,
+    "null": 0, "zero": 0, "zéro": 0, "ein": 1, "eins": 1, "eine": 1, "eis": 1, "ei": 1, "zwei": 2, "zwöi": 2, "zwo": 2, "zwoi": 2,
     "drei": 3, "drü": 3, "dry": 3, "drüü": 3, "vier": 4, "fünf": 5, "füf": 5, "foif": 5, "föif": 5, "fööf": 5,
     "sechs": 6, "sächs": 6, "sieben": 7, "sibe": 7, "siebe": 7, "sieb": 7, "acht": 8, "neun": 9, "nün": 9,
     "nüün": 9, "zehn": 10, "zäh": 10, "zää": 10, "elf": 11, "zwölf": 12, "zwölf": 12, "dreizehn": 13,
@@ -52,7 +52,7 @@ _THOUSAND = {"tausend", "tuusig", "tusig", "tausig", "tuusigs", "mille", "thousa
 _AND = {"und", "et", "and", "e", "ä", "e"}
 # Words that are numbers only inside a longer number ("ein tausend", "a hundred"): alone they are articles etc.
 _NOT_ALONE = {"ein", "eine", "eins", "eis", "ei", "un", "une", "one", "uno", "e", "sei", "six", "sieb", "acht",
-              "dry", "zwo", "null"} | _AND
+              "dry", "zwo", "null", "zero", "zéro"} | _AND
 _ALONE_OK = {"six"}  # "six" is English and French 6
 
 _MORPHS = {**{k: ("u", v) for k, v in _UNITS.items()}, **{k: ("t", v) for k, v in _TENS.items()},
@@ -113,9 +113,14 @@ def _value(morphs: list[tuple[str, int]]) -> int | None:
     return total + group + (low or 0)
 
 
+_BETWEEN = re.compile(r"(?i)(?<=\d )(" + "|".join(sorted((re.escape(k) for k, v in _UNITS.items() if v < 10),
+                                                         key=len, reverse=True)) + r")(?= \d)")
+
+
 def number_words(text: str) -> str:
     """Number words -> digits. Words that are not numbers are untouched."""
     text = re.sub(r"(?i)\bquatre[- ]vingt(s?)\b", r"quatrevingt\1", text)
+    text = re.sub(r"(?i)\b(pour|per) cents?\b", r"\1cent", text)  # "dix pour cent" is 10 %, not 10 and 100
     tokens = [(m.start(), m.end(), m.group(0)) for m in _WORD.finditer(text)]
     parsed = [(s, e, w, _morphs(w)) for s, e, w in tokens]
     out, pos, i = [], 0, 0
@@ -131,6 +136,15 @@ def number_words(text: str) -> str:
                 r"[ \-]+", text[parsed[j][1]:parsed[j + 1][0]]):
             j += 1
             run.append(parsed[j][3] or [])
+        # digit by digit ("sieben fünf sechs eins"): a run of 3 or more single digits is read out in full
+        n = 0
+        while n < len(run) and len(run[n]) == 1 and run[n][0][0] == "u" and run[n][0][1] < 10:
+            n += 1
+        if n >= 3 and (n == len(run) or run[n][0][0] not in "htk"):
+            out.append(text[pos:s] + " ".join(str(run[x][0][1]) for x in range(n)))
+            pos = parsed[i + n - 1][1]
+            i += n
+            continue
         best = None
         for k in range(len(run), 0, -1):
             flat = [m for part in run[:k] for m in part]
@@ -147,16 +161,7 @@ def number_words(text: str) -> str:
             best = (k, val)
             break
         if best is None:
-            # digit by digit ("sieben fünf sechs eins"): a run of 3 or more single digits is read out in full
-            n = 0
-            while n < len(run) and len(run[n]) == 1 and run[n][0][0] == "u" and run[n][0][1] < 10:
-                n += 1
-            if n >= 3:
-                out.append(text[pos:s] + " ".join(str(run[x][0][1]) for x in range(n)))
-                pos = parsed[i + n - 1][1]
-                i += n
-                continue
-            # otherwise convert a plain unit word but keep articles
+            # convert a plain unit word but keep articles
             if len(mo) == 1 and mo[0][0] == "u" and w.lower() not in _NOT_ALONE:
                 out.append(text[pos:s] + str(mo[0][1]))
                 pos = e
@@ -168,6 +173,9 @@ def number_words(text: str) -> str:
         i += k
     out.append(text[pos:])
     text = "".join(out)
+    # a digit word left between digits ("7 5 6 one 2", "3 4 zero 7") belongs to the same number
+    for _ in range(2):
+        text = _BETWEEN.sub(lambda m: str(_UNITS[m[1].lower()]), text)
     # "5 tausend", "2 mille 500", "3 hundert"
     k_alt = "|".join(sorted(_THOUSAND, key=len, reverse=True))
     text = re.sub(rf"(?i)\b(\d{{1,3}}) ?(?:{k_alt})(?: ?(\d{{1,3}})\b)?",
@@ -208,7 +216,7 @@ _CUE = re.compile(
 # After these words every digit is part of an identifier, also a first fragment like "7 5 6".
 _STRONG = re.compile(
     r"(?:\bahv\w*|\bavs\b|versicherten-?nummer|kundennummer|policen-?nummer|numéro d'assuré\w*|numéro avs|"
-    r"insurance number|insured (?:id|number)|policy number|member (?:id|number)|\biban\b|\bid\b)([^?!\d]{0,40})$", re.I)
+    r"insurance number|insured (?:id|number)|policy number|member (?:id|number)|\biban\b|\bid\b)([^?!]{0,40})$", re.I)
 _BIRTH = re.compile(r"(?:gebor\w*|geburts\w*|\bnée?\b|naissance|\bborn\b|birth\w*|nato|nata|nascita)([^?!\d]{0,30})$", re.I)
 _MONEY = re.compile(r"franchise|rechnung|rächnig|betrag|kost|facture|montant|bill|deductible|fattura|importo|"
                     r"selbstbehalt|quote-part|franken|francs?|chf", re.I)
@@ -220,8 +228,12 @@ def _is_id(text: str, m: re.Match, after_number: bool) -> bool:
     raw = m["run"]
     groups = [re.sub(r"\D", "", g) for g in re.findall(_NUM, raw)]
     digits = "".join(groups)
-    if len(digits) <= 5 and _UNIT.match(text, m.end()):
-        return False  # "756 Franken"
+    if len(groups) == 1:
+        digits = re.sub(r"[.,]\d\d$", "", raw)  # "7560.50" has four digits and Rappen
+        if len(digits) <= 6 and _UNIT.match(text, m.end()):
+            return False  # "756 Franken", "7560.50 Franken"
+    elif len(digits) <= 5 and _UNIT.match(text, m.end()):
+        return False
     if digits.startswith("756") and len(digits) > 3 and (len(groups) > 1 or len(digits) > 5):
         return True  # AHV number, also an incomplete one
     strong = _STRONG.search(text[:m.start()])

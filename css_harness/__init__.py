@@ -6,5 +6,6 @@
 
 from .session import HarnessSession, create_session
 
-__contract__ = "0.1"  # css_contract version this harness implements
-__all__ = ["HarnessSession", "create_session", "__contract__"]
+CONTRACT_VERSION = "0.1.2"  # css_contract version this harness implements
+__contract__ = CONTRACT_VERSION
+__all__ = ["HarnessSession", "create_session", "CONTRACT_VERSION", "__contract__"]

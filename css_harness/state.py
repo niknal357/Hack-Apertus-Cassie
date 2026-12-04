@@ -69,6 +69,7 @@ class State:
     asked_used: int = 0  # how often we asked for the amount already used
     explained: list[str] = field(default_factory=list)
     last_answer: list[Sentence] = field(default_factory=list)  # last substantive answer, for "repeat"
+    last_cards: list = field(default_factory=list)  # its cards: a repeated amount needs its card again
     last_behaviour: str = ""
     unheard: list[Sentence] = field(default_factory=list)  # cut off by a barge-in, not yet said again
     heard_of_cut: str = ""  # the words of the interrupted sentence the caller did hear
