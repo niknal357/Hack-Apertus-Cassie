@@ -11,6 +11,7 @@ import {
   EngineName,
   IntroPhase,
   MAX_UTTERANCE_FRAMES,
+  mergeFrames,
   pickFiller,
   ReadyMessage,
   reconnectDelayMs,
@@ -69,6 +70,7 @@ interface Utterance {
   turn: number | null; // set at the first snapshot
   speechSinceSnap: number;
   ignored: boolean; // e.g. a backchannel ("mhm") during the answer
+  capped: boolean; // reached the server's 60 s: later frames are dropped
 }
 
 interface FillerClipBuffer {
@@ -101,6 +103,8 @@ const RENDERABLE_CARD_TYPES = new Set([
 ]);
 /** Server error codes the element tells the caller about in a short line of its own (see `notice`). */
 const NOTICE_CODES = new Set(['stt_failed', 'busy', 'engine_unavailable']);
+/** The element's own notice when the caller spoke longer than the server's 60 s. */
+const NOTICE_TOO_LONG = 'too_long';
 /** Close code of the Java relay when it takes no more calls ("busy"). */
 const CLOSE_BUSY = 1013;
 
@@ -123,8 +127,9 @@ export class VoiceSessionService implements OnDestroy {
   readonly readyInfo = signal<ReadyMessage | null>(null);
   readonly lastError = signal<string | null>(null);
   /**
-   * A short line for the caller: `code` is a server error code ("stt_failed", "busy", "engine_unavailable")
-   * or "restarted" (the link broke during a turn, the next one starts a new conversation). `text` is the
+   * A short line for the caller: `code` is a server error code ("stt_failed", "busy", "engine_unavailable"),
+   * "restarted" (the link broke during a turn, the next one starts a new conversation) or "too_long" (the
+   * caller spoke longer than 60 s; only the first 60 s are answered). `text` is the
    * server's own (localized) text, if it sent one; the element has its own texts for each code.
    */
   readonly notice = signal<{ code: string; text: string | null } | null>(null);
@@ -817,8 +822,12 @@ export class VoiceSessionService implements OnDestroy {
     if (!u || !pending || pending.turn !== this.activeTurn || this.sayTurns.has(pending.turn)) {
       return;
     }
-    // at most the server's 60 s: the latest part is kept
-    u.frames = [...pending.frames, ...u.frames].slice(-MAX_UTTERANCE_FRAMES);
+    // at most the server's 60 s: the beginning is kept, as for one long utterance
+    const merged = mergeFrames(pending.frames, u.frames);
+    u.frames = merged.frames;
+    if (merged.full && !u.capped) {
+      this.markCapped(u);
+    }
     this.debugLog(`turn: caller went on after the commit of turn ${pending.turn}, one utterance`);
     this.triggerBargeIn({ turn: pending.turn, text: '', spokenMs: 0 });
   }
@@ -1193,27 +1202,31 @@ export class VoiceSessionService implements OnDestroy {
       turn: null,
       speechSinceSnap: 0,
       ignored: false,
+      capped: false,
     };
   }
 
   /**
-   * Adds a microphone frame to the utterance, up to the server's 60 s. At that point the turn is closed
-   * with what there is (snapshot and commit), so the server never gets audio it refuses.
+   * Adds a microphone frame to the utterance, up to the server's 60 s: the first 60 s are kept and later frames
+   * dropped, so the server never gets audio it refuses. The turn is not closed here: the caller may still be
+   * speaking, and the turn ends as usual at their pause. The caller is asked for a shorter question.
    */
   private addUtteranceFrame(u: Utterance, frame: Float32Array): void {
-    if (appendFrame(u.frames, frame) || u.phase === 'committed' || u.ignored) {
+    if (appendFrame(u.frames, frame) || u.capped) {
       return;
     }
-    if (!this.utteranceEligible(u)) {
-      return; // not the caller's turn (yet): the frames just stop growing
+    this.markCapped(u);
+  }
+
+  /** The utterance is full (60 s): say so once, in the caller's turn only. */
+  private markCapped(u: Utterance): void {
+    u.capped = true;
+    if (u.phase === 'committed' || u.ignored) {
+      return;
     }
-    this.debugLog(`vad: utterance reached ${MAX_UTTERANCE_FRAMES} frames (60 s), turn closed`);
-    if (u.phase === 'speaking') {
-      this.sendSnapshot(u);
-    }
-    if (u.phase === 'held') {
-      u.speechSinceSnap = 0; // the snapshot holds everything: a plain commit
-      this.commitUtterance(u);
+    this.debugLog(`vad: utterance reached ${MAX_UTTERANCE_FRAMES} frames (60 s), later audio dropped`);
+    if (this.utteranceEligible(u)) {
+      this.notice.set({ code: NOTICE_TOO_LONG, text: null });
     }
   }
 
@@ -1304,6 +1317,9 @@ export class VoiceSessionService implements OnDestroy {
     if (u.turn === null) {
       u.turn = this.openTurn();
     }
+    if (u.capped) {
+      this.notice.set({ code: NOTICE_TOO_LONG, text: null }); // a new turn clears the notices
+    }
     u.phase = 'held';
     u.speechSinceSnap = 0;
     this.sendJson({ type: 'audio', turn: u.turn, mime: 'audio/wav', data: arrayBufferToBase64(encodeWav16kMono(audio, 16000)), final: false });
@@ -1374,6 +1390,9 @@ export class VoiceSessionService implements OnDestroy {
     }
     this.debugLog(`vad: ${Math.round(audio.length / 16)} ms segment sent`);
     this.sendAudioUtterance(audio);
+    if (u.capped) {
+      this.notice.set({ code: NOTICE_TOO_LONG, text: null });
+    }
   }
 
   /** A new turn number for the caller's utterance; an answer still running is cut first. */
