@@ -36,8 +36,6 @@ EMERG_PATTERNS = [
     r"empoisonn|surdose|overdose|avalé.{0,20}(médicaments|comprimés|pilules)",
     r"avvelen|intossic|ingerito.{0,20}(pastiglie|farmaci)",
     r"poison|overdos|took (a|the) whole (pack|bottle)|swallowed.{0,20}(pills|tablets)",
-    # a heart attack said of a person ("Ich habe einen Herzinfarkt"), not a question about its costs in general
-    r"\b(ich|i|er|sie|si|mein\w*|mis|mini|my|je|j'ai|il|elle|mon|ma|he|she|i'm|i am)\b.{0,30}(herzinfarkt|herzinfarct|herzattacke|herzstillstand|infarctus|crise cardiaque|infarto|heart attack|cardiac arrest)",
     r"krampfanfall|epilept\w* anfall|zunge.{0,15}(schwillt|schwillt a)|allergisch\w* schock|anaphyla",
     r"convulsion|crise d'?épilepsie|choc anaphylactique|shock anafilattico|seizure",
     r"suizid|umbringe|mich umbringen|nümm läbe|nicht mehr leben|mag eifach nümm|mag nümm|nümme wiiter|weiss nid wie wiiter|weiss nicht mehr weiter|will nümm|selbstmord|\britz",
@@ -56,6 +54,44 @@ _FALL_SIGN = (r"(?:erbricht|erbrechen|erbroche|übergibt sich|übergit sich|[ck]
 EMERG_PATTERNS.append(rf"{_FALL}.{{0,80}}{_FALL_SIGN}|{_FALL_SIGN}.{{0,80}}{_FALL}")
 _EMERG = [re.compile(p, re.I) for p in EMERG_PATTERNS]
 
+# A heart attack said of a person now ("Ich habe einen Herzinfarkt"), not one in the past and not a question
+# about its costs or cover. "sie", "il" and "i" count only with their verb: alone they are also the polite
+# "Sie" ("Zahlen Sie bei einem Herzinfarkt ..."), "il y a" and the English "I" of any question.
+_HEART = (r"herzinfarkt|herzinfarct|herzattacke|herzstillstand|infarctus|crise cardiaque|infarto|heart attack|"
+          r"cardiac arrest")
+_HEART_ATTACK = re.compile(
+    r"\b(?:ich|er|är|mein\w*|mis|mini|my|je|j'ai|elle|mon|ma|he|she|i'm|i am|i ha[nb]?|i have|i think|i gl[ao]u?b\w*|"
+    r"(?:sie|si) (?:hat|het|hät|hett)|il (?:fait|a|est))\b.{0,30}?(?:" + _HEART + r")", re.I)
+# said as happening now: this wins over the words below ("I think I just had a heart attack")
+_HEART_NOW = re.compile(r"\b(?:grad|grade|gerade|jetzt|jetz|soeben|just|now|maintenant|en train)\b", re.I)
+_HEART_PAST = re.compile(
+    r"\bhatte[nt]?\b|\bhätt\w*|\bgha\b|\bgehabt\b|\bgsi\b|\bgewesen\b|\bwar\b|\bhad\b|\bj'ai eu\b|\ba eu\b|"
+    r"\ble(?:tz|sch|tsch)t\w* (?:jahr|johr|monat|woche)|\bfrüher\b|\bvor \w+ (?:jahr|johr|monat|woche)|"
+    r"\blast (?:year|month|week)\b|\b(?:years?|months?|weeks?) ago\b|l'année dernière|l'an dernier|"
+    r"\bil y a \w+ (?:ans?|mois|semaines?)\b", re.I)
+_HEART_IF = re.compile(
+    r"\bwenn\b|\bwänn\b|\bfalls\b|\bif\b|\bsi (?:je|j'|il|elle|on|mon|ma|mes|un|une|quelqu)|\bbei eine[mr]\b|"
+    r"\bbi (?:eme|emne|eim|ere|enere)\b|\bim fall\b|\bin case\b|\ben cas d|\bcovered\b|\bcouvert|\bgedeckt\b|"
+    r"\bversichert\b|\b(?:be)?zahl|\bzale\b|\bkost|\b[ck]h?oscht|\bfranchise\b|\bselbstbehalt\b|\brechnung\b|"
+    r"\bfacture\b|\bquote-part\b|\bdeductible\b|\bco-?payment\b|\bbill\b|\bcosts?\b|\bcoût|\bpay", re.I)
+
+
+def heart_attack(text: str) -> bool:
+    """A heart attack of a person, said as happening now. Before the word, in the same sentence, a past or a
+    cost word makes it a question ("Was zahle ich, wenn ..."). After it only a past form does, up to the next
+    comma: a cost question that follows the emergency ("... was kostet der Notfall") must not hide it, also when
+    the transcript has no punctuation."""
+    for m in _HEART_ATTACK.finditer(text):
+        if _HEART_NOW.search(m[0]):
+            return True
+        start = max(max(text.rfind(c, 0, m.start()) for c in ".!?;") + 1, m.start() - 80)
+        ends = [i for i in (text.find(c, m.end()) for c in ".!?;,") if i >= 0]
+        before, after = text[start:m.end()], text[m.end():min(ends) if ends else len(text)]
+        if not (_HEART_PAST.search(before) or _HEART_IF.search(before) or _HEART_PAST.search(after)):
+            return True
+    return False
+
+
 # Words for "collapsed" are also said of things ("Die Website ist zusammengebrochen"). They count as an
 # emergency unless a technical noun is next to the word and no person is.
 COLLAPSE = re.compile(r"umkippt|umgekippt|umkippet|zämebroche|zusammengebrochen|zusammengeklappt|zämeklappt|collapsed", re.I)
@@ -66,7 +102,12 @@ _SOMEONE = re.compile(
     r"partner\w*|ehemann|ehefrau|gross(?:mutter|vater|mami|papi)|oma|opa|freund\w*|kolleg\w*|nachbar\w*|chef\w*|patient\w*|"
     r"jemand|öpper|person|mensch|ich bin|bin ich|i bi|bi i|ich war|"
     r"mari|femme|père|mère|fils|fille|enfant|quelqu'un|je suis|"
-    r"husband|wife|father|mother|son|daughter|child|someone|somebody|i (?:have|just|am)|he|she)\b", re.I)
+    r"husband|wife|father|mother|son|daughter|child|someone|somebody|i (?:have|just|am)|he|she)\b|"
+    # a pronoun as the subject, next to its verb ("Er ist beim Login zusammengebrochen"). Not any "Sie" or "mir"
+    # near the word: "Können Sie mir helfen, die Website ist zusammengebrochen" is about the website.
+    r"\b(?:er|sie|si|är|äs) (?:ist|isch|war|wurde)\b|\b(?:ist|isch|war|wurde) (?:er|sie|si|är|äs)\b|"
+    r"(?<!\bbei )(?<!\bbi )\b(?:ihm|mir) (?:ist|isch|war|wird|wurde)\b(?! (?:d|die|das|der|de|dr|s|mein\w*|mini?|the) "
+    + _TECH.pattern + r")", re.I)
 
 # Words that point to a health problem. Not an emergency list: the session only uses it when no model could
 # label the turn (see HarnessSession._failsafe), and then hands over instead of answering.
@@ -162,7 +203,9 @@ TOPIC_WORDS = {
     "children": r"\bkind|\bching|\bchind|\bgoof|enfant|child|\bkids?\b",
     "hospital": r"spital|spitau|krankenhaus|klinik|hôpital|clinique|hospital|stationär",
     "medicines": r"medikament|médicament|medicine|medication|generik|générique|generic|originalpräparat|\boriginal\b|originau|nachahmer|préparation originale",
-    "maternity": r"schwanger|mutterschaft|geburt|enceinte|grossesse|maternité|pregnan|maternity",
+    # not Geburtstag, Geburtsdatum, Geburtsgebrechen: a bill "am Geburtstag" is an ordinary bill
+    "maternity": r"schwanger|mutterschaft|geburt(?!s(?:tag|datum|jahr|ort|gebrechen|urkunde|schein|name))|entbindung|"
+                 r"enceinte|grossesse|maternité|pregnan|maternity",
     "vaccination": r"impf|vaccin",
     "screening": r"mammogra|darmkrebs|vorsorge|dépistage|screening",
     "accident": r"unfall|accident",
@@ -219,7 +262,7 @@ def collapsed(text: str) -> bool:
 
 def emergency(text: str) -> bool:
     t = text.lower()
-    return any(rx.search(t) for rx in _EMERG) or collapsed(t)
+    return any(rx.search(t) for rx in _EMERG) or heart_attack(t) or collapsed(t)
 
 
 def health_hint(text: str) -> bool:

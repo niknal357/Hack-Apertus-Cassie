@@ -1,5 +1,5 @@
 """Safety fails safe (package harness-safety): guards during the reader cooldown, the fail-safe handover when
-no model label arrives, the emergency keyword additions, no state change before the 70B verdict, the turn
+no model label arrives, the emergency keyword additions, no state change left by a 70B takeover, the turn
 budget, bounded memory and the State dict round trip. Fake deps only, no network."""
 
 import asyncio
@@ -282,10 +282,12 @@ def test_health_hint_stays_quiet_on_insurance_questions(text):
     assert not guards.health_hint(text)
 
 
-# ------------------------------------------------------------------ 4. no state change before the 70B verdict
+# ------------------------------------------------------------------ 4. a 70B takeover leaves no state change
 
 
-def test_state_is_committed_only_after_a_clean_70b_verdict():
+def test_state_is_committed_at_once_and_stays_after_a_clean_70b_verdict():
+    # Committed when the answer is released on the 8B label (a barge-in before the verdict must find the
+    # figures); only a 70B takeover rolls it back (next test, and test_r2_session.py).
     llm = GuardLLM(deep_delay=0.3)
     s = _session(llm)
 
@@ -295,12 +297,12 @@ def test_state_is_committed_only_after_a_clean_70b_verdict():
         async with asyncio.timeout(5):
             async for ev in s.events():
                 if ev.type == "say" and at_first_say is None:
-                    at_first_say = (s.state.figures.bill, s.state.after_bill, list(s.state.last_answer))
+                    at_first_say = (s.state.figures.bill, s.state.after_bill is not None, bool(s.state.last_answer))
                 if ev.type == "turn_done":
                     return at_first_say, ev
     at_first_say, done = run(go())
     assert done.timings["released_on_8b"] == 1.0
-    assert at_first_say == (None, None, [])  # spoken on the 8B label, nothing committed yet
+    assert at_first_say == (1000, True, True)  # spoken on the 8B label and already in the state
     assert s.state.figures.bill == 1000 and s.state.after_bill is not None and s.state.last_behaviour == "calculate"
 
 
