@@ -239,6 +239,48 @@ def test_late_70b_emergency_names_144():
     assert of(out, "handover")[0].reason == "emergency" and "144" in text_of(out)
 
 
+def test_fast_medical_then_late_70b_emergency_upgrades_to_144():
+    # the 8B says MEDICAL first (medical handover at once); the slower 70B says EMERGENCY: 144 must still come
+    llm = GuardLLM(fast="MEDICAL", deep="EMERGENCY", deep_delay=0.3)
+    s = _session(llm)
+    out = [e for _, e in run(_timed(s, 1, CALC))]
+    assert of(out, "handover")[-1].reason == "emergency" and "144" in text_of(out)
+    assert of(out, "cancel")[0].reason == "late_guard"
+
+
+def test_fast_medical_then_late_70b_medical_changes_nothing():
+    llm = GuardLLM(fast="MEDICAL", deep="MEDICAL", deep_delay=0.2)
+    s = _session(llm)
+    out = [e for _, e in run(_timed(s, 1, CALC))]
+    assert [h.reason for h in of(out, "handover")] == ["medical"] and not of(out, "cancel")
+
+
+def test_interrupted_before_the_first_say_cancels_the_turn():
+    from css_contract import Playback
+    llm = GuardLLM(deep_delay=1.0)  # 70B check only: the turn is still reading when the caller cuts in
+    s = _session(llm, guard="70b")
+
+    async def go():
+        out = []
+
+        async def pump():
+            async for e in s.events():
+                out.append(e)
+        task = asyncio.ensure_future(pump())
+        await s.feed(Transcript(1, 0, "final", CALC))
+        await asyncio.sleep(0.2)
+        await s.feed(Playback(1, -1, "interrupted"))
+        await asyncio.sleep(1.3)
+        await s.close()
+        await asyncio.wait_for(task, 3)
+        return out
+
+    out = run(go())
+    assert not of(out, "say")
+    done = of(out, "turn_done")[0]
+    assert done.checks.get("completed") is False
+
+
 def test_late_70b_during_streamed_writer_stops_the_stream(monkeypatch):
     _force_writer(monkeypatch)
     llm = GuardLLM(deep="MEDICAL", deep_delay=0.2, written=WRITTEN)

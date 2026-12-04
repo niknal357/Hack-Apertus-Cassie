@@ -201,10 +201,10 @@ def test_flow_ui_before_say_and_order():
         assert all(base64.b64decode(s["audio"])[:4] == b"RIFF" for s in says)
         assert [s["last"] for s in says] == [False, False, True]
         assert t[-1] == "done" and "filler" not in t  # the answer came before the filler hint
-        # harness input: SessionStart, a stable transcript, then final with the same text
+        # harness input: SessionStart, then only the final (the snapshot is not fed as `stable`)
         kinds = [(type(e).__name__, getattr(e, "kind", "")) for e in h.fed if not isinstance(e, Playback)]
-        assert kinds[:3] == [("SessionStart", ""), ("Transcript", "stable"), ("Transcript", "final")], kinds
-        assert h.fed[1].text == h.fed[2].text
+        assert kinds[:2] == [("SessionStart", ""), ("Transcript", "final")], kinds
+        assert h.fed[1].text == "Franchise 300, Rechnung 1000, was zahle ich"
         assert h.fed[0].dialect == "bs"
     run(main())
 
@@ -469,9 +469,8 @@ def test_resume_keeps_listening_and_commit_uses_last_snapshot():
         await eng.on_commit(1)
         await b.wait_for("done", turn=1)
         tr = [e for e in h.fed if isinstance(e, Transcript)]
-        assert [e.kind for e in tr] == ["stable", "stable", "final"]
+        assert [e.kind for e in tr] == ["final"]  # no speculative read per pause
         assert tr[-1].text == "Meine Franchise ist 300 und die Rechnung 1000"
-        assert [e.seq for e in tr] == [0, 1, 2]
         await eng.close()
     run(main())
 
@@ -511,6 +510,108 @@ def test_handover_card_and_empty_commit():
         await b.wait_for("done", turn=2)
         await eng.close()
     run(main())
+
+
+def test_commit_without_a_transcript_ends_the_turn():
+    """The snapshot's STT failed (no on_transcript): the commit must still end the turn."""
+    async def main():
+        eng, h, b, _ = make(answer_script())
+        await eng.start()
+        await eng.on_commit(7)
+        await b.wait_for("done", turn=7)
+        assert not [e for e in h.fed if isinstance(e, Transcript)]
+        await eng.close()
+    run(main())
+
+
+def test_late_guard_drops_an_unsent_sentence_below_from_seq():
+    """The harness estimated sentence 0 as played and cancels from 1, but sentence 0 is still rendering."""
+    async def script(h, ev):
+        if isinstance(ev, Transcript) and ev.kind == "final":
+            async def go():
+                h.emit(Say(1, 0, DE0))
+                await asyncio.sleep(0.1)
+                h.emit(Cancel(1, 1, reason="late_guard"), Say(1, 1, DE2, last=True),
+                       TurnDone(1, "handover", {"completed": True}))
+            asyncio.ensure_future(go())
+
+    async def main():
+        tts = FakeTTS(delays={"Franchise": 0.5})  # sentence 0 renders slowly
+        eng, h, b, _ = make(script, tts=tts)
+        await eng.start()
+        await eng.on_text(1, "Was zahle ich?")
+        await b.wait_for("done", turn=1)
+        await asyncio.sleep(0.6)
+        assert [s["text_de"] for s in b.of("say")] == [DE2]  # only the handover sentence
+        await eng.close()
+    run(main())
+
+
+def test_browser_playback_interrupted_then_interrupt_keeps_the_heard_words():
+    """The browser sends playback(interrupted) just before interrupt(heard): the heard words must reach the harness."""
+    async def main():
+        tts = FakeTTS(seconds_per_word=2.0)
+        eng, h, b, _ = make(answer_script(says=(DE0, DE1)), tts=tts)
+        await eng.start()
+        await eng.on_text(1, "Was zahle ich?")
+        await b.wait_for("done", turn=1)
+        s0, s1 = b.of("say")
+        await eng.on_playback({"type": "playback", "turn": 1, "seq": 0, "kind": "finished"})
+        await eng.on_playback({"type": "playback", "turn": 1, "seq": 1, "kind": "interrupted"})
+        heard = s0["text"] + " " + " ".join(s1["text"].split()[:3])
+        await eng.on_interrupt({"type": "interrupt", "turn": 1, "heard": heard, "spoken_ms": 4000})
+        cut = [e for e in h.fed if isinstance(e, Playback) and e.kind == "interrupted"]
+        assert len(cut) == 1 and cut[0].say_seq == 1 and cut[0].heard_text, cut
+        await eng.close()
+    run(main())
+
+
+def test_interrupt_before_any_sentence_tells_the_harness():
+    async def main():
+        eng, h, b, _ = make(answer_script(delay=1.0))  # the harness is still reading
+        await eng.start()
+        await eng.on_text(1, "Was zahle ich?")
+        await asyncio.sleep(0.1)
+        await eng.on_interrupt({"type": "interrupt", "turn": 1, "heard": "", "spoken_ms": 0})
+        pb = [e for e in h.fed if isinstance(e, Playback)]
+        assert [(e.say_seq, e.kind) for e in pb] == [(-1, "interrupted")]
+        await asyncio.sleep(1.2)
+        assert not b.of("say")  # nothing of the withdrawn turn is sent
+        await eng.close()
+    run(main())
+
+
+def test_short_echo_is_never_spoken():
+    class Echo(FakeTranslator):
+        def __call__(self, text, dialect):
+            return text
+
+    async def main():
+        tts = FakeTTS()
+        eng, h, b, _ = make(answer_script(says=("Wie bitte?",)), translator=Echo(), tts=tts)
+        await eng.start()
+        await eng.on_text(1, "Hm?")
+        await b.wait_for("done", turn=1)
+        assert "Wie bitte?" not in tts.texts
+        await eng.close()
+    run(main())
+
+
+def test_infomaniak_gateway_listed_once(monkeypatch=None):
+    from css_deps import llm as llm_mod
+    base = "https://api.example.test/2/ai/1/openai/v1"
+    orig = (bridge.infomaniak_settings, llm_mod.default_gateways, bridge._DEPS)
+    try:
+        bridge.infomaniak_settings = lambda: (base, "k", "m")
+        llm_mod.default_gateways = lambda *a, **k: [
+            llm_mod.Gateway("infomaniak", base + "/", lambda: "k", {"deep": "m", "fast": ""}),
+            llm_mod.Gateway("keera", "https://keera.example.test/v1", lambda: None, {"deep": "d", "fast": "f"})]
+        bridge._DEPS = None
+        deps = bridge.build_deps()
+        names = [g.name for g in deps.llm.gateways] if hasattr(deps.llm, "gateways") else list(deps.llm.status())
+        assert names.count("infomaniak") == 1 and "keera" in names, names
+    finally:
+        bridge.infomaniak_settings, llm_mod.default_gateways, bridge._DEPS = orig
 
 
 def test_card_mapping():

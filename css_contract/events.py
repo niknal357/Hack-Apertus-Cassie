@@ -67,9 +67,10 @@ class Status:
     turn_id: int
     state: Literal["listening", "thinking", "speaking", "idle"]
     # v0.1.4, set on a second Status(thinking) as soon as the turn's plan is known (before any Say):
-    behaviour: str = ""  # answer / calculate / clarify / factors / handover / fixed (TurnDone.behaviour to come)
-    route: str = ""      # finer branch, e.g. "calc", "explain.topics", "explain.writer", "medical", "emergency"
-    filler: str = ""     # suggested filler kind for the voice layer: "ack" / "think" / "calc" / "handover" / "none"
+    # keyword-only, so positional callers of v0.1.3 (turn_id, state, type) keep working
+    behaviour: str = field(default="", kw_only=True)  # answer / calculate / clarify / factors / handover / fixed
+    route: str = field(default="", kw_only=True)      # finer branch, e.g. "calc", "explain.topics", "medical"
+    filler: str = field(default="", kw_only=True)     # filler kind for the voice layer: ack / think / calc / handover / none
     type: Literal["status"] = "status"
 
 
@@ -93,7 +94,7 @@ class Cancel:
     from_seq: int
     # v0.1.4: why. "" = barge-in (the caller took the turn). "late_guard" = a late safety label cut the answer;
     # the same turn then continues with handover Says (seq >= from_seq) that must be played.
-    reason: str = ""
+    reason: str = field(default="", kw_only=True)  # keyword-only: v0.1.3 positional callers keep working
     type: Literal["cancel"] = "cancel"
 
 

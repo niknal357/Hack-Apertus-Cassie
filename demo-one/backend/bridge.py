@@ -20,7 +20,7 @@ Input mapping (browser/STT -> harness `css_contract` events)
 -------------------------------------------------------------
 | Engine call                         | Harness event                                                    |
 |-------------------------------------|------------------------------------------------------------------|
-| `on_transcript(final=False)`        | `Transcript(kind="stable")`: the harness reads early, says nothing |
+| `on_transcript(final=False)`        | nothing: the snapshot text is kept for the commit (an early read per pause would cost 2 model calls each and save no time) |
 | `on_commit(turn)`                   | `Transcript(kind="final")` with the last snapshot's text         |
 | `on_transcript(final=True)`         | `Transcript(kind="final")`                                       |
 | `on_text(turn, text)`               | `Transcript(kind="final")` (typed question)                      |
@@ -178,7 +178,9 @@ def build_deps() -> Any:
         # A teammate with Keera configured still gets the 8B through default_gateways() below.
         fast = os.environ.get("INFOMANIAK_FAST_MODEL") or os.environ.get("LLM_FAST_NAME") or ""
         gws.append(Gateway("infomaniak", base.rstrip("/"), lambda k=key: k, {"deep": model, "fast": fast}))
-    gws += default_gateways()
+    # default_gateways() also builds Infomaniak from the INFOMANIAK_* env: keep one entry per endpoint, so the
+    # rate-limit cooldown is shared and a failover never retries the same endpoint
+    gws += [g for g in default_gateways() if not any(g.base_url.rstrip("/") == x.base_url.rstrip("/") for x in gws)]
     trace = JsonlTrace(os.environ.get("BRIDGE_TRACE", str(Path.home() / "apertus-data" / "runs" / "harness-trace.jsonl")))
     _DEPS = Deps(llm=GatewayLLM(gateways=gws), profiles=JsonProfileStore(), knowledge=JsonKnowledgeBase(),
                  clock=SystemClock(), handover=LogHandoverSink(trace), trace=trace)
@@ -601,7 +603,7 @@ class DialectVoice:
             if g.fallback or not g.ok:
                 log("translator", getattr(tr, "name", "?"), "guard fallback:", g.reason)
                 continue
-            if g.identical and len(src.split()) > 3:
+            if g.identical:  # Standard German echoed back: never spoken (short shared phrases belong in prepared data)
                 log("translator", getattr(tr, "name", "?"), "echoed Standard German")
                 continue
             return g.text, getattr(tr, "name", "translator")
@@ -869,13 +871,17 @@ class HarnessEngine:
             return
         if final:
             await self._final(t)
-        else:
-            await self._feed(Transcript(turn, t.tseq, "stable", t.text, lang=t.lang, lang_prob=0.8))  # type: ignore[arg-type]
-            t.tseq += 1
+        # A snapshot (final=False) is only stored. It is not fed to the harness as `stable`: the browser sends one
+        # at every pause, so the harness would start a speculative read (2 model calls on the shared gateway
+        # budget) for every part of a question, and the last snapshot's transcript arrives after the commit anyway
+        # (STT of the last piece takes longer than the 550 ms hold), so an early read would not save time.
 
     async def on_commit(self, turn: int) -> None:
         t = self._turns.get(turn)
-        if t is None or t.final:
+        if t is None:  # the snapshot's speech-to-text failed or found no speech: end the turn
+            await self._finish_empty(self._turn(turn))
+            return
+        if t.final:
             return
         if not t.text:
             await self._finish_empty(t)
@@ -907,6 +913,10 @@ class HarnessEngine:
         heard = str(msg.get("heard") or "").split()
         left = len(heard)
         cut_done = False
+        if not t.outs and not t.done_sent:
+            # the caller cut in before the harness said anything (still reading or writing): a Playback for a
+            # sentence that does not exist yet cancels the turn there (contract v0.1.4)
+            await self._feed(Playback(t.turn, -1, "interrupted"))  # type: ignore[arg-type]
         for o in t.outs:
             self._clear_timers(o)
             if o.dropped:
@@ -947,7 +957,9 @@ class HarnessEngine:
         if t is None:
             return
         o = next((x for x in t.outs if x.seq == msg.get("seq")), None)
-        if o is not None and msg.get("kind") in ("started", "finished", "interrupted"):
+        # "interrupted" is left to on_interrupt, which maps the heard dialect words back to German; the browser
+        # sends playback(interrupted) just before it, and the first report would fix an empty heard text
+        if o is not None and msg.get("kind") in ("started", "finished"):
             for x in t.outs:
                 self._clear_timers(x)
             await self._playback(t, o, msg["kind"], o.text_de if msg["kind"] == "finished" else "")
@@ -1132,8 +1144,10 @@ class HarnessEngine:
         t.wake.set()
 
     async def _cancel(self, t: _Turn, from_seq: int, reason: str = "") -> None:
+        # late_guard: every sentence emitted before the cancel belongs to the withdrawn answer. The harness's
+        # from_seq can be too high when it estimated playback (a slow render may not even be sent yet).
         for o in t.outs:
-            if o.seq >= from_seq:
+            if reason == "late_guard" or o.seq >= from_seq:
                 self._clear_timers(o)
                 if not o.sent:
                     o.dropped = True

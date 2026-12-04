@@ -326,6 +326,11 @@ class HarnessSession:
             return
         sp = next((s for s in turn.record.says if s.seq == ev.say_seq), None)
         if sp is None:
+            if ev.kind == "interrupted":
+                # the host cut the turn before this sentence existed (e.g. the caller spoke over the "mhm"
+                # while the answer was still being read): cancel the turn so it neither speaks nor counts as
+                # answered (contract v0.1.4, CONTRACT.md item 12)
+                self._barge_in(turn)
             return
         if ev.kind in ("started", "progress"):
             if sp.status == "queued":
@@ -754,10 +759,12 @@ class HarnessSession:
             self._emit(Status(tid, "thinking", behaviour=pl.behaviour, route=pl.route, filler=self._filler(pl)))
             late, turn.late = turn.late, None
             if late is not None:
-                if late[0] == self._key(text) and not (pl.handover and pl.handover[0] in ("medical", "emergency")):
+                # A medical handover is still watched: a late 70B EMERGENCY must upgrade it to the 144 sentence
+                # (_watch_late takes over only if the 70B label adds something; MEDICAL on MEDICAL adds nothing).
+                if late[0] == self._key(text) and not (pl.handover and pl.handover[0] == "emergency"):
                     turn.watch = self._spawn(self._watch_late(turn, r, text, lang, clean.had_id, late[1]))
                 elif not late[1].done():
-                    late[1].cancel()  # read on another text, or already a medical/emergency handover
+                    late[1].cancel()  # read on another text, or already an emergency handover
             if pl.writer is not None:
                 pl = await self._write_plan(turn, pl, r, lang)
             planner.add_unheard_result(pl, self.state, lang)

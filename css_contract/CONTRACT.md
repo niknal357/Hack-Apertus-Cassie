@@ -112,7 +112,13 @@ await session.close()
     - `Cancel.reason`: `""` for a barge-in, `"late_guard"` when a safety label that arrived after the first
       `Say` cut the answer. After a `late_guard` cancel the **same turn continues** with handover `Say`s
       (fixed text, `seq >= from_seq`, the last one with `last=True`), a `Handover` and the `TurnDone`. A player
-      stops the turn's audio at the cancel and plays the Says that arrive after it.
+      stops **all** of the turn's audio that arrived before the cancel (playing, queued or still decoding;
+      `from_seq` is the harness's estimate and may be too high when playback was estimated) and plays the Says
+      that arrive after it.
+    - `Playback(kind="interrupted")` for a `say_seq` the turn has not emitted (e.g. `-1`): the host cut the turn
+      before its first sentence existed; the harness cancels the turn as in a barge-in (`TurnDone` with
+      `completed=False`, nothing more is said, the turn does not count as answered).
+    - The new fields of `Status` and `Cancel` are keyword-only, so v0.1.3 positional calls keep their meaning.
     - Optional `LLM.has_route(route) -> bool`: whether a route has a model behind it. Without it the harness
       assumes there is no `fast` route.
     - `Status` gets `behaviour`, `route` and `filler` (default `""`). As soon as a turn's plan is known, before
