@@ -46,6 +46,19 @@ def pcm16(x):
     return (np.clip(np.asarray(x, dtype=np.float32).reshape(-1), -1, 1) * 32767).astype('<i2').tobytes()
 
 
+LEVEL = 0.12  # target loudness (RMS of the loudest 0.1 s); the model sometimes fades to a whisper inside a long sentence
+
+
+def level(x, gain):
+    """-> (chunk at the target loudness, new gain). The gain glides from the previous chunk's, so there is no jump."""
+    x = np.asarray(x, dtype=np.float32).reshape(-1)
+    n = SR // 10
+    loud = max((float(np.sqrt((x[i:i + n] ** 2).mean())) for i in range(0, max(len(x) - n // 2, 1), n)), default=0.0)
+    new = gain if loud < 0.003 else min(max(LEVEL / loud, 0.5), 12.0)  # silence keeps the old gain; never boost more than 12x (noise)
+    ramp = np.linspace(gain, new, min(len(x), SR // 4 if new >= gain else SR // 50), dtype=np.float32)  # turn down fast, or the returning voice clips
+    return np.concatenate([x[:len(ramp)] * ramp, x[len(ramp):] * new]), new
+
+
 def wav_header(sr, n_bytes=None):
     """n_bytes=None: length unknown while streaming, so the sizes say 'until end of file'."""
     n = 0xFFFFFFFF - 36 if n_bytes is None else n_bytes
@@ -190,7 +203,7 @@ class Engine:
 
         def cached():
             _, _, fp = self._voice(voice)
-            key = hashlib.sha256(json.dumps([MODEL, FAKE, fp, sentences, seed, PAUSE, SETTINGS], ensure_ascii=False).encode()).hexdigest()
+            key = hashlib.sha256(json.dumps([MODEL, FAKE, fp, sentences, seed, PAUSE, SETTINGS, LEVEL], ensure_ascii=False).encode()).hexdigest()
             hit = self.cache_dir / voice / f'{key}.pcm'
             if not (use_cache and hit.is_file()): return hit, None
 
@@ -212,9 +225,11 @@ class Engine:
 
         def job():
             try:
+                gain = None
                 for i, s in enumerate(sentences):
                     if i: out.put(pcm16(np.zeros(int(PAUSE * self.sr))))
                     for chunk in self._generate(s, voice, None if seed is None else seed + i, cancel):
+                        chunk, gain = level(chunk, gain) if gain else level(chunk, level(chunk, 1.0)[1])  # first chunk: no glide in
                         out.put(pcm16(chunk))
                     if cancel.is_set(): break
                 out.put(None)
@@ -243,3 +258,12 @@ class Engine:
                 if tmp: tmp.unlink(missing_ok=True)
         return stream(), None
     # shortcut: the cache folder grows without limit; delete css-tts/cache/ when it gets big, or add an LRU if it ever matters
+
+
+if __name__ == '__main__':  # self-check of the levelling: a chunk 20 dB too quiet comes out at the level of a normal one
+    t = np.sin(np.arange(SR) * 0.1).astype(np.float32)
+    a, g = level(0.2 * t, 1.0); b, g = level(0.02 * t, g)
+    rms = lambda x: float(np.sqrt((x ** 2).mean()))
+    assert abs(rms(a[SR // 2:]) - rms(b[SR // 2:])) < 0.01, (rms(a), rms(b))
+    assert level(np.zeros(SR, np.float32), 3.0)[1] == 3.0 and level(1e-4 * t, 1.0)[1] == 1.0  # silence is not blown up
+    print('OK')
