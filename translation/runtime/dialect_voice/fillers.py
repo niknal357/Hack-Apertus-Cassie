@@ -4,8 +4,8 @@ Played the moment the caller stops speaking, so the line is never silent while W
 the 70B answer and the translator run. Rendered once with Piper to
 ``~/apertus-data/fillers/<dialect>/<id>.wav``.
 
-Protocol v2 groups the clips into kinds (``FILLER_KINDS``: ack / think / calc / handover, 3-4 ids
-each); ``prepared.PreparedVoice.filler_pack()`` serves them, rendered by
+Protocol v2 groups the clips into kinds (``FILLER_KINDS``: ack / think / calc / handover; ack has one
+neutral clip, the others 3-4 ids); ``prepared.PreparedVoice.filler_pack()`` serves them, rendered by
 ``translation/scripts/render_prepared.py`` to ``~/apertus-data/prepared_wav/<d>/filler.<id>.wav``.
 The five original ids and functions below keep working unchanged.
 
@@ -74,15 +74,12 @@ _D = ("ag", "be", "bs", "gr", "lu", "sg", "vs", "zh")
 
 # Filler kinds for protocol v2 (docs/fast-voice-plan.md): the browser plays an `ack` right after
 # commit, `think` / `calc` / `handover` when the server sends `filler {kind}`. 3-4 variants each, so
-# the browser can avoid repeating one id in a row. `ack` clips must stay <= 0.6 s (they are
+# the browser can avoid repeating one id in a row; `ack` has one neutral clip (the browser then plays it every time). `ack` clips must stay <= 0.6 s (they are
 # rendered with leading/trailing silence trimmed, see `trim_silence`).
 FILLERS.update({
-    # ---- ack: very short backchannels
+    # ---- ack: very short backchannel. Only "Mhm.": the ack plays at commit, before any check has read the
+    # question, and "Okay." / "Jo." / "Genau." sound like agreeing ("my card was stolen" - "Okay.").
     "ack_mhm": {d: "Mhm." for d in _D},
-    "ack_jo": {d: "Jo." if d in ("bs", "be", "vs") else "Ja." for d in _D},
-    # no "Genau." / "Guet.": the ack plays before the question is understood, and agreeing with
-    # "my card was stolen" sounds wrong; only neutral "I'm listening" sounds
-    "ack_okay": {d: "Okay." for d in _D},
     # ---- think
     "think_lueg": {
         "ag": "Momänt, ech luege schnäll.",
@@ -150,7 +147,7 @@ FILLERS.update({
 
 # kind -> filler ids (the five original ids are reused where they fit).
 FILLER_KINDS: dict[str, tuple[str, ...]] = {
-    "ack": ("ack_mhm", "ack_jo", "ack_okay"),
+    "ack": ("ack_mhm",),
     "think": ("luege", "guetfrog", "think_lueg", "think_sekunde"),
     "calc": ("rechne", "calc_moment", "calc_grad"),
     "handover": ("verbinde", "handover_moment", "handover_draa"),
