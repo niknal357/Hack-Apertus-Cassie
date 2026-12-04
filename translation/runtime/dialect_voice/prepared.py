@@ -111,7 +111,7 @@ def _fill(template: str, values: dict[str, str]) -> str:
 
 @lru_cache(maxsize=None)
 def _load(path: str) -> dict:
-    return json.loads(Path(path).read_text())
+    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 class PreparedVoice:
@@ -234,6 +234,15 @@ class PreparedVoice:
         return out
 
 
+def write_atomic(path: Path, data: bytes) -> None:
+    """Write via a temporary file and rename: a crash or a second renderer never leaves half a WAV behind (the
+    cache counts a file as rendered once it exists)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp.write_bytes(data)
+    os.replace(tmp, path)
+
+
 def render_filler(dialect: str, fid: str, path: Path, tts=None) -> float:
     """Render one filler clip (silence trimmed) to `path`; returns its duration in seconds."""
     from .guard import tts_normalize
@@ -251,9 +260,9 @@ def render_filler(dialect: str, fid: str, path: Path, tts=None) -> float:
         # an ack must stay short: speak it faster (Piper length_scale < 1) instead of cutting it.
         # Piper's timing is not linear in length_scale (and varies run to run), so step down until it fits.
         scale *= 0.9 * _fillers.ACK_MAX_S / dur
-        a = DialectTTS(length_scale=scale).synthesize(text, dialect)
+        faster = DialectTTS(length_scale=scale) if isinstance(tts, DialectTTS) else tts  # a test's TTS stays in use
+        a = faster.synthesize(text, dialect)
         pcm = _fillers.trim_silence(a.pcm, a.sample_rate)
         dur = len(pcm) / 2 / a.sample_rate
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(pcm_to_wav(pcm, a.sample_rate))
+    write_atomic(path, pcm_to_wav(pcm, a.sample_rate))
     return len(pcm) / 2 / a.sample_rate

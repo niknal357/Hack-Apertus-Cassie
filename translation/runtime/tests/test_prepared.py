@@ -248,3 +248,24 @@ def test_trim_silence():
     pcm = b"\x00\x00" * 1000 + b"\x00\x40" * 500 + b"\x00\x00" * 1000
     out = fillers.trim_silence(pcm, 22050, pad_ms=0)
     assert len(out) == 1000
+
+
+def test_ack_too_long_is_resped_with_the_given_tts_and_written_whole(tmp_path):
+    from dialect_voice import prepared as prepared_mod
+    from dialect_voice.tts import Audio
+
+    class LongTTS:  # every ack comes out 1 s long; no Piper must be loaded to shorten it
+        length_scale = None
+
+        def __init__(self):
+            self.calls = 0
+
+        def synthesize(self, text, d):
+            self.calls += 1
+            return Audio(b"\x00\x30" * 22050, 22050, 0.0)
+
+    tts = LongTTS()
+    p = tmp_path / "bs" / "filler.ack_mhm.x.wav"
+    prepared_mod.render_filler("bs", "ack_mhm", p, tts=tts)
+    assert tts.calls == 5 and p.exists()  # 1 + 4 tries, all with the given TTS
+    assert not [f for f in p.parent.iterdir() if f.name.endswith(".tmp")]  # no temporary file left
