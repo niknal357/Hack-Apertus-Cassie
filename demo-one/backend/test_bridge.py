@@ -266,8 +266,74 @@ def test_cancel_drops_unsent_sentences():
         await b.wait_for("done", turn=1)
         await asyncio.sleep(0.6)  # the slow renders finish after the cancel: still nothing is sent
         assert [s["seq"] for s in b.of("say")] == [0]
-        assert b.of("cancel") == [{"type": "cancel", "turn": 1, "_t": b.of("cancel")[0]["_t"]}]
+        assert b.of("cancel") == [{"type": "cancel", "turn": 1, "from_seq": 1, "reason": "",
+                                   "_t": b.of("cancel")[0]["_t"]}]
         assert b.types().index("cancel") < b.types().index("done")
+        await eng.close()
+    run(main())
+
+
+def test_late_guard_cancel_then_handover_says_are_sent():
+    """Contract v0.1.4: Cancel(reason="late_guard") cuts the answer; the handover Says after it still go out."""
+    async def script(h, ev):
+        if isinstance(ev, Transcript) and ev.kind == "final":
+            async def go():
+                h.emit(Say(1, 0, DE0), Say(1, 1, DE1))
+                await asyncio.sleep(0.15)
+                h.emit(Cancel(1, 1, reason="late_guard"), Say(1, 2, DE2, last=True),
+                       TurnDone(1, "handover", {"completed": True}))
+            asyncio.ensure_future(go())
+
+    async def main():
+        tts = FakeTTS(delays={"Rest": 0.5})  # sentence 1 is still rendering when the cancel comes
+        eng, h, b, _ = make(script, tts=tts)
+        await eng.start()
+        await eng.on_text(1, "Was zahle ich?")
+        await b.wait_for("done", turn=1)
+        assert [s["seq"] for s in b.of("say")] == [0, 2]
+        c = b.of("cancel")[0]
+        assert (c["from_seq"], c["reason"]) == (1, "late_guard")
+        assert b.types().index("cancel") < [i for i, m in enumerate(b.msgs) if m["type"] == "say"][1]
+        await eng.close()
+    run(main())
+
+
+def test_harness_filler_hint_think_sends_filler_at_once():
+    async def script(h, ev):
+        if isinstance(ev, Transcript) and ev.kind == "final":
+            async def go():
+                h.emit(Status(1, "thinking", behaviour="answer", route="explain.writer", filler="think"))
+                await asyncio.sleep(0.4)
+                h.emit(Say(1, 0, DE0, last=True), TurnDone(1, "answer", {"completed": True}))
+            asyncio.ensure_future(go())
+
+    async def main():
+        eng, h, b, _ = make(script)
+        await eng.start()
+        await eng.on_text(1, "Erklären Sie mir das?")
+        f = await b.wait_for("filler", turn=1, timeout=0.3)  # well before the 1.0 s timer
+        assert f["kind"] == "think"
+        await b.wait_for("done", turn=1)
+        assert len(b.of("filler")) == 1
+        await eng.close()
+    run(main())
+
+
+def test_harness_filler_hint_none_sends_no_filler():
+    async def script(h, ev):
+        if isinstance(ev, Transcript) and ev.kind == "final":
+            async def go():
+                h.emit(Status(1, "thinking", behaviour="handover", route="emergency", filler="none"))
+                await asyncio.sleep(1.3)
+                h.emit(Say(1, 0, DE0, last=True), TurnDone(1, "handover", {"completed": True}))
+            asyncio.ensure_future(go())
+
+    async def main():
+        eng, h, b, _ = make(script)
+        await eng.start()
+        await eng.on_text(1, "Was zahle ich?")
+        await b.wait_for("done", turn=1, timeout=4)
+        assert not b.of("filler")
         await eng.close()
     run(main())
 

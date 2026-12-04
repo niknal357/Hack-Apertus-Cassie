@@ -173,8 +173,11 @@ def build_deps() -> Any:
     inf = infomaniak_settings()
     if inf:
         base, key, model = inf
-        # Infomaniak has no Apertus 8B: the fast route uses the 70B as well
-        gws.append(Gateway("infomaniak", base.rstrip("/"), lambda k=key: k, {"deep": model, "fast": model}))
+        # Infomaniak has no Apertus 8B. The "fast" route is only niknal's 8B request check; left empty, the
+        # harness uses the 70B check alone (no second 70B call per turn on the team's shared rate limit).
+        # A teammate with Keera configured still gets the 8B through default_gateways() below.
+        fast = os.environ.get("INFOMANIAK_FAST_MODEL") or os.environ.get("LLM_FAST_NAME") or ""
+        gws.append(Gateway("infomaniak", base.rstrip("/"), lambda k=key: k, {"deep": model, "fast": fast}))
     gws += default_gateways()
     trace = JsonlTrace(os.environ.get("BRIDGE_TRACE", str(Path.home() / "apertus-data" / "runs" / "harness-trace.jsonl")))
     _DEPS = Deps(llm=GatewayLLM(gateways=gws), profiles=JsonProfileStore(), knowledge=JsonKnowledgeBase(),
@@ -1062,6 +1065,12 @@ class HarnessEngine:
             t.final = True
             t.sender = self._spawn(self._sender(t))
         if isinstance(ev, Status):
+            hint = getattr(ev, "filler", "")  # contract v0.1.4: the harness's own filler hint, once the plan is known
+            if hint:
+                t.filler_kind = None if hint == "none" else hint
+                if hint == "think":
+                    # the 70B writes this answer (the longest wait): a dialect "Momänt, ich lueg" right away
+                    await self._maybe_filler(t, "think")
             step = _STEP.get(ev.state)
             if step == "search" and t.filler_kind == "calc":
                 step = "calc"
@@ -1085,7 +1094,9 @@ class HarnessEngine:
             t.outs.append(o)
             t.wake.set()
         elif isinstance(ev, Cancel):
-            await self._cancel(t, ev.from_seq)
+            # reason "late_guard": a late safety label cut the answer; the handover Says that follow
+            # (seq >= from_seq) are still sent and must be played
+            await self._cancel(t, ev.from_seq, getattr(ev, "reason", ""))
         elif isinstance(ev, Handover):
             await self._ui(t, map_card("handover", {"reason": ev.reason}, t.lang))
             if not t.outs:  # nothing will be said otherwise: a dialect "I'll connect you"
@@ -1120,7 +1131,7 @@ class HarnessEngine:
         o.rendered = r
         t.wake.set()
 
-    async def _cancel(self, t: _Turn, from_seq: int) -> None:
+    async def _cancel(self, t: _Turn, from_seq: int, reason: str = "") -> None:
         for o in t.outs:
             if o.seq >= from_seq:
                 self._clear_timers(o)
@@ -1131,7 +1142,7 @@ class HarnessEngine:
         if any(o.sent for o in t.outs) or t.filler_sent:
             self._playhead = time.monotonic()
         t.wake.set()
-        await self._send(type="cancel", turn=t.turn)
+        await self._send(type="cancel", turn=t.turn, from_seq=from_seq, reason=reason)
 
     # ------------------------------------------------------------------ ordered sending
     async def _sender(self, t: _Turn) -> None:
