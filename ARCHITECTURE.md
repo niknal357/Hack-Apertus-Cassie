@@ -58,7 +58,7 @@ Six independent proposals (Opus, Astra and Neon, two each) and their synthesis a
 | STT piece by piece (each pause-snapshot decoded once) | 0.75 | 2.07 | 2.58 | 3.49 |
 | + 10 s encoder window, ack at commit (now) | **0.55** | **1.13** | **1.9** | 3.2 |
 
-The first sound is a prepared dialect "mhm" the browser plays at the commit. All 16 turns were prepared or calculated answers (no 70B-written answer among the official questions); harness + dialect voice took 0.34–1.9 s after the transcript, mostly the 70B request check. Speech-to-text is the largest remaining part.
+The first sound is a prepared dialect "mhm" the browser plays at the commit. All 16 turns were prepared or calculated answers (no 70B-written answer among the official questions); harness + dialect voice took 0.34–1.9 s after the transcript, mostly the 70B request check. Speech-to-text is the largest remaining part. Rerun after the last review fixes (4 Dec, 78a4c3a6): first word median 1.95 s (Basel) and 1.86 s (Bern), unchanged; one Basel turn waited 10.8 s on a single 70B read (shared gateway), 2.75 s when repeated.
 
 | # | Change | Owner | Status |
 |---|---|---|---|

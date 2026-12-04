@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "runtime"))
 
 from dialect_voice import fillers  # noqa: E402
 from dialect_voice.guard import tts_normalize  # noqa: E402
-from dialect_voice.prepared import DIALECTS, WAV_DIR, PreparedVoice, render_filler  # noqa: E402
+from dialect_voice.prepared import DIALECTS, WAV_DIR, PreparedVoice, render_filler, write_atomic  # noqa: E402
 from dialect_voice.tts import DialectTTS  # noqa: E402
 
 
@@ -42,7 +42,7 @@ def render(dialect: str, tts: DialectTTS, wav_dir: Path, force: bool) -> dict:
         p = pv.wav_path(e["id"])
         n_sent += 1
         if force or not p.exists():
-            tts.to_wav(tts_normalize(e["dialect"], dialect), dialect, p)
+            write_atomic(p, tts.synthesize(tts_normalize(e["dialect"], dialect), dialect).wav_bytes())
             n_new += 1
     longest_ack = ("", 0.0)
     for kind, ids in fillers.FILLER_KINDS.items():
