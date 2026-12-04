@@ -63,8 +63,8 @@ _NEG = re.compile(
     r"|nöm\w*|nime|nimi|nimme|nimee|ke|kes|kene|kener|keni|kem|kä|käi\w*|käni\w*|kai|kain\w*|nie|nia|niemals|niemols"
     r"|niamols|niemer\w*|niamert\w*|ohni)\b", re.I)
 # Words that are also something else ("nime", "nimme" = I take in BE, LU; "weder" = again in AG): such a word stands for a
-# kept "not" unless the source has the word it would otherwise translate ("nehme", "wieder"), and never counts as an
-# added one. "weder ... noch" is a sure one.
+# "not", kept or added, unless the source has the word it would otherwise translate ("nehme", "wieder").
+# "weder ... noch" is a sure one.
 _NEG_AMBIGUOUS = re.compile(r"\b(nime|nimi|nimme|nimee|weder)\b", re.I)
 _OTHER_SENSE = re.compile(r"\b(n[ie]hm\w*|nimm\w*|wieder\w*)\b", re.I)
 _WEDER_NOCH = re.compile(r"\bweder\b[^.!?]*?\b(?:no(?:ch)?|nu)\b", re.I)
@@ -82,7 +82,7 @@ def facts_match(source: str, output: str) -> bool:
     src_all, src_sure = _nots(source)
     out_all, out_sure = _nots(output)
     kept = out_sure if _OTHER_SENSE.search(source) else out_all
-    return (numbers_match(source, output) and kept >= src_sure and out_sure <= src_all
+    return (numbers_match(source, output) and kept >= src_sure and kept <= src_all
             and len(_LESS.findall(source)) == len(_LESS.findall(output)))
 
 

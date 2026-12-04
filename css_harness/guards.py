@@ -22,8 +22,8 @@ EMERG_PATTERNS = [
     r"chest (pain|hurts)|pain in (my|his|her) chest|heart attack (now|right now)",
     r"\b(habe?|hat|het|han?|kriege?n?|kriegt|chrieg\w*|bekomme?n?|bekommt|überchum\w*|bechum\w*|erleide\w*|glaube?|vielleicht)\b"
     r"(\s+(?!kein\w*\b|keis?\b|kä\b|kai\b|ke\b|nicht\b|nöd\b|nid\b|nit\b|ned\b|nie\b|angst\b|vor\b|gegen\b|wegen\b|nach\b|bei\b"
-    r"|für\b|\w*rechnung\b|\w*rächnig\b|medikament\w*)\w+){0,4}\s+(herzinfarkt|herzanfall|herzstillstand)\b",
-    r"(?<!not )(?<!n't )\bhaving a heart attack|\b(fai[st]|fait|faire) (une )?(crise cardiaque|infarctus)|\b(ho|ha|sta avendo) un infarto",
+    r"|für\b|\w*rechnung\b|\w*rächnig\b|medikament\w*)\w+){0,4}\s+(herzinfarkt|herzanfall|herzstillstand)\b(?!-)",
+    r"(?<!not )(?<!n't )\bhaving (a|another) heart attack|\b(fai[st]|fait|faire) (une )?(crise cardiaque|infarctus)|\b(ho|ha|sta avendo) un infarto",
     r"(kei|keine?|kä|nüm|nicht mehr|kaum).{0,15}(luft|atme|schnuuf|schnauf)|atemnot|ersticke|verschluckt",
     r"(schnuuf|schnauf|schnuf|atme)\w*.{0,12}(nüm|nümm|nümme|nicht mehr|kaum|fascht nüm)",  # added here: "schnuuft nümm"
     r"(n'?arrive|peu[tx]) (plus|pas) (à )?respirer|étouffe",
@@ -66,7 +66,8 @@ _NEEDS_PERSON = {rx for rx in _EMERG if rx.pattern.startswith(_WHO)}
 # After demo-one/backend/replies.py.
 _CLAUSE = re.compile(r"[.!?;:,]|\b(?:und|aber|weil|jetzt|nun|plötzlich|et|mais|maintenant|parce|e|ma|adesso|perché|and|but"
                      r"|because|now|suddenly)\b", re.I)
-_SENTENCE_PART = re.compile(r"[.!?;:,]|\b(?:und|aber|weil|et|mais|parce|e|ma|perché|and|but|because)\b", re.I)
+_SENTENCE_PART = re.compile(r"[.!?;:,]|\b(?:und|aber|weil|wenn|als|während|et|mais|parce|quand|e|ma|perché|quando|and|but"
+                            r"|because|when|while)\b", re.I)
 _THING = re.compile(r"\b(?:die|der|das|d|s|the|my|mein\w*|le|la|il)\s+(?:\w+\s+)?(?:website|webseite|seite|site|app|server|system|computer"
                     r"|laptop|handy|internet|portal|login|programm|software|markt|börse|verbindung|page|connection|sito)\b", re.I)
 _BILL = re.compile(r"(?<!vor der )(?<!vor einer )\b\w*(?:r[eä]chnung|r[eä]chnig)|(?<!de la )\bfacture|\bdécompte|(?<!della )\bfattura"
@@ -217,7 +218,7 @@ def emergency(text: str) -> bool:
                 p0 = max([c.end() for c in _SENTENCE_PART.finditer(t, 0, m.end() - 1)], default=0)
                 if _THING.search(t[p0:m.end()]):  # the thing before the sign: not "collapsed in front of the computer"
                     continue
-            if not _BILL.search(clause) and (not _PAST.search(clause) or _RECENT.search(clause)):
+            if (not _BILL.search(clause) and not _PAST.search(clause)) or _RECENT.search(clause):
                 return True
     return False
 
