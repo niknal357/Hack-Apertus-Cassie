@@ -92,6 +92,7 @@ def test_emergency_keywords():
     assert guards.emergency("I was reading the bill when my wife collapsed")
     assert guards.emergency("I'm having another heart attack")
     assert guards.emergency("Ich habe grad Brustschmerzen beim Lesen der Rechnig")
+    assert not guards.emergency("Ich habe gerade eine Rechnung für Brustschmerzen bekommen")
     assert not guards.emergency("Ich habe ein erhöhtes Herzinfarkt-Risiko")
     assert guards.emergency("Min Vater isch umgkippt und reagiert nüm") and guards.emergency("My wife fell and is unresponsive")
     assert not guards.emergency("I ha kä Herzinfarkt")
