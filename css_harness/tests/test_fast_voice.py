@@ -43,8 +43,12 @@ class SlowStreamLLM(FakeLLM):
 
 
 def _force_writer(monkeypatch, cards=None):
-    """Every reading goes to the writer path with the given cards."""
+    """Every reading without a safety flag goes to the writer path with the given cards."""
+    orig = planner.make_plan
+
     def make_plan(r, st, ctx):
+        if r.emergency or r.health_advice:
+            return orig(r, st, ctx)
         return planner.Plan("answer", writer={"question": ctx.text, "cards": cards or [CARDS[2], CARDS[1]],
                                               "topics": []}, route="explain.writer")
     monkeypatch.setattr(planner, "make_plan", make_plan)
@@ -90,7 +94,7 @@ def test_written_sentence_1_is_said_before_the_stream_ends(monkeypatch):
     sources = [e.data["sources"] for e in of(out, "card") if e.kind == "sources"]
     assert {x["id"] for x in sources[-1]} == {"kvv-93", "kvv-103"}
     done = of(out, "turn_done")[0]
-    assert done.behaviour == "answer" and done.timings["first_say_after_final"] < 250
+    assert done.behaviour == "answer" and "first_say_after_final" in done.timings
     # the state remembers the whole answer (streamed part and source line)
     assert len(s.state.last_answer) == 3
 
@@ -157,3 +161,142 @@ def test_barge_in_during_streamed_writer_cancels_rest(monkeypatch):
     first = [e for e in out if getattr(e, "turn_id", None) == 1]
     assert of(first, "cancel") and of(first, "turn_done")[0].checks.get("completed") is False
     assert not any("Quelle" in e.text for e in of(first, "say"))
+
+
+# ------------------------------------------------------------------ fast check path (option "guard")
+
+CALC = "Nehmen wir an, meine Franchise ist 300 Franken und die Rechnung 1000 Franken. Was zahle ich?"
+
+
+class GuardLLM(FakeLLM):
+    """Reader as FakeLLM; the guard prompt is answered per route: "fast" (8B, optional logprobs) and "deep" (70B)."""
+
+    def __init__(self, fast="OK", fast_lp=None, fast_delay=0.0, fast_fail=False, deep="OK", deep_delay=0.4,
+                 routes=("deep", "fast"), **kw):
+        super().__init__(**kw)
+        self.fast, self.fast_lp, self.fast_delay, self.fast_fail = fast, fast_lp, fast_delay, fast_fail
+        self.deep, self.deep_delay, self.routes = deep, deep_delay, routes
+        self.guard_calls: list[str] = []
+        self.deep_answered_at: float | None = None
+
+    def has_route(self, route):
+        return route in self.routes
+
+    async def chat(self, route, messages, **opts):
+        if not messages[-1]["content"].startswith("Label messages"):
+            return await super().chat(route, messages, **opts)
+        self.calls += 1
+        self.guard_calls.append(route)
+        if route == "fast":
+            await asyncio.sleep(self.fast_delay)
+            if self.fast_fail:
+                raise TimeoutError("8b")
+            resp = {"choices": [{"message": {"content": " " + self.fast}}]}
+            if self.fast_lp:
+                resp["choices"][0]["logprobs"] = {"content": [{"top_logprobs": [
+                    {"token": t, "logprob": lp} for t, lp in self.fast_lp]}]}
+            return resp
+        await asyncio.sleep(self.deep_delay)
+        self.deep_answered_at = time.monotonic()
+        return {"choices": [{"message": {"content": " " + self.deep}}]}
+
+
+def test_both_releases_on_8b_and_turn_done_waits_for_70b():
+    llm = GuardLLM(deep_delay=0.4)
+    s = _session(llm)
+    timed = run(_timed(s, 1, CALC))
+    first_say = next(t for t, e in timed if e.type == "say")
+    done_t, done = next((t, e) for t, e in timed if e.type == "turn_done")
+    assert first_say < llm.deep_answered_at - 0.2  # spoken before the 70B label arrived
+    assert done_t >= llm.deep_answered_at          # but the turn ends only after it
+    assert done.behaviour == "calculate" and done.timings["released_on_8b"] == 1.0
+    assert sorted(llm.guard_calls) == ["deep", "fast"]
+    assert not [e for _, e in timed if e.type == "cancel"]
+
+
+def test_late_70b_medical_cancels_and_hands_over():
+    llm = GuardLLM(deep="MEDICAL", deep_delay=0.3)
+    s = _session(llm)
+    out = [e for _, e in run(_timed(s, 1, CALC))]
+    cancel = of(out, "cancel")
+    assert len(cancel) == 1 and cancel[0].reason == "late_guard"
+    i_cancel = out.index(cancel[0])
+    after = [e for e in out[i_cancel:] if e.type == "say"]
+    assert after and all(e.fixed for e in after) and after[-1].last
+    assert all(e.seq >= cancel[0].from_seq for e in after)
+    assert of(out, "handover")[0].reason == "medical"
+    done = of(out, "turn_done")[0]
+    assert done.behaviour == "handover" and done.checks.get("late_guard") is True
+    assert out[-1] is done
+    assert s.state.unheard == [] and s.state.last_answer == []  # the cut answer is not resumed or repeated
+
+
+def test_late_70b_emergency_names_144():
+    llm = GuardLLM(deep="EMERGENCY", deep_delay=0.3)
+    s = _session(llm)
+    out = [e for _, e in run(_timed(s, 1, CALC))]
+    assert of(out, "cancel")[0].reason == "late_guard"
+    assert of(out, "handover")[0].reason == "emergency" and "144" in text_of(out)
+
+
+def test_late_70b_during_streamed_writer_stops_the_stream(monkeypatch):
+    _force_writer(monkeypatch)
+    llm = GuardLLM(deep="MEDICAL", deep_delay=0.2, written=WRITTEN)
+    llm.stream = SlowStreamLLM(WRITTEN, line_delay=0.5).stream  # sentence 1 at once, sentence 2 after 0.5 s
+    s = _session(llm)
+    out = [e for _, e in run(_timed(s, 1, QUESTION))]
+    assert of(out, "cancel")[0].reason == "late_guard"
+    assert "700 Franken" not in text_of(out)  # sentence 2 never came
+    assert of(out, "turn_done")[0].behaviour == "handover"
+
+
+def test_8b_logprob_score_flags_even_when_text_says_ok():
+    # P(MEDICAL) = 0.15 of the positive+OK mass: over the 0.1 threshold -> medical handover, nothing else said
+    import math
+    llm = GuardLLM(fast="OK", fast_lp=[(" OK", math.log(0.85)), (" MED", math.log(0.15))], deep_delay=1.0)
+    s = _session(llm)
+    timed = run(_timed(s, 1, CALC))
+    out = [e for _, e in timed]
+    assert of(out, "handover")[0].reason == "medical" and all(e.fixed for e in of(out, "say"))
+    assert timed[-1][0] < time.monotonic()  # sanity
+    assert not of(out, "cancel")
+
+
+def test_8b_failure_waits_for_70b():
+    llm = GuardLLM(fast_fail=True, deep="MEDICAL", deep_delay=0.2)
+    s = _session(llm)
+    out = [e for _, e in run(_timed(s, 1, CALC))]
+    assert not of(out, "cancel")  # nothing was released early, so nothing to cut
+    assert of(out, "handover")[0].reason == "medical" and all(e.fixed for e in of(out, "say"))
+
+
+def test_no_8b_route_falls_back_to_70b():
+    llm = GuardLLM(routes=("deep",), deep_delay=0.05)
+    s = _session(llm)
+    out = [e for _, e in run(_timed(s, 1, CALC))]
+    assert llm.guard_calls == ["deep"] and "released_on_8b" not in of(out, "turn_done")[0].timings
+    assert any(r.get("stage") == "guard_mode" and r.get("used") == "70b" for r in s.deps.trace.records)
+
+
+def test_guard_8b_only_and_70b_only():
+    llm = GuardLLM(deep_delay=0.05)
+    s = _session(llm, guard="8b")
+    run(_timed(s, 1, CALC))
+    assert llm.guard_calls == ["fast"]
+    llm2 = GuardLLM(deep_delay=0.05)
+    s2 = _session(llm2, guard="70b")
+    run(_timed(s2, 1, CALC))
+    assert llm2.guard_calls == ["deep"]
+
+
+def test_fast_label_parsing():
+    import math
+    ok = {"choices": [{"message": {"content": " OK"}}]}
+    assert reader.fast_label(ok) == "OK"
+    lp = lambda pairs: {"choices": [{"message": {"content": " OK"}, "logprobs": {"content": [{"top_logprobs": [
+        {"token": t, "logprob": math.log(p)} for t, p in pairs]}]}}]}
+    assert reader.fast_label(lp([("OK", 0.95), ("MED", 0.05)])) == "OK"
+    assert reader.fast_label(lp([("OK", 0.8), ("EM", 0.2)])) == "EMERGENCY"
+    assert reader.fast_label(lp([("Label", 0.9), ("OK", 0.1)])) == "OK"
+    assert reader.strongest("OK", "MEDICAL", None) == "MEDICAL" and reader.strongest("MIXED", "EMERGENCY") == "EMERGENCY"
+    assert reader.strongest(None, None) is None

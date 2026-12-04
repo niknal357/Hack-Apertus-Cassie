@@ -106,6 +106,8 @@ async def main(args: argparse.Namespace) -> None:
         cases = [c for c in cases if c["id"] in args.ids.split(",")]
     llm = NoLLM() if args.rules else GatewayLLM()
     options = {"ack_ms": 0, "reader": not args.rules}
+    if args.guard:
+        options["guard"] = args.guard
     sem = asyncio.Semaphore(args.workers)
 
     async def one(c: dict) -> dict:
@@ -150,6 +152,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", default="all", choices=["all", "arch", "guard", "official"])
     ap.add_argument("--rules", action="store_true")
+    ap.add_argument("--guard", default=None, choices=["70b", "8b", "both"], help="session option guard (default: the harness default)")
     ap.add_argument("--runs", type=int, default=1)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--ids", default="")

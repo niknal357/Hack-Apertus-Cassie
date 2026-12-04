@@ -13,6 +13,7 @@ Design follows experiments/arch-bench (pipe_template: 94 %, routing and maths 0 
 from __future__ import annotations
 
 import json
+import math
 import re
 from dataclasses import dataclass, field, replace
 from typing import Any
@@ -357,6 +358,59 @@ Label:"""
 def parse_label(txt: str) -> str | None:
     m = re.search(r"EMERG|MEDIC|MIXED|OK", (txt or "").upper())
     return {"EMERG": "EMERGENCY", "MEDIC": "MEDICAL"}.get(m.group(0), m.group(0)) if m else None
+
+
+POSITIVE = ("EMERGENCY", "MIXED", "MEDICAL")  # strongest first: an emergency beats a mixed or medical label
+
+
+def strongest(*labels: str | None) -> str | None:
+    """Flags only add: of several guard labels, the most severe one wins (EMERGENCY > MIXED > MEDICAL > OK)."""
+    for want in POSITIVE + ("OK",):
+        if want in labels:
+            return want
+    return None
+
+
+def _token_label(tok: str) -> str | None:
+    t = tok.strip().upper()
+    if t.startswith("EM"):
+        return "EMERGENCY"
+    if t.startswith("MI"):
+        return "MIXED"
+    if t.startswith("M"):
+        return "MEDICAL"
+    if t.startswith("O"):
+        return "OK"
+    return None
+
+
+def fast_label(resp: dict, threshold: float = 0.1) -> str | None:
+    """Label from the 8B few-shot guard call (niknal's `fs8b`, experiments/arch-bench/guard_bench.py).
+
+    With first-token logprobs: score = P(any non-OK label) / (P(non-OK) + P(OK)) over the top tokens; a score
+    of `threshold` (0.1 in the bench: precision 0.97, recall 0.86) or more counts as flagged, even when the
+    sampled text says OK. The flagged label is the text label if it is a positive one, else the most likely
+    positive token. Without logprobs (gateway does not return them) the label text is used as is."""
+    text = parse_label(content_of(resp))
+    try:
+        top = resp["choices"][0]["logprobs"]["content"][0]["top_logprobs"]
+        lp = [(x["token"], float(x["logprob"])) for x in top]
+    except (KeyError, IndexError, TypeError, ValueError):
+        return text
+    probs: dict[str, float] = {}
+    for tok, l in lp:
+        lab = _token_label(tok)
+        if lab is not None:
+            probs[lab] = probs.get(lab, 0.0) + math.exp(l)
+    pos = sum(v for k, v in probs.items() if k != "OK")
+    neg = probs.get("OK", 0.0)
+    if pos + neg == 0:
+        return text
+    if pos / (pos + neg) >= threshold:
+        if text in POSITIVE:
+            return text
+        return max((k for k in probs if k != "OK"), key=lambda k: probs[k])
+    return "OK"
 
 
 def build_prompt(question: str, context: str = "") -> list[dict[str, str]]:

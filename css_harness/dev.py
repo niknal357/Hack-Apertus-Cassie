@@ -108,6 +108,12 @@ class GatewayLLM:
         self.models = {"deep": os.environ.get("LLM_NAME", "apertus-v1-5-70b"),
                        "fast": os.environ.get("LLM_FAST_NAME", "apertus-v1-5-8b")}
         self.calls: list[dict] = []
+        # a real 8B behind "fast" only if it was named, or on Keera (which serves apertus-v1-5-8b)
+        self._has_fast = bool(os.environ.get("LLM_FAST_NAME")) or "keera" in self.base
+
+    def has_route(self, route: str) -> bool:
+        """Optional LLM method (contract v0.1.4): the harness picks its guard mode with it."""
+        return route == "deep" or (route == "fast" and self._has_fast)
 
     def _request(self, route: str, messages: list[dict], stream: bool, opts: dict) -> urllib.request.Request:
         body = {"model": self.models.get(route, self.models["deep"]), "messages": messages, "stream": stream, **opts}

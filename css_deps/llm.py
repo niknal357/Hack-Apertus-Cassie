@@ -313,6 +313,14 @@ class GatewayLLM:
             gw.stats["fail"] += 1
         raise LLMError(f"all gateways failed for route {route!r}", last_status, attempts)
 
+    def has_route(self, route: str) -> bool:
+        """Optional LLM method (contract v0.1.4): True if a configured gateway has a model for `route`.
+        The harness runs its fast 8B guard only when this is True for "fast"."""
+        try:
+            return bool(self._candidates(route))
+        except ValueError:
+            return False
+
     def status(self) -> dict[str, Any]:
         """Which gateways are configured (no keys)."""
         return {g.name: {"available": g.available(), "base_url": g.base_url, "models": dict(g.models),

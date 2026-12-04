@@ -87,6 +87,9 @@ class Say:
 class Cancel:
     turn_id: int
     from_seq: int
+    # v0.1.4: why. "" = barge-in (the caller took the turn). "late_guard" = a late safety label cut the answer;
+    # the same turn then continues with handover Says (seq >= from_seq) that must be played.
+    reason: str = ""
     type: Literal["cancel"] = "cancel"
 
 

@@ -11,6 +11,7 @@ transcripts, answers after `final`, and handles barge-in.
 from __future__ import annotations
 
 import asyncio
+import logging
 import re
 import time
 from collections.abc import AsyncIterator
@@ -26,6 +27,7 @@ from . import checker, guards, plan as planner, reader, sanitize, texts, writer
 from .state import Sentence, Spoken, State, TurnRecord
 
 _END = object()
+log = logging.getLogger("css_harness")
 _FILLER = re.compile(r"(?:\s+(?:bitte|danke|merci|please|gell|oder|ja|hein|s'il vous plaît))+$", re.I)
 
 DEFAULTS: dict[str, Any] = {
@@ -43,7 +45,18 @@ DEFAULTS: dict[str, Any] = {
     "stream_writer": True,     # speak each written sentence as soon as it passes its checks (False = collect all first)
     "gate": True,              # grounding check before a written answer
     "reader": True,            # False = rules only, no model call
-    "guard_call": True,        # separate medical/emergency label from the 70B, parallel to the reader
+    "guard_call": True,        # separate medical/emergency label call(s), parallel to the reader (False = rules only)
+    # Which model labels the turn medical / emergency (see _labels):
+    #  "70b":  the 70B label, awaited before anything is said (the original behaviour);
+    #  "8b":   only niknal's few-shot 8B label (fs8b, 0.14 / 0.26 s median / p90);
+    #  "both": 8B and 70B in parallel. The answer is released once reader + regex + 8B are done; a 70B label
+    #          that arrives later and adds EMERGENCY / MEDICAL / MIXED cancels the rest of the answer
+    #          (Cancel(reason="late_guard")) and hands over as the 70B label alone would have. TurnDone waits
+    #          for the 70B verdict. Without an 8B route on deps.llm ("has_route"), "8b" and "both" run as "70b".
+    "guard": "both",
+    "route_fast": "fast",            # deps.llm route of the 8B
+    "guard_fast_threshold": 0.1,     # fs8b flags at P(non-OK) >= 0.1 (first-token logprobs), as in guard_REPORT.md
+    "guard_fast_timeout_s": 2.0,     # 8B label later than this counts as missing: then the 70B label is awaited
     "ask_used": "assume",      # own bill, amount already used unknown: "assume" nothing used and say so, or "ask"
     "words_per_second": 2.6,   # playback estimate, only when the player sends no Playback events
 }
@@ -77,6 +90,8 @@ class Turn:
     ui: bool = False  # caused by a tap, not by speech
     said_last: bool = False
     ack: asyncio.Task | None = None  # the pending "one moment" timer, cancelled by the first real sentence
+    late: tuple[str, asyncio.Task] | None = None  # (text key, pending 70B guard call) after an 8B release
+    watch: asyncio.Task | None = None  # waits for that 70B verdict and can take the turn over (_watch_late)
 
 
 class HarnessSession:
@@ -98,6 +113,7 @@ class HarnessSession:
         self._llm_down_until = 0.0
         self._closed = False
         self._session_id = ""
+        self._guard_note = ""  # why the guard mode fell back, logged once per session
 
     # ------------------------------------------------------------------ contract surface
 
@@ -319,6 +335,7 @@ class HarnessSession:
             if running:
                 assert old.task is not None
                 old.task.cancel()
+            self._stop_late(old)
             self._cancel_spec(old)
             if pending:
                 self._emit(Cancel(old.turn_id, pending[0].seq))
@@ -450,10 +467,35 @@ class HarnessSession:
             turn.llm_errors += 1
             raise
 
+    def _guard_mode(self) -> str:
+        """The guard mode in effect: "off", "70b", "8b" or "both" (see DEFAULTS["guard"])."""
+        if not self.opt["guard_call"]:
+            return "off"
+        want = str(self.opt["guard"]).lower()
+        if want not in ("70b", "8b", "both"):
+            want = "both"
+        if want == "70b":
+            return want
+        has_route = getattr(self.deps.llm, "has_route", None)  # optional on deps.llm (contract v0.1.4)
+        try:
+            ok = bool(has_route(self.opt["route_fast"])) if callable(has_route) else False
+        except Exception:
+            ok = False
+        if ok:
+            return want
+        if not self._guard_note:
+            self._guard_note = "no 8B route on deps.llm" if callable(has_route) else "deps.llm cannot list its routes"
+            log.info("guard=%s: %s, using the 70B guard", want, self._guard_note)
+            try:
+                self.deps.trace.write({"session_id": self._session_id, "stage": "guard_mode", "wanted": want,
+                                       "used": "70b", "why": self._guard_note})
+            except Exception:
+                pass
+        return "70b"
+
     async def _guard(self, turn: Turn, text: str) -> str | None:
         """Separate medical/emergency label from the 70B, run next to the reader. None on any failure."""
-        if not self.opt["guard_call"]:
-            return None
+        t0 = time.monotonic()
         try:
             raw = await asyncio.wait_for(
                 self._chat(turn, [{"role": "user", "content": reader.GUARD_PROMPT.format(text=text)}],
@@ -463,13 +505,64 @@ class HarnessSession:
             raise
         except Exception:
             return None
+        finally:
+            turn.timings["guard_ms"] = round((time.monotonic() - t0) * 1000, 1)
+
+    async def _guard_fast(self, turn: Turn, text: str) -> str | None:
+        """The same few-shot label from the 8B, scored on first-token logprobs (reader.fast_label). None on failure."""
+        t0 = time.monotonic()
+        turn.llm_calls += 1
+        try:
+            resp = await asyncio.wait_for(
+                self.deps.llm.chat(self.opt["route_fast"],
+                                   [{"role": "user", "content": reader.GUARD_PROMPT.format(text=text)}],
+                                   temperature=0, max_tokens=4, logprobs=True, top_logprobs=8),
+                self.opt["guard_fast_timeout_s"])
+            return reader.fast_label(resp, self.opt["guard_fast_threshold"])
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            turn.llm_errors += 1
+            return None
+        finally:
+            turn.timings["guard_fast_ms"] = round((time.monotonic() - t0) * 1000, 1)
+
+    async def _labels(self, turn: Turn, text: str, g70: asyncio.Task | None, g8: asyncio.Task | None) -> str | None:
+        """The guard label the answer is released on. In "both" mode a still-running 70B call is parked on the
+        turn (`turn.late`) for _watch_late; the caller must then not cancel it."""
+        if g8 is None:
+            return await g70 if g70 is not None else None
+        fast = await g8
+        if g70 is None:
+            return fast
+        if g70.done() or fast is None:  # 70B already there, or no usable 8B label: decide on the 70B as before
+            return reader.strongest(fast, await g70)
+        self._park_late(turn, text, g70)
+        turn.timings["released_on_8b"] = 1.0
+        return fast
+
+    def _park_late(self, turn: Turn, text: str, g70: asyncio.Task) -> None:
+        old = turn.late
+        if old is not None and old[1] is not g70 and not old[1].done():
+            old[1].cancel()
+        turn.late = (self._key(text), g70)
+
+    def _stop_late(self, turn: Turn) -> None:
+        if turn.late is not None and not turn.late[1].done():
+            turn.late[1].cancel()
+        turn.late = None
+        if turn.watch is not None and turn.watch is not asyncio.current_task() and not turn.watch.done():
+            turn.watch.cancel()
 
     async def _read(self, turn: Turn, text: str, context: str) -> reader.Reading:
-        """Model reading with one retry, then rules only. The rule guards are always merged in."""
+        """Model reading with one retry, then rules only. The rule guards and guard labels are always merged in."""
         said = reader.numbers_in(text) | reader.numbers_in(context)
         if self.opt["reader"] and time.monotonic() >= self._llm_down_until:
-            guard = asyncio.ensure_future(self._guard(turn, text))
+            mode = self._guard_mode()
+            g70 = self._spawn(self._guard(turn, text)) if mode in ("70b", "both") else None
+            g8 = self._spawn(self._guard_fast(turn, text)) if mode in ("8b", "both") else None
             try:
+                r: reader.Reading | None = None
                 for _ in range(2):
                     try:
                         raw = await asyncio.wait_for(
@@ -477,17 +570,67 @@ class HarnessSession:
                             self.opt["reader_timeout_s"])
                         d = reader.first_json(raw + "}")  # the flat object ends at the first "}", which the stop removes
                         if d is not None:
-                            return reader.merge_guards(reader.from_json(d, said), text, await guard)
+                            r = reader.from_json(d, said)
+                            break
                     except asyncio.CancelledError:
                         raise
                     except Exception:
                         pass
-                self._llm_down_until = time.monotonic() + 20.0  # no speculation for a while after a failure
-                return reader.merge_guards(reader.rules_reading(text, self.state.lang), text, await guard)
+                if r is None:
+                    self._llm_down_until = time.monotonic() + 20.0  # no speculation for a while after a failure
+                    r = reader.rules_reading(text, self.state.lang)
+                return reader.merge_guards(r, text, await self._labels(turn, text, g70, g8))
             finally:
-                if not guard.done():
-                    guard.cancel()
+                parked = turn.late[1] if turn.late is not None else None
+                for g in (g70, g8):
+                    if g is not None and g is not parked and not g.done():
+                        g.cancel()
         return reader.rules_reading(text, self.state.lang)
+
+    async def _watch_late(self, turn: Turn, r: reader.Reading, text: str, lang: str, had_id: bool,
+                          g70: asyncio.Task) -> bool:
+        """Waits for the 70B label of a turn that was released on the 8B label. If it adds EMERGENCY / MEDICAL /
+        MIXED (flags only add), this task takes the turn over: the answer task is cancelled, the rest of its
+        output is cancelled with Cancel(reason="late_guard"), and the turn ends with the handover the 70B label
+        would have produced from the start. Returns True if it took over."""
+        try:
+            await asyncio.wait({g70}, timeout=self.opt["reader_timeout_s"])
+            label = g70.result() if g70.done() and not g70.cancelled() else None
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            label = None
+        if label not in reader.POSITIVE or turn.barged or turn.record.done:
+            return False
+        r2 = reader.merge_guards(r, text, label)
+        if not ((r2.emergency and not r.emergency) or (r2.health_advice and not r.health_advice)):
+            return False  # nothing new (e.g. a MEDICAL label on a request the reader saw as harmless)
+        pl = planner.make_plan(r2, self.state, self._ctx(text, lang, had_id))
+        if pl.handover is None or pl.handover[0] not in ("medical", "emergency"):
+            return False
+        # take the turn over from the answer task
+        me = asyncio.current_task()
+        answer, turn.task, turn.watch = turn.task, me, None
+        if answer is not None and answer is not me and not answer.done():
+            answer.cancel()
+            await asyncio.gather(answer, return_exceptions=True)
+        if turn.barged or turn.record.done:
+            return False
+        if turn.ack is not None:
+            turn.ack.cancel()
+        unfinished = self._unfinished(turn)
+        self._emit(Cancel(turn.turn_id, unfinished[0].seq if unfinished else turn.next_seq, reason="late_guard"))
+        cut = {id(sp.sentence) for sp in turn.record.says}
+        for sp in turn.record.says:
+            if sp.status in ("queued", "started"):
+                sp.status = "cancelled"
+        self.state.unheard, self.state.heard_of_cut = [], ""  # never resume or repeat the cut answer
+        if any(id(x) in cut for x in self.state.last_answer):
+            self.state.last_answer, self.state.last_cards = [], []
+        turn.checks["late_guard"] = True
+        self._trace(turn.turn_id, "late_guard", label=label, route=pl.route, cut_from=unfinished[0].seq if unfinished else None)
+        await self._speak_plan(turn, pl, lang)
+        return True
 
     # ------------------------------------------------------------------ answering track
 
@@ -569,6 +712,12 @@ class HarnessSession:
                         emergency=r.emergency, health_advice=r.health_advice, lang=lang, route=pl.route,
                         removed=list(clean.removed), reused=reused)
             self.state.had_id = clean.had_id
+            late, turn.late = turn.late, None
+            if late is not None:
+                if late[0] == self._key(text) and not (pl.handover and pl.handover[0] in ("medical", "emergency")):
+                    turn.watch = self._spawn(self._watch_late(turn, r, text, lang, clean.had_id, late[1]))
+                elif not late[1].done():
+                    late[1].cancel()  # read on another text, or already a medical/emergency handover
             if pl.writer is not None:
                 pl = await self._write_plan(turn, pl, r, lang)
             planner.add_unheard_result(pl, self.state, lang)
@@ -587,6 +736,9 @@ class HarnessSession:
                 ack.cancel()
             if turn.spec is not None and not turn.spec.done():
                 turn.spec.cancel()  # no model call outlives its turn
+            if turn.late is not None and not turn.late[1].done():
+                turn.late[1].cancel()  # a parked 70B label no watcher took (emergency or backchannel path)
+            turn.late = None
 
     async def _ack(self, turn: Turn) -> None:
         await asyncio.sleep(self.opt["ack_ms"] / 1000)
@@ -772,6 +924,11 @@ class HarnessSession:
         self._trace(tid, "plan", route=pl.route, behaviour=pl.behaviour, sentences=len(ok) + len(pl.streamed),
                     dropped=len(pl.sentences) - len(ok) if pl.sentences else 0)
         if finish:
+            watch = turn.watch
+            if watch is not None and watch is not asyncio.current_task():
+                # "both" mode: the answer is out, but the turn ends only after the 70B verdict. If that verdict
+                # takes the turn over, _watch_late cancels this task here and ends the turn itself.
+                await asyncio.wait({watch})
             self._turn_done(turn, completed=True)
 
     def _turn_done(self, turn: Turn, completed: bool) -> None:
