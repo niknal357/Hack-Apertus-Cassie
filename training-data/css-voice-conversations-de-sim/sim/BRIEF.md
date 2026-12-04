@@ -47,7 +47,10 @@ lines yourself, never call the model directly, never edit conversation files by 
   ("Franchise" → "Fronschiese", "Frankreich"; "Selbstbehalt" → "selbst behalten"; "Prämie" → "Premiere"; "CSS" → "ces es"),
   words lost to noise, a sentence cut off. Clean speech in a quiet room gives near-perfect STT. Noise, accent, mumbling, an elderly
   voice or a bad connection give more errors. Only `--stt` reaches Cassie.
-- `--pause S`: seconds of hesitation before the person starts speaking (0 to 10). Use it often for hesitant personas.
+- `--pause S`: seconds of silence **before** the person starts speaking (0 to 10). Pauses **inside** an utterance go into
+  `--said` as "[Pause 3 s]". Use both often for hesitant personas.
+- Fillers: most people say "äh", "ähm", "hm", "also", "eben" a lot on the phone. At least half of all customer turns should
+  contain one or more fillers, hesitant personas nearly every turn. STT keeps many of them.
 - `--interrupt-after-words N`: the person cuts Cassie's **last** answer off after N of its words (barge-in). Cassie then only
   "heard herself say" those N words. Impatient personas do this a lot; others when Cassie rambles.
 - `--silence S`: the person says nothing for S seconds (put down the phone, distracted, thinking, crying, line dropped).
