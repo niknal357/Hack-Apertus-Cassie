@@ -18,8 +18,10 @@ import { AudioPlaybackService } from './audio-playback.service';
 import { EchoDetector } from './echo-detector';
 
 const MODE_STORAGE_KEY = 'css_voice_demo_mode';
-const ENGINE_STORAGE_KEY = 'css_voice_demo_engine';
-const DIALECT_STORAGE_KEY = 'css_voice_demo_dialect';
+// Not the keys of demo-one/frontend, which can be served from the same address: an engine or dialect picked in
+// that screen's DEV sheet must not follow the visitor into this one, which has no control to change it back.
+const ENGINE_STORAGE_KEY = 'mycss_voice_engine';
+const DIALECT_STORAGE_KEY = 'mycss_voice_dialect';
 const AUDIO_STORAGE_KEY = 'css_voice_demo_audio';
 const MIN_UTTERANCE_SAMPLES = 4800; // 300 ms at 16 kHz
 const VAD_FRAME_SAMPLES = 512; // one Silero v5 frame = 32 ms at 16 kHz
@@ -370,7 +372,8 @@ export class VoiceSessionService implements OnDestroy {
   /**
    * Engine and dialect are sent only when chosen in this browser (address, saved choice or chip); otherwise the
    * server's ENGINE / DIALECT settings apply and `ready` tells us which (a fresh browser must not switch a
-   * server started with ENGINE=harness back to legacy).
+   * server started with ENGINE=harness back to legacy). `?profile=lea` in the address logs a synthetic myCSS
+   * customer in for this page (for a demo of the logged-in case); without it the server's PROFILE setting applies.
    */
   private sendConfig(): void {
     const msg: Record<string, string> = { type: 'config', mode: this.mode() };
@@ -379,6 +382,10 @@ export class VoiceSessionService implements OnDestroy {
     }
     if (this.chosen('dialect', DIALECT_STORAGE_KEY)) {
       msg['dialect'] = this.dialect();
+    }
+    const profile = new URLSearchParams(location.search).get('profile')?.trim();
+    if (profile) {
+      msg['profile_token'] = profile;
     }
     this.sendJson(msg);
   }

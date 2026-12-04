@@ -72,6 +72,11 @@ Non-German turns (French, English callers): no voice of ours yet, so the `say` c
 Environment knobs (all optional): `BRIDGE_TRANSLATOR` = auto | local | api (default auto),
 `BRIDGE_FILLER_AFTER_S` (1.0), `BRIDGE_LENGTH_SCALE` (0.92), `BRIDGE_TRACE` (JSONL trace path),
 `APERTUS_ENV_FILE` (.env with INFOMANIAK_API_KEY / INFOMANIAK_PRODUCT_ID). Keys are never printed or logged.
+`BRIDGE_GATEWAY` = env | infomaniak (default env): which gateway answers first, for the harness and for the
+gateway translator alike. `env` is the endpoint named by `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_NAME` (the names
+of the hackathon template); the other one is the failover. `BRIDGE_ADAPTER`: folder of the local translator's
+LoRA weights (default `~/apertus-data/adapters/1.5b-mix`). `TTS=css-tts` (with `TTS_URL`): the team's css-tts
+service speaks instead of Piper, see `CssTTS`.
 """
 from __future__ import annotations
 
@@ -95,11 +100,16 @@ REPO = HERE.parents[1]
 for _p in (REPO, REPO / "translation" / "runtime"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
+if str(HERE) not in sys.path:
+    sys.path.append(str(HERE))  # dialect.py (the voice spellings for css-tts), next to this file
 
 from css_contract import (  # noqa: E402
     Cancel, Card, Clarify, Handover, Playback, Say, SessionConfig, SessionEnd, SessionStart, Status, Trace,
     Transcript, TurnDone,
 )
+
+TTS = os.environ.get("TTS", "").strip().lower()  # "css-tts": the css-tts service speaks instead of Piper (see CssTTS)
+TTS_URL = os.environ.get("TTS_URL", "http://127.0.0.1:8020").rstrip("/")
 
 DIALECTS = ("ag", "be", "bs", "gr", "lu", "sg", "vs", "zh")
 DEFAULT_DIALECT = "bs"
@@ -155,13 +165,56 @@ def infomaniak_settings() -> tuple[str, str, str] | None:
     return INFOMANIAK_BASE.format(pid=pid), key, env.get("INFOMANIAK_MODEL", INFOMANIAK_MODEL)
 
 
+def llm_env_settings() -> tuple[str, str, str] | None:
+    """(base_url, key, model) of the endpoint named by `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_NAME` (the names the
+    hackathon template asks for), or None. Read from the process env only: main.py has loaded demo-one/.env
+    into it, and a default that nobody set (main.py's local address) is not an endpoint to count on."""
+    base, key = os.environ.get("LLM_BASE_URL", "").strip(), os.environ.get("LLM_API_KEY", "").strip()
+    if not base or not key:
+        return None
+    return base.rstrip("/"), key, os.environ.get("LLM_NAME", "").strip() or "apertus-v1-5-70b"
+
+
+def gateway_first() -> str:
+    """`BRIDGE_GATEWAY`: "env" (default) puts the `LLM_*` endpoint first and Infomaniak behind it as the
+    failover; "infomaniak" is the order of the latency measurements in ARCHITECTURE.md (Infomaniak first)."""
+    v = os.environ.get("BRIDGE_GATEWAY", "env").strip().lower()
+    return v if v in ("env", "infomaniak") else "env"
+
+
+def translator_settings() -> list[tuple[str, str, str]]:
+    """The endpoints the gateway translator may use, in the same order as the harness's gateways."""
+    env, inf = llm_env_settings(), infomaniak_settings()
+    order = [env, inf] if gateway_first() == "env" else [inf, env]
+    out: list[tuple[str, str, str]] = []
+    for s in order:
+        if s is not None and not any(s[0].rstrip("/") == x[0].rstrip("/") for x in out):
+            out.append(s)
+    return out
+
+
+def order_gateways(inf_gw: Any, rest: list[Any], env_base: str | None, first: str) -> list[Any]:
+    """Failover order. `rest` is `css_deps.default_gateways()` (the `LLM_*` endpoint first when one is set, then
+    Keera, then CSCS); `inf_gw` the Infomaniak gateway or None. One entry per endpoint, so the rate-limit
+    cooldown is shared and a failover never retries the same endpoint."""
+    if inf_gw is None:
+        return list(rest)
+    inf_base = inf_gw.base_url.rstrip("/")
+    if first == "env" and env_base and env_base.rstrip("/") == inf_base:
+        return list(rest)  # LLM_* names Infomaniak itself: that entry, with the key and models given there
+    rest = [g for g in rest if g.base_url.rstrip("/") != inf_base]
+    if first == "env" and env_base and rest and rest[0].base_url.rstrip("/") == env_base.rstrip("/"):
+        return [rest[0], inf_gw, *rest[1:]]
+    return [inf_gw, *rest]
+
+
 _DEPS: Any = None
 
 
 def build_deps() -> Any:
-    """Real `css_contract.Deps` (one per process): gateway LLM (Infomaniak first, then whatever `css_deps`
-    finds: LLM_* env, Keera, CSCS), source cards from `knowledge/`, synthetic profiles, Zurich clock,
-    JSONL trace (masked, outside the repo)."""
+    """Real `css_contract.Deps` (one per process): gateway LLM (the `LLM_*` endpoint first, Infomaniak behind
+    it, then whatever else `css_deps` finds: Keera, CSCS; `BRIDGE_GATEWAY=infomaniak` puts Infomaniak first),
+    source cards from `knowledge/`, synthetic profiles, Zurich clock, JSONL trace (masked, outside the repo)."""
     global _DEPS
     if _DEPS is not None:
         return _DEPS
@@ -169,18 +222,22 @@ def build_deps() -> Any:
     from css_deps import GatewayLLM, JsonKnowledgeBase, JsonlTrace, JsonProfileStore, LogHandoverSink, SystemClock
     from css_deps.llm import Gateway, default_gateways
 
-    gws = []
+    inf_gw = None
     inf = infomaniak_settings()
     if inf:
         base, key, model = inf
         # Infomaniak has no Apertus 8B. The "fast" route is only niknal's 8B request check; left empty, the
-        # harness uses the 70B check alone (no second 70B call per turn on the team's shared rate limit).
-        # A teammate with Keera configured still gets the 8B through default_gateways() below.
-        fast = os.environ.get("INFOMANIAK_FAST_MODEL") or os.environ.get("LLM_FAST_NAME") or ""
-        gws.append(Gateway("infomaniak", base.rstrip("/"), lambda k=key: k, {"deep": model, "fast": fast}))
-    # default_gateways() also builds Infomaniak from the INFOMANIAK_* env: keep one entry per endpoint, so the
-    # rate-limit cooldown is shared and a failover never retries the same endpoint
-    gws += [g for g in default_gateways() if not any(g.base_url.rstrip("/") == x.base_url.rstrip("/") for x in gws)]
+        # harness uses the 70B check alone there (no second 70B call per turn on the team's shared rate limit).
+        # LLM_FAST_NAME names a model of the LLM_* endpoint: sent here, every check would first fail on
+        # Infomaniak and then fail over (measured 4 Dec: 2 attempts per 8B call).
+        fast = os.environ.get("INFOMANIAK_FAST_MODEL", "").strip()
+        inf_gw = Gateway("infomaniak", base.rstrip("/"), lambda k=key: k, {"deep": model, "fast": fast})
+    env = llm_env_settings()
+    gws = order_gateways(inf_gw, default_gateways(), env[0] if env else None, gateway_first())
+    for g in gws:  # LLM_BASE_URL without LLM_NAME: the model the translator and main.py assume, not "skip this endpoint"
+        if env and g.base_url.rstrip("/") == env[0] and not g.models.get("deep"):
+            g.models["deep"] = env[2]
+    log("gateways:", " -> ".join(g.name for g in gws))
     trace = JsonlTrace(os.environ.get("BRIDGE_TRACE", str(Path.home() / "apertus-data" / "runs" / "harness-trace.jsonl")))
     _DEPS = Deps(llm=GatewayLLM(gateways=gws), profiles=JsonProfileStore(), knowledge=JsonKnowledgeBase(),
                  clock=SystemClock(), handover=LogHandoverSink(trace), trace=trace)
@@ -346,6 +403,15 @@ class _NoPrepared:
     def lookup(self, text: str) -> Any:
         return None
 
+    def filler_texts(self) -> dict[str, list[tuple[str, str]]]:
+        from dialect_voice import fillers
+        out: dict[str, list[tuple[str, str]]] = {}
+        for fid, kind in FILLER_KINDS.items():
+            text = fillers.FILLERS.get(fid, {}).get(self.dialect)
+            if text:
+                out.setdefault(kind, []).append((f"{self.dialect}-{fid}", text))
+        return out
+
     def filler_pack(self) -> dict[str, list[tuple[str, str, bytes]]]:
         from dialect_voice import fillers
         pack: dict[str, list[tuple[str, str, bytes]]] = {}
@@ -384,9 +450,15 @@ class LocalTranslator:
         self.failed = False
 
     @staticmethod
-    def available() -> bool:
+    def adapter() -> str:
+        """Folder with the LoRA weights: `BRIDGE_ADAPTER`, else the translator's default (1.5b-mix)."""
         from dialect_voice.translator import DEFAULT_ADAPTER
-        if sys.platform != "darwin" or not os.path.exists(os.path.join(DEFAULT_ADAPTER, "adapters.safetensors")):
+        return os.path.expanduser(os.environ.get("BRIDGE_ADAPTER", "").strip() or DEFAULT_ADAPTER)
+
+    @staticmethod
+    def available() -> bool:
+        # without trained weights the base model mostly echoes Standard German: then the gateway translates
+        if sys.platform != "darwin" or not os.path.exists(os.path.join(LocalTranslator.adapter(), "adapters.safetensors")):
             return False
         try:
             import importlib.util
@@ -404,7 +476,7 @@ class LocalTranslator:
                 return
             try:
                 from dialect_voice.translator import Translator
-                tr = Translator()
+                tr = Translator(adapter_path=self.adapter())
                 tr.warmup((dialect,))
                 self._tr = tr
                 log("local translator ready")
@@ -419,13 +491,18 @@ class LocalTranslator:
 
 
 class GatewayTranslator:
-    """70B few-shot translation over the Infomaniak gateway (prompt as in translation/eval/run_eval.py --api)."""
+    """70B few-shot translation over one gateway endpoint (prompt as in translation/eval/run_eval.py --api).
+    `DialectVoice` makes one per endpoint, in the order of the harness's gateways (`translator_settings`), and
+    asks the next one when this one fails or its translation does not pass the number guard."""
     name = "api"
     POOL = Path(os.environ.get("BRIDGE_FEWSHOT_POOL", str(Path.home() / "apertus-data" / "data" / "real" / "train.jsonl")))
     SHOTS = 3
 
-    def __init__(self, settings: tuple[str, str, str] | None = None, client: Any = None):
-        self._settings = settings if settings is not None else infomaniak_settings()
+    def __init__(self, settings: tuple[str, str, str] | None = None, client: Any = None, name: str = "api"):
+        if settings is None:
+            settings = next(iter(translator_settings()), None)  # the first choice; None = no gateway
+        self._settings = settings
+        self.name = name
         self._client = client
         self._pool: dict[str, list[tuple[str, str, set[str]]]] = {}
         self._pool_lock = threading.Lock()
@@ -511,7 +588,10 @@ class GatewayTranslator:
         if r.status_code != 200:
             raise RuntimeError(f"gateway HTTP {r.status_code}")  # never the body: it may echo headers
         content = (r.json()["choices"][0]["message"].get("content") or "").strip()
-        return next((ln.strip() for ln in content.splitlines() if ln.strip()), "")
+        line = next((ln.strip() for ln in content.splitlines() if ln.strip()), "")
+        if not line:
+            raise RuntimeError("gateway answered without a translation")  # the next translator, not an empty sentence
+        return line
 
 
 class PiperTTS:
@@ -528,6 +608,81 @@ class PiperTTS:
     def __call__(self, text: str, dialect: str) -> bytes:
         from dialect_voice.guard import tts_normalize
         return self._tts.synthesize(tts_normalize(text, dialect), dialect).wav_bytes()
+
+
+class CssTTS:
+    """The team's css-tts service (`css-tts/`: Qwen3-TTS voice clone, needs an NVIDIA GPU) as the voice of the
+    harness engine. Chosen with `TTS=css-tts`, the same switch that gives it to the legacy engine; it runs on
+    `TTS_URL`, on this machine or a teammate's.
+
+    It gets the dialect sentence the caller is shown (prepared or translated, numbers checked), with whole
+    numbers as words of the dialect and the "ch" spellings the voice needs (`dialect.spell_numbers`,
+    `dialect.for_voice`, as for the legacy engine; nobody sees that spelling). While the service does not
+    answer, `fallback` (Piper) speaks, and the service is asked again after `retry_after_s`: a caller hears
+    another voice rather than nothing."""
+    name = "css-tts"
+    own_voice = True  # the prepared recordings and fillers are Piper's voice: with this one they are voiced anew
+
+    def __init__(self, url: str | None = None, fallback: Any = None, client: Any = None, retry_after_s: float = 30.0):
+        self.url = (url or TTS_URL).rstrip("/")
+        self._fallback = fallback
+        self._client = client
+        self.retry_after_s = retry_after_s
+        self._down_until = 0.0
+        self._lock = threading.Lock()
+
+    def _http(self) -> Any:
+        if self._client is None:
+            import httpx
+            # the service generates one answer at a time and lets the next one wait (CSS_TTS_WAIT, 30 s)
+            self._client = httpx.Client(timeout=httpx.Timeout(40.0, connect=2.0))
+        return self._client
+
+    def fallback(self) -> Any:
+        with self._lock:
+            if self._fallback is None:
+                self._fallback = PiperTTS()
+            return self._fallback
+
+    def warm(self, dialect: str) -> None:
+        try:
+            self.fallback().warm(dialect)  # ready for the moment the service is away
+        except Exception as e:
+            log("fallback voice warm-up failed:", type(e).__name__)
+
+    @staticmethod
+    def spoken(text: str, dialect: str) -> str:
+        import dialect as voice_spelling  # demo-one/backend/dialect.py
+        return voice_spelling.for_voice(voice_spelling.spell_numbers(text, dialect))
+
+    def ask(self, text: str, dialect: str, seed: int | None = None) -> bytes:
+        """One request to the service; raises when it does not answer with audio. A `seed` makes the take
+        repeatable, and the service then keeps it in its disk cache (used for the fillers)."""
+        body: dict[str, Any] = {"text": self.spoken(text, dialect), "dialect": True, "stream": False}
+        if seed is not None:
+            body["seed"] = seed
+        r = self._http().post(self.url + "/speak", json=body)
+        if r.status_code != 200 or not r.content:
+            raise RuntimeError(f"css-tts HTTP {r.status_code}")
+        return r.content
+
+    @property
+    def away(self) -> bool:
+        return time.monotonic() < self._down_until
+
+    def __call__(self, text: str, dialect: str) -> bytes:
+        if not self.away:
+            try:
+                return self.ask(text, dialect)
+            except Exception as e:
+                self._down_until = time.monotonic() + self.retry_after_s
+                log(f"css-tts did not answer ({type(e).__name__}); Piper speaks for {self.retry_after_s:.0f} s")
+        return self.fallback()(text, dialect)
+
+
+def default_tts() -> Any:
+    """The voice of the harness engine: Piper, or the css-tts service with `TTS=css-tts`."""
+    return CssTTS() if TTS == "css-tts" else PiperTTS()
 
 
 def _numbers_equal(a: str, b: str) -> bool:
@@ -549,6 +704,7 @@ class DialectVoice:
         self.tts = tts
         self._prepared_factory = prepared
         self._prepared: dict[str, Any] = {}
+        self._own_fillers: dict[str, dict[str, list[tuple[str, str, bytes]]]] = {}  # per dialect, in the tts's own voice
         self._order: asyncio.Lock | None = None  # translation stage: one sentence at a time, in order
 
     @staticmethod
@@ -558,7 +714,11 @@ class DialectVoice:
         if mode in ("auto", "local") and LocalTranslator.available():
             out.append(LocalTranslator())
         if mode in ("auto", "api"):
-            out.append(GatewayTranslator())
+            # one per endpoint: a failure, or a translation the number guard rejects, goes on to the next endpoint
+            endpoints = translator_settings()
+            out += [GatewayTranslator(s, name="api" if i == 0 else f"api-{i + 1}") for i, s in enumerate(endpoints)]
+            if not endpoints:
+                out.append(GatewayTranslator())  # not ready: skipped, and says so in `ready`
         return out
 
     def prepared(self, dialect: str) -> Any:
@@ -568,8 +728,17 @@ class DialectVoice:
 
     def _tts(self) -> Any:
         if self.tts is None:
-            self.tts = PiperTTS()
+            self.tts = default_tts()
         return self.tts
+
+    @property
+    def own_voice(self) -> bool:
+        """True when the voice is not Piper's: the prepared recordings and fillers (Piper) are then voiced anew,
+        so the caller hears one voice."""
+        try:
+            return bool(getattr(self._tts(), "own_voice", False))
+        except Exception:
+            return False
 
     # -- start of a session ------------------------------------------------------------------
     def warm(self, dialect: str) -> None:
@@ -594,6 +763,31 @@ class DialectVoice:
         except Exception as e:
             log("filler pack failed:", type(e).__name__)
             return {}
+
+    def own_filler_pack(self, dialect: str) -> dict[str, list[tuple[str, str, bytes]]] | None:
+        """Blocking. The fillers in the voice's own voice (see `own_voice`), kept per dialect; None when the
+        voice is away or any clip failed: the Piper pack is then the better one, all in one voice."""
+        if dialect in self._own_fillers:
+            return self._own_fillers[dialect]
+        tts = self._tts()
+        if getattr(tts, "away", False) or not hasattr(tts, "ask"):
+            return None
+        pack: dict[str, list[tuple[str, str, bytes]]] = {}
+        try:
+            prepared = self.prepared(dialect)
+            if hasattr(prepared, "filler_texts"):  # the texts alone: no Piper recording has to exist for them
+                texts = prepared.filler_texts()
+            else:
+                texts = {kind: [(i, text) for i, text, _ in items] for kind, items in prepared.filler_pack().items()}
+            for kind, items in texts.items():
+                pack[kind] = [(i, text, tts.ask(text, dialect, seed=0)) for i, text in items]
+        except Exception as e:
+            log("fillers in the css-tts voice failed:", type(e).__name__)
+            return None
+        if not any(pack.values()):
+            return None  # nothing to say is not a pack worth keeping
+        self._own_fillers[dialect] = pack
+        return pack
 
     # -- one sentence ------------------------------------------------------------------------
     def _translate(self, text_de: str, dialect: str) -> tuple[str, str] | None:
@@ -628,7 +822,7 @@ class DialectVoice:
             hit = None
         if hit is not None and getattr(hit, "text", "") and _numbers_equal(hit.text, text_de):
             text, source = hit.text, f"prepared:{getattr(hit, 'source', '')}"
-            p = getattr(hit, "wav", None)
+            p = None if self.own_voice else getattr(hit, "wav", None)  # the recording is Piper's voice
             if p:
                 try:
                     wav = Path(p).read_bytes()
@@ -783,6 +977,27 @@ class _Turn:
     t_first_harness_say: float = 0.0
 
 
+def fixed_intro(sentences: list[str], dialect: str) -> list[str] | None:
+    """The disclosure ("I am an AI assistant of CSS, not a human ...") as it is written out per dialect in
+    `dialects/<code>.json` (`phrases`), one dialect sentence per Standard German sentence, or None when that
+    file has no such text. The legal notice then depends on no model: it is spoken even while the gateway is
+    away. The file's text starts with a greeting ("Grüezi."), which is left out when `sentences` has none."""
+    try:
+        import dialect as dialect_files  # demo-one/backend/dialect.py
+        phrases = dialect_files.spec(dialect)["phrases"]
+    except Exception:
+        return None
+    split = lambda t: re.split(r"(?<=[.?!])\s+", t.strip())  # noqa: E731
+    for de, gsw in phrases.items():
+        de_s, gsw_s = split(de), split(gsw)
+        if len(de_s) != len(gsw_s):
+            continue
+        for skip in (0, 1):  # with or without the greeting in front
+            if de_s[skip:] == sentences and len(de_s) > skip:
+                return gsw_s[skip:]
+    return None
+
+
 class HarnessEngine:
     """Implements the Engine interface of docs/fast-voice-plan.md on top of `css_harness`."""
 
@@ -863,7 +1078,8 @@ class HarnessEngine:
         """The disclosure in the session's dialect as one base64 WAV, or None (the browser then shows the text
         only). Every sentence goes through the same path as an answer (prepared, translator + number check,
         Piper); if any sentence fails, there is no audio at all: never Standard German audio, never half of it."""
-        key = (self.dialect, text_de)
+        dialect = self.dialect
+        key = (dialect, text_de)
         if key in _INTRO:
             return _INTRO[key]
         lock = _INTRO_LOCKS.setdefault(key, asyncio.Lock())
@@ -872,19 +1088,27 @@ class HarnessEngine:
                 return _INTRO[key]
             if self.voice is None:
                 self.voice = get_voice()
+            sentences = re.split(r"(?<=[.?!])\s+", text_de.strip())
+            fixed = fixed_intro(sentences, dialect)
             wavs = []
-            for sentence in re.split(r"(?<=[.?!])\s+", text_de.strip()):
+            for i, sentence in enumerate(sentences):
                 try:
-                    r = await self.voice.render(sentence, "de", self.dialect, allow_fallback=False)
+                    if fixed is not None:  # the legal notice as written per dialect: no model in between
+                        r = await asyncio.to_thread(self.voice._voice_sync, fixed[i], "fixed:intro", None, dialect)
+                    else:
+                        r = await self.voice.render(sentence, "de", dialect, allow_fallback=False)
                 except Exception as e:
                     log("intro render failed:", type(e).__name__)
                     r = None
                 if r is None or r.wav is None or not r.numbers_ok or not r.text:
-                    _INTRO[key] = None
-                    return None
+                    if fixed is None and r is not None and (not r.text or not r.numbers_ok):
+                        _INTRO[key] = None  # no dialect text for it: asking again would not help
+                    return None  # the voice failed: not kept, it may be back for the next caller
                 wavs.append(r.wav)
             joined = join_wavs(wavs)
-            _INTRO[key] = base64.b64encode(joined).decode() if joined else None
+            if joined is None:  # two voices in one notice (css-tts went away half-way): text only, and try again later
+                return None
+            _INTRO[key] = base64.b64encode(joined).decode()
             return _INTRO[key]
 
     async def _keepalive(self, every_s: float = 20.0) -> None:
@@ -904,10 +1128,43 @@ class HarnessEngine:
 
     async def send_fillers(self) -> None:
         assert self.voice is not None
-        pack = await asyncio.to_thread(self.voice.filler_pack, self.dialect)
+        if getattr(self.voice, "own_voice", False):
+            # another voice than Piper: its fillers take a moment the first time, so they follow on their own
+            self._spawn(self._send_own_fillers(self.dialect))
+            return
+        await self._send_pack(self.dialect, await asyncio.to_thread(self.voice.filler_pack, self.dialect))
+
+    async def _send_pack(self, dialect: str, pack: dict[str, list[tuple[str, str, bytes]]]) -> None:
         clips = {kind: [dict(id=i, text=txt, mime="audio/wav", audio=base64.b64encode(wav).decode())
                         for i, txt, wav in items] for kind, items in pack.items()}
-        await self._send(type="fillers", dialect=self.dialect, clips=clips)
+        await self._send(type="fillers", dialect=dialect, clips=clips)
+
+    async def _send_own_fillers(self, dialect: str) -> None:
+        """The fillers in the voice's own voice. While that voice is away Piper speaks the answers, so Piper's
+        fillers go out once; the voice is asked again until it is back, and its pack then replaces them."""
+        assert self.voice is not None
+        stand_in_sent = False
+        for _ in range(20):  # about ten minutes of asking, then Piper's stay
+            pack = await asyncio.to_thread(self.voice.own_filler_pack, dialect)
+            if dialect != self.dialect or self._closed:  # the caller picked another dialect, or hung up, meanwhile
+                return
+            if pack is not None:
+                await self._send_pack(dialect, pack)
+                return
+            if not stand_in_sent:
+                stand_in_sent = True
+                await self._send_pack(dialect, await asyncio.to_thread(self.voice.filler_pack, dialect))
+            await asyncio.sleep(float(getattr(self.voice.tts, "retry_after_s", 30.0)) + 1.0)
+
+    async def set_profile(self, token: str | None) -> None:
+        """The host logged a customer in or out (`config.profile_token`). What was said belongs to the customer
+        before: the conversation starts anew with the new profile (or none), the dialect stays."""
+        token = token or None
+        if token == self.profile_token:
+            return
+        self.profile_token = token
+        if self.session is not None:
+            await self.reset()
 
     async def _warm_gateway(self) -> None:
         llm = getattr(self._deps, "llm", None)

@@ -10,4 +10,6 @@ huggingface_hub>=0.23  # downloads the Piper voices to ~/apertus-data/voices on 
 # elsewhere the bridge translates with the 70B over the gateway instead.
 mlx-lm>=0.20; sys_platform == "darwin" and platform_machine == "arm64"
 
+tzdata>=2024.1; sys_platform == "win32"   # the harness's Europe/Zurich clock (Windows has no time zone data)
+
 pytest>=8              # optional: python -m pytest test_bridge.py (the file also runs as a plain script)

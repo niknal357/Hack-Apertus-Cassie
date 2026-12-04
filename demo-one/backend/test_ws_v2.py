@@ -3,7 +3,8 @@
 Run: ./.venv/bin/python test_ws_v2.py   (or pytest test_ws_v2.py)
 Checks: config -> ready -> engine.start (fillers), snapshot -> on_transcript(final=False) + endpoint, commit after the
 snapshot's transcript, resume, final audio, superseded snapshots, text, interrupt, reset, fallback when the engine
-fails to load, and the legacy Session's snapshot/commit rules.
+fails to load, the harness engine as the default, the customer profile from `config` or `PROFILE`, and the legacy
+Session's snapshot/commit rules.
 """
 import asyncio
 import base64
@@ -51,6 +52,9 @@ class StubEngine:
     async def on_playback(self, msg):
         calls.append(("playback", msg.get("turn"), msg.get("seq"), msg.get("kind")))
 
+    async def set_profile(self, token):
+        calls.append(("profile", token))
+
     async def reset(self):
         calls.append(("reset",))
 
@@ -94,12 +98,15 @@ _MISSING = object()
 
 
 @contextlib.contextmanager
-def patched(bridge_module):
+def patched(bridge_module, engine: str = "legacy", profile: str | None = None):
     """A stand-in `bridge` module and the fake STT, put back afterwards: other tests in the same run import the
-    real bridge and must not get the stub (or None)."""
+    real bridge and must not get the stub (or None). `engine` and `profile` stand for the server's ENGINE and
+    PROFILE settings: most tests start on the legacy engine and switch, as a browser with a saved choice does."""
     old_bridge, old_stt = sys.modules.get("bridge", _MISSING), main.stt
+    old_defaults = main.DEFAULT_ENGINE, main.DEFAULT_PROFILE
     sys.modules["bridge"] = bridge_module
     main.stt = fake_stt
+    main.DEFAULT_ENGINE, main.DEFAULT_PROFILE = engine, profile
     try:
         yield
     finally:
@@ -108,6 +115,7 @@ def patched(bridge_module):
         else:
             sys.modules["bridge"] = old_bridge
         main.stt = old_stt
+        main.DEFAULT_ENGINE, main.DEFAULT_PROFILE = old_defaults
 
 
 def test_v2_flow_with_stub_engine():
@@ -215,6 +223,60 @@ def test_harness_start_failure_falls_back_to_legacy():
     print("harness start failure -> legacy fallback: ok")
 
 
+def test_harness_is_the_default_engine():
+    """Nothing chosen in the browser: the server's engine answers, and that is the harness unless ENGINE says else."""
+    import os
+    if "ENGINE" not in os.environ:
+        assert main.DEFAULT_ENGINE == "harness", main.DEFAULT_ENGINE
+    calls.clear()
+    with patched(types.SimpleNamespace(
+            create_engine=lambda send, cfg: StubEngine(send, dialect=cfg["dialect"], mode="apertus")), engine="harness"):
+        client = TestClient(main.app)
+        with client.websocket_connect("/ws") as ws:
+            got = recv_until(ws, "fillers")
+            assert got[0]["type"] == "ready" and got[0]["engine"] == "harness", got[0]
+            ws.send_text(json.dumps({"type": "config", "mode": "apertus"}))  # a fresh browser names no engine
+            assert json.loads(ws.receive_text())["engine"] == "harness"
+            ws.send_text(json.dumps({"type": "text", "turn": 1, "text": "Was ist die Franchise?"}))
+            wait_for(lambda: ("text", 1, "Was ist die Franchise?") in calls)
+        assert client.get("/api/health").json()["engine"] == "harness"
+    assert [c for c in calls if c[0] == "init"] == [("init", main.DEFAULT_DIALECT if main.DEFAULT_DIALECT in main.DIALECTS else "be", "apertus")]
+    print("harness engine by default: ok")
+
+
+def test_profile_reaches_the_engine():
+    """The engine exists before the page's `config` arrives: a profile named there must still reach it, a
+    profile named by the server (PROFILE) is there from the start, and null logs the customer out."""
+    calls.clear()
+    seen: list[str | None] = []
+
+    def create(send, cfg):
+        seen.append(cfg.get("profile_token"))
+        return StubEngine(send, dialect=cfg["dialect"], mode="apertus")
+
+    with patched(types.SimpleNamespace(create_engine=create), engine="harness"):
+        client = TestClient(main.app)
+        with client.websocket_connect("/ws") as ws:
+            recv_until(ws, "fillers")
+            ws.send_text(json.dumps({"type": "config", "mode": "apertus", "profile_token": "lea"}))
+            recv_until(ws, "ready")
+            ws.send_text(json.dumps({"type": "config", "mode": "apertus"}))  # no word about the profile: it stays
+            recv_until(ws, "ready")
+            ws.send_text(json.dumps({"type": "config", "mode": "apertus", "profile_token": None}))
+            recv_until(ws, "ready")
+            ws.send_text(json.dumps({"type": "config", "mode": "apertus", "profile_token": "anna", "dialect": "zh"}))
+            recv_until(ws, "fillers")
+    assert seen == [None, "anna"], seen  # the second engine (another dialect, no set_dialect on the stub) starts with it
+    assert [c for c in calls if c[0] == "profile"] == [("profile", "lea"), ("profile", None), ("profile", "anna")], calls
+    seen.clear()
+    with patched(types.SimpleNamespace(create_engine=create), engine="harness", profile="lea"):
+        client = TestClient(main.app)
+        with client.websocket_connect("/ws") as ws:
+            recv_until(ws, "fillers")
+    assert seen == ["lea"], seen
+    print("profile from config and PROFILE: ok")
+
+
 def test_legacy_session_snapshot_rules():
     sent: list[dict] = []
     ran: list[tuple] = []
@@ -261,3 +323,5 @@ if __name__ == "__main__":
     test_v2_flow_with_stub_engine()
     test_harness_missing_falls_back_to_legacy()
     test_harness_start_failure_falls_back_to_legacy()
+    test_harness_is_the_default_engine()
+    test_profile_reaches_the_engine()

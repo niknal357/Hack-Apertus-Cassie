@@ -1,0 +1,166 @@
+#!/usr/bin/env bash
+# Starts the whole prototype with one command: the myCSS site with the voice agent (src/mycss-mock), local
+# speech-to-text, the harness with Apertus (css_harness), the dialect translator and the dialect voice, all
+# behind one address.
+#
+#   ./start.sh            build what is missing, then serve http://127.0.0.1:8787
+#   ./start.sh --build    rebuild the myCSS site first, even if it looks current
+#   ./start.sh --test     run every test suite of the prototype's parts, start nothing
+#   ./start.sh --verify   ask a running prototype three questions and check the answers (see check_prototype.py)
+#
+# Settings come from the environment or from demo-one/.env (keys; see demo-one/README.md). The ones that matter:
+#   PORT=8787  HOST=127.0.0.1   where the prototype is served
+#   DIALECT=be                  the dialect Cassie speaks: ag be bs gr lu sg vs zh (also ?dialect=zh in the address)
+#   PROFILE=lea                 every caller is this synthetic myCSS customer (css_deps/profiles.json); unset: anonymous
+#   ENGINE=legacy               the first demo's own engine instead of the harness
+#   TTS=css-tts TTS_URL=...     the css-tts service (NVIDIA GPU) speaks instead of Piper
+#   PYTHON=/path/to/python      use this Python instead of looking for one
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BACKEND="$ROOT/demo-one/backend"
+SITE="$ROOT/src/mycss-mock"
+say() { printf '\n== %s\n' "$*"; }
+
+# ---------------------------------------------------------------- Python with the backend's packages
+find_python() {
+  local cand
+  for cand in "${PYTHON:-}" "$BACKEND/.venv/bin/python" "$BACKEND/.venv/Scripts/python.exe" \
+              "$HOME/apertus-data/demo-venv/bin/python"; do
+    if [ -n "$cand" ] && [ -x "$cand" ]; then
+      echo "$cand"
+      return
+    fi
+  done
+}
+
+make_venv() {
+  say "No Python environment found: creating demo-one/backend/.venv (once, a few minutes)" >&2
+  local vpy reqs=(-r "$BACKEND/requirements.txt" -r "$BACKEND/requirements-harness.txt")
+  # Off Apple Silicon the speech model is converted once at first start, which needs these extra packages.
+  [ "$(uname -s)" = Darwin ] || reqs+=("faster-whisper[conversion]")
+  if command -v uv >/dev/null 2>&1; then
+    uv venv --python 3.12 "$BACKEND/.venv" >&2
+  else
+    "$(command -v python3 || command -v python)" -m venv "$BACKEND/.venv" >&2
+  fi
+  vpy="$BACKEND/.venv/bin/python"
+  [ -x "$vpy" ] || vpy="$BACKEND/.venv/Scripts/python.exe"  # Windows (Git Bash)
+  if command -v uv >/dev/null 2>&1; then
+    uv pip install --python "$vpy" "${reqs[@]}" >&2
+  else
+    "$vpy" -m pip install -q "${reqs[@]}" >&2
+  fi
+  echo "$vpy"
+}
+
+PY="$(find_python)"
+[ -n "$PY" ] || PY="$(make_venv)"
+
+# The Swiss German speech-to-text already converted on this machine, if any: no download at start.
+if [ -z "${LOCAL_STT_MODEL:-}" ] && [ -f "$HOME/.cache/demo-one-stt/mlx/flix/config.json" ]; then
+  export LOCAL_STT_MODEL="$HOME/.cache/demo-one-stt/mlx/flix"
+fi
+
+# ---------------------------------------------------------------- the myCSS site (the frontend)
+build_site() {
+  command -v npm >/dev/null 2>&1 || { echo "npm is missing: install Node.js 22 or newer to build the myCSS site." >&2; exit 1; }
+  if [ ! -d "$SITE/node_modules" ]; then
+    say "Installing the myCSS site's packages (once)"
+    (cd "$SITE" && npm ci --no-audit --no-fund)
+  fi
+  say "Building the myCSS site"
+  (cd "$SITE" && npm run build)
+}
+
+site_is_stale() {
+  local built="$SITE/dist/site/index.html"
+  [ -f "$built" ] || return 0
+  [ -n "$(find "$SITE/projects" "$SITE/site" "$SITE/scripts" "$SITE/package.json" "$SITE/angular.json" -newer "$built" -type f -print -quit)" ]
+}
+
+case "${1:-}" in
+  --test)
+    failed=0
+    suite() {  # suite <folder> <command...>: the last line when it passes, the end of the output when it fails
+      local dir="$1" out
+      shift
+      if out="$(cd "$dir" && "$@" 2>&1)"; then
+        printf '%s\n' "$out" | tail -1
+      else
+        printf '%s\n' "$out" | tail -40
+        echo "FAILED: $* (in $dir)"
+        failed=1
+      fi
+    }
+    skipped=""
+    say "Backend: bridge, WebSocket protocol, voice path, fixed replies, speech-to-text"
+    for t in test_bridge test_ws_v2 test_tts test_privacy test_replies test_calc_speech test_stt_incremental test_stt; do
+      suite "$BACKEND" "$PY" "$t.py"
+    done
+    say "css-tts: the text it speaks (the voice itself needs an NVIDIA GPU)"
+    suite "$ROOT/css-tts" "$PY" test_dialect_text.py
+    say "Dialect voice runtime (translation/runtime)"
+    suite "$ROOT/translation/runtime" "$PY" -m pytest -q tests
+    say "Harness, its dependencies and the test lab"
+    if command -v uv >/dev/null 2>&1; then
+      suite "$ROOT" uv run --group dev pytest -q
+    else
+      echo "SKIPPED: needs uv (https://docs.astral.sh/uv/)"
+      skipped="the harness suites (uv is missing)"
+    fi
+    say "myCSS site: orb figures, generative UI logic, live cards"
+    [ -d "$SITE/node_modules" ] || (cd "$SITE" && npm ci --no-audit --no-fund)
+    suite "$SITE" npm test
+    if [ "$failed" != 0 ]; then
+      say "Some suites failed (see above)"
+    elif [ -n "$skipped" ]; then
+      say "The suites that ran pass. Not run: $skipped"
+    else
+      say "All suites pass"
+    fi
+    exit "$failed"
+    ;;
+  --verify)
+    shift
+    exec "$PY" "$BACKEND/check_prototype.py" "$@"
+    ;;
+  --build)
+    build_site
+    ;;
+  "")
+    if site_is_stale; then build_site; fi
+    ;;
+  *)
+    sed -n '2,18p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    exit 2
+    ;;
+esac
+
+# ---------------------------------------------------------------- settings
+export PYTHONUNBUFFERED=1
+HOST="${HOST:-127.0.0.1}"
+PORT="${PORT:-8787}"
+
+if [ ! -f "$ROOT/demo-one/.env" ] && [ -z "${LLM_API_KEY:-}" ]; then
+  echo "Note: no demo-one/.env and no LLM_API_KEY. Without a key for Apertus only the prepared answers work." >&2
+fi
+
+# A busy port would only show after the speech model has loaded: say so now.
+if ! "$PY" -c "import socket,sys; s=socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind((sys.argv[1], int(sys.argv[2])))" "$HOST" "$PORT" 2>/dev/null; then
+  echo "Port $PORT on $HOST is in use. Stop what runs there, or choose another: PORT=8788 ./start.sh" >&2
+  exit 1
+fi
+
+say "Cassie prototype on http://$HOST:$PORT"
+cat <<EOF
+   /                 start page: links to everything below
+   /mobile/          myCSS app mockup ("?" opens the voice agent)
+   /web/             myCSS web login mockup (help panel, third entry)
+   /element/         the voice agent on its own
+   Tap the screen once, allow the microphone, and speak Swiss German.
+   A phone needs HTTPS: tailscale serve --bg --https=$PORT http://127.0.0.1:$PORT
+   Check it end to end from a second terminal: ./start.sh --verify
+EOF
+cd "$BACKEND"
+exec "$PY" -m uvicorn main:app --host "$HOST" --port "$PORT"

@@ -8,11 +8,12 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
-const ng = join(root, 'node_modules', '.bin', 'ng');
+// The CLI's own entry file, run by this Node: node_modules/.bin/ng is a shell script that Windows cannot execute.
+const ng = join(root, 'node_modules', '@angular', 'cli', 'bin', 'ng.js');
 // NG_CLI_ANALYTICS=false keeps the Angular CLI from asking a question during unattended builds.
 const env = { ...process.env, NG_CLI_ANALYTICS: 'false' };
 const build = (project) =>
-  execFileSync(ng, ['build', project], { cwd: root, stdio: 'inherit', env });
+  execFileSync(process.execPath, [ng, 'build', project], { cwd: root, stdio: 'inherit', env });
 
 rmSync(dist, { recursive: true, force: true });
 

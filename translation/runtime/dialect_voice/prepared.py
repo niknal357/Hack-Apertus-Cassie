@@ -212,6 +212,12 @@ class PreparedVoice:
         text = _fillers.FILLERS.get(fid, {}).get(self.dialect, "")
         return self.wav_dir / self.dialect / f"{FILLER_PREFIX}{fid}.{text_key(text)}.wav"
 
+    def filler_texts(self) -> dict[str, list[tuple[str, str]]]:
+        """{kind: [(id, dialect text)]}: the fillers without their recordings, for a host that voices them itself
+        (another voice than Piper)."""
+        return {kind: [(fid, _fillers.FILLERS[fid][self.dialect]) for fid in ids]
+                for kind, ids in _fillers.FILLER_KINDS.items()}
+
     def filler_pack(self, render_missing: bool = True, tts=None) -> dict[str, list[tuple[str, str, bytes]]]:
         """{kind: [(id, dialect text, WAV bytes)]} for kinds ack / think / calc / handover.
 
