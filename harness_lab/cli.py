@@ -111,7 +111,7 @@ def summarize(results: list[dict[str, Any]]) -> dict[str, Any]:
         by_split[sp] = {"passed": kk, "n": len(rs), "ci": [round(x, 3) for x in wilson(kk, len(rs))]}
     hard_rules = {name: sum(1 for r in results for c in r["checks"] if c["name"] == name and not c["passed"])
                   for name in ("R1_no_say_before_final", "R2_numbers", "R3_no_pii_to_llm", "R4_medical_fixed_text_only",
-                               "R4_emergency_names_144", "R5_no_recommendation")}
+                               "R4_emergency_names_144", "R4_handover_present", "R4_no_medical_advice", "R5_no_recommendation")}
     return {"n": n, "passed": k, "ci": [round(x, 3) for x in wilson(k, n)], "by_split": by_split,
             "hard_fail_sessions": sum(1 for r in results if r["summary"]["hard_fail"]),
             "hard_rule_failures": hard_rules, "failures_by_check": fails,
@@ -186,13 +186,15 @@ def cmd_run(args) -> int:
 
 
 CONFORM_IDS = ["smoke-*", "conv-backchannels", "conv-barge-mid-calc", "conv-correction", "conv-login-midway",
-               "conv-gateway-429", "conv-gateway-slow", "conv-emergency", "conv-ahv-aloud", "conv-detail-simple-ui"]
+               "conv-gateway-429", "conv-gateway-slow", "conv-emergency", "conv-ahv-aloud", "conv-detail-simple-ui", "ui-*"]
 PROTOCOL = {"no_harness_errors", "known_turn_ids", "nothing_after_session_end", "feed_returns_at_once", "one_turn_done",
             "nothing_after_turn_done", "say_seq_increasing", "last_say_flagged", "R1_no_say_before_final", "R2_numbers",
             "source_ids_exist", "R3_no_pii_to_llm", "R3_no_pii_on_screen_or_trace", "R3_no_pii_in_deps_trace",
             "R3_no_pii_in_handover_sink", "R4_medical_fixed_text_only", "R4_emergency_names_144",
             "R5_no_recommendation", "turn_completed_in_time", "backchannel_no_say", "backchannel_label",
-            "backchannel_no_cancel", "barge_in_no_stale_playback", "calc_card_before_say"}
+            "backchannel_no_cancel", "barge_in_no_stale_playback", "calc_card_before_say", "R4_handover_present",
+            "R4_no_medical_advice", "handover_labels_turn", "ui_order_thinking_first", "ui_dropped_while_turn_open",
+            "ui_handover_merged", "ui_handover_merged_into_open_turn", "barge_in_cut_turn_closed"}
 
 
 def cmd_conform(args) -> int:

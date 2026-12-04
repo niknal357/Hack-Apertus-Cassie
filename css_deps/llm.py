@@ -94,7 +94,7 @@ class Gateway:
         while True:
             async with self._lock:
                 now = time.monotonic()
-                if self._next_slot <= now or not self.rpm and self._next_slot <= now:
+                if self._next_slot <= now:
                     if self.rpm:
                         self._next_slot = now + 60.0 / self.rpm
                     return
@@ -167,21 +167,25 @@ class GatewayLLM:
             self._discover_lock = asyncio.Lock()
         async with self._discover_lock:
             if not self._discovered:
-                await self._discover_now()
-                self._discovered = True
+                # done only when every gateway that needs discovery got its models; otherwise retry next call
+                self._discovered = await self._discover_now()
 
-    async def _discover_now(self) -> None:
+    async def _discover_now(self) -> bool:
+        ok = True
         for gw in self.gateways:
-            if not gw.discover_models or not gw.available():
+            if not gw.discover_models or not gw.available() or (gw.models.get("deep") and gw.models.get("fast")):
                 continue
             try:
                 r = await self._http().get(gw.base_url + "/models", headers=self._headers(gw))
+                if r.status_code != 200:
+                    ok = False
+                    continue
                 ids = [m.get("id", "") for m in r.json().get("data", [])]
-                gw.models.setdefault("deep", "")
                 gw.models["deep"] = gw.models.get("deep") or _pick_model(ids, "70b")
                 gw.models["fast"] = gw.models.get("fast") or _pick_model(ids, "8b")
-            except Exception:  # noqa: BLE001 - discovery is best effort
-                pass
+            except Exception:  # noqa: BLE001 - discovery is best effort; retried on the next call
+                ok = False
+        return ok
 
     @staticmethod
     def _headers(gw: Gateway) -> dict[str, str]:
@@ -261,6 +265,9 @@ class GatewayLLM:
         for gw in self._candidates(route):
             body = {"model": gw.models[route], "messages": messages, "stream": True, **opts}
             for attempt in range(self.retries + 1):
+                gw._ensure()
+                assert gw._sem is not None
+                await gw._sem.acquire()
                 await gw.wait_slot()
                 yielded = False
                 try:
@@ -301,6 +308,8 @@ class GatewayLLM:
                         await asyncio.sleep(self._backoff(attempt, None))
                         continue
                     break
+                finally:
+                    gw._sem.release()
             gw.stats["fail"] += 1
         raise LLMError(f"all gateways failed for route {route!r}", last_status, attempts)
 

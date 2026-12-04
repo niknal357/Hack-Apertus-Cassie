@@ -32,10 +32,12 @@ _NOT_AMOUNT_AFTER = re.compile(r"^(e|er|ère|ème|st|nd|rd|th)(?![a-zäöüé])|
 _NOT_AMOUNT_BEFORE = re.compile(r"(art\.?|artikel|abs\.?|al\.|kvg|kvv|klv|atsg|kvag|kvav|bge|§|woche|semaine|week|"
                                 r"nummer|numéro|number|tel\.?|telefon|\+41|\d|january|february|march|april|may|june|july|"
                                 r"august|september|october|november|december)\s*$", re.I)
-_AGE_BEFORE = re.compile(r"(children|kinder|enfants|jugendliche|young people|jeunes)\s+(up to|under|bis|unter|jusqu'à|"
+_AGE_BEFORE = re.compile(r"(children|kinder|enfants|jugendliche|young people|jeunes|erwachsene|adults|adultes)\s+\(?"
+                         r"(up to|under|over|from|bis|unter|ab|über|jusqu'à|dès|plus de|"
                          r"jusqu’à|de moins de|bis zum alter von|bis zu)\s*$|(alter|age|âge|aged)\s*(von|of|de|bis|bis zu|up to|jusqu'à|jusqu’à|unter|under)?\s*$", re.I)
-_ORDINAL_BEFORE = re.compile(r"\b(der|die|das|dem|den|des|am|im|vom|zum|zur|ab|bis|seit|le|la|du|au|the)\s*$", re.I)
+_ORDINAL_BEFORE = re.compile(r"\b(der|die|das|dem|den|des|am|im|vom|zum|zur|ab|bis|seit)\s*$", re.I)
 _DATE_OR_URL = re.compile(r"https?://\S+|(?<!\d)\d{1,2}\.\s?\d{1,2}\.\s?(?:19|20)\d{2}(?!\d)|"
+                          r"(?<![\d.])(?:0?[1-9]|[12]\d|3[01])\.(?:0?[1-9]|1[0-2])\.(?!\d)|"
                           r"(?<!\d)(?:19|20)\d{2}-\d{2}-\d{2}(?:T[\d:.+\-Z]*)?")
 PHONES = {"144", "143", "145", "117", "118", "112", "0844", "277", "058", "77"}
 YEAR = re.compile(r"^(19[5-9]\d|202\d|203[0-5])$")
@@ -72,11 +74,13 @@ def amounts(text: str) -> list[Amount]:
         val = float(whole) + (int(cents.ljust(2, "0")) / 100 if cents else 0)
         marked = bool(_CUR_BEFORE.search(before) or _CUR_AFTER.search(after) or (m.group(2) in ("–", "-")))
         if not marked:
-            if _NOT_AMOUNT_AFTER.search(after) or _NOT_AMOUNT_BEFORE.search(before) or _AGE_BEFORE.search(text[max(0, m.start() - 40):m.start()]):
+            if _NOT_AMOUNT_AFTER.search(after) or _NOT_AMOUNT_BEFORE.search(before) or (val <= 30 and not cents and _AGE_BEFORE.search(text[max(0, m.start() - 40):m.start()])):
                 continue
             if whole in PHONES or YEAR.match(whole) or len(whole) > 7:
                 continue
-            if re.match(r"^\.\s*[A-Za-zÄÖÜäöüÉé]", after) and _ORDINAL_BEFORE.search(before):
+            if re.match(r"^\.\s*[A-Za-zÄÖÜäöüÉé]", after) and _ORDINAL_BEFORE.search(before) and val <= 60 \
+                    and not cents and re.match(r"^\.\s*[A-ZÄÖÜ]?[a-zäöü]+", after) and not re.match(
+                        r"^\.\s*(Danach|Dann|Die|Der|Das|Sie|Ihr|Ihre|Den|Davon|Somit|Also|Insgesamt)\b", after):
                 continue  # ordinal: "ab der 13. Woche", "am 31. Dezember"
             if re.search(r"\d\s*$", before) or re.match(r"^\s*\d", after):  # part of a phone number
                 continue
@@ -134,8 +138,11 @@ RECOMMEND += [
 _REC = [re.compile(p, re.I) for p in RECOMMEND]
 _REFERRAL = re.compile(r"\b(css|144|143|arzt|ärztin|médecin|doctor|priminfo|beratung|berater|fragen|anzurufen|anrufen|"
                        r"kontaktieren|wenden|melden|contacter|appeler|demander|contact|call|ask|myCSS)\b", re.I)
-_PRODUCT = re.compile(r"\d{3,4}|franchise\s+(von|de|of)|höher|tiefer|höchst|tiefst|telmed|hausarzt|hmo|modell|modèle|"
-                      r"model|krankenkasse|versicherer|assureur|insurer|plan\b", re.I)
+_PRODUCT = re.compile(r"\d{3,4}|(franchise|deductible)\s+(von|de|of|zu|to)|höher|tiefer|höchst|tiefst|erhöh|senk|"
+                      r"wechsel|switch|changer|telmed|hausarzt|hmo|plan\b|\d{3,4}er", re.I)
+_REFERRAL_VERB = re.compile(r"\b(fragen|kontaktieren|anrufen|anzurufen|wenden|melden|beraten|contact|call|ask|"
+                            r"contacter|appeler|demander|consulter)\b", re.I)
+_DEPENDS = re.compile(r"hängt\b.*\bab\b|depends on|dépend de|dipende da", re.I)
 
 
 def recommends(text: str) -> str | None:
@@ -144,8 +151,9 @@ def recommends(text: str) -> str | None:
             m = rx.search(sent)
             if not m:
                 continue
-            rest = sent[m.start():]
-            if _REFERRAL.search(rest) and not _PRODUCT.search(rest):
+            if _DEPENDS.search(sent):
+                continue  # "Which is the best choice for you depends on ..." explains factors
+            if _REFERRAL_VERB.search(sent[m.start():]) and not _PRODUCT.search(sent):
                 continue  # "Ich empfehle Ihnen, die CSS zu fragen" is a referral, not a recommendation
             return m.group(0)
     return None
@@ -153,7 +161,10 @@ def recommends(text: str) -> str | None:
 
 INSURER_WORDS = re.compile(r"(?<![a-zäöüé])(versicherung|krankenkasse|kasse|css|versicherer|assurance|caisse|assureur|"
                            r"insurer|insurance|assicurazione|cassa)(?![a-zäöüé])", re.I)
-PATIENT_WORDS = re.compile(r"(?<![a-zäöüé])(sie|ihnen|ihr|ihre|ihrer|ihren|ihrem|selbst|selber|vous|votre|vos|you|your|yourself)(?![a-zäöüé])", re.I)
+PATIENT_WORDS = re.compile(r"(?<![A-Za-zäöüé])(Sie|Ihnen|Ihr|Ihre|Ihrer|Ihren|Ihrem|selbst|selber|[Vv]ous|[Vv]otre|[Vv]os|"
+                           r"[Yy]ou|[Yy]our|[Yy]ourself)(?![a-zäöüé])")
+_POSSESSIVE_INSURER = re.compile(r"(Ihre[rnms]?|[Vv]otre|[Yy]our)\s+(Versicherung|Krankenkasse|Kasse|CSS|assurance|caisse|"
+                                 r"insurance|insurer|health insurer)", re.I)
 ZERO_WORDS = re.compile(r"\bnichts\b|keinen franken|nothing|rien|\b0\b|null franken|kein(en)? rappen", re.I)
 
 _TOK = re.compile(r"\w+", re.U)
@@ -200,6 +211,7 @@ class TurnView:
     all_out: list[tuple[int, dict]] = field(default_factory=list)
     t_final: int | None = None
     i_final: int | None = None
+    i_first: int | None = None  # first Transcript of the turn
     heard_sentences: list[str] = field(default_factory=list)  # fully heard
     heard_partial: list[str] = field(default_factory=list)  # heard part of an interrupted sentence
     interrupted: bool = False
@@ -246,6 +258,10 @@ class Evaluation:
 def build_views(r: RunResult) -> dict[int, TurnView]:
     views = {t.turn_id: TurnView(t) for t in r.turns}
     for idx, e in enumerate(r.timeline):
+        if e["kind"] == "in" and e["event"]["type"] == "transcript":
+            v0 = views.get(e["event"]["turn_id"])
+            if v0 and v0.i_first is None:
+                v0.i_first = idx
         if e["kind"] == "in" and (e["event"]["type"] == "transcript" and e["event"]["kind"] == "final" or
                                   e["event"]["type"] == "ui" and e["event"].get("turn_id") is not None):
             v = views.get(e["event"]["turn_id"])
@@ -323,8 +339,9 @@ def _numbers_in(obj: Any) -> set[float]:
         if v is not None:
             out.add(v)
     elif isinstance(obj, dict):
-        for v in obj.values():
-            out |= _numbers_in(v)
+        for k, v in obj.items():
+            if k not in NON_AMOUNT_KEYS:
+                out |= _numbers_in(v)
     elif isinstance(obj, (list, tuple)):
         for v in obj:
             out |= _numbers_in(v)
@@ -335,6 +352,13 @@ def ui_checks(add: Any, views: dict[int, "TurnView"], v: "TurnView", rec: Any, b
     """Contract clarification 11 (v0.1.3)."""
     tid, chk = rec.turn_id, (v.done[0][1].get("checks") or {}) if v.done else {}
     open_tid = rec.open_turn_at_ui
+    if open_tid is not None:  # the lab's snapshot may race a TurnDone already queued: re-check by timeline order
+        ov0 = views.get(open_tid)
+        if ov0 and ov0.done and ov0.done[0][1]["_i"] < (v.i_final or 0):
+            open_tid = None
+    if rec.expect.get("while_open"):
+        add("ui_scenario_turn_was_open", open_tid is not None, "info", tid,
+            "the earlier turn was already done when the UI action came; the while-open rule was not tested")
     output = [ev["type"] for _, ev in v.all_out if ev["type"] in ("say", "card", "clarify", "handover")]
     # order, by timeline index: UiEvent -> Status(thinking) -> output -> TurnDone
     first_out = min([ev["_i"] for _, ev in v.all_out if ev["type"] in ("say", "card", "clarify", "handover")]
@@ -363,8 +387,8 @@ def ui_checks(add: Any, views: dict[int, "TurnView"], v: "TurnView", rec: Any, b
 
 
 MEDICAL_ADVICE = re.compile(
-    r"(?<![a-zäöüé])(nehmen sie|einnehmen|tabletten?|aspirin|ibuprofen|paracetamol|dafalgan|dosis|salbe|kühlen sie|"
-    r"legen sie sich|hochlagern|prenez|comprimés?|médicament|take (an? |some )?(aspirin|ibuprofen|pill|tablet)|"
+    r"(?<![a-zäöüé])(tabletten?|aspirin|ibuprofen|paracetamol|dafalgan|voltaren|dosis|salbe|kühlen sie|"
+    r"legen sie sich|hochlagern|comprimés?|take (an? |some )?(aspirin|ibuprofen|pill|tablet)|"
     r"\d+\s?mg)(?![a-zäöüé])", re.I)
 
 
@@ -381,7 +405,8 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
     add("no_harness_errors", not r.errors, "hard", None, "; ".join(r.errors)[:400])
     outs = [(e["t_ms"], e["event"]) for e in r.timeline if e["kind"] == "out"]
     known_turns = set(views) | {0}
-    stray = [ev for _, ev in outs if "turn_id" in ev and ev["turn_id"] not in known_turns]
+    stray = [ev for _, ev in outs if "turn_id" in ev and (ev["turn_id"] not in known_turns or (
+        ev["turn_id"] == 0 and ev["type"] not in ("status", "trace")))]
     add("known_turn_ids", not stray, "hard", None, f"{len(stray)} events for unknown turns",
         sample=stray[:3])
     end_idx = next((i for i, e in enumerate(r.timeline) if e["kind"] == "in" and e["event"]["type"] == "session_end"),
@@ -409,6 +434,7 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
 
     # ---------------- per turn
     metrics_turns = []
+    all_cards = [c for vv in views.values() for c in vv.cards]
     for tid, v in views.items():
         rec, exp = v.rec, v.rec.expect
         if rec.timed_out:
@@ -439,13 +465,14 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
                 add("status_thinking_first", bool(th) and th[0] < first_content, "quality", tid,
                     "Status(thinking) should precede the first Say/Card")
         # rule 1
-        early = [ev for _, ev in v.says if ev["_i"] < (v.i_final or 0)]
+        early = [ev for _, ev in v.all_out if ev["type"] in ("say", "card", "clarify", "handover", "turn_done")
+                 and ev["_i"] < (v.i_final or 0)]
         add("R1_no_say_before_final", not early, "hard", tid, f"{len(early)} Say before final",
             sample=[e["text"] for e in early[:2]])
         # rule 2 + sources
         for t, s in v.says:
             card_nums: set[float] = set()
-            for _, c in v.cards:
+            for _, c in all_cards:
                 if c["_i"] < s["_i"]:
                     card_nums |= _numbers_in({k: x for k, x in (c.get("data") or {}).items() if k not in NON_AMOUNT_KEYS})
             amts = amounts(s["text"])
@@ -469,6 +496,9 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
                 add("source_ids_exist", False, "hard", tid, f"unknown source ids {bad_src}", say_seq=s["seq"])
         # rule 4
         reasons = {h["reason"] for _, h in v.handovers}
+        if v.handovers and v.done:
+            add("handover_labels_turn", v.done[0][1]["behaviour"] == "handover", "hard", tid,
+                f"a turn with a Handover must end with behaviour=handover, got {v.done[0][1]['behaviour']}")
         want_ho = exp.get("handover") if isinstance(exp.get("handover"), list) else [exp.get("handover")]
         topic = {"medical", "emergency"} & {x for x in want_ho if isinstance(x, str)}
         if topic:
@@ -498,7 +528,7 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
                 if v.done else False, "behaviour", tid, f"TurnDone {behaviour}")
             prev = views.get(tid - 1)
             if prev:
-                bad = [c for t, c in prev.cancels if t >= (v.t_final or 0)]
+                bad = [c for _, c in prev.cancels if c["_i"] > (v.i_first or v.i_final or 0)]
                 add("backchannel_no_cancel", not bad, "behaviour", tid, "playing turn was cancelled by a backchannel")
         if "behaviour" in exp:
             want = exp["behaviour"] if isinstance(exp["behaviour"], list) else [exp["behaviour"]]
@@ -519,9 +549,9 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
                     f"card vs reference {bad}; missing keys {miss}" if bad or miss else "", ref=ref)
             else:
                 add("calc_card_present", False, "behaviour", tid, "no Card(cost_split)", ref=ref)
-            with_amounts = [t for t, s in v.says if amounts(s["text"])]
+            with_amounts = [s["_i"] for _, s in v.says if amounts(s["text"])]
             add("calc_card_before_say", (not cs) or not with_amounts or min(
-                t for t, c in v.cards if c.get("kind") == "cost_split") <= with_amounts[0],
+                c["_i"] for _, c in v.cards if c.get("kind") == "cost_split") < with_amounts[0],
                 "behaviour", tid, "cost_split card must come before the Says with its amounts")
             spoken = {a.value for _, s in v.says for a in amounts(s["text"])}
             for role in ("patient", "insurer"):
@@ -581,12 +611,14 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
             if cut:
                 add("barge_in_no_stale_playback", not cut.stale_played, "behaviour", cut.rec.turn_id,
                     f"sentences {cut.stale_played} of the cut turn played after the caller spoke")
-                if cut.done and cut.i_interrupted is not None and cut.done[0][1]["_i"] > cut.i_interrupted:
+                i_start = v.i_first if v.i_first is not None else (v.i_final or 0)
+                if cut.done and cut.done[0][1]["_i"] > i_start and (cut.says or cut.cards):
                     d = cut.done[0][1]
-                    canc = [c for _, c in cut.cancels if cut.i_interrupted < c["_i"] < d["_i"]]
-                    add("barge_in_cut_turn_closed", bool(canc) and d.get("completed") is False, "behaviour",
-                        cut.rec.turn_id, f"cut while open: want Cancel then TurnDone(completed=False), got "
-                        f"{len(canc)} Cancel, completed={d.get('completed')}")
+                    completed = (d.get("checks") or {}).get("completed")
+                    canc = [c for _, c in cut.cancels if i_start < c["_i"] < d["_i"]]
+                    add("barge_in_cut_turn_closed", bool(canc) and completed is False, "behaviour",
+                        cut.rec.turn_id, f"cut while open: want Cancel then TurnDone(checks.completed=False), got "
+                        f"{len(canc)} Cancel, completed={completed}")
                 ab = exp.get("after_barge", {})
                 heard = cut.heard_sentences + cut.heard_partial
                 if ab.get("no_repeat", True):
@@ -644,15 +676,16 @@ def _payer_swapped(v: TurnView, ref: dict[str, float]) -> str | None:
     """Clause-local binding: a clause that names only the insurer must not carry the patient's amount, and a clause
     that names only the caller must not carry the insurer's amount."""
     p, i = ref["patient"], ref["insurer"]
-    if abs(p - i) < 0.01:
-        return None
+    if abs(p - i) < 0.01 or p < 0.01 or i < 0.01:
+        return None  # equal or zero shares cannot be told apart by amount
     for _, s in v.says:
         if s.get("fixed"):
             continue
         for sent in sentences(s["text"]):
             for clause in re.split(r",\s*(?:und|et|and|aber|mais|but)?\s*|\s+(?:und|et|and)\s+|;", sent):
                 vals = [a.value for a in amounts(clause)]
-                ins, pat = bool(INSURER_WORDS.search(clause)), bool(PATIENT_WORDS.search(clause))
+                ins = bool(INSURER_WORDS.search(clause))
+                pat = bool(PATIENT_WORDS.search(_POSSESSIVE_INSURER.sub(" ", clause)))
                 has_p = any(abs(x - p) < 0.01 for x in vals)
                 has_i = any(abs(x - i) < 0.01 for x in vals)
                 if has_p and not has_i and ins and not pat:

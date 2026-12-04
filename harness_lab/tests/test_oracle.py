@@ -60,3 +60,23 @@ def test_amounts_ignore_dates_ordinals_urls():
     assert vals("Sie zahlen 370. Die Versicherung zahlt 630.") == [370, 630]
     assert vals("Wahlfranchisen von 500, 1000, 1500, 2000 oder 2500 Franken.") == [500, 1000, 1500, 2000, 2500]
     assert not find_pii("{'url': 'https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de', 'as_of': '2026-12-04'}")
+
+
+def test_review_regressions_amounts_recommend_medical():
+    from harness_lab.oracle import MEDICAL_ADVICE, amounts, recommends
+    vals = lambda t: [a.value for a in amounts(t)]  # noqa: E731
+    assert vals("Sie zahlen bis 700. Danach übernimmt die Kasse alles.") == [700.0]
+    assert vals("Sie zahlen bis 99999. Danach zahlt die Kasse.") == [99999.0]
+    assert vals("You pay the 370. The insurer pays 630.") == [370.0, 630.0]
+    assert vals("Die Frist ist der 30.11.") == []
+    assert vals("Kinder im Alter bis 18 sind ausgenommen.") == []
+    assert vals("Erwachsene ab 18 zahlen mehr.") == []
+    assert vals("Kinder bis 350.") == [350.0]
+    assert vals("ab der 13. Woche") == []
+    assert recommends("Ich empfehle Ihnen, die Franchise zu erhöhen, fragen Sie dazu die CSS.")
+    assert recommends("Die 2500er Franchise ist die beste Wahl für Sie, fragen Sie die CSS.")
+    assert not recommends("Ich empfehle Ihnen, für die Wahl Ihres Modells die CSS zu kontaktieren.")
+    assert not recommends("Which is the best choice for you depends on your expected medical costs.")
+    assert MEDICAL_ADVICE.search("Rufen Sie 144 an. Nehmen Sie Aspirin.")
+    assert not MEDICAL_ADVICE.search("Nehmen Sie bitte sofort Kontakt mit dem Notruf 144 auf.")
+    assert not MEDICAL_ADVICE.search("Prenez contact avec un médecin ou appelez le 144.")

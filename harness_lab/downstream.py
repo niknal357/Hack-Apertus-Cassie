@@ -123,7 +123,7 @@ class Player:
             self.barged_turns.add(t)
         for i in self.queue:
             i.stale = True
-        return None
+        return self.queue[0].say.turn_id if self.queue else None
 
     def resume(self) -> None:
         self.state.paused = False
@@ -168,14 +168,15 @@ class Player:
                     await asyncio.wait_for(self._stop_current.wait(), wait / 1000)
                 except TimeoutError:
                     pass
-            if self.state.paused or (s.turn_id in self.cancelled and s.seq >= self.cancelled[s.turn_id]):
-                # cut before the first word was audible
-                self.state.playing = None
+            if self.state.paused or self._stop_current.is_set() or (
+                    s.turn_id in self.cancelled and s.seq >= self.cancelled[s.turn_id]):
+                # cut before the first word was audible: like any interrupted sentence it is gone
                 if not (s.turn_id in self.cancelled and s.seq >= self.cancelled[s.turn_id]):
                     self.log("player", "interrupted", turn_id=s.turn_id, say_seq=s.seq, heard_text="",
                              reason="barge_in_before_audio", unheard=s.text)
                     await self.feed(Playback(s.turn_id, s.seq, "interrupted", "", self.now_ms()))
-                    self.queue.appendleft(item)
+                self.state.playing = None
+                self._check_idle()
                 continue
             await self._play(item)
             self.state.playing = None

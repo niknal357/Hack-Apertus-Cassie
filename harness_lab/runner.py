@@ -100,6 +100,7 @@ class SessionRun:
         self.mode = llm_mode
         self.timeline: list[dict[str, Any]] = []
         self.turns: list[TurnRec] = []
+        self.bg_tasks: set[asyncio.Task] = set()
         self.errors: list[str] = []
         self.done: dict[int, asyncio.Event] = {}
         self.finals: dict[int, asyncio.Event] = {}
@@ -260,7 +261,10 @@ class SessionRun:
                 self._turn_event(turn_id, self.finals).set()
         if vad_at is not None and not vad_done:
             self._vad_cut(rec)
-        asyncio.create_task(self._resume_after_decision(turn_id, self.player.hold_gen))
+        if rec.barge_in_of is not None:
+            t = asyncio.create_task(self._resume_after_decision(turn_id, self.player.hold_gen))
+            self.bg_tasks.add(t)
+            t.add_done_callback(self.bg_tasks.discard)
         return rec
 
     async def _resume_after_decision(self, turn_id: int, gen: int) -> None:
@@ -273,14 +277,16 @@ class SessionRun:
         deadline = time.monotonic() + 1.5
         reacted = False
         while time.monotonic() < deadline and not reacted:
-            reacted = any(e["kind"] == "out" and (e["event"].get("turn_id") == turn_id or e["event"]["type"] == "cancel")
-                          for e in self.timeline[start:])
+            reacted = any(e["kind"] == "out" and e["event"]["type"] not in ("status", "trace") and (
+                e["event"].get("turn_id") == turn_id or e["event"]["type"] == "cancel") for e in self.timeline[start:])
             await asyncio.sleep(0.02 if reacted else 0.01)
         if self.player.hold_gen == gen:
             self.player.resume()
 
     def _vad_cut(self, rec: TurnRec) -> None:
-        prev = rec.turn_id - 1
+        # the turn being cut: the newest earlier real turn (not a backchannel, not a UI turn)
+        prev = next((t.turn_id for t in reversed(self.turns) if t.turn_id < rec.turn_id and not t.backchannel
+                     and not t.ui_action), 0)
         if not self.player.is_busy() and prev >= 1 and not self._turn_event(prev, self.done).is_set():
             # the caller speaks again while the previous answer is still being prepared
             self.player.interrupt()  # hold: sentences of the old turn that arrive now are stale
@@ -291,7 +297,7 @@ class SessionRun:
         if self.player.is_busy():
             cut = self.player.interrupt()
             playing_turn = cut if cut is not None else None
-            rec.barge_in_of = playing_turn if playing_turn is not None else (rec.turn_id - 1)
+            rec.barge_in_of = playing_turn if playing_turn is not None else prev
             self.log("lab", "vad_barge_in", turn_id=rec.turn_id, cut_turn=rec.barge_in_of)
 
     async def script(self) -> None:
@@ -307,8 +313,10 @@ class SessionRun:
             elif step.kind == "ui":
                 if prev is not None and step.when.get("after", "done") == "done" and not step.when.get("during"):
                     await self._wait_done(prev.turn_id)
+                    if main is not None and main is not prev:
+                        await self._wait_done(main.turn_id)
                 elif prev is not None:
-                    await self._wait_trigger(step.when, prev)
+                    await self._wait_trigger(step.when, main if step.when.get("during") and main else prev)
                 action = step.ui["action"]
                 if action in UI_TURN_ACTIONS:
                     rec = TurnRec(len(self.turns) + 1, idx, f"[ui:{action}]", expect=step.expect, ui_action=action)
@@ -317,13 +325,16 @@ class SessionRun:
                     self.turns.append(rec)
                     self.log("caller", "ui", turn_id=rec.turn_id, **step.ui)
                     await self.feed(UiEvent(action, dict(step.ui.get("payload", {})), turn_id=rec.turn_id))
+                    rec.t_final = self.now_ms()
+                    self._turn_event(rec.turn_id, self.finals).set()  # `after: final` on a UI turn = after the tap
                     prev = rec
                 else:
                     self.log("caller", "ui", **step.ui)
                     await self.feed(UiEvent(action, dict(step.ui.get("payload", {}))))
             elif step.kind == "wait":
-                if prev is not None:
-                    await self._wait_done(prev.turn_id)
+                for t in (prev, main):
+                    if t is not None:
+                        await self._wait_done(t.turn_id)
                 self.log("caller", "silence", ms=step.wait_ms)
                 await self.sleep_media(step.wait_ms)
             elif step.kind == "clock":
