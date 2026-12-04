@@ -218,6 +218,15 @@ class FasterWhisperBackend:
             if not (path / "model.bin").exists():
                 print(f"STT: converting {model_id} to CTranslate2 once ({path}); needs transformers and torch")
                 ctranslate2.converters.TransformersConverter(model_id).convert(str(path), quantization="float16")
+        feat = path / "preprocessor_config.json"
+        if not feat.exists():  # faster-whisper reads the mel bins from it and assumes 80 without it (Flix needs 128)
+            src = next((f for f in (repo / "preprocessor_config.json", repo / "processor_config.json") if f.is_file()), None)
+            if src is not None:
+                cfg = json.loads(src.read_text(encoding="utf-8"))
+                try:
+                    feat.write_text(json.dumps(cfg.get("feature_extractor", cfg)), encoding="utf-8")
+                except OSError as e:  # a read-only model folder: load as before
+                    print(f"STT: could not write {feat}: {e!r}"[:300])
         errors = []
         for device, compute in (("cuda", "int8_float16"), ("cpu", "int8")):
             try:

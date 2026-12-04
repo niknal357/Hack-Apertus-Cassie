@@ -933,11 +933,6 @@ class DialectVoice:
                 return Rendered(text, None, 0.0, "tts_error")
         return Rendered(text, wav, wav_duration(wav), source, numbers_ok=source != "fallback")
 
-    def _render_sync(self, text_de: str, lang: str, dialect: str, allow_fallback: bool = True) -> Rendered:
-        if lang != "de":
-            return Rendered(text_de, None, 0.0, "no_voice")
-        return self._voice_sync(*self._words_sync(text_de, lang, dialect, allow_fallback), dialect)
-
     async def render(self, text_de: str, lang: str, dialect: str, allow_fallback: bool = True) -> Rendered:
         """Two stages. Translation runs one sentence at a time in arrival order (asyncio.Lock is FIFO), so
         sentence 1 never waits behind sentence 3 at the gateway; Piper for sentence N overlaps the
@@ -1085,6 +1080,14 @@ def fixed_intro(sentences: list[str], dialect: str) -> list[str] | None:
 
 class HarnessEngine:
     """Implements the Engine interface of docs/fast-voice-plan.md on top of `css_harness`."""
+
+    def caption(self, text: str) -> str:
+        """The caller's words as the screen shows them, cleaned the way the harness cleans its own input
+        (`css_harness.sanitize`: personal numbers, IBANs and birth dates removed, also a number that follows one),
+        so the screen never shows what the harness itself does not keep."""
+        from css_harness import sanitize
+        had_id = bool(getattr(getattr(self.session, "state", None), "had_id", False))
+        return sanitize.clean(text, after_number=had_id).text
 
     def __init__(self, send: SEND, *, dialect: str = DEFAULT_DIALECT, lang: str = "de",
                  profile_token: str | None = None, session_factory: Callable[..., Any] | None = None,

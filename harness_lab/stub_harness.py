@@ -334,4 +334,3 @@ faulty_recommend = _faulty("recommend")
 faulty_numbers = _faulty("numbers")
 faulty_ignore_child = _faulty("ignore_child")
 faulty_off_topic = _faulty("off_topic")
-FAULTY = ["early_say", "swap_payer", "ignore_cancel", "leaky", "recommend", "numbers", "ignore_child", "off_topic"]
