@@ -299,7 +299,7 @@ export const coverage: FaqEntry[] = [
         cue: {
           kind: 'timeline',
           points: ['1–9', '10–18', '19–27', '28–36', '37+'],
-          highlight: 4,
+          span: [0, 3],
           caption: localized(
             'Für jede weitere Serie bis zur 36. Sitzung braucht es eine neue Verordnung.',
             'Jusqu’à la 36e séance, chaque nouvelle série nécessite une nouvelle prescription.',

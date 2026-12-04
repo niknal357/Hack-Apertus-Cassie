@@ -68,10 +68,12 @@ export const FIGURE_BUDGET = 560;
 export function keepTogether(text: string): string {
   return (
     text
-      .replace(/\b(CHF|Fr\.) (?=[\d’'.,-])/g, '$1\u00a0')
+      .replace(/\b(CHF|Fr\.) (?=[\d’'.,–-])/g, '$1\u00a0')
       .replace(/(\d) %/g, '$1\u00a0%')
       // A number stays with its word: "30. November", "1er janvier", "3 Monate".
       .replace(/\b(\d{1,2}(?:\.|er|°)?) (?=\p{L})/gu, '$1\u00a0')
+      // An amount stays with its currency: "2’500 Franken", "300 francs", "500 Fr.".
+      .replace(/(\d[\d’'.,]*) (?=(?:CHF|Fr\.|francs?|Franken|franchi)(?![\p{L}]))/gu, '$1\u00a0')
       // French spacing: no line break inside « … » or before : ; ? !
       .replace(/« /g, '«\u202f')
       .replace(/ ([»:;?!])/g, '\u202f$1')
@@ -621,13 +623,16 @@ function meter(spec: MeterSpec, labels: Labels) {
   };
 }
 
+/** Marks in a description: signs a screen reader reads in the listener's own language. */
+const MARK_WORDS: Record<FigureMark, string> = { yes: '✓', no: '✗', partly: '½', question: '?' };
+
 /** The texts of a cue in reading order, as a description for people who cannot see the figure. */
 function describe(spec: OrbFigureSpec): string {
   const texts: (string | undefined)[] = [spec.caption];
   switch (spec.kind) {
     case 'icon':
       // With no words at all, the pictogram's name says at least what it is.
-      if (spec.mark) texts.push(spec.name, spec.mark, spec.amount);
+      if (spec.mark) texts.push(spec.name, MARK_WORDS[spec.mark], spec.amount);
       else texts.push(spec.amount ?? (spec.caption ? undefined : spec.name));
       break;
     case 'amount':
@@ -635,21 +640,25 @@ function describe(spec: OrbFigureSpec): string {
       break;
     case 'row':
       spec.items.forEach((item, i) =>
-        texts.push(item.label ?? item.icon, item.amount, item.mark, spec.arrowLabels?.[i]),
+        texts.push(
+          item.label ?? item.icon,
+          item.amount,
+          item.mark && MARK_WORDS[item.mark],
+          spec.arrowLabels?.[i],
+        ),
       );
       break;
     case 'timeline':
       texts.push(...spec.points);
-      if (spec.highlight !== undefined) texts.push('Highlighted: ' + spec.points[spec.highlight]);
-      else if (spec.span)
-        texts.push('Highlighted: ' + spec.span.map((i) => spec.points[i]).join(' – '));
+      if (spec.highlight !== undefined) texts.push('→ ' + spec.points[spec.highlight]);
+      else if (spec.span) texts.push('→ ' + spec.span.map((i) => spec.points[i]).join(' – '));
       break;
     case 'checklist':
-      texts.push(...spec.items.map((item) => item.label + ' (' + item.mark + ')'));
+      texts.push(...spec.items.map((item) => item.label + ' ' + MARK_WORDS[item.mark]));
       break;
     case 'layers':
       texts.push(...spec.layers);
-      if (spec.highlight !== undefined) texts.push('Highlighted: ' + spec.layers[spec.highlight]);
+      if (spec.highlight !== undefined) texts.push('→ ' + spec.layers[spec.highlight]);
       break;
     case 'units':
       texts.push(spec.icon, spec.active + ' / ' + spec.total);

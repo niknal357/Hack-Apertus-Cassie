@@ -347,6 +347,11 @@ test('figures: an amount in a caption is never split over two lines', () => {
   assert.equal(keepTogether('CHF 15 par jour'), 'CHF\u00a015\u00a0par jour');
   assert.equal(keepTogether('Die CHF sind'), 'Die CHF sind');
   assert.equal(
+    keepTogether('2’500 Franken, 300 francs, CHF –.50'),
+    '2’500\u00a0Franken, 300\u00a0francs, CHF\u00a0–.50',
+  );
+  assert.equal(keepTogether('Die Frankenstein'), 'Die Frankenstein');
+  assert.equal(
     keepTogether('bis 30. November, dès le 1er janvier, 3 Monate'),
     'bis 30.\u00a0November, dès le 1er\u00a0janvier, 3\u00a0Monate',
   );
@@ -775,7 +780,7 @@ test('FAQ cues: validate counts, clean lists and keep meanings after filtering',
     assert.equal(readFigureSpec({ kind, [key]: Array(20).fill(entry) })[key].length, limit);
 });
 
-test('FAQ figures: smallest and largest layouts fit, including every mark', () => {
+test('FAQ figures: smallest and largest layouts keep their dots and label anchors in the box, including every mark', () => {
   const cues = [];
   for (const mark of ['yes', 'no', 'partly', 'question']) {
     cues.push(
