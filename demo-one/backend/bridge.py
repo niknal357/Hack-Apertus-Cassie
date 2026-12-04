@@ -705,6 +705,12 @@ def voice_installed() -> bool:
     return any(find_spec(m) is not None for m in ("piper", "piper_tts"))
 
 
+def guard_wanted() -> bool:
+    """`BRIDGE_GUARD=1`: the team's medical-advice guard (`css_guard`, Apertus 70B) reads every sentence the model
+    wrote before it is spoken, and the question. Off by default: one more 70B call per written sentence."""
+    return os.environ.get("BRIDGE_GUARD", "").strip().lower() in ("1", "true", "on", "yes")
+
+
 def default_tts() -> Any:
     """The voice of the harness engine: Piper, or the css-tts service with `TTS=css-tts`."""
     return CssTTS() if TTS == "css-tts" else PiperTTS()
@@ -984,6 +990,7 @@ class _Out:
     dropped: bool = False
     played: str = ""           # "", started, finished, interrupted (what we told the harness)
     cut: bool = False          # a Cancel covered it (sent or not): no playback estimate for it any more
+    fixed: bool = True         # a fixed text of the harness; False: written or filled in for this answer
     timers: list[asyncio.TimerHandle] = field(default_factory=list)
 
 
@@ -1007,6 +1014,7 @@ class _Turn:
     cancelled: bool = False
     ui_sent: bool = False
     fallback_used: bool = False
+    guard_cut: bool = False    # css_guard found medical advice: the rest of the written answer is withdrawn
     any_say: bool = False      # a say with audio or text went out
     t_first_harness_say: float = 0.0
 
@@ -1038,8 +1046,9 @@ class HarnessEngine:
     def __init__(self, send: SEND, *, dialect: str = DEFAULT_DIALECT, lang: str = "de",
                  profile_token: str | None = None, session_factory: Callable[..., Any] | None = None,
                  deps: Any = None, voice: DialectVoice | None = None, filler_after_s: float = FILLER_AFTER_S,
-                 harness_options: dict | None = None):
+                 harness_options: dict | None = None, guard: Any = None):
         self.send = send
+        self.guard = guard  # css_guard.MedicalGuard, or None (see `guard_wanted`)
         self.dialect = dialect if dialect in DIALECTS else DEFAULT_DIALECT
         self.lang = lang
         self.profile_token = profile_token
@@ -1091,6 +1100,13 @@ class HarnessEngine:
             self._deps = build_deps()
         self.session = factory(SessionConfig(lang=self.lang, dialect=self.dialect, options=dict(self.harness_options)),  # type: ignore[arg-type]
                                self._deps)
+        if self.guard is None and guard_wanted():
+            try:
+                from css_guard import MedicalGuard
+                self.guard = MedicalGuard(self._deps.llm)
+                log("medical-advice guard (css_guard) is on")
+            except Exception as e:
+                log("css_guard could not be loaded:", type(e).__name__)
         self._pump_task = self._spawn(self._pump(self.session))
 
     # ------------------------------------------------------------------ Engine interface
@@ -1391,8 +1407,20 @@ class HarnessEngine:
             pass
         t.sender = self._spawn(self._sender(t))
         t.filler_task = self._spawn(self._filler_after(t))
+        if self.guard is not None:
+            self._spawn(self._guard_question(t))  # beside the answer: it adds no wait
         await self._feed(Transcript(t.turn, t.tseq, "final", t.text, lang=t.lang, lang_prob=0.8))  # type: ignore[arg-type]
         t.tseq += 1
+
+    async def _guard_question(self, t: _Turn) -> None:
+        """css_guard's reading of the question (about someone's health, or only about insurance?). It is logged for
+        the team: the harness's own request check decides what is answered, and every written sentence is
+        checked before it is spoken (`_render`). Never the caller's words."""
+        try:
+            v = await self.guard.check_input(t.text)
+            log(f"turn {t.turn}: guard on the question: {v.detail} ({v.score:.2f}, {v.ms} ms)")
+        except Exception as e:
+            log("guard on the question failed:", type(e).__name__)
 
     async def _finish_empty(self, t: _Turn) -> None:
         t.final = True
@@ -1471,7 +1499,12 @@ class HarnessEngine:
                 return
             if t.cancelled:
                 return
-            o = _Out(ev.seq, ev.text, ev.layer, ev.last)
+            o = _Out(ev.seq, ev.text, ev.layer, ev.last, fixed=ev.fixed)
+            if t.guard_cut and not ev.fixed:
+                o.dropped = True  # the written answer was withdrawn: what the model still writes is not spoken
+                t.outs.append(o)
+                t.wake.set()
+                return
             if not t.t_first_harness_say:
                 t.t_first_harness_say = time.monotonic()
             o.task = self._spawn(self._render(t, o, ev.lang))
@@ -1505,15 +1538,54 @@ class HarnessEngine:
 
     async def _render(self, t: _Turn, o: _Out, lang: str) -> None:
         assert self.voice is not None
+        # css_guard reads a sentence the model wrote while it is translated and voiced: no extra wait
+        verdict = (asyncio.ensure_future(self.guard.check_sentence(o.text_de))
+                   if self.guard is not None and not o.fixed else None)
         try:
             r = await self.voice.render(o.text_de, lang, self.dialect)
         except asyncio.CancelledError:
+            if verdict is not None:
+                verdict.cancel()
             raise
         except Exception as e:
             log("render failed:", type(e).__name__)
             r = Rendered("", None, 0.0, "error", numbers_ok=False)  # caption only, never German audio
+        if verdict is not None:
+            try:
+                v = await verdict
+            except Exception as e:  # the guard itself reports failures as verdicts; this is a broken guard
+                log("guard on a sentence failed:", type(e).__name__)
+                v = None
+            if v is not None and v.violation:
+                log(f"turn {t.turn}: guard withdrew sentence {o.seq}: {v.detail} ({v.source}, {v.ms} ms)")
+                r = await self._withdraw(t, o, lang)
         o.rendered = r
         t.wake.set()
+
+    async def _withdraw(self, t: _Turn, o: _Out, lang: str) -> Rendered | None:
+        """css_guard found medical advice in a written sentence. Detection is its part, this is what the prototype
+        does about it: the sentence and whatever the model wrote after it are not spoken; in its place, once,
+        the harness's own fixed "I cannot judge that medically" and the pointer to a person."""
+        first = not t.guard_cut
+        t.guard_cut = True
+        for later in t.outs:
+            if later.seq > o.seq and not later.fixed and not later.sent:
+                later.dropped = True
+                if later.task is not None:
+                    later.task.cancel()
+        if not first:  # an earlier sentence of this answer already said it
+            o.dropped = True
+            return None
+        from css_harness import texts
+        o.text_de, o.fixed = texts.fixed("medical", lang), True
+        await self._ui(t, map_card("handover", {"reason": "medical"}, t.lang))
+        try:
+            return await self.voice.render(o.text_de, lang, self.dialect)
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:
+            log("render failed:", type(e).__name__)
+            return Rendered("", None, 0.0, "error", numbers_ok=False)
 
     async def _cancel(self, t: _Turn, from_seq: int, reason: str = "") -> None:
         # late_guard: every sentence emitted before the cancel belongs to the withdrawn answer. The harness's

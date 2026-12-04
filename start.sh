@@ -13,6 +13,7 @@
 #   DIALECT=be                  the dialect Cassie speaks: ag be bs gr lu sg vs zh (also ?dialect=zh in the address)
 #   PROFILE=lea                 every caller is this synthetic myCSS customer (css_deps/profiles.json); unset: anonymous
 #   ENGINE=legacy               the first demo's own engine instead of the harness
+#   BRIDGE_GUARD=1              css_guard reads every sentence the model wrote for medical advice before it is spoken
 #   TTS=css-tts TTS_URL=...     the css-tts service (NVIDIA GPU) speaks instead of Piper
 #   PYTHON=/path/to/python      use this Python instead of looking for one
 set -euo pipefail
@@ -100,6 +101,8 @@ case "${1:-}" in
     done
     say "css-tts: the text it speaks (the voice itself needs an NVIDIA GPU)"
     suite "$ROOT/css-tts" "$PY" test_dialect_text.py
+    say "Medical-advice guard (css_guard), offline"
+    suite "$ROOT" "$PY" -m unittest discover -q -s css_guard/tests -t .
     say "Dialect voice runtime (translation/runtime)"
     suite "$ROOT/translation/runtime" "$PY" -m pytest -q tests
     say "Harness, its dependencies and the test lab"
@@ -132,7 +135,7 @@ case "${1:-}" in
     if site_is_stale; then build_site; fi
     ;;
   *)
-    sed -n '2,18p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    sed -n '2,19p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
     exit 2
     ;;
 esac
