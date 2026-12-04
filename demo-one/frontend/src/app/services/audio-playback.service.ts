@@ -5,13 +5,17 @@ export interface QueuedSayItem {
   text: string;
   layer?: string;
   audioBase64: string | null;
-  onStart: () => void;
+  noAudioDurationMs?: number;
+  onStart: (durationSec: number | null) => void;
+  onEnd?: () => void;
 }
 
 interface InternalQueueEntry {
   generation: number;
   text: string;
-  onStart: () => void;
+  noAudioDurationMs?: number;
+  onStart: (durationSec: number | null) => void;
+  onEnd?: () => void;
   decodePromise: Promise<AudioBuffer | null>;
 }
 
@@ -32,6 +36,7 @@ export class AudioPlaybackService {
   private currentFinishResolve: (() => void) | null = null;
   private currentDelayTimer: ReturnType<typeof setTimeout> | null = null;
   private idleCallbacks: (() => void)[] = [];
+  private stopCallbacks: (() => void)[] = [];
 
   ensureContext(): AudioContext {
     if (!this.audioContext) {
@@ -60,6 +65,10 @@ export class AudioPlaybackService {
     this.idleCallbacks.push(cb);
   }
 
+  onStop(cb: () => void): void {
+    this.stopCallbacks.push(cb);
+  }
+
   hasActiveOrQueued(): boolean {
     return this.processing || this.queue.length > 0 || this.isSpeaking();
   }
@@ -78,7 +87,9 @@ export class AudioPlaybackService {
     this.queue.push({
       generation: gen,
       text: item.text,
+      noAudioDurationMs: item.noAudioDurationMs,
       onStart: item.onStart,
+      onEnd: item.onEnd,
       decodePromise,
     });
 
@@ -120,6 +131,10 @@ export class AudioPlaybackService {
 
     this.isSpeaking.set(false);
     this.processing = false;
+
+    for (const cb of this.stopCallbacks) {
+      cb();
+    }
   }
 
   getOutputLevel(): number {
@@ -186,13 +201,18 @@ export class AudioPlaybackService {
 
         this.isSpeaking.set(true);
         // Trigger caption appearance right as this chunk starts playing
-        entry.onStart();
+        const durationSec = audioBuffer && audioBuffer.duration > 0 ? audioBuffer.duration : null;
+        entry.onStart(durationSec);
 
         if (audioBuffer && this.analyser) {
           await this.playBuffer(ctx, audioBuffer, entry.generation);
         } else {
-          const readingMs = Math.min(5000, Math.max(1200, entry.text.length * 55));
+          const readingMs = entry.noAudioDurationMs ?? Math.max(400, entry.text.length * 60);
           await this.waitReadingDelay(readingMs, entry.generation);
+        }
+
+        if (entry.generation === this.generation) {
+          entry.onEnd?.();
         }
       }
     } finally {

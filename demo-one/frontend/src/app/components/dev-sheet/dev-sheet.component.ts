@@ -137,6 +137,10 @@ import { VoiceSessionService } from '../../services/voice-session.service';
               <ion-icon name="refresh-outline" slot="start"></ion-icon>
               Reset conversation
             </ion-button>
+
+            <div class="dev-disclosure">
+              Voice &amp; transcription: ElevenLabs (closed cloud API, development only)
+            </div>
           </div>
         </div>
       </ng-template>
@@ -318,6 +322,15 @@ import { VoiceSessionService } from '../../services/voice-session.service';
       .reset-btn {
         --border-radius: 14px;
         font-weight: 600;
+      }
+
+      .dev-disclosure {
+        margin-top: 12px;
+        text-align: center;
+        font-size: 0.68rem;
+        line-height: 1.35;
+        color: #64748b;
+        letter-spacing: 0.01em;
       }
     `,
   ],

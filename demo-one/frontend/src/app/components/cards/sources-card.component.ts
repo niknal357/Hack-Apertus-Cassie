@@ -5,65 +5,42 @@ import { SourcesCard } from '../../models/protocol';
   selector: 'app-sources-card',
   standalone: true,
   template: `
-    <section class="stage-card sources-card">
-      @if (card().title) {
-        <h3 class="card-title">{{ card().title }}</h3>
+    <div class="stage-card sources-row">
+      <span class="sources-label">{{ card().title || 'Quellen' }}</span>
+      @for (item of card().items || []; track $index) {
+        <span class="source-pill">{{ item.title }}</span>
       }
-      <ul class="sources-list">
-        @for (item of card().items || []; track $index) {
-          <li class="source-item">
-            <div class="source-title">{{ item.title }}</div>
-            @if (item.snippet) {
-              <p class="source-snippet">{{ item.snippet }}</p>
-            }
-          </li>
-        }
-      </ul>
-    </section>
+    </div>
   `,
   styles: [
     `
-      .sources-card {
-        background: rgba(9, 20, 36, 0.78);
-        border: 1px solid rgba(148, 163, 184, 0.12);
-        border-radius: 16px;
-        padding: 12px 15px;
-      }
-
-      .card-title {
-        margin: 0 0 8px;
-        font-size: 0.74rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: #64748b;
-      }
-
-      .sources-list {
-        list-style: none;
-        margin: 0;
-        padding: 0;
+      .sources-row {
         display: flex;
-        flex-direction: column;
-        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        padding: 2px 4px;
       }
 
-      .source-item {
-        padding-left: 9px;
-        border-left: 2px solid rgba(148, 163, 184, 0.25);
-      }
-
-      .source-title {
-        font-size: 0.8rem;
+      .sources-label {
+        font-size: 0.72rem;
         font-weight: 600;
-        color: #94a3b8;
+        letter-spacing: 0.03em;
+        color: #64748b;
+        margin-right: 2px;
       }
 
-      .source-snippet {
-        margin: 2px 0 0;
-        font-size: 0.76rem;
+      .source-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 9px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.1);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        color: #94a3b8;
+        font-size: 0.72rem;
+        font-weight: 600;
         line-height: 1.35;
-        color: #64748b;
       }
     `,
   ],

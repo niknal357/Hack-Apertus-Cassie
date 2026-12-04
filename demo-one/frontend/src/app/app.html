@@ -1,6 +1,6 @@
 <ion-app>
   <div class="phone-shell">
-    <!-- Small top bar over the stage -->
+    <!-- Top bar floating over the stage -->
     <header class="top-bar">
       <div class="top-left">
         <span class="mode-badge" [class.apertus]="session.mode() === 'apertus'">
@@ -12,80 +12,76 @@
         }
       </div>
 
-      <button type="button" class="dev-btn" (click)="openDev()">
-        DEV
-      </button>
+      <div class="top-right">
+        <button
+          type="button"
+          class="mic-btn"
+          [class.is-muted]="session.muted()"
+          [attr.aria-label]="session.muted() ? 'Mikrofon einschalten' : 'Mikrofon stummschalten'"
+          (click)="onToggleMute()"
+        >
+          <ion-icon [name]="session.muted() ? 'mic-off-outline' : 'mic-outline'"></ion-icon>
+        </button>
+
+        <button type="button" class="dev-btn" (click)="openDev()">
+          DEV
+        </button>
+      </div>
     </header>
 
-    <!-- Upper two-thirds: Stage -->
-    <main class="stage" [class.has-cards]="session.hasCards()">
-      <div class="orb-zone" [class.compact]="session.hasCards()">
-        <app-voice-orb
-          [state]="session.orbState()"
-          [compact]="session.hasCards()"
-          [muted]="session.muted()"
-          [getLevel]="levelProvider"
-        />
+    <!-- Animated orb: centered big when no cards, tiny in top bar left of mic/DEV when cards exist -->
+    <div class="orb-anchor" [class.compact]="session.hasCards()">
+      <app-voice-orb
+        [state]="session.orbState()"
+        [compact]="session.hasCards()"
+        [muted]="session.muted()"
+        [getLevel]="levelProvider"
+      />
+    </div>
 
+    <!-- Main stage: takes all remaining height above the 2-line caption strip -->
+    <main class="stage" [class.has-cards]="session.hasCards()">
+      @if (session.lastError(); as micError) {
+        <button type="button" class="mic-error" (click)="onToggleMute()">{{ micError }}</button>
+      }
+
+      @if (session.hasCards()) {
+        <div class="cards-scroll">
+          @for (card of session.visibleCards(); track $index) {
+            <app-stage-card-host [card]="card" />
+          }
+        </div>
+      }
+    </main>
+
+    <!-- Status chip and state hint under the big centered orb (hidden while cards are shown) -->
+    @if (!session.hasCards()) {
+      <div class="orb-below">
         @if (session.statusText(); as status) {
           <div class="status-chip" role="status" aria-live="polite">
             <ion-spinner name="crescent" class="status-spinner"></ion-spinner>
             <span class="status-text">{{ status }}</span>
           </div>
-        } @else if (!session.hasCards()) {
+        } @else if (session.introPhase() !== 'centered') {
           <div class="state-hint">{{ stateHint() }}</div>
         }
-
-        @if (session.lastError(); as micError) {
-          <button type="button" class="mic-error" (click)="onToggleMute()">{{ micError }}</button>
-        }
       </div>
+    }
 
-      @if (session.hasCards()) {
-        <div class="cards-scroll">
-          @for (card of session.cards(); track $index) {
-            <app-stage-card-host [card]="card" />
-          }
-        </div>
-      }
-
-      <!-- Small mute/unmute mic button in bottom corner of stage -->
-      <button
-        type="button"
-        class="mute-fab"
-        [class.is-muted]="session.muted()"
-        [attr.aria-label]="session.muted() ? 'Mikrofon einschalten' : 'Mikrofon stummschalten'"
-        (click)="onToggleMute()"
+    <!-- Single-element AI legal notice: centered under big orb during intro, then docks at bottom -->
+    @if (session.introPhase() !== 'idle') {
+      <div
+        class="legal-notice"
+        [class.is-centered]="session.introPhase() === 'centered'"
+        [class.is-docked]="session.introPhase() === 'docked'"
       >
-        <ion-icon [name]="session.muted() ? 'mic-off-outline' : 'mic-outline'"></ion-icon>
-      </button>
-    </main>
-
-    <!-- Lower third: Live captions -->
-    <section class="captions-panel" aria-label="Untertitel">
-      <div #captionsList class="captions-scroll">
-        @if (session.captions().length === 0) {
-          <div class="captions-empty">
-            Stell einfach eine Frage — z. B. zu Franchise, Selbstbehalt oder einer Arztrechnung.
-          </div>
-        } @else {
-          @for (line of session.captions(); track line.id) {
-            <div
-              class="caption-line"
-              [class.user]="line.role === 'user'"
-              [class.assistant]="line.role === 'assistant'"
-              [class.layer-fast]="line.role === 'assistant' && line.layer === 'fast'"
-              [class.layer-deep]="line.role === 'assistant' && line.layer === 'deep'"
-            >
-              {{ line.text }}
-            </div>
-          }
-        }
+        {{ session.introText() }}
       </div>
+    }
 
-      <footer class="disclosure-bar">
-        Voice &amp; transcription: ElevenLabs (closed cloud API, development only)
-      </footer>
+    <!-- Two-line karaoke caption strip above the docked legal notice -->
+    <section class="captions-bar" aria-label="Untertitel">
+      <app-caption-strip [state]="session.captionState()" />
     </section>
 
     <!-- First-visit full-screen Tap to start overlay -->

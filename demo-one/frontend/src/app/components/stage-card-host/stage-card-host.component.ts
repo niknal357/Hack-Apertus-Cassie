@@ -1,23 +1,17 @@
 import { Component, input } from '@angular/core';
 import {
-  ComparisonCard,
   CostSplitCard,
-  GenericCard,
-  InfoCard,
+  FlowCard,
   KeyFactsCard,
   ProgressCard,
   SourcesCard,
   StageCard,
-  StepsCard,
 } from '../../models/protocol';
-import { ComparisonCardComponent } from '../cards/comparison-card.component';
 import { CostSplitCardComponent } from '../cards/cost-split-card.component';
-import { FallbackCardComponent } from '../cards/fallback-card.component';
-import { InfoCardComponent } from '../cards/info-card.component';
+import { FlowCardComponent } from '../cards/flow-card.component';
 import { KeyFactsCardComponent } from '../cards/key-facts-card.component';
 import { ProgressCardComponent } from '../cards/progress-card.component';
 import { SourcesCardComponent } from '../cards/sources-card.component';
-import { StepsCardComponent } from '../cards/steps-card.component';
 
 @Component({
   selector: 'app-stage-card-host',
@@ -26,11 +20,8 @@ import { StepsCardComponent } from '../cards/steps-card.component';
     CostSplitCardComponent,
     ProgressCardComponent,
     KeyFactsCardComponent,
-    StepsCardComponent,
-    ComparisonCardComponent,
-    InfoCardComponent,
+    FlowCardComponent,
     SourcesCardComponent,
-    FallbackCardComponent,
   ],
   template: `
     @switch (card().type) {
@@ -43,20 +34,11 @@ import { StepsCardComponent } from '../cards/steps-card.component';
       @case ('key_facts') {
         <app-key-facts-card [card]="asKeyFacts(card())" />
       }
-      @case ('steps') {
-        <app-steps-card [card]="asSteps(card())" />
-      }
-      @case ('comparison') {
-        <app-comparison-card [card]="asComparison(card())" />
-      }
-      @case ('info') {
-        <app-info-card [card]="asInfo(card())" />
+      @case ('flow') {
+        <app-flow-card [card]="asFlow(card())" />
       }
       @case ('sources') {
         <app-sources-card [card]="asSources(card())" />
-      }
-      @default {
-        <app-fallback-card [card]="asGeneric(card())" />
       }
     }
   `,
@@ -73,19 +55,10 @@ export class StageCardHostComponent {
   asKeyFacts(c: StageCard): KeyFactsCard {
     return c as KeyFactsCard;
   }
-  asSteps(c: StageCard): StepsCard {
-    return c as StepsCard;
-  }
-  asComparison(c: StageCard): ComparisonCard {
-    return c as ComparisonCard;
-  }
-  asInfo(c: StageCard): InfoCard {
-    return c as InfoCard;
+  asFlow(c: StageCard): FlowCard {
+    return c as FlowCard;
   }
   asSources(c: StageCard): SourcesCard {
     return c as SourcesCard;
-  }
-  asGeneric(c: StageCard): GenericCard {
-    return c as GenericCard;
   }
 }

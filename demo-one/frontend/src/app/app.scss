@@ -38,6 +38,13 @@
   pointer-events: auto;
 }
 
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
 .mode-badge {
   display: inline-flex;
   align-items: center;
@@ -80,19 +87,50 @@
   color: #fda4af;
 }
 
-.dev-btn {
-  pointer-events: auto;
+.mic-btn {
   appearance: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 29, 52, 0.78);
+  color: #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: transform 140ms ease, background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.mic-btn:active {
+  transform: scale(0.92);
+}
+
+.mic-btn.is-muted {
+  background: rgba(244, 63, 94, 0.2);
+  border-color: rgba(244, 63, 94, 0.5);
+  color: #fda4af;
+}
+
+.dev-btn {
+  appearance: none;
+  width: 52px;
+  height: 32px;
   border: 1px solid rgba(148, 163, 184, 0.25);
   background: rgba(15, 29, 52, 0.78);
   color: #cbd5e1;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  padding: 6px 11px;
+  padding: 0;
   border-radius: 999px;
   cursor: pointer;
   backdrop-filter: blur(10px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: background 150ms ease, color 150ms ease;
 }
 
@@ -101,33 +139,55 @@
   color: #fde68a;
 }
 
-/* Upper two-thirds: Stage */
+/* Orb: big & centered when no cards; tiny in top bar immediately left of mic button when cards are present */
+.orb-anchor {
+  position: absolute;
+  z-index: 11;
+  pointer-events: none;
+  width: min(61.7vw, 265px);
+  height: min(61.7vw, 265px);
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%);
+  transition:
+    top 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    left 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orb-anchor.compact {
+  width: 40px;
+  height: 40px;
+  /* Right edge of shell: 16px pad + 52px DEV + 8px gap + 32px mic = 108px; + 20px half-orb = 128px */
+  left: calc(100% - 128px);
+  top: calc(max(12px, env(safe-area-inset-top)) + 16px);
+}
+
+/* Main stage takes all remaining height above captions + docked notice */
 .stage {
   position: relative;
-  flex: 2 1 0;
+  flex: 1 1 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  padding-top: calc(max(12px, env(safe-area-inset-top)) + 42px);
-  padding-bottom: 10px;
+  padding-top: calc(max(12px, env(safe-area-inset-top)) + 44px);
+  padding-bottom: 4px;
   overflow: hidden;
 }
 
-.orb-zone {
+.orb-below {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(38% + min(23vw, 100px));
+  z-index: 8;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 10px;
-  flex: 1 1 auto;
-  padding: 0 16px;
-  transition: flex 320ms ease, padding 320ms ease;
-}
-
-.orb-zone.compact {
-  flex: 0 0 auto;
-  padding: 2px 16px 8px;
-  gap: 6px;
+  padding: 0 20px;
+  pointer-events: none;
 }
 
 .state-hint {
@@ -135,6 +195,7 @@
   font-weight: 500;
   color: #94a3b8;
   letter-spacing: 0.01em;
+  text-align: center;
 }
 
 .status-chip {
@@ -170,7 +231,7 @@
   min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 4px 16px 56px;
+  padding: 6px 16px 12px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -181,127 +242,58 @@
   display: none;
 }
 
-/* Floating mute/unmute mic button in bottom-right of stage */
-.mute-fab {
+/* Single-element AI legal notice: centered below orb during intro, then animates down to bottom */
+.legal-notice {
   position: absolute;
-  right: 14px;
-  bottom: 12px;
-  z-index: 8;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  background: rgba(13, 28, 49, 0.88);
-  color: #e2e8f0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-  transition: transform 140ms ease, background 180ms ease, border-color 180ms ease, color 180ms ease;
-}
-
-.mute-fab:active {
-  transform: scale(0.93);
-}
-
-.mute-fab.is-muted {
-  background: rgba(244, 63, 94, 0.2);
-  border-color: rgba(244, 63, 94, 0.5);
-  color: #fda4af;
-}
-
-/* Lower third: Captions */
-.captions-panel {
-  flex: 1 1 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  background: transparent;
-  padding-bottom: max(8px, env(safe-area-inset-bottom));
-}
-
-.captions-scroll {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: 12px 18px 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  scrollbar-width: none;
-}
-
-.captions-scroll::-webkit-scrollbar {
-  display: none;
-}
-
-.captions-empty {
-  margin: auto 0;
+  left: 50%;
+  z-index: 12;
+  pointer-events: none;
   text-align: center;
-  font-size: 0.96rem;
-  line-height: 1.45;
+  animation: noticeFadeIn 320ms ease-out;
+  transition:
+    top 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    font-size 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    line-height 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.legal-notice.is-centered {
+  top: calc(38% + min(23vw, 100px));
+  transform: translate(-50%, 0);
+  width: 82%;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  font-weight: 500;
+  color: #f1f5f9;
+  letter-spacing: -0.01em;
+}
+
+.legal-notice.is-docked {
+  top: calc(100% - max(10px, env(safe-area-inset-bottom)));
+  transform: translate(-50%, -100%);
+  width: calc(100% - 28px);
+  font-size: 0.66rem;
+  line-height: 1.3;
+  font-weight: 400;
   color: #64748b;
-  padding: 0 12px;
+  letter-spacing: 0.01em;
 }
 
-.caption-line {
-  font-size: 1.08rem;
-  line-height: 1.38;
-  letter-spacing: -0.005em;
-  word-break: break-word;
-  animation: captionFade 220ms ease-out both;
-}
-
-@keyframes captionFade {
+@keyframes noticeFadeIn {
   from {
     opacity: 0;
-    transform: translateY(5px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
-.caption-line.user {
-  align-self: flex-end;
-  text-align: right;
-  max-width: 88%;
-  color: rgba(186, 230, 253, 0.68);
-  font-size: 0.96rem;
-  font-weight: 400;
-}
-
-.caption-line.assistant {
-  align-self: flex-start;
-  text-align: left;
-  max-width: 96%;
-  color: #f8fafc;
-  font-weight: 500;
-}
-
-.caption-line.assistant.layer-fast {
-  color: #fde68a;
-  font-weight: 400;
-}
-
-.caption-line.assistant.layer-deep {
-  color: #f8fafc;
-  font-weight: 500;
-}
-
-.disclosure-bar {
-  flex-shrink: 0;
-  padding: 5px 14px 2px;
-  text-align: center;
-  font-size: 0.66rem;
-  line-height: 1.3;
-  color: #64748b;
-  letter-spacing: 0.01em;
+/* Two-line karaoke caption bar at bottom, above the docked legal notice */
+.captions-bar {
+  flex: 0 0 auto;
+  padding: 6px 0 calc(max(10px, env(safe-area-inset-bottom)) + 36px);
 }
 
 /* First-visit full-screen Tap to start overlay */
@@ -406,7 +398,10 @@
 
 /* Visible microphone problem with a tap-to-retry (errors must not hide in the DEV sheet). */
 .mic-error {
-  margin: 0 20px;
+  flex-shrink: 0;
+  align-self: center;
+  z-index: 9;
+  margin: 4px 16px 6px;
   padding: 10px 14px;
   border: 0;
   border-radius: 14px;
@@ -416,4 +411,5 @@
   font-size: 0.82rem;
   line-height: 1.35;
   text-align: center;
+  cursor: pointer;
 }

@@ -2,7 +2,9 @@ import { computed, inject, Injectable, OnDestroy, signal } from '@angular/core';
 import type { MicVAD } from '@ricky0123/vad-web';
 import {
   AssistantMode,
-  CaptionEntry,
+  CaptionStripState,
+  CaptionWord,
+  IntroPhase,
   ReadyMessage,
   ServerMessage,
   StageCard,
@@ -12,8 +14,18 @@ import { arrayBufferToBase64, encodeWav16kMono } from '../utils/audio-wav';
 import { AudioPlaybackService } from './audio-playback.service';
 
 const MODE_STORAGE_KEY = 'css_voice_demo_mode';
-const MAX_CAPTION_LINES = 20;
 const MIN_UTTERANCE_SAMPLES = 4800; // 300 ms at 16 kHz
+const FALLBACK_INTRO_TEXT =
+  'Sie sprechen mit einem KI-Assistenten der CSS, nicht mit einem Menschen. Allgemeine Informationen, keine verbindliche Auskunft.';
+const INTRO_FALLBACK_TIMEOUT_MS = 3000;
+const INTRO_NO_AUDIO_DURATION_MS = 5000;
+const RENDERABLE_CARD_TYPES = new Set([
+  'cost_split',
+  'progress',
+  'key_facts',
+  'flow',
+  'sources',
+]);
 
 @Injectable({ providedIn: 'root' })
 export class VoiceSessionService implements OnDestroy {
@@ -30,8 +42,21 @@ export class VoiceSessionService implements OnDestroy {
   readonly lastError = signal<string | null>(null);
 
   readonly cards = signal<StageCard[]>([]);
+  readonly visibleCards = computed(() =>
+    this.cards().filter((c) => RENDERABLE_CARD_TYPES.has(c.type))
+  );
   readonly statusText = signal<string | null>(null);
-  readonly captions = signal<CaptionEntry[]>([]);
+  readonly captionState = signal<CaptionStripState>({
+    resetKey: 0,
+    role: 'empty',
+    userText: '',
+    words: [],
+    activeWordId: null,
+  });
+
+  readonly introPhase = signal<IntroPhase>('idle');
+  readonly introText = signal<string>('');
+  readonly isIntroActive = signal(false);
 
   readonly isUserSpeaking = signal(false);
   readonly isThinking = signal(false);
@@ -49,7 +74,7 @@ export class VoiceSessionService implements OnDestroy {
     return 'idle';
   });
 
-  readonly hasCards = computed(() => this.cards().length > 0);
+  readonly hasCards = computed(() => this.visibleCards().length > 0);
 
   private ws: WebSocket | null = null;
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
@@ -58,18 +83,32 @@ export class VoiceSessionService implements OnDestroy {
   private vad: MicVAD | null = null;
   private micLevelSmoothed = 0;
 
+  private helloSent = false;
+  private introStarted = false;
+  private introFallbackTimer: ReturnType<typeof setTimeout> | null = null;
+  private pendingIntro: { text: string; audio: string | null } | null = null;
+  private utteranceStartedDuringIntro = false;
+
   private turnCounter = 0;
   private activeTurn: number | null = null;
   private serverDoneForTurn = true;
   private cardsTurn: number | null = null;
   private typedCaptionTurn: number | null = null;
-  private captionIdSeq = 0;
+
+  private captionResetSeq = 0;
+  private captionWordIdSeq = 0;
+  private assistantCaptionTurn: number | null = null;
+  private wordTimers: ReturnType<typeof setTimeout>[] = [];
+  private pendingChunkWords: { word: CaptionWord; turn: number }[] = [];
 
   constructor() {
     this.playback.onQueueIdle(() => {
       if (this.serverDoneForTurn) {
         this.isThinking.set(false);
       }
+    });
+    this.playback.onStop(() => {
+      this.clearWordTimers(false);
     });
   }
 
@@ -110,6 +149,7 @@ export class VoiceSessionService implements OnDestroy {
     } finally {
       this.started.set(true);
       this.starting.set(false);
+      this.flushPendingIntro();
     }
   }
 
@@ -175,7 +215,10 @@ export class VoiceSessionService implements OnDestroy {
       this.started.set(true);
     }
 
-    if (this.isTurnRunning()) {
+    if (this.isIntroActive()) {
+      this.playback.stopAll();
+      this.finishIntro();
+    } else if (this.isTurnRunning()) {
       this.triggerBargeIn();
     }
 
@@ -183,21 +226,26 @@ export class VoiceSessionService implements OnDestroy {
     this.activeTurn = turn;
     this.serverDoneForTurn = false;
     this.typedCaptionTurn = turn;
+    this.cards.set([]);
+    this.cardsTurn = null;
     this.statusText.set(null);
     this.isThinking.set(true);
 
-    this.appendCaption({ role: 'user', text });
+    this.setUserCaption(text);
     this.sendJson({ type: 'text', turn, text });
   }
 
   resetConversation(): void {
     this.playback.stopAll();
+    if (this.isIntroActive()) {
+      this.finishIntro();
+    }
     this.activeTurn = null;
     this.serverDoneForTurn = true;
     this.cardsTurn = null;
     this.typedCaptionTurn = null;
     this.cards.set([]);
-    this.captions.set([]);
+    this.clearCaptions();
     this.statusText.set(null);
     this.isThinking.set(false);
     this.lastError.set(null);
@@ -206,6 +254,8 @@ export class VoiceSessionService implements OnDestroy {
 
   ngOnDestroy(): void {
     this.shouldReconnect = false;
+    this.clearIntroFallbackTimer();
+    this.clearWordTimers(false);
     if (this.reconnectTimer !== null) {
       clearTimeout(this.reconnectTimer);
       this.reconnectTimer = null;
@@ -277,7 +327,7 @@ export class VoiceSessionService implements OnDestroy {
       getStream: getMicStream,
       resumeStream: getMicStream,
       onFrameProcessed: (_probs, frame) => {
-        if (this.muted()) {
+        if (this.muted() || this.isIntroActive()) {
           this.micLevelSmoothed = 0;
           return;
         }
@@ -293,6 +343,11 @@ export class VoiceSessionService implements OnDestroy {
         if (this.muted()) {
           return;
         }
+        if (this.isIntroActive()) {
+          this.utteranceStartedDuringIntro = true;
+          return;
+        }
+        this.utteranceStartedDuringIntro = false;
         // Only show listening immediately when assistant isn't actively talking/working.
         // While assistant is speaking or running, wait for confirmed onSpeechRealStart
         // to avoid loudspeaker self-interruption.
@@ -304,17 +359,24 @@ export class VoiceSessionService implements OnDestroy {
         if (this.muted()) {
           return;
         }
+        if (this.isIntroActive() || this.utteranceStartedDuringIntro) {
+          this.utteranceStartedDuringIntro = true;
+          return;
+        }
         this.isUserSpeaking.set(true);
         if (this.isTurnRunning()) {
           this.triggerBargeIn();
         }
       },
       onVADMisfire: () => {
+        this.utteranceStartedDuringIntro = false;
         this.isUserSpeaking.set(false);
       },
       onSpeechEnd: (audio: Float32Array) => {
         this.isUserSpeaking.set(false);
-        if (this.muted()) {
+        const startedDuringIntro = this.utteranceStartedDuringIntro;
+        this.utteranceStartedDuringIntro = false;
+        if (this.muted() || this.isIntroActive() || startedDuringIntro) {
           return;
         }
         if (audio.length < MIN_UTTERANCE_SAMPLES) {
@@ -355,6 +417,8 @@ export class VoiceSessionService implements OnDestroy {
     this.activeTurn = turn;
     this.serverDoneForTurn = false;
     this.typedCaptionTurn = null;
+    this.cards.set([]);
+    this.cardsTurn = null;
     this.statusText.set(null);
     this.isThinking.set(true);
 
@@ -391,6 +455,11 @@ export class VoiceSessionService implements OnDestroy {
         }
         this.connected.set(true);
         this.sendJson({ type: 'config', mode: this.mode() });
+        if (!this.helloSent) {
+          this.helloSent = true;
+          this.sendJson({ type: 'hello' });
+          this.scheduleIntroFallback();
+        }
         this.flushClientLog();
       };
 
@@ -482,6 +551,11 @@ export class VoiceSessionService implements OnDestroy {
       return;
     }
 
+    if (msg.type === 'intro') {
+      this.handleIntroMessage(msg.text, msg.audio ?? null);
+      return;
+    }
+
     if (msg.type === 'error') {
       if (msg.turn !== null && msg.turn !== this.activeTurn) {
         return;
@@ -512,7 +586,7 @@ export class VoiceSessionService implements OnDestroy {
           // Already displayed when user submitted typed text; avoid duplicate
           this.typedCaptionTurn = null;
         } else {
-          this.appendCaption({ role: 'user', text });
+          this.setUserCaption(text);
         }
         break;
       }
@@ -526,23 +600,25 @@ export class VoiceSessionService implements OnDestroy {
       case 'say': {
         const turnAtEnqueue = msg.turn;
         const text = (msg.text || '').trim();
+        const layer = msg.layer;
         if (!text && !msg.audio) {
           break;
         }
         this.playback.enqueue({
           text,
-          layer: msg.layer,
+          layer,
           audioBase64: msg.audio ?? null,
-          onStart: () => {
+          onStart: (durationSec) => {
             if (this.activeTurn !== turnAtEnqueue) {
               return;
             }
             if (text) {
-              this.appendCaption({
-                role: 'assistant',
-                text,
-                layer: msg.layer,
-              });
+              this.startAssistantChunkKaraoke(turnAtEnqueue, text, layer, durationSec);
+            }
+          },
+          onEnd: () => {
+            if (this.activeTurn === turnAtEnqueue && this.assistantCaptionTurn === turnAtEnqueue) {
+              this.clearWordTimers(true);
             }
           },
         });
@@ -571,18 +647,193 @@ export class VoiceSessionService implements OnDestroy {
     }
   }
 
-  private appendCaption(entry: Omit<CaptionEntry, 'id'>): void {
-    const next: CaptionEntry = {
-      id: ++this.captionIdSeq,
-      ...entry,
-    };
-    this.captions.update((list) => {
-      const updated = [...list, next];
-      if (updated.length > MAX_CAPTION_LINES) {
-        return updated.slice(updated.length - MAX_CAPTION_LINES);
+  private scheduleIntroFallback(): void {
+    this.clearIntroFallbackTimer();
+    this.introFallbackTimer = setTimeout(() => {
+      this.introFallbackTimer = null;
+      if (!this.introStarted && !this.pendingIntro) {
+        this.handleIntroMessage(FALLBACK_INTRO_TEXT, null);
       }
-      return updated;
+    }, INTRO_FALLBACK_TIMEOUT_MS);
+  }
+
+  private clearIntroFallbackTimer(): void {
+    if (this.introFallbackTimer !== null) {
+      clearTimeout(this.introFallbackTimer);
+      this.introFallbackTimer = null;
+    }
+  }
+
+  private handleIntroMessage(rawText: string, audio: string | null): void {
+    if (this.introStarted || this.pendingIntro !== null) {
+      return;
+    }
+    this.clearIntroFallbackTimer();
+    const text = (rawText || '').trim() || FALLBACK_INTRO_TEXT;
+    if (!this.started()) {
+      this.pendingIntro = { text, audio };
+      return;
+    }
+    this.beginIntro(text, audio);
+  }
+
+  private flushPendingIntro(): void {
+    if (!this.pendingIntro || this.introStarted) {
+      return;
+    }
+    const { text, audio } = this.pendingIntro;
+    this.pendingIntro = null;
+    this.beginIntro(text, audio);
+  }
+
+  private beginIntro(text: string, audioBase64: string | null): void {
+    if (this.introStarted) {
+      return;
+    }
+    this.introStarted = true;
+    this.clearIntroFallbackTimer();
+    this.introText.set(text);
+    this.introPhase.set('centered');
+    this.isIntroActive.set(true);
+    if (this.isUserSpeaking()) {
+      this.utteranceStartedDuringIntro = true;
+      this.isUserSpeaking.set(false);
+    }
+
+    this.playback.enqueue({
+      text,
+      audioBase64,
+      noAudioDurationMs: INTRO_NO_AUDIO_DURATION_MS,
+      onStart: () => {
+        // Caption strip stays empty during the intro
+      },
+      onEnd: () => {
+        this.finishIntro();
+      },
     });
+  }
+
+  private finishIntro(): void {
+    this.isIntroActive.set(false);
+    if (this.introPhase() === 'centered') {
+      this.introPhase.set('docked');
+    }
+  }
+
+  private setUserCaption(text: string): void {
+    this.clearWordTimers(false);
+    this.assistantCaptionTurn = null;
+    this.captionState.set({
+      resetKey: ++this.captionResetSeq,
+      role: 'user',
+      userText: text,
+      words: [],
+      activeWordId: null,
+    });
+  }
+
+  private clearCaptions(): void {
+    this.clearWordTimers(false);
+    this.assistantCaptionTurn = null;
+    this.captionState.set({
+      resetKey: ++this.captionResetSeq,
+      role: 'empty',
+      userText: '',
+      words: [],
+      activeWordId: null,
+    });
+  }
+
+  private startAssistantChunkKaraoke(
+    turn: number,
+    text: string,
+    layer: string | undefined,
+    durationSec: number | null
+  ): void {
+    // Flush any remaining words from an earlier chunk of the same turn
+    this.clearWordTimers(this.assistantCaptionTurn === turn);
+
+    const rawWords = text.split(/\s+/).filter(Boolean);
+    if (rawWords.length === 0) {
+      return;
+    }
+
+    if (this.assistantCaptionTurn !== turn) {
+      this.assistantCaptionTurn = turn;
+      this.captionState.set({
+        resetKey: ++this.captionResetSeq,
+        role: 'assistant',
+        userText: '',
+        words: [],
+        activeWordId: null,
+      });
+    }
+
+    const wordObjs: CaptionWord[] = rawWords.map((w) => ({
+      id: ++this.captionWordIdSeq,
+      text: w,
+      layer,
+    }));
+
+    const totalMs =
+      durationSec !== null && durationSec > 0
+        ? durationSec * 1000
+        : Math.max(400, text.length * 60);
+
+    const weights = wordObjs.map((w) => w.text.length + 1);
+    const totalWeight = weights.reduce((acc, v) => acc + v, 0) || 1;
+
+    // Show first word immediately
+    this.revealAssistantWord(wordObjs[0]);
+
+    let cumWeight = weights[0];
+    for (let i = 1; i < wordObjs.length; i++) {
+      const word = wordObjs[i];
+      const delayMs = Math.round((cumWeight / totalWeight) * totalMs);
+      cumWeight += weights[i];
+
+      this.pendingChunkWords.push({ word, turn });
+      const timer = setTimeout(() => {
+        this.wordTimers = this.wordTimers.filter((t) => t !== timer);
+        this.pendingChunkWords = this.pendingChunkWords.filter((p) => p.word.id !== word.id);
+        if (this.activeTurn !== turn || this.assistantCaptionTurn !== turn) {
+          return;
+        }
+        this.revealAssistantWord(word);
+      }, delayMs);
+      this.wordTimers.push(timer);
+    }
+  }
+
+  private revealAssistantWord(word: CaptionWord): void {
+    this.captionState.update((state) => ({
+      ...state,
+      role: 'assistant',
+      words: [...state.words, word],
+      activeWordId: word.id,
+    }));
+  }
+
+  private clearWordTimers(flushRemaining: boolean): void {
+    for (const t of this.wordTimers) {
+      clearTimeout(t);
+    }
+    this.wordTimers = [];
+
+    if (flushRemaining && this.pendingChunkWords.length > 0) {
+      const toFlush = this.pendingChunkWords.filter(
+        (p) => p.turn === this.activeTurn && p.turn === this.assistantCaptionTurn
+      );
+      if (toFlush.length > 0) {
+        this.captionState.update((state) => ({
+          ...state,
+          role: 'assistant',
+          words: [...state.words, ...toFlush.map((p) => p.word)],
+          activeWordId: toFlush[toFlush.length - 1].word.id,
+        }));
+      }
+    }
+    this.pendingChunkWords = [];
   }
 
   private loadSavedMode(): AssistantMode {

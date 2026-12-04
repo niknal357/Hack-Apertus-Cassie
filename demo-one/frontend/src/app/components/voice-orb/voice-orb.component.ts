@@ -26,24 +26,19 @@ import { VoiceOrbState } from '../../models/protocol';
   `,
   styles: [
     `
-      /* The visible circle is 54% of this box: 61.7% of the phone width makes the circle
-         exactly the middle one of three vertical stripes (shell is capped at 430px). */
+      :host {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
       .orb-wrap {
-        width: min(61.7vw, 265px);
-        height: min(61.7vw, 265px);
+        width: 100%;
+        height: 100%;
         position: relative;
         display: flex;
         align-items: center;
         justify-content: center;
-        transition:
-          width 380ms cubic-bezier(0.22, 1, 0.36, 1),
-          height 380ms cubic-bezier(0.22, 1, 0.36, 1);
-        flex-shrink: 0;
-      }
-
-      .orb-wrap.compact {
-        width: 68px;
-        height: 68px;
       }
 
       .orb-canvas {

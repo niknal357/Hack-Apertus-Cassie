@@ -1,7 +1,8 @@
-import { Component, computed, effect, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { IonApp, IonIcon, IonSpinner } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { micOffOutline, micOutline, optionsOutline, radioButtonOnOutline } from 'ionicons/icons';
+import { CaptionStripComponent } from './components/caption-strip/caption-strip.component';
 import { DevSheetComponent } from './components/dev-sheet/dev-sheet.component';
 import { StageCardHostComponent } from './components/stage-card-host/stage-card-host.component';
 import { VoiceOrbComponent } from './components/voice-orb/voice-orb.component';
@@ -16,6 +17,7 @@ import { VoiceSessionService } from './services/voice-session.service';
     IonSpinner,
     VoiceOrbComponent,
     StageCardHostComponent,
+    CaptionStripComponent,
     DevSheetComponent,
   ],
   templateUrl: './app.html',
@@ -24,8 +26,6 @@ import { VoiceSessionService } from './services/voice-session.service';
 export class App {
   readonly session = inject(VoiceSessionService);
   readonly devOpen = signal(false);
-
-  private readonly captionsListRef = viewChild<ElementRef<HTMLDivElement>>('captionsList');
 
   readonly modeLabel = computed(() => (this.session.mode() === 'apertus' ? 'Apertus' : 'Claude'));
 
@@ -49,16 +49,6 @@ export class App {
 
   constructor() {
     addIcons({ micOutline, micOffOutline, optionsOutline, radioButtonOnOutline });
-
-    effect(() => {
-      const list = this.session.captions();
-      const el = this.captionsListRef()?.nativeElement;
-      if (el && list.length >= 0) {
-        requestAnimationFrame(() => {
-          el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
-        });
-      }
-    });
   }
 
   onTapStart(): void {

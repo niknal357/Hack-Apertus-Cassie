@@ -2,6 +2,18 @@ export type AssistantMode = 'claude' | 'apertus';
 
 export type VoiceOrbState = 'idle' | 'listening' | 'thinking' | 'speaking';
 
+export interface HelloMessage {
+  type: 'hello';
+}
+
+export interface IntroMessage {
+  type: 'intro';
+  text: string;
+  audio: string | null;
+}
+
+export type IntroPhase = 'idle' | 'centered' | 'docked';
+
 export interface ReadyModeInfo {
   fast?: string;
   deep?: string;
@@ -115,6 +127,19 @@ export interface SourceItem {
   snippet?: string;
 }
 
+export interface FlowNode {
+  label: string;
+  value: string;
+  kind?: 'franchise' | 'copay' | 'insurer' | 'other' | string;
+}
+
+export interface FlowCard {
+  type: 'flow';
+  title?: string;
+  nodes: FlowNode[];
+  [key: string]: unknown;
+}
+
 export interface SourcesCard {
   type: 'sources';
   title?: string;
@@ -133,6 +158,7 @@ export type StageCard =
   | CostSplitCard
   | ProgressCard
   | KeyFactsCard
+  | FlowCard
   | StepsCard
   | ComparisonCard
   | InfoCard
@@ -159,12 +185,27 @@ export interface ErrorMessage {
 
 export type ServerMessage =
   | ReadyMessage
+  | IntroMessage
   | TranscriptMessage
   | StatusMessage
   | SayMessage
   | UiMessage
   | DoneMessage
   | ErrorMessage;
+
+export interface CaptionWord {
+  id: number;
+  text: string;
+  layer?: 'fast' | 'deep' | string;
+}
+
+export interface CaptionStripState {
+  resetKey: number;
+  role: 'empty' | 'user' | 'assistant';
+  userText: string;
+  words: CaptionWord[];
+  activeWordId: number | null;
+}
 
 export interface CaptionEntry {
   id: number;
