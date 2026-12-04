@@ -1,0 +1,18 @@
+# Python 3.12, Apple Silicon (MLX). Install into ~/apertus-data/.venv:
+#   uv venv ~/apertus-data/.venv && uv pip install --python ~/apertus-data/.venv/bin/python -r translation/requirements.txt
+mlx-lm==0.32.2          # Apertus v1.1 inference + LoRA training (Metal)
+piper-tts==1.9.0        # Piper SwissDial dialect voices (ONNX)
+onnxruntime==1.32.0
+sacrebleu==2.6.0        # chrF++ / BLEU
+scikit-learn==1.9.1     # dialect-ID classifier
+joblib==1.6.0
+rank-bm25==0.2.2        # few-shot example retrieval
+pandas==3.1.2
+pyarrow==26.0.1
+pytest==9.2.0
+openai==3.63.0          # 70B streaming client (bench apertus)
+python-dotenv==1.2.4    # reads the repo-root .env (bench)
+soundfile==0.14.0       # WAV loading in the Whisper bench
+# Only for the Whisper part of the latency bench:
+torch==2.15.0
+transformers==5.26.0

@@ -9,5 +9,7 @@ Our team's work on the **CSS challenge** at [Hack Apertus Basel](https://hackape
 | `harness/` | Apertus agent harness: OpenAI-compatible client, tool loop, hybrid retrieval, verified extraction, evals. Apache-2.0. |
 | `hackathon/partners/css/` | CSS brief and test data notes (from [HackApertus/basel-css](https://github.com/HackApertus/basel-css)), kickoff notes, official model rules, speech-recognition and speech-synthesis documentation. |
 | `hackathon/ideation/css/` | Ideation (two independent agents) and the synthesis/plan. |
+| `translation/` | **Swiss German dialect translator + dialect voice**: Apertus v1.1 1.5B/4B LoRA (Standard German ⇄ 8 dialects), synthetic data, eval, streaming runtime (chunker → translator → number guard → Piper). Start at [`translation/README.md`](translation/README.md). |
+| `hackathon/ideation/translation/` | Architecture decision for the translator (Astra + Neon proposals, synthesis). |
 
 Environment variables: `LLM_NAME`, `LLM_BASE_URL`, `LLM_API_KEY` (see `harness/README.md` for routes).
