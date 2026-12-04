@@ -62,10 +62,18 @@ export const FIGURE_REACH = 1.7;
 export const FIGURE_BUDGET = 560;
 /**
  * The caption with no line break inside an amount: "CHF 1’000" and "10 %" stay on one
- * line, as in print. Normal spaces after "CHF" and before "%" become non-breaking ones.
+ * line, as in print, and French punctuation never starts a line. Normal spaces after "CHF",
+ * before "%", inside « » and before : ; ? ! become non-breaking ones.
  */
 export function keepTogether(text: string): string {
-  return text.replace(/\b(CHF|Fr\.) (?=[\d’'.,-])/g, '$1\u00a0').replace(/(\d) %/g, '$1\u00a0%');
+  return (
+    text
+      .replace(/\b(CHF|Fr\.) (?=[\d’'.,-])/g, '$1\u00a0')
+      .replace(/(\d) %/g, '$1\u00a0%')
+      // French spacing: no line break inside « … » or before : ; ? !
+      .replace(/« /g, '«\u202f')
+      .replace(/ ([»:;?!])/g, '\u202f$1')
+  );
 }
 
 /** Top edge of the caption. */
@@ -184,9 +192,16 @@ function drawMark(ink: Ink, mark: FigureMark, x: number, y: number, size: number
       ink.stroke([x - r * 0.8, y - r * 0.8, x + r * 0.8, y + r * 0.8], weight);
       ink.stroke([x - r * 0.8, y + r * 0.8, x + r * 0.8, y - r * 0.8], weight);
       break;
-    case 'partly':
-      ink.stroke([x - r, y, x + r, y], weight);
+    case 'partly': {
+      // A half-filled disc, not a minus: a minus reads as "no" or "less".
+      const half: number[] = [];
+      for (let i = 0; i <= 16; i++) {
+        const angle = Math.PI / 2 + (Math.PI * i) / 16;
+        half.push(x + Math.cos(angle) * r * 1.6, y + Math.sin(angle) * r * 1.6);
+      }
+      ink.shape([half]);
       break;
+    }
     case 'question':
       drawText(ink, '?', x, y, size * 0.55, size * 0.59, beat + 0.08, 0.12);
       break;

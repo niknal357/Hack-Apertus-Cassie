@@ -347,6 +347,10 @@ test('figures: an amount in a caption is never split over two lines', () => {
   assert.equal(keepTogether('CHF 15 par jour'), 'CHF\u00a015 par jour');
   assert.equal(keepTogether('Die CHF sind'), 'Die CHF sind');
   assert.equal(
+    keepTogether('Rubrique « Documents » : ici ?'),
+    'Rubrique «\u202fDocuments\u202f»\u202f: ici\u202f?',
+  );
+  assert.equal(
     figureFromCue({ kind: 'icon', name: 'home', caption: 'Beispiel: CHF 300' }).caption,
     'Beispiel: CHF\u00a0300',
   );
