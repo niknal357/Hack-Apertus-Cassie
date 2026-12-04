@@ -1,9 +1,12 @@
 import { type FaqEntry, type ExampleLocale, type StoryStep, localized } from './types';
 
 function billExample(l: ExampleLocale): StoryStep[] {
-  const parts = [{ value: 300 }, { value: 70 }, { value: 630 }];
+  const parts = [
+    { value: 300, label: 'CHF 300' },
+    { value: 70, label: 'CHF 70' },
+    { value: 630, label: 'CHF 630' },
+  ];
   const you = localized('Sie', 'Vous', 'Lei', 'You')[l];
-  const insurer = localized('Versicherung', 'Assureur', 'Assicuratore', 'Insurer')[l];
   return [
     {
       seconds: 4,
@@ -53,7 +56,7 @@ function billExample(l: ExampleLocale): StoryStep[] {
         kind: 'row',
         items: [
           { icon: 'wallet', amount: 'CHF 370', label: you },
-          { icon: 'insurance', amount: 'CHF 630', label: insurer },
+          { icon: 'insurance', amount: 'CHF 630', label: 'CSS' },
         ],
         caption: localized(
           'Ihr Anteil beträgt CHF 370. Die Versicherung übernimmt CHF 630.',
@@ -71,13 +74,14 @@ function usualShare(l: ExampleLocale): StoryStep[] {
     {
       seconds: 5,
       cue: {
-        kind: 'icon',
-        name: 'wallet',
+        kind: 'amount',
+        icon: 'wallet',
+        text: 'CHF 300',
         caption: localized(
-          'Zuerst zahlen Sie gedeckte Behandlungskosten bis zur Höhe Ihrer Jahresfranchise.',
-          'Vous payez d’abord les soins couverts jusqu’à concurrence de votre franchise annuelle.',
-          'All’inizio paga le cure coperte fino a raggiungere la franchigia annuale.',
-          'First, you pay for covered care until you reach your annual deductible.',
+          'Zuerst zahlen Sie die Franchise. Für Erwachsene beträgt sie im Standardfall CHF 300.',
+          'Vous payez d’abord la franchise. La franchise ordinaire d’un adulte est de CHF 300.',
+          'Prima paga la franchigia. Quella ordinaria per un adulto è di CHF 300.',
+          'You pay the deductible first. The standard adult deductible is CHF 300.',
         )[l],
       },
     },
@@ -105,7 +109,7 @@ function usualShare(l: ExampleLocale): StoryStep[] {
           {
             icon: 'insurance',
             amount: 'CHF 90',
-            label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l],
+            label: 'CSS',
           },
         ],
         caption: localized(
@@ -116,7 +120,40 @@ function usualShare(l: ExampleLocale): StoryStep[] {
         )[l],
       },
     },
+    {
+      seconds: 5,
+      cue: {
+        kind: 'meter',
+        value: 700,
+        max: 700,
+        centre: 'CHF 700',
+        caption: localized(
+          'Der übliche Selbstbehalt ist pro Jahr auf CHF 700 begrenzt, für Kinder auf CHF 350.',
+          'La quote-part ordinaire est limitée à CHF 700 par an pour un adulte et CHF 350 par enfant.',
+          'Il limite annuo dell’aliquota ordinaria è di CHF 700 per adulto e CHF 350 per bambino.',
+          'The yearly limit for standard co-payments is CHF 700 per adult and CHF 350 per child.',
+        )[l],
+      },
+    },
   ];
+}
+
+function siblingLimit(l: ExampleLocale): StoryStep {
+  return {
+    seconds: 6,
+    cue: {
+      kind: 'units',
+      icon: 'person',
+      total: 3,
+      active: 3,
+      caption: localized(
+        'Geschwister bei derselben Kasse, alle mit CHF 0 Franchise: zusammen höchstens CHF 1’000.',
+        'Frères et sœurs dans la même caisse, tous sans franchise : CHF 1’000 au plus en tout.',
+        'Fratelli e sorelle nella stessa cassa, tutti senza franchigia: massimo CHF 1’000 in tutto.',
+        'Siblings with the same insurer, all on zero deductibles, share a cap of CHF 1’000.',
+      )[l],
+    },
+  };
 }
 
 function annualLimit(l: ExampleLocale): StoryStep[] {
@@ -148,22 +185,25 @@ function annualLimit(l: ExampleLocale): StoryStep[] {
     {
       seconds: 5,
       cue: {
-        kind: 'amount',
-        icon: 'calculator',
-        text: 'CHF 1’000',
+        kind: 'split',
+        parts: [
+          { value: 300, label: 'CHF 300' },
+          { value: 700, label: 'CHF 700' },
+        ],
         caption: localized(
-          'Beispiel für Erwachsene: CHF 300 Franchise plus maximal CHF 700 üblicher Selbstbehalt.',
-          'Exemple adulte : CHF 300 de franchise plus CHF 700 au plus de quote-part ordinaire.',
-          'Esempio per un adulto: CHF 300 di franchigia più al massimo CHF 700 di aliquota ordinaria.',
-          'Adult example: CHF 300 deductible plus up to CHF 700 in standard co-payments.',
+          'Beispiel: CHF 300 Franchise plus bis zu CHF 700 Selbstbehalt ergeben höchstens CHF 1’000.',
+          'Exemple : CHF 300 de franchise et jusqu’à CHF 700 de quote-part, soit au plus CHF 1’000.',
+          'Esempio: CHF 300 di franchigia più fino a CHF 700 di aliquota, in tutto massimo CHF 1’000.',
+          'Example: CHF 300 deductible plus up to CHF 700 in standard co-payments, at most CHF 1’000.',
         )[l],
       },
     },
+    siblingLimit(l),
     {
       seconds: 5,
       cue: {
         kind: 'row',
-        items: [{ icon: 'bill' }, { icon: 'hospital' }],
+        items: [{ icon: 'price' }, { icon: 'hospital' }],
         caption: localized(
           'Prämien und allfällige Spitalbeiträge zahlen Sie separat.',
           'Les primes et les éventuelles contributions aux frais de séjour hospitalier s’ajoutent.',
@@ -177,7 +217,7 @@ function annualLimit(l: ExampleLocale): StoryStep[] {
       cue: {
         kind: 'icon',
         name: 'pharmacy',
-        mark: 'partly',
+        amount: '40%',
         caption: localized(
           'Der erhöhte Selbstbehalt auf manche Medikamente zählt nur teilweise zur Jahresgrenze.',
           'La quote-part majorée de certains médicaments ne compte qu’en partie pour le plafond.',
@@ -198,10 +238,10 @@ function hospitalContribution(l: ExampleLocale): StoryStep[] {
         icon: 'hospital',
         text: 'CHF 15',
         caption: localized(
-          'Bei einem stationären Aufenthalt zahlen Sie zusätzlich CHF 15 pro anrechenbaren Spitaltag.',
-          'En cas d’hospitalisation, vous payez en plus CHF 15 par journée de séjour facturable.',
-          'In caso di ricovero paga inoltre CHF 15 per ogni giorno di degenza conteggiato.',
-          'As an inpatient, you pay an extra CHF 15 for each chargeable day of your stay.',
+          'Bei einem Spitalaufenthalt mit Übernachtung zahlen Sie CHF 15 pro anrechenbaren Tag.',
+          'Pour un séjour avec nuitée à l’hôpital, comptez CHF 15 par jour facturable.',
+          'Per un ricovero con pernottamento si pagano CHF 15 per ogni giorno conteggiato.',
+          'For an overnight hospital stay, the contribution is CHF 15 per chargeable day.',
         )[l],
       },
     },
@@ -216,24 +256,33 @@ function hospitalContribution(l: ExampleLocale): StoryStep[] {
         ],
         span: [0, 1],
         caption: localized(
-          'Beispiel: Eintritt am Montag, Austritt am Mittwoch. Zwei Tage kosten zusammen CHF 30.',
-          'Exemple : entrée lundi, sortie mercredi. Les deux jours facturés coûtent CHF 30 au total.',
-          'Esempio: ricovero lunedì, dimissione mercoledì. I due giorni conteggiati costano CHF 30.',
-          'Example: admitted Monday, discharged Wednesday. Two chargeable days come to CHF 30.',
+          'Beispiel: Montag bis Mittwoch kostet CHF 30. Austrittstag und Urlaubstage zählen nicht.',
+          'Exemple : du lundi au mercredi, CHF 30. Le jour de sortie et les congés sont exclus.',
+          'Esempio: da lunedì a mercoledì, CHF 30. Il giorno di dimissione e i congedi sono esclusi.',
+          'Example: Monday to Wednesday costs CHF 30. Discharge and leave days carry no charge.',
         )[l],
       },
     },
     {
-      seconds: 4,
+      seconds: 5,
       cue: {
-        kind: 'icon',
-        name: 'calendar',
-        amount: 'CHF 0',
+        kind: 'layers',
+        layers: [
+          localized('Franchise', 'Franchise', 'Franchigia', 'Deductible')[l],
+          localized('Selbstbehalt', 'Quote-part', 'Aliquota percentuale', 'Co-payment')[l],
+          localized(
+            'Spitalbeitrag',
+            'Séjour hospitalier',
+            'Contributo ospedaliero',
+            'Hospital contribution',
+          )[l],
+        ],
+        highlight: 2,
         caption: localized(
-          'Am Austrittstag und an Urlaubstagen fällt der Beitrag weg.',
-          'Le jour de sortie et les jours de congé sont exempts de cette contribution.',
-          'Il giorno della dimissione e i giorni di congedo sono esenti dal contributo.',
-          'The day of discharge and days on leave are exempt from this charge.',
+          'Der Spitalbeitrag kommt zu Franchise und Selbstbehalt hinzu. Es gibt keine Jahresgrenze.',
+          'Ce montant s’ajoute à la franchise et à la quote-part, sans plafond annuel.',
+          'Il contributo si aggiunge alla franchigia e all’aliquota percentuale, senza limite annuo.',
+          'This charge has no annual cap. It is added to the deductible and co-payment.',
         )[l],
       },
     },
@@ -303,24 +352,31 @@ function medicineShare(l: ExampleLocale): StoryStep[] {
     {
       seconds: 6,
       cue: {
-        kind: 'row',
-        items: [
-          {
-            icon: 'wallet',
-            amount: 'CHF 40',
-            label: localized('Bezahlt', 'Payé', 'Pagato', 'Paid')[l],
-          },
-          {
-            icon: 'calendar',
-            amount: 'CHF 25',
-            label: localized('Angerechnet', 'Compté', 'Conteggiato', 'Counted')[l],
-          },
+        kind: 'split',
+        parts: [
+          { value: 25, label: 'CHF 25' },
+          { value: 15, label: 'CHF 15' },
         ],
+        highlight: 0,
         caption: localized(
-          'Beispiel bei CHF 100: Sie zahlen CHF 40. Davon zählen CHF 25 zur Jahresgrenze.',
-          'Exemple à CHF 100 : vous payez CHF 40, dont CHF 25 comptent pour le plafond annuel.',
-          'Esempio su CHF 100: paga CHF 40, di cui CHF 25 contano per il limite annuo.',
-          'CHF 100 example: you pay CHF 40. Of that, CHF 25 counts towards your annual cap.',
+          'Beispiel bei CHF 100: Von den CHF 40 Selbstbehalt zählen CHF 25 zur Jahresgrenze.',
+          'Exemple pour CHF 100 : sur les CHF 40 payés, CHF 25 comptent pour le plafond annuel.',
+          'Esempio su CHF 100: dei CHF 40 pagati, CHF 25 contano per il limite annuo.',
+          'CHF 100 example: of the CHF 40 you pay, CHF 25 counts towards the annual cap.',
+        )[l],
+      },
+    },
+    {
+      seconds: 5,
+      cue: {
+        kind: 'amount',
+        icon: 'pharmacy',
+        text: 'CHF 0',
+        caption: localized(
+          'Ist die Jahresgrenze erreicht, entfällt der Selbstbehalt auch für diese Medikamente.',
+          'Une fois le plafond annuel atteint, la quote-part est nulle aussi pour ces médicaments.',
+          'Raggiunto il limite annuo, l’aliquota percentuale si azzera anche per questi farmaci.',
+          'Once you reach the annual cap, even these medicines carry no further co-payment this year.',
         )[l],
       },
     },
@@ -407,7 +463,7 @@ function highestDeductible(l: ExampleLocale): StoryStep[] {
       seconds: 6,
       cue: {
         kind: 'row',
-        items: [{ icon: 'bill' }, { icon: 'hospital' }, { icon: 'pharmacy' }],
+        items: [{ icon: 'price' }, { icon: 'hospital' }, { icon: 'pharmacy' }],
         caption: localized(
           'Dazu kommen Prämien, allfällige Spitalbeiträge und Mehrkosten für bestimmte Medikamente.',
           'Ajoutez les primes, les contributions hospitalières et le surcoût de certains médicaments.',
@@ -425,7 +481,7 @@ function childShare(l: ExampleLocale): StoryStep[] {
       seconds: 5,
       cue: {
         kind: 'amount',
-        icon: 'family',
+        icon: 'wallet',
         text: 'CHF 0',
         caption: localized(
           'Kinder haben normalerweise keine Franchise. Eine Wahlfranchise ist möglich.',
@@ -472,10 +528,24 @@ function childShare(l: ExampleLocale): StoryStep[] {
         max: 350,
         centre: 'CHF 350',
         caption: localized(
-          'Der übliche Selbstbehalt ist pro Kind und Kalenderjahr auf CHF 350 begrenzt.',
-          'La quote-part ordinaire est plafonnée à CHF 350 par enfant et par année civile.',
-          'Il limite dell’aliquota ordinaria è di CHF 350 per bambino e per anno civile.',
-          'Standard co-payments are capped at CHF 350 per child per calendar year.',
+          'Für Kinder bis 18 Jahre beträgt der übliche Selbstbehalt höchstens CHF 350 pro Jahr.',
+          'Jusqu’à 18 ans, la quote-part ordinaire est limitée à CHF 350 par enfant et par an.',
+          'Fino a 18 anni il limite annuo dell’aliquota ordinaria è di CHF 350 per bambino.',
+          'For children up to age 18, standard co-payments are capped at CHF 350 per year.',
+        )[l],
+      },
+    },
+    siblingLimit(l),
+    {
+      seconds: 5,
+      cue: {
+        kind: 'icon',
+        name: 'chat',
+        caption: localized(
+          'Bei Wahlfranchisen gilt eine andere Familiengrenze. CSS erklärt Ihnen die Berechnung.',
+          'Avec des franchises à option, le plafond familial change. La CSS peut expliquer le calcul.',
+          'Con franchigie opzionali cambia il limite familiare. CSS può spiegarle il calcolo.',
+          'With optional deductibles, the family cap changes. CSS can explain how it is calculated.',
         )[l],
       },
     },
@@ -530,6 +600,19 @@ function treatmentYear(l: ExampleLocale): StoryStep[] {
         )[l],
       },
     },
+    {
+      seconds: 4,
+      cue: {
+        kind: 'icon',
+        name: 'document',
+        caption: localized(
+          'Prüfen Sie das Behandlungsdatum auf Ihrer Leistungsabrechnung.',
+          'Vérifiez la date des soins sur votre décompte de prestations.',
+          'Controlli la data della cura sul conteggio delle prestazioni.',
+          'Check the treatment date on your benefits statement.',
+        )[l],
+      },
+    },
   ];
 }
 
@@ -542,10 +625,10 @@ function runningTotal(l: ExampleLocale): StoryStep[] {
         icon: 'bill',
         text: '10%',
         caption: localized(
-          'Nach der Franchise fällt meist pro Rechnung ein Selbstbehalt von 10 % an.',
-          'Une fois la franchise atteinte, la quote-part est généralement de 10 % sur chaque facture.',
-          'Raggiunta la franchigia, su ogni fattura si paga di norma il 10 % di aliquota percentuale.',
-          'Once you meet your deductible, you usually pay a 10% co-payment on each covered bill.',
+          'Meist 10 % pro Rechnung nach der Franchise. Franchise und Höchstbetrag gelten pro Jahr.',
+          'Après la franchise, en général 10 % par facture. La franchise et le plafond sont annuels.',
+          'Dopo la franchigia, di solito paga il 10 % per fattura. Franchigia e limite sono annui.',
+          'Usually 10% per bill after the deductible. The deductible and cap apply per calendar year.',
         )[l],
       },
     },
@@ -572,10 +655,10 @@ function runningTotal(l: ExampleLocale): StoryStep[] {
         max: 700,
         centre: 'CHF 700',
         caption: localized(
-          'Bei der nächsten gedeckten Rechnung über CHF 300 zahlen Sie nur noch CHF 20.',
-          'Sur la facture couverte suivante de CHF 300, il ne reste que CHF 20 à payer.',
-          'Sulla successiva fattura coperta di CHF 300 restano da pagare solo CHF 20.',
-          'On the next covered bill of CHF 300, only CHF 20 remains to reach the cap.',
+          'Von der nächsten Rechnung über CHF 300 zahlen Sie noch CHF 20. So erreichen Sie CHF 700.',
+          'Sur la facture suivante de CHF 300, vous payez CHF 20 et atteignez le plafond de CHF 700.',
+          'Sulla fattura successiva di CHF 300 paga ancora CHF 20 e raggiunge il limite di CHF 700.',
+          'On the next covered CHF 300 bill, you pay just CHF 20 to reach the CHF 700 cap.',
         )[l],
       },
     },
@@ -603,7 +686,7 @@ function pharmacyBilling(l: ExampleLocale): StoryStep[] {
   } as const;
   const insurer = {
     icon: 'insurance',
-    label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l],
+    label: 'CSS',
   } as const;
   return [
     {
@@ -625,14 +708,13 @@ function pharmacyBilling(l: ExampleLocale): StoryStep[] {
       seconds: 5,
       cue: {
         kind: 'row',
-        items: [insurer, pharmacy],
-        arrows: true,
-        arrowLabels: ['CHF 100'],
+        items: [{ ...pharmacy, amount: 'CHF 100' }, insurer],
+        highlight: 0,
         caption: localized(
-          'Beispiel: Die Kasse bezahlt der Apotheke CHF 100 für ein gedecktes Medikament.',
-          'Exemple : la caisse verse CHF 100 à la pharmacie pour un médicament couvert.',
-          'Esempio: la cassa paga alla farmacia CHF 100 per un farmaco coperto.',
-          'Example: the insurer pays the pharmacy CHF 100 for a covered medicine.',
+          'Beispiel: Die CSS bezahlt der Apotheke CHF 100 für ein gedecktes Medikament.',
+          'Exemple : la CSS verse CHF 100 à la pharmacie pour un médicament couvert.',
+          'Esempio: la CSS paga alla farmacia CHF 100 per un farmaco coperto.',
+          'Example: CSS pays the pharmacy CHF 100 for a covered medicine.',
         )[l],
       },
     },
@@ -644,10 +726,10 @@ function pharmacyBilling(l: ExampleLocale): StoryStep[] {
         arrows: true,
         arrowLabels: ['CHF 10'],
         caption: localized(
-          'Nach der Franchise, vor der Jahresgrenze: Beim üblichen Satz zahlen Sie der Kasse CHF 10.',
-          'Franchise atteinte et plafond encore loin, vous devez la quote-part usuelle de CHF 10.',
-          'Dopo la franchigia e sotto il limite annuo, alla cassa spettano CHF 10 al tasso usuale.',
-          'After the deductible and below the cap, the usual 10% means you owe the insurer CHF 10.',
+          'Nach der Franchise und unter der Jahresgrenze zahlen Sie der CSS hier 10 %, also CHF 10.',
+          'Après la franchise et en dessous du plafond annuel, vous devez 10 % à la CSS, soit CHF 10.',
+          'Raggiunta la franchigia, sotto il limite annuo paga alla CSS il 10 %, ossia CHF 10.',
+          'With the deductible met and room below the annual cap, you owe CSS 10%, or CHF 10.',
         )[l],
       },
     },
