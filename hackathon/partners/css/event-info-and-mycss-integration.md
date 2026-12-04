@@ -94,7 +94,7 @@ We have no access to the myCSS code, APIs, Airlock or Kobil, and the brief says 
 
 ### Update, 4 Dec 2026 (afternoon): what was built
 The mockups now exist in [`src/mycss-mock/`](../../../src/mycss-mock/): the app start screen (Ionic) and the web login page (Angular), each with the third help entry and the shared `<css-voicebot>` element. Two points differ from the advice in this section, by team decision:
-- **The CSS logo is in the repository**, so the mockups match the real screens. It is marked as a CSS trademark outside the Apache licence in [`NOTICE.md`](../../../src/mycss-mock/NOTICE.md), the login page and the app start screen carry a visible "Design mockup · not a CSS service" badge (the full-screen voice agent does not, its legal and cookie panels are marked as sample text), every page is `noindex`, and the login fields are drawn shapes that cannot take input. **Still to do: get the CSS mentors' OK**, or swap the logo for a text label.
+- **The CSS logo is in the repository**, so the mockups match the real screens. It is marked as a CSS trademark outside the Apache licence in [`NOTICE.md`](../../../src/mycss-mock/NOTICE.md), the start page of the mockup site says it is a hackathon design mockup and not a CSS service (the mockup screens themselves carry no badge any more, by team decision), every page is `noindex`, and the login fields are drawn shapes that cannot take input. **Still to do: get the CSS mentors' OK**, or swap the logo for a text label.
 - **The web login layout was rebuilt** (one screen only, nothing behind it).
 
 The measured design values are in [`css-brand-style-guide.md`](css-brand-style-guide.md).
