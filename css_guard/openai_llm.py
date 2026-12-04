@@ -26,4 +26,8 @@ class OpenAICompatLLM:
         body = json.dumps({"model": model, "messages": messages, "stream": False, **opts}).encode()
         req = urllib.request.Request(self.base_url + "/chat/completions", data=body, method="POST",
                                      headers={"Authorization": f"Bearer {self._key}", "Content-Type": "application/json"})
-        return await asyncio.to_thread(lambda: json.loads(urllib.request.urlopen(req, timeout=self.timeout_s).read()))
+        def send() -> dict[str, Any]:
+            with urllib.request.urlopen(req, timeout=self.timeout_s) as r:
+                return json.loads(r.read())
+
+        return await asyncio.to_thread(send)

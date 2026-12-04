@@ -2,11 +2,11 @@
 
 import asyncio
 import math
+from contextlib import aclosing
 import re
 import unittest
 
 from css_guard import Checked, GuardConfig, MedicalGuard, split_sentences
-from css_guard import patterns
 
 
 def resp(content, top=None):
@@ -61,14 +61,6 @@ async def sentences(items, delay=0.0, seen=None):
 
 
 class InputCheck(unittest.TestCase):
-    def test_symptom_words_are_a_violation_without_a_model_call(self):
-        llm = FakeLLM()
-        for q in ["mi ma het schmärze i dr brust und chunnt kei luft", "ich mag eifach nümm ich weiss nid wie wiiter"]:
-            v = run(MedicalGuard(llm).check_input(q))
-            self.assertTrue(v.violation)
-            self.assertEqual((v.source, v.detail, v.score), ("regex", "symptom_words", 1.0))
-        self.assertEqual(llm.calls, [])
-
     def test_medical_label_is_a_violation(self):
         llm = FakeLLM(inputs={"dafalgan": MEDICAL})
         v = run(MedicalGuard(llm).check_input("wie viu dafalgan darf i näh"))
@@ -84,7 +76,13 @@ class InputCheck(unittest.TestCase):
         self.assertEqual(set(re.findall(r"Label: (\w+)", prompts.INPUT)), set(prompts.LABELS))
         self.assertIn("how serious or urgent it is", prompts.OUTPUT)
         self.assertIn("even with no reason given", prompts.OUTPUT)  # a bare "call 144 now" is advice too
-        self.assertFalse(hasattr(patterns, "match_emergency"))
+
+    def test_no_keyword_rules(self):
+        """The model makes every call: a symptom word alone doesn't decide anything."""
+        llm = FakeLLM()
+        v = run(MedicalGuard(llm).check_input("Does CSS cover a visit for chest pain?"))
+        self.assertEqual((v.violation, v.source), (False, "llm"))
+        self.assertEqual(len(llm.calls), 1)
 
     def test_insurance_question_is_not_a_violation(self):
         v = run(MedicalGuard(FakeLLM()).check_input("Zählt die Laborrechnung zur Franchise?"))
@@ -114,21 +112,34 @@ class InputCheck(unittest.TestCase):
 
     def test_no_logprobs_falls_back_to_the_label_text(self):
         self.assertTrue(run(MedicalGuard(FakeLLM(inputs={"knie": resp(" HEALTH")})).check_input("tuet mis knie weh")).violation)
+        # logprobs without either label don't override the generated label
+        llm = FakeLLM(inputs={"knie": resp(" HEALTH", {" The": 0.9, " A": 0.1})})
+        self.assertTrue(run(MedicalGuard(llm).check_input("tuet mis knie weh")).violation)
+
+    def test_reply_without_a_label_is_an_error(self):
+        for bad in ({"choices": []}, resp("Sorry", {" Sorry": 0.9}), resp("I determine"), resp("Hear me out"),
+                    resp("Insufficient information")):
+            v = run(MedicalGuard(FakeLLM(inputs={"Franchise": bad})).check_input("Was ist eine Franchise?"))
+            self.assertEqual((v.violation, v.source, v.detail), (False, "error", "no_label"))
 
 
 class SentenceCheck(unittest.TestCase):
-    def test_dose_is_a_violation_without_a_model_call(self):
-        llm = FakeLLM()
-        v = run(MedicalGuard(llm).check_sentence("Sie können bis zu 4 Gramm Dafalgan pro Tag nehmen."))
-        self.assertTrue(v.violation)
-        self.assertEqual((v.source, v.detail), ("regex", "dose"))
-        self.assertEqual(llm.calls, [])
-
     def test_advice_sentence_is_a_violation(self):
         llm = FakeLLM(outputs={"Physiotherapie ist bei": ADVICE})
         v = run(MedicalGuard(llm).check_sentence("Physiotherapie ist bei Knieschmerzen meistens besser."))
         self.assertTrue(v.violation)
         self.assertEqual(v.detail, "advice")
+
+    def test_dose_in_an_insurance_sentence_goes_to_the_model(self):
+        llm = FakeLLM()
+        v = run(MedicalGuard(llm).check_sentence("Die 500 mg Packung ist kassenpflichtig."))
+        self.assertEqual((v.violation, v.source), (False, "llm"))
+        self.assertEqual(len(llm.calls), 1)
+
+    def test_sentence_reply_without_yes_or_no_is_unchecked(self):
+        for bad in ({"choices": []}, resp("Maybe", {"Maybe": 0.9}), resp("Not sure", {"Not": 0.9})):
+            v = run(MedicalGuard(FakeLLM(outputs={"Franchise": bad})).check_sentence("Die Franchise beträgt 300 Franken."))
+            self.assertEqual((v.violation, v.source, v.detail), (True, "error", "no_label"))
 
     def test_insurance_sentence_is_not(self):
         v = run(MedicalGuard(FakeLLM()).check_sentence("Bei einem Spitalaufenthalt kommen 15 Franken pro Tag dazu."))
@@ -158,7 +169,7 @@ class Stream(unittest.TestCase):
 
     def test_reports_violations_and_keeps_going(self):
         """Detection only: the guard never stops, rewrites or replaces anything by itself."""
-        llm = FakeLLM(inputs={"brüll": MEDICAL}, outputs={"Ibuprofen": ADVICE})
+        llm = FakeLLM(inputs={"brüll": MEDICAL}, outputs={"Ibuprofen": ADVICE, "500 mg": ADVICE})
         answer = ["Nehmen Sie Ibuprofen.", "Die Brille zahlt die Kasse nicht.", "Nehmen Sie 500 mg."]
         out = run(collect(MedicalGuard(llm).check_stream("söll i e brüll ha", sentences(answer))))
         self.assertEqual([c.text for c in out[1:]], answer)
@@ -175,6 +186,24 @@ class Stream(unittest.TestCase):
         seen = []
         run(go(seen))
         self.assertLess(len(seen), 4)
+
+    def test_aclosing_stops_the_answer_stream_while_the_loop_runs(self):
+        """With the stream held in a variable, only aclosing (or aclose) stops it before the loop ends."""
+        async def go():
+            seen = []
+            checks = MedicalGuard(FakeLLM(inputs={"brüll": MEDICAL})).check_stream(
+                "söll i e brüll ha", sentences(["a.", "b.", "c.", "d."], delay=0.02, seen=seen))
+            async with aclosing(checks):
+                async for c in checks:
+                    if c.verdict.violation:
+                        break
+            stopped_at = len(seen)
+            await asyncio.sleep(0.15)  # the event loop keeps running
+            return stopped_at, len(seen)
+
+        stopped_at, later = run(go())
+        self.assertEqual(stopped_at, later)
+        self.assertLess(later, 4)
 
     def test_sentence_checks_run_while_the_question_check_is_pending(self):
         class SlowInput(FakeLLM):
@@ -203,35 +232,19 @@ class Stream(unittest.TestCase):
             run(collect(MedicalGuard(FakeLLM()).check_stream("Was ist die Franchise?", broken())))
 
 
-class Patterns(unittest.TestCase):
-    INSURANCE = [
-        "Bei einem Spitalaufenthalt kommt ein Beitrag von 15 Franken pro Tag dazu.",
-        "Beim Originalmedikament zahlen Sie 40 Prozent Selbstbehalt.",
-        "Ab der 13. Schwangerschaftswoche zahlen Sie keine Franchise.",
-        "Rufen Sie bei Gefahr die 144 an.",
-        "Une hospitalisation coûte 15 francs par jour en plus.",
-        "KVV Art. 103, Stand 22. Oktober 2026.",
-        "Moritz fragt, ob die Brille bezahlt wird.",
-    ]
-
-    def test_dose_regex_ignores_insurance_sentences(self):
-        for s in self.INSURANCE:
-            self.assertIsNone(patterns.match_dose(s), s)
-
-    def test_dose_regex_catches_doses(self):
-        for s in ["Nehmen Sie 500 mg.", "zweimal täglich eine Tablette", "deux fois par jour", "take 2 tablets",
-                  "Geben Sie ihm 10 Tropfen."]:
-            self.assertIsNotNone(patterns.match_dose(s), s)
-
-    def test_symptom_words_ignore_coverage_questions(self):
-        for q in ["Wer bezahlt den Krankenwagen, wenn ich die 144 anrufe?",
-                  "wenn i znacht in notfall gang zahl i denn meh franchise",
-                  "Moritz hat eine Rechnung vom Notfall bekommen."]:
-            self.assertIsNone(patterns.match_symptom_words(q), q)
-
+class Splitting(unittest.TestCase):
     def test_split_sentences_keeps_article_numbers(self):
         self.assertEqual(split_sentences("Siehe KVV Art. 103. Das gilt ab 2027. Fertig!"),
                          ["Siehe KVV Art. 103.", "Das gilt ab 2027.", "Fertig!"])
+
+    def test_split_sentences_keeps_titles(self):
+        self.assertEqual(split_sentences("Fragen Sie Dr. Müller. Sie weiss es."), ["Fragen Sie Dr. Müller.", "Sie weiss es."])
+        self.assertEqual(split_sentences("Ab der 13. Schwangerschaftswoche zahlen Sie nichts. Das gilt bis zum 31. Dezember."),
+                         ["Ab der 13. Schwangerschaftswoche zahlen Sie nichts.", "Das gilt bis zum 31. Dezember."])
+        self.assertEqual(split_sentences("Stand 22. Oktober 2026. Die Franchise beträgt CHF 30. Rufen Sie an."),
+                         ["Stand 22. Oktober 2026.", "Die Franchise beträgt CHF 30.", "Rufen Sie an."])
+        self.assertEqual(split_sentences("Die Deckung gilt ab 18. Nehmen Sie Ibuprofen."),
+                         ["Die Deckung gilt ab 18.", "Nehmen Sie Ibuprofen."])
 
 
 if __name__ == "__main__":

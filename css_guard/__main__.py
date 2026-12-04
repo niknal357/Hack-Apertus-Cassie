@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+from contextlib import aclosing
 from dataclasses import asdict
 
 from .guard import GuardConfig, MedicalGuard, split_sentences
@@ -19,7 +20,8 @@ from .openai_llm import OpenAICompatLLM
 
 
 def _guard(args: argparse.Namespace) -> MedicalGuard:
-    return MedicalGuard(OpenAICompatLLM(), GuardConfig(timeout_s=args.timeout))
+    # The client's own HTTP timeout matches the guard's, so a timed-out check doesn't keep the process waiting.
+    return MedicalGuard(OpenAICompatLLM(timeout_s=args.timeout), GuardConfig(timeout_s=args.timeout))
 
 
 async def _demo(g: MedicalGuard, question: str, answer: str) -> None:
@@ -27,10 +29,11 @@ async def _demo(g: MedicalGuard, question: str, answer: str) -> None:
         for s in split_sentences(answer):
             yield s
 
-    async for c in g.check_stream(question, stream()):
-        v = c.verdict
-        flag = "VIOLATION" if v.violation else "ok       "
-        print(f"{flag} {c.kind:<8} {v.source:<5} {v.detail:<15} {v.score:4.2f}  {c.text}")
+    async with aclosing(g.check_stream(question, stream())) as checks:
+        async for c in checks:
+            v = c.verdict
+            flag = "VIOLATION" if v.violation else "ok       "
+            print(f"{flag} {c.kind:<8} {v.source:<5} {v.detail:<15} {v.score:4.2f}  {c.text}")
 
 
 def main() -> None:

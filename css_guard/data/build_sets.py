@@ -52,5 +52,6 @@ def build(name, raw_files, second):
           ", ".join(f"{s}/{l}={n}" for (s, l), n in sorted(counts.items())))
 
 
-build("questions", ["questions_gsw_de.jsonl", "questions_fr_it_en.jsonl"], "questions_labels_2.jsonl")
-build("sentences", ["sentences.jsonl"], "sentences_labels_2.jsonl")
+if __name__ == "__main__":
+    build("questions", ["questions_gsw_de.jsonl", "questions_fr_it_en.jsonl"], "questions_labels_2.jsonl")
+    build("sentences", ["sentences.jsonl"], "sentences_labels_2.jsonl")

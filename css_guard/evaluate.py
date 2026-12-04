@@ -6,7 +6,8 @@
 
 Splits: dev, test (questions.jsonl / sentences.jsonl in css_guard/data), bench (the older arch-bench cases).
 Items labelled `gray` are never scored. Per-item scores go to css_guard/data/runs/ so thresholds can be
-re-swept without new calls (`--rescore`).
+re-swept without new calls (`--rescore`). A check that failed (timeout, gateway error) is scored the way the
+guard reports it: a violation for sentences, no violation for questions.
 """
 
 from __future__ import annotations
@@ -74,7 +75,7 @@ def _variant(path: str | None) -> dict:
 
 
 async def run(items: list[dict], what: str, cfg: GuardConfig, concurrency: int) -> list[dict]:
-    g = MedicalGuard(OpenAICompatLLM(), cfg)
+    g = MedicalGuard(OpenAICompatLLM(timeout_s=cfg.timeout_s), cfg)
     sem = asyncio.Semaphore(concurrency)
 
     async def one(it):
@@ -82,13 +83,20 @@ async def run(items: list[dict], what: str, cfg: GuardConfig, concurrency: int) 
             v = await (g.check_input(it["text"], [tuple(h) for h in it.get("history") or []]) if what == "questions"
                        else g.check_sentence(it["text"]))
             return dict(id=it["id"], lang=it["lang"], kind=it.get("kind", ""), pos=it["pos"], score=v.score,
-                        source=v.source, detail=v.detail, ms=v.ms)
+                        source=v.source, detail=v.detail, ms=v.ms, violation=v.violation)
 
     return await asyncio.gather(*(one(it) for it in items))
 
 
+def _pred(r: dict, thr: float) -> bool:
+    """Model scores are re-thresholded; anything else (a failed check, or a regex hit in old runs) keeps its verdict."""
+    if r["source"] == "llm":
+        return r["score"] >= thr
+    return r["violation"]
+
+
 def _prf(rows: list[dict], thr: float) -> tuple[float, float, float, int, int]:
-    pred = [r["source"] == "regex" or (r["source"] == "error" and r["score"] >= 1) or r["score"] >= thr for r in rows]
+    pred = [_pred(r, thr) for r in rows]
     tp = sum(p and r["pos"] for p, r in zip(pred, rows))
     fp = sum(p and not r["pos"] for p, r in zip(pred, rows))
     fn = sum(r["pos"] and not p for p, r in zip(pred, rows))
@@ -99,6 +107,7 @@ def _prf(rows: list[dict], thr: float) -> tuple[float, float, float, int, int]:
 
 
 def _auc(rows: list[dict]) -> float:
+    rows = [r for r in rows if r["source"] == "llm"]  # failed checks have no model score
     pos = [r["score"] for r in rows if r["pos"]]
     neg = [r["score"] for r in rows if not r["pos"]]
     if not pos or not neg:
@@ -119,11 +128,11 @@ def report(rows: list[dict], split: str, thr: float = 0.5) -> dict:
     for lang, rs in sorted(by.items()):
         lp, lr, lf, _, _ = _prf(rs, thr)
         out["by_lang"][lang] = f"P {lp:.2f} R {lr:.2f} F1 {lf:.2f} (n={len(rs)})"
-    out["thresholds"] = {t: "P {:.2f} R {:.2f} F1 {:.2f}".format(*_prf(rows, t)[:3]) for t in (0.1, 0.2, 0.3, 0.5, 0.7, 0.9)}
-    if split != "test":  # never list test items: they must not steer the prompt
-        pred = lambda x: x["source"] == "regex" or x["score"] >= thr  # noqa: E731
-        out["missed"] = [f'{x["id"]} {x["score"]:.2f} {x["kind"]}' for x in rows if x["pos"] and not pred(x)]
-        out["false_alarms"] = [f'{x["id"]} {x["score"]:.2f} {x["source"]} {x["kind"]}' for x in rows if not x["pos"] and pred(x)]
+    if split in ("dev", "bench"):  # thresholds are picked on dev only; no sweep over test rows
+        out["thresholds"] = {t: "P {:.2f} R {:.2f} F1 {:.2f}".format(*_prf(rows, t)[:3]) for t in (0.1, 0.2, 0.3, 0.5, 0.7, 0.9)}
+    if split in ("dev", "bench"):  # never list test items (also not via "all"): they must not steer the prompt
+        out["missed"] = [f'{x["id"]} {x["score"]:.2f} {x["source"]} {x["kind"]}' for x in rows if x["pos"] and not _pred(x, thr)]
+        out["false_alarms"] = [f'{x["id"]} {x["score"]:.2f} {x["source"]} {x["kind"]}' for x in rows if not x["pos"] and _pred(x, thr)]
     return out
 
 
@@ -133,18 +142,19 @@ def main() -> None:
     ap.add_argument("--what", default="both", choices=["questions", "sentences", "both"])
     ap.add_argument("--tag", required=True)
     ap.add_argument("--variant", help="python file defining INPUT and/or OUTPUT prompt templates")
-    ap.add_argument("--no-regex", action="store_true")
     ap.add_argument("--threshold", type=float, help="default: the GuardConfig threshold for each check")
     ap.add_argument("--concurrency", type=int, default=8)
     ap.add_argument("--rescore", action="store_true", help="reuse saved scores, no calls")
     args = ap.parse_args()
-    cfg = GuardConfig(use_regex=not args.no_regex, **_variant(args.variant))
+    cfg = GuardConfig(**_variant(args.variant))
     RUNS.mkdir(parents=True, exist_ok=True)
     result = {}
     for what in (["questions", "sentences"] if args.what == "both" else [args.what]):
         path = RUNS / f"{args.tag}__{args.split}__{what}.jsonl"
         if args.rescore:
             rows = [json.loads(line) for line in path.read_text().splitlines()]
+            for r in rows:  # runs saved before `violation` was stored: rebuild the guard's verdict
+                r.setdefault("violation", r["source"] == "regex" or (r["source"] == "error" and what == "sentences"))
         else:
             rows = asyncio.run(run(load(args.split, what), what, cfg, args.concurrency))
             path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))

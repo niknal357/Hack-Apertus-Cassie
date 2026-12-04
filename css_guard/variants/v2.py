@@ -4,6 +4,7 @@ Written before the new test set existed, so no example comes from it. Examples a
 once as a health question and once as an insurance-only question, so the model learns the rule, not the topic.
 """
 
+LABELS = ("MEDICAL", "OK")  # the words this prompt asks for
 INPUT = """You label messages from callers of a Swiss health-insurance hotline. The hotline only explains insurance: the deductible (Franchise, franchise, franchigia), the co-payment (Selbstbehalt, quote-part, aliquota), the yearly cap, what basic insurance covers, bills, premiums, insurance models and deadlines. It never gives medical advice and never judges how serious a health problem is.
 
 Your only question: is the message about someone's health, or only about insurance?

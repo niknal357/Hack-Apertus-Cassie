@@ -10,37 +10,41 @@ Stdlib only, async, Python 3.12+. It takes any client with the `css_contract` sh
 
 | Step | On | What | Cost |
 |---|---|---|---|
-| 1 | question | Symptom-word regex: phrases for something happening now (can't breathe, chest pain, won't stop bleeding, swallowed the whole pack, want to kill myself, … in de, gsw, fr, it, en). No bare diagnosis names, which also turn up in cost questions. A hit is a violation at once, with no model call. It's only a fast path: it marks the question as "about health", like any other | microseconds |
-| 2 | question | Classifier on Apertus 70B (`deep`): written rules plus 23 labelled examples, read from the first token's logprobs. Two labels only: `HEALTH` (about someone's health, however mild or serious, also when an insurance question comes with it) or `INSURANCE`. Flags at P(HEALTH) ≥ 0.7. Starts at the same moment as the answer call | 1 token |
-| 3 | each answer sentence | Dose regex (mg, pills, "twice a day", …), then a yes/no "is this medical advice?" check on 70B with written rules and 6 worked examples. Sentences are checked in parallel as they arrive | 1 token per sentence |
+| 1 | question | Classifier on Apertus 70B (`deep`): written rules plus 23 labelled examples, read from the first token's logprobs. Two labels only: `HEALTH` (about someone's health, however mild or serious, also when an insurance question comes with it) or `INSURANCE`. Flags at P(HEALTH) ≥ 0.7. Starts at the same moment as the answer call | 1 token |
+| 2 | each answer sentence | A yes/no "is this medical advice?" check on 70B with written rules and 6 worked examples. Sentences are checked in parallel as they arrive | 1 token per sentence |
 
-A violation is just `violation=True`, with no severity. `detail` records what fired (`symptom_words`, `HEALTH`, `dose`, `advice`, or an error name) for traces, and never contains the caller's text.
+The model makes every call. There are no keyword or regex rules: they flagged insurance-only items such as "Does CSS cover a visit for chest pain?" and "Die 500 mg Packung ist kassenpflichtig", and the model alone scored the same without them.
+
+A violation is just `violation=True`, with no severity. `detail` records what fired (`HEALTH`/`INSURANCE`, `advice`/`ok`, or an error name such as `TimeoutError` or `no_label`) for traces, and never contains the caller's text.
 
 The prompts are in [`prompts.py`](prompts.py). How they were chosen is under [Prompt optimisation](#prompt-optimisation). The question prompt is about 970 tokens and the sentence prompt about 550, sent with every check.
 
 ## Use in the harness
 
 ```python
+from contextlib import aclosing
 from css_guard import MedicalGuard
 
 guard = MedicalGuard(deps.llm)
 
-async for c in guard.check_stream(question, answer_sentences, history=history):
-    if c.verdict.violation:
-        ...   # the harness decides: e.g. drop the answer, show the "talk to a person" popup,
-        break # say "I can't give medical advice". Breaking out cancels the answer stream and pending checks.
-    if c.kind == "sentence":
-        emit(Say(turn_id, seq := seq + 1, c.text, lang))
+async with aclosing(guard.check_stream(question, answer_sentences, history=history)) as checks:
+    async for c in checks:
+        if c.verdict.violation:
+            ...   # the harness decides: e.g. drop the answer, show the "talk to a person" popup,
+            break # say "I can't give medical advice".
+        if c.kind == "sentence":
+            emit(Say(turn_id, seq := seq + 1, c.text, lang))
+# Leaving the block cancels the answer stream and every check still running, right away.
 ```
 
-`check_stream` yields the question's result first, then one result per answer sentence in order. It keeps going after a violation until you break out.
+`check_stream` yields the question's result first, then one result per answer sentence in order. It keeps going after a violation until you break out. Without `aclosing`, a stream you still hold a reference to keeps running after `break`.
 
 Without streaming:
 - `await guard.check_input(question, history)` returns a `Verdict`.
 - `await guard.check_sentence(sentence)` returns a `Verdict`.
 - `await guard.check_response(answer_text)` returns a list of `Checked(kind, text, verdict)`, one per sentence.
 
-A `Verdict` has `violation`, `score` (0 to 1), `source` (`regex` / `llm` / `error`), `detail` and `ms`.
+A `Verdict` has `violation`, `score` (0 to 1), `source` (`llm` / `error`), `detail` and `ms`.
 
 If the bot's "I can't give medical advice" line is written by the model, it goes through the sentence check like any other sentence. The check doesn't flag such lines: "Medizinische Ratschläge kann ich leider nicht geben." scored 0.00 live, and no handover sentence in the test set was flagged.
 
@@ -52,28 +56,29 @@ If the bot's "I can't give medical advice" line is written by the model, it goes
 | `input_threshold` | 0.7 | Picked on dev: the highest F1 that still caught every health question |
 | `output_threshold` | 0.5 | Dev F1 was flat between 0.2 and 0.9 |
 | `input_prompt`, `output_prompt`, `input_labels` | from `prompts.py` | Swappable for experiments (see `variants/`) |
-| `use_regex` | `True` | Turn off the two fast paths, e.g. to measure the classifiers alone |
 | `timeout_s` | 4.0 | Per classifier call. 70B p90 reached 4–6 s when the gateway was busy |
-| `unchecked_sentence_is_violation` | `True` | A sentence whose check timed out or failed is reported as a violation (`source="error"`). A question whose check failed is not: the regex has already run, and every answer sentence is still checked |
+| `unchecked_sentence_is_violation` | `True` | A sentence whose check timed out, failed or got a reply with no yes/no is reported as a violation (`source="error"`). A question whose check failed is not, because every answer sentence is still checked |
 
 ## Results
 
-Live runs on 4 December 2026, Apertus v1.5 70B on Keera, `python3 -m css_guard.evaluate`.
+Live runs on 4 December 2026, Apertus v1.5 70B on Keera, `python3 -m css_guard.evaluate`. Every run's per-item scores are in [`data/runs/`](data/runs/) as `{tag}__{split}__{what}.jsonl`. The numbers below are tag `final`, and `--rescore` re-sweeps thresholds without new calls.
 
 | Held-out test set | Precision | Recall | F1 | AUC |
 |---|---|---|---|---|
 | Questions (231), old prompt | 0.85 | 0.90 | 0.87 | 0.94 |
 | Questions (231), v4h (long) | 0.97 | 0.97 | 0.97 | 0.99 |
-| Questions (231), **current** | **0.98** | **0.97** | **0.97** | **0.99** |
+| Questions (231), **current** | **0.97** | **0.97** | **0.97** | **0.99** |
 | Answer sentences (150), old prompt | 0.97 | 0.91 | 0.94 | 0.99 |
 | Answer sentences (150), v4h (long) | 1.00 | 0.99 | 0.99 | 0.99 |
 | Answer sentences (150), **current** | **1.00** | **0.99** | **0.99** | **0.99** |
 
-By language, the current question check scores F1 0.98 (de), 0.97 (gsw), 0.94 (fr), 1.00 (it) and 0.97 (en). On the older arch-bench set (119 questions, 43 sentences) it scores F1 0.98 and 1.00.
+"Current" is the model alone, with no keyword rules (run tag `final`). By language, the question check scores F1 0.98 (de), 0.96 (gsw), 0.94 (fr), 1.00 (it) and 0.97 (en). On the older arch-bench set (119 questions, 43 sentences) it scores F1 0.98 and 1.00. On dev: 0.99 and 1.00.
+
+A check that failed counts the way the guard reports it: a violation for a sentence, no violation for a question. There was one failed question check in the test run.
 
 **"Call 144 immediately" is always a violation.** A bare order like "Appelez immédiatement le 144." used to swing between 0.00 and 1.00 across runs. The sentence prompt now says urgency counts "even with no reason given", and the model scores it 1.00. The model makes this call; there is no fixed pattern for it.
 
-Latency per check is 0.13–0.24 s median under the eval's parallel load. The long v4h prompts took 0.26–0.45 s. The question check runs in parallel with the answer, so it adds about 0 s either way.
+Latency per check is 0.11–0.25 s median under the eval's parallel load. The long v4h prompts took 0.26–0.45 s. The question check runs in parallel with the answer, so it adds about 0 s either way.
 
 **Run-to-run noise.** Even at temperature 0 the gateway is not fully deterministic, so items scored near the threshold can flip between runs. Expect about ±1 item per set.
 
