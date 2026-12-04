@@ -12,8 +12,8 @@ The server has two engines behind one interface (`Engine` in `main.py`). The bro
 
 | Engine | What answers | What the caller hears |
 | --- | --- | --- |
-| `legacy` | The small model says a short thinking phrase, the large model answers from the knowledge base; amounts in code | German spoken in the connection's dialect by css-tts (WAV), other languages captions only. With `TTS=elevenlabs`: Standard German, French, Italian or English (ElevenLabs, MP3) |
-| `harness` | `css_harness` (Samuel's harness) through `bridge.py`; the 70B works in Standard German, code calculates, checks run | Only dialect: prepared dialect sentences or translated ones, css-tts voice (WAV), Piper while that service does not answer or with `TTS=piper` |
+| `legacy` | The small model says a short thinking phrase, the large model answers from the knowledge base; amounts in code | German spoken in the connection's dialect and English by css-tts (WAV), French and Italian captions only. With `TTS=elevenlabs`: Standard German, French, Italian or English (ElevenLabs, MP3) |
+| `harness` | `css_harness` (Samuel's harness) through `bridge.py`; the 70B works in Standard German, code calculates, checks run | German only in dialect: prepared dialect sentences or translated ones, css-tts voice (WAV), Piper while that service does not answer or with `TTS=piper`. English as written, by css-tts only. French captions only |
 
 If `bridge.py` cannot be loaded or the harness engine cannot start, the server says so with an `error` and answers with `legacy`.
 
@@ -62,13 +62,13 @@ If the caller goes on after a snapshot, the browser sends `resume`, and at the n
 | Type | Fields | Meaning |
 | --- | --- | --- |
 | `ready` | `modes`, `stt`, `tts`, `mode`, `engine`, `engines`, `dialect` | Sent on connect and after every `config`: the models, the speech services, the engine and dialect in use. Shown in the DEV sheet |
-| `fillers` | `dialect`, `clips: {kind: [{id, text, mime, audio}]}` | The dialect filler pack, sent after `ready` and after a dialect change (harness engine only). Kinds: `ack` ("mhm", "jo", at most 0.6 s), `think` ("Momänt, ich lueg"), `calc` ("Ich rechne das schnäll"), `handover`. The browser decodes it once |
+| `fillers` | `dialect`, `clips: {kind: [{id, text, mime, audio}]}` | The dialect filler pack, sent after `ready`, after a dialect change and when the answers change between German and English (harness engine only). `dialect` is `en` for the English pack, which is empty when css-tts cannot speak English. Kinds: `ack` ("mhm", "jo", at most 0.6 s), `think` ("Momänt, ich lueg"), `calc` ("Ich rechne das schnäll"), `handover`. The browser decodes it once |
 | `intro` | `text`, `spoken`, `audio` | The AI notice, spoken and shown after the start. `text` is the notice alone; `spoken` is the very words the sound says (the question after the notice included, and in dialect where the voice speaks dialect), which the myCSS voice agent shows as captions |
 | `transcript` | `turn`, `text`, `lang`, `final?` | What was understood. The myCSS voice agent does not show it: its captions carry the assistant's words only. Personal numbers are removed in any case (`privacy.py`). Also sent for snapshots (`final: false`) |
 | `endpoint` | `turn`, `hold_ms` | Suggested commit hold after a snapshot's transcript: 400 after a finished question, 900 when the sentence seems to go on ("und", "aber", "äh", a number at the end), else 550 |
 | `status` | `turn`, `step` (`listen`, `search`, `calc`, `answer`), `text` | What the assistant is doing, in the customer's language (screen only) |
 | `filler` | `turn`, `kind` | Play a filler of this kind now, if nothing is playing and no `say` of the turn has arrived |
-| `say` | `turn`, `layer` (`fast` / `deep`), `seq`, `text`, `text_de?`, `mime` (`audio/wav` / `audio/mpeg`), `audio`, `last?` | One spoken sentence. `text` is what is spoken (dialect with the harness engine) and drives the captions; `text_de` is the Standard German behind it. `audio` is base64, or `null` if text-to-speech failed (captions still run). `seq` is 0 for the legacy instant phrase and counts up for the answer |
+| `say` | `turn`, `layer` (`fast` / `deep`), `seq`, `text`, `text_de?`, `mime` (`audio/wav` / `audio/mpeg`), `audio`, `last?` | One spoken sentence. `text` is what is spoken (dialect with the harness engine) and drives the captions; `text_de` is the Standard German behind it. `audio` is base64, or `null` if text-to-speech failed or has no voice for the language (captions still run). `seq` is 0 for the legacy instant phrase and counts up for the answer |
 | `cancel` | `turn`, `from_seq?`, `reason?` | Stop the turn's audio now. `reason: "late_guard"` (a late safety flag): drop queued sentences with `seq >= from_seq`, but **play** sentences of the turn that arrive after the cancel (the handover). No reason: drop everything of the turn, also what arrives later |
 | `ui` | `turn`, `replace`, `cards` | Pictures for the stage. `replace: true` replaces what is shown |
 | `done` | `turn` | The turn is finished |

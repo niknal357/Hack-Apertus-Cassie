@@ -27,7 +27,7 @@ One command, `./start.sh`, starts two local processes, laid out as the CSS stack
 | Standard German to the caller's dialect: 137 prepared sentences per dialect, otherwise a translator whose output must keep every number and every "not" and "less" | [`demo-one/backend/bridge.py`](demo-one/backend/bridge.py), [`translation/runtime/`](translation/runtime/) | Local server; Apertus over the gateway (or a local model, see §3) |
 | Voice: Piper SwissDial voices for 8 dialects (AG, BE, BS, GR, LU, SG, VS, ZH); optionally `TTS=css-tts` (Qwen3-TTS voice clone, NVIDIA GPU) | `translation/runtime/`, [`css-tts/`](css-tts/) | Local server (CPU) |
 
-The dialect is a setting (`DIALECT`, `?dialect=` in the address, or the choice saved in the browser); it is not detected from the audio. French and English questions are answered as text only (no voice). Italian questions are answered in German and spoken in dialect. Audio is processed in memory and not written to disk. The server writes a trace with labels, amounts and timings, never the caller's words, with ID-like numbers masked.
+The dialect is a setting (`DIALECT`, `?dialect=` in the address, or the choice saved in the browser); it is not detected from the audio. English questions are answered in English; only css-tts speaks them, without it they are text only. French questions are answered as text only (no voice). Italian questions are answered in German and spoken in dialect. Audio is processed in memory and not written to disk. The server writes a trace with labels, amounts and timings, never the caller's words, with ID-like numbers masked.
 
 ### Safety measures and uncertainty handling
 
@@ -113,7 +113,7 @@ No real customer data and no confidential CSS data are used.
 
 - **No end-to-end score on the 10 CSS voice clips.** Speech-to-text alone gets 95 % of key facts on the Swiss German clips ([`stt-scores.md`](hackathon/partners/css/speech-benchmark/stt-scores.md)). It misses "erreicht" in clip 5, which changes the meaning; 6 of the 7 models tested miss it (only a non-commercial Cohere fine-tune gets it). The clips cover Basel, Bern, Valais and Central Swiss German; Aargau, Graubünden, St Gallen and Zurich German were not measured. The harness results come from text and simulated speech.
 - **Development scores only.** The 112/119 was tuned on the cases it measures. The harness lab's scores and the latency figures in ARCHITECTURE.md have no committed result file.
-- **Dialect and languages.** The dialect is a setting, not detected. No native speaker has reviewed the dialect texts. French and English answers have no voice. Italian is answered in German.
+- **Dialect and languages.** The dialect is a setting, not detected. No native speaker has reviewed the dialect texts. English answers have a voice only with css-tts, French answers have none. Italian is answered in German.
 - **Translator.** The LoRA adapter is not in the repository, and no fine-tuned result exists. Off macOS every sentence that is not prepared is translated by the 70B over the gateway.
 - **Licences.** The default dialect voices (Piper SwissDial) are CC BY-NC 4.0, so they cannot be used commercially as they are.
 - **Request check.** By default the answer is released on the 8B label, and the contract says the 8B should not be used for safety. A late 70B flag cancels the answer. Without an 8B (Infomaniak) the 70B check runs alone.

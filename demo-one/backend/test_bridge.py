@@ -675,8 +675,8 @@ def test_llm_endpoint_answers_first_and_infomaniak_gets_no_foreign_model():
 
 
 class _Reply:
-    def __init__(self, status: int, content: bytes = b"", data: dict | None = None):
-        self.status_code, self.content, self._data = status, content, data
+    def __init__(self, status: int, content: bytes = b"", data: dict | None = None, headers: dict | None = None):
+        self.status_code, self.content, self._data, self.headers = status, content, data, headers or {}
 
     def json(self):
         return self._data
@@ -903,16 +903,18 @@ def test_local_translator_uses_the_adapter_named_by_the_environment(tmp_path=Non
 class FakeCssTts:
     """The css-tts service: records what it was asked to say; `down` makes every request fail."""
 
-    def __init__(self):
+    def __init__(self, english: bool = True):
         self.bodies: list[dict] = []
         self.down = False
+        self.english = english  # False: a service from before the `lang` field
 
     def post(self, url, json=None):
         assert url == "http://tts.test/speak", url
         if self.down:
             raise ConnectionError("refused")
         self.bodies.append(json)
-        return _Reply(200, content=pcm_to_wav(b"\x01\x00" * 2400, 24000))
+        return _Reply(200, content=pcm_to_wav(b"\x01\x00" * 2400, 24000),
+                      headers={"content-language": json.get("lang", "de")} if self.english else {})
 
 
 def test_css_tts_voices_everything_itself_and_piper_steps_in(tmp_path=None):
@@ -977,6 +979,60 @@ def test_css_tts_voices_everything_itself_and_piper_steps_in(tmp_path=None):
             pass  # Piper is not installed here
         finally:
             bridge.TTS = orig
+
+
+def test_english_is_spoken_by_css_tts_only_and_with_english_fillers():
+    en = "In total you pay 370 francs."
+
+    async def script(h, ev):
+        if isinstance(ev, Transcript) and ev.kind == "final":
+            h.emit(Trace(ev.turn_id, "read", {"route": "calculate", "lang": ev.lang}),
+                   Say(ev.turn_id, 0, en if ev.lang == "en" else DE1, lang=ev.lang, numbers=(), last=True),
+                   TurnDone(ev.turn_id, "calculate", {"completed": True}))
+
+    def kinds(m):
+        return {clip["id"][:3] == "en-" for clips in m["clips"].values() for clip in clips}
+
+    async def main():
+        service, piper = FakeCssTts(), FakeTTS()
+        tts = bridge.CssTTS(url="http://tts.test", fallback=piper, client=service, retry_after_s=60)
+        eng, h, b, voice = make(script, tts=tts)
+        await eng.start()
+        for _ in range(300):
+            if "en" in voice._own_fillers:
+                break
+            await asyncio.sleep(0.01)
+        await asyncio.sleep(0.02)
+        assert b.of("fillers") and all(kinds(m) == {False} for m in b.of("fillers"))  # nobody spoke English yet
+        await eng.on_transcript(1, "How much do I pay?", "en", final=True)
+        await b.wait_for("done", turn=1)
+        assert kinds(b.of("fillers")[-1]) == {True}
+        assert b.of("say")[0]["text"] == en and b.of("say")[0]["audio"]
+        assert service.bodies[-1] == {"text": en, "lang": "en", "stream": False}  # no translator, no dialect spelling
+        await eng.on_transcript(2, "Und auf Deutsch?", "de", final=True)
+        await b.wait_for("done", turn=2)
+        for _ in range(100):  # the dialect's fillers are back
+            if kinds(b.of("fillers")[-1]) == {False}:
+                break
+            await asyncio.sleep(0.01)
+        assert kinds(b.of("fillers")[-1]) == {False}
+        service.down = True
+        await eng.on_transcript(3, "And now?", "en", final=True)
+        await b.wait_for("done", turn=3)
+        assert b.of("say")[-1]["audio"] is None and tts.away and not piper.texts  # never a Swiss German voice
+        await eng.close()
+
+        # a service from before the `lang` field reads German numbers: no English audio, and German goes on as before
+        old = FakeCssTts(english=False)
+        tts = bridge.CssTTS(url="http://tts.test", fallback=piper, client=old, retry_after_s=60)
+        eng, h, b, voice = make(script, tts=tts)
+        await eng.start()
+        await eng.on_transcript(1, "How much do I pay?", "en", final=True)
+        await b.wait_for("done", turn=1)
+        assert b.of("say")[0]["audio"] is None and not tts.away
+        assert not b.of("fillers")[-1]["clips"]  # and no "Mhm, jo" either
+        await eng.close()
+    run(main())
 
 
 def test_profile_change_starts_the_conversation_anew():

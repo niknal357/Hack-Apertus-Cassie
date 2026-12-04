@@ -13,8 +13,8 @@ Swiss German audio in, Standard German text out, one encoder pass per utterance;
 elsewhere (GPU, else CPU). Loaded and warmed up at server start.
 STT=elevenlabs switches it to the ElevenLabs cloud API instead (explicit opt-in, e.g. without a GPU).
 Text-to-speech is the team's local css-tts service (Qwen3-TTS, open weights) on TTS_URL. In the legacy engine German
-answers are shown in Standard German and spoken in the caller's Swiss German dialect (dialect.py); other languages have
-captions only. TTS=elevenlabs gives the legacy engine ElevenLabs instead (closed cloud API, development stand-in).
+answers are shown in Standard German and spoken in the caller's Swiss German dialect (dialect.py), English ones as they
+are; French and Italian have captions only. TTS=elevenlabs gives the legacy engine ElevenLabs instead (closed cloud API, development stand-in).
 Audio and transcripts are never written to disk or to the log.
 """
 from __future__ import annotations
@@ -775,15 +775,20 @@ async def tts(text: str, lang: str = "", d: str = "be") -> str | None:
 
 
 async def tts_css(text: str, lang: str, d: str) -> str | None:
-    if (lang or guess_lang(text)) != "de":
-        return None  # shortcut: captions only, css-tts would say German numbers in fr/it/en; lift when it speaks them
+    lang = lang or guess_lang(text)
+    if lang not in ("de", "en"):
+        return None  # shortcut: captions only, css-tts has no number words for fr/it; lift when it does
     try:
-        spoken = await to_dialect(text, d)
+        if lang == "en":
+            body = {"text": text, "lang": "en", "stream": False}
+        else:  # "dialect" decides how css-tts says numbers
+            spoken = await to_dialect(text, d)
+            body = {"text": dialect.for_voice(spoken) if spoken else text, "dialect": bool(spoken), "stream": False}
         async with tts_lock:
-            # "dialect" decides how css-tts says numbers. No seed: it then writes no answer to its disk cache.
-            r = await http.post(f"{TTS_URL}/speak", json={"text": dialect.for_voice(spoken) if spoken else text,
-                                                         "dialect": bool(spoken), "stream": False})
+            r = await http.post(f"{TTS_URL}/speak", json=body)  # no seed: it then writes no answer to its disk cache
         r.raise_for_status()
+        if lang == "en" and r.headers.get("content-language") != "en":
+            raise RuntimeError("this css-tts is too old for English, it would say German numbers")
         return base64.b64encode(r.content).decode()
     except Exception as e:  # captions still work without audio
         print("TTS failed:", repr(e)[:200])
@@ -1166,7 +1171,7 @@ class Session:
                         "(like 'Moment, da muss ich kurz überlegen.'). Continue directly as if after it: do not greet, do not add a "
                         "thinking phrase of your own. "
                         "Give the answer in 2 to 3 short spoken sentences, 50 words at most in total: people listen, they cannot skim. No lists, no markdown, no symbols or abbreviations: "
-                        "write amounts as '370 Franken', percent as 'Prozent'. Always name the source (BAG or CSS) once in passing, for example 'gemäss BAG', phrased in the answer language. "
+                        "write amounts as '370 Franken', percent as 'Prozent' (in the answer language: '370 francs', 'percent'). Always name the source (BAG or CSS) once in passing, for example 'gemäss BAG', phrased in the answer language. "
                         "End with a short check-back or an offer only if natural. "
                         f"You MUST speak {LANG_NAME[lang]} only, whatever language the sources are in.\n"
                         f"YOUR TASK FOR THIS TURN: {ACTION_GUIDE.get(action, ACTION_GUIDE['answer'])}")

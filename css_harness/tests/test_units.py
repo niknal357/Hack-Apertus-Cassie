@@ -1,6 +1,7 @@
 import pytest
 
-from css_harness import calc, checker, guards, reader, sanitize
+from css_contract import SourceCard
+from css_harness import calc, checker, guards, plan, reader, sanitize
 from css_harness.calc import fmt, split
 
 
@@ -135,3 +136,13 @@ def test_amounts_and_checks():
 def test_split_sentences_keeps_dates():
     t = "Eine höhere Franchise können Sie bis zum 31. Dezember 2026 schriftlich mitteilen. Melden Sie sich früh."
     assert len(checker.split_sentences(t)) == 2
+
+
+@pytest.mark.parametrize("card_lang,lang,want", [
+    ("de", "de", "Die Quelle dazu ist: Franchise ändern."),
+    ("de", "en", "The source for this is: bag.admin.ch."),  # no German title in an English sentence
+    ("en", "en", "The source for this is: Franchise ändern."),
+])
+def test_source_line_names_the_site_when_the_title_is_in_another_language(card_lang, lang, want):
+    card = SourceCard("x", "Franchise ändern.", "", "https://www.bag.admin.ch/de/x", lang=card_lang)
+    assert plan._source_line(card, lang).text == want

@@ -131,6 +131,9 @@ def _source_line(card: Any, lang: str) -> Sentence | None:
     if card is None or not card.title:
         return None
     title = card.title.strip().rstrip(".")
+    site = re.match(r"https?://(?:www\.)?([^/?#]+)", card.url or "")
+    if card.lang != texts.lang_of(lang) and site:
+        title = site[1]  # an English sentence does not end in a German title; the sources card has it
     d = ""  # the date is on the sources card; read aloud it is noise, and its digits are not amounts
     table = texts.SOURCE_LINE
     return Sentence(table[texts.lang_of(lang)].format(title=title, date=d), source_ids=(card.id,), kind="source")
