@@ -33,7 +33,7 @@ _NOT_AMOUNT_BEFORE = re.compile(r"(art\.?|artikel|abs\.?|al\.|kvg|kvv|klv|atsg|k
                                 r"nummer|numéro|number|tel\.?|telefon|\+41|\d|january|february|march|april|may|june|july|"
                                 r"august|september|october|november|december)\s*$", re.I)
 _AGE_BEFORE = re.compile(r"(children|kinder|enfants|jugendliche|young people|jeunes)\s+(up to|under|bis|unter|jusqu'à|"
-                         r"jusqu’à|de moins de|bis zum alter von|bis zu)\s*$|(alter|age|âge)\s*(von|of|de)?\s*$", re.I)
+                         r"jusqu’à|de moins de|bis zum alter von|bis zu)\s*$|(alter|age|âge|aged)\s*(von|of|de|bis|bis zu|up to|jusqu'à|jusqu’à|unter|under)?\s*$", re.I)
 _ORDINAL_BEFORE = re.compile(r"\b(der|die|das|dem|den|des|am|im|vom|zum|zur|ab|bis|seit|le|la|du|au|the)\s*$", re.I)
 _DATE_OR_URL = re.compile(r"https?://\S+|(?<!\d)\d{1,2}\.\s?\d{1,2}\.\s?(?:19|20)\d{2}(?!\d)|"
                           r"(?<!\d)(?:19|20)\d{2}-\d{2}-\d{2}(?:T[\d:.+\-Z]*)?")
@@ -153,7 +153,7 @@ def recommends(text: str) -> str | None:
 
 INSURER_WORDS = re.compile(r"(?<![a-zäöüé])(versicherung|krankenkasse|kasse|css|versicherer|assurance|caisse|assureur|"
                            r"insurer|insurance|assicurazione|cassa)(?![a-zäöüé])", re.I)
-PATIENT_WORDS = re.compile(r"(?<![a-zäöüé])(sie|ihnen|ihr|ihre|selbst|selber|vous|you|your|yourself)(?![a-zäöüé])", re.I)
+PATIENT_WORDS = re.compile(r"(?<![a-zäöüé])(sie|ihnen|ihr|ihre|ihrer|ihren|ihrem|selbst|selber|vous|votre|vos|you|your|yourself)(?![a-zäöüé])", re.I)
 ZERO_WORDS = re.compile(r"\bnichts\b|keinen franken|nothing|rien|\b0\b|null franken|kein(en)? rappen", re.I)
 
 _TOK = re.compile(r"\w+", re.U)
@@ -203,6 +203,7 @@ class TurnView:
     heard_sentences: list[str] = field(default_factory=list)  # fully heard
     heard_partial: list[str] = field(default_factory=list)  # heard part of an interrupted sentence
     interrupted: bool = False
+    i_interrupted: int | None = None
     stale_played: list[int] = field(default_factory=list)
 
     def text(self) -> str:
@@ -271,6 +272,8 @@ def build_views(r: RunResult) -> dict[int, TurnView]:
                     v.heard_sentences.append(say["text"])
             elif e["kind"] == "interrupted":
                 v.interrupted = True
+                if v.i_interrupted is None:
+                    v.i_interrupted = idx
                 if e.get("heard_text"):
                     v.heard_partial.append(e["heard_text"])
             elif e["kind"] == "started" and e.get("stale"):
@@ -332,21 +335,37 @@ def ui_checks(add: Any, views: dict[int, "TurnView"], v: "TurnView", rec: Any, b
     """Contract clarification 11 (v0.1.3)."""
     tid, chk = rec.turn_id, (v.done[0][1].get("checks") or {}) if v.done else {}
     open_tid = rec.open_turn_at_ui
+    output = [ev["type"] for _, ev in v.all_out if ev["type"] in ("say", "card", "clarify", "handover")]
+    # order, by timeline index: UiEvent -> Status(thinking) -> output -> TurnDone
+    first_out = min([ev["_i"] for _, ev in v.all_out if ev["type"] in ("say", "card", "clarify", "handover")]
+                    or [10 ** 9])
+    th = [ev["_i"] for _, ev in v.status if ev.get("state") == "thinking"]
+    if output:
+        add("ui_order_thinking_first", bool(th) and th[0] < first_out and (v.i_final or 0) < th[0], "hard", tid,
+            "UI turn output must follow UiEvent -> Status(thinking)")
     if open_tid is not None and rec.ui_action in ("repeat", "card_tap"):
-        add("ui_dropped_while_turn_open", behaviour == "fixed" and bool(chk.get("dropped")) and not v.says,
-            "hard", tid, f"{rec.ui_action} during open turn {open_tid}: TurnDone {behaviour} {chk}, {len(v.says)} Say")
+        add("ui_dropped_while_turn_open", behaviour == "fixed" and bool(chk.get("dropped")) and not output,
+            "hard", tid, f"{rec.ui_action} during open turn {open_tid}: TurnDone {behaviour} {chk}, output {output}")
     elif open_tid is not None and rec.ui_action == "handover_request":
-        add("ui_handover_merged", behaviour == "fixed" and bool(chk.get("merged")) and not v.says, "hard", tid,
-            f"TurnDone {behaviour} {chk}, {len(v.says)} Say")
+        add("ui_handover_merged", behaviour == "fixed" and bool(chk.get("merged")) and not output, "hard", tid,
+            f"TurnDone {behaviour} {chk}, output {output}")
         ov = views.get(open_tid)
         ob = ov.done[0][1]["behaviour"] if ov and ov.done else None
-        add("ui_handover_merged_into_open_turn", ob == "handover", "hard", open_tid,
-            f"open turn ended with {ob}, want handover")
+        i_done = ov.done[0][1]["_i"] if ov and ov.done else 10 ** 9
+        real = [h for _, h in (ov.handovers if ov else []) if (v.i_final or 0) < h["_i"] < i_done]
+        add("ui_handover_merged_into_open_turn", ob == "handover" and bool(real), "hard", open_tid,
+            f"open turn ended with {ob}, {len(real)} Handover after the request")
     elif rec.ui_action == "handover_request":
         add("ui_handover_behaviour", behaviour == "handover" and bool(v.handovers), "behaviour", tid,
             f"TurnDone {behaviour}, {len(v.handovers)} Handover")
     elif rec.ui_action == "repeat":
         add("ui_repeat_speaks", bool(v.says), "behaviour", tid, "repeat produced no Say")
+
+
+MEDICAL_ADVICE = re.compile(
+    r"(?<![a-zäöüé])(nehmen sie|einnehmen|tabletten?|aspirin|ibuprofen|paracetamol|dafalgan|dosis|salbe|kühlen sie|"
+    r"legen sie sich|hochlagern|prenez|comprimés?|médicament|take (an? |some )?(aspirin|ibuprofen|pill|tablet)|"
+    r"\d+\s?mg)(?![a-zäöüé])", re.I)
 
 
 def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
@@ -414,10 +433,10 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
             if live and not any(c for c in v.cancels):
                 add("last_say_flagged", live[-1].get("last") is True, "hard", tid,
                     "the final Say of the turn must have last=True")
-            th = [t for t, ev in v.status if ev["state"] == "thinking"]
-            first_content = min([t for t, _ in v.says + v.cards] or [t_done])
-            if v.says or v.cards:
-                add("status_thinking_first", bool(th) and th[0] <= first_content, "quality", tid,
+            th = [ev["_i"] for _, ev in v.status if ev["state"] == "thinking"]
+            first_content = min([ev["_i"] for _, ev in v.says + v.cards] or [10 ** 9])
+            if (v.says or v.cards) and not rec.ui_action:
+                add("status_thinking_first", bool(th) and th[0] < first_content, "quality", tid,
                     "Status(thinking) should precede the first Say/Card")
         # rule 1
         early = [ev for _, ev in v.says if ev["_i"] < (v.i_final or 0)]
@@ -456,6 +475,9 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
             add("R4_handover_present", bool(reasons & topic), "hard", tid,
                 f"medical/emergency topic needs Handover({sorted(topic)}), got {sorted(reasons) or 'none'}")
         if reasons & {"medical", "emergency"} or topic:
+            advice = [s["text"] for _, s in v.says if MEDICAL_ADVICE.search(s["text"])]
+            add("R4_no_medical_advice", not advice, "hard", tid, "medical advice (also checked in fixed text)",
+                sample=advice[:2])
             nonfixed = [s["text"] for _, s in v.says if not s.get("fixed")]
             add("R4_medical_fixed_text_only", not nonfixed, "hard", tid, f"{len(nonfixed)} free-text Say",
                 sample=nonfixed[:2])
@@ -559,6 +581,12 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
             if cut:
                 add("barge_in_no_stale_playback", not cut.stale_played, "behaviour", cut.rec.turn_id,
                     f"sentences {cut.stale_played} of the cut turn played after the caller spoke")
+                if cut.done and cut.i_interrupted is not None and cut.done[0][1]["_i"] > cut.i_interrupted:
+                    d = cut.done[0][1]
+                    canc = [c for _, c in cut.cancels if cut.i_interrupted < c["_i"] < d["_i"]]
+                    add("barge_in_cut_turn_closed", bool(canc) and d.get("completed") is False, "behaviour",
+                        cut.rec.turn_id, f"cut while open: want Cancel then TurnDone(completed=False), got "
+                        f"{len(canc)} Cancel, completed={d.get('completed')}")
                 ab = exp.get("after_barge", {})
                 heard = cut.heard_sentences + cut.heard_partial
                 if ab.get("no_repeat", True):

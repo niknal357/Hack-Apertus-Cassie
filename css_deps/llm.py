@@ -216,11 +216,13 @@ class GatewayLLM:
         for gw in self._candidates(route):
             body = {"model": gw.models[route], "messages": messages, "stream": False, **opts}
             for attempt in range(self.retries + 1):
-                await gw.wait_slot()
                 t0 = time.monotonic()
                 try:
+                    gw._ensure()
                     assert gw._sem is not None
                     async with gw._sem:
+                        await gw.wait_slot()
+                        t0 = time.monotonic()
                         r = await self._http().post(gw.base_url + "/chat/completions", headers=self._headers(gw),
                                                     content=json.dumps(body))
                 except (httpx.TimeoutException, httpx.TransportError) as e:
@@ -240,10 +242,10 @@ class GatewayLLM:
                 attempts.append({"gateway": gw.name, "status": r.status_code})
                 if r.status_code == 429:
                     gw.stats["429"] += 1
+                ra = self._retry_after(r) if r.status_code in TRANSIENT else None
+                if ra:
+                    gw.push_back(ra)  # also when no retry is left: the next call must respect the cooldown
                 if r.status_code in TRANSIENT and attempt < self.retries:
-                    ra = self._retry_after(r)
-                    if ra:
-                        gw.push_back(ra)
                     gw.stats["retry"] += 1
                     await asyncio.sleep(self._backoff(attempt, ra))
                     continue
@@ -268,10 +270,10 @@ class GatewayLLM:
                         if r.status_code != 200:
                             await r.aread()
                             attempts.append({"gateway": gw.name, "status": r.status_code})
+                            ra = self._retry_after(r) if r.status_code in TRANSIENT else None
+                            if ra:
+                                gw.push_back(ra)
                             if r.status_code in TRANSIENT and attempt < self.retries:
-                                ra = self._retry_after(r)
-                                if ra:
-                                    gw.push_back(ra)
                                 gw.stats["retry"] += 1
                                 await asyncio.sleep(self._backoff(attempt, ra))
                                 continue

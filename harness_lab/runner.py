@@ -260,27 +260,30 @@ class SessionRun:
                 self._turn_event(turn_id, self.finals).set()
         if vad_at is not None and not vad_done:
             self._vad_cut(rec)
-        asyncio.create_task(self._resume_after_decision(turn_id))
+        asyncio.create_task(self._resume_after_decision(turn_id, self.player.hold_gen))
         return rec
 
-    async def _resume_after_decision(self, turn_id: int) -> None:
+    async def _resume_after_decision(self, turn_id: int, gen: int) -> None:
         """The held queue resumes once the harness reacted to the new turn (any event for it, or a Cancel),
-        or after a grace period, so a Cancel sent right after the final is not raced."""
-        start = len(self.timeline)
+        or after a grace period, so a Cancel sent right after the final is not raced. Only the newest hold
+        is released: a later barge-in (new generation) keeps the player paused."""
+        start = next((i for i, e in enumerate(self.timeline) if e["kind"] == "in" and e["event"]["type"] ==
+                      "transcript" and e["event"].get("turn_id") == turn_id and e["event"]["kind"] == "final"),
+                     len(self.timeline))
         deadline = time.monotonic() + 1.5
-        while time.monotonic() < deadline:
-            for e in self.timeline[start:]:
-                if e["kind"] == "out" and (e["event"].get("turn_id") == turn_id or e["event"]["type"] == "cancel"):
-                    await asyncio.sleep(0.02)
-                    self.player.resume()
-                    return
-            await asyncio.sleep(0.01)
-        self.player.resume()
+        reacted = False
+        while time.monotonic() < deadline and not reacted:
+            reacted = any(e["kind"] == "out" and (e["event"].get("turn_id") == turn_id or e["event"]["type"] == "cancel")
+                          for e in self.timeline[start:])
+            await asyncio.sleep(0.02 if reacted else 0.01)
+        if self.player.hold_gen == gen:
+            self.player.resume()
 
     def _vad_cut(self, rec: TurnRec) -> None:
         prev = rec.turn_id - 1
         if not self.player.is_busy() and prev >= 1 and not self._turn_event(prev, self.done).is_set():
             # the caller speaks again while the previous answer is still being prepared
+            self.player.interrupt()  # hold: sentences of the old turn that arrive now are stale
             self.player.barged_turns.add(prev)
             rec.barge_in_of = prev
             self.log("lab", "vad_barge_in", turn_id=rec.turn_id, cut_turn=prev, phase="thinking")
@@ -326,8 +329,9 @@ class SessionRun:
             elif step.kind == "clock":
                 self.lab.clock.set(step.clock)
                 self.log("lab", "clock", now=step.clock)
-        if prev is not None:
-            await self._wait_done(prev.turn_id)
+        for t in list(self.turns):  # e.g. a merge target still finishing after its UI turn closed
+            if not t.backchannel or self._turn_event(t.turn_id, self.done).is_set():
+                await self._wait_done(t.turn_id)
         await self.feed(SessionEnd("script_end"))
 
     async def run(self) -> RunResult:

@@ -70,6 +70,7 @@ class Player:
         self.state = PlayerState()
         self.cancelled: dict[int, int] = {}  # turn_id -> from_seq
         self.barged_turns: set[int] = set()
+        self.hold_gen = 0  # bumped by every interrupt(); only the newest hold may resume
         self.heard_by_turn: dict[int, list[str]] = {}
         self._wake = asyncio.Event()
         self._stop_current = asyncio.Event()
@@ -105,6 +106,7 @@ class Player:
     def interrupt(self) -> int | None:
         """Real speech detected while the bot speaks. Returns the turn that was cut, if any."""
         self.state.paused = True
+        self.hold_gen += 1
         p = self.state.playing
         if p:
             self.barged_turns.add(p.say.turn_id)

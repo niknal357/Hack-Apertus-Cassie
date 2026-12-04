@@ -25,7 +25,7 @@ def test_all_scenarios_load_and_are_valid():
                     re.compile(rx)
             if "calc" in st.expect:
                 ref = reference_split(st.expect["calc"], st.expect["calc"].get("profile") or s.profile)
-                assert ref["patient"] + ref["insurer"] == ref["bill"]
+                assert ref["patient"] + ref["insurer"] == ref["bill"] + ref["hospital"]
     leaks = {f: sp for f, sp in fam_by_split.items() if len(sp) > 1 and "heldout" in sp}
     assert not leaks, f"held-out families also appear in other splits: {leaks}"
 
