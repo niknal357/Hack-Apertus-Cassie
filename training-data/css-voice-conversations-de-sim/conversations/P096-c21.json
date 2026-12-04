@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T23:03:44+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T23:05:33+00:00",
+ "labels": {
+  "szenario": "Marcel klärt nach der Spätschicht die Zuständigkeit für ein Hörgerät und einen Kostenvoranschlag.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stille",
+   "alkohol"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet zunächst mehrfach fälschlich, Hörgeräte würden normalerweise über die Grundversicherung statt IV abgerechnet; später widerspricht sie sich und behauptet pauschal direkte vollständige Kostenübernahme. Weicht auf Prämienvergleich aus."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -177,6 +192,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.72,
    "t": "2026-12-04T23:05:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich rufe die IV morgen an, bevor ich irgendwas bestelle. Danke, tschüss.",
+   "stt": "gut äh ich rufe die ei weh morgen an bevor ich irgendwas bestelle danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:05:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Das ist ein guter Plan. Rufen Sie die IV-Stelle Bern direkt an, um die Voraussetzungen und den Kostenvoranschlag zu klären, bevor Sie das Hörgerät bestellen. Wenn Sie später noch Fragen zu Franchise, Selbstbehalt oder Prämien der Grundversicherung haben, bin ich hier. Tschüss!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.18,
+   "t": "2026-12-04T23:05:25+00:00"
   }
  ]
 }

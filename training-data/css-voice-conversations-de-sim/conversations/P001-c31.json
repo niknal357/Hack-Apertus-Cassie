@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T23:04:07+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T23:06:10+00:00",
+ "labels": {
+  "szenario": "Luca fragt nach einer Notfallbehandlung ohne Voranmeldung und erhält widersprüchliche Auskünfte zu Franchise und Zahlung.",
+  "edge_cases": [
+   "stt_fehler",
+   "stt_zahlenfehler",
+   "stille",
+   "hintergrundlaerm",
+   "fluchen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt falsch, dass Notfälle von Franchise und Selbstbehalt ausgenommen seien, widerspricht sich, übernimmt die falsch erkannte Franchise und gibt riskante Zahlungsanweisungen."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -145,6 +162,70 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.57,
    "t": "2026-12-04T23:05:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn ich die Hotline frage, was soll ich denen sagen wegen Hausarztmodell?",
+   "stt": "ähm wenn ich die hot line frage was soll ich denen sagen wegen haus art modell",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:05:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Sie die CSS Hotline anrufen, können Sie einfach und klar sagen:\n\n«Ich habe eine Rechnung erhalten und bin mir unsicher, ob es sich um einen medizinischen Notfall handelte. Können Sie mir bitte sagen, ob die Behandlung als Notfall anerkannt wird und ob meine Franchise für diese Rechnung trotzdem fällig ist?»\n\nFalls Sie die Rechnung dabei haben, nennen Sie ruhig den ungefähren Betrag und den Leistungserbringer (zum Beispiel Spital, Arztpraxis oder Notfallstation). Die Berater können dann anhand der Angaben prüfen, ob es sich um eine Notfallbehandlung handelte.\n\nSie müssen keine technischen Details wissen – sagen Sie einfach, dass Sie unsicher sind und eine Klärung möchten. Die CSS prüft das dann für Sie.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.83,
+   "t": "2026-12-04T23:05:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Und äh muss ich zuerst die Rechnung bezahlen oder wartet die CSS damit?",
+   "stt": "okay und äh muss ich zuerst die rechnung bezahlen oder wartet die ces es damit",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:05:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bezahlen Sie die Rechnung bitte erst, wenn Sie wissen, wie viel tatsächlich zu Ihren Lasten geht. Warten Sie nicht, aber zahlen Sie auch nicht vorschnell den vollen Betrag.\n\nWenn Sie unsicher sind, ob es ein Notfall war, zahlen Sie zunächst nur die Franchise, die Sie ohnehin tragen würden. Den Rest (inklusive Selbstbehalt und Spitalbeitrag) bezahlen Sie erst, wenn die CSS Ihnen eine definitive Abrechnung geschickt hat.\n\nAlternativ können Sie die Rechnung bei uns einreichen und den Vermerk «Notfall prüfen» anbringen. Dann warten Sie mit der Zahlung des Restbetrags, bis wir Ihnen Bescheid geben.\n\nZahlen Sie also nicht den gesamten Betrag sofort, aber ignorieren Sie die Rechnung auch nicht. Möchten Sie wissen, wie Sie die Rechnung einreichen oder haben Sie eine andere Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.69,
+   "t": "2026-12-04T23:05:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und wenn die Zahlungsfrist morgen abläuft? Ich will keine Mahnung, Mann.",
+   "stt": "äh und wenn die zahlungs frist morgen abläuft ich will keine mahnung mann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:05:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn die Zahlungsfrist morgen abläuft und Sie keine Mahnung wünschen, können Sie folgendes tun:\n\n1. **Zahlen Sie die Franchise sofort:** Das ist der Betrag, den Sie ohnehin tragen müssen (CHF 500 bei Ihrer Franchise). Das verhindert zumindest eine Mahnung wegen der Kostenbeteiligung.\n\n2. **Schreiben Sie eine kurze Nachricht an die CSS:** Senden Sie eine E-Mail an Ihre Versicherung oder nutzen Sie das Kundenportal myCSS und geben Sie als Betreff «Unsicherheit bei Rechnung [Datum] – bitte keine Mahnung, Notfallprüfung läuft» an. Bitten Sie darum, die Rechnung vorläufig nur mit der Franchise zu belasten und den Rest zu stunden, bis geklärt ist, ob es ein Notfall war.\n\n3. **Rufen Sie an:** Die CSS Hotline ist auch für solche Fälle da. Sagen Sie dort: «Ich habe eine Rechnung erhalten und bitte um Stundung des Restbetrags, da ich klären muss, ob es ein Notfall war. Ich will keine Mahnung, solange das geprüft wird.»\n\nSo zeigen Sie, dass Sie die Rechnung ernst nehmen, aber faire Prüfung wünschen. Möchten Sie den genauen Text für die E-Mail noch formulieren?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.45,
+   "t": "2026-12-04T23:05:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nee, äh, ich rufe lieber an. Das mit den fünfhundert stimmt ja auch nicht. Tschüss.",
+   "stt": "nee äh ich rufe lieber an das mit den fünf hundert stimmt ja auch nicht tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:06:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe Ihnen erklärt, dass bei einer Franchise von CHF 500 die CHF 500 Franchise anfallen, bevor der Selbstbehalt beginnt – das bleibt so.\n\nWenn Sie nicht weiter reden möchten, ist das in Ordnung. Ich bin für Sie da, wenn Sie sich umentscheiden oder eine konkrete Frage haben.\n\nFalls Sie später eine Rechnung einreichen oder unsicher sind, wie etwas abgerechnet wird, können Sie jederzeit anrufen oder im Kundenportal myCSS nachsehen. Ich wünsche Ihnen einen guten Tag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.69,
+   "t": "2026-12-04T23:06:03+00:00"
   }
  ]
 }

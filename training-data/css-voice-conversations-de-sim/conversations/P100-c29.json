@@ -1,0 +1,152 @@
+{
+ "conv_id": "P100-c29",
+ "persona_id": "P100",
+ "scenario": "Beschaffungstest über schlecht verständliche Leitung zur Kostenbeteiligung bei stationärem Spitalaufenthalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:20:38+00:00",
+ "ended": "2026-12-04T23:21:30+00:00",
+ "labels": {
+  "szenario": "Lea testet über knisternde Leitung den Spitalbeitrag und seine Ausnahmen.",
+  "edge_cases": [
+   "beschaffungstest",
+   "stt_fehler",
+   "stt_zahlenfehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Erklärt den Spitalbeitrag überwiegend klar, verallgemeinert aber die Kostenbeteiligung vor der 13. Schwangerschaftswoche und erwähnt die Mutterschaftsausnahme zunächst nicht."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:20:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also Testfall Spitalbeitrag: Wird der zusätzlich zur Franchise und zum Selbstbehalt verlangt?",
+   "stt": "also testfall spital betrag wird der zusätzlich zur fran schiese und zum selbst behalten verlangt",
+   "pause_before_s": 0.0,
+   "noise": "Headset knistert",
+   "t": "2026-12-04T23:20:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, der Spitalbeitrag wird zusätzlich verlangt. Er beträgt CHF 15 pro Tag und wird nicht an die Franchise oder den Selbstbehalt angerechnet. Kinder bis 18 Jahre und junge Erwachsene bis 25 Jahre in Ausbildung zahlen ihn nicht. Quelle: BAG.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.74,
+   "t": "2026-12-04T23:20:44+00:00",
+   "heard_text": "Ja, der Spitalbeitrag wird zusätzlich verlangt. Er beträgt CHF 15",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm fünfzehn pro Tag, also auch bei ambulanter Behandlung im Spital?",
+   "stt": "ähm fünfzig pro tag also auch bei ambulanter behandlung im spital",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:20:49+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, der Spitalbeitrag von CHF 15 pro Tag gilt nur für stationäre Aufenthalte im Spital. Bei ambulanter Behandlung im Spital oder bei Arztbesuchen fällt er nicht an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.79,
+   "t": "2026-12-04T23:20:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also wenn jemand drei Tage stationär liegt, sind das fünfundvierzig Franken zusätzlich?",
+   "stt": "also wenn jemand drei tage stationär liegt sind das fünf und vierzig banken zusätzlich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:20:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Bei einem stationären Aufenthalt von drei Tagen fallen CHF 45 Spitalbeitrag an. Dieser Betrag wird zusätzlich zu Ihrer Franchise und dem Selbstbehalt verrechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.01,
+   "t": "2026-12-04T23:20:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm zählt dieser Betrag auch zum jährlichen Maximum von siebenhundert Franken Selbstbehalt?",
+   "stt": "ähm zählt dieser betrag auch zum jährlichen maximum von sieben hundert banken selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:21:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der Spitalbeitrag von CHF 15 pro Tag zählt nicht zum jährlichen Selbstbehaltsmaximum von CHF 700 für Erwachsene. Er wird separat und zusätzlich zur Franchise und zum Selbstbehalt erhoben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.41,
+   "t": "2026-12-04T23:21:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also wenn Franchise und Selbstbehalt schon ausgeschöpft sind, bleibt der Tagesbeitrag trotzdem?",
+   "stt": "also wenn fran schiese und selbst behalten schon ausgeschöpft sind bleibt der tages betrag trotzdem",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:21:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Wenn Ihre Franchise und Ihr Selbstbehalt für das Jahr bereits ausgeschöpft sind, müssen Sie den Spitalbeitrag von CHF 15 pro Tag trotzdem bezahlen. Er wird nicht auf die Franchise oder den Selbstbehalt angerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.2,
+   "t": "2026-12-04T23:21:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm und bei Mutterschaft, gibt es eine Ausnahme vom Spitalbeitrag?",
+   "stt": "ähm und bei mutter schaft gibt es eine ausnahme vom spital betrag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:21:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, bei Mutterschaft gibt es eine Ausnahme. Für Leistungen bei Schwangerschaft, Geburt, Geburtsvorbereitung und Stillberatung bezahlen Sie keinen Spitalbeitrag. Zudem sind Sie ab der 13. Schwangerschaftswoche bis acht Wochen nach der Geburt von der Kostenbeteiligung (Franchise und Selbstbehalt) befreit. Vor der 13. Woche gelten die normalen Regeln.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.96,
+   "t": "2026-12-04T23:21:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut äh ich prüfe die Ausnahmen separat, die Leitung war schlecht. Danke.",
+   "stt": "gut äh ich prüfe die aus nahmen separat die leitung war schlecht danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:21:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, ich bin für Sie da. Gerne prüfen Sie die Ausnahmen separat. Falls Sie später noch Fragen zu Franchise, Selbstbehalt oder Prämien haben, melden Sie sich jederzeit. Einen schönen Tag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.8,
+   "t": "2026-12-04T23:21:23+00:00"
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "conv_id": "P092-c25",
+ "persona_id": "P092",
+ "scenario": "Prüfung einer ausstehenden Medikamentenrechnung aus der Apotheke",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:11:03+00:00",
+ "ended": "2026-12-04T23:12:28+00:00",
+ "labels": {
+  "szenario": "Murat fragt mit englischem Einschub nach einer möglichen Medikamentenabrechnung und seinem Franchiseanteil.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt fälschlich, vor Erreichen der Franchise müsse man nichts bezahlen und keine Abrechnung komme; widerspricht eigenen Erklärungen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:11:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 3 s] ich habe Medikamente in der Apotheke geholt. Kommt da noch eine Rechnung?",
+   "stt": "ähm ich habe medikamente in der apotheke geholt kommt da noch eine rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:11:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, in der Apotheke im Rahmen der Grundversicherung kommt meist eine Rechnung von der Krankenkasse. Du bezahlst zuerst den Betrag, der über deiner Franchise liegt, und dann 10 Prozent Selbstbehalt davon. Den Rest übernimmt die CSS. Falls du eine Wahlfranchise hast, wird diese zuerst abgezogen. Hast du eine Franchise gewählt oder weisst du, wie hoch deine aktuelle Franchise ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.56,
+   "t": "2026-12-04T23:11:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Franchise ist fünfhundert. Is this the deductible, entschuldigung?",
+   "stt": "ähm meine franchise ist fünfhundert ist dis de dedaktibel entschuldigung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:11:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Fünfhundert Franken Franchise pro Jahr ist eine gültige Wahlfranchise. Das bedeutet, du trägst die ersten CHF 500 deiner Gesundheitskosten selbst. Erst wenn du diese Summe im Kalenderjahr überschreitest, beteiligst du dich mit dem Selbstbehalt von 10 Prozent an den weiteren Kosten – maximal CHF 700 pro Jahr. Hast du eine Rechnung vorliegen, bei der du wissen möchtest, wie sich die Kostenbeteiligung genau aufteilt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.92,
+   "t": "2026-12-04T23:11:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, gerade nicht. In der Apotheke musste ich nur die Karte zeigen.",
+   "stt": "nein äh gerade nicht in der apotheke musste ich nur die karte zeigen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:11:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du in der Apotheke nur deine Versicherungskarte gezeigt hast, wird der Betrag direkt von der CSS beglichen. Du bekommst keine separate Rechnung nach Hause, da das im System Tiers Payant läuft. Du musst also nichts weiter bezahlen oder einreichen. Falls du später eine Leistungsabrechnung von der CSS erhältst und etwas nicht klar ist, helfe ich dir gerne beim Lesen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.93,
+   "t": "2026-12-04T23:11:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm aber Sie sagten, die Franchise muss ich zuerst zahlen. Kommt mein Anteil später?",
+   "stt": "ähm aber sie sagten die franchise muss ich zuerst zahlen kommt mein anteil später",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:11:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein häufiges Missverständnis. Die Franchise ist kein Betrag, den du im Voraus an die Versicherung überweist. Sie ist ein Selbstbehalt, den du erst dann tatsächlich bezahlst, wenn du im Kalenderjahr medizinische Leistungen in dieser Höhe verbraucht hast.\n\nEs funktioniert so: Wenn du zum Beispiel eine Behandlung hast, wird zuerst deine Franchise von CHF 500 abgezogen. Erst wenn die Kosten über dieser Summe liegen, zahlst du 10 Prozent Selbstbehalt auf den Restbetrag. Die Versicherung übernimmt den Rest der gedeckten Kosten.\n\nDu musst also nicht CHF 500 vorauszahlen. Diese Summe wird erst fällig, wenn du im Jahr krank warst und Kosten in dieser Höhe entstanden sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.23,
+   "t": "2026-12-04T23:11:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, also wenn ich sie noch nicht erreicht habe, schickt CSS mir dann eine Abrechnung?",
+   "stt": "äh also wenn ich sie noch nicht erreicht habe schickt css mir dann eine abrechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:11:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Solange du deine Franchise von CHF 500 im laufenden Kalenderjahr noch nicht erreicht hast, musst du für medizinische Leistungen nichts bezahlen. Die CSS stellt dir erst dann eine Leistungsabrechnung zu, wenn die Kostenbeteiligung fällig wird – also wenn deine Franchise erreicht ist und du weitere Kosten trägst.\n\nErst dann erhältst du eine Abrechnung, in der deine Franchise und der anfallende Selbstbehalt aufgeführt sind. Solange die Franchise nicht erreicht ist, werden die Rechnungen direkt von der CSS beglichen und du bekommst keine Rechnung nach Hause.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.9,
+   "t": "2026-12-04T23:11:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Oh, das verstehe ich nicht. Ich dachte, ich zahle die ersten fünfhundert selbst?",
+   "stt": "oh das verstehe ich nicht ich dachte ich zahle die ersten fünfhundert selbst",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:12:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist das Missverständnis. Du zahlst die ersten CHF 500 nicht im Voraus an die CSS, sondern du trägst diese Kosten selbst, wenn du im Jahr krank bist.\n\nEs funktioniert so: Wenn du eine Behandlung hast, schickt die Arztpraxis oder Apotheke die Rechnung an die CSS. Die CSS prüft dann:\n\n1. Zuerst wird deine Franchise von CHF 500 abgezogen.\n2. Vom Restbetrag zahlst du 10 Prozent Selbstbehalt.\n3. Den Rest übernimmt die CSS.\n\nWenn du im ganzen Jahr keine medizinischen Leistungen in der Höhe von CHF 500 oder mehr hattest, hast du auch nichts bezahlt und erhältst keine Abrechnung. Du zahlst also erst dann, wenn du krank warst und die Kosten die Franchise überschreiten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.01,
+   "t": "2026-12-04T23:12:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das klingt widersprüchlich. Kann ich den tatsächlichen Stand im Portal nachsehen?",
+   "stt": "ähm das klingt widersprüchlich kann ich den tatsächlichen stand im portal nachsehen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:12:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist der sicherste Weg. Der aktuelle Stand deiner Franchise und deines Selbstbehalts wird in deinem Kundenportal myCSS angezeigt. Dort kannst du jederzeit sehen, wie viel deiner Franchise bereits verbraucht ist und wie viel Selbstbehalt du im laufenden Jahr bereits gezahlt hast.\n\nIch habe keinen Zugriff auf dein persönliches Konto. Gehe auf myCSS.ch, logge dich mit deinem Passwort ein und wähle dort den Bereich «Meine Versicherung» oder «Kostenbeteiligung». Dort findest du eine Übersicht, die dir genau zeigt, wie viel du im aktuellen Jahr bereits selbst bezahlt hast und wie viel dir noch zur Verfügung steht.\n\nFalls du dich nicht einloggen kannst oder die Angaben nicht verstehst, rufe die Kundenberatung der CSS unter der Nummer auf deiner Versicherungskarte an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.24,
+   "t": "2026-12-04T23:12:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke, äh, ich frage dort direkt nach. Auf Wiederhören.",
+   "stt": "danke äh ich frage dort direkt nach auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:12:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Das ist der beste Weg, um eine verbindliche Auskunft zu deiner persönlichen Situation zu erhalten. Die Mitarbeitenden der CSS haben Zugriff auf deine Daten und können dir genau sagen, wie viel Franchise du bereits verbraucht hast.\n\nViel Erfolg beim Nachfragen und auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.56,
+   "t": "2026-12-04T23:12:22+00:00"
+  }
+ ]
+}

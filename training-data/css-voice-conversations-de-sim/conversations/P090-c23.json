@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T23:04:52+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T23:05:45+00:00",
+ "labels": {
+  "szenario": "Samira prüft die Kosten einer Laboruntersuchung an der Franchisegrenze.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "wiederholung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Zunächst fälschlich null Eigenanteil, dann Selbstbehalt vergessen; zuletzt falsche Aussage, Versicherung übernehme den Selbstbehalt."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -83,6 +98,54 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.05,
    "t": "2026-12-04T23:05:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und ähm Selbstbehalt auf den Rest, oder vergessen Sie das wieder?",
+   "stt": "und ähm selbst behalten auf den rest oder vergessen sie das wieder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:05:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Den Selbstbehalt von 10 Prozent zahlst du erst, wenn die Franchise im Jahr bereits erreicht ist. Solange deine Franchise noch nicht aufgebraucht ist, fällt kein Selbstbehalt an. Du zahlst nur die Kosten bis zur Höhe der Franchise selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.23,
+   "t": "2026-12-04T23:05:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber ähm die achtzig sind darüber! Wieviel sind zehn Prozent davon?",
+   "stt": "aber ähm die acht zig sind darüber wieviel sind zehn prozent davon",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:05:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Von den CHF 80, die über deiner noch offenen Franchise liegen, zahlst du 10 Prozent Selbstbehalt. Das sind CHF 8. Den Rest von CHF 72 übernimmt die Versicherung, sobald die Franchise erreicht ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.34,
+   "t": "2026-12-04T23:05:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hundertacht also, ähm danke, Schicht läuft!",
+   "stt": "hundert acht also ähm danke schicht läuft",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:05:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "CHF 108 zahlst du für diese Rechnung selbst: CHF 100 Franchise und CHF 8 Selbstbehalt. Sobald deine Franchise von CHF 500 erreicht ist, übernimmt die Versicherung den Selbstbehalt. Danke, dass Sie fragen. Haben Sie noch weitere Fragen zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.48,
+   "t": "2026-12-04T23:05:39+00:00"
   }
  ]
 }

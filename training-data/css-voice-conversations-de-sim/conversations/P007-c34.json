@@ -1,0 +1,148 @@
+{
+ "conv_id": "P007-c34",
+ "persona_id": "P007",
+ "scenario": "Arben fragt nach Deckung eines ärztlich verordneten Bluttests im Labor",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:13:37+00:00",
+ "ended": "2026-12-04T23:14:29+00:00",
+ "labels": {
+  "szenario": "Arben fragt zur Blutbildabrechnung und wechselt kurz zum englischen Wort deductible.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Unterstellt zuerst trotz fehlender Angaben, dass volle Rechnung innerhalb der Franchise liegt; rechnet eine zweite Hälfte fälschlich ebenfalls der Franchise zu statt Selbstbehalt und Versicherungsanteil."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:13:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Arzt will ein Blutbild machen. Muss ich das Labor selber zahlen?",
+   "stt": "ähm mein arzt will ein blutbild machen muss ich das labor selber zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:13:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Im Normalfall übernimmt die Grundversicherung die Kosten für ein ärztlich verordnetes Blutbild. Du musst es nicht selbst zahlen. Prüfe aber auf deiner Leistungsabrechnung, ob deine Franchise oder der Selbstbehalt bereits erreicht sind. Ist das der Fall, trägst du die Kosten bis zu diesen Beträgen selbst. Hast du Fragen zu deiner konkreten Abrechnung, nutze das Kundenportal myCSS oder kontaktiere die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.02,
+   "t": "2026-12-04T23:13:42+00:00",
+   "heard_text": "Im Normalfall übernimmt die Grundversicherung die Kosten für ein ärztlich verordnetes",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Warte, ähm, zuerst sagst du ich zahle nicht, dann schon. Was gilt?",
+   "stt": "warte ähm zuerst sagst du ich zahle nicht dann schon was gilt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:13:47+00:00",
+   "interrupted_cassie_after_words": 11
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe mich unterbrochen. Für ein ärztlich verordnetes Blutbild gilt in der Grundversicherung: Die Kosten werden von der Krankenversicherung übernommen, abzüglich Franchise und 10 Prozent Selbstbehalt, sobald diese Grenzen erreicht sind. Wie hoch deine Franchise ist, bestimmt, ob du im Moment etwas selbst zahlen musst oder nicht. Hast du eine Franchise gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.94,
+   "t": "2026-12-04T23:13:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, dreihundert. Ähm, deductible, heisst das Franchise auf Englisch?",
+   "stt": "ja dreihundert ähm didaktibel heisst das franchise auf englisch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:13:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, korrekt: «Franchise» ist das französische Wort, das im Schweizer Versicherungswesen auch auf Deutsch verwendet wird. Auf Englisch heisst es ebenfalls «deductible». Das ist der Betrag, den du pro Jahr selbst trägst, bevor die Versicherung beginnt, die Kosten zu übernehmen. Wie hoch ist deine Franchise genau?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.6,
+   "t": "2026-12-04T23:13:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm dreihundert habe ich gesagt. Wenn das Blutbild hundert kostet, alles ich?",
+   "stt": "ähm dreihundert habe ich gesagt wenn das blutbild hundert kostet alles ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:14:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn deine Franchise CHF 300 beträgt und das Blutbild CHF 100 kostet, dann trägst du die gesamten CHF 100 selbst. Die Franchise ist noch nicht erreicht, die Versicherung zahlt also im Moment nichts dazu. Der Betrag wird auf deine Franchise angerechnet. Hast du noch Fragen zur Kostenbeteiligung oder möchtest du wissen, wie du deine Franchise im nächsten Jahr anpassen könntest?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.09,
+   "t": "2026-12-04T23:14:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, auch wenn ich vorher schon zweihundertfünfzig vom Arzt bezahlt habe?",
+   "stt": "hm auch wenn ich vorher schon zweihundertfünfzig vom arzt bezahlt habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:14:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du bereits CHF 250 an Franchise im laufenden Jahr bezahlt hast, bleiben dir von den CHF 300 noch CHF 50. Bei einem Blutbild von CHF 100 zahlst du also die restlichen CHF 50 selbst. Die Versicherung übernimmt nichts, da die Franchise noch nicht erreicht ist. Der Betrag von CHF 50 wird auf deine Franchise angerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.01,
+   "t": "2026-12-04T23:14:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber ähm, was passiert mit den anderen fünfzig Franken von der Rechnung?",
+   "stt": "aber ähm was passiert mit den anderen fünfzig franken von der rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:14:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die anderen CHF 50 werden auf deine Franchise angerechnet. Das bedeutet: Du hast damit einen Teil deiner Franchise von CHF 300 im laufenden Jahr bereits verbraucht. Sobald du im Jahr insgesamt CHF 300 erreicht hast, übernimmt die Versicherung die vollen Kosten für medizinische Leistungen (abzüglich 10 Prozent Selbstbehalt für den Rest des Jahres).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.0,
+   "t": "2026-12-04T23:14:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, dann frage ich lieber nochmal bei der Beratung. Danke.",
+   "stt": "hm dann frage ich lieber nochmal bei der beratung danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:14:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Für eine persönliche Einschätzung deiner Situation, deiner Police und deiner konkreten Rechnungen ist die Beratung deiner CSS Versicherung der beste Weg. Du erreichst sie unter der Nummer auf deiner Versicherungskarte oder im Kundenportal myCSS. Ich wünsche Ihnen einen schönen Tag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.63,
+   "t": "2026-12-04T23:14:23+00:00"
+  }
+ ]
+}

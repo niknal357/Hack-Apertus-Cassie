@@ -1,0 +1,167 @@
+{
+ "conv_id": "P006-c33",
+ "persona_id": "P006",
+ "scenario": "Lena fragt zur Deckung einer ärztlich verordneten Ernährungsberatung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:18:21+00:00",
+ "ended": "2026-12-04T23:19:32+00:00",
+ "labels": {
+  "szenario": "Lena fragt nach Franchise und Voraussetzungen für Ernährungsberatung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "laerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Behauptet zwischenzeitlich, ärztliche Verordnung allein genüge immer und die Franchise gelte nur für ärztlich verordnete Leistungen; Zahlendreher durch STT erst nach Rückfrage korrigiert."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:18:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, zahlt die Grundversicherung Ernährungsberatung, wenn meine Ärztin das verordnet?",
+   "stt": "äh zahlt die grund versicherung ernährungs beratung wenn meine ärztin das verordnet",
+   "pause_before_s": 0.0,
+   "noise": "Strassenlärm",
+   "t": "2026-12-04T23:18:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung übernimmt Kosten für ärztlich verordnete Leistungen, aber Ernährungsberatung ist nicht automatisch gedeckt. Ob die Kosten übernommen werden, hängt davon ab, ob die Beratung von einer Ärztin oder einer qualifizierten Fachperson (z.B. Ernährungsberaterin HF) durchgeführt wird und ob es sich um eine medizinisch notwendige Behandlung handelt, zum Beispiel bei Diabetes, Adipositas oder anderen Erkrankungen.\n\nBitte prüfen Sie die Details in Ihrer Versicherungspolice oder fragen Sie direkt bei Ihrer CSS-Agentur nach. Für eine verbindliche Auskunft benötige ich keine persönlichen Daten von Ihnen, aber ich kann keine individuelle Abrechnung vornehmen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.58,
+   "t": "2026-12-04T23:18:31+00:00",
+   "heard_text": "Die Grundversicherung übernimmt Kosten für ärztlich verordnete Leistungen, aber",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment äh, auch wenn es verschrieben ist, muss ich zuerst meine Franchise zahlen?",
+   "stt": "moment äh auch wenn es verschrieben ist muss ich zuerst meine frankreich zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:18:37+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Die Franchise musst du zuerst selbst bezahlen. Erst wenn deine Gesundheitskosten im Jahr die Franchise übersteigen, beteiligt sich die Versicherung. Danach kommt der Selbstbehalt von 10 Prozent bis zum jährlichen Höchstbetrag. Die CSS bietet Franchisen von CHF 300 bis CHF 2500 pro Jahr an. Welche Franchise für dich passt, hängt von deinen Kosten und deiner finanziellen Situation ab. Vergleiche die Prämien offiziell auf priminfo.admin.ch oder lass dich von deiner CSS-Agentur beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.94,
+   "t": "2026-12-04T23:18:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich habe zweitausendfünfhundert, äh, und erst dreihundert davon gebraucht. Zählt die Beratung dazu?",
+   "stt": "ich habe 2000 500 äh und erst 1300 davon gebraucht zählt die beratung dazu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:18:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Wenn deine Franchise CHF 2000 beträgt, musst du die ersten CHF 2000 deiner medizinischen Kosten selbst übernehmen. Die Ernährungsberatung zählt dazu, solange sie ärztlich verordnet ist. Du zahlst also zuerst deine Franchise, erst danach kommt der Selbstbehalt von 10 Prozent bis zum jährlichen Höchstbetrag von CHF 700. Hast du im laufenden Jahr bereits CHF 1300 deiner Franchise bezahlt, sind noch CHF 700 Franchise offen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.29,
+   "t": "2026-12-04T23:18:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, zweitausendfünfhundert und erst dreihundert, äh, du hast beide Zahlen verhauen.",
+   "stt": "nein 2500 und erst drei hundert äh du hast beide zahlen verhauen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:18:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich habe die Zahlen nicht richtig verstanden. Könnten Sie bitte nochmals sagen, welche Franchise Sie gewählt haben und wie viel davon Sie bereits selbst bezahlt haben? Ich muss die Zahlen genau wissen, um Ihnen korrekt zu helfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.31,
+   "t": "2026-12-04T23:18:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, zweitausendfünfhundert Franchise und dreihundert bezahlt. Wie viel ist noch offen?",
+   "stt": "äh 2500 franchise und 300 bezahlt wie viel ist noch offen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:18:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2500 sind noch CHF 2200 offen, die Sie selbst bezahlen müssen, bevor die Versicherung Kosten übernimmt. Die CHF 300, die Sie bereits bezahlt haben, werden von den CHF 2500 abgezogen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.97,
+   "t": "2026-12-04T23:19:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, gilt das auch wenn ich die Beratung einfach aus Interesse selber buche?",
+   "stt": "und äh gilt das auch wenn ich die beratung einfach aus interesse selber buche",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Franchise gilt nur für ärztlich verordnete Leistungen der Grundversicherung. Wenn Sie die Ernährungsberatung aus eigenem Interesse buchen, ohne ärztliche Verordnung, übernimmt die Grundversicherung diese Kosten in der Regel nicht. Die Franchise und der Selbstbehalt werden nur bei medizinisch notwendigen Leistungen angerechnet, die von einer Ärztin oder einem Arzt verschrieben wurden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.94,
+   "t": "2026-12-04T23:19:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, muss die Beraterin auch irgendwie anerkannt sein oder reicht das Rezept alleine?",
+   "stt": "äh muss die beraterin auch irgend wie anerkannt sein oder reicht das rezept alleine",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Kostenübernahme durch die Grundversicherung reicht das ärztliche Rezept allein nicht immer aus. Die Leistung muss von einer Person erbracht werden, die im Rahmen der obligatorischen Krankenversicherung tätig ist und anerkannt ist (z. B. eine zertifizierte Ernährungsberaterin HF oder eine Diätologin mit entsprechender Zulassung). Zudem muss die Leistung medizinisch notwendig sein. Fragen Sie bei Ihrer CSS-Agentur oder im Kundenportal myCSS nach, welche Beraterinnen in Ihrer Region anerkannt sind und die Kostenbeteiligung auslösen. Ohne diese Anerkennung übernimmt die Versicherung die Kosten meist nicht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.42,
+   "t": "2026-12-04T23:19:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh, ich frage die Ärztin und die CSS, bevor ich einen Termin buche. Tschüss.",
+   "stt": "okay äh ich frage die ärztin und die ces es bevor ich einen termin buche tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, das ist eine gute Idee. Fragen Sie Ihre Ärztin genau nach der medizinischen Notwendigkeit und lassen Sie sich ein Rezept ausstellen. Danach können Sie bei der CSS oder im Kundenportal myCSS prüfen, welche Ernährungsberaterinnen anerkannt sind. Tschüss und viel Erfolg!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.37,
+   "t": "2026-12-04T23:19:25+00:00"
+  }
+ ]
+}
