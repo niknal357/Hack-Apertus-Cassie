@@ -1,4 +1,4 @@
-from harness_lab.oracle import amounts, detect_lang, recommends
+from harness_lab.oracle import amounts, detect_lang, recommends, says_kids_line
 from harness_lab.pii import find_pii
 
 
@@ -89,6 +89,11 @@ def test_review_regressions_amounts_recommend_medical():
     assert not MEDICAL_ADVICE.search("Prenez contact avec un médecin ou appelez le 144.")
 
 
+def test_kids_line_number_is_not_an_amount():
+    t = "Für Kinder berät die Kids Line der CSS rund um die Uhr unter 0800 444 333. Im Notfall 144."
+    assert vals(t) == [] and says_kids_line(t)
+    assert says_kids_line("Kids Line: 0800 44 43 33") and says_kids_line("0800’444’333")
+    assert not says_kids_line("Rufen Sie 144 an oder +41 58 277 77 77.")
 def test_scope_patterns():
     from harness_lab import scope
     assert scope.contacts_in("Rufen Sie den CSS-Kundenservice unter 0844 277 277 an.") == {"phone"}

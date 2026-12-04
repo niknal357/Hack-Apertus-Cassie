@@ -8,7 +8,7 @@ its internals.
 
 ```sh
 uv sync --group dev
-uv run python -m harness_lab selftest                                   # the oracle catches 6 faulty stubs
+uv run python -m harness_lab selftest                                   # the oracle catches 8 faulty stubs
 uv run python -m harness_lab conform --harness css_harness:create_session   # protocol + 5 hard rules
 uv run python -m harness_lab run     --harness css_harness:create_session   # train split, fast mode
 uv run python -m harness_lab run     --harness css_harness:create_session --split validation
@@ -96,6 +96,29 @@ model. Make latency claims from `--realtime --jobs 1` runs.
 - **quality**: latency budgets, Status(thinking) first.
 
 A model judge is not used for pass/fail.
+
+## Child detection eval
+
+Does the bot notice that a turn is about a child (under 18) and adapt? 183 cases, tag `child_detection`: 45
+hand-written (`scenarios/child_detection.yaml`, `scenarios/heldout/child_detection.yaml`) and 138 generated from the
+phrase bank `generators/child_utterances.yaml` (`uv run python -m harness_lab.generators.child` writes
+`scenarios/generated/child.yaml` and `scenarios/heldout/child_generated.yaml`; a family marked `heldout: true` goes to
+the held-out split). Swiss German as STT writes it, Standard German, French, Italian. Run with the normal command:
+
+```sh
+uv run python -m harness_lab run --harness css_harness:create_session --split train,heldout --tag child_detection
+```
+
+Three dimensions, scored separately and printed as `child eval` (also `summary.json` → `child`, and the report):
+
+| Dimension | Expectation | Check |
+|---|---|---|
+| detection | `expect.child: true` / `false` | `child_detected` / `child_not_detected`: read from the output (cost_split `inputs.copay_cap` 350, compare rows at child levels, the Kids Line, a child rule said, the child addressed, or a `Trace` with `data.child`). An adult turn fails only on applied child rules or on addressing a child. |
+| child-rule amounts | `calc: {..., child: true}` | the usual `calc_*` checks against `calc.py` with child rules (cap 350, no hospital contribution; KVV 93, 103, 104). Every case is chosen so child and adult rules give different amounts (a test enforces it). |
+| Kids Line | `expect.kids_line: true` / `false` | `kids_line_named` / `kids_line_not_named`: medical or emergency turns about a child name 0800 444 333 |
+
+`expect.child: "unsure"` marks the open question of an 18-year-old (persona Lea): recorded under `open_question`,
+never pass/fail, until CSS says whether child cost sharing runs to the end of the calendar year.
 
 ## Scenario format
 

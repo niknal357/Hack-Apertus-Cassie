@@ -4,6 +4,10 @@
     co-payment = min(10% of (bill - D), max(0, cap - co-payment already used))
     customer pays D + co-payment + 15 per chargeable hospital day
 
+Children (KVG 64(4), KVV 93(1), 103(2), 104(1); checked against knowledge/facts.json and bag_passages.json):
+no ordinary deductible (0; optional levels 100-600), cap 350 instead of 700, no hospital daily contribution.
+`child=True` applies the cap and the hospital rule; the deductible is whatever the case states.
+
 All arithmetic is in integer Rappen. Rounding of the 10 % is half-up to the Rappen (the law sets no rule;
 the CSS statement decides, so the oracle accepts +-1 Rappen... in practice inputs are whole francs).
 It is deliberately independent of css_harness.
@@ -14,6 +18,9 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 
 HOSPITAL_DAY_RP = 1500
+ADULT_CAP, CHILD_CAP = 700, 350
+ADULT_FRANCHISES = (300, 500, 1000, 1500, 2000, 2500)  # KVV 93(1)
+CHILD_FRANCHISES = (0, 100, 200, 300, 400, 500, 600)  # KVV 93(1); CSS lists 0-400 and 600 (bag_passages kb-franchise-03)
 
 
 def to_rp(chf: float | int) -> int:
@@ -39,7 +46,13 @@ class Split:
 
 
 def split(bill: float, franchise: float, franchise_used: float = 0, copay_used: float = 0,
-          copay_cap: float = 700, hospital_days: int = 0) -> Split:
+          copay_cap: float | None = None, hospital_days: int = 0, child: bool = False) -> Split:
+    if child and franchise not in CHILD_FRANCHISES:
+        raise ValueError(f"{franchise} is not a deductible level for children {CHILD_FRANCHISES}")
+    if copay_cap is None:
+        copay_cap = CHILD_CAP if child else ADULT_CAP
+    if child:
+        hospital_days = 0  # KVV 104(1): children pay no hospital contribution
     b, f, fu, cu, cap = (to_rp(x) for x in (bill, franchise, franchise_used, copay_used, copay_cap))
     open_f = max(0, f - fu)
     d = min(b, open_f)
