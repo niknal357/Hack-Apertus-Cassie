@@ -187,7 +187,7 @@ When the customer asks a question, the language model (Apertus) answers twice at
 | `factors`                                                  | A fixed, neutral comparison of a deductible of CHF 300 and one of CHF 2'500: the premium, the most you pay in a year, and for whom each tends to fit. Neither side is pointed out.  |
 | `ask "…"` with `chip "…"`                                  | A question mark, the question below it, and up to four answers to press instead of saying them.                                                                                     |
 | `handover "Kundendienst" channel=phone`                    | The channel as a pictogram (phone, chat, myCSS, advisor or branch) with its few words.                                                                                              |
-| `source S1`                                                | The names of the sources below the orb: BAG, KVG Art. 64, priminfo.admin.ch or CSS Kundendienst.                                                                                    |
+| `source S1`                                                | The names of the sources of the answer: BAG, KVG Art. 64, priminfo.admin.ch or CSS Kundendienst. They are part of the turn (`sources`) and are not shown on the screen.                                                                                    |
 
 The reader is forgiving: other quotation marks, other names for the same element (`calc`, `chart`, `table`) and text around the lines are accepted, and what it cannot read is left out. Headings, text and lists are never shown: the spoken answer does the explaining.
 
@@ -267,7 +267,7 @@ Live, the element uses the voice session of the demo (`projects/voicebot-element
 - The service's spoken AI notice replaces the recorded welcome. A page opened directly asks for one tap first ("Zum Starten tippen"), because browsers allow the microphone and sound only after a press; opened from a button of the mockups it starts at once.
 - The orb follows the microphone while the customer speaks and the voice while Cassie answers, stirs while she thinks, and rises when there is something to show below it.
 - Captions show two or three words at a time, in step with the voice; what the customer said shows briefly as it is understood.
-- The backend's pictures become figures of the orb ([`live/cards.ts`](projects/voicebot-element/src/app/live/cards.ts), tested in `scripts/test-live.mjs`): the bill split (`cost_split`) as a split bar, `progress` as a meter, `flow` as a row with arrows, `key_facts` as an amount, a franchise comparison (`line_chart`) as the amount where it tips (none without that point). The sources go into the line at the bottom.
+- The backend's pictures become figures of the orb ([`live/cards.ts`](projects/voicebot-element/src/app/live/cards.ts), tested in `scripts/test-live.mjs`): the bill split (`cost_split`) as a split bar, `progress` as a meter, `flow` as a row with arrows, `key_facts` as an amount, a franchise comparison (`line_chart`) as the amount where it tips (none without that point). The sources are not shown on the screen; Cassie names them when she speaks.
 - The mute button mutes the microphone; a tap on the screen cuts the answer off; closing ends the session.
 
 ## What is real and what is not
