@@ -37,6 +37,8 @@ public class FakePipeline {
     /** The handshake headers of each call, in the order the calls came. */
     public static final List<HttpHeaders> handshakes = new CopyOnWriteArrayList<>();
     public static volatile boolean ready = true;
+    /** How long {@code /api/ready} takes to answer. */
+    public static volatile long readyDelayMs = 0;
     public static volatile CountDownLatch hungUp = new CountDownLatch(1);
     public static volatile CloseStatus lastClose;
 
@@ -54,7 +56,8 @@ public class FakePipeline {
         }
 
         @GetMapping("/api/ready")
-        ResponseEntity<String> ready() {
+        ResponseEntity<String> ready() throws InterruptedException {
+            Thread.sleep(readyDelayMs);
             return ready
                     ? ResponseEntity.ok("{\"status\":\"ready\",\"checks\":{\"stt\":true}}")
                     : ResponseEntity.status(503).body("{\"status\":\"not_ready\",\"checks\":{\"stt\":false}}");

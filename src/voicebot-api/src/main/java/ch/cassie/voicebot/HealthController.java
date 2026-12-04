@@ -34,6 +34,8 @@ class HealthController {
     private static final Logger log = LoggerFactory.getLogger(HealthController.class);
     /** The page gives up after 1.2 s (LIVE_PROBE_MS in voicebot.ts): answer before that, also when the pipeline hangs. */
     private static final Duration PATIENCE = Duration.ofMillis(1000);
+    /** The platform's readiness probe has time (Azure waits seconds): give a busy pipeline a little longer. */
+    static final Duration READY_PATIENCE = Duration.ofMillis(1500);
 
     private final VoicebotProperties settings;
     private final JsonMapper json;
@@ -58,13 +60,13 @@ class HealthController {
         return reply(200, live);
     }
 
-    /** Whether a call can be taken now: 200 only when the pipeline says it is ready, within a second. */
+    /** Whether a call can be taken now: 200 only when the pipeline says it is ready, within 1.5 seconds. */
     @GetMapping("/api/ready")
     ResponseEntity<String> ready(@RequestHeader(value = "Origin", required = false) String origin) {
         String detail = "voice pipeline unreachable";
         try {
             HttpRequest ask = HttpRequest.newBuilder(settings.pipeline("http", "/api/ready"))
-                    .timeout(PATIENCE).GET().build();
+                    .timeout(READY_PATIENCE).GET().build();
             HttpResponse<String> answer = http.send(ask, HttpResponse.BodyHandlers.ofString());
             JsonNode body = json.readTree(answer.body());
             if (body instanceof ObjectNode readiness) {

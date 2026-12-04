@@ -325,6 +325,15 @@ export function appendFrame(frames: Float32Array[], frame: Float32Array, max = M
   return true;
 }
 
+/**
+ * One utterance made of two (the caller went on after a commit): the earlier frames, then the later ones, up to
+ * `max`. As for a single utterance the beginning is kept and the rest dropped. `full`: something was dropped.
+ */
+export function mergeFrames<T>(earlier: T[], later: T[], max = MAX_UTTERANCE_FRAMES): { frames: T[]; full: boolean } {
+  const all = [...earlier, ...later];
+  return { frames: all.slice(0, max), full: all.length > max };
+}
+
 export const RECONNECT_FIRST_MS = 1000;
 export const RECONNECT_MAX_MS = 15000;
 export const RECONNECT_JITTER = 0.3;

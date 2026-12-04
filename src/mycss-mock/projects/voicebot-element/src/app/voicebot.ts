@@ -79,6 +79,8 @@ interface Texts {
   unavailable: string;
   /** Live: the link broke during a turn; the service starts a new conversation. */
   restarted: string;
+  /** Live: the caller spoke longer than 60 s; only the beginning is answered. */
+  tooLong: string;
 }
 
 /** Live: the most words of a caption, as with the recorded voice. */
@@ -146,6 +148,7 @@ const TEXTS: Record<Locale, Texts> = {
     busy: 'All lines are busy. Please try again shortly',
     unavailable: 'The assistant is not available just now',
     restarted: 'Connection lost. A new conversation has started',
+    tooLong: 'That was long. I answer the first minute; please ask shorter questions',
   },
   de: {
     orb: 'Cassie, die KI-Assistentin der CSS',
@@ -159,6 +162,7 @@ const TEXTS: Record<Locale, Texts> = {
     busy: 'Gerade sind alle Leitungen besetzt. Bitte gleich nochmals versuchen',
     unavailable: 'Die Assistentin ist gerade nicht verfügbar',
     restarted: 'Verbindung unterbrochen. Ein neues Gespräch hat begonnen',
+    tooLong: 'Das war lang. Ich beantworte die erste Minute, bitte fragen Sie kürzer',
   },
   fr: {
     orb: 'Cassie, l’assistante IA de la CSS',
@@ -172,6 +176,7 @@ const TEXTS: Record<Locale, Texts> = {
     busy: 'Toutes les lignes sont occupées. Veuillez réessayer bientôt',
     unavailable: 'L’assistante n’est pas disponible pour le moment',
     restarted: 'Connexion perdue. Une nouvelle conversation a commencé',
+    tooLong: 'C’était long. Je réponds à la première minute, posez des questions plus courtes',
   },
   it: {
     orb: 'Cassie, l’assistente IA della CSS',
@@ -185,6 +190,7 @@ const TEXTS: Record<Locale, Texts> = {
     busy: 'Tutte le linee sono occupate. Riprovi tra poco',
     unavailable: 'L’assistente non è disponibile al momento',
     restarted: 'Connessione persa. È iniziata una nuova conversazione',
+    tooLong: 'Era lungo. Rispondo al primo minuto, faccia domande più brevi',
   },
 };
 
@@ -398,6 +404,7 @@ export class Voicebot {
         busy: texts.busy,
         engine_unavailable: texts.unavailable,
         restarted: texts.restarted,
+        too_long: texts.tooLong,
       };
       // Each kind of line its own key, so that one line gives way to the next with the usual transition.
       const at = -6 - Math.max(0, Object.keys(own).indexOf(notice.code));

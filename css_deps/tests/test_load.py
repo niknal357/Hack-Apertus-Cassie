@@ -121,6 +121,29 @@ def test_stream_failover_before_first_delta_unchanged():
     assert out == ["x", "y"] and in_use == [0, 0]
 
 
+def test_queued_requests_keep_the_rpm_spacing():
+    """Requests that queued for the one concurrency slot still start at least 60/rpm apart once it frees."""
+    async def go():
+        gw = _gw(conc=1, rpm=600)  # 100 ms apart
+        starts = []
+        await gw.acquire()  # the first call holds the slot longer than three spacings
+        starts.append(time.monotonic())
+
+        async def call():
+            await gw.acquire()
+            starts.append(time.monotonic())
+            gw.release()
+        queued = [asyncio.ensure_future(call()) for _ in range(3)]
+        await asyncio.sleep(0.5)
+        gw.release()
+        await asyncio.gather(*queued)
+        return starts, gw.in_use, gw._sem.locked()
+    starts, in_use, locked = asyncio.run(go())
+    gaps = [b - a for a, b in zip(starts, starts[1:])]
+    assert len(gaps) == 3 and min(gaps) >= 0.095, gaps
+    assert in_use == 0 and not locked
+
+
 def test_local_rate_limiter_is_the_default_and_a_rate_limiter():
     gw = _gw()
     assert isinstance(gw.limiter, LocalRateLimiter) and isinstance(gw.limiter, RateLimiter)
@@ -298,6 +321,38 @@ def test_trace_keeps_all_lines_and_masks(tmp_path):
     assert t.flush()
     assert "after-close" in (tmp_path / "t.jsonl").read_text(encoding="utf-8")
     t.close()
+
+
+def test_trace_write_during_close_starts_no_second_writer(tmp_path, monkeypatch):
+    """A write while close() waits for the writer must not start a second one; its line is still written."""
+    t = JsonlTrace(tmp_path / "t.jsonl")
+    gate = threading.Event()
+    orig = t._write_lines
+
+    def slow(lines):
+        gate.wait(5)  # the writer is busy while close() runs
+        orig(lines)
+    monkeypatch.setattr(t, "_write_lines", slow)
+
+    def writers():
+        return [x for x in threading.enumerate()
+                if x.name == "jsonl-trace" and getattr(getattr(x, "_target", None), "__self__", None) is t]
+    t.write({"stage": "before"})
+    time.sleep(0.05)
+    closer = threading.Thread(target=t.close, kwargs={"timeout": 3})
+    closer.start()
+    time.sleep(0.05)
+    t.write({"stage": "during"})
+    time.sleep(0.05)
+    alive = len(writers())
+    gate.set()
+    closer.join(2)
+    assert alive == 1 and not closer.is_alive()  # close() stopped its writer, not one started meanwhile
+    assert t.flush()
+    text = (tmp_path / "t.jsonl").read_text(encoding="utf-8")
+    assert "before" in text and "during" in text
+    t.close()
+    assert writers() == []
 
 
 def test_trace_rotation(tmp_path):

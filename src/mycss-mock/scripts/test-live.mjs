@@ -22,6 +22,7 @@ await build({
         appendFrame,
         configMessage,
         MAX_UTTERANCE_FRAMES,
+        mergeFrames,
         pickFiller,
         reconnectDelayMs,
       } from './live/protocol';
@@ -45,6 +46,7 @@ const {
   appendFrame,
   configMessage,
   MAX_UTTERANCE_FRAMES,
+  mergeFrames,
   pickFiller,
   reconnectDelayMs,
 } = await import(pathToFileURL(bundle).href);
@@ -275,6 +277,18 @@ test('an utterance stops growing at the server\'s 60 s of audio', () => {
   assert.equal(frames.length, MAX_UTTERANCE_FRAMES);
   assert.equal(added, MAX_UTTERANCE_FRAMES);
   assert.equal(appendFrame([1, 2, 3], frame, 3), false);
+});
+
+test('two utterances merged keep the first 60 s, not the last', () => {
+  const merged = mergeFrames(['a1', 'a2', 'a3'], ['b1', 'b2'], 4);
+  assert.deepEqual(merged, { frames: ['a1', 'a2', 'a3', 'b1'], full: true });
+  assert.deepEqual(mergeFrames(['a1'], ['b1'], 4), { frames: ['a1', 'b1'], full: false });
+  assert.deepEqual(mergeFrames(['a1', 'a2'], ['b1', 'b2'], 4), { frames: ['a1', 'a2', 'b1', 'b2'], full: false });
+  const long = Array.from({ length: MAX_UTTERANCE_FRAMES }, (_, i) => i);
+  const all = mergeFrames(long, ['later']);
+  assert.equal(all.frames.length, MAX_UTTERANCE_FRAMES);
+  assert.equal(all.frames[0], 0, 'the beginning of the question stays');
+  assert.ok(all.full);
 });
 
 test('config sends the model only when chosen here', () => {
