@@ -1,0 +1,1222 @@
+"""HarnessEngine: demo-one's WebSocket session <-> Samuel's harness (`css_harness`) <-> Benaja's dialect voice.
+
+The 70B and the harness work in Standard German. The caller hears only dialect. This module sits between
+demo-one's `Session` (browser, STT) and the harness session, and turns every checked Standard German
+sentence (`Say`) into one dialect sentence with audio.
+
+    browser ── audio/commit/resume/interrupt ──▶ main.py (STT) ──▶ HarnessEngine.on_* ──▶ harness.feed(...)
+    browser ◀── ui / status / filler / say / cancel / done ── HarnessEngine._pump ◀── harness.events()
+
+How main.py uses it (worker B, `ENGINE=harness`):
+
+    from bridge import create_engine
+    engine = create_engine(session.send, {"dialect": "bs"})   # after the `config` message
+    await engine.start()                                        # warms gateway + voice, sends `fillers`
+    await engine.on_transcript(turn, text, lang, final=False)   # speculative snapshot transcript
+    await engine.on_commit(turn)                                # the snapshot was the whole utterance
+    ...
+
+Input mapping (browser/STT -> harness `css_contract` events)
+-------------------------------------------------------------
+| Engine call                         | Harness event                                                    |
+|-------------------------------------|------------------------------------------------------------------|
+| `on_transcript(final=False)`        | `Transcript(kind="stable")`: the harness reads early, says nothing |
+| `on_commit(turn)`                   | `Transcript(kind="final")` with the last snapshot's text         |
+| `on_transcript(final=True)`         | `Transcript(kind="final")`                                       |
+| `on_text(turn, text)`               | `Transcript(kind="final")` (typed question)                      |
+| `on_resume(turn)`                   | nothing: the contract has no "drop" event. The harness keys its early read on the text; at `final` it only reuses the read if the final text is the same, else it reads again. We only stop our filler timer. |
+| `on_interrupt({turn, heard})`       | `Playback(finished)` for every sentence heard in full, `Playback(interrupted, heard_text=...)` for the cut sentence. `heard` holds dialect words; we map them back to the Standard German sentence proportionally by word count. |
+| (our own estimate)                  | `Playback(started/finished)` at the estimated play time of each `say` (from the WAV length). Without them the harness would think old sentences are still playing after the first interrupt and treat a short "ja" as a backchannel. |
+
+Output mapping (harness -> browser, see demo-one/docs/protocol.md)
+-------------------------------------------------------------------
+| Harness event        | Browser message                                                             |
+|----------------------|-----------------------------------------------------------------------------|
+| `Status(state)`      | `status {turn, step, text}`: listening -> listen, thinking -> search (calc once the route is a calculation), speaking -> answer; idle is dropped |
+| `Trace(stage="read")`| no message; its `route` picks the filler kind (calculate -> `calc`, handover/medical/account -> `handover`, emergency -> none, else `think`) |
+| `Card`               | `ui {turn, replace, cards}`, mapped as in the card table below; `replace` is true for the turn's first `ui` |
+| `Say`                | `say {turn, layer, seq, text (dialect), text_de, mime: "audio/wav", audio, last}`, after prepared lookup or translation + number guard + Piper. Sent strictly in `seq` order; sentence N+1 is translated and synthesised while N is sent and played |
+| `Say(layer="fast", fixed)` | the harness's Standard German "one moment": never spoken; becomes `filler {turn, kind}` |
+| `Clarify`            | nothing extra: the question back is already in the `Say`s                    |
+| `Handover`           | `ui` with a `handover` card (not rendered by the stage yet); if the turn sent no `say`, a dialect "I'll connect you" clip |
+| `Cancel`             | `cancel {turn}`; unsent sentences of the turn are dropped                    |
+| `TurnDone`           | `done {turn}` once every `say` of the turn has been sent                     |
+| (1.0 s after commit, no `say` yet) | `filler {turn, kind}`                                         |
+
+Card mapping (harness `Card.kind` -> demo-one card `type`)
+----------------------------------------------------------
+| Harness card | demo-one card(s) | Fields |
+|---|---|---|
+| `cost_split` | `cost_split` + `progress` | total = bill; parts = franchise_part (franchise), copay (copay), hospital (other, if > 0), insurer (insurer); note = "Sie zahlen: CHF patient"; progress = franchise used after the bill / franchise, co-payment used after / cap |
+| `calc_steps` | `flow` | nodes Franchise -> Selbstbehalt -> (Spitalbeitrag) -> CSS with the step values |
+| `sources` | `sources` | one short item per source: "KVG Art. 64", "KVV Art. 103", "BAG" (from the title) |
+| `deadline` | `key_facts` | lower franchise: notice by 30.11.; higher franchise: notice by 31.12. |
+| `compare` | `line_chart` | x = franchise levels; series "Sie zahlen" (patient) and "CSS übernimmt" (insurer) for the same bill |
+| `profile` | `progress` | franchise used / franchise, co-payment used / cap, for the profile's year |
+| anything else | passed through as `{type: kind, ...data}` | the stage ignores unknown types |
+
+Dialect voice per `Say` (`DialectVoice.render`)
+----------------------------------------------
+1. `PreparedVoice(dialect).lookup(text_de)` (worker D, `dialect_voice/prepared.py`): reviewed dialect text and a
+   pre-rendered WAV. A stub returns None until D's module exists.
+2. Miss: local translator (Apertus 1.5B + LoRA `~/apertus-data/adapters/1.5b-mix`, mlx, Mac only), else the
+   70B over the Infomaniak gateway with 3 few-shot pairs from the training data (same prompt as
+   `translation/eval/run_eval.py --api --fewshot 3`). Both run through `dialect_voice.guard.guarded_translate`
+   (number guard). A guard fallback (it returns the Standard German source) or an echo counts as a failure.
+3. `tts_normalize` + Piper `DialectTTS` -> WAV.
+4. Every translator failed: a prepared dialect sentence ("das zeig ich Ihne uf em Bildschirm") is spoken once
+   per turn; the Standard German sentence is still shown as caption (`text_de`). Standard German audio is
+   never produced.
+Non-German turns (French, English callers): no voice of ours yet, so the `say` carries the text and `audio: null`.
+
+Environment knobs (all optional): `BRIDGE_TRANSLATOR` = auto | local | api (default auto),
+`BRIDGE_FILLER_AFTER_S` (1.0), `BRIDGE_LENGTH_SCALE` (0.92), `BRIDGE_TRACE` (JSONL trace path),
+`APERTUS_ENV_FILE` (.env with INFOMANIAK_API_KEY / INFOMANIAK_PRODUCT_ID). Keys are never printed or logged.
+"""
+from __future__ import annotations
+
+import asyncio
+import base64
+import io
+import json
+import os
+import re
+import sys
+import threading
+import time
+import uuid
+import wave
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Awaitable, Callable
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+for _p in (REPO, REPO / "translation" / "runtime"):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+
+from css_contract import (  # noqa: E402
+    Cancel, Card, Clarify, Handover, Playback, Say, SessionConfig, SessionEnd, SessionStart, Status, Trace,
+    Transcript, TurnDone,
+)
+
+DIALECTS = ("ag", "be", "bs", "gr", "lu", "sg", "vs", "zh")
+DEFAULT_DIALECT = "bs"
+INFOMANIAK_BASE = "https://api.infomaniak.com/2/ai/{pid}/openai/v1"
+INFOMANIAK_MODEL = "swiss-ai/Apertus-v1.5-70B"
+FILLER_AFTER_S = float(os.environ.get("BRIDGE_FILLER_AFTER_S", "1.0"))
+SEND = Callable[..., Awaitable[None]]
+
+
+def log(*a: Any) -> None:
+    """Server log. Never the caller's words, never keys."""
+    print(time.strftime("%H:%M:%S"), "[bridge]", *a, flush=True)
+
+
+# ====================================================================== keys and harness deps
+
+def _env_files() -> list[Path]:
+    out = []
+    if os.environ.get("APERTUS_ENV_FILE"):
+        out.append(Path(os.environ["APERTUS_ENV_FILE"]))
+    out += [REPO / ".env", HERE.parent / ".env", HERE / ".env"]
+    git = REPO / ".git"
+    if git.is_file():  # a git worktree: the main checkout holds the .env
+        m = re.match(r"gitdir:\s*(.+)", git.read_text(encoding="utf-8").strip())
+        if m:
+            out.append(Path(m.group(1)).resolve().parents[2] / ".env")
+    return out
+
+
+def _read_env(path: Path) -> dict[str, str]:
+    env: dict[str, str] = {}
+    try:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                env[k.strip()] = v.strip().strip('"').strip("'")
+    except OSError:
+        pass
+    return env
+
+
+def infomaniak_settings() -> tuple[str, str, str] | None:
+    """(base_url, key, model) for the Infomaniak gateway, or None. The process env wins over .env files;
+    os.environ is not changed, so the legacy engine's settings stay as they are."""
+    env: dict[str, str] = {}
+    for p in reversed(_env_files()):
+        env.update(_read_env(p))
+    env.update({k: v for k, v in os.environ.items() if k.startswith("INFOMANIAK_")})
+    key, pid = env.get("INFOMANIAK_API_KEY"), env.get("INFOMANIAK_PRODUCT_ID")
+    if not key or not pid:
+        return None
+    return INFOMANIAK_BASE.format(pid=pid), key, env.get("INFOMANIAK_MODEL", INFOMANIAK_MODEL)
+
+
+_DEPS: Any = None
+
+
+def build_deps() -> Any:
+    """Real `css_contract.Deps` (one per process): gateway LLM (Infomaniak first, then whatever `css_deps`
+    finds: LLM_* env, Keera, CSCS), source cards from `knowledge/`, synthetic profiles, Zurich clock,
+    JSONL trace (masked, outside the repo)."""
+    global _DEPS
+    if _DEPS is not None:
+        return _DEPS
+    from css_contract import Deps
+    from css_deps import GatewayLLM, JsonKnowledgeBase, JsonlTrace, JsonProfileStore, LogHandoverSink, SystemClock
+    from css_deps.llm import Gateway, default_gateways
+
+    gws = []
+    inf = infomaniak_settings()
+    if inf:
+        base, key, model = inf
+        # Infomaniak has no Apertus 8B: the fast route uses the 70B as well
+        gws.append(Gateway("infomaniak", base.rstrip("/"), lambda k=key: k, {"deep": model, "fast": model}))
+    gws += default_gateways()
+    trace = JsonlTrace(os.environ.get("BRIDGE_TRACE", str(Path.home() / "apertus-data" / "runs" / "harness-trace.jsonl")))
+    _DEPS = Deps(llm=GatewayLLM(gateways=gws), profiles=JsonProfileStore(), knowledge=JsonKnowledgeBase(),
+                 clock=SystemClock(), handover=LogHandoverSink(trace), trace=trace)
+    return _DEPS
+
+
+# ====================================================================== card mapping
+
+_T = {
+    "de": dict(split="Wer zahlt was?", fr="Franchise", co="Selbstbehalt 10 %", hosp="Spitalbeitrag", ins="CSS übernimmt",
+               you="Sie zahlen", prog="Ihr Stand im Jahr", cap="Selbstbehalt (max.)", flow="So wird gerechnet",
+               src="Quellen", dl="Franchise wechseln", lower="Tiefere Franchise: Mitteilung bis",
+               higher="Höhere Franchise: Mitteilung bis", cmp="Gleiche Rechnung, jede Franchise", cmp_x="Franchise",
+               cmp_y="CHF", ho="Weiter zu einer Person"),
+    "fr": dict(split="Qui paie quoi ?", fr="Franchise", co="Quote-part 10 %", hosp="Contribution hospitalière",
+               ins="La CSS prend en charge", you="Vous payez", prog="Votre situation de l'année", cap="Quote-part (max.)",
+               flow="Le calcul", src="Sources", dl="Changer de franchise", lower="Franchise plus basse : avis jusqu'au",
+               higher="Franchise plus haute : avis jusqu'au", cmp="Même facture, chaque franchise", cmp_x="Franchise",
+               cmp_y="CHF", ho="Transfert à une personne"),
+    "en": dict(split="Who pays what?", fr="Deductible", co="Co-payment 10 %", hosp="Hospital contribution",
+               ins="CSS pays", you="You pay", prog="Your year so far", cap="Co-payment (max.)", flow="How it is calculated",
+               src="Sources", dl="Changing the deductible", lower="Lower deductible: notice by",
+               higher="Higher deductible: notice by", cmp="Same bill, each deductible", cmp_x="Deductible", cmp_y="CHF",
+               ho="Passing you to a person"),
+}
+
+
+def _num(v: Any) -> float:
+    try:
+        return float(str(v).replace("'", "").replace("’", "").replace(" ", ""))
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _chf(v: Any) -> str:
+    x = _num(v)
+    s = f"{x:,.2f}" if round(x, 2) != int(x) else f"{int(x):,}"
+    return "CHF " + s.replace(",", "'")
+
+
+def _date_ch(iso: str) -> str:
+    m = re.fullmatch(r"(\d{4})-(\d\d)-(\d\d)", iso or "")
+    return f"{m[3]}.{m[2]}.{m[1]}" if m else str(iso or "")
+
+
+def short_source(title: str) -> str:
+    """'Krankenversicherungsgesetz (KVG) Art. 64, Kostenbeteiligung' -> 'KVG Art. 64'."""
+    t = (title or "").strip()
+    abbr = re.search(r"\(([A-Z][A-Za-z]{1,6})\)", t)
+    art = re.search(r"\b(?:Art\.|art\.)\s?\d+[a-z]?", t)
+    if abbr:
+        return f"{abbr[1]} {art[0]}" if art else abbr[1]
+    head = re.split(r",| und | et | and ", t)[0].strip()
+    return head if len(head) <= 40 else head[:38].rstrip() + " …"
+
+
+def map_card(kind: str, data: dict, lang: str = "de") -> list[dict]:
+    """One harness `Card` -> zero or more demo-one stage cards (protocol.md 'Pictures')."""
+    t = _T.get(lang, _T["de"])
+    d = data or {}
+    if kind == "cost_split":
+        parts = [dict(label=t["fr"], amount=_num(d.get("franchise_part")), kind="franchise"),
+                 dict(label=t["co"], amount=_num(d.get("copay")), kind="copay")]
+        if _num(d.get("hospital")) > 0:
+            parts.append(dict(label=t["hosp"], amount=_num(d.get("hospital")), kind="other"))
+        parts.append(dict(label=t["ins"], amount=_num(d.get("insurer")), kind="insurer"))
+        cards = [dict(type="cost_split", title=t["split"], total=_num(d.get("bill")), currency="CHF", parts=parts,
+                      note=f"{t['you']}: {_chf(d.get('patient'))}")]
+        inp = d.get("inputs") or {}
+        items = []
+        if _num(inp.get("franchise")) > 0:
+            items.append(dict(label=t["fr"], value=_num(inp.get("franchise_used")) + _num(d.get("franchise_part")),
+                              max=_num(inp.get("franchise")), unit="CHF"))
+        if _num(inp.get("copay_cap")) > 0:
+            items.append(dict(label=t["cap"], value=_num(inp.get("copay_used")) + _num(d.get("copay")),
+                              max=_num(inp.get("copay_cap")), unit="CHF"))
+        if items:
+            cards.append(dict(type="progress", title=f"{t['prog']} {d.get('year', '')}".strip(), items=items))
+        return cards
+    if kind == "calc_steps":
+        val = {s.get("step"): s.get("value") for s in d.get("steps") or [] if isinstance(s, dict)}
+        nodes = [dict(label=t["fr"], value=_chf(val.get("franchise_part")), kind="franchise"),
+                 dict(label=t["co"], value=_chf(val.get("copay")), kind="copay")]
+        if _num(val.get("hospital")) > 0:
+            nodes.append(dict(label=t["hosp"], value=_chf(val.get("hospital")), kind="other"))
+        nodes.append(dict(label=t["ins"], value=_chf(val.get("insurer")), kind="insurer"))
+        return [dict(type="flow", title=t["flow"], nodes=nodes[:4])]
+    if kind == "sources":
+        items, seen = [], set()
+        for s in d.get("sources") or []:
+            name = short_source(str(s.get("title", "")))
+            if name and name not in seen:
+                seen.add(name)
+                items.append(dict(title=name))
+        return [dict(type="sources", title=t["src"], items=items[:3])] if items else []
+    if kind == "deadline":
+        facts = []
+        for key in ("lower", "higher"):
+            if isinstance(d.get(key), dict) and d[key].get("deadline"):
+                facts.append(dict(label=t[key], value=_date_ch(d[key]["deadline"])))
+        return [dict(type="key_facts", title=f"{t['dl']} {d.get('for_year', '')}".strip(), facts=facts)] if facts else []
+    if kind == "compare":
+        rows = [r for r in d.get("rows") or [] if isinstance(r, dict)]
+        if not rows:
+            return []
+        return [dict(type="line_chart", title=f"{t['cmp']} ({_chf(d.get('bill'))})", x_label=t["cmp_x"], y_label=t["cmp_y"],
+                     unit="CHF", x=[_num(r.get("franchise")) for r in rows],
+                     series=[dict(label=t["you"], values=[_num(r.get("patient")) for r in rows]),
+                             dict(label=t["ins"], values=[_num(r.get("insurer")) for r in rows])])]
+    if kind == "profile":
+        items = [dict(label=t["fr"], value=_num(d.get("franchise_used")), max=_num(d.get("franchise")), unit="CHF"),
+                 dict(label=t["cap"], value=_num(d.get("copay_used")), max=_num(d.get("copay_cap")), unit="CHF")]
+        return [dict(type="progress", title=f"{t['prog']} {d.get('year', '')}".strip(),
+                     items=[i for i in items if i["max"] > 0])]
+    if kind == "handover":
+        return [dict(type="handover", title=t["ho"], reason=d.get("reason", ""))]
+    return [dict(type=kind, **d)]
+
+
+# ====================================================================== dialect voice
+
+# Spoken when every translator failed for a sentence (the Standard German sentence stays on screen as caption).
+# NEEDS NATIVE REVIEW, like dialect_voice/fillers.py.
+FALLBACK_SCREEN = {
+    "ag": "Das zeig ich Ihne grad uf em Bildschirm.",
+    "be": "Das zeigen i Ihne grad uf em Bildschirm.",
+    "bs": "Das zeig ich Ihne grad uf em Bildschirm.",
+    "gr": "Das zeig i Ihna grad uf em Bildschirm.",
+    "lu": "Das zeig ich Ihne grad uf em Bildschirm.",
+    "sg": "Da zeig ich Ihne grad uf em Bildschirm.",
+    "vs": "Das zeig ich Ihne grad uf em Bildschirm.",
+    "zh": "Das zeig ich Ihne grad uf em Bildschirm.",
+}
+
+# dialect_voice.fillers ids -> filler kinds of protocol v2 (used until D's PreparedVoice.filler_pack exists)
+FILLER_KINDS = {"mhm": "ack", "luege": "think", "guetfrog": "think", "rechne": "calc", "verbinde": "handover"}
+
+
+@dataclass
+class Rendered:
+    """One sentence ready for the browser."""
+    text: str                 # dialect text (what is spoken)
+    wav: bytes | None         # None: no audio (TTS failed, or a language we have no voice for)
+    duration: float           # seconds of audio
+    source: str               # prepared:<id> | local | api | fallback | tts_error | no_voice
+    numbers_ok: bool = True
+
+
+def wav_duration(wav: bytes) -> float:
+    try:
+        with wave.open(io.BytesIO(wav)) as w:
+            return w.getnframes() / float(w.getframerate() or 1)
+    except Exception:
+        return 0.0
+
+
+class _NoPrepared:
+    """Stand-in for worker D's `PreparedVoice` until `dialect_voice/prepared.py` exists."""
+
+    def __init__(self, dialect: str):
+        self.dialect = dialect
+
+    def lookup(self, text: str) -> Any:
+        return None
+
+    def filler_pack(self) -> dict[str, list[tuple[str, str, bytes]]]:
+        from dialect_voice import fillers
+        pack: dict[str, list[tuple[str, str, bytes]]] = {}
+        for fid, kind in FILLER_KINDS.items():
+            text = fillers.FILLERS.get(fid, {}).get(self.dialect)
+            if not text:
+                continue
+            try:
+                wav = fillers.load_filler(self.dialect, fid)  # renders with Piper if the clip is missing
+            except Exception as e:
+                log("filler", self.dialect, fid, "unavailable:", type(e).__name__)
+                continue
+            pack.setdefault(kind, []).append((f"{self.dialect}-{fid}", text, wav))
+        return pack
+
+
+def prepared_voice(dialect: str) -> Any:
+    try:
+        from dialect_voice.prepared import PreparedVoice  # worker D
+    except ImportError:
+        return _NoPrepared(dialect)
+    try:
+        return PreparedVoice(dialect)
+    except Exception as e:
+        log("PreparedVoice failed:", type(e).__name__, "- using the stub")
+        return _NoPrepared(dialect)
+
+
+class LocalTranslator:
+    """Apertus 1.5B + LoRA on mlx (Mac only). Loads in a thread; `ready` is False until then."""
+    name = "local"
+
+    def __init__(self) -> None:
+        self._tr: Any = None
+        self._lock = threading.Lock()
+        self.failed = False
+
+    @staticmethod
+    def available() -> bool:
+        from dialect_voice.translator import DEFAULT_ADAPTER
+        if sys.platform != "darwin" or not os.path.exists(os.path.join(DEFAULT_ADAPTER, "adapters.safetensors")):
+            return False
+        try:
+            import importlib.util
+            return importlib.util.find_spec("mlx_lm") is not None
+        except Exception:
+            return False
+
+    @property
+    def ready(self) -> bool:
+        return self._tr is not None
+
+    def load(self, dialect: str) -> None:
+        with self._lock:
+            if self._tr is not None or self.failed:
+                return
+            try:
+                from dialect_voice.translator import Translator
+                tr = Translator()
+                tr.warmup((dialect,))
+                self._tr = tr
+                log("local translator ready")
+            except Exception as e:
+                self.failed = True
+                log("local translator failed to load:", type(e).__name__)
+
+    def __call__(self, text: str, dialect: str) -> Any:
+        if self._tr is None:
+            raise RuntimeError("local translator not loaded")
+        return self._tr.translate_ex(text, dialect)
+
+
+class GatewayTranslator:
+    """70B few-shot translation over the Infomaniak gateway (prompt as in translation/eval/run_eval.py --api)."""
+    name = "api"
+    POOL = Path(os.environ.get("BRIDGE_FEWSHOT_POOL", str(Path.home() / "apertus-data" / "data" / "real" / "train.jsonl")))
+    SHOTS = 3
+
+    def __init__(self, settings: tuple[str, str, str] | None = None, client: Any = None):
+        self._settings = settings if settings is not None else infomaniak_settings()
+        self._client = client
+        self._pool: dict[str, list[tuple[str, str, set[str]]]] = {}
+        self._pool_lock = threading.Lock()
+
+    @property
+    def ready(self) -> bool:
+        return self._settings is not None
+
+    def _http(self) -> Any:
+        if self._client is None:
+            import httpx
+            self._client = httpx.Client(timeout=httpx.Timeout(20.0, connect=5.0))
+        return self._client
+
+    def _shots_for(self, dialect: str) -> list[tuple[str, str, set[str]]]:
+        with self._pool_lock:
+            if dialect not in self._pool:
+                rows: list[tuple[str, str, set[str]]] = []
+                try:
+                    with self.POOL.open(encoding="utf-8") as f:
+                        for line in f:
+                            r = json.loads(line)
+                            meta = r.get("meta") or {}
+                            if meta.get("dialect") != dialect or meta.get("dir") != "de2gsw":
+                                continue
+                            src, tgt = r["messages"][1]["content"], r["messages"][2]["content"]
+                            if 10 <= len(src) <= 220:
+                                rows.append((src, tgt, set(re.findall(r"\w+", src.lower()))))
+                except OSError:
+                    pass
+                self._pool[dialect] = rows
+            return self._pool[dialect]
+
+    # Without it the 70B sometimes treats a statement as a task ("Ich rechne mit ..." -> "Deine Gesamtkosten
+    # berechnen sich wie folgt:"). With it, it answers questions instead of translating them, so questions
+    # get the plain training prompt.
+    STRICT = " Gib nur die Übersetzung aus. Beantworte nichts, rechne nichts, ergänze nichts."
+
+    def load(self, dialect: str) -> None:
+        """Warm-up: few-shot pool into memory and one tiny translation (opens the connection; the first chat
+        request after start was measured several seconds slower than the next ones)."""
+        self._shots_for(dialect)
+        if self._settings is not None:
+            try:
+                self("Guten Tag.", dialect)
+            except Exception as e:
+                log("gateway translator warm-up failed:", type(e).__name__)
+
+    def ping(self) -> None:
+        """Keep-alive: a cheap GET that keeps the pooled connection open (no tokens)."""
+        if self._settings is not None:
+            base, key, _ = self._settings
+            self._http().get(base.rstrip("/") + "/models", headers={"Authorization": "Bearer " + key})
+
+    def messages(self, text: str, dialect: str) -> list[dict]:
+        from dialect_voice.translator import system_prompt
+        q = set(re.findall(r"\w+", text.lower()))
+        pool = self._shots_for(dialect)
+        best = sorted(pool, key=lambda r: -len(q & r[2]) / (1 + len(r[2]) ** 0.5))[: self.SHOTS]
+        strict = "" if text.rstrip().endswith("?") else self.STRICT
+        msgs = [{"role": "system", "content": system_prompt(dialect) + strict}]
+        for src, tgt, _ in reversed(best):  # most similar example closest to the query
+            msgs += [{"role": "user", "content": src}, {"role": "assistant", "content": tgt}]
+        msgs.append({"role": "user", "content": text})
+        return msgs
+
+    def __call__(self, text: str, dialect: str) -> str:
+        if self._settings is None:
+            raise RuntimeError("no gateway settings")
+        base, key, model = self._settings
+        body = {"model": model, "messages": self.messages(text, dialect), "temperature": 0,
+                "max_tokens": 3 * len(text.split()) + 24, "stop": ["\n"]}  # one line: a long reply is a wrong one
+        r = self._http().post(base.rstrip("/") + "/chat/completions", json=body,
+                              headers={"Authorization": "Bearer " + key})
+        if r.status_code != 200:
+            raise RuntimeError(f"gateway HTTP {r.status_code}")  # never the body: it may echo headers
+        content = (r.json()["choices"][0]["message"].get("content") or "").strip()
+        return next((ln.strip() for ln in content.splitlines() if ln.strip()), "")
+
+
+class PiperTTS:
+    """`dialect_voice.tts.DialectTTS` with `tts_normalize`; returns WAV bytes."""
+
+    def __init__(self, length_scale: float | None = None):
+        from dialect_voice.tts import DialectTTS
+        ls = length_scale if length_scale is not None else float(os.environ.get("BRIDGE_LENGTH_SCALE", "0.92"))
+        self._tts = DialectTTS(length_scale=ls)
+
+    def warm(self, dialect: str) -> None:
+        self._tts.voice(dialect)
+
+    def __call__(self, text: str, dialect: str) -> bytes:
+        from dialect_voice.guard import tts_normalize
+        return self._tts.synthesize(tts_normalize(text, dialect), dialect).wav_bytes()
+
+
+def _numbers_equal(a: str, b: str) -> bool:
+    from dialect_voice.guard import numbers
+    return numbers(a) == numbers(b)
+
+
+class DialectVoice:
+    """Standard German sentence in, dialect text + WAV out. Shared by all connections (models load once).
+
+    `translators`: callables (text_de, dialect) -> str | TranslationResult, tried in order; each may have
+    `ready` (skipped while False) and `name`. `tts`: callable (text, dialect) -> WAV bytes, optional `warm`.
+    `prepared`: callable dialect -> object with `lookup(text)` and `filler_pack()`.
+    """
+
+    def __init__(self, translators: list[Any] | None = None, tts: Any = None,
+                 prepared: Callable[[str], Any] = prepared_voice):
+        self.translators = translators if translators is not None else self._default_translators()
+        self.tts = tts
+        self._prepared_factory = prepared
+        self._prepared: dict[str, Any] = {}
+        self._order: asyncio.Lock | None = None  # translation stage: one sentence at a time, in order
+
+    @staticmethod
+    def _default_translators() -> list[Any]:
+        mode = os.environ.get("BRIDGE_TRANSLATOR", "auto")
+        out: list[Any] = []
+        if mode in ("auto", "local") and LocalTranslator.available():
+            out.append(LocalTranslator())
+        if mode in ("auto", "api"):
+            out.append(GatewayTranslator())
+        return out
+
+    def prepared(self, dialect: str) -> Any:
+        if dialect not in self._prepared:
+            self._prepared[dialect] = self._prepared_factory(dialect)
+        return self._prepared[dialect]
+
+    def _tts(self) -> Any:
+        if self.tts is None:
+            self.tts = PiperTTS()
+        return self.tts
+
+    # -- start of a session ------------------------------------------------------------------
+    def warm(self, dialect: str) -> None:
+        """Blocking: load the voice, the prepared table and the local translator. Run in a thread."""
+        try:
+            tts = self._tts()
+            if hasattr(tts, "warm"):
+                tts.warm(dialect)
+        except Exception as e:
+            log("voice warm-up failed:", type(e).__name__)
+        try:
+            self.prepared(dialect)
+        except Exception as e:
+            log("prepared table failed:", type(e).__name__)
+        for tr in self.translators:
+            if hasattr(tr, "load"):
+                tr.load(dialect)
+
+    def filler_pack(self, dialect: str) -> dict[str, list[tuple[str, str, bytes]]]:
+        try:
+            return self.prepared(dialect).filler_pack() or {}
+        except Exception as e:
+            log("filler pack failed:", type(e).__name__)
+            return {}
+
+    # -- one sentence ------------------------------------------------------------------------
+    def _translate(self, text_de: str, dialect: str) -> tuple[str, str] | None:
+        """Blocking. (dialect text, translator name) or None if every translator failed."""
+        from dialect_voice.guard import guarded_translate, strip_markdown
+        src = strip_markdown(text_de)
+        for tr in self.translators:
+            if getattr(tr, "ready", True) is False:
+                continue
+            try:
+                g = guarded_translate(lambda s, _tr=tr: _tr(s, dialect), src)
+            except Exception as e:
+                log("translator", getattr(tr, "name", "?"), "error:", type(e).__name__)
+                continue
+            if g.fallback or not g.ok:
+                log("translator", getattr(tr, "name", "?"), "guard fallback:", g.reason)
+                continue
+            if g.identical and len(src.split()) > 3:
+                log("translator", getattr(tr, "name", "?"), "echoed Standard German")
+                continue
+            return g.text, getattr(tr, "name", "translator")
+        return None
+
+    def _words_sync(self, text_de: str, lang: str, dialect: str, allow_fallback: bool = True
+                    ) -> tuple[str, str, bytes | None]:
+        """Stage 1 (blocking): dialect text, its source, and a prepared WAV if there is one."""
+        text, source, wav = "", "", None
+        try:
+            hit = self.prepared(dialect).lookup(text_de)
+        except Exception as e:
+            log("prepared lookup error:", type(e).__name__)
+            hit = None
+        if hit is not None and getattr(hit, "text", "") and _numbers_equal(hit.text, text_de):
+            text, source = hit.text, f"prepared:{getattr(hit, 'source', '')}"
+            p = getattr(hit, "wav", None)
+            if p:
+                try:
+                    wav = Path(p).read_bytes()
+                except OSError:
+                    wav = None
+        if not text:
+            got = self._translate(text_de, dialect)
+            if got is not None:
+                text, source = got
+        if not text:
+            if not allow_fallback:
+                return "", "fallback_skipped", None
+            text, source = FALLBACK_SCREEN.get(dialect, FALLBACK_SCREEN[DEFAULT_DIALECT]), "fallback"
+        return text, source, wav
+
+    def _voice_sync(self, text: str, source: str, wav: bytes | None, dialect: str) -> Rendered:
+        """Stage 2 (blocking): Piper unless a prepared WAV exists."""
+        if not text:
+            return Rendered("", None, 0.0, source, numbers_ok=False)
+        if wav is None:
+            try:
+                wav = self._tts()(text, dialect)
+            except Exception as e:
+                log("tts error:", type(e).__name__)
+                return Rendered(text, None, 0.0, "tts_error")
+        return Rendered(text, wav, wav_duration(wav), source, numbers_ok=source != "fallback")
+
+    def _render_sync(self, text_de: str, lang: str, dialect: str, allow_fallback: bool = True) -> Rendered:
+        if lang != "de":
+            return Rendered(text_de, None, 0.0, "no_voice")
+        return self._voice_sync(*self._words_sync(text_de, lang, dialect, allow_fallback), dialect)
+
+    async def render(self, text_de: str, lang: str, dialect: str, allow_fallback: bool = True) -> Rendered:
+        """Two stages. Translation runs one sentence at a time in arrival order (asyncio.Lock is FIFO), so
+        sentence 1 never waits behind sentence 3 at the gateway; Piper for sentence N overlaps the
+        translation of N+1."""
+        if lang != "de":
+            return Rendered(text_de, None, 0.0, "no_voice")  # no French/English voice of ours yet
+        if self._order is None:
+            self._order = asyncio.Lock()
+        async with self._order:
+            words = await asyncio.to_thread(self._words_sync, text_de, lang, dialect, allow_fallback)
+        return await asyncio.to_thread(self._voice_sync, *words, dialect)
+
+    def keepalive(self) -> None:
+        for tr in self.translators:
+            if hasattr(tr, "ping"):
+                try:
+                    tr.ping()
+                except Exception:
+                    pass
+
+
+_VOICE: DialectVoice | None = None
+
+
+def get_voice() -> DialectVoice:
+    global _VOICE
+    if _VOICE is None:
+        _VOICE = DialectVoice()
+    return _VOICE
+
+
+# ====================================================================== the engine
+
+_STEP = {"listening": "listen", "thinking": "search", "speaking": "answer"}
+_STEP_TEXT = {
+    "de": {"listen": "Ich höre zu …", "search": "Ich schaue nach …", "calc": "Ich rechne …", "answer": "Ich antworte …",
+           "handover": "Ich verbinde …"},
+    "fr": {"listen": "J'écoute …", "search": "Je cherche …", "calc": "Je calcule …", "answer": "Je réponds …",
+           "handover": "Je vous mets en relation …"},
+    "en": {"listen": "Listening …", "search": "Looking it up …", "calc": "Calculating …", "answer": "Answering …",
+           "handover": "Connecting you …"},
+}
+_CALC_ROUTES = ("calculate", "example", "compare", "factors", "insure_franchise")
+_HANDOVER_ROUTES = ("medical", "account", "no_source", "explain.no_source", "checks_failed", "error", "ui.person")
+
+
+def filler_kind_for(route: str) -> str | None:
+    """Filler kind for a harness route. None = no filler at all (emergency: the 144 sentence comes first)."""
+    r = route or ""
+    if r == "emergency":
+        return None
+    if r in _CALC_ROUTES or r.startswith("calc"):
+        return "calc"
+    if r in _HANDOVER_ROUTES or r.startswith("handover"):
+        return "handover"
+    return "think"
+
+
+@dataclass
+class _Out:
+    """Bookkeeping for one harness `Say` of a turn."""
+    seq: int
+    text_de: str
+    layer: str
+    last: bool
+    task: asyncio.Task | None = None
+    rendered: Rendered | None = None
+    sent: bool = False
+    dropped: bool = False
+    played: str = ""           # "", started, finished, interrupted (what we told the harness)
+    timers: list[asyncio.TimerHandle] = field(default_factory=list)
+
+
+@dataclass
+class _Turn:
+    turn: int
+    text: str = ""
+    lang: str = "de"
+    tseq: int = 0              # Transcript.seq
+    final: bool = False
+    t_final: float = 0.0
+    route: str = ""
+    filler_kind: str | None = "think"
+    filler_sent: bool = False
+    filler_task: asyncio.Task | None = None
+    outs: list[_Out] = field(default_factory=list)
+    wake: asyncio.Event = field(default_factory=asyncio.Event)
+    sender: asyncio.Task | None = None
+    harness_done: bool = False
+    done_sent: bool = False
+    cancelled: bool = False
+    ui_sent: bool = False
+    fallback_used: bool = False
+    any_say: bool = False      # a say with audio or text went out
+    t_first_harness_say: float = 0.0
+
+
+class HarnessEngine:
+    """Implements the Engine interface of docs/fast-voice-plan.md on top of `css_harness`."""
+
+    def __init__(self, send: SEND, *, dialect: str = DEFAULT_DIALECT, lang: str = "de",
+                 profile_token: str | None = None, session_factory: Callable[..., Any] | None = None,
+                 deps: Any = None, voice: DialectVoice | None = None, filler_after_s: float = FILLER_AFTER_S,
+                 harness_options: dict | None = None):
+        self.send = send
+        self.dialect = dialect if dialect in DIALECTS else DEFAULT_DIALECT
+        self.lang = lang
+        self.profile_token = profile_token
+        self._factory = session_factory
+        self._deps = deps
+        self.voice = voice
+        self.filler_after_s = filler_after_s
+        # ack_ms=0: the harness's Standard German "Einen Moment bitte." is off; the browser plays a dialect filler
+        self.harness_options = {"ack_ms": 0, **(harness_options or {})}
+        self.session: Any = None
+        self._pump_task: asyncio.Task | None = None
+        self._tasks: set[asyncio.Task] = set()
+        self._turns: dict[int, _Turn] = {}
+        self._playhead = 0.0      # estimated monotonic time when the browser's audio queue runs dry
+        self._real_playback = False  # set when the browser reports playback itself (on_playback)
+        self._closed = False
+
+    # ------------------------------------------------------------------ helpers
+    def _spawn(self, coro: Any) -> asyncio.Task:
+        t = asyncio.ensure_future(coro)
+        self._tasks.add(t)
+        t.add_done_callback(self._tasks.discard)
+        return t
+
+    async def _send(self, **msg: Any) -> None:
+        try:
+            await self.send(**msg)
+        except Exception as e:  # the socket closed: nothing more to do for this message
+            log("send failed:", msg.get("type"), type(e).__name__)
+
+    async def _feed(self, ev: Any) -> None:
+        if self.session is not None and not self._closed:
+            await self.session.feed(ev)
+
+    def _turn(self, turn: int) -> _Turn:
+        t = self._turns.get(turn)
+        if t is None:
+            t = self._turns[turn] = _Turn(turn, lang=self.lang)
+        return t
+
+    def _new_session(self) -> None:
+        factory = self._factory
+        if factory is None:
+            from css_harness import create_session
+            factory = create_session
+        if self._deps is None:
+            self._deps = build_deps()
+        self.session = factory(SessionConfig(lang=self.lang, dialect=self.dialect, options=dict(self.harness_options)),  # type: ignore[arg-type]
+                               self._deps)
+        self._pump_task = self._spawn(self._pump(self.session))
+
+    # ------------------------------------------------------------------ Engine interface
+    async def start(self) -> None:
+        """After `config`: open the harness session, send the dialect fillers, warm gateway, voice, translator."""
+        if self.voice is None:
+            self.voice = get_voice()
+        if self.session is None:
+            self._new_session()
+            await self._feed(SessionStart(session_id=uuid.uuid4().hex[:12], lang=self.lang,  # type: ignore[arg-type]
+                                          dialect=self.dialect, profile_token=self.profile_token))
+        await self.send_fillers()
+        self._spawn(asyncio.to_thread(self.voice.warm, self.dialect))
+        self._spawn(self._warm_gateway())
+        self._spawn(self._keepalive())
+
+    async def _keepalive(self, every_s: float = 20.0) -> None:
+        """Keeps the translator's gateway connection open between questions (a cold TLS setup costs ~1 s)."""
+        while not self._closed:
+            await asyncio.sleep(every_s)
+            if self.voice is not None and hasattr(self.voice, "keepalive"):
+                await asyncio.to_thread(self.voice.keepalive)
+
+    async def set_dialect(self, dialect: str) -> None:
+        """The caller picked another dialect chip: new voice and fillers from the next sentence on."""
+        if dialect in DIALECTS and dialect != self.dialect:
+            self.dialect = dialect
+            await self.send_fillers()
+            if self.voice is not None:
+                self._spawn(asyncio.to_thread(self.voice.warm, dialect))
+
+    async def send_fillers(self) -> None:
+        assert self.voice is not None
+        pack = await asyncio.to_thread(self.voice.filler_pack, self.dialect)
+        clips = {kind: [dict(id=i, text=txt, mime="audio/wav", audio=base64.b64encode(wav).decode())
+                        for i, txt, wav in items] for kind, items in pack.items()}
+        await self._send(type="fillers", dialect=self.dialect, clips=clips)
+
+    async def _warm_gateway(self) -> None:
+        llm = getattr(self._deps, "llm", None)
+        if llm is None:
+            return
+        try:
+            warm = getattr(llm, "warm", None)  # worker A may add it
+            if callable(warm):
+                await asyncio.wait_for(warm(), 15)
+            else:
+                await asyncio.wait_for(llm.chat("deep", [{"role": "user", "content": "Hallo"}], max_tokens=1), 15)
+            log("gateway warm")
+        except Exception as e:
+            log("gateway warm-up failed:", type(e).__name__)
+
+    async def on_transcript(self, turn: int, text: str, lang: str, final: bool) -> None:
+        t = self._turn(turn)
+        if t.final:
+            return
+        t.text = (text or "").strip()
+        t.lang = lang if lang in ("de", "fr", "en", "it") else "de"
+        if not t.text:
+            if final:
+                await self._finish_empty(t)
+            return
+        if final:
+            await self._final(t)
+        else:
+            await self._feed(Transcript(turn, t.tseq, "stable", t.text, lang=t.lang, lang_prob=0.8))  # type: ignore[arg-type]
+            t.tseq += 1
+
+    async def on_commit(self, turn: int) -> None:
+        t = self._turns.get(turn)
+        if t is None or t.final:
+            return
+        if not t.text:
+            await self._finish_empty(t)
+            return
+        await self._final(t)
+
+    async def on_resume(self, turn: int) -> None:
+        # The caller kept speaking after a snapshot. The harness keys its early read on the text and reuses it
+        # at `final` only for the same text, so nothing has to be cancelled there. Nothing is spoken before
+        # final, so there is nothing to stop in the browser either.
+        t = self._turns.get(turn)
+        if t is not None and t.filler_task is not None:
+            t.filler_task.cancel()
+
+    async def on_text(self, turn: int, text: str) -> None:
+        t = self._turn(turn)
+        t.text = (text or "").strip()
+        if not t.text:
+            await self._finish_empty(t)
+            return
+        await self._final(t)
+
+    async def on_interrupt(self, msg: dict) -> None:
+        """The browser cut the answer of `msg["turn"]`; `heard` = the dialect words that were played."""
+        turn = msg.get("turn")
+        t = self._turns.get(turn) if isinstance(turn, int) else None
+        if t is None:
+            return
+        heard = str(msg.get("heard") or "").split()
+        left = len(heard)
+        cut_done = False
+        for o in t.outs:
+            self._clear_timers(o)
+            if o.dropped:
+                continue
+            if not o.sent or o.rendered is None:
+                if not cut_done:  # nothing of it was played: the harness cancels it and everything after
+                    await self._playback(t, o, "interrupted", "")
+                    cut_done = True
+                continue
+            if cut_done:
+                continue
+            n = len(o.rendered.text.split()) or 1
+            if left >= n:
+                left -= n
+                if o.played != "finished":
+                    await self._playback(t, o, "finished", o.text_de)
+            else:
+                de = o.text_de.split()
+                k = round(len(de) * left / n)
+                await self._playback(t, o, "interrupted", " ".join(de[:k]))
+                left = 0
+                cut_done = True
+        # the browser stopped this turn's audio: nothing more of it is sent
+        t.cancelled = True
+        for o in t.outs:
+            if not o.sent:
+                o.dropped = True
+                if o.task is not None:
+                    o.task.cancel()
+        t.wake.set()
+        self._playhead = time.monotonic()
+
+    async def on_playback(self, msg: dict) -> None:
+        """Optional (worker B): real per-sentence playback events {turn, seq, kind, heard}. Once called, the
+        engine stops estimating playback from WAV lengths."""
+        self._real_playback = True
+        t = self._turns.get(msg.get("turn"))  # type: ignore[arg-type]
+        if t is None:
+            return
+        o = next((x for x in t.outs if x.seq == msg.get("seq")), None)
+        if o is not None and msg.get("kind") in ("started", "finished", "interrupted"):
+            for x in t.outs:
+                self._clear_timers(x)
+            await self._playback(t, o, msg["kind"], o.text_de if msg["kind"] == "finished" else "")
+
+    async def reset(self) -> None:
+        """Forget the conversation: a fresh harness session (the dialect stays)."""
+        await self._stop_all()
+        old, self.session = self.session, None
+        if old is not None:
+            try:
+                await old.close()
+            except Exception:
+                pass
+        self._turns.clear()
+        self._new_session()
+        await self._feed(SessionStart(session_id=uuid.uuid4().hex[:12], lang=self.lang,  # type: ignore[arg-type]
+                                      dialect=self.dialect, profile_token=self.profile_token))
+
+    async def close(self) -> None:
+        if self._closed:
+            return
+        await self._stop_all()
+        if self.session is not None:
+            try:
+                await self.session.feed(SessionEnd("hangup"))
+                await self.session.close()
+            except Exception:
+                pass
+        self._closed = True
+        tasks = [t for t in self._tasks if not t.done()]
+        for t in tasks:
+            t.cancel()
+        if tasks:
+            await asyncio.gather(*tasks, return_exceptions=True)
+
+    async def _stop_all(self) -> None:
+        for t in self._turns.values():
+            t.cancelled = True
+            for o in t.outs:
+                self._clear_timers(o)
+                if o.task is not None and not o.task.done():
+                    o.task.cancel()
+            for task in (t.sender, t.filler_task):
+                if task is not None and not task.done():
+                    task.cancel()
+
+    # ------------------------------------------------------------------ turn start
+    async def _final(self, t: _Turn) -> None:
+        t.final = True
+        t.t_final = time.monotonic()
+        try:
+            from css_harness import guards
+            flags = guards.scan(t.text)
+            if "emergency" in flags:
+                t.filler_kind = None
+            elif "medical" in flags:
+                t.filler_kind = "handover"
+        except Exception:
+            pass
+        t.sender = self._spawn(self._sender(t))
+        t.filler_task = self._spawn(self._filler_after(t))
+        await self._feed(Transcript(t.turn, t.tseq, "final", t.text, lang=t.lang, lang_prob=0.8))  # type: ignore[arg-type]
+        t.tseq += 1
+
+    async def _finish_empty(self, t: _Turn) -> None:
+        t.final = True
+        t.done_sent = True
+        await self._send(type="done", turn=t.turn)
+
+    async def _filler_after(self, t: _Turn) -> None:
+        await asyncio.sleep(self.filler_after_s)
+        await self._maybe_filler(t)
+
+    async def _maybe_filler(self, t: _Turn, kind: str | None = None) -> None:
+        if t.filler_sent or t.any_say or t.cancelled or t.done_sent:
+            return
+        kind = kind or t.filler_kind
+        if kind is None:
+            return
+        t.filler_sent = True
+        await self._send(type="filler", turn=t.turn, kind=kind)
+
+    # ------------------------------------------------------------------ harness output
+    async def _pump(self, session: Any) -> None:
+        try:
+            async for ev in session.events():
+                if session is not self.session:
+                    return  # reset: an old session's late output is dropped
+                try:
+                    await self._on_event(ev)
+                except asyncio.CancelledError:
+                    raise
+                except Exception as e:
+                    log("event", getattr(ev, "type", "?"), "failed:", type(e).__name__, str(e)[:200])
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:
+            log("harness stream ended:", type(e).__name__)
+
+    async def _on_event(self, ev: Any) -> None:
+        if isinstance(ev, Trace):
+            if ev.stage == "read" and ev.turn_id in self._turns:
+                t = self._turns[ev.turn_id]
+                t.route = str(ev.data.get("route") or "")
+                t.filler_kind = None if ev.data.get("emergency") else filler_kind_for(t.route)
+                lang = ev.data.get("lang")
+                if lang in ("de", "fr", "en"):
+                    t.lang = lang
+                if t.filler_kind == "calc":
+                    await self._status(t, "calc")
+            return
+        t = self._turns.get(getattr(ev, "turn_id", None))  # type: ignore[arg-type]
+        if t is None:
+            t = self._turn(ev.turn_id)  # a UI turn (tap) the harness opened itself
+            t.final = True
+            t.sender = self._spawn(self._sender(t))
+        if isinstance(ev, Status):
+            step = _STEP.get(ev.state)
+            if step == "search" and t.filler_kind == "calc":
+                step = "calc"
+            if step:
+                await self._status(t, step)
+        elif isinstance(ev, Card):
+            await self._ui(t, map_card(ev.kind, ev.data, t.lang))
+            if ev.kind in ("cost_split", "calc_steps", "compare") and t.filler_kind == "think":
+                t.filler_kind = "calc"
+        elif isinstance(ev, Say):
+            if ev.layer == "fast" and ev.fixed and not t.outs and not ev.last:
+                # the harness's Standard German "one moment": never spoken, a dialect filler instead
+                await self._maybe_filler(t, t.filler_kind or "think")
+                return
+            if t.cancelled:
+                return
+            o = _Out(ev.seq, ev.text, ev.layer, ev.last)
+            if not t.t_first_harness_say:
+                t.t_first_harness_say = time.monotonic()
+            o.task = self._spawn(self._render(t, o, ev.lang))
+            t.outs.append(o)
+            t.wake.set()
+        elif isinstance(ev, Cancel):
+            await self._cancel(t, ev.from_seq)
+        elif isinstance(ev, Handover):
+            await self._ui(t, map_card("handover", {"reason": ev.reason}, t.lang))
+            if not t.outs:  # nothing will be said otherwise: a dialect "I'll connect you"
+                await self._maybe_filler(t, "handover")
+        elif isinstance(ev, Clarify):
+            pass  # the question back is in the Says already
+        elif isinstance(ev, TurnDone):
+            t.harness_done = True
+            if ev.checks.get("completed") is False:
+                t.cancelled = True
+            t.wake.set()
+
+    async def _status(self, t: _Turn, step: str) -> None:
+        texts = _STEP_TEXT.get(t.lang, _STEP_TEXT["de"])
+        await self._send(type="status", turn=t.turn, step=step, text=texts.get(step, ""))
+
+    async def _ui(self, t: _Turn, cards: list[dict]) -> None:
+        if not cards:
+            return
+        await self._send(type="ui", turn=t.turn, replace=not t.ui_sent, cards=cards)
+        t.ui_sent = True
+
+    async def _render(self, t: _Turn, o: _Out, lang: str) -> None:
+        assert self.voice is not None
+        try:
+            r = await self.voice.render(o.text_de, lang, self.dialect)
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:
+            log("render failed:", type(e).__name__)
+            r = Rendered("", None, 0.0, "error", numbers_ok=False)  # caption only, never German audio
+        o.rendered = r
+        t.wake.set()
+
+    async def _cancel(self, t: _Turn, from_seq: int) -> None:
+        for o in t.outs:
+            if o.seq >= from_seq:
+                self._clear_timers(o)
+                if not o.sent:
+                    o.dropped = True
+                    if o.task is not None:
+                        o.task.cancel()
+        if any(o.sent for o in t.outs) or t.filler_sent:
+            self._playhead = time.monotonic()
+        t.wake.set()
+        await self._send(type="cancel", turn=t.turn)
+
+    # ------------------------------------------------------------------ ordered sending
+    async def _sender(self, t: _Turn) -> None:
+        """Sends the turn's sentences in `seq` order as soon as each is rendered, then `done`."""
+        i = 0
+        while True:
+            while i < len(t.outs) and (t.outs[i].dropped or t.cancelled):
+                if not t.outs[i].sent:
+                    t.outs[i].dropped = True
+                i += 1
+            if i < len(t.outs):
+                o = t.outs[i]
+                if o.rendered is None:
+                    if o.task is not None and o.task.done() and (o.task.cancelled() or o.task.exception()):
+                        o.dropped = True  # rendering failed outright: skip, never German audio
+                        continue
+                    t.wake.clear()
+                    await t.wake.wait()
+                    continue
+                await self._send_say(t, o)
+                i += 1
+                continue
+            if t.harness_done:
+                break
+            t.wake.clear()
+            await t.wake.wait()
+        if t.filler_task is not None:
+            t.filler_task.cancel()
+        if not t.done_sent:
+            t.done_sent = True
+            await self._send(type="done", turn=t.turn)
+
+    async def _send_say(self, t: _Turn, o: _Out) -> None:
+        r = o.rendered
+        assert r is not None
+        o.sent = True
+        if r.source == "fallback":
+            if t.fallback_used:  # the "see the screen" sentence once per turn; after that the caption alone
+                r = Rendered("", None, 0.0, "fallback_repeat", numbers_ok=False)
+                o.rendered = r
+            t.fallback_used = True
+        if not t.any_say and t.t_final:  # timings for the team's latency log; never the caller's words
+            now = time.monotonic()
+            log(f"turn {t.turn}: harness first Say {t.t_first_harness_say - t.t_final:.2f} s, first say sent "
+                f"{now - t.t_final:.2f} s after final ({r.source}, route {t.route or '?'})")
+        t.any_say = True
+        if t.filler_task is not None:
+            t.filler_task.cancel()
+        await self._send(type="say", turn=t.turn, layer=o.layer, seq=o.seq, text=r.text, text_de=o.text_de,
+                         mime="audio/wav", audio=base64.b64encode(r.wav).decode() if r.wav else None, last=o.last)
+        self._schedule_playback(t, o, r.duration)
+
+    # ------------------------------------------------------------------ playback estimate -> harness
+    def _schedule_playback(self, t: _Turn, o: _Out, duration: float) -> None:
+        """Tell the harness when the sentence probably plays, so its ledger of heard sentences stays right."""
+        if self._real_playback:
+            return
+        now = time.monotonic()
+        start = max(now, self._playhead)
+        self._playhead = start + duration + 0.15
+        loop = asyncio.get_running_loop()
+
+        def fire(kind: str) -> None:
+            if not self._closed and not o.dropped and o.played not in ("finished", "interrupted"):
+                self._spawn(self._playback(t, o, kind, o.text_de if kind == "finished" else ""))
+
+        o.timers.append(loop.call_later(max(0.0, start - now), fire, "started"))
+        o.timers.append(loop.call_later(max(0.0, start - now) + duration + 0.3, fire, "finished"))
+
+    @staticmethod
+    def _clear_timers(o: _Out) -> None:
+        for h in o.timers:
+            h.cancel()
+        o.timers.clear()
+
+    async def _playback(self, t: _Turn, o: _Out, kind: str, heard_de: str) -> None:
+        if o.played in ("finished", "interrupted"):
+            return
+        o.played = kind
+        await self._feed(Playback(t.turn, o.seq, kind, heard_text=heard_de))  # type: ignore[arg-type]
+
+
+def create_engine(send: SEND, config: dict | None = None, **kw: Any) -> HarnessEngine:
+    """Factory for main.py: `config` is the browser's `config` message (`dialect`, optional `profile_token`)."""
+    cfg = config or {}
+    d = str(cfg.get("dialect") or os.environ.get("BRIDGE_DIALECT", DEFAULT_DIALECT)).lower()
+    return HarnessEngine(send, dialect=d if d in DIALECTS else DEFAULT_DIALECT,
+                         profile_token=cfg.get("profile_token"), **kw)
