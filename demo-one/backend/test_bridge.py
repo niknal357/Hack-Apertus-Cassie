@@ -1626,6 +1626,64 @@ def test_sent_audio_is_not_kept_and_old_turns_are_dropped():
     run(main())
 
 
+def test_interrupt_finds_the_speaking_turn_after_many_empty_turns():
+    async def main():
+        eng, h, b, _ = make(answer_script(says=(DE0,), cards=False))
+        await eng.start()
+        await eng.on_text(1, "Was zahle ich?")
+        await b.wait_for("done", turn=1)
+        for turn in range(2, 2 + 2 * bridge.KEEP_TURNS):
+            await eng.on_text(turn, "")
+        await eng.on_interrupt({"turn": 1, "heard": "Dialäkt: Ihre Franchise"})
+        assert any(isinstance(e, Playback) and e.turn_id == 1 and e.kind == "interrupted" for e in h.fed)
+        assert len(eng._turns) <= bridge.KEEP_TURNS + 1
+        await eng.close()
+
+    run(main())
+
+
+def test_one_dialects_cold_fillers_and_speech_leave_cpu_threads_for_other_dialects():
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+
+    started, release = threading.Event(), threading.Event()
+
+    def piper(text, dialect):
+        if dialect == "bs":
+            started.set()
+            assert release.wait(3)
+        return silent_wav(0.1)
+
+    class Cold(FakePrepared):
+        def filler_pack(self):
+            piper("", self.dialect)
+            return {}
+
+    async def main():
+        voice = DialectVoice(translators=[], tts=piper, prepared=Cold)
+        eng, _, _ = engine_on(voice)
+        eng.dialect = "bs"
+        tts = bridge.CssTTS(fallback=piper)
+        tts.mark_away()
+        cold = asyncio.create_task(eng.send_fillers())
+        try:
+            while not started.is_set():
+                await asyncio.sleep(0.001)
+            cold.cancel()  # the worker still holds this dialect while its caller is gone
+            await asyncio.gather(cold, return_exceptions=True)
+            waiting = [asyncio.create_task(fn) for fn in (
+                eng.send_fillers(), tts.speak(DE0, "bs"), voice.voice(DE1, "fake", None, "bs"))]
+            await asyncio.sleep(0)
+            other = await asyncio.wait_for(tts.speak(DE0, "be"), 0.5)
+            assert other[0] and other[1] == "piper"
+        finally:
+            release.set()
+        await asyncio.gather(*waiting)
+
+    with ThreadPoolExecutor(2) as pool, _Settings(_CPU_POOL=pool):
+        run(main())
+
+
 def test_audio_that_was_never_sent_is_not_kept_either():
     async def script(h, ev):
         if isinstance(ev, Transcript) and ev.kind == "final":
