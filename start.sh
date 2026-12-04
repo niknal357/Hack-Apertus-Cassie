@@ -197,11 +197,17 @@ case "${1:-}" in
     }
     skipped=""
     say "Backend: bridge, WebSocket protocol, voice path, fixed replies, speech-to-text"
-    for t in test_bridge test_ws_v2 test_tts test_privacy test_replies test_calc_speech test_stt_incremental test_stt; do
+    for t in test_bridge test_ws_v2 test_tts test_privacy test_replies test_calc_speech test_stt_incremental test_stt_cache test_stt; do
       suite "$BACKEND" "$PY" "$t.py"
     done
     say "css-tts: the text it speaks (the voice itself needs an NVIDIA GPU)"
     suite "$ROOT/css-tts" "$PY" test_dialect_text.py
+    if "$PY" -c 'import fastapi; from importlib.metadata import version; version("python-multipart")' >/dev/null 2>&1; then
+      suite "$ROOT/css-tts" "$PY" test_server.py
+    else
+      echo "SKIPPED: css-tts server tests need fastapi and python-multipart in $PY"
+      skipped="the css-tts server tests (missing Python dependencies)"
+    fi
     say "Medical-advice guard (css_guard), offline"
     suite "$ROOT" "$PY" -m unittest discover -q -s css_guard/tests -t .
     say "Dialect voice runtime (translation/runtime)"
@@ -211,7 +217,7 @@ case "${1:-}" in
       suite "$ROOT" uv run --group dev pytest -q
     else
       echo "SKIPPED: needs uv (https://docs.astral.sh/uv/)"
-      skipped="the harness suites (uv is missing)"
+      skipped="${skipped:+$skipped, }the harness suites (uv is missing)"
     fi
     say "Java backend (src/voicebot-api): the site, health, the WebSocket to the pipeline"
     JAVA="$(find_java)"

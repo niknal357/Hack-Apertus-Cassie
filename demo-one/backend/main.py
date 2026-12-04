@@ -581,15 +581,25 @@ class STTDispatcher:
     def depth(self):
         return len(self.pending)
 
+    def promote(self, owner) -> None:
+        for job in self.pending:
+            if job.owner is owner:
+                job.final = True
+
     async def run(self, owner, final, recognize):
         future = asyncio.get_running_loop().create_future()
         item = STTRequest(owner, final, recognize, future)
         if len(self.active) < self.workers and owner not in self.active:
             self._start(item)
-        elif self.depth < self.max_queue:
-            self.pending.append(item)
         else:
-            raise STTBusy()
+            if self.depth >= self.max_queue:
+                victim = next((job for job in reversed(self.pending) if not job.final), None)
+                if not final or victim is None:
+                    raise STTBusy()
+                self.pending.remove(victim)
+                if not victim.result.done():
+                    victim.result.set_exception(STTBusy())
+            self.pending.append(item)
         try:
             return await future
         finally:
@@ -1435,14 +1445,15 @@ async def voice_available(harness: bool) -> bool:
     if harness and (find_spec("piper") or find_spec("piper_tts")):
         try:
             from dialect_voice.tts import voice_path
-            voice_path(DEFAULT_DIALECT if DEFAULT_DIALECT in DIALECTS else "be", download=False)
+            if os.getenv("VOICE_OFFLINE") == "1" or os.getenv("HF_HUB_OFFLINE") == "1":
+                voice_path(DEFAULT_DIALECT if DEFAULT_DIALECT in DIALECTS else "be", download=False)
             return True
         except (ImportError, OSError):
             pass
     if TTS != "css-tts":
         return not harness and bool(ELEVEN_KEY)
     try:
-        response = await http.get(f"{TTS_URL}/health", timeout=1.0)
+        response = await http.get(f"{TTS_URL}/health", timeout=0.4)
         response.raise_for_status()
         health = response.json()
         return health.get("status") == "ready" and bool(health.get("default_voice"))
@@ -1455,6 +1466,7 @@ async def readiness() -> JSONResponse:
     harness = DEFAULT_ENGINE == "harness"
     checks = {"stt_loaded": bool(ELEVEN_KEY) if STT == "elevenlabs" else whisper is not None,
               "queue_available": len(STT_QUEUE.active) < STT_QUEUE.workers or STT_QUEUE.depth < STT_QUEUE.max_queue}
+    details = {}
     if harness:
         checks.update(harness_deps=False, gateway_configured=False, voice_available=False)
         try:
@@ -1464,19 +1476,14 @@ async def readiness() -> JSONResponse:
             checks["gateway_configured"] = any(g.available() for g in deps.llm.gateways)
             checks["voice_available"] = await voice_available(True)
             if hasattr(bridge, "readiness"):
-                checks["fewshot_loaded"] = False
-                state = bridge.readiness()
-                if state.get("fewshot_needed", True):
-                    checks["fewshot_loaded"] = bool(state["fewshot_loaded"])
-                else:
-                    del checks["fewshot_loaded"]
+                details["fewshot_loaded"] = bool(bridge.readiness()["fewshot_loaded"])
         except Exception:  # unfinished checks stay false; never expose exception details or credentials
             pass
     else:
         checks["gateway_configured"] = bool(claude) if default_mode() == "claude" else bool(LLM_BASE_URL and LLM_API_KEY)
         checks["voice_available"] = await voice_available(False)
     ready = all(checks.values())
-    return JSONResponse({"status": "ready" if ready else "not_ready", **checks, "stt_queue_depth": STT_QUEUE.depth,
+    return JSONResponse({"status": "ready" if ready else "not_ready", **checks, **details, "stt_queue_depth": STT_QUEUE.depth,
                          "stt_loading": bool(stt_loading and not stt_loading.done()),
                          "stt_load_failed": stt_load_failed}, status_code=200 if ready else 503)
 
@@ -1545,6 +1552,7 @@ class Connection:
         self.engine: Engine | None = None
         self.snapshot_errors: dict[int, str] = {}
         self.stt_task: asyncio.Task | None = None  # the newest audio's transcription (snapshot or final)
+        self.stt_priority_final = False  # commit may arrive before the transcription task enters the queue
         self.stt_turn: int | None = None           # the turn stt_task belongs to
         self.inc = IncrementalSTT(transcribe, STT_POOL)  # local STT: decode each piece of a turn once
         self.jobs: set[asyncio.Task] = set()
@@ -1640,7 +1648,8 @@ class Connection:
         try:
             if final:
                 await self.send(type="status", turn=turn, step="listen", text=tr(getattr(self.engine, "lang", ""))["s_listen"])
-            text, lang = await STT_QUEUE.run(self, final, lambda: self.recognize(turn, data, mime, final, generation))
+            text, lang = await STT_QUEUE.run(self, final or self.stt_priority_final,
+                                             lambda: self.recognize(turn, data, mime, final, generation))
         except Exception as exc:
             code = "busy" if isinstance(exc, STTBusy) else "stt_failed"
             print(f"call {self.call_id}: {code} ({type(exc).__name__})")
@@ -1742,8 +1751,12 @@ class Connection:
                 self.inc.drop()
             self.stt_turn = msg["turn"]
             self.snapshot_errors.pop(self.stt_turn, None)
+            self.stt_priority_final = final
             self.stt_task = self.spawn(self.transcribe(self.stt_turn, msg["data"], msg.get("mime", "audio/wav"), final))
         elif kind == "commit":
+            if self.stt_turn == msg["turn"]:
+                self.stt_priority_final = True
+                STT_QUEUE.promote(self)
             self.spawn(self.commit(msg["turn"]))
         elif kind == "resume":
             await self.drop_stt()

@@ -447,7 +447,7 @@ def test_stt_admission_orders_calls_and_drops_superseded_snapshots():
         async def send(**frame):
             sent.append(frame)
 
-        conns = [main.Connection(None) for _ in range(5)]
+        conns = [main.Connection(None) for _ in range(6)]
         for c in conns:
             c.engine, c.send = StubEngine(send, dialect="be", mode="apertus"), send
 
@@ -463,6 +463,9 @@ def test_stt_admission_orders_calls_and_drops_superseded_snapshots():
             await audio(1, "snapshot", False)
             await audio(2, "final", True)
             assert queue.depth == 2
+            await audio(5, "admitted final", True)  # displaces only the queued snapshot
+            await conns[1].commit(1)
+            assert next(m for m in sent if m.get("turn") == 1)["code"] == "busy"
             await audio(3, "excess final", True)
             assert [m["type"] for m in sent if m.get("turn") == 3] == ["status", "error", "done"]
             assert next(m for m in sent if m["type"] == "error")["code"] == "busy"
@@ -472,8 +475,50 @@ def test_stt_admission_orders_calls_and_drops_superseded_snapshots():
             assert next(m for m in sent if m.get("turn") == 4)["code"] == "busy"
             release.set()
             await asyncio.gather(*(c.stt_task for c in conns))
-        assert decoded == ["running", "final", "snapshot"] and queue.depth == 0
+        assert decoded == ["running", "final", "admitted final"] and queue.depth == 0
     asyncio.run(asyncio.wait_for(run(), 3))
+
+
+def test_committing_a_snapshot_promotes_only_its_turn():
+    async def run(commit_before_enqueue):
+        calls.clear()
+        release = asyncio.Event()
+        decoded = []
+
+        async def stt(audio, mime):
+            decoded.append(audio.decode())
+            await release.wait()
+            return audio.decode(), "de"
+
+        conns = [main.Connection(None) for _ in range(5)]
+        for c in conns:
+            c.send = AsyncMock()
+            c.engine = StubEngine(c.send, dialect="be", mode="apertus")
+
+        async def audio(i, final=False):
+            await conns[i].handle({"type": "audio", "turn": i, "final": final, "data": b64(str(i))})
+            await asyncio.sleep(0)
+
+        with patch.object(main, "STT_QUEUE", main.STTDispatcher(1, 3)), patch.object(main, "stt", stt):
+            await audio(0)
+            await audio(1)
+            if commit_before_enqueue:
+                await audio(3)
+                await conns[2].handle({"type": "audio", "turn": 2, "final": False, "data": b64("2")})
+            else:
+                await audio(2)
+                await audio(3)
+            await conns[1].handle({"type": "commit", "turn": 99})
+            await conns[2].handle({"type": "commit", "turn": 2})
+            await audio(4, final=True)
+            release.set()
+            await asyncio.gather(*(job for c in conns for job in c.jobs))
+        assert decoded == ["0", "2", "4", "1"]
+        assert conns[3].snapshot_errors == {3: "busy"}
+        assert ("transcript", 2, "2", "de", False) in calls and ("commit", 2) in calls
+
+    for before_enqueue in (False, True):
+        asyncio.run(asyncio.wait_for(run(before_enqueue), 3))
 
 
 def test_readiness_during_startup_and_dependency_failure():
@@ -505,7 +550,8 @@ def test_readiness_during_startup_and_dependency_failure():
                 for field in ["fewshot_loaded", "gateway_configured", "voice_available", "harness_deps", "queue_available"]:
                     assert ready[field]
                 state["fewshot_loaded"] = False
-                assert client.get("/api/ready").status_code == 503
+                without_examples = client.get("/api/ready")
+                assert without_examples.status_code == 200 and not without_examples.json()["fewshot_loaded"]
                 state["fewshot_needed"] = False
                 assert client.get("/api/ready").status_code == 200
                 state["fewshot_loaded"] = state["fewshot_needed"] = True
@@ -519,6 +565,36 @@ def test_readiness_during_startup_and_dependency_failure():
                 loaded.set()
         close_shared.assert_awaited_once()
         assert main.http.is_closed and main.whisper is None
+
+
+def test_voice_probe_allows_a_first_download_only_when_online():
+    import bridge  # puts the dialect runtime on the pipeline path
+
+    async def run():
+        with patch.object(main, "find_spec", return_value=True), patch.object(main, "TTS", "piper"), \
+             patch("dialect_voice.tts.voice_path", side_effect=FileNotFoundError) as voice_path, \
+             patch.dict(os.environ, {"VOICE_OFFLINE": "0", "HF_HUB_OFFLINE": "0"}):
+            assert await main.voice_available(True)
+            for flag in ("VOICE_OFFLINE", "HF_HUB_OFFLINE"):
+                with patch.dict(os.environ, {flag: "1"}):
+                    assert not await main.voice_available(True)
+            voice_path.side_effect = None
+            with patch.dict(os.environ, {"HF_HUB_OFFLINE": "1"}):
+                assert await main.voice_available(True)
+            assert all(call.kwargs == {"download": False} for call in voice_path.call_args_list)
+
+    asyncio.run(run())
+
+
+def test_css_voice_probe_fits_the_java_readiness_deadline():
+    async def run():
+        response = main.httpx.Response(200, request=main.httpx.Request("GET", "http://tts.test/health"),
+                                       json={"status": "ready", "default_voice": "dev"})
+        with patch.object(main, "TTS", "css-tts"), patch.object(main.http, "get", AsyncMock(return_value=response)) as get:
+            assert await main.voice_available(False)
+            assert get.await_args.kwargs["timeout"] == 0.4
+
+    asyncio.run(run())
 
 
 def test_legacy_deadlines_use_the_swiss_calendar_day():
