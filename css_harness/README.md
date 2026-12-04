@@ -51,6 +51,7 @@ Card … Say … Clarify / Handover … TurnDone
 - **Safety flags only add.** An emergency keyword, the reader's flag or the guard call can each raise "emergency" or "medical"; none can clear it. An emergency keyword answers with the fixed 144 sentence without any model call.
 - **No source, no sentence.** Every prepared explanation sentence names the evidence a card must contain (for example "Selbstbehalt" and "700" in the same card). With a reduced card set the sentence is not spoken, and if nothing is left the turn is a handover with "no reliable source".
 - **Cards before sentences.** A calculation emits `cost_split` and `calc_steps` first; every amount spoken is a value in them.
+- **Written answers stream.** When the 70B writes, each sentence that passes the writer check and the session check is a `Say` at once. The gate is decided before sentence 1, numbers are checked against the cards cited so far, a `sources` card (updated when a new card is cited) comes before the sentence that cites it, and the source line closes the answer with `last=True`. If no sentence passes, the turn is the usual "no reliable source" handover.
 
 ### Listening while the caller speaks
 
@@ -82,6 +83,7 @@ With `profile_token`, franchise and amounts used come from the synthetic profile
 | `ack_ms` | `700` | say "Einen Moment bitte." if nothing is ready by then; `0` = never |
 | `ask_used` | `"assume"` | own bill, amount already used unknown: calculate with "nothing used yet" said aloud, or `"ask"` first |
 | `writer`, `gate` | `True` | 70B-written explanations, and the grounding check before them |
+| `stream_writer` | `True` | speak each written sentence as soon as it passes its checks, while the 70B writes the next one (`False` = collect all first, the old behaviour) |
 | `reader` | `True` | `False` = rules only, no model call |
 
 ## Results

@@ -40,6 +40,7 @@ DEFAULTS: dict[str, Any] = {
     "writer_timeout_s": 12.0,
     "turn_budget_s": 15.0,
     "writer": True,            # let the 70B write explanations no prepared sentence covers
+    "stream_writer": True,     # speak each written sentence as soon as it passes its checks (False = collect all first)
     "gate": True,              # grounding check before a written answer
     "reader": True,            # False = rules only, no model call
     "guard_call": True,        # separate medical/emergency label from the 70B, parallel to the reader
@@ -75,6 +76,7 @@ class Turn:
     barged: bool = False
     ui: bool = False  # caused by a tap, not by speech
     said_last: bool = False
+    ack: asyncio.Task | None = None  # the pending "one moment" timer, cancelled by the first real sentence
 
 
 class HarnessSession:
@@ -541,7 +543,7 @@ class HarnessSession:
                 r = reader.rules_reading(text, self.state.lang)  # no model call needed
             else:
                 if self.opt["ack_ms"] and not flags & {"medical", "emergency"}:
-                    ack = self._spawn(self._ack(turn))
+                    ack = turn.ack = self._spawn(self._ack(turn))
                 if turn.spec is not None and turn.spec_key == self._key(text):
                     try:
                         r = await asyncio.shield(turn.spec)
@@ -593,14 +595,30 @@ class HarnessSession:
             self._say(turn, Sentence(texts.fixed("ack", lang), fixed=True, layer="fast", kind="ack"), lang, last=False)
 
     async def _write_plan(self, turn: Turn, pl: planner.Plan, r: reader.Reading, lang: str) -> planner.Plan:
-        """Let the 70B write the explanation; return a normal plan of checked sentences (or a handover)."""
+        """Let the 70B write the explanation; return a normal plan of checked sentences (or a handover).
+
+        Streaming (option `stream_writer`, default on): each written sentence that passes writer.check_written
+        AND the session's own sentence check is emitted as a `Say` right away, while the 70B writes the next one.
+        What stays the same as the collecting version:
+        - the grounding gate is decided before sentence 1 (writer.write awaits it before yielding anything);
+        - `allowed` numbers are the numbers of the cards cited so far (checked per sentence, never looser);
+        - the `sources` card goes out before the first sentence that cites a card (a new card adds an updated one);
+        - the source line comes at the end and carries `last=True`, so `last` is set exactly once. Streaming is
+          used only when every candidate card's source line passes its check in advance, so that tail always
+          exists; otherwise the sentences are collected first, as before;
+        - nothing passed: handover with "no reliable source", exactly as before.
+        The returned plan holds only the tail (source line); `streamed` / `streamed_cards` record what was said.
+        """
         job = pl.writer or {}
         cards = job["cards"]
         topic = ",".join(job.get("topics") or []) or "general question"
         no_source = planner._handover(planner._fixed("no_source", lang), "no_source", "explain.no_source", topic)
         if not self.opt["writer"]:
             return no_source
-        sentences: list[Sentence] = []
+        stream_out = bool(self.opt["stream_writer"]) and self._source_lines_pass(cards, lang)
+        sentences: list[Sentence] = []  # every sentence the writer passed
+        spoken: list[Sentence] = []     # streamed: those that also passed the session check and were said
+        used: list = []                 # streamed: cards cited by spoken sentences, in citation order
         failed = 0
         try:
             async with asyncio.timeout(self.opt["writer_timeout_s"]):
@@ -612,22 +630,73 @@ class HarnessSession:
                         for k, v in checks.items():
                             if not v:
                                 turn.checks[f"written.{k}"] = False
-                    else:
-                        sentences.append(sent)
+                        continue
+                    sentences.append(sent)
+                    if stream_out and self._stream_sentence(turn, sent, cards, used, lang):
+                        spoken.append(sent)
         except asyncio.CancelledError:
             raise
         except Exception:
             turn.checks["writer"] = False
-        self._trace(turn.turn_id, "write", kept=len(sentences), dropped=failed, cards=[c.id for c in cards])
+        self._trace(turn.turn_id, "write", kept=len(sentences), dropped=failed, cards=[c.id for c in cards],
+                    streamed=len(spoken))
+        if stream_out:
+            if not spoken:
+                return no_source  # nothing was said: same handover as when the writer found nothing
+            used_in_order = [c for c in cards if c in used]  # the card order of the collecting version
+            allowed: set[str] = set()
+            for c in used_in_order:
+                allowed |= checker.numbers(f"{c.title}\n{c.text}")
+            line = planner._source_line(used_in_order[0], lang)
+            return planner.Plan("answer", [line] if line else [], allowed=allowed, route="explain.written",
+                                explained=tuple(job.get("topics") or ()), streamed=spoken,
+                                streamed_cards=[planner._sources_card(used_in_order)])
         if not sentences:
             return no_source
         used = [c for c in cards if any(c.id in s.source_ids for s in sentences)]
-        allowed: set[str] = set()
+        allowed = set()
         for c in used:
             allowed |= checker.numbers(f"{c.title}\n{c.text}")
         line = planner._source_line(used[0], lang)
         return planner.Plan("answer", sentences + ([line] if line else []), cards=[planner._sources_card(used)],
                             allowed=allowed, route="explain.written", explained=tuple(job.get("topics") or ()))
+
+    def _source_lines_pass(self, cards: list, lang: str) -> bool:
+        """True if the closing source line of every candidate card exists and passes the sentence check.
+        Then a streamed answer is sure to end with a sentence that can carry `last=True`."""
+        for c in cards:
+            line = planner._source_line(c, lang)
+            if line is None:
+                return False
+            res = checker.check_sentence(line.text, lang, checker.numbers(f"{c.title}\n{c.text}"),
+                                         wrong_language=guards.wrong_language)
+            if not all(res.values()):
+                return False
+        return True
+
+    def _stream_sentence(self, turn: Turn, s: Sentence, cards: list, used: list, lang: str) -> bool:
+        """Check one written sentence the way _speak_plan would, and say it now if it passes.
+        `used` (cards cited so far) is extended in place. Returns True if the sentence was said."""
+        if turn.barged or turn.record.done:
+            return False
+        new = [c for c in cards if c.id in s.source_ids and c not in used]
+        allowed: set[str] = set()
+        for c in used + new:  # the cards cited so far, including this sentence's own card
+            allowed |= checker.numbers(f"{c.title}\n{c.text}")
+        res = checker.check_sentence(s.text, lang, allowed, wrong_language=guards.wrong_language)
+        for k, v in res.items():
+            turn.checks[k] = turn.checks.get(k, True) and v
+        if not all(res.values()):
+            self._trace(turn.turn_id, "check_failed", kind=s.kind, failed=[k for k, v in res.items() if not v])
+            return False
+        if new:  # cards before sentences: an updated sources card before the first sentence citing a new card
+            used.extend(new)
+            kind, data = planner._sources_card([c for c in cards if c in used])
+            self._emit(Card(turn.turn_id, kind, data))  # type: ignore[arg-type]
+        if turn.ack is not None:
+            turn.ack.cancel()  # a real sentence is ready: no "one moment"
+        self._say(turn, s, lang, last=False)  # never last: the source line follows (see _source_lines_pass)
+        return True
 
     def _say(self, turn: Turn, s: Sentence, lang: str, last: bool) -> None:
         now = time.monotonic()
@@ -666,7 +735,7 @@ class HarnessSession:
                 ok.append(s)
             else:
                 self._trace(tid, "check_failed", kind=s.kind, failed=[k for k, v in res.items() if not v])
-        if pl.sentences and not any(not s.fixed or s.kind != "id_notice" for s in ok):
+        if pl.sentences and not pl.streamed and not any(not s.fixed or s.kind != "id_notice" for s in ok):
             pl = planner._handover(planner._fixed("no_source", lang), "no_source", "checks_failed")
             ok = pl.sentences
         if finish and self._ui_person:
@@ -677,7 +746,12 @@ class HarnessSession:
                 pl.handover, pl.behaviour = person.handover, "handover"
         if finish:
             turn.behaviour = pl.behaviour
-            planner.commit(self.state, pl)
+            if pl.streamed:  # the state remembers the whole answer, streamed part and tail
+                from dataclasses import replace
+                planner.commit(self.state, replace(pl, sentences=pl.streamed + pl.sentences,
+                                                   cards=pl.streamed_cards + pl.cards))
+            else:
+                planner.commit(self.state, pl)
         for kind, data in pl.cards:
             self._emit(Card(tid, kind, data))  # type: ignore[arg-type]
         for i, s in enumerate(ok):
@@ -695,7 +769,7 @@ class HarnessSession:
                 raise
             except Exception:
                 turn.checks["handover_submitted"] = False
-        self._trace(tid, "plan", route=pl.route, behaviour=pl.behaviour, sentences=len(ok),
+        self._trace(tid, "plan", route=pl.route, behaviour=pl.behaviour, sentences=len(ok) + len(pl.streamed),
                     dropped=len(pl.sentences) - len(ok) if pl.sentences else 0)
         if finish:
             self._turn_done(turn, completed=True)
