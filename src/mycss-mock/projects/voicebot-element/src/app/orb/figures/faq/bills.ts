@@ -1,9 +1,15 @@
-import { type FaqEntry, localized } from './types';
+import { type ExampleLocale, type FaqEntry, localized } from './types';
 
 const patient = localized('Sie', 'Vous', 'Lei', 'You');
 const practice = localized('Praxis', 'Cabinet', 'Studio', 'Practice');
 const deductible = localized('Franchise', 'Franchise', 'Franchigia', 'Deductible');
-const retention = localized('Selbstbehalt', 'Quote-part', 'Aliquota percentuale', 'Co-payment');
+
+function exampleShares(locale: ExampleLocale) {
+  return [
+    { value: 20, label: patient[locale] },
+    { value: 180, label: 'CSS' },
+  ];
+}
 
 export const bills: FaqEntry[] = [
   {
@@ -26,16 +32,19 @@ export const bills: FaqEntry[] = [
                 'Rückforderungsbeleg',
                 'Justificatif',
                 'Giustificativo',
-                'Refund form',
+                'Refund copy',
               )[l],
             },
-            { mark: 'yes', label: localized('QR-Blatt', 'Feuille QR', 'Foglio QR', 'QR sheet')[l] },
+            {
+              mark: 'yes',
+              label: localized('QR-Code-Blatt', 'Feuille QR', 'Foglio QR', 'QR sheet')[l],
+            },
           ],
           caption: localized(
-            'Rechnung an Sie? Prüfen Sie sie und legen Sie Rückforderungsbeleg und QR-Blatt bereit.',
-            'Facture à votre nom ? Vérifiez-la et préparez le justificatif et la feuille QR.',
-            'Fattura intestata a lei? La controlli e prepari il giustificativo e il foglio QR.',
-            'Bill addressed to you? Check it and get the refund form and QR code sheet ready.',
+            'Rechnung an Sie? Zahlen Sie sie. Halten Sie Rückforderungsbeleg und QR-Code-Blatt bereit.',
+            'Payez la facture à votre nom. Préparez le justificatif de remboursement et la feuille QR.',
+            'Paghi la fattura a lei intestata. Prepari il giustificativo di rimborso e il foglio QR.',
+            'Pay the bill addressed to you. Have the refund copy and QR code sheet ready.',
           )[l],
         },
       },
@@ -110,7 +119,7 @@ export const bills: FaqEntry[] = [
             'Reichen Sie den Beleg ein. CSS erstattet die gedeckten Kosten abzüglich Ihres Anteils.',
             'Envoyez le justificatif. La CSS rembourse les frais couverts, moins votre part.',
             'Invii il giustificativo. La CSS rimborsa i costi coperti, dedotta la sua quota.',
-            'Submit the refund form. CSS reimburses the covered costs minus your share.',
+            'Submit the refund copy. CSS reimburses the covered costs minus your share.',
           )[l],
         },
       },
@@ -125,10 +134,10 @@ export const bills: FaqEntry[] = [
             { icon: 'doctor', label: practice[l] },
           ],
           caption: localized(
-            'Beim Tiers payant zahlt CSS direkt an die Praxis. Sie erhalten eine Rechnungskopie.',
-            'En tiers payant, la CSS paie le cabinet directement. Vous recevez une copie de la facture.',
-            'Con il terzo pagante la CSS paga lo studio medico. Lei riceve una copia della fattura.',
-            'Under tiers payant, CSS pays the practice directly. You get a copy of the bill.',
+            'Beim Tiers payant zahlt CSS die Praxis. Die Praxis schickt Ihnen eine Rechnungskopie.',
+            'En tiers payant, la CSS paie le cabinet. Celui-ci vous envoie une copie de la facture.',
+            'Con il terzo pagante la CSS paga lo studio, che le invia una copia della fattura.',
+            'Under tiers payant, CSS pays the practice. The practice sends you a copy of the bill.',
           )[l],
         },
       },
@@ -166,15 +175,16 @@ export const bills: FaqEntry[] = [
         cue: {
           kind: 'timeline',
           points: [
-            localized('Eingang', 'Reçu', 'Arrivo', 'Received')[l],
-            localized('30 Tage', '30 jours', '30 giorni', '30 days')[l],
+            localized('Eingang', 'Reçu', 'Arrivo', 'Receipt')[l],
+            localized('Prüfung', 'Examen', 'Esame', 'Review')[l],
+            localized('Zahlung', 'Versé', 'Pagato', 'Refund')[l],
           ],
-          span: [0, 1],
+          span: [0, 2],
           caption: localized(
-            'Meist erfolgt die Rückerstattung innert 30 Tagen nach Eingang der Rechnung.',
-            'Le remboursement a généralement lieu dans les 30 jours après réception de la facture.',
-            'Il rimborso avviene di solito entro 30 giorni dal ricevimento della fattura.',
-            'Refunds usually arrive within 30 days of the insurer receiving the bill.',
+            'CSS prüft die eingereichte Rechnung und zahlt danach den erstattungsfähigen Betrag aus.',
+            'La CSS vérifie la facture reçue, puis verse le montant à rembourser.',
+            'La CSS verifica la fattura ricevuta, poi versa l’importo da rimborsare.',
+            'CSS checks the bill after it arrives, then pays the amount due.',
           )[l],
         },
       },
@@ -197,7 +207,7 @@ export const bills: FaqEntry[] = [
         cue: {
           kind: 'row',
           arrows: true,
-          items: [{ icon: 'app', label: 'myCSS' }, { icon: 'chat' }],
+          items: [{ icon: 'app', label: 'myCSS' }, { icon: 'phone' }],
           caption: localized(
             'Den Status sehen Sie in myCSS. Bei Verzögerungen hilft der Kundendienst.',
             'Suivez la facture dans myCSS. En cas de retard, contactez le service clientèle.',
@@ -224,10 +234,10 @@ export const bills: FaqEntry[] = [
           icon: 'bill',
           text: 'CHF 200',
           caption: localized(
-            'Beispiel einer gedeckten Arztrechnung. Ihre Jahresfranchise ist bereits ausgeschöpft.',
-            'Exemple de facture médicale couverte. Votre franchise annuelle est déjà atteinte.',
-            'Esempio di fattura medica coperta. Ha già raggiunto la franchigia annua.',
-            'Example of a covered doctor’s bill. You have already met your annual deductible.',
+            'Beispiel für Erwachsene mit ausgeschöpfter Franchise: CHF 200 für gedeckte Arztkosten.',
+            'Exemple pour un adulte ayant atteint sa franchise : CHF 200 de soins couverts.',
+            'Esempio per un adulto che ha raggiunto la franchigia: CHF 200 di cure coperte.',
+            'Example for an adult who has met the deductible: CHF 200 for covered treatment.',
           )[l],
         },
       },
@@ -235,16 +245,13 @@ export const bills: FaqEntry[] = [
         seconds: 6,
         cue: {
           kind: 'split',
-          parts: [
-            { value: 20, label: patient[l] },
-            { value: 180, label: 'CSS' },
-          ],
+          parts: exampleShares(l),
           highlight: 0,
           caption: localized(
-            'Ist der volle übliche Selbstbehalt noch geschuldet, zahlen Sie 10 %, also CHF 20.',
-            'Si la quote-part ordinaire s’applique en entier, vous payez 10 %, soit CHF 20.',
-            'Se si applica per intero l’aliquota percentuale ordinaria, paga il 10%, cioè CHF 20.',
-            'If the full standard co-payment still applies, your 10% share is CHF 20.',
+            'Der übliche Selbstbehalt beträgt 10 %, höchstens CHF 700 im Jahr. Hier sind es CHF 20.',
+            'La quote-part ordinaire est de 10 %, au maximum CHF 700 par an. Ici, elle est de CHF 20.',
+            'L’aliquota percentuale ordinaria è del 10%, al massimo CHF 700 all’anno. Qui sono CHF 20.',
+            'The usual co-payment is 10%, up to CHF 700 a year. In this example you pay CHF 20.',
           )[l],
         },
       },
@@ -252,16 +259,13 @@ export const bills: FaqEntry[] = [
         seconds: 4,
         cue: {
           kind: 'split',
-          parts: [
-            { value: 20, label: patient[l] },
-            { value: 180, label: 'CSS' },
-          ],
+          parts: exampleShares(l),
           highlight: 1,
           caption: localized(
-            'Die Versicherung übernimmt die übrigen CHF 180.',
-            'L’assureur prend en charge les CHF 180 restants.',
-            'L’assicuratore paga i restanti CHF 180.',
-            'The insurer covers the remaining CHF 180.',
+            'CSS übernimmt die übrigen CHF 180.',
+            'La CSS prend en charge les CHF 180 restants.',
+            'La CSS paga i restanti CHF 180.',
+            'CSS covers the remaining CHF 180.',
           )[l],
         },
       },
@@ -270,9 +274,9 @@ export const bills: FaqEntry[] = [
         cue: {
           kind: 'checklist',
           items: [
-            { mark: 'yes', label: deductible[l] },
+            { mark: 'question', label: deductible[l] },
             {
-              mark: 'yes',
+              mark: 'question',
               label: localized(
                 'Ungedeckte Kosten',
                 'Frais non couverts',
@@ -286,6 +290,34 @@ export const bills: FaqEntry[] = [
             'Une franchise encore due ou des soins non couverts peuvent aussi expliquer un écart.',
             'La differenza può dipendere anche da una franchigia residua o da prestazioni non coperte.',
             'A remaining deductible or an uncovered service can also explain a difference.',
+          )[l],
+        },
+      },
+      {
+        seconds: 5,
+        cue: {
+          kind: 'icon',
+          name: 'pharmacy',
+          amount: '40%',
+          caption: localized(
+            'Bei bestimmten teureren Medikamenten kann der Selbstbehalt 40 % betragen.',
+            'Pour certains médicaments plus chers, la quote-part peut atteindre 40 %.',
+            'Per alcuni farmaci più cari l’aliquota percentuale può essere del 40%.',
+            'For certain higher-priced medicines, the co-payment can be 40%.',
+          )[l],
+        },
+      },
+      {
+        seconds: 5,
+        cue: {
+          kind: 'amount',
+          icon: 'hospital',
+          text: 'CHF 15',
+          caption: localized(
+            'Bei einem Spitalaufenthalt können zusätzlich CHF 15 pro Tag anfallen.',
+            'En cas d’hospitalisation, une contribution de CHF 15 par jour peut s’ajouter.',
+            'In caso di ricovero può aggiungersi un contributo di CHF 15 al giorno.',
+            'An inpatient hospital stay can also carry a contribution of CHF 15 per day.',
           )[l],
         },
       },
@@ -303,11 +335,13 @@ export const bills: FaqEntry[] = [
       {
         seconds: 5,
         cue: {
-          kind: 'checklist',
+          kind: 'row',
           items: [
-            { mark: 'yes', label: localized('Praxis', 'Cabinet', 'Studio medico', 'Provider')[l] },
-            { mark: 'yes', label: localized('Behandlung', 'Traitement', 'Cura', 'Treatment')[l] },
-            { mark: 'yes', label: localized('Betrag', 'Montant', 'Importo', 'Amount')[l] },
+            { icon: 'bill', label: localized('Rechnung', 'Facture', 'Fattura', 'Bill')[l] },
+            {
+              icon: 'document',
+              label: localized('Abrechnung', 'Décompte', 'Conteggio', 'Statement')[l],
+            },
           ],
           caption: localized(
             'Vergleichen Sie Praxis, Behandlung und Betrag mit Ihrer Rechnung oder Rechnungskopie.',
@@ -320,41 +354,28 @@ export const bills: FaqEntry[] = [
       {
         seconds: 5,
         cue: {
-          kind: 'row',
-          items: [
-            { icon: 'insurance', label: 'CSS' },
-            { icon: 'person', label: patient[l] },
-          ],
+          kind: 'split',
+          parts: exampleShares(l),
+          highlight: 1,
           caption: localized(
-            'Die Abrechnung zeigt den Beitrag der CSS und den Betrag, der auf Sie entfällt.',
-            'Le décompte indique la part prise en charge par la CSS et celle qui vous revient.',
-            'Il conteggio indica quanto paga la CSS e quanto resta a suo carico.',
-            'The statement shows how much CSS covers and how much you pay.',
+            'Beispiel: Von einer Rechnung über CHF 200 übernimmt CSS CHF 180.',
+            'Exemple : sur une facture de CHF 200, la CSS prend en charge CHF 180.',
+            'Esempio: su una fattura di CHF 200, la CSS paga CHF 180.',
+            'Example: CSS covers CHF 180 of a CHF 200 bill.',
           )[l],
         },
       },
       {
         seconds: 6,
         cue: {
-          kind: 'checklist',
-          items: [
-            { mark: 'yes', label: deductible[l] },
-            { mark: 'yes', label: retention[l] },
-            {
-              mark: 'yes',
-              label: localized(
-                'Ungedeckte Kosten',
-                'Frais non couverts',
-                'Costi non coperti',
-                'Uncovered costs',
-              )[l],
-            },
-          ],
+          kind: 'split',
+          parts: exampleShares(l),
+          highlight: 0,
           caption: localized(
-            'Ihr Anteil ist nach Franchise, Selbstbehalt und allfälligen ungedeckten Kosten aufgeteilt.',
-            'Votre part comprend la franchise, la quote-part et les éventuels frais non couverts.',
-            'La sua quota comprende franchigia, aliquota percentuale ed eventuali costi non coperti.',
-            'Your share includes any deductible, co-payment and uncovered costs shown.',
+            'Hier zahlen Sie CHF 20 Selbstbehalt. Prüfen Sie auch Franchise und ungedeckte Kosten.',
+            'Ici, la quote-part est de CHF 20. Vérifiez aussi la franchise et les frais non couverts.',
+            'Qui paga CHF 20 di aliquota percentuale. Verifichi anche franchigia e costi non coperti.',
+            'Here your co-payment is CHF 20. Check for any deductible or uncovered costs as well.',
           )[l],
         },
       },
@@ -363,7 +384,7 @@ export const bills: FaqEntry[] = [
         cue: {
           kind: 'row',
           arrows: true,
-          items: [{ icon: 'bill' }, { icon: 'chat' }],
+          items: [{ icon: 'bill' }, { icon: 'phone' }],
           caption: localized(
             'Ein Posten ist unklar? Fragen Sie den Kundendienst nach dieser Rechnungsposition.',
             'Une ligne vous semble peu claire ? Indiquez-la au service clientèle.',
@@ -388,25 +409,45 @@ export const bills: FaqEntry[] = [
         cue: {
           kind: 'row',
           arrows: true,
-          items: [{ icon: 'upload' }, { icon: 'folder' }],
+          items: [{ icon: 'bill' }, { icon: 'folder' }],
           caption: localized(
-            'Legen Sie das Original nach dem Hochladen für Rückfragen zur Rechnung ab.',
-            'Après l’envoi en ligne, gardez l’original pour toute question sur la facture.',
-            'Dopo l’invio online conservi l’originale per eventuali domande sulla fattura.',
-            'After uploading a bill, keep the original in case there are questions about it.',
+            'Behalten Sie die Rechnung, bis Sie die Abrechnung geprüft und offene Fragen geklärt haben.',
+            'Gardez la facture le temps de vérifier le décompte et de clarifier les points en suspens.',
+            'Conservi la fattura fino alla verifica del conteggio e al chiarimento di eventuali dubbi.',
+            'Keep the bill while you check the statement and resolve any questions.',
           )[l],
         },
       },
       {
         seconds: 5,
         cue: {
-          kind: 'icon',
-          name: 'abroad',
+          kind: 'checklist',
+          items: [
+            { mark: 'yes', label: localized('Rechnung', 'Facture', 'Fattura', 'Bill')[l] },
+            {
+              mark: 'yes',
+              label: localized(
+                'Auslandfragebogen',
+                'Questionnaire',
+                'Questionario',
+                'Treatment form',
+              )[l],
+            },
+            {
+              mark: 'yes',
+              label: localized(
+                'Zahlungsnachweis',
+                'Preuve de paiement',
+                'Prova di pagamento',
+                'Proof of payment',
+              )[l],
+            },
+          ],
           caption: localized(
-            'Bei Rechnungen aus dem Ausland kann CSS das Original per Post verlangen.',
-            'Pour une facture de l’étranger, la CSS peut demander l’original par courrier.',
-            'Per le fatture estere la CSS può chiedere l’originale per posta.',
-            'For bills from abroad, CSS may ask you to post the original.',
+            'Auslandrechnung? Legen Sie den Auslandfragebogen und den Zahlungsnachweis bei.',
+            'Soins à l’étranger ? Joignez à la facture le questionnaire et la preuve de paiement.',
+            'Per cure all’estero, alleghi alla fattura il questionario e la prova di pagamento.',
+            'For bills from abroad, include the overseas treatment form and proof of payment.',
           )[l],
         },
       },
@@ -417,10 +458,24 @@ export const bills: FaqEntry[] = [
           arrows: true,
           items: [{ icon: 'documents' }, { icon: 'letter' }],
           caption: localized(
-            'Müssen Sie ein Original einsenden, behalten Sie eine Kopie für Ihre Unterlagen.',
-            'Si vous devez envoyer un original, gardez-en une copie dans vos dossiers.',
-            'Se deve spedire un originale, ne conservi una copia per il suo archivio.',
-            'If you need to send an original, keep a copy for your records.',
+            'Per Post senden Sie die Originale an CSS. Machen Sie vorher Kopien für Ihre Unterlagen.',
+            'Par courrier, envoyez les originaux à la CSS. Gardez-en d’abord une copie.',
+            'Per posta invii gli originali alla CSS. Prima ne faccia una copia per il suo archivio.',
+            'If submitting by post, copy the originals for your records, then mail them to CSS.',
+          )[l],
+        },
+      },
+      {
+        seconds: 5,
+        cue: {
+          kind: 'row',
+          items: [{ icon: 'app', label: 'myCSS' }, { icon: 'folder' }],
+          arrows: true,
+          caption: localized(
+            'Bei Einreichung in myCSS behalten Sie die Originale der Auslandrechnungen für Rückfragen.',
+            'Si vous passez par myCSS, gardez les originaux des factures étrangères à disposition.',
+            'Se usa myCSS, conservi gli originali delle fatture estere per eventuali richieste.',
+            'If you submit through myCSS, keep the foreign bills in case CSS asks for the originals.',
           )[l],
         },
       },
@@ -477,6 +532,20 @@ export const bills: FaqEntry[] = [
           )[l],
         },
       },
+      {
+        seconds: 4,
+        cue: {
+          kind: 'icon',
+          name: 'id-card',
+          mark: 'yes',
+          caption: localized(
+            'Nehmen Sie die physische Karte mit auf die Reise. Die digitale Karte allein genügt nicht.',
+            'Emportez la carte physique en voyage. La carte dans l’appli ne suffit pas.',
+            'In viaggio porti la tessera fisica. Quella nell’app da sola non basta.',
+            'Take the physical card on your trip. The digital card alone is insufficient.',
+          )[l],
+        },
+      },
     ],
   },
   {
@@ -495,10 +564,10 @@ export const bills: FaqEntry[] = [
           arrows: true,
           items: [{ icon: 'app', label: 'myCSS' }, { icon: 'home' }],
           caption: localized(
-            'Melden Sie Ihre neue Adresse über myCSS oder das Adressformular auf css.ch.',
-            'Annoncez votre nouvelle adresse dans myCSS ou via le formulaire d’adresse sur css.ch.',
-            'Comunichi il nuovo indirizzo in myCSS o con il modulo per il cambio d’indirizzo su css.ch.',
-            'Report your new address in myCSS or use the change of address form on css.ch.',
+            'Melden Sie den Umzug in myCSS oder per Formular auf css.ch. Die Prämie kann sich ändern.',
+            'Annoncez l’adresse dans myCSS ou via le formulaire sur css.ch. La prime peut changer.',
+            'Comunichi l’indirizzo in myCSS o con il modulo su css.ch. Il premio può cambiare.',
+            'Report a move in myCSS or via the form on css.ch. Your premium may change.',
           )[l],
         },
       },
@@ -555,7 +624,7 @@ export const bills: FaqEntry[] = [
           ],
           caption: localized(
             'Im myCSS-Profil finden Sie unter «Dokumente» den jährlichen Steuerauszug als PDF.',
-            'Dans myCSS, ouvrez « Documents » dans votre profil pour obtenir l’attestation fiscale PDF.',
+            'Dans votre profil myCSS, sous « Documents », téléchargez l’attestation fiscale en PDF.',
             'Nel profilo myCSS apra «Documenti» per scaricare l’estratto fiscale annuale in PDF.',
             'Open Documents in your myCSS profile to download your annual tax statement as a PDF.',
           )[l],
@@ -579,7 +648,7 @@ export const bills: FaqEntry[] = [
           ],
           caption: localized(
             'Er zeigt Prämien und eigene Kosten. Massgebend ist das Jahr der Abrechnung.',
-            'Il indique les primes et vos frais. C’est l’année du décompte qui compte.',
+            'Elle indique les primes et vos frais. C’est l’année du décompte qui compte.',
             'Indica i premi e i costi a suo carico. Conta l’anno del conteggio della CSS.',
             'It shows premiums and your own costs. Bills appear in the year CSS settles them.',
           )[l],
@@ -627,9 +696,11 @@ export const bills: FaqEntry[] = [
       {
         seconds: 4,
         cue: {
-          kind: 'timeline',
-          points: ['08:00', '18:00'],
-          span: [0, 1],
+          kind: 'row',
+          items: [
+            { icon: 'calendar', label: localized('Mo–Fr', 'Lu–ve', 'Lu–ve', 'Mon–Fri')[l] },
+            { icon: 'time', label: '08:00–18:00' },
+          ],
           caption: localized(
             'Das Team ist von Montag bis Freitag von 8 bis 18 Uhr für Sie da.',
             'L’équipe vous répond du lundi au vendredi, de 8 h à 18 h.',
@@ -643,12 +714,12 @@ export const bills: FaqEntry[] = [
         cue: {
           kind: 'row',
           arrows: true,
-          items: [{ icon: 'laptop' }, { icon: 'send' }],
+          items: [{ icon: 'place' }, { icon: 'person' }],
           caption: localized(
-            'Möchten Sie lieber schreiben? Senden Sie Ihre Frage über das Kontaktformular auf css.ch.',
-            'Vous préférez écrire ? Envoyez votre question via le formulaire de contact sur css.ch.',
-            'Preferisce scrivere? Invii la domanda con il modulo di contatto su css.ch.',
-            'Prefer to write? Send your question using the contact form on css.ch.',
+            'Für ein Gespräch vor Ort finden Sie Ihre Agentur und deren Öffnungszeiten auf css.ch.',
+            'Pour un entretien sur place, trouvez votre agence CSS et ses horaires sur css.ch.',
+            'Per parlare di persona, cerchi su css.ch l’agenzia CSS più vicina e gli orari.',
+            'To speak in person, find your nearest CSS agency and its opening hours on css.ch.',
           )[l],
         },
       },
