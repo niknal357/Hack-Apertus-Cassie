@@ -41,7 +41,7 @@ class HealthController {
     @GetMapping("/api/health")
     ResponseEntity<String> health() {
         try {
-            HttpRequest ask = HttpRequest.newBuilder(settings.pipeline("http", "/api/health", null))
+            HttpRequest ask = HttpRequest.newBuilder(settings.pipeline("http", "/api/health"))
                     .timeout(PATIENCE).GET().build();
             HttpResponse<String> answer = http.send(ask, HttpResponse.BodyHandlers.ofString());
             JsonNode body = json.readTree(answer.body());

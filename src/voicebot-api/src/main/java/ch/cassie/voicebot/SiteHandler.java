@@ -4,12 +4,17 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Collections;
+import java.util.Enumeration;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequestWrapper;
 import jakarta.servlet.http.HttpServletResponse;
 
 import org.slf4j.Logger;
@@ -70,11 +75,51 @@ class SiteHandler extends ResourceHttpRequestHandler {
                 return;
             }
         }
-        if (file(found) == null) {
+        Path file = file(found);
+        if (file == null) {
             notFound(request, response);
             return;
         }
+        // "Send me the rest, if it is still the file I have a part of": after a rebuild it is not, and the whole
+        // new file goes out instead of a piece of it.
+        String ifRange = request.getHeader("If-Range");
+        if (ifRange != null && request.getHeader("Range") != null && !isCurrent(ifRange, file)) {
+            request = withoutRange(request);
+        }
         super.handleRequest(request, response);
+    }
+
+    private static boolean isCurrent(String ifRange, Path file) {
+        try {
+            if (ifRange.equals(etag(new FileSystemResource(file)))) {
+                return true;
+            }
+            long theirs = ZonedDateTime.parse(ifRange, DateTimeFormatter.RFC_1123_DATE_TIME).toEpochSecond();
+            return theirs == Files.getLastModifiedTime(file).toMillis() / 1000;
+        } catch (IOException | RuntimeException e) {  // neither this file's ETag nor a date
+            return false;
+        }
+    }
+
+    private static HttpServletRequest withoutRange(HttpServletRequest request) {
+        return new HttpServletRequestWrapper(request) {
+            @Override
+            public String getHeader(String name) {
+                return "Range".equalsIgnoreCase(name) ? null : super.getHeader(name);
+            }
+
+            @Override
+            public Enumeration<String> getHeaders(String name) {
+                return "Range".equalsIgnoreCase(name) ? Collections.emptyEnumeration() : super.getHeaders(name);
+            }
+
+            @Override
+            public Enumeration<String> getHeaderNames() {
+                List<String> names = Collections.list(super.getHeaderNames());
+                names.removeIf("Range"::equalsIgnoreCase);
+                return Collections.enumeration(names);
+            }
+        };
     }
 
     @Override
@@ -104,21 +149,30 @@ class SiteHandler extends ResourceHttpRequestHandler {
                 return null;
             }
             Path found = site.resolve(path.replaceFirst("^/+", "")).normalize();
-            return found.startsWith(site) && Files.exists(found) ? found : null;
+            return found.startsWith(site) && Files.exists(found) && inSite(found) ? found : null;
         } catch (RuntimeException e) {  // a path the file system cannot name, a broken percent sign
             return null;
         }
     }
 
     /** The file to send for what was found: the file itself, or the index page of a folder. */
-    private static Path file(Path found) {
+    private Path file(Path found) {
         if (found == null) {
             return null;
         }
         if (Files.isDirectory(found)) {
             found = found.resolve("index.html");
         }
-        return Files.isRegularFile(found) ? found : null;
+        return Files.isRegularFile(found) && inSite(found) ? found : null;
+    }
+
+    /** Whether a path, with every link in it followed, is still inside the site: a link out of it is not served. */
+    private boolean inSite(Path path) {
+        try {
+            return path.toRealPath().startsWith(site.toRealPath());
+        } catch (IOException e) {
+            return false;
+        }
     }
 
     private void notFound(HttpServletRequest request, HttpServletResponse response) throws IOException {
@@ -129,7 +183,7 @@ class SiteHandler extends ResourceHttpRequestHandler {
         }
         response.setStatus(HttpServletResponse.SC_NOT_FOUND);
         Path page = site.resolve("404.html");
-        if (Files.isRegularFile(page)) {
+        if (Files.isRegularFile(page) && inSite(page)) {
             response.setContentType("text/html; charset=utf-8");
             if ("GET".equals(request.getMethod())) {
                 Files.copy(page, response.getOutputStream());

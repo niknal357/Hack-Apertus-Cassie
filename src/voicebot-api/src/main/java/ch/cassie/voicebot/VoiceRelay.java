@@ -5,6 +5,7 @@ import java.net.URI;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -34,8 +35,9 @@ import org.springframework.web.socket.handler.AbstractWebSocketHandler;
  *
  * <p>What this backend adds is what belongs in front of a pipeline: which pages may connect, how large a
  * message may be, a ping that keeps a silent call open and ends a dead one, and one log line per conversation
- * with counts and no content. It reads no message and forwards no header of the browser, so nothing about the
- * caller's identity can reach the pipeline through it.
+ * with counts and no content. It reads no message. Of the browser's request nothing goes on to the pipeline:
+ * no header (cookie, token, address) and no query. What the pipeline learns about a call is what the page itself
+ * writes into the protocol's messages.
  */
 @Component
 class VoiceRelay extends AbstractWebSocketHandler {
@@ -53,6 +55,8 @@ class VoiceRelay extends AbstractWebSocketHandler {
         t.setDaemon(true);
         return t;
     });
+    /** Each call is pinged on a thread of its own, so one browser that takes its time holds up no other call. */
+    private final ExecutorService pingers = Executors.newVirtualThreadPerTaskExecutor();
 
     VoiceRelay(VoicebotProperties settings, StandardWebSocketClient pipelineSockets) {
         this.settings = settings;
@@ -63,13 +67,24 @@ class VoiceRelay extends AbstractWebSocketHandler {
     void startPings() {
         long every = settings.pingInterval().toMillis();
         if (every > 0) {
-            clock.scheduleWithFixedDelay(() -> calls.forEach(call -> call.ping(every)), every, every, TimeUnit.MILLISECONDS);
+            clock.scheduleWithFixedDelay(() -> calls.forEach(call -> {
+                if (call.pinging.compareAndSet(false, true)) {
+                    pingers.execute(() -> {
+                        try {
+                            call.ping(every);
+                        } finally {
+                            call.pinging.set(false);
+                        }
+                    });
+                }
+            }), every, every, TimeUnit.MILLISECONDS);
         }
     }
 
     @PreDestroy
     void stop() {
         clock.shutdownNow();
+        pingers.shutdownNow();
         calls.forEach(call -> call.end(CloseStatus.GOING_AWAY, "backend"));
     }
 
@@ -84,9 +99,9 @@ class VoiceRelay extends AbstractWebSocketHandler {
         Call call = new Call(counter.incrementAndGet(), browser);
         browser.getAttributes().put(CALL, call);
         calls.add(call);
-        URI address = settings.pipeline("ws", "/ws", browser.getUri() == null ? null : browser.getUri().getRawQuery());
+        URI address = settings.pipeline("ws", "/ws");
         try {
-            // No header of the browser goes along: no cookie, no token, no address.
+            // Nothing of the browser's request goes along: no cookie, no token, no address, no query.
             WebSocketSession pipeline = pipelineSockets.execute(new PipelineSide(call), null, address)
                     .get(settings.connectTimeout().toMillis(), TimeUnit.MILLISECONDS);
             call.connected(pipeline);
@@ -120,7 +135,7 @@ class VoiceRelay extends AbstractWebSocketHandler {
     protected void handlePongMessage(WebSocketSession browser, PongMessage message) {
         Call call = call(browser);
         if (call != null) {
-            call.lastPong = System.nanoTime();
+            call.awaitingPong = false;
         }
     }
 
@@ -189,8 +204,10 @@ class VoiceRelay extends AbstractWebSocketHandler {
         /** A connection takes one writer at a time: a message piece, a ping or the close. */
         final ReentrantLock toBrowser = new ReentrantLock();
         final ReentrantLock toPipeline = new ReentrantLock();
+        final AtomicBoolean pinging = new AtomicBoolean();
         volatile WebSocketSession pipeline;
-        volatile long lastPong = System.nanoTime();
+        volatile boolean awaitingPong;  // a ping was sent and not answered yet
+        volatile long pingSent;         // when
         long messageBytes;  // of the browser's message that is arriving, piece by piece
         long messagesIn;
         long bytesIn;
@@ -238,21 +255,28 @@ class VoiceRelay extends AbstractWebSocketHandler {
             }
         }
 
-        /** Sent while nothing else is being written: an answer on its way is sign of life enough. */
+        /**
+         * One ping at a time, sent while nothing else is being written (an answer on its way is sign of life
+         * enough). Only a ping that was sent and stays unanswered for two intervals ends the call.
+         */
         void ping(long every) {
             if (ended.get()) {
                 return;
             }
-            if (System.nanoTime() - lastPong > TimeUnit.MILLISECONDS.toNanos(2 * every + every / 2)) {
-                log.info("call {}: the browser no longer answers pings", id);
-                end(CloseStatus.SESSION_NOT_RELIABLE, "backend");
+            if (awaitingPong) {
+                if (System.nanoTime() - pingSent > TimeUnit.MILLISECONDS.toNanos(2 * every)) {
+                    log.info("call {}: the browser no longer answers pings", id);
+                    end(CloseStatus.SESSION_NOT_RELIABLE, "backend");
+                }
                 return;
             }
             if (toBrowser.tryLock()) {
                 try {
+                    pingSent = System.nanoTime();
+                    awaitingPong = true;
                     browser.sendMessage(new PingMessage());
                 } catch (IOException | RuntimeException e) {
-                    // a connection that is gone ends through its own close or error event
+                    awaitingPong = false;  // a connection that is gone ends through its own close or error event
                 } finally {
                     toBrowser.unlock();
                 }

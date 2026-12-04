@@ -29,10 +29,9 @@ public record VoicebotProperties(
         @DefaultValue("5s") Duration connectTimeout) {
 
     /** The address of a path of the pipeline, e.g. {@code pipeline("ws", "/ws")}. */
-    URI pipeline(String scheme, String path, String query) {
+    URI pipeline(String scheme, String path) {
         String base = pipelineUrl.getRawPath() == null ? "" : pipelineUrl.getRawPath().replaceAll("/+$", "");
         boolean tls = "https".equalsIgnoreCase(pipelineUrl.getScheme());
-        return URI.create((tls ? scheme + "s" : scheme) + "://" + pipelineUrl.getRawAuthority() + base + path
-                + (query == null || query.isEmpty() ? "" : "?" + query));
+        return URI.create((tls ? scheme + "s" : scheme) + "://" + pipelineUrl.getRawAuthority() + base + path);
     }
 }

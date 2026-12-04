@@ -49,6 +49,8 @@ class VoicebotApiTests {
         Files.write(site.resolve("assets/model.onnx"), new byte[100]);
         Files.writeString(site.resolve("welcome.wav"), "0123456789");
         Files.writeString(site.getParent().resolve("outside.txt"), "not part of the site");
+        Files.createSymbolicLink(site.resolve("link.txt"), site.getParent().resolve("outside.txt"));
+        Files.createSymbolicLink(site.resolve("linked"), site.getParent());
         registry.add("voicebot.pipeline-url",
                 () -> "http://127.0.0.1:" + pipeline.getEnvironment().getProperty("local.server.port"));
         registry.add("voicebot.site-dir", site::toString);
@@ -122,6 +124,20 @@ class VoicebotApiTests {
     }
 
     @Test
+    void aPartIsOnlySentOfTheFileTheBrowserAlreadyHas() throws Exception {
+        String etag = get("/welcome.wav").headers().firstValue("ETag").orElseThrow();
+        String date = get("/welcome.wav").headers().firstValue("Last-Modified").orElseThrow();
+        assertThat(get("/welcome.wav", "Range", "bytes=2-5", "If-Range", etag).statusCode()).isEqualTo(206);
+        assertThat(get("/welcome.wav", "Range", "bytes=2-5", "If-Range", date).statusCode()).isEqualTo(206);
+        // the file was rebuilt since: the whole new one, not four bytes of it
+        for (String stale : new String[] {"\"an-older-build\"", "Wed, 21 Oct 2015 07:28:00 GMT"}) {
+            HttpResponse<String> whole = get("/welcome.wav", "Range", "bytes=2-5", "If-Range", stale);
+            assertThat(whole.statusCode()).as(stale).isEqualTo(200);
+            assertThat(whole.body()).as(stale).isEqualTo("0123456789");
+        }
+    }
+
+    @Test
     void aFolderWithoutSlashRedirectsAndKeepsTheQuery() throws Exception {
         HttpResponse<String> answer = get("/mobile?dialect=zh");
         assertThat(answer.statusCode()).isEqualTo(307);
@@ -135,8 +151,9 @@ class VoicebotApiTests {
         assertThat(missing.body()).isEqualTo("{\"detail\":\"Not Found\"}");
         assertThat(get("/assets/").statusCode()).isEqualTo(404);       // a folder without an index page
         assertThat(get("/api/unknown").statusCode()).isEqualTo(404);
+        // also not through a link that leads out of the site
         for (String path : new String[] {"/../outside.txt", "/%2e%2e/outside.txt", "/mobile/..%2f..%2foutside.txt",
-                "/..%5coutside.txt", "/mobile/../../outside.txt"}) {
+                "/..%5coutside.txt", "/mobile/../../outside.txt", "/link.txt", "/linked/outside.txt"}) {
             HttpResponse<String> answer = get(path);
             assertThat(answer.statusCode()).as(path).isIn(400, 404);
             assertThat(answer.body()).as(path).doesNotContain("not part of the site");
@@ -148,8 +165,8 @@ class VoicebotApiTests {
         TestBrowser browser = TestBrowser.open("ws://127.0.0.1:" + port + "/ws?dialect=zh&x=%C3%A4",
                 "Cookie", "session=secret", "Authorization", "Bearer secret");
         assertThat(browser.next()).isEqualTo("{\"type\":\"ready\"}");
-        assertThat(FakePipeline.queries).contains("dialect=zh&x=%C3%A4");
-        // what could identify the caller stays at the backend
+        // nothing of the browser's request goes on: no query, no cookie, no token
+        assertThat(FakePipeline.queries).last().isEqualTo("null");
         assertThat(FakePipeline.headers).last().asString().doesNotContain("cookie").doesNotContain("authorization");
 
         for (int i = 0; i < 200; i++) {

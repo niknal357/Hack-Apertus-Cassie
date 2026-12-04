@@ -19,13 +19,15 @@ Started by [`./start.sh`](../../start.sh) at the repo root together with the pip
 | | |
 |---|---|
 | **The site** | Serves the built Angular site (`src/mycss-mock/dist/site`): the myCSS app and web mockups and the element. A folder answers with its `index.html`. Pages and scripts are sent with `no-store`, files with stable names with `no-cache` and an ETag, so a rebuild shows at the next reload. Range requests work (a phone asking for part of a recording). |
-| **`GET /api/health`** | The pipeline's health with `"backend": "java"` added. The element asks it before it talks for real. `503` with `"status": "down"` while the pipeline is not there, so the element stays the recorded prototype. |
+| **`GET /api/health`** | The pipeline's health with `"backend": "java"` added. The element asks it before it talks for real. `503` with `"status": "down"` while the pipeline is not there, so the element stays the recorded prototype. (Under `./start.sh` the backend starts once the pipeline answers and stops with it, so the 503 shows only where the two are run separately.) |
 | **WebSocket `/ws`** | One connection of a browser, one connection to the pipeline, every message of the [protocol](../../demo-one/docs/protocol.md) passed on unchanged and in order, piece by piece (a megabyte of audio never sits in one buffer). |
 | **Who may connect** | `voicebot.allowed-origins`: the pages that may open the WebSocket and read the health from another site. `*` for the prototype; in production the myCSS addresses. |
 | **Limits** | A browser message over `voicebot.max-message-bytes` (16 MiB) ends the call with code 1009. |
 | **Keeping a call alive** | A ping every 20 s, so a tunnel or proxy does not drop a silent call; a browser that misses two is hung up on, and the pipeline's side of the call ends with it. |
 | **Log** | One line per call: how long, how many messages and bytes each way, who ended it. Never content. |
-| **Identity** | It reads no message and forwards no header of the browser (no cookie, no token, no address) to the pipeline. What a gateway in front adds about the caller stops here. |
+| **Identity** | It reads no message and forwards nothing of the browser's request to the pipeline: no header (cookie, token, address) and no query. What a gateway in front adds about the caller stops here. What the pipeline learns about a call is only what the page writes into the protocol's messages; for the demo of a logged-in customer that can be the name of a synthetic profile (`config.profile_token`, test data from `css_deps/profiles.json`), which is not an identity from login. |
+
+Only these routes are public. FastAPI's own pages of the pipeline (`/docs`, `/redoc`, `/openapi.json`) are not passed on; they are on the pipeline's port for developers.
 
 The backend does not change what the assistant says. The same conversation through it and directly against the pipeline gives the same messages (checked on 4 Dec 2026, with every file of the site compared as well).
 
@@ -46,7 +48,7 @@ Each is a Spring property and so also an environment variable or a command-line 
 ## Run and test it alone
 
 ```sh
-./mvnw test                       # 15 tests against a stand-in pipeline: site, health, WebSocket, origins, limits
+./mvnw test                       # 16 tests against a stand-in pipeline: site, health, WebSocket, origins, limits
 ./mvnw -DskipTests package        # target/voicebot-api.jar
 java -jar target/voicebot-api.jar # expects the pipeline on 127.0.0.1:18787
 ```

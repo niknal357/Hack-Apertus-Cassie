@@ -11,7 +11,8 @@
 #
 # Settings come from the environment or from demo-one/.env (keys; see demo-one/README.md). The ones that matter:
 #   PORT=8787  HOST=127.0.0.1   where the prototype is served (the Java backend)
-#   PIPELINE_PORT=18787         where the Python pipeline listens, on 127.0.0.1 only (default: PORT + 10000)
+#   PIPELINE_PORT=18787         where the Python pipeline listens, on 127.0.0.1 only (default: PORT + 10000, or
+#                               PORT - 10000 where that would be past the last port)
 #   DIRECT=1                    no Java backend: the Python service serves the page itself, as it did before.
 #                               Outside the CSS stack; for a computer without a JDK (also chosen when none is found)
 #   JAVA_HOME=/path/to/jdk      use this JDK (21 or newer) instead of looking for one
@@ -93,10 +94,35 @@ java_home_of() {
   "$1" -XshowSettings:properties -version 2>&1 | sed -n 's/^ *java\.home = //p' | head -1
 }
 
+# Whether this java comes with a compiler (a JDK, not only a runtime): building the backend needs one.
+has_compiler() {
+  local home
+  home="$(java_home_of "$1")"
+  [ -x "$home/bin/javac" ] || [ -x "$home/bin/javac.exe" ]
+}
+
+# Folders count too: a deleted source file changes its folder's time.
 api_is_stale() {
   local jar="$API/target/voicebot-api.jar"
   [ -f "$jar" ] || return 0
-  [ -n "$(find "$API/src" "$API/pom.xml" -newer "$jar" -type f -print -quit)" ]
+  [ -n "$(find "$API/src" "$API/pom.xml" -newer "$jar" -print -quit)" ]
+}
+
+# A setting as the pipeline reads it (main.py): the environment, then demo-one/backend/.env, then demo-one/.env.
+setting() {  # setting <NAME>
+  local name="$1" file line
+  if [ -n "${!name+set}" ]; then
+    printf '%s' "${!name}"
+    return
+  fi
+  for file in "$BACKEND/.env" "$ROOT/demo-one/.env"; do
+    [ -f "$file" ] || continue
+    line="$(grep -E "^[[:space:]]*$name[[:space:]]*=" "$file" | head -1 || true)"
+    if [ -n "$line" ]; then
+      printf '%s' "${line#*=}" | tr -d '\r' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//'
+      return
+    fi
+  done
 }
 
 build_api() {  # build_api <java>
@@ -107,11 +133,18 @@ build_api() {  # build_api <java>
   }
 }
 
-# The built page the backend serves: the myCSS site, else the older demo-one frontend (FRONTEND=demo-one: only that).
+# The built page the backend serves, chosen as the Python service chooses it (main.py): the myCSS site, else the
+# older demo-one frontend; FRONTEND=demo-one: only that one; FRONTEND=none: no page. A choice that is not built
+# gives a folder without a page, so every address is "not found", never another frontend than the one asked for.
 site_dir() {
-  local cand
-  for cand in "$SITE/dist/site" "$ROOT/demo-one/frontend/dist/frontend/browser" "$ROOT/demo-one/frontend/www"; do
-    if [ "$cand" = "$SITE/dist/site" ] && [ "$(printf '%s' "${FRONTEND:-}" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')" = demo-one ]; then
+  local cand frontend mycss="$SITE/dist/site"
+  frontend="$(setting FRONTEND | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')"
+  if [ "$frontend" = none ]; then
+    echo "$ROOT/demo-one/frontend/no-page"
+    return
+  fi
+  for cand in "$mycss" "$ROOT/demo-one/frontend/dist/frontend/browser" "$ROOT/demo-one/frontend/www"; do
+    if [ "$cand" = "$mycss" ] && [ "$frontend" = demo-one ]; then
       continue
     fi
     if [ -f "$cand/index.html" ]; then
@@ -119,7 +152,11 @@ site_dir() {
       return
     fi
   done
-  echo "$SITE/dist/site"
+  if [ "$frontend" = demo-one ]; then
+    echo "$ROOT/demo-one/frontend/dist/frontend/browser"
+  else
+    echo "$mycss"
+  fi
 }
 
 # ---------------------------------------------------------------- the myCSS site (the frontend)
@@ -173,7 +210,7 @@ case "${1:-}" in
     fi
     say "Java backend (src/voicebot-api): the site, health, the WebSocket to the pipeline"
     JAVA="$(find_java)"
-    if [ -n "$JAVA" ]; then
+    if [ -n "$JAVA" ] && has_compiler "$JAVA"; then
       suite "$API" env JAVA_HOME="$(java_home_of "$JAVA")" sh -c './mvnw -q test && echo "Java backend: tests pass"'
     else
       echo "SKIPPED: needs a JDK 21 or newer"
@@ -202,7 +239,7 @@ case "${1:-}" in
     if site_is_stale; then build_site; fi
     ;;
   *)
-    sed -n '2,25p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    sed -n '2,26p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
     exit 2
     ;;
 esac
@@ -231,7 +268,13 @@ if [ "${DIRECT:-}" != 1 ]; then
     echo "      That works the same but is not the CSS stack. For the Java backend install a JDK, for example:" >&2
     echo "      brew install openjdk@21   |   sudo apt install openjdk-21-jdk   |   winget install EclipseAdoptium.Temurin.21.JDK" >&2
   elif api_is_stale; then
-    build_api "$JAVA"
+    if has_compiler "$JAVA"; then
+      build_api "$JAVA"
+    else
+      echo "Note: the Java found is a runtime without a compiler, and the Java backend is not built yet, so the" >&2
+      echo "      Python service serves the page itself (as DIRECT=1 does). Install a JDK 21 for the Java backend." >&2
+      JAVA=""
+    fi
   fi
 fi
 
@@ -267,7 +310,10 @@ if [ -z "$JAVA" ]; then
 fi
 
 # ---------------------------------------------------------------- pipeline (Python) behind the backend (Java)
-PIPELINE_PORT="${PIPELINE_PORT:-$((PORT + 10000))}"
+if [ -z "${PIPELINE_PORT:-}" ]; then
+  PIPELINE_PORT=$((PORT + 10000))
+  [ "$PIPELINE_PORT" -le 65535 ] || PIPELINE_PORT=$((PORT - 10000))  # a high PORT: below it instead
+fi
 if ! port_is_free 127.0.0.1 "$PIPELINE_PORT"; then
   echo "Port $PIPELINE_PORT (the pipeline's) is in use. Stop what runs there, or choose another: PIPELINE_PORT=18788 ./start.sh" >&2
   exit 1
