@@ -1,0 +1,120 @@
+{
+ "conv_id": "P135-c04",
+ "persona_id": "P135",
+ "scenario": "Warteliste und Kostengutsprache",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:49:04+00:00",
+ "ended": "2026-12-04T19:50:06+00:00",
+ "labels": {
+  "szenario": "Nora fragt auf einer Therapiewarteliste nach Kostengutsprache und Unterstützung in der Wartezeit.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause",
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Sie verwies zunächst unpassend auf Prämienvergleich und beantwortete erst nach erneutem Nachfragen die Frage nach Unterstützung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:49:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich stehe auf einer Warteliste für Therapie. Muss ich eine Kostengutsprache haben?",
+   "stt": "ähm ich stehe auf einer warteliste für therapie muss ich eine kostengutsprache haben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Kostengutsprache bei einer Therapie ist das nicht generell vorgeschrieben. Die Grundversicherung übernimmt Kosten für Leistungen, die wirksam, zweckmässig und wirtschaftlich sind (Art. 32 KVG).\n\nOb eine Kostengutsprache nötig ist, hängt vom Leistungserbringer (Therapeut/in) und der Versicherung ab. Manche Psychotherapeuten verlangen eine vorgängige Bestätigung der Kostenübernahme, andere nicht.\n\nIch habe keinen Zugriff auf Ihre persönlichen Versicherungsdaten. Prüfen Sie bitte in Ihrer Police oder fragen Sie direkt bei Ihrer CSS nach, welche Regelung für Sie gilt. Für Fragen zur Kostenübernahme einer bestimmten Therapieform wenden Sie sich am besten an den Kundendienst der CSS oder Ihre Versicherungsberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.12,
+   "t": "2026-12-04T19:49:16+00:00",
+   "heard_text": "Für eine Kostengutsprache bei einer Therapie ist das nicht",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, la liste est longue, je ne peux plus attendre. Was mache ich inzwischen?",
+   "stt": "äh die liste ist lang ich kann nicht mehr warten was mache ich inzwischen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:23+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Eine lange Warteliste ist frustrierend. Sie können inzwischen die offiziellen Informationen auf priminfo.admin.ch prüfen, um die Prämien verschiedener Versicherer und Franchisemöglichkeiten zu vergleichen. Für Ihre persönliche Situation und mögliche Schritte wenden Sie sich direkt an die CSS-Kundenberatung oder eine Agentur in Ihrer Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.62,
+   "t": "2026-12-04T19:49:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich meine die Therapie, nicht die Prämien. [Pause 3 s] Wen kann ich anrufen?",
+   "stt": "nein ich meine die therapie nicht die prämien wen kann ich anrufen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Kostengutsprache bei einer Therapie wenden Sie sich direkt an Ihre Krankenversicherung, also die CSS. Nutzen Sie die Kundenberatung unter der Nummer, die auf Ihrer Versicherungspolice steht oder auf myCSS zu finden ist. Alternativ können Sie eine CSS-Agentur in Ihrer Nähe kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.04,
+   "t": "2026-12-04T19:49:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich meinte, gibt es Hilfe während ich auf einen Termin warte?",
+   "stt": "ähm ich meinte gibt es hilfe während ich auf einen termin warte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt keine pauschale finanzielle Unterstützung für die Wartezeit auf einen Therapieplatz. Die Grundversicherung übernimmt die Kosten erst, wenn die Behandlung stattfindet und die Voraussetzungen erfüllt sind. Für Unterstützung bei der Bewältigung der Wartezeit empfehle ich Ihnen, sich an Ihre Hausarztpraxis oder eine Beratungsstelle in Ihrer Region zu wenden. Die Dargebotene Hand (Telefon 143) bietet ebenfalls kostenlose und vertrauliche Unterstützung in seelischen Belastungssituationen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.1,
+   "t": "2026-12-04T19:49:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, die Hausärztin kennt mich. Ich versuche es dort. Merci.",
+   "stt": "okay ähm die hausärztin kennt mich ich versuche es dort merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Schritt. Ihre Hausärztin kennt Ihre Situation und kann Sie am besten beraten. Sie kann Sie auch bei Bedarf an spezialisierte Angebote weiterverweisen oder bei der CSS eine Rückfrage stellen, falls es um Versicherungsfragen geht. Merci für das Gespräch, ich wünsche Ihnen alles Gute und viel Geduld.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.38,
+   "t": "2026-12-04T19:49:56+00:00"
+  }
+ ]
+}

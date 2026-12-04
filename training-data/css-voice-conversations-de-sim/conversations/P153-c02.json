@@ -1,0 +1,154 @@
+{
+ "conv_id": "P153-c02",
+ "persona_id": "P153",
+ "scenario": "Franchise nach einer Rechnung aus Spanien",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:46:05+00:00",
+ "ended": "2026-12-04T19:47:13+00:00",
+ "labels": {
+  "szenario": "Erika fragt nach der Kostenbeteiligung für eine Rechnung aus Spanien und korrigiert einen Zahlenfehler.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Ignoriert korrigierte Rechnung, rechnet zunächst ohne Selbstbehalt und widerspricht später der korrekten Nachfrage; individuelle Deckung unklar."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:46:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, meine Rechnung aus Málaga war dreizehnhundert Franken. Was zahle ich davon selber?",
+   "stt": "grüezi äh meine rechnung aus malaga war drei hundert franken was zahle ich davon selber",
+   "pause_before_s": 0.0,
+   "noise": "Radio im Hintergrund",
+   "t": "2026-12-04T19:46:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann die Kostenbeteiligung nur berechnen, wenn ich den Betrag deiner gewählten Jahresfranchise kenne. Wie hoch ist deine Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.5,
+   "t": "2026-12-04T19:46:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Dreihundert. Aber äh, ich sagte dreizehnhundert für die Rechnung, nicht dreihundert.",
+   "stt": "dreihundert aber äh ich sagte 1300 für die rechnung nicht 300",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das habe ich falsch verstanden. Für eine Rechnung von CHF 300 und einer Franchise von CHF 300 zahlst du den ganzen Betrag selbst – also CHF 300. Da die Franchise erreicht ist, fällt für diese Rechnung kein Selbstbehalt an. Hast du noch eine andere Rechnung dieses Jahres oder war dies die erste?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.65,
+   "t": "2026-12-04T19:46:15+00:00",
+   "heard_text": "Entschuldigung, das habe ich falsch verstanden.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein! Tausend dreihundert, hören Sie? Erste Rechnung dieses Jahr.",
+   "stt": "nein 1300 hören sie erste rechnung dieses jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:24+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Um die Kostenbeteiligung zu berechnen, benötige ich den Betrag deiner gewählten Jahresfranchise. Welche Franchise hast du für dieses Jahr gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.49,
+   "t": "2026-12-04T19:46:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, dreihundert Franchise! [Pause 3 s] Das habe ich doch gesagt.",
+   "stt": "ähm 300 franchise das habe ich doch gesagt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, bei einer Franchise von CHF 300 zahlst du zuerst diese Franchise selbst. Von dem Betrag, der über CHF 300 liegt, zahlst du zusätzlich 10 Prozent Selbstbehalt – maximal CHF 700 pro Jahr. Da du sagst, dies sei deine erste Rechnung dieses Jahr, wird die gesamte Rechnung von CHF 1300 an die Franchise angerechnet.\n\nDu zahlst also CHF 300 Franchise selbst. Den Rest übernimmt die CSS, sofern keine weiteren Kosten anfallen, die den Selbstbehalt beeinflussen. Hast du noch weitere Fragen zu Franchise und Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.9,
+   "t": "2026-12-04T19:46:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber die zehn Prozent, äh, sind das nicht noch hundert Franken obendrauf?",
+   "stt": "aber die zehn prozent äh sind das nicht noch hundert franken obendrauf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht korrekt. Der Selbstbehalt von 10 Prozent wird erst auf den Betrag berechnet, der über deiner Franchise liegt.\n\nBei CHF 1300 Rechnung und CHF 300 Franchise liegt der Rest bei CHF 1000. Davon zahlst du 10 Prozent selbst.\n\nDas sind CHF 100 Selbstbehalt, nicht CHF 100 obendrauf zum Franchise-Betrag.\n\nInsgesamt zahlst du also CHF 300 (Franchise) + CHF 100 (Selbstbehalt) = CHF 400 selbst. Die CSS übernimmt den Rest.\n\nQuelle: BAG (Bundesamt für Gesundheit), KVV Art. 103 ff.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.67,
+   "t": "2026-12-04T19:46:47+00:00",
+   "heard_text": "Nein, das ist nicht korrekt. Der Selbstbehalt von",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja also genau das meinte ich! Und gilt das auch sicher für den privaten Arzt dort?",
+   "stt": "ja also genau das meinte ich und gilt das auch sicher für den privaten arzt dort",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:55+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Der Selbstbehalt von 10 Prozent gilt für alle Leistungen der obligatorischen Grundversicherung, also auch für Behandlungen beim privaten Arzt in der Schweiz oder im EU-Ausland, sofern die Leistung von der Grundversicherung gedeckt ist. Die Franchise und der Selbstbehalt werden pro Kalenderjahr berechnet.\n\nDa du CHF 1300 für die erste Rechnung dieses Jahres hast und deine Franchise CHF 300 beträgt, wird der Betrag bis CHF 300 von der Franchise abgezogen. Von den verbleibenden CHF 1000 zahlst du 10 Prozent Selbstbehalt – also CHF 100. Du trägst also CHF 400 selbst, die CSS übernimmt CHF 900.\n\nHinweis: Leistungen im Ausland können abweichen. Prüfe deine Leistungsabrechnung genau. Möchtest du wissen, wie sich das ändert, wenn du eine höhere Franchise wählst?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.36,
+   "t": "2026-12-04T19:47:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, das kläre ich lieber mit einem Menschen. Auf Wiederhören.",
+   "stt": "nein äh das kläre ich lieber mit einem menschen auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag und auf Wiederhören. Wenn Sie Fragen zu Ihrer persönlichen Abrechnung oder Ihrer Police haben, wenden Sie sich am besten direkt an die CSS Kundenberatung oder Ihr myCSS-Portal. Ich bin hier nur für allgemeine Fragen da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.96,
+   "t": "2026-12-04T19:47:13+00:00"
+  }
+ ]
+}

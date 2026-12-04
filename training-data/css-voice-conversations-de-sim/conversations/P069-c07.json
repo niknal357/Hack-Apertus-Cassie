@@ -1,0 +1,202 @@
+{
+ "conv_id": "P069-c07",
+ "persona_id": "P069",
+ "scenario": "Berechnung des Prämienunterschieds und Break-even",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:44:53+00:00",
+ "ended": "2026-12-04T19:46:57+00:00",
+ "labels": {
+  "szenario": "Luca vergleicht Prämienunterschied und Kostenbeteiligung bei zwei Franchisen.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Berechnet bei 2000 Kosten und 2500 Franchise nacheinander 100, 0 und 2200 Franken Eigenanteil statt 2000; korrigiert die 300er-Franchise erst später."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:44:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, zwei Angebote unterscheiden sich um achtzig Franken monatlich. Was ist das im Jahr?",
+   "stt": "hm zwei angebote unterscheiden sich um 80 franken monatlich was ist das im jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das macht im Jahr 80 × 12 = 960 Franken Unterschied.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.43,
+   "t": "2026-12-04T19:45:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also hm, eine Franchise dreihundert, andere zweitausendfünfhundert. Was ist die Differenz?",
+   "stt": "also hm eine franchise 300 andere 2500 was ist die differenz",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Differenz beträgt 2500 – 300 = 2200 Franken pro Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.11,
+   "t": "2026-12-04T19:45:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, bei zweitausend Franken gedeckten Kosten, ohne bisherige Rechnungen, wie viel Eigenanteil jeweils?",
+   "stt": "hm bei 2000 franken gedeckten kosten ohne bisherige rechnungen wie viel eigenanteil jeweils",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei CHF 2000 gedeckten Kosten:\n\n- **Franchise 300 Franken** → du trägst zusätzlich CHF 300 Franchise plus CHF 100 × 10 % = CHF 100 Selbstbehalt → **insgesamt CHF 400 Eigenanteil**.\n- **Franchise 2500 Franken** → die Franchise ist bereits erreicht → du trägst nur noch CHF 100 × 10 % = CHF 100 Selbstbehalt → **insgesamt CHF 100 Eigenanteil**.\n\nDie Wahl einer höheren Franchise senkt die Prämie, erhöht aber deinen Eigenanteil, wenn du Leistungen brauchst. Quelle: BAG / CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.93,
+   "t": "2026-12-04T19:45:25+00:00",
+   "heard_text": "Bei CHF 2000 gedeckten Kosten: - **Franchise 300 Franken** → du trägst zusätzlich CHF 300 Franchise plus CHF 100 × 10 % = CHF 100 Selbstbehalt → **insgesamt CHF 400 Eigenanteil**. - **Franchise 2500 Franken**",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, zweitausend ist unter zweitausendfünfhundert. Wie kann die Franchise erreicht sein?",
+   "stt": "moment äh 2000 ist unter 2500 wie kann die franchise erreicht sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:32+00:00",
+   "interrupted_cassie_after_words": 35
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Franchise von CHF 2500 gilt erst als „erreicht“, wenn du in einem Kalenderjahr bereits CHF 2500 an Gesundheitskosten selbst bezahlt hast. Bei CHF 2000 gedeckten Kosten hast du die Franchise von CHF 2500 noch nicht erreicht – du trägst also weiterhin die volle Franchise von CHF 2500 plus den Selbstbehalt von 10 % auf den Betrag über der Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.93,
+   "t": "2026-12-04T19:45:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich zahle doch nur zweitausend, nicht zweitausendfünfhundert plus Selbstbehalt?",
+   "stt": "nein ich zahle doch nur 2000 nicht 2500 plus selbstbehalt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Bei einer Franchise von CHF 2500 zahlst du zuerst die Franchise selbst, also CHF 2500. Der Betrag von CHF 2000 liegt unter dieser Franchise, daher wird die Franchise noch nicht erreicht.\n\nFür die CHF 2000 zahlst du also **nur den 10 % Selbstbehalt** auf den Teil, der über der Franchise liegt – aber weil die Franchise noch nicht erreicht ist, fällt hier aktuell **kein Selbstbehalt** an. Dein Eigenanteil beträgt also für diese Rechnung **CHF 0**.\n\nHinweis: Sobald deine Franchise im Jahr erreicht ist, zahlst du bei jeder weiteren Rechnung nur noch den 10 % Selbstbehalt bis zum jährlichen Höchstbetrag (CHF 700 für Erwachsene).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.55,
+   "t": "2026-12-04T19:45:59+00:00",
+   "heard_text": "Verstanden. Bei einer Franchise von CHF 2500 zahlst du zuerst die Franchise selbst, also CHF 2500. Der Betrag von CHF 2000 liegt unter dieser Franchise, daher",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Das ist mathematisch völlig widersprüchlich. Äh, wie kommen Sie auf null?",
+   "stt": "das ist mathematisch völlig widersprüchlich äh wie kommen sie auf null",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:05+00:00",
+   "interrupted_cassie_after_words": 26
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war ein Fehler. Bei CHF 2000 gedeckten Kosten und einer Franchise von CHF 2500 hast du die Franchise noch nicht erreicht. Du trägst also die gesamten CHF 2000 als Franchise plus 10 % Selbstbehalt auf den CHF 2000 → CHF 200 Selbstbehalt → **insgesamt CHF 2200 Eigenanteil**.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.1,
+   "t": "2026-12-04T19:46:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Jetzt mehr als die Rechnung? Hm, lassen wir das. Was wäre bei Franchise dreihundert?",
+   "stt": "jetzt mehr als die rechnung hm lassen wir das was wäre bei franchise 300",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 300 zahlst du zuerst die Franchise selbst. Der Betrag von CHF 2000 liegt über der Franchise, daher trägst du zusätzlich den Selbstbehalt von 10 % auf den Betrag über der Franchise: CHF 2000 − CHF 300 = CHF 1700 × 10 % = CHF 170. Dein Eigenanteil beträgt also **CHF 300 + CHF 170 = CHF 470**.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.34,
+   "t": "2026-12-04T19:46:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, das stimmt. Äh, ohne Empfehlung, wie kombiniere ich das mit den Prämien?",
+   "stt": "okay das stimmt äh ohne empfehlung wie kombiniere ich das mit den prämien",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämie ist ein monatlicher Betrag, den du unabhängig von deinen Gesundheitskosten zahlst. Eine höhere Franchise (z. B. CHF 2500) senkt die Prämie, erhöht aber deinen Eigenanteil bei jeder Rechnung. Eine niedrigere Franchise (z. B. CHF 300) kostet mehr Prämie, reduziert aber deine Kostenbeteiligung pro Behandlung. Um die Kombination zu finden, die zu dir passt, vergleiche die Jahresprämien mit und ohne höhere Franchise auf priminfo.admin.ch und prüfe, wie viel du im schlimmsten Fall selbst tragen könntest (Franchise plus maximal CHF 700 Selbstbehalt).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.12,
+   "t": "2026-12-04T19:46:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm [Pause 3 s] ich rechne das selbst nach. Danke.",
+   "stt": "hm ich rechne das selbst nach danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Für CHF 2000 gedeckten Kosten gilt mit einer Franchise von CHF 300:  \n- Franchise: CHF 300  \n- Selbstbehalt (10 % auf den Rest): CHF 2000 – CHF 300 = CHF 1700 × 10 % = CHF 170  \n- Gesamt‑Eigenanteil: CHF 300 + CHF 170 = CHF 470  \n\nVergleiche das mit den Prämienunterschieden deiner Versicherung, um die für dich günstigste Kombination zu finden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.98,
+   "t": "2026-12-04T19:46:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, auf Wiederhören.",
+   "stt": "ja äh auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Wenn Sie in Zukunft Fragen zur Krankenversicherung haben, bin ich für Sie da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.54,
+   "t": "2026-12-04T19:46:50+00:00"
+  }
+ ]
+}

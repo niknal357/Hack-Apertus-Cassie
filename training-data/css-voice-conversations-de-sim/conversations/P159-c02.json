@@ -1,0 +1,217 @@
+{
+ "conv_id": "P159-c02",
+ "persona_id": "P159",
+ "scenario": "Homöopathie Zusatzversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:46:20+00:00",
+ "ended": "2026-12-04T19:51:23+00:00",
+ "labels": {
+  "szenario": "Miriam fragt nach Globuli und Zusatzdeckung, verwechselt Begriffe und sucht ihre Police.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Erfindet Mehrwertsteuer auf Versicherungsprämien nach STT-Fehler und setzt Globuli pauschal als gedeckt voraus."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:46:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Homöopathin sagt, meine Zusatzversicherung bezahlt Globuli. Stimmt das für mich?",
+   "stt": "ähm meine homöopathin sagt meine zusatzversicherung bezahlt globuli stimmt das für mich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin für die gesetzliche Grundversicherung zuständig. Zusatzversicherungen sind Sache der privaten Versicherer. Ob Globuli in Ihrer Zusatzversicherung übernommen werden, hängt von den konkreten Vertragsbedingungen ab. Diese finden Sie in Ihrer Police oder auf der Website Ihres Zusatzversicherers. Ich kann keine Auskunft über private Produkte geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.56,
+   "t": "2026-12-04T19:46:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber meine Zusatzversicherung ist doch auch bei CSS. [Pause 3 s] Wo finde ich die Police?",
+   "stt": "ähm aber meine zusatzversicherung ist doch auch bei ces es wo finde ich die polizei",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Zusatzversicherungen der CSS sind Teil der CSS Versicherung AG, aber sie unterstehen anderen Bedingungen als die obligatorische Grundversicherung. Eine Zusatzversicherungspolice ist kein öffentliches Dokument wie die Grundversicherung. Sie finden Ihre Police in der Regel im Kundenportal myCSS oder in Ihrer persönlichen Versicherungspolice, die Sie per Post erhalten haben. Für genaue Details zu Leistungen wie Homöopathie wenden Sie sich bitte direkt an die CSS Versicherung AG, zum Beispiel telefonisch oder über eine Agentur in Ihrer Nähe. Ich habe keinen Zugriff auf Ihre privaten Versicherungsdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.22,
+   "t": "2026-12-04T19:47:17+00:00",
+   "heard_text": "Die Zusatzversicherungen der CSS sind Teil der CSS",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich suche nachher. Meine Freundin nennt das deductible, ist das die Franchise?",
+   "stt": "gut ähm ich suche nachher meine freundin nennt das die takte bell ist das die frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:54+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. «Taxe sur la valeur ajoutée» ist die Mehrwertsteuer in Frankreich. In der Schweiz heisst sie Mehrwertsteuer (MwSt.). Für Versicherungsprämien gilt in der Schweiz ein reduzierter Satz von 2,5 Prozent. Ich bin für die Krankenversicherung der CSS da. Möchten Sie wissen, wie Franchise, Selbstbehalt oder Spitalbeitrag funktionieren?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.24,
+   "t": "2026-12-04T19:47:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, nicht Mehrwertsteuer! Deductible, Englisch für den Betrag, den man zuerst zahlt.",
+   "stt": "nein ähm nicht mehrwertsteuer die takte bell englisch für den betrag den man zuerst zahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie meinen die Franchise. Das ist der Betrag, den Sie pro Kalenderjahr selbst bezahlen, bevor Ihre Krankenversicherung Leistungen übernimmt. Er beträgt für Erwachsene mindestens CHF 300 pro Jahr (bei CSS auch CHF 500, 1000, 1500, 2000 oder 2500). Erst wenn Ihre Gesundheitskosten im Jahr die Franchise übersteigen, beteiligt sich die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.14,
+   "t": "2026-12-04T19:48:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Möchten Sie wissen, wie sich Franchise und Selbstbehalt auf eine konkrete Rechnung auswirken, oder haben Sie eine andere Frage zur Grundversicherung der CSS?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.63,
+   "t": "2026-12-04T19:48:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, sorry, eine Kundin. Ähm, zählen meine Globuli denn an diese Franchise?",
+   "stt": "ja sorry eine kundin ähm zählen meine globuli denn an diese franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Globuli aus der Homöopathie zählen zu den Arzneimitteln. Für Medikamente gilt in der Grundversicherung normalerweise ein Selbstbehalt von 10 Prozent. Davor wird zuerst Ihre Franchise abgezogen. Eine Ausnahme gibt es: Wenn ein Arzneimittel deutlich teurer ist als ein gleichwertiges Präparat mit demselben Wirkstoff (Originalpräparat statt Generikum), beträgt der Selbstbehalt 40 Prozent. Ob das für Ihre Globuli zutrifft, hängt von der konkreten Verschreibung ab. Ich habe keinen Zugriff auf Ihre medizinischen Daten oder Rezepte.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.2,
+   "t": "2026-12-04T19:48:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nur wenn sie überhaupt gedeckt sind, oder? Meine Therapeutin ist keine Ärztin.",
+   "stt": "ähm nur wenn sie überhaupt gedeckt sind oder meine therapeutin ist keine ärztin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Die Grundversicherung übernimmt Kosten für Leistungen von Ärztinnen, Chiropraktoren, Physiotherapeuten und Spitälern. Leistungen von Personen ohne ärztliche Zulassung – dazu gehören in der Regel Homöopathinnen – werden von der obligatorischen Grundversicherung nicht übernommen.\n\nFalls Ihre Therapeutin eine ärztliche Bewilligung hat, können Leistungen unter Umständen anrechenbar sein. Ohne ärztliche Qualifikation bezahlen Sie die Kosten meist selbst. Prüfen Sie Ihre Police oder fragen Sie direkt bei Ihrer CSS nach, ob und unter welchen Bedingungen Leistungen Ihrer Therapeutin anerkannt werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.76,
+   "t": "2026-12-04T19:49:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also die Therapeutin verrechnet die Beratung separat. Ähm, ich habe gerade die Rechnung vor mir: 180 Franken.",
+   "stt": "also die therapeutin verrechnet die beratung separat ähm ich habe gerade die rechnung vor mir 80 franken",
+   "pause_before_s": 0.0,
+   "noise": "Kühlanlage brummt",
+   "t": "2026-12-04T19:50:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Beratungsrechnung von CHF 80 wird von der obligatorischen Grundversicherung der CSS nicht übernommen. Leistungen von Personen ohne ärztliche Zulassung zählen nicht zu den Pflichtleistungen der Grundversicherung.\n\nZahlen Sie die Rechnung bitte selbst. Ihre Franchise und Ihr Selbstbehalt bleiben davon unberührt, da keine medizinische Leistung der Grundversicherung abgerechnet wurde.\n\nHaben Sie noch Fragen zu Franchise, Selbstbehalt oder Spitalbeitrag, oder geht es um etwas anderes aus der Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.29,
+   "t": "2026-12-04T19:50:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, hundertachtzig! Und ähm, Sie vergessen wieder die Zusatzversicherung, die ich habe.",
+   "stt": "nein hundert achtzig und ähm sie vergessen wieder die zusatzversicherung die ich habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die obligatorische Grundversicherung der CSS übernimmt keine Kosten für Beratungen von Personen ohne ärztliche Zulassung. Auch Ihre Zusatzversicherung übernimmt solche Kosten nur, wenn dies in Ihren Vertragsbedingungen explizit als Zusatzleistung vereinbart ist.\n\nPrüfen Sie bitte Ihre Police oder kontaktieren Sie direkt Ihren Zusatzversicherer, um zu sehen, ob Beratungen Ihrer Therapeutin gedeckt sind. Ich habe keinen Zugriff auf Ihre Zusatzversicherungsdetails.\n\nMöchten Sie stattdessen wissen, wie Franchise und Selbstbehalt bei einer echten Arzt- oder Spitalrechnung berechnet werden?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.61,
+   "t": "2026-12-04T19:50:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich will keine Spitalrechnung. Wenn ich die Police finde, wie heisst der Abschnitt für Naturheilkunde?",
+   "stt": "hm ich will keine spitalrechnung wenn ich die polizei finde wie heisst der abschnitt für naturheilkunde",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf Ihre persönliche Police oder Versicherungsunterlagen. Diese sind vertraulich und werden nur über myCSS oder direkt bei Ihrer CSS sichtbar.\n\nIm Reglement einer Zusatzversicherung könnte es einen Abschnitt zu «Alternativmedizin», «Komplementärmedizin» oder «Naturheilkunde» geben – aber das variiert stark je nach Produkt und Versicherer. Eine Franchise oder ein Selbstbehalt der Grundversicherung greift bei Leistungen ohne ärztliche Zulassung sowieso nicht.\n\nWenn Sie wissen möchten, was genau in Ihrer Zusatzversicherung eingeschlossen ist, loggen Sie sich auf myCSS ein oder rufen Sie die Kundenberatung der CSS an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.66,
+   "t": "2026-12-04T19:50:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich suche das und rufe dort an. Merci, auf Wiederhören.",
+   "stt": "gut ähm ich suche das und rufe dort an merci auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören und viel Erfolg beim Nachfragen bei der CSS! Falls Sie später noch Fragen zur Grundversicherung haben – zum Beispiel zu Franchise, Selbstbehalt, Spitalbeitrag oder Prämienmodelle – helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.09,
+   "t": "2026-12-04T19:51:05+00:00"
+  }
+ ]
+}

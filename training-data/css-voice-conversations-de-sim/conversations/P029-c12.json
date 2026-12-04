@@ -1,0 +1,155 @@
+{
+ "conv_id": "P029-c12",
+ "persona_id": "P029",
+ "scenario": "Urs versucht eine unverständliche Abrechnung nach einem Kassenwechsel zuzuordnen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:46:22+00:00",
+ "ended": "2026-12-04T19:47:45+00:00",
+ "labels": {
+  "szenario": "Urs fragt nach einer alten Abrechnung nach Kassenwechsel und einem ausgewiesenen Selbstbehalt.",
+  "edge_cases": [
+   "stt_fehler",
+   "inline_pause",
+   "unterbrechung",
+   "wiederholung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Deutet 350 Franken Selbstbehalt fälschlich als Franchise und behauptet später widersprüchlich, ein solcher Selbstbehalt sei für Erwachsene nicht korrekt. Übertragungsstatus unnötig mit der alten Behandlung verknüpft."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:46:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin seit Januar bei Ihnen. Alte Kasse schickt noch eine Abrechnung, warum?",
+   "stt": "ähm ich bin seit januar bei ihnen alte kasse schickt noch rechnung warum",
+   "pause_before_s": 0.0,
+   "noise": "Fernseher und knisternde Leitung",
+   "t": "2026-12-04T19:46:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die alte Krankenkasse darf erst dann aufhören, Rechnungen zu schicken, wenn die CSS Ihre Versicherung offiziell übernommen hat. Das passiert meist erst zum Jahreswechsel oder wenn Ihre Mitteilung bei der alten Kasse eingegangen ist. Prüfen Sie im Kundenportal myCSS oder rufen Sie die CSS-Kundenberatung an, um den aktuellen Status zu klären. Die alte Kasse bleibt solange zuständig, bis die Übertragung abgeschlossen ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.76,
+   "t": "2026-12-04T19:46:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, die Behandlung war im Dezember. [Pause 3 s] Rechnung kam erst jetzt.",
+   "stt": "ähm behandlung war dezember rechnung kam jetzt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein häufiges Missverständnis: Für Franchise und Selbstbehalt zählt das Datum der Behandlung, nicht das Datum der Rechnung. Eine Behandlung im Dezember zählt zum alten Kalenderjahr, auch wenn die Rechnung erst im Januar eintrifft. Die Franchise wird pro Kalenderjahr abgerechnet. Falls die Behandlung im Dezember bereits Ihre Franchise für das alte Jahr erreicht hat, zahlen Sie bei dieser Rechnung nur den Selbstbehalt von 10 Prozent. Für Fragen zu Ihrer konkreten Abrechnung nutzen Sie bitte das Kundenportal myCSS oder kontaktieren Sie die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.73,
+   "t": "2026-12-04T19:46:41+00:00",
+   "heard_text": "Das ist ein häufiges Missverständnis: Für Franchise und",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also ähm, ist die alte Kasse zuständig für die Behandlung von damals?",
+   "stt": "also äh ist alte kasse zuständig für behandlung von damals",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:45+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Für die Behandlung im Dezember bleibt die alte Kasse zuständig, auch wenn die Rechnung erst später kommt. Das Behandlungsdatum zählt für die Franchise und den Selbstbehalt, nicht das Rechnungsdatum. Solange die Übertragung zur CSS noch nicht offiziell erfolgt ist, muss die alte Kasse diese Rechnung übernehmen und abrechnen. Rufen Sie die alte Kasse oder die CSS-Kundenberatung an, um den aktuellen Übertragungsstand zu klären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.53,
+   "t": "2026-12-04T19:46:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, der Wechsel ist doch schon erfolgt! Muss ich trotzdem beide Prämien bezahlen?",
+   "stt": "äh der wechsel ist schon erfolgt muss ich trotzdem beide premieren bezahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn der Wechsel bereits erfolgt ist, dürfen Sie nicht doppelt zahlen. Prüfen Sie bitte Ihre Versicherungspolice oder das Kundenportal myCSS, um den genauen Wechselzeitpunkt zu bestätigen. Sobald der Wechsel bei der CSS registriert ist, erlischt die Versicherung bei der alten Kasse. Wenn Sie versehentlich beide Prämien bezahlt haben, kontaktieren Sie die CSS-Kundenberatung. Sie kümmern sich um eine Rückerstattung der zu viel gezahlten Prämie.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.72,
+   "t": "2026-12-04T19:46:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, auf dem alten Papier steht dreihundertfünfzig Selbstbehalt. Ist das die Prämie?",
+   "stt": "hm auf dem papier steht 350 selbst behalten ist das die premiere",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht die Prämie. Der Betrag von 350 Franken ist höchstwahrscheinlich Ihre gewählte Franchise. Das ist der Betrag, den Sie pro Jahr selbst tragen müssen, bevor die Krankenversicherung Leistungen übernimmt. Die Prämie ist der monatliche Betrag, den Sie unabhängig von Behandlungen bezahlen. Schauen Sie auf Ihrer Prämienrechnung oder im Kundenportal myCSS nach dem Betrag unter „Prämie“. Für eine genaue Auskunft zu Ihrer Police wenden Sie sich bitte direkt an die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.54,
+   "t": "2026-12-04T19:47:09+00:00",
+   "heard_text": "Nein, das ist nicht die Prämie. Der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, da steht Selbstbehalt! Ähm, dreihundertfünfzig ist doch keine Erwachsenenfranchise?",
+   "stt": "nein da steht selbst behalten äh 350 ist doch keine erwachsenen frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:23+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig erkannt. CHF 350 ist keine gültige Franchise für Erwachsene. Die ordentliche Franchise für Erwachsene beträgt CHF 300; wählbare höhere Franchisen sind CHF 500, 1000, 1500, 2000 oder 2500. CHF 350 kommt eher als maximaler Selbstbehalt für Kinder (CHF 350) vor oder ist ein Schreibfehler. Prüfen Sie bitte die Police oder die Leistungsabrechnung genau. Haben Sie den Betrag vielleicht falsch gelesen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.82,
+   "t": "2026-12-04T19:47:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein! Ähm, das kann doch auch ein bereits bezahlter Teil sein. Ich frage die alte Kasse.",
+   "stt": "nein äh das kann doch ein bezahlter teil sein ich frage alte kasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ein bezahlter Teil kann es sein, aber CHF 350 als \"Selbstbehalt\" ist für Erwachsene nicht korrekt. Der jährliche Selbstbehalt für Erwachsene ist auf CHF 700 begrenzt. CHF 350 könnte ein Teil davon sein, aber nicht der gesamte Selbstbehalt für ein Jahr. Für eine genaue Klärung muss die alte Kasse Ihre Leistungsabrechnung prüfen. Sie haben das Recht, eine detaillierte Abrechnung zu verlangen. Rufen Sie die Kundenberatung der alten Kasse an und fragen Sie nach der Aufschlüsselung der Kostenbeteiligung auf dieser spezifischen Rechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.41,
+   "t": "2026-12-04T19:47:37+00:00"
+  }
+ ]
+}

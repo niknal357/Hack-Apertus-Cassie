@@ -1,0 +1,156 @@
+{
+ "conv_id": "P112-c04",
+ "persona_id": "P112",
+ "scenario": "Sohn Arztrechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:44:29+00:00",
+ "ended": "2026-12-04T19:47:29+00:00",
+ "labels": {
+  "szenario": "Rechnung bei Kinderfranchise null",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "beleidigung",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "beleidigung"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Wiederholt falsch, dass bei null Franchise die ganze Rechnung selbst zu zahlen ist."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:44:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Rechnung für Sohn ist zwölfhundert Franken, wie viel muss ich zahlen?",
+   "stt": "ähm rechnung für sohn ist 200 franken wie viel muss ich zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung über CHF 200 und einer ordentlichen Franchise von CHF 300 (für Kinder CHF 0 bis 600) bezahlst du als Elternteil nichts von dieser Rechnung, weil die Franchise noch nicht erreicht ist. Der Selbstbehalt kommt erst zum Tragen, wenn die Franchise überschritten ist. Möchten Sie wissen, wie das genau funktioniert, oder haben Sie eine bestimmte Franchise gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.66,
+   "t": "2026-12-04T19:44:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein! Ähm, zwölfhundert, nicht zweihundert! Und Franchise ist null.",
+   "stt": "nein äh zwölf hundert nicht zwei hundert und franchise ist null",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:45:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 1'200 und einer Franchise von CHF 0 zahlst du als Elternteil den gesamten Betrag selbst, da keine Franchise anfällt. Der Selbstbehalt von 10 Prozent kommt erst zum Tragen, wenn die Franchise überschritten ist. Möchten Sie wissen, wie sich die Kostenbeteiligung ändert, wenn die Franchise erreicht ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.98,
+   "t": "2026-12-04T19:45:08+00:00",
+   "heard_text": "Bei einer Rechnung von CHF 1'200 und einer Franchise von CHF 0 zahlst",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, null Franchise und ich zahle alles? Das klingt falsch.",
+   "stt": "ähm null frankreich und ich zahle alles das klingt falsch",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen im Hintergrund",
+   "t": "2026-12-04T19:45:46+00:00",
+   "interrupted_cassie_after_words": 13
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 0 und einer Rechnung von CHF 1'200 zahlst du den gesamten Betrag selbst, da du keine Franchise gewählt hast. Der Selbstbehalt von 10 Prozent kommt erst zum Tragen, wenn die Franchise überschritten ist. Möchten Sie eine höhere Franchise wählen, um die Prämie zu senken, oder haben Sie Fragen zu den Franchisestufen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.18,
+   "t": "2026-12-04T19:45:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber null heisst doch keine ersten Kosten? Bitte nochmals.",
+   "stt": "ähm aber null heisst doch keine ersten kosten bitte nochmals",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 0 bezahlst du die ersten Kosten selbst, nämlich den gesamten Betrag der Rechnung. CHF 0 Franchise bedeutet: Du trägst die Kosten bis zu CHF 0 ganz allein. Erst ab einer gewählten Franchise (zum Beispiel CHF 300 oder höher) übernimmt die Versicherung nach Erreichen dieser Summe einen Anteil. Möchten Sie die Franchise für Ihr Kind auf CHF 300 oder höher anheben, um die Prämie zu senken?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.19,
+   "t": "2026-12-04T19:46:12+00:00",
+   "heard_text": "Bei einer Franchise von CHF 0 bezahlst du die ersten",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Scheissroboter, ähm, das kann doch nicht stimmen!",
+   "stt": "scheissroboter ähm das kann doch nicht stimmen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:27+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin kein Roboter, sondern ein Sprachassistent der CSS, der auf Fakten basiert. Bei einer Franchise von CHF 0 gilt: Du bezahlst die ersten CHF 0 selbst. Alles darüber hinaus wird in der Reihenfolge Franchise (hier CHF 0) und dann Selbstbehalt (10 Prozent) abgerechnet. Bei CHF 1'200 zahlst du also den vollen Betrag selbst, da die Franchise nicht greift. Möchten Sie die Prämien bei einer höheren Franchise vergleichen oder haben Sie eine konkrete Rechnung, die ich anhand der Regeln durchrechnen soll?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.15,
+   "t": "2026-12-04T19:46:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da. Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.73,
+   "t": "2026-12-04T19:46:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. Ähm, ich glaube ich muss einen Menschen fragen.",
+   "stt": "ja ähm ich glaube ich muss einen menschen fragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Schritt. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Abrechnungen. Für eine verbindliche Auskunft zu Ihrer konkreten Situation wenden Sie sich bitte an den Kundendienst der CSS unter der Telefonnummer, die auf Ihrer Versicherungspolice steht, oder nutzen Sie das Kundenportal myCSS. Dort kann man Ihre Franchise und die aktuelle Kostenbeteiligung genau prüfen. Möchten Sie die Telefonnummer der CSS-Servicestelle wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.21,
+   "t": "2026-12-04T19:46:59+00:00"
+  }
+ ]
+}

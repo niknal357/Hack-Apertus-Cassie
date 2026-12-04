@@ -1,0 +1,102 @@
+{
+ "conv_id": "P152-c02",
+ "persona_id": "P152",
+ "scenario": "Telmed nach Rückkehr",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:47:28+00:00",
+ "ended": "2026-12-04T19:48:31+00:00",
+ "labels": {
+  "szenario": "Walter fragt nach der telefonischen Vorabklärung im Telmedmodell.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Falsche pauschale Aussage, dass im Telmedmodell kein vorheriger Anruf nötig sei."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:47:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, ich bin wieder hier. Muss ich bei Telmed vor jedem Arztbesuch anrufen?",
+   "stt": "also ich bin wieder hier muss ich bei tell met vor jedem arztbesuch anrufen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht nötig. Sie müssen nicht vor jedem Arztbesuch bei der CSS anrufen. Sie gehen einfach zum Arzt oder in die Klinik, lassen sich behandeln und erhalten danach die Rechnung. Diese reichen Sie bei Ihrer Krankenkasse ein. Die CSS berechnet dann Franchise und Selbstbehalt automatisch. Falls Sie unsicher sind, ob eine Leistung gedeckt ist oder welche Kosten anfallen, können Sie uns jederzeit nach dem Besuch kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.26,
+   "t": "2026-12-04T19:47:31+00:00",
+   "heard_text": "Nein, das ist nicht nötig. Sie müssen nicht vor jedem Arztbesuch bei",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich meine das Telmed-Modell. Also vor dem Hausarzt zuerst die Telefonberatung?",
+   "stt": "nein ich meine das tell met modell also vor dem hausarzt zuerst die telefonberatung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:44+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Beim Modell TELMED müssen Sie nicht vor jedem Arztbesuch anrufen. Sie können direkt zum Arzt gehen. Ein Telefonat ist nur nötig, wenn Sie eine medizinische Frage haben oder eine Behandlung nicht eindeutig ist – zum Beispiel bei einer Notfallabklärung oder einer Zweitmeinung. Für die reine Arztkonsultation beim Hausarzt ist kein vorheriger Anruf erforderlich.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.02,
+   "t": "2026-12-04T19:47:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das erstaunt mich. In meiner Police stand vorher anrufen, ähm, gibt es Ausnahmen?",
+   "stt": "das erstaunt mich in meiner police stand vorher anrufen ähm gibt es ausnahmen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf Ihre Police oder persönliche Daten. Aber allgemein gilt: Ein verpflichtender Anruf vor jedem Arztbesuch ist nicht vorgesehen. Es gibt Ausnahmen, wenn die Versicherung eine telefonische Vorabklärung verlangt – zum Beispiel bei bestimmten Leistungen, bei geplanten Operationen oder wenn Sie eine Kostengutsprache benötigen. Für einen normalen Hausarzttermin ist das in der Regel nicht vorgesehen.\n\nPrüfen Sie bitte Ihre Police genau oder rufen Sie direkt bei Ihrer CSS-Agentur an. Dort können Sie nachsehen, ob in Ihrem speziellen Fall eine Ausnahme vereinbart ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.87,
+   "t": "2026-12-04T19:48:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich kläre das direkt mit der CSS. Diese Aussage ist mir zu riskant. Auf Wiederhören.",
+   "stt": "ich kläre das direkt mit der css diese aussage ist mir zu riskant auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören. Ich wünsche Ihnen eine klare Auskunft bei Ihrer CSS-Agentur. Falls Sie später noch Fragen zu Franchise, Selbstbehalt oder Prämien haben, helfe ich Ihnen gerne.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.94,
+   "t": "2026-12-04T19:48:19+00:00"
+  }
+ ]
+}

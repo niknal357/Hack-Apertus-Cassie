@@ -1,0 +1,216 @@
+{
+ "conv_id": "P102-c02",
+ "persona_id": "P102",
+ "scenario": "Kinderrechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:44:43+00:00",
+ "ended": "2026-12-04T19:49:01+00:00",
+ "labels": {
+  "szenario": "Eliane fragt nach Franchise und Selbstbehalt für die Rechnung ihres Sohnes.",
+  "edge_cases": [
+   "stille",
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt falsch, bei null Franchise müsse das Kind die ganze Rechnung selbst zahlen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:44:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Sohn hat eine Rechnung über achthundert Franken. Hat er auch eine Franchise?",
+   "stt": "äh mein sohn hat eine rechnung über 800 franken hat er auch eine frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Wind und schwacher Empfang",
+   "t": "2026-12-04T19:44:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Franchise ist kein Betrag, den man \"hat\", sondern ein jährlicher Selbstbehalt, den du selbst trägst. Für Kinder bis 18 Jahre beträgt die ordentliche Franchise CHF 0. Ob du eine höhere Franchise wählst, um die Prämie zu senken, hängt von deiner Familie ab. Bei der CSS kannst du für Kinder eine Franchise bis CHF 600 wählen. Für eine persönliche Empfehlung und den Prämienvergleich schau auf priminfo.admin.ch oder lass dich in einer CSS-Agentur beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.03,
+   "t": "2026-12-04T19:44:51+00:00",
+   "heard_text": "Grüezi. Eine Franchise ist kein Betrag, den man \"hat\", sondern ein jährlicher",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, also null Franchise. Was ist denn mit den zehn Prozent?",
+   "stt": "äh also null franchise was ist denn mit den zehn prozent",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:13+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Der Selbstbehalt beträgt 10 Prozent der Kosten, die über der Franchise liegen. Er ist pro Jahr auf maximal CHF 700 für Erwachsene und CHF 350 für Kinder begrenzt. Da Ihr Sohn eine Franchise von CHF 0 hat, würde er bei einer Rechnung von CHF 800 zunächst die gesamten CHF 800 selbst bezahlen. 10 Prozent Selbstbehalt fallen erst an, wenn die Franchise erreicht ist – hier also erst ab CHF 800.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.23,
+   "t": "2026-12-04T19:45:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment mal, bei null muss ich trotzdem achthundert zahlen? Das klingt falsch.",
+   "stt": "moment mal bei null muss ich trotzdem 800 zahlen das klingt falsch",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:45:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie haben recht, es ist nicht falsch – es ist so geregelt. Bei einer Franchise von CHF 0 gilt: Solange Sie im laufenden Kalenderjahr noch keine Franchise erreicht haben, bezahlen Sie die Kosten ganz selbst. Erst wenn die Franchise erreicht ist, übernimmt die Versicherung ihren Anteil und Sie zahlen nur noch den Selbstbehalt von 10 Prozent auf den Restbetrag. Bei CHF 800 und CHF 0 Franchise zahlen Sie also zunächst die ganzen CHF 800 selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.03,
+   "t": "2026-12-04T19:45:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das ergibt doch keinen Sinn. Äh, null ist doch schon erreicht!",
+   "stt": "das ergibt doch keinen sinn äh null ist doch schon erreicht",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Null ist nicht \"erreicht\", sondern der Startpunkt. Die Franchise ist ein jährlicher Betrag, den Sie selbst tragen müssen, bevor die Versicherung etwas zahlt. Bei CHF 0 beginnt das Jahr bei null. Sie müssen also erst CHF 300 (bei Erwachsenen) oder CHF 0 (bei Kindern) selbst bezahlen, bevor die Versicherung einen Anteil übernimmt. Bei CHF 0 Franchise und einer Rechnung von CHF 800 zahlen Sie die ganzen CHF 800 selbst – die Franchise ist damit für dieses Jahr aufgebraucht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.61,
+   "t": "2026-12-04T19:46:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": "Wind und schwacher Empfang",
+   "t": "2026-12-04T19:46:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da. Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.77,
+   "t": "2026-12-04T19:46:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. Also äh, wenn die Franchise null ist, was bedeuten zehn Prozent von achthundert?",
+   "stt": "ja also äh wenn die franchise null ist was bedeuten zehn prozent von 800",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Franchise von CHF 0 gilt: Solange Sie im laufenden Jahr noch keine Franchise erreicht haben (bei Erwachsenen also noch keine CHF 300), tragen Sie die Kosten ganz selbst. Bei CHF 0 Franchise und einer Rechnung von CHF 800 zahlen Sie also die gesamten CHF 800 selbst. Der Selbstbehalt von 10 Prozent kommt erst zum Tragen, wenn die Franchise erreicht ist – erst dann zahlen Sie nur noch 10 Prozent auf den Betrag, der über der Franchise liegt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.45,
+   "t": "2026-12-04T19:46:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sie wiederholen sich. Ähm, achtzig Franken wären zehn Prozent, oder?",
+   "stt": "sie wiederholen sich äh achtzig franken wären zehn prozent oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, bei CHF 0 Franchise sind es nicht 10 Prozent von CHF 800. Da die Franchise noch nicht erreicht ist, zahlen Sie die gesamten CHF 800 selbst. Der Selbstbehalt von 10 Prozent fängt erst an, wenn die Franchise überschritten ist – also erst ab dem Betrag, der über CHF 0 liegt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.9,
+   "t": "2026-12-04T19:47:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, das widerspricht sich doch. Was heisst über null, wenn nicht achthundert?",
+   "stt": "äh das widerspricht sich doch was heisst über null wenn nicht 800",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Es widerspricht sich nicht – es ist ein zeitlicher Ablauf. Die Franchise ist ein jährlicher Betrag, den Sie sammeln müssen. Bei CHF 0 Franchise haben Sie im laufenden Jahr noch nichts gesammelt. Die Rechnung von CHF 800 ist die erste Behandlung. Da Sie noch nichts gesammelt haben, gilt: Sie zahlen die gesamten CHF 800 selbst. Der Betrag \"über null\" bedeutet hier nicht \"10 Prozent von CHF 800\", sondern dass die Franchise erst dann überschritten ist, wenn Sie CHF 300 (bei Erwachsenen) selbst bezahlt haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.87,
+   "t": "2026-12-04T19:47:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, ähm, ich frage jetzt bei der CSS nach. Haben Kinder überhaupt einen Selbstbehalt?",
+   "stt": "also äh ich frage jetzt bei der css nach haben kinder überhaupt einen selbstbehalt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, Kinder haben einen Selbstbehalt. Er beträgt maximal CHF 350 pro Kalenderjahr. Bis dieser Betrag erreicht ist, zahlen Sie 10 Prozent Selbstbehalt auf die Kosten, die über der Franchise liegen. Bei einer Franchise von CHF 0 würde Ihr Sohn also zunächst die Kosten selbst tragen, bis CHF 350 Selbstbehalt erreicht sind – danach übernimmt die CSS den Rest der gedeckten Kosten. Für die genauen Franchisestufen und die aktuelle Police Ihres Sohnes fragen Sie am besten direkt bei der CSS oder im Kundenportal myCSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.94,
+   "t": "2026-12-04T19:48:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, also zehn Prozent bis maximal dreihundertfünfzig, richtig?",
+   "stt": "äh also zehn prozent bis maximal 350 richtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig. Der Selbstbehalt für Kinder beträgt maximal CHF 350 pro Jahr. Bis dieser Betrag erreicht ist, zahlen Sie 10 Prozent Selbstbehalt auf die Kosten, die über der gewählten Franchise liegen. Sobald CHF 350 erreicht sind, übernimmt die CSS die gedeckten Kosten für den Rest des Jahres vollständig. Bei einer Franchise von CHF 0 würde Ihr Sohn also zunächst alle Kosten selbst tragen, bis CHF 350 Selbstbehalt angefallen sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.23,
+   "t": "2026-12-04T19:48:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach, das widerspricht sich immer noch. Ähm, ich rufe einen Menschen an. Tschüss.",
+   "stt": "ach das widerspricht sich immer noch äh ich rufe einen menschen an tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich verstehe, dass es verwirrend sein kann. Wenn Sie möchten, können Sie gerne die CSS direkt anrufen. Sie erreichen den Kundendienst unter der Nummer 058 860 10 10 (Mo–Fr, 8–18 Uhr). Dort kann man Ihre konkrete Situation mit der Versichertennummer prüfen und genau erklären, wie es für Ihren Sohn aussieht. Ich bin hier, wenn Sie später noch Fragen haben. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.09,
+   "t": "2026-12-04T19:48:44+00:00"
+  }
+ ]
+}

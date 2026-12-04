@@ -1,0 +1,103 @@
+{
+ "conv_id": "P110-c04",
+ "persona_id": "P110",
+ "scenario": "Frage nach einem Versicherungsroboter und Wetter",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:52:00+00:00",
+ "ended": "2026-12-04T19:52:32+00:00",
+ "labels": {
+  "szenario": "Luca macht einen Autowitz und fragt, ob die Franchise ohne Behandlung fällig wird.",
+  "edge_cases": [
+   "absurd",
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Behauptet erst widersprüchlich, die Franchise sei auch ohne Arztbesuch zu zahlen, korrigiert sich auf Nachfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:52:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, sagen Sie, kann meine Franchise auch mein Auto reparieren? [lacht]",
+   "stt": "äh sagen sie kann meine frankreich auch mein auto reparieren",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das geht nicht. Die Franchise ist ein fester Betrag pro Kalenderjahr für medizinische Leistungen der Grundversicherung. Sie deckt keine Autoreparaturen oder andere Sachschäden ab. Für solche Kosten brauchen Sie eine separate Versicherung, zum Beispiel eine Motorfahrzeugversicherung. Haben Sie Fragen zu Ihrer Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.3,
+   "t": "2026-12-04T19:52:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "War nur ein Witz. Äh, zahlen muss ich die Franchise auch wenn ich nie zum Arzt gehe?",
+   "stt": "war nur ein witz äh zahlen muss ich die franchise auch wenn ich nie zum arzt gehe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, die Franchise ist eine Kostenbeteiligung, die Sie pro Kalenderjahr bezahlen müssen, auch wenn Sie das ganze Jahr nicht zum Arzt gehen. Sie ist ein fester Betrag, der erst anfällt, wenn Ihre Gesundheitskosten die Franchise übersteigen. Sie zahlen sie also nur, wenn Sie medizinische Leistungen beziehen, aber nicht automatisch jeden Monat wie eine Prämie. Haben Sie noch Fragen dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.0,
+   "t": "2026-12-04T19:52:10+00:00",
+   "heard_text": "Grüezi. Ja, die Franchise ist eine Kostenbeteiligung, die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, ja oder nur wenn ich zum Arzt gehe? Das ist widersprüchlich.",
+   "stt": "moment äh ja oder nur wenn ich zum arzt gehe das ist widersprüchlich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:16+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig verstanden: Wenn Sie im Kalenderjahr keine medizinischen Leistungen der Grundversicherung beanspruchen, müssen Sie die Franchise nicht bezahlen. Sie gilt nur, wenn Sie Kosten für Arzt, Spital oder Medikamente haben. Haben Sie noch Fragen zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.56,
+   "t": "2026-12-04T19:52:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, das wollte ich wissen. Danke.",
+   "stt": "gut äh das wollte ich wissen danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Wenn Sie Fragen zu Ihrer konkreten Situation, Prämien oder Abrechnungen haben, helfe ich gerne weiter. Ich habe keinen Zugriff auf persönliche Daten, dafür aber viele offizielle Infos. Wie kann ich Sie sonst unterstützen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.54,
+   "t": "2026-12-04T19:52:26+00:00"
+  }
+ ]
+}

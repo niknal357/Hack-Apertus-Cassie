@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:40:19+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:41:31+00:00",
+ "labels": {
+  "szenario": "Marco fragt unterwegs zur Anrechnung einer Zahnarztkontrolle und zu Unfällen.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "stt_zahlenfehler",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet mehrfach falsch, ungedeckte Zahnkosten zählten zur Franchise, korrigiert sich später; Unfall sei immer UVG und nie Krankenkasse, ebenfalls falsch."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -143,7 +159,64 @@
    "tool_calls": [],
    "model": "apertus-v1-5-70b",
    "latency_s": 2.2,
-   "t": "2026-12-04T19:41:07+00:00"
+   "t": "2026-12-04T19:41:07+00:00",
+   "heard_text": "Die obligatorische Grundversicherung übernimmt keine Kosten",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aha äh, also vorher falsch gesagt? Nur gedeckte Sachen zählen?",
+   "stt": "aha äh also vorher falsch gesagt nur gedeckte sachen zählen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:41:12+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Die Grundversicherung übernimmt nur Leistungen, die im Leistungskatalog der obligatorischen Krankenversicherung (KVG) enthalten sind. Für alles andere – zum Beispiel die meisten zahnärztlichen Behandlungen – bist du selbst verantwortlich. Franchise und Selbstbehalt werden nur auf die KVG‑gedeckten Kosten angerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.08,
+   "t": "2026-12-04T19:41:14+00:00",
+   "heard_text": "Richtig. Die Grundversicherung übernimmt nur",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh und bei einem Unfall, ist es immer die Krankenkasse?",
+   "stt": "äh und bei einem unfall ist es immer die kranken kasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:41:18+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Bei einem Unfall ist die Unfallversicherung (UVG) zuständig, nicht die Krankenkasse. Die obligatorische Krankenversicherung deckt nur Krankheiten, Schwangerschaft und Mutterschaft ab. Bei Unfällen musst du dich an deine Unfallversicherung wenden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.06,
+   "t": "2026-12-04T19:41:20+00:00",
+   "heard_text": "Nein. Bei einem Unfall",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Okay äh, frage Arbeitgeber. Muss weiter, ciao.",
+   "stt": "okay äh frage arbeitgeber muss weiter ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:41:24+00:00",
+   "interrupted_cassie_after_words": 4
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, die Sprachassistentin der CSS. Ich helfe gerne bei Fragen zur Krankenversicherung weiter. Was möchten Sie zum Thema Versicherung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.43,
+   "t": "2026-12-04T19:41:25+00:00"
   }
  ]
 }

@@ -1,0 +1,149 @@
+{
+ "conv_id": "P118-c03",
+ "persona_id": "P118",
+ "scenario": "Physio nach Knochenbruch",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:46:34+00:00",
+ "ended": "2026-12-04T19:50:08+00:00",
+ "labels": {
+  "szenario": "Physiotherapie nach Unfall und UVG-Kostenbeteiligung",
+  "edge_cases": [
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Anfangs KVG pauschal, nach Nachfragen korrigiert; Unfallnummer kategorisch als notwendig dargestellt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:46:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich hatte einen Beinbruch und brauche Physiotherapie. Wie läuft das mit der Rechnung?",
+   "stt": "ähm ich hatte einen beinbruch und brauche physiotherapie wie läuft das mit der rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei der Grundversicherung übernimmt die CSS die Kosten für ärztlich verordnete Physiotherapie nach KVG. Zuerst bezahlst du deine Franchise pro Jahr. Darüber hinaus zahlst du 10 Prozent Selbstbehalt, maximal CHF 700 pro Jahr für Erwachsene. Spitalbeiträge von CHF 15 pro Tag kommen zusätzlich, werden aber nicht an die Franchise angerechnet. Die Reihenfolge ist: Franchise zuerst, dann Selbstbehalt. Die genaue Abrechnung siehst du auf deiner Leistungsabrechnung der CSS. Für deine persönliche Situation und die konkrete Rechnung wende dich an deine CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.9,
+   "t": "2026-12-04T19:46:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, der Bruch war aber ein Unfall. Zählt dann dieselbe Franchise?",
+   "stt": "ähm der bruch war aber ein unfall zählt dann dieselbe franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, bei Unfällen gilt die gleiche Franchise und der gleiche Selbstbehalt wie bei Krankheiten. Die Franchise und der Selbstbehalt werden pro Kalenderjahr berechnet und gelten für alle Leistungen der obligatorischen Grundversicherung, egal ob Unfall oder Krankheit. Auch der Spitalbeitrag von CHF 15 pro Tag bei stationären Aufenthalten wird nicht nach Unfall oder Krankheit unterschieden. Die Reihenfolge bleibt: zuerst Franchise, dann Selbstbehalt. Für deine konkrete Rechnung und die aktuelle Franchisestufe schau in deine Police oder kontaktiere deine CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.47,
+   "t": "2026-12-04T19:47:27+00:00",
+   "heard_text": "Ja, bei Unfällen gilt die gleiche Franchise und der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Auch wenn die Unfallversicherung meines Arbeitgebers zahlt? Ähm, ich verstehe das nicht.",
+   "stt": "auch wenn die unfall versicherung meines arbeitgebers zahlt ähm ich verstehe das nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:59+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe Ihre Frage nicht vollständig verstanden. Könnten Sie bitte wiederholen, was genau Sie bezüglich Franchise und Unfallversicherung wissen möchten? Zum Beispiel: Zahlt die Unfallversicherung zuerst, oder wie wirkt sich das auf Ihre Franchise aus?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.13,
+   "t": "2026-12-04T19:48:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn UVG zuständig ist, muss ich dann trotzdem die Krankenkassenfranchise bezahlen?",
+   "stt": "ähm wenn uvg zuständig ist muss ich dann trotzdem die krankenkassen franchise bezahlen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Die Unfallversicherung (UVG) übernimmt die Kosten für die medizinische Heilbehandlung nach einem Arbeitsunfall. Die Krankenkasse und ihre Franchise bleiben jedoch bestehen.\n\nSie müssen Ihre Franchise und den Selbstbehalt gegenüber Ihrer Krankenkasse nach KVG trotzdem bezahlen, wenn Sie Leistungen der Grundversicherung in Anspruch nehmen. Die UVG-Leistungen und die KVG-Kostenbeteiligung laufen parallel und sind voneinander unabhängig.\n\nFür Ihre persönliche Abrechnung wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.13,
+   "t": "2026-12-04T19:48:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also nur bei anderen Leistungen der Krankenkasse, ähm, nicht noch einmal für diese Physio?",
+   "stt": "also nur bei anderen leistungen der krankenkasse ähm nicht noch einmal für diese physio",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Die Unfallversicherung (UVG) übernimmt die Kosten für die Heilbehandlung nach einem Arbeitsunfall. Für diese Leistungen müssen Sie keine Franchise und keinen Selbstbehalt Ihrer Krankenkasse bezahlen.\n\nFür andere Leistungen der Grundversicherung (z. B. eine Behandlung einer anderen Krankheit oder nicht unfallbedingte Therapien) gilt weiterhin Ihre gewählte Franchise und der Selbstbehalt von 10 Prozent gegenüber Ihrer Krankenkasse.\n\nDie Reihenfolge bleibt: Zuerst Franchise, dann Selbstbehalt, bis die Jahreslimite erreicht ist. Für Ihre konkrete Physiotherapie-Abrechnung und Fragen zur Kostenbeteiligung wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.85,
+   "t": "2026-12-04T19:49:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich frage den Unfallversicherer. Brauche ich die Unfallnummer für die Physio?",
+   "stt": "gut ähm ich frage den unfallversicherer brauche ich die unfallnummer für die physio",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für die Abwicklung bei der Unfallversicherung (UVG) benötigen Sie Ihre Unfallnummer. Diese Nummer ist notwendig, damit der Versicherer Ihren Schadenfall eindeutig zuordnen und die Kosten übernehmen kann.\n\nIch habe keinen Zugriff auf persönliche Daten wie Ihre Versichertennummer oder Unfallnummer. Diese finden Sie auf Ihren UVG-Unterlagen, der Unfallmeldung oder auf früheren Schreiben des Versicherers.\n\nFür die Details zu den UVG-Leistungen und der Abwicklung wenden Sie sich bitte direkt an Ihren zuständigen Unfallversicherer.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.74,
+   "t": "2026-12-04T19:49:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gut. Ich schaue in der Unfallmeldung nach. Merci vielmals.",
+   "stt": "ähm gut ich schaue in der unfallmeldung nach merci vielmals",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Viel Erfolg beim Finden der Nummer in Ihrer Unfallmeldung. Wenn Sie später noch Fragen zu Prämien, Franchise oder anderen Themen der Grundversicherung haben, bin ich für Sie da. Alles Gute auf dem Weg der Genesung!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.66,
+   "t": "2026-12-04T19:49:53+00:00"
+  }
+ ]
+}
