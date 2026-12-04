@@ -27,20 +27,20 @@ interface OrbPalette {
  * One sphere in the brand's blues (cyan highlight, navy shadow side, as in the team's assistant
  * mockup). Each state has its own tone inside that family, so a glance tells them apart:
  *   waiting    the logo cyan over navy, calm, slow breath
- *   listening  lighter and a touch towards aqua, bright glow that follows the microphone
- *   thinking   pale periwinkle, the highlight circles
+ *   listening  light cyan without the navy shadow side, bright glow that follows the microphone
+ *   thinking   periwinkle towards the login indigo, the highlight circles
  *   speaking   deep blue towards the indigo of the myCSS login gradient, rings leave the sphere
  *   muted      grey
  * Brand values (styles.scss): cyan #00A4E0, light cyan #3EB3E2, interactive blue #0078BB,
- * navy #00327D, login gradient #2E3B94 to #0065AA. The aqua and periwinkle tones are lighter or
- * slightly turned variants of these, not new brand colours.
+ * navy #00327D, login gradient #2E3B94 to #0065AA. The light cyan and periwinkle tones are lighter
+ * variants of these, not new brand colours.
  */
 type OrbTone = 'idle' | 'listening' | 'thinking' | 'speaking' | 'muted';
 
 const PALETTES: Record<OrbTone, OrbPalette> = {
   idle: { light: [86, 190, 232], mid: [0, 164, 224], deep: [0, 50, 125], halo: [0, 164, 224], glow: 0.24 },
-  listening: { light: [186, 240, 244], mid: [20, 192, 216], deep: [0, 128, 184], halo: [20, 192, 216], glow: 0.4 },
-  thinking: { light: [200, 222, 250], mid: [98, 148, 230], deep: [44, 78, 176], halo: [98, 148, 230], glow: 0.22 },
+  listening: { light: [184, 232, 248], mid: [12, 176, 222], deep: [0, 120, 187], halo: [40, 180, 226], glow: 0.4 },
+  thinking: { light: [184, 206, 248], mid: [88, 128, 224], deep: [42, 66, 166], halo: [92, 132, 226], glow: 0.26 },
   speaking: { light: [96, 164, 240], mid: [20, 92, 196], deep: [46, 59, 148], halo: [36, 96, 204], glow: 0.34 },
   muted: { light: [230, 235, 242], mid: [179, 194, 216], deep: [128, 152, 190], halo: [179, 194, 216], glow: 0.08 },
 };

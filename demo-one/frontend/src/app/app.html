@@ -1,7 +1,7 @@
 <ion-app>
   <div class="phone-shell" [style.--orb-dock-right.px]="orbDockRight()">
     <!-- Top bar floating over the stage -->
-    <header class="top-bar">
+    <header class="top-bar" [class.is-waiting]="!session.started()">
       <div class="top-left">
         <img class="brand-logo" src="brand/css-logo.svg" alt="CSS" width="64" height="27" />
       </div>

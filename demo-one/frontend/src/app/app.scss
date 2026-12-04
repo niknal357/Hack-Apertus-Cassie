@@ -47,6 +47,17 @@
   pointer-events: none;
 }
 
+/* Under the start screen the bar is hidden; it arrives when the start screen has faded, so the
+   two never show through each other. */
+.top-bar {
+  transition: opacity 420ms var(--css-ease-out) 400ms;
+}
+
+.top-bar.is-waiting {
+  opacity: 0;
+  transition: none;
+}
+
 .top-left,
 .top-right {
   display: flex;
@@ -193,6 +204,9 @@
 }
 
 .orb-anchor.compact {
+  /* On the way up the orb shrinks ahead of its travel, so it is small before the first card
+     shows; on the way back it grows over the whole travel. */
+  transition-duration: var(--css-duration-travel), var(--css-duration-travel), 800ms, 800ms;
   width: 44px;
   height: 44px;
   /* The sphere is drawn smaller than its 44 px box, so 2 px between the boxes is enough. */
@@ -202,7 +216,7 @@
 
 /* The orb fades and grows in once, when the page opens */
 .orb-anchor app-voice-orb {
-  animation: orbArrive 1000ms var(--css-ease-out) both;
+  animation: orbArrive 800ms var(--css-ease-out) both;
 }
 
 @keyframes orbArrive {
@@ -249,7 +263,7 @@
 
 /* The line comes back only after the orb has returned from the top bar */
 .below-in {
-  animation: fadeIn var(--css-duration-reveal) var(--css-ease-out) 600ms both;
+  animation: fadeIn 420ms var(--css-ease-out) 720ms both;
 }
 
 .below-out {
@@ -272,10 +286,16 @@
   animation: riseIn 800ms var(--css-ease-out) 260ms both;
 }
 
+/* Coming back with the orb, the line follows the timing of its container */
+.below-in .greeting-in,
+.below-in .swap-in {
+  animation: none;
+}
+
 /* During the intro the notice is still leaving this place: wait for it */
 .greeting-in.after-notice {
-  animation-duration: 700ms;
-  animation-delay: 400ms;
+  animation-duration: 600ms;
+  animation-delay: 380ms;
 }
 
 .nowrap {
@@ -366,7 +386,7 @@
   -webkit-overflow-scrolling: touch;
   padding: 4px 16px 56px;
   /* Cards wait until the orb is on its way out of the middle of the screen */
-  --card-delay: 600ms;
+  --card-delay: 800ms;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -382,7 +402,7 @@
 }
 
 .cards-out {
-  animation: fadeOut 240ms var(--css-ease) both;
+  animation: fadeOut 340ms var(--css-ease-out) both;
 }
 
 /* AI notice. While the voice reads it, it stands under the orb in the large light type. When the
@@ -447,10 +467,11 @@
     opacity: 1;
     transform: translate(-50%, 0) scale(1);
   }
-  50% {
-    opacity: 0.55;
+  /* Gone before the small copy at the bottom starts to appear: the two never overlap */
+  30% {
+    opacity: 0.7;
   }
-  82% {
+  56% {
     opacity: 0;
   }
   100% {
@@ -461,9 +482,9 @@
 
 @keyframes noticeDockIn {
   0%,
-  58% {
+  60% {
     opacity: 0;
-    transform: translate(-50%, calc(-100% - 10px));
+    transform: translate(-50%, calc(-100% - 8px));
   }
   100% {
     opacity: 1;
@@ -505,27 +526,27 @@
 .start-logo,
 .start-greeting > span,
 .start-actions {
-  animation: riseIn 800ms var(--css-ease-out) both;
+  animation: riseIn 600ms var(--css-ease-out) both;
 }
 
 .start-top {
-  animation-delay: 150ms;
+  animation-delay: 80ms;
 }
 
 .start-logo {
-  animation-delay: 250ms;
+  animation-delay: 160ms;
 }
 
 .start-greeting > span:nth-child(1) {
-  animation-delay: 500ms;
+  animation-delay: 300ms;
 }
 
 .start-greeting > span:nth-child(2) {
-  animation-delay: 680ms;
+  animation-delay: 420ms;
 }
 
 .start-actions {
-  animation-delay: 900ms;
+  animation-delay: 560ms;
 }
 
 .start-overlay:focus-visible {

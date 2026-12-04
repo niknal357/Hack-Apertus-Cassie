@@ -111,7 +111,7 @@ interface NormalizedProgress {
         border-radius: var(--css-radius-control);
         background: var(--css-interactive);
         /* The meter fills once the card itself has arrived (--card-start: styles.scss) */
-        transition: width 900ms var(--css-ease-out) calc(var(--card-start, 0ms) + 320ms);
+        transition: width 700ms var(--css-ease-out) calc(var(--card-start, 0ms) + 200ms);
       }
     `,
   ],

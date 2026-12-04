@@ -331,22 +331,22 @@ function niceStep(span: number, count: number): number {
        * is complete, the markers follow last.
        */
       .series-line {
-        --line-start: calc(var(--card-start, 0ms) + 260ms + var(--series-i, 0) * 150ms);
+        --line-start: calc(var(--card-start, 0ms) + 160ms + var(--series-i, 0) * 90ms);
         stroke-dasharray: 1;
-        animation: lineDraw 900ms var(--css-ease-in-out) var(--line-start) both;
+        animation: lineDraw 650ms var(--css-ease-in-out) var(--line-start) both;
       }
 
       .end-dot {
         transform-box: fill-box;
         transform-origin: center;
-        animation: dotLand 420ms var(--css-ease-out) both;
-        animation-delay: calc(var(--card-start, 0ms) + 1080ms + var(--series-i, 0) * 150ms);
+        animation: dotLand 300ms var(--css-ease-out) both;
+        animation-delay: calc(var(--card-start, 0ms) + 760ms + var(--series-i, 0) * 90ms);
       }
 
       .marker,
       .marker-label {
-        animation: markerIn 600ms var(--css-ease-out) both;
-        animation-delay: calc(var(--card-start, 0ms) + 1350ms);
+        animation: markerIn 400ms var(--css-ease-out) both;
+        animation-delay: calc(var(--card-start, 0ms) + 900ms);
       }
 
       @keyframes lineDraw {

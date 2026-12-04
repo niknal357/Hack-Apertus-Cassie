@@ -195,9 +195,14 @@ ion-modal.dev-modal::part(handle) {
   animation: cardEnter var(--css-duration-reveal) var(--css-ease-out) var(--card-start) both;
 }
 
-.stage-card :is(.tile, .flow-node, .flow-arrow, .legend-item, .source-pill, .meter, .total-row) {
-  animation: cardItemEnter 480ms var(--css-ease-out) both;
-  animation-delay: calc(var(--card-start) + 220ms + var(--item-i, 0) * 70ms);
+/* Not the headline figure of a card and not the key of a chart: those are there with the card */
+.stage-card :is(.tile, .flow-node, .flow-arrow, .legend-item, .source-pill, .meter) {
+  animation: cardItemEnter 360ms var(--css-ease-out) both;
+  animation-delay: calc(var(--card-start) + 140ms + var(--item-i, 0) * 50ms);
+}
+
+.stage-card.line-chart-card .legend-item {
+  animation: none;
 }
 
 @for $n from 2 through 9 {
