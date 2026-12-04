@@ -1560,9 +1560,12 @@ async def fresh_index(request, call_next):
 
 # The page: the myCSS voice agent <css-voicebot> (src/mycss-mock, built with `npm run build` there),
 # else the older demo-one frontend. FRONTEND=demo-one picks the older one even when both are built.
+# FRONTEND=none serves no page: this service is then the pipeline alone, behind the Java backend
+# (src/voicebot-api), which serves the page and passes /ws on. That is how ./start.sh runs it.
 _MYCSS_SITE = HERE.parents[1] / "src" / "mycss-mock" / "dist" / "site"
 _DEMO_ONE = (HERE.parent / "frontend" / "dist" / "frontend" / "browser", HERE.parent / "frontend" / "www")
-_FRONTENDS = _DEMO_ONE if os.environ.get("FRONTEND", "").strip().lower() == "demo-one" else (_MYCSS_SITE, *_DEMO_ONE)
+_FRONTEND = os.environ.get("FRONTEND", "").strip().lower()
+_FRONTENDS = () if _FRONTEND == "none" else _DEMO_ONE if _FRONTEND == "demo-one" else (_MYCSS_SITE, *_DEMO_ONE)
 for cand in _FRONTENDS:
     if (cand / "index.html").exists():
         app.mount("/", StaticFiles(directory=str(cand), html=True), name="frontend")

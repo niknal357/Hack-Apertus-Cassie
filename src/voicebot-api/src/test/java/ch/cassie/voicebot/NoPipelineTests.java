@@ -1,0 +1,63 @@
+package ch.cassie.voicebot;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.net.ServerSocket;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.net.http.WebSocketHandshakeException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+
+/** The backend while the pipeline is not running: it says so, and the page stays the recorded prototype. */
+@SpringBootTest(classes = VoicebotApiApplication.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+        properties = {"server.address=127.0.0.1", "voicebot.allowed-origins=https://my.css.example"})
+class NoPipelineTests {
+
+    @Value("${local.server.port}")
+    int port;
+
+    @DynamicPropertySource
+    static void settings(DynamicPropertyRegistry registry) throws Exception {
+        int free;
+        try (ServerSocket socket = new ServerSocket(0)) {
+            free = socket.getLocalPort();
+        }
+        registry.add("voicebot.pipeline-url", () -> "http://127.0.0.1:" + free);
+    }
+
+    @Test
+    void healthSaysDown() throws Exception {
+        HttpResponse<String> health = HttpClient.newHttpClient().send(
+                HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/api/health")).build(),
+                HttpResponse.BodyHandlers.ofString());
+        assertThat(health.statusCode()).isEqualTo(503);
+        assertThat(health.body()).contains("\"status\":\"down\"", "\"backend\":\"java\"");
+    }
+
+    @Test
+    void aCallIsEndedAtOnce() throws Exception {
+        TestBrowser browser = TestBrowser.open("ws://127.0.0.1:" + port + "/ws", "Origin", "https://my.css.example");
+        assertThat(browser.closed.get(10, TimeUnit.SECONDS)).isEqualTo(1013);
+    }
+
+    @Test
+    void aPageFromElsewhereMayNotConnect() throws Exception {
+        try {
+            TestBrowser.open("ws://127.0.0.1:" + port + "/ws", "Origin", "https://elsewhere.example");
+        } catch (ExecutionException refused) {
+            assertThat(refused.getCause()).isInstanceOf(WebSocketHandshakeException.class);
+            assertThat(((WebSocketHandshakeException) refused.getCause()).getResponse().statusCode()).isEqualTo(403);
+            return;
+        }
+        throw new AssertionError("connected from a foreign origin");
+    }
+}

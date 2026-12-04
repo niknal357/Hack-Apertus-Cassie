@@ -1,0 +1,346 @@
+package ch.cassie.voicebot;
+
+import java.io.IOException;
+import java.net.URI;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.locks.ReentrantLock;
+
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
+import org.springframework.web.socket.BinaryMessage;
+import org.springframework.web.socket.CloseStatus;
+import org.springframework.web.socket.PingMessage;
+import org.springframework.web.socket.PongMessage;
+import org.springframework.web.socket.TextMessage;
+import org.springframework.web.socket.WebSocketMessage;
+import org.springframework.web.socket.WebSocketSession;
+import org.springframework.web.socket.client.standard.StandardWebSocketClient;
+import org.springframework.web.socket.handler.AbstractWebSocketHandler;
+
+/**
+ * The conversation's WebSocket, {@code /ws}: one connection of a browser, one connection to the pipeline, and
+ * every message of the protocol (demo-one/docs/protocol.md) passed on between them unchanged and in order.
+ *
+ * <p>What this backend adds is what belongs in front of a pipeline: which pages may connect, how large a
+ * message may be, a ping that keeps a silent call open and ends a dead one, and one log line per conversation
+ * with counts and no content. It reads no message and forwards no header of the browser, so nothing about the
+ * caller's identity can reach the pipeline through it.
+ */
+@Component
+class VoiceRelay extends AbstractWebSocketHandler {
+
+    private static final Logger log = LoggerFactory.getLogger(VoiceRelay.class);
+    private static final String CALL = VoiceRelay.class.getName() + ".call";
+    private static final CloseStatus NO_PIPELINE = new CloseStatus(1013, "voice pipeline unavailable");
+
+    private final VoicebotProperties settings;
+    private final StandardWebSocketClient pipelineSockets;
+    private final Set<Call> calls = ConcurrentHashMap.newKeySet();
+    private final AtomicLong counter = new AtomicLong();
+    private final ScheduledExecutorService clock = Executors.newSingleThreadScheduledExecutor(r -> {
+        Thread t = new Thread(r, "voice-ping");
+        t.setDaemon(true);
+        return t;
+    });
+
+    VoiceRelay(VoicebotProperties settings, StandardWebSocketClient pipelineSockets) {
+        this.settings = settings;
+        this.pipelineSockets = pipelineSockets;
+    }
+
+    @PostConstruct
+    void startPings() {
+        long every = settings.pingInterval().toMillis();
+        if (every > 0) {
+            clock.scheduleWithFixedDelay(() -> calls.forEach(call -> call.ping(every)), every, every, TimeUnit.MILLISECONDS);
+        }
+    }
+
+    @PreDestroy
+    void stop() {
+        clock.shutdownNow();
+        calls.forEach(call -> call.end(CloseStatus.GOING_AWAY, "backend"));
+    }
+
+    /** Pieces of a message are passed on as they arrive, see {@link VoiceSocketConfig#PIECE_BYTES}. */
+    @Override
+    public boolean supportsPartialMessages() {
+        return true;
+    }
+
+    @Override
+    public void afterConnectionEstablished(WebSocketSession browser) {
+        Call call = new Call(counter.incrementAndGet(), browser);
+        browser.getAttributes().put(CALL, call);
+        calls.add(call);
+        URI address = settings.pipeline("ws", "/ws", browser.getUri() == null ? null : browser.getUri().getRawQuery());
+        try {
+            // No header of the browser goes along: no cookie, no token, no address.
+            WebSocketSession pipeline = pipelineSockets.execute(new PipelineSide(call), null, address)
+                    .get(settings.connectTimeout().toMillis(), TimeUnit.MILLISECONDS);
+            call.connected(pipeline);
+            log.info("call {} opened", call.id);
+        } catch (Exception e) {
+            if (e instanceof InterruptedException) {
+                Thread.currentThread().interrupt();
+            }
+            log.warn("call {}: the pipeline at {} did not accept it: {}", call.id, address, e.toString());
+            call.end(NO_PIPELINE, "backend");
+        }
+    }
+
+    @Override
+    protected void handleTextMessage(WebSocketSession browser, TextMessage message) {
+        Call call = call(browser);
+        if (call != null) {
+            call.fromBrowser(message);
+        }
+    }
+
+    @Override
+    protected void handleBinaryMessage(WebSocketSession browser, BinaryMessage message) {
+        Call call = call(browser);
+        if (call != null) {  // the protocol is JSON text
+            call.end(CloseStatus.NOT_ACCEPTABLE, "backend");
+        }
+    }
+
+    @Override
+    protected void handlePongMessage(WebSocketSession browser, PongMessage message) {
+        Call call = call(browser);
+        if (call != null) {
+            call.lastPong = System.nanoTime();
+        }
+    }
+
+    @Override
+    public void handleTransportError(WebSocketSession browser, Throwable error) {
+        Call call = call(browser);
+        if (call != null) {
+            call.end(CloseStatus.SERVER_ERROR, "browser");
+        }
+    }
+
+    @Override
+    public void afterConnectionClosed(WebSocketSession browser, CloseStatus status) {
+        Call call = call(browser);
+        if (call != null) {
+            call.end(status, "browser");
+        }
+    }
+
+    private static Call call(WebSocketSession browser) {
+        return (Call) browser.getAttributes().get(CALL);
+    }
+
+    /** The pipeline's end of one call. */
+    private static final class PipelineSide extends AbstractWebSocketHandler {
+
+        private final Call call;
+
+        PipelineSide(Call call) {
+            this.call = call;
+        }
+
+        @Override
+        public boolean supportsPartialMessages() {
+            return true;
+        }
+
+        @Override
+        public void afterConnectionEstablished(WebSocketSession pipeline) {
+            call.connected(pipeline);
+        }
+
+        @Override
+        protected void handleTextMessage(WebSocketSession pipeline, TextMessage message) {
+            call.fromPipeline(message);
+        }
+
+        @Override
+        public void handleTransportError(WebSocketSession pipeline, Throwable error) {
+            call.end(CloseStatus.SERVER_ERROR, "pipeline");
+        }
+
+        @Override
+        public void afterConnectionClosed(WebSocketSession pipeline, CloseStatus status) {
+            call.end(status, "pipeline");
+        }
+    }
+
+    /** One conversation: the two connections and what went through them. */
+    private final class Call {
+
+        final long id;
+        final WebSocketSession browser;
+        final long opened = System.nanoTime();
+        final AtomicBoolean ended = new AtomicBoolean();
+        /** A connection takes one writer at a time: a message piece, a ping or the close. */
+        final ReentrantLock toBrowser = new ReentrantLock();
+        final ReentrantLock toPipeline = new ReentrantLock();
+        volatile WebSocketSession pipeline;
+        volatile long lastPong = System.nanoTime();
+        long messageBytes;  // of the browser's message that is arriving, piece by piece
+        long messagesIn;
+        long bytesIn;
+        long messagesOut;
+        long bytesOut;
+
+        Call(long id, WebSocketSession browser) {
+            this.id = id;
+            this.browser = browser;
+        }
+
+        void connected(WebSocketSession session) {
+            pipeline = session;
+            if (ended.get()) {  // the browser left while the pipeline was answering
+                close(session, toPipeline, CloseStatus.GOING_AWAY);
+            }
+        }
+
+        void fromBrowser(TextMessage piece) {
+            int bytes = utf8Length(piece.getPayload());
+            messageBytes += bytes;
+            bytesIn += bytes;
+            if (messageBytes > settings.maxMessageBytes()) {
+                log.warn("call {}: a message of more than {} bytes", id, settings.maxMessageBytes());
+                end(CloseStatus.TOO_BIG_TO_PROCESS, "backend");
+                return;
+            }
+            if (piece.isLast()) {
+                messageBytes = 0;
+                messagesIn++;
+            }
+            WebSocketSession to = pipeline;
+            if (to == null || !send(to, toPipeline, piece)) {
+                end(CloseStatus.SERVER_ERROR, "pipeline");
+            }
+        }
+
+        void fromPipeline(TextMessage piece) {
+            bytesOut += utf8Length(piece.getPayload());
+            if (piece.isLast()) {
+                messagesOut++;
+            }
+            if (!send(browser, toBrowser, piece)) {
+                end(CloseStatus.SERVER_ERROR, "browser");
+            }
+        }
+
+        /** Sent while nothing else is being written: an answer on its way is sign of life enough. */
+        void ping(long every) {
+            if (ended.get()) {
+                return;
+            }
+            if (System.nanoTime() - lastPong > TimeUnit.MILLISECONDS.toNanos(2 * every + every / 2)) {
+                log.info("call {}: the browser no longer answers pings", id);
+                end(CloseStatus.SESSION_NOT_RELIABLE, "backend");
+                return;
+            }
+            if (toBrowser.tryLock()) {
+                try {
+                    browser.sendMessage(new PingMessage());
+                } catch (IOException | RuntimeException e) {
+                    // a connection that is gone ends through its own close or error event
+                } finally {
+                    toBrowser.unlock();
+                }
+            }
+        }
+
+        /** Ends the call once, whoever noticed first, and writes the one log line about it. */
+        void end(CloseStatus status, String by) {
+            if (!ended.compareAndSet(false, true)) {
+                return;
+            }
+            calls.remove(this);
+            CloseStatus sendable = sendable(status);
+            if (!"browser".equals(by)) {
+                close(browser, toBrowser, sendable);
+            }
+            WebSocketSession other = pipeline;
+            if (other != null && !"pipeline".equals(by)) {
+                close(other, toPipeline, "browser".equals(by) ? sendable : CloseStatus.GOING_AWAY);
+            }
+            log.info("call {} closed by the {} (code {}) after {} s: {} messages / {} bytes in, {} messages / {} bytes out",
+                    id, by, status.getCode(), TimeUnit.NANOSECONDS.toSeconds(System.nanoTime() - opened),
+                    messagesIn, bytesIn, messagesOut, bytesOut);
+        }
+
+        private boolean send(WebSocketSession to, ReentrantLock lock, WebSocketMessage<?> message) {
+            lock.lock();
+            try {
+                to.sendMessage(message);
+                return true;
+            } catch (IOException | RuntimeException e) {
+                if (!ended.get()) {
+                    log.warn("call {}: a message could not be passed on: {}", id, e.toString());
+                }
+                return false;
+            } finally {
+                lock.unlock();
+            }
+        }
+
+        private void close(WebSocketSession session, ReentrantLock lock, CloseStatus status) {
+            boolean mine = false;
+            try {
+                // A writer that hangs on a dead connection must not hold the close up.
+                mine = lock.tryLock(2, TimeUnit.SECONDS);
+                session.close(status);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } catch (IOException | RuntimeException e) {
+                // already gone
+            } finally {
+                if (mine) {
+                    lock.unlock();
+                }
+            }
+        }
+    }
+
+    /** A status that may be written into a close frame: 1005, 1006 and 1015 only describe a close that had none. */
+    static CloseStatus sendable(CloseStatus status) {
+        int code = status.getCode();
+        if (code == 1005) {
+            return CloseStatus.NORMAL;
+        }
+        if (code < 1000 || code == 1004 || code == 1006 || code == 1015 || code > 4999) {
+            return CloseStatus.SERVER_ERROR;
+        }
+        String reason = status.getReason();
+        // A close frame's reason is at most 123 bytes.
+        return reason != null && utf8Length(reason) > 123 ? new CloseStatus(code) : status;
+    }
+
+    /** The number of bytes of a text in UTF-8, without making them. */
+    static int utf8Length(CharSequence text) {
+        int bytes = 0;
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c < 0x80) {
+                bytes += 1;
+            } else if (c < 0x800) {
+                bytes += 2;
+            } else if (Character.isHighSurrogate(c) && i + 1 < text.length() && Character.isLowSurrogate(text.charAt(i + 1))) {
+                bytes += 4;
+                i++;
+            } else {
+                bytes += 3;
+            }
+        }
+        return bytes;
+    }
+}
