@@ -87,6 +87,7 @@ With `profile_token`, franchise and amounts used come from the synthetic profile
 | `writer`, `gate` | `True` | 70B-written explanations, and the grounding check before them |
 | `stream_writer` | `True` | speak each written sentence as soon as it passes its checks, while the 70B writes the next one (`False` = collect all first, the old behaviour) |
 | `reader` | `True` | `False` = rules only, no model call |
+| `warm` | `True` | at `SessionStart`, warm the gateway (`deps.llm.warm`, not awaited) and keep it alive while the session is open (`acquire_keepalive` / `release_keepalive`), if `deps.llm` has these methods |
 
 ## Results
 

@@ -300,3 +300,35 @@ def test_fast_label_parsing():
     assert reader.fast_label(lp([("Label", 0.9), ("OK", 0.1)])) == "OK"
     assert reader.strongest("OK", "MEDICAL", None) == "MEDICAL" and reader.strongest("MIXED", "EMERGENCY") == "EMERGENCY"
     assert reader.strongest(None, None) is None
+
+
+# ------------------------------------------------------------------ warm-up and keep-alive
+
+
+def test_session_start_warms_and_holds_keepalive_until_close():
+    class WarmLLM(GuardLLM):
+        def __init__(self):
+            super().__init__(deep_delay=0.0)
+            self.warmed, self.held = [], 0
+
+        async def warm(self, routes):
+            await asyncio.sleep(0.2)  # slow warm-up must not delay anything
+            self.warmed.append(list(routes))
+            return {r: 0.1 for r in routes}
+
+        def acquire_keepalive(self):
+            self.held += 1
+
+        def release_keepalive(self):
+            self.held -= 1
+    llm = WarmLLM()
+    s = _session(llm)
+    assert llm.held == 1
+    timed = run(_timed(s, 1, CALC))  # answered while the warm-up still runs
+    assert of([e for _, e in timed], "turn_done")[0].behaviour == "calculate"
+    run(asyncio.sleep(0.25))
+    assert llm.warmed == [["deep", "fast"]]
+    run(s.close())
+    assert llm.held == 0
+    s2 = _session(WarmLLM(), warm=False)
+    assert s2.deps.llm.held == 0

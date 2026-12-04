@@ -115,6 +115,9 @@ await session.close()
       stops the turn's audio at the cancel and plays the Says that arrive after it.
     - Optional `LLM.has_route(route) -> bool`: whether a route has a model behind it. Without it the harness
       assumes there is no `fast` route.
+    - Optional `LLM.warm(routes) -> dict`, `LLM.acquire_keepalive()`, `LLM.release_keepalive()`: the harness
+      calls `warm` (without waiting) and `acquire_keepalive` at `SessionStart`, and `release_keepalive` at close
+      (session option `warm`, default on). `css_deps.GatewayLLM` implements them; an LLM without them is left alone.
 
 ## Dependencies (`Deps`)
 

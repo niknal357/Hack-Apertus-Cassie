@@ -59,6 +59,7 @@ DEFAULTS: dict[str, Any] = {
     "guard_fast_timeout_s": 2.0,     # 8B label later than this counts as missing: then the 70B label is awaited
     "ask_used": "assume",      # own bill, amount already used unknown: "assume" nothing used and say so, or "ask"
     "words_per_second": 2.6,   # playback estimate, only when the player sends no Playback events
+    "warm": True,              # at SessionStart: deps.llm.warm(routes) and acquire_keepalive(), if deps.llm has them
 }
 
 
@@ -114,6 +115,7 @@ class HarnessSession:
         self._closed = False
         self._session_id = ""
         self._guard_note = ""  # why the guard mode fell back, logged once per session
+        self._keepalive_held = False
 
     # ------------------------------------------------------------------ contract surface
 
@@ -142,6 +144,12 @@ class HarnessSession:
         if self._closed:
             return
         self._closed = True
+        if self._keepalive_held:
+            self._keepalive_held = False
+            try:
+                self.deps.llm.release_keepalive()  # type: ignore[attr-defined]
+            except Exception:
+                pass
         tasks = [t for t in self._tasks if not t.done()]
         for t in tasks:
             t.cancel()
@@ -182,10 +190,39 @@ class HarnessSession:
 
     def _on_start(self, ev: SessionStart) -> None:
         self._session_id = ev.session_id
+        if self.opt["warm"]:
+            self._warm()
         self.state.lang = texts.lang_of(ev.lang) if ev.lang in texts.LANGS else self.state.lang
         self.state.consent = ev.consent
         if ev.profile_token:
             self._load_profile(ev.profile_token)
+
+    def _warm(self) -> None:
+        """Warm the gateway without waiting: one tiny request per model this session will use, then keep the
+        connection alive while the session is open. Optional methods on deps.llm (css_deps.GatewayLLM has them);
+        an LLM without them is left alone."""
+        llm = self.deps.llm
+        warm = getattr(llm, "warm", None)
+        if callable(warm):
+            routes = [self.opt["route_deep"]]
+            if self._guard_mode() in ("8b", "both"):
+                routes.append(self.opt["route_fast"])
+
+            async def go() -> None:
+                try:
+                    res = await warm(routes)
+                    # trace sink only: no Trace event before the first turn
+                    self.deps.trace.write({"session_id": self._session_id, "stage": "warm", **(res or {})})
+                except Exception:
+                    pass
+            self._spawn(go())
+        acquire = getattr(llm, "acquire_keepalive", None)
+        if callable(acquire) and not self._keepalive_held:
+            try:
+                acquire()
+                self._keepalive_held = True
+            except Exception:
+                pass
 
     def _load_profile(self, token: str) -> None:
         self._profile_gen += 1

@@ -9,6 +9,15 @@ Configuration (first match wins per gateway):
   CSCS model names:    CSCS_DEEP_MODEL / CSCS_FAST_MODEL, else discovered from GET /models
 Rate limits: CSCS is spaced to `cscs_rpm` requests/min (default 14, the gateway allows 15);
 429/5xx are retried with exponential back-off that honours Retry-After.
+
+Latency (fast voice):
+- One HTTP client (connection pool) per process and event loop, shared by every GatewayLLM, so a call
+  reuses an open TLS connection instead of paying ~1 s for a new one.
+- `warm(routes)` opens the connection and sends one 1-token request per model in use (call it when a
+  session starts; the harness does this itself, without waiting for it).
+- `acquire_keepalive()` / `release_keepalive()`: while at least one session holds it, a background task
+  pings every gateway in use every `keepalive_s` (default 20 s) with GET /models, so the pool does not go
+  cold between questions.
 """
 
 from __future__ import annotations
@@ -19,7 +28,8 @@ import os
 import random
 import re
 import time
-from collections.abc import AsyncIterator
+import weakref
+from collections.abc import AsyncIterator, Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -31,6 +41,28 @@ KEERA_BASE = "https://gateway.keera.ch/api/v1"
 CSCS_BASE = "https://api.swissai.svc.cscs.ch/v1"
 KEERA_MODELS = {"deep": "apertus-v1-5-70b", "fast": "apertus-v1-5-8b"}
 TRANSIENT = {408, 409, 425, 429, 500, 502, 503, 504}
+
+
+# One httpx client per event loop for the whole process (a client cannot be shared across loops).
+_SHARED: "weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, httpx.AsyncClient]" = weakref.WeakKeyDictionary()
+
+
+def shared_client(timeout: float = 60.0) -> httpx.AsyncClient:
+    """The process-wide client of the running loop. Keeps up to 20 idle connections open for 90 s."""
+    loop = asyncio.get_running_loop()
+    c = _SHARED.get(loop)
+    if c is None or c.is_closed:
+        c = httpx.AsyncClient(timeout=httpx.Timeout(timeout, connect=10.0),
+                              limits=httpx.Limits(max_connections=64, max_keepalive_connections=20, keepalive_expiry=90.0))
+        _SHARED[loop] = c
+    return c
+
+
+async def close_shared() -> None:
+    """Close the shared client of the running loop (at process or test end)."""
+    c = _SHARED.pop(asyncio.get_running_loop(), None)
+    if c is not None:
+        await c.aclose()
 
 
 class LLMError(RuntimeError):
@@ -138,24 +170,39 @@ class GatewayLLM:
     """
 
     def __init__(self, gateways: list[Gateway] | None = None, *, timeout: float = 60.0, retries: int = 4,
-                 backoff_base: float = 1.0, transport: httpx.AsyncBaseTransport | None = None):
+                 backoff_base: float = 1.0, transport: httpx.AsyncBaseTransport | None = None,
+                 keepalive_s: float = 20.0):
         self.gateways = gateways if gateways is not None else default_gateways()
         self.timeout = timeout
         self.retries = retries
         self.backoff_base = backoff_base
+        self.keepalive_s = keepalive_s
         self._transport = transport
-        self._client: httpx.AsyncClient | None = None
+        self._client: httpx.AsyncClient | None = None  # own client only with a test transport
         self._discovered = False
         self._discover_lock: asyncio.Lock | None = None
+        self._warmed_at = 0.0
+        self._warm_task: asyncio.Task | None = None
+        self._keepalive_users = 0
+        self._keepalive_task: asyncio.Task | None = None
+        self.last_warm: dict[str, Any] = {}  # route -> seconds of the warm-up call (or an error name), no secrets
 
     # -- plumbing ---------------------------------------------------------------------------
     def _http(self) -> httpx.AsyncClient:
+        if self._transport is None:
+            return shared_client(self.timeout)  # one pool per process: warm connections are reused
         if self._client is None:
             self._client = httpx.AsyncClient(timeout=httpx.Timeout(self.timeout, connect=10.0),
                                              transport=self._transport)
         return self._client
 
     async def aclose(self) -> None:
+        """Stops the keep-alive pings and closes an own (test) client. The shared pool stays open for other users."""
+        self._keepalive_users = 0
+        if self._keepalive_task is not None:
+            self._keepalive_task.cancel()
+            await asyncio.gather(self._keepalive_task, return_exceptions=True)
+            self._keepalive_task = None
         if self._client is not None:
             await self._client.aclose()
             self._client = None
@@ -312,6 +359,78 @@ class GatewayLLM:
                     gw._sem.release()
             gw.stats["fail"] += 1
         raise LLMError(f"all gateways failed for route {route!r}", last_status, attempts)
+
+    # -- warm-up and keep-alive -----------------------------------------------------------------
+    async def warm(self, routes: Iterable[str] = ("deep",), max_age_s: float = 30.0) -> dict[str, Any]:
+        """Open the connection and send one 1-token request to the first gateway of each route, in parallel.
+        Never raises; returns {route: seconds or error name}. A second call within `max_age_s` (another
+        session starting) does nothing, and concurrent calls share one warm-up."""
+        if time.monotonic() - self._warmed_at < max_age_s:
+            return dict(self.last_warm)
+        if self._warm_task is not None and not self._warm_task.done():
+            return await asyncio.shield(self._warm_task)
+        self._warm_task = asyncio.ensure_future(self._warm_now(list(routes)))
+        return await asyncio.shield(self._warm_task)
+
+    async def _warm_now(self, routes: list[str]) -> dict[str, Any]:
+        try:
+            await self._discover()
+        except Exception:  # noqa: BLE001 - warm-up is best effort
+            pass
+
+        async def one(route: str) -> tuple[str, Any]:
+            gws = self._candidates(route) if route in ("deep", "fast") else []
+            if not gws:
+                return route, "no_model"
+            gw = gws[0]
+            t0 = time.monotonic()
+            try:
+                # one plain request without retries: a warm-up must not queue behind back-off sleeps
+                r = await self._http().post(gw.base_url + "/chat/completions", headers=self._headers(gw), content=json.dumps(
+                    {"model": gw.models[route], "messages": [{"role": "user", "content": "Hi"}], "max_tokens": 1,
+                     "temperature": 0, "stream": False}))
+                return route, round(time.monotonic() - t0, 3) if r.status_code == 200 else f"http_{r.status_code}"
+            except Exception as e:  # noqa: BLE001
+                return route, type(e).__name__
+        res = dict(await asyncio.gather(*(one(r) for r in dict.fromkeys(routes))))
+        self.last_warm = res
+        if any(isinstance(v, float) for v in res.values()):
+            self._warmed_at = time.monotonic()
+        return res
+
+    def acquire_keepalive(self) -> None:
+        """A session opened: keep the connections warm while any session is open (needs a running loop)."""
+        self._keepalive_users += 1
+        if self.keepalive_s > 0 and (self._keepalive_task is None or self._keepalive_task.done()):
+            self._keepalive_task = asyncio.ensure_future(self._keepalive_loop())
+
+    def release_keepalive(self) -> None:
+        """A session closed. The pings stop when no session holds the keep-alive any more."""
+        self._keepalive_users = max(0, self._keepalive_users - 1)
+        if self._keepalive_users == 0 and self._keepalive_task is not None:
+            self._keepalive_task.cancel()
+            self._keepalive_task = None
+
+    async def ping(self) -> dict[str, Any]:
+        """GET /models on every gateway that has a model in use: cheap, no tokens, keeps TLS open."""
+        out: dict[str, Any] = {}
+        for gw in self.gateways:
+            if not gw.available() or not any(gw.models.values()):
+                continue
+            t0 = time.monotonic()
+            try:
+                r = await self._http().get(gw.base_url + "/models", headers=self._headers(gw), timeout=10.0)
+                out[gw.name] = round(time.monotonic() - t0, 3) if r.status_code == 200 else f"http_{r.status_code}"
+            except Exception as e:  # noqa: BLE001
+                out[gw.name] = type(e).__name__
+            break  # only the first (primary) gateway: failover gateways are not worth the traffic
+        return out
+
+    async def _keepalive_loop(self) -> None:
+        while self._keepalive_users > 0:
+            await asyncio.sleep(self.keepalive_s)
+            if self._keepalive_users > 0:
+                await self.ping()
 
     def has_route(self, route: str) -> bool:
         """Optional LLM method (contract v0.1.4): True if a configured gateway has a model for `route`.
