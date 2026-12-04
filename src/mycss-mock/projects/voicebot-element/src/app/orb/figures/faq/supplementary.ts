@@ -26,7 +26,7 @@ export const supplementary: FaqEntry[] = [
           highlight: 0,
           caption: localized(
             'Die Grundversicherung ist obligatorisch. Ihre Leistungen sind gesetzlich festgelegt.',
-            'L’assurance de base est obligatoire.\nLa loi fixe ses prestations.',
+            'L’assurance de base est obligatoire. La loi fixe ses prestations.',
             'L’assicurazione di base è obbligatoria. Le sue prestazioni sono stabilite per legge.',
             'Basic insurance is compulsory. The law sets the benefits it covers.',
           )[l],
@@ -836,7 +836,7 @@ export const supplementary: FaqEntry[] = [
             },
           ],
           caption: localized(
-            'Die Grundversicherung zahlt für bestimmte Vorsorge.\nEin Fitnessabo deckt sie nicht.',
+            'Die Grundversicherung zahlt für bestimmte Vorsorge. Ein Fitnessabo deckt sie nicht.',
             'La base ne paie pas l’abonnement au fitness. Elle couvre certains actes de prévention.',
             'La base non paga l’abbonamento in palestra, ma copre alcuni esami di prevenzione.',
             'Basic insurance excludes gym memberships but covers specified medical preventive care.',

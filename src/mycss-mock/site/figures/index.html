@@ -388,7 +388,7 @@
         clearTimeout(timer);
         activeFaq = undefined;
         playing.hidden = true;
-        if (location.hash.startsWith('#faq='))
+        if (new URLSearchParams(location.hash.slice(1)).has('faq'))
           history.replaceState(null, '', location.pathname + location.search);
       }
 
@@ -469,7 +469,7 @@
         function play(i) {
           const { cue, seconds } = steps[i];
           agent.figure = cue;
-          step.textContent = i + 1 + ' / ' + steps.length + ' · ' + (cue?.caption ?? '');
+          step.textContent = i + 1 + ' / ' + steps.length + (cue?.caption ? ' · ' + cue.caption : '');
           shownCue.textContent = JSON.stringify(cue, null, 2);
           timer = setTimeout(() => play((i + 1) % steps.length), seconds * 1000);
         }

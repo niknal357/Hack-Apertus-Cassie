@@ -361,13 +361,17 @@ test('figures: an amount in a caption is never split over two lines', () => {
     keepTogether('Sie zahlen CHF 1’000 und 10 %.'),
     'Sie zahlen CHF\u00a01’000 und 10\u00a0%.',
   );
-  assert.equal(keepTogether('CHF 15 par jour'), 'CHF\u00a015\u00a0par jour');
+  assert.equal(keepTogether('CHF 15 par jour'), 'CHF\u00a015 par jour');
   assert.equal(keepTogether('Die CHF sind'), 'Die CHF sind');
   assert.equal(
     keepTogether('2’500 Franken, 300 francs, CHF –.50'),
     '2’500\u00a0Franken, 300\u00a0francs, CHF\u00a0–.50',
   );
   assert.equal(keepTogether('Die Frankenstein'), 'Die Frankenstein');
+  assert.equal(
+    keepTogether('la 36e séance, alla 13ª settimana'),
+    'la 36e\u00a0séance, alla 13ª\u00a0settimana',
+  );
   assert.equal(
     keepTogether('CHF −12.50 für 100 Tage, CHF 1’000 und'),
     'CHF\u00a0−12.50 für 100\u00a0Tage, CHF\u00a01’000 und',

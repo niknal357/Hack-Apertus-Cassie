@@ -83,7 +83,7 @@ interface ShownLabel extends FigureLabel {
             class="label"
             [class]="'label--' + item.look + ' label--' + item.align + ' label--' + item.edge"
             [style.left]="place(item.x)"
-            [style.max-width]="item.width ? 'calc(var(--orb-unit) * ' + item.width + ')' : null"
+            [style.max-width]="item.width ? 'calc(var(--orb-unit, 100px) * ' + item.width + ')' : null"
             [style.top]="place(item.y)"
             animate.enter="text-in"
             animate.leave="text-out"

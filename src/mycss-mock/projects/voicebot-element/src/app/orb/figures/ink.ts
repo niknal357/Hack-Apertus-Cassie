@@ -292,6 +292,8 @@ export class Ink {
   private free(x: number, y: number, distance: number): boolean {
     const { dots } = this;
     for (let i = 0; i < this.earlier; i++) {
+      // A dark sign may lie on a pale ground (a mark's drop): only the same tone makes room.
+      if (dots[i].tone !== this.tone) continue;
       const dx = dots[i].x - x,
         dy = dots[i].y - y;
       if (dx * dx + dy * dy < distance * distance) return false;

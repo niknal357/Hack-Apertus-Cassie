@@ -428,7 +428,6 @@ export const deductible: FaqEntry[] = [
         cue: {
           kind: 'bars',
           bars: levels([100, 200, 300, 400, 500, 600]),
-          highlight: 4,
           caption: localized(
             'Für Kinder sind diese sechs Wahlfranchisen in Franken erlaubt. Das Angebot variiert.',
             'Ces six franchises à option, en francs, sont prévues pour les enfants. L’offre varie.',

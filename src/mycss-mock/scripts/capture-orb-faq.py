@@ -42,6 +42,7 @@ def main():
         }""", [args.question, args.locale])
         if not seconds or not 1 <= args.step <= len(seconds):
             parser.error("Unknown question or step outside this story.")
+        page.locator(f'[data-faq="{args.question}"]').wait_for()
         page.locator("#orb").click()
         stage = page.locator(".layout > .stage")
         stage.scroll_into_view_if_needed()

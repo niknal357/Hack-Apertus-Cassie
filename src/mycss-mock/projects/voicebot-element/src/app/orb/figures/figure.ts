@@ -71,7 +71,7 @@ export function keepTogether(text: string): string {
       .replace(/\b(CHF|Fr\.) (?=[\d’'.,–−-])/g, '$1\u00a0')
       .replace(/(\d) %/g, '$1\u00a0%')
       // A number stays with its word: "30. November", "1er janvier", "3 Monate".
-      .replace(/(?<![\d’'.,])(\d{1,3}(?:\.|er|°)?) (?=\p{L})/gu, '$1\u00a0')
+      .replace(/(?<![\d’'.,\u00a0])(\d{1,3}(?:\.|er|re|e|°|ª)?) (?=\p{L})/gu, '$1\u00a0')
       // An amount stays with its currency: "2’500 Franken", "300 francs", "500 Fr.".
       .replace(/(\d[\d’'.,]*) (?=(?:CHF|Fr\.|francs?|Franken|franchi)(?![\p{L}]))/gu, '$1\u00a0')
       // French spacing: no line break inside « … » or before : ; ? !
@@ -632,7 +632,8 @@ function describe(spec: OrbFigureSpec): string {
   switch (spec.kind) {
     case 'icon':
       // With no words at all, the pictogram's name says at least what it is.
-      if (spec.mark) texts.push(spec.name, MARK_WORDS[spec.mark], spec.amount);
+      if (spec.mark)
+        texts.push(spec.caption ? undefined : spec.name, MARK_WORDS[spec.mark], spec.amount);
       else texts.push(spec.amount ?? (spec.caption ? undefined : spec.name));
       break;
     case 'amount':
@@ -663,7 +664,7 @@ function describe(spec: OrbFigureSpec): string {
       if (spec.highlight !== undefined) texts.push('→ ' + spec.layers[spec.highlight]);
       break;
     case 'units':
-      texts.push(spec.icon, spec.active + ' / ' + spec.total);
+      texts.push(spec.caption ? undefined : spec.icon, spec.active + ' / ' + spec.total);
       break;
     case 'bars':
       texts.push(...spec.bars.map((bar) => [bar.label, bar.valueLabel].filter(Boolean).join(' ')));
