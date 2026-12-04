@@ -3,6 +3,7 @@ import json
 import os
 import tempfile
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import stt_local
@@ -53,7 +54,24 @@ def test_offline_missing_model():
             assert download.call_args.kwargs["local_files_only"] is True
 
 
+def test_bin_mismatch_is_rejected_before_warmup():
+    model = SimpleNamespace(model=SimpleNamespace(n_mels=128),
+                            feature_extractor=SimpleNamespace(mel_filters=SimpleNamespace(shape=(80, 201))))
+    with patch.object(stt_local, "_ct2_path", return_value=Path("model")), \
+         patch("faster_whisper.WhisperModel", return_value=model) as load, \
+         patch.dict(os.environ, STT_WORKERS="3"), patch.object(stt_local.FasterWhisperBackend, "_warm") as warm:
+        try:
+            stt_local.FasterWhisperBackend("model")
+        except RuntimeError as exc:
+            assert "expects 128 mel bins, feature extractor uses 80" in str(exc)
+        else:
+            raise AssertionError("mismatched model and feature extractor accepted")
+        assert load.call_args.kwargs["num_workers"] == 3 and stt_local.workers("mlx") == 1
+        warm.assert_not_called()
+
+
 if __name__ == "__main__":
     test_fresh_conversion_and_cache_repair()
     test_offline_missing_model()
-    print("2 STT cache checks passed")
+    test_bin_mismatch_is_rejected_before_warmup()
+    print("3 STT cache checks passed")

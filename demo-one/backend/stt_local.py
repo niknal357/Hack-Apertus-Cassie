@@ -181,9 +181,12 @@ class MlxBackend:
 
         self.mx = mx
         path = CACHE / "mlx" / _key(model_id)
-        if not (path / "weights.safetensors").is_file():
+        local = Path(model_id)
+        if (local / "weights.safetensors").is_file() or (local / "weights.npz").is_file():
+            path = local
+        elif not (path / "weights.safetensors").is_file():
             src = model_files(model_id, ["*.json", "*.safetensors", "*.npz"])
-            if (src / "weights.safetensors").exists() or (src / "weights.npz").exists():
+            if (src / "weights.safetensors").is_file() or (src / "weights.npz").is_file():
                 path = src
             else:
                 if not any(src.glob("*.safetensors")):
@@ -229,7 +232,7 @@ def _processor_config(repo: Path) -> bytes:
 def _ct2_path(model_id: str) -> Path:
     cached = CACHE / "ct2" / _key(model_id)
     assets = ["preprocessor_config.json", "tokenizer.json"]
-    if all((cached / name).is_file() for name in ["model.bin", *assets]):
+    if not Path(model_id).is_dir() and all((cached / name).is_file() for name in ["model.bin", *assets]):
         return cached
     repo = model_files(model_id, ["ct2/*", "model.bin", "*.json"])
     for path in (repo, repo / "ct2", cached):
