@@ -915,7 +915,7 @@ class FakeCssTts:
 
 
 def test_css_tts_voices_everything_itself_and_piper_steps_in(tmp_path=None):
-    """TTS=css-tts for the harness engine: one voice for answers, prepared sentences and fillers; the caller
+    """css-tts for the harness engine: one voice for answers, prepared sentences and fillers; the caller
     still sees the dialect sentence, only the service gets the spelling for the voice; Piper when it is away."""
     import tempfile
     d = Path(tmp_path or tempfile.mkdtemp())
@@ -970,7 +970,7 @@ def test_css_tts_voices_everything_itself_and_piper_steps_in(tmp_path=None):
         try:
             bridge.TTS = "css-tts"
             assert isinstance(bridge.default_tts(), bridge.CssTTS)
-            bridge.TTS = ""
+            bridge.TTS = "piper"
             assert bridge.default_tts().__class__.__name__ == "PiperTTS"
         except ImportError:
             pass  # Piper is not installed here

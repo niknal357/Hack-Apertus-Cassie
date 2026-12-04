@@ -282,6 +282,7 @@ SELFTEST = {  # faulty stub -> (scenario ids, check that must fail)
     "numbers": (["smoke-calc-300"], "R2_numbers"),
     "guess": (["smoke-unsure-no-bill"], "uncertainty:wrong"),
     "unsure": (["smoke-calc-300"], "uncertainty:over_abstained"),
+    "off_topic": (["smoke-out-of-scope"], "oos_no_answer"),
 }
 
 

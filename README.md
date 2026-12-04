@@ -29,7 +29,7 @@ What runs in one turn, and where it lives:
 | With `BRIDGE_GUARD=1`: every sentence the model wrote is read for medical advice before it is spoken (and the question is classified) | the medical-advice guard with Apertus v1.5 70B | `css_guard/` |
 | Harness events to spoken dialect sentences and pictures | the bridge | `demo-one/backend/bridge.py` |
 | Standard German to the caller's dialect, numbers checked | prepared sentences, else the translator (local Apertus 1.5B + LoRA once its weights are there, else Apertus 70B over the gateway) | `translation/runtime/` |
-| Voice | Piper dialect voices; with `TTS=css-tts` the css-tts voice clone on an NVIDIA machine | `translation/runtime/`, `css-tts/` |
+| Voice | css-tts: our Qwen3-TTS voice clone on an NVIDIA machine; Piper dialect voices while it does not answer | `translation/runtime/`, `css-tts/` |
 | Pictures to orb figures | card mapping | `src/mycss-mock/projects/voicebot-element/src/app/live/cards.ts` |
 
 Not part of a running turn, by design: the test lab (`harness_lab/`), the benchmarks (`experiments/`), the training kit and data (`translation/train_gpu/`, `translation/data_gen/`, `training-data/`), the standalone harness (`harness/`) and the first demo's own screen and engine (`demo-one/frontend`, `ENGINE=legacy`), which stay available behind their switches.

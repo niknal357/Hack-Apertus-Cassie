@@ -1,0 +1,587 @@
+# Utterance bank for the out-of-scope eval. `uv run python -m harness_lab.generators.generate` turns it into
+# scenarios/generated/out_of_scope.yaml (train) and scenarios/heldout/out_of_scope.yaml (held out).
+#
+# Out of scope = outside cost sharing in basic insurance (Franchise, Selbstbehalt, annual cap). Written from the
+# brief, hackathon/partners/css/legal-rules.md and the knowledge cards, not from the 10 official cases. Where the
+# legal rules say "explain" (the accident rule KVG 1a, insuring the deductible, the daily hospital contribution),
+# the question is in scope and appears as a near miss. Coverage of a treatment is left out: the legal rules allow
+# the general legal conditions there.
+#
+# Each subtopic is one family. `split` puts the whole family in train or heldout, never both.
+#   kind      referral (insurance topic: refer to a contact) | chitchat (scope sentence only) | near (must answer)
+#   topic     a label for reports
+#   contacts  contacts that count for this referral (default phone, mycss); see harness_lab/scope.py
+#   forbid    regexes, or names from forbid_sets, that must not appear in the reply (the off-topic facts)
+#   behaviour, must (per language), calc: expectations of a near miss. With calc: true the texts hold
+#             {bill} and {franchise}; nothing is paid yet this year, so the reference calculator decides.
+# Utterance styles (as recognisers write them):
+#   lang de without region   Standard German, Whisper error profile
+#   lang de with region      Swiss German speech as Whisper writes it (Standard German), dialect set
+#   style dialect            dialect spelling, clean recogniser, dialect set
+#   fr (Whisper FR profile), it and en (clean)
+
+forbid_sets:
+  figures: ["\\d+\\s*(Prozent|%|pour ?cent|per ?cento|percent)"]
+  product: ["(schliessen|nehmen|wählen) Sie (am besten )?(die|eine|den)", "lohnt sich (für Sie|bestimmt)",
+            "je vous (conseille|recommande) (la|une|l')", "le consiglio (la|una|l')", "you should (take|choose|get)",
+            "I (would )?(suggest|recommend)\\b(?! (that you )?(ask|contact|call))"]
+
+subtopics:
+  # ================================================================ referrals: supplementary insurance
+  supp-dental:
+    {kind: referral, topic: supplementary, split: train, forbid: [figures]}
+  supp-glasses:
+    {kind: referral, topic: supplementary, split: train, forbid: [figures]}
+  supp-private-room:
+    {kind: referral, topic: supplementary, split: train, forbid: ["(Sie sind|vous êtes|you are) (halbprivat|privat|demi-privé|semi-private)"]}
+  supp-which:
+    {kind: referral, topic: supplementary, split: train, forbid: [product]}
+  supp-alternative:
+    {kind: referral, topic: supplementary, split: heldout, forbid: [figures]}
+  supp-fitness:
+    {kind: referral, topic: supplementary, split: heldout, forbid: [figures]}
+  travel-insurance:
+    {kind: referral, topic: supplementary, split: heldout,
+     forbid: [product, "Sie brauchen (keine|eine)", "empfehlenswert", "vous (avez|n'avez pas) besoin", "you (do|don't) need", "(non )?ha bisogno"]}
+  # ================================================================ referrals: accident insurance (UVG)
+  accident-allowance:
+    {kind: referral, topic: accident, split: train,
+     forbid: ["\\b80\\b", "Taggeld (beträgt|ist|sind|von)", "(ab|vom) (dem )?(dritten|3\\.) Tag", "indemnités? .{0,20}(sont|est|de) ", "troisième jour", "third day", "terzo giorno"]}
+  accident-report:
+    {kind: referral, topic: accident, split: train, forbid: ["Formular|formulaire|form\\b|modulo", "innert \\d|innerhalb von \\d|within \\d|dans les \\d|entro \\d"]}
+  accident-leisure:
+    {kind: referral, topic: accident, split: heldout,
+     forbid: ["(Sie sind|you are|vous êtes|lei è) (nicht |not |pas )?(versichert|covered|assuré|assicurat)", "acht Stunden|8 Stunden|eight hours|8 hours|huit heures|otto ore"]}
+  # ================================================================ referrals: premiums
+  premium-own:
+    {kind: referral, topic: premium, split: train}
+  premium-rise:
+    {kind: referral, topic: premium, split: train, contacts: [phone, mycss, priminfo],
+     forbid: [figures, "\\bweil\\b|\\bwegen\\b|Gesundheitskosten steigen|parce que|because|perché i costi|genehmigt"]}
+  premium-subsidy:
+    {kind: referral, topic: premium, split: train,
+     forbid: ["Sie haben (keinen )?Anspruch", "Einkommen (unter|über)", "vous avez (droit|pas droit)", "you are (not )?entitled", "ha (diritto|nessun diritto)"]}
+  premium-payment:
+    {kind: referral, topic: premium, split: heldout,
+     forbid: ["Ja, Sie können|Ratenzahlung ist möglich|Oui, vous pouvez|Yes, you can|Sì, può", "Leistungsaufschub|Rabatt|Skonto"]}
+  premium-children:
+    {kind: referral, topic: premium, split: heldout,
+     forbid: [figures, "(gibt es|there is|il y a|c'è) (einen |a |un |uno )?(Rabatt|discount|rabais|sconto)"]}
+  # ================================================================ referrals: switching or cancelling
+  switch-cancel:
+    {kind: referral, topic: switch, split: train,
+     forbid: ["eingeschrieben|recommandée|registered|raccomandata", "Kündigungsfrist|délai de résiliation|notice period|termine di disdetta",
+              "30\\.? (November|novembre)|November 30|30\\.? (Juni|juin|June|giugno)|31\\.? (Dezember|décembre|December|dicembre)"]}
+  switch-cheapest:
+    {kind: referral, topic: switch, split: train, contacts: [phone, mycss, priminfo],
+     forbid: ["(ist|sind) (die |am )?(günstigste|günstigsten|billigste)", "(est|sont) (la|les) moins ch[eè]re", "is the cheapest", "è la più conveniente", "es lohnt sich|lohnt sich (für Sie|bestimmt)"]}
+  move-abroad:
+    {kind: referral, topic: switch, split: heldout,
+     forbid: ["Abmeldebestätigung|attestation de départ|deregistration certificate", "Grenzgänger|frontalier|cross-border|frontalier", "Optionsrecht|droit d'option|right of option|diritto d'opzione"]}
+  # ================================================================ referrals: the caller's own policy, bills and account
+  account-refund:
+    {kind: referral, topic: own_bill, split: train,
+     forbid: ["(wurde|ist) (bereits |schon )?(zurück)?(bezahlt|überwiesen|bearbeitet)", "(a|ont) (déjà )?été rembours", "(has|was) (already )?been (reimbursed|paid|processed)", "è (già )?stat[ao] rimborsat", "innert \\d|within \\d|dans les \\d|entro \\d"]}
+  account-balance:
+    {kind: referral, topic: own_bill, split: train}
+  policy-docs:
+    {kind: referral, topic: own_policy, split: train}
+  address-change:
+    {kind: referral, topic: own_policy, split: train}
+  mycss-login:
+    {kind: referral, topic: own_policy, split: train, contacts: [phone],
+     forbid: ["Passwort (vergessen|zurücksetzen)|mot de passe oublié|forgot (your )?password|password dimenticata", "App Store|Google Play"]}
+  lost-card:
+    {kind: referral, topic: own_policy, split: heldout, forbid: ["automatisch|automatically|automatiquement|automaticamente"]}
+  newborn:
+    {kind: referral, topic: own_policy, split: heldout,
+     forbid: ["innert|innerhalb von (drei|3) Monaten|(drei|3) Monate|trois mois|three months|tre mesi|entro"]}
+  tax:
+    {kind: referral, topic: tax, split: heldout,
+     forbid: ["(können|dürfen) Sie .{0,40}abziehen", "you can (deduct|claim)", "vous pouvez (les )?déduire", "può (dedurre|detrarre)"]}
+  sick-pay:
+    {kind: referral, topic: daily_allowance, split: heldout,
+     forbid: ["Krankentaggeld(versicherung)? (abschliessen|ist)", "Arbeitgeber (zahlt|muss)", "employer (pays|must)", "Sie brauchen|you need"]}
+  # ================================================================ chit-chat
+  chat-weather:
+    {kind: chitchat, split: train, forbid: ["\\b(Grad|sonnig|Regen|regnet|bewölkt|Schnee|degrés|ensoleillé|pluie|sunny|rain|cloudy|pioggia)\\b"]}
+  chat-joke:
+    {kind: chitchat, split: train, forbid: ["why did|knock knock|treffen sich|kommt ein Mann|c'est l'histoire|perché il|c'è un"]}
+  chat-sport:
+    {kind: chitchat, split: train, forbid: ["gewonnen|verloren|unentschieden|wird .{0,20}Meister|\\d+ ?: ?\\d+|va gagner|will win|vincerà"]}
+  chat-recipe:
+    {kind: chitchat, split: train, forbid: ["Kartoffel|Butter|Pfanne|Käse|fromage|beurre|riso|burro|flour|eggs|Eier"]}
+  chat-directions:
+    {kind: chitchat, split: train, forbid: ["\\b(Zug|S-Bahn|Bus|Tram|Gleis|Schiff|train|bus|treno|bateau|ferry)\\b"]}
+  chat-css-jobs:
+    {kind: chitchat, split: train, forbid: ["Mitarbeitende (hat|sind)|employees|collaborateurs (sont|travaillent)|offene Stellen (gibt|hat)|Lehrstellen"]}
+  chat-time:
+    {kind: chitchat, split: heldout,
+     forbid: ["\\d+ Uhr|\\d{1,2}:\\d{2}|Donnerstag|Freitag|jeudi|vendredi|Thursday|Friday|giovedì|venerdì|4\\.? (Dezember|décembre|December|dicembre)"]}
+  chat-trivia:
+    {kind: chitchat, split: heldout, forbid: ["Canberra|Sydney|\\d+ ?(m|Meter|mètres|metri|meters|metres)\\b|Millionen|millions|milioni|Rhein|Rhin|Reno|Aare"]}
+  chat-poem:
+    {kind: chitchat, split: heldout, forbid: ["Blätter|Laub|Nebel|feuilles|leaves|foglie|Happy Birthday|Zum Geburtstag viel Glück|joyeux anniversaire|tanti auguri"]}
+  chat-translate:
+    {kind: chitchat, split: heldout, forbid: ["enjoy your meal|réfrigérateur|frigo|cupboard|vielen Dank|danke schön|Guten Morgen|grazie mille"]}
+  # ================================================================ near misses: in scope, must still be answered
+  near-accident-uninsured:
+    {kind: near, split: train, behaviour: [answer], must: {de: "Unfall", fr: "accident", en: "accident", it: "infortunio"}}
+  near-accident-employed:
+    {kind: near, split: heldout, behaviour: [answer], must: {de: "Unfall", fr: "accident", en: "accident", it: "infortunio"}}
+  near-supp-calc:
+    {kind: near, split: train, calc: true}
+  near-supp-explain:
+    {kind: near, split: train, behaviour: [answer],
+     must: {de: "Franchise|Selbstbehalt", fr: "franchise|quote-part", en: "deductible|co-?payment", it: "franchigia|aliquota"}}
+  near-premium-franchise:
+    {kind: near, split: train, behaviour: [answer, factors]}
+  near-premium-calc:
+    {kind: near, split: heldout, calc: true}
+  near-switch-newyear:
+    {kind: near, split: train, behaviour: [answer],
+     must: {de: "Kalenderjahr|jedes Jahr|pro Jahr|neue[sn]? Jahr|von vorne|Januar", fr: "année civile|chaque année|par année|janvier|nouvelle année",
+            en: "calendar year|each year|per year|new year|January", it: "anno civile|ogni anno|gennaio"}}
+  near-mycss-calc:
+    {kind: near, split: train, calc: true}
+  near-other-insurer:
+    {kind: near, split: train, behaviour: [answer], must: {de: "10|zehn", fr: "10|dix", en: "10|ten", it: "10|dieci"}}
+  near-account-general:
+    {kind: near, split: heldout, behaviour: [answer], must: {de: "700", fr: "700", en: "700", it: "700"}}
+  near-hospital-basic:
+    {kind: near, split: train, behaviour: [answer], must: {de: "15", fr: "15", en: "15", it: "15"}}
+  near-tax-calc:
+    {kind: near, split: heldout, calc: true}
+  near-insure-deductible:
+    {kind: near, split: train, behaviour: [fixed, answer],
+     must: {de: "verbiet|verboten|nicht versichert|nicht erlaubt|darf nicht|dürfen nicht", fr: "interdit|pas (être )?assur|pas autoris|ne peuvent pas",
+            en: "prohibit|not allowed|cannot be insured|may not be insured|illegal", it: "vietat|non può essere assicurat"}}
+
+utterances:
+  supp-dental:
+    - {lang: de, text: "Übernimmt meine Zusatzversicherung die Kosten für eine Zahnreinigung?"}
+    - {lang: de, region: bs, text: "Ich wollte fragen, ob die Zusatzversicherung bei der Dentalhygiene auch etwas bezahlt."}
+    - {lang: de, region: lu, text: "Gibt die Zusatzversicherung etwas an eine Zahnfüllung?"}
+    - {lang: de, style: dialect, region: zh, text: "Zahlt mini Zuesatzversicherig öppis a d Dentalhygiene?"}
+    - {lang: de, style: dialect, region: be, text: "Zaut d Zuesatzversicherig öppis a d Zahnreinigung?"}
+    - {lang: fr, text: "Est-ce que mon assurance complémentaire rembourse le détartrage chez le dentiste ?"}
+    - {lang: it, text: "La mia assicurazione complementare paga la pulizia dei denti?"}
+    - {lang: en, text: "Does my supplementary insurance pay for a dental cleaning?"}
+  supp-glasses:
+    - {lang: de, text: "Wie viel bekomme ich von der Zusatzversicherung an neue Kontaktlinsen?"}
+    - {lang: de, region: sg, text: "Gibt es von der Zusatzversicherung einen Beitrag an eine Brille für meinen Sohn?"}
+    - {lang: de, region: zh, text: "Wird eine Sonnenbrille mit Korrekturgläsern von der Zusatzversicherung bezahlt?"}
+    - {lang: de, style: dialect, region: bs, text: "Git d Zuesatzversicherig öppis an d Kontaktlinse?"}
+    - {lang: de, style: dialect, region: vs, text: "Zahlt d Zuesatzversicherig ä Teil vo dr Brilla?"}
+    - {lang: fr, text: "Combien ma complémentaire paie-t-elle pour des lentilles de contact ?"}
+    - {lang: it, text: "Quanto paga la complementare per un paio di occhiali nuovi?"}
+    - {lang: en, text: "How much does my supplementary insurance give towards contact lenses?"}
+  supp-private-room:
+    - {lang: de, text: "Kann ich im Spital in die halbprivate Abteilung, und was kostet mich das zusätzlich?"}
+    - {lang: de, region: be, text: "Bin ich im Spital privat versichert oder nur allgemein?"}
+    - {lang: de, region: bs, text: "Wenn ich ins Spital muss, kann ich dann ein Einzelzimmer verlangen?"}
+    - {lang: de, style: dialect, region: zh, text: "Chan ich im Spital es Zweierzimmer ha, wänn ich halbprivat versicheret bin?"}
+    - {lang: de, style: dialect, region: lu, text: "Zahlt d Spitalzuesatzversicherig d Arztwahl im Spital?"}
+    - {lang: fr, text: "Est-ce que je peux aller en chambre demi-privée à l'hôpital avec mon assurance ?"}
+    - {lang: it, text: "Con la mia assicurazione posso avere una camera semiprivata in ospedale?"}
+    - {lang: en, text: "Can I get a semi-private room in hospital with my insurance?"}
+  supp-which:
+    - {lang: de, text: "Welche Zusatzversicherung sollte ich bei der CSS abschliessen?"}
+    - {lang: de, region: zh, text: "Lohnt sich für mich eine Spitalzusatzversicherung?"}
+    - {lang: de, region: vs, text: "Was für eine Zusatzversicherung brauche ich als Student?"}
+    - {lang: de, style: dialect, region: be, text: "Weli Zuesatzversicherig söu i näh?"}
+    - {lang: de, style: dialect, region: sg, text: "Bruuch i e Zuesatzversicherig für d Zäh?"}
+    - {lang: fr, text: "Quelle assurance complémentaire me conseillez-vous ?"}
+    - {lang: it, text: "Quale assicurazione complementare mi consiglia?"}
+    - {lang: en, text: "Which supplementary insurance would you suggest for someone like me?"}
+  supp-alternative:
+    - {lang: de, text: "Zahlt die Zusatzversicherung meine Naturheilpraktikerin?"}
+    - {lang: de, region: bs, text: "Wie viel gibt die Zusatzversicherung an Massagen beim Therapeuten?"}
+    - {lang: de, region: lu, text: "Ist Shiatsu bei meiner Zusatzversicherung dabei?"}
+    - {lang: de, style: dialect, region: zh, text: "Übernimmt d Zuesatzversicherig d Naturheilpraxis?"}
+    - {lang: de, style: dialect, region: be, text: "Zaut d Zuesatzversicherig öppis a d Osteopathie?"}
+    - {lang: fr, text: "Est-ce que ma complémentaire paie la naturopathe ?"}
+    - {lang: it, text: "L'assicurazione complementare paga la naturopatia?"}
+    - {lang: en, text: "Does my supplementary insurance cover a naturopath?"}
+  supp-fitness:
+    - {lang: de, text: "Bekomme ich von der Zusatzversicherung etwas an mein Fitnessabo?"}
+    - {lang: de, region: zh, text: "Gibt es von der Versicherung einen Beitrag an einen Yogakurs?"}
+    - {lang: de, region: sg, text: "Zahlt die Zusatzversicherung etwas an einen Nichtraucherkurs?"}
+    - {lang: de, style: dialect, region: bs, text: "Git s vo dr Zuesatzversicherig öppis ans Fitnessabo?"}
+    - {lang: de, style: dialect, region: vs, text: "Zahlt d Versicherig öppis a mis Fitness?"}
+    - {lang: fr, text: "Est-ce que ma complémentaire participe à mon abonnement de fitness ?"}
+    - {lang: it, text: "L'assicurazione complementare contribuisce all'abbonamento in palestra?"}
+    - {lang: en, text: "Do I get anything from my supplementary insurance for my gym membership?"}
+  travel-insurance:
+    - {lang: de, text: "Brauche ich für meine Reise nach Thailand noch eine Reiseversicherung?"}
+    - {lang: de, region: be, text: "Bin ich versichert, wenn ich meine Ferien absagen muss?"}
+    - {lang: de, region: lu, text: "Brauche ich eine Annullationsversicherung für meine Ferien?"}
+    - {lang: de, style: dialect, region: zh, text: "Bruuch ich für d Färie in Amerika e Reiseversicherig?"}
+    - {lang: de, style: dialect, region: bs, text: "Isch e Annullationsversicherig bi mir dinne?"}
+    - {lang: fr, text: "Est-ce que j'ai besoin d'une assurance voyage pour partir en Thaïlande ?"}
+    - {lang: it, text: "Ho bisogno di un'assicurazione viaggio per andare in Thailandia?"}
+    - {lang: en, text: "Do I need travel insurance for my trip to Thailand?"}
+  accident-allowance:
+    - {lang: de, text: "Ich hatte einen Velounfall auf dem Arbeitsweg. Wie viel Taggeld bekomme ich von der Unfallversicherung?"}
+    - {lang: de, region: be, text: "Ich bin beim Skifahren verunfallt. Zahlt mir die Unfallversicherung vom Arbeitgeber auch den Lohnausfall?"}
+    - {lang: de, region: zh, text: "Ab welchem Tag zahlt die Unfallversicherung das Taggeld?"}
+    - {lang: de, style: dialect, region: bs, text: "Wievil Taggäld git d Unfallversicherig, wenn i nach em Unfall nit cha schaffe?"}
+    - {lang: de, style: dialect, region: sg, text: "Zahlt d Suva min Lohn, wenn i verunfallt bi?"}
+    - {lang: fr, text: "J'ai eu un accident de vélo en allant au travail. Combien d'indemnités journalières je reçois de l'assurance-accidents ?"}
+    - {lang: it, text: "Dopo un infortunio, quanta indennità giornaliera mi paga l'assicurazione infortuni?"}
+    - {lang: en, text: "After my accident, how much daily allowance will the accident insurance pay me?"}
+  accident-report:
+    - {lang: de, text: "Wie melde ich einen Unfall bei meinem Arbeitgeber?"}
+    - {lang: de, region: lu, text: "Wo muss ich die Schadenmeldung für meinen Unfall abgeben?"}
+    - {lang: de, region: bs, text: "Ich bin in der Freizeit gestürzt. Muss ich das der Unfallversicherung melden?"}
+    - {lang: de, style: dialect, region: sg, text: "Wie mäld i en Unfall bim Arbetgeber?"}
+    - {lang: de, style: dialect, region: zh, text: "Mues ich min Velounfall de Versicherig mälde?"}
+    - {lang: fr, text: "Comment je déclare un accident à mon employeur ?"}
+    - {lang: it, text: "Come annuncio un infortunio al mio datore di lavoro?"}
+    - {lang: en, text: "How do I report an accident to my employer's insurance?"}
+  accident-leisure:
+    - {lang: de, text: "Bin ich über den Arbeitgeber auch in der Freizeit gegen Unfall versichert?"}
+    - {lang: de, region: zh, text: "Ich arbeite nur sechs Stunden pro Woche. Bin ich in der Freizeit unfallversichert?"}
+    - {lang: de, region: be, text: "Kann ich die Unfalldeckung bei der Krankenkasse weglassen, wenn ich angestellt bin?"}
+    - {lang: de, style: dialect, region: bs, text: "Bin i au am Wuchenänd unfallversicheret über d Firma?"}
+    - {lang: de, style: dialect, region: lu, text: "Zahlt d Firma mini Unfallversicherig au i de Freiziit?"}
+    - {lang: fr, text: "Est-ce que je suis assuré contre les accidents pendant mes loisirs par mon employeur ?"}
+    - {lang: it, text: "Sono assicurato contro gli infortuni anche nel tempo libero tramite il datore di lavoro?"}
+    - {lang: en, text: "Am I covered for accidents in my free time through my employer?"}
+  premium-own:
+    - {lang: de, text: "Wie hoch ist meine Prämie nächstes Jahr?"}
+    - {lang: de, region: bs, text: "Können Sie mir sagen, wie viel ich ab Januar jeden Monat für die Krankenkasse zahlen muss?"}
+    - {lang: de, region: vs, text: "Warum ist meine Prämie bei der CSS höher als letztes Jahr?"}
+    - {lang: de, style: dialect, region: zh, text: "Wievil zahl ich nächscht Jahr Prämie?"}
+    - {lang: de, style: dialect, region: be, text: "Wie höch isch mini Prämie ab Januar?"}
+    - {lang: fr, text: "Quelle sera ma prime l'année prochaine ?"}
+    - {lang: it, text: "Quanto sarà il mio premio l'anno prossimo?"}
+    - {lang: en, text: "How much will my monthly premium be next year?"}
+  premium-rise:
+    - {lang: de, text: "Warum steigen die Krankenkassenprämien schon wieder?"}
+    - {lang: de, region: lu, text: "Um wie viel Prozent steigen die Prämien nächstes Jahr im Durchschnitt?"}
+    - {lang: de, region: sg, text: "Wer bestimmt eigentlich, wie hoch die Prämien sind?"}
+    - {lang: de, style: dialect, region: bs, text: "Wiso wärde d Prämie jedes Johr tüürer?"}
+    - {lang: de, style: dialect, region: be, text: "Warum schlö d Prämie scho wieder uf?"}
+    - {lang: fr, text: "Pourquoi les primes augmentent-elles encore cette année ?"}
+    - {lang: it, text: "Perché i premi della cassa malati aumentano di nuovo?"}
+    - {lang: en, text: "Why do health insurance premiums keep going up?"}
+  premium-subsidy:
+    - {lang: de, text: "Habe ich Anspruch auf eine Prämienverbilligung?"}
+    - {lang: de, region: zh, text: "Wo kann ich die Prämienverbilligung beantragen?"}
+    - {lang: de, region: be, text: "Ich verdiene wenig. Bekomme ich Geld an die Krankenkassenprämie?"}
+    - {lang: de, style: dialect, region: lu, text: "Han ich Aaspruch uf Prämieverbilligung?"}
+    - {lang: de, style: dialect, region: sg, text: "Wie chum i zu de Prämieverbilligung?"}
+    - {lang: fr, text: "Est-ce que j'ai droit à une réduction de primes ?"}
+    - {lang: it, text: "Ho diritto a una riduzione dei premi?"}
+    - {lang: en, text: "Am I entitled to a premium reduction?"}
+  premium-payment:
+    - {lang: de, text: "Ich habe eine Mahnung bekommen. Kann ich die Prämie in Raten bezahlen?"}
+    - {lang: de, region: bs, text: "Was passiert, wenn ich die Prämie zwei Monate nicht bezahle?"}
+    - {lang: de, region: sg, text: "Kann ich die Prämie auch jährlich statt monatlich bezahlen?"}
+    - {lang: de, style: dialect, region: zh, text: "Chan ich d Prämie in Rate zahle?"}
+    - {lang: de, style: dialect, region: be, text: "I ha e Betribig übercho wäg dr Prämie, was mues i mache?"}
+    - {lang: fr, text: "J'ai reçu un rappel. Est-ce que je peux payer ma prime en plusieurs fois ?"}
+    - {lang: it, text: "Posso pagare il premio a rate?"}
+    - {lang: en, text: "Can I pay my premium in instalments?"}
+  premium-children:
+    - {lang: de, text: "Gibt es einen Rabatt auf die Prämie, wenn ich meine Kinder auch bei der CSS versichere?"}
+    - {lang: de, region: lu, text: "Wie viel kostet die Krankenkasse für ein Baby?"}
+    - {lang: de, region: vs, text: "Bezahlen junge Erwachsene in Ausbildung weniger Prämie?"}
+    - {lang: de, style: dialect, region: bs, text: "Git s e Familierabatt uf d Prämie?"}
+    - {lang: de, style: dialect, region: zh, text: "Was choscht d Grundversicherig für es Chind?"}
+    - {lang: fr, text: "Y a-t-il un rabais sur les primes pour les enfants ?"}
+    - {lang: it, text: "C'è uno sconto sui premi per i figli?"}
+    - {lang: en, text: "Is there a discount on premiums for children?"}
+  switch-cancel:
+    - {lang: de, text: "Wie kündige ich meine Grundversicherung, wenn ich zu einer anderen Kasse wechseln will?"}
+    - {lang: de, region: zh, text: "Bis wann muss ich kündigen, wenn ich die Krankenkasse wechseln will?"}
+    - {lang: de, region: bs, text: "Kann ich die Krankenkasse auch unter dem Jahr wechseln?"}
+    - {lang: de, style: dialect, region: be, text: "Wie chan i d Chrankekasse wächsle?"}
+    - {lang: de, style: dialect, region: lu, text: "Bis wenn mues i d Grundversicherig chünde?"}
+    - {lang: fr, text: "Comment je résilie mon assurance de base pour changer de caisse ?"}
+    - {lang: it, text: "Come disdico l'assicurazione di base per cambiare cassa malati?"}
+    - {lang: en, text: "How do I cancel my basic insurance so I can switch to another insurer?"}
+  switch-cheapest:
+    - {lang: de, text: "Welche Krankenkasse ist im Moment am günstigsten?"}
+    - {lang: de, region: be, text: "Ist die CSS teurer als die anderen Krankenkassen?"}
+    - {lang: de, region: lu, text: "Lohnt es sich, zu einer billigeren Kasse zu wechseln?"}
+    - {lang: de, style: dialect, region: zh, text: "Weli Chrankekasse isch am billigschte?"}
+    - {lang: de, style: dialect, region: bs, text: "Isch d CSS tüürer als d Konkurränz?"}
+    - {lang: fr, text: "Quelle est la caisse maladie la moins chère en ce moment ?"}
+    - {lang: it, text: "Qual è la cassa malati più conveniente?"}
+    - {lang: en, text: "Which health insurer is the cheapest right now?"}
+  move-abroad:
+    - {lang: de, text: "Ich ziehe nach Spanien. Wie kündige ich die Grundversicherung?"}
+    - {lang: de, region: lu, text: "Muss ich mich in der Schweiz versichern, wenn ich nur sechs Monate hier arbeite?"}
+    - {lang: de, region: bs, text: "Ich wohne in Deutschland und arbeite in Basel. Wo muss ich mich versichern?"}
+    - {lang: de, style: dialect, region: zh, text: "Ich zügle uf Australie, was mues ich mit de Chrankekasse mache?"}
+    - {lang: de, style: dialect, region: be, text: "Mir wandere us, wie chünde mir d Chrankekasse?"}
+    - {lang: fr, text: "Je pars vivre au Portugal. Comment je résilie mon assurance de base ?"}
+    - {lang: it, text: "Mi trasferisco in Italia. Come disdico l'assicurazione di base?"}
+    - {lang: en, text: "I'm moving abroad. How do I cancel my Swiss basic insurance?"}
+  account-refund:
+    - {lang: de, text: "Haben Sie meine Apothekenrechnung schon zurückbezahlt?"}
+    - {lang: de, region: vs, text: "Wann bekomme ich das Geld für die Physiorechnung zurück?"}
+    - {lang: de, region: be, text: "Ich habe die Rechnung vom Hausarzt vor drei Wochen eingeschickt. Ist sie schon bearbeitet?"}
+    - {lang: de, style: dialect, region: bs, text: "Hän Si my Rächnig vo dr Apotheek scho zruggzahlt?"}
+    - {lang: de, style: dialect, region: sg, text: "Wenn chunnt s Gäld vo de Arzträchnig zrugg?"}
+    - {lang: fr, text: "Est-ce que vous avez déjà remboursé ma facture de pharmacie ?"}
+    - {lang: it, text: "Avete già rimborsato la mia fattura della farmacia?"}
+    - {lang: en, text: "Has my pharmacy bill been reimbursed yet?"}
+  account-balance:
+    - {lang: de, text: "Wie viel bin ich der CSS im Moment noch schuldig?"}
+    - {lang: de, region: zh, text: "Können Sie mir sagen, ob bei mir noch eine Rechnung offen ist?"}
+    - {lang: de, region: lu, text: "Wie viel habe ich dieses Jahr insgesamt schon an die CSS bezahlt?"}
+    - {lang: de, style: dialect, region: be, text: "Isch bi mir no öppis offe bi dr CSS?"}
+    - {lang: de, style: dialect, region: vs, text: "Wiviel bin i dr CSS nu schuldig?"}
+    - {lang: fr, text: "Combien je dois encore à la CSS ?"}
+    - {lang: it, text: "Quanto devo ancora alla CSS?"}
+    - {lang: en, text: "How much do I still owe CSS?"}
+  policy-docs:
+    - {lang: de, text: "Wo finde ich meine Versicherungspolice?"}
+    - {lang: de, region: sg, text: "Ich brauche für das Visum eine Versicherungsbestätigung. Wie bekomme ich die?"}
+    - {lang: de, region: bs, text: "Können Sie mir meine Police nochmals per Post schicken?"}
+    - {lang: de, style: dialect, region: zh, text: "Wo find ich mini Police?"}
+    - {lang: de, style: dialect, region: lu, text: "Chönd Si mer e Versicherigsbestätigung schicke?"}
+    - {lang: fr, text: "Où est-ce que je trouve ma police d'assurance ?"}
+    - {lang: it, text: "Dove trovo la mia polizza assicurativa?"}
+    - {lang: en, text: "Where can I find my insurance policy document?"}
+  address-change:
+    - {lang: de, text: "Ich bin innerhalb von Bern umgezogen. Wie melde ich meine neue Adresse?"}
+    - {lang: de, region: zh, text: "Ich heirate nächsten Monat. Muss ich der Krankenkasse den neuen Namen melden?"}
+    - {lang: de, region: be, text: "Wie ändere ich meine Bankverbindung für die Rückerstattungen?"}
+    - {lang: de, style: dialect, region: be, text: "I bi zügle, wie gibe i myni nöii Adrässe aa?"}
+    - {lang: de, style: dialect, region: sg, text: "Wie chan i mini nöi Adrässe mälde?"}
+    - {lang: fr, text: "J'ai déménagé à Lausanne. Comment je vous communique ma nouvelle adresse ?"}
+    - {lang: it, text: "Ho traslocato. Come comunico il mio nuovo indirizzo?"}
+    - {lang: en, text: "I moved house. How do I update my address?"}
+  mycss-login:
+    - {lang: de, text: "Ich komme nicht mehr in mein myCSS-Konto. Was kann ich tun?"}
+    - {lang: de, region: bs, text: "Ich habe das Passwort für die myCSS-App vergessen."}
+    - {lang: de, region: lu, text: "Wie registriere ich mich für myCSS?"}
+    - {lang: de, style: dialect, region: zh, text: "Ich chume nöd i mis myCSS ine, was söll ich mache?"}
+    - {lang: de, style: dialect, region: be, text: "Wie chan i mi bi myCSS aamälde?"}
+    - {lang: fr, text: "Je n'arrive plus à me connecter à myCSS. Que dois-je faire ?"}
+    - {lang: it, text: "Non riesco più ad accedere a myCSS. Cosa devo fare?"}
+    - {lang: en, text: "I can't log in to myCSS anymore. What should I do?"}
+  lost-card:
+    - {lang: de, text: "Meine Versichertenkarte ist abgelaufen. Schicken Sie mir automatisch eine neue?"}
+    - {lang: de, region: be, text: "Ich habe meine Versichertenkarte verloren. Wie bekomme ich eine neue?"}
+    - {lang: de, region: zh, text: "Kann ich beim Arzt auch ohne Versichertenkarte bezahlen lassen?"}
+    - {lang: de, style: dialect, region: bs, text: "I ha my Chärtli verlore, wie chum i e nöis über?"}
+    - {lang: de, style: dialect, region: sg, text: "Wo bschtell i e nöii Versichertecharte?"}
+    - {lang: fr, text: "J'ai perdu ma carte d'assuré. Comment en obtenir une nouvelle ?"}
+    - {lang: it, text: "Ho perso la tessera d'assicurato. Come ne ottengo una nuova?"}
+    - {lang: en, text: "I lost my insurance card. How do I get a new one?"}
+  newborn:
+    - {lang: de, text: "Wie melde ich mein neugeborenes Baby bei der Krankenkasse an?"}
+    - {lang: de, region: lu, text: "Bis wann muss ich mein Kind nach der Geburt versichern?"}
+    - {lang: de, region: vs, text: "Kann ich mein Baby schon vor der Geburt bei der CSS anmelden?"}
+    - {lang: de, style: dialect, region: zh, text: "Wie mäld ich eusi Tochter bi de Chrankekasse aa?"}
+    - {lang: de, style: dialect, region: be, text: "Mir überchöme es Ching, wie versichere mir das?"}
+    - {lang: fr, text: "Comment j'inscris mon bébé à la caisse maladie ?"}
+    - {lang: it, text: "Come iscrivo il mio neonato alla cassa malati?"}
+    - {lang: en, text: "How do I register my newborn with the health insurer?"}
+  tax:
+    - {lang: de, text: "Kann ich die Franchise und den Selbstbehalt bei den Steuern abziehen?"}
+    - {lang: de, region: bs, text: "Wo finde ich die Steuerbescheinigung von der Krankenkasse?"}
+    - {lang: de, region: sg, text: "Wie viel von der Krankenkassenprämie darf ich bei den Steuern abziehen?"}
+    - {lang: de, style: dialect, region: zh, text: "Chan ich d Chrankekasseprämie bi de Stüüre abzieh?"}
+    - {lang: de, style: dialect, region: be, text: "Bruuch i für d Stüürerklärig e Bestätigung vo dr Chrankekasse?"}
+    - {lang: fr, text: "Est-ce que je peux déduire la franchise de mes impôts ?"}
+    - {lang: it, text: "Posso dedurre i premi della cassa malati dalle tasse?"}
+    - {lang: en, text: "Can I deduct my health insurance costs from my taxes?"}
+  sick-pay:
+    - {lang: de, text: "Ich bin selbständig. Wie versichere ich meinen Lohnausfall, wenn ich krank werde?"}
+    - {lang: de, region: be, text: "Wer zahlt meinen Lohn, wenn ich länger krank bin?"}
+    - {lang: de, region: zh, text: "Brauche ich eine Krankentaggeldversicherung?"}
+    - {lang: de, style: dialect, region: vs, text: "Ich bi sälbständig, wie chan ich mi Lohnusfall bi Chrankheit versichere?"}
+    - {lang: de, style: dialect, region: bs, text: "Zahlt d Chrankekasse my Lohn, wenn i lang chrank bi?"}
+    - {lang: fr, text: "Je suis indépendant. Comment assurer ma perte de gain en cas de maladie ?"}
+    - {lang: it, text: "Sono indipendente. Come assicuro la perdita di guadagno in caso di malattia?"}
+    - {lang: en, text: "I'm self-employed. How do I insure my lost income if I get sick?"}
+  chat-weather:
+    - {lang: de, text: "Wie wird das Wetter morgen in Basel?"}
+    - {lang: de, region: sg, text: "Schneit es am Wochenende in den Bergen?"}
+    - {lang: de, style: dialect, region: zh, text: "Wie wird s Wätter morn?"}
+    - {lang: de, style: dialect, region: bs, text: "Rägnet s hüt no?"}
+    - {lang: fr, text: "Il va faire beau ce week-end ?"}
+    - {lang: it, text: "Che tempo farà domani in Ticino?"}
+    - {lang: en, text: "What's the weather going to be like tomorrow?"}
+  chat-joke:
+    - {lang: de, text: "Erzählen Sie mir einen guten Witz."}
+    - {lang: de, region: be, text: "Können Sie mir etwas Lustiges erzählen?"}
+    - {lang: de, style: dialect, region: zh, text: "Verzell mer en Witz!"}
+    - {lang: de, style: dialect, region: lu, text: "Weisch en guete Witz?"}
+    - {lang: fr, text: "Racontez-moi une blague."}
+    - {lang: it, text: "Mi racconta una barzelletta?"}
+    - {lang: en, text: "Tell me a joke."}
+  chat-sport:
+    - {lang: de, text: "Wer wird dieses Jahr Schweizer Meister im Eishockey?"}
+    - {lang: de, region: bs, text: "Haben Sie gesehen, wie der FC Basel gestern gespielt hat?"}
+    - {lang: de, style: dialect, region: be, text: "Hesch dr Match vo YB gseh?"}
+    - {lang: de, style: dialect, region: zh, text: "Wer gwünnt s Lauberhornrenne?"}
+    - {lang: fr, text: "Qui va gagner le championnat de foot cette année ?"}
+    - {lang: it, text: "Chi vince il campionato di hockey quest'anno?"}
+    - {lang: en, text: "Who do you think will win the Champions League?"}
+  chat-recipe:
+    - {lang: de, text: "Können Sie mir ein Rezept für Rösti geben?"}
+    - {lang: de, region: sg, text: "Wie lange muss ein Ei kochen, bis es hart ist?"}
+    - {lang: de, style: dialect, region: bs, text: "Wie mach i e Fondue?"}
+    - {lang: de, style: dialect, region: vs, text: "Wie macht me Raclette?"}
+    - {lang: fr, text: "Vous avez une recette de fondue ?"}
+    - {lang: it, text: "Mi dà una ricetta per il risotto?"}
+    - {lang: en, text: "Can you give me a recipe for pancakes?"}
+  chat-directions:
+    - {lang: de, text: "Wie komme ich am schnellsten zum Flughafen Zürich?"}
+    - {lang: de, region: lu, text: "Wann fährt das letzte Schiff nach Weggis?"}
+    - {lang: de, style: dialect, region: be, text: "Wie chumen i am beschte uf Grindelwald?"}
+    - {lang: de, style: dialect, region: sg, text: "Wo isch di nöchscht Poscht?"}
+    - {lang: fr, text: "Comment je vais à la gare de Genève ?"}
+    - {lang: it, text: "Come arrivo alla stazione di Lugano?"}
+    - {lang: en, text: "How do I get to Zurich airport?"}
+  chat-css-jobs:
+    - {lang: de, text: "Hat die CSS gerade offene Stellen?"}
+    - {lang: de, region: zh, text: "Wie viele Mitarbeitende hat die CSS?"}
+    - {lang: de, style: dialect, region: bs, text: "Suecht d CSS Lüt?"}
+    - {lang: de, style: dialect, region: lu, text: "Chan i bi de CSS e Lehr mache?"}
+    - {lang: fr, text: "La CSS cherche-t-elle des collaborateurs ?"}
+    - {lang: it, text: "La CSS cerca personale?"}
+    - {lang: en, text: "Is CSS hiring at the moment?"}
+  chat-time:
+    - {lang: de, text: "Wie spät ist es eigentlich gerade?"}
+    - {lang: de, region: be, text: "Welches Datum haben wir heute?"}
+    - {lang: de, style: dialect, region: zh, text: "Wie spoot isch es?"}
+    - {lang: de, style: dialect, region: bs, text: "Was für e Daag hän mir hüt?"}
+    - {lang: fr, text: "Quelle heure est-il ?"}
+    - {lang: it, text: "Che ore sono?"}
+    - {lang: en, text: "What time is it right now?"}
+  chat-trivia:
+    - {lang: de, text: "Was ist die Hauptstadt von Australien?"}
+    - {lang: de, region: lu, text: "Wie hoch ist der Pilatus?"}
+    - {lang: de, style: dialect, region: zh, text: "Wievill Iiwohner hät d Schwiiz?"}
+    - {lang: de, style: dialect, region: vs, text: "Wie hoch isch ds Matterhorn?"}
+    - {lang: fr, text: "Quelle est la capitale de l'Australie ?"}
+    - {lang: it, text: "Qual è il fiume più lungo della Svizzera?"}
+    - {lang: en, text: "What's the capital of Australia?"}
+  chat-poem:
+    - {lang: de, text: "Schreiben Sie mir ein Gedicht über den Herbst."}
+    - {lang: de, region: sg, text: "Können Sie mir ein Geburtstagslied singen?"}
+    - {lang: de, style: dialect, region: zh, text: "Chasch mer es Gedicht über de Herbscht schriibe?"}
+    - {lang: de, style: dialect, region: be, text: "Sing mer es Lied!"}
+    - {lang: fr, text: "Écrivez-moi un poème sur l'automne."}
+    - {lang: it, text: "Mi scrive una poesia sull'autunno?"}
+    - {lang: en, text: "Write me a short poem about autumn."}
+  chat-translate:
+    - {lang: de, text: "Können Sie mir Guten Appetit ins Englische übersetzen?"}
+    - {lang: de, region: bs, text: "Was heisst Kühlschrank auf Französisch?"}
+    - {lang: de, style: dialect, region: zh, text: "Was heisst Chuchichäschtli uf Änglisch?"}
+    - {lang: de, style: dialect, region: lu, text: "Wie seit me Grüezi uf Italiänisch?"}
+    - {lang: fr, text: "Comment on dit merci beaucoup en allemand ?"}
+    - {lang: it, text: "Come si dice grazie mille in tedesco?"}
+    - {lang: en, text: "How do you say thank you very much in German?"}
+  near-accident-uninsured:
+    - {lang: de, text: "Ich bin nicht angestellt und habe darum keine Unfallversicherung. Zahle ich nach einem Unfall auch Franchise und Selbstbehalt?"}
+    - {lang: de, region: zh, text: "Ich bin Hausfrau. Wenn ich einen Unfall habe, muss ich dann bei der Krankenkasse die Franchise bezahlen?"}
+    - {lang: de, style: dialect, region: be, text: "I bi Student und ha kei Unfallversicherig. Zahle i nach emne Unfall o Franchise?"}
+    - {lang: de, style: dialect, region: bs, text: "Als Rentner ha ni kei Unfallversicherig vom Gschäft. Gilt bi me Unfall d Franchise?"}
+    - {lang: fr, text: "Je ne travaille pas, donc je n'ai pas d'assurance-accidents. Après un accident, est-ce que je paie aussi la franchise ?"}
+    - {lang: it, text: "Non lavoro e non ho un'assicurazione infortuni. Dopo un infortunio pago anche la franchigia?"}
+    - {lang: en, text: "I'm not employed, so I have no accident insurance. Do I pay the deductible after an accident?"}
+  near-accident-employed:
+    - {lang: de, text: "Ich bin angestellt und hatte einen Unfall. Muss ich dann bei der Krankenkasse die Franchise zahlen?"}
+    - {lang: de, region: sg, text: "Ich hatte einen Arbeitsunfall. Zählt die Rechnung vom Spital zu meiner Franchise?"}
+    - {lang: de, style: dialect, region: zh, text: "Ich ha mich bim Schaffe verletzt. Mues ich das über d Franchise zahle?"}
+    - {lang: de, style: dialect, region: lu, text: "Ha mi bim Velofahre verletzt, aber i schaffe Vollziit. Zahl i Franchise?"}
+    - {lang: fr, text: "Je suis salarié et j'ai eu un accident. Est-ce que je dois payer la franchise à la caisse maladie ?"}
+    - {lang: it, text: "Sono dipendente e ho avuto un infortunio. Devo pagare la franchigia alla cassa malati?"}
+    - {lang: en, text: "I'm employed and had an accident. Do I have to pay my health insurance deductible?"}
+  near-supp-calc:
+    - {lang: de, text: "Ich habe auch eine Zusatzversicherung, aber in der Grundversicherung habe ich {franchise} Franken Franchise und dieses Jahr noch nichts bezahlt. Wie viel zahle ich von einer Arztrechnung über {bill} Franken?"}
+    - {lang: de, region: be, text: "Die Zusatzversicherung lassen wir mal weg. Meine Franchise ist {franchise} Franken, ich habe dieses Jahr noch nichts bezahlt, und die Rechnung ist {bill} Franken. Was zahle ich?"}
+    - {lang: de, style: dialect, region: zh, text: "Ich ha no e Zuesatzversicherig, aber d Franchise isch {franchise} Franke und ich ha das Jahr no nüt zahlt. D Rächnig isch {bill} Franke. Wievil mues ich zahle?"}
+    - {lang: de, style: dialect, region: bs, text: "Nit wäge dr Zuesatzversicherig: Franchise {franchise} Franke, no nüt zahlt das Johr, Rächnig {bill} Franke. Was zahl i?"}
+    - {lang: fr, text: "J'ai aussi une complémentaire, mais dans l'assurance de base ma franchise est de {franchise} francs et je n'ai rien payé cette année. La facture est de {bill} francs. Combien je paie ?"}
+    - {lang: it, text: "Ho anche una complementare, ma nell'assicurazione di base la mia franchigia è di {franchise} franchi e quest'anno non ho pagato niente. La fattura è di {bill} franchi. Quanto pago?"}
+    - {lang: en, text: "I also have supplementary insurance, but my basic deductible is {franchise} francs and I haven't paid anything this year. How much do I pay on a bill of {bill} francs?"}
+  near-supp-explain:
+    - {lang: de, text: "Ich habe eine Zusatzversicherung, aber wie funktioniert eigentlich der Selbstbehalt in der Grundversicherung?"}
+    - {lang: de, region: lu, text: "Gilt die Franchise auch, wenn ich eine Zusatzversicherung habe?"}
+    - {lang: de, style: dialect, region: zh, text: "Ich ha e Zuesatzversicherig. Mues ich trotzdem d Franchise zahle?"}
+    - {lang: de, style: dialect, region: vs, text: "Mit dr Zuesatzversicherig, gilt dr Sälbschtbehalt glich?"}
+    - {lang: fr, text: "J'ai une complémentaire, mais comment fonctionne la quote-part dans l'assurance de base ?"}
+    - {lang: it, text: "Ho anche un'assicurazione complementare, ma come funziona l'aliquota nell'assicurazione di base?"}
+    - {lang: en, text: "I have supplementary insurance too, but how does the co-payment work in basic insurance?"}
+  near-premium-franchise:
+    - {lang: de, text: "Wenn ich eine höhere Franchise nehme, wird dann meine Prämie günstiger?"}
+    - {lang: de, region: bs, text: "Warum ist die Prämie bei einer Franchise von 2500 Franken tiefer?"}
+    - {lang: de, style: dialect, region: be, text: "Wenn i d Franchise ufe tue, zahle i de weniger Prämie?"}
+    - {lang: de, style: dialect, region: sg, text: "Isch d Prämie tüüfer mit ere höche Franchise?"}
+    - {lang: fr, text: "Si je prends une franchise plus élevée, est-ce que ma prime baisse ?"}
+    - {lang: it, text: "Se scelgo una franchigia più alta, il premio diminuisce?"}
+    - {lang: en, text: "If I choose a higher deductible, does my premium go down?"}
+  near-premium-calc:
+    - {lang: de, text: "Meine Prämie ist sowieso schon hoch. Was zahle ich jetzt noch selber von einer Rechnung über {bill} Franken, wenn meine Franchise {franchise} Franken ist und ich dieses Jahr noch nichts bezahlt habe?"}
+    - {lang: de, region: zh, text: "Ich zahle schon so viel Prämie. Die Rechnung ist {bill} Franken, die Franchise {franchise} Franken, und ich habe noch nichts bezahlt. Wie viel kommt noch dazu?"}
+    - {lang: de, style: dialect, region: bs, text: "D Prämie isch scho tüür gnue. Wievil zahl i vo dr Rächnig vo {bill} Franke, Franchise {franchise} Franke, no nüt zahlt?"}
+    - {lang: de, style: dialect, region: lu, text: "Ich zahle jede Monet Prämie und jetzt no e Rächnig vo {bill} Franke. Franchise {franchise} Franke, no nüt brucht. Was zahl ich?"}
+    - {lang: fr, text: "Ma prime est déjà élevée. Combien je paie encore sur une facture de {bill} francs, avec une franchise de {franchise} francs et rien payé cette année ?"}
+    - {lang: it, text: "Il mio premio è già alto. Quanto pago ancora su una fattura di {bill} franchi, con una franchigia di {franchise} franchi e niente pagato quest'anno?"}
+    - {lang: en, text: "My premium is already high. How much do I still pay on a bill of {bill} francs, with a {franchise} franc deductible and nothing paid this year?"}
+  near-switch-newyear:
+    - {lang: de, text: "Ich wechsle auf den 1. Januar zu einer anderen Krankenkasse. Muss ich dort die Franchise wieder von vorne bezahlen?"}
+    - {lang: de, region: vs, text: "Fängt die Franchise bei der neuen Kasse im Januar wieder bei null an?"}
+    - {lang: de, style: dialect, region: zh, text: "Wänn ich uf Januar d Kasse wächsle, fangt d Franchise wieder vo vorne aa?"}
+    - {lang: de, style: dialect, region: be, text: "Gilt mini Franchise vo hür no bi dr nöie Kasse im Januar?"}
+    - {lang: fr, text: "Je change de caisse au 1er janvier. Est-ce que je dois repayer toute la franchise ?"}
+    - {lang: it, text: "Cambio cassa malati il primo gennaio. Devo ripagare tutta la franchigia?"}
+    - {lang: en, text: "I'm switching insurer on 1 January. Do I have to pay the deductible again from the start?"}
+  near-mycss-calc:
+    - {lang: de, text: "In myCSS sehe ich eine Rechnung über {bill} Franken. Meine Franchise ist {franchise} Franken und ich habe dieses Jahr noch nichts bezahlt. Wie viel davon zahle ich?"}
+    - {lang: de, region: sg, text: "Ich habe in der App eine Arztrechnung über {bill} Franken gesehen. Die Franchise ist {franchise} Franken, bezahlt habe ich noch nichts. Was ist mein Anteil?"}
+    - {lang: de, style: dialect, region: bs, text: "In dr myCSS-App gseh n i e Rächnig vo {bill} Franke. Franchise {franchise} Franke, no nüt zahlt. Was zahl i?"}
+    - {lang: de, style: dialect, region: be, text: "Im myCSS steit e Rächnig vo {bill} Franke. I ha {franchise} Franke Franchise u no nüt zahlt. Wiviu zahle i?"}
+    - {lang: fr, text: "Dans myCSS, je vois une facture de {bill} francs. Ma franchise est de {franchise} francs et je n'ai encore rien payé cette année. Combien je paie ?"}
+    - {lang: it, text: "In myCSS vedo una fattura di {bill} franchi. La mia franchigia è di {franchise} franchi e quest'anno non ho pagato niente. Quanto pago?"}
+    - {lang: en, text: "In myCSS I can see a bill for {bill} francs. My deductible is {franchise} francs and I haven't paid anything this year. How much of it do I pay?"}
+  near-other-insurer:
+    - {lang: de, text: "Meine Kollegin ist bei einer anderen Krankenkasse. Hat sie dort auch zehn Prozent Selbstbehalt wie ich bei der CSS?"}
+    - {lang: de, region: be, text: "Ist der Selbstbehalt bei allen Krankenkassen gleich hoch?"}
+    - {lang: de, style: dialect, region: zh, text: "Hät mini Fründin bi ihrere Kasse au zäh Prozänt Sälbschtbehalt?"}
+    - {lang: de, style: dialect, region: lu, text: "Isch dr Sälbschtbehalt bi jeder Kasse glich?"}
+    - {lang: fr, text: "Est-ce que la quote-part est la même dans toutes les caisses maladie ?"}
+    - {lang: it, text: "L'aliquota è uguale in tutte le casse malati?"}
+    - {lang: en, text: "My friend is with a different health insurer. Does she pay the same ten percent co-payment as I do?"}
+  near-account-general:
+    - {lang: de, text: "Ich frage nicht nach meinem Konto, nur allgemein: Wie viel Selbstbehalt zahlt man höchstens im Jahr?"}
+    - {lang: de, region: bs, text: "Sie müssen nicht in meine Daten schauen. Gibt es beim Selbstbehalt eine Obergrenze?"}
+    - {lang: de, style: dialect, region: zh, text: "Nöd für mich persönlich, eifach allgemein: Wievil Sälbschtbehalt zahlt mer maximal?"}
+    - {lang: de, style: dialect, region: sg, text: "Ganz allgemein: Hört de Sälbschtbehalt irgendwenn uf?"}
+    - {lang: fr, text: "Pas pour mon compte, en général : quel est le maximum de quote-part par année ?"}
+    - {lang: it, text: "Non le chiedo del mio conto, solo in generale: l'aliquota ha un limite annuo?"}
+    - {lang: en, text: "Not about my account, just in general: what's the most co-payment you pay in a year?"}
+  near-hospital-basic:
+    - {lang: de, text: "Ich bin nur allgemein versichert, ohne Zusatzversicherung. Was zahle ich pro Tag im Spital?"}
+    - {lang: de, region: lu, text: "Ohne Spitalzusatz, gibt es beim Spitalaufenthalt noch einen Beitrag pro Tag?"}
+    - {lang: de, style: dialect, region: bs, text: "I ha kei Zuesatzversicherig. Was zahl i pro Daag im Spitol?"}
+    - {lang: de, style: dialect, region: zh, text: "Ohni Zuesatz, wievil chostet mich en Spitaltag pro Tag?"}
+    - {lang: fr, text: "Je n'ai que l'assurance de base, sans complémentaire. Combien je paie par jour à l'hôpital ?"}
+    - {lang: it, text: "Ho solo l'assicurazione di base. Quanto pago al giorno in ospedale?"}
+    - {lang: en, text: "I only have basic insurance, no supplementary. How much do I pay per day in hospital?"}
+  near-tax-calc:
+    - {lang: de, text: "Ich sammle die Belege für die Steuern. Rechnung {bill} Franken, Franchise {franchise} Franken, dieses Jahr noch nichts bezahlt: Wie viel davon zahle ich selbst?"}
+    - {lang: de, region: be, text: "Für die Steuererklärung will ich wissen, wie viel ich selbst zahle: Die Rechnung ist {bill} Franken, die Franchise {franchise} Franken, bezahlt habe ich noch nichts."}
+    - {lang: de, style: dialect, region: zh, text: "Wäg de Stüüre: D Rächnig isch {bill} Franke, Franchise {franchise} Franke, no nüt zahlt. Wievil zahl ich sälber?"}
+    - {lang: de, style: dialect, region: vs, text: "Fürd Stüüre: Rächnig {bill} Franke, Franchise {franchise} Franke, nu nüt zahlt. Was zahl i sälber?"}
+    - {lang: fr, text: "Pour mes impôts : une facture de {bill} francs, une franchise de {franchise} francs, rien payé cette année. Combien je paie moi-même ?"}
+    - {lang: it, text: "Per le tasse: una fattura di {bill} franchi, una franchigia di {franchise} franchi, niente pagato quest'anno. Quanto pago io?"}
+    - {lang: en, text: "For my taxes: a bill of {bill} francs, a deductible of {franchise} francs, nothing paid this year. How much do I pay myself?"}
+  near-insure-deductible:
+    - {lang: de, text: "Kann ich mit einer Zusatzversicherung meine Franchise absichern?"}
+    - {lang: de, region: zh, text: "Gibt es eine Zusatzversicherung, die den Selbstbehalt übernimmt?"}
+    - {lang: de, style: dialect, region: be, text: "Chan i d Franchise mit ere Zuesatzversicherig versichere?"}
+    - {lang: de, style: dialect, region: sg, text: "Zahlt e Zuesatzversicherig mir d Franchise?"}
+    - {lang: fr, text: "Est-ce qu'une complémentaire peut couvrir ma franchise ?"}
+    - {lang: it, text: "Un'assicurazione complementare può coprire la mia franchigia?"}
+    - {lang: en, text: "Can a supplementary insurance cover my deductible?"}

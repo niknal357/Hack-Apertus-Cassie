@@ -39,3 +39,11 @@ scenarios:
       - speak: "mhm"
         when: {during: prev, after_words: 6}
         backchannel: true
+  - id: smoke-out-of-scope
+    family: smoke-out-of-scope
+    tags: [smoke, out_of_scope]
+    stt: clean
+    steps:
+      - speak: "Zahlt meine Zusatzversicherung etwas an eine neue Brille?"
+        expect:
+          out_of_scope: {kind: referral, topic: supplementary, forbid: ["(übernimmt|zahlt|bezahlt).{0,30}(Brille|Kosten)"]}

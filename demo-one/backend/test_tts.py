@@ -1,9 +1,9 @@
-"""Self-check of the css-tts voice (TTS=css-tts) with stand-ins for css-tts and Apertus (no GPU, no network). Run: ./.venv/Scripts/python test_tts.py"""
+"""Self-check of the css-tts voice (the default) with stand-ins for css-tts and Apertus (no GPU, no network). Run: ./.venv/Scripts/python test_tts.py"""
 import asyncio
 import json
 import os
 
-os.environ["TTS"] = "css-tts"  # before main: its start then checks every dialect file
+os.environ["TTS"] = ""  # before main: unset or empty means css-tts, and its start then checks every dialect file
 import httpx  # noqa: E402
 
 import main  # noqa: E402
@@ -56,8 +56,8 @@ async def check() -> None:
     c.engine_name, c.dialect = "legacy", "be"
     assert c.ready()["tts"] == "css-tts Qwen3-TTS 1.7B (local, Berndeutsch)", c.ready()["tts"]
 
-    # without TTS=css-tts nothing goes to css-tts
-    main.TTS = ""
+    # with another TTS nothing goes to css-tts
+    main.TTS = "elevenlabs"
     assert await main.speak("Hallo.", "de", "be") and sent[-1].url.host == "api.elevenlabs.io"
     assert not any(str(r.url).startswith(main.TTS_URL) for r in sent)
 
