@@ -1,7 +1,8 @@
 """Piper SwissDial dialect voices (HF d41k4n/piper-swissdial, CC-BY-NC-4.0).
 
 Voices are downloaded on first use to ``~/apertus-data/voices/hf/`` and loaded lazily per
-dialect. ``VOICE_OFFLINE=1`` never downloads: a missing voice fails at once with a clear error. Output is mono 16-bit PCM at the voice's sample rate (22050 Hz for the medium voices).
+dialect. ``VOICE_OFFLINE=1`` never downloads: a missing voice fails at once with a clear error.
+Output is mono 16-bit PCM at the voice's sample rate (22050 Hz for the medium voices).
 """
 
 from __future__ import annotations
