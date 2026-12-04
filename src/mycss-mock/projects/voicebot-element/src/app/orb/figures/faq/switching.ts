@@ -5,12 +5,12 @@ const juneEnd = localized('30. Juni', '30 juin', '30 giu.', '30 Jun');
 const julyStart = localized('1. Juli', '1er juil.', '1° lug.', '1 Jul');
 const octoberEnd = localized('31. Okt.', '31 oct.', '31 ott.', '31 Oct');
 const novemberEnd = localized('30. Nov.', '30 nov.', '30 nov.', '30 Nov');
-const decemberEnd = localized('Ende Dez.', 'Fin déc.', 'Fine dic.', 'End Dec');
+const decemberEnd = localized('31. Dez.', '31 déc.', '31 dic.', '31 Dec');
 const januaryStart = localized('1. Jan.', '1er janv.', '1° gen.', '1 Jan');
 
 const currentInsurer = localized('Alte Kasse', 'Ancienne caisse', 'Vecchia cassa', 'Old insurer');
 const newInsurer = localized('Neue Kasse', 'Nouvelle caisse', 'Nuova cassa', 'New insurer');
-const gp = localized('Hausarzt', 'Médecin traitant', 'Medico di base', 'GP');
+const gp = localized('Hausarzt', 'Médecin de famille', 'Medico di famiglia', 'GP');
 const telmed = localized('Telmed', 'Télémédecine', 'Telemedicina', 'Telemedicine');
 const basic = localized(
   'Grundversicherung',
@@ -38,7 +38,7 @@ function annualSwitch(l: ExampleLocale): StoryStep[] {
         highlight: 0,
         caption: localized(
           'Für den Jahreswechsel muss die Kündigung bis 30. November bei der alten Kasse sein.',
-          'Pour changer en janvier, votre caisse doit recevoir le congé le 30 novembre au plus tard.',
+          'Pour changer en janvier, la caisse doit recevoir votre résiliation d’ici au 30 novembre.',
           'Per cambiare a gennaio, la vecchia cassa deve ricevere la disdetta entro il 30 novembre.',
           'To switch at the new year, your current insurer must receive notice by 30 November.',
         )[l],
@@ -60,10 +60,10 @@ function annualSwitch(l: ExampleLocale): StoryStep[] {
           },
         ],
         caption: localized(
-          'Melden Sie sich auch bei der neuen Kasse an. Sie bestätigt die Deckung der alten Kasse.',
-          'Affiliez-vous aussi à la nouvelle caisse. Elle confirme la couverture à l’ancienne.',
-          'Si iscriva anche alla nuova cassa, che conferma la copertura alla vecchia.',
-          'Enrol with the new insurer too. It confirms your cover to your current insurer.',
+          'Melden Sie sich bei der neuen Kasse an. Sie bestätigt der alten die lückenlose Deckung.',
+          'Affiliez-vous à la nouvelle caisse. Elle confirme à l’ancienne que la couverture continue.',
+          'Si iscriva alla nuova cassa. Questa conferma alla vecchia la continuità della copertura.',
+          'Enrol with your new insurer. It tells your current insurer your cover will continue.',
         )[l],
       },
     },
@@ -81,6 +81,20 @@ function annualSwitch(l: ExampleLocale): StoryStep[] {
         )[l],
       },
     },
+    {
+      seconds: 6,
+      cue: {
+        kind: 'timeline',
+        points: [marchEnd[l], julyStart[l]],
+        highlight: 1,
+        caption: localized(
+          'Standardmodell, CHF 300 Franchise (Kinder CHF 0)? Bis 31. März kündigen für den 1. Juli.',
+          'Modèle standard, franchise de CHF 300 (enfants CHF 0) ? Résiliez d’ici au 31 mars.',
+          'Modello standard, franchigia di CHF 300 (bambini CHF 0)? Per luglio disdica entro marzo.',
+          'Standard model, CHF 300 deductible (children CHF 0)? Give notice by 31 March for 1 July.',
+        )[l],
+      },
+    },
   ];
 }
 
@@ -90,14 +104,14 @@ function midyearSwitch(l: ExampleLocale): StoryStep[] {
     {
       seconds: 6,
       cue: {
-        kind: 'icon',
-        name: 'doctor',
-        mark: 'yes',
+        kind: 'timeline',
+        points,
+        highlight: 2,
         caption: localized(
-          'Im Standardmodell mit freier Arztwahl ist ein Wechsel auf Ende Juni möglich.',
-          'Le modèle standard avec libre choix du médecin permet de changer de caisse fin juin.',
-          'Nel modello standard con libera scelta del medico si può cambiare cassa a fine giugno.',
-          'With the standard model and free choice of doctor, you can switch at the end of June.',
+          'Der Wechsel auf den 1. Juli ist im Standardmodell mit freier Arztwahl möglich.',
+          'Le modèle standard avec libre choix du médecin permet de changer de caisse le 1er juillet.',
+          'Con il modello standard e la libera scelta del medico può cambiare cassa il 1° luglio.',
+          'You can switch on 1 July if you have the standard model with free choice of doctor.',
         )[l],
       },
     },
@@ -112,16 +126,16 @@ function midyearSwitch(l: ExampleLocale): StoryStep[] {
             amount: 'CHF 300',
           },
           {
-            icon: 'family',
+            icon: 'person',
             label: localized('Kinder', 'Enfants', 'Bambini', 'Children')[l],
             amount: 'CHF 0',
           },
         ],
         caption: localized(
-          'Nötig ist die ordentliche Franchise von CHF 300 für Erwachsene oder CHF 0 für Kinder.',
-          'Il faut la franchise ordinaire de CHF 300 pour un adulte ou de CHF 0 pour un enfant.',
-          'Serve anche la franchigia ordinaria di CHF 300 per gli adulti o CHF 0 per i bambini.',
-          'You also need the standard deductible of CHF 300 for adults or CHF 0 for children.',
+          'Nötig sind eine Police ohne Bonus und die ordentliche Franchise (CHF 300, Kinder CHF 0).',
+          'Il faut une police sans bonus et la franchise ordinaire de CHF 300 (enfants : CHF 0).',
+          'Servono una polizza senza bonus e la franchigia ordinaria di CHF 300 (bambini CHF 0).',
+          'You need a policy without a bonus and the ordinary deductible of CHF 300 (children CHF 0).',
         )[l],
       },
     },
@@ -163,8 +177,8 @@ function sameBenefits(l: ExampleLocale): StoryStep[] {
       cue: {
         kind: 'row',
         items: [
-          { icon: 'insurance', label: currentInsurer[l], mark: 'yes' },
-          { icon: 'insurance', label: newInsurer[l], mark: 'yes' },
+          { icon: 'insurance', label: currentInsurer[l] },
+          { icon: 'insurance', label: newInsurer[l] },
         ],
         caption: localized(
           'Jede Grundversicherung deckt dieselben gesetzlich vorgeschriebenen Leistungen.',
@@ -179,6 +193,7 @@ function sameBenefits(l: ExampleLocale): StoryStep[] {
       cue: {
         kind: 'icon',
         name: 'wallet',
+        mark: 'question',
         caption: localized(
           'Die Prämie kann sich beim Kassenwechsel ändern. Vergleichen Sie sie auf Priminfo.',
           'La prime peut changer d’une caisse à l’autre. Comparez les primes sur Priminfo.',
@@ -190,16 +205,14 @@ function sameBenefits(l: ExampleLocale): StoryStep[] {
     {
       seconds: 6,
       cue: {
-        kind: 'row',
-        items: [
-          { icon: 'doctor', label: gp[l] },
-          { icon: 'phone', label: telmed[l] },
-        ],
+        kind: 'layers',
+        layers: [basic[l], supplementary[l]],
+        highlight: 1,
         caption: localized(
-          'Je nach Modell gehen Sie zuerst zur Hausarztpraxis oder rufen die Telemedizin an.',
-          'Selon le modèle, contactez d’abord votre médecin de famille ou la télémédecine.',
-          'A seconda del modello, si rivolga prima al medico di famiglia o alla telemedicina.',
-          'Depending on the model, your first contact may be your GP or a telemedicine service.',
+          'Die Zusatzversicherung können Sie als eigenen Vertrag bei der alten Kasse behalten.',
+          'La complémentaire est un contrat distinct. Vous pouvez la garder à l’ancienne caisse.',
+          'La complementare è un contratto separato. Può mantenerla presso la vecchia cassa.',
+          'Supplementary cover is a separate policy. You can keep it with your current insurer.',
         )[l],
       },
     },
@@ -213,7 +226,6 @@ function openAdmission(l: ExampleLocale): StoryStep[] {
       cue: {
         kind: 'icon',
         name: 'insurance',
-        mark: 'yes',
         caption: localized(
           'Jede Kasse, die am Wohnort Grundversicherungen anbietet, muss Sie aufnehmen.',
           'Toute caisse qui propose l’assurance de base à votre domicile doit vous accepter.',
@@ -227,8 +239,12 @@ function openAdmission(l: ExampleLocale): StoryStep[] {
       cue: {
         kind: 'row',
         items: [
-          { icon: 'person', label: localized('Alter', 'Âge', 'Età', 'Age')[l] },
-          { icon: 'health', label: localized('Gesundheit', 'Santé', 'Salute', 'Health')[l] },
+          { icon: 'person', label: localized('Alter', 'Âge', 'Età', 'Age')[l], mark: 'yes' },
+          {
+            icon: 'health',
+            label: localized('Gesundheit', 'Santé', 'Salute', 'Health')[l],
+            mark: 'yes',
+          },
         ],
         caption: localized(
           'Das gilt in jedem Alter, auch bei bestehender Krankheit und ohne Gesundheitsprüfung.',
@@ -291,16 +307,30 @@ function cancelBasic(l: ExampleLocale): StoryStep[] {
     {
       seconds: 6,
       cue: {
+        kind: 'icon',
+        name: 'calendar',
+        caption: localized(
+          'Fällt die Frist auf ein Wochenende oder einen Feiertag, zählt der letzte Arbeitstag davor.',
+          'Si le délai tombe un week-end ou un jour férié, le jour ouvrable précédent fait foi.',
+          'Se la scadenza cade nel weekend o in un festivo, vale il giorno lavorativo precedente.',
+          'If the deadline falls on a weekend or public holiday, the previous working day applies.',
+        )[l],
+      },
+    },
+    {
+      seconds: 6,
+      cue: {
         kind: 'row',
         arrows: true,
         items: [
           { icon: 'person', label: you[l] },
-          { icon: 'enrol', label: newInsurer[l] },
+          { icon: 'insurance', label: newInsurer[l] },
         ],
+        arrowLabels: [localized('Anmeldung', 'S’inscrire', 'Iscrizione', 'Enrol')[l]],
         caption: localized(
           'Melden Sie sich gleichzeitig bei der neuen Kasse für die Grundversicherung an.',
           'Affiliez-vous en même temps à la nouvelle caisse pour l’assurance de base.',
-          'Nel frattempo si iscriva alla nuova cassa per l’assicurazione di base.',
+          'Contemporaneamente si iscriva alla nuova cassa per l’assicurazione di base.',
           'Apply for basic insurance with your new insurer at the same time.',
         )[l],
       },
@@ -316,7 +346,7 @@ function cancelBasic(l: ExampleLocale): StoryStep[] {
         ],
         arrowLabels: [localized('Zusage', 'Accord', 'Conferma', 'Confirms')[l]],
         caption: localized(
-          'Sie bleiben gedeckt, bis die neue Kasse der alten die lückenlose Deckung bestätigt.',
+          'Die alte Kasse deckt Sie weiter, bis die neue ihr die lückenlose Deckung bestätigt.',
           'L’ancienne caisse vous couvre jusqu’à ce que la nouvelle lui confirme la prise en charge.',
           'La vecchia cassa la copre finché la nuova le conferma la continuità della copertura.',
           'Your current insurer covers you until the new one confirms there will be no gap.',
@@ -330,7 +360,7 @@ function cancelBasic(l: ExampleLocale): StoryStep[] {
         name: 'bill',
         mark: 'question',
         caption: localized(
-          'Bis Ende November gemahnte Schulden? Für den Januarwechsel bis Ende Dezember begleichen.',
+          'Bis 30. Nov. gemahnte Schulden? Zahlen Sie bis 31. Dez., sonst ist der Wechsel blockiert.',
           'Rappel reçu d’ici fin novembre ? Payez d’ici fin décembre pour changer en janvier.',
           'Sollecito entro fine novembre? Per cambiare a gennaio, paghi entro fine dicembre.',
           'A payment reminder by 30 November? Settle the debt by 31 December to switch in January.',
@@ -372,10 +402,10 @@ function changeModel(l: ExampleLocale): StoryStep[] {
           { icon: 'phone', label: telmed[l] },
         ],
         caption: localized(
-          'Schon im Hausarztmodell? Sie können zum Beispiel am 1. Januar zu Telmed wechseln.',
-          'Du modèle du médecin de famille, vous pouvez passer à la télémédecine le 1er janvier.',
-          'Ha già il modello del medico di famiglia? Può passare alla telemedicina il 1° gennaio.',
-          'Already in a GP model? You can switch to a telemedicine model on 1 January.',
+          'Aus dem Hausarztmodell können Sie nur auf den 1. Januar in ein anderes Modell wechseln.',
+          'On ne peut quitter le modèle du médecin de famille pour un autre modèle qu’au 1er janvier.',
+          'Dal modello del medico di famiglia si può passare a un altro modello solo il 1° gennaio.',
+          'From a GP model, you can switch to a different model only on 1 January.',
         )[l],
       },
     },
@@ -386,10 +416,10 @@ function changeModel(l: ExampleLocale): StoryStep[] {
         points: [novemberEnd[l], januaryStart[l]],
         span: [0, 1],
         caption: localized(
-          'Wollen Sie das Hausarztmodell verlassen, muss Ihr Brief bis 30. November eintreffen.',
-          'Pour quitter ce modèle, votre caisse doit recevoir la demande écrite d’ici au 30 novembre.',
-          'Per uscire dal modello, la domanda scritta deve arrivare alla cassa entro il 30 novembre.',
-          'To leave the GP model, your written request must reach the insurer by 30 November.',
+          'Für diesen Wechsel auf den 1. Januar muss Ihr Brief bis 30. November bei der Kasse sein.',
+          'Pour janvier, la caisse doit recevoir votre demande écrite d’ici au 30 novembre.',
+          'Per il cambio a gennaio la cassa deve ricevere la domanda scritta entro il 30 novembre.',
+          'For this January switch, your written request must reach your insurer by 30 November.',
         )[l],
       },
     },
@@ -434,10 +464,10 @@ function changeDeductible(l: ExampleLocale): StoryStep[] {
         points,
         highlight: 1,
         caption: localized(
-          'Höhere Franchise? Melden Sie sie bis Ende Dezember, am besten schon Mitte Monat.',
-          'Pour l’augmenter, prévenez la caisse avant fin décembre, de préférence dès la mi-décembre.',
-          'Per alzare la franchigia, avvisi la cassa entro fine dicembre, meglio già a metà mese.',
-          'For a higher deductible, tell the insurer by the end of December, ideally by mid-month.',
+          'Höhere Franchise? Schreiben Sie der Kasse bis 31. Dezember, am besten schon Mitte Monat.',
+          'Pour l’augmenter, écrivez d’ici au 31 décembre, de préférence dès la mi-décembre.',
+          'Per alzarla, scriva alla cassa entro il 31 dicembre, meglio già a metà mese.',
+          'For a higher deductible, write to the insurer by 31 December, ideally by mid-month.',
         )[l],
       },
     },
@@ -446,8 +476,8 @@ function changeDeductible(l: ExampleLocale): StoryStep[] {
       cue: {
         kind: 'row',
         items: [
-          { icon: 'down', label: localized('Prämie', 'Prime', 'Premio', 'Premium')[l] },
           { icon: 'up', label: localized('Franchise', 'Franchise', 'Franchigia', 'Deductible')[l] },
+          { icon: 'down', label: localized('Prämie', 'Prime', 'Premio', 'Premium')[l] },
         ],
         caption: localized(
           'Eine höhere Franchise senkt die Prämie. Bei Krankheit zahlen Sie zuerst mehr selbst.',
@@ -488,6 +518,20 @@ function keepSupplementary(l: ExampleLocale): StoryStep[] {
           'La complémentaire a son propre contrat. Vous pouvez la garder auprès de l’ancienne caisse.',
           'La complementare è un contratto separato e può restare presso la vecchia cassa.',
           'Supplementary cover is a separate contract. You can keep it with your current insurer.',
+        )[l],
+      },
+    },
+    {
+      seconds: 6,
+      cue: {
+        kind: 'icon',
+        name: 'shield',
+        mark: 'yes',
+        caption: localized(
+          'Die alte Kasse darf Ihre Zusatzversicherung wegen des Wechsels nicht kündigen.',
+          'Votre ancienne caisse ne peut pas résilier la complémentaire à cause de ce changement.',
+          'La vecchia cassa non può disdire la complementare a causa di questo cambio.',
+          'Your insurer cannot cancel your supplementary policy because you switch basic cover.',
         )[l],
       },
     },
@@ -546,15 +590,15 @@ function cancelSupplementary(l: ExampleLocale): StoryStep[] {
       cue: {
         kind: 'timeline',
         points: [
-          localized('3 Monate', '3 mois', '3 mesi', '3 months')[l],
+          localized('Brief', 'Lettre', 'Lettera', 'Notice')[l],
           localized('Ende', 'Fin', 'Fine', 'Year end')[l],
         ],
         span: [0, 1],
         caption: localized(
-          'Ab dem 3. Jahr können Sie mit 3 Monaten Frist auf Ende des Versicherungsjahres kündigen.',
-          'Dès la 3e année, un préavis de 3 mois suffit pour résilier en fin d’année d’assurance.',
-          'Dal 3° anno può disdire a fine anno assicurativo con 3 mesi di preavviso.',
-          'From the end of policy year 3, you can cancel at a policy year end with 3 months’ notice.',
+          'Kündigen können Sie mit 3 Monaten Frist auf Ende des 3. und jedes weiteren Vertragsjahres.',
+          'Avec 3 mois de préavis, résiliez en fin d’année d’assurance dès la 3e année.',
+          'Può disdire con 3 mesi di preavviso alla fine del 3° anno di polizza o di uno successivo.',
+          'You can cancel at the end of policy year 3 or any later policy year with 3 months’ notice.',
         )[l],
       },
     },
@@ -562,7 +606,7 @@ function cancelSupplementary(l: ExampleLocale): StoryStep[] {
       seconds: 6,
       cue: {
         kind: 'icon',
-        name: 'approval',
+        name: 'document',
         mark: 'yes',
         caption: localized(
           'Möchten Sie Ersatz? Warten Sie vor der Kündigung auf die schriftliche Aufnahmebestätigung.',
@@ -611,47 +655,13 @@ function lateNotice(l: ExampleLocale): StoryStep[] {
     {
       seconds: 6,
       cue: {
-        kind: 'row',
-        items: [
-          { icon: 'letter', label: localized('Brief', 'Courrier', 'Lettera', 'Letter')[l] },
-          { icon: 'app', label: localized('Kundenportal', 'Portail', 'Portale', 'Portal')[l] },
-        ],
-        caption: localized(
-          'Wann kam die Mitteilung an? Späteres Öffnen im Portal verlängert die Frist nicht.',
-          'Quand l’avis est-il arrivé ? L’ouvrir plus tard sur le portail ne prolonge pas le délai.',
-          'Quando è arrivato l’avviso? Aprirlo dopo nel portale non prolunga il termine.',
-          'Check when it arrived. Opening a timely portal notice later does not extend your deadline.',
-        )[l],
-      },
-    },
-    {
-      seconds: 6,
-      cue: {
         kind: 'icon',
         name: 'letter',
         caption: localized(
-          'Bei verspäteter Mitteilung muss Ihre Kündigung innert eines Monats nach Erhalt eintreffen.',
-          'Si l’avis est tardif, votre caisse doit recevoir le congé dans le mois suivant cet avis.',
-          'Se l’avviso è tardivo, la disdetta deve arrivare alla cassa entro un mese dal ricevimento.',
-          'If it arrived late, the insurer must get your cancellation within a month of receipt.',
-        )[l],
-      },
-    },
-    {
-      seconds: 6,
-      cue: {
-        kind: 'timeline',
-        points: [
-          localized('2. Feb.', '2 févr.', '2 feb.', '2 Feb')[l],
-          localized('18. Feb.', '18 févr.', '18 feb.', '18 Feb')[l],
-          localized('31. März', '31 mars', '31 mar.', '31 Mar')[l],
-        ],
-        highlight: 2,
-        caption: localized(
-          'Beispiel: Prämie am 2. Feb. mitgeteilt, Kündigung am 18. Feb. erhalten, Ende am 31. März.',
-          'Exemple : avis le 2 février, résiliation reçue le 18 février, fin du contrat le 31 mars.',
-          'Esempio: avviso il 2 febbraio, disdetta ricevuta il 18, fine contratto il 31 marzo.',
-          'Example: premium notice on 2 Feb, cancellation received on 18 Feb, policy ends on 31 Mar.',
+          'Zu spät erhalten? Kündigen Sie sofort schriftlich und nennen Sie das Empfangsdatum.',
+          'Avis reçu après le 31 octobre ? Résiliez vite par écrit en précisant la date de réception.',
+          'Avviso dopo il 31 ottobre? Disdica subito per iscritto indicando la data di ricezione.',
+          'If it arrived after 31 October, give written notice promptly and say when it arrived.',
         )[l],
       },
     },
@@ -669,6 +679,19 @@ function lateNotice(l: ExampleLocale): StoryStep[] {
           'Gardez la preuve de réception et demandez la date du changement par écrit.',
           'Conservi la prova della consegna e chieda conferma scritta della data del cambio.',
           'Keep proof of delivery and ask your insurer to confirm your switch date in writing.',
+        )[l],
+      },
+    },
+    {
+      seconds: 6,
+      cue: {
+        kind: 'icon',
+        name: 'chat',
+        caption: localized(
+          'Bei Streit über den Wechseltermin vermittelt die Ombudsstelle Krankenversicherung.',
+          'En cas de litige sur la date, contactez l’Office de médiation de l’assurance-maladie.',
+          'In caso di disaccordo sulla data, si rivolga all’Ombudsman dell’assicurazione malattie.',
+          'If you and the insurer disagree on the date, contact the health insurance ombudsman.',
         )[l],
       },
     },
