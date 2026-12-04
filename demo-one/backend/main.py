@@ -33,6 +33,7 @@ import wave
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
+from functools import partial
 from importlib.util import find_spec
 from pathlib import Path
 from typing import AsyncIterator, Awaitable, Callable, Protocol
@@ -581,17 +582,20 @@ class STTDispatcher:
     def depth(self):
         return len(self.pending)
 
-    async def run(self, owner, final, recognize):
-        future = asyncio.get_running_loop().create_future()
-        item = STTRequest(owner, final, recognize, future)
-        if len(self.active) < self.workers and owner not in self.active:
+    async def run(self, item: STTRequest):
+        if len(self.active) < self.workers and item.owner not in self.active:
             self._start(item)
-        elif self.depth < self.max_queue:
-            self.pending.append(item)
         else:
-            raise STTBusy()
+            if self.depth >= self.max_queue:
+                victim = next((job for job in reversed(self.pending) if not job.final), None) if item.final else None
+                if victim is None:
+                    raise STTBusy()
+                self.pending.remove(victim)
+                if not victim.result.done():
+                    victim.result.set_exception(STTBusy())
+            self.pending.append(item)
         try:
-            return await future
+            return await item.result
         finally:
             # The connection cancels its previous request before submitting newer audio.
             if item in self.pending:
@@ -1545,6 +1549,7 @@ class Connection:
         self.engine: Engine | None = None
         self.snapshot_errors: dict[int, str] = {}
         self.stt_task: asyncio.Task | None = None  # the newest audio's transcription (snapshot or final)
+        self.stt_request: STTRequest | None = None
         self.stt_turn: int | None = None           # the turn stt_task belongs to
         self.inc = IncrementalSTT(transcribe, STT_POOL)  # local STT: decode each piece of a turn once
         self.jobs: set[asyncio.Task] = set()
@@ -1608,7 +1613,12 @@ class Connection:
         t.add_done_callback(self.jobs.discard)
         return t
 
+    def release_request(self, task: asyncio.Task) -> None:
+        if task is self.stt_task:
+            self.stt_request = None
+
     async def drop_stt(self) -> None:
+        self.stt_request = None
         t, self.stt_task = self.stt_task, None
         if t and not t.done():
             t.cancel()
@@ -1635,12 +1645,11 @@ class Connection:
         await self.send(type="error", turn=turn, code=code, message=message)
         await self.send(type="done", turn=turn)
 
-    async def transcribe(self, turn: int, data: str, mime: str, final: bool) -> None:
-        generation = self.inc.generation
+    async def transcribe(self, turn: int, request: STTRequest, final: bool) -> None:
         try:
             if final:
                 await self.send(type="status", turn=turn, step="listen", text=tr(getattr(self.engine, "lang", ""))["s_listen"])
-            text, lang = await STT_QUEUE.run(self, final, lambda: self.recognize(turn, data, mime, final, generation))
+            text, lang = await STT_QUEUE.run(request)
         except Exception as exc:
             code = "busy" if isinstance(exc, STTBusy) else "stt_failed"
             print(f"call {self.call_id}: {code} ({type(exc).__name__})")
@@ -1742,8 +1751,15 @@ class Connection:
                 self.inc.drop()
             self.stt_turn = msg["turn"]
             self.snapshot_errors.pop(self.stt_turn, None)
-            self.stt_task = self.spawn(self.transcribe(self.stt_turn, msg["data"], msg.get("mime", "audio/wav"), final))
+            turn = self.stt_turn
+            recognize = partial(self.recognize, turn, msg["data"], msg.get("mime", "audio/wav"), final, self.inc.generation)
+            request = STTRequest(self, final, recognize, asyncio.get_running_loop().create_future())
+            self.stt_request = request
+            self.stt_task = self.spawn(self.transcribe(turn, request, final))
+            self.stt_task.add_done_callback(self.release_request)
         elif kind == "commit":
+            if self.stt_turn == msg["turn"] and self.stt_request is not None:
+                self.stt_request.final = True  # queue priority only; the engine still receives snapshot, then commit
             self.spawn(self.commit(msg["turn"]))
         elif kind == "resume":
             await self.drop_stt()

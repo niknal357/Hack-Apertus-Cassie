@@ -446,7 +446,7 @@ def test_stt_admission_orders_calls_and_drops_superseded_snapshots():
         async def send(**frame):
             sent.append(frame)
 
-        conns = [main.Connection(None) for _ in range(5)]
+        conns = [main.Connection(None) for _ in range(6)]
         for c in conns:
             c.engine, c.send = StubEngine(send, dialect="be", mode="apertus"), send
 
@@ -462,6 +462,9 @@ def test_stt_admission_orders_calls_and_drops_superseded_snapshots():
             await audio(1, "snapshot", False)
             await audio(2, "final", True)
             assert queue.depth == 2
+            await audio(5, "admitted final", True)  # displaces only the queued snapshot
+            await conns[1].commit(1)
+            assert next(m for m in sent if m.get("turn") == 1)["code"] == "busy"
             await audio(3, "excess final", True)
             assert [m["type"] for m in sent if m.get("turn") == 3] == ["status", "error", "done"]
             assert next(m for m in sent if m["type"] == "error")["code"] == "busy"
@@ -471,7 +474,43 @@ def test_stt_admission_orders_calls_and_drops_superseded_snapshots():
             assert next(m for m in sent if m.get("turn") == 4)["code"] == "busy"
             release.set()
             await asyncio.gather(*(c.stt_task for c in conns))
-        assert decoded == ["running", "final", "snapshot"] and queue.depth == 0
+        assert decoded == ["running", "final", "admitted final"] and queue.depth == 0
+    asyncio.run(asyncio.wait_for(run(), 3))
+
+
+def test_committing_a_snapshot_promotes_only_its_turn():
+    async def run():
+        release = asyncio.Event()
+        decoded = []
+
+        async def stt(audio, mime):
+            decoded.append(audio.decode())
+            await release.wait()
+            return audio.decode(), "de"
+
+        conns = [main.Connection(None) for _ in range(5)]
+        for c in conns:
+            c.send = AsyncMock()
+            c.engine = StubEngine(c.send, dialect="be", mode="apertus")
+
+        async def audio(i, final=False):
+            await conns[i].handle({"type": "audio", "turn": i, "final": final, "data": b64(str(i))})
+            await asyncio.sleep(0)
+
+        with patch.object(main, "STT_QUEUE", main.STTDispatcher(1, 3)), patch.object(main, "stt", stt):
+            await audio(0)
+            await audio(1)
+            await audio(2)
+            await audio(3)
+            await conns[1].handle({"type": "commit", "turn": 99})
+            await conns[2].handle({"type": "commit", "turn": 2})
+            await audio(4, final=True)
+            release.set()
+            await asyncio.gather(*(job for c in conns for job in c.jobs))
+        assert decoded == ["0", "2", "4", "1"]
+        assert conns[3].snapshot_errors == {3: "busy"}
+        assert ("transcript", 2, "2", "de", False) in calls and ("commit", 2) in calls
+
     asyncio.run(asyncio.wait_for(run(), 3))
 
 
