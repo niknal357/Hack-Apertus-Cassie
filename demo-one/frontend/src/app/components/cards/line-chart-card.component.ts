@@ -149,13 +149,27 @@ function niceStep(span: number, count: number): number {
               }
             }
 
-            <!-- the lines: straight segments, the kinks are the message -->
+            <!-- the lines: straight segments, the kinks are the message. pathLength 1 lets the
+                 stylesheet draw each line from left to right when the card arrives. -->
             @for (s of p.series; track $index) {
-              <polyline class="series-line" [class]="s.colorClass" [attr.points]="s.points" />
+              <polyline
+                class="series-line"
+                [class]="s.colorClass"
+                [style.--series-i]="$index"
+                [attr.points]="s.points"
+                pathLength="1"
+              />
             }
             @if (activeIndex() === null) {
               @for (s of p.series; track $index) {
-                <circle class="series-dot" [class]="s.colorClass" [attr.cx]="s.endX" [attr.cy]="s.endY" r="4" />
+                <circle
+                  class="series-dot end-dot"
+                  [class]="s.colorClass"
+                  [style.--series-i]="$index"
+                  [attr.cx]="s.endX"
+                  [attr.cy]="s.endY"
+                  r="4"
+                />
               }
             }
 
@@ -309,6 +323,52 @@ function niceStep(span: number, count: number): number {
         stroke: var(--css-ink-secondary);
         stroke-width: 1;
         stroke-dasharray: 3 3;
+      }
+
+      /*
+       * Arrival, timed from the card's own start (--card-start: styles.scss): the lines draw
+       * themselves from left to right one after the other, each end point lands when its line
+       * is complete, the markers follow last.
+       */
+      .series-line {
+        --line-start: calc(var(--card-start, 0ms) + 260ms + var(--series-i, 0) * 150ms);
+        stroke-dasharray: 1;
+        animation: lineDraw 900ms var(--css-ease-in-out) var(--line-start) both;
+      }
+
+      .end-dot {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: dotLand 420ms var(--css-ease-out) both;
+        animation-delay: calc(var(--card-start, 0ms) + 1080ms + var(--series-i, 0) * 150ms);
+      }
+
+      .marker,
+      .marker-label {
+        animation: markerIn 600ms var(--css-ease-out) both;
+        animation-delay: calc(var(--card-start, 0ms) + 1350ms);
+      }
+
+      @keyframes lineDraw {
+        from {
+          stroke-dashoffset: 1;
+        }
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      @keyframes dotLand {
+        from {
+          opacity: 0;
+          transform: scale(0.2);
+        }
+      }
+
+      @keyframes markerIn {
+        from {
+          opacity: 0;
+        }
       }
 
       .marker-label {

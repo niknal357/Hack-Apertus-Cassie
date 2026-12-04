@@ -11,6 +11,10 @@
   --orb-center: 38%;
   --orb-text-offset: min(31vw, 128px);
   --bar-top: max(12px, env(safe-area-inset-top));
+
+  /* How far the AI notice glides from its place under the orb down to the bottom edge:
+     the rest of the screen below the orb line, minus the text offset and the docked notice. */
+  --notice-travel: calc(62dvh - var(--orb-text-offset) - 46px);
 }
 
 .phone-shell {
@@ -166,9 +170,12 @@
   background: var(--css-action-subtle);
 }
 
-/* Orb: large and centred without cards; small in the top bar, left of the microphone, with cards.
-   z-index 31 lifts it above the start screen (30) so the same orb is visible before and after
-   the start. It never takes pointer events. */
+/* Orb: large and centred without cards. With cards it travels into the top bar, to the left of
+   the engine label (--orb-dock-right is measured in app.ts). The travel is slow and starts and
+   stops gently; the sideways part starts a little later than the upward part, so the path is a
+   soft arc instead of a straight diagonal.
+   z-index 31 lifts the orb above the start screen (30) so the same orb is visible before and
+   after the start. It never takes pointer events. */
 .orb-anchor {
   position: absolute;
   z-index: 31;
@@ -179,19 +186,34 @@
   top: var(--orb-center);
   transform: translate(-50%, -50%);
   transition:
-    top var(--css-duration-slow) var(--css-ease),
-    left var(--css-duration-slow) var(--css-ease),
-    width var(--css-duration-slow) var(--css-ease),
-    height var(--css-duration-slow) var(--css-ease);
+    top var(--css-duration-travel) var(--css-ease-in-out),
+    left var(--css-duration-travel) var(--css-ease-in-out-strong),
+    width var(--css-duration-travel) var(--css-ease-in-out),
+    height var(--css-duration-travel) var(--css-ease-in-out);
 }
 
 .orb-anchor.compact {
   width: 44px;
   height: 44px;
-  /* Right of the wordmark, one mark-height (27 px) of clear space away: 16 px inset + logo
-     + 27 px + half the orb box (22 px). The sphere is drawn smaller than its box. */
-  left: calc(16px + clamp(50px, 14vw, 64px) + 49px);
+  /* The sphere is drawn smaller than its 44 px box, so 2 px between the boxes is enough. */
+  left: calc(100% - var(--orb-dock-right, 196px) - 2px - 22px);
   top: calc(var(--bar-top) + 22px);
+}
+
+/* The orb fades and grows in once, when the page opens */
+.orb-anchor app-voice-orb {
+  animation: orbArrive 1000ms var(--css-ease-out) both;
+}
+
+@keyframes orbArrive {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Stage: all remaining height above the captions and the docked notice */
@@ -212,33 +234,48 @@
   right: 0;
   top: calc(var(--orb-center) + var(--orb-text-offset));
   z-index: 8;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  /* One cell for everything: a line that leaves and the line that arrives overlap and cross-fade
+     instead of pushing each other around. */
+  display: grid;
+  justify-items: center;
+  align-items: start;
   padding: 0 var(--css-screen-inset);
   pointer-events: none;
 }
 
-/* Two-line greeting: a light line and a medium line, as in the assistant mockup */
+.orb-below > * {
+  grid-area: 1 / 1;
+}
+
+/* The line comes back only after the orb has returned from the top bar */
+.below-in {
+  animation: fadeIn var(--css-duration-reveal) var(--css-ease-out) 600ms both;
+}
+
+.below-out {
+  animation: fadeOut var(--css-duration-fast) var(--css-ease) both;
+}
+
+/* The question under the orb, in the medium weight of the assistant mockup */
 .greeting {
   margin: 0;
   color: var(--css-ink);
   font-size: 20px;
-  font-weight: var(--css-weight-light);
+  font-weight: var(--css-weight-medium);
   line-height: 28px;
   letter-spacing: 0.005em;
   text-align: center;
   text-wrap: balance;
-  animation: quietReveal var(--css-duration-slow) var(--css-ease) both;
 }
 
-.greeting span {
-  display: block;
+.greeting-in {
+  animation: riseIn 800ms var(--css-ease-out) 260ms both;
 }
 
-.greeting .greeting-question {
-  font-weight: var(--css-weight-medium);
+/* During the intro the notice is still leaving this place: wait for it */
+.greeting-in.after-notice {
+  animation-duration: 700ms;
+  animation-delay: 400ms;
 }
 
 .nowrap {
@@ -282,12 +319,54 @@
   text-overflow: ellipsis;
 }
 
+/* Lines under the orb swap with a short cross-fade: the old one lifts away, the new one rises in */
+.swap-in {
+  /* The short wait also keeps a state that lasts only a moment from flashing its line */
+  animation: riseIn 420ms var(--css-ease-out) 200ms both;
+}
+
+.swap-out {
+  animation: liftOut var(--css-duration-fast) var(--css-ease) both;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes liftOut {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
 .cards-scroll {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   padding: 4px 16px 56px;
+  /* Cards wait until the orb is on its way out of the middle of the screen */
+  --card-delay: 600ms;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -302,30 +381,30 @@
   display: none;
 }
 
-/* AI notice: one element that sits centred below the orb during the intro and then moves down */
+.cards-out {
+  animation: fadeOut 240ms var(--css-ease) both;
+}
+
+/* AI notice. While the voice reads it, it stands under the orb in the large light type. When the
+   voice reaches its question, that copy glides down, shrinking and fading, and a small copy
+   fades in at the bottom edge where it stays. Two copies instead of one that changes its font
+   size on the way: the text would re-wrap in mid-flight. */
 .legal-notice {
   position: absolute;
   left: 50%;
   z-index: 12;
+  width: calc(100% - 2 * var(--css-screen-inset));
   pointer-events: none;
   text-align: center;
-  animation: quietReveal var(--css-duration) var(--css-ease);
-  transition:
-    top 900ms var(--css-ease),
-    transform 900ms var(--css-ease),
-    width 900ms var(--css-ease),
-    font-size 900ms var(--css-ease),
-    line-height 900ms var(--css-ease),
-    color 900ms var(--css-ease);
+  font-weight: var(--css-weight-light);
 }
 
 .legal-notice.is-centered {
   top: calc(var(--orb-center) + var(--orb-text-offset));
   transform: translate(-50%, 0);
-  width: calc(100% - 2 * var(--css-screen-inset));
+  transform-origin: 50% 0;
   font-size: 20px;
   line-height: 28px;
-  font-weight: var(--css-weight-light);
   color: var(--css-ink);
   text-wrap: balance;
 }
@@ -333,19 +412,62 @@
 .legal-notice.is-docked {
   top: calc(100% - max(10px, env(safe-area-inset-bottom)));
   transform: translate(-50%, -100%);
-  width: calc(100% - 2 * var(--css-screen-inset));
   font-size: 12px;
   line-height: 16.8px;
-  font-weight: var(--css-weight-light);
   color: var(--css-ink-secondary);
 }
 
-@keyframes quietReveal {
+.legal-notice.notice-in {
+  /* Waits until the start screen above it has faded */
+  animation: noticeIn 800ms var(--css-ease-out) 460ms both;
+}
+
+.legal-notice.notice-travel {
+  animation: noticeTravel var(--css-duration-travel) var(--css-ease-in-out) both;
+}
+
+.legal-notice.notice-dock-in {
+  animation: noticeDockIn var(--css-duration-travel) var(--css-ease-in-out) both;
+}
+
+@keyframes noticeIn {
   from {
     opacity: 0;
+    transform: translate(-50%, 10px);
   }
   to {
     opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* 0.6 is the ratio of the small type to the large type (12 px / 20 px) */
+@keyframes noticeTravel {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  50% {
+    opacity: 0.55;
+  }
+  82% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, var(--notice-travel)) scale(0.6);
+  }
+}
+
+@keyframes noticeDockIn {
+  0%,
+  58% {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% - 10px));
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -100%);
   }
 }
 
@@ -372,6 +494,40 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* After the tap the start screen fades away over the orb, which stays where it is */
+.start-overlay.start-leave {
+  pointer-events: none;
+  animation: fadeOut 440ms var(--css-ease) both;
+}
+
+/* The parts of the start screen arrive one after the other when the page opens */
+.start-top,
+.start-logo,
+.start-greeting > span,
+.start-actions {
+  animation: riseIn 800ms var(--css-ease-out) both;
+}
+
+.start-top {
+  animation-delay: 150ms;
+}
+
+.start-logo {
+  animation-delay: 250ms;
+}
+
+.start-greeting > span:nth-child(1) {
+  animation-delay: 500ms;
+}
+
+.start-greeting > span:nth-child(2) {
+  animation-delay: 680ms;
+}
+
+.start-actions {
+  animation-delay: 900ms;
+}
+
 .start-overlay:focus-visible {
   outline-offset: -4px;
 }
@@ -392,12 +548,29 @@
   margin-top: 24px;
 }
 
+/* Two-line greeting: a light line and a medium line, as in the assistant mockup */
 .start-greeting {
   position: absolute;
   left: 0;
   right: 0;
   top: calc(var(--orb-center) + var(--orb-text-offset));
+  margin: 0;
   padding: 0 var(--css-screen-inset);
+  color: var(--css-ink);
+  font-size: 20px;
+  font-weight: var(--css-weight-light);
+  line-height: 28px;
+  letter-spacing: 0.005em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.start-greeting > span {
+  display: block;
+}
+
+.start-greeting .greeting-question {
+  font-weight: var(--css-weight-medium);
 }
 
 .start-actions {
@@ -423,6 +596,16 @@
   font-size: 14px;
   font-weight: var(--css-weight-medium);
   line-height: 22.4px;
+  transition:
+    transform var(--css-duration-fast) var(--css-ease),
+    filter var(--css-duration-fast) var(--css-ease);
+}
+
+/* The action answers the finger */
+.start-overlay:active .start-cta,
+.start-overlay.is-starting .start-cta {
+  transform: scale(0.985);
+  filter: brightness(0.94);
 }
 
 .start-spinner {
@@ -461,19 +644,22 @@
   cursor: pointer;
 }
 
+.mic-error.banner-in {
+  animation: bannerIn var(--css-duration-slow) var(--css-ease-out) both;
+}
+
+.mic-error.banner-out {
+  animation: fadeOut var(--css-duration-fast) var(--css-ease) both;
+}
+
+@keyframes bannerIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
 .mic-error-action {
   color: var(--css-error-text);
   font-weight: var(--css-weight-medium);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .orb-anchor,
-  .legal-notice {
-    transition: none;
-  }
-
-  .greeting,
-  .legal-notice {
-    animation: none;
-  }
 }

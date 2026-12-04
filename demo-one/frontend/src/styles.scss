@@ -94,6 +94,14 @@
   --css-duration: 300ms;
   --css-duration-slow: 400ms;
 
+  /* Motion (assistant screen). Things that travel across the screen start and stop gently
+     (quadratic ease in and out); things that appear arrive fast and settle slowly. */
+  --css-ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --css-ease-in-out-strong: cubic-bezier(0.65, 0, 0.35, 1);
+  --css-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --css-duration-reveal: 600ms;
+  --css-duration-travel: 1100ms;
+
   /* Ionic */
   --ion-background-color: var(--css-paper);
   --ion-text-color: var(--css-ink);
@@ -153,24 +161,61 @@ ion-modal.dev-modal::part(handle) {
   background: var(--css-navy-30);
 }
 
-/* Shared card frame: every stage card is a white portal card */
+/*
+ * Shared card frame: every stage card is a white portal card.
+ * Cards arrive one after the other (--card-i is the card's position, set by the stage) and only
+ * after the orb has started to leave the middle of the screen (--card-delay, set by the stage).
+ * Their rows, tiles and chips follow a moment later, again one after the other.
+ */
 @keyframes cardEnter {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(18px) scale(0.985);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
+  }
+}
+
+@keyframes cardItemEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
 .stage-card {
-  animation: cardEnter var(--css-duration-slow) var(--css-ease) both;
+  --card-start: calc(var(--card-delay, 0ms) + var(--card-i, 0) * 130ms);
+  transform-origin: 50% 0;
+  animation: cardEnter var(--css-duration-reveal) var(--css-ease-out) var(--card-start) both;
 }
 
+.stage-card :is(.tile, .flow-node, .flow-arrow, .legend-item, .source-pill, .meter, .total-row) {
+  animation: cardItemEnter 480ms var(--css-ease-out) both;
+  animation-delay: calc(var(--card-start) + 220ms + var(--item-i, 0) * 70ms);
+}
+
+@for $n from 2 through 9 {
+  .stage-card :is(.tile, .flow-node, .flow-arrow, .legend-item, .source-pill, .meter):nth-child(#{$n}) {
+    --item-i: #{$n - 1};
+  }
+}
+
+/* Reduced motion: everything arrives at once. 1 ms instead of "none" so that elements that wait
+   for the end of their leave animation are still removed. */
 @media (prefers-reduced-motion: reduce) {
-  .stage-card {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
   }
 }

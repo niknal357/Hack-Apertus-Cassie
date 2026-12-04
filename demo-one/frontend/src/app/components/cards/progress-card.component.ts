@@ -110,13 +110,8 @@ interface NormalizedProgress {
         height: 100%;
         border-radius: var(--css-radius-control);
         background: var(--css-interactive);
-        transition: width var(--css-duration-slow) var(--css-ease);
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .fill {
-          transition: none;
-        }
+        /* The meter fills once the card itself has arrived (--card-start: styles.scss) */
+        transition: width 900ms var(--css-ease-out) calc(var(--card-start, 0ms) + 320ms);
       }
     `,
   ],

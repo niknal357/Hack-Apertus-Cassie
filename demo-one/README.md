@@ -3,7 +3,7 @@
 A quick demo (built 4 Dec 2026, during the event) of a hands-free voice assistant for Franchise and Selbstbehalt questions. Mobile only. **Not the submission**: it uses closed APIs for speed (see "Models").
 
 ## What it does
-- **Screen:** one continuous screen. A soft orb in the middle; when a picture helps (cost split, payment order, key figures) it fills the stage and the orb shrinks into the top right. Two caption lines at the bottom with the current word highlighted. Text is never shown as a card.
+- **Screen:** one continuous screen. A soft orb in the middle; when a picture helps (cost split, payment order, key figures, a line chart) it fills the stage and the orb travels into the top bar on the right. Two caption lines at the bottom with the current word highlighted. Text is never shown as a card.
 - **Start:** after "Get Started" the assistant says and shows that it is an AI assistant giving general information; the notice then stays at the bottom.
 - **Hands-free:** voice activity detection in the browser, no push-to-talk. You can interrupt the assistant at any time (barge-in); it stops talking and listens.
 - **Audio modes** (DEV button, "Audio"):
@@ -19,7 +19,8 @@ A quick demo (built 4 Dec 2026, during the event) of a hands-free voice assistan
 The screen follows the team's CSS brand guide (`hackathon/partners/css/css-brand-style-guide.md` on `main`) and the myCSS mockups in `src/mycss-mock`: white screen, cyan wordmark, navy type in a light and a medium weight, quiet controls.
 - **Tokens:** all colours, radii, shadows and motion values are custom properties in `frontend/src/styles.scss`. Components use the tokens and contain no colour values of their own.
 - **Font:** Mulish (SIL Open Font License, bundled with `@fontsource-variable/mulish`) stands in for the commercial Museo Sans, which is not included.
-- **Orb:** one brand-blue sphere. Listening is brighter, speaking sends out rings, thinking moves the highlight, muted or disconnected is grey.
+- **Orb:** one sphere in the brand's blues, with its own tone for each state: waiting is the logo cyan over navy, listening is lighter and slightly aqua with a glow that follows the microphone, thinking is pale periwinkle with a circling highlight, speaking is deep blue with rings, muted or disconnected is grey. Tones and movement blend into each other; nothing jumps.
+- **Motion:** things that travel (the orb into the top bar, the AI notice to the bottom edge) take about a second and start and stop gently (`--css-ease-in-out`); things that appear arrive fast and settle slowly (`--css-ease-out`). In the intro the question "Wie kann ich Ihnen helfen?" appears when the voice says it (timed from the length of the intro audio). Cards wait until the orb has left the middle, then arrive one after the other; chart lines draw themselves, bars and meters fill. Lines under the orb cross-fade. Elements that leave use Angular's `animate.leave`. With "reduce motion" set on the device everything simply appears.
 - **Logo:** `frontend/public/brand/css-logo.svg` is the CSS wordmark from the public website. "CSS" and the logo are trademarks of CSS Versicherung, shown only to illustrate the idea; the start screen says "Hackathon-Prototyp · kein CSS-Service". They are not covered by this repository's licence.
 - **Preview without a microphone:** `npx ng serve --port 4310` in `frontend/`; `/ws` and `/api` are proxied to the backend on 8787.
 

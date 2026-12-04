@@ -1,12 +1,12 @@
 <ion-app>
-  <div class="phone-shell">
+  <div class="phone-shell" [style.--orb-dock-right.px]="orbDockRight()">
     <!-- Top bar floating over the stage -->
     <header class="top-bar">
       <div class="top-left">
         <img class="brand-logo" src="brand/css-logo.svg" alt="CSS" width="64" height="27" />
       </div>
 
-      <div class="top-right">
+      <div #topRight class="top-right">
         <!-- Developer label: which engine answers. It turns into "offline" when the link drops. -->
         <span
           class="mode-badge"
@@ -30,8 +30,8 @@
       </div>
     </header>
 
-    <!-- Orb: large and centred when no cards are shown, small in the top bar left of the
-         microphone button when cards fill the stage. It also shows through the start screen. -->
+    <!-- Orb: large and centred when no cards are shown; with cards it travels into the top bar,
+         to the left of the engine label. It also shows through the start screen. -->
     <div class="orb-anchor" [class.compact]="session.hasCards()">
       <app-voice-orb
         [state]="session.orbState()"
@@ -44,49 +44,72 @@
     <!-- Main stage: takes all remaining height above the two-line caption strip -->
     <main class="stage" [class.has-cards]="session.hasCards()" (click)="onStageTap()">
       @if (session.lastError(); as micError) {
-        <button type="button" class="mic-error" (click)="onToggleMute()">
+        <button
+          type="button"
+          class="mic-error"
+          animate.enter="banner-in"
+          animate.leave="banner-out"
+          (click)="onToggleMute()"
+        >
           <span>{{ micError }}</span>
           <span class="mic-error-action">Erneut versuchen</span>
         </button>
       }
 
       @if (session.hasCards()) {
-        <div class="cards-scroll">
+        <div class="cards-scroll" animate.leave="cards-out">
           @for (card of session.visibleCards(); track $index) {
-            <app-stage-card-host [card]="card" />
+            <app-stage-card-host [card]="card" [style.--card-i]="$index" />
           }
         </div>
       }
     </main>
 
-    <!-- Status chip and state hint under the large orb (hidden while cards are shown) -->
+    <!-- One line under the large orb (hidden while cards are shown): the status of the answer,
+         the greeting or a hint for the current state. They share one place and cross-fade. -->
     @if (!session.hasCards()) {
-      <div class="orb-below">
+      <div class="orb-below" animate.enter="below-in" animate.leave="below-out">
         @if (session.statusText(); as status) {
-          <div class="status-chip" role="status" aria-live="polite">
+          <div
+            class="status-chip"
+            role="status"
+            aria-live="polite"
+            animate.enter="swap-in"
+            animate.leave="swap-out"
+          >
             <ion-spinner name="crescent" class="status-spinner"></ion-spinner>
             <span class="status-text">{{ status }}</span>
           </div>
-        } @else if (session.introPhase() !== 'centered') {
-          @if (showGreeting()) {
-            <p class="greeting">
-              <span>Ich bin bereit.</span>
-              <span class="greeting-question">Wie kann ich Ihnen helfen?</span>
-            </p>
-          } @else if (stateHint(); as hint) {
-            <div class="state-hint">{{ hint }}</div>
+        } @else {
+          @for (line of belowLines(); track line.key) {
+            @if (line.kind === 'greeting') {
+              <p
+                class="greeting"
+                [class.after-notice]="session.introPhase() === 'centered'"
+                animate.enter="greeting-in"
+                animate.leave="swap-out"
+              >
+                {{ line.text }}
+              </p>
+            } @else {
+              <div class="state-hint" animate.enter="swap-in" animate.leave="swap-out">
+                {{ line.text }}
+              </div>
+            }
           }
         }
       </div>
     }
 
-    <!-- AI notice: centred under the large orb during the spoken intro, then docked at the bottom -->
-    @if (session.introPhase() !== 'idle') {
-      <div
-        class="legal-notice"
-        [class.is-centered]="session.introPhase() === 'centered'"
-        [class.is-docked]="session.introPhase() === 'docked'"
-      >
+    <!-- AI notice: centred under the large orb while it is spoken. When the voice reaches the
+         question, it glides down and stays at the bottom; the question takes its place. -->
+    @if (noticePlace() === 'centered') {
+      <div class="legal-notice is-centered" animate.enter="notice-in" animate.leave="notice-travel">
+        {{ session.introText() }}
+      </div>
+    }
+    @if (noticePlace() === 'docked') {
+      <div class="legal-notice is-docked" animate.enter="notice-dock-in">
         {{ session.introText() }}
       </div>
     }
@@ -101,9 +124,11 @@
     @if (!session.started()) {
       <div
         class="start-overlay"
+        [class.is-starting]="session.starting()"
         role="button"
         tabindex="0"
         aria-label="Gespräch starten"
+        animate.leave="start-leave"
         (click)="onTapStart()"
         (keydown.enter)="onTapStart()"
         (keydown.space)="onTapStart()"
@@ -114,7 +139,7 @@
 
         <img class="start-logo" src="brand/css-logo.svg" alt="CSS" width="134" height="56" />
 
-        <p class="greeting start-greeting">
+        <p class="start-greeting">
           <span>Grüezi, ich bin der <span class="nowrap">KI-Assistent</span> von CSS.</span>
           <span class="greeting-question">Wie kann ich Ihnen helfen?</span>
         </p>

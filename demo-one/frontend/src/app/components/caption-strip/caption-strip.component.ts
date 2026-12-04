@@ -67,11 +67,16 @@ import { CaptionStripState } from '../../models/protocol';
         color: var(--css-ink);
       }
 
+      /* What the customer said arrives as one soft fade */
+      .caption-user {
+        animation: wordFadeIn var(--css-duration) var(--css-ease-out);
+      }
+
       .caption-word {
         text-decoration: underline 2px transparent;
         text-underline-offset: 5px;
-        transition: text-decoration-color 110ms ease;
-        animation: wordFadeIn 100ms ease-out;
+        transition: text-decoration-color 160ms var(--css-ease);
+        animation: wordFadeIn 180ms var(--css-ease-out);
       }
 
       /* The word being spoken: a little heavier with a cyan underline. A text stroke instead of

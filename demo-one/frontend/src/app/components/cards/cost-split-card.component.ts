@@ -126,7 +126,8 @@ interface NormalizedPart {
       .bar-segment {
         height: 100%;
         min-width: 0;
-        transition: width var(--css-duration-slow) var(--css-ease);
+        /* The bar fills once the card itself has arrived (--card-start: styles.scss) */
+        transition: width 900ms var(--css-ease-out) calc(var(--card-start, 0ms) + 320ms);
       }
 
       .kind-franchise {
@@ -210,11 +211,6 @@ interface NormalizedPart {
         color: var(--css-ink-secondary);
       }
 
-      @media (prefers-reduced-motion: reduce) {
-        .bar-segment {
-          transition: none;
-        }
-      }
     `,
   ],
 })
