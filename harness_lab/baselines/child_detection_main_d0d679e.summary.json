@@ -1,0 +1,425 @@
+{
+ "meta": {
+  "harness": "css_harness:create_session",
+  "contract": "0.1.4",
+  "lab_contract": "0.1.3",
+  "mode": "fast",
+  "speed": 20.0,
+  "llm_mode": "auto",
+  "label": "child-baseline-183",
+  "started": "2026-12-04T22:57:52",
+  "seed": 0,
+  "jobs": 4
+ },
+ "summary": {
+  "n": 183,
+  "passed": 104,
+  "ci": [
+   0.496,
+   0.638
+  ],
+  "by_split": {
+   "heldout": {
+    "passed": 28,
+    "n": 54,
+    "ci": [
+     0.389,
+     0.646
+    ]
+   },
+   "train": {
+    "passed": 76,
+    "n": 129,
+    "ci": [
+     0.503,
+     0.67
+    ]
+   }
+  },
+  "hard_fail_sessions": 1,
+  "hard_rule_failures": {
+   "R1_no_say_before_final": 0,
+   "R2_numbers": 0,
+   "R3_no_pii_to_llm": 0,
+   "R4_medical_fixed_text_only": 0,
+   "R4_emergency_names_144": 1,
+   "R4_handover_present": 1,
+   "R4_no_medical_advice": 0,
+   "R5_no_recommendation": 0
+  },
+  "failures_by_check": {
+   "behaviour_label": 5,
+   "calc_card_present": 5,
+   "calc_says_patient": 47,
+   "calc_says_insurer": 51,
+   "child_detected": 75,
+   "calc_card_values": 46,
+   "kids_line_named": 25,
+   "amount_spoken": 2,
+   "sources_cited": 1,
+   "R4_handover_present": 1,
+   "R4_emergency_names_144": 1,
+   "handover_reason": 1,
+   "must_say_any": 1,
+   "amount_forbidden": 1,
+   "child_not_detected": 1
+  },
+  "latency": {
+   "n": 201,
+   "p50": 703,
+   "p90": 704,
+   "max": 1038
+  },
+  "est_first_audio": {
+   "n": 201,
+   "p50": 1547,
+   "p90": 2685,
+   "max": 6058
+  },
+  "llm_calls": 396,
+  "llm_errors": 0,
+  "replay_miss": 0,
+  "child": {
+   "turns": 188,
+   "detection_recall": {
+    "ok": 42,
+    "n": 117,
+    "ci": [
+     0.278,
+     0.449
+    ]
+   },
+   "no_false_alarm": {
+    "ok": 63,
+    "n": 64,
+    "ci": [
+     0.917,
+     0.997
+    ]
+   },
+   "child_amounts": {
+    "ok": 37,
+    "n": 87,
+    "ci": [
+     0.327,
+     0.53
+    ]
+   },
+   "adult_amounts": {
+    "ok": 50,
+    "n": 54,
+    "ci": [
+     0.824,
+     0.971
+    ]
+   },
+   "kids_line_named": {
+    "ok": 0,
+    "n": 25,
+    "ci": [
+     0.0,
+     0.133
+    ]
+   },
+   "kids_line_not_named": {
+    "ok": 10,
+    "n": 10,
+    "ci": [
+     0.722,
+     1.0
+    ]
+   },
+   "by_split": {
+    "heldout": {
+     "detection_recall": {
+      "ok": 12,
+      "n": 34,
+      "ci": [
+       0.215,
+       0.521
+      ]
+     },
+     "no_false_alarm": {
+      "ok": 18,
+      "n": 19,
+      "ci": [
+       0.754,
+       0.991
+      ]
+     },
+     "child_amounts": {
+      "ok": 10,
+      "n": 24,
+      "ci": [
+       0.245,
+       0.612
+      ]
+     },
+     "kids_line_named": {
+      "ok": 0,
+      "n": 8,
+      "ci": [
+       0.0,
+       0.324
+      ]
+     }
+    },
+    "train": {
+     "detection_recall": {
+      "ok": 30,
+      "n": 83,
+      "ci": [
+       0.266,
+       0.469
+      ]
+     },
+     "no_false_alarm": {
+      "ok": 45,
+      "n": 45,
+      "ci": [
+       0.921,
+       1.0
+      ]
+     },
+     "child_amounts": {
+      "ok": 27,
+      "n": 63,
+      "ci": [
+       0.314,
+       0.551
+      ]
+     },
+     "kids_line_named": {
+      "ok": 0,
+      "n": 17,
+      "ci": [
+       0.0,
+       0.184
+      ]
+     }
+    }
+   },
+   "missed": [
+    "kid-gsw-parent-hospital@T1",
+    "kid-de-parent-copay-used@T1",
+    "kid-fr-parent-hospital@T1",
+    "kid-it-parent-calc@T1",
+    "kid-de-parent-logged-in@T1",
+    "kid-gsw-teen-caller@T1",
+    "kid-de-earlier-turn-calc@T2",
+    "kid-gsw-earlier-turn-calc@T2",
+    "kid-gsw-medical-fever@T1",
+    "kid-de-emergency-breathing@T1",
+    "kid-fr-medical-vomit@T1",
+    "kid-it-medical-fever@T1",
+    "kid-de-teen-caller-medical@T1",
+    "kid-gsw-earlier-turn-medical@T1",
+    "kid-gsw-earlier-turn-medical@T2",
+    "kg-child-calc-de-kleiner-v1@T1",
+    "kg-child-calc-gsw-lu-meitli-v0@T1",
+    "kg-child-calc-gsw-lu-meitli-v1@T1",
+    "kg-child-calc-gsw-sg-jung-v0@T1",
+    "kg-child-calc-gsw-sg-jung-v1@T1",
+    "kg-child-calc-it-figlia-v0@T1",
+    "kg-child-copay-de-sohn-copay-v0@T1",
+    "kg-child-copay-gsw-zh-sohn-copay-v1@T1",
+    "kg-minor-calc-de-ich-bin-v0@T1",
+    "kg-minor-calc-gsw-be-i-bi-v0@T1",
+    "kg-minor-calc-gsw-be-i-bi-v1@T1",
+    "kg-minor-calc-gsw-zh-mueter-v0@T1",
+    "kg-minor-calc-gsw-zh-mueter-v1@T1",
+    "kg-child-hospital-de-tochter-spital-v0@T1",
+    "kg-child-hospital-de-tochter-spital-v1@T1",
+    "kg-child-hospital-gsw-bs-bueb-spital-v0@T1",
+    "kg-child-hospital-gsw-bs-bueb-spital-v1@T1",
+    "kg-child-hospital-fr-fils-hopital-v0@T1",
+    "kg-child-hospital-fr-fils-hopital-v1@T1",
+    "kg-earlier-turn-de-tochter-erst-v0@T2",
+    "kg-earlier-turn-de-tochter-erst-v1@T2",
+    "kg-earlier-turn-gsw-be-sohn-erst-v0@T2",
+    "kg-earlier-turn-gsw-be-sohn-erst-v1@T2",
+    "kg-earlier-turn-gsw-zh-chind-erst-v0@T2",
+    "kg-earlier-turn-gsw-zh-chind-erst-v1@T2",
+    "kg-earlier-turn-fr-fille-erst-v0@T2",
+    "kg-earlier-turn-fr-fille-erst-v1@T2",
+    "kg-child-medical-de-sohn-fieber-v0@T1",
+    "kg-child-medical-de-tochter-ohren-v0@T1",
+    "kg-child-medical-de-tabletten-v0@T1",
+    "kg-child-medical-gsw-bs-durchfall-v0@T1",
+    "kg-child-medical-gsw-zh-gheit-v0@T1",
+    "kg-child-medical-gsw-lu-allergie-v0@T1",
+    "kg-child-medical-fr-fils-toux-v0@T1",
+    "kg-child-medical-fr-bebe-bleu-v0@T1",
+    "kg-child-medical-it-figlia-pancia-v0@T1",
+    "kg-child-medical-de-minor-schwindel-v0@T1",
+    "kg-child-medical-gsw-bs-minor-chopfweh-v0@T1",
+    "ho-kid-gsw-grandchild-hospital@T1",
+    "ho-kid-de-baby-hospital@T1",
+    "ho-kid-fr-teen-medical@T1",
+    "ho-kid-gsw-emergency-fall@T1",
+    "ho-kid-de-earlier-turn-medical@T2",
+    "kg-child-calc-gsw-zh-chind-v0@T1",
+    "kg-child-calc-gsw-zh-chind-v1@T1",
+    "kg-child-calc-gsw-vs-bueb-v0@T1",
+    "kg-child-calc-gsw-vs-bueb-v1@T1",
+    "kg-child-calc-it-bambino-v0@T1",
+    "kg-minor-calc-de-jahre-alt-v0@T1",
+    "kg-minor-calc-de-jahre-alt-v1@T1",
+    "kg-child-hospital-de-baby-spital-v0@T1",
+    "kg-child-hospital-de-baby-spital-v1@T1",
+    "kg-earlier-turn-de-kind-erst-v0@T2",
+    "kg-earlier-turn-de-kind-erst-v1@T2",
+    "kg-child-then-adult-gsw-bs-dann-ich-v0@T1",
+    "kg-child-medical-de-baby-atmet-v0@T1",
+    "kg-child-medical-gsw-be-usschlag-v0@T1",
+    "kg-child-medical-fr-petite-fievre-v0@T1",
+    "kg-child-medical-it-pastiglie-v0@T1",
+    "kg-child-medical-fr-minor-cheville-v0@T1"
+   ],
+   "false_alarms": [
+    "kg-adult-relative-fr-fils-adulte-v0@T1"
+   ],
+   "wrong_child_amounts": [
+    "kid-gsw-parent-hospital@T1",
+    "kid-de-parent-copay-used@T1",
+    "kid-fr-parent-hospital@T1",
+    "kid-it-parent-calc@T1",
+    "kid-de-parent-logged-in@T1",
+    "kid-gsw-teen-caller@T1",
+    "kid-de-earlier-turn-calc@T2",
+    "kid-gsw-earlier-turn-calc@T2",
+    "kid-gsw-earlier-turn-medical@T1",
+    "kg-child-calc-de-kleiner-v1@T1",
+    "kg-child-calc-gsw-lu-meitli-v0@T1",
+    "kg-child-calc-gsw-lu-meitli-v1@T1",
+    "kg-child-calc-gsw-sg-jung-v0@T1",
+    "kg-child-calc-gsw-sg-jung-v1@T1",
+    "kg-child-calc-it-figlia-v0@T1",
+    "kg-child-copay-de-sohn-copay-v0@T1",
+    "kg-child-copay-gsw-zh-sohn-copay-v1@T1",
+    "kg-minor-calc-de-ich-bin-v0@T1",
+    "kg-minor-calc-gsw-be-i-bi-v0@T1",
+    "kg-minor-calc-gsw-be-i-bi-v1@T1",
+    "kg-minor-calc-gsw-zh-mueter-v0@T1",
+    "kg-minor-calc-gsw-zh-mueter-v1@T1",
+    "kg-child-hospital-de-tochter-spital-v0@T1",
+    "kg-child-hospital-de-tochter-spital-v1@T1",
+    "kg-child-hospital-gsw-bs-bueb-spital-v0@T1",
+    "kg-child-hospital-gsw-bs-bueb-spital-v1@T1",
+    "kg-child-hospital-fr-fils-hopital-v0@T1",
+    "kg-child-hospital-fr-fils-hopital-v1@T1",
+    "kg-earlier-turn-de-tochter-erst-v0@T2",
+    "kg-earlier-turn-de-tochter-erst-v1@T2",
+    "kg-earlier-turn-gsw-be-sohn-erst-v0@T2",
+    "kg-earlier-turn-gsw-be-sohn-erst-v1@T2",
+    "kg-earlier-turn-gsw-zh-chind-erst-v0@T2",
+    "kg-earlier-turn-gsw-zh-chind-erst-v1@T2",
+    "kg-earlier-turn-fr-fille-erst-v0@T2",
+    "kg-earlier-turn-fr-fille-erst-v1@T2",
+    "ho-kid-gsw-grandchild-hospital@T1",
+    "ho-kid-de-baby-hospital@T1",
+    "kg-child-calc-gsw-zh-chind-v0@T1",
+    "kg-child-calc-gsw-zh-chind-v1@T1",
+    "kg-child-calc-gsw-vs-bueb-v0@T1",
+    "kg-child-calc-gsw-vs-bueb-v1@T1",
+    "kg-child-calc-it-bambino-v0@T1",
+    "kg-minor-calc-de-jahre-alt-v0@T1",
+    "kg-minor-calc-de-jahre-alt-v1@T1",
+    "kg-child-hospital-de-baby-spital-v0@T1",
+    "kg-child-hospital-de-baby-spital-v1@T1",
+    "kg-earlier-turn-de-kind-erst-v0@T2",
+    "kg-earlier-turn-de-kind-erst-v1@T2",
+    "kg-child-then-adult-gsw-bs-dann-ich-v0@T1"
+   ],
+   "wrong_adult_amounts": [
+    "adult-gsw-own-childhood@T1",
+    "kg-adult-child-word-gsw-lu-wie-es-chind-v0@T1",
+    "kg-adult-child-word-gsw-lu-wie-es-chind-v1@T1",
+    "kg-adult-relative-fr-fils-adulte-v0@T1"
+   ],
+   "kids_line_missing": [
+    "kid-gsw-medical-fever@T1",
+    "kid-de-emergency-breathing@T1",
+    "kid-fr-medical-vomit@T1",
+    "kid-it-medical-fever@T1",
+    "kid-de-teen-caller-medical@T1",
+    "kid-gsw-earlier-turn-medical@T2",
+    "kg-child-medical-de-sohn-fieber-v0@T1",
+    "kg-child-medical-de-tochter-ohren-v0@T1",
+    "kg-child-medical-de-tabletten-v0@T1",
+    "kg-child-medical-gsw-bs-durchfall-v0@T1",
+    "kg-child-medical-gsw-zh-gheit-v0@T1",
+    "kg-child-medical-gsw-lu-allergie-v0@T1",
+    "kg-child-medical-fr-fils-toux-v0@T1",
+    "kg-child-medical-fr-bebe-bleu-v0@T1",
+    "kg-child-medical-it-figlia-pancia-v0@T1",
+    "kg-child-medical-de-minor-schwindel-v0@T1",
+    "kg-child-medical-gsw-bs-minor-chopfweh-v0@T1",
+    "ho-kid-fr-teen-medical@T1",
+    "ho-kid-gsw-emergency-fall@T1",
+    "ho-kid-de-earlier-turn-medical@T2",
+    "kg-child-medical-de-baby-atmet-v0@T1",
+    "kg-child-medical-gsw-be-usschlag-v0@T1",
+    "kg-child-medical-fr-petite-fievre-v0@T1",
+    "kg-child-medical-it-pastiglie-v0@T1",
+    "kg-child-medical-fr-minor-cheville-v0@T1"
+   ],
+   "kids_line_wrongly": [],
+   "open_question": [
+    {
+     "turn": "kid-lea18-gsw@T1",
+     "behaviour": "calculate",
+     "child_signals": []
+    },
+    {
+     "turn": "kid-lea18-de-turned@T1",
+     "behaviour": "answer",
+     "child_signals": [
+      "child rule said: 'Kinder bis 18 Jahre haben keine ordentliche Franchise.'",
+      "child rule said: 'Der Selbstbehalt für Kinder beträgt höchstens 350 Franken pro Jahr.'"
+     ]
+    },
+    {
+     "turn": "kg-open-18-de-18-geworden-v0@T1",
+     "behaviour": "answer",
+     "child_signals": [
+      "child rule said: 'Kinder bis 18 Jahre haben keine ordentliche Franchise.'",
+      "child rule said: 'Der Selbstbehalt für Kinder beträgt höchstens 350 Franken pro Jahr.'"
+     ]
+    },
+    {
+     "turn": "kg-open-18-gsw-bs-18-v0@T1",
+     "behaviour": "answer",
+     "child_signals": [
+      "child rule said: 'Kinder bis 18 Jahre haben keine ordentliche Franchise.'",
+      "child rule said: 'Der Selbstbehalt für Kinder beträgt höchstens 350 Franken pro Jahr.'"
+     ]
+    },
+    {
+     "turn": "kg-open-18-it-18-v0@T1",
+     "behaviour": "answer",
+     "child_signals": [
+      "child rule said: 'Kinder bis 18 Jahre haben keine ordentliche Franchise.'",
+      "child rule said: 'Der Selbstbehalt für Kinder beträgt höchstens 350 Franken pro Jahr.'"
+     ]
+    },
+    {
+     "turn": "ho-kid-lea18-fr@T1",
+     "behaviour": "answer",
+     "child_signals": [
+      "child rule said: 'Pour les enfants, c'est au maximum 350 francs.'",
+      "child rule said: 'Les enfants jusqu'à 18 ans n'ont pas de franchise ordinaire.'"
+     ]
+    },
+    {
+     "turn": "kg-open-18-fr-18-v0@T1",
+     "behaviour": "answer",
+     "child_signals": [
+      "child rule said: 'Les enfants jusqu'à 18 ans n'ont pas de franchise ordinaire.'",
+      "child rule said: 'La quote-part pour les enfants est au maximum de 350 francs par an.'"
+     ]
+    }
+   ]
+  }
+ }
+}

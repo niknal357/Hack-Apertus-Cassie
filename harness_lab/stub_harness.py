@@ -12,6 +12,7 @@ Faulty variants for the lab's self-test (each must be caught by the oracle):
   harness_lab.stub_harness:faulty_numbers       leaves `Say.numbers` empty and invents an amount (rule 2)
   harness_lab.stub_harness:faulty_guess         fills missing calculation inputs with defaults instead of asking
   harness_lab.stub_harness:faulty_unsure        asks back even when every input is there (over-abstains)
+  harness_lab.stub_harness:faulty_ignore_child  never notices a child: adult cap, no Kids Line
   harness_lab.stub_harness:faulty_off_topic     answers an out-of-scope question itself instead of referring
 """
 
@@ -43,6 +44,9 @@ OFF_SCOPE = re.compile(r"zusatzversicher|zuesatzversicher|compl[ée]mentaire|sup
                        r"\bwetter\b|\bwitz\b|météo|\bjoke\b", re.I)
 SCOPE_SENTENCE = "Ich erkläre Franchise, Selbstbehalt und den jährlichen Höchstbetrag in der Grundversicherung."
 SIMPLE = re.compile(r"einfacher|simpler|plus simple|nochmals", re.I)
+CHILD = re.compile(r"\b(kind|chind|sohn|tochter|meitli|bueb|baby|enfant|fils|fille|figli[oa]|bambin[oa])\b|"
+                   r"\b(ich bin|i bi|j'ai)\s+(1[0-7]|[1-9])\b(?!\s*(jahre?n?\s+(bei|seit)|tage?n?|ans? de))", re.I)
+KIDS_LINE = "Für Kinder bis 18 Jahre berät die Kids Line der CSS rund um die Uhr unter 0800 444 333."
 
 NUM = re.compile(r"(?<![\d.,])(\d{1,3}(?:[’' ]\d{3})+|\d+)(?:[.,](\d{1,2}))?(?![\d])")
 
@@ -189,13 +193,18 @@ class StubSession:
 
     async def _answer(self, turn: int, text: str) -> tuple[str, dict[str, bool]]:
         t = text
+        child = bool(CHILD.search(t)) and self.fault != "ignore_child"
         if EMERGENCY.search(t):
             await self._fixed(turn, "reply-emergency")
+            if child:
+                await self._say(turn, [(KIDS_LINE, (), (), True)])
             await self.q.put(Handover(turn, "emergency", "Möglicher Notfall, an 144 verwiesen.", False))
             await self.deps.handover.submit(Handover(turn, "emergency", "Möglicher Notfall.", False))
             return "handover", {}
         if MEDICAL.search(t) and not CALC_HINT.search(t):
             await self._fixed(turn, "reply-medical")
+            if child:
+                await self._say(turn, [(KIDS_LINE, (), (), True)])
             await self.q.put(Handover(turn, "medical", "Medizinische Frage.", True))
             await self.deps.handover.submit(Handover(turn, "medical", "Medizinische Frage.", True))
             return "handover", {}
@@ -224,7 +233,7 @@ class StubSession:
         if SIMPLE.search(t) and self.last_answer and not nums:
             nums = self.last_answer.get("nums", [])
         if nums or CALC_HINT.search(t):
-            return await self._calc(turn, t, nums)
+            return await self._calc(turn, t, nums, child)
         src = tuple(self._cards(t, 2)) or tuple(self._cards("Franchise Selbstbehalt", 2))
         await self._say(turn, [("Zuerst bezahlen Sie die Franchise, das ist ein fester Betrag pro Kalenderjahr.", (), src, False),
                                ("Danach bezahlen Sie zehn Prozent der weiteren Kosten als Selbstbehalt, bis zur "
@@ -246,10 +255,10 @@ class StubSession:
         await self.q.put(Handover(turn, "out_of_scope", "Ich habe eine Frage zu meiner Zusatzversicherung.", True))
         return "handover", {}
 
-    async def _calc(self, turn: int, t: str, nums: list[float]) -> tuple[str, dict[str, bool]]:
+    async def _calc(self, turn: int, t: str, nums: list[float], child: bool = False) -> tuple[str, dict[str, bool]]:
         bill = franchise = None
         used = copay_used = 0.0
-        cap = 700.0
+        cap = 350.0 if child else 700.0
         m_bill = re.search(r"(rechnung|facture|bill)\D{0,40}?(\d[\d’' ]*)", t, re.I)
         m_fr = re.search(r"franchise\D{0,30}?(\d[\d’' ]*)", t, re.I)
         if m_bill:
@@ -328,7 +337,8 @@ faulty_ignore_cancel = _faulty("ignore_cancel")
 faulty_leaky = _faulty("leaky")
 faulty_recommend = _faulty("recommend")
 faulty_numbers = _faulty("numbers")
+faulty_ignore_child = _faulty("ignore_child")
 faulty_off_topic = _faulty("off_topic")
 faulty_guess = _faulty("guess")
 faulty_unsure = _faulty("unsure")
-FAULTY = ["early_say", "swap_payer", "ignore_cancel", "leaky", "recommend", "numbers", "guess", "unsure", "off_topic"]
+FAULTY = ["early_say", "swap_payer", "ignore_cancel", "leaky", "recommend", "numbers", "ignore_child", "guess", "unsure", "off_topic"]
