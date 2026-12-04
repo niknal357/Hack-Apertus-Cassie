@@ -71,6 +71,14 @@ interface Texts {
   noMic: string;
   /** Live: something went wrong with an answer. */
   failed: string;
+  /** Live: the speech was not understood (server code "stt_failed", unless the server sends its own text). */
+  notHeard: string;
+  /** Live: the service takes no more calls just now (code "busy"). */
+  busy: string;
+  /** Live: the answering engine could not start (code "engine_unavailable"). */
+  unavailable: string;
+  /** Live: the link broke during a turn; the service starts a new conversation. */
+  restarted: string;
 }
 
 /** Live: the most words of a caption, as with the recorded voice. */
@@ -134,6 +142,10 @@ const TEXTS: Record<Locale, Texts> = {
     offline: 'Reconnecting…',
     noMic: 'No microphone. Tap to try again',
     failed: 'That did not work. Please ask again',
+    notHeard: 'I did not understand you, please say it again',
+    busy: 'All lines are busy. Please try again shortly',
+    unavailable: 'The assistant is not available just now',
+    restarted: 'Connection lost. A new conversation has started',
   },
   de: {
     orb: 'Cassie, die KI-Assistentin der CSS',
@@ -143,6 +155,10 @@ const TEXTS: Record<Locale, Texts> = {
     offline: 'Verbindung wird wiederhergestellt…',
     noMic: 'Kein Mikrofon. Zum Wiederholen tippen',
     failed: 'Das hat nicht geklappt. Bitte nochmals fragen',
+    notHeard: 'Ich habe Sie nicht verstanden, bitte wiederholen Sie.',
+    busy: 'Gerade sind alle Leitungen besetzt. Bitte gleich nochmals versuchen',
+    unavailable: 'Die Assistentin ist gerade nicht verfügbar',
+    restarted: 'Verbindung unterbrochen. Ein neues Gespräch hat begonnen',
   },
   fr: {
     orb: 'Cassie, l’assistante IA de la CSS',
@@ -152,6 +168,10 @@ const TEXTS: Record<Locale, Texts> = {
     offline: 'Reconnexion…',
     noMic: 'Pas de micro. Touchez pour réessayer',
     failed: 'Cela n’a pas marché. Veuillez redemander',
+    notHeard: 'Je ne vous ai pas compris, veuillez répéter',
+    busy: 'Toutes les lignes sont occupées. Veuillez réessayer bientôt',
+    unavailable: 'L’assistante n’est pas disponible pour le moment',
+    restarted: 'Connexion perdue. Une nouvelle conversation a commencé',
   },
   it: {
     orb: 'Cassie, l’assistente IA della CSS',
@@ -161,6 +181,10 @@ const TEXTS: Record<Locale, Texts> = {
     offline: 'Riconnessione…',
     noMic: 'Nessun microfono. Tocca per riprovare',
     failed: 'Non ha funzionato. Chiedi di nuovo',
+    notHeard: 'Non l’ho capita, per favore ripeta',
+    busy: 'Tutte le linee sono occupate. Riprovi tra poco',
+    unavailable: 'L’assistente non è disponibile al momento',
+    restarted: 'Connessione persa. È iniziata una nuova conversazione',
   },
 };
 
@@ -363,6 +387,22 @@ export class Voicebot {
   private readonly introChunk = signal(0);
   /** Live: the words being said right now, at most three, or what the customer said. */
   private readonly liveCaptions = computed<Cue[]>(() => {
+    // A short line of the service's (not understood, busy, a new conversation); while the link is down
+    // only "busy" and "not available" stay, the rest gives way to "reconnecting".
+    const notice = this.session.notice();
+    const lasting = notice?.code === 'busy' || notice?.code === 'engine_unavailable';
+    if (notice && (this.session.connected() || lasting)) {
+      const texts = this.text();
+      const own: Record<string, string> = {
+        stt_failed: texts.notHeard,
+        busy: texts.busy,
+        engine_unavailable: texts.unavailable,
+        restarted: texts.restarted,
+      };
+      // Each kind of line its own key, so that one line gives way to the next with the usual transition.
+      const at = -6 - Math.max(0, Object.keys(own).indexOf(notice.code));
+      return [{ at, text: notice.text ?? own[notice.code] ?? texts.failed }];
+    }
     if (this.session.started() && !this.session.connected()) {
       return [{ at: -3, text: this.text().offline }];
     }

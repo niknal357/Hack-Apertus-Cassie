@@ -7,6 +7,7 @@ import { type IconName, type OrbFigureSpec, readFigureSpec } from '../orb/figure
 import type {
   CostSplitCard,
   FlowCard,
+  HandoverCard,
   KeyFactsCard,
   LineChartCard,
   ProgressCard,
@@ -111,14 +112,30 @@ export function figureForCard(any: StageCard): OrbFigureSpec | null {
       // comparison (and not which franchise): the orb stays the orb.
       return null;
     }
+    case 'handover': {
+      const card = any as HandoverCard;
+      // An emergency: the number to call, large. It shows also when the sentence has no audio.
+      if (card.reason === 'emergency') {
+        return { kind: 'amount', text: '144', icon: 'phone' };
+      }
+      // Otherwise who takes over: a doctor for a medical question, else a person of the service.
+      const caption = typeof card.title === 'string' && card.title.trim() ? card.title.trim() : undefined;
+      return { kind: 'icon', name: card.reason === 'medical' ? 'doctor' : 'person', caption };
+    }
     default:
       return null;
   }
 }
 
-/** The figure for a set of cards: that of the first card the orb can show. */
+/**
+ * The figure for a set of cards: a handover wins (it comes last, after a withdrawn answer's picture),
+ * else that of the first card the orb can show.
+ */
 export function figureForCards(cards: readonly StageCard[]): OrbFigureSpec | null {
-  for (const card of cards) {
+  const handovers = cards.filter((card) => card.type === 'handover');
+  // Among handovers, an emergency first.
+  handovers.sort((a, b) => Number(b['reason'] === 'emergency') - Number(a['reason'] === 'emergency'));
+  for (const card of [...handovers, ...cards]) {
     const figure = figureForCard(card);
     if (figure && readFigureSpec(figure)) return figure;
   }
