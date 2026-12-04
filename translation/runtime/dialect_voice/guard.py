@@ -66,7 +66,8 @@ _NEG = re.compile(
 # "not", kept or added, unless the source has the word it would otherwise translate ("nehme", "wieder").
 # "weder ... noch" is a sure one.
 _NEG_AMBIGUOUS = re.compile(r"\b(nime|nimi|nimme|nimee|weder)\b", re.I)
-_OTHER_SENSE = re.compile(r"\b(n[ie]hm\w*|nimm\w*|wieder\w*)\b", re.I)
+_TAKE, _TAKE_SRC = re.compile(r"\b(nime|nimi|nimme|nimee)\b", re.I), re.compile(r"\b(n[ie]hm\w*|nimm\w*)\b", re.I)
+_AGAIN, _AGAIN_SRC = re.compile(r"\bweder\b", re.I), re.compile(r"\bwieder\w*\b", re.I)
 _WEDER_NOCH = re.compile(r"\bweder\b[^.!?]*?\b(?:no(?:ch)?|nu)\b", re.I)
 _LESS = re.compile(r"\b(w[eäi]n[ie]ger\w*|minder)\b", re.I)  # the comparative: "weniger", "wäniger", "minder"
 
@@ -81,7 +82,8 @@ def facts_match(source: str, output: str) -> bool:
     """`numbers_match`, no "not" lost or added, no "less" lost or added."""
     src_all, src_sure = _nots(source)
     out_all, out_sure = _nots(output)
-    kept = out_sure if _OTHER_SENSE.search(source) else out_all
+    kept = (out_sure + (0 if _TAKE_SRC.search(source) else len(_TAKE.findall(output)))
+            + (0 if _AGAIN_SRC.search(source) else len(_AGAIN.findall(output)) - len(_WEDER_NOCH.findall(output))))
     return (numbers_match(source, output) and kept >= src_sure and kept <= src_all
             and len(_LESS.findall(source)) == len(_LESS.findall(output)))
 

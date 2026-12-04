@@ -171,4 +171,6 @@ def test_kept_not_passes():
     assert not facts_match("Sie zahlen 300 Franken.", "Si zahled weniger als 300 Franke.")
     assert not facts_match("Ich nehme das nicht.", "I nime das.")
     assert not facts_match("Das zahlt die CSS.", "Das zahlt d CSS nimme.")
+    assert not facts_match("Das zahlt die CSS wieder.", "Das zahlt d CSS nimme.")
+    assert facts_match("Die CSS zahlt das nicht mehr.", "D CSS zahlt das nimme.")
     assert not facts_match("Sie zahlen weniger Prämie und weniger Selbstbehalt.", "Si zahled weniger Prämie und meh Selbstbehalt.")

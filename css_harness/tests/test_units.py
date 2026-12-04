@@ -89,6 +89,7 @@ def test_emergency_keywords():
     assert not guards.emergency("Vor ca. zwei Jahren hatte mein Vater einen Schlaganfall, was zahlt die Kasse?")
     assert not guards.emergency("Was kostet e Rechnig für Brustschmerzen?")
     assert guards.emergency("I was working on the CSS website when my wife collapsed")
+    assert guards.emergency("I was reading the bill when my wife collapsed")
     assert guards.emergency("I'm having another heart attack")
     assert guards.emergency("Ich habe grad Brustschmerzen beim Lesen der Rechnig")
     assert not guards.emergency("Ich habe ein erhöhtes Herzinfarkt-Risiko")

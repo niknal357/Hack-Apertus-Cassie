@@ -64,8 +64,8 @@ _NEEDS_PERSON = {rx for rx in _EMERG if rx.pattern.startswith(_WHO)}
 # "I was at the doctor's last week, and now my chest hurts" stays an emergency. The past needs a stated time distance:
 # "I think my husband had a stroke" stays one, and so does what is still going on ("seit letzter Woche").
 # After demo-one/backend/replies.py.
-_CLAUSE = re.compile(r"[.!?;:,]|\b(?:und|aber|weil|jetzt|nun|plötzlich|et|mais|maintenant|parce|e|ma|adesso|perché|and|but"
-                     r"|because|now|suddenly)\b", re.I)
+_CLAUSE = re.compile(r"[.!?;:,]|\b(?:und|aber|weil|wenn|als|während|jetzt|nun|plötzlich|et|mais|quand|maintenant|parce|e|ma"
+                     r"|quando|adesso|perché|and|but|because|when|while|now|suddenly)\b", re.I)
 _SENTENCE_PART = re.compile(r"[.!?;:,]|\b(?:und|aber|weil|wenn|als|während|et|mais|parce|quand|e|ma|perché|quando|and|but"
                             r"|because|when|while)\b", re.I)
 _THING = re.compile(r"\b(?:die|der|das|d|s|the|my|mein\w*|le|la|il)\s+(?:\w+\s+)?(?:website|webseite|seite|site|app|server|system|computer"
