@@ -1,0 +1,154 @@
+"""Run: python test_dialect_text.py  (plain asserts, prints OK)."""
+import re
+import sys
+import time
+
+from dialect_text import RESPELL, SENTENCES, number_words, placeholders, prepare, render
+
+sys.stdout.reconfigure(encoding='utf-8')
+DIGIT = re.compile(r'\d')
+
+
+def eq(got, want):
+    assert got == want, f'\n got: {got!r}\nwant: {want!r}'
+
+
+# number_words
+for n, w in {0: 'null', 1: 'eis', 2: 'zwöi', 11: 'elf', 16: 'sächzäh', 17: 'sibezäh', 21: 'einezwänzg', 22: 'zwöiezwänzg',
+             27: 'sibenezwänzg', 30: 'drissg', 70: 'sibezg', 81: 'einenachzg', 100: 'hundert', 101: 'hunderteis',
+             300: 'drühundert', 370: 'drühundertsibezg', 630: 'sächshundertdrissg', 700: 'sibehundert', 1000: 'tuusig',
+             1500: 'tuusigfüfhundert', 2000: 'zwöituusig', 2500: 'zwöituusigfüfhundert', 2026: 'zwöituusigsächsezwänzg',
+             9999: 'nüüntuusignüünhundertnüünenüünzg'}.items():
+    eq(number_words(n), w)
+all_words = [number_words(n) for n in range(10000)]
+assert len(set(all_words)) == 10000  # no two numbers sound the same
+assert all(w.isalpha() and w.islower() for w in all_words)
+for bad in (-1, 1000000, 2.0, '5', True):
+    try:
+        number_words(bad)
+        raise AssertionError(bad)
+    except ValueError:
+        pass
+
+for n, w in {10000: 'zähtuusig', 21000: 'einezwänzgtuusig', 101000: 'hunderteituusig', 150000: 'hundertfüfzgtuusig',
+             999999: 'nüünhundertnüünenüünzgtuusignüünhundertnüünenüünzg'}.items():
+    eq(number_words(n), w)
+assert len({number_words(n) for n in range(0, 1000000, 7)}) == len(range(0, 1000000, 7))
+eq(render('franchise_used_up', deductible=12500)['spoken'][:35], 'Ihri Franchise vo zwölftuusigfüfhun')
+
+# review findings: ranges, dates without a year, letters after numbers, dot as thousands separator, capitals, www
+eq(prepare('300 - 2500 Franken'), 'drühundert bis zwöituusigfüfhundert Franken')
+eq(prepare('10%-40%', dialect=False), 'zehn bis vierzig Prozent')
+eq(prepare('1000 - 300 = 700', dialect=False), 'tausend minus dreihundert gleich siebenhundert')
+eq(prepare('bis 30.11. bei der CSS'), 'bis drissgischte Novämber bei der CSS')
+eq(prepare('bis 31.12.', dialect=False), 'bis einunddreissigsten Dezember.')
+eq(prepare('CHF 12.10.'), 'zwölf Franke zäh.')
+eq(prepare('Art. 104a KVG'), 'Artikel hundertvier a KVG')
+eq(prepare('1.000 Franken', dialect=False), 'tausend Franken')
+eq(prepare('CHF 1.000,50'), 'tuusig Franke füfzg')
+eq(prepare('2.5%'), 'zwöi Komma füf Prozänt')
+eq(prepare('Z. B. eine Franchise. Ca. 50 Franken.', dialect=False), 'zum Beispiel eine Franchise. zirka fünfzig Franken.')
+eq(prepare('Siehe www.priminfo.ch.'), 'Siehe priminfo Punkt Ze Ha.')
+
+# prepare: amounts, Zurich German
+eq(prepare("Das kostet CHF 1'000."), 'Das kostet tuusig Franke.')
+eq(prepare('Sie zahled Fr. 370.- selber.'), 'Sie zahled drühundertsibezg Franke selber.')
+eq(prepare("Rächnig: 1'000 Franke"), 'Rächnig: tuusig Franke')
+eq(prepare('2500 Franke'), 'zwöituusigfüfhundert Franke')
+eq(prepare('370.50'), 'drühundertsibezg Komma füf null')
+eq(prepare('CHF 370.50'), 'drühundertsibezg Franke füfzg')
+eq(prepare('370.50 Franke'), 'drühundertsibezg Franke füfzg')
+eq(prepare("1'000.50"), 'tuusig Komma füf null')
+eq(prepare("Fr. 1'000.50"), 'tuusig Franke füfzg')
+eq(prepare('10%'), 'zäh Prozänt')
+eq(prepare('10 Prozent'), 'zäh Prozent')
+eq(prepare('Saldo -50 Franke'), 'Saldo minus füfzg Franke')
+eq(prepare('Kinder: 100-600 Franke'), 'Kinder: hundert bis sächshundert Franke')
+eq(prepare('CHF 12345'), 'zwölftuusigdrühundertfüfevierzg Franke')
+eq(prepare('Nummer 0582771111'), 'Nummer null füf acht zwöi sibe sibe eis eis eis eis')
+# Standard German
+eq(prepare("Das kostet CHF 1'000.", dialect=False), 'Das kostet tausend Franken.')
+eq(prepare('Fr. 370.- und 21 Franken', dialect=False), 'dreihundertsiebzig Franken und einundzwanzig Franken')
+eq(prepare('10 % Selbstbehalt', dialect=False), 'zehn Prozent Selbstbehalt')
+eq(prepare('101000', dialect=False), 'hunderteintausend')
+# dates
+eq(prepare('bis zum 30. November 2026', dialect=False), 'bis zum dreissigsten November zweitausendsechsundzwanzig')
+eq(prepare('bis am 30.11.2026'), 'bis am drissgischte Novämber zwöituusigsächsezwänzg')
+eq(prepare('ab 1. Januar 2027', dialect=False), 'ab ersten Januar zweitausendsiebenundzwanzig')
+eq(prepare('am 31.12.2026', dialect=False), 'am einunddreissigsten Dezember zweitausendsechsundzwanzig')
+assert not DIGIT.search(prepare('32.13.2026'))  # not a date; still no digits
+eq(prepare('am 1. 1. 2027', dialect=False), 'am ersten Januar zweitausendsiebenundzwanzig')
+# times and "per"
+eq(prepare('von 08:00–17:30 Uhr'), 'von acht Uhr bis sibezäh Uhr drissg')
+eq(prepare('ab 7:05', dialect=False), 'ab sieben Uhr fünf')
+eq(prepare("CHF 300.-/Jahr, 412.35 Franke / Monat"), 'drühundert Franke pro Jahr, vierhundertzwölf Franke füfedrissg pro Monat')# abbreviations
+eq(prepare('Siehe KVV Art. 103 Abs. 2, z.B. bei Spitex bzw. Spital.', dialect=False),
+   'Siehe KVV Artikel hundertdrei Absatz zwei, zum Beispiel bei Spitex beziehungsweise Spital.')
+eq(prepare('z. B. KVG'), 'zum Biispiil KVG')
+eq(prepare('Das ist eine andere Art.', dialect=False), 'Das ist eine andere Art.')
+# markdown, sources, URLs, symbols
+eq(prepare('**Franchise** ist wichtig [1].'), 'Franchise ist wichtig.')
+eq(prepare('## Titel\n- erster Punkt\n- zweiter Punkt\n* dritter'), 'Titel. erster Punkt. zweiter Punkt. dritter.')
+eq(prepare('1. Franchise\n2) Selbstbehalt'), 'Franchise. Selbstbehalt.')
+eq(prepare('Quelle: https://www.fedlex.admin.ch/eli/cc/1995/3867 und [KVV](https://fedlex.ch/x) [2, 3]'), 'Quelle: und KVV')
+eq(prepare('Vergleichen Sie auf priminfo.ch.'), 'Vergleichen Sie auf priminfo Punkt Ze Ha.')
+eq(prepare('300 + 70 = 370 😀 → ✅'), 'drühundert plus sibezg gliich drühundertsibezg')
+eq(prepare('Franchise (Jahresbetrag) zählt'), 'Franchise, Jahresbetrag, zählt')
+eq(prepare('m² und ³'), 'm und')
+# nasty inputs
+eq(prepare(''), '')
+eq(prepare('   \n\n  '), '')
+eq(prepare('*** ### --- ••• [1] () {} <> |'), '')
+eq(prepare('Grüezi mitenand, wie gaht s?'), 'Grüezi mitenand, wie gaht s?')
+long = ('Die Franchise von CHF 2500 gilt ab 1.1.2027, z.B. für 10% Selbstbehalt [1]. ' * 2000)
+t = time.perf_counter()
+out = prepare(long)
+assert time.perf_counter() - t < 5 and not DIGIT.search(out) and len(out) > len(long) // 2
+# safe and stable: no digits, nothing left to change on a second pass
+for s in ['', "CHF 1'000.50", '- 30.11.2026 **x** [3]', long[:500], '-5 bis 99999999 Franke', 'Rp. 50, ca. 3 Std.', 'a/b & c § 1']:
+    for d in (True, False):
+        p = prepare(s, dialect=d)
+        assert not DIGIT.search(p), p
+        eq(prepare(p, dialect=d), p)
+
+# RESPELL: whole words, case-insensitive
+saved = dict(RESPELL)
+RESPELL['Sälbschtbehalt'] = 'Selbst-Behalt'
+eq(prepare('de sälbschtbehalt, Sälbschtbehaltes'), 'de Selbst-Behalt, Sälbschtbehaltes')
+RESPELL.clear()
+RESPELL.update(saved)
+# the entries from the listening evaluation reach the fixed sentences
+assert 'Krankekasse übernimmt' in render('how_together')['spoken'] and 'Chrankekasse' not in render('how_together')['spoken']
+eq(render('franchise_used_up', deductible=1500)['spoken'][:41], 'Ihri Franchise vo füfzähhundert Franke is')
+eq(prepare("CHF 1'500 und 1550 Franke, 1555"), 'füfzähhundert Franke und füfzähhundertfüfzg Franke, tuusigfüfhundertfüfefüfzg')
+
+# SENTENCES and render
+assert 15 <= len(SENTENCES) <= 22
+examples = {'bill': 1000, 'deductible': 300, 'deductible_part': 300, 'copay': 70, 'you_pay': 370, 'insurer_pays': 630,
+            'year': 2026, 'next_year': 2027}
+for key, s in SENTENCES.items():
+    assert set(s) == {'display', 'spoken'}, key
+    eq(placeholders(s['spoken']), placeholders(s['display']))
+    assert not DIGIT.search(s['spoken']), key
+    assert not re.search(r'\b(du|dich|dir|dis|dini?)\b', s['spoken'], re.I), key  # formal "Sie" only
+    r = render(key, **{k: examples[k] for k in placeholders(s['display'])})
+    assert not DIGIT.search(r['spoken']) and '{' not in r['display'] + r['spoken'], key
+    eq(prepare(r['spoken']), r['spoken'])
+calc = render('calculation', **{k: examples[k] for k in placeholders(SENTENCES['calculation']['display'])})
+assert '1000 Franken' in calc['display'] and '630 Franken' in calc['display']
+assert 'tuusig Franke' in calc['spoken'] and 'sächshundertdrissg Franke' in calc['spoken']
+assert 'drissgischte Novämber zwöituusigsächsezwänzg' in render('change_franchise_december', year=2026, next_year=2027)['spoken']
+for bad in ({}, {'deductible': '300'}, {'deductible': 300.0}, {'deductible': True}, {'deductible': -1}, {'deductible': 1000000},
+            {'deductible': 300, 'extra': 1}):
+    try:
+        render('franchise_used_up', **bad)
+        raise AssertionError(bad)
+    except ValueError:
+        pass
+try:
+    render('nope')
+    raise AssertionError
+except KeyError:
+    pass
+
+print('OK')
