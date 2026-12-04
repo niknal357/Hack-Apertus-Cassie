@@ -1,0 +1,226 @@
+@use '@ionic/angular/css/core.css';
+@use '@ionic/angular/css/normalize.css';
+@use '@ionic/angular/css/structure.css';
+@use '@ionic/angular/css/typography.css';
+@use '@fontsource-variable/mulish/wght.css';
+
+/*
+ * CSS look for demo-one. Values come from the team's brand guide
+ * (hackathon/partners/css/css-brand-style-guide.md, section 8 and the portal palette):
+ * white screen, cyan wordmark, navy type in a light (300) and a medium (500) weight, quiet controls.
+ * Museo Sans is commercial and not bundled; Mulish (SIL OFL) is the free stand-in.
+ * Every component reads these tokens. Do not hard-code colours in components.
+ */
+:root {
+  color-scheme: light;
+
+  /* Type */
+  --css-font:
+    'Museo Sans', 'MuseoSans', 'Mulish Variable', 'Mulish', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --css-weight-light: 300;
+  --css-weight-medium: 500;
+
+  /* Brand and text */
+  --css-logo: #00a4e0; /* cyan100: wordmark, bright accent */
+  --css-ink: #00327d; /* navy: primary text */
+  --css-interactive: #0078bb; /* cyan-aa: interactive accent, readable on white */
+  --css-ink-secondary: #4d70a4; /* navy 70: supporting text */
+  --css-ink-muted: #8098be; /* navy 50: quiet text, not for body copy */
+
+  /* Navy tints */
+  --css-navy-40: #99adcb;
+  --css-navy-30: #b3c2d8;
+  --css-navy-20: #ccd6e5;
+  --css-navy-10: #e6ebf2;
+  --css-navy-5: #f2f5f9;
+
+  /* Cyan tints */
+  --css-cyan-40: #99dbf3;
+  --css-cyan-20: #d5edfa;
+  --css-cyan-10: #e6f6fc;
+
+  /* Surfaces and lines */
+  --css-paper: #ffffff;
+  --css-surface: #f7f7f4; /* warm off-white */
+  --css-action-subtle: #f2f5f9;
+  --css-action-subtle-hover: #e6ebf2;
+  --css-border-card: #e8e9e7;
+  --css-border-input: #b3c2d8;
+  --css-backdrop: rgb(0 0 0 / 25%);
+
+  /* System feedback */
+  --css-error: #d53419;
+  --css-error-soft: #fee9e7;
+  --css-error-text: #bd2d14; /* error text on the soft red, 5:1 */
+  --css-success: #007d57; /* green dark AA */
+  --css-success-soft: #e6f4f0;
+  --css-warning: #bb4d00; /* portal orange */
+  --css-warning-soft: #fcf6f2;
+
+  /* Data colours for the cards: what the customer pays is strong, what CSS pays is quiet */
+  --css-data-franchise: #00327d;
+  --css-data-copay: #00a4e0;
+  --css-data-insurer: #ccd6e5;
+  --css-data-other: #99adcb;
+  --css-data-track: #e6ebf2;
+
+  /* Line colours for charts, in this fixed order. All four are brand palette values (interactive
+     blue, portal orange, lavender, basil) and were checked for colour-blind separation and
+     3:1 contrast on white. */
+  --css-series-1: #0078bb;
+  --css-series-2: #bb4d00;
+  --css-series-3: #9b50c8;
+  --css-series-4: #009467;
+
+  /* Gradients */
+  --css-gradient-brand: linear-gradient(to bottom right, #00327d 20%, #0078bb 70%, #00a4e0 100%);
+  --css-gradient-login: linear-gradient(to right, #2e3b94, #0065aa);
+
+  /* Shape */
+  --css-screen-inset: 24px;
+  --css-gap: 16px;
+  --css-radius-control: 4px;
+  --css-radius-card: 8px;
+  --css-radius-sheet: 16px;
+  --css-height-action: 48px;
+  --css-shadow-card: 0 8px 24px -12px rgb(0 0 0 / 8%);
+  --css-shadow-card-large: 0 12px 24px -8px rgb(0 0 0 / 8%);
+  --css-shadow-help: 0 12px 48px -8px rgb(0 0 0 / 12%);
+
+  /* Motion (portal) */
+  --css-ease: cubic-bezier(0.39, 0.575, 0.565, 1);
+  --css-duration-fast: 200ms;
+  --css-duration: 300ms;
+  --css-duration-slow: 400ms;
+
+  /* Motion (assistant screen). Things that travel across the screen start and stop gently
+     (quadratic ease in and out); things that appear arrive fast and settle slowly. */
+  --css-ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --css-ease-in-out-strong: cubic-bezier(0.65, 0, 0.35, 1);
+  --css-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --css-duration-reveal: 600ms;
+  --css-duration-travel: 1100ms;
+
+  /* Ionic */
+  --ion-background-color: var(--css-paper);
+  --ion-text-color: var(--css-ink);
+  --ion-color-primary: #00327d;
+  --ion-color-primary-rgb: 0, 50, 125;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #002c6e;
+  --ion-color-primary-tint: #1a478a;
+  --ion-color-secondary: #0078bb;
+  --ion-font-family: var(--css-font);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--css-surface);
+  color: var(--css-ink);
+  font-family: var(--css-font);
+  font-weight: var(--css-weight-light);
+  -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+}
+
+ion-app {
+  background: var(--css-surface);
+}
+
+::selection {
+  background: var(--css-ink);
+  color: #ffffff;
+}
+
+/* Keyboard focus as on css.ch: 2 px navy outline, offset 2 px */
+:focus-visible {
+  outline: 2px solid var(--css-ink);
+  outline-offset: 2px;
+}
+
+ion-modal.dev-modal {
+  --background: var(--css-paper);
+  --border-radius: var(--css-radius-sheet) var(--css-radius-sheet) 0 0;
+  --box-shadow: var(--css-shadow-help);
+  --max-width: 430px;
+  --backdrop-opacity: 0.25;
+}
+
+ion-modal.dev-modal::part(backdrop) {
+  background: #000000;
+}
+
+ion-modal.dev-modal::part(handle) {
+  background: var(--css-navy-30);
+}
+
+/*
+ * Shared card frame: every stage card is a white portal card.
+ * Cards arrive one after the other (--card-i is the card's position, set by the stage) and only
+ * after the orb has started to leave the middle of the screen (--card-delay, set by the stage).
+ * Their rows, tiles and chips follow a moment later, again one after the other.
+ */
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cardItemEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.stage-card {
+  --card-start: calc(var(--card-delay, 0ms) + var(--card-i, 0) * 130ms);
+  transform-origin: 50% 0;
+  animation: cardEnter var(--css-duration-reveal) var(--css-ease-out) var(--card-start) both;
+}
+
+/* Not the headline figure of a card and not the key of a chart: those are there with the card */
+.stage-card :is(.tile, .flow-node, .flow-arrow, .legend-item, .source-pill, .meter) {
+  animation: cardItemEnter 360ms var(--css-ease-out) both;
+  animation-delay: calc(var(--card-start) + 140ms + var(--item-i, 0) * 50ms);
+}
+
+.stage-card.line-chart-card .legend-item {
+  animation: none;
+}
+
+@for $n from 2 through 9 {
+  .stage-card :is(.tile, .flow-node, .flow-arrow, .legend-item, .source-pill, .meter):nth-child(#{$n}) {
+    --item-i: #{$n - 1};
+  }
+}
+
+/* Reduced motion: everything arrives at once. 1 ms instead of "none" so that elements that wait
+   for the end of their leave animation are still removed. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
+  }
+}
