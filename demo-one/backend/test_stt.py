@@ -1,4 +1,5 @@
-"""Self-check of the local speech-to-text: language choice, WAV decoding, silence -> "". Run: ./.venv/Scripts/python test_stt.py"""
+"""Self-check of the local speech-to-text: language choice, WAV decoding, silence -> "". Run: ./.venv/bin/python test_stt.py
+(Windows: ./.venv/Scripts/python). Loads the model set by STT_BACKEND / LOCAL_STT_MODEL; skips that part if it cannot."""
 import asyncio
 import io
 import wave
@@ -45,10 +46,15 @@ for bad in (b"", b"garbage" * 100, b"RIFF0000WAVEfmt ", wav(np.zeros(100), width
         raise AssertionError(f"accepted bad input {bad[:16]!r}")
     except (ValueError, EOFError, wave.Error):
         pass
-print("language choice and WAV decoding: ok")
+# level gate and Whisper's no-speech rule (they replace the VAD filter)
+assert main.stt_local.is_silence(np.zeros(16000)) and main.stt_local.is_silence(np.zeros(0))
+assert main.stt_local.is_silence(np.full(16000, 0.001)) and not main.stt_local.is_silence(tone)
+assert main.stt_local.no_speech(0.9, -1.5, "Untertitel") and main.stt_local.no_speech(0.0, -0.2, " ")
+assert not main.stt_local.no_speech(0.9, -0.3, "Ja.") and not main.stt_local.no_speech(0.2, -1.5, "Franchise")
+print("language choice, WAV decoding, silence rules: ok")
 
 try:
-    main.whisper = main.load_whisper()
+    main.whisper = main.STT_POOL.submit(main.load_whisper).result()  # on the STT thread, as at server start
 except Exception as e:
     print("SKIPPED model check, could not load the model:", repr(e)[:200])
 else:
@@ -57,4 +63,4 @@ else:
                     ("white noise", rng.normal(0, 0.05, 32000)), ("hum", 0.2 * np.sin(np.arange(32000) / 16000 * 2 * np.pi * 50))]:
         text, _ = asyncio.run(main.stt(wav(x), "audio/wav"))
         assert text == "", (name, text)
-    print(f"silence and noise -> empty text on {main.whisper[1]}: ok")
+    print(f"silence and noise -> empty text on {main.whisper.name} ({main.whisper.device}): ok")

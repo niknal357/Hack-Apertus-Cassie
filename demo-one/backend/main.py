@@ -8,8 +8,9 @@ Two layers per user turn:
 Two modes (dev toggle in the UI):
   claude   - Claude Haiku (fast) + Claude Sonnet (deep)      [development only, closed]
   apertus  - Apertus v1.5 8B (fast) + Apertus v1.5 70B (deep) [the hackathon model]
-Speech-to-text runs locally with open weights: gcoli/whisper-large-v3-swiss-german-mit (MIT) on
-faster-whisper, Swiss German audio in, Standard German text out; loaded at server start (GPU, else CPU).
+Speech-to-text runs locally with open weights (stt_local.py): Flix-AI/flix-swissgerman-full (Apache-2.0) by default,
+Swiss German audio in, Standard German text out, one encoder pass per utterance; mlx-whisper on a Mac, faster-whisper
+elsewhere (GPU, else CPU). Loaded and warmed up at server start.
 STT=elevenlabs switches it to the ElevenLabs cloud API instead (explicit opt-in, e.g. without a GPU).
 Text-to-speech is still ElevenLabs (closed cloud API, development stand-in).
 Audio and transcripts are never written to disk or to the log.
@@ -18,15 +19,14 @@ from __future__ import annotations
 
 import asyncio
 import base64
-import glob
 import io
 import json
 import os
 import re
-import site
 import threading
 import time
 import wave
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from datetime import date
 from pathlib import Path
@@ -38,6 +38,7 @@ import numpy as np
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
 
+import stt_local
 from calc_speech import calc_sentences, compare_sentences, year_so_far
 from privacy import NOTICE, redact
 from replies import (ALARM_SYSTEM, EMERGENCY, NO_LEVEL, OPEN_PART, change_reply, deadlines, emergency, no_recommendation, open_part, open_part_unknown,
@@ -62,7 +63,6 @@ ELEVEN_VOICE = os.environ.get("ELEVENLABS_VOICE_ID", "rf6om1hG105SScFBBLVW")
 TTS_MODEL = os.environ.get("ELEVENLABS_TTS_MODEL", "eleven_flash_v2_5")
 STT_MODEL = os.environ.get("ELEVENLABS_STT_MODEL", "scribe_v1")
 STT = os.environ.get("STT", "").strip().lower()  # "elevenlabs" = cloud STT (opt-in); anything else = local Whisper
-LOCAL_STT = "gcoli/whisper-large-v3-swiss-german-mit"
 TTS_SPEED = min(1.2, max(0.7, float(os.environ.get("TTS_SPEED", "1.2"))))  # ElevenLabs allows 0.7 to 1.2
 LLM_BASE_URL = os.environ.get("LLM_BASE_URL", "http://127.0.0.1:18173/v1").rstrip("/")
 LLM_API_KEY = os.environ.get("LLM_API_KEY", "local")
@@ -529,35 +529,21 @@ LANGS = ("de", "fr", "it", "en")  # the languages the app answers in
 # French only: on the 10 CSS clips they fix "quote-part" (heard as "clôture de part"). A German list fixed nothing
 # and turned "ich rufe an" into "ich lüge an". An initial_prompt made the model drop a spoken sentence.
 HOTWORDS = {"fr": "franchise quote-part facture médecin assurance prime"}
-whisper: tuple | None = None  # (WhisperModel, device), loaded at startup in local mode
-whisper_lock = threading.Lock()  # one transcription at a time: a cancelled turn's thread keeps running
+STT_BACKEND = os.environ.get("STT_BACKEND", "").strip().lower() or stt_local.default_backend()  # mlx | faster-whisper
+LOCAL_STT = os.environ.get("LOCAL_STT_MODEL", "").strip() or stt_local.DEFAULT_MODEL
+whisper = None  # the loaded stt_local backend (local mode only), set at startup
+# One worker thread for every STT call: one transcription at a time (a cancelled turn's job cannot be stopped,
+# it checks `dropped` between steps), and MLX wants its arrays used on the thread that made them.
+STT_POOL = ThreadPoolExecutor(1, thread_name_prefix="stt")
 
 
-def load_whisper() -> tuple:
-    if os.name == "nt":  # CUDA DLLs come as pip packages (nvidia-cublas-cu12, nvidia-cudnn-cu12)
-        for sp in site.getsitepackages():
-            for d in glob.glob(os.path.join(sp, "nvidia", "*", "bin")):
-                os.environ["PATH"] = d + os.pathsep + os.environ["PATH"]
-                os.add_dll_directory(d)
-    from faster_whisper import WhisperModel
-    from huggingface_hub import snapshot_download
-    path = os.path.join(snapshot_download(LOCAL_STT, allow_patterns=["ct2/*"]), "ct2")
-    errors = []
-    for device, compute in (("cuda", "int8_float16"), ("cpu", "int8")):
-        try:
-            t0 = time.time()
-            model = WhisperModel(path, device=device, compute_type=compute)
-            # warm-up runs encoder and decoder, so missing CUDA DLLs fail here and not on the first question
-            list(model.transcribe(np.random.default_rng(0).normal(0, 0.1, 16000).astype(np.float32), language="de")[0])
-            print(f"STT: {LOCAL_STT} on {device} ({compute}), ready in {time.time() - t0:.1f}s")
-            if device == "cpu":
-                print("STT WARNING: running on CPU, transcription will be slow (several seconds per question).")
-            return model, device
-        except Exception as e:
-            errors.append(f"{device}: {e!r}"[:300])
-            print(f"STT: loading on {device} failed: {errors[-1]}")
-    raise RuntimeError(f"Local speech-to-text {LOCAL_STT} could not be loaded ({'; '.join(errors)}). "
-                       "Fix the cause above, or start with STT=elevenlabs to use the ElevenLabs cloud API instead (explicit opt-in).")
+def load_whisper():
+    try:
+        return stt_local.load(STT_BACKEND, LOCAL_STT)
+    except Exception as e:
+        raise RuntimeError(f"Local speech-to-text {LOCAL_STT} ({STT_BACKEND}) could not be loaded ({e!r:.400}). "
+                           "Fix the cause above, set STT_BACKEND / LOCAL_STT_MODEL, or start with STT=elevenlabs "
+                           "to use the ElevenLabs cloud API instead (explicit opt-in).") from e
 
 
 def decode_wav(audio: bytes) -> np.ndarray:
@@ -585,29 +571,17 @@ def pick_lang(probs) -> str:
 
 
 def transcribe(x: np.ndarray, dropped: threading.Event) -> tuple[str, str]:
-    while not whisper_lock.acquire(timeout=0.05):
-        if dropped.is_set():
-            return "", ""
-    try:
-        if dropped.is_set() or len(x) < 1600:
-            return "", ""
-        t0, model = time.time(), whisper[0]
-        _, _, probs = model.detect_language(x)
-        lang = pick_lang(probs)
-        if dropped.is_set():
-            return "", ""
-        segs, _ = model.transcribe(x, language=lang, beam_size=5, condition_on_previous_text=False, vad_filter=True,
-                                   hotwords=HOTWORDS.get(lang))
-        parts = []
-        for s in segs:  # a lazy generator: each step decodes
-            if dropped.is_set():
-                return "", ""
-            parts.append(s.text.strip())
-        print(f"stt: {lang} p={dict(probs).get(lang, 0):.2f}, {len(x) / 16000:.1f}s audio in {time.time() - t0:.2f}s")
-        text = " ".join(p for p in parts if p)
-        return text, lang if text else ""  # silence or noise must not change the conversation's language
-    finally:
-        whisper_lock.release()
+    """One encoder pass, language restricted by pick_lang, greedy decode (see stt_local). Runs on STT_POOL."""
+    if dropped.is_set() or len(x) < 1600 or stt_local.is_silence(x):
+        return "", ""
+    r = whisper.run(x[: stt_local.N_SAMPLES], pick_lang, HOTWORDS, dropped)  # utterances are < 30 s; longer ones are cut
+    if r is None:  # dropped while running
+        return "", ""
+    print(f"stt: {r.lang} p={r.probs.get(r.lang, 0):.2f}, {len(x) / 16000:.1f}s audio in {r.seconds:.2f}s"
+          f" (no-speech {r.no_speech_prob:.2f})")
+    if stt_local.no_speech(r.no_speech_prob, r.avg_logprob, r.text):
+        return "", ""  # silence or noise must not change the conversation's language
+    return r.text, r.lang
 
 
 async def stt(audio: bytes, mime: str) -> tuple[str, str]:
@@ -618,7 +592,7 @@ async def stt(audio: bytes, mime: str) -> tuple[str, str]:
     x = decode_wav(audio)
     dropped = threading.Event()
     try:
-        return await asyncio.to_thread(transcribe, x, dropped)
+        return await asyncio.get_running_loop().run_in_executor(STT_POOL, transcribe, x, dropped)
     except asyncio.CancelledError:
         dropped.set()  # the thread cannot be stopped: tell it to give up
         raise
@@ -1077,7 +1051,7 @@ class Session:
 async def lifespan(_app: FastAPI):
     global whisper
     if STT != "elevenlabs":  # at startup, not at import, so `import main` stays cheap
-        whisper = load_whisper()
+        whisper = await asyncio.get_running_loop().run_in_executor(STT_POOL, load_whisper)  # loads and warms up
     yield
 
 
@@ -1085,7 +1059,9 @@ app = FastAPI(title="demo-one voice backend", lifespan=lifespan)
 
 
 def stt_name() -> str:  # the page shows it: it starts with "ElevenLabs" only when audio goes to that cloud
-    return f"ElevenLabs {STT_MODEL}" if STT == "elevenlabs" else f"faster-whisper {LOCAL_STT} (local, {whisper[1]})"
+    if STT == "elevenlabs":
+        return f"ElevenLabs {STT_MODEL}"
+    return f"{whisper.name} {LOCAL_STT} (local, {whisper.device})" if whisper else f"{STT_BACKEND} {LOCAL_STT} (not loaded)"
 
 
 @app.get("/api/health")
