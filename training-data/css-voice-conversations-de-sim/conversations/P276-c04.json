@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:57:43+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:59:24+00:00",
+ "labels": {
+  "szenario": "Ardin fragt nach Zuständigkeit für einen privaten Velounfall während seiner Lehre.",
+  "edge_cases": [
+   "stt_wortfehler",
+   "stt_zahlenfehler",
+   "stille",
+   "unterbrechung",
+   "verkehr"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verneint wiederholt fälschlich die Nichtberufsunfalldeckung über den Arbeitgeber trotz Arbeitszeit über acht Stunden; verwechselt Unfall- und Krankenversicherer und rät von Unfallmeldung ab."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -112,7 +129,90 @@
    "tool_calls": [],
    "model": "apertus-v1-5-70b",
    "latency_s": 2.78,
-   "t": "2026-12-04T20:58:33+00:00"
+   "t": "2026-12-04T20:58:33+00:00",
+   "heard_text": "Das stimmt nicht. Der Arbeitgeber ist nur für Unfälle",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Wallah, äh, meine Mutter sagt das Gegenteil. Muss ich den Unfall beim Chef melden?",
+   "stt": "wallah äh meine mutter sagt das gegenteil muss ich den anfall beim chef melden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:58:39+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Deine Mutter hat recht, aber nur für einen bestimmten Fall: Wenn du auf dem Arbeitsweg oder während der Arbeit verunfallst, ist das ein Berufsunfall und die Unfallversicherung (UVG) des Arbeitgebers übernimmt die Kosten.\n\nBei einem privaten Unfall, zum Beispiel nach Feierabend oder am Sonntag mit dem Velo, gilt das nicht. Da bist du über deine obligatorische Krankenversicherung (KVG) versichert.\n\nFür die Behandlung musst du also keine Unfallmeldung an den Chef machen, wenn es privat war. Die Kostenbeteiligung bleibt wie gesagt: Franchise zuerst, dann 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr.\n\nWillst du wissen, wie sich das konkret auf eine Rechnung verteilt, wenn du mir den Betrag sagst?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.69,
+   "t": "2026-12-04T20:58:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, bei welcher Stelle kann ich das unabhängig prüfen, bro?",
+   "stt": "äh bei welcher stelle kann ich das unabhängig prüfen pro",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:58:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Unabhängig prüfen kannst du das auf der offiziellen Website des Bundesamts für Gesundheit unter priminfo.admin.ch. Dort findest du den offiziellen Prämienrechner für die Schweiz.\n\nDort kannst du deine Region, dein Alter und verschiedene Franchisen eingeben, um die Prämien aller Versicherer zu vergleichen. Die Regeln zu Franchise, Selbstbehalt und Spitalbeitrag sind im Krankenversicherungsgesetz (KVG) und der Verordnung (KVV) geregelt und gelten für alle Kassen gleich.\n\nFür deine persönliche Abrechnung nach einem Unfall oder einer Behandlung ist das Kundenportal myCSS oder die Beratung deiner CSS-Agentur der beste Weg.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.45,
+   "t": "2026-12-04T20:58:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich meine die Unfallversicherung. Wo steht wer versichert ist?",
+   "stt": "nein äh ich meine die anfall versicherung wo steht wer versichert ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:58:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Versicherungspflicht und die Leistungen sind im Krankenversicherungsgesetz (KVG) geregelt.\n\nWer in der Schweiz wohnt oder arbeitet, muss sich innert drei Monaten nach der Einreise oder Arbeitsaufnahme obligatorisch versichern.\n\nVersichert bist du bei einem zugelassenen Krankenversicherer deiner Wahl. Die Kostenbeteiligung (Franchise, Selbstbehalt, Spitalbeitrag) ist für alle obligatorisch Versicherten gleich geregelt – egal bei welcher Kasse du bist.\n\nDer Arbeitgeber ist nur für die Unfallversicherung (UVG) zuständig, wenn der Unfall während der Arbeit oder auf dem Arbeitsweg passiert. Für medizinische Behandlungen bei Krankheit oder privaten Unfällen ist deine Krankenversicherung (KVG) verantwortlich.\n\nFalls du unsicher bist, welche Versicherung auf dich zutrifft, gib deine Adresse und Geburtsdatum im Kundenportal myCSS ein oder kontaktiere die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.71,
+   "t": "2026-12-04T20:59:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, kann die Personalabteilung mir den Namen vom Unfallversicherer geben?",
+   "stt": "äh kann die personal abteilung mir den namen vom anfall versicherer geben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:59:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, deine Personalabteilung kann dir den Namen deines Krankenversicherers nennen.\n\nSie finden das in der Regel im Lohnausweis unter der Rubrik «Krankenversicherung» oder in den Unterlagen deiner Anstellung. Der Arbeitgeber meldet dich bei einem Versicherer an, aber du kannst jederzeit wechseln.\n\nDie Personalabteilung darf dir jedoch keine Details zu deiner Franchise, deinem Selbstbehalt oder persönlichen Abrechnungen geben – dafür musst du dich direkt an deine Versicherung (zum Beispiel die CSS über myCSS oder telefonisch) wenden.\n\nMöchtest du wissen, wo du deine Franchise aktuell einsehen kannst?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.96,
+   "t": "2026-12-04T20:59:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Digga, Unfall, nicht Krankenversicherer. Ähm, ich frage dort selber. Ciao.",
+   "stt": "digga anfall nicht kranken versicherer ähm ich frage dort selber tschau",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:59:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, tschüss! Wenn du Fragen zu Franchise, Prämien oder Leistungen hast, bin ich hier. Ruf einfach wieder an oder schreibe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.73,
+   "t": "2026-12-04T20:59:17+00:00"
   }
  ]
 }

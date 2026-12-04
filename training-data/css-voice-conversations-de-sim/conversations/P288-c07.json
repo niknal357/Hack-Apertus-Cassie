@@ -1,0 +1,151 @@
+{
+ "conv_id": "P288-c07",
+ "persona_id": "P288",
+ "scenario": "Frage nach Einreichung einer Apothekenrechnung und Frist",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:10:54+00:00",
+ "ended": "2026-12-04T21:11:46+00:00",
+ "labels": {
+  "szenario": "Fragt nach Einreichung einer selbst bezahlten Apothekenrechnung und telefonischer Klärung.",
+  "edge_cases": [
+   "pause",
+   "unterbrechung",
+   "sehbehinderung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet anfangs ohne Grundlage direkte Abrechnung und rät pauschal vom Einreichen ab; korrigiert nach Nachfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:10:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi äh, ich habe die Medikamente in der Apotheke selber bezahlt. Wie reiche ich die Rechnung ein?",
+   "stt": "grüezi äh ich habe die medikamente in der apotheke selber bezahlt wie reiche ich die rechnung ein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:10:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Im System Tiers payant bezahlt die CSS direkt. Sie müssen die Rechnung nicht selbst einreichen. Die Apotheke schickt die Rechnung an die CSS und Sie erhalten eine Leistungsabrechnung mit Ihrer Kostenbeteiligung (Franchise und Selbstbehalt). Wenn Sie die Rechnung bereits bezahlt haben, reichen Sie sie nicht erneut ein. Fragen Sie im Zweifel direkt bei Ihrer Apotheke nach oder melden Sie sich bei der CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.95,
+   "t": "2026-12-04T21:10:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, [Pause 3 s] ich habe doch selbst bezahlt. Schickt die Apotheke trotzdem etwas?",
+   "stt": "aber äh ich habe doch selbst bezahlt schickt die apotheke trotzdem etwas",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Sie selbst bezahlt haben, schickt die Apotheke Ihnen eine Kopie der Rechnung. Diese brauchen Sie nicht an die CSS zu senden. Die CSS erhält die Rechnung direkt vom Leistungserbringer. Sie bekommen von der CSS eine Leistungsabrechnung, auf der Ihre Kostenbeteiligung (Franchise und Selbstbehalt) ausgewiesen ist. Falls Sie die Rechnung nicht erhalten haben, wenden Sie sich bitte direkt an die Apotheke. Für Fragen zu Ihrer Abrechnung nutzen Sie das Kundenportal myCSS oder die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.66,
+   "t": "2026-12-04T21:11:05+00:00",
+   "heard_text": "Grüezi. Wenn Sie selbst bezahlt haben, schickt die Apotheke Ihnen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich habe einen Beleg bekommen. Könnte das Tiers garant sein?",
+   "stt": "äh ich habe einen beleg bekommen könnte das tiers garant sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:10+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ein Beleg von der Apotheke ist meist eine Kopie der Rechnung. Im System Tiers garant bezahlen Sie die Rechnung selbst und reichen sie bei Ihrer Krankenversicherung ein. Im System Tiers payant bezahlt die CSS direkt. Ob es Tiers garant ist, hängt davon ab, wie die Rechnung ausgestellt wurde und ob die Apotheke die Rechnung bereits an die CSS geschickt hat. Prüfen Sie auf dem Beleg, ob dort «CSS» als Zahlungsempfänger steht oder ob eine Referenznummer für die CSS vorhanden ist. Wenn Sie unsicher sind, rufen Sie die Apotheke oder die CSS-Kundenberatung an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.66,
+   "t": "2026-12-04T21:11:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich kann den Beleg nicht lesen. Können die mir telefonisch sagen, welches System?",
+   "stt": "hm ich kann den beleg nicht lesen können die mir telefonisch sagen welches system",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist die einfachste Lösung. Rufen Sie die Apotheke an, bei der Sie die Medikamente gekauft haben. Fragen Sie freundlich nach: «Ist diese Rechnung bereits an meine Krankenversicherung CSS gesendet worden oder muss ich sie selbst einreichen?» Die Apotheke kann Ihnen sofort sagen, ob Sie den Beleg behalten und nichts tun müssen (Tiers payant) oder ob Sie die Rechnung bei der CSS einreichen müssen (Tiers garant). Alternativ können Sie auch die CSS-Kundenberatung unter der Nummer, die auf Ihrer Versicherungskarte steht, anrufen und nachfragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.58,
+   "t": "2026-12-04T21:11:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wenn ich sie einreichen muss, geht das auch per Post?",
+   "stt": "äh wenn ich sie einreichen muss geht das auch per post",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das geht auch per Post. Sie können die Originalrechnung inklusive Quittung oder Zahlungsbeleg an die CSS schicken. Die Adresse finden Sie auf der Leistungsabrechnung oder auf Ihrer Versicherungskarte. Geben Sie bitte Ihre Versichertennummer auf dem Umschlag an, damit die Rechnung korrekt Ihrem Konto zugeordnet werden kann. Achten Sie darauf, dass die Rechnung gut lesbar ist und alle Angaben enthalten sind. Alternativ können Sie die Rechnung auch hochladen, wenn Sie das Kundenportal myCSS nutzen. Für eine persönliche Beratung steht Ihnen die CSS-Kundenberatung jederzeit zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.21,
+   "t": "2026-12-04T21:11:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, soll ich vorher die Apotheke fragen, bevor ich den Beleg schicke?",
+   "stt": "ähm soll ich vorher die apotheke fragen bevor ich den beleg schicke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist genau der richtige Schritt. Bevor Sie den Beleg per Post schicken, rufen Sie die Apotheke an und fragen Sie nach: «Ist diese Rechnung bereits bei der CSS eingegangen?» Falls ja, brauchen Sie nichts weiter zu tun. Falls nein, können Sie den Beleg dann gefahrlos einreichen. So vermeiden Sie doppelte Bearbeitung oder unnötige Wartezeiten. Die Apotheke kann Ihnen meist sofort Auskunft geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.37,
+   "t": "2026-12-04T21:11:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut äh, ich frage dort. Danke und auf Wiederhören.",
+   "stt": "gut äh ich frage dort danke und auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Ich wünsche Ihnen alles Gute und einen schönen Tag. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.04,
+   "t": "2026-12-04T21:11:39+00:00"
+  }
+ ]
+}

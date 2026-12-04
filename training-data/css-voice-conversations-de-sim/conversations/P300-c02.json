@@ -1,0 +1,86 @@
+{
+ "conv_id": "P300-c02",
+ "persona_id": "P300",
+ "scenario": "Müde Mutter fragt auf Französisch nach Kinderfranchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:07:19+00:00",
+ "ended": "2026-12-04T21:07:49+00:00",
+ "labels": {
+  "szenario": "Nadia fragt auf Französisch und Deutsch nach Franchise und Selbstbehalt ihres Sohnes.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Keine wesentlichen Fehler; Formulierung zum Alter und zu möglichen Franchisen knapp."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:07:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, pour mon fils, la franchise, c’est combien? Er ist neun.",
+   "stt": "ähm pur mon fils la franchise se kombien er ist neun",
+   "pause_before_s": 0.0,
+   "noise": "Strassenverkehr",
+   "t": "2026-12-04T21:07:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Kinder bis 18 Jahre beträgt die ordentliche Franchise CHF 0. Es gibt aber wählbare Franchisen bis CHF 600. Die genauen Angebote deiner Versicherung findest du in deiner Police oder auf myCSS. Für eine Beratung zu den Kostenbeteiligung und Prämienkontakten Sie bitte Ihre CSS-Agentur oder den Kundendienst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.9,
+   "t": "2026-12-04T21:07:23+00:00",
+   "heard_text": "Für Kinder bis 18 Jahre beträgt die ordentliche Franchise CHF 0. Es",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ah zéro. Ähm, gibt es trotzdem Selbstbehalt für Kinder?",
+   "stt": "ah so ähm gibt es trotzdem selbst behalten für kinder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:07:28+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, auch für Kinder gibt es einen Selbstbehalt von 10 Prozent auf die Kosten, die über der Franchise liegen. Pro Kalenderjahr ist dieser auf maximal CHF 350 begrenzt. Erst wenn dieser Betrag erreicht ist, übernimmt die Grundversicherung die restlichen Kosten vollständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.76,
+   "t": "2026-12-04T21:07:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah gut, danke. Ich gucke in die Police. Bonne nuit.",
+   "stt": "ah gut danke ich gucke in die police bonne nuit",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:07:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Abend. Wenn Sie Fragen zu Ihrer Police haben oder etwas unklar ist, melden Sie sich gern. Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.86,
+   "t": "2026-12-04T21:07:40+00:00"
+  }
+ ]
+}

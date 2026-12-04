@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:57:59+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:58:58+00:00",
+ "labels": {
+  "szenario": "Lucia fragt wegen einer geschlossenen Praxis nach Regeln ihres Hausarztmodells und erhält widersprüchliche Antworten.",
+  "edge_cases": [
+   "absurd",
+   "unterbrechung",
+   "stille",
+   "pause",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Ignoriert zunächst die Frage und behauptet später freie Arztwahl ohne Einschränkung trotz Hausarztmodell; korrigiert sich erst nach Nachfrage."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -82,7 +99,59 @@
    "tool_calls": [],
    "model": "apertus-v1-5-70b",
    "latency_s": 7.22,
-   "t": "2026-12-04T20:58:32+00:00"
+   "t": "2026-12-04T20:58:32+00:00",
+   "heard_text": "Sie sind nicht falsch, aber es kommt darauf an, was genau mit «Hausarztmodell» gemeint ist.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Jetzt sagen Sie Gegenteil! Äh, diese Maschine ist wie kaputtes Radio. Kann ich einen Menschen sprechen?",
+   "stt": "jetzt sagen sie gegenteil äh diese maschine ist wie kaputtes radio kann ich einen menschen sprechen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:58:37+00:00",
+   "interrupted_cassie_after_words": 15
+  },
+  {
+   "role": "cassie",
+   "text": "Diese KI-Assistentin ist ein Sprachsystem, kein Mensch. Sie kann Ihre Fragen zur Krankenversicherung, Franchise, Prämien und Kostenbeteiligung beantworten. Für eine persönliche Beratung zu Ihrer individuellen Situation wenden Sie sich an den Kundendienst der CSS oder eine CSS-Agentur in Ihrer Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.16,
+   "t": "2026-12-04T20:58:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:58:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie noch eine Frage zu Ihrer Franchise, Prämie oder Kostenbeteiligung? Ich helfe gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.88,
+   "t": "2026-12-04T20:58:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh ich nehme später Kontakt auf. Danke, tschüss.",
+   "stt": "ja äh ich nehme später kontakt auf danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:58:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Auf Wiederhören und alles Gute. Sie erreichen den Kundendienst der CSS jederzeit unter den Kontaktdaten auf Ihrer Versicherungspolice.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.82,
+   "t": "2026-12-04T20:58:51+00:00"
   }
  ]
 }

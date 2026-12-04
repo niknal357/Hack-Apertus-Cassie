@@ -1,0 +1,171 @@
+{
+ "conv_id": "P288-c03",
+ "persona_id": "P288",
+ "scenario": "Rechnung und Zahlendreher über lauten Fernseher",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:59:42+00:00",
+ "ended": "2026-12-04T21:00:46+00:00",
+ "labels": {
+  "szenario": "Kunde korrigiert einen STT-Zahlendreher und versucht vergeblich, bereits bezahlte Franchise in eine Beispielrechnung einzubeziehen.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause",
+   "absurd"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Vergisst wiederholt die bereits bezahlten 200 Franken und berechnet den Selbstbehalt falsch; fragt trotz bekannter Rechnung erneut nach dem Betrag."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:59:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, meine Arztrechnung ist dreizehnhundert Franken. Ich habe fünfhundert Franchise.",
+   "stt": "grüezi äh meine arztrechnung ist drei hundert franken ich habe fünf hundert frankreich",
+   "pause_before_s": 3.0,
+   "noise": "Fernseher läuft laut",
+   "t": "2026-12-04T20:59:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstehe Sie mich richtig? Sie haben eine Arztrechnung über 300 Franken und eine Franchise von 500 Franken? Oder meinen Sie, dass Sie eine Franchise von 500 Franken gewählt haben? Bitte nennen Sie den Betrag der Rechnung und Ihre gewählte Franchise nochmals klar, damit ich Ihnen die Kostenbeteiligung berechnen kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.4,
+   "t": "2026-12-04T20:59:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, tausend dreihundert! [Pause 3 s] Franchise fünfhundert. Bitte wiederholen.",
+   "stt": "nein äh tausend drei hundert fran schiese fünf hundert bitte wiederholen",
+   "pause_before_s": 2.0,
+   "noise": "Fernseher",
+   "t": "2026-12-04T20:59:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie meinen also eine Arztrechnung über 1'300 Franken und eine Franchise von 500 Franken? Dann kann ich Ihnen die Kostenbeteiligung berechnen. Bitte beachten Sie, dass ich keine persönlichen Daten wie Ihre Versichertennummer benötige. Hier ist die Aufteilung:\n\nZuerst zahlen Sie die Franchise von 500 Franken selbst. Vom Restbetrag von 800 Franken zahlen Sie 10 Prozent Selbstbehalt, also 80 Franken. Die Versicherung übernimmt den Rest.\n\nInsgesamt tragen Sie also 580 Franken selbst (500 Franchise + 80 Selbstbehalt).\n\nMöchten Sie wissen, wie sich das ändert, wenn Sie die Franchise erhöhen oder senken?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.93,
+   "t": "2026-12-04T20:59:51+00:00",
+   "heard_text": "Sie meinen also eine Arztrechnung über 1'300 Franken und eine Franchise von 500 Franken? Dann kann ich Ihnen die Kostenbeteiligung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, aber im Januar habe ich schon zweihundert bezahlt. Gilt das auch?",
+   "stt": "äh aber im januar habe ich schon zwei hundert bezahlt gilt das auch",
+   "pause_before_s": 0.0,
+   "noise": "Fernseher",
+   "t": "2026-12-04T20:59:56+00:00",
+   "interrupted_cassie_after_words": 20
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das zählt. Für die Franchise gilt das Kalenderjahr. Wenn Sie im Januar bereits 200 Franken bezahlt haben, sind davon noch 300 Franken Franchise offen. Die Kostenbeteiligung wird in der Reihenfolge Franchise zuerst, dann 10 Prozent Selbstbehalt berechnet. Ich benötige den Rechnungsbetrag von 1'300 Franken und die Information, ob Sie Erwachsene sind, um die Berechnung abzuschliessen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.82,
+   "t": "2026-12-04T20:59:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich bin dreiundachtzig, äh, kein Kind mehr! Ha! Was zahle ich ungefähr?",
+   "stt": "ich bin drei und achtzig äh kein kind mehr was zahle ich ungefähr",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:00:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind erwachsen und haben eine Franchise von 500 Franken. Bei einer Rechnung von 1'300 Franken gilt:\n\n1. Zuerst bezahlen Sie die Franchise von 500 Franken selbst.\n2. Vom Rest von 800 Franken zahlen Sie 10 Prozent Selbstbehalt: das sind 80 Franken.\n3. Die Krankenversicherung übernimmt den Rest.\n\nSie tragen also ungefähr 580 Franken (500 Franchise plus 80 Selbstbehalt). Der genaue Betrag hängt von Ihrer Police ab. Prüfen Sie die Leistungsabrechnung oder besuchen Sie priminfo.admin.ch für offizielle Prämienvergleiche.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.93,
+   "t": "2026-12-04T21:00:08+00:00",
+   "heard_text": "Sie sind erwachsen und haben eine Franchise von 500 Franken.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, die zweihundert vom Januar? Die haben Sie vergessen!",
+   "stt": "aber äh die zwei hundert vom januar die haben sie vergessen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:00:12+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Die bereits bezahlten 200 Franken werden von der Franchise abgezogen. Es verbleiben also noch 300 Franken Franchise aus Ihrer gewählten Franchise von 500 Franken. Für den Betrag über der Franchise (1'300 Franken minus 500 Franken Franchise = 800 Franken) zahlen Sie 10 Prozent Selbstbehalt. Das sind zusätzlich 80 Franken. Zusammen zahlen Sie also ungefähr 380 Franken selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.31,
+   "t": "2026-12-04T21:00:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, dreihundert achtzig. Äh, warum ziehen Sie dann nochmals fünfhundert von der Rechnung ab?",
+   "stt": "hm 380 äh warum ziehen sie dann nochmals 500 von der rechnung ab",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:00:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war ein Missverständnis. Die Franchise von 500 Franken wird nur **einmal** pro Kalenderjahr von Ihren Gesundheitskosten abgezogen. Sie wird nicht von der gesamten Rechnung abgezogen.\n\nHier ist die korrekte Berechnung für Ihre Rechnung über 1'300 Franken mit einer Franchise von 500 Franken:\n\n1.  **Franchise:** Sie zahlen die ersten 500 Franken selbst.\n2.  **Übriger Betrag:** 1'300 Franken – 500 Franken = 800 Franken.\n3.  **Selbstbehalt:** 10 Prozent von den verbleibenden 800 Franken = 80 Franken.\n4.  **Ihre Gesamtkosten:** 500 Franken (Franchise) + 80 Franken (Selbstbehalt) = **580 Franken**.\n\nDie Krankenversicherung übernimmt den Rest.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.97,
+   "t": "2026-12-04T21:00:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Madonna, äh, wieder fünfhundert! Mein Fernseher rechnet besser als Sie.",
+   "stt": "madonna äh wieder fünf hundert mein fernseher rechnet besser als sie",
+   "pause_before_s": 0.0,
+   "noise": "Fernseher",
+   "t": "2026-12-04T21:00:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das tut mir leid, wenn meine Erklärung verwirrend war. Lassen Sie uns das nochmals Schritt für Schritt durchgehen:\n\n*   **Ihre Rechnung:** 1'300 Franken\n*   **Ihre Franchise:** 500 Franken pro Jahr\n\nDie Franchise ist ein fester Betrag, den Sie **einmal pro Jahr** selbst tragen, egal wie viele Rechnungen Sie haben. Sie wird nicht pro Rechnung abgezogen.\n\n**Berechnung:**\n1.  **Franchise:** Sie zahlen die ersten 500 Franken selbst.\n2.  **Restbetrag:** 1'300 Franken – 500 Franken = 800 Franken.\n3.  **Selbstbehalt:** 10 Prozent von den verbleibenden 800 Franken = 80 Franken.\n4.  **Was Sie zahlen:** 500 + 80 = **580 Franken**.\n\nDie Versicherung übernimmt also 720 Franken.\n\nMein Ziel ist es, Ihnen zu helfen, nicht zu rechnen. Wenn Sie möchten, kann ich Ihnen die Schritte auch mit konkreten Zahlen aufschreiben oder Sie auf priminfo.admin.ch verweisen, wo Sie die Prämien und Franchisen offiziell vergleichen können.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.42,
+   "t": "2026-12-04T21:00:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Lassen wir es, äh. Ich frage meinen Sohn. Auf Wiederhören.",
+   "stt": "lassen wir es äh ich frage meinen sohn auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:00:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Lassen Sie Ihren Sohn die Rechnung und die Franchise nochmals prüfen. Er kann die Schritte mit Ihnen gemeinsam durchgehen. Falls Sie später noch Fragen haben, bin ich gerne für Sie da. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.37,
+   "t": "2026-12-04T21:00:46+00:00"
+  }
+ ]
+}

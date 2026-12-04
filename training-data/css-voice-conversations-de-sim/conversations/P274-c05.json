@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:58:14+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:59:48+00:00",
+ "labels": {
+  "szenario": "Mauro sucht eine schriftliche Ratenvereinbarung für die Prämie seines minderjährigen Sohnes.",
+  "edge_cases": [
+   "tts",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verweist trotz Sprachbehinderung zunächst wieder aufs Telefon, widerspricht sich zur Zahlungsverschiebung und macht ungesicherte Aussagen über Zinsen und Kontaktadresse."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -67,6 +83,151 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 1.64,
    "t": "2026-12-04T20:58:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Sprachausgabe:] Okay. Äh, soll ich die letzte Mahnung fotografieren?",
+   "stt": "okay äh soll ich die letzte meinung fotografieren",
+   "pause_before_s": 5.0,
+   "noise": "Kompressor",
+   "t": "2026-12-04T20:58:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Ich benötige keine Fotos. Schreiben Sie Ihre Anfrage einfach per E‑Mail an kundenberatung@css.ch oder über das Kontaktformular auf mycss.ch. Beschreiben Sie den Fall dort und bitten Sie um eine Lösung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.15,
+   "t": "2026-12-04T20:58:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Sprachausgabe:] Für CSS meine ich. Ähm, muss mein Sohn selber unterschreiben?",
+   "stt": "für ces es meine ich äh muss mein sohn selber unterschreiben",
+   "pause_before_s": 4.0,
+   "noise": "Metallklappern",
+   "t": "2026-12-04T20:58:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Zahlungsvereinbarung muss Ihr Sohn in der Regel selbst handeln, da er der Versicherte ist und die Police auf seinen Namen lautet. Er kann die Anfrage selbst per E‑Mail an kundenberatung@css.ch oder über das Kontaktformular auf mycss.ch stellen und um eine Lösung bitten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.01,
+   "t": "2026-12-04T20:58:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Sprachausgabe:] Äh, er ist vierzehn. Ich bezahle für ihn. Ist das trotzdem so?",
+   "stt": "äh er ist vierzig ich bezahle für ihn ist das trotzdem so",
+   "pause_before_s": 5.0,
+   "noise": "Kompressor",
+   "t": "2026-12-04T20:58:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Auch wenn Sie die Prämien bezahlen, ist Ihr Sohn der Versicherte. Für eine Zahlungsvereinbarung muss er selbst aktiv werden, weil die Police auf ihn lautet und er die Kostenbeteiligung trägt. Er sollte die Anfrage per E‑Mail an kundenberatung@css.ch oder über das Kontaktformular auf mycss.ch stellen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.9,
+   "t": "2026-12-04T20:59:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Sprachausgabe:] Nein, vierzehn, nicht vierzig. Ähm, er ist minderjährig.",
+   "stt": "nein vierzehn nicht vierzig äh er ist minderjährig",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T20:59:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, bei einem minderjährigen Kind ist die Situation anders: Die Eltern vertreten das Kind und können in seinem Namen handeln. Sie können die Anfrage schriftlich an die CSS richten – per E‑Mail an kundenberatung@css.ch oder über das Kontaktformular auf mycss.ch – und um eine Zahlungsvereinbarung bitten. Die CSS wird dann mit Ihnen als gesetzlichem Vertreter verhandeln.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.15,
+   "t": "2026-12-04T20:59:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:59:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da. Haben Sie noch eine Frage zur schriftlichen Anfrage oder zur Zahlungsvereinbarung für Ihr Kind?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.62,
+   "t": "2026-12-04T20:59:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Sprachausgabe:] Ähm, ich tippe langsam. Kann eine Mahnung meine Franchise erhöhen?",
+   "stt": "ähm ich tippe langsam kann eine mahnung meine frankreich erhöhen",
+   "pause_before_s": 5.0,
+   "noise": "Maschinenrauschen",
+   "t": "2026-12-04T20:59:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Eine Mahnung erhöht Ihre Franchise nicht. Die Franchise ist ein fester Betrag pro Jahr, den Sie selbst wählen können (z. B. 300, 500, 1000, … Franken). Bei einer Mahnung können jedoch Mahnkosten anfallen, die zusätzlich zur Prämie fällig werden. Wenn Sie Probleme mit der Zahlung haben, schreiben Sie besser eine E‑Mail an kundenberatung@css.ch oder nutzen Sie das Kontaktformular auf mycss.ch, um eine Lösung zu finden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.1,
+   "t": "2026-12-04T20:59:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Sprachausgabe:] Verstanden. Ähm, fallen Zinsen auch an oder ist das verschieden?",
+   "stt": "verstanden äh fallen zinsen auch an oder ist das verschieben",
+   "pause_before_s": 4.0,
+   "noise": "Werkstatt",
+   "t": "2026-12-04T20:59:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei Prämienzahlungen für die Krankenversicherung fallen in der Regel keine Zinsen an, wenn Sie die Prämie innerhalb der angesetzten Zahlungsfrist nicht begleichen. Es können jedoch Mahngebühren und Bearbeitungsgebühren erhoben werden. Ein „Verschieben“ der Fälligkeit ist nicht möglich; die Prämie muss bezahlt werden. Wenn Sie Schwierigkeiten haben, wenden Sie sich bitte umgehend an die CSS – per E‑Mail an kundenberatung@css.ch oder über das Kontaktformular auf mycss.ch – um eine Lösung zu finden, bevor Mahngebühren anfallen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.62,
+   "t": "2026-12-04T20:59:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Sprachausgabe:] Ähm, zuerst sagten Sie Raten besprechen, jetzt nichts verschieben? Ich schreibe selber.",
+   "stt": "ähm zuerst sagten sie raten besprechen jetzt nichts verschieben ich schreibe selber",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T20:59:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht: Ich kann keine Raten festlegen oder Zahlungsvereinbarungen treffen. Schreiben Sie bitte eine E‑Mail an kundenberatung@css.ch oder nutzen Sie das Kontaktformular auf mycss.ch. Beschreiben Sie dort Ihre Situation und bitten Sie um eine Lösung. Die CSS wird Ihnen dann antworten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.27,
+   "t": "2026-12-04T20:59:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Sprachausgabe:] Gut. Ähm, danke und auf Wiedersehen.",
+   "stt": "gut ähm danke und auf wiedersehen",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:59:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag! Ich wünsche Ihnen einen schönen Tag und stehe weiterhin für Fragen zur Verfügung. Auf Wiedersehen!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.62,
+   "t": "2026-12-04T20:59:48+00:00"
   }
  ]
 }

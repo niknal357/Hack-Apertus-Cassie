@@ -1,0 +1,254 @@
+{
+ "conv_id": "P296-c06",
+ "persona_id": "P296",
+ "scenario": "Fahrgast mit schlechtem Englisch und Unfall auf dem See",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:09:14+00:00",
+ "ended": "2026-12-04T21:10:14+00:00",
+ "labels": {
+  "szenario": "Ein Fahrgast fragt nach Unfallversicherung bei Teilzeitarbeit und Bootsfahrten.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "notfall",
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verneint fälschlich Nichtberufsunfallversicherung über Arbeitgeber und die Möglichkeit des Unfallausschlusses; stellt Rettungskosten pauschal als gedeckt dar."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:09:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, mein Fahrgast fragt auf Englisch, was passiert bei einem Unfall auf dem See?",
+   "stt": "äh mein fahr gast fragt auf englisch was passiert bei einem anfall auf dem see",
+   "pause_before_s": 0.0,
+   "noise": "Motor und Verkehr",
+   "t": "2026-12-04T21:09:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, die Sprachassistentin der CSS. Ich bin eine KI und helfe zu Themen der Krankenversicherung. Für Notfälle auf dem See ist das nicht mein Fachgebiet. Im Notfall wählen Sie bitte sofort die Nummer 144 (Notruf).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.59,
+   "t": "2026-12-04T21:09:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Er sagt, does my insurance cover a boat accident?",
+   "stt": "er sagt das mai inschurans koffer a boot äksident",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, der KI-Assistent der CSS. Ich habe keinen Zugriff auf persönliche Versicherungsdaten, Policen oder Schadenfälle. Für Fragen zu einem möglichen Unfall mit einem Boot oder einem Inhaltsverzeichnis eines Versicherungsvertrags kann ich keine Auskunft geben. Wenden Sie sich bitte direkt an Ihre Versicherung oder eine CSS-Agentur in Ihrer Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.69,
+   "t": "2026-12-04T21:09:19+00:00",
+   "heard_text": "Grüezi. Ich bin Cassie, der KI-Assistent der CSS.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, er wohnt hier, arbeitet aber nur acht Stunden die Woche.",
+   "stt": "äh er wohnt hier arbeitet aber nur acht stunden die woche",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:19+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine Information zu Ihrem Alltag, nicht zu einem Krankenversicherungs-Thema. Ich helfe zu Franchise, Prämien, Kostenbeteiligung oder offiziellen Quellen wie priminfo.admin.ch. Haben Sie eine Frage zur Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.0,
+   "t": "2026-12-04T21:09:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja! Ist Nichtberufsunfall bei acht Stunden über den Arbeitgeber versichert?",
+   "stt": "ja ist nicht berufs unfall bei acht stunden über den arbeitgeber versichert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für Nichtberufsunfälle ist in der Schweiz grundsätzlich die Krankenversicherung zuständig. Der Arbeitgeber ist nur für Berufsunfälle und Berufskrankheiten über die obligatorische Unfallversicherung (Suva oder Privatversicherer) zuständig. Bei Nichtberufsunfällen übernimmt die Grundversicherung Ihre Kosten nach Franchise und Selbstbehalt. Für Details zu Ihrer konkreten Police wenden Sie sich bitte an Ihre Versicherung oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.13,
+   "t": "2026-12-04T21:09:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und wenn er nur sechs Stunden arbeitet, was dann?",
+   "stt": "äh und wenn er nur sechzehn stunden arbeitet was dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auch bei 16 Stunden pro Woche ist Ihr Gast in der Schweiz obligatorisch krankenversichert. Die Versicherungspflicht gilt unabhängig von der Stundenzahl, sobald ein Erwerbseinkommen über der Geringfügigkeitsgrenze liegt. Für Nichtberufsunfälle und Krankheiten übernimmt die Grundversicherung die Kosten nach Franchise und Selbstbehalt. Für Ihre persönliche Situation und die genauen Bedingungen schauen Sie in Ihre Police oder kontaktieren Sie die CSS direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.51,
+   "t": "2026-12-04T21:09:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, sechs, nicht sechzehn! [Pause 3 s] Muss er Unfall bei der Krankenkasse einschliessen?",
+   "stt": "nein sechs nicht sechzehn muss er anfall bei der kranken kasse einschliessen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einem Anfall ist die Grundversicherung der Krankenkasse zuständig. Sie übernimmt die Kosten nach Franchise und Selbstbehalt, unabhängig davon, ob er 6 oder 16 Stunden arbeitet. Die Versicherungspflicht in der Schweiz gilt für alle Personen mit Wohnsitz in der Schweiz. Für Ihre konkrete Franchise und Ihren Selbstbehalt schauen Sie bitte in Ihre Police oder auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.26,
+   "t": "2026-12-04T21:09:35+00:00",
+   "heard_text": "Grüezi. Bei einem Anfall ist die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nicht Anfall, Unfall! Äh, das ist doch die Acht-Stunden-Grenze?",
+   "stt": "nicht anfall unfall äh das ist doch die acht stunden grenze",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:41+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grenze von acht Stunden pro Woche hat keinen Einfluss auf die obligatorische Krankenversicherung. Die Versicherungspflicht in der Schweiz gilt unabhängig von der Stundenzahl, sobald ein Einkommen über der Geringfügigkeitsgrenze liegt. Bei Unfällen oder Krankheiten übernimmt die Grundversicherung die Kosten nach Franchise und Selbstbehalt. Für Ihre konkrete Situation schauen Sie in Ihre Police oder kontaktieren Sie die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.71,
+   "t": "2026-12-04T21:09:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bin noch da. Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt oder zu den Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.64,
+   "t": "2026-12-04T21:09:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also wo soll er nachschauen, ob die Unfalldeckung drin ist?",
+   "stt": "also wo soll er nachschauen ob die unfall deckung drin ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die obligatorische Grundversicherung deckt Unfälle und Krankheiten für alle Versicherten ab. Es gibt keine separate \"Unfalldeckungsoption\", die man extra einschliessen muss. Die Deckung ist im Standardpaket enthalten. Für Details zu Ihrem Vertrag schauen Sie bitte in Ihre Police oder im Kundenportal myCSS nach. Ich habe keinen Zugriff auf Ihre persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.78,
+   "t": "2026-12-04T21:09:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das klingt komisch, ich habe Unfall bei mir ausgeschlossen. Äh, kann das sein?",
+   "stt": "das klingt komisch ich habe unfall bei mir ausgeschlossen äh kann das sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist sehr unwahrscheinlich. Die obligatorische Grundversicherung nach KVG deckt Unfälle und Krankheiten für alle obligatorisch versicherten Personen ab. Man kann diese Leistungen nicht ausklammern oder ausschliessen. Wenn Sie eine Zusatzversicherung haben, könnten dort andere Bedingungen gelten, aber die Grundversicherung ist immer vorhanden. Lassen Sie Ihre Police nochmals genau durchlesen oder fragen Sie direkt bei Ihrer Versicherung nach. Ich bin eine KI und habe keinen Zugriff auf Ihre Vertragsdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.5,
+   "t": "2026-12-04T21:10:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Bitte kurz: Wen fragt er zuerst, Arbeitgeber oder CSS?",
+   "stt": "bitte kurz wen fragt er zuerst arbeitgeber oder css",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:10:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für eine offizielle Auskunft zu Ihrem Vertrag fragt er zuerst die CSS oder schaut in das Kundenportal myCSS. Der Arbeitgeber ist für die Unfallversicherung nur bei Berufsunfällen zuständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.12,
+   "t": "2026-12-04T21:10:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und ist im Notfall trotzdem zuerst die Ambulanz dran?",
+   "stt": "ähm und ist im notfall trotzdem zuerst die ambulanz dran",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:10:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, im Notfall ist die Rettung (Ambulanz) sofort und prioritär dran. Die Kosten werden von der obligatorischen Krankenversicherung übernommen, nach Abzug von Franchise und Selbstbehalt. Wählen Sie im Notfall immer zuerst die Nummer 144.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.81,
+   "t": "2026-12-04T21:10:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, kein Notfall gerade, ich sage ihm, er soll nachfragen. Danke.",
+   "stt": "gut kein notfall gerade ich sage ihm er soll nachfragen danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:10:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen! Er soll bei Fragen zu seiner Police oder den Leistungen die CSS direkt kontaktieren – per Telefon oder im Kundenportal myCSS. Ich bin hier für allgemeine Infos zur Krankenversicherung. Haben Sie sonst noch etwas?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.77,
+   "t": "2026-12-04T21:10:07+00:00"
+  }
+ ]
+}

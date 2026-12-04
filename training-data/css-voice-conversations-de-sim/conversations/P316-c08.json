@@ -1,0 +1,130 @@
+{
+ "conv_id": "P316-c08",
+ "persona_id": "P316",
+ "scenario": "Prämie und Abschied",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:13:37+00:00",
+ "ended": "2026-12-04T21:16:48+00:00",
+ "labels": {
+  "szenario": "Marlene hinterfragt Cassies widersprüchliche Erklärung zu Prämie und Franchise.",
+  "edge_cases": [
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet erst, eine höhere Franchise erhöhe die Prämie und später, man zahle sie auch ohne Leistungen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:13:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, ich verstehe meine neue Prämienrechnung nicht ganz.",
+   "stt": "grüezi äh ich verstehe meine neue prämienrechnung nicht ganz",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:13:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann keine persönlichen Rechnungen einsehen, aber gerne erkläre ich die Bestandteile: Prämie ist Ihr monatlicher Beitrag, egal ob Sie Leistungen brauchen. Franchise und Selbstbehalt sind Ihre Kostenbeteiligung bei Behandlungen. Franchise ist der Betrag, den Sie pro Jahr zuerst selbst zahlen. Übersteigen die Kosten die Franchise, zahlen Sie 10 Prozent Selbstbehalt, bis maximal CHF 700 pro Jahr. Für Ihre konkrete Abrechnung nutzen Sie am besten das Kundenportal myCSS oder rufen Sie die CSS-Kundenberatung an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.42,
+   "t": "2026-12-04T21:14:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, ähm, ich meinte den monatlichen Betrag. Der ist höher als letztes Jahr.",
+   "stt": "aha ähm ich meinte den monatlichen betrag der ist höher als letztes jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:14:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Höhere Prämien können verschiedene Gründe haben: Änderungen im Versicherungsmodell, höhere Franchise, neue Leistungen im Grundversicherungspaket oder allgemeine Prämienanpassungen. Ich habe keinen Zugriff auf Ihre persönlichen Daten, um das genau zu prüfen. Schauen Sie bitte in Ihrer Police nach oder vergleichen Sie das Modell auf priminfo.admin.ch. Für eine persönliche Erklärung Ihrer Rechnung wenden Sie sich direkt an die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.79,
+   "t": "2026-12-04T21:14:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, höhere Franchise macht die Prämie höher? Ich dachte, sie senkt sie.",
+   "stt": "ähm höhere franchise macht die prämie höher ich dachte sie senkt sie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:14:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie haben recht im Prinzip: Eine höhere Franchise senkt die monatliche Prämie. Aber nur, wenn Sie im gleichen Jahr tatsächlich so hohe Gesundheitskosten haben, dass die Franchise und der Selbstbehalt zusammen weniger kosten als die Ersparnis an Prämie. Wenn Sie wenig medizinische Leistungen brauchen, zahlen Sie mehr Franchise und Selbstbehalt, als Sie an Prämie sparen. Zudem hängt der Prämienrabatt von Versicherer, Kanton und Modell ab. Vergleichen Sie die konkreten Zahlen auf priminfo.admin.ch für Ihre Situation.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.61,
+   "t": "2026-12-04T21:14:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das verstehe ich nicht. Senkt sie die Prämie nicht unabhängig davon, ob ich krank werde?",
+   "stt": "ähm das verstehe ich nicht senkt sie die prämie nicht unabhängig davon ob ich krank werde",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:15:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. So funktioniert das System nicht. Die Prämie ist Ihr monatlicher Beitrag für das Versicherungsrisiko. Eine höhere Franchise bedeutet: Sie tragen mehr Kosten selbst, wenn Sie krank werden. Das Risiko für die Versicherung sinkt daher nur minimal und nicht linear. Deshalb gewährt sie Ihnen einen Rabatt auf die Prämie. Dieser Rabatt ist jedoch begrenzt und hängt vom Versicherer ab. Wenn Sie im Jahr keine oder nur geringe Kosten haben, haben Sie zwar eine tiefere Prämie, tragen aber trotzdem die volle Franchise selbst. Es ist also ein Tausch: weniger Prämie jetzt, mehr Eigenanteil bei Bedarf.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.98,
+   "t": "2026-12-04T21:15:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber wenn ich gar nicht krank bin, muss ich doch keine Franchise bezahlen?",
+   "stt": "ähm aber wenn ich gar nicht krank bin muss ich doch keine franchise bezahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:15:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist richtig. Wenn Sie im Kalenderjahr keine medizinischen Leistungen der Grundversicherung beanspruchen, zahlen Sie keine Franchise und keinen Selbstbehalt. Die Franchise verfällt nicht, sie gilt nur für das Jahr, in dem Sie Leistungen beziehen. Wenn Sie also gesund bleiben, sparen Sie sich diese Kosten komplett. Der Vorteil einer höheren Franchise liegt nur darin, dass Sie im Krankheitsfall weniger Prämie zahlen – aber nur dann, wenn die Ersparnis an Prämie höher ist als Ihre Kostenbeteiligung (Franchise plus maximal CHF 700 Selbstbehalt).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.53,
+   "t": "2026-12-04T21:15:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, die tiefere Prämie zahle ich doch jeden Monat, auch wenn ich gesund bin?",
+   "stt": "also äh die tiefere prämie zahle ich doch jeden monat auch wenn ich gesund bin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:16:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Genau. Die monatliche Prämie zahlen Sie jeden Monat, unabhängig davon, ob Sie im gleichen Jahr krank werden oder nicht. Eine tiefere Prämie durch eine höhere Franchise bedeutet also: Sie zahlen weniger jeden Monat, tragen aber im Krankheitsfall mehr selbst. Wenn Sie gesund bleiben, haben Sie einfach weniger Prämien bezahlt. Wenn Sie krank werden, müssen Sie zusätzlich die Franchise und den Selbstbehalt übernehmen. Es ist eine Entscheidung zwischen monatlicher Ersparnis und Risiko im Krankheitsfall.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.97,
+   "t": "2026-12-04T21:16:33+00:00"
+  }
+ ]
+}
