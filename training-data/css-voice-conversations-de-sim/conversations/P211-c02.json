@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:10:54+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:14:49+00:00",
+ "labels": {
+  "szenario": "Hausarztmodell während Ferien in Zermatt",
+  "edge_cases": [
+   "unterbrechung",
+   "sprachwechsel",
+   "absurd",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Ignorierte Modellfrage mehrfach und behauptete freie Arztwahl trotz Hausarztmodell."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -67,6 +83,73 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 1.68,
    "t": "2026-12-04T20:12:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, es ist kein Notfall. Mein Knie zwickt nur und ich habe das Hausarztmodell.",
+   "stt": "äh es ist kein notfall mein knie zwickt nur und ich habe das haus art modell",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für Fragen zu Ihrem Versicherungsmodell und Franchise wenden Sie sich bitte direkt an Ihre CSS-Versicherung oder nutzen Sie das Kundenportal myCSS. Ich habe keinen Zugriff auf Ihre persönlichen Daten und kann keine Auskunft zu Ihrer Police geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.43,
+   "t": "2026-12-04T20:12:56+00:00",
+   "heard_text": "Grüezi. Für Fragen zu Ihrem Versicherungsmodell und",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Jesses, äh, ich frage doch nur ob ich dort zu einem Arzt darf.",
+   "stt": "jesus ich frage doch nur ob ich dort zu einem arzt darf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:20+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Wahl des Arztes in Ihrer Grundversicherung gilt: Sie dürfen grundsätzlich jede Ärztin oder jeden Arzt in der Schweiz wählen, die oder der auf der Spitalliste ihres Kantons steht. In Zermatt können Sie sich an das lokale Spital oder an frei praktizierende Ärztinnen und Ärzte wenden. Für Details zu Ihrer Versicherung wenden Sie sich bitte an Ihre CSS-Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.81,
+   "t": "2026-12-04T20:13:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das ist ja ein Seich. Äh, ich kläre das lieber direkt bei der CSS.",
+   "stt": "das ist ja ein seich ich kläre das lieber direkt bei der ces es",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein guter Plan. Die CSS-Kundenberatung erreichen Sie unter der Nummer 058 860 91 91 (Mo–Fr, 08:00–18:00 Uhr). Alternativ nutzen Sie das Kundenportal myCSS oder eine CSS-Agentur in Ihrer Nähe. Ich habe keinen Zugriff auf Ihre persönlichen Daten und kann keine verbindlichen Auskünfte geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.12,
+   "t": "2026-12-04T20:13:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, danke. Hoffentlich schickt mich die Police nicht mit dem Velo über den Berg!",
+   "stt": "danke hoffentlich schickt mich die polizei nicht mit dem velo über den berg",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das hoffe ich auch für Sie. Für die Polizei ist das kein Thema – sie kümmert sich um Sicherheit und Recht, nicht um Versicherungsmodelle. Falls Sie medizinische Fragen haben, wenden Sie sich bitte an eine Ärztin oder ein Spital vor Ort. Ich bin hier für Fragen zur Krankenversicherung da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.23,
+   "t": "2026-12-04T20:14:26+00:00"
   }
  ]
 }

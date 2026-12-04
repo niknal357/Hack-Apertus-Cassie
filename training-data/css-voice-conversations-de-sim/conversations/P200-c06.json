@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:04:30+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:13:20+00:00",
+ "labels": {
+  "szenario": "Peter fragt nach Fristen für den Franchisewechsel und rechnet ein Beispiel nach.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_zahlenfehler",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Die STT-Zahlenverwechslung blieb trotz Korrektur bestehen; die Fristen wurden erklärt."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -211,6 +227,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 4.75,
    "t": "2026-12-04T20:12:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Franchise dreihundert, Rechnung fünfzehnhundert, also zwölfhundert bleiben übrig?",
+   "stt": "ähm frankreich 300 rechnung 15 100 also 1200 bleiben übrig",
+   "pause_before_s": 0.0,
+   "noise": "Radio",
+   "t": "2026-12-04T20:12:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 1'510 und einer Franchise von CHF 300 sind CHF 1'210 über der Franchise. Davon zahlen Sie 10 Prozent als Selbstbehalt, also CHF 121.\n\nIhr Anteil beträgt also CHF 421 (CHF 300 Franchise + CHF 121 Selbstbehalt). Die Versicherung übernimmt den Restbetrag von CHF 1'089.\n\nBitte prüfen Sie Ihre persönliche Abrechnung im Kundenportal myCSS, da bereits bezahlte Beträge oder Spitalbeiträge das Ergebnis verändern können.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.72,
+   "t": "2026-12-04T20:12:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, fünfzehnhundert Franken, nicht fünfzehnhundertzehn. Ähm, jetzt frage ich die Beratung.",
+   "stt": "nein 15 100 franken nicht 1510 ähm jetzt frage ich die beratung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie eine konkrete Abrechnung prüfen möchten oder sich unsicher sind, wie genau sich Franchise, Selbstbehalt und Spitalbeitrag bei Ihrer persönlichen Rechnung verteilen, ist der beste Weg die persönliche Beratung der CSS.\n\nSie erreichen die CSS unter der Telefonnummer **058 860 86 86** (Mo–Fr, 08:00–18:00 Uhr) oder über das Kundenportal **myCSS**.\n\nIch habe keinen Zugriff auf Ihre Versicherungsdaten und kann keine verbindliche Abrechnung erstellen. Die Beraterinnen und Berater können Ihre Police einsehen und Ihnen genau sagen, wie viel Sie bezahlen müssen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.04,
+   "t": "2026-12-04T20:13:01+00:00"
   }
  ]
 }

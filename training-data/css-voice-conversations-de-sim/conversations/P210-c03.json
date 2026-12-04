@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:10:47+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:14:48+00:00",
+ "labels": {
+  "szenario": "Matteo übersetzt eine Frage zum Selbstbehalt und zur Familienobergrenze.",
+  "edge_cases": [
+   "akzentwechsel",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verneint eine Familienobergrenze für mehrere Kinder pauschal und verweist nicht auf die einschlägige gemeinsame Begrenzung."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +78,70 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 5.84,
    "t": "2026-12-04T20:12:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Mutter:] Ähm, das Maximum gilt für ein Kind oder für alle Kinder zusammen?",
+   "stt": "ähm das maximum gilt für ein kind oder für alle kinder zusammen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der jährliche Höchstbetrag des Selbstbehalts gilt pro versicherter Person und pro Kalenderjahr – also für jedes einzelne Kind einzeln. Ein Kind zahlt maximal CHF 350 Selbstbehalt pro Jahr, unabhängig davon, ob andere Familienmitglieder ebenfalls Kosten tragen. Quelle: BAG (kostenbeteiligung_berechnen).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.68,
+   "t": "2026-12-04T20:12:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Pro Kind, okay. Äh, und was bei zwei Kindern, gibt es eine Familienobergrenze?",
+   "stt": "pro kind okay äh und was bei zwei kindern gibt es eine familienobergrenze",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, es gibt keine Familienobergrenze für den Selbstbehalt. Jedes Kind hat seinen eigenen jährlichen Höchstbetrag von CHF 350 Selbstbehalt. Die Franchise und der Selbstbehalt werden pro Person und pro Jahr separat berechnet. Quelle: BAG (kostenbeteiligung_berechnen).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.11,
+   "t": "2026-12-04T20:13:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm. [Pause 3 s] Also frage ich CSS, wir haben mehrere Kinder in der Familie.",
+   "stt": "hm also frage ich css wir haben mehrere kinder in der familie",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Ihre spezifische Familiensituation mit mehreren Kindern hat jede einzelne versicherte Person ihren eigenen Franchise- und Selbstbehalts-Jahresbetrag. Die CSS kann Ihnen in der persönlichen Beratung oder im Kundenportal myCSS genau zeigen, wie sich die Beiträge für jedes Kind einzeln berechnen. Ich habe keinen Zugriff auf Ihre Vertragsdaten. Quelle: CSS (kostenbeteiligung_berechnen).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.21,
+   "t": "2026-12-04T20:13:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich frage nach. Danke, auf Wiederhören.",
+   "stt": "okay äh ich frage nach danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Auf Wiederhören und bleiben Sie gesund.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.85,
+   "t": "2026-12-04T20:14:23+00:00"
   }
  ]
 }

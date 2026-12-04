@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:11:51+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:13:04+00:00",
+ "labels": {
+  "szenario": "Luca scherzt über eine goldene Zahnkrone und klärt die Deckung bei Karies und Zahnzusatz.",
+  "edge_cases": [
+   "absurd",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Nennt zunächst Karies fälschlich als Beispiel einer gedeckten schweren Erkrankung, korrigiert auf Nachfrage."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -67,6 +82,54 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.7,
    "t": "2026-12-04T20:12:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, wie finde ich heraus ob ich Zahnzusatz habe?",
+   "stt": "ja äh wie finde ich heraus ob ich zahn zusatz habe",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ob Sie eine Zahnzusatzversicherung haben, sehen Sie in Ihrer Versicherungspolice oder im Kundenportal myCSS. Die obligatorische Grundversicherung deckt Zahnbehandlungen nur in sehr wenigen Ausnahmefällen ab. Für die meisten Leistungen müssen Sie selbst aufkommen oder eine private Zusatzversicherung abschliessen. Sie können Ihre Police auch bei Ihrer CSS-Agentur oder telefonisch bei der Kundenberatung einsehen lassen. Möchten Sie wissen, wie Sie eine private Zahnversicherung vergleichen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.64,
+   "t": "2026-12-04T20:12:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm [Pause 3 s] kann ich die nach der Rechnung abschliessen und dann die Rechnung senden?",
+   "stt": "äh kann ich die nach der rechnung abschliessen und dann die rechnung senden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die obligatorische Grundversicherung ist das nicht möglich. Die Grundversicherung deckt Zahnbehandlungen in der Regel nicht ab, unabhängig davon, wann Sie eine Zusatzversicherung abschliessen. Wenn Sie eine private Zahnzusatzversicherung abschliessen möchten, müssen Sie diese vor der Behandlung abschliessen, damit sie greift. Nachträglich können Sie keine Zusatzversicherung abschliessen, um eine bereits entstandene Zahnarztrechnung zu decken. Möchten Sie wissen, wie Sie eine private Zahnversicherung vergleichen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.06,
+   "t": "2026-12-04T20:12:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Va bene, äh, ich schaue Police und frage vorher nach. Danke, tschüss.",
+   "stt": "war bene äh ich schaue police und frage vorher nach danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein guter Plan. Schauen Sie in Ihrer Police nach und fragen Sie Ihre CSS-Versicherung vor einer Behandlung nach den genauen Leistungen. So wissen Sie genau, was übernommen wird und was nicht. Bei Fragen zu Ihrer Police hilft Ihnen auch das Kundenportal myCSS oder die Kundenberatung der CSS. Tschüss und auf gute Vorbereitung!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.43,
+   "t": "2026-12-04T20:12:57+00:00"
   }
  ]
 }

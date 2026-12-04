@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:12:06+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:16:22+00:00",
+ "labels": {
+  "szenario": "Noah klärt die Deckung und Versicherungskarte für eine Klassenreise nach Italien.",
+  "edge_cases": [
+   "stt_fehler",
+   "stt_zahlenfehler",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Pauschale und irreführende Aussagen zu Schweizer Kostenbeteiligung im italienischen öffentlichen System und angeblich 40 Prozent Medikamentenselbstbehalt; verspricht eine Kartenkopie reiche im Notfall."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -32,6 +48,234 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.2,
    "t": "2026-12-04T20:12:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich verstehe Wohnkanton nicht. Ist Italien nicht EU mit der Karte?",
+   "stt": "ähm ich verstehe wohn karton nicht ist italien nicht eu mit der karte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Europäische Krankenversicherungskarte (EHIC) gilt in den EU- und EWR-Staaten sowie in der Schweiz und Liechtenstein. Sie ermöglicht den Zugang zu medizinisch notwendigen Leistungen nach den Regeln des Aufenthaltslandes. Das bedeutet:\n\n- Die CSS übernimmt Kosten nach KVG, aber Sie tragen Franchise und Selbstbehalt.\n- In Italien gilt Ihre Franchise und Ihr Selbstbehalt, wie in der Schweiz.\n- Die Karte ersetzt keine Reiseversicherung für nicht-medizinische Kosten.\n\nMöchten Sie wissen, wie sich Ihre Franchise und Ihr Selbstbehalt bei einer konkreten Rechnung in Italien auswirken? Bitte nennen Sie den Rechnungsbetrag und Ihre gewählte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.96,
+   "t": "2026-12-04T20:12:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien? Ich helfe gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.99,
+   "t": "2026-12-04T20:13:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja sorry, ähm zählt die Karte auch beim privaten Arzt dort?",
+   "stt": "ja sorry ähm zählt die karte auch beim privaten arzt dort",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen und Kichern",
+   "t": "2026-12-04T20:13:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Europäische Krankenversicherungskarte (EHIC) gilt für medizinisch notwendige Leistungen im öffentlichen Gesundheitssystem des Aufenthaltslandes. Bei einem privaten Arzt in Italien ist die Deckung nicht garantiert:\n\n- Öffentliche Leistungserbringer: Hier wird die Karte akzeptiert, die CSS übernimmt nach KVG.\n- Private Leistungserbringer: Diese müssen die Karte nicht zwingend annehmen. Sie könnten verlangen, dass Sie die Kosten sofort selbst bezahlen oder eine Reiseversicherung vorweisen.\n\nFür private Behandlungen in Italien empfiehlt sich daher eine zusätzliche Reiseversicherung. Möchten Sie wissen, wie sich Franchise und Selbstbehalt bei einer Behandlung im öffentlichen Spital in Italien konkret berechnen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.75,
+   "t": "2026-12-04T20:13:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh und wenn ich die Karte vergesse, muss ich die Rechnung gleich zahlen?",
+   "stt": "äh und wenn ich die karte vergesse muss ich die rechnung gleich zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Sie die Europäische Krankenversicherungskarte (EHIC) vergessen haben, müssen Sie die Rechnung vor Ort meist sofort selbst bezahlen. Das gilt sowohl für öffentliche als auch für private Leistungserbringer.\n\nDanach reichen Sie die Originalrechnung bei der CSS ein. Die CSS erstattet Ihnen den Anteil nach den Regeln der Grundversicherung zurück – abzüglich Ihrer Franchise und Ihres Selbstbehalts.\n\nMöchten Sie ein konkretes Beispiel? Nennen Sie mir bitte einen Rechnungsbetrag und Ihre Franchise, dann zeige ich Ihnen, wie viel Sie selbst tragen und wie viel die CSS übernimmt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.03,
+   "t": "2026-12-04T20:13:46+00:00",
+   "heard_text": "Grüezi. Wenn Sie die Europäische Krankenversicherungskarte (EHIC) vergessen haben, müssen Sie die Rechnung vor Ort meist sofort selbst",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh sagen wir die Rechnung ist dreihundert Franken. Kannst du das ohne meine Police berechnen?",
+   "stt": "äh sagen wir die rechnung ist drei tausend franken kannst du das ohne meine polizei berechnen",
+   "pause_before_s": 0.0,
+   "noise": "Freunde sprechen im Hintergrund",
+   "t": "2026-12-04T20:13:58+00:00",
+   "interrupted_cassie_after_words": 18
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keinen Zugriff auf Ihre persönlichen Versicherungsdaten, Ihre Police oder Franchise. Ohne diese Information kann ich keine verbindliche Berechnung erstellen.\n\nFür eine genaue Aufteilung benötige ich den Rechnungsbetrag und Ihre gewählte Jahresfranchise.\n\nKönnen Sie mir bitte Ihre Franchise nennen (zum Beispiel CHF 300, CHF 500, CHF 1000 etc.)? Dann berechne ich Ihnen, wie viel Sie selbst zahlen würden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.7,
+   "t": "2026-12-04T20:14:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich weiss die Franchise nicht. Äh geht es um italienische Regeln oder Schweizer?",
+   "stt": "nein ich weiss die fran schiese nicht äh geht es um italienische regeln oder schweizer",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen im Hintergrund",
+   "t": "2026-12-04T20:14:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist entscheidend. Die Europäische Krankenversicherungskarte (EHIC) gilt nach den Regeln des Aufenthaltslandes und der dortigen Grundversicherung. Die Schweizer Versicherung (CSS) rechnet nach Schweizer KVG ab.\n\nDa ich Ihre Franchise nicht kenne, kann ich keine konkrete Zahl nennen. Ohne Franchise ist eine Berechnung nicht möglich.\n\nFalls Sie eine Behandlung in Italien brauchen und Ihre Franchise nicht wissen: Prüfen Sie Ihr Kundenportal myCSS oder rufen Sie die CSS-Kundenberatung an. Für Notfälle gilt die Karte, aber Sie tragen Franchise und Selbstbehalt selbst.\n\nHaben Sie noch eine andere Frage zur Grundversicherung, die ich ohne persönliche Daten beantworten kann?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.26,
+   "t": "2026-12-04T20:14:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm meine Lehrerin sagte ich brauche die Rückseite der Karte. Ist das die EHIC?",
+   "stt": "ähm meine lehrerin sagte ich brauche die rückseite der karte ist das die e h i k",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist korrekt. Die Europäische Krankenversicherungskarte heisst offiziell EHIC (European Health Insurance Card).\n\nAuf der Karte stehen Ihr Name, die Versichertennummer, das Gültigkeitsdatum und das Land, das die Karte ausgestellt hat (in der Schweiz ist das Ihr Krankenversicherer).\n\nWichtig zu wissen: Die Karte allein garantiert nicht die Rückerstattung aller Kosten. Sie ermöglicht den Zugang zum öffentlichen Gesundheitssystem im Ausland nach den dortigen Regeln. Die Kostenbeteiligung (Franchise und Selbstbehalt) wird trotzdem nach Schweizer KVG berechnet und ist von Ihnen zu tragen.\n\nMöchten Sie wissen, wie die Reihenfolge der Kostenbeteiligung (zuerst Franchise, dann Selbstbehalt) konkret funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.08,
+   "t": "2026-12-04T20:14:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh was wenn ich dort eine Apotheke brauche, gilt die Karte da auch?",
+   "stt": "okay äh was wenn ich dort eine apotheke brauche gilt die karte da auch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, die EHIC gilt auch in Apotheken, die im öffentlichen Gesundheitssystem angeschlossen sind. Das bedeutet:\n\n- Sie erhalten die Medikamente, die medizinisch notwendig sind, nach den Regeln des Aufenthaltslandes.\n- Sie müssen die Kostenbeteiligung (Franchise und Selbstbehalt) selbst tragen, wie in der Schweiz.\n- Für bestimmte Medikamente (teure Originalpräparate statt Generika) gilt ein erhöhter Selbstbehalt von 40 Prozent statt 10 Prozent – das ist eine KVG-Regel, die auch im Ausland gilt.\n\nWenn Sie ein rezeptpflichtiges Medikament brauchen, zeigen Sie die Karte vor. Bezahlen Sie vor Ort oder klären Sie die Rückerstattung mit Ihrer CSS im Nachhinein.\n\nHaben Sie noch eine Frage zur Kostenbeteiligung bei Medikamenten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.36,
+   "t": "2026-12-04T20:15:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh vierzig Prozent? Meine Freundin sagt das ist voll viel. Gilt das sicher in Italien?",
+   "stt": "äh vierzig prozent meine freundin sagt das ist voll viel gilt das sicher in italien",
+   "pause_before_s": 0.0,
+   "noise": "Freunde reden laut",
+   "t": "2026-12-04T20:15:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das gilt sicher auch in Italien. Der erhöhte Selbstbehalt von 40 Prozent gilt für Arzneimittel, die deutlich teurer sind als gleichwertige Präparate mit demselben Wirkstoff (Originalpräparate statt Generika), wenn die Ärztin das teurere Mittel aus medizinischen Gründen verschreibt.\n\nDer normale Selbstbehalt beträgt 10 Prozent der Kosten, die über der Franchise liegen. Bei diesen teuren Medikamenten zahlen Sie also 40 Prozent davon selbst, den Rest übernimmt die CSS.\n\nMöchten Sie wissen, wie sich das konkret auf eine Rechnung auswirkt? Ich kann das mit einem Beispiel zeigen, sobald Sie mir einen Rechnungsbetrag und Ihre Franchise nennen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.36,
+   "t": "2026-12-04T20:15:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm nein, keine Berechnung. Und wenn ich zurücktransportiert werden muss, zahlt das die Karte?",
+   "stt": "ähm nein keine berechnung und wenn ich zurück transportiert werden muss zahlt das die karte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, die Europäische Krankenversicherungskarte (EHIC) deckt keine Kosten für einen medizinisch notwendigen Rücktransport in die Schweiz. Das gehört nicht zur Grundversicherung.\n\nFür einen Rücktransport müssen Sie eine zusätzliche Reiseversicherung abschliessen oder die Kosten selbst tragen. Die CSS erstattet nur die medizinische Behandlung im Ausland nach KVG-Regeln.\n\nFalls Sie sich Sorgen vor hohen Kosten machen: Prüfen Sie, ob Ihre Reiseversicherung einen Rücktransport beinhaltet, oder informieren Sie sich bei Ihrer CSS über Zusatzversicherungen.\n\nHaben Sie noch eine Frage zur Grundversicherung oder zur Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.29,
+   "t": "2026-12-04T20:15:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh wo finde ich raus ob ich so eine Reiseversicherung habe?",
+   "stt": "okay äh wo finde ich raus ob ich so eine reise versicherung habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Um herauszufinden, ob Sie eine Reiseversicherung haben, gehen Sie folgendermassen vor:\n\n1.  **Ihre Police prüfen:** Suchen Sie Ihre aktuelle Versicherungspolice für die Krankenversicherung. Dort sind alle Zusatzversicherungen und ihre Leistungen aufgelistet.\n2.  **Online-Portal nutzen:** Melden Sie sich im Kundenportal **myCSS** an. Unter Ihren Vertragsdaten finden Sie oft eine Übersicht über Ihre abgeschlossenen Versicherungen.\n3.  **Direkter Kontakt:** Rufen Sie die CSS-Kundenberatung an (Telefonnummer finden Sie auf der CSS-Website oder Ihrer Police) oder besuchen Sie eine CSS-Agentur in Ihrer Nähe.\n\nIch habe keinen Zugriff auf Ihre persönlichen Daten und kann nicht prüfen, ob eine Police besteht. Die CSS kann Ihnen aber sofort Auskunft geben.\n\nMöchten Sie wissen, welche Leistungen eine Reiseversicherung typischerweise abdeckt, falls Sie eine abschliessen möchten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.7,
+   "t": "2026-12-04T20:15:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm nein danke. Wenn die Lehrerin die Karte fotografiert, ist das okay?",
+   "stt": "ähm nein danke wenn die lehrerin die karte fotografiert ist das okay",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist völlig in Ordnung. Die Lehrperson darf die Karte fotokopieren oder fotografieren, falls Sie das vergessen haben oder eine Kopie benötigen.\n\nDie Karte bleibt jedoch Ihr persönliches Dokument. Geben Sie die Originalkarte nicht aus der Hand – die Kopie reicht für den Notfall.\n\nWichtig: Die Karte ist nur gültig, wenn sie auf Sie ausgestellt ist und das Gültigkeitsdatum noch nicht abgelaufen ist.\n\nHaben Sie noch eine Frage zur EHIC oder zur Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.67,
+   "t": "2026-12-04T20:16:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh und wo steht das Ablaufdatum? Auf der Rückseite auch?",
+   "stt": "äh und wo steht das ablauf datum auf der rückseite auch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:16:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das Ablaufdatum steht auf der Rückseite der Europäischen Krankenversicherungskarte (EHIC).\n\nSuchen Sie dort nach dem Feld mit der Bezeichnung **„Gültig bis\"**, **„Valid until\"** oder **„Valido fino a\"**. Direkt daneben finden Sie das Datum.\n\nDie Karte ist meist für die Dauer Ihrer Versicherungszugehörigkeit gültig und muss bei einer Versicherungsänderung oder wenn sie abläuft, erneuert werden.\n\nHaben Sie noch eine Frage zur Karte oder zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.07,
+   "t": "2026-12-04T20:16:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay ähm ich schaue nach und frage bei CSS wegen Italien nach. Danke, tschüss.",
+   "stt": "okay ähm ich schaue nach und frage bei ces es wegen italien nach danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:16:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen.\n\nWenn Sie Fragen zur Franchise, zum Selbstbehalt oder zur Rückerstattung haben, sind wir für Sie da. Melden Sie sich einfach wieder.\n\nAuf Wiederhören und gute Reise.\n\nCassie (CSS)",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.65,
+   "t": "2026-12-04T20:16:15+00:00"
   }
  ]
 }

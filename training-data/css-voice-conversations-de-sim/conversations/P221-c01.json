@@ -6,8 +6,21 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:11:47+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:12:58+00:00",
+ "labels": {
+  "szenario": "Arben versucht eine hohe Rechnung trotz bereits bezahlter Franchise zu verstehen.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "laerm"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Widersprüchliche und falsche Rechnungen: zieht frühere 400 von der neuen Rechnung ab, nennt 2190 und behauptet zuletzt fälschlich, 1300 liege über 2500."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -86,6 +99,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.89,
    "t": "2026-12-04T20:12:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh meine Franchise ist doch zweitausendfünfhundert, nicht vierhundert!",
+   "stt": "aber äh meine franchise ist doch 2500 nicht 400",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Dann ist Ihre Franchise CHF 2500. Bei einer Rechnung von CHF 1300 zahlen Sie die ersten CHF 2500 nicht selbst – Sie zahlen erst gar nichts. Die Versicherung übernimmt die Kosten direkt, abzüglich des Selbstbehalts von 10 Prozent auf dem Betrag über der Franchise. Das bedeutet: CHF 1300 liegen über Ihrer Franchise, also zahlen Sie 10 Prozent vom CHF 1300, also CHF 130, selbst. Die CSS übernimmt CHF 1170.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.94,
+   "t": "2026-12-04T20:12:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das ist jedes Mal anders. Ähm, ich rufe einen Menschen an. Tschüss.",
+   "stt": "das ist jedes mal anders ähm ich rufe einen menschen an tschüss",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne! Wenn Sie eine konkrete Leistungsabrechnung haben und die Zahlen genau klären möchten, ist ein persönliches Gespräch mit einem Berater der CSS oft am hilfreichsten. Sie erreichen uns unter der Telefonnummer 058 860 00 00 (Mo–Fr, 08:00–18:00 Uhr) oder in Ihrer nächsten CSS-Agentur. Ich bin hier nur für allgemeine Fragen da. Einen schönen Tag noch!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.68,
+   "t": "2026-12-04T20:12:51+00:00"
   }
  ]
 }

@@ -1,0 +1,120 @@
+{
+ "conv_id": "P225-c03",
+ "persona_id": "P225",
+ "scenario": "Franchisewechsel und Empfehlung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:15:19+00:00",
+ "ended": null,
+ "labels": null,
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:15:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, welche Franchise soll ich nehmen? Ich gehe vielleicht dreimal zum Arzt.",
+   "stt": "äh welche frankreich soll ich nehmen ich gehe vielleicht dreimal zum arzt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Empfehlung hängt von Ihrer persönlichen Situation ab. Wichtige Faktoren sind, ob Sie im nächsten Jahr Kosten für Medikamente, Therapien oder Spitalaufenthalte erwarten, wie viel Sie im Notfall selbst bezahlen können (Franchise plus maximal CHF 700 Selbstbehalt pro Jahr) und wie stark die Prämie bei Ihrer Versicherung sinkt.\n\nUm den Unterschied konkret zu sehen, vergleichen Sie die Prämien für Ihre Region und Ihr Modell auf priminfo.admin.ch. Oder rufen Sie die CSS-Kundenberatung an – wir können die Zahlen für Ihr Profil durchrechnen.\n\nMöchten Sie wissen, wie sich ein Beispiel mit dreimaligem Arztbesuch und einer bestimmten Franchise auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.06,
+   "t": "2026-12-04T20:15:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, nehmen wir 1500. Und die Besuche kosten zusammen 600 Franken.",
+   "stt": "ja äh nehmen wir 1500 und die besuche kosten zusammen 600 franken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 1'500 und Gesamtkosten von CHF 600 im Jahr bezahlen Sie die gesamten CHF 600 selbst, da sie unter Ihrer Franchise liegen. Die Krankenversicherung beteiligt sich in diesem Fall noch nicht. Die Prämie wäre tiefer als bei der ordentlichen Franchise von CHF 300, aber Sie tragen das volle Risiko für diese Kosten.\n\nMöchten Sie wissen, wie sich das ändert, wenn die Kosten höher wären – zum Beispiel CHF 2'000?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.44,
+   "t": "2026-12-04T20:15:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, bei 2000, wie viel ist dann mein Teil?",
+   "stt": "ja äh bei 2000 wie viel ist dann mein teil",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2'000 und Gesamtkosten von CHF 2'000 bezahlen Sie zuerst die gesamten CHF 2'000 Franchise selbst. Die Krankenversicherung übernimmt nichts. Zudem haben Sie im Jahr bereits Ihr Franchise-Limit erreicht.\n\nFür alle weiteren Leistungen im selben Jahr zahlen Sie zusätzlich noch 10 Prozent Selbstbehalt, bis dieser maximal CHF 700 erreicht. Da Sie die Franchise bereits voll ausgeschöpft haben, müssten Sie bei weiteren Kosten nur noch den 10-Prozent-Selbstbehalt bezahlen.\n\nDie Prämie wäre bei CHF 2'000 tiefer als bei CHF 1'500, aber Ihr Risiko bei Krankheitskosten ist deutlich höher. Möchten Sie die konkrete Kostenbeteiligung für eine zweite Rechnung berechnen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.9,
+   "t": "2026-12-04T20:15:51+00:00",
+   "heard_text": "Bei einer Franchise von CHF 2'000 und Gesamtkosten von",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich meinte Kosten 2000, Franchise bleibt 1500! [Pause 2 s] Können Sie das rechnen?",
+   "stt": "nein ich meinte kosten 2000 franchise bleibt 1500 können sie das rechnen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:16:02+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Um das genau zu berechnen, benötige ich den Betrag, der bereits an Ihre Franchise angerechnet wurde. Haben Sie diesen Betrag im laufenden Jahr bereits bezahlt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.19,
+   "t": "2026-12-04T20:16:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm nein, es ist nur ein Beispiel. Vorher null. Also 1500 Franchise, 2000 Kosten.",
+   "stt": "ähm nein es ist nur ein beispiel vorher null also 1500 franchise 2000 kosten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:16:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei CHF 1'500 Franchise und CHF 2'000 Kosten im Jahr bezahlen Sie zuerst die gesamte Franchise von CHF 1'500 selbst. Vom Rest von CHF 500 zahlen Sie 10 Prozent Selbstbehalt, also CHF 50. Ihr Anteil beträgt somit CHF 1'550, die Versicherung übernimmt CHF 450.\n\nMöchten Sie wissen, wie sich das ändert, wenn Sie die Franchise auf CHF 300 senken würden?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.7,
+   "t": "2026-12-04T20:16:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, also wie viel wäre es mit 300?",
+   "stt": "ja also wie viel wäre es mit 300",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:16:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei CHF 300 Franchise und CHF 2'000 Kosten im Jahr bezahlen Sie zuerst die gesamte Franchise von CHF 300 selbst. Vom Rest von CHF 1'700 zahlen Sie 10 Prozent Selbstbehalt, also CHF 170. Ihr Anteil beträgt CHF 470, die Versicherung übernimmt CHF 1'530.\n\nMit der tieferen Franchise sparen Sie also im Beispiel CHF 1'080 an Kostenbeteiligung, dafür ist Ihre monatliche Prämie höher.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.01,
+   "t": "2026-12-04T20:16:25+00:00"
+  }
+ ]
+}

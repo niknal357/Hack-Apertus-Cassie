@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:11:45+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:12:49+00:00",
+ "labels": {
+  "szenario": "Remo fragt nach einer Medikamentenrechnung vor Erreichen der Franchise.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Nach falsch erkannter Franchise behauptet sie zunächst, er zahle nichts; später fälschlich, die Rechnung werde nicht auf die Franchise angerechnet."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -67,6 +81,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 4.96,
    "t": "2026-12-04T20:12:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Dreihundert, ja. Also der Selbstbehalt kommt erst später, verstanden. Merci.",
+   "stt": "300 ja also der selbst behalten kommt erst später verstanden merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Bei einer Franchise von CHF 2'500 zahlst du die ersten CHF 2'500 deiner Kosten dieses Jahr selbst. Für diese Apothekenrechnung von CHF 300 wird also erstmal nichts von deiner Franchise abgezogen – die Franchise ist noch nicht erreicht. Erst wenn deine kumulierten Kosten im laufenden Jahr die CHF 2'500 überschreiten, greift der 10‑Prozent‑Selbstbehalt auf den Betrag darüber. Die Rechnung von CHF 300 bezahlst du also jetzt vollständig selbst. Möchtest du wissen, wie sich das in einer späteren Rechnung aufteilt, wenn die Franchise bereits verbraucht ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.28,
+   "t": "2026-12-04T20:12:33+00:00"
   }
  ]
 }

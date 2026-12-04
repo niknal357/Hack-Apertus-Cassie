@@ -1,0 +1,134 @@
+{
+ "conv_id": "P202-c05",
+ "persona_id": "P202",
+ "scenario": "Medikamente Apotheke und Kostenbeteiligung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:14:16+00:00",
+ "ended": null,
+ "labels": null,
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:14:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Guten Tag, äh, meine Medikamente aus der Apotheke, gehen die auf meine Franchise?",
+   "stt": "guten Tag äh meine Medikamente aus der Apotheke gehen die auf meine fran schiese",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Im System Tiers payant, das bei Apotheken häufig gilt, bezahlt die CSS direkt und stellt dir deine Kostenbeteiligung mit der Leistungsabrechnung in Rechnung. Deine Franchise und der Selbstbehalt werden also von der CSS abgezogen, bevor sie ihren Anteil übernehmen. Für die genaue Aufteilung benötige ich den Rechnungsbetrag und deine gewählte Franchise. Können Sie mir diese beiden Zahlen nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.54,
+   "t": "2026-12-04T20:14:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Franchise fünfzehnhundert, das Medikament kostet achtzig Franken.",
+   "stt": "äh fran schiese 15 100 das Medikament kostet 80 Franken",
+   "pause_before_s": 0.0,
+   "noise": "Tram fährt vorbei",
+   "t": "2026-12-04T20:14:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, aber die Franchise ist kein Betrag wie CHF 15. Die ordentliche Franchise beträgt für Erwachsene CHF 300 pro Jahr. CHF 15 ist kein gültiger Wert für eine Franchise. Könnten Sie bitte nochmals Ihre gewählte Franchise nennen? Zum Beispiel CHF 300, CHF 500 oder CHF 2500?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.23,
+   "t": "2026-12-04T20:14:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, eintausendfünfhundert. Ich habe dieses Jahr noch nichts bezahlt.",
+   "stt": "nein äh 1500 ich habe dieses Jahr noch nichts bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Bei einer Franchise von CHF 1500 und einem Medikament von CHF 80 berechne ich die Kostenbeteiligung für Sie.\n\nIch rufe das Tool auf...",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.47,
+   "t": "2026-12-04T20:15:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich höre nur, Sie rufen ein Tool auf. Was zahle ich denn?",
+   "stt": "ähm ich höre nur sie rufen ein Tool auf was zahle ich denn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Rechnung von CHF 80 bei einer Franchise von CHF 1500 gilt: Da die Franchise noch nicht erreicht ist, zahlst du den vollen Rechnungsbetrag selbst. Das sind CHF 80. Es fallen noch keine 10 Prozent Selbstbehalt an, da die Franchise noch nicht überschritten ist. Die CSS übernimmt also nichts von CHF 80.\n\nBitte prüfe deine Leistungsabrechnung der CSS, da dort die genaue Anrechnung steht. Für eine persönliche Abklärung deiner Police oder einer konkreten Rechnung wende dich an den Kundendienst der CSS oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.56,
+   "t": "2026-12-04T20:15:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, das gilt nur wenn das Medikament gedeckt ist, richtig?",
+   "stt": "okay äh das gilt nur wenn das Medikament gedeckt ist richtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Die Franchise und der Selbstbehalt gelten nur für Leistungen, die von der obligatorischen Grundversicherung gedeckt sind. Nicht alle Medikamente sind automatisch in der Grundversicherung enthalten. Ob und in welchem Umfang ein Medikament übernommen wird, hängt vom Wirkstoff, der Indikation und der Zulassung ab.\n\nDie Berechnung von CHF 80, die ich genannt habe, gilt also nur, wenn das Medikament zu den Pflichtleistungen der Grundversicherung gehört. Falls es ein nichtpflichtiges Medikament ist, musst du den gesamten Betrag selbst tragen – unabhängig von Franchise und Selbstbehalt.\n\nFür eine definitive Auskunft zu einem spezifischen Medikament musst du deine Versicherung fragen oder im Arzneimittel-Kompendium nachschauen. Dieser Assistent hat keinen Zugriff auf deine persönliche Versicherungspolice oder das konkrete Medikament.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.16,
+   "t": "2026-12-04T20:15:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:16:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da. Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämienmodellen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.88,
+   "t": "2026-12-04T20:16:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, was ist wenn die Apotheke ein günstigeres Generikum anbietet?",
+   "stt": "ja äh was ist wenn die Apotheke ein günstigeres Generikum anbietet",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:16:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Apotheke ein günstigeres Generikum anbietet, ist das für dich finanziell meist vorteilhaft. Der Selbstbehalt von 10 Prozent wird immer auf den tatsächlichen Rechnungsbetrag berechnet, den du bezahlst. Ein Generikum ist in der Regel deutlich günstiger als das Originalpräparat.\n\nBeispiel: Bei einem Originalpräparat von CHF 80 zahlst du CHF 80 (da Franchise noch nicht erreicht), plus CHF 8 Selbstbehalt (10 % von CHF 80), total CHF 88.\n\nBei einem Generikum von CHF 20 zahlst du CHF 20, plus CHF 2 Selbstbehalt, total CHF 22.\n\nDer Unterschied liegt also in deinem Anteil (CHF 68 statt CHF 66) und in der Prämie: Eine tiefere Franchise kann die Prämie senken, aber ein Generikum senkt deine Kosten direkt bei jeder Rechnung.\n\nWichtig: Die Ärztin oder der Apotheker muss das Generikum verschreiben oder anbieten. Du kannst nicht einfach selbst entscheiden, wenn ein Original verschrieben wurde.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.41,
+   "t": "2026-12-04T20:16:21+00:00"
+  }
+ ]
+}

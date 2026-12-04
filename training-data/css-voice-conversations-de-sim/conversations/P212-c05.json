@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:10:54+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:16:10+00:00",
+ "labels": {
+  "szenario": "Arztbesuch und Belege bei Unfall in Italien",
+  "edge_cases": [
+   "stille",
+   "unterbrechung",
+   "pause",
+   "sprachwechsel",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptete pauschal Schweizer Kostenbeteiligung bei EHIC-Behandlung im EU-System, vertauschte Franchiseeffekt und verwechselte Franchise mit Frankreich."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -67,6 +84,154 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 4.65,
    "t": "2026-12-04T20:12:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zur Kostenbeteiligung oder zur Abrechnung im Ausland?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.67,
+   "t": "2026-12-04T20:12:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich habe gehört dort gilt die Kostenbeteiligung von Italien, stimmt das?",
+   "stt": "ja ich habe gehört dort gilt die kosten beteiligung von italien stimmt das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das stimmt nicht. Die Kostenbeteiligung (Franchise, Selbstbehalt und Spitalbeitrag) richtet sich nach der schweizerischen Grundversicherung (KVG), nicht nach den Regeln des italienischen Gesundheitssystems.\n\nWenn Sie in Italien behandelt werden und die Rechnung bei Ihrer CSS einreicht, wird sie nach Schweizer Regeln abgerechnet:\n- Zuerst wird Ihre gewählte Franchise abgezogen.\n- Vom Restbetrag zahlen Sie 10 Prozent Selbstbehalt (maximal CHF 700 pro Jahr für Erwachsene).\n- Zusätzlich fällt pro Spitaltag ein Spitalbeitrag von CHF 15 an (Kinder und junge Erwachsene sind davon befreit).\n\nDie italienischen Regeln für die dortige Bevölkerung gelten für Sie nicht. Für eine genaue Berechnung Ihrer konkreten Rechnung wenden Sie sich bitte an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.5,
+   "t": "2026-12-04T20:12:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich dachte die Karte gilt wie für Einheimische. Das ist ein Chrampf.",
+   "stt": "hm ich dachte die karte gilt wie für einheimische das ist ein krampf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe, dass das ärgerlich klingt. Die europäische Krankenversicherungskarte gewährt Ihnen Zugang zum öffentlichen Gesundheitssystem im Ausland, aber sie ändert nichts an Ihrer Schweizer Kostenbeteiligung.\n\nDie Franchise und der Selbstbehalt sind Teil des KVG und gelten unabhängig vom Land, in dem Sie behandelt werden. Das ist eine gesetzliche Regelung (Art. 64 KVG und KVV), die für alle Versicherten in der Schweiz gleich ist.\n\nEs ist also kein Fehler der CSS, sondern eine Bestimmung des Schweizer Krankenversicherungsrechts. Wenn Sie eine tiefere Franchise wählen, sinkt Ihre monatliche Prämie, aber Sie tragen im Krankheitsfall mehr selbst.\n\nFür eine persönliche Beratung zu Ihrem Versicherungsmodell und den Prämienunterschieden bei verschiedenen Franchisen können Sie sich gerne an eine CSS-Agentur wenden oder den Prämienrechner auf priminfo.admin.ch nutzen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.09,
+   "t": "2026-12-04T20:13:25+00:00",
+   "heard_text": "Ich verstehe, dass das ärgerlich klingt. Die europäische",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, jetzt sagen Sie tiefere Franchise sei billiger? Das war doch umgekehrt.",
+   "stt": "jetzt sagen sie tiefere frankreich sei billiger das war doch umgekehrt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:46+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt keine allgemeingültige Regel, dass Frankreich automatisch billiger ist als die Schweiz. Die Prämien hängen stark vom gewählten Modell, der Franchise, dem Kanton und der Versicherung ab.\n\nManchmal kann eine höhere Franchise in der Schweiz die Prämie spürbar senken, sodass sie im Vergleich zu Frankreich attraktiv wird. In anderen Fällen sind die Kosten in Frankreich aufgrund anderer Systeme niedriger.\n\nUm das wirklich zu vergleichen, nutzen Sie priminfo.admin.ch (den offiziellen Prämienrechner des Bundesamts für Gesundheit) oder lassen Sie sich von der CSS-Agentur in Ihrer Nähe beraten. Dort sehen Sie die genauen Zahlen für Ihre persönliche Situation.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.92,
+   "t": "2026-12-04T20:13:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, nicht Frankreich als Land. Franchise, die Kostenbeteiligung!",
+   "stt": "nein nicht frankreich als land frankreich die kosten beteiligung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Kostenbeteiligung (Franchise, Selbstbehalt und Spitalbeitrag) ist in der Schweiz gesetzlich geregelt und gilt überall gleich – egal, ob Sie in Zürich, Genf oder im Ausland behandelt werden.\n\nIn der Schweiz zahlen Sie:\n- Zuerst Ihre gewählte Franchise (z. B. CHF 300, 500, 1000, 1500, 2000 oder 2500 pro Jahr).\n- Vom Restbetrag zahlen Sie 10 Prozent Selbstbehalt (maximal CHF 700 pro Jahr für Erwachsene).\n- Zusätzlich fällt pro Spitaltag ein Spitalbeitrag von CHF 15 an (Kinder und junge Erwachsene sind davon befreit).\n\nDiese Regeln gelten auch, wenn Sie im Ausland behandelt werden und die Kosten in der Schweiz abgerechnet werden. Frankreich hat ein anderes System, aber Ihre Schweizer Versicherung rechnet nach Schweizer KVG ab.\n\nHaben Sie noch eine konkrete Frage zu den Beträgen oder zur Wahl der Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.79,
+   "t": "2026-12-04T20:14:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 2 s] ich rede von Italien. Was ist, wenn ich dort bar zahlen muss?",
+   "stt": "ähm ich rede von italien was ist wenn ich dort bar zahlen muss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie in Italien bar zahlen müssen, bewahren Sie bitte alle Originalbelege auf: die Rechnung des Arztes, die Quittung für Ihre Barzahlung und falls vorhanden einen Behandlungsbericht.\n\nDie Kostenbeteiligung (Franchise, Selbstbehalt und Spitalbeitrag) richtet sich nach der schweizerischen Grundversicherung und wird nachträglich von Ihrer CSS berechnet. Sie zahlen also nicht doppelt, aber Sie müssen die Barzahlung selbst tragen, bis die CSS die Rückerstattung vornimmt.\n\nWichtig: Reichen Sie die Originalbelege bei der CSS ein. Ohne diese Dokumente kann keine Rückerstattung erfolgen. Für Details zur Einreichung wenden Sie sich bitte an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.83,
+   "t": "2026-12-04T20:15:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Äh, soll ich die Originale fotografieren bevor ich sie einschicke?",
+   "stt": "okay soll ich die originale fotografieren bevor ich sie einschicke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist eine gute Idee. Fotografieren Sie die Originale von allen Seiten (Rechnung, Quittung, Behandlungsbericht) gut lesbar und in guter Qualität. Achten Sie darauf, dass alle Zahlen, das Datum und die Unterschrift klar zu erkennen sind.\n\nSpeichern Sie die Fotos sicher ab, bevor Sie sie einreichen. Die CSS benötigt die Originale für die Abrechnung, aber eine Kopie hilft Ihnen als Nachweis und zur eigenen Übersicht.\n\nBitte reichen Sie die Originale trotzdem ein, sobald Sie sie haben. Für den Versand und die Einreichung erkundigen Sie sich am besten direkt bei Ihrer CSS-Agentur oder im Kundenportal myCSS nach den genauen Vorgaben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.11,
+   "t": "2026-12-04T20:15:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Merci. Das ist ein Gstürm, äh, ich nehme die Karte jedenfalls mit.",
+   "stt": "merci das ist ein gestürm ich nehme die karte jedenfalls mit",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne, das ist eine gute Entscheidung. Die Schweizer Krankenversicherungskarte ist Ihr Schlüssel zu Leistungen im Ausland.\n\nBitte beachten Sie trotzdem noch Folgendes:\n- Die Kostenbeteiligung (Franchise, Selbstbehalt und Spitalbeitrag) gilt nach Schweizer Regeln, auch in Italien.\n- Notfälle sind abgedeckt, geplante Behandlungen oft nicht.\n- Bewahren Sie alle Belege gut auf, damit Sie die Kostenbeteiligung nachträglich bei der CSS geltend machen können.\n\nHaben Sie noch eine letzte Frage zu den Beträgen oder zur Abrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.08,
+   "t": "2026-12-04T20:15:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, danke, ich kläre das mit der CSS bevor wir fahren. Ade.",
+   "stt": "äh danke ich kläre das mit der css bevor wir fahren ade",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Weg und gute Gesundheit wünsche ich Ihnen! Wenn Sie vor der Abreise noch offene Punkte haben, melden Sie sich gerne bei der CSS. Auf Wiederhören und ade!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.82,
+   "t": "2026-12-04T20:15:53+00:00"
   }
  ]
 }

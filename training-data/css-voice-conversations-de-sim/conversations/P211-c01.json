@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:10:34+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:16:10+00:00",
+ "labels": {
+  "szenario": "Erste Rechnungen, Franchise und Rechenbeispiel",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stille",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptete Franchise erreicht bei 1080 von 1500 und errechnete 42 statt 438 Franken; korrigierte auf Nachfrage."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -80,6 +96,141 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.54,
    "t": "2026-12-04T20:12:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Noch da? Haben Sie noch eine Frage zu Ihrer Franchise, Ihrer Rechnung oder möchten Sie wissen, wie viel Sie maximal selbst bezahlen müssen, bevor die Versicherung alles übernimmt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.03,
+   "t": "2026-12-04T20:12:36+00:00",
+   "heard_text": "Noch da? Haben Sie noch eine Frage zu",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja, ich bin da. Sechshundert plus vierhundertachtzig ist doch weniger als fünfzehnhundert?",
+   "stt": "ja ich bin da 600 plus 480 ist doch weniger als 15 100",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:53+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig, CHF 600 plus CHF 480 ergibt CHF 1080. Das liegt deutlich unter Ihrer vereinbarten Franchise von CHF 1500. Deshalb zahlen Sie die Rechnungen bis zur Höhe der Franchise selbst.\n\nFür die aktuelle Rechnung von CHF 480 müssen Sie also die gesamten CHF 480 tragen, da die Franchise noch nicht erreicht ist.\n\nMöchten Sie wissen, wie viel Sie noch bis zur vollständigen Ausschöpfung Ihrer Franchise zahlen müssten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.3,
+   "t": "2026-12-04T20:12:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, wie viel fehlt denn noch? Ich bin gerade etwas verwirrt.",
+   "stt": "ja wie viel fehlt denn noch ich bin gerade etwas verwirrt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bis zur vollständigen Ausschöpfung Ihrer Franchise von CHF 1500 fehlen noch CHF 420.\n\nDas heisst: Solange Ihre kumulierten Gesundheitskosten unter CHF 1500 liegen, zahlen Sie alles selbst. Sobald Sie CHF 1500 erreicht haben, übernehmen wir den Rest der Kosten ab dem nächsten Franken, abzüglich des Selbstbehalts von 10 Prozent.\n\nHaben Sie noch Fragen zur Reihenfolge Franchise zuerst, dann Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.72,
+   "t": "2026-12-04T20:13:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und wenn als Nächstes eine Rechnung über sechshundert kommt, wie geht das?",
+   "stt": "und wenn als nächstes eine rechnung über 600 kommt wie geht das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn eine weitere Rechnung über CHF 600 kommt, ist Ihre Franchise von CHF 1500 bereits erreicht (Sie haben bisher CHF 1080 bezahlt). Dann gilt für die Kosten über der Franchise der Selbstbehalt von 10 Prozent.\n\nFür diese CHF 600 zahlen Sie also nicht die ganzen CHF 600, sondern nur CHF 600 minus CHF 1500 Franchise = CHF 420, davon 10 Prozent Selbstbehalt = CHF 42.\n\nSie tragen also CHF 42 selbst, die restlichen CHF 558 übernimmt die CSS.\n\nDer maximale Selbstbehalt pro Jahr beträgt CHF 700. Bis dahin zahlen Sie immer noch 10 Prozent. Erst danach übernehmen wir alles für das restliche Jahr.\n\nMöchten Sie wissen, wie hoch Ihr maximaler Selbstbehalt pro Jahr ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.63,
+   "t": "2026-12-04T20:13:53+00:00",
+   "heard_text": "Wenn eine weitere Rechnung über CHF 600 kommt,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, zuerst muss ich doch die 420 noch bezahlen, dann zehn Prozent vom Rest?",
+   "stt": "aber zuerst muss ich doch die 420 noch bezahlen dann zehn prozent vom rest",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:23+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Die Reihenfolge ist immer gleich: Zuerst Franchise, dann Selbstbehalt.\n\nAngenommen, Sie haben bisher CHF 1080 (CHF 600 + CHF 480) selbst bezahlt.\n\nFür eine Rechnung von CHF 600 gilt:\n1. Die Franchise ist noch nicht erreicht (CHF 1500 – CHF 1080 = CHF 420 fehlen).\n2. Sie zahlen die restlichen CHF 420 der Franchise selbst.\n3. Der Restbetrag der Rechnung (CHF 600 – CHF 420 = CHF 180) wird mit dem Selbstbehalt von 10 Prozent belastet → CHF 18.\n4. Sie tragen also insgesamt CHF 420 (Franchise) + CHF 18 (Selbstbehalt) = CHF 438 für diese Rechnung.\n\nIhr maximaler Selbstbehalt pro Jahr beträgt CHF 700. Nach dessen Erreichen übernehmen wir die Kosten vollständig.\n\nMöchten Sie wissen, wie sich die Zahlen ändern, wenn Sie eine Rechnung von CHF 1200 hätten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.01,
+   "t": "2026-12-04T20:14:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, jetzt sind es 438, nicht 42. Äh, das ist ein ziemliches Durcheinander.",
+   "stt": "aha jetzt sind es 438 nicht 42 das ist ein ziemliches durcheinander",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, ich habe mich verrechnet.\n\nFür eine Rechnung von CHF 600 bei einer Franchise von CHF 1500 und bisher CHF 1080 bezahlt:\n\n1. Franchise-Rest: CHF 1500 – CHF 1080 = CHF 420.\n2. Diese CHF 420 bezahlen Sie selbst (als Teil der Franchise).\n3. Der Rest der Rechnung: CHF 600 – CHF 420 = CHF 180.\n4. Selbstbehalt: 10 % von CHF 180 = CHF 18.\n5. Gesamte Kostenbeteiligung: CHF 420 (Franchise) + CHF 18 (Selbstbehalt) = CHF 438.\n\nSie tragen also CHF 438 für diese Rechnung.\n\nDer Selbstbehalt wird erst auf den Betrag nach der Franchise berechnet, nicht auf die gesamte Rechnung.\n\nHaben Sie noch eine konkrete Rechnung oder eine Franchise, die wir durchrechnen sollen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.18,
+   "t": "2026-12-04T20:15:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, nein, das reicht. Wie lange zählt das, bis Ende Dezember?",
+   "stt": "äh nein das reicht wie lange zählt das bis ende dezember",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise und der Selbstbehalt zählen immer pro Kalenderjahr und beginnen am 1. Januar bei null. Sie zählen bis zum 31. Dezember.\n\nWenn Sie im Dezember noch eine Rechnung haben, zählt diese zum aktuellen Jahr, auch wenn die Rechnung erst im Januar kommt.\n\nBis Ende Dezember können Sie also noch den Rest Ihrer Franchise ausschöpfen (hier noch CHF 420) und bis zum maximalen Selbstbehalt von CHF 700 kommen.\n\nFür das nächste Jahr (ab 1. Januar) beginnt alles wieder bei null.\n\nMöchten Sie wissen, wie viel Sie maximal noch selbst bezahlen müssten, um den Selbstbehalt von CHF 700 zu erreichen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.04,
+   "t": "2026-12-04T20:15:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, das Behandlungsdatum zählt, nicht wann der Brief kommt, oder?",
+   "stt": "das behandlungsdatum zählt nicht wann der brief kommt oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Das Behandlungsdatum ist entscheidend, nicht das Datum der Rechnung oder der Zahlungseingang.\n\nEine Behandlung im Dezember zählt zum alten Kalenderjahr, selbst wenn die Rechnung erst im Januar bei Ihnen eintrifft und Sie sie erst später bezahlen.\n\nFür Ihre Franchise und Ihren Selbstbehalt zählt also alles, was bis zum letzten Tag des Jahres behandelt wurde.\n\nHaben Sie eine Behandlung im Dezember gehabt, die noch nicht auf der Rechnung steht?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.81,
+   "t": "2026-12-04T20:15:43+00:00"
   }
  ]
 }

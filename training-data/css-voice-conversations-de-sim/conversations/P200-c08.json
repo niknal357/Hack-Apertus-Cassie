@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:04:30+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:13:20+00:00",
+ "labels": {
+  "szenario": "Peter fragt nach der Deckung auf einer Reise nach Italien und der europäischen Karte.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Cassie gab pauschale und teils falsche Aussagen zu EU-Abrechnung, geplanten Behandlungen und der europäischen Karte auf der Rückseite der CSS-Karte."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -228,6 +244,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.41,
    "t": "2026-12-04T20:12:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, Europäische Krankenversicherungskarte auf der Rückseite der Karte gilt nicht? Das erstaunt mich.",
+   "stt": "also äh europa kranken versicherungs karte auf der rückseite der karte gilt nicht das erstaunt mich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist verständlich, aber leider ist es so: Die Europäische Krankenversicherungskarte ist kein Aufdruck auf der Versicherungskarte der CSS. Sie ist ein eigenständiges Dokument, das du separat bei deiner Krankenversicherung anfordern musst. Manche Versicherungen drucken vielleicht Hinweise auf der Versicherungskarte, aber die tatsächliche EKVK bekommst du per Post nach Hause, nachdem du sie bestellt hast. Für eine offizielle Karte wende dich bitte direkt an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.16,
+   "t": "2026-12-04T20:13:00+00:00"
   }
  ]
 }

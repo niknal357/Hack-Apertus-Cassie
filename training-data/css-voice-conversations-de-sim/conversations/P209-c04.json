@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:10:47+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:14:48+00:00",
+ "labels": {
+  "szenario": "Nora klärt Franchise und Selbstbehalt ihrer Tochter anhand einer Rechnung.",
+  "edge_cases": [
+   "pause",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Antwortet zunächst widersprüchlich mit Nein auf die Frage nach zehn Prozent und behauptet pauschal null Kinderfranchise."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -64,6 +78,54 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 6.3,
    "t": "2026-12-04T20:12:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also zehn Prozent direkt. Äh und bei zweihundert Franken wären es zwanzig?",
+   "stt": "also zehn prozent direkt äh und bei 200 franken wären es 20",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Bei einer Rechnung von CHF 200 und einer Franchise von CHF 0 würden Sie 10 Prozent des Rechnungsbetrags als Selbstbehalt bezahlen.\n\nBerechnung: 10 % von CHF 200 = CHF 20.\n\nDie Krankenversicherung übernimmt dann den Restbetrag von CHF 180.\n\nBitte beachten Sie: Der Selbstbehalt ist pro Kalenderjahr auf maximal CHF 350 für Kinder beschränkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.85,
+   "t": "2026-12-04T20:12:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 2 s] und die dreihundertfünfzig gelten jedes Jahr neu?",
+   "stt": "ähm und die 350 gelten jedes jahr neu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Der jährliche Höchstbetrag des Selbstbehalts für Kinder beträgt CHF 350 und beginnt jedes Kalenderjahr am 1. Januar wieder bei null.\n\nDas heisst: Sobald Ihre Tochter im neuen Jahr medizinische Leistungen in Anspruch nimmt, beginnt die Anrechnung des Selbstbehalts von 10 Prozent wieder von vorne. Erreicht der Betrag von CHF 350 im Verlauf des Jahres, übernimmt die Versicherung die restlichen Kosten für den Rest des Jahres vollständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.0,
+   "t": "2026-12-04T20:13:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke, äh das mit den zwanzig habe ich verstanden. Auf Wiederhören.",
+   "stt": "danke äh das mit den zwanzig habe ich verstanden auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Auf Wiederhören! Wenn Sie später noch Fragen zur Prämie, zu anderen Modellen oder zur Abrechnung haben, melden Sie sich jederzeit.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.44,
+   "t": "2026-12-04T20:13:52+00:00"
   }
  ]
 }

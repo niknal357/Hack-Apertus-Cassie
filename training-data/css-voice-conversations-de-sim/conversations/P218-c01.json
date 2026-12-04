@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:12:03+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:12:35+00:00",
+ "labels": {
+  "szenario": "Rafael fragt nach der Deckung eines Arbeitsunfalls.",
+  "edge_cases": [
+   "baustellenlaerm",
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet widersprüchlich, die Krankenkasse übernehme die Behandlung, obwohl die Unfallversicherung zuständig ist; verweist unnötig auf CSS."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -51,6 +66,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.8,
    "t": "2026-12-04T20:12:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also dem Chef und CSS, äh gut. Danke, ich gehe jetzt arbeiten.",
+   "stt": "also dem chef und ces es äh gut danke ich gehe jetzt arbeiten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist gut so. Gehen Sie bitte sicher arbeiten und melden Sie sich bei Ihrer CSS, falls Sie später eine Leistungsabrechnung oder Fragen dazu haben. Alles Gute für den Tag!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.1,
+   "t": "2026-12-04T20:12:35+00:00"
   }
  ]
 }

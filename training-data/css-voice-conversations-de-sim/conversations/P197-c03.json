@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:06:31+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:13:22+00:00",
+ "labels": {
+  "szenario": "Prämien und jährliche Kostenbeteiligung",
+  "edge_cases": [
+   "stille",
+   "pause",
+   "unterbrechung",
+   "stt_fachwort"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Widerspricht sich zur Prämienabhängigkeit; falsche Aussage, höhere Franchise senke maximale Beteiligung; Brillen und Zahnarzt pauschal ausgeschlossen."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -164,6 +180,54 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 4.83,
    "t": "2026-12-04T20:12:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke. Ähm, die fünfzehnhundert plus siebenhundert, das ist jetzt wirklich die Grenze ohne Spitalbeitrag?",
+   "stt": "danke ähm die 15 hundert plus 700 das ist jetzt wirklich die grenze ohne spital beitrag",
+   "pause_before_s": 0.0,
+   "noise": "Radio leise im Hintergrund",
+   "t": "2026-12-04T20:12:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Bei einer Franchise von CHF 1'500 wären Ihre maximalen Kostenbeteiligungen pro Kalenderjahr CHF 2'200. Das setzt sich zusammen aus der Franchise von CHF 1'500 und dem maximalen Selbstbehalt von CHF 700. Den Spitalbeitrag von CHF 15 pro Tag habe ich bewusst nicht dazugerechnet, da Sie nachfragten, ohne Spitalbeitrag. Dieser wird separat und unbegrenzt pro Tag fällig, wenn Sie stationär im Spital sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.68,
+   "t": "2026-12-04T20:12:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah gut, merci. Ähm, zählen Brille und Zahnarzt dann auch immer dazu?",
+   "stt": "ah gut merci ähm zählen brille und zahnarzt dann auch immer dazu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist ein wichtiger Unterschied. Brille und Zahnarzt gehören in der obligatorischen Grundversicherung nicht zu den versicherten Leistungen. Die Franchise und der Selbstbehalt gelten nur für Leistungen, die in der Grundversicherung gedeckt sind, wie zum Beispiel Arztbesuche, Medikamente, Spitalaufenthalte oder gewisse Therapien. Für Brille und Zahnarzt bezahlen Sie selbst, unabhängig von Ihrer Franchise. Wenn Sie diese Leistungen versichern möchten, benötigen Sie eine Zusatzversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.79,
+   "t": "2026-12-04T20:12:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ich schaue die Deckung nach. Danke, auf Wiederhören.",
+   "stt": "okay ich schaue die deckung nach danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Auf Wiederhören und viel Gesundheit! Falls Sie später noch Fragen zu Ihrer Versicherung haben, sind Sie bei der CSS jederzeit willkommen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.46,
+   "t": "2026-12-04T20:13:08+00:00"
   }
  ]
 }

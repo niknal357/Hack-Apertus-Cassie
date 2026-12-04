@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:12:06+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:14:57+00:00",
+ "labels": {
+  "szenario": "Lina erkundigt sich nach Prämienverbilligung und Anlaufstelle in Zürich.",
+  "edge_cases": [
+   "stt_fehler",
+   "inline_pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Anlaufstelle genannt, aber die kategorische Aussage, Kinder hätten keinen eigenen Anspruch, ist zu pauschal."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -32,6 +47,121 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.56,
    "t": "2026-12-04T20:12:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay ähm wo genau meldet man das in Zürich an?",
+   "stt": "okay ähm wo genau meldet man das in zürich an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Prämienverbilligung in Zürich wenden Sie sich an die Sozialversicherungsanstalt des Kantons Zürich (SVA Zürich). Sie können das Gesuch online über das Portal «Meine SVA» einreichen oder die SVA Zürich direkt kontaktieren (Telefon oder Post). Die genauen Schritte und Formulare finden Sie auf der Website der SVA Zürich unter «Prämienverbilligung». Ich habe keinen Zugriff auf Ihre persönlichen Daten und kann kein Gesuch für Sie einreichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.91,
+   "t": "2026-12-04T20:12:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm [Pause 3 s] muss meine Mutter das machen oder kann ich allein fragen?",
+   "stt": "ähm muss meine mutter das machen oder kann ich allein fragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Prämienverbilligung ist die versicherte Person selbst antragsberechtigt. Das heisst: Ihre Mutter muss das Gesuch in der Regel selbst einreichen. Als Kind auf ihrer Police haben Sie keinen eigenen Anspruch auf eine Verbilligung; die Berechnung erfolgt anhand des steuerbaren Einkommens Ihrer Mutter. Sie können Ihre Mutter informieren und ihr die nötigen Schritte auf der Website der SVA Zürich zeigen – aber das Formular muss sie unterschreiben und einreichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.38,
+   "t": "2026-12-04T20:13:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ich wollte erstmal nur selber fragen, ohne Antrag. Darf ich bei der SVA anrufen?",
+   "stt": "äh ich wollte erst mal nur selber fragen ohne antrag darf ich bei der sva anrufen",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen und Kichern",
+   "t": "2026-12-04T20:13:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie dürfen sich bei der SVA Zürich informieren, ohne sofort ein Gesuch einzureichen. Sie können anrufen und Fragen zu den Voraussetzungen, den benötigten Unterlagen oder dem Ablauf stellen. Die Telefonnummern der SVA Zürich finden Sie auf ihrer offiziellen Website. Beachten Sie, dass für eine Berechnung oder den Anspruch selbst Ihre Mutter als versicherte Person relevant ist. Ich habe keinen Zugriff auf persönliche Daten und kann kein Gesuch für Sie bearbeiten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.79,
+   "t": "2026-12-04T20:13:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm ist das Geld dann direkt an uns oder an die Kasse?",
+   "stt": "okay ähm ist das geld dann direkt an uns oder an die kasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das Geld für die Prämienverbilligung wird nicht direkt an Sie oder Ihre Mutter überwiesen, sondern der Krankenversicherer erhält eine Gutschrift vom Kanton. Das bedeutet: Ihre Mutter bezahlt ihre Prämie weiterhin monatlich an ihre Versicherung. Der Kanton erstattet der Versicherung den verbilligten Teil. In der Praxis sieht Ihre Mutter die Verbilligung meist als Reduktion ihrer monatlichen Prämienrechnung oder als Rückerstattung auf der Jahresabrechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.72,
+   "t": "2026-12-04T20:13:45+00:00",
+   "heard_text": "Das Geld für die Prämienverbilligung wird nicht direkt an Sie oder Ihre Mutter",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm also ist die Prämie dann tiefer auf der Rechnung, nicht auf meinem Konto?",
+   "stt": "ähm also ist die premiere dann tiefer auf der rechnung nicht auf meinem konto",
+   "pause_before_s": 0.0,
+   "noise": "Freunde sprechen im Hintergrund",
+   "t": "2026-12-04T20:13:58+00:00",
+   "interrupted_cassie_after_words": 13
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Die Prämienverbilligung wird nicht als Geld überwiesen, sondern reduziert direkt Ihre monatliche Krankenkassenprämie. Das bedeutet: Ihre Mutter erhält keinen separaten Betrag auf ihr Konto. Stattdessen bezahlt sie jeden Monat weniger für die Krankenversicherung, weil der Kanton einen Teil der Prämie übernimmt. Die Prämienrechnung, die sie erhält, zeigt dann den bereits reduzierten Betrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.23,
+   "t": "2026-12-04T20:14:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh wenn wir umziehen, muss man das dem Kanton dann melden?",
+   "stt": "äh wenn wir umziehen muss man das dem karton dann melden",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen im Hintergrund",
+   "t": "2026-12-04T20:14:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, ein Umzug muss der Krankenversicherung gemeldet werden. Sie sollten die CSS innerhalb von 30 Tagen nach dem Zuzug informieren. Sie können das einfach über das Kundenportal myCSS erledigen oder eine Agentur der CSS kontaktieren. Zudem muss das neue Domizil auch dem Steueramt und der Einwohnerkontrolle gemeldet werden, da die Prämienverbilligung vom Wohnkanton abhängt. Ich habe keinen Zugriff auf Ihre persönlichen Daten und kann keine Änderungen vornehmen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.15,
+   "t": "2026-12-04T20:14:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh ich frage die SVA erst mal selbst. Merci, tschüss.",
+   "stt": "okay äh ich frage die es fa erst mal selbst merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag, ich habe Sie verstanden. Ich habe keine Informationen mehr erhalten, um zu antworten.\n\nFalls Sie später noch Fragen haben – zum Beispiel zu Franchise, Selbstbehalt, Prämien oder offiziellen Quellen – helfe ich gerne weiter. Bis dahin: Auf Wiederhören und einen schönen Tag.\n\nCassie (CSS KI-Assistentin)",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.17,
+   "t": "2026-12-04T20:14:45+00:00"
   }
  ]
 }

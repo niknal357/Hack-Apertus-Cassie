@@ -1,0 +1,85 @@
+{
+ "conv_id": "P236-c01",
+ "persona_id": "P236",
+ "scenario": "Franchise und Physiotherapie im windigen Hof",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:15:41+00:00",
+ "ended": "2026-12-04T20:16:11+00:00",
+ "labels": {
+  "szenario": "Jon Duri fragt nach einer ärztlich verordneten Physiotherapierechnung und der Kostenbeteiligung.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_zahlenfehler",
+   "wind",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Die erste Antwort macht die Anrechnung unnötig von der Höhe der Franchise abhängig; die Rechnung gilt nur unter den genannten Annahmen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:15:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, ich habe eine Physiotherapie Rechnung, fünfhundert Franken. Zählt das zur Franchise?",
+   "stt": "grüezi äh ich habe eine physiotherapie rechnung 400 franken zählt das zur frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Wind im Mikrofon",
+   "t": "2026-12-04T20:15:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise ist ein fester Betrag pro Jahr, den Sie selbst bezahlen, bevor die Versicherung etwas übernimmt. Ob diese Rechnung von CHF 400 zur Franchise zählt, hängt von Ihrer gewählten Franchise ab. Haben Sie eine Franchise von CHF 300, CHF 500 oder höher gewählt? Dann kann ich Ihnen sagen, wie viel davon Sie selbst tragen müssen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.17,
+   "t": "2026-12-04T20:15:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich glaube dreihundert, aber die Rechnung war fünfhundert. [Pause 3 s] Und es war vom Arzt verordnet.",
+   "stt": "ähm ich glaube 300 aber die rechnung war 500 und es war vom arzt verordnet",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer ordentlichen Franchise von CHF 300 bezahlen Sie die ersten CHF 300 einer Behandlung selbst. Von den verbleibenden CHF 200 (CHF 500 minus CHF 300) zahlen Sie zusätzlich 10 Prozent als Selbstbehalt. Das wären CHF 20. Sie tragen also insgesamt CHF 320 selbst. Der Rest wird von der CSS übernommen. Bitte prüfen Sie Ihre Leistungsabrechnung, da Spitalbeiträge oder besondere Arzneimittelregeln nicht berücksichtigt sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.16,
+   "t": "2026-12-04T20:15:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh dreihundertzwanzig, wenn dieses Jahr noch nichts bezahlt? Bun, grazcha. Das hilft.",
+   "stt": "also äh 320 wenn dieses jahr noch nichts bezahlt bund gras ja das hilft",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:16:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das freut mich zu hören. Bitte beachten Sie, dass dies unter der Annahme einer ordentlichen Franchise von CHF 300 und ohne Spitalaufenthalt oder besondere Medikamente gilt. Für Ihre persönliche Abrechnung prüfen Sie die Details Ihrer Leistungsabrechnung. Für individuelle Fragen zu Ihrer Police oder konkreten Rechnungen wenden Sie sich am besten an den Kundendienst der CSS oder Ihr Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.86,
+   "t": "2026-12-04T20:16:11+00:00"
+  }
+ ]
+}

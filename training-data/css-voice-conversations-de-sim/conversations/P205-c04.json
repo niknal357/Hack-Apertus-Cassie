@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:10:49+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:15:52+00:00",
+ "labels": {
+  "szenario": "Amelia vergleicht Franchisen und fragt nach finanziellem Risiko und Änderungsfristen.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "empfehlung_verlangt"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Cassie nennt zunächst eine tiefere Franchise mit tieferen Prämien und höherer Kostenbeteiligung, was verkehrt ist, und legt eine hohe Franchise nahe."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -83,6 +99,119 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.6,
    "t": "2026-12-04T20:12:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und bei zweitausendfünfhundert wären es also dreitausendzweihundert? Ähm, ohne Prämien?",
+   "stt": "und bei zweitausend fünfhundert wären es also dreitausend zweihundert ähm ohne prämien",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht korrekt. Bei CHF 2'500 Franchise zahlen Sie im schlimmsten Fall CHF 700 Selbstbehalt pro Jahr plus die Franchise von CHF 2'500. Das sind zusammen maximal CHF 3'200 pro Jahr, die Sie selbst tragen könnten. Die Prämie ist dann deutlich tiefer, aber Ihr Risiko bei hohen Kosten ist grösser.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.42,
+   "t": "2026-12-04T20:12:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, genau das sagte ich. Ähm, sind die dreitausendzweihundert zusätzlich zu den Monatsprämien?",
+   "stt": "ja genau das sagte ich ähm sind die drei tausend zweihundert zusätzlich zu den monatspremien",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Die CHF 3'200 sind zusätzlich zu den monatlichen Prämien. Sie zahlen die Prämien jeden Monat, egal ob Sie krank sind oder nicht. Die CHF 3'200 wären nur dann relevant, wenn Sie im selben Jahr sehr hohe medizinische Kosten haben und die Franchise sowie den Selbstbehalt voll ausschöpfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.79,
+   "t": "2026-12-04T20:13:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm. Und wenn ich mitten im Jahr wechseln möchte, ähm, kann ich das?",
+   "stt": "hm und wenn ich mitten im jahr wechseln möchte äh kann ich das",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie können die Franchise wechseln, aber nur auf den 1. Januar. Eine Senkung ist bis spätestens 30. November möglich, eine Erhöhung bis 31. Dezember. Änderungen während des Jahres sind nicht erlaubt. Prüfen Sie die genauen Fristen in Ihrer Police oder bei Ihrer Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.08,
+   "t": "2026-12-04T20:13:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn ich erhöhen will, muss der Brief also noch im Dezember ankommen?",
+   "stt": "ähm wenn ich erhöhen will muss der brief also noch im dezember ankommen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Wenn Sie die Franchise erhöhen möchten, muss Ihre Mitteilung bis spätestens am 31. Dezember bei Ihrer Versicherung eingehen. Danach gilt die neue Franchise ab dem 1. Januar des nächsten Jahres.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.27,
+   "t": "2026-12-04T20:14:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Prämien oder Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.73,
+   "t": "2026-12-04T20:14:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, ich bin noch da. Gibt es ausser den dreitausendzweihundert noch Spitalkosten?",
+   "stt": "ja ähm ich bin noch da gibt es ausser den dreitausend zweihundert noch spital kosten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Zusätzlich zu Franchise und Selbstbehalt zahlen Erwachsene bei einem stationären Spitalaufenthalt einen Spitalbeitrag von CHF 15 pro Tag. Dieser Beitrag hat keine Obergrenze pro Jahr und wird nicht an die Franchise oder den Selbstbehalt angerechnet. Kinder bis 18 Jahre und junge Erwachsene in Ausbildung zahlen ihn nicht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.03,
+   "t": "2026-12-04T20:15:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 3 s] ist dieser Beitrag auch fällig, wenn ich schon den Selbstbehalt ausgeschöpft habe?",
+   "stt": "ähm ist dieser beitrag auch fällig wenn ich schon den selbst behalten ausgeschöpft habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, der Spitalbeitrag ist immer fällig, sobald Sie einen stationären Spitalaufenthalt haben. Er wird zusätzlich zur Franchise und zum Selbstbehalt erhoben und ist nicht an diese Grenzen gebunden. Auch wenn Sie Franchise und Selbstbehalt im laufenden Jahr bereits voll ausgeschöpft haben, müssen Sie den täglichen Spitalbeitrag bezahlen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.2,
+   "t": "2026-12-04T20:15:35+00:00"
   }
  ]
 }

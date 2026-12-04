@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:11:51+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:12:41+00:00",
+ "labels": {
+  "szenario": "Elena fragt nach den Kosten eines Geburtsvorbereitungskurses und der Teilnahme ihres Mannes.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "laerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet pauschal volle Übernahme und keinen Höchstbetrag für den Kurs; die tatsächlichen Voraussetzungen und Beitragsgrenzen bleiben unklar."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -96,6 +110,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.83,
    "t": "2026-12-04T20:12:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, danke. Ich frage beide Stellen.",
+   "stt": "okay danke ich frage beide stellen",
+   "pause_before_s": 0.0,
+   "noise": "Geschirr",
+   "t": "2026-12-04T20:12:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist sehr vernünftig. Frag deine CSS-Agentur für dich und die Versicherung deines Mannes separat nach den Kostenübernahmen. Für dich gilt bei Mutterschaft: Geburtsvorbereitung wird in der Grundversicherung ohne Franchise und ohne Selbstbehalt übernommen. Für deinen Mann hängt es von seinem Versicherungsmodell und den Leistungen seiner Kasse ab. Ich habe keinen Zugriff auf persönliche Daten, um die Abrechnung zu prüfen. Viel Erfolg beim Nachfragen!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.22,
+   "t": "2026-12-04T20:12:40+00:00"
   }
  ]
 }

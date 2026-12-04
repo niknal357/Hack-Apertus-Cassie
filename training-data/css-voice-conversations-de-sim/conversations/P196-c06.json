@@ -6,8 +6,21 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:11:35+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:13:34+00:00",
+ "labels": {
+  "szenario": "Kunde unterscheidet Prämie, Franchise und Selbstbehalt und bemerkt widersprüchliche Angaben.",
+  "edge_cases": [
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet zuletzt fälschlich, Kosten unter der Franchise würden nicht selbst bezahlt; widerspricht der eigenen vorherigen Erklärung."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -83,6 +96,86 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.94,
    "t": "2026-12-04T20:12:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Merci. Ähm und wenn die Franchise erreicht ist, was ist dann der Selbstbehalt?",
+   "stt": "merci äh und wenn die franchise erreicht ist was ist dann der selbstbehalt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ist die Franchise erreicht, bezahlen Sie zusätzlich noch 10 Prozent der darüber liegenden Kosten als Selbstbehalt. Dieser ist pro Jahr auf maximal 700 Franken bei Erwachsenen (bei Kindern 350 Franken) begrenzt. Sobald dieser Höchstbetrag erreicht ist, übernimmt die Grundversicherung die restlichen Kosten für das Jahr vollständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.97,
+   "t": "2026-12-04T20:12:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, und die Prämie läuft daneben einfach weiter, oder?",
+   "stt": "aha und die prämie läuft daneben einfach weiter oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Prämie läuft daneben einfach weiter. Sie bezahlen sie jeden Monat, unabhängig davon, ob Sie gerade krank sind oder nicht. Die Franchise und der Selbstbehalt fallen nur an, wenn Sie medizinische Leistungen beanspruchen und die Kosten die Franchise übersteigen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.92,
+   "t": "2026-12-04T20:12:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm da war wieder das mit überschreiten. Ich bezahle doch auch vorher etwas?",
+   "stt": "äh da war wieder das mit überschreiten ich bezahle doch auch vorher etwas",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich habe mich missverständlich ausgedrückt. Sie zahlen die Franchise **erst**, wenn Sie die entsprechende Summe an Kosten erreicht haben. Solange Ihre Gesundheitskosten unter der gewählten Franchise liegen – zum Beispiel bei kleinen Arztkonsultationen – bezahlen Sie nichts selbst. Die Franchise ist also kein fester Betrag pro Behandlung, sondern ein Jahreslimit.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.81,
+   "t": "2026-12-04T20:12:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das widerspricht dem Beispiel von vorhin. Ähm, ich frage lieber nochmals bei der CSS nach.",
+   "stt": "das widerspricht dem beispiel von vorhin äh ich frage lieber nochmals bei der css nach",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Schritt. Ich habe keinen Zugriff auf persönliche Versicherungsdaten oder konkrete Abrechnungen. Für Ihre individuelle Situation und genaue Zahlen empfiehlt sich ein Anruf bei der CSS-Kundenberatung oder ein Blick in Ihr Portal myCSS. Möchten Sie die Telefonnummer der CSS-Kundenberatung oder den Link zu myCSS?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.39,
+   "t": "2026-12-04T20:13:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, die Nummer habe ich. Schönen Tag noch.",
+   "stt": "nein danke die nummer habe ich schönen tag noch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag auch Ihnen. Gute Gesundheit und alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.03,
+   "t": "2026-12-04T20:13:22+00:00"
   }
  ]
 }

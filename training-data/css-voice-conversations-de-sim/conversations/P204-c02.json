@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:08:18+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:13:31+00:00",
+ "labels": {
+  "szenario": "Oliver rechnet Selbstbehalt und Jahreshöchstbetrag nach.",
+  "edge_cases": [
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Zunächst falsche Berechnung bei bezahlter Franchise und behauptete 680 erreiche 700; korrigierte auf Nachfrage."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -115,6 +129,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.4,
    "t": "2026-12-04T20:12:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, und dann bei 500 Rechnung zahle ich nur die restlichen 20?",
+   "stt": "gut äh und dann bei 500 rechnung zahle ich nur die restlichen 20",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du den maximalen Selbstbehalt von CHF 700 noch nicht erreicht hast und die Franchise bereits bezahlt ist, zahlst du 10 Prozent auf den Betrag, der über der Franchise liegt. Bei einer Rechnung von CHF 500 wären das CHF 20 Selbstbehalt, wenn du noch CHF 20 bis zum Limit von CHF 700 fehlen hast. Sobald du CHF 700 erreicht hast, zahlst du für den Rest des Jahres keinen Selbstbehalt mehr. Prüfe deine Police oder das Kundenportal myCSS für deine exakten Zahlen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.14,
+   "t": "2026-12-04T20:12:56+00:00"
   }
  ]
 }

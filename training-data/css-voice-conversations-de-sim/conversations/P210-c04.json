@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:10:47+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:14:48+00:00",
+ "labels": {
+  "szenario": "Elena fragt nach Prämien und ob sie wie ein Sparschwein funktionieren.",
+  "edge_cases": [
+   "unterbrechung",
+   "absurd",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt wiederholt Prämie und Franchise und behauptet unklar, man spare die bezahlte Prämie."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -63,7 +78,74 @@
    "tool_calls": [],
    "model": "apertus-v1-5-70b",
    "latency_s": 5.45,
-   "t": "2026-12-04T20:12:12+00:00"
+   "t": "2026-12-04T20:12:12+00:00",
+   "heard_text": "Ja, die Analogie passt gut. Die Franchise ist",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich meinte Prämie als Sparschwein. Bekomme ich Geld zurück wenn ich gesund bin?",
+   "stt": "nein äh ich meinte premiere als sparschwein bekomme ich geld zurück wenn ich gesund bin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:51+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Franchise ist kein Sparschwein, aus dem du Geld zurückbekommst, wenn du gesund bist. Es ist ein fester Betrag pro Jahr, den du selbst bezahlst, bevor die Versicherung beginnt, sich zu beteiligen. Wenn du im Jahr keine medizinischen Kosten hast, die die Franchise übersteigen, sparst du nur die Prämie, die du jeden Monat gezahlt hast. Du erhältst den bezahlten Betrag der Franchise nicht zurück.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.62,
+   "t": "2026-12-04T20:12:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Sie sagen ich spare die Prämie, aber ich zahle sie doch jeden Monat?",
+   "stt": "äh sie sagen ich spare die premiere aber ich zahle sie doch jeden monat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie meinen die Prämie, die du jeden Monat zahlst. Die Franchise ist ein Betrag pro Kalenderjahr, den du selbst trägst, sobald du medizinische Leistungen in diesem Jahr beziehst. Die Franchise zahlst du nicht monatlich, sondern nur dann, wenn du krank bist und die Kosten dafür entstehen. Wenn du im Jahr keine Leistungen brauchst, die die Franchise übersteigen, zahlst du die Franchise nicht aus. Du sparst also nur die Prämie, die du jeden Monat einzahlst, unabhängig von der Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.44,
+   "t": "2026-12-04T20:13:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich zahle sie doch. Kommt ein Sparschwein mit CSS-Logo zu mir nach Hause? [lacht]",
+   "stt": "äh ich zahle sie doch kommt ein sparschwein mit css logo zu mir nach hause",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist ein Missverständnis. Es kommt kein Sparschwein mit CSS-Logo zu Ihnen nach Hause. Die Franchise ist ein fester Betrag pro Kalenderjahr, den Sie selbst bezahlen, wenn Sie medizinische Leistungen benötigen. Das Geld fließt nicht in ein Sparschwein, sondern wird direkt bei der Kostenbeteiligung berücksichtigt. Wenn Sie im Jahr weniger als die Franchise an Kosten haben, zahlen Sie diese Franchise nicht aus. Die Prämie zahlen Sie jeden Monat, die Franchise nur bei Bedarf.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.63,
+   "t": "2026-12-04T20:13:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[lacht] Gut, kein Sparschwein. Ähm, ich schaue meinen Prämienvergleich an. Tschüss.",
+   "stt": "gut kein sparschwein ähm ich schaue meinen prämienvergleich an tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss! Wenn Sie später noch Fragen zu Franchise, Prämien oder Abrechnungen haben, sind wir für Sie da. Guten Tag!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.06,
+   "t": "2026-12-04T20:14:23+00:00"
   }
  ]
 }

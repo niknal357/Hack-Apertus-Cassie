@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:10:54+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:14:08+00:00",
+ "labels": {
+  "szenario": "Spitalrechnung, verbleibende Franchise und Tagesbeitrag",
+  "edge_cases": [
+   "unterbrechung",
+   "sprachwechsel",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Berechnete zuerst fälschlich 30 statt 360 Franken; korrigierte sich auf Nachfrage."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -66,7 +81,58 @@
    "tool_calls": [],
    "model": "apertus-v1-5-70b",
    "latency_s": 2.19,
-   "t": "2026-12-04T20:12:26+00:00"
+   "t": "2026-12-04T20:12:26+00:00",
+   "heard_text": "Deine Franchise von CHF 1500 ist",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, das stimmt doch nicht! Äh, was ist mit den ersten dreihundert?",
+   "stt": "moment das stimmt doch nicht was ist mit den ersten 300",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:54+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Deine Franchise von CHF 1500 ist noch nicht erreicht. Du zahlst zuerst die Kosten bis zur Höhe der Franchise selbst. Da du bisher CHF 1200 bezahlt hast, fehlen noch CHF 300. Diese CHF 300 trägst du selbst. Für den Restbetrag von CHF 600 zahlst du dann 10 Prozent Selbstbehalt, also CHF 60. Zusammen sind das CHF 300 + CHF 60 = CHF 360.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.13,
+   "t": "2026-12-04T20:12:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also 360, nicht 30. [Pause 2 s] Warum kommt noch eine Spitalpauschale dazu?",
+   "stt": "also 360 nicht 30 warum kommt noch eine spital pauschale dazu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die CHF 360 setzen sich aus Franchise und Selbstbehalt zusammen. Eine separate Spitalpauschale von CHF 15 pro Tag fällt nur bei einem stationären Spitalaufenthalt an und wird nicht an die Franchise oder den Selbstbehalt angerechnet. Sie wird zusätzlich fällig, wenn du im Spital warst. Für eine genaue Abrechnung deiner konkreten Rechnung wende dich bitte an den Kundendienst der CSS oder nutze dein myCSS-Portal.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.14,
+   "t": "2026-12-04T20:13:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, äh, ich schaue die Abrechnung an. Merci und uf Widerluege.",
+   "stt": "aha ich schaue die abrechnung an merci und auf wieder schauen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Ich wünsche Ihnen einen schönen Tag und stehe für weitere Fragen zur Krankenversicherung jederzeit zur Verfügung. Auf Wiedersehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.04,
+   "t": "2026-12-04T20:13:46+00:00"
   }
  ]
 }

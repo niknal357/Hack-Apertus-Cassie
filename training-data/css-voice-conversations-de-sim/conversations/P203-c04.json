@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:08:17+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:13:31+00:00",
+ "labels": {
+  "szenario": "Maya fragt auf Deutsch und Englisch nach einer niedrigeren Franchise und Prämie.",
+  "edge_cases": [
+   "sprachwechsel",
+   "absurd",
+   "stt_zahlenfehler",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Cassie behauptete zunächst fälschlich, niedrigere Franchise senke die Prämie; korrigierte sich später."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -117,7 +134,26 @@
    "tool_calls": [],
    "model": "apertus-v1-5-70b",
    "latency_s": 2.42,
-   "t": "2026-12-04T20:12:30+00:00"
+   "t": "2026-12-04T20:12:30+00:00",
+   "heard_text": "Nein, für einen Wechsel der Franchise ist keine",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, wenn die Franchise ein Gemüse wäre, wäre sie eine Kartoffel? [lacht]",
+   "stt": "äh wenn die frankreise ein gemüse wäre wäre sie eine kartoffel",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:52+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Eine interessante Metapher. Eine Franchise ist jedoch kein Gemüse, sondern ein fester Betrag, den Sie pro Kalenderjahr an Ihre Gesundheitskosten selbst bezahlen. Wenn Sie mehr Fragen zu den Stufen, Fristen oder Prämienunterschieden haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.38,
+   "t": "2026-12-04T20:12:54+00:00"
   }
  ]
 }

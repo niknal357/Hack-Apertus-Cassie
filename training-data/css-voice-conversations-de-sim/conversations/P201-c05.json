@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:11:23+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:12:49+00:00",
+ "labels": {
+  "szenario": "Emma fragt zur Kostenbeteiligung ihrer Tochter und bemerkt widersprüchliche Angaben.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "stt_fehler",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet zunächst fälschlich Spitalbeitrag für Kinder und korrigiert erst auf Nachfrage; verwechselt zehn Franken Selbstbehalt mit hundert und reagiert nicht auf Korrektur."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -99,6 +115,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.14,
    "t": "2026-12-04T20:12:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, Sie sagten zehn Franken, nicht hundert! Ich schaue selber nach. Tschüss.",
+   "stt": "nein ähm sie sagten zehn Franken nicht hundert ich schaue selber nach tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Du schaust selbst nach. Wenn du dennoch Fragen hast – etwa zur Franchise, zum Selbstbehalt oder zu den Unterschieden zwischen den Versicherungsmodellen – helfe ich gerne weiter.\n\nTschüss und einen schönen Tag!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.43,
+   "t": "2026-12-04T20:12:33+00:00"
   }
  ]
 }

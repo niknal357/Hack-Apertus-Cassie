@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:06:31+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:13:22+00:00",
+ "labels": {
+  "szenario": "Apothekenrechnungen und Franchise",
+  "edge_cases": [
+   "stille",
+   "pause",
+   "unterbrechung",
+   "stt_fachwort"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Mehrfache Rechen- und Kontextfehler, korrigiert erst nach Nachfragen."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -164,6 +180,54 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 4.74,
    "t": "2026-12-04T20:12:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und die dreissig über der Franchise, ähm, sind doch nur drei Franken Selbstbehalt?",
+   "stt": "und die 30 über der frankreich ähm sind doch nur drei franken selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": "Radio leise im Hintergrund",
+   "t": "2026-12-04T20:12:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Wenn die Franchise von CHF 300 erreicht ist, zahlen Sie für jede weitere Rechnung zusätzlich noch 10 Prozent Selbstbehalt.\n\nBei CHF 30 über der Franchise wären das CHF 3.00 Selbstbehalt.\n\nIhr Franchise-Jahr ist damit verbraucht bis CHF 300, und für alle weiteren Kosten dieses Jahres zahlen Sie 10 Prozent Selbstbehalt, bis maximal CHF 700 erreicht sind.\n\nHaben Sie noch Fragen zu Ihrer Versicherung oder möchten Sie die Prämien für das nächste Jahr vergleichen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.79,
+   "t": "2026-12-04T20:12:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Hm, und die Kasse bezahlt die übrigen 27 Franken, richtig?",
+   "stt": "gut hm und die kasse bezahlt die übrigen 27 franken richtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Nach Erreichen der Franchise von CHF 300 übernimmt die Krankenkasse den Anteil der gedeckten Kosten, abzüglich Ihres Selbstbehalts.\n\nBei einer Rechnung von CHF 30 über der Franchise zahlen Sie CHF 3.00 Selbstbehalt (10 % von CHF 30). Die CSS übernimmt die restlichen CHF 27.00.\n\nFür alle weiteren Kosten dieses Jahres zahlen Sie jeweils 10 % Selbstbehalt, bis maximal CHF 700 erreicht sind.\n\nHaben Sie noch Fragen zu Ihrer Abrechnung oder möchten Sie die Prämien für das nächste Jahr auf priminfo.admin.ch vergleichen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.21,
+   "t": "2026-12-04T20:12:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, jetzt habe ich die Rechnung verstanden. Auf Wiederhören.",
+   "stt": "nein danke jetzt habe ich die rechnung verstanden auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören. Ich wünsche Ihnen alles Gute und hoffe, dass Sie gesund bleiben. Wenn Sie später noch Fragen zur Krankenversicherung haben, sind Sie bei der CSS jederzeit willkommen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.65,
+   "t": "2026-12-04T20:13:08+00:00"
   }
  ]
 }

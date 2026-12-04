@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:10:55+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:12:53+00:00",
+ "labels": {
+  "szenario": "Mariam erkundigt sich nach Fristen für eine tiefere Franchise und scherzt mit ihrem Sohn über den Roboter.",
+  "edge_cases": [
+   "absurd",
+   "stt_zahlenfehler",
+   "pause",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet zwischenzeitlich, eine tiefere Franchise senke die Prämie, korrigiert sich erst auf Nachfrage; Fristen und Eingang widersprüchlich formuliert."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -167,6 +184,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.17,
    "t": "2026-12-04T20:12:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh jederzeit wählen, aber gilt erst nächster Januar wieder, ja?",
+   "stt": "äh jederzeit wählen aber gilt erst nächster januar wieder ja",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig. Sie können Ihre Franchise im Dezember oder Januar ändern – sie gilt jedoch erst ab dem 1. Januar des Folgejahres. Für eine Senkung müssen Sie bis zum 30. November informieren; für eine Erhöhung bis zum 31. Dezember. Wenn der Termin vorbei ist, warten Sie einfach bis zum neuen Jahr und wählen Sie dann neu. Möchten Sie wissen, welche Franchisestufen die CSS für das kommende Jahr anbietet?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.39,
+   "t": "2026-12-04T20:12:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm nein, ich frage CSS wegen Datum. Und mein Sohn lacht noch. Danke.",
+   "stt": "äh nein ich frage ces es wegen datum und mein sohn lacht noch danke",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist gut verstanden: Änderungen wirken immer erst auf den 1. Januar des nächsten Jahres. Das Datum ist also entscheidend für den Zeitpunkt, nicht für die Möglichkeit, im neuen Jahr zu wählen. Wenn Ihr Sohn lacht, vielleicht weil es so klar ist – aber es ist tatsächlich so geregelt. Danke für das Gespräch und einen schönen Abend.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.15,
+   "t": "2026-12-04T20:12:43+00:00"
   }
  ]
 }
