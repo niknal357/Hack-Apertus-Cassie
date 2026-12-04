@@ -476,6 +476,8 @@ async def ws_endpoint(ws: WebSocket) -> None:
             if kind == "config":
                 if msg.get("mode") in MODELS and (msg["mode"] != "claude" or claude):
                     s.mode = msg["mode"]
+            elif kind == "client_log":
+                print("client:", str(msg.get("message"))[:500])
             elif kind == "interrupt":
                 await s.cancel()
             elif kind == "reset":

@@ -35,6 +35,10 @@
         } @else if (!session.hasCards()) {
           <div class="state-hint">{{ stateHint() }}</div>
         }
+
+        @if (session.lastError(); as micError) {
+          <button type="button" class="mic-error" (click)="onToggleMute()">{{ micError }}</button>
+        }
       </div>
 
       @if (session.hasCards()) {

@@ -104,8 +104,7 @@ export class VoiceSessionService implements OnDestroy {
       this.micAvailable.set(true);
       this.muted.set(false);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      this.lastError.set(`Mikrofon/VAD nicht verfügbar: ${msg}`);
+      this.reportMicError(err);
       this.micAvailable.set(false);
       this.muted.set(true);
     } finally {
@@ -123,8 +122,7 @@ export class VoiceSessionService implements OnDestroy {
         this.muted.set(false);
         this.lastError.set(null);
       } catch (err) {
-        const msg = err instanceof Error ? err.message : String(err);
-        this.lastError.set(`Mikrofon nicht verfügbar: ${msg}`);
+        this.reportMicError(err);
         this.muted.set(true);
       }
       return;
@@ -135,8 +133,7 @@ export class VoiceSessionService implements OnDestroy {
         await this.vad.start();
         this.muted.set(false);
       } catch (err) {
-        const msg = err instanceof Error ? err.message : String(err);
-        this.lastError.set(`Mikrofon-Fehler: ${msg}`);
+        this.reportMicError(err);
       }
     } else {
       try {
@@ -225,9 +222,12 @@ export class VoiceSessionService implements OnDestroy {
   }
 
   private async initVad(ctx: AudioContext): Promise<void> {
-    const { MicVAD } = await import('@ricky0123/vad-web');
-
-    const getMicStream = async (): Promise<MediaStream> => {
+    const requestMic = async (): Promise<MediaStream> => {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw new Error(
+          'Dieser Browser gibt kein Mikrofon frei. Bitte die Seite über https in Chrome oder Samsung Internet öffnen (nicht in einer In-App-Ansicht).'
+        );
+      }
       return navigator.mediaDevices.getUserMedia({
         audio: {
           echoCancellation: true,
@@ -237,7 +237,28 @@ export class VoiceSessionService implements OnDestroy {
       });
     };
 
-    const vad = await MicVAD.new({
+    // Ask for the microphone first, right after the tap, so the permission prompt
+    // appears immediately and a refusal is not mistaken for a model loading problem.
+    let pendingStream: MediaStream | null = await requestMic();
+    const getMicStream = async (): Promise<MediaStream> => {
+      const stream = pendingStream ?? (await requestMic());
+      pendingStream = null;
+      return stream;
+    };
+
+    // vad-web is a CommonJS package: depending on the bundler the class sits on the
+    // module itself or on its default export.
+    const vadModule = (await import('@ricky0123/vad-web')) as unknown as {
+      MicVAD?: typeof MicVAD;
+      default?: { MicVAD?: typeof MicVAD };
+    };
+    const MicVADClass = vadModule.MicVAD ?? vadModule.default?.MicVAD;
+    if (!MicVADClass) {
+      pendingStream?.getTracks().forEach((track) => track.stop());
+      throw new Error('Spracherkennung (VAD) konnte nicht geladen werden.');
+    }
+
+    const vad = await MicVADClass.new({
       model: 'v5',
       baseAssetPath: './assets/vad/',
       onnxWASMBasePath: './assets/onnx/',
@@ -370,6 +391,7 @@ export class VoiceSessionService implements OnDestroy {
         }
         this.connected.set(true);
         this.sendJson({ type: 'config', mode: this.mode() });
+        this.flushClientLog();
       };
 
       socket.onmessage = (event) => {
@@ -406,6 +428,31 @@ export class VoiceSessionService implements OnDestroy {
       this.reconnectTimer = null;
       this.connectWebSocket();
     }, 1000);
+  }
+
+  private reportMicError(err: unknown): void {
+    const name = err instanceof Error ? err.name : '';
+    const detail = err instanceof Error ? err.message : String(err);
+    let hint = `Mikrofon nicht verfügbar: ${detail}`;
+    if (name === 'NotAllowedError' || name === 'SecurityError') {
+      hint =
+        'Mikrofon blockiert. Bitte in den Website-Einstellungen des Browsers (Schloss-Symbol) und in den Android-App-Berechtigungen das Mikrofon erlauben, dann hier tippen.';
+    } else if (name === 'NotFoundError' || name === 'NotReadableError') {
+      hint = 'Kein Mikrofon gefunden oder es wird von einer anderen App benutzt. Dann hier tippen.';
+    }
+    console.error('mic error', err);
+    this.lastError.set(hint);
+    this.pendingClientLog = `mic error: ${name} ${detail} | ${navigator.userAgent}`;
+    this.flushClientLog();
+  }
+
+  private pendingClientLog: string | null = null;
+
+  private flushClientLog(): void {
+    if (this.pendingClientLog && this.ws && this.ws.readyState === WebSocket.OPEN) {
+      this.sendJson({ type: 'client_log', message: this.pendingClientLog });
+      this.pendingClientLog = null;
+    }
   }
 
   private sendJson(payload: Record<string, unknown>): void {

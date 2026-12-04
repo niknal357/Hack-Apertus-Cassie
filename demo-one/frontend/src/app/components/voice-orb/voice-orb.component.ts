@@ -114,124 +114,40 @@ export class VoiceOrbComponent implements AfterViewInit, OnDestroy {
     this.smoothLevel = this.smoothLevel * 0.72 + rawLevel * 0.28;
     const lvl = this.smoothLevel;
 
-    // Color palettes (warm amber/coral for assistant, cool sky/cyan for user, deep slate-teal for idle)
-    let coreInner = '#38bdf8';
-    let coreMid = '#0284c7';
-    let coreOuter = 'rgba(14, 165, 233, 0)';
-    let ringColor = 'rgba(56, 189, 248, 0.35)';
-
+    // One plain colour per state (r, g, b). The circle has no outline: it fades out softly.
+    let rgb = '45, 212, 191'; // idle: teal
     if (state === 'speaking') {
-      coreInner = '#fef08a';
-      coreMid = '#f59e0b';
-      coreOuter = 'rgba(249, 115, 22, 0)';
-      ringColor = 'rgba(251, 146, 60, 0.5)';
+      rgb = '251, 146, 60'; // assistant speaks: warm orange
     } else if (state === 'thinking') {
-      coreInner = '#fde68a';
-      coreMid = '#d97706';
-      coreOuter = 'rgba(217, 119, 6, 0)';
-      ringColor = 'rgba(245, 158, 11, 0.42)';
+      rgb = '250, 204, 21'; // working: yellow
     } else if (state === 'listening') {
-      coreInner = '#bae6fd';
-      coreMid = '#0ea5e9';
-      coreOuter = 'rgba(56, 189, 248, 0)';
-      ringColor = 'rgba(56, 189, 248, 0.55)';
+      rgb = '56, 189, 248'; // hears the user: sky blue
     } else if (isMuted) {
-      coreInner = '#94a3b8';
-      coreMid = '#334155';
-      coreOuter = 'rgba(51, 65, 85, 0)';
-      ringColor = 'rgba(148, 163, 184, 0.2)';
-    } else {
-      // Idle, active hands-free ready
-      coreInner = '#fed7aa';
-      coreMid = '#0f766e';
-      coreOuter = 'rgba(15, 118, 110, 0)';
-      ringColor = 'rgba(45, 212, 191, 0.3)';
+      rgb = '100, 116, 139'; // muted: grey
     }
 
     const minDim = Math.min(w, h);
     let baseRadius = minDim * 0.27;
     if (state === 'idle') {
-      baseRadius += Math.sin(t * 1.7) * (minDim * 0.015) + lvl * (minDim * 0.03);
+      baseRadius += Math.sin(t * 1.7) * (minDim * 0.012);
     } else if (state === 'listening') {
-      baseRadius += Math.sin(t * 4.5) * (minDim * 0.012) + lvl * (minDim * 0.095);
+      baseRadius += Math.sin(t * 4.5) * (minDim * 0.01) + lvl * (minDim * 0.06);
     } else if (state === 'thinking') {
-      baseRadius += Math.sin(t * 2.1) * (minDim * 0.025);
+      baseRadius += Math.sin(t * 2.6) * (minDim * 0.03);
     } else if (state === 'speaking') {
-      baseRadius += Math.sin(t * 6.0) * (minDim * 0.01) + lvl * (minDim * 0.115);
+      baseRadius += Math.sin(t * 6.0) * (minDim * 0.008) + lvl * (minDim * 0.06);
     }
 
-    // Outer ambient glow
-    const glowRadius = baseRadius * (1.75 + lvl * 0.45);
-    const glow = ctx.createRadialGradient(cx, cy, baseRadius * 0.2, cx, cy, glowRadius);
-    glow.addColorStop(0, ringColor);
-    glow.addColorStop(1, coreOuter);
-    ctx.fillStyle = glow;
+    const fadeRadius = baseRadius * 1.35;
+    const fill = ctx.createRadialGradient(cx, cy, 0, cx, cy, fadeRadius);
+    fill.addColorStop(0, `rgba(${rgb}, 0.95)`);
+    fill.addColorStop(0.5, `rgba(${rgb}, 0.9)`);
+    fill.addColorStop(0.74, `rgba(${rgb}, 0.55)`);
+    fill.addColorStop(1, `rgba(${rgb}, 0)`);
+    ctx.fillStyle = fill;
     ctx.beginPath();
-    ctx.arc(cx, cy, glowRadius, 0, Math.PI * 2);
+    ctx.arc(cx, cy, fadeRadius, 0, Math.PI * 2);
     ctx.fill();
-
-    // Reactive ripple ring for listening / speaking
-    if (state === 'speaking' || state === 'listening') {
-      const waveAmp = state === 'speaking' ? 0.09 + lvl * 0.14 : 0.06 + lvl * 0.12;
-      const points = 64;
-      ctx.beginPath();
-      for (let i = 0; i <= points; i++) {
-        const angle = (i / points) * Math.PI * 2;
-        const wobble =
-          Math.sin(angle * 3 + t * 4.2) * waveAmp * 0.55 +
-          Math.cos(angle * 5 - t * 3.1) * waveAmp * 0.45;
-        const r = baseRadius * (1.18 + wobble);
-        const x = cx + Math.cos(angle) * r;
-        const y = cy + Math.sin(angle) * r;
-        if (i === 0) {
-          ctx.moveTo(x, y);
-        } else {
-          ctx.lineTo(x, y);
-        }
-      }
-      ctx.closePath();
-      ctx.strokeStyle = ringColor;
-      ctx.lineWidth = Math.max(1.5, minDim * 0.014);
-      ctx.stroke();
-    }
-
-    // Rotating subtle thinking arc
-    if (state === 'thinking') {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(t * 1.4);
-      ctx.beginPath();
-      ctx.arc(0, 0, baseRadius * 1.28, 0, Math.PI * 1.15);
-      ctx.strokeStyle = 'rgba(251, 191, 36, 0.72)';
-      ctx.lineWidth = Math.max(2, minDim * 0.018);
-      ctx.lineCap = 'round';
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Inner luminous sphere
-    const offset = baseRadius * 0.24;
-    const sphereGrad = ctx.createRadialGradient(
-      cx - offset,
-      cy - offset,
-      baseRadius * 0.08,
-      cx,
-      cy,
-      baseRadius
-    );
-    sphereGrad.addColorStop(0, coreInner);
-    sphereGrad.addColorStop(0.58, coreMid);
-    sphereGrad.addColorStop(1, 'rgba(7, 17, 31, 0.85)');
-
-    ctx.fillStyle = sphereGrad;
-    ctx.beginPath();
-    ctx.arc(cx, cy, baseRadius, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Subtle crisp rim highlight
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
 
     ctx.restore();
   }
