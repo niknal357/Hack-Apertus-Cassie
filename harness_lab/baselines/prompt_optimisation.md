@@ -1,7 +1,7 @@
 # Prompt optimisation: css_harness before and after, 5 December 2026
 
 Before: the committed `css_harness` at 7f9d728 (main with the uncertainty, out-of-scope and child-detection evals
-merged). After: branch `t3/prompt-optimisation`. Both runs use the same lab (with the Kids Line number added to the
+merged). After: branch `t3/prompt-optimisation`, merged with main at f687390. Both runs use the same lab (with the Kids Line number added to the
 public numbers in `pii.py`), Apertus v1.5 70B/8B on Keera, fast mode, and `--llm auto`, so every model answer is
 recorded in `cache/llm` and `--llm replay` gives the same result.
 
@@ -23,18 +23,19 @@ and only their summary numbers were read.
 | train | child detection | 76 / 129 | **129 / 129** |
 | train | **all** | **809 / 1117** | **1116 / 1117** |
 | validation | the 10 official cases and their variants | 43 / 43 | 43 / 43 |
-| held-out | core | 58 / 76 | 61 / 76 |
+| held-out | core | 58 / 76 | 64 / 76 |
 | held-out | uncertainty | 25 / 40 | 29 / 40 |
 | held-out | out of scope and near misses | 43 / 150 | 131 / 150 |
 | held-out | child detection | 28 / 54 | 47 / 54 |
-| held-out | **all** | **154 / 320** | **268 / 320** |
+| held-out | **all** | **154 / 320** | **271 / 320** |
 
 Hard-rule failures: 1 held-out session before (an emergency without 144), none after in any split. The one train
 failure left is `gen-fragment-01`: the bill amount is in a sentence the caller broke off, and the reader doesn't take
 it over into the next turn.
 
 Train is now almost perfect because its failures were read and fixed; held-out shows what carries over to new
-phrasings. The gap (100 % against 84 %) is the measure of fitting to train.
+phrasings. The gap (100 % against 85 %) is the measure of fitting to train. Three of the held-out core gains come from main's
+newer emergency keyword rules, not from the prompts (268 / 320 before merging main).
 
 ## By eval
 

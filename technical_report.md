@@ -10,20 +10,21 @@ A voice assistant that explains Swiss health insurance costs in the caller's dia
 
 ## 1. Summary
 
-Young customers often meet the deductible (Franchise) and co-payment (Selbstbehalt) for the first time when a bill arrives. Cassie is a voice assistant inside mock-ups of the myCSS app and web portal. A caller asks a question in Swiss German. A local speech model turns it into Standard German text, and **Apertus v1.5 70B** reads it into an intent and the amounts the caller said. Code then routes the turn, does every calculation and checks every sentence. The answer is spoken in the caller's dialect, shown as captions and drawn as cost figures, with its sources. Ambiguous requests get one clarifying question. Recommendation requests get the relevant factors and a next step. Medical, emergency, account and unsupported questions are handed over with fixed texts. Headline result: on our own 119 labelled development cases, the harness with Apertus 70B gives the expected behaviour in 111 (93 %), with all 14 calculations right and all 8 emergencies sent to 144 ([results](css_harness/README.md#results)). Prompts were tuned on these cases and on the test lab's train set, so this is a development score. On the lab's 320 held-out sessions, which were not used for tuning, 268 pass (84 %), with no safety-rule failure ([lab results](harness_lab/baselines/prompt_optimisation.md)). `TODO: end-to-end result on the 10 CSS voice clips through the full voice pipeline (not measured yet).`
+Young customers often meet the deductible (Franchise) and co-payment (Selbstbehalt) for the first time when a bill arrives. Cassie is a voice assistant inside mock-ups of the myCSS app and web portal. A caller asks a question in Swiss German. A local speech model turns it into Standard German text, and **Apertus v1.5 70B** reads it into an intent and the amounts the caller said. Code then routes the turn, does every calculation and checks every sentence. The answer is spoken in the caller's dialect, shown as captions and drawn as cost figures, with its sources. Ambiguous requests get one clarifying question. Recommendation requests get the relevant factors and a next step. Medical, emergency, account and unsupported questions are handed over with fixed texts. Headline result: on our own 119 labelled development cases, the harness with Apertus 70B gives the expected behaviour in 111 (93 %), with all 14 calculations right and all 8 emergencies sent to 144 ([results](css_harness/README.md#results)). Prompts were tuned on these cases and on the test lab's train set, so this is a development score. On the lab's 320 held-out sessions, which were not used for tuning, 271 pass (85 %), with no safety-rule failure ([lab results](harness_lab/baselines/prompt_optimisation.md)). `TODO: end-to-end result on the 10 CSS voice clips through the full voice pipeline (not measured yet).`
 
 ## 2. Architecture
 
-One command, `./start.sh`, serves everything from one local FastAPI process at `http://127.0.0.1:8787`. A turn goes through these components (details in [ARCHITECTURE.md](ARCHITECTURE.md) and the README of each folder):
+One command, `./start.sh`, starts two local processes, laid out as the CSS stack is (Angular and Ionic in front, a Java backend, machine learning in Python): the Java backend the browser talks to at `http://127.0.0.1:8787`, and behind it the Python pipeline (FastAPI, on `127.0.0.1:18787` only). Without a JDK the Python service serves everything itself and `./start.sh` says so. A turn goes through these components (details in [ARCHITECTURE.md](ARCHITECTURE.md) and the README of each folder; the fit with the CSS stack in arc42 order in [`docs/arc42.md`](docs/arc42.md)):
 
 | Step | Component | Runs |
 |---|---|---|
 | Screen: myCSS app and web mock-ups and the `<css-voicebot>` element (orb, captions, cost cards) | [`src/mycss-mock/`](src/mycss-mock/) (Angular 22, Ionic 9) | Browser |
 | Speech detection (Silero VAD v5 in WebAssembly); 16 kHz audio snapshots over one WebSocket `/ws` | `src/mycss-mock/.../live/` | Browser |
+| Backend of the web application: serves the site and `/api/health`, passes every message of the WebSocket on to the pipeline unchanged; allowed origins, message limit, no content logged, nothing of the browser's request forwarded | [`src/voicebot-api/`](src/voicebot-api/README.md) (Java 21, Spring Boot 4) | Local server |
 | Speech to Standard German text: `Flix-AI/flix-swissgerman-full` on MLX (Apple Silicon) or faster-whisper (CUDA, else CPU); number words to digits | [`demo-one/backend/`](demo-one/backend/) `stt_local.py`, `main.py` | Local server |
 | Answer engine: removes ID numbers, Apertus reads the question, code routes, calculates and checks each sentence, BM25 retrieval over 99 dated source cards | [`css_harness/`](css_harness/), [`css_contract/`](css_contract/CONTRACT.md), [`css_deps/`](css_deps/), [`knowledge/`](knowledge/) | Local server; Apertus over the gateway |
 | Optional (`BRIDGE_GUARD=1`): every non-fixed sentence is checked for medical advice before it is spoken | [`css_guard/`](css_guard/) | Local server; Apertus over the gateway |
-| Standard German to the caller's dialect: 137 prepared sentences per dialect, otherwise a translator with a number guard | [`demo-one/backend/bridge.py`](demo-one/backend/bridge.py), [`translation/runtime/`](translation/runtime/) | Local server; Apertus over the gateway (or a local model, see §3) |
+| Standard German to the caller's dialect: 137 prepared sentences per dialect, otherwise a translator whose output must keep every number and every "not" and "less" | [`demo-one/backend/bridge.py`](demo-one/backend/bridge.py), [`translation/runtime/`](translation/runtime/) | Local server; Apertus over the gateway (or a local model, see §3) |
 | Voice: Piper SwissDial voices for 8 dialects (AG, BE, BS, GR, LU, SG, VS, ZH); optionally `TTS=css-tts` (Qwen3-TTS voice clone, NVIDIA GPU) | `translation/runtime/`, [`css-tts/`](css-tts/) | Local server (CPU) |
 
 The dialect is a setting (`DIALECT`, `?dialect=` in the address, or the choice saved in the browser); it is not detected from the audio. French and English questions are answered as text only (no voice). Italian questions are answered in German and spoken in dialect. Audio is processed in memory and not written to disk. The server writes a trace with labels, amounts and timings, never the caller's words, with ID-like numbers masked.
@@ -45,7 +46,7 @@ Information sent to external services at runtime: the caller's question as clean
 
 | | External dependency | When |
 |---|---|---|
-| **Build time** | PyPI (Python packages; off macOS also PyTorch/transformers for a one-time model conversion), npm registry (site build) | `./start.sh`, first run |
+| **Build time** | PyPI (Python packages; off macOS also PyTorch/transformers for a one-time model conversion), npm registry (site build), Maven Central (Java backend build) | `./start.sh`, first run |
 | | Hugging Face Hub: `Flix-AI/flix-swissgerman-full` (about 3 GB); the Piper voice of each dialect, when that dialect is first used (also after start); on Apple Silicon optionally the Apertus v1.1 1.5B MLX base model; with `TTS=css-tts`, `Qwen/Qwen3-TTS-12Hz-1.7B-Base` on the css-tts machine | First use; cached after (`HF_HUB_OFFLINE=1` stops update checks) |
 | **Runtime** | Apertus v1.5 endpoint (`LLM_BASE_URL`; failover to Infomaniak, Keera, CSCS if their keys are configured): reader, request check, writer, translator, and with `BRIDGE_GUARD=1` the medical-advice guard; a keep-alive `GET /models` every 20 s | Every turn |
 | | Optional: the css-tts service at `TTS_URL` (default `http://127.0.0.1:8020`) | Every answer sentence, with `TTS=css-tts` |
@@ -120,11 +121,12 @@ No real customer data and no confidential CSS data are used.
 - **Privacy filter.** It is rule-based, and names and symptoms reach the model.
 - **Gateway load.** A turn needs two to three model calls, more when the model writes the answer.
 - **Fallback engine.** The legacy engine can start with closed services (§2).
+- **CSS stack.** Airlock, Kobil and the hosting on Azure are met by design, not by test, and the element has not been tried in a packaged Ionic app. The Java backend passes the conversation on and holds no insurance rules; the calculator and the checks are in the Python pipeline. A logged-in customer through Airlock is planned, not built ([`docs/arc42.md`](docs/arc42.md)).
 
 ## 6. Reproducibility
 
 - **Hardware:** developed and measured on a MacBook M4 with 16 GB (speech model on MLX). On Linux or Windows the speech model runs with faster-whisper on CUDA, or slowly on CPU. No GPU is needed for Apertus; it runs on the gateway. `TTS=css-tts` needs an NVIDIA GPU (CUDA 12.8, about 6 GB).
-- **Runtime:** Python 3.12; Node.js 22.22.3+, 24.15+ or 26+ (the Angular toolchain's range).
+- **Runtime:** Python 3.12; Node.js 22.22.3+, 24.15+ or 26+ (the Angular toolchain's range); a JDK 21 or newer for the Java backend (Maven comes with the wrapper).
 - **Run:**
   ```sh
   # demo-one/.env (never commit): LLM_BASE_URL, LLM_API_KEY, LLM_NAME, LLM_FAST_NAME (8B, optional)

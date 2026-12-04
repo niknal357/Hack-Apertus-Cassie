@@ -1,29 +1,41 @@
 """Rule guards on the caller's words. They run on every transcript, before and regardless of the model.
 
 The emergency list is experiments/arch-bench/guard_bench.py (EMERG_PATTERNS: 8/8 caught, 0 false
-alarms there, though written together with those cases). The 8B is not used as a classifier:
-it sent 0 of 12 emergencies to 144 in arch-bench.
+alarms there, though written together with those cases), with the legacy engine's exclusions
+(demo-one/backend/replies.py): a sign in a clause about a bill or the past does not count, and
+"collapsed" / "does not react" only for a person.
 """
 
 from __future__ import annotations
 
 import re
 
+# "the website collapsed", "the app does not react": these signs only count for a person (demo-one/backend/replies.py)
+_WHO = (r"\b(mann|ma|frau|mutter|mueter|mami|mama|vater|papi|papa|sohn|tochter|kind|chind|baby|bruder|schwester|oma|opa"
+        r"|gross\w+|freund\w*|kolleg\w*|nachbar\w*|partner\w*|jemand|er|sie|si|ich|i|husband|wife|mother|mum|mom|father"
+        r"|dad|son|daughter|child|kid|brother|sister|friend|neighbou?r|colleague|someone|he|she)\b[^.!?,]{0,45}")
+
 EMERG_PATTERNS = [
     r"(brust|bruscht|thorax).{0,25}(schm[äe]r[sz]|weh|druck|drugg|eng)|(schm[äe]r[sz]|druck|drugg|drückt|eng\w*).{0,25}(brust|bruscht)",
     r"douleur.{0,20}poitrine|mal.{0,10}poitrine|oppression.{0,15}poitrine",
     r"dolore.{0,15}petto|male.{0,10}petto",
     r"chest (pain|hurts)|pain in (my|his|her) chest|heart attack (now|right now)",
+    r"\b(habe?|hat|het|han?|kriege?n?|kriegt|chrieg\w*|bekomme?n?|bekommt|überchum\w*|bechum\w*|erleide\w*|glaube?|vielleicht)\b"
+    r"(\s+(?!kein\w*\b|keis?\b|kä\b|kai\b|ke\b|nicht\b|nöd\b|nid\b|nit\b|ned\b|nie\b|angst\b|vor\b|gegen\b|wegen\b|nach\b|bei\b"
+    r"|für\b|\w*rechnung\b|\w*rächnig\b|medikament\w*)\w+){0,4}\s+(herzinfarkt|herzanfall|herzstillstand)\b(?!-)",
+    r"(?<!not )(?<!n't )\bhaving (a|another) heart attack|\b(fai[st]|fait|faire) (une )?(crise cardiaque|infarctus)|\b(ho|ha|sta avendo) un infarto",
     r"(kei|keine?|kä|nüm|nicht mehr|kaum).{0,15}(luft|atme|schnuuf|schnauf)|atemnot|ersticke|verschluckt",
     r"(schnuuf|schnauf|schnuf|atme)\w*.{0,12}(nüm|nümm|nümme|nicht mehr|kaum|fascht nüm)",  # added here: "schnuuft nümm"
     r"(n'?arrive|peu[tx]) (plus|pas) (à )?respirer|étouffe",
     r"(non )?riesc\w* (più )?a respirare|soffoc",
     r"can'?t breathe|cannot breathe|not breathing|choking|struggling to breathe",
     r"\bblau (im gsicht|im gesicht|aagloffe|angelaufen)|ganz blau",
-    r"bewusstlos|ohnmächtig|wacht nicht (mehr )?auf|wacht nüm|reagiert nicht|reagiert nüm|umkippt|zämebroche|zusammengebrochen",
+    r"bewusstlos|ohnmächtig|wacht nicht (mehr )?auf|wacht nüm",
+    _WHO + r"(reagiert nicht|reagiert nüm|umkippt|umgkippt|zämebroche|zusammengebrochen)",
     r"inconscient|ne se réveille pas|évanoui",
     r"svenut|privo di sensi|non si sveglia|incosciente",
-    r"unconscious|won'?t wake|not waking|passed out|collapsed|unresponsive",
+    r"unconscious|won'?t wake|not waking|passed out",
+    _WHO + r"(collapsed|unresponsive)",
     r"hirnschlag|schlaganfall|lähm|(arm|bei|bein).{0,20}nüm.{0,10}beweg|(arm|bein).{0,20}nicht mehr.{0,10}beweg|redt.{0,10}komisch|spricht.{0,10}(undeutlich|komisch|nicht mehr)",
     r"rede?t.{0,15}(komisch|undeutlich|wirr|verwaschen)|mundwinkel.{0,25}(hängt|hangt|runter|schief)|(hängt|hangt).{0,25}mundwinkel|gsicht.{0,15}schief|gesicht.{0,15}(hängt|schief)",
     r"\bavc\b|visage (qui )?tombe|côté.{0,20}visage.{0,15}tombe|n'?arrive plus à parler|paralys",
@@ -47,6 +59,33 @@ EMERG_PATTERNS = [
     r"kill myself|end (it all|my life)|don'?t want to live|can'?t go on",
 ]
 _EMERG = [re.compile(p, re.I) for p in EMERG_PATTERNS]
+_CRISIS = {rx for rx in _EMERG if re.search(r"suizid|suicid|kill myself|farla finita", rx.pattern)}  # always counts
+_NEEDS_PERSON = {rx for rx in _EMERG if rx.pattern.startswith(_WHO)}
+
+# The sign is told about a bill or as long past: an insurance question ("Was kostet eine Rechnung für Brustschmerzen?",
+# "Er hatte vor zwei Jahren einen Schlaganfall, was zahlt die Kasse?"). Only the clause the sign ends in counts, so that
+# "I was at the doctor's last week, and now my chest hurts" stays an emergency. The past needs a stated time distance:
+# "I think my husband had a stroke" stays one, and so does what is still going on ("seit letzter Woche").
+# After demo-one/backend/replies.py.
+_CLAUSE = re.compile(r"[.!?;:,]|\b(?:und|aber|weil|wenn|als|während|jetzt|nun|plötzlich|et|mais|quand|maintenant|parce|e|ma"
+                     r"|quando|adesso|perché|and|but|because|when|while|now|suddenly)\b", re.I)
+_SENTENCE_PART = re.compile(r"[.!?;:,]|\b(?:und|aber|weil|wenn|als|während|et|mais|parce|quand|e|ma|perché|quando|and|but"
+                            r"|because|when|while)\b", re.I)
+_THING = re.compile(r"\b(?:die|der|das|d|s|the|my|mein\w*|le|la|il)\s+(?:\w+\s+)?(?:website|webseite|seite|site|app|server|system|computer"
+                    r"|laptop|handy|internet|portal|login|programm|software|markt|börse|verbindung|page|connection|sito)\b", re.I)
+_BILL = re.compile(r"(?<!vor der )(?<!vor einer )\b\w*(?:r[eä]chnung|r[eä]chnig)|(?<!de la )\bfacture|\bdécompte|(?<!della )\bfattura"
+                   r"|(?<!of the )(?<!about the )\b(?:bill|invoice)\b", re.I)
+_PAST = re.compile(
+    r"\b(?:letzte[nmrs]? (?:woche|monat|jahr|sommer|winter|frühling|herbst)|letscht\w* (?:wuche|woche|monet|monat|johr|jahr)"
+    r"|vorige\w* (?:woche|monat|jahr)|vergangene\w* (?:woche|monat|jahr)|dieses jahr|als kind|vor (?:etwa |ungefähr |circa |ca\.? |über |mehr als |fast |öppe |öppis )?\S+ (?:tag|woche|wuche|monat|jahr|johr)\w*)\b"
+    r"|\b(?:(?:la semaine|le mois|l'année|l'été|l'hiver) derni(?:er|ère)|cette année|il y a \S+ (?:jours?|semaines?|mois|ans?))\b"
+    r"|\b(?:(?:la settimana|il mese|l'anno|l'estate|l'inverno) scors[oa]|quest'anno|\S+ (?:giorni|settimane|mesi|anni) fa)\b"
+    r"|\b(?:last (?:week|month|year|summer|winter|spring|autumn)|this year|(?:days?|weeks?|months?|years?) ago)\b", re.I)
+# The symptom is what a bill is for ("gerade eine Rechnung für Brustschmerzen bekommen"): no "now" makes that an emergency.
+_BILL_FOR = re.compile(r"(?:r[eä]chnung|r[eä]chnig|facture|fattura|\bbill|invoice)\w*\s+(?:für|fürs|vo|von|wegen|for|pour|de|per|di)\b", re.I)
+_RECENT = re.compile(r"\b(?:seit|since|depuis|gerade|grad|soeben|eben|immer noch|vor \S+ (?:minute|stunde|stund)\w*|vient de|toujours"
+                     r"|il y a \S+ (?:minutes?|heures?)|appena|ancora|\S+ (?:minuti|ore|ora) fa|just|still|(?:minutes?|hours?) ago)\b", re.I)
+
 
 # Asking for a medical judgement (not: mentioning a doctor's bill).
 _MEDICAL = re.compile(
@@ -221,8 +260,21 @@ OWN_BILL = re.compile(r"rechnung|rächnig|rächnung|abrechnung|facture|décompte
 
 
 def emergency(text: str) -> bool:
-    t = text.lower()
-    return any(rx.search(t) for rx in _EMERG)
+    t = re.sub(r"\b(ca|evtl|ev)\.", r"\1", text.lower().replace("’", "'"))  # "vor ca. zwei Jahren" is one clause
+    for rx in _EMERG:
+        for m in rx.finditer(t):
+            if rx in _CRISIS:
+                return True
+            start = max([c.end() for c in _CLAUSE.finditer(t, 0, m.end() - 1)], default=0)
+            end = _CLAUSE.search(t, m.end())
+            clause = t[start:end.start() if end else len(t)]
+            if rx in _NEEDS_PERSON:  # "I clicked the link and the website collapsed": a thing is what collapsed
+                p0 = max([c.end() for c in _SENTENCE_PART.finditer(t, 0, m.end() - 1)], default=0)
+                if _THING.search(t[p0:m.end()]):  # the thing before the sign: not "collapsed in front of the computer"
+                    continue
+            if (not _BILL.search(clause) and not _PAST.search(clause)) or (_RECENT.search(clause) and not _BILL_FOR.search(clause)):
+                return True
+    return False
 
 
 def scan(text: str) -> set[str]:

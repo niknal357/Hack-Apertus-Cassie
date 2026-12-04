@@ -145,3 +145,32 @@ def test_strip_markdown():
     assert strip_markdown("* **Franchise:** 300 Franken") == "Franchise: 300 Franken"
     assert strip_markdown("Siehe [Link](https://x.ch) und snake_case") == "Siehe Link und snake_case"
     assert strip_markdown("1. Die Franchise") == "1. Die Franchise"
+
+
+def test_lost_not_or_less_falls_back():
+    r = guarded_translate(lambda s: "Das zahlt d CSS.", "Das zahlt die CSS nicht.")
+    assert not r.ok and r.text == "Das zahlt die CSS nicht."
+    r = guarded_translate(lambda s: "Si zahle meh Prämie.", "Sie zahlen weniger Prämie.")
+    assert not r.ok
+    r = guarded_translate(lambda s: "Das zahlt d CSS nöd.", "Das zahlt die CSS.")
+    assert not r.ok
+
+
+def test_kept_not_passes():
+    from dialect_voice.guard import facts_match
+    assert facts_match("Ich habe keinen Zugriff auf Ihre Abrechnungen.", "I han kei Zuegriff uf Ihri Abrächnige.")
+    assert facts_match("Das zahlt die CSS nicht.", "Das zahlt d CSS nöd.")
+    assert facts_match("Ich nehme auch an, dass sie zahlt.", "I nime-n-o aa, dass si zahlt.")
+    assert facts_match("D CSS zahlt das nöd.", "Die CSS zahlt das nicht.")  # the eval's dialect -> Standard German rows
+    assert not facts_match("Sie zahlen Selbstbehalt.", "Si zahled ke Selbstbehalt.")
+    assert not facts_match("Das zahlt die CSS nicht.", "Das zahlt d CSS nöd, nie.")
+    assert not facts_match("Sie zahlen weniger, wenn Ihr Kind minderjährig ist.", "Si zahled meh, wenn Ihres Chind minderjährig isch.")
+    assert not facts_match("Die CSS nimmt das.", "D CSS nimmt das nöd.")
+    assert not facts_match("Sie zahlen weder Franchise noch Selbstbehalt.", "Si zahled Franchise und Selbstbehalt.")
+    assert facts_match("Sie zahlen weder Franchise noch Selbstbehalt.", "Si zahled weder Franchise no Selbstbehalt.")
+    assert not facts_match("Sie zahlen 300 Franken.", "Si zahled weniger als 300 Franke.")
+    assert not facts_match("Ich nehme das nicht.", "I nime das.")
+    assert not facts_match("Das zahlt die CSS.", "Das zahlt d CSS nimme.")
+    assert not facts_match("Das zahlt die CSS wieder.", "Das zahlt d CSS nimme.")
+    assert facts_match("Die CSS zahlt das nicht mehr.", "D CSS zahlt das nimme.")
+    assert not facts_match("Sie zahlen weniger Prämie und weniger Selbstbehalt.", "Si zahled weniger Prämie und meh Selbstbehalt.")

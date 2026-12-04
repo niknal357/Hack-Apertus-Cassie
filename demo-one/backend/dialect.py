@@ -133,6 +133,7 @@ def check(d: str) -> None:
 # "Chind" starts with the back ch in 15 of 16 (5 before); ch after a front vowel is the back ch in about half (15% before).
 # shortcut: ch after a consonant (Milch, durch) and the hard t at the end of "Chind" stay; respell them when a spelling is found.
 _VOICE = [(re.compile(r"(?<![^\W\d_])Ch(?=[aeiouäöüyrl])"), "ch"),  # the token " Ch" belongs to English and French words
+          (re.compile(r"\b([Dd])r\b(?!\.)"), r"\1er"),  # the article "vo dr CSS" was read as "Doktor CSS"; "Dr. Müller" stays one
           (re.compile(r"(?<=s)(?=ch[oö]scht)"), " "),  # Behandligschöschte: joined, the voice says a real "sch"
           (re.compile(r"(?:(?<=[ieäöüyIEÄÖÜY])|(?<=[eEäÄ]u))ch(?!s(?!ch|t))"), "hх")]  # х is Cyrillic; not "chs" = ks (sächs), but höchstens
 
@@ -162,5 +163,6 @@ if __name__ == "__main__":  # every dialect file (or only those named) is comple
     assert not same_facts("Ich kann das nicht sehen und empfehle keine Franchise.", "Ich cha das gseh und empfihle kei Franchise.", "zh")
     assert (for_voice("Für Chind und ich: d Behandligschöschte sind höchschtens sächs Franke Franchise, auch für euch, höchstens.")
             == "Für chind und ihх: d Behandligs chöschte sind höhхschtens sächs Franke Franchise, auch für euhх, höhхstens.")
+    assert for_voice("Dr Betrag vo dr CSS, Dr. Müller, drü.") == "Der Betrag vo der CSS, Dr. Müller, drü."
     assert swap_leftovers("350 Franke für Ching.", "be") == "350 Franke für Chind."
     print("dialect files: ok")

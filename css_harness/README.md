@@ -100,7 +100,7 @@ With `profile_token`, franchise and amounts used come from the synthetic profile
 |---|---|---|
 | train | **1116/1117** | 1117 sessions with the uncertainty, out-of-scope and child-detection sets; tuned on these (809/1117 before the prompt optimisation) |
 | validation | **43/43** | scores only; scenario files and failure details were not read |
-| heldout | **268/320** | scores only (154/320 before the prompt optimisation) |
+| heldout | **271/320** | scores only (154/320 before the prompt optimisation) |
 
 No hard-rule failure in 1480 sessions; `lab conform` passes. The one train failure is a bill amount in a sentence the
 caller broke off, which the reader doesn't carry into the next turn. Time from `final` to the first Say: median

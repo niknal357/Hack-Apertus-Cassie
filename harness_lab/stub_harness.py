@@ -341,4 +341,3 @@ faulty_ignore_child = _faulty("ignore_child")
 faulty_off_topic = _faulty("off_topic")
 faulty_guess = _faulty("guess")
 faulty_unsure = _faulty("unsure")
-FAULTY = ["early_say", "swap_payer", "ignore_cancel", "leaky", "recommend", "numbers", "ignore_child", "guess", "unsure", "off_topic"]

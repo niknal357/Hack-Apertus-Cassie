@@ -507,7 +507,6 @@ def _profile_status(st: State, ctx: Ctx) -> Plan:
 
 _STATUS_Q = re.compile(r"franchise|selbstbehalt|quote-part|deductible|co-?payment|offen|übrig|reste|left|remaining", re.I)
 _BILL_Q = re.compile(r"behandlung|rechnung|abrechnung|traitement|facture|décompte|treatment|bill|statement|nummer|numéro|number", re.I)
-_MODEL_Q = re.compile(r"modell|hausarzt|hmo|telmed|modèle|médecin de famille|model\b|family doctor", re.I)
 _YES = re.compile(r"^(ja+|jo+|gern\w*|bitte|ja,? bitte|ja,? gern\w*|genau|ok(ay)?|oui|volontiers|s'il vous plaît|oui,? volontiers|yes|yes,? please|sure|please)[\s.,!]*$", re.I)
 
 

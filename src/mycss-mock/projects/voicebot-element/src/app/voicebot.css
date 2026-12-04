@@ -27,6 +27,8 @@
   /* Fixed parts of the CSS look. */
   --_blue: #0065aa;
   --_text-soft: #4d70a4;
+  /* The faintest text that can still be read on white (contrast 4.5 to 1). */
+  --_text-faint: #5d7896;
   --_surface: #f2f5f9;
   --_surface-strong: #e6ebf2;
   /*
@@ -335,6 +337,44 @@ a:focus-visible {
   }
 }
 
+/*
+ * Words that are not Cassie's speech (no microphone, no connection, the press that starts
+ * her): lower than the captions, below the orb in its resting place, in a softer colour.
+ */
+.notice {
+  grid-area: 3 / 1;
+  align-self: start;
+  display: grid;
+  justify-items: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin-top: calc(var(--_orb-size) / 2 + var(--_caption-gap));
+  padding: 0 24px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.notice__words {
+  grid-area: 1 / 1;
+  margin: 0;
+  color: var(--_text-soft);
+  font-size: calc(var(--_caption-size) * 0.8);
+  line-height: 1.3;
+}
+
+.notice__text {
+  display: block;
+  animation: fade-in 0.3s var(--_ease) both;
+}
+
+.notice .chips {
+  margin-top: 0;
+}
+
+.notice__words:not(:empty) + .chips {
+  margin-top: 20px;
+}
+
 /* Answers to press: quiet pills below the question. The stage lets presses through; these take them. */
 .chips {
   grid-area: 2 / 1;
@@ -379,7 +419,7 @@ a:focus-visible {
   animation: fade-in 0.4s var(--_ease) 0.5s both;
 }
 
-/* What the amounts on the screen assume: one small line, bottom left. */
+/* Bottom left: what the amounts on the screen assume, and below it where the answer comes from. */
 .sources {
   flex: 1;
   min-width: 0;
@@ -390,8 +430,55 @@ a:focus-visible {
   line-height: 1.4;
 }
 
-.sources span {
-  display: block;
+.note {
+  margin: 0;
+}
+
+/*
+ * The source: one faint line that stays out of the way. Never more than one line; what does
+ * not fit ends in three dots. The room above and below is for the finger and the focus ring.
+ */
+.source {
+  /* The room at the sides keeps the focus ring of the first link whole. */
+  margin: -6px -2px;
+  padding: 6px 2px;
+  /* clip, not hidden: the line cannot be scrolled sideways, also not by the focus on a link. */
+  overflow: hidden;
+  overflow: clip;
+  color: var(--_text-faint);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  animation: fade-in 0.4s var(--_ease) both;
+}
+
+.note + .source {
+  margin-top: -2px;
+}
+
+.source__link {
+  padding: 6px 0;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition:
+    color 0.25s var(--_ease),
+    text-decoration-color 0.25s var(--_ease);
+}
+
+.source__link:hover,
+.source__link:focus-visible {
+  color: var(--_navy);
+  text-decoration-color: currentColor;
+}
+
+.source__link:focus-visible {
+  outline: 2px solid var(--_blue);
+  outline-offset: -1px;
+  border-radius: 2px;
 }
 
 .mute {
@@ -512,6 +599,8 @@ a:focus-visible {
   .tools,
   .bottom,
   .chips,
+  .source,
+  .notice__text,
   .caption__words,
   .caption__words--out {
     animation: none;
@@ -521,6 +610,7 @@ a:focus-visible {
   .close,
   .mute,
   .chip,
+  .source__link,
   .caption {
     transition: none;
   }
