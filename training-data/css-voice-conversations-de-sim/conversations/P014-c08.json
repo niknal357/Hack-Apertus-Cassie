@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:30:05+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:32:48+00:00",
+ "labels": {
+  "szenario": "Noé fragt bei weinenden Zwillingen nach Rückerstattung eines ohne Rezept bezahlten Apothekenkaufs und der Police.",
+  "edge_cases": [
+   "stille",
+   "hintergrundlaerm",
+   "stt_auslassung",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Wiederholt unnötig die Berechnung und behauptet pauschal, alle Grundversicherungsleistungen benötigten ein Rezept; auch die Aussage zur Abgabe ohne Rezept ist zu pauschal. Die erforderlichen Belegangaben werden sehr bestimmt genannt."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -135,6 +152,86 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 6.32,
    "t": "2026-12-04T19:31:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich wollte nur wissen für Rechnung, nicht ob Baby jetzt Arzt braucht.",
+   "stt": "äh ich wollte nur wissen für rechnung nicht ob baby jetzt arzt braucht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Für die Rückerstattung einer Apothekenrechnung ohne Rezept übernimmt die CSS nichts. Der kleine Zettel genügt nicht. Sie brauchen eine korrekte Rechnung mit dem Namen des versicherten Kindes, dem Rechnungsbetrag und dem Datum.\n\nMöchten Sie wissen, wie die Kostenbeteiligung bei einer korrekten Rechnung berechnet wird, sobald Sie den Betrag und Ihre Franchise nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.44,
+   "t": "2026-12-04T19:31:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, also auch mit Rechnung vielleicht nichts zurück, weil kein Rezept?",
+   "stt": "hm also auch mit rechnung vielleicht nichts zurück weil kein rezept",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Ohne ärztliches Rezept übernimmt die Grundversicherung der CSS die Kosten für Medikamente in der Apotheke nicht. Die Franchise und der Selbstbehalt werden nur für Leistungen verrechnet, die medizinisch notwendig sind und ein gültiges Rezept vorliegen haben.\n\nDer Zettel allein reicht also nicht aus. Wenn Sie unsicher sind, was medizinisch notwendig ist, sprechen Sie mit einer Ärztin oder einem Arzt.\n\nHaben Sie noch eine Frage zu Franchise, Selbstbehalt oder den offiziellen Prämienvergleich?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.88,
+   "t": "2026-12-04T19:31:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und Zusatzversicherung? Ist das automatisch gleich?",
+   "stt": "äh und zusatz versicherung ist das automatisch gleich",
+   "pause_before_s": 0.0,
+   "noise": "Baby quengelt",
+   "t": "2026-12-04T19:32:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht automatisch gleich. Die Zusatzversicherungen (z. B. für Komfort, Spitalaufenthalt oder Zahnbehandlungen) sind freiwillig und separat abgeschlossen. Sie werden nicht über die Grundversicherung mit Franchise und Selbstbehalt abgerechnet.\n\nDie Grundversicherung (obligatorisch) funktioniert mit Franchise und Selbstbehalt, wie wir besprochen haben. Zusatzversicherungen haben eigene Bedingungen, Leistungen und Prämien, die Sie mit der CSS separat vereinbaren.\n\nMöchten Sie wissen, wie Sie Ihre Zusatzversicherungen bei der CSS einsehen oder ändern können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.77,
+   "t": "2026-12-04T19:32:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, ich weiss nicht ob Kind Zusatz hat. Wo schauen?",
+   "stt": "ja äh ich weiss nicht ob kind zusatz hat wo schauen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Schauen Sie im Kundenportal myCSS unter «Meine Versicherungen» oder in Ihrer Versicherungspolice nach. Dort sind alle Ihre Produkte aufgelistet: die obligatorische Grundversicherung und alle Zusatzversicherungen mit Leistungen und Prämien.\n\nFalls Sie keine Zugangsdaten haben, rufen Sie die CSS-Kundenberatung an (Telefonnummern finden Sie auf css.ch) oder besuchen Sie eine CSS-Agentur in Ihrer Nähe. Ich habe keinen Zugriff auf Ihre persönlichen Daten.\n\nHaben Sie noch eine Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.58,
+   "t": "2026-12-04T19:32:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut äh, ich frage Apotheke und schaue Police. Merci, muss jetzt wickeln.",
+   "stt": "gut äh ich frage apotheke und schaue police merci muss jetzt wickeln",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne, das ist der beste Weg. Fragen Sie die Apotheke nach einer korrekten Rechnung mit dem Namen des versicherten Kindes und dem Rechnungsbetrag. Prüfen Sie gleichzeitig im Kundenportal myCSS oder in Ihrer Police, welche Zusatzversicherungen Sie abgeschlossen haben.\n\nWenn Sie unsicher sind, wie viel Sie selbst zahlen müssen, können Sie mich später gerne fragen. Ich helfe Ihnen dann mit den Berechnungen für Franchise und Selbstbehalt, sobald Sie den Betrag und Ihre Franchise kennen.\n\nViel Erfolg beim Nachfragen. Ich bin hier, wenn Sie später noch etwas wissen möchten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.74,
+   "t": "2026-12-04T19:32:40+00:00"
   }
  ]
 }

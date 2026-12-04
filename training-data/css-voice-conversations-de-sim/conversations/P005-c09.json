@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:30:44+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:32:11+00:00",
+ "labels": {
+  "szenario": "Milan klärt die Zuordnung von Behandlungen über den Jahreswechsel.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "pause",
+   "stille",
+   "fluchen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Die Behauptung, für zwei Arztbesuche zahle man zweimal die Franchise, ist ohne Unterscheidung zwischen Rechnungsbetrag und voller Franchise irreführend."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -102,6 +119,55 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 4.14,
    "t": "2026-12-04T19:31:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm okay, also die ersten hundert je Jahr, nicht pauschal dreihundert je Besuch?",
+   "stt": "ähm okay also die ersten hundert je jahr nicht pauschal dreihundert je besuch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Die Franchise ist ein fester Jahresbetrag. Wenn Sie im Januar CHF 100 und im Dezember CHF 200 für Behandlungen bezahlen, zählen diese zusammen. Sobald Sie im selben Jahr insgesamt CHF 300 erreicht haben, übernehmen wir die Kosten für weitere medizinische Leistungen bis Ende Jahr nur noch abzüglich des Selbstbehalts.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.48,
+   "t": "2026-12-04T19:31:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.53,
+   "t": "2026-12-04T19:31:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja sorry, äh ich check die Daten auf dem Beleg. Danke, tschüss.",
+   "stt": "ja sorry äh ich check die daten auf dem beleg danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen! Falls Sie später noch Fragen zu Ihrer Abrechnung haben, sind wir für Sie da. Einen schönen Tag noch!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.95,
+   "t": "2026-12-04T19:32:04+00:00"
   }
  ]
 }

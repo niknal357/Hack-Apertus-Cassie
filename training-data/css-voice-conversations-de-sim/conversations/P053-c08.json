@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:31:12+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:34:29+00:00",
+ "labels": {
+  "szenario": "Lea fragt nach Dinosauriern, Kinderfranchise und Spitalbeitrag.",
+  "edge_cases": [
+   "off_topic",
+   "kind",
+   "unterbrechung",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet mehrfach falsch, Kinder müssten Spitalbeitrag zahlen und widerspricht sich beim Selbstbehalt."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -51,6 +67,138 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 4.48,
    "t": "2026-12-04T19:31:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, also null heisst alles gratis? Auch wenn ich zum Arzt gehe?",
+   "stt": "ähm also null heisst alles gratis auch wenn ich zum arzt gehe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Null Franken Franchise bedeutet: Du zahlst im Jahr keine Franchise. Wenn du zum Arzt gehst, musst du dennoch den Selbstbehalt von 10 Prozent bezahlen, sobald die Franchise erreicht ist. Und es gibt den Spitalbeitrag von CHF 15 pro Tag im Spital. «Null Franchise» ist also nicht «alles gratis», sondern nur, dass du die feste Franchise nicht selbst tragen musst. Für eine genaue Übersicht deiner Kostenbeteiligung bei deiner Versicherung empfehle ich das Kundenportal myCSS oder eine Beratung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.33,
+   "t": "2026-12-04T19:31:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä, ähm, was ist Selbstbehalt? [Pause 2 s] Ist das Taschengeld?",
+   "stt": "hä ähm was ist selbst behalten ist das taschengeld",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist es nicht. Der Selbstbehalt ist ein Teil deiner Kostenbeteiligung in der Grundversicherung. Das bedeutet: Wenn du zum Arzt gehst, zahlst du zuerst deine Franchise (bei Kindern null Franken). Danach zahlst du 10 Prozent der verbleibenden Kosten selbst – das ist der Selbstbehalt. Ist im Jahr dein maximaler Betrag erreicht (bei Erwachsenen CHF 700, bei Kindern CHF 350), übernimmt die Versicherung den Rest. Das ist keine Taschengeld-Regel, sondern eine gesetzliche Beteiligung an den Gesundheitskosten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.01,
+   "t": "2026-12-04T19:32:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ähm, bei hundert Franken sind das zehn? Zahlt Mama das?",
+   "stt": "also ähm bei 100 franken sind das 10 zahlt mama das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 100 und einer Franchise von CHF 0 (für ein Kind) zahlst du den Selbstbehalt von 10 Prozent. Das wären CHF 10. Diese CHF 10 musst du selbst bezahlen. Die Krankenversicherung übernimmt den Rest.\n\nBitte beachte: Das gilt nur für Leistungen der Grundversicherung. Es können auch andere Faktoren gelten, zum Beispiel ein Spitalbeitrag von CHF 15 pro Tag im Spital oder ein höherer Selbstbehalt bei bestimmten Medikamenten. Für deine konkrete Situation und deine Police empfehle ich das Kundenportal myCSS oder eine Beratung bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.53,
+   "t": "2026-12-04T19:32:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber ich bin zwölf. Muss ich auch die fünfzehn Franken bezahlen?",
+   "stt": "ähm aber ich bin zwölf muss ich auch die 15 franken bezahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, als Kind bis 18 Jahre zahlst du den Spitalbeitrag von CHF 15 pro Tag, wenn du stationär im Spital bist. Er zählt nicht zur Franchise und nicht zum Selbstbehalt. Er wird zusätzlich fällig und muss von dir oder deiner Familie bezahlt werden.\n\nFür ambulante Behandlungen (Arztpraxis, Therapie, etc.) gilt: Du zahlst die Franchise (bei Kindern CHF 0) und danach den Selbstbehalt von 10 Prozent. Den Spitalbeitrag CHF 15 pro Tag zahlst du nur bei einem Spitalaufenthalt.\n\nFür eine genaue Übersicht deiner Kostenbeteiligung bei deiner CSS-Police nutze am besten das Kundenportal myCSS oder kontaktiere eine CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.47,
+   "t": "2026-12-04T19:33:03+00:00",
+   "heard_text": "Ja, als Kind bis 18 Jahre zahlst du den",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber ähm, ich habe im Internet gelesen Kinder zahlen das nicht. Sicher?",
+   "stt": "aber ähm ich habe im internet gelesen kinder zahlen das nicht sicher",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:13+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist falsch. Kinder bis 18 Jahre zahlen den Spitalbeitrag von CHF 15 pro Tag im Spital. Das steht in der Verordnung über die Krankenversicherung (KVV) und ist für alle in der Schweiz obligatorisch versicherten Kinder gleich. Es gibt keine Ausnahmen für Kinder beim Spitalbeitrag. Bei ambulanten Behandlungen zahlen Kinder bis 18 Jahre keine Franchise und keinen Selbstbehalt, aber im Spital ist der Beitrag fällig. Prüfe deine Leistungsabrechnung genau oder frage bei der CSS nach, wenn du unsicher bist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.65,
+   "t": "2026-12-04T19:33:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zur Franchise, zum Selbstbehalt oder zum Spitalbeitrag?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.09,
+   "t": "2026-12-04T19:33:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, ich frage Mama. Das ist voll verwirrend. Kann sie das prüfen?",
+   "stt": "ja ähm ich frage mama das ist voll verwirrend kann sie das prüfen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist völlig normal – das System ist komplex. Ihre Mutter kann die Angaben ganz einfach prüfen:\n\n1.  **myCSS:** Sie meldet sich mit ihrer Versichertennummer auf myCSS an und sieht dort alle aktuellen Einstellungen ihrer Police (Franchise, Modell, Versicherungsjahr).\n2.  **Leistungsabrechnung:** Auf jeder Arztrechnung ist genau aufgelistet, wie viel Franchise und Selbstbehalt angerechnet wurden und was die Versicherung zahlt.\n3.  **CSS-Beratung:** Sie kann jederzeit die Kundenberatung der CSS anrufen oder eine Agentur in ihrer Nähe besuchen. Die Berater erklären die Abrechnung anhand ihrer konkreten Rechnungen.\n\nIch habe keinen Zugriff auf persönliche Daten oder Verträge, aber ich helfe gerne weiter, wenn Sie noch eine konkrete Frage zu den Begriffen haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.32,
+   "t": "2026-12-04T19:34:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay ähm, ich geb ihr das Telefon. Tschüss!",
+   "stt": "okay ähm ich geb ihr das telefon tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe kein Telefon und kann kein Telefon entgegennehmen. Ich bin ein Sprachassistent. Wenn Ihre Mutter Hilfe braucht, kann sie die CSS unter der Nummer 058 860 30 30 anrufen oder das Kundenportal myCSS nutzen. Ich bin hier, wenn Sie noch etwas wissen möchten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.57,
+   "t": "2026-12-04T19:34:18+00:00"
   }
  ]
 }

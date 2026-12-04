@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:30:05+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:32:12+00:00",
+ "labels": {
+  "szenario": "Selin fragt unterwegs nach einem Prämienrückstand, Ratenzahlung und den Folgen für ihre Franchise.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "inline_pause",
+   "laerm",
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Die Aussage, Mahngebühren würden bei vollständiger Zahlung in der Regel erlassen, ist unbelegt und potenziell irreführend. Die Franchise-Antwort verknüpft ihre Gültigkeit zunächst missverständlich mit der Nachzahlung; bei der verhörten Prämienfrage antwortet sie erst zur Franchise."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -167,6 +184,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.55,
    "t": "2026-12-04T19:31:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Äh, wenn ich jetzt bezahle, verschwinden Mahngebühren automatisch?",
+   "stt": "okay äh wenn ich jetzt bezahle verschwinden mahngebühren automatisch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, in der Regel werden Mahngebühren bei einer vollständigen Zahlung erlassen. Es lohnt sich jedoch, dies direkt bei der CSS zu bestätigen. Kontaktieren Sie den Kundendienst, um sicherzugehen, dass nach der Zahlung keine Gebühren mehr auf Ihrer Rechnung stehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.54,
+   "t": "2026-12-04T19:31:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, das glaube ich nicht einfach so. Ich frage dort nach, danke.",
+   "stt": "hm das glaube ich nicht einfach so ich frage dort nach danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Plan. Fragen Sie direkt bei der CSS nach, damit Sie Klarheit haben. Sie erreichen den Kundendienst unter der Nummer 058 860 00 00 oder über das Kundenportal myCSS. Ich wünsche Ihnen viel Erfolg.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.64,
+   "t": "2026-12-04T19:32:04+00:00"
   }
  ]
 }

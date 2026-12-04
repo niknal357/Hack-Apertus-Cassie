@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:31:12+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:34:29+00:00",
+ "labels": {
+  "szenario": "Samira fragt nach einem Spezialistenrezept und dem Telmedmodell.",
+  "edge_cases": [
+   "off_topic",
+   "stt_fehler",
+   "unterbrechung",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Gibt pauschale Zusicherungen zur Gültigkeit und Modellregel sowie falschen Selbstbehaltssatz für Medikamente."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -51,6 +67,138 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.02,
    "t": "2026-12-04T19:31:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah okay. Äh, aber Rezept kam von Spezialist. Macht das einen Unterschied?",
+   "stt": "ah okay äh aber rezept kam von spezial ist macht das einen unterschied",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das macht keinen Unterschied. Auch für Rezepte von Spezialärzten gilt: Sie können direkt zur Apotheke gehen. Die Apotheke prüft die Gültigkeit. Bei Fragen zu Franchise oder Selbstbehalt stehe ich Ihnen gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.02,
+   "t": "2026-12-04T19:31:55+00:00",
+   "heard_text": "Nein, das macht keinen Unterschied. Auch für Rezepte",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, und wenn mein Modell den Spezialisten nicht erlaubt ohne Meldung?",
+   "stt": "äh und wenn mein modell den spezialisten nicht erlaubt ohne meldung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:09+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Dann müssen Sie vor dem Besuch beim Spezialisten bei Ihrer CSS melden, dass Sie einen Spezialisten aufsuchen möchten. Prüfen Sie bitte in Ihrer Versicherungspolice oder im Kundenportal myCSS, welche Regelungen für Ihr Modell gelten. Falls Sie unsicher sind, rufen Sie uns an oder besuchen Sie eine Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.9,
+   "t": "2026-12-04T19:32:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, die Behandlung ist schon vorbei. Ich rufe also besser an?",
+   "stt": "äh die behandlung ist schon vorbei ich rufe also besser an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Schritt. Rufen Sie die CSS-Kundenberatung unter der Nummer auf Ihrer Versicherungspolice an. Dort können sie Ihre Situation genau prüfen und Ihnen sagen, ob eine Meldung nötig gewesen wäre und welche Kosten Sie selbst tragen müssen. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Verträge.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.98,
+   "t": "2026-12-04T19:32:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. [Pause 3 s] Äh, bei Medikamenten gilt auch Franchise, oder?",
+   "stt": "gut äh bei medikamenten gilt auch frankreich oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, bei gewissen Medikamenten gilt ein höherer Selbstbehalt von 40 Prozent statt 10 Prozent. Das betrifft Arzneimittel, die deutlich teurer sind als gleichwertige Präparate mit demselben Wirkstoff (zum Beispiel Originalpräparate statt Generika), wenn kein medizinischer Grund für das teurere Mittel vorliegt. Verschreibt die Ärztin das teurere Mittel aus medizinischen Gründen, gilt der normale Selbstbehalt von 10 Prozent. Ihre Leistungsabrechnung zeigt Ihnen den Anteil an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.6,
+   "t": "2026-12-04T19:32:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Vierzig? Äh, ich dachte zehn. Vor oder nach der Franchise?",
+   "stt": "40 äh ich dachte 10 vor oder nach der frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Maschine läuft",
+   "t": "2026-12-04T19:33:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Selbstbehalt von 40 Prozent wird immer nach der Franchise berechnet. Die Reihenfolge ist immer gleich: Zuerst trägst du die Franchise ganz selbst. Erst vom Betrag, der über der Franchise liegt, zahlst du den Selbstbehalt. Bei den teureren Medikamenten ist dieser Selbstbehalt 40 Prozent, bei allen anderen Leistungen der Grundversicherung 10 Prozent.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.13,
+   "t": "2026-12-04T19:33:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Franchise, zum Selbstbehalt oder zu den Medikamentenkosten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.55,
+   "t": "2026-12-04T19:33:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, wo sehe ich welcher Satz bei meinem Medikament gilt?",
+   "stt": "ja äh wo sehe ich welcher satz bei meinem medikament gilt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Ihrer Leistungsabrechnung der CSS finden Sie den Betrag, den Sie selbst tragen müssen. Dort ist auch der Prozentsatz angegeben (10 Prozent oder 40 Prozent). Zusätzlich steht in der Spalte „Ihre Kostenbeteiligung“ der genaue Betrag. Wenn Sie unsicher sind, rufen Sie uns an oder nutzen Sie das Kundenportal myCSS, um Ihre Abrechnung einzusehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.25,
+   "t": "2026-12-04T19:33:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich frage dort nach. Merci, tschüss.",
+   "stt": "okay äh ich frage dort nach merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag, ich habe Sie verstanden. Vielen Dank für das Gespräch. Ich wünsche Ihnen alles Gute und melde mich, falls Sie weitere Fragen haben. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.75,
+   "t": "2026-12-04T19:34:17+00:00"
   }
  ]
 }

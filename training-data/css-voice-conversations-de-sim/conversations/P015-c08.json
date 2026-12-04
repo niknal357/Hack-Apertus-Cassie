@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:30:10+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:32:27+00:00",
+ "labels": {
+  "szenario": "Luca meldet eine möglicherweise doppelte Kinderarztrechnung und fragt nach dem Vorgehen.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "inline_pause",
+   "zahlenverwechslung",
+   "kind_im_hintergrund"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Erfindet 1800 Franken trotz korrekter Erkennung, behauptet ohne Grundlage die CSS kläre immer mit der Praxis, und verharmlost die Zahlungsfrist."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -151,6 +168,54 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 4.88,
    "t": "2026-12-04T19:31:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, das können Sie doch nicht sicher wissen. Die Rechnung kam direkt von der Praxis an mich.",
+   "stt": "hm das können sie doch nicht sicher wissen die rechnung kam direkt von der praxis an mich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine verbindliche Auskunft zu Ihrer spezifischen Police oder internen Prozessen der CSS geben. Aber: Die CSS ist Ihr Vertragspartner für die Grundversicherung. Sie prüft die eingereichten Rechnungen und entscheidet über die Kostenbeteiligung. Bei Unstimmigkeiten ist der erste und richtige Weg immer die CSS. Diese wird sich dann mit der Praxis in Verbindung setzen, wenn nötig. Sie müssen nicht selbst anrufen, ausser die CSS bittet Sie darum.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.69,
+   "t": "2026-12-04T19:31:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ich rufe trotzdem auch die Praxis an. Soll ich die Zahlungsfrist dabei erwähnen?",
+   "stt": "also ich rufe trotzdem auch die praxis an soll ich die zahlungsfrist dabei erwähnen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee, um Missverständnisse zu klären. Wenn Sie anrufen, erwähnen Sie ruhig die doppelte Rechnung und fragen Sie höflich, ob versehentlich eine Kopie gesendet wurde. Bezahlen Sie aber erst, wenn Sie Klarheit haben. Die Zahlungsfrist auf der Rechnung ist oft nur ein Hinweis; bei Unstimmigkeiten sollten Sie nicht unter Druck geraten. Wichtig: Zahlen Sie nicht doppelt, bis die CSS und die Praxis die Sache geklärt haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.83,
+   "t": "2026-12-04T19:32:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, gut. Ich kläre die Frist direkt ab. Danke.",
+   "stt": "hm gut ich kläre die frist direkt ab danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Klären Sie die Zahlungsfrist direkt mit der Praxis ab und bewahren Sie alle Unterlagen auf. Für die doppelte Rechnung melden Sie den Fehler umgehend bei Ihrer CSS (per Telefon oder myCSS), damit die doppelte Kostenbeteiligung vermieden wird. Alles Weitere klärt die CSS dann mit der Praxis. Haben Sie noch weitere Fragen zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.56,
+   "t": "2026-12-04T19:32:19+00:00"
   }
  ]
 }

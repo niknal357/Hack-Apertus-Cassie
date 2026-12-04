@@ -1,0 +1,53 @@
+{
+ "conv_id": "P048-c09",
+ "persona_id": "P048",
+ "scenario": "Nachtportier fragt bei Rezept und lauter Lüftung nach Kosten",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:37:05+00:00",
+ "ended": null,
+ "labels": null,
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:37:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich habe ein Rezept, kostet dreihundert Franken, zählt das zur Franchise?",
+   "stt": "ähm ich habe ein rezept kostet dreizehnhundert franken zählt das zur frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:37:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise ist ein fester Betrag pro Kalenderjahr, den du selbst trägst. Ob diese Rechnung die Franchise auslöst, hängt davon ab, wie viel du dieses Jahr bereits selbst bezahlt hast. Ich kann das für dich berechnen, wenn du mir den Betrag angibt, den du dieses Jahr bereits an Franchise bezahlt hast.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.46,
+   "t": "2026-12-04T19:37:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nein, dreihundert für das Medikament, nicht dreizehnhundert. Schon bezahlt habe ich achthundert.",
+   "stt": "ähm nein drei hundert für das medikament nicht 1300 schon bezahlt habe ich 1800",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:38:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einem Rechnungsbetrag von CHF 1'300 und einer bereits bezahlten Franchise von CHF 180.– bleibt nach Abzug der Franchise noch CHF 1'120 übrig. Davon zahlst du 10 Prozent Selbstbehalt, also CHF 112.–. Du trägst also insgesamt CHF 300 (Franchise) + CHF 112 (Selbstbehalt) = CHF 412 selbst. Die CSS übernimmt den Rest. Quelle: KVV Art. 64 und Art. 103–105.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.3,
+   "t": "2026-12-04T19:38:09+00:00"
+  }
+ ]
+}

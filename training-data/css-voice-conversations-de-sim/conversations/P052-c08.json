@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:31:12+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:34:29+00:00",
+ "labels": {
+  "szenario": "Marco fragt nach einer Dezemberrechnung und dem Selbstbehalt bei erreichter Franchise.",
+  "edge_cases": [
+   "off_topic",
+   "stt_fehler",
+   "unterbrechung",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet fälschlich, die im Vorjahr bezahlte Franchise gelte im aktuellen Jahr weiter; korrigiert erst nach Nachfragen."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -51,6 +67,141 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 1.98,
    "t": "2026-12-04T19:31:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh, letztes Jahr hatte ich schon dreihundert bezahlt. Gilt das noch?",
+   "stt": "ah äh letztes jahr hatte ich schon 300 bezahlt gilt das noch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Franchise gilt pro Kalenderjahr. Wenn du letztes Jahr bereits CHF 300 bezahlt hast, ist diese Franchise für das aktuelle Jahr bereits erreicht und wird nicht erneut fällig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.76,
+   "t": "2026-12-04T19:31:55+00:00",
+   "heard_text": "Ja, die Franchise gilt pro Kalenderjahr. Wenn du",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, ich meine die Dezemberrechnung. Nicht einen neuen Besuch.",
+   "stt": "moment äh ich meine die dezember rechnung nicht einen neuen besuch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:10+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Eine neue Behandlung im Januar beginnt ein neues Kalenderjahr, bei dem die Franchise wieder bei null startet. Der Betrag, den du im Dezember bereits bezahlt hast, wird nicht auf das neue Jahr übertragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.63,
+   "t": "2026-12-04T19:32:13+00:00",
+   "heard_text": "Eine neue Behandlung im Januar beginnt ein neues",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, Dezember. Die Rechnung ist für Dezember. Ich verstehe nicht.",
+   "stt": "nein äh dezember die rechnung ist für dezember ich verstehe nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:29+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Behandlung im Dezember zählt zum alten Kalenderjahr, egal wann die Rechnung kommt. Die Franchise von CHF 300 wird also bereits für den Dezember angerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.53,
+   "t": "2026-12-04T19:32:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Äh, wenn die Franchise schon voll war, zahle ich dann noch etwas?",
+   "stt": "gut äh wenn die frankreich schon voll war zahle ich dann noch etwas",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Franchise bereits erreicht ist, zahlst du für jede weitere Rechnung noch den Selbstbehalt von 10 Prozent auf den Betrag, der über der Franchise liegt. Zudem kommen allfällige Spitalbeiträge hinzu. Der maximale Selbstbehalt pro Jahr beträgt CHF 700 für Erwachsene.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.22,
+   "t": "2026-12-04T19:32:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, also wenn Rechnung hundert ist, zahle ich zehn? Ich hatte noch keinen Selbstbehalt.",
+   "stt": "äh also wenn rechnung 100 ist zahle ich 10 ich hatte noch keinen selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn deine Franchise bereits erreicht ist und du noch keinen Selbstbehalt bezahlt hast, zahlst du von den CHF 100 genau CHF 10 Selbstbehalt. Die restlichen CHF 90 übernimmt die Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.64,
+   "t": "2026-12-04T19:33:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind noch Fragen offen oder brauchen Sie noch etwas zu Franchise, Selbstbehalt oder einer konkreten Abrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.09,
+   "t": "2026-12-04T19:33:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, danke. Wo finde ich, wie viel Selbstbehalt schon bezahlt ist?",
+   "stt": "ja äh danke wo finde ich wie viel selbst behalten schon bezahlt ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Dein Anteil an Franchise und Selbstbehalt im laufenden Jahr siehst du in deinem Kundenportal myCSS oder auf deiner letzten Leistungsabrechnung. Dort ist aufgelistet, wie viel Franchise bereits angerechnet wurde und wie hoch dein Selbstbehalt bisher ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.69,
+   "t": "2026-12-04T19:33:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah gut, äh, meine Tochter zeigt mir das. Grazie, tschüss.",
+   "stt": "ah gut äh meine tochter zeigt mir das grazie tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grazie, tschüss! Wenn Sie oder Ihre Tochter später noch Fragen zu Prämien, Modellen oder Abrechnungen haben, sind wir für Sie da. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.79,
+   "t": "2026-12-04T19:34:17+00:00"
   }
  ]
 }

@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:31:34+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:33:05+00:00",
+ "labels": {
+  "szenario": "Martin klärt zwei Prämienrechnungen und seinen Dauerauftrag nach Wechsel der Grundversicherung.",
+  "edge_cases": [
+   "pause",
+   "stille",
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet zunächst gefährlich pauschal, keine Prämien mehr an CSS zahlen zu dürfen, obwohl Zusatz bestehen bleibt; korrigiert erst auf Nachfrage und verwechselt Dauerauftrag mit Abbuchung."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -16,6 +32,122 @@
    "model": "fixed-intro",
    "latency_s": 0,
    "t": "2026-12-04T19:31:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe zwei Prämienrechnungen für Januar, obwohl ich gewechselt habe.",
+   "stt": "ähm ich habe zwei premieren rechnungen für januar obwohl ich gewechselt habe",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das ist ärgerlich. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Rechnungen. Prüfen Sie bitte im Kundenportal myCSS oder rufen Sie die CSS-Kundenberatung an, um zu klären, warum doppelte Rechnungen eingegangen sind. Ich kann keine Auskunft zu Ihrer konkreten Abrechnung geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.92,
+   "t": "2026-12-04T19:31:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm [Pause 3 s] eine ist von der neuen Kasse, eine von CSS. Kann die Zusatz sein?",
+   "stt": "ähm eine ist von der neuen kasse eine von css kann die zusatz sein",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ungewöhnlich. Eine Zusatzversicherung wird separat von der Grundversicherung abgerechnet und erscheint nicht auf der Leistungsabrechnung der Grundversicherung. Es ist möglich, dass eine Rechnung für die Grundversicherung bei der alten Kasse noch offen war und eine für die neue Kasse bereits gestellt wurde, oder es liegt ein Versehen vor.\n\nIch habe keinen Zugriff auf Ihre persönlichen Abrechnungen. Bitte prüfen Sie im Kundenportal myCSS oder wenden Sie sich direkt an die CSS-Kundenberatung, um die beiden Rechnungen eindeutig zuzuordnen. Sie können auch beide Rechnungen dort einreichen, damit sie geprüft werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.65,
+   "t": "2026-12-04T19:31:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hier steht ähm Spitalversicherung. Die habe ich behalten. Ist das dann normal?",
+   "stt": "hier steht ähm spital versicherung die habe ich behalten ist das dann normal",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Spitalversicherung ist meist eine Zusatzversicherung zur Grundversicherung. Diese wird separat abgerechnet und steht nicht auf der Leistungsabrechnung der obligatorischen Grundversicherung.\n\nIch habe keinen Zugriff auf Ihre persönlichen Policen oder Rechnungen. Ob die Rechnung für die Spitalversicherung korrekt ist, hängt von Ihrem konkreten Vertrag ab. Prüfen Sie bitte im Kundenportal myCSS oder kontaktieren Sie die CSS-Kundenberatung, um die Details Ihrer Zusatzversicherung zu klären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.05,
+   "t": "2026-12-04T19:32:10+00:00",
+   "heard_text": "Eine Spitalversicherung ist meist eine Zusatzversicherung zur Grundversicherung. Diese wird separat abgerechnet und steht nicht",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und mein Dauerauftrag an CSS läuft noch. Muss ich den ändern?",
+   "stt": "ähm und mein dauerauftrag an css läuft noch muss ich den ändern",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:15+00:00",
+   "interrupted_cassie_after_words": 15
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das müssen Sie unbedingt ändern. Solange der Dauerauftrag läuft, werden die Prämien weiterhin bei der CSS abgebucht. Sobald Sie bei einer neuen Kasse versichert sind, dürfen Sie keine Prämien mehr an die CSS bezahlen.\n\nBitte kontaktieren Sie die CSS so schnell wie möglich, um den Dauerauftrag zu stoppen oder auf die neue Kasse umzuleiten. Nutzen Sie dafür das Kundenportal myCSS oder rufen Sie die CSS-Kundenberatung an. Andernfalls könnten doppelte Zahlungen entstehen oder die Versicherungsdeckung bei der neuen Kasse gefährdet sein.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.56,
+   "t": "2026-12-04T19:32:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber ähm, die Spitalversicherung ist doch noch bei Ihnen. Muss ich die nicht bezahlen?",
+   "stt": "aber ähm die spitalversicherung ist doch noch bei ihnen muss ich die nicht bezahlen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau, wenn Sie die Spitalversicherung bei der CSS behalten haben, gehört diese weiterhin zu Ihrer Versicherung bei der CSS. In diesem Fall müssen Sie die Prämien für diese Zusatzversicherung weiterhin an die CSS bezahlen.\n\nDer Dauerauftrag sollte also nicht ganz gestoppt, sondern nur für die Grundversicherung geändert werden. Achten Sie darauf, dass der Dauerauftrag nur noch die Prämie für die Zusatzversicherung enthält, die Sie behalten möchten.\n\nPrüfen Sie im Kundenportal myCSS, welche Prämien genau abgebucht werden. Für eine genaue Anpassung des Dauerauftrags wenden Sie sich am besten direkt an die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.92,
+   "t": "2026-12-04T19:32:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Prämien oder der Anpassung des Dauerauftrags? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.02,
+   "t": "2026-12-04T19:32:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja ähm, ich bespreche das mit meiner Tochter und der Bank. Danke.",
+   "stt": "ja ähm ich bespreche das mit meiner tochter und der bank danke",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist sehr vernünftig, Ihre Tochter und Ihre Bank können Sie bei den technischen Schritten gut unterstützen. Wenn Sie Fragen haben, wie zum Beispiel zur Prämienhöhe bei einer bestimmten Franchise oder zur Anpassung des Dauerauftrags, helfe ich Ihnen gerne weiter.\n\nIch bin noch hier und höre zu. Was möchten Sie als Nächstes wissen oder klären?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.34,
+   "t": "2026-12-04T19:32:58+00:00"
   }
  ]
 }

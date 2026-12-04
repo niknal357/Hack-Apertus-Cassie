@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:31:31+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:33:04+00:00",
+ "labels": {
+  "szenario": "Walter erkundigt sich nach Prämienverbilligung und einem Weg ohne Computer.",
+  "edge_cases": [
+   "lange_pausen",
+   "stille",
+   "unterbrechung",
+   "stt_fachwortfehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Macht bestimmte kantonale Aussagen über Gesuch, Papierformular und Unterlagen ohne gesicherte Kenntnis; verweist immerhin an Gemeinde und zuständige Stelle."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -31,7 +47,107 @@
    "tool_calls": [],
    "model": "apertus-v1-5-70b",
    "latency_s": 5.37,
-   "t": "2026-12-04T19:31:42+00:00"
+   "t": "2026-12-04T19:31:42+00:00",
+   "heard_text": "Eine Prämienverbilligung ist eine finanzielle Unterstützung des Bundes und der Kantone für",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also ist das ein Rabatt von der CSS oder kommt das vom Kanton?",
+   "stt": "also ist das ein rabatt von der ces es oder kommt das vom kanton",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:49+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Das kommt nicht von der CSS. Die Prämienverbilligung ist eine Leistung des Bundes und der Kantone für Personen mit tiefem Einkommen. Die CSS berechnet die Prämien nach den gesetzlichen Vorgaben und zieht einen bereits bewilligten Verbilligungsbetrag vom fälligen Betrag ab. Sie erhalten den Rabatt also nicht direkt von der CSS, sondern über die kantonalen Stellen. Prüfen Sie Ihren Anspruch auf der Website Ihres Kantons oder bei der kantonalen Ausgleichskasse.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.77,
+   "t": "2026-12-04T19:31:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Krankenversicherung oder zur Prämienverbilligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.42,
+   "t": "2026-12-04T19:32:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. Also ich wohne in Thun. Geht das automatisch oder muss ich etwas tun?",
+   "stt": "ja also ich wohne in thun geht das automatisch oder muss ich etwas tun",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Prämienverbilligung müssen Sie aktiv etwas tun. Es geht nicht automatisch. Sie müssen das Gesuch bei der Ausgleichskasse Ihres Kantons einreichen (im Kanton Bern ist das die AKB). Die CSS hat keinen Einfluss auf den Entscheid und kann das Gesuch nicht für Sie stellen. Prüfen Sie auf der Website der AKB oder bei Ihrer Gemeindeverwaltung, welche Unterlagen nötig sind und bis wann Sie einreichen müssen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.31,
+   "t": "2026-12-04T19:32:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, kann ich das auf Papier machen? Ich habe keinen Computer.",
+   "stt": "also äh kann ich das auf papier machen ich habe keinen computer",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist möglich. Sie können das Gesuch auf Papier ausfüllen und per Post einreichen. Die Formulare finden Sie auf der Website der Ausgleichskasse Ihres Kantons (im Kanton Bern ist das die AKB) zum Herunterladen und Ausdrucken. Alternativ können Sie das Formular auch bei der Gemeindeverwaltung oder der Ausgleichskasse persönlich abholen. Vergessen Sie nicht, alle erforderlichen Unterlagen (wie Lohnausweise oder Steuerveranlagung) beizulegen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.22,
+   "t": "2026-12-04T19:32:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also gut. Und ich frage dort, welche Unterlagen ich als Rentner brauche?",
+   "stt": "also gut und ich frage dort welche unterlagen ich als rentner brauche",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Rentner werden meist eine aktuelle Rentenbescheinigung, die letzte Steuerveranlagung und die letzte Verfügung der AHV/IV benötigt. Die genauen Anforderungen können je nach Kanton variieren. Am besten rufen Sie die Ausgleichskasse Ihres Kantons (im Kanton Bern die AKB) an oder besuchen deren Website, um eine aktuelle Liste der benötigten Dokumente zu erhalten. So stellen Sie sicher, dass Ihr Gesuch vollständig ist und keine Rückfragen entstehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.5,
+   "t": "2026-12-04T19:32:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ich gehe zur Gemeinde und erkundige mich. Danke, auf Wiederhören.",
+   "stt": "also ich gehe zur gemeinde und erkundige mich danke auf wiederhören",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Das ist ein guter Schritt. Die Mitarbeitenden der Gemeindeverwaltung in Thun können Ihnen sicher weiterhelfen und das richtige Formular besorgen. Wenn Sie später noch Fragen zur Krankenversicherung selbst haben – zum Beispiel zu Franchise, Selbstbehalt oder Leistungen – bin ich gerne für Sie da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.93,
+   "t": "2026-12-04T19:32:57+00:00"
   }
  ]
 }

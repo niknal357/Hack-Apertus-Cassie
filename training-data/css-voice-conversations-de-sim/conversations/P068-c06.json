@@ -1,0 +1,187 @@
+{
+ "conv_id": "P068-c06",
+ "persona_id": "P068",
+ "scenario": "Prämienverbilligung für Familie nach Stellenwechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:33:11+00:00",
+ "ended": "2026-12-04T19:35:18+00:00",
+ "labels": {
+  "szenario": "Samira sucht für ihre Familie bei geringerem Einkommen Hilfe für die steigenden Prämien.",
+  "edge_cases": [
+   "kind",
+   "laerm",
+   "stt_fehler",
+   "pause",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Widerspricht sich zu staatlicher Hilfe und macht ungesicherte pauschale Angaben zu Einzelanträgen und telefonischer Antragstellung; priminfo ist kein individueller Anspruchsentscheid."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:33:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, ich verdiene jetzt weniger und die Kinderprämien steigen. Gibt es Hilfe?",
+   "stt": "also äh ich verdiene jetzt weniger und die kinder premiere steigen gibt es hilfe",
+   "pause_before_s": 0.0,
+   "noise": "Kinder und Radio",
+   "t": "2026-12-04T19:33:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt keine spezifische staatliche Hilfe für steigende Krankenkassenprämien. Sie können jedoch prüfen, ob Sie Anspruch auf Prämienverbilligung haben. Diese hängt von Ihrem Einkommen und Kanton ab. Melden Sie sich dafür bei Ihrer Wohngemeinde oder dem kantonalen Sozialamt. Zudem können Sie bei der CSS eine Erhöhung der Franchise in Erwägung ziehen, was die Prämie senkt, aber Ihre Kostenbeteiligung erhöht. Vergleichen Sie die Prämien auf priminfo.admin.ch oder lassen Sie sich persönlich beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.32,
+   "t": "2026-12-04T19:33:25+00:00",
+   "heard_text": "Es gibt keine spezifische staatliche Hilfe für steigende Krankenkassenprämien. Sie können jedoch prüfen, ob Sie Anspruch",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, keine Hilfe, aber Verbilligung? Was ist Unterschied?",
+   "stt": "äh keine hilfe aber verbilligung was ist unterschied",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:32+00:00",
+   "interrupted_cassie_after_words": 16
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Prämienverbilligung ist eine finanzielle Unterstützung vom Kanton, die Sie direkt auf Ihre Prämie angerechnet bekommen. Sie reduziert Ihre monatliche Prämie. Franchise und Selbstbehalt bleiben jedoch unverändert – Sie zahlen diese Kostenbeteiligung weiterhin selbst, wenn Sie medizinische Leistungen beanspruchen. Ob und wie viel Sie erhalten, hängt vom Kanton und Ihrem Einkommen ab. Prüfen Sie Ihren Anspruch auf priminfo.admin.ch oder bei Ihrer kantonalen Ausgleichskasse.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.78,
+   "t": "2026-12-04T19:33:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, für Kinder auch? [zum Kind:] Warte kurz! Ich wohne in Rorschach.",
+   "stt": "also äh für kinder auch warte kurz ich wohne in rorschach",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft",
+   "t": "2026-12-04T19:33:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Kinder gibt es ebenfalls Prämienverbilligungen vom Kanton St. Gallen. Diese reduzieren die monatliche Prämie direkt. Die Franchise und der Selbstbehalt bleiben jedoch bestehen – Sie zahlen diese Kostenbeteiligung weiterhin selbst, wenn Ihr Kind medizinische Leistungen benötigt. Der Antrag erfolgt über die kantonale Ausgleichskasse St. Gallen. Für eine persönliche Einschätzung Ihrer Situation und den genauen Antragsweg empfehle ich die Kundenberatung der CSS oder die kantonale Ausgleichskasse.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.39,
+   "t": "2026-12-04T19:33:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich für jedes Kind ein eigenes Formular machen?",
+   "stt": "ähm muss ich für jedes kind ein eigenes formular machen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für jedes Kind wird in der Regel ein eigener Antrag für die Prämienverbilligung gestellt. Jedes Kind hat eine eigene Versicherungspolice und somit einen eigenen Anspruch auf Verbilligung. Es empfiehlt sich, für jedes Kind die entsprechenden Einkommens- und Familienangaben einzureichen. Prüfen Sie die Details auf der Website der kantonalen Ausgleichskasse St. Gallen oder kontaktieren Sie diese direkt für die Antragsformulare.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.83,
+   "t": "2026-12-04T19:34:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh [Pause 3 s] aber die Kinder haben doch kein Einkommen. Meinen Sie mein Einkommen?",
+   "stt": "äh aber die kinder haben doch kein einkommen meinen sie mein einkommen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Für Kinder wird das Einkommen der Eltern berücksichtigt. Die Prämienverbilligung ist einkommensabhängig und wird anhand des steuerbaren Gesamteinkommens der Familie berechnet. Das heisst, Ihr Einkommen (und das Ihres Partners oder Ihrer Partnerin) ist massgeblich für den Anspruch Ihrer Kinder. Jedes Kind wird im Antrag berücksichtigt, aber die Berechnung erfolgt über Ihr Familieneinkommen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.26,
+   "t": "2026-12-04T19:34:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da. Haben Sie eine weitere Frage zu Franchise, Prämien oder der Antragstellung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.36,
+   "t": "2026-12-04T19:34:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, Kind hat Milch verschüttet. Wie finde ich die Stelle im Kanton?",
+   "stt": "ja äh kind hat milch verschüttet wie finde ich die stelle im kanton",
+   "pause_before_s": 0.0,
+   "noise": "Geschirr klappert",
+   "t": "2026-12-04T19:34:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Prämienverbilligung benötigen Sie keine Adresse einer Stelle im Kanton. Diese wird online über die kantonale Ausgleichskasse St. Gallen beantragt. Eine persönliche Beratung oder den Antrag finden Sie auf der offiziellen Website des Kantons St. Gallen unter „Prämienverbilligung“ oder direkt auf der Seite der kantonalen Ausgleichskasse. Möchten Sie wissen, wie Sie die Website finden oder wie der Antrag genau funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.41,
+   "t": "2026-12-04T19:34:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe kein Drucker. Geht das auch telefonisch?",
+   "stt": "ähm ich habe kein drucker geht das auch telefonisch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie können den Antrag auf Prämienverbilligung telefonisch stellen. Die kantonale Ausgleichskasse St. Gallen ist unter der Nummer 058 229 30 30 erreichbar. Sie benötigen dafür Ihre Steuerdaten sowie die Versichertennummern Ihrer Kinder. Alternativ können Sie den Antrag auch per Post einreichen oder über das Online-Portal des Kantons, falls Sie Zugang dazu haben. Die CSS kann den Antrag nicht für Sie übernehmen, da er beim Kanton liegt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.33,
+   "t": "2026-12-04T19:35:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich frage dort nach. Muss jetzt los, merci.",
+   "stt": "okay äh ich frage dort nach muss jetzt los merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:35:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Wenn Sie Fragen haben, sind die Mitarbeitenden der kantonalen Ausgleichskasse St. Gallen dort für Sie da. Viel Erfolg beim Antrag und einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.77,
+   "t": "2026-12-04T19:35:10+00:00"
+  }
+ ]
+}

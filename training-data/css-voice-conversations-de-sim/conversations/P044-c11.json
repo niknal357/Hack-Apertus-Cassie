@@ -1,0 +1,140 @@
+{
+ "conv_id": "P044-c11",
+ "persona_id": "P044",
+ "scenario": "André fragt bei Werkstattlärm nach der Abrechnung seiner Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:34:00+00:00",
+ "ended": "2026-12-04T19:36:15+00:00",
+ "labels": {
+  "szenario": "André fragt nach einer Beispielrechnung mit bereits verbrauchter Franchise und widerspricht einer falschen Rechnung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "laerm",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Nach korrekter Rechnung von 350 Eigenanteil nennt sie 750 statt 450 Versicherungsanteil und rechnet danach erneut widersprüchlich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:34:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich habe fünfhundert Franchise und eine Rechnung über achthundert. Wer zahlt?",
+   "stt": "äh ich habe 500 frankreich und eine rechnung über 100 wer zahlt",
+   "pause_before_s": 0.0,
+   "noise": "Bohrmaschine",
+   "t": "2026-12-04T19:34:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 100 und einer Franchise von CHF 500 zahlst du die CHF 100 selbst. Die Versicherung übernimmt nichts, weil die Rechnung unter deiner Franchise liegt. Quelle: BAG / CSS. Möchtest du wissen, wie die Kostenbeteiligung bei einer höheren Rechnung berechnet wird, oder hast du eine andere Frage zur Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.77,
+   "t": "2026-12-04T19:34:18+00:00",
+   "heard_text": "Bei einer Rechnung von CHF 100 und einer Franchise",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, achthundert, nicht hundert! Und fünfhundert sind noch offen.",
+   "stt": "nein äh 800 nicht 100 und 500 sind noch offen",
+   "pause_before_s": 0.0,
+   "noise": "Maschine",
+   "t": "2026-12-04T19:34:41+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 800 und einer Franchise von CHF 500 zahlst du zuerst die Franchise von CHF 500 selbst. Vom Rest von CHF 300 zahlst du 10 Prozent Selbstbehalt, also CHF 30. Die Versicherung übernimmt den Rest von CHF 270. Zusammen zahlst du CHF 530.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.95,
+   "t": "2026-12-04T19:34:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Franchise oder zu Ihrer Rechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.13,
+   "t": "2026-12-04T19:34:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, und wenn ich schon zweihundert Franchise bezahlt habe?",
+   "stt": "ja äh und wenn ich schon 200 frankreich bezahlt habe",
+   "pause_before_s": 0.0,
+   "noise": "Maschine läuft",
+   "t": "2026-12-04T19:35:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du dieses Jahr bereits CHF 200 Franchise bezahlt hast, verbleiben dir noch CHF 300 Franchise bis zum Jahreslimit von CHF 500. Von den CHF 800 Rechnung zahlst du zuerst die restlichen CHF 300 Franchise selbst. Vom Rest von CHF 500 zahlst du 10 Prozent Selbstbehalt, also CHF 50. Die Versicherung übernimmt CHF 750. Du zahlst insgesamt CHF 350.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.79,
+   "t": "2026-12-04T19:35:22+00:00",
+   "heard_text": "Wenn du dieses Jahr bereits CHF 200 Franchise",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Halt, äh, wenn ich dreihundertfünfzig zahle, bleiben doch vierhundertfünfzig für CSS?",
+   "stt": "halt äh wenn ich 350 zahle bleiben doch 450 für css",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:35:34+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du dieses Jahr bereits CHF 350 Franchise bezahlt hast, bleiben von der Rechnung von CHF 800 noch CHF 450 übrig. Davon zahlst du 10 Prozent Selbstbehalt, also CHF 45. Die CSS übernimmt den Rest von CHF 405. Du zahlst also insgesamt CHF 400 (CHF 350 Franchise plus CHF 45 Selbstbehalt).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.46,
+   "t": "2026-12-04T19:35:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, das stimmt hinten und vorne nicht. Ich frage die Kundenberatung. Tschüss.",
+   "stt": "äh das stimmt hinten und vorne nicht ich frage kunden beratung tschüss",
+   "pause_before_s": 0.0,
+   "noise": "Werkstatt",
+   "t": "2026-12-04T19:35:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf persönliche Daten oder Abrechnungen. Für eine Überprüfung Ihrer konkreten Situation wenden Sie sich bitte an die Kundenberatung der CSS oder Ihr Kundenportal myCSS. Ich bin hier, wenn Sie allgemeine Fragen haben. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.69,
+   "t": "2026-12-04T19:35:57+00:00"
+  }
+ ]
+}

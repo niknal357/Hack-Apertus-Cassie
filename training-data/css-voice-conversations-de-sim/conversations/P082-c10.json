@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:30:54+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:32:33+00:00",
+ "labels": {
+  "szenario": "Reto fragt nach dem Unfalleinschluss seines Klienten beim Beginn einer Stelle.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "pause",
+   "widerspruch",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet widersprüchlich, Unfalldeckung sei nicht ausschliessbar; verwechselt Arbeitgeber- und Krankenkassendeckung und erklärt Freizeitunfälle sowie Achtstundengrenze falsch. Verweist erst nach Nachfrage an Beratung."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -83,6 +100,71 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 5.76,
    "t": "2026-12-04T19:31:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, das klingt falsch. [Pause 3 s] Wo kann er die Deckung zuverlässig prüfen?",
+   "stt": "nein äh das klingt falsch wo kann er die deckung zuverlässig prüfen",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die zuverlässigsten Informationen finden Sie direkt bei Ihrer Krankenversicherung oder in Ihrer Versicherungspolice. Dort ist genau aufgeführt, welche Leistungen in der Grundversicherung enthalten sind. Zusätzlich können Sie auf der offiziellen Website priminfo.admin.ch die Prämien und Leistungen aller Versicherer vergleichen. Für eine persönliche Beratung und die Prüfung Ihrer konkreten Situation wenden Sie sich am besten an den Kundendienst Ihrer CSS oder eine CSS-Agentur in Ihrer Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.14,
+   "t": "2026-12-04T19:31:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie noch eine Frage zu Franchise, Prämien oder Leistungen? Ich helfe gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.9,
+   "t": "2026-12-04T19:32:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, wir klären den Arbeitgeberschutz und fragen die CSS bevor etwas geändert wird.",
+   "stt": "ja äh wir klären den arbeitgeberschutz und fragen die ces es bevor etwas geändert wird",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein guter Schritt. Die CSS kann Ihnen die genauen Bedingungen Ihrer Police erklären und prüfen, ob bei Ihrem Pensum oder Ihrem Arbeitsvertrag zusätzliche private Versicherungen sinnvoll sind. Wenden Sie sich direkt an den Kundendienst der CSS, zum Beispiel per Telefon oder über das Kundenportal myCSS. Dort erhalten Sie eine verbindliche Auskunft zu Ihrem konkreten Fall und den Möglichkeiten, die Deckung anzupassen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.56,
+   "t": "2026-12-04T19:32:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, danke. Auf Wiederhören.",
+   "stt": "gut äh danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Wiederhören und viel Erfolg beim Klären der Versicherungsdetails. Wenn Sie später noch Fragen haben, sind wir für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.06,
+   "t": "2026-12-04T19:32:22+00:00"
   }
  ]
 }

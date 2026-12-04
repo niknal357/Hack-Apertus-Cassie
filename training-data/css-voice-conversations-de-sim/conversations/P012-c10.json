@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:29:59+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:33:12+00:00",
+ "labels": {
+  "szenario": "Adrian erkundigt sich nach Prämienverbilligung in Zürich und Zahlungsproblemen.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "kinderlaerm",
+   "stt_wortfehler",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet ohne Absicherung separate Formulare für jedes Familienmitglied und formuliert widersprüchlich, ob die Verbilligung von der Prämie abgezogen wird; konkrete Antragsbedingungen sollten bei der SVA geprüft werden."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -116,6 +133,86 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.58,
    "t": "2026-12-04T19:31:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja sorry, Fläschchen. Äh also CSS zieht den Beitrag dann von der Rechnung ab?",
+   "stt": "ja sorry fläschchen äh also ces es zieht den beitrag dann von der rechnung ab",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft",
+   "t": "2026-12-04T19:31:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau so funktioniert es. Wenn Ihr Antrag bewilligt ist, überweist der Kanton Zürich den Beitrag direkt an die CSS. Die CSS zieht diesen Betrag von Ihrer Monatsprämie ab. Sie erhalten keinen separaten Auszahlungsbetrag, sondern zahlen einfach eine reduzierte Prämie.\n\nFalls Sie später eine Leistungsabrechnung von uns erhalten und unsicher sind, wie der Abzug berücksichtigt wurde, können Sie diese gerne einreichen. Ansonsten wenden Sie sich für Details zum Antragsstatus direkt an die zuständige Stelle des Kantons Zürich.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.33,
+   "t": "2026-12-04T19:31:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh gut. Muss ich die normale Prämie zahlen, solange der Antrag noch läuft?",
+   "stt": "äh gut muss ich die normale premiere zahlen solange der antrag noch läuft",
+   "pause_before_s": 0.0,
+   "noise": "Kind schreit",
+   "t": "2026-12-04T19:31:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Solange Ihr Antrag auf Prämienverbilligung noch nicht bewilligt ist, müssen Sie die volle Prämie an die CSS bezahlen. Der Abzug erfolgt erst rückwirkend, sobald der Kanton Zürich den Beitrag bewilligt und die CSS informiert hat.\n\nEs lohnt sich also, den Antrag so früh wie möglich einzureichen. Falls Sie Fragen zu Ihrer aktuellen Rechnung oder der Zahlung haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.05,
+   "t": "2026-12-04T19:32:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also rückwirkend, hm. Was wenn ich die volle Rechnung diesen Monat nicht schaffe?",
+   "stt": "also rückwirkend hm was wenn ich die volle rechnung diesen monat nicht schaffe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie die volle Prämie für diesen Monat nicht zahlen können, kontaktieren Sie bitte umgehend die CSS-Kundenberatung. Sie erreichen uns unter der Nummer, die auf Ihrer Prämienrechnung steht, oder über das Kundenportal myCSS.\n\nWir können gemeinsam eine Lösung finden, zum Beispiel eine Ratenzahlung vereinbaren, um eine Mahnung oder einen Zahlungsausstand zu vermeiden. Bitte zögern Sie nicht, denn je früher wir darüber sprechen, desto einfacher lässt sich eine passende Lösung finden.\n\nIch kann keine Zahlungsaufschübe gewähren, aber ich kann Ihnen den Kontakt und den Weg genau erklären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.71,
+   "t": "2026-12-04T19:32:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh ich rufe da an. [zum Kind:] Gleich! Ist eine Ratenzahlung garantiert?",
+   "stt": "okay ich rufe da an gleich ist eine ratenzahlung garantiert",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft laut",
+   "t": "2026-12-04T19:32:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Ratenzahlung kann in vielen Fällen vereinbart werden, aber sie ist nicht automatisch garantiert. Das hängt von Ihrer individuellen Situation und den Richtlinien der CSS ab.\n\nIch kann Ihnen den Kontakt zur Kundenberatung nicht ersetzen, aber ich kann Ihnen gerne die Telefonnummer nennen, die auf Ihrer letzten Prämienrechnung steht, oder den Link zum Kundenportal myCSS, wo Sie einen Zahlungsaufschub online beantragen können.\n\nBitte rufen Sie die CSS direkt an, um das Vorgehen zu besprechen. Ich bin hier, falls Sie nach dem Gespräch noch Fragen haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.39,
+   "t": "2026-12-04T19:32:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut äh ich frage dort und bei der SVA nach. Danke, tschüss.",
+   "stt": "gut äh ich frage dort und bei der sva nach danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Rufen Sie die CSS unter der Nummer auf Ihrer Prämienrechnung an und informieren Sie sich auch auf www.zh.ch/prämienverbilligung beim Kanton Zürich. Ich wünsche Ihnen viel Erfolg und Geduld beim Anruf.\n\nFalls Sie später noch Fragen zu Ihrer Versicherung haben, sind Sie hier bei mir willkommen. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.53,
+   "t": "2026-12-04T19:32:57+00:00"
   }
  ]
 }

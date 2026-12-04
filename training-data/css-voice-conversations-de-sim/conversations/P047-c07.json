@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:30:45+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:32:15+00:00",
+ "labels": {
+  "szenario": "Noah fragt nach Kosten einer verordneten Physiotherapie und dem Selbstbehalt für Jugendliche.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "pause",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Nennt zunächst Erwachsenenlimit, nimmt später ohne Prüfung Kinderfranchise null an und behauptet pauschal maximal 350 Franken; Antworten zu lang."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -82,7 +98,59 @@
    "tool_calls": [],
    "model": "apertus-v1-5-70b",
    "latency_s": 11.63,
-   "t": "2026-12-04T19:31:43+00:00"
+   "t": "2026-12-04T19:31:43+00:00",
+   "heard_text": "Es ist normal, dass du noch keine Rechnung hast, wenn die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Boah zu lang! Äh, wenn hundert Franken gedeckt sind, wie viel wäre zehn Prozent?",
+   "stt": "boah zu lang äh wenn hundert franken gedeckt sind wie viel wäre zehn prozent",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:48+00:00",
+   "interrupted_cassie_after_words": 11
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn der gedeckte Betrag CHF 100 beträgt, sind 10 Prozent davon CHF 10. Du würdest also CHF 10 als Selbstbehalt bezahlen, die restlichen CHF 90 übernimmt die Versicherung.\n\nBitte beachte: Dies ist ein Beispiel. Die tatsächliche Berechnung hängt von deiner gewählten Franchise und den bereits bezahlten Kosten im laufenden Jahr ab. Hast du deine Franchise gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.16,
+   "t": "2026-12-04T19:31:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt oder zur Physiotherapie?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.23,
+   "t": "2026-12-04T19:32:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, frage ich meinen Vater. Tschüss.",
+   "stt": "ja äh frage ich meinen vater tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss, melden Sie sich bei Fragen zur Krankenversicherung gerne wieder. Ich bin hier für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.8,
+   "t": "2026-12-04T19:32:08+00:00"
   }
  ]
 }

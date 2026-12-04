@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:29:59+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:33:12+00:00",
+ "labels": {
+  "szenario": "Adrian fragt wegen reduzierter Arbeitszeit nach Unfallversicherung und der Deckung seiner Kinder.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "kinderlaerm",
+   "stt_wortfehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verwechselt die Frage mit einem gemeldeten Unfall und behauptet falsch, die Arbeitgeber-Unfallversicherung decke niemals Freizeitunfälle; sagt zunächst alle Kinder hätten zwingend Franchise null."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -119,6 +135,86 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.75,
    "t": "2026-12-04T19:31:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja bin noch da, äh also Unfall beim Kind läuft über seine Grundversicherung?",
+   "stt": "ja bin noch da äh also unfall beim kind läuft über seine grundversicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Bei Unfällen oder Krankheiten Ihrer Kinder wird die Behandlung über die obligatorische Grundversicherung abgerechnet. Da Kinder bis 18 Jahre eine Franchise von CHF 0 haben, übernimmt die CSS die Kosten direkt, sobald die Franchise erreicht ist. Es gibt keine Deckungslücke wegen der Arbeitszeit des Elternteils. Haben Sie noch Fragen zur Franchise oder zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.69,
+   "t": "2026-12-04T19:31:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh Kinder können doch auch eine höhere Franchise haben, oder?",
+   "stt": "aber äh kinder können doch auch eine höhere frankreich haben oder",
+   "pause_before_s": 0.0,
+   "noise": "Kind schreit",
+   "t": "2026-12-04T19:31:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist möglich. Eltern können für ihre Kinder eine höhere Wahlfranchise wählen. Die CSS bietet für Kinder zum Beispiel Franchisen von CHF 100, CHF 200, CHF 300, CHF 400 und CHF 600 an. Je höher die Franchise, desto tiefer ist die monatliche Prämie, aber desto mehr tragen Sie selbst, wenn Ihr Kind medizinische Leistungen benötigt. Die Franchise gilt für ein Kalenderjahr. Möchten Sie wissen, wie sich das auf die Prämie auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.41,
+   "t": "2026-12-04T19:32:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh also null ist die ordentliche, nicht die einzige. Verstehe.",
+   "stt": "okay äh also null ist die ordentliche nicht die einzige verstehe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau, CHF 0 ist die ordentliche Franchise für Kinder. Sie ist nicht die einzige Option. Sie können eine höhere Wahlfranchise wählen, was die Prämie senkt, aber Ihren Anteil bei Arztkosten erhöht. Die CSS bietet für Kinder Stufen bis CHF 600 an. Welche Franchise für Sie passt, hängt von Ihrer Situation ab. Möchten Sie wissen, welche Faktoren bei der Wahl einer Franchise wichtig sind?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.68,
+   "t": "2026-12-04T19:32:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke. Äh ich prüfe beim Arbeitgeber ob ich die Unfall-Deckung wieder einschliessen muss.",
+   "stt": "nein danke äh ich prüfe beim arbeitgeber ob ich die unfall deckung wieder einschliessen muss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf Ihre Arbeitsverträge oder die Versicherung Ihres Arbeitgebers. Für Fragen zur Unfallversicherung am Arbeitsplatz wenden Sie sich bitte direkt an Ihre Personalstelle oder den Arbeitgeber. Ich helfe Ihnen gerne bei Fragen zur Krankenversicherung, zum Beispiel zur Franchise, zum Selbstbehalt oder zur Kostenbeteiligung bei Arztrechnungen. Haben Sie dazu noch eine Frage?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.61,
+   "t": "2026-12-04T19:32:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein äh ich kläre das auch mit CSS. Die Kleine schreit, tschüss.",
+   "stt": "nein äh ich kläre das auch mit ces es die kleine schreit tschüss",
+   "pause_before_s": 0.0,
+   "noise": "Baby schreit",
+   "t": "2026-12-04T19:32:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss! Wenn Sie später Fragen zur Krankenversicherung haben – zum Beispiel zu Franchise, Selbstbehalt, Prämien oder Abrechnungen – sind Sie bei mir richtig. Ich helfe gerne weiter. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.63,
+   "t": "2026-12-04T19:32:56+00:00"
   }
  ]
 }

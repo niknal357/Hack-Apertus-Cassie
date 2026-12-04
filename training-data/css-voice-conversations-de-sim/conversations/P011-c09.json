@@ -1,0 +1,199 @@
+{
+ "conv_id": "P011-c09",
+ "persona_id": "P011",
+ "scenario": "Umzug und Änderung der regionalen Prämie vor der Geburt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:31:47+00:00",
+ "ended": "2026-12-04T19:34:02+00:00",
+ "labels": {
+  "szenario": "Mara fragt vor einem Umzug nach regionaler Prämie und Hausarztmodell.",
+  "edge_cases": [
+   "unterbrechung",
+   "inline_pause",
+   "nachfragen"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt eine Prämienänderung erst zum Jahreswechsel und rät, den Umzug nicht sofort zu melden; widerspricht sich über automatische Adressänderung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:31:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wir ziehen vor der Geburt um. Ändert sich meine Prämie dann mitten im Jahr?",
+   "stt": "ähm wir ziehen vor der geburt um ändert sich meine prämie dann mitten im jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Prämie ändert sich in der Regel nicht mitten im Jahr wegen eines Umzugs. Sie hängt von Versicherer, Kanton, gewählter Franchise und Modell ab. Ein Umzug ändert weder Franchise noch Prämie, solange Sie bei derselben Versicherung bleiben. Falls Sie die Versicherung wechseln, gilt eine neue Prämie meist erst ab dem 1. Januar. Für Details zu Ihrer konkreten Situation kontaktieren Sie bitte Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.34,
+   "t": "2026-12-04T19:31:58+00:00",
+   "heard_text": "Eine Prämie ändert sich in der Regel nicht mitten im",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber ähm, ist die Prämie nicht je nach Wohnort unterschiedlich?",
+   "stt": "aber ähm ist die prämie nicht je nach wohnort unterschiedlich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:03+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Prämie hängt vom Wohnkanton und der Gemeinde ab. Jeder Kanton legt einen Prämienregionenplan fest, und die Versicherer passen ihre Prämien entsprechend an. Wenn Sie umziehen, wird Ihre Prämie meist ab dem nächsten Jahreswechsel angepasst. Für Details prüfen Sie priminfo.admin.ch oder fragen Sie Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.16,
+   "t": "2026-12-04T19:32:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, auch wenn ich im August in eine andere Prämienregion ziehe, erst im Januar?",
+   "stt": "ähm auch wenn ich im august in eine andere prämienregion ziehe erst im januar",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie im August umziehen, gilt für das laufende Jahr noch Ihre bisherige Prämie. Eine Anpassung erfolgt erst auf den Jahreswechsel, also ab dem 1. Januar. Für das neue Jahr zahlen Sie dann die Prämie der neuen Prämienregion. Fragen Sie bei Ihrer CSS-Agentur nach, falls Sie sicher gehen möchten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.33,
+   "t": "2026-12-04T19:32:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich dachte das sei schon ab dem Umzug. [Pause 3 s] Wo kann ich das überprüfen?",
+   "stt": "hm ich dachte das sei schon ab dem umzug wo kann ich das überprüfen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämie wird immer pro Kalenderjahr berechnet und wechselt in der Regel nur auf den Jahreswechsel (1. Januar). Der Umzug im August ändert daran nichts für das laufende Jahr. Prüfen Sie Ihre aktuelle Police oder loggen Sie sich bei myCSS ein. Für verbindliche Auskünfte zu Ihrer persönlichen Situation kontaktieren Sie bitte die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.71,
+   "t": "2026-12-04T19:32:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich denn die neue Adresse überhaupt sofort melden?",
+   "stt": "ähm muss ich denn die neue adresse überhaupt sofort melden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Prämie ist die Adresse irrelevant, solange das Kalenderjahr läuft. Sie müssen den Umzug nicht sofort melden. Sobald der Jahreswechsel kommt, wird Ihre Prämie automatisch anhand Ihrer neuen Adresse angepasst. Melden Sie den Umzug nur dann sofort, wenn Sie Ihre Korrespondenz ändern möchten oder administrative Schritte wie eine neue Versicherungskarte benötigen. Für Details prüfen Sie Ihre Police oder fragen Sie die CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.83,
+   "t": "2026-12-04T19:32:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber ähm, wie wissen die denn meine neue Adresse, wenn ich nichts melde?",
+   "stt": "aber ähm wie wissen die denn meine neue adresse wenn ich nichts melde",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Versicherung kennt Ihre aktuelle Adresse aus Ihrer Police und nutzt diese für die Prämienberechnung und die Korrespondenz. Sie ändert sich nicht automatisch, wenn Sie umziehen. Wenn Sie möchten, dass die CSS Ihre Post an die neue Adresse schickt oder administrative Änderungen vorgenommen werden, müssen Sie den Umzug selbst melden. Andernfalls bleibt alles beim Alten bis zum Jahreswechsel.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.31,
+   "t": "2026-12-04T19:32:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, ich melde es lieber. Geht das im myCSS?",
+   "stt": "okay ähm ich melde es lieber geht das im mycss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das geht. Im Kundenportal myCSS können Sie Ihre Adresse selbst aktualisieren. Loggen Sie sich ein, wählen Sie \"Meine Daten\" und ändern Sie die Adresse. Die Versicherung passt administrative Angaben dann entsprechend an. Für Fragen zur Prämie oder zum Versicherungsschutz wenden Sie sich an die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.95,
+   "t": "2026-12-04T19:33:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und mein Hausarztmodell, muss ich da wegen des Umzugs auch etwas prüfen?",
+   "stt": "ähm und mein hausarztmodell muss ich da wegen des umzugs auch etwas prüfen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für das Hausarztmodell ist die Adresse nicht entscheidend. Ob Sie einen neuen Hausarzt brauchen, hängt davon ab, wo Sie sich medizinisch versorgen wollen. Der Wechsel des Versicherungsmodells selbst ist unabhängig vom Umzug und muss bis zum 30. November für das nächste Jahr bei der CSS eingereicht werden. Prüfen Sie in myCSS, welches Modell Sie aktuell haben, und kontaktieren Sie die CSS-Agentur, wenn Sie wechseln möchten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.48,
+   "t": "2026-12-04T19:33:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, kann ich die bisherige Ärztin behalten, auch wenn ich weiter weg wohne?",
+   "stt": "ähm kann ich die bisherige ärztin behalten auch wenn ich weiter weg wohne",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist möglich. Für das Hausarztmodell ist die räumliche Nähe zur Ärztin nicht vorgeschrieben. Sie können Ihre bisherige Ärztin behalten, auch wenn Sie weiter weg ziehen. Wichtig ist, dass Sie sich weiterhin dort behandeln lassen können, wo es für Sie passt. Prüfen Sie aber in Ihrer Police, ob Ihr Modell das Hausarztmodell ist, und melden Sie Änderungen oder Fragen bei der CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.86,
+   "t": "2026-12-04T19:33:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut ähm, ich frage wegen beidem direkt bei der CSS nach. Merci.",
+   "stt": "gut ähm ich frage wegen beidem direkt bei der css nach merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Das ist der beste Weg für verbindliche Auskünfte zu Ihrer persönlichen Police und Ihrer Situation. Die CSS-Agentur kennt Ihre Daten und kann Ihnen genau sagen, wie sich ein Umzug auf Ihre Prämie und Ihr Versicherungsmodell auswirkt. Sie erreichen die Kundenberatung der CSS unter der Nummer, die auf Ihrer Versicherungskarte steht, oder per E-Mail über myCSS. Ich wünsche Ihnen eine gute Klärung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.4,
+   "t": "2026-12-04T19:33:56+00:00"
+  }
+ ]
+}

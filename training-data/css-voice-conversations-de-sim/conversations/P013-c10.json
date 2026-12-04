@@ -1,0 +1,152 @@
+{
+ "conv_id": "P013-c10",
+ "persona_id": "P013",
+ "scenario": "Kostenbeteiligung bei Medikamenten und höherem Selbstbehalt für Originalpräparate",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:34:23+00:00",
+ "ended": "2026-12-04T19:35:56+00:00",
+ "labels": {
+  "szenario": "Selin hinterfragt die Höhe und Anrechnung des erhöhten Selbstbehalts bei Medikamenten.",
+  "edge_cases": [
+   "stt_wortfehler",
+   "unterbrechung",
+   "inline_pause",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt 40 statt 30 Prozent erhöhten Selbstbehalt, schliesst Generika pauschal aus und behauptet fälschlich, der erhöhte Selbstbehalt zähle nicht zum Jahresmaximum."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:34:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich habe eine Frage zu Medikamenten. Wann zahle ich mehr Selbstbehalt für ein Original?",
+   "stt": "hm ich habe eine frage zu medikamenten wann zahle ich mehr selbst behalten für ein original",
+   "pause_before_s": 0.0,
+   "noise": "Pausenraum, Kaffeemaschine",
+   "t": "2026-12-04T19:34:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für ein Originalpräparat zahlst du den normalen Selbstbehalt von 10 Prozent auf den Betrag, der über deiner Franchise liegt – nur wenn es aus medizinischen Gründen verschrieben wird und kein gleichwertiges Generikum verfügbar ist. Sonst gilt der übliche Selbstbehalt von 10 Prozent. Für genaue Angaben zu deiner Police frage bitte deine CSS persönlich oder schau in dein myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.4,
+   "t": "2026-12-04T19:34:36+00:00",
+   "heard_text": "Für ein Originalpräparat zahlst du den normalen Selbstbehalt von 10 Prozent auf den Betrag, der über deiner Franchise liegt –",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, gibt es nicht dreissig Prozent bei manchen Präparaten?",
+   "stt": "moment äh gibt es nicht 30 prozent bei manchen präparaten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:42+00:00",
+   "interrupted_cassie_after_words": 20
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, für die meisten Medikamente gilt der Selbstbehalt von 10 Prozent auf den Betrag über der Franchise. Einen höheren Selbstbehalt von 40 Prozent gibt es nur bei bestimmten Arzneimitteln, die deutlich teurer sind als gleichwertige Generika mit demselben Wirkstoff. Das trifft nicht auf jedes Originalpräparat zu.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.31,
+   "t": "2026-12-04T19:34:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Vierzig? Äh, ich dachte dreissig seit Anfang 2024. Können Sie das prüfen?",
+   "stt": "vierzig ich dachte dreissig seit anfang 2024 können sie das prüfen",
+   "pause_before_s": 0.0,
+   "noise": "Kaffeemaschine zischt",
+   "t": "2026-12-04T19:34:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein Missverständnis. Der Selbstbehalt von 40 Prozent gilt nur für Arzneimittel, die deutlich teurer sind als gleichwertige Präparate mit demselben Wirkstoff (Originalpräparate gegenüber Generika). Das ist schon länger so geregelt, nicht erst seit Anfang 2024. Der allgemeine Selbstbehalt für die meisten Leistungen bleibt bei 10 Prozent auf den Betrag über der Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.12,
+   "t": "2026-12-04T19:35:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm. Gibt es auch bei einem Generikum diesen höheren Selbstbehalt?",
+   "stt": "hm gibt es auch bei einem generikum diesen höheren selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": "Kollegin redet im Hintergrund",
+   "t": "2026-12-04T19:35:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der erhöhte Selbstbehalt von 40 Prozent gilt nur für das teurere Originalpräparat, wenn ein gleichwertiges Generikum verfügbar ist. Für ein Generikum selbst zahlst du den normalen Selbstbehalt von 10 Prozent auf den Betrag, der über deiner Franchise liegt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.29,
+   "t": "2026-12-04T19:35:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Eben, das klingt zu pauschal. [Pause 3 s] Wer kann das für eine konkrete Packung sagen?",
+   "stt": "eben das klingt zu pauschal wer kann das für eine konkrete packung sagen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:35:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf deine persönlichen Versicherungsdaten, Rechnungen oder das aktuelle Medikamentenregister. Für eine konkrete Packung kann nur deine Krankenversicherung oder eine Apotheke verbindlich sagen, wie hoch der Selbstbehalt ist. Bitte kontaktiere deine CSS-Agentur oder nutze das Kundenportal myCSS für deine persönliche Abrechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.48,
+   "t": "2026-12-04T19:35:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und zählt ein erhöhter Selbstbehalt an das jährliche Maximum?",
+   "stt": "äh und zählt ein erhöhter selbst behalten an das jährliche maximum",
+   "pause_before_s": 0.0,
+   "noise": "Tasse klappert",
+   "t": "2026-12-04T19:35:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der erhöhte Selbstbehalt von 40 Prozent wird nicht an das jährliche Höchstlimit angerechnet. Das bedeutet: Er zählt zusätzlich zum normalen Selbstbehalt von 10 Prozent. Das jährliche Maximum für Erwachsene beträgt CHF 700 und für Kinder CHF 350. Sobald du diesen Betrag erreicht hast, übernimmt die Versicherung die restlichen Kosten der Grundversicherung für den Rest des Jahres vollständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.11,
+   "t": "2026-12-04T19:35:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, das prüfe ich bei der Apotheke und beim BAG. Merci.",
+   "stt": "hm das prüfe ich bei der apotheke und beim bag merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:35:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Die Apotheke und das Bundesamt für Gesundheit (BAG) sind die richtigen Anlaufstellen für solche Details. Wenn Sie später noch Fragen zur Franchise, zum Spitalbeitrag oder zur Prämienberechnung haben, helfe ich Ihnen gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.52,
+   "t": "2026-12-04T19:35:50+00:00"
+  }
+ ]
+}

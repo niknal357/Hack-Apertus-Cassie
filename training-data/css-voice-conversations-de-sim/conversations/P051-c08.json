@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:31:12+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:34:29+00:00",
+ "labels": {
+  "szenario": "Daniela fragt nach der Zuordnung einer Dezemberbehandlung und der Berechnung bei fast erreichter Franchise.",
+  "edge_cases": [
+   "off_topic",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verrechnet Zahlen mehrfach falsch und verneint Selbstbehalt auf den über der Franchise liegenden Anteil."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -51,6 +67,138 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.23,
    "t": "2026-12-04T19:31:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, also äh, auch wenn meine neue Franchise im Januar tiefer ist?",
+   "stt": "ah also äh auch wenn meine neue frankreich im januar tiefer ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine tiefere Franchise gilt erst ab dem 1. Januar des neuen Jahres. Leistungen aus dem alten Jahr werden nach den Regeln des alten Jahres abgerechnet, unabhängig davon, wann die Rechnung kommt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.43,
+   "t": "2026-12-04T19:31:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich hatte letztes Jahr 2400 von 2500 bezahlt. Rechnung ist 200.",
+   "stt": "ähm ich hatte letztes jahr 2400 von 2000 500 bezahlt rechnung ist 200",
+   "pause_before_s": 0.0,
+   "noise": "Auto fährt vorbei",
+   "t": "2026-12-04T19:32:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du im letzten Jahr bereits CHF 500 deiner Franchise von CHF 2000 bezahlt hast, musst du von den CHF 200 der neuen Rechnung nur noch CHF 150 bezahlen (den Rest übernimmt die Versicherung). Der Rest deiner Franchise ist bereits verbraucht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.83,
+   "t": "2026-12-04T19:32:15+00:00",
+   "heard_text": "Wenn du im letzten Jahr bereits CHF 500",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, 2400 schon bezahlt, Franchise 2500! Wie kommen Sie auf 150?",
+   "stt": "nein 2400 schon bezahlt franchise 2500 wie kommen sie auf 150",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:30+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keine Zahlen erhalten. Bitte sag mir genau: Welcher Betrag steht auf der neuen Rechnung? Dann kann ich dir erklären, wie sich Franchise und Selbstbehalt darauf auswirken.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.46,
+   "t": "2026-12-04T19:32:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Zweihundert Franken. [Pause 3 s] Äh, hundert fehlen bis zur Grenze.",
+   "stt": "200 franken äh 100 fehlen bis zur grenze",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2500 hast du bereits CHF 2400 selbst bezahlt. Von den restlichen CHF 100 auf der Rechnung trägst du also noch CHF 100 selbst. Die Versicherung übernimmt den Rest der Kosten, abzüglich allfälliger Spitalbeiträge.\n\nWillst du wissen, wie sich das auf den Selbstbehalt auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.98,
+   "t": "2026-12-04T19:32:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, zählt da nicht noch zehn Prozent auf die anderen hundert?",
+   "stt": "ja äh zählt da nicht noch 10 prozent auf die anderen 100",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die 10 Prozent Selbstbehalt werden erst auf den Betrag berechnet, der über der Franchise liegt.\n\nDa deine Franchise von CHF 2500 im laufenden Jahr bereits erreicht ist, zahlst du für jede weitere Rechnung noch 10 Prozent Selbstbehalt auf den Betrag, der über der Franchise liegt.\n\nBei deiner Rechnung von CHF 200 liegt der Betrag vollständig unter der Franchise. Du zahlst also nur die Franchise, die du noch offen hattest (CHF 100), und keinen zusätzlichen Selbstbehalt. Die Versicherung übernimmt nichts davon.\n\nHast du noch weitere Rechnungen im Jahr?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.05,
+   "t": "2026-12-04T19:33:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt oder zu Ihrer Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.55,
+   "t": "2026-12-04T19:33:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. Äh, das widerspricht sich doch. Wer prüft meine Rechnung richtig?",
+   "stt": "ja äh das widerspricht sich doch wer prüft meine rechnung richtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Versicherung prüft jede Rechnung nach den gesetzlichen Vorgaben des KVG und der KVV. Wenn du der Meinung bist, dass etwas nicht stimmt – zum Beispiel die Franchise falsch angerechnet wurde oder du bereits mehr bezahlt hast, als du müsstest – hast du das Recht, die Leistungsabrechnung zu hinterfragen.\n\nDu kannst die Abrechnung bei deiner CSS-Agentur oder im Kundenportal myCSS einsehen und Einspruch einlegen. Die CSS muss deine Einsprache prüfen und dir eine begründete Antwort geben.\n\nIch habe selbst keinen Zugriff auf deine persönlichen Daten oder deine Abrechnungen, um das zu prüfen. Möchtest du wissen, wie du Einspruch einlegen kannst, oder hast du eine konkrete Rechnung vorliegen, bei der ich dir die Berechnung anhand der Zahlen erklären kann?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.81,
+   "t": "2026-12-04T19:34:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh nein, ich rufe an. Das war jetzt zu viel. Tschüss.",
+   "stt": "äh nein ich rufe an das war jetzt zu viel tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss, und einen guten Tag noch. Wenn Sie Fragen zur Krankenversicherung haben, sind wir gerne für Sie da – rufen Sie uns einfach wieder an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.45,
+   "t": "2026-12-04T19:34:17+00:00"
   }
  ]
 }

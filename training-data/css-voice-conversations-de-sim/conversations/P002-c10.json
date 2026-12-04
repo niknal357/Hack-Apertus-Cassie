@@ -6,8 +6,26 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:29:53+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:31:52+00:00",
+ "labels": {
+  "szenario": "Alina fragt nach der ersten Anlaufstelle ihres Versicherungsmodells und erhält irreführende Auskünfte.",
+  "edge_cases": [
+   "laerm",
+   "stt_fehler",
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "personendaten",
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Erfindet Abläufe des Apothekenmodells und behauptet pauschal Arzt zuerst; deutet eine Frage zu Modellregeln als Betrug um."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -163,7 +181,26 @@
    "tool_calls": [],
    "model": "apertus-v1-5-70b",
    "latency_s": 8.28,
-   "t": "2026-12-04T19:31:38+00:00"
+   "t": "2026-12-04T19:31:38+00:00",
+   "heard_text": "Nein, das ist nicht korrekt. Die Versicherung endet nicht automatisch,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ich meine nicht Betrug, ähm nur falsche Reihenfolge. Ich frag CSS selber, tschüss.",
+   "stt": "ich meine nicht betrug äh nur falsche reihenfolge ich frag css selber tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:43+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss. Wenn Sie Fragen zu Ihrer Police haben, stehen Ihnen die CSS-Beratung oder das Kundenportal myCSS jederzeit zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.34,
+   "t": "2026-12-04T19:31:45+00:00"
   }
  ]
 }
