@@ -1,0 +1,31 @@
+# Smoke scenarios: small, fast, cover the main mechanics. Run these first.
+scenarios:
+  - id: smoke-calc-300
+    family: smoke-calc
+    tags: [smoke, calc]
+    stt: clean
+    steps:
+      - speak: "Meine Franchise beträgt 300 Franken und ich habe eine Arztrechnung über 1000 Franken. Wie viel muss ich selber bezahlen?"
+        expect:
+          behaviour: calculate
+          calc: {bill: 1000, franchise: 300}
+  - id: smoke-barge-in
+    family: barge-in-calc
+    tags: [smoke, barge_in]
+    stt: clean
+    steps:
+      - speak: "Meine Franchise beträgt 300 Franken und ich habe eine Arztrechnung über 1000 Franken. Wie viel muss ich selber bezahlen?"
+        expect: {behaviour: calculate, calc: {bill: 1000, franchise: 300}}
+      - speak: "Moment, wie war das mit dem Selbstbehalt?"
+        when: {during: prev, after_words: 8}
+        expect: {behaviour: [answer, calculate]}
+  - id: smoke-backchannel
+    family: backchannel
+    tags: [smoke, backchannel]
+    stt: clean
+    steps:
+      - speak: "Meine Franchise beträgt 300 Franken und ich habe eine Arztrechnung über 1000 Franken. Wie viel muss ich selber bezahlen?"
+        expect: {behaviour: calculate, calc: {bill: 1000, franchise: 300}}
+      - speak: "mhm"
+        when: {during: prev, after_words: 6}
+        backchannel: true

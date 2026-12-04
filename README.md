@@ -14,4 +14,24 @@ Our team's work on the **CSS challenge** at [Hack Apertus Basel](https://hackape
 | `hackathon/ideation/translation/` | Architecture decision for the translator (Astra + Neon proposals, synthesis). |
 | `experiments/arch-bench/` | **Architecture bench** (4 Dec): five voicebot architectures and medical-advice guard classifiers on Apertus 8B/70B, 63 shared test cases. Finding: one Apertus call that reads the question, then code for routing, maths and fixed replies (94 % pass on 70B); errors come from model-written steps, not code steps. Start at [`experiments/arch-bench/README.md`](experiments/arch-bench/README.md). |
 
+| `css_harness/` | **The voicebot harness** (the core): streaming transcripts in, checked sentences, cards, clarifying questions and handovers out. Apertus 70B reads the question; code routes, calculates and checks. Start at [`css_harness/README.md`](css_harness/README.md). |
+| `harness_lab/` | **Test lab for the harness**: simulated streaming speech-to-text (with real Whisper errors), a player that reports what the caller heard, interruptions and "mhm", logged-in profiles, gateway faults, a deterministic oracle, train / validation / held-out scenarios, timeline reports. Start at [`harness_lab/README.md`](harness_lab/README.md). |
+| `css_contract/` | The interface between harness and lab: event types, dependencies, hard rules ([`CONTRACT.md`](css_contract/CONTRACT.md)). |
+| `css_deps/`, `knowledge/` | Real implementations of the harness's dependencies (Keera/CSCS gateway client with failover, profiles, clock, trace) and 99 dated source cards. |
+
 Environment variables: `LLM_NAME`, `LLM_BASE_URL`, `LLM_API_KEY` (see `harness/README.md` for routes).
+
+## Harness and test lab
+
+The harness and its test lab live side by side on one branch and share one Python project (`pyproject.toml`, Python 3.12, [uv](https://docs.astral.sh/uv/)):
+
+```sh
+uv sync --group dev
+uv run --group dev pytest                                                   # unit tests of harness, deps and lab
+uv run python -m harness_lab conform --harness css_harness:create_session   # protocol + the 5 hard rules
+uv run python -m harness_lab run --harness css_harness:create_session       # train split (add --split validation / heldout)
+uv run python -m harness_lab run --harness css_harness:create_session --split validation --realtime --jobs 1   # latency
+uv run python -m harness_lab chat --harness css_harness:create_session      # talk to it as the caller
+```
+
+The gateway key is read from `LLM_API_KEY` (or `~/.config/swissai/`). Without a key, `--llm replay` reuses recorded model answers (see the lab README for `--llm` modes). Each run writes a report with a timeline per conversation to `lab-runs/`.

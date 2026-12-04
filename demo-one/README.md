@@ -60,12 +60,22 @@ On Windows with Git Bash, `bash backend/restart.sh` restarts the backend and wri
 
 ## Speech-to-text
 
-By default the backend runs the open Whisper model [`gcoli/whisper-large-v3-swiss-german-mit`](https://huggingface.co/gcoli/whisper-large-v3-swiss-german-mit) on this PC. It turns Swiss German speech into Standard German text; It also accepts French, Italian and English; spoken Italian and English have not been tested yet.
+The backend runs an open Whisper model locally (`backend/stt_local.py`). It turns Swiss German speech into Standard German text and also accepts French, Italian and English. Each utterance costs one encoder pass: the language comes from one decoder step on the same encoder output (kept to de/fr/it/en), then a greedy decode (beam 1, no VAD filter). Silence and noise give no text (level gate plus Whisper's no-speech rule).
 
-- **GPU:** an NVIDIA GPU with about 4.3 GB free memory, about 1.2 s per question. Without one it falls back to the CPU, which is slow. On Linux the pip CUDA libraries must be on `LD_LIBRARY_PATH` (see the faster-whisper README); only Windows was tested.
-- **First start:** downloads about 3 GB from Hugging Face. The server answers only after the model is loaded.
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `LOCAL_STT_MODEL` | `Flix-AI/flix-swissgerman-full` (Apache-2.0) | Hugging Face repo or local folder. `gcoli/whisper-large-v3-turbo-swiss-german-mit` is faster but turned 1000 into "einhausend" in our test |
+| `STT_BACKEND` | `mlx` on Apple Silicon, else `faster-whisper` | `mlx`: mlx-whisper on the Mac GPU (a plain Hugging Face checkpoint is converted once into `~/.cache/demo-one-stt/`). `faster-whisper`: NVIDIA GPU, else CPU (uses the repo's `ct2/` folder, or converts once with `transformers` + `torch`) |
+
+Measured on the shared M4 (16 GB, other jobs running), 2 to 5 s Piper dialect questions, warm: Flix on MLX 1.7 to 2.3 s per question, every amount right; gcoli turbo on MLX 1.3 to 2.1 s; gcoli turbo with transformers on MPS 1.7 to 2.1 s. `backend/bench_stt.py clip.wav …` measures it.
+
+- **First start:** downloads the model (3 GB for Flix). The server answers only after the model is loaded and warmed up.
 - **Cloud instead:** `STT=elevenlabs` sends the recorded audio to ElevenLabs (closed API, development only). It is never used unless you set it.
 - **Privacy:** either way the server writes no audio and no transcripts to disk or to the log. The routing line in the log (`plan {…}`) can contain amounts from the question.
+
+## Engines
+
+`ENGINE=harness` (or the DEV sheet, or `?engine=harness` in the address) answers with Samuel's `css_harness` through `backend/bridge.py`, in the caller's dialect (`DIALECT`, default `be`, or the dialect chips in the DEV sheet). `ENGINE=legacy` (default) is the engine described above. See [docs/protocol.md](docs/protocol.md#engines).
 
 ## Fixed replies and personal numbers
 

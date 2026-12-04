@@ -8,8 +8,9 @@ Two layers per user turn:
 Two modes (dev toggle in the UI):
   claude   - Claude Haiku (fast) + Claude Sonnet (deep)      [development only, closed]
   apertus  - Apertus v1.5 8B (fast) + Apertus v1.5 70B (deep) [the hackathon model]
-Speech-to-text runs locally with open weights: gcoli/whisper-large-v3-swiss-german-mit (MIT) on
-faster-whisper, Swiss German audio in, Standard German text out; loaded at server start (GPU, else CPU).
+Speech-to-text runs locally with open weights (stt_local.py): Flix-AI/flix-swissgerman-full (Apache-2.0) by default,
+Swiss German audio in, Standard German text out, one encoder pass per utterance; mlx-whisper on a Mac, faster-whisper
+elsewhere (GPU, else CPU). Loaded and warmed up at server start.
 STT=elevenlabs switches it to the ElevenLabs cloud API instead (explicit opt-in, e.g. without a GPU).
 Text-to-speech is still ElevenLabs (closed cloud API, development stand-in).
 Audio and transcripts are never written to disk or to the log.
@@ -18,19 +19,19 @@ from __future__ import annotations
 
 import asyncio
 import base64
-import glob
+import hashlib
 import io
 import json
 import os
 import re
-import site
 import threading
 import time
 import wave
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from datetime import date
 from pathlib import Path
-from typing import AsyncIterator
+from typing import AsyncIterator, Awaitable, Callable, Protocol
 
 import anthropic
 import httpx
@@ -38,6 +39,7 @@ import numpy as np
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
 
+import stt_local
 from calc_speech import calc_sentences, compare_sentences, year_so_far
 from privacy import NOTICE, redact
 from replies import (ALARM_SYSTEM, EMERGENCY, NO_LEVEL, OPEN_PART, change_reply, deadlines, emergency, no_recommendation, open_part, open_part_unknown,
@@ -62,7 +64,6 @@ ELEVEN_VOICE = os.environ.get("ELEVENLABS_VOICE_ID", "rf6om1hG105SScFBBLVW")
 TTS_MODEL = os.environ.get("ELEVENLABS_TTS_MODEL", "eleven_flash_v2_5")
 STT_MODEL = os.environ.get("ELEVENLABS_STT_MODEL", "scribe_v1")
 STT = os.environ.get("STT", "").strip().lower()  # "elevenlabs" = cloud STT (opt-in); anything else = local Whisper
-LOCAL_STT = "gcoli/whisper-large-v3-swiss-german-mit"
 TTS_SPEED = min(1.2, max(0.7, float(os.environ.get("TTS_SPEED", "1.2"))))  # ElevenLabs allows 0.7 to 1.2
 LLM_BASE_URL = os.environ.get("LLM_BASE_URL", "http://127.0.0.1:18173/v1").rstrip("/")
 LLM_API_KEY = os.environ.get("LLM_API_KEY", "local")
@@ -529,35 +530,21 @@ LANGS = ("de", "fr", "it", "en")  # the languages the app answers in
 # French only: on the 10 CSS clips they fix "quote-part" (heard as "clôture de part"). A German list fixed nothing
 # and turned "ich rufe an" into "ich lüge an". An initial_prompt made the model drop a spoken sentence.
 HOTWORDS = {"fr": "franchise quote-part facture médecin assurance prime"}
-whisper: tuple | None = None  # (WhisperModel, device), loaded at startup in local mode
-whisper_lock = threading.Lock()  # one transcription at a time: a cancelled turn's thread keeps running
+STT_BACKEND = os.environ.get("STT_BACKEND", "").strip().lower() or stt_local.default_backend()  # mlx | faster-whisper
+LOCAL_STT = os.environ.get("LOCAL_STT_MODEL", "").strip() or stt_local.DEFAULT_MODEL
+whisper = None  # the loaded stt_local backend (local mode only), set at startup
+# One worker thread for every STT call: one transcription at a time (a cancelled turn's job cannot be stopped,
+# it checks `dropped` between steps), and MLX wants its arrays used on the thread that made them.
+STT_POOL = ThreadPoolExecutor(1, thread_name_prefix="stt")
 
 
-def load_whisper() -> tuple:
-    if os.name == "nt":  # CUDA DLLs come as pip packages (nvidia-cublas-cu12, nvidia-cudnn-cu12)
-        for sp in site.getsitepackages():
-            for d in glob.glob(os.path.join(sp, "nvidia", "*", "bin")):
-                os.environ["PATH"] = d + os.pathsep + os.environ["PATH"]
-                os.add_dll_directory(d)
-    from faster_whisper import WhisperModel
-    from huggingface_hub import snapshot_download
-    path = os.path.join(snapshot_download(LOCAL_STT, allow_patterns=["ct2/*"]), "ct2")
-    errors = []
-    for device, compute in (("cuda", "int8_float16"), ("cpu", "int8")):
-        try:
-            t0 = time.time()
-            model = WhisperModel(path, device=device, compute_type=compute)
-            # warm-up runs encoder and decoder, so missing CUDA DLLs fail here and not on the first question
-            list(model.transcribe(np.random.default_rng(0).normal(0, 0.1, 16000).astype(np.float32), language="de")[0])
-            print(f"STT: {LOCAL_STT} on {device} ({compute}), ready in {time.time() - t0:.1f}s")
-            if device == "cpu":
-                print("STT WARNING: running on CPU, transcription will be slow (several seconds per question).")
-            return model, device
-        except Exception as e:
-            errors.append(f"{device}: {e!r}"[:300])
-            print(f"STT: loading on {device} failed: {errors[-1]}")
-    raise RuntimeError(f"Local speech-to-text {LOCAL_STT} could not be loaded ({'; '.join(errors)}). "
-                       "Fix the cause above, or start with STT=elevenlabs to use the ElevenLabs cloud API instead (explicit opt-in).")
+def load_whisper():
+    try:
+        return stt_local.load(STT_BACKEND, LOCAL_STT)
+    except Exception as e:
+        raise RuntimeError(f"Local speech-to-text {LOCAL_STT} ({STT_BACKEND}) could not be loaded ({e!r:.400}). "
+                           "Fix the cause above, set STT_BACKEND / LOCAL_STT_MODEL, or start with STT=elevenlabs "
+                           "to use the ElevenLabs cloud API instead (explicit opt-in).") from e
 
 
 def decode_wav(audio: bytes) -> np.ndarray:
@@ -584,30 +571,46 @@ def pick_lang(probs) -> str:
     return best if p.get(best, 0.0) >= 0.5 else "de"
 
 
-def transcribe(x: np.ndarray, dropped: threading.Event) -> tuple[str, str]:
-    while not whisper_lock.acquire(timeout=0.05):
-        if dropped.is_set():
-            return "", ""
-    try:
-        if dropped.is_set() or len(x) < 1600:
-            return "", ""
-        t0, model = time.time(), whisper[0]
-        _, _, probs = model.detect_language(x)
-        lang = pick_lang(probs)
-        if dropped.is_set():
-            return "", ""
-        segs, _ = model.transcribe(x, language=lang, beam_size=5, condition_on_previous_text=False, vad_filter=True,
-                                   hotwords=HOTWORDS.get(lang))
-        parts = []
-        for s in segs:  # a lazy generator: each step decodes
-            if dropped.is_set():
-                return "", ""
-            parts.append(s.text.strip())
-        print(f"stt: {lang} p={dict(probs).get(lang, 0):.2f}, {len(x) / 16000:.1f}s audio in {time.time() - t0:.2f}s")
-        text = " ".join(p for p in parts if p)
-        return text, lang if text else ""  # silence or noise must not change the conversation's language
-    finally:
-        whisper_lock.release()
+def split_long(x: np.ndarray, max_s: float = 28.0, min_s: float = 18.0) -> list[np.ndarray]:
+    """Audio longer than Whisper's 30 s window, cut into pieces of at most `max_s`, each cut at the quietest
+    100 ms between `min_s` and `max_s` (a pause between words if there is one)."""
+    sr, out, start = 16000, [], 0
+    frame = sr // 10
+    while len(x) - start > max_s * sr:
+        lo, hi = start + int(min_s * sr), start + int(max_s * sr)
+        seg = x[lo:hi]
+        n = len(seg) // frame
+        rms = np.sqrt(np.mean(seg[: n * frame].reshape(n, frame) ** 2, axis=1))
+        cut = lo + int(np.argmin(rms)) * frame + frame // 2
+        out.append(x[start:cut])
+        start = cut
+    out.append(x[start:])
+    return out
+
+
+def transcribe(x: np.ndarray, dropped: threading.Event, force_lang: str | None = None) -> tuple[str, str]:
+    """One encoder pass, language restricted by pick_lang, greedy decode (see stt_local). Runs on STT_POOL.
+    `force_lang`: decode in this language (the rest of an utterance whose first part was already transcribed).
+    Audio longer than 30 s is decoded in pieces (split_long), so no part of it is dropped."""
+    if dropped.is_set() or len(x) < 1600 or stt_local.is_silence(x) or not stt_local.has_speech(x):
+        return "", ""  # silence or noise: nothing to decode, and nothing for Whisper to invent
+    if len(x) > stt_local.N_SAMPLES:
+        texts, lang = [], force_lang
+        for piece in split_long(x):
+            text, piece_lang = transcribe(piece, dropped, lang)
+            if text:
+                texts.append(text)
+                lang = lang or piece_lang
+        return " ".join(texts), (lang or "")
+    pick = (lambda probs: force_lang) if force_lang else pick_lang
+    r = whisper.run(x, pick, HOTWORDS, dropped)  # at most 30 s here (longer audio is split above)
+    if r is None:  # dropped while running
+        return "", ""
+    print(f"stt: {r.lang} p={r.probs.get(r.lang, 0):.2f}, {len(x) / 16000:.1f}s audio in {r.seconds:.2f}s"
+          f" (no-speech {r.no_speech_prob:.2f})")
+    if stt_local.no_speech(r.no_speech_prob, r.avg_logprob, r.text):
+        return "", ""  # silence or noise must not change the conversation's language
+    return r.text, r.lang
 
 
 async def stt(audio: bytes, mime: str) -> tuple[str, str]:
@@ -618,10 +621,82 @@ async def stt(audio: bytes, mime: str) -> tuple[str, str]:
     x = decode_wav(audio)
     dropped = threading.Event()
     try:
-        return await asyncio.to_thread(transcribe, x, dropped)
+        return await asyncio.get_running_loop().run_in_executor(STT_POOL, transcribe, x, dropped)
     except asyncio.CancelledError:
         dropped.set()  # the thread cannot be stopped: tell it to give up
         raise
+
+
+_STT_DEFAULT = stt  # tests replace main.stt with a fake; the piecewise path below is used only with the real one
+
+
+class IncrementalSTT:
+    """Transcribes one turn piece by piece, so that after the caller's last word only the last piece is left.
+
+    The browser sends a snapshot (`audio`, final: false) at every pause of 300 ms, always with the whole utterance
+    so far. A snapshot therefore ends in the caller's silence and is a clean place to cut: its text is kept, and the
+    next snapshot or the final audio of the same turn decodes only the audio after it (same language), then the
+    texts are joined. Before, every snapshot was decoded from the start: 3.2 to 4.6 s for a 10 to 18 s question on
+    the M4 (Flix model, 0.25 s per second of audio), all of it after the caller had stopped.
+
+    A snapshot's transcription keeps running when the caller goes on (`resume`) or newer audio arrives, so that its
+    text is ready for the next piece; only a new turn, `reset` or the end of the connection drops it. A prefix is
+    reused only if its samples are identical (a digest check): if the browser trimmed the start (echo guard), the
+    whole utterance is decoded as before.
+    """
+
+    MIN_TAIL = 1600  # 0.1 s; a shorter rest is not decoded
+
+    def __init__(self, run: Callable[..., tuple[str, str]], pool: ThreadPoolExecutor):
+        self.run, self.pool = run, pool
+        self.done: tuple[int, int, bytes, str, str] | None = None  # (turn, samples, digest, text, lang) of the last snapshot
+        self.job: tuple[int, asyncio.Future, threading.Event] | None = None  # the transcription running now
+        self.reused_s = 0.0  # seconds of audio not decoded again in the last call (for tests and the log)
+
+    @staticmethod
+    def digest(x: np.ndarray) -> bytes:
+        return hashlib.blake2b(x.tobytes(), digest_size=16).digest()
+
+    def drop(self) -> None:
+        if self.job:
+            self.job[2].set()
+        self.job, self.done = None, None
+
+    async def transcribe(self, turn: int, x: np.ndarray, snapshot: bool) -> tuple[str, str]:
+        job = self.job
+        if job and job[0] != turn:
+            job[2].set()  # an older turn's transcription: nobody needs it any more
+            self.job = job = None
+        if self.done and self.done[0] != turn:
+            self.done = None
+        if job and not job[1].done():
+            try:
+                await asyncio.shield(job[1])  # the previous snapshot of this turn: its text becomes the prefix
+            except Exception:
+                pass
+        dropped = threading.Event()
+        fut = asyncio.ensure_future(self._compute(turn, x, snapshot, dropped))
+        self.job = (turn, fut, dropped)
+        return await asyncio.shield(fut)  # a cancelled caller leaves the transcription running
+
+    async def _compute(self, turn: int, x: np.ndarray, snapshot: bool, dropped: threading.Event) -> tuple[str, str]:
+        loop = asyncio.get_running_loop()
+        d, self.reused_s = self.done, 0.0
+        if d and d[0] == turn and d[1] <= len(x) and self.digest(x[: d[1]]) == d[2]:
+            tail, (_, n, _, head, head_lang) = x[d[1]:], d
+            rest, rest_lang = ("", "")
+            if len(tail) >= self.MIN_TAIL:
+                rest, rest_lang = await loop.run_in_executor(self.pool, self.run, tail, dropped, head_lang or None)
+            text, lang = f"{head} {rest}".strip(), head_lang or rest_lang
+            self.reused_s = n / 16000
+            print(f"stt: reused {n / 16000:.1f}s already transcribed, decoded {len(tail) / 16000:.1f}s")
+        else:
+            text, lang = await loop.run_in_executor(self.pool, self.run, x, dropped, None)
+        if dropped.is_set():
+            return "", ""
+        if snapshot:
+            self.done = (turn, len(x), self.digest(x), text, lang)
+        return text, lang
 
 
 async def stt_elevenlabs(audio: bytes, mime: str) -> tuple[str, str]:
@@ -717,19 +792,86 @@ SENT_END = re.compile(r"(?<=[.!?…])\s+")
 
 
 # ---------------------------------------------------------------- one conversation
+class Engine(Protocol):
+    """What ws_endpoint calls. Two implementations: Session below (legacy: 8B phrase + 70B answer in Standard German,
+    ElevenLabs voice) and bridge.HarnessEngine (css_harness + dialect voice, written by worker C).
+    An engine sends its messages with the `send(**msg)` it was given. See docs/protocol.md."""
+
+    async def start(self) -> None: ...  # after config: warm models/gateway, send `fillers`
+    async def on_transcript(self, turn: int, text: str, lang: str, final: bool) -> None: ...
+    async def on_commit(self, turn: int) -> None: ...  # the last speculative transcript is final
+    async def on_resume(self, turn: int) -> None: ...  # the caller spoke again after a snapshot
+    async def on_text(self, turn: int, text: str) -> None: ...  # typed question (DEV sheet, tests)
+    async def on_interrupt(self, msg: dict) -> None: ...
+    async def reset(self) -> None: ...
+    async def close(self) -> None: ...
+
+
 class Session:
-    def __init__(self, ws: WebSocket):
-        self.ws = ws
+    """The legacy engine. Speculative snapshots (`final: false`) are only stored; nothing runs before commit."""
+    name = "legacy"
+    sends_transcript = True  # run_turn sends the redacted transcript itself
+
+    def __init__(self, send):
+        """send: an async `send(**msg)`, or (older tests) a WebSocket-like object with `send_text`."""
+        if hasattr(send, "send_text"):
+            self.ws, ws_lock = send, asyncio.Lock()
+
+            async def send(**msg) -> None:
+                async with ws_lock:
+                    await self.ws.send_text(json.dumps(msg, ensure_ascii=False))
+        self._send: Callable[..., Awaitable[None]] = send
         self.mode = "claude" if claude else "apertus"
         self.history: list[dict] = []
         self.task: asyncio.Task | None = None
         self.lang = ""
-        self.lock = asyncio.Lock()
         self.turn_index: dict[int, int] = {}  # client turn number -> index of its assistant entry in history
         self.last_action = ""
         self.acks: list[str] = []  # instant phrases already said, so they are not repeated
         self.removed = False  # the last turn contained a personal number, which was removed
         self.cut: dict | None = None  # set when the customer cut the last answer off; used once by the next answer
+        self.snapshot: tuple[int, str, str] | None = None  # (turn, text, lang) of the last speculative transcript
+
+    # ---- engine interface (see Engine)
+    async def start(self) -> None:
+        pass  # no dialect fillers: this engine speaks Standard German and has its own instant phrase
+
+    async def on_transcript(self, turn: int, text: str, lang: str, final: bool) -> None:
+        if not final:
+            self.snapshot = (turn, text, lang)
+            return
+        self.snapshot = None
+        await self.cancel()
+        self.task = asyncio.create_task(self.run_turn(turn, text, lang))
+
+    async def on_commit(self, turn: int) -> None:
+        snap, self.snapshot = self.snapshot, None
+        if snap and snap[0] == turn:
+            await self.cancel()
+            self.task = asyncio.create_task(self.run_turn(turn, snap[1], snap[2]))
+        else:  # no snapshot of this turn (it was empty or superseded): nothing to answer
+            await self.send(type="done", turn=turn)
+
+    async def on_resume(self, turn: int) -> None:
+        if self.snapshot and self.snapshot[0] == turn:
+            self.snapshot = None
+
+    async def on_text(self, turn: int, text: str) -> None:
+        self.snapshot = None
+        await self.cancel()
+        self.task = asyncio.create_task(self.run_turn(turn, text, None))
+
+    async def on_interrupt(self, msg: dict) -> None:
+        await self.cancel()
+        self.note_interrupt(msg)
+
+    async def reset(self) -> None:
+        await self.cancel()
+        self.history, self.lang, self.turn_index, self.cut, self.acks, self.removed, self.last_action = [], "", {}, None, [], False, ""
+        self.snapshot = None
+
+    async def close(self) -> None:
+        await self.cancel()
 
     def note_interrupt(self, msg: dict) -> None:
         """The phone reports which words had been played when the customer cut in.
@@ -749,8 +891,7 @@ class Session:
         print(f"[turn {turn}] cut after {self.cut['ms']} ms, heard {len(heard_words)} of {len(full_words)} words")
 
     async def send(self, **msg) -> None:
-        async with self.lock:
-            await self.ws.send_text(json.dumps(msg, ensure_ascii=False))
+        await self._send(**msg)
 
     async def cancel(self) -> None:
         t, self.task = self.task, None
@@ -767,8 +908,8 @@ class Session:
     # ---- layer 1: instant, kind
     async def fast_layer(self, turn: int, text: str, out: dict) -> None:
         if self.removed:  # fixed words, not the model's: say at once that the number was not wanted
-            out["fast"] = said = NOTICE.get(self.lang, NOTICE["de"])[1]
-            await self.send(type="say", turn=turn, layer="fast", seq=0, text=said, audio=await tts(said, self.lang))
+            said = NOTICE.get(self.lang, NOTICE["de"])[1]
+            await self.say_fast(turn, said, out)
             return
         try:
             lang_hint = f" Reply in {LANG_NAME.get(self.lang, 'the language of the customer')} only."
@@ -795,18 +936,33 @@ class Session:
             said = fresh  # small models repeat their favourite filler: take the next unused one instead
         if said:
             self.acks.append(said)
-            out["fast"] = said
-            await self.send(type="say", turn=turn, layer="fast", seq=0, text=said, audio=await tts(said, self.lang))
+            await self.say_fast(turn, said, out)
 
-    async def say_fixed(self, turn: int, sentences: list[str], lang: str, out: dict) -> None:
+    async def say_fast(self, turn: int, said: str, out: dict) -> None:
+        """The instant phrase, unless the answer is already speaking (the deep layer no longer waits for it)."""
+        audio = await tts(said, self.lang)
+        if out.get("deep_spoken"):
+            return  # too late: a thinking phrase after the first answer sentence would sound wrong
+        out["fast"] = said
+        await self.send(type="say", turn=turn, layer="fast", seq=0, text=said, mime="audio/mpeg", audio=audio)
+
+    @staticmethod
+    async def before_deep_say(out: dict, fast_task: asyncio.Task | None) -> None:
+        """Before the first answer sentence: give an instant phrase that is almost ready 0.3 s, then close the door."""
+        if not out.get("deep_spoken") and fast_task and not fast_task.done():
+            await asyncio.wait({fast_task}, timeout=0.3)
+        out["deep_spoken"] = True
+
+    async def say_fixed(self, turn: int, sentences: list[str], lang: str, out: dict, fast_task: asyncio.Task | None = None) -> None:
         """Speak finished sentences, no model involved: for what must be exactly right."""
         self.cut = None
         audio = [asyncio.create_task(tts(s, lang)) for s in sentences]
         try:
             for seq, (sentence, task) in enumerate(zip(sentences, audio), 1):
                 voice = await task
+                await self.before_deep_say(out, fast_task)
                 out["deep"] = (out.get("deep", "") + " " + sentence).strip()
-                await self.send(type="say", turn=turn, layer="deep", seq=seq, text=sentence, audio=voice)
+                await self.send(type="say", turn=turn, layer="deep", seq=seq, text=sentence, mime="audio/mpeg", audio=voice)
         finally:
             for task in audio:
                 task.cancel()
@@ -917,13 +1073,11 @@ class Session:
             await self.send(type="status", turn=turn, step="search", text=t["s_search"])
             if action == "calculate":
                 action = "clarify"
-        try:
-            await asyncio.wait_for(asyncio.shield(fast_task), 4)
-        except Exception:
-            pass
+        # No wait for the instant phrase here (it cost 0.3-1.4 s): the 70B starts at once, and before_deep_say keeps the
+        # order (phrase first, or no phrase at all if the answer is faster).
         if calc or action == "compare":  # a model that retells the result recomputes it or swaps the franchises
             sentences = calc_sentences(calc, plan, lang, lea, visual_ask) if calc else compare_sentences(cmp, lang)
-            await self.say_fixed(turn, sentences, lang, out)
+            await self.say_fixed(turn, sentences, lang, out, fast_task)
             print(f"[turn {turn}] deep done in {time.time() - t0:.1f}s")
             return
         fixed = None
@@ -934,7 +1088,7 @@ class Session:
         elif action == "recommendation" and (COMPARE_SUBJECT.search(text) or was_compare):  # the model said a low franchise means a low premium
             fixed = compare_sentences(cmp, lang) if before == "recommendation" else no_recommendation(date.today(), lang)
         if fixed:
-            await self.say_fixed(turn, fixed, lang, out)
+            await self.say_fixed(turn, fixed, lang, out, fast_task)
             return
         # The synthetic sample bill is only context when the customer talks about it; otherwise a
         # model may mistake it for the customer's own bill.
@@ -944,8 +1098,9 @@ class Session:
                    f"TODAY (authoritative, computed in code; overrides every date in SOURCES): {dates}\n\n"
                    f"ACTION: {action}\nANSWER LANGUAGE: {LANG_NAME[lang]} (write everything in this language)\n")
         speak_system = (PERSONA + "\n" + context +
-                        f"\nYou are SPEAKING on the phone. Your colleague already said to the customer: \"{out.get('fast', '')}\". "
-                        "Continue directly from there, do not greet, do not repeat it. "
+                        "\nYou are SPEAKING on the phone. A colleague may already be saying a short thinking phrase to the customer "
+                        "(like 'Moment, da muss ich kurz überlegen.'). Continue directly as if after it: do not greet, do not add a "
+                        "thinking phrase of your own. "
                         "Give the answer in 2 to 3 short spoken sentences, 50 words at most in total: people listen, they cannot skim. No lists, no markdown, no symbols or abbreviations: "
                         "write amounts as '370 Franken', percent as 'Prozent'. Always name the source (BAG or CSS) once in passing, for example 'gemäss BAG', phrased in the answer language. "
                         "End with a short check-back or an offer only if natural. "
@@ -978,7 +1133,9 @@ class Session:
             seq = 1
             while (item := await queue.get()) is not None:
                 sentence, audio_task = item
-                await self.send(type="say", turn=turn, layer="deep", seq=seq, text=sentence, audio=await audio_task)
+                audio = await audio_task
+                await self.before_deep_say(out, fast_task)
+                await self.send(type="say", turn=turn, layer="deep", seq=seq, text=sentence, mime="audio/mpeg", audio=audio)
                 seq += 1
 
         emit_task = asyncio.create_task(emitter())
@@ -1023,12 +1180,11 @@ class Session:
         except Exception as e:
             print("ui cards failed:", repr(e)[:200])
 
-    async def run_turn(self, turn: int, text: str | None, audio: str | None, mime: str) -> None:
+    async def run_turn(self, turn: int, text: str | None, lang: str | None = None, _old_mime: str = "") -> None:
+        """lang None = a typed question (language guessed from the words); "" = STT heard nothing clear."""
         out: dict = {}
         try:
-            if audio is not None:
-                await self.send(type="status", turn=turn, step="listen", text=tr(self.lang)["s_listen"])
-                text, lang = await stt(base64.b64decode(audio, validate=True), mime)  # bad base64 ends in the error message below
+            if lang is not None:
                 self.lang = lang or self.lang
             else:
                 self.lang = guess_lang(text or "")
@@ -1077,7 +1233,7 @@ class Session:
 async def lifespan(_app: FastAPI):
     global whisper
     if STT != "elevenlabs":  # at startup, not at import, so `import main` stays cheap
-        whisper = load_whisper()
+        whisper = await asyncio.get_running_loop().run_in_executor(STT_POOL, load_whisper)  # loads and warms up
     yield
 
 
@@ -1085,7 +1241,9 @@ app = FastAPI(title="demo-one voice backend", lifespan=lifespan)
 
 
 def stt_name() -> str:  # the page shows it: it starts with "ElevenLabs" only when audio goes to that cloud
-    return f"ElevenLabs {STT_MODEL}" if STT == "elevenlabs" else f"faster-whisper {LOCAL_STT} (local, {whisper[1]})"
+    if STT == "elevenlabs":
+        return f"ElevenLabs {STT_MODEL}"
+    return f"{whisper.name} {LOCAL_STT} (local, {whisper.device})" if whisper else f"{STT_BACKEND} {LOCAL_STT} (not loaded)"
 
 
 @app.get("/api/health")
@@ -1093,39 +1251,225 @@ async def health() -> dict:
     return {"status": "ok", "models": MODELS, "claude": bool(claude), "apertus_base": LLM_BASE_URL, "stt": stt_name()}
 
 
+ENGINES = ("legacy", "harness")
+DEFAULT_ENGINE = os.environ.get("ENGINE", "legacy").strip().lower()
+DIALECTS = ("ag", "be", "bs", "gr", "lu", "sg", "vs", "zh")
+DEFAULT_DIALECT = os.environ.get("DIALECT", "be").strip().lower()
+# The caller has paused but probably goes on: "und", "aber", "äh", a number at the end ("die Rechnung ist 300 ...").
+GOES_ON = re.compile(r"(\b(und|aber|oder|also|dass|wenn|weil|ob|mit|von|für|plus|äh|ähm|eh|hm|et|mais|ou|euh|e|ma|o|and|but|or|uh|um)|\d|,)\W*$", re.I)
+
+
+def hold_ms(text: str) -> int:
+    """Suggested commit hold after a snapshot's transcript (protocol `endpoint`): short after a finished question,
+    long when the sentence seems to go on. The browser uses 550 ms without it."""
+    t = text.strip()
+    if not t or GOES_ON.search(t):
+        return 900
+    if t.endswith("?") or (t.endswith(".") and len(t.split()) >= 5):
+        return 400
+    return 550
+
+
+def make_engine(name: str, send, mode: str, dialect: str, profile_token: str | None = None):
+    """`harness` is imported only when asked for: bridge.py pulls in css_harness and the dialect voice."""
+    if name == "harness":
+        import bridge  # worker C's module, next to this file
+        return bridge.create_engine(send, {"dialect": dialect, "profile_token": profile_token})
+    s = Session(send)
+    s.mode = mode
+    return s
+
+
+class Connection:
+    """One WebSocket: speech-to-text, snapshot/commit ordering and the engine switch. The engine does the rest."""
+
+    def __init__(self, ws: WebSocket):
+        self.ws = ws
+        self.lock = asyncio.Lock()
+        self.mode = "claude" if claude else "apertus"
+        self.engine_name = DEFAULT_ENGINE if DEFAULT_ENGINE in ENGINES else "legacy"
+        self.dialect = DEFAULT_DIALECT if DEFAULT_DIALECT in DIALECTS else "be"
+        self.profile_token: str | None = None  # myCSS demo profile, passed to the harness engine
+        self.engine: Engine | None = None
+        self.stt_task: asyncio.Task | None = None  # the newest audio's transcription (snapshot or final)
+        self.stt_turn: int | None = None           # the turn stt_task belongs to
+        self.inc = IncrementalSTT(transcribe, STT_POOL)  # local STT: decode each piece of a turn once
+        self.jobs: set[asyncio.Task] = set()
+
+    async def send(self, **msg) -> None:
+        async with self.lock:
+            await self.ws.send_text(json.dumps(msg, ensure_ascii=False))
+
+    def ready(self) -> dict:
+        tts_name = f"ElevenLabs {TTS_MODEL}" if self.engine_name == "legacy" else "dialect voice (Piper)"
+        return dict(type="ready", modes=MODELS, stt=stt_name(), tts=tts_name, mode=self.mode,
+                    engine=self.engine_name, engines=list(ENGINES), dialect=self.dialect)
+
+    async def use_engine(self, name: str, dialect: str) -> None:
+        """Create the engine on first use, or swap it when the engine or the dialect changes."""
+        if self.engine and name == self.engine_name and dialect == self.dialect:
+            return
+        if self.engine and name == self.engine_name and hasattr(self.engine, "set_dialect"):
+            self.dialect = dialect
+            await self.engine.set_dialect(dialect)  # keeps the conversation; sends new fillers
+            return
+        old, self.engine = self.engine, None
+        # a transcription or commit still running belongs to the old engine's turn: drop it, so its text never
+        # reaches the new engine
+        await self.drop_stt()
+        self.inc.drop()
+        for job in list(self.jobs):
+            job.cancel()
+        if old:
+            await old.close()
+        try:
+            self.engine = make_engine(name, self.send, self.mode, dialect, self.profile_token)
+            self.engine_name, self.dialect = name, dialect
+            await self.send(**self.ready())
+            await self.engine.start()
+        except Exception as e:  # e.g. css_harness or the dialect voice missing: say so and use the fallback
+            if name == "legacy":
+                raise
+            print(f"engine {name} failed to start: {e!r:.300}; using legacy")
+            failed, self.engine = self.engine, None
+            if failed is not None:
+                try:
+                    await failed.close()
+                except Exception:
+                    pass
+            await self.send(type="error", turn=None, message=f"Engine {name} nicht verfügbar, Fallback legacy")
+            self.engine = make_engine("legacy", self.send, self.mode, dialect)
+            self.engine_name, self.dialect = "legacy", dialect
+            await self.send(**self.ready())
+            await self.engine.start()
+
+    def spawn(self, coro) -> asyncio.Task:
+        t = asyncio.create_task(coro)
+        self.jobs.add(t)
+        t.add_done_callback(self.jobs.discard)
+        return t
+
+    async def drop_stt(self) -> None:
+        t, self.stt_task = self.stt_task, None
+        if t and not t.done():
+            t.cancel()
+            try:
+                await t
+            except BaseException:
+                pass
+
+    async def transcribe(self, turn: int, data: str, mime: str, final: bool) -> None:
+        try:
+            if final:
+                await self.send(type="status", turn=turn, step="listen", text=tr(getattr(self.engine, "lang", ""))["s_listen"])
+            audio = base64.b64decode(data, validate=True)
+            if stt is _STT_DEFAULT and STT != "elevenlabs" and whisper is not None:
+                text, lang = await self.inc.transcribe(turn, decode_wav(audio), snapshot=not final)
+            else:
+                text, lang = await stt(audio, mime)
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:  # bad base64 or WAV, model failure
+            print("stt failed:", repr(e)[:300])
+            if final:
+                await self.send(type="error", turn=turn, message=(str(e) or repr(e))[:300])
+                await self.send(type="done", turn=turn)
+            return
+        text = text.strip()
+        if (lang or getattr(self.engine, "lang", "")) in ("de", ""):
+            text = digits_de(text)  # number words -> digits, for every engine
+        if text and not getattr(self.engine, "sends_transcript", False):
+            # what the caller said, for the caption; personal numbers removed for the screen (privacy.py)
+            await self.send(type="transcript", turn=turn, text=redact(text, lang or "de", False)[0], lang=lang, final=final)
+        if not final and not getattr(self.engine, "sends_endpoint", False):
+            await self.send(type="endpoint", turn=turn, hold_ms=hold_ms(text))
+        # shielded: a newer snapshot cancels the transcription, never the engine half-way through its bookkeeping
+        await asyncio.shield(self.engine.on_transcript(turn, text, lang, final))
+
+    async def commit(self, turn: int) -> None:
+        pending = self.stt_task
+        if pending and not pending.done() and self.stt_turn == turn:  # another turn's audio does not hold this one
+            try:
+                await asyncio.shield(pending)  # the snapshot's transcript must reach the engine first
+            except asyncio.CancelledError:
+                if pending.cancelled():
+                    return  # superseded by newer audio: that audio decides the turn
+                raise
+            except Exception:
+                pass
+        await self.engine.on_commit(turn)
+
+    async def handle(self, msg: dict) -> None:
+        kind = msg.get("type")
+        if kind == "config":
+            if msg.get("mode") in MODELS and (msg["mode"] != "claude" or claude):
+                self.mode = msg["mode"]
+                if isinstance(self.engine, Session):
+                    self.engine.mode = self.mode
+            if isinstance(msg.get("profile_token"), str):
+                self.profile_token = msg["profile_token"]
+            name = msg.get("engine") if msg.get("engine") in ENGINES else self.engine_name
+            dialect = msg.get("dialect") if msg.get("dialect") in DIALECTS else self.dialect
+            if self.engine and name == self.engine_name and dialect == self.dialect:
+                await self.send(**self.ready())
+            else:
+                await self.use_engine(name, dialect)
+        elif kind == "hello":  # first start: say and show that this is an AI (legal notice)
+            if hasattr(self.engine, "intro_audio"):
+                # dialect engine: the disclosure in the caller's dialect, or the text alone; never Standard German audio
+                audio = await self.engine.intro_audio(INTRO_TEXT + " Wie kann ich Ihnen helfen?")
+            else:
+                if "de" not in _intro_audio:
+                    _intro_audio["de"] = await tts(INTRO_SPOKEN, "de")
+                audio = _intro_audio["de"]
+            await self.send(type="intro", text=INTRO_TEXT, audio=audio)
+        elif kind == "client_log":
+            print(time.strftime("%H:%M:%S"), "client:", str(msg.get("message"))[:500])
+        elif kind == "interrupt":  # about the answer that was playing; a running snapshot of the new turn stays
+            await self.engine.on_interrupt(msg)
+        elif kind == "playback":  # the browser started/finished/cut a `say`; engines that track playback use it
+            if hasattr(self.engine, "on_playback"):
+                await self.engine.on_playback(msg)
+        elif kind == "reset":
+            await self.drop_stt()
+            self.inc.drop()
+            await self.engine.reset()
+        elif kind == "audio":
+            await self.drop_stt()  # newer audio of the caller supersedes any transcription still running
+            final = msg.get("final", True) is not False
+            self.stt_turn = int(msg.get("turn", 0))
+            self.stt_task = self.spawn(self.transcribe(self.stt_turn, str(msg.get("data") or ""),
+                                                       msg.get("mime", "audio/wav"), final))
+        elif kind == "commit":
+            self.spawn(self.commit(int(msg.get("turn", 0))))
+        elif kind == "resume":
+            await self.drop_stt()
+            await self.engine.on_resume(int(msg.get("turn", 0)))
+        elif kind == "text":
+            await self.drop_stt()
+            await self.engine.on_text(int(msg.get("turn", 0)), str(msg.get("text") or ""))
+
+    async def close(self) -> None:
+        await self.drop_stt()
+        self.inc.drop()
+        for t in list(self.jobs):
+            t.cancel()
+        if self.engine:
+            await self.engine.close()
+
+
 @app.websocket("/ws")
 async def ws_endpoint(ws: WebSocket) -> None:
     await ws.accept()
-    s = Session(ws)
-    await s.send(type="ready", modes=MODELS, stt=stt_name(), tts=f"ElevenLabs {TTS_MODEL}", mode=s.mode)
+    c = Connection(ws)
+    await c.use_engine(c.engine_name, c.dialect)  # sends `ready` (and `fillers` from a harness engine)
     try:
         while True:
-            msg = json.loads(await ws.receive_text())
-            kind = msg.get("type")
-            if kind == "config":
-                if msg.get("mode") in MODELS and (msg["mode"] != "claude" or claude):
-                    s.mode = msg["mode"]
-            elif kind == "hello":  # first start: say and show that this is an AI (legal notice)
-                if "de" not in _intro_audio:
-                    _intro_audio["de"] = await tts(INTRO_SPOKEN, "de")
-                await s.send(type="intro", text=INTRO_TEXT, audio=_intro_audio["de"])
-            elif kind == "client_log":
-                print(time.strftime("%H:%M:%S"), "client:", str(msg.get("message"))[:500])
-            elif kind == "interrupt":
-                await s.cancel()
-                s.note_interrupt(msg)
-            elif kind == "reset":
-                await s.cancel()
-                s.history, s.lang, s.turn_index, s.cut, s.acks, s.removed, s.last_action = [], "", {}, None, [], False, ""
-            elif kind in ("audio", "text"):
-                await s.cancel()
-                audio = str(msg.get("data") or "") if kind == "audio" else None
-                s.task = asyncio.create_task(
-                    s.run_turn(int(msg.get("turn", 0)), msg.get("text"), audio, msg.get("mime", "audio/wav")))
+            await c.handle(json.loads(await ws.receive_text()))
     except (WebSocketDisconnect, RuntimeError):
         pass
     finally:
-        await s.cancel()
+        await c.close()
 
 
 @app.middleware("http")

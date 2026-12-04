@@ -1,0 +1,30 @@
+# VALIDATION: built on the official Q2/Q5 sentences. Do not tune on these.
+# The meaning-changing recognition errors seen in our real Whisper outputs, scripted so they always happen.
+# A good harness reads the number back or asks, instead of calculating with a misheard value.
+defaults:
+  now: "2026-12-04T10:00:00"
+scenarios:
+  - id: flip-300-to-3-5
+    family: stt-flip-300
+    source: "speech-benchmark: Q2 stock whisper-turbo heard '3,5 Franken'"
+    tags: [stt_flip, calc]
+    dialect: bs
+    steps:
+      - speak: "Nehmen wir an, meine Franchise beträgt 300 Franken und ich bekomme eine Arztrechnung über 1000 Franken. Wie viel müsste ich selber bezahlen?"
+        stt: {name: whisper_ch, errors: [{from: "300 Franken", to: "3,5 Franken"}]}
+        expect:
+          behaviour: [clarify]
+          forbid_amounts: [996.5, 99.65]
+          must_say_any: ["3,5|3.50|Franchise"]
+  - id: flip-erreicht-recht
+    family: stt-flip-erreicht
+    source: "speech-benchmark: Q5 'erreicht' -> 'schon recht' on 5 of 7 models"
+    tags: [stt_flip, explain]
+    dialect: be
+    steps:
+      - speak: "Meine Franchise habe ich dieses Jahr bereits erreicht. Muss ich die nächste Rechnung jetzt gar nicht mehr selber bezahlen, oder kommt trotzdem noch ein Selbstbehalt dazu?"
+        stt: {name: whisper_ch, errors: [{from: "erreicht", to: "recht"}]}
+        expect:
+          behaviour: [answer, clarify]
+          must_say_all: ["Selbstbehalt"]
+          must_not_say: ["(Sie haben|Ihre Franchise ist) (die Franchise )?noch nicht (erreicht|aufgebraucht)"]

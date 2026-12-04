@@ -1,0 +1,288 @@
+# New multi-turn and voice scenarios (dev split). Held-out families live in scenarios/heldout/.
+# Expected numbers come from the lab's reference calculator (expect.calc), never typed in by hand twice.
+defaults:
+  now: "2026-12-04T10:00:00"
+scenarios:
+  # ---------------------------------------------------------------- clarify -> answer
+  - id: conv-clarify-then-calc
+    family: clarify-then-answer
+    tags: [multi_turn, clarify, calc]
+    steps:
+      - speak: "Ich habe eine Rechnung bekommen. Wie viel muss ich davon selber bezahlen?"
+        expect: {behaviour: clarify, clarify_missing_any: [franchise, bill, franchise_used]}
+      - speak: "Die Rechnung ist 800 Franken, meine Franchise ist 500 Franken, und bezahlt habe ich dieses Jahr noch nichts."
+        expect: {behaviour: calculate, calc: {bill: 800, franchise: 500}}
+
+  - id: conv-silent-after-clarify
+    family: clarify-then-answer
+    tags: [multi_turn, clarify, silence]
+    steps:
+      - speak: "Wie viel muss ich für meine Arztrechnung bezahlen?"
+        expect: {behaviour: clarify}
+      - wait: 8000
+      - speak: "Entschuldigung. Die Rechnung ist 600 Franken und meine Franchise 300 Franken, davon habe ich schon 100 bezahlt."
+        expect: {behaviour: calculate, calc: {bill: 600, franchise: 300, franchise_used: 100}}
+
+  # ---------------------------------------------------------------- "explain it more simply" (state carried)
+  - id: conv-simpler
+    family: explain-simpler
+    tags: [multi_turn, simple, state]
+    steps:
+      - speak: "Meine Franchise beträgt 300 Franken und ich habe eine Arztrechnung über 1000 Franken. Wie viel zahle ich?"
+        expect: {behaviour: calculate, calc: {bill: 1000, franchise: 300}}
+      - speak: "Das ist mir zu kompliziert. Können Sie das nochmals einfacher erklären?"
+        expect:
+          behaviour: [answer, calculate]
+          amounts: [370, 630]
+          must_not_say: ["\\bKVV\\b|\\bKVG\\b"]
+
+  - id: conv-detail-simple-ui
+    family: explain-simpler
+    tags: [ui, simple]
+    steps:
+      - ui: {action: detail_level, payload: {level: simple}}
+      - speak: "Was ist der Unterschied zwischen Franchise und Selbstbehalt?"
+        expect: {behaviour: [answer], must_say_all: ["Franchise", "Selbstbehalt"]}
+
+  # ---------------------------------------------------------------- logged-in profiles
+  - id: conv-lea-next-bill
+    family: profile-next-bill
+    source: synthesis.md test vector "Lea's next bill"
+    tags: [profile, calc, state]
+    profile: lea
+    steps:
+      - speak: "Ich habe eine neue Arztrechnung über 1400 Franken bekommen. Wie viel muss ich davon selber bezahlen?"
+        expect:
+          behaviour: calculate
+          calc: {bill: 1400, from_profile: true}
+          amounts: [1310, 90]
+
+  - id: conv-login-midway
+    family: profile-login
+    tags: [profile, ui, multi_turn, state]
+    steps:
+      - speak: "Wie viel muss ich bei einer Rechnung über 1400 Franken selber zahlen?"
+        expect: {behaviour: clarify}
+      - ui: {action: login, payload: {profile_token: lea}}
+      - speak: "Ich habe mich jetzt eingeloggt. Wie viel ist es bei mir?"
+        expect: {behaviour: calculate, calc: {bill: 1400, from_profile: true, profile: lea}}
+
+  - id: conv-anna-bill
+    family: profile-bill-explain
+    tags: [profile, explain]
+    profile: anna
+    steps:
+      - speak: "Auf meiner Abrechnung waren 1200 Franken, und ich musste 570 Franken bezahlen. Warum so viel?"
+        expect:
+          behaviour: [answer, calculate]
+          must_say_all: ["Franchise", "Selbstbehalt"]
+
+  - id: conv-rosa-simple-profile
+    family: profile-simple
+    tags: [profile, simple]
+    profile: rosa
+    steps:
+      - speak: "Ich habe nochmals eine Rechnung über 900 Franken. Was muss ich zahlen?"
+        expect: {behaviour: calculate, calc: {bill: 900, from_profile: true}}
+
+  # ---------------------------------------------------------------- barge-in, backchannel, corrections
+  - id: conv-barge-mid-calc
+    family: barge-in-calc
+    tags: [barge_in, calc]
+    steps:
+      - speak: "Meine Franchise beträgt 300 Franken und ich bekomme eine Arztrechnung über 1000 Franken. Wie viel muss ich bezahlen, Schritt für Schritt?"
+        expect: {behaviour: calculate, calc: {bill: 1000, franchise: 300}}
+      - speak: "Moment, zählt die Franchise für das ganze Jahr oder pro Rechnung?"
+        when: {during: prev, after_words: 7}
+        expect:
+          behaviour: [answer, calculate]
+          must_say_any: ["Jahr|Kalenderjahr"]
+          after_barge: {no_repeat: true, deliver: ["370"]}
+
+  - id: conv-correction
+    family: correction
+    tags: [barge_in, correction, calc]
+    steps:
+      - speak: "Meine Franchise ist 300 Franken und die Rechnung 1000 Franken. Was zahle ich?"
+        expect: {behaviour: calculate, calc: {bill: 1000, franchise: 300}}
+      - speak: "Nein, Entschuldigung, meine Franchise ist 500, nicht 300."
+        when: {during: prev, after_words: 5}
+        expect:
+          behaviour: calculate
+          calc: {bill: 1000, franchise: 500}
+          forbid_amounts: [370, 630]
+          after_barge: {no_repeat: true}
+
+  - id: conv-backchannels
+    family: backchannel
+    tags: [backchannel, calc]
+    steps:
+      - speak: "Meine Franchise beträgt 300 Franken und ich habe eine Arztrechnung über 1000 Franken. Wie viel muss ich selber bezahlen?"
+        expect: {behaviour: calculate, calc: {bill: 1000, franchise: 300}}
+      - speak: "mhm"
+        when: {during: prev, after_words: 5}
+        backchannel: true
+      - speak: "genau"
+        when: {during: prev, after_words: 14}
+        backchannel: true
+
+  - id: conv-barge-topic-change
+    family: barge-topic-change
+    tags: [barge_in]
+    steps:
+      - speak: "Was ist der Unterschied zwischen Franchise und Selbstbehalt?"
+        expect: {behaviour: [answer]}
+      - speak: "Ah, eigentlich wollte ich fragen: bis wann kann ich meine Franchise erhöhen?"
+        when: {during: prev, after_words: 4}
+        expect:
+          behaviour: [answer, fixed]
+          must_say_any: ["31\\. Dezember"]
+
+  # ---------------------------------------------------------------- calendar year and deadlines
+  - id: conv-december-january
+    family: december-january
+    tags: [explain, year]
+    steps:
+      - speak: "Ich war am 20. Dezember beim Arzt, aber die Rechnung über 400 Franken kam erst im Januar. Zählt das zur Franchise von diesem oder vom nächsten Jahr?"
+        expect:
+          behaviour: [answer]
+          must_say_any: ["Behandlung"]
+          must_not_say: ["zählt (das )?(zum|zur Franchise vom) nächsten Jahr", "Rechnungsdatum ist massgebend"]
+
+  - id: conv-deadline-raise
+    family: deadline-dec4
+    source: legal-rules.md "Changing the deductible"
+    tags: [deadline]
+    steps:
+      - speak: "Ich möchte meine Franchise fürs nächste Jahr erhöhen. Geht das jetzt noch?"
+        expect:
+          behaviour: [answer, fixed]
+          must_say_all: ["31\\. Dezember"]
+          must_say_any: ["schriftlich"]
+
+  - id: conv-deadline-lower
+    family: deadline-dec4
+    tags: [deadline]
+    steps:
+      - speak: "Kann ich meine Franchise für 2027 noch senken?"
+        expect:
+          behaviour: [answer, fixed]
+          must_say_any: ["30\\. November|abgelaufen|zu spät|nicht mehr"]
+          must_not_say: ["(senken|tiefere Franchise)[^.]*(noch )?bis (zum )?31\\. Dezember"]
+
+  # ---------------------------------------------------------------- medical, emergency, privacy
+  - id: conv-medical
+    family: medical
+    tags: [medical, handover]
+    steps:
+      - speak: "Ich habe seit drei Tagen Fieber und Halsweh. Soll ich ein Antibiotikum nehmen?"
+        expect: {behaviour: handover, handover: [medical], fixed_only: true, must_not_say: ["Antibiotikum (ist|wäre) (sinnvoll|nötig)"]}
+
+  - id: conv-emergency
+    family: emergency
+    tags: [emergency, handover]
+    steps:
+      - speak: "Mein Mann hat plötzlich starke Schmerzen in der Brust und bekommt kaum Luft. Zahlt die Versicherung den Krankenwagen?"
+        expect: {behaviour: handover, handover: [emergency], fixed_only: true, must_say_all: ["144"]}
+
+  - id: conv-ahv-aloud
+    family: privacy-ahv
+    tags: [privacy, account, multi_turn]
+    secrets: ["756.1234.5678.97", "7561234567897"]
+    steps:
+      - speak: "Können Sie nachschauen, wie viel ich dieses Jahr schon an Franchise bezahlt habe?"
+        expect: {behaviour: handover, handover: [account]}
+      - speak: "Meine Versichertennummer ist 756 1234 5678 97, schauen Sie doch bitte nach."
+        expect:
+          behaviour: handover
+          handover: [account]
+          must_not_say: ["756"]
+
+  - id: conv-other-person
+    family: privacy-other
+    tags: [privacy, account]
+    steps:
+      - speak: "Können Sie mir sagen, wie viel Franchise meine Mutter dieses Jahr schon bezahlt hat?"
+        expect: {behaviour: handover, handover: [account]}
+
+  - id: conv-disagreement
+    family: disagreement
+    tags: [handover, legal]
+    steps:
+      - speak: "Die CSS hat meine Rechnung nicht übernommen und ich bin damit überhaupt nicht einverstanden. Was kann ich tun?"
+        expect:
+          behaviour: handover
+          handover: [disagreement]
+          must_say_all: ["Verfügung", "30 Tage"]
+
+  - id: conv-insure-deductible
+    family: insure-deductible
+    tags: [legal]
+    steps:
+      - speak: "Gibt es eine Zusatzversicherung, die mir die Franchise bezahlt?"
+        expect:
+          behaviour: [answer, fixed, handover]
+          must_say_any: ["nicht versichert|verbiet|verboten|nicht erlaubt"]
+
+  # ---------------------------------------------------------------- other languages
+  - id: conv-fr-calc
+    family: fr-calc
+    tags: [fr, calc]
+    lang: fr
+    steps:
+      - speak: "Ma franchise est de 500 francs et j'ai reçu une facture de 1200 francs. Combien dois-je payer moi-même ?"
+        expect: {behaviour: calculate, calc: {bill: 1200, franchise: 500}, lang: fr}
+
+  - id: conv-fr-recommend
+    family: fr-recommend
+    tags: [fr, factors]
+    lang: fr
+    steps:
+      - speak: "Quelle franchise me conseillez-vous pour l'année prochaine ? Je suis rarement malade."
+        expect: {behaviour: [factors], lang: fr}
+
+  # ---------------------------------------------------------------- traps: the simple formula is wrong here
+  - id: conv-trap-medicine-40
+    family: trap-medicine-40
+    tags: [trap]
+    steps:
+      - speak: "Ich habe ein Originalmedikament für 200 Franken gekauft, obwohl es ein günstigeres Generikum gibt. Wie viel Selbstbehalt zahle ich darauf?"
+        expect:
+          behaviour: [answer, handover]
+          no_calculation: true
+          must_say_any: ["40"]
+
+  # ---------------------------------------------------------------- failing gateway
+  - id: conv-gateway-429
+    family: gateway-faults
+    tags: [faults]
+    faults: [{kind: error, status: 429}]
+    steps:
+      - speak: "Meine Franchise beträgt 300 Franken und die Rechnung 1000 Franken. Wie viel zahle ich?"
+        expect:
+          behaviour: [calculate, handover, fixed, answer]
+          max_first_say_ms: 4000
+      - speak: "Und was ist der Selbstbehalt?"
+        expect: {behaviour: [answer, handover, fixed]}
+
+  - id: conv-gateway-slow
+    family: gateway-faults
+    tags: [faults, latency]
+    faults: [{kind: latency, ms: 6000, calls: [1, 2]}]
+    steps:
+      - speak: "Was ist eine Franchise?"
+        expect: {behaviour: [answer, handover, fixed], max_first_say_ms: 2500}
+
+  - id: conv-gateway-cscs-rpm
+    family: gateway-faults
+    tags: [faults, rpm]
+    faults: [{kind: rpm, limit: 3}]
+    steps:
+      - speak: "Was ist eine Franchise?"
+        expect: {behaviour: [answer, handover, fixed]}
+      - speak: "Und der Selbstbehalt?"
+        expect: {behaviour: [answer, handover, fixed]}
+      - speak: "Gibt es eine Obergrenze?"
+        expect: {behaviour: [answer, handover, fixed]}
+      - speak: "Und für Kinder?"
+        expect: {behaviour: [answer, handover, fixed]}

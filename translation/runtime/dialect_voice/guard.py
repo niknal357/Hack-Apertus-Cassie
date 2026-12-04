@@ -32,6 +32,28 @@ def numbers(text: str) -> Counter:
     return numparse.numbers(text)
 
 
+def number_seq(text: str) -> list[str]:
+    """Canonical numbers in the order they appear (a date gives its parts in order)."""
+    return [v for t in numparse.tokens(text) for v in t.values]
+
+
+# Amounts spelled out in words, in Standard German and the dialects ("tuusig", "tüüsig", "zwänzg"): a translator
+# could add one ("und tüüsig Franke") that the digit parser never sees. Hundreds, thousands, millions and tens;
+# small numbers ("drü", "vier") are left out, they are ordinary words in these sentences.
+_AMOUNT_WORD_RE = re.compile(
+    r"(?i)\b\w*(?:hundert|hundärt|hundertt|tausend|tuusig|tüüsig|tusig|tausig|tüüsend|tuusend|million|milliard"
+    r"|zwanzig|zwänzg|zwanzg|dreissig|drissg|driissg|dryssg|vierzig|vierzg|fünfzig|füfzg|fuffzg|föifzg"
+    r"|sechzig|sächzg|sechzg|siebzig|sibezg|siebzg|achtzig|achzg|achtzg|neunzig|nünzg|nüünzg)\w*")
+
+
+def numbers_match(source: str, output: str) -> bool:
+    """The output keeps the source's numbers: the same canonical numbers **in the same order** (a multiset check
+    would accept "Franchise 1000, Rechnung 300" for "Franchise 300, Rechnung 1000"), and no more amounts written
+    out in words than the source has."""
+    return (number_seq(output) == number_seq(source)
+            and len(_AMOUNT_WORD_RE.findall(output)) <= len(_AMOUNT_WORD_RE.findall(source)))
+
+
 @dataclass
 class GuardResult:
     text: str
@@ -109,12 +131,11 @@ def guarded_translate(translate: Callable[[str], Any], source: str) -> GuardResu
     """``translate`` maps Standard German text -> dialect text (dialect already bound). It may return
     a str or a ``TranslationResult`` (``.text``, ``.finish_reason``; "length" = stopped by max_tokens)."""
     t0 = time.perf_counter()
-    want = numbers(source)
     first, fr = _unpack(translate(source))
     bad = degenerate(source, first, fr)
     if bad:
         return GuardResult(source, False, False, True, first, time.perf_counter() - t0, bad)
-    if numbers(first) == want:
+    if numbers_match(source, first):
         return GuardResult(first, True, False, False, first, time.perf_counter() - t0,
                            identical=_norm(first) == _norm(source))
     masked, found = mask_numbers(source)
@@ -122,7 +143,7 @@ def guarded_translate(translate: Callable[[str], Any], source: str) -> GuardResu
     phs = Counter(_PH_RE.findall(second_raw))
     second = unmask_numbers(second_raw, found)
     bad2 = degenerate(source, second, fr2)
-    if not bad2 and phs == Counter(str(i + 1) for i in range(len(found))) and numbers(second) == want:
+    if not bad2 and phs == Counter(str(i + 1) for i in range(len(found))) and numbers_match(source, second):
         return GuardResult(second, True, True, False, first, time.perf_counter() - t0, "numbers",
                            identical=_norm(second) == _norm(source))
     return GuardResult(source, False, True, True, first, time.perf_counter() - t0, bad2 or "numbers")
