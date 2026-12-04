@@ -5,7 +5,8 @@
 
 It talks to the server the way the page does (HTTP for the site, the WebSocket for the conversation) and checks:
   1. the site: the myCSS start page, the app and web mockups and the voice agent element are served
-  2. the service: health is ok and the harness engine answers (not the legacy one)
+  2. the service: health is ok and the harness engine answers (not the legacy one); it notes whether the Java
+     backend is in front (the CSS stack) or the Python service serves the page itself
   3. a calculation: franchise 300, bill 1000 -> the amounts 300, 70, 370 and 630 from code, in a picture and in
      speech, spoken in dialect with audio
   4. an emergency: 144 comes first, nothing about costs
@@ -185,6 +186,10 @@ def main() -> int:
         print("\nThe prototype is not running here. Start it with ./start.sh")
         return 1
     check(health.get("engine") == "harness", "the server's engine is the harness", str(health.get("engine")))
+    # Not a check: DIRECT=1 (or a computer without a JDK) runs without the Java backend, and works the same.
+    print("  note  " + ("the Java backend (src/voicebot-api) serves the page and holds the WebSocket"
+                        if health.get("backend") == "java" else
+                        "the Python service serves the page itself: no Java backend in front (DIRECT=1 or no JDK)"))
     check("ElevenLabs" not in str(health.get("stt")), "speech-to-text is the local open model")
 
     wav = open(args.wav, "rb").read() if args.wav else None
