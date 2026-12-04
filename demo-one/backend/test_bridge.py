@@ -753,6 +753,60 @@ def test_gateway_translator_tries_the_next_endpoint():
     assert client.urls == ["https://first.test/v1/chat/completions", "https://second.test/v1/chat/completions"]
 
 
+def test_an_endpoint_that_does_not_answer_is_left_out_for_a_while():
+    """A hanging endpoint costs its timeout once, not once per sentence; a quick HTTP "no" is asked again."""
+    class Hanging:
+        calls = 0
+
+        def post(self, url, json=None, headers=None):
+            self.calls += 1
+            raise TimeoutError("no answer")
+
+    class Refusing:
+        def post(self, url, json=None, headers=None):
+            return _Reply(503)
+
+    client = Hanging()
+    tr = bridge.GatewayTranslator(("https://first.test/v1", "k1", "m1"), client=client)
+    tr._pool = {"bs": []}
+    voice = bridge.DialectVoice(translators=[tr], tts=FakeTTS(), prepared=lambda d: FakePrepared(d))
+    assert voice._translate(DE0, "bs") is None and voice._translate(DE0, "bs") is None
+    assert client.calls == 1 and not tr.ready
+    tr._down_until = 0.0
+    assert tr.ready
+    no = bridge.GatewayTranslator(("https://first.test/v1", "k1", "m1"), client=Refusing())
+    no._pool = {"bs": []}
+    assert voice.__class__(translators=[no], tts=FakeTTS(), prepared=lambda d: FakePrepared(d))._translate(DE0, "bs") is None
+    assert no.ready
+
+
+def test_without_a_voice_the_harness_engine_does_not_start():
+    """An environment without Piper (from before the harness was the default): start raises, and main.py then
+    answers with the legacy engine and says so, instead of captions nobody hears."""
+    orig = bridge.voice_installed
+    sent: list[dict] = []
+
+    async def send(**m):
+        sent.append(m)
+
+    async def main():
+        eng = bridge.HarnessEngine(send, dialect="bs", voice=bridge.DialectVoice(translators=[], tts=None,
+                                                                                  prepared=lambda d: FakePrepared(d)))
+        try:
+            await eng.start()
+        except RuntimeError as e:
+            assert "voice" in str(e)
+        else:
+            raise AssertionError("start must raise without a voice")
+
+    try:
+        bridge.voice_installed = lambda: False
+        asyncio.run(main())
+    finally:
+        bridge.voice_installed = orig
+    assert bridge.voice_installed() is True  # this environment has one
+
+
 def test_a_translation_with_a_wrong_number_goes_to_the_next_endpoint():
     """The number guard runs per endpoint: a first gateway that changes an amount does not end the search."""
     class Client:
@@ -821,8 +875,13 @@ def test_css_tts_voices_everything_itself_and_piper_steps_in(tmp_path=None):
         eng, h, b, voice = make(answer_script(says=(DE0, DE1)), tts=tts, prepared_table=table)
         assert voice.own_voice
         await eng.start()
-        fillers = await b.wait_for("fillers")
-        assert sorted(fillers["clips"]) == ["ack", "think"]
+        for _ in range(300):  # Piper's fillers at once (the first question gets its "mhm"), then the voice's own
+            if len(b.of("fillers")) == 2:
+                break
+            await asyncio.sleep(0.01)
+        stand_in, fillers = b.of("fillers")
+        assert sorted(stand_in["clips"]) == sorted(fillers["clips"]) == ["ack", "think"]
+        assert base64.b64decode(stand_in["clips"]["ack"][0]["audio"])[24:28] != (24000).to_bytes(4, "little")
         assert base64.b64decode(fillers["clips"]["ack"][0]["audio"])[24:28] == (24000).to_bytes(4, "little")  # its voice
         assert [x for x in service.bodies if x.get("seed") == 0 and x["text"] == "Mhm, jo."], service.bodies
         await eng.on_text(1, "Was zahle ich?")

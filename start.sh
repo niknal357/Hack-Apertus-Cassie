@@ -146,8 +146,23 @@ if [ ! -f "$ROOT/demo-one/.env" ] && [ -z "${LLM_API_KEY:-}" ]; then
   echo "Note: no demo-one/.env and no LLM_API_KEY. Without a key for Apertus only the prepared answers work." >&2
 fi
 
+# An environment from before the harness engine was the default lacks its packages: say how to add them.
+if [ "${ENGINE:-harness}" != legacy ] && ! "$PY" -c "import httpx, yaml, importlib.util as u, sys; sys.exit(0 if (u.find_spec('piper') or u.find_spec('piper_tts')) else 1)" 2>/dev/null; then
+  if [ "${TTS:-}" != css-tts ]; then
+    echo "Note: this Python lacks packages of the harness engine (the dialect voice). Add them with:" >&2
+    echo "  \"$PY\" -m pip install -r \"$BACKEND/requirements-harness.txt\"" >&2
+  fi
+fi
+
 # A busy port would only show after the speech model has loaded: say so now.
-if ! "$PY" -c "import socket,sys; s=socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind((sys.argv[1], int(sys.argv[2])))" "$HOST" "$PORT" 2>/dev/null; then
+# (SO_REUSEADDR as uvicorn sets it, except on Windows, where it would let the bind pass on a port in use.)
+if ! "$PY" -c "
+import os, socket, sys
+family, kind, proto, _, addr = socket.getaddrinfo(sys.argv[1], int(sys.argv[2]), type=socket.SOCK_STREAM)[0]
+s = socket.socket(family, kind, proto)
+if os.name != 'nt':
+    s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+s.bind(addr)" "$HOST" "$PORT" 2>/dev/null; then
   echo "Port $PORT on $HOST is in use. Stop what runs there, or choose another: PORT=8788 ./start.sh" >&2
   exit 1
 fi

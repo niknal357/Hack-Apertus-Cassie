@@ -111,12 +111,14 @@ async def conversation(url: str, dialect: str, wav: bytes | None) -> None:
     async with websockets.connect(ws_url, max_size=None) as ws:
         call = Call(ws)
         await ws.send(json.dumps({"type": "config", "mode": "apertus", "dialect": dialect}))
+        ready = await call.until("ready", timeout=120)
+        if not check(ready.get("engine") == "harness", "the harness engine answers",
+                     f"engine: {ready.get('engine')}, voice: {ready.get('tts')}"):
+            return  # the legacy engine has no dialect fillers and other answers: the rest would only time out
         try:  # the fillers of the dialect asked for follow the engine's start, or the change of dialect
             fillers = await call.until("fillers", timeout=120, dialect=dialect)
         except TimeoutError:
             fillers = {}
-        ready = [m for m in call.msgs if m["type"] == "ready"][-1]
-        check(ready.get("engine") == "harness", "the harness engine answers", f"engine: {ready.get('engine')}, voice: {ready.get('tts')}")
         check(bool(fillers.get("clips", {}).get("ack")), f"dialect fillers arrived for {dialect} (the instant \"mhm\")")
 
         print("\nA calculation")
@@ -146,7 +148,7 @@ async def conversation(url: str, dialect: str, wav: bytes | None) -> None:
         texts = [m.get("text") or "" for m in f["says"]]
         check(bool(f["says"]), "an answer came", f"{len(f['says'])} sentences in {f['seconds']:.1f} s")
         translated = [m for m in f["says"] if m.get("audio") and m.get("text") and m.get("text") != m.get("text_de")]
-        check(len(translated) == len(f["says"]) and not any(FALLBACK_HINT in t for t in texts),
+        check(bool(f["says"]) and len(translated) == len(f["says"]) and not any(FALLBACK_HINT in t for t in texts),
               "every sentence was translated and voiced (no fallback sentence)",
               f"{len(translated)} of {len(f['says'])}")
         check(any(c.get("type") == "sources" and c.get("items") for c in f["cards"]), "the answer names its source",
