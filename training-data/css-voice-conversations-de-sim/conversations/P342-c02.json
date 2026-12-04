@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T21:34:04+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T21:34:59+00:00",
+ "labels": {
+  "szenario": "Dario fragt bei laufender Maschine nach den Regeln seines Telmed-Modells und wechselt kurz ins Italienische.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Bestreitet wiederholt die Notwendigkeit einer vorgängigen Kontaktaufnahme trotz genanntem Telmed-Modell und widerspricht der eigenen Erläuterung."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -135,6 +152,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 2.98,
    "t": "2026-12-04T21:34:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich prüfe das lieber mit der CSS. Das widerspricht sich. Auf Wiederhören.",
+   "stt": "äh ich prüfe das lieber mit ces es das widerspricht sich auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:34:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine gute Idee. Für verbindliche Auskünfte zu Ihrer persönlichen Police, Franchise und Prämie wenden Sie sich bitte direkt an die CSS. Sie erreichen die Kundenberatung telefonisch oder im Kundenportal myCSS. Ich bleibe für allgemeine Fragen zur Grundversicherung hier für Sie. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.03,
+   "t": "2026-12-04T21:34:59+00:00"
   }
  ]
 }

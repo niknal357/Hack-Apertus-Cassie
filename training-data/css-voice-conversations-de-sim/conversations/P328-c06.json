@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T21:34:20+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T21:35:17+00:00",
+ "labels": {
+  "szenario": "Hauswart fragt mit italienischem Sprachwechsel, ob er die Unfalldeckung ausschliessen kann.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause",
+   "unterbrechung",
+   "katze"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt falsch, die Unfalldeckung könne trotz Arbeitgeberdeckung nie ausgeschlossen werden und die Arbeitszeit spiele keine Rolle."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -99,6 +115,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.2,
    "t": "2026-12-04T21:34:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich frage besser meine Personalstelle und die CSS. Komm runter, Katze!",
+   "stt": "ähm ich frage besser meine personalstelle und die css komm runter katze",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:35:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein guter Entscheid. Ihre Personalstelle kann Ihnen Auskunft zu arbeitsrechtlichen Versicherungen geben, und die CSS kann Ihre Fragen zur obligatorischen Krankenversicherung und den Kostenbeteiligungen klären. Ich habe keinen Zugriff auf persönliche Daten oder Verträge. Möchten Sie noch etwas zur Franchise, zum Selbstbehalt oder zu den Prämien wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.92,
+   "t": "2026-12-04T21:35:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein äh grazie, ich muss das Tier vom Tisch holen. Tschüss.",
+   "stt": "nein äh gratis ich muss das tier vom tisch holen tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:35:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich wünsche Ihnen einen schönen Tag und viel Erfolg beim Katzenmanagement. Wenn Sie später Fragen zu Franchise, Selbstbehalt oder Prämien haben, sind Sie hier bei der CSS jederzeit willkommen. Auf Wiedersehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.44,
+   "t": "2026-12-04T21:35:10+00:00"
   }
  ]
 }

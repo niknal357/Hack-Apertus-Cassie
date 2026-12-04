@@ -1,0 +1,217 @@
+{
+ "conv_id": "P002-c26",
+ "persona_id": "P002",
+ "scenario": "Wechsel von Arbeitspensum und Unfalldeckung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:54:27+00:00",
+ "ended": "2026-12-04T21:56:01+00:00",
+ "labels": {
+  "szenario": "Alina fragt nach Unfalldeckung bei reduziertem Arbeitspensum und wird wiederholt missverstanden.",
+  "edge_cases": [
+   "stt_fehler",
+   "stt_zahlenfehler",
+   "laerm",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verkennt die UVG-Nichtberufsunfallversicherung und deren Achtstundengrenze, behauptet keine Lücke und fälschlich Franchise und Selbstbehalt bei UVG."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:54:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Stunden wurden gekürzt, wer zahlt jetzt bei einem Unfall?",
+   "stt": "äh meine stunden wurden gewürzt wer zahlt jetzt bei einem anfall",
+   "pause_before_s": 0.0,
+   "noise": "Bus fährt an",
+   "t": "2026-12-04T21:54:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keine Details zu Ihrem Fall. Um Ihre Kostenbeteiligung zu berechnen, benötige ich den Rechnungsbetrag und Ihre gewählte Franchise. Könnten Sie mir bitte diese Zahlen nennen? Falls Sie unsicher sind, rufen Sie Ihre CSS-Agentur an oder schauen Sie in myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.98,
+   "t": "2026-12-04T21:54:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich hatte keinen Unfall! Ich arbeite nur noch sechs Stunden pro Woche.",
+   "stt": "nein äh ich hatte keinen anfall ich arbeite nur noch sechzehn stunden pro woche",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen im Bus",
+   "t": "2026-12-04T21:54:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das hat nichts mit der Krankenversicherung zu tun. Ich helfe Ihnen gerne bei Fragen zu Franchise, Selbstbehalt, Prämien oder Leistungen der Grundversicherung. Haben Sie eine Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.64,
+   "t": "2026-12-04T21:54:40+00:00",
+   "heard_text": "Das hat nichts mit der Krankenversicherung zu tun.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Doch! Äh, ist ein Freizeitunfall dann über meinen Arbeitgeber versichert?",
+   "stt": "doch äh ist ein freizeit anfall dann über meinen arbeit geber versichert",
+   "pause_before_s": 0.0,
+   "noise": "Busbremse",
+   "t": "2026-12-04T21:54:45+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Für Unfälle während der Arbeit ist in der Regel die obligatorische Unfallversicherung (Suva oder andere UVG-Versicherer) zuständig, nicht die Krankenversicherung. Die Grundversicherung der CSS übernimmt Kosten bei Krankheiten und Unfällen in der Freizeit. Für Arbeitsunfälle wenden Sie sich bitte an Ihren Arbeitgeber oder direkt an den zuständigen Unfallversicherer.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.67,
+   "t": "2026-12-04T21:54:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, früher hatte ich acht Stunden und der Chef sagte, Freizeit sei mitversichert.",
+   "stt": "aber äh früher hatte ich acht stunden und der schiff sagte freizeit sei mit versichert",
+   "pause_before_s": 0.0,
+   "noise": "Motor",
+   "t": "2026-12-04T21:54:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist nicht korrekt. Die obligatorische Krankenversicherung deckt medizinische Leistungen nach KVG, aber nicht Unfälle während der Arbeit. Für Arbeitsunfälle ist der Unfallversicherer (Suva oder andere UVG-Versicherer) zuständig. Falls Sie sich unsicher sind, wenden Sie sich direkt an Ihren Arbeitgeber oder den Unfallversicherer. Ich kann hier keine verbindliche Auskunft zu Versicherungsansprüchen geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.8,
+   "t": "2026-12-04T21:54:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Mann, es geht um Freizeit, nicht Arbeit! [Pause 2 s] Gibt es eine Stundengrenze?",
+   "stt": "mann es geht um freizeit nicht arbeit gibt es eine stundengrenze",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:55:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Grundversicherung der Krankenkasse gibt es keine Stundenzahl oder zeitliche Grenze für die Deckung in der Freizeit. Sobald Sie ausserhalb der Arbeit sind, greift die obligatorische Krankenversicherung für medizinisch notwendige Behandlungen. Die Franchise und der Selbstbehalt gelten jedoch unabhängig von der Uhrzeit. Haben Sie eine konkrete Frage zu Franchise, Selbstbehalt oder Spitalbeitrag?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.68,
+   "t": "2026-12-04T21:55:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich meine Arbeitsstunden pro Woche. [seufzt] Mega mühsam.",
+   "stt": "nein ich meine arbeits stunden pro woche mega mühsam",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:55:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das tut mir leid zu hören. Ich bin ein Sprachassistent für Fragen zur Krankenversicherung. Ich kann keine Beratung zu Arbeitsbedingungen oder Arbeitsrecht geben. Falls Sie Probleme am Arbeitsplatz haben, wenden Sie sich an die zuständige Arbeitslosenkasse, einen Rechtsanwalt oder Ihre Gewerkschaft. Möchten Sie dennoch etwas zur CSS-Versicherung wissen, zum Beispiel zu Prämien oder Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.23,
+   "t": "2026-12-04T21:55:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich die Unfalldeckung bei der CSS wieder einschalten?",
+   "stt": "äh muss ich die anfall deckung bei der ces es wieder einschalten",
+   "pause_before_s": 0.0,
+   "noise": "Ansage im Bus",
+   "t": "2026-12-04T21:55:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt keine «Anfall-Deckung», die man bei der CSS «einschalten» muss. Die obligatorische Grundversicherung nach KVG deckt medizinisch notwendige Behandlungen, egal ob Unfall oder Krankheit, in der Freizeit. Wenn Sie früher eine Zusatzversicherung hatten oder etwas anderes meinen, sagen Sie mir bitte genau, was Sie meinen. Ich helfe Ihnen gerne mit Fakten zur Grundversicherung weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.02,
+   "t": "2026-12-04T21:55:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Unfall! U N F A L L. Ähm, ich kläre das selber beim Chef.",
+   "stt": "unfall u n f a l l äh ich kläre das selber beim chef",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:55:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Entscheidung. Die Krankenversicherung kann Sie bei einem Unfall nur unterstützen, wenn es sich um eine Krankheit oder eine unfallbedingte Behandlung handelt, die medizinisch notwendig ist. Für Unfälle während der Arbeit ist jedoch in der Regel die Unfallversicherung (Suva oder anderer UVG-Versicherer) zuständig. Falls Sie sich unsicher sind, was Ihre Arbeitgeberin oder Ihr Arbeitgeber abdeckt, fragen Sie dort direkt nach. Ich kann hier keine verbindliche Auskunft zu Arbeitsunfällen geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.4,
+   "t": "2026-12-04T21:55:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und bei der CSS auch, äh, damit keine Lücke entsteht.",
+   "stt": "und bei der css auch äh damit keine lücke entsteht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:55:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die obligatorische Grundversicherung der CSS deckt medizinisch notwendige Behandlungen nach KVG, auch bei Unfällen in der Freizeit. Es entsteht keine «Lücke» zwischen Krankenkasse und Unfallversicherung, da diese beiden Systeme nebeneinander bestehen. Die Unfallversicherung (Suva/UVG) übernimmt Unfälle während der Arbeit und auf dem Arbeitsweg. Die Krankenkasse übernimmt Unfälle in der Freizeit. Beide Systeme kennen Franchise und Selbstbehalt, die in der Reihenfolge Franchise zuerst, dann Selbstbehalt abgezogen werden. Haben Sie eine konkrete Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.65,
+   "t": "2026-12-04T21:55:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das glaub ich dir ehrlich nicht. Äh, ich ruf an. Tschüss.",
+   "stt": "das glaub ich dir ehrlich nicht äh ich ruf an tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:55:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe, dass Sie Zweifel haben. Das ist verständlich. Für eine verbindliche Auskunft zu Ihrer persönlichen Versicherungssituation sind Sie bei Ihrer CSS-Agentur oder im Kundenportal myCSS am besten aufgehoben. Ich habe keinen Zugriff auf Ihre Police oder persönliche Daten. Wenn Sie möchten, kann ich Ihnen noch erklären, wie die Kostenbeteiligung in der Grundversicherung genau funktioniert, oder Sie können morgen bei der CSS anrufen. Was passt Ihnen besser?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.2,
+   "t": "2026-12-04T21:55:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, jetzt auflegen, danke.",
+   "stt": "nein jetzt auflegen danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:55:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe verstanden. Auf Wiederhören und bleiben Sie gesund.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.41,
+   "t": "2026-12-04T21:55:54+00:00"
+  }
+ ]
+}

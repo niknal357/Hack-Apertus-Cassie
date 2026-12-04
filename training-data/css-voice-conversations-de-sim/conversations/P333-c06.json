@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T21:34:06+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T21:35:24+00:00",
+ "labels": {
+  "szenario": "Anrufer fragt nach Deckung einer Zahnkontrolle und sucht seine Zusatzversicherung.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause",
+   "ueberwachung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Anfangs missverständliche Aussage zu Franchise bei ungedeckter Zahnkontrolle; pauschalisiert auch Vorsorgeuntersuchungen ausserhalb der Zahnmedizin."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -96,6 +111,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 4.02,
    "t": "2026-12-04T21:34:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und wenn sie etwas zahlen, zählt das dann automatisch zur Franchise von zweitausendfünfhundert?",
+   "stt": "ähm und wenn sie etwas zahlen zählt das dann automatisch zur franchise von zweitausendfünfhundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:35:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das kommt darauf an.\n\nWenn Sie eine Wahlfranchise von CHF 2'500 pro Jahr haben, zählt jede medizinische Leistung, die von der Grundversicherung übernommen wird, zuerst an diese Franchise an. Erst wenn Sie die CHF 2'500 im Kalenderjahr selbst bezahlt haben, beteiligt sich die CSS an den Kosten.\n\nAllerdings gilt: Die Franchise wird nur für Leistungen angerechnet, die von der Grundversicherung gedeckt sind. Leistungen, die nicht in der Grundversicherung enthalten sind (z. B. viele zahnärztliche Behandlungen, Schönheitsoperationen, nicht-medizinisch notwendige Behandlungen), werden nicht an die Franchise angerechnet.\n\nFür Ihre zahnärztliche Kontrolle gilt: Wenn die Grundversicherung diese Leistung nicht übernimmt, zählt sie nicht an Ihre Franchise an. Wenn sie übernommen wird, zählt sie an die Franchise an.\n\nIch habe keinen Zugriff auf Ihre persönliche Police. Prüfen Sie im Kundenportal myCSS oder fragen Sie Ihre CSS-Agentur, welche Franchise für Sie aktuell gilt und wie genau Ihre Rechnungen angerechnet werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.75,
+   "t": "2026-12-04T21:35:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, also die Zusatzversicherung hat mit der Grundfranchise nichts zu tun. Ähm, ich suche die Police. Danke, tschüss.",
+   "stt": "aha also die zusatzversicherung hat mit der grundfranchise nichts zu tun ähm ich suche die polizei danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:35:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist korrekt. Zusatzversicherungen sind separat geregelt und haben keinen Einfluss auf Ihre Franchise und den Selbstbehalt der obligatorischen Grundversicherung.\n\nViel Erfolg bei der Suche nach Ihrer Police. Wenn Sie Fragen zu Ihrer Grundversicherung haben, bin ich gerne für Sie da.\n\nAuf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.76,
+   "t": "2026-12-04T21:35:18+00:00"
   }
  ]
 }

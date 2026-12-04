@@ -1,0 +1,67 @@
+{
+ "conv_id": "P334-c07",
+ "persona_id": "P334",
+ "scenario": "Prämie und Unfallversicherung bei Anstellung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:43:41+00:00",
+ "ended": "2026-12-04T21:44:04+00:00",
+ "labels": {
+  "szenario": "Ladeninhaberin fragt scherzhaft nach Unfalldeckung ihrer teilzeitbeschäftigten Aushilfe.",
+  "edge_cases": [
+   "absurd",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet fälschlich, Unfalldeckung könne nie ausgeschlossen werden, und verkennt anschliessend die Nichtberufsunfalldeckung bei mindestens acht Wochenstunden."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:43:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, diese Firmen sammeln alles und jetzt will meine Aushilfe auch noch wissen, ob der 5G-Mast ihren Lohn frisst. [Pause 3 s] Sie arbeitet zwanzig Stunden pro Woche. Kann sie den Unfallschutz bei der Krankenkasse ausschliessen?",
+   "stt": "ähm diese firmen sammeln alles und jetzt will meine aushilfe auch noch wissen ob der 5g mast ihren lohn frisst sie arbeitet zwanzig stunden pro woche kann sie den unfallschutz bei der krankenkasse ausschliessen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:43:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, eine KI der CSS. Ich habe keinen Zugriff auf persönliche Daten, Konten oder Verträge. Ich kann keine Auskunft über die Versicherung Ihrer Aushilfe geben.\n\nDer Unfallschutz ist in der Grundversicherung der Krankenkasse obligatorisch enthalten und kann nicht ausgeschlossen werden. Die Prämie für die Grundversicherung ist für alle Versicherten gleich, unabhängig von der Arbeitszeit oder dem Lohn.\n\nFür Fragen zur Versicherung Ihrer Aushilfe wenden Sie sich bitte direkt an die CSS oder an eine CSS-Agentur. Geben Sie hier keine Versichertennummern oder persönlichen Daten weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.95,
+   "t": "2026-12-04T21:43:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber Angestellte sind doch über den Arbeitgeber gegen Unfälle versichert? Ich frage besser dort nach. Tschüss.",
+   "stt": "ähm aber angestellte sind doch über den arbeitgeber gegen unfälle versichert ich frage besser dort nach tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:43:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist richtig: Für Unfälle während der Arbeit ist in der Regel die Unfallversicherung des Arbeitgebers zuständig (Suva oder private Versicherung), nicht die Krankenkasse. Die Krankenkasse deckt Unfälle nur ausserhalb der Arbeit ab.\n\nDa ich keine persönlichen Daten oder Verträge einsehen kann, kann ich die konkrete Situation Ihrer Aushilfe nicht prüfen. Fragen Sie direkt beim Arbeitgeber oder der zuständigen Unfallversicherung nach.\n\nFalls Sie Fragen zur Krankenversicherung allgemein haben, helfe ich gerne weiter. Tschüss.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.02,
+   "t": "2026-12-04T21:43:59+00:00"
+  }
+ ]
+}
