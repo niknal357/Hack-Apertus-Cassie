@@ -448,14 +448,29 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
             and (st.last_answer or st.unheard)):
         i = "repeat"  # "I can't follow, simpler please" is about the last answer
     if i == "other_person" and not guards.OTHER_PERSON.search(ctx.text):
-        i = "explain"
+        from .reader import rules_reading
+        i = rules_reading(ctx.text, lang).intent  # the reader's label has no support in the words
+        if i == "other_person":
+            i = "explain"
+    if i in ("explain", "coverage") and "recommend" in r.flags:
+        i = "recommend"
+    if i in ("calc", "explain") and "account" in r.flags and r.bill is None and st.profile is None:
+        i = "account"
+    if (i == "coverage" and "hospital" in r.topics and not r.health_advice
+            and re.search(r"pro tag|par jour|per day|daily|täglich|supplément|extra|zusatz|derzue|dazu|beitrag|contribution|"
+                          r"öppis zale|etwas zahlen", ctx.text, re.I)):
+        i = "explain"  # the daily hospital contribution is a rule, not a coverage decision
+    if (i == "explain" and r.bill is None and st.figures.bill is None and not st.open_question
+            and guards.MY_SHARE.search(ctx.text) and not r.franchise_all_used):
+        i = "calc"  # "what is left for me to pay?" without any figure: ask for them
     if i in ("explain", "coverage") and r.bill is not None and r.franchise is not None:
         i = "calc"  # both figures are there: the caller wants the split
     if (i == "explain" and r.bill is None and guards.WANTS_AMOUNT.search(ctx.text) and guards.OWN_BILL.search(ctx.text)
             and not r.franchise_all_used):
         i = "calc"  # "what do I have to pay on my bill?" without figures -> ask for them
     if (i == "calc" and r.bill is None and r.franchise is None and not st.open_question and st.figures.bill is None
-            and not guards.OWN_BILL.search(ctx.text) and guards.PRICE.search(ctx.text)):
+            and not guards.OWN_BILL.search(ctx.text) and guards.PRICE.search(ctx.text)
+            and not guards.FOR_ME.search(ctx.text)):
         per_day = "hospital" in r.topics and re.search(r"pro tag|par jour|per day|\btage?\b|jours?\b|days?\b", ctx.text, re.I)
         i = "explain" if per_day else "unknown_fact"
     if i == "coverage" and r.topics and re.search(texts._FR + "|" + texts._SB + "|kostenbeteiligung|participation|"
@@ -563,6 +578,20 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
 
 def _all_numbers(sentences: list[Sentence]) -> list[str]:
     return [checker.norm(a) for s in sentences for a in checker.amounts(s.text)]
+
+
+def add_unheard_result(p: Plan, st: State, lang: str) -> None:
+    """The caller cut a calculation off with another question: after the answer, the result they did not
+    hear is said after all (with its cards, so the amounts stay grounded)."""
+    if p.behaviour != "answer" or p.resumed or not st.unheard or st.last_behaviour != "calculate":
+        return
+    total = [s for s in st.unheard if s.kind == "calc.total"]
+    if not total:
+        return
+    p.sentences = p.sentences + [Sentence(texts.BACK_TO_BILL[texts.lang_of(lang)], kind="resume")] + total
+    p.cards = list(st.last_cards) + p.cards
+    p.allowed |= set(_all_numbers(total))
+    p.resumed = True
 
 
 def commit(st: State, p: Plan) -> None:

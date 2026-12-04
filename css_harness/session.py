@@ -73,6 +73,7 @@ class Turn:
     timings: dict[str, float] = field(default_factory=dict)
     interrupts: int | None = None  # the turn this one may be barging into
     barged: bool = False
+    ui: bool = False  # caused by a tap, not by speech
 
 
 class HarnessSession:
@@ -89,6 +90,7 @@ class HarnessSession:
         self._profile_task: asyncio.Task | None = None
         self._profile_gen = 0  # a login or logout makes every older profile load void
         self._ui_person = False  # "talk to a person" tapped while a turn was open
+        self._merged: list[Turn] = []  # UI turns waiting for the turn they were merged into
         self._playback_seen = False
         self._llm_down_until = 0.0
         self._closed = False
@@ -210,8 +212,8 @@ class HarnessSession:
         if tid is None or tid in self._turns:
             self._trace(self._last_turn_id, "ui_ignored", action=ev.action)  # never attach to another turn
             return
-        open_turn = any(not t.record.done for t in self._turns.values())
-        turn = Turn(tid, TurnRecord(tid), final=True, t_final=time.monotonic())
+        open_turn = any(not t.record.done and t not in self._merged for t in self._turns.values())
+        turn = Turn(tid, TurnRecord(tid), final=True, t_final=time.monotonic(), ui=True)
         self._turns[tid] = turn
         self.state.turns.append(turn.record)
         self._last_turn_id = tid
@@ -222,8 +224,9 @@ class HarnessSession:
             if ev.action == "handover_request":
                 self._ui_person = True  # joins the open turn's answer
                 turn.checks = {"merged": True}
-            else:
-                turn.checks = {"dropped": True}
+                self._merged.append(turn)  # ends right after the turn it joined
+                return
+            turn.checks = {"dropped": True}
             self._turn_done(turn, completed=True)
             return
         r: reader.Reading | None = None
@@ -563,6 +566,7 @@ class HarnessSession:
             self.state.had_id = clean.had_id
             if pl.writer is not None:
                 pl = await self._write_plan(turn, pl, r, lang)
+            planner.add_unheard_result(pl, self.state, lang)
             if ack is not None:
                 ack.cancel()
             await self._speak_plan(turn, pl, lang)
@@ -712,6 +716,10 @@ class HarnessSession:
         if not completed:
             checks["completed"] = False
         self._emit(TurnDone(turn.turn_id, turn.behaviour, checks, t))  # type: ignore[arg-type]
+        if not turn.ui:
+            waiting, self._merged = self._merged, []
+            for m in waiting:
+                self._turn_done(m, completed=True)
 
 
 def create_session(config: SessionConfig, deps: Deps) -> HarnessSession:

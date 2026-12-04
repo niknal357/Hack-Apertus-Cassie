@@ -390,7 +390,7 @@ TOPICS: dict[str, list[tuple[tuple[str, ...], dict[str, str]]]] = {
         ((_FR, r"kind|enfant|child"), {
             "de": "Kinder bis 18 Jahre haben keine ordentliche Franchise.",
             "fr": "Les enfants jusqu'à 18 ans n'ont pas de franchise ordinaire.",
-            "en": "Children up to 18 have no ordinary deductible."}),
+            "en": "Children up to the age of eighteen have no ordinary deductible."}),
         ((_SB, r"\b350\b"), {
             "de": "Der Selbstbehalt für Kinder beträgt höchstens 350 Franken pro Jahr.",
             "fr": "La quote-part pour les enfants est au maximum de 350 francs par an.",
@@ -423,7 +423,7 @@ TOPICS: dict[str, list[tuple[tuple[str, ...], dict[str, str]]]] = {
             "en": "For treatments until 31 December 2026, this applies to illness from the thirteenth week of pregnancy until 8 weeks after the birth."}),
         ((r"schwangerschaft|grossesse|pregnan", r"2027", r"\b8\b"), {
             "de": "Bei Behandlungen ab dem 1. Januar 2027 gilt es ab Beginn der Schwangerschaft bis 8 Wochen nach der Geburt.",
-            "fr": "Pour les traitements dès le 1er janvier 2027, cela vaut dès le début de la grossesse et jusqu'à 8 semaines après l'accouchement.",
+            "fr": "Pour les traitements dès le premier janvier 2027, cela vaut dès le début de la grossesse et jusqu'à 8 semaines après l'accouchement.",
             "en": "For treatments from 1 January 2027, it applies from the start of the pregnancy until 8 weeks after the birth."}),
     ],
     "vaccination": [
@@ -491,6 +491,8 @@ EXAMPLE_INTRO = {
     "fr": "Un exemple :",
     "en": "An example:",
 }
+BACK_TO_BILL = {"de": "Und noch zu Ihrer Rechnung von vorhin.", "fr": "Et encore pour votre facture de tout à l'heure.",
+                "en": "And back to your bill from before."}
 RESUME = {
     "de": "Ich mache dort weiter, wo ich unterbrochen wurde.",
     "fr": "Je reprends là où j'ai été interrompu.",

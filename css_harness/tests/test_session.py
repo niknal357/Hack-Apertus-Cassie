@@ -386,10 +386,11 @@ def test_ui_request_while_the_caller_speaks_says_nothing_before_final():
         return early, await collect(s, 1)
     early, out = run(go())
     assert not of(early, "say") and not of(early, "handover")
-    assert [(e.turn_id, e.behaviour, e.checks) for e in of(early, "turn_done")] == [
-        (2, "fixed", {"merged": True}), (3, "fixed", {"dropped": True})]
+    assert [(e.turn_id, e.behaviour, e.checks) for e in of(early, "turn_done")] == [(3, "fixed", {"dropped": True})]
     check_rules(out)
     assert of(out, "handover")[0].reason == "user_request" and of(out, "turn_done")[0].behaviour == "handover"
+    merged = s._out.get_nowait()  # the UI turn ends right after the turn it joined
+    assert (merged.turn_id, merged.behaviour, merged.checks) == (2, "fixed", {"merged": True})
 
 
 def test_logout_wins_over_a_login_that_is_still_loading():

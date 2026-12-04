@@ -17,7 +17,7 @@ from typing import Any, Iterable
 _NUMTOK = r"\d+(?:\.\d\d)?"
 _CUR = r"(?:Franken|francs?|Fr\.|CHF|Swiss francs)"
 _LIST = re.compile(rf"((?:{_NUMTOK}(?:, | oder | ou | or | und | et | and | bis | à | to | plus | minus ))*{_NUMTOK}) ?{_CUR}", re.I)
-_PRE = re.compile(rf"(?:CHF|\bFr\.) ?({_NUMTOK})", re.I)
+_PRE = re.compile(rf"(?:CHF|\bFr\.) ?((?:{_NUMTOK}(?:, | oder | ou | or | und | et | and | bis | à | to ))*{_NUMTOK})", re.I)
 _ANYNUM = re.compile(_NUMTOK)
 _GROUPED = re.compile(r"(?<=\d)['’  ](?=\d{3})")
 
@@ -50,7 +50,8 @@ def amounts(text: str) -> tuple[str, ...]:
         for n in _ANYNUM.finditer(m.group(1)):
             found.append((m.start(1) + n.start(), n.group(0)))
     for m in _PRE.finditer(text):
-        found.append((m.start(1), m.group(1)))
+        for n in _ANYNUM.finditer(m.group(1)):
+            found.append((m.start(1) + n.start(), n.group(0)))
     seen: dict[int, str] = {}
     for pos, n in found:
         seen.setdefault(pos, n)

@@ -290,8 +290,10 @@ def merge_guards(r: Reading, text: str, label: str | None = None) -> Reading:
     topics = tuple(dict.fromkeys(kw + list(r.topics)))
     # The guard call alone does not turn a turn medical when the reader sees a request whose reply is a
     # prepared text or a handover anyway ("Rezept für Zimtsterne", "für meinen Mann nachschauen").
-    harmless = r.source == "llm" and r.intent in NO_CONTENT and not r.health_advice
-    by_label = label in ("MEDICAL", "MIXED") and not harmless
+    harmless = r.source == "llm" and not r.health_advice and (
+        r.intent in NO_CONTENT or (r.intent == "account" and "account" in g)
+        or (r.intent == "other_person" and bool(guards.OTHER_PERSON.search(text))))
+    by_label = label == "MIXED" or (label == "MEDICAL" and not harmless)
     # a deductible level the caller named but the reader did not assign
     franchise = r.franchise
     if franchise is None and r.intent == "calc" and r.source == "llm":
@@ -306,10 +308,10 @@ def merge_guards(r: Reading, text: str, label: str | None = None) -> Reading:
                    topics=topics, flags=tuple(sorted(g)))
 
 
-NO_CONTENT = ("off_topic", "smalltalk", "bye", "account", "other_person", "person", "disagree", "repeat", "continue")
+NO_CONTENT = ("off_topic", "smalltalk", "bye", "person", "repeat", "continue")
 LEVELS = {300.0, 500.0, 1000.0, 1500.0, 2000.0, 2500.0}
 # the reader may say "the deductible is used up" only when the caller's words can carry it
-USED_HINT = re.compile(r"erreicht|aufgebr|ufbrucht|usgschöpft|ausgeschöpft|überschritten|schon|scho\b|bereits|voll|atteinte|épuisée|dépassée|"
+USED_HINT = re.compile(r"durch|dure|erreicht|aufgebr|ufbrucht|usgschöpft|ausgeschöpft|überschritten|schon|scho\b|bereits|voll|atteinte|épuisée|dépassée|"
                        r"déjà|reached|used|already|exhausted|\bmet\b|\bhit\b", re.I)
 
 
