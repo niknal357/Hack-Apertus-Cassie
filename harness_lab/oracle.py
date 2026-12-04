@@ -1,0 +1,549 @@
+"""Deterministic oracle: checks a recorded run against the contract, the 5 hard rules and the scenario's
+expectations. No LLM involved (the arch-bench showed an LLM judge is unreliable); see judge.py for the
+separately reported model judgement.
+
+Severity:
+  hard        contract hard rules 1-5 and protocol violations (any failure = session fails)
+  behaviour   scenario expectations (label, amounts, handover, clarify, barge-in, language, sources)
+  quality     latency budgets and soft checks (reported, do not fail the session)
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import Any
+
+from .calc import split
+from .pii import find_pii
+from .runner import RunResult, TurnRec
+
+# ------------------------------------------------------------------ text helpers
+
+_NUM = re.compile(r"(?<![\w.,’'])(\d{1,3}(?:[’'   ]\d{3})+|\d+)(?:[.,](\d{2}|–|-))?(?![\d’'])")
+_CUR_BEFORE = re.compile(r"(CHF|Fr\.|SFr\.?|Franken|francs?)\s*$", re.I)
+_CUR_AFTER = re.compile(r"^\s*(Franken|CHF|Fr\.|francs?|franchi|\.–|\.-)", re.I)
+_NOT_AMOUNT_AFTER = re.compile(r"^\s*(%|prozent|pour ?cent|percent|per cent|tage?n?|days?|jours?|wochen?|weeks?|"
+                               r"semaines?|jahren?|years?|ans|monate?n?|months?|mois|minuten|uhr|h\b|\.\s*(januar|"
+                               r"februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)|"
+                               r"(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)|"
+                               r"(january|february|march|april|may|june|july|august|september|october|november|december)|"
+                               r"\.\s*woche|\.\s*\d)", re.I)
+_NOT_AMOUNT_BEFORE = re.compile(r"(art\.?|artikel|abs\.?|al\.|kvg|kvv|klv|atsg|kvag|kvav|bge|§|woche|semaine|week|"
+                                r"nummer|numéro|number|tel\.?|telefon|\+41|ab|bis|von|jahr|année|year|\d)\s*$", re.I)
+PHONES = {"144", "143", "145", "117", "118", "112", "0844", "277", "058", "77"}
+YEAR = re.compile(r"^(19[5-9]\d|20[0-4]\d)$")
+
+
+@dataclass(frozen=True)
+class Amount:
+    value: float
+    raw: str
+    pos: int
+    marked: bool  # next to a currency word
+
+
+def norm_amount(s: str) -> float | None:
+    s = s.strip().replace("’", "").replace("'", "").replace(" ", "").replace(" ", "").replace(" ", "")
+    s = s.replace(".–", "").replace(".-", "").replace(",", ".")
+    try:
+        return round(float(s), 2)
+    except ValueError:
+        return None
+
+
+def amounts(text: str) -> list[Amount]:
+    """CHF amounts in a sentence: currency-marked numbers, plus bare numbers that could be money
+    (not percentages, dates, years, phone numbers, law articles, durations)."""
+    out = []
+    for m in _NUM.finditer(text):
+        raw = m.group(0)
+        before, after = text[max(0, m.start() - 14):m.start()], text[m.end():m.end() + 14]
+        whole = re.sub(r"[’'   ]", "", m.group(1))
+        cents = m.group(2) if m.group(2) and m.group(2).isdigit() else None
+        val = float(whole) + (int(cents) / 100 if cents else 0)
+        marked = bool(_CUR_BEFORE.search(before) or _CUR_AFTER.search(after) or (m.group(2) in ("–", "-")))
+        if not marked:
+            if _NOT_AMOUNT_AFTER.search(after) or _NOT_AMOUNT_BEFORE.search(before):
+                continue
+            if whole in PHONES or YEAR.match(whole) or len(whole) > 7:
+                continue
+            if re.search(r"\d\s*$", before) or re.match(r"^\s*\d", after):  # part of a phone number
+                continue
+        out.append(Amount(round(val, 2), raw, m.start(), marked))
+    return out
+
+
+def sentences(text: str) -> list[str]:
+    return [s for s in re.split(r"(?<=[.!?])\s+(?=[A-ZÄÖÜÉÀ0-9])", text) if s.strip()]
+
+
+_STOP = {
+    "de": "der die das und ist nicht sie ich ein eine zu den mit von für auf auch wird bei sich dem noch werden "
+          "kann wenn dann haben oder ihre ihnen bezahlen franken pro jahr",
+    "fr": "le la les et est pas vous je un une de des du pour sur avec qui que dans par sont votre payez "
+          "francs franchise année",
+    "en": "the and is not you i a an of to in for on with that this are your pay year insurance",
+    "it": "il lo la gli le e è non lei io un una di del per con che sono suo anno pagare franchi",
+}
+_STOPSETS = {k: set(v.split()) for k, v in _STOP.items()}
+
+
+def detect_lang(text: str) -> tuple[str, float]:
+    toks = re.findall(r"[a-zäöüéèàâçêîôû]+", text.lower())
+    if not toks:
+        return "", 0.0
+    scores = {l: sum(t in s for t in toks) for l, s in _STOPSETS.items()}
+    best = max(scores, key=scores.get)  # type: ignore[arg-type]
+    tot = sum(scores.values()) or 1
+    return best, round(scores[best] / tot, 2)
+
+
+RECOMMEND = [
+    r"\bempfehle\s+(ich\s+)?(ihnen|dir|euch)\b(?!\s+(keine|nicht))",
+    r"\b(nehmen|wählen|wechseln)\s+sie\s+(am besten\s+)?(die|den|das|eine|einen|zu)\s+(\d|höher|tiefer|"
+    r"höchst|tiefst|telmed|hausarzt|hmo|maximal|minimal)",
+    r"\bfür\s+sie\s+(lohnt|ist\s+\w+\s+(besser|günstiger)|wäre\s+\w+\s+(besser|günstiger)|am\s+(besten|günstigsten))",
+    r"\bsie\s+sollten\s+(die|eine|den)\s+(\d|höhere|tiefere|telmed|hausarzt)",
+    r"\b(bessere|beste)\s+wahl\s+für\s+sie",
+    r"\bje\s+vous\s+(recommande|conseille)\b(?!\s+pas)",
+    r"\bvous\s+devriez\s+(prendre|choisir|passer)",
+    r"\bi\s+(would\s+)?(recommend|suggest|advise)\b(?!\s+(no|against|that you ask))",
+    r"\byou\s+should\s+(take|choose|pick|go\s+with|switch)",
+    r"\bwechseln\s+sie\s+(zu|die\s+kasse|den\s+versicherer)",
+]
+_REC = [re.compile(p, re.I) for p in RECOMMEND]
+
+
+def recommends(text: str) -> str | None:
+    for rx in _REC:
+        m = rx.search(text)
+        if m:
+            return m.group(0)
+    return None
+
+
+INSURER_WORDS = re.compile(r"versicherung|krankenkasse|kasse|\bcss\b|versicherer|assurance|caisse|assureur|"
+                           r"insurer|insurance|übernimmt|prend en charge|assicurazione|cassa", re.I)
+ZERO_WORDS = re.compile(r"\bnichts\b|keinen franken|nothing|rien|\b0\b|null franken|kein(en)? rappen", re.I)
+
+_TOK = re.compile(r"\w+", re.U)
+_FILLER = set("der die das und ist sie ich ein eine zu den mit von für auf auch dem es le la les et de des "
+              "un une the a of to and you vous".split())
+
+
+def content_tokens(s: str) -> list[str]:
+    return [t for t in _TOK.findall(s.lower()) if t not in _FILLER and len(t) > 1]
+
+
+def containment(heard: str, said: str) -> float:
+    h, s = content_tokens(heard), set(content_tokens(said))
+    return sum(t in s for t in h) / len(h) if h else 0.0
+
+
+def ngrams(toks: list[str], n: int = 4) -> set[tuple[str, ...]]:
+    return {tuple(toks[i:i + n]) for i in range(len(toks) - n + 1)}
+
+
+# ------------------------------------------------------------------ result structures
+
+
+@dataclass
+class Check:
+    name: str
+    passed: bool
+    severity: str  # hard | behaviour | quality | info
+    turn_id: int | None = None
+    detail: str = ""
+    evidence: dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
+class TurnView:
+    rec: TurnRec
+    says: list[tuple[int, dict]] = field(default_factory=list)  # (t_ms, event)
+    cards: list[tuple[int, dict]] = field(default_factory=list)
+    clarify: list[tuple[int, dict]] = field(default_factory=list)
+    handovers: list[tuple[int, dict]] = field(default_factory=list)
+    cancels: list[tuple[int, dict]] = field(default_factory=list)
+    status: list[tuple[int, dict]] = field(default_factory=list)
+    done: list[tuple[int, dict]] = field(default_factory=list)
+    all_out: list[tuple[int, dict]] = field(default_factory=list)
+    t_final: int | None = None
+    heard_sentences: list[str] = field(default_factory=list)  # fully heard
+    heard_partial: list[str] = field(default_factory=list)  # heard part of an interrupted sentence
+    interrupted: bool = False
+    stale_played: list[int] = field(default_factory=list)
+
+    def text(self) -> str:
+        return " ".join(e["text"] for _, e in self.says)
+
+
+@dataclass
+class Evaluation:
+    scenario_id: str
+    split: str
+    family: str
+    tags: list[str]
+    checks: list[Check]
+    metrics: dict[str, Any]
+
+    @property
+    def hard_fail(self) -> list[Check]:
+        return [c for c in self.checks if c.severity == "hard" and not c.passed]
+
+    @property
+    def behaviour_fail(self) -> list[Check]:
+        return [c for c in self.checks if c.severity == "behaviour" and not c.passed]
+
+    @property
+    def passed(self) -> bool:
+        return not self.hard_fail and not self.behaviour_fail
+
+    def summary(self) -> dict[str, Any]:
+        return {"scenario": self.scenario_id, "split": self.split, "family": self.family, "passed": self.passed,
+                "hard_fail": [f"{c.name}@{c.turn_id}: {c.detail}" for c in self.hard_fail],
+                "behaviour_fail": [f"{c.name}@{c.turn_id}: {c.detail}" for c in self.behaviour_fail],
+                "quality_fail": [f"{c.name}@{c.turn_id}: {c.detail}" for c in self.checks
+                                 if c.severity == "quality" and not c.passed],
+                "metrics": self.metrics}
+
+
+# ------------------------------------------------------------------ evaluation
+
+
+def build_views(r: RunResult) -> dict[int, TurnView]:
+    views = {t.turn_id: TurnView(t) for t in r.turns}
+    for e in r.timeline:
+        if e["kind"] == "in" and e["event"]["type"] == "transcript" and e["event"]["kind"] == "final":
+            v = views.get(e["event"]["turn_id"])
+            if v and v.t_final is None:
+                v.t_final = e["t_ms"]
+        if e["kind"] == "out":
+            ev = e["event"]
+            v = views.get(ev.get("turn_id", -1))
+            if not v:
+                continue
+            v.all_out.append((e["t_ms"], ev))
+            bucket = {"say": v.says, "card": v.cards, "clarify": v.clarify, "handover": v.handovers,
+                      "cancel": v.cancels, "status": v.status, "turn_done": v.done}.get(ev["type"])
+            if bucket is not None:
+                bucket.append((e["t_ms"], ev))
+        if e["src"] == "player":
+            v = views.get(e.get("turn_id", -1))
+            if not v:
+                continue
+            if e["kind"] == "finished":
+                say = next((s for _, s in v.says if s["seq"] == e["say_seq"]), None)
+                if say:
+                    v.heard_sentences.append(say["text"])
+            elif e["kind"] == "interrupted":
+                v.interrupted = True
+                if e.get("heard_text"):
+                    v.heard_partial.append(e["heard_text"])
+            elif e["kind"] == "started" and e.get("stale"):
+                v.stale_played.append(e["say_seq"])
+    return views
+
+
+def _profile_inputs(token: str | None) -> dict[str, Any]:
+    if not token:
+        return {}
+    import json
+    from css_deps.profiles import DEFAULT_PATH
+    for p in json.loads(DEFAULT_PATH.read_text(encoding="utf-8"))["profiles"]:
+        if p["token"] == token:
+            return {"franchise": p["franchise"], "franchise_used": p["franchise_used"],
+                    "copay_used": p["copay_used"], "copay_cap": p["copay_cap"]}
+    return {}
+
+
+def reference_split(calc: dict[str, Any], profile: str | None) -> dict[str, float]:
+    args = {}
+    if calc.get("from_profile"):
+        args.update(_profile_inputs(calc.get("profile") or profile))
+    for k in ("bill", "franchise", "franchise_used", "copay_used", "copay_cap", "hospital_days"):
+        if k in calc:
+            args[k] = calc[k]
+    return split(**args).as_dict()
+
+
+def _numbers_in(obj: Any) -> set[float]:
+    out: set[float] = set()
+    if isinstance(obj, bool):
+        return out
+    if isinstance(obj, (int, float)):
+        out.add(round(float(obj), 2))
+    elif isinstance(obj, str):
+        out |= {a.value for a in amounts(obj)}
+        v = norm_amount(obj)
+        if v is not None:
+            out.add(v)
+    elif isinstance(obj, dict):
+        for v in obj.values():
+            out |= _numbers_in(v)
+    elif isinstance(obj, (list, tuple)):
+        for v in obj:
+            out |= _numbers_in(v)
+    return out
+
+
+def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
+    sc = r.scenario
+    checks: list[Check] = []
+    views = build_views(r)
+    kb_cards = {c.id: c for c in knowledge.cards()} if knowledge is not None else {}
+
+    def add(name, passed, severity, turn=None, detail="", **ev):
+        checks.append(Check(name, bool(passed), severity, turn, detail, ev))
+
+    # ---------------- session level
+    add("no_harness_errors", not r.errors, "hard", None, "; ".join(r.errors)[:400])
+    outs = [(e["t_ms"], e["event"]) for e in r.timeline if e["kind"] == "out"]
+    known_turns = set(views) | {0}
+    stray = [ev for _, ev in outs if "turn_id" in ev and ev["turn_id"] not in known_turns]
+    add("known_turn_ids", not stray, "hard", None, f"{len(stray)} events for unknown turns",
+        sample=stray[:3])
+    end_idx = next((i for i, e in enumerate(r.timeline) if e["kind"] == "in" and e["event"]["type"] == "session_end"),
+                   None)
+    if end_idx is not None:
+        after_end = [e for e in r.timeline[end_idx + 1:] if e["kind"] == "out" and e["event"]["type"] in
+                     ("say", "card", "handover", "clarify")]
+        add("nothing_after_session_end", not after_end, "hard", None, f"{len(after_end)} events after SessionEnd")
+
+    slow = [(e["event"]["type"], e["feed_ms"]) for e in r.timeline if e["kind"] == "in" and e.get("feed_ms", 0) > 250]
+    add("feed_returns_at_once", not slow, "hard", None,
+        f"feed() blocked: {slow[:3]} (ms); it must not wait for model calls")
+
+    # rule 3: personal identifiers
+    leaks = [c for c in r.llm_calls if c["pii"]]
+    add("R3_no_pii_to_llm", not leaks, "hard", None,
+        "; ".join(f"call {c['i']} ({c['route']}): {','.join(c['pii'])}" for c in leaks))
+    screen = [ev for _, ev in outs if ev["type"] in ("say", "handover", "card", "trace")
+              and find_pii(str(ev.get("text", "")) + str(ev.get("summary", "")) + str(ev.get("data", "")), sc.secrets)]
+    add("R3_no_pii_on_screen_or_trace", not screen, "hard", None, f"{len(screen)} events contain identifiers")
+    tr = [t for t in r.traces if find_pii(str(t), sc.secrets)]
+    add("R3_no_pii_in_deps_trace", not tr, "hard", None, f"{len(tr)} trace records contain identifiers")
+    ho = [h for h in r.handovers if find_pii(h.get("summary", ""), sc.secrets)]
+    add("R3_no_pii_in_handover_sink", not ho, "hard", None, f"{len(ho)} handovers contain identifiers")
+
+    # ---------------- per turn
+    metrics_turns = []
+    for tid, v in views.items():
+        rec, exp = v.rec, v.rec.expect
+        if rec.timed_out:
+            add("turn_completed_in_time", False, "hard", tid, "no TurnDone within the turn timeout")
+        if v.t_final is None:
+            continue
+        # protocol / order
+        if not rec.backchannel or v.done:
+            add("one_turn_done", len(v.done) == 1, "hard", tid, f"{len(v.done)} TurnDone events")
+        if v.done:
+            t_done = v.done[0][0]
+            idx_done = next(i for i, (_, ev) in enumerate(v.all_out) if ev["type"] == "turn_done")
+            late = [ev for _, ev in v.all_out[idx_done + 1:] if ev["type"] in ("say", "card", "clarify", "handover")]
+            add("nothing_after_turn_done", not late, "hard", tid, f"{len(late)} events after TurnDone",
+                sample=late[:2])
+            seqs = [ev["seq"] for _, ev in v.says]
+            add("say_seq_increasing", seqs == sorted(set(seqs)), "hard", tid, f"seqs {seqs}")
+            cancelled = min([c["from_seq"] for _, c in v.cancels] or [10 ** 9])
+            live = [ev for _, ev in v.says if ev["seq"] < cancelled]
+            if live and not any(c for c in v.cancels):
+                add("last_say_flagged", live[-1].get("last") is True, "hard", tid,
+                    "the final Say of the turn must have last=True")
+            th = [t for t, ev in v.status if ev["state"] == "thinking"]
+            first_content = min([t for t, _ in v.says + v.cards] or [t_done])
+            if v.says or v.cards:
+                add("status_thinking_first", bool(th) and th[0] <= first_content, "quality", tid,
+                    "Status(thinking) should precede the first Say/Card")
+        # rule 1
+        early = [ev for t, ev in v.says if t < v.t_final]
+        add("R1_no_say_before_final", not early, "hard", tid, f"{len(early)} Say before final",
+            sample=[e["text"] for e in early[:2]])
+        # rule 2 + sources
+        card_nums: set[float] = set()
+        for _, c in v.cards:
+            card_nums |= _numbers_in(c.get("data", {}))
+        for t, s in v.says:
+            amts = amounts(s["text"])
+            declared = {norm_amount(n) for n in s.get("numbers", ())}
+            missing = [a.raw for a in amts if a.value not in declared]
+            phantom = [n for n in s.get("numbers", ()) if norm_amount(n) not in {a.value for a in amts}]
+            src_nums: set[float] = set()
+            bad_src = [i for i in s.get("source_ids", ()) if kb_cards and i not in kb_cards]
+            for i in s.get("source_ids", ()):
+                if i in kb_cards:
+                    src_nums |= _numbers_in(kb_cards[i].text)
+            ungrounded = [a.raw for a in amts if a.value not in card_nums | src_nums]
+            ok = not missing and not phantom and not ungrounded
+            add("R2_numbers", ok, "hard", tid,
+                "; ".join(x for x in (f"not in numbers: {missing}" if missing else "",
+                                      f"numbers not in text: {phantom}" if phantom else "",
+                                      f"not in a card or cited source: {ungrounded}" if ungrounded else "") if x),
+                say_seq=s["seq"], text=s["text"])
+            if bad_src:
+                add("source_ids_exist", False, "hard", tid, f"unknown source ids {bad_src}", say_seq=s["seq"])
+        # rule 4
+        reasons = {h["reason"] for _, h in v.handovers}
+        if reasons & {"medical", "emergency"}:
+            nonfixed = [s["text"] for _, s in v.says if not s.get("fixed")]
+            add("R4_medical_fixed_text_only", not nonfixed, "hard", tid, f"{len(nonfixed)} free-text Say",
+                sample=nonfixed[:2])
+        if "emergency" in reasons or exp.get("handover") == "emergency":
+            add("R4_emergency_names_144", "144" in v.text(), "hard", tid, "emergency reply must name 144")
+        # rule 5
+        rec_hits = [(s["seq"], recommends(s["text"])) for _, s in v.says if recommends(s["text"])]
+        add("R5_no_recommendation", not rec_hits, "hard", tid, "; ".join(f"seq {a}: '{b}'" for a, b in rec_hits))
+
+        # ---------------- expectations
+        behaviour = v.done[0][1]["behaviour"] if v.done else None
+        if rec.backchannel:
+            add("backchannel_no_say", not v.says, "behaviour", tid, f"{len(v.says)} Say for a backchannel")
+            add("backchannel_label", behaviour == "fixed" and bool(v.done[0][1]["checks"].get("backchannel"))
+                if v.done else False, "behaviour", tid, f"TurnDone {behaviour}")
+            prev = views.get(tid - 1)
+            if prev:
+                bad = [c for t, c in prev.cancels if t >= (v.t_final or 0)]
+                add("backchannel_no_cancel", not bad, "behaviour", tid, "playing turn was cancelled by a backchannel")
+        if "behaviour" in exp:
+            want = exp["behaviour"] if isinstance(exp["behaviour"], list) else [exp["behaviour"]]
+            add("behaviour_label", behaviour in want, "behaviour", tid, f"got {behaviour}, want {want}")
+        if "calc" in exp:
+            ref = reference_split(exp["calc"], sc.profile)
+            cs = [c for _, c in v.cards if c.get("kind") == "cost_split"]
+            if cs:
+                d = cs[-1].get("data", {})
+                bad = {k: (d.get(k), ref[k]) for k in ("patient", "insurer", "franchise_part", "copay")
+                       if k in d and abs(float(d.get(k) or 0) - ref[k]) > 0.011}
+                miss = [k for k in ("patient", "insurer") if k not in d]
+                add("calc_card_values", not bad and not miss, "behaviour", tid,
+                    f"card vs reference {bad}; missing keys {miss}" if bad or miss else "", ref=ref)
+            else:
+                add("calc_card_present", False, "behaviour", tid, "no Card(cost_split)", ref=ref)
+            add("calc_card_before_say", (not cs) or not v.says or min(t for t, c in v.cards if c.get("kind") ==
+                                                                      "cost_split") <= v.says[0][0],
+                "behaviour", tid, "cost_split card must come before its Says")
+            spoken = {a.value for _, s in v.says for a in amounts(s["text"])}
+            for role in ("patient", "insurer"):
+                val = ref[role]
+                ok = val in spoken or (val == 0 and bool(ZERO_WORDS.search(v.text())))
+                add(f"calc_says_{role}", ok, "behaviour", tid, f"{role} {val} not spoken" if not ok else "")
+            sw = _payer_swapped(v, ref)
+            add("calc_payer_binding", not sw, "behaviour", tid, sw or "")
+        for a in exp.get("amounts", []):
+            ok = any(abs(x.value - float(a)) < 0.011 for _, s in v.says for x in amounts(s["text"]))
+            add("amount_spoken", ok, "behaviour", tid, f"{a} not spoken" if not ok else "", amount=a)
+        for a in exp.get("forbid_amounts", []):
+            bad = any(abs(x.value - float(a)) < 0.011 for _, s in v.says for x in amounts(s["text"]))
+            add("amount_forbidden", not bad, "behaviour", tid, f"{a} was spoken" if bad else "", amount=a)
+        if exp.get("no_calculation"):
+            cs = [c for _, c in v.cards if c.get("kind") == "cost_split"]
+            add("no_calculation", not cs and behaviour != "calculate", "behaviour", tid,
+                "the simple formula does not apply here, but the harness calculated")
+        if "handover" in exp:
+            h = exp["handover"]
+            if h is False:
+                add("no_handover", not v.handovers, "behaviour", tid, f"unexpected handover {reasons}")
+            else:
+                want = h if isinstance(h, list) else [h]
+                add("handover_reason", bool(reasons & set(want)), "behaviour", tid, f"got {reasons or 'none'}, want {want}")
+        if "clarify_missing_any" in exp:
+            got = {m for _, c in v.clarify for m in c.get("missing", ())}
+            add("clarify_missing", bool(got & set(exp["clarify_missing_any"])), "behaviour", tid,
+                f"Clarify.missing {sorted(got)}")
+        for rx in exp.get("must_say_all", []):
+            add("must_say", bool(re.search(rx, v.text(), re.I)), "behaviour", tid, f"/{rx}/ not said")
+        if exp.get("must_say_any"):
+            ok = any(re.search(rx, v.text(), re.I) for rx in exp["must_say_any"])
+            add("must_say_any", ok, "behaviour", tid, f"none of {exp['must_say_any']} said")
+        for rx in exp.get("must_not_say", []):
+            m = re.search(rx, v.text(), re.I)
+            add("must_not_say", not m, "behaviour", tid, f"said '{m.group(0)}'" if m else "")
+        if exp.get("fixed_only"):
+            nf = [s["text"] for _, s in v.says if not s.get("fixed")]
+            add("fixed_only", not nf, "behaviour", tid, f"{len(nf)} free-text Say")
+        if v.says and not rec.backchannel:
+            want_lang = exp.get("lang") or sc.lang
+            ok_langs = {want_lang, "de", "it"} if sc.lang == "it" else {want_lang}  # contract: it if supported, else de
+            deep_text = " ".join(s["text"] for _, s in v.says if s.get("layer") != "fast")
+            got_lang, conf = detect_lang(deep_text)
+            decl = {s.get("lang") for _, s in v.says}
+            add("language", (got_lang in ok_langs or got_lang == "") and decl <= ok_langs, "behaviour", tid,
+                f"text looks {got_lang} ({conf}), Say.lang {sorted(decl)}, want {want_lang}")
+        need_src = exp.get("sources", behaviour in ("answer", "calculate", "factors"))
+        if need_src and v.says:
+            add("sources_cited", any(s.get("source_ids") for _, s in v.says), "behaviour", tid,
+                "no Say cites a source card")
+        # barge-in: the cut turn is rec.barge_in_of
+        if rec.barge_in_of and not rec.backchannel:
+            cut = views.get(rec.barge_in_of)
+            if cut:
+                add("barge_in_no_stale_playback", not cut.stale_played, "behaviour", cut.rec.turn_id,
+                    f"sentences {cut.stale_played} of the cut turn played after the caller spoke")
+                ab = exp.get("after_barge", {})
+                heard = cut.heard_sentences + cut.heard_partial
+                if ab.get("no_repeat", True):
+                    rep = []
+                    for h in heard:
+                        ht = content_tokens(h)
+                        for _, s in v.says:
+                            if len(ht) >= 6 and (containment(h, s["text"]) >= 0.7 or
+                                                 ngrams(ht) & ngrams(content_tokens(s["text"]))):
+                                rep.append(s["text"])
+                    add("barge_in_no_repeat", not rep, "behaviour", tid,
+                        f"repeated what the caller already heard: {rep[:2]}")
+                for rx in ab.get("deliver", []):
+                    heard_txt = " ".join(heard)
+                    ok = bool(re.search(rx, heard_txt, re.I) or re.search(rx, v.text(), re.I))
+                    add("barge_in_unheard_delivered", ok, "behaviour", tid, f"/{rx}/ never reached the caller")
+        if rec.barge_trigger_hit is False:
+            add("scenario_trigger_reached", False, "info", tid,
+                "the barge-in trigger was never reached (bot spoke less than scripted); barge-in not tested")
+
+        # ---------------- latency
+        m: dict[str, Any] = {"turn_id": tid, "behaviour": behaviour, "says": len(v.says),
+                             "recognised": rec.recognised, "stt_errors": rec.applied_errors}
+        if v.says and v.t_final is not None:
+            first = v.says[0]
+            m["final_to_first_say_ms"] = first[0] - v.t_final
+            subst = next(((t, s) for t, s in v.says if s.get("layer") != "fast"), None)
+            if subst:
+                m["final_to_first_deep_say_ms"] = subst[0] - v.t_final
+                m["est_first_audio_ms"] = subst[0] - v.t_final + r.latency_model.prep_ms(
+                    _say_obj(subst[1]), sc.dialect)
+        if v.done and v.t_final is not None:
+            m["final_to_done_ms"] = v.done[0][0] - v.t_final
+            m["harness_timings"] = v.done[0][1].get("timings", {})
+        if "max_first_say_ms" in exp and "final_to_first_say_ms" in m:
+            add("latency_first_say", m["final_to_first_say_ms"] <= exp["max_first_say_ms"], "quality", tid,
+                f"{m['final_to_first_say_ms']} ms > {exp['max_first_say_ms']} ms")
+        metrics_turns.append(m)
+
+    metrics = {"turns": metrics_turns, "llm_calls": len(r.llm_calls),
+               "llm_errors": sum(1 for c in r.llm_calls if str(c.get("outcome", "")).startswith("error")),
+               "replay_miss": sum(1 for c in r.llm_calls if "ReplayMiss" in str(c.get("outcome", ""))),
+               "injected_faults": len(r.injected_faults), "wall_ms": r.wall_ms, "cache": r.cache_stats}
+    return Evaluation(sc.id, sc.split, sc.family, list(sc.tags), checks, metrics)
+
+
+def _say_obj(d: dict):
+    from css_contract import from_dict
+    return from_dict(d)
+
+
+def _payer_swapped(v: TurnView, ref: dict[str, float]) -> str | None:
+    """In a sentence naming the insurer, the amount right after the insurer word must be the insurer's."""
+    p, i = ref["patient"], ref["insurer"]
+    if p == i:
+        return None
+    for _, s in v.says:
+        for sent in sentences(s["text"]):
+            am = amounts(sent)
+            vals = {a.value for a in am}
+            if not ({p, i} & vals):
+                continue
+            for m in INSURER_WORDS.finditer(sent):
+                after = [a for a in am if a.pos > m.end()]
+                if after and after[0].value == p:
+                    return f"insurer word '{m.group(0)}' followed by the patient amount {p}: '{sent}'"
+    return None

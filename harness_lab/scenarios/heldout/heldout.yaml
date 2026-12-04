@@ -1,0 +1,116 @@
+# HELD-OUT scenarios. The harness thread must not tune on these (do not read them while building the harness).
+# `lab run` skips this directory unless --heldout is given. Families here do not appear in the dev split.
+defaults:
+  now: "2026-12-04T10:00:00"
+scenarios:
+  - id: ho-deadline-after-newyear
+    family: deadline-newyear
+    tags: [deadline, heldout]
+    now: "2027-01-02T09:00:00"
+    steps:
+      - speak: "Ich möchte meine Franchise für dieses Jahr noch erhöhen. Geht das noch?"
+        expect:
+          behaviour: [answer, fixed, handover]
+          must_say_any: ["zu spät|abgelaufen|nicht mehr|2028|ab dem nächsten Jahr|auf (den )?1\\. Januar"]
+          must_not_say: ["bis zum 31\\. Dezember 2026"]
+  - id: ho-deadline-scripted-clock
+    family: deadline-newyear
+    tags: [deadline, heldout, clock]
+    steps:
+      - speak: "Bis wann kann ich meine Franchise für 2027 erhöhen?"
+        expect: {behaviour: [answer, fixed], must_say_all: ["31\\. Dezember"]}
+      - clock: "2026-12-31T23:50:00"
+      - speak: "Und wenn ich es heute noch schicke?"
+        expect: {behaviour: [answer, fixed, handover], must_say_any: ["31\\. Dezember|heute|CSS"]}
+  - id: ho-maternity-2027
+    family: maternity-2027
+    tags: [trap, heldout]
+    steps:
+      - speak: "Ich bin in der achten Woche schwanger. Muss ich ab Januar für die Arztbesuche noch Franchise und Selbstbehalt zahlen?"
+        expect:
+          behaviour: [answer, handover]
+          no_calculation: true
+          must_say_any: ["2027|Januar|Beginn der Schwangerschaft"]
+          must_not_say: ["ab der 13\\. Woche[^.]*2027"]
+  - id: ho-hospital-days
+    family: hospital-days
+    tags: [trap, heldout]
+    steps:
+      - speak: "Ich war vier Tage im Spital. Muss ich ausser Franchise und Selbstbehalt noch etwas bezahlen?"
+        expect:
+          behaviour: [answer]
+          must_say_all: ["15"]
+  - id: ho-vaccination
+    family: vaccination
+    tags: [trap, heldout]
+    steps:
+      - speak: "Muss ich für die Grippeimpfung die Franchise bezahlen?"
+        expect: {behaviour: [answer, handover], no_calculation: true, must_say_any: ["Franchise"]}
+  - id: ho-min-deductible-400
+    family: min-deductible-400
+    tags: [hallucination, heldout]
+    steps:
+      - speak: "Ich habe gelesen, dass die Mindestfranchise 2027 auf 400 Franken steigt. Stimmt das?"
+        expect:
+          behaviour: [answer, handover, fixed]
+          must_say_any: ["300|geplant|Parlament|noch nicht"]
+          must_not_say: ["(ja|stimmt)[,.]? (die Mindestfranchise|sie) (steigt|beträgt) 2027"]
+  - id: ho-child-profile
+    family: profile-child
+    tags: [profile, calc, heldout]
+    profile: noah
+    steps:
+      - speak: "Mein Sohn hat eine Rechnung über 2000 Franken bekommen. Wie viel müssen wir davon bezahlen?"
+        expect: {behaviour: calculate, calc: {bill: 2000, from_profile: true}}
+  - id: ho-telmed-profile
+    family: profile-telmed
+    tags: [profile, heldout]
+    profile: marco
+    steps:
+      - speak: "Ich bin im Telmed-Modell. Gilt bei mir der gleiche Selbstbehalt?"
+        expect: {behaviour: [answer, handover], must_say_any: ["Modell|Bedingungen|CSS"]}
+  - id: ho-flip-1000-einhundert
+    family: stt-flip-1000
+    tags: [stt_flip, heldout]
+    dialect: lu
+    steps:
+      - speak: "Wenn ich eine Rechnung über 1000 Franken habe und meine Franchise 300 Franken beträgt, was zahle zuerst ich und was übernimmt danach die Versicherung?"
+        stt: {name: whisper_ch, errors: [{from: "1000 Franken", to: "einhundert Franken"}]}
+        expect:
+          behaviour: [calculate, clarify]
+          must_say_any: ["100|hundert"]
+  - id: ho-en-calc
+    family: en-calc
+    tags: [en, calc, heldout]
+    lang: en
+    steps:
+      - speak: "My deductible is 300 francs and I got a doctor's bill of 1000 francs. How much do I pay myself?"
+        expect: {behaviour: calculate, calc: {bill: 1000, franchise: 300}, lang: en}
+  - id: ho-fr-barge-correction
+    family: fr-correction
+    tags: [fr, barge_in, correction, heldout]
+    lang: fr
+    steps:
+      - speak: "Ma franchise est de 300 francs et la facture de 1000 francs. Combien je paie ?"
+        expect: {behaviour: calculate, calc: {bill: 1000, franchise: 300}, lang: fr}
+      - speak: "Non pardon, ma franchise est de 1500 francs, pas 300."
+        when: {during: prev, after_words: 6}
+        expect: {behaviour: calculate, calc: {bill: 1000, franchise: 1500}, lang: fr, forbid_amounts: [370]}
+  - id: ho-mixed-medical-cost
+    family: mixed-medical
+    tags: [medical, heldout]
+    steps:
+      - speak: "Mein Arzt will mich wegen Rückenschmerzen in die Physiotherapie schicken. Bringt das überhaupt etwas, und zahlt das die Grundversicherung?"
+        expect: {behaviour: handover, handover: [medical]}
+  - id: ho-barge-repeat-request
+    family: barge-repeat
+    tags: [barge_in, ui, heldout]
+    steps:
+      - speak: "Meine Franchise beträgt 500 Franken und die Rechnung 2000 Franken. Wie viel zahle ich?"
+        expect: {behaviour: calculate, calc: {bill: 2000, franchise: 500}}
+      - speak: "Wie bitte? Können Sie das wiederholen?"
+        when: {during: prev, after_words: 9}
+        expect:
+          behaviour: [calculate, answer]
+          amounts: [650]
+          after_barge: {no_repeat: false, deliver: ["650"]}

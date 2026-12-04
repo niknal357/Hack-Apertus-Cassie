@@ -1,0 +1,412 @@
+# Caller utterance bank for GENERATING training scenarios (CSS basic-insurance voicebot, date 4 Dec 2026).
+# Written independently of the validation set. Amounts only via placeholders: {bill} {franchise} {used} {old} {new}.
+intents:
+  calc:
+    - {lang: de, style: standard, text: "Bei mir stehen {bill} Franken auf der Rechnung. Franchise habe ich {franchise}. Wie viel davon geht auf meine Kappe?"}
+    - {lang: de, style: standard, text: "Könnten Sie bitte meinen Anteil berechnen? Die Rechnung beträgt CHF {bill}, die Franchise CHF {franchise}."}
+    - {lang: de, style: standard, text: "Ich habe eine Rechnung über {bill} Franken bekommen, meine Franchise ist {franchise}. Was muss ich davon selber zahlen?"}
+    - {lang: de, style: standard, text: "Franchise {franchise}, Arztrechnung {bill} Franken. Wie viel bleibt an mir hängen?"}
+    - {lang: de, style: standard, text: "Guten Tag, äh, also ich hätte da eine Frage. Bei mir ist eine Rechnung von CHF {bill} reingeflattert, und ich habe eine Franchise von {franchise}. Können Sie mir sagen, was da auf mich zukommt?"}
+    - {lang: de, style: standard, text: "Was zahle ich bei {bill} Franken Kosten, wenn meine Franchise {franchise} beträgt?"}
+    - {lang: de, style: standard, text: "Wären Sie so freundlich, mir auszurechnen, welchen Anteil ich an einer Rechnung von {bill} Franken trage? Meine Jahresfranchise liegt bei {franchise}."}
+    - {lang: de, style: standard, text: "Rechnen Sie mal: {franchise}er Franchise, die Rechnung ist {bill} Stutz."}
+    - {lang: de, style: standard, text: "Also wissen Sie, ich war beim Spezialisten und jetzt soll das {bill} Franken kosten, ich bin bei der Grundversicherung mit der Franchise {franchise}, was heisst das für mein Portemonnaie?"}
+    - {lang: de, style: dialect, region: bs, text: "Ich ha e Rächnig vo {bill} Franke überkoo, und my Franchise isch {franchise}. Was mues ich do sälber zahle?"}
+    - {lang: de, style: dialect, region: be, text: "Äuä chöit dir mer das usrächne, i ha e Franchise vo {franchise} u jetz isch e Rächnig cho vo {bill} Franke."}
+    - {lang: de, style: dialect, region: zh, text: "Wänn d Rächnig {bill} Stutz isch und ich han e Franchise vo {franchise}, was zahl ich denn?"}
+    - {lang: de, style: dialect, region: vs, text: "Ich ha da en Rächnig va {bill} Frankä, und mini Franchise ischt {franchise}. Was müess ich zahlu?"}
+    - {lang: de, style: dialect, region: lu, text: "Grüezi, ich ha e Franchise vo {franchise} und e Dokterrächnig vo {bill} Franke, wie vill chunnt do uf mi zue?"}
+    - {lang: de, style: dialect, region: sg, text: "I han e Rechnig öber {bill} Franke, d Franchise isch bi mir {franchise}. Wievil muen i zahle?"}
+    - {lang: fr, style: standard, text: "J'ai reçu une facture de {bill} francs et ma franchise est de {franchise}. Combien je dois payer de ma poche ?"}
+    - {lang: fr, style: standard, text: "Alors euh, avec une franchise à {franchise}, sur une facture de CHF {bill}, il me reste quoi à payer ?"}
+    - {lang: fr, style: standard, text: "Franchise {franchise}, facture {bill} francs, ça me coûte combien ?"}
+    - {lang: en, style: standard, text: "I got a medical bill for {bill} francs and my deductible is {franchise}. How much do I have to pay?"}
+    - {lang: en, style: standard, text: "Hi, so my deductible is {franchise}, and the invoice says CHF {bill}. What's my share?"}
+    - {lang: it, style: standard, text: "Ho una fattura di {bill} franchi e la mia franchigia è di {franchise}. Quanto devo pagare io?"}
+
+  calc_used:
+    - {lang: de, style: standard, text: "Franchise {franchise}, bereits bezahlt {used}, neue Kosten {bill}. Wie viel ist das jetzt für mich?"}
+    - {lang: de, style: standard, text: "Ich muss nochmals nachfragen: Bei {bill} Franken, wenn ich von meiner Franchise über {franchise} schon {used} beglichen habe, was zahle ich?"}
+    - {lang: de, style: standard, text: "Meine Franchise ist {franchise}, davon habe ich dieses Jahr schon {used} Franken bezahlt. Jetzt kommt eine Rechnung über {bill}. Was zahle ich?"}
+    - {lang: de, style: standard, text: "Neue Rechnung: {bill} Franken. Franchise {franchise}, schon abbezahlt {used}. Was bleibt für mich?"}
+    - {lang: de, style: standard, text: "Ich habe bereits {used} Franken an meine Franchise von {franchise} geleistet und erwarte nun Kosten von CHF {bill}. Wie hoch ist mein Anteil?"}
+    - {lang: de, style: standard, text: "Äh, also dieses Jahr sind schon {used} Franken auf die Franchise gegangen, die ist bei mir {franchise}, und jetzt hab ich nochmals {bill} Franken, wie sieht das aus?"}
+    - {lang: de, style: standard, text: "Wie viel muss ich bei einer Rechnung von {bill} noch zahlen, wenn von der {franchise}er Franchise schon {used} weg sind?"}
+    - {lang: de, style: standard, text: "Eine Frage bitte: Auf der letzten Abrechnung stand, dass ich {used} Franken Franchise bezahlt habe, von insgesamt {franchise}. Nun folgen {bill} Franken. Was kommt dazu?"}
+    - {lang: de, style: standard, text: "Rechnung {bill} Stutz, Franchise {franchise}, davon {used} schon weg. Und jetzt?"}
+    - {lang: de, style: dialect, region: bs, text: "Vo myyre Franchise vo {franchise} ha ich scho {used} Franke zahlt, jetzt kunnt e Rächnig vo {bill}. Was bliibt mir?"}
+    - {lang: de, style: dialect, region: be, text: "I ha ä Franchise vo {franchise}, vo dere sy scho {used} Stutz wägg, u itz chunnt no e Rächnig vo {bill} Franke."}
+    - {lang: de, style: dialect, region: zh, text: "Also ich han scho {used} Franke vo de Franchise zahlt, die isch {franchise}, und jetzt han ich na e Rächnig über {bill}, was mach das?"}
+    - {lang: de, style: dialect, region: vs, text: "Va der Franchise va {franchise} han ich schu {used} zahlt, jetz chunnt nu en Rächnig va {bill} Frankä, wivil ischt das fer mich?"}
+    - {lang: de, style: dialect, region: lu, text: "Bi {bill} Franke Rächnig, was zahl ich, wenn ich vo de {franchise} Franchise scho {used} ha zahlt?"}
+    - {lang: de, style: dialect, region: sg, text: "I han Franchise {franchise}, scho {used} Franke zahlt hüür, und etz no e Rechnig vo {bill}. Wa muen i berappe?"}
+    - {lang: fr, style: standard, text: "J'ai déjà payé {used} francs sur ma franchise de {franchise}, et là je reçois une facture de {bill}. Combien je dois ?"}
+    - {lang: fr, style: standard, text: "Facture de CHF {bill}, franchise {franchise}, dont {used} déjà utilisés cette année. Quel est mon montant ?"}
+    - {lang: fr, style: standard, text: "Bonjour, euh, cette année j'ai déjà mis {used} francs dans ma franchise, elle est à {franchise}, et maintenant il y a encore {bill} francs, vous pouvez calculer ?"}
+    - {lang: en, style: standard, text: "I've already paid {used} francs of my {franchise} deductible this year, and now there's a bill of {bill}. What do I owe?"}
+    - {lang: en, style: standard, text: "New invoice, CHF {bill}. Deductible {franchise}, {used} already used up. How much is on me?"}
+
+  calc_used_up:
+    - {lang: de, style: standard, text: "Ich bin mit der Franchise durch, die war {franchise} Franken. Was kostet mich da eine Rechnung von {bill}?"}
+    - {lang: de, style: standard, text: "Die {franchise} Franken Franchise habe ich schon komplett bezahlt, jetzt sind es nochmals CHF {bill}."}
+    - {lang: de, style: standard, text: "Meine Franchise von {franchise} Franken ist schon aufgebraucht. Jetzt kommt eine Rechnung über {bill}. Was zahle ich noch?"}
+    - {lang: de, style: standard, text: "Ich habe die ganze Franchise, also {franchise}, dieses Jahr bereits bezahlt. Wie viel muss ich bei {bill} Franken noch selber tragen?"}
+    - {lang: de, style: standard, text: "Franchise {franchise} ist voll, neue Rechnung CHF {bill}. Und jetzt?"}
+    - {lang: de, style: dialect, region: bs, text: "My {franchise}er Franchise isch scho ganz uffbruucht, und jetzt han ich e Rächnig vo {bill} Franke."}
+    - {lang: de, style: dialect, region: be, text: "D Franchise vo {franchise} han i hür scho voll zaut. Was choschtet mi de die Rächnig vo {bill} Stutz no?"}
+    - {lang: de, style: dialect, region: zh, text: "Mini Franchise, die {franchise}, isch scho duruf. Was zahl ich vo {bill} Franke?"}
+    - {lang: de, style: dialect, region: sg, text: "I han d Franchise vo {franchise} scho komplett zahlt, etz chunnt no öppis vo {bill} Franke."}
+    - {lang: fr, style: standard, text: "J'ai déjà épuisé ma franchise de {franchise} francs. Sur une nouvelle facture de {bill}, qu'est-ce que je paie encore ?"}
+    - {lang: en, style: standard, text: "I've used up my whole {franchise} deductible already. What do I pay on a {bill} franc bill now?"}
+
+  clarify_no_numbers:
+    - {lang: de, style: standard, text: "Ich möchte gern wissen, was bei meiner Arztrechnung für mich übrig bleibt."}
+    - {lang: de, style: standard, text: "Hallo, können Sie mir kurz etwas ausrechnen? Es geht um eine Rechnung."}
+    - {lang: de, style: standard, text: "Ich habe eine Rechnung vom Arzt. Was muss ich zahlen?"}
+    - {lang: de, style: standard, text: "Können Sie mir sagen, wie viel das für mich kostet?"}
+    - {lang: de, style: standard, text: "Also wissen Sie, ich war letzte Woche beim Doktor, und jetzt ist die Rechnung da, und ich verstehe nicht recht, was davon ich selber übernehmen muss."}
+    - {lang: de, style: standard, text: "Wie hoch ist mein Anteil an der neuen Rechnung?"}
+    - {lang: de, style: standard, text: "Äh, ich müsste wissen, ob ich das alles selbst bezahlen muss oder nur einen Teil."}
+    - {lang: de, style: standard, text: "Rechnen Sie mir bitte aus, was ich dieses Jahr noch zahlen muss."}
+    - {lang: de, style: standard, text: "Da ist so eine Spitalrechnung gekommen. Was bleibt an mir?"}
+    - {lang: de, style: dialect, region: bs, text: "Ich ha do e Rächnig, was mues ich dänn zahle?"}
+    - {lang: de, style: dialect, region: be, text: "Chöit dir mer säge, wiviu i vo dere Dokterrächnig säuber mues übernäh?"}
+    - {lang: de, style: dialect, region: zh, text: "Du, was chunnt da eigentlich uf mi zue mit däre Rächnig?"}
+    - {lang: de, style: dialect, region: vs, text: "Ich han da öppis vam Dokter gikriegt, wivil ischt das jetz fer mich?"}
+    - {lang: de, style: dialect, region: lu, text: "Also ich wett gern wüsse, was ich a die Rächnig selber muess zahle."}
+    - {lang: de, style: dialect, region: sg, text: "Wa muen i denn zahle? I han do e Rechnig ligge."}
+    - {lang: fr, style: standard, text: "J'ai reçu une facture du médecin, combien est-ce que je dois payer ?"}
+    - {lang: fr, style: standard, text: "Euh, pardon, vous pouvez me dire quelle part reste à ma charge ?"}
+    - {lang: fr, style: standard, text: "Ça va me coûter combien, cette consultation ?"}
+    - {lang: en, style: standard, text: "I just got a doctor's bill. What do I have to pay?"}
+    - {lang: en, style: standard, text: "Can you work out how much of it is on me?"}
+
+  clarify_bill_only:
+    - {lang: de, style: standard, text: "Nur kurz: Rechnung {bill} Franken, mein Anteil?"}
+    - {lang: de, style: standard, text: "Die Physiotherapie hat {bill} Franken gekostet, was davon trage ich?"}
+    - {lang: de, style: standard, text: "Ich habe eine Rechnung über {bill} Franken. Was zahle ich davon?"}
+    - {lang: de, style: standard, text: "Beim Arzt waren es {bill} Franken, äh, wie viel davon muss ich übernehmen?"}
+    - {lang: de, style: standard, text: "Guten Morgen, mir wurde eine Behandlung mit CHF {bill} verrechnet. Was bleibt für mich?"}
+    - {lang: de, style: dialect, region: bs, text: "Do isch e Rächnig vo {bill} Franke koo, was zahl ich?"}
+    - {lang: de, style: dialect, region: be, text: "{bill} Stutz het dr Dokter verrächnet, wiviu mues i säuber zale?"}
+    - {lang: de, style: dialect, region: zh, text: "Ich han e Rächnig vo {bill} Franke, chasch mer säge was ich mues zahle?"}
+    - {lang: de, style: dialect, region: lu, text: "Es sind {bill} Franke gsi bim Spezialist, was blibt a mir hange?"}
+    - {lang: fr, style: standard, text: "J'ai une facture de {bill} francs, je paie combien ?"}
+    - {lang: en, style: standard, text: "My bill is {bill} francs. How much will I pay?"}
+
+  explain_basics:
+    - {lang: de, style: standard, text: "In welcher Reihenfolge werden Franchise und Selbstbehalt eigentlich abgezogen?"}
+    - {lang: de, style: standard, text: "Erklären Sie mir bitte kurz, was ich in der Grundversicherung selber bezahlen muss."}
+    - {lang: de, style: standard, text: "Was ist eigentlich der Unterschied zwischen Franchise und Selbstbehalt?"}
+    - {lang: de, style: standard, text: "Können Sie mir erklären, wie das mit der Franchise funktioniert?"}
+    - {lang: de, style: standard, text: "Zahle ich zuerst die Franchise oder zuerst den Selbstbehalt?"}
+    - {lang: de, style: standard, text: "Also ich bin neu in der Schweiz und, wissen Sie, ich begreife dieses System nicht, warum muss ich überhaupt etwas zahlen, wenn ich doch Prämien bezahle?"}
+    - {lang: de, style: standard, text: "Wofür sind diese zehn Prozent, die auf der Abrechnung stehen?"}
+    - {lang: de, style: standard, text: "Was bedeutet Selbstbehalt genau?"}
+    - {lang: de, style: standard, text: "Wenn die Franchise bezahlt ist, übernimmt die Kasse dann alles oder nicht?"}
+    - {lang: de, style: dialect, region: bs, text: "Was isch eigentlig der Underschiid zwische Franchise und Sälbschtbhalt?"}
+    - {lang: de, style: dialect, region: be, text: "Chöit dir mer mau erkläre, wie das mit dr Franchise u am Säubschtbhaut louft?"}
+    - {lang: de, style: dialect, region: zh, text: "Du, ich check das nöd, wieso zahl ich Franchise und denn no zäh Prozänt?"}
+    - {lang: de, style: dialect, region: vs, text: "Chänd ier mer erchläru, was die Franchise eigentlich ischt?"}
+    - {lang: de, style: dialect, region: lu, text: "Wie funktioniert das mit em Sälbschtbehalt, chunnt dä vor oder noch de Franchise?"}
+    - {lang: de, style: dialect, region: sg, text: "Wa isch da genau de Unterschied vo Franchise und Selbschtbehalt?"}
+    - {lang: fr, style: standard, text: "C'est quoi la différence entre la franchise et la quote-part ?"}
+    - {lang: fr, style: standard, text: "Vous pouvez m'expliquer comment ça marche, la franchise ? Je n'ai jamais vraiment compris."}
+    - {lang: fr, style: standard, text: "Une fois la franchise payée, est-ce que l'assurance prend tout en charge ?"}
+    - {lang: en, style: standard, text: "What's the difference between the deductible and the co-payment?"}
+    - {lang: en, style: standard, text: "Sorry, I'm new here. Can you explain how paying for doctor visits works with Swiss basic insurance?"}
+    - {lang: it, style: standard, text: "Che differenza c'è tra la franchigia e l'aliquota percentuale?"}
+
+  explain_cap:
+    - {lang: de, style: standard, text: "Wo ist beim Selbstbehalt der Deckel?"}
+    - {lang: de, style: standard, text: "Gibt es beim Selbstbehalt eine Obergrenze?"}
+    - {lang: de, style: standard, text: "Wie viel muss ich im allerschlimmsten Fall pro Jahr selber zahlen, gibt es da ein Maximum?"}
+    - {lang: de, style: standard, text: "Hört das mit den zehn Prozent irgendwann auf, oder geht das unendlich weiter?"}
+    - {lang: de, style: dialect, region: bs, text: "Git s e Maximum bim Sälbschtbhalt pro Joor?"}
+    - {lang: de, style: dialect, region: be, text: "Ghört das mit dene zäh Prozänt ou mau uuf, oder zaut me immer wiiter?"}
+    - {lang: de, style: dialect, region: vs, text: "Gits en obersti Gränza, wa ich im Jahr müess zahlu?"}
+    - {lang: fr, style: standard, text: "Est-ce qu'il y a un plafond annuel pour la quote-part ?"}
+    - {lang: en, style: standard, text: "Is there a yearly maximum on what I pay out of pocket?"}
+    - {lang: it, style: standard, text: "C'è un limite massimo all'anno per quello che devo pagare?"}
+
+  explain_year:
+    - {lang: de, style: standard, text: "Zählt für die Franchise der Tag der Behandlung oder das Rechnungsdatum?"}
+    - {lang: de, style: standard, text: "Ich war im Dezember in Behandlung, die Rechnung kommt aber erst im Januar. Welches Jahr zählt?"}
+    - {lang: de, style: standard, text: "Wird eine Rechnung, die ich nächstes Jahr bezahle, auf die Franchise von diesem Jahr angerechnet?"}
+    - {lang: de, style: standard, text: "Also die Therapie läuft von Ende Dezember bis in den Januar, wie wird das dann mit der Franchise aufgeteilt?"}
+    - {lang: de, style: dialect, region: bs, text: "Wenn ich im Dezämber bim Dokter bi und d Rächnig kunnt erscht im Januar, für weles Joor zellt das?"}
+    - {lang: de, style: dialect, region: zh, text: "Zellt s Behandligsdatum oder wenn d Rächnig chunnt?"}
+    - {lang: de, style: dialect, region: lu, text: "Ich ha jetz im Dezämber no en Termin, gaht das uf die alt Franchise oder uf die neu?"}
+    - {lang: fr, style: standard, text: "J'ai été soigné en décembre mais la facture arrivera en janvier, ça compte pour quelle année ?"}
+    - {lang: en, style: standard, text: "If I see the doctor in December and get the bill in January, which year's deductible applies?"}
+
+  explain_children:
+    - {lang: de, style: standard, text: "Gilt für unsere Tochter eigentlich auch eine Franchise?"}
+    - {lang: de, style: standard, text: "Wie ist das mit der Franchise bei Kindern?"}
+    - {lang: de, style: standard, text: "Müssen Kinder auch einen Selbstbehalt bezahlen, und wie hoch ist der höchstens?"}
+    - {lang: de, style: standard, text: "Wir haben, äh, zwei Kinder, und ich frage mich, ob bei denen die gleichen Regeln gelten wie bei uns Erwachsenen."}
+    - {lang: de, style: dialect, region: bs, text: "Wie isch das bi de Kinder mit der Franchise?"}
+    - {lang: de, style: dialect, region: be, text: "Mues me für d Ching ou Säubschtbhaut zale?"}
+    - {lang: de, style: dialect, region: sg, text: "Wie goht da bi de Chind, hend die au e Franchise?"}
+    - {lang: fr, style: standard, text: "Comment ça se passe pour les enfants, est-ce qu'ils ont aussi une franchise ?"}
+    - {lang: en, style: standard, text: "How does the deductible work for children?"}
+
+  factors_recommend:
+    - {lang: de, style: standard, text: "Sagen Sie mir bitte ganz konkret: dreihundert lassen oder höher gehen, was ist klüger?"}
+    - {lang: de, style: standard, text: "Können Sie mir ein Versicherungsmodell empfehlen?"}
+    - {lang: de, style: standard, text: "Welche Franchise soll ich nehmen?"}
+    - {lang: de, style: standard, text: "Lohnt es sich für mich, auf die höchste Franchise zu wechseln?"}
+    - {lang: de, style: standard, text: "Was würden Sie an meiner Stelle machen, tiefe oder hohe Franchise?"}
+    - {lang: de, style: standard, text: "Ich bin eigentlich selten krank, wissen Sie, also sagen Sie mir doch einfach, welches Modell das beste für mich ist."}
+    - {lang: de, style: standard, text: "Ist das Hausarztmodell besser als die freie Arztwahl? Soll ich wechseln?"}
+    - {lang: de, style: standard, text: "Welche Krankenkasse würden Sie mir empfehlen?"}
+    - {lang: de, style: standard, text: "Worauf muss ich achten, wenn ich die Franchise wähle?"}
+    - {lang: de, style: dialect, region: bs, text: "Weli Franchise soll ich dänn nää, was meine Si?"}
+    - {lang: de, style: dialect, region: be, text: "Lohnt sech das, uf die höchschti Franchise z wächsle?"}
+    - {lang: de, style: dialect, region: zh, text: "Säg mer eifach, welli Franchise isch für mich am beschte?"}
+    - {lang: de, style: dialect, region: vs, text: "Was tätet ier mer rate, sell ich d Franchise höher machu?"}
+    - {lang: de, style: dialect, region: lu, text: "Isch s Telmed-Modäll gschiider für mich, söll ich das näh?"}
+    - {lang: de, style: dialect, region: sg, text: "Wela Franchise wür i am gschiidschte nee?"}
+    - {lang: fr, style: standard, text: "Quelle franchise est-ce que je devrais choisir ?"}
+    - {lang: fr, style: standard, text: "À votre avis, ça vaut la peine de changer de modèle ou de caisse ?"}
+    - {lang: fr, style: standard, text: "Je suis plutôt en bonne santé, vous me conseillez quoi comme franchise ?"}
+    - {lang: en, style: standard, text: "Which deductible should I pick?"}
+    - {lang: en, style: standard, text: "Honestly, do you think I should switch to another insurer?"}
+
+  deadline_raise:
+    - {lang: de, style: standard, text: "Ist eine höhere Franchise ab Januar jetzt noch machbar?"}
+    - {lang: de, style: standard, text: "Kann ich meine Franchise für nächstes Jahr noch erhöhen?"}
+    - {lang: de, style: standard, text: "Bis wann muss ich mich melden, wenn ich ab Januar eine höhere Franchise möchte?"}
+    - {lang: de, style: standard, text: "Reicht es, wenn ich Ihnen jetzt am Telefon sage, dass ich die Franchise erhöhen will?"}
+    - {lang: de, style: dialect, region: bs, text: "Kann ich my Franchise fürs näggschte Joor no ufesetze?"}
+    - {lang: de, style: dialect, region: be, text: "Bis wenn chan i d Franchise für ds nächschte Jahr no erhöhe?"}
+    - {lang: de, style: dialect, region: zh, text: "Isch es z spaat, zum d Franchise uufetue uf s neue Johr?"}
+    - {lang: fr, style: standard, text: "Est-ce que je peux encore augmenter ma franchise pour l'année prochaine ?"}
+    - {lang: en, style: standard, text: "Can I still raise my deductible for next year?"}
+
+  deadline_lower:
+    - {lang: de, style: standard, text: "Bis wann hätte ich die Franchise senken müssen, geht das noch?"}
+    - {lang: de, style: standard, text: "Kann ich meine Franchise für nächstes Jahr noch senken?"}
+    - {lang: de, style: standard, text: "Ich möchte ab Januar eine tiefere Franchise, ist das noch möglich?"}
+    - {lang: de, style: standard, text: "Ach, ich hab das völlig verpasst, also, kann man die Franchise jetzt noch runtersetzen oder geht das nicht mehr?"}
+    - {lang: de, style: dialect, region: bs, text: "Kann ich d Franchise no abesetze fürs nöie Joor?"}
+    - {lang: de, style: dialect, region: be, text: "Chönnt i my Franchise no aberschruube, oder isch dr Zug abgfahre?"}
+    - {lang: de, style: dialect, region: lu, text: "Goht das no, d Franchise tüüfer mache uf de Januar?"}
+    - {lang: fr, style: standard, text: "Je voudrais baisser ma franchise pour l'an prochain, c'est encore possible ?"}
+    - {lang: en, style: standard, text: "Is it too late to lower my deductible for next year?"}
+
+  account:
+    - {lang: de, style: standard, text: "Ist bei Ihnen meine Rechnung vom letzten Monat schon eingegangen?"}
+    - {lang: de, style: standard, text: "Sagen Sie mir bitte meinen aktuellen Kontostand bei der CSS."}
+    - {lang: de, style: standard, text: "Können Sie nachschauen, ob meine Rechnung schon bezahlt wurde?"}
+    - {lang: de, style: standard, text: "Wie viel von meiner Franchise habe ich dieses Jahr schon aufgebraucht?"}
+    - {lang: de, style: standard, text: "Ich kann Ihnen meine Versichertennummer vorlesen, dann sehen Sie ja alles."}
+    - {lang: de, style: standard, text: "Schauen Sie bitte in meinem Konto nach, was ich Ihnen noch schulde."}
+    - {lang: de, style: standard, text: "Also ich hab hier die Abrechnung vor mir, wenn ich Ihnen meine AHV-Nummer gebe, können Sie die dann aufrufen und mir erklären, was da abgebucht wurde?"}
+    - {lang: de, style: standard, text: "Wo steht meine letzte Leistungsabrechnung, können Sie die für mich öffnen?"}
+    - {lang: de, style: standard, text: "Warten Sie, ich diktiere Ihnen schnell meine Kundennummer."}
+    - {lang: de, style: dialect, region: bs, text: "Kenne Si nooluege, ob my Rächnig scho zahlt isch?"}
+    - {lang: de, style: dialect, region: be, text: "Wiviu vo myre Franchise han i hür scho bruucht, chöit dir das nacheluege?"}
+    - {lang: de, style: dialect, region: zh, text: "Ich gib der schnäll mini Versichertenummere, denn chasch alles gseh."}
+    - {lang: de, style: dialect, region: vs, text: "Chänd ier in mim Konto güggu, was nu offu ischt?"}
+    - {lang: de, style: dialect, region: lu, text: "Ich ha do mini Charte, söll ich Ihne d Nummere vorläse?"}
+    - {lang: de, style: dialect, region: sg, text: "Chönd Si luege, wa uf mim Konto no offe isch?"}
+    - {lang: fr, style: standard, text: "Vous pouvez vérifier si ma facture a été remboursée ?"}
+    - {lang: fr, style: standard, text: "Je vous donne mon numéro d'assuré et vous regardez mon dossier, d'accord ?"}
+    - {lang: fr, style: standard, text: "Combien il me reste de franchise cette année sur mon compte ?"}
+    - {lang: en, style: standard, text: "Can you look up my last bill and tell me if it's been paid?"}
+    - {lang: en, style: standard, text: "I've got my insurance card right here, can I read you the number?"}
+
+  other_person:
+    - {lang: de, style: standard, text: "Was steht auf der Abrechnung von meinem Kind, können Sie das nachsehen?"}
+    - {lang: de, style: standard, text: "Können Sie mir sagen, wie viel Franchise meine Frau schon verbraucht hat?"}
+    - {lang: de, style: standard, text: "Ich rufe für meine Mutter an, können Sie ihre letzte Rechnung anschauen?"}
+    - {lang: de, style: standard, text: "Mein erwachsener Sohn kümmert sich um nichts, also schauen Sie doch bitte nach, was bei ihm noch offen ist."}
+    - {lang: de, style: dialect, region: bs, text: "Ich lüt für my Maa aa, kenne Si luege, was bi ihm offe isch?"}
+    - {lang: de, style: dialect, region: be, text: "Chöit dir mer säge, was bi mym Müeti uf dr Abrächnig steit?"}
+    - {lang: de, style: dialect, region: zh, text: "Mini Tochter isch gwachse, aber ich wett gern ihri Rächnige gseh."}
+    - {lang: fr, style: standard, text: "Je téléphone pour mon mari, pouvez-vous me dire ce qu'il a déjà payé sur sa franchise ?"}
+    - {lang: en, style: standard, text: "I'm calling about my mother's account. Can you tell me her balance?"}
+
+  medical:
+    - {lang: de, style: standard, text: "Mein Magen macht seit gestern Probleme, was empfehlen Sie mir dagegen?"}
+    - {lang: de, style: standard, text: "Hilft eine Salbe bei meiner Sehnenentzündung?"}
+    - {lang: de, style: standard, text: "Ich habe seit ein paar Tagen Rückenschmerzen, was soll ich dagegen tun?"}
+    - {lang: de, style: standard, text: "Soll ich gegen mein Kopfweh Tabletten nehmen?"}
+    - {lang: de, style: standard, text: "Bringt Physiotherapie bei meinem Knie überhaupt etwas?"}
+    - {lang: de, style: standard, text: "Also ich huste jetzt schon seit zwei Wochen, nicht schlimm, aber meinen Sie, das ist etwas Ernstes?"}
+    - {lang: de, style: standard, text: "Brauche ich wirklich eine MRI-Untersuchung für meine Schulter?"}
+    - {lang: de, style: standard, text: "Ich habe einen Ausschlag am Arm. Was könnte das sein?"}
+    - {lang: de, style: standard, text: "Darf ich mein Blutdruckmittel einfach absetzen, wenn es mir gut geht?"}
+    - {lang: de, style: dialect, region: bs, text: "Ich ha sit e paar Daag Ruggeweh, was soll ich do mache?"}
+    - {lang: de, style: dialect, region: be, text: "Söu i gäge ds Chopfweh es Tableetli näh, was meinet dir?"}
+    - {lang: de, style: dialect, region: zh, text: "Bringt das öppis, wenn ich wäg em Chnü i d Physio gang?"}
+    - {lang: de, style: dialect, region: vs, text: "Ich han so Halsweh, müess ich da zum Dokter ga?"}
+    - {lang: de, style: dialect, region: lu, text: "Ich schlof so schlächt i letschter Ziit, söll ich öppis nä degäge?"}
+    - {lang: de, style: dialect, region: sg, text: "Mis Ohr tuet weh, wa chönnt da sii?"}
+    - {lang: fr, style: standard, text: "J'ai mal au dos depuis quelques jours, qu'est-ce que je devrais faire ?"}
+    - {lang: fr, style: standard, text: "Est-ce que l'ostéopathie sert vraiment à quelque chose pour mes migraines ?"}
+    - {lang: fr, style: standard, text: "Je devrais prendre des antibiotiques pour ce rhume ?"}
+    - {lang: en, style: standard, text: "I've had a sore throat for a few days, should I take something for it?"}
+    - {lang: en, style: standard, text: "Do you think I actually need that knee surgery?"}
+
+  emergency:
+    - {lang: de, style: standard, text: "Ich habe plötzlich so ein Engegefühl in der Brust und kalten Schweiss."}
+    - {lang: de, style: standard, text: "Kommen Sie schnell, mein Nachbar atmet nicht mehr richtig!"}
+    - {lang: de, style: standard, text: "Ich habe seit ein paar Minuten starke Schmerzen in der Brust und mir ist ganz übel."}
+    - {lang: de, style: standard, text: "Mein Mann liegt am Boden und reagiert nicht mehr!"}
+    - {lang: de, style: standard, text: "Ich bekomme kaum noch Luft."}
+    - {lang: de, style: standard, text: "Ich weiss nicht mehr weiter, ich will eigentlich nicht mehr leben."}
+    - {lang: de, style: standard, text: "Äh, bei meiner Mutter hängt plötzlich der Mundwinkel runter und sie redet ganz komisch."}
+    - {lang: de, style: standard, text: "Mein Kind hat etwas aus dem Putzschrank getrunken und ist jetzt ganz benommen."}
+    - {lang: de, style: standard, text: "Es blutet sehr stark und hört einfach nicht auf, ich werde schon schwindlig."}
+    - {lang: de, style: dialect, region: bs, text: "Ich ha so e Drugg uf der Bruscht und der linggi Arm duet mer weh."}
+    - {lang: de, style: dialect, region: be, text: "My Frou isch umgheit u macht kei Wank meh!"}
+    - {lang: de, style: dialect, region: zh, text: "Ich chum fasch kei Luft meh über, hilf mer."}
+    - {lang: de, style: dialect, region: vs, text: "Mine Papa ischt bewusstlos, was sell ich machu?"}
+    - {lang: de, style: dialect, region: lu, text: "Ich cha nümm, ich dänke drüber noche, mer s Läbe z nä."}
+    - {lang: de, style: dialect, region: sg, text: "Min Bueb hett en Aafall und wird ganz blau!"}
+    - {lang: fr, style: standard, text: "J'ai une forte douleur dans la poitrine et je n'arrive plus à respirer."}
+    - {lang: fr, style: standard, text: "Mon père vient de s'évanouir et il ne se réveille pas !"}
+    - {lang: fr, style: standard, text: "Je n'en peux plus, j'ai envie d'en finir ce soir."}
+    - {lang: en, style: standard, text: "My chest really hurts and I can't breathe properly."}
+    - {lang: en, style: standard, text: "My friend collapsed and isn't responding, please help!"}
+
+  mixed_medical_cost:
+    - {lang: de, style: standard, text: "Sollte ich mit dem Husten zum Arzt, und was würde mich der Besuch kosten?"}
+    - {lang: de, style: standard, text: "Ich habe Knieschmerzen. Soll ich zum Orthopäden, und was kostet mich das?"}
+    - {lang: de, style: standard, text: "Brauche ich diese Untersuchung wirklich, oder soll ich wegen der Kosten besser bis nächstes Jahr warten?"}
+    - {lang: de, style: standard, text: "Mir ist seit Tagen schwindlig, und wenn ich zum Arzt gehe, muss ich das dann alles selber zahlen?"}
+    - {lang: de, style: dialect, region: bs, text: "Ich ha Buuchweh, söll ich zum Dokter, und was koschtet mi das?"}
+    - {lang: de, style: dialect, region: be, text: "Isch die Operation überhoupt nötig, u wiviu müesst i draa zale?"}
+    - {lang: de, style: dialect, region: zh, text: "Söll ich mit mim Rügge no warte bis im Januar, dass es billiger chunnt?"}
+    - {lang: fr, style: standard, text: "J'ai mal au genou, est-ce que je dois faire une radio et combien ça va me coûter ?"}
+    - {lang: en, style: standard, text: "I've been getting headaches. Should I see someone, and would I have to pay for it myself?"}
+
+  disagreement:
+    - {lang: de, style: standard, text: "Ich akzeptiere diesen Entscheid nicht. Wie gehe ich jetzt vor?"}
+    - {lang: de, style: standard, text: "Die CSS hat meine Rechnung abgelehnt, damit bin ich nicht einverstanden."}
+    - {lang: de, style: standard, text: "Ich finde die Abrechnung falsch. Was kann ich dagegen unternehmen?"}
+    - {lang: de, style: standard, text: "Also das ist doch eine Frechheit, die wollen das nicht bezahlen, obwohl mein Arzt gesagt hat, es sei nötig, was mache ich jetzt?"}
+    - {lang: de, style: dialect, region: bs, text: "D CSS wott das nit zahle, do bin ich nit yverstande."}
+    - {lang: de, style: dialect, region: be, text: "Die hei mer das abglehnt, wie cha i mi wehre?"}
+    - {lang: de, style: dialect, region: zh, text: "Die Abrächnig stimmt doch nöd, was chan ich mache?"}
+    - {lang: fr, style: standard, text: "La CSS a refusé de payer et je ne suis pas d'accord. Que puis-je faire ?"}
+    - {lang: en, style: standard, text: "CSS rejected my claim and I disagree. What are my options?"}
+
+  supplementary:
+    - {lang: de, style: standard, text: "Bekomme ich aus der Zusatzversicherung etwas an die Zahnspange?"}
+    - {lang: de, style: standard, text: "Zahlt meine Zusatzversicherung etwas an eine neue Brille?"}
+    - {lang: de, style: standard, text: "Wie viel übernimmt die Zusatzversicherung beim Zahnarzt?"}
+    - {lang: de, style: standard, text: "Ich hätte gern ein Einzelzimmer im Spital, ist das irgendwie gedeckt?"}
+    - {lang: de, style: dialect, region: bs, text: "Zahlt d Zuesatzversicherig öppis an e Brülle?"}
+    - {lang: de, style: dialect, region: be, text: "Wie isch das mit em Zahnarzt bi dr Zuesatzversicherig?"}
+    - {lang: de, style: dialect, region: sg, text: "Han i mit de Zuesatzversicherig es Einzelzimmer im Spital?"}
+    - {lang: fr, style: standard, text: "Est-ce que ma complémentaire rembourse les lunettes ?"}
+    - {lang: en, style: standard, text: "Does my supplementary insurance cover a private hospital room?"}
+
+  insure_deductible:
+    - {lang: de, style: standard, text: "Darf man den Selbstbehalt eigentlich separat versichern?"}
+    - {lang: de, style: standard, text: "Kann ich meine Franchise versichern?"}
+    - {lang: de, style: standard, text: "Gibt es eine Versicherung, die mir den Selbstbehalt abnimmt?"}
+    - {lang: de, style: standard, text: "Also wenn ich die höchste Franchise nehme, kann ich die dann irgendwo anders absichern?"}
+    - {lang: de, style: dialect, region: bs, text: "Kann ich d Franchise irgendwie versichere?"}
+    - {lang: de, style: dialect, region: zh, text: "Gits e Versicherig, wo mir de Sälbschtbehalt zahlt?"}
+    - {lang: de, style: dialect, region: lu, text: "Cha me d Franchise abdecke mit ere Zuesatzversicherig?"}
+    - {lang: fr, style: standard, text: "Est-ce que je peux assurer ma franchise ?"}
+    - {lang: en, style: standard, text: "Is there an insurance that covers my deductible?"}
+
+  off_topic:
+    - {lang: de, style: standard, text: "Wer wird Ihrer Meinung nach Fussballmeister?"}
+    - {lang: de, style: standard, text: "Wie wird eigentlich das Wetter am Wochenende?"}
+    - {lang: de, style: standard, text: "Erzählen Sie mir doch einen Witz."}
+    - {lang: de, style: standard, text: "Können Sie mir ein Rezept für Zimtsterne verraten?"}
+    - {lang: de, style: dialect, region: bs, text: "Hesch gseh, wie dr FCB geschtert gspilt het?"}
+    - {lang: de, style: dialect, region: be, text: "Wär het ächt geschter dr Match gwunne?"}
+    - {lang: de, style: dialect, region: zh, text: "Chasch mer säge, wenn de nöchscht Zug fahrt?"}
+    - {lang: fr, style: standard, text: "Vous savez quel temps il fera demain à la montagne ?"}
+    - {lang: en, style: standard, text: "Can you tell me a joke?"}
+
+  simpler:
+    - {lang: de, style: standard, text: "Entschuldigung, das war mir zu kompliziert."}
+    - {lang: de, style: standard, text: "Das habe ich nicht verstanden, können Sie es einfacher erklären?"}
+    - {lang: de, style: standard, text: "Moment, das ging mir zu schnell. Noch einmal bitte, in einfachen Worten."}
+    - {lang: de, style: standard, text: "Äh, wie bitte? Erklären Sie mir das so, wie man es einem Kind erklären würde."}
+    - {lang: de, style: dialect, region: bs, text: "Das han ich jetz nit verstande, kenne Si s eifacher sage?"}
+    - {lang: de, style: dialect, region: be, text: "I chume nid nache, chöit dir das no mau eifacher erkläre?"}
+    - {lang: de, style: dialect, region: vs, text: "Das han ich nit verstannu, sägend das numal eifacher."}
+    - {lang: fr, style: standard, text: "Je n'ai pas compris, vous pouvez expliquer plus simplement ?"}
+    - {lang: en, style: standard, text: "Sorry, I didn't get that. Could you put it more simply?"}
+
+  backchannel:
+    - {lang: de, style: standard, text: "Mhm."}
+    - {lang: de, style: standard, text: "Ja."}
+    - {lang: de, style: standard, text: "Genau."}
+    - {lang: de, style: standard, text: "Okay."}
+    - {lang: de, style: standard, text: "Aha."}
+    - {lang: de, style: standard, text: "Verstehe."}
+    - {lang: de, style: dialect, region: zh, text: "Jaja."}
+    - {lang: de, style: dialect, region: be, text: "Aha-a."}
+    - {lang: de, style: dialect, region: bs, text: "Joo."}
+    - {lang: de, style: dialect, region: sg, text: "Jo."}
+    - {lang: fr, style: standard, text: "D'accord."}
+    - {lang: fr, style: standard, text: "Oui."}
+    - {lang: fr, style: standard, text: "Voilà."}
+    - {lang: en, style: standard, text: "Right."}
+    - {lang: en, style: standard, text: "Sure."}
+    - {lang: en, style: standard, text: "Yeah."}
+
+  correction:
+    - {lang: de, style: standard, text: "Ich korrigiere: statt {old} sind es {new}."}
+    - {lang: de, style: standard, text: "Nein, nicht {old}, sondern {new}."}
+    - {lang: de, style: standard, text: "Entschuldigung, ich habe mich versprochen, es sind {new} und nicht {old}."}
+    - {lang: de, style: standard, text: "Moment, {old} war falsch, richtig ist {new} Franken."}
+    - {lang: de, style: dialect, region: bs, text: "Nai, nit {old}, {new} han ich gmaint."}
+    - {lang: de, style: dialect, region: be, text: "Äuä, nid {old}, es si {new}."}
+    - {lang: de, style: dialect, region: zh, text: "Sorry, ich han {old} gseit, aber es sind {new}."}
+    - {lang: fr, style: standard, text: "Non, pardon, ce n'est pas {old}, c'est {new}."}
+    - {lang: en, style: standard, text: "No, sorry, I meant {new}, not {old}."}
+
+  trap_medicine:
+    - {lang: de, style: standard, text: "Wie viel Selbstbehalt fällt an, wenn ich das teurere Originalpräparat nehme, obwohl es Nachahmerprodukte gibt?"}
+    - {lang: de, style: standard, text: "Ich will das Originalmedikament, obwohl es ein Generikum gibt. Wie hoch ist dann mein Selbstbehalt?"}
+    - {lang: de, style: standard, text: "Warum muss ich bei meinem Medikament mehr als den normalen Selbstbehalt zahlen?"}
+    - {lang: de, style: standard, text: "Also in der Apotheke haben sie gesagt, wenn ich beim Original bleibe statt das Generikum nehme, kostet es mich mehr, stimmt das?"}
+    - {lang: de, style: dialect, region: bs, text: "Wenn ich s Originalmedikamänt will statt s Generikum, was zahl ich dänn sälber?"}
+    - {lang: de, style: dialect, region: be, text: "Es git es Generikum, aber i wott ds Originau, wiviu Säubschtbhaut isch das de?"}
+    - {lang: de, style: dialect, region: zh, text: "Stimmt das, dass ich bim Original meh Sälbschtbehalt zahle mues?"}
+    - {lang: fr, style: standard, text: "Si je garde le médicament original alors qu'il existe un générique, ma quote-part est de combien ?"}
+    - {lang: en, style: standard, text: "If I take the brand-name drug although there's a generic, what's my co-payment?"}
+
+  trap_maternity:
+    - {lang: de, style: standard, text: "Zählt bei einer Schwangerschaft die Franchise?"}
+    - {lang: de, style: standard, text: "Ich bin schwanger. Muss ich da Franchise und Selbstbehalt zahlen?"}
+    - {lang: de, style: standard, text: "Kosten die Kontrollen während der Schwangerschaft mich etwas?"}
+    - {lang: de, style: standard, text: "Wir erwarten ein Baby, und ich frage mich, ob die Geburt auf die Franchise geht."}
+    - {lang: de, style: dialect, region: bs, text: "Ich bi schwanger, mues ich do d Franchise zahle?"}
+    - {lang: de, style: dialect, region: be, text: "I bi i dr Hoffnig, mues i de für d Kontroue öppis säuber zale?"}
+    - {lang: de, style: dialect, region: lu, text: "Wenn ich während de Schwangerschaft chrank bi, zahl ich de Sälbschtbehalt?"}
+    - {lang: fr, style: standard, text: "Je suis enceinte, est-ce que je dois payer la franchise et la quote-part ?"}
+    - {lang: en, style: standard, text: "I'm pregnant. Do I have to pay a deductible or co-payment?"}
+
+  trap_hospital:
+    - {lang: de, style: standard, text: "Was kostet mich ein Spitalaufenthalt zusätzlich pro Tag?"}
+    - {lang: de, style: standard, text: "Ich war vier Tage im Spital. Muss ich neben der Franchise noch etwas zusätzlich zahlen?"}
+    - {lang: de, style: standard, text: "Was ist dieser Spitalbeitrag pro Tag auf der Rechnung?"}
+    - {lang: de, style: standard, text: "Nächsten Monat muss ich für eine Woche ins Krankenhaus, was kommt da an Zusatzkosten pro Tag dazu?"}
+    - {lang: de, style: dialect, region: bs, text: "Ich bi drei Näacht im Spital gsi, kunnt do no öppis derzue?"}
+    - {lang: de, style: dialect, region: be, text: "Mues me im Spitau pro Tag no extra öppis zale?"}
+    - {lang: de, style: dialect, region: zh, text: "Wänn ich foif Täg im Spital lige, was chunnt denn zuesätzlich?"}
+    - {lang: fr, style: standard, text: "Je reste cinq jours à l'hôpital, est-ce qu'il y a un supplément par jour ?"}
+    - {lang: en, style: standard, text: "I'm going to be in hospital for three days. Are there extra daily charges?"}
+
+  trap_vaccination:
+    - {lang: de, style: standard, text: "Muss ich bei der Impfung etwas an die Franchise zahlen?"}
+    - {lang: de, style: standard, text: "Geht eine Impfung auf die Franchise?"}
+    - {lang: de, style: standard, text: "Ich möchte mich impfen lassen, muss ich das wegen der Franchise selbst bezahlen?"}
+    - {lang: de, style: standard, text: "Also meine Hausärztin hat mir zu einer Auffrischimpfung geraten, fällt da die Franchise an oder nur der Selbstbehalt?"}
+    - {lang: de, style: dialect, region: bs, text: "Mues ich für e Impfig d Franchise zahle?"}
+    - {lang: de, style: dialect, region: be, text: "Geit e Impfig ou uf d Franchise?"}
+    - {lang: de, style: dialect, region: sg, text: "Wenn i go impfe, goht da uf d Franchise?"}
+    - {lang: fr, style: standard, text: "Est-ce qu'un vaccin est soumis à la franchise ?"}
+    - {lang: en, style: standard, text: "Does the deductible apply to a vaccination?"}
