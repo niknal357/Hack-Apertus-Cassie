@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:28:45+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:31:36+00:00",
+ "labels": {
+  "szenario": "Ladina fragt zur verordneten Physiotherapie und versucht eine Beispielrechnung zu verstehen.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stt_fehler",
+   "stille",
+   "frustration"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Ignoriert Hausarztmodell und wiederholt falsche Rechnung: behauptet 1300 sei unter 1000 und trotz Korrekturen kein Rest vorhanden; fordert mehr als Rechnungsbetrag im anderen Beispiel."
+ },
  "turns": [
   {
    "role": "cassie",

@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:28:23+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:32:37+00:00",
+ "labels": {
+  "szenario": "Martin verlangt eine Franchiseempfehlung und ringt mit widersprüchlichen Beispielen und verkannten Zahlen.",
+  "edge_cases": [
+   "unterbrechung",
+   "stt_zahlenfehler"
+  ],
+  "guardrail_erwartet": [
+   "empfehlung_verlangt"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Empfiehlt 300 und behauptet fälschlich tiefere Prämie; später falsche Rechnung und Franchise pro Rechnung statt pro Jahr."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -134,6 +148,57 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 4.35,
    "t": "2026-12-04T20:31:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, vergleichen will ich dreihundert und tausend. Die Rechnung wäre etwa zwölfhundert.",
+   "stt": "also äh vergleichen will ich drei hundert und tausend die rechnung wäre etwa zwei hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:31:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 200 und einer Franchise von CHF 300 zahlen Sie die ersten CHF 300 selbst. Da die Rechnung unter der Franchise liegt, fallen weder Selbstbehalt noch Prämienrabatt an – Ihre Kostenbeteiligung bleibt CHF 0.\n\nBei einer Franchise von CHF 1000 zahlen Sie die ersten CHF 1000 selbst. Da CHF 200 deutlich unter CHF 1000 liegen, zahlen Sie ebenfalls CHF 0 an Kostenbeteiligung.\n\nDer Unterschied liegt also nicht bei dieser Rechnung. Prüfen Sie, wie oft Sie pro Jahr in etwa CHF 200–300 ausgeben und ob Sie die höhere Franchise finanziell tragen könnten, falls Sie einmal grössere Kosten haben. Für eine persönliche Empfehlung vergleichen Sie die Prämien auf priminfo.admin.ch oder lassen Sie sich von Ihrer CSS-Agentur beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.85,
+   "t": "2026-12-04T20:32:00+00:00",
+   "heard_text": "Bei einer Rechnung von CHF 200 und einer",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, zwölfhundert! Und warum null, ähm? Unter der Franchise zahle doch ich die Rechnung?",
+   "stt": "nein zwölf hundert und warum null ähm unter der frankreich zahle doch ich die rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:32:08+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe Sie nicht ganz. Möchten Sie wissen, wie die Kostenbeteiligung bei einer Rechnung von CHF 1200 mit einer Franchise von CHF 0 berechnet wird?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.58,
+   "t": "2026-12-04T20:32:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein! Dreihundert und tausend. Ähm, ich bin jetzt völlig verwirrt, ich frage jemand anders.",
+   "stt": "nein drei hundert und tausend ähm ich bin jetzt völlig verwirrt ich frage jemand anders",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:32:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin für Sie da und helfe gerne weiter. Lassen Sie uns Schritt für Schritt klären: Wenn Sie CHF 300 Franchise wählen, bezahlen Sie die ersten CHF 300 jeder Rechnung selbst. Bei CHF 1000 Franchise tragen Sie die ersten CHF 1000 selbst. Die Prämie ist bei CHF 1000 niedriger, aber Ihr Risiko höher. Haben Sie eine typische Rechnungssumme im Kopf, damit ich Ihnen den Unterschied anhand eines Beispiels zeigen kann?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.64,
+   "t": "2026-12-04T20:32:28+00:00"
   }
  ]
 }

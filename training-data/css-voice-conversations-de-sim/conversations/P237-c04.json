@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:30:23+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:33:20+00:00",
+ "labels": {
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "szenario": "Deckung bei Krankheit in Italien und europäische Karte.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptete wiederholt falsch, die Grundversicherung und Karte gälten in Italien überhaupt nicht, widersprach sich später."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -67,6 +81,54 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 4.77,
    "t": "2026-12-04T20:31:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh vorher sagten Sie es gilt in Italien! Was stimmt jetzt?",
+   "stt": "aber äh vorher sagten sie es gilt in italien was stimmt jetzt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:31:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das war ein Missverständnis. Die Grundversicherung nach KVG gilt ausschliesslich in der Schweiz und im Fürstentum Liechtenstein. In Italien ist sie nicht gültig. Für medizinische Behandlungen im Ausland benötigen Sie eine zusätzliche Versicherung oder eine Reiseversicherung. Ich bitte um Entschuldigung für die Verwirrung. Möchten Sie wissen, wie Sie eine Auslandlösung bei der CSS abschliessen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.43,
+   "t": "2026-12-04T20:32:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh ich will nur wissen: Notfallkarte hinten auf meiner Karte, wofür ist die?",
+   "stt": "nein äh ich will nur wissen notfallkarte hinten auf meiner karte wofür ist die",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:32:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Notfallkarte auf Ihrer CSS-Versicherungskarte dient dazu, Ihre Versicherungsdeckung im Notfall zu belegen. Sie ist jedoch kein Ersatz für eine gültige Versicherung im Ausland. In Italien gilt Ihre Schweizer Karte nicht. Für medizinische Notfälle im Ausland empfehle ich dringend eine separate Reiseversicherung abzuschliessen. Für Details zu Ihrer Police wenden Sie sich bitte an die CSS-Kundenberatung oder das myCSS-Portal.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.09,
+   "t": "2026-12-04T20:32:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, äh meine Frau sagt die europäische Karte gilt in Italien. Ich frage lieber CSS, danke.",
+   "stt": "hm äh meine frau sagt die europäische karte gilt in italien ich frage lieber css danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:32:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Europäische Krankenversicherungskarte (EKVK) deckt in Italien nur Notfälle und notwendige Behandlungen ab, die nicht aufgeschoben werden können, und nur im Rahmen der italienischen gesetzlichen Leistungen. Sie ersetzt nicht die Schweizer Grundversicherung und ist kein Ersatz für eine Reiseversicherung. Die CSS übernimmt keine Kostenbeteiligung nach Schweizer Regeln im Ausland. Für eine vollständige Abdeckung in Italien kontaktieren Sie bitte Ihre CSS oder schliessen eine separate Auslandskrankenversicherung ab.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.91,
+   "t": "2026-12-04T20:32:46+00:00"
   }
  ]
 }

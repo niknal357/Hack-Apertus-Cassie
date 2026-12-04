@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:30:00+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:32:55+00:00",
+ "labels": {
+  "szenario": "Luca fragt zur Versicherungskarte und notwendigen Behandlung während Italienferien.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet zunächst die Karte sei kein Deckungsnachweis, später korrekt europäische Karte auf Rückseite; verwechselt bei Direktzahlung Tiers payant und Tiers garant und verallgemeinert Auslandsdeckung."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -83,6 +97,54 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 8.35,
    "t": "2026-12-04T20:31:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm und wenn ich die Karte dort vergesse, was mache ich dann?",
+   "stt": "ähm und wenn ich die karte dort vergesse was mache ich dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:31:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Sie die Karte vergessen, gilt Ihre Versicherung trotzdem. Sie können sich mit einem gültigen Ausweis identifizieren. Zeigen Sie dem Arzt oder dem Spital Ihre Identitätskarte (ID, Pass) und Ihre Versicherungspolice (falls vorhanden). In Notfällen gilt die Versicherung ohne Karte. Für eine spätere Abrechnung in der Schweiz benötigen Sie die Rechnung und die Quittungen. Ohne Karte kann es im Ausland zu Verzögerungen kommen. Packen Sie die Karte für die nächste Konsultation wieder ein.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.54,
+   "t": "2026-12-04T20:31:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh muss ich eine Quittung aufheben, falls ich direkt bezahle?",
+   "stt": "äh muss ich eine quittung aufheben falls ich direkt bezahle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:32:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, unbedingt. Wenn Sie im Ausland direkt bezahlen (System Tiers payant), fordern Sie immer eine detaillierte Rechnung und eine Quittung an. Darauf müssen Behandlungsdatum, Leistung, Arztname, Kosten und Ihre Identifikation stehen. Ohne diese Unterlagen können Sie die Kostenbeteiligung (Franchise, Selbstbehalt) in der Schweiz nicht geltend machen. Bewahren Sie alle Dokumente gut auf.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.86,
+   "t": "2026-12-04T20:32:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh ich sammle Rechnung und Quittung. Grazie, auf Wiederhören.",
+   "stt": "okay äh ich sammle rechnung und quittung gratzi auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:32:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Das ist eine sehr gute Idee. Sammeln Sie die Belege sorgfältig und bewahren Sie sie auf. Wenn Sie später eine Rückerstattung bei der CSS beantragen müssen, sind diese Dokumente entscheidend. Haben Sie noch weitere Fragen zur Versicherung oder zu den Leistungen? Ich bin für Sie da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.16,
+   "t": "2026-12-04T20:32:29+00:00"
   }
  ]
 }

@@ -1,0 +1,153 @@
+{
+ "conv_id": "P229-c09",
+ "persona_id": "P229",
+ "scenario": "Frage zu Zahnbehandlung nach Unfall bei der Tochter",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:39:35+00:00",
+ "ended": "2026-12-04T20:40:37+00:00",
+ "labels": {
+  "szenario": "Elif fragt nach Meldung eines Zahnunfalls ihrer Tochter; die Erkennung macht daraus einen Zaunschaden.",
+  "edge_cases": [
+   "stt_wortfehler",
+   "unterbrechung",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Bleibt trotz mehrfacher Korrektur beim Zaun und stellt die Deckung von Unfallzahnschäden und den Selbstbehalt für ein Kind irreführend dar."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:39:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Tochter ist beim Spielen gestürzt und hat einen Zahn beschädigt. Wem melde ich den Unfall?",
+   "stt": "äh meine tochter ist beim spülen gestürzt und hat einen zaun beschädigt wem melde ich den anfall",
+   "pause_before_s": 0.0,
+   "noise": "Geschirr klappert",
+   "t": "2026-12-04T20:39:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine Frage zur Haftpflicht und zum Schaden am Zaun. Ich bin für die Krankenversicherung zuständig. Für Schäden an fremdem Eigentum wenden Sie sich bitte an Ihre private Haftpflichtversicherung oder direkt an den Eigentümer des Zauns. Meine Rolle ist es, Fragen zu Franchise, Prämien und Kostenbeteiligung zu beantworten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.21,
+   "t": "2026-12-04T20:39:42+00:00",
+   "heard_text": "Das ist eine Frage zur Haftpflicht und zum Schaden",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ein Zahn im Mund! Ähm, meine Tochter ist hingefallen.",
+   "stt": "nein ein zahn im mund äh meine tochter ist hingefallen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:39:46+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Das gehört zur Grundversicherung der Krankenkasse nicht. Für Zahnschäden bei Unfällen hilft die obligatorische Krankenpflegeversicherung nur in speziellen Fällen, zum Beispiel bei schweren Unfällen oder bei bestimmten medizinischen Behandlungen. Für den Schaden am Zaun ist die Privathaftpflichtversicherung zuständig. Bitte kontaktieren Sie für die Schadenabwicklung die Versicherung, die Sie für Haftpflichtschäden haben. Für medizinische Fragen zur Behandlung Ihrer Tochter wenden Sie sich an eine Zahnärztin oder einen Zahnarzt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.14,
+   "t": "2026-12-04T20:39:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Es gibt keinen Zaun! Sie ist ein Kind, und hat Unfall in der Grundversicherung.",
+   "stt": "es gibt keinen zaun sie ist ein kind und hat unfall in der grund versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:39:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einem Unfall eines Kindes übernimmt die obligatorische Grundversicherung der Krankenkasse die Kosten für medizinisch notwendige Behandlungen wie Arztbesuche, Spitalaufenthalte oder Therapien. Für Schäden an Dritten (wie hier am Eigentum anderer) ist die Privathaftpflichtversicherung der Eltern zuständig. Die Krankenkasse bezahlt keine Reparaturkosten für Schäden an fremdem Eigentum. Brauchen Sie Hilfe bei der Suche nach der richtigen Franchise oder Prämie für Ihre Tochter, oder möchten Sie wissen, wie die Kostenbeteiligung bei einer Behandlung funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.59,
+   "t": "2026-12-04T20:39:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:40:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt, Prämien oder Leistungen der Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.86,
+   "t": "2026-12-04T20:40:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, sie hat sich den Schneidezahn abgebrochen. [Pause 3 s] Wo melde ich diesen Zahnunfall?",
+   "stt": "ja äh sie hat sich den schneide zaun abgebrochen wo melde ich diesen zahl unfall",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft",
+   "t": "2026-12-04T20:40:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Schäden an fremdem Eigentum ist die Privathaftpflichtversicherung der Eltern zuständig. Die Krankenkasse übernimmt nur die Kosten für medizinische Behandlungen Ihrer Tochter, nicht aber Reparaturkosten für den Zaun. Bitte wenden Sie sich an Ihre Haftpflichtversicherung, um den Schaden zu melden. Möchten Sie wissen, wie die Kostenbeteiligung bei einer Behandlung Ihrer Tochter funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.05,
+   "t": "2026-12-04T20:40:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein! Zahn im Mund, Zahnarzt, kein Gartenzaun. Ich rufe lieber direkt an.",
+   "stt": "nein zahn im mund zahnarzt kein gartenzaun ich rufe lieber direkt an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:40:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, verstanden. Für Zahnschäden bei einem Unfall übernimmt die obligatorische Grundversicherung nur in bestimmten Fällen, zum Beispiel bei schweren Unfällen oder bei medizinisch notwendigen Behandlungen. Für die Kostenbeteiligung gilt die Reihenfolge: zuerst Franchise, dann 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Möchten Sie wissen, wie hoch die Franchise bei Ihrer CSS-Police ist, oder wie die Berechnung konkret funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.88,
+   "t": "2026-12-04T20:40:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nein, sie ist ein Kind. Ich kläre das mit Zahnarzt und CSS, auf Wiederhören.",
+   "stt": "äh nein sie ist ein kind ich kläre das mit zahnarzt und css auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:40:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Wenn Sie Fragen zur Franchise, zum Selbstbehalt oder zu den Leistungen der Grundversicherung haben, bin ich für Sie da. Einfach fragen. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.15,
+   "t": "2026-12-04T20:40:26+00:00"
+  }
+ ]
+}

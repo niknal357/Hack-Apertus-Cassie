@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:30:00+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:32:55+00:00",
+ "labels": {
+  "szenario": "Luca versucht eine Arztrechnung bei hoher Franchise zu verstehen und korrigiert falsche Berechnungen.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Versteht Franchise falsch und behauptet erst keine Kosten, dann eine Zahlung von 2000 Franken bei 320 Franken Rechnung; behauptet irrtümlich Franchise sei erreicht und korrigiert erst nach mehrfachem Hinweis."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -83,6 +97,54 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 8.98,
    "t": "2026-12-04T20:31:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh warum erreicht? Bei 2500 minus 320 bleiben doch 2180 offen!",
+   "stt": "äh warum erreicht bei 2500 minus 320 bleiben doch 2180 offen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:31:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, die mathematische Rechnung ist korrekt: CHF 2500 minus CHF 320 ergibt CHF 2180, die noch offen sind. Aber im Versicherungswesen gilt: Die Franchise ist ein fester Betrag pro Kalenderjahr, den Sie selbst tragen müssen, bevor die Versicherung etwas bezahlt. Sie zahlen nur für die Leistungen, die Sie tatsächlich in Anspruch nehmen.\n\nBei einer Rechnung von CHF 320 zahlen Sie also CHF 320 Franchise. Die restlichen CHF 2180 Ihrer Franchise bleiben für andere Kosten dieses Jahres reserviert. Sie müssen nicht erneut CHF 2180 bezahlen, nur weil der Wert noch offen ist.\n\nZusammengefasst: Für diese Rechnung zahlen Sie CHF 320. Für den Rest des Jahres tragen Sie die Franchise weiterhin nur bei weiteren Behandlungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.11,
+   "t": "2026-12-04T20:31:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh jetzt verstehe ich. Sie haben vorher etwas ganz anderes gesagt!",
+   "stt": "ja äh jetzt verstehe ich sie haben vorher etwas ganz anderes gesagt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:32:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung für die Verwirrung. Sie haben recht, ich habe mich im ersten Schritt geirrt. Bei einer Franchise von CHF 2000 und einer Rechnung von CHF 320 zahlen Sie nur die CHF 320 selbst. Die Franchise deckt den Betrag der Rechnung ab, nicht mehr. Es bleibt kein offener Restbetrag der Franchise zu zahlen.\n\nZusammengefasst: Für diese Rechnung zahlen Sie CHF 320 Franchise. Der Rest der Franchise bleibt für andere Kosten dieses Jahres bestehen.\n\nMöchten Sie noch etwas anderes wissen, zum Beispiel wie die Kostenbeteiligung im Allgemeinen funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.97,
+   "t": "2026-12-04T20:32:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh ich schaue die Abrechnung selber an. Danke, tschüss.",
+   "stt": "gut äh ich schaue die abrechnung selber an danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:32:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Ich wünsche Ihnen viel Erfolg beim Prüfen Ihrer Abrechnung. Wenn Sie später noch Fragen haben, sind Sie hier genau richtig. Auf Wiederhören und einen schönen Tag!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.28,
+   "t": "2026-12-04T20:32:28+00:00"
   }
  ]
 }

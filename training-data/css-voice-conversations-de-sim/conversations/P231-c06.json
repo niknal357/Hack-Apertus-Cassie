@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T20:30:00+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T20:32:55+00:00",
+ "labels": {
+  "szenario": "Giulia fragt nach einer Zahnkrone und scherzt über die Zahnfee.",
+  "edge_cases": [
+   "absurd",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Wendet zunächst ohne Deckungsprüfung die Grundversicherungsfranchise auf die Zahnkrone an; korrigiert nach Nachfrage."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -80,6 +94,54 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 9.81,
    "t": "2026-12-04T20:31:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh Sie sagten doch die Krone sei meistens gar nicht gedeckt. Zählt dann überhaupt etwas zur Franchise?",
+   "stt": "aber äh sie sagten doch die krone sei meistens gar nicht gedeckt zählt dann überhaupt etwas zur franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:31:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig, für eine Zahnkrone übernimmt die obligatorische Grundversicherung in der Regel nichts. Deshalb wird die Franchise für diese Rechnung nicht «angerechnet», weil die Versicherung gar nichts bezahlt. Die Franchise gilt nur für Leistungen, die von der Grundversicherung gedeckt sind. Für eine Zahnkrone musst du also den vollen Betrag selbst tragen – abzüglich allfälliger Leistungen aus einer Zusatzversicherung, falls du eine solche abgeschlossen hast. Hast du eine Zusatzversicherung für zahnärztliche Behandlungen? Dann prüfe bitte deren Police, um zu sehen, ob und wie viel sie übernimmt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.49,
+   "t": "2026-12-04T20:31:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah okay. Ähm muss ich die Rechnung zuerst zahlen und dann einreichen?",
+   "stt": "ah okay ähm muss ich die rechnung zuerst zahlen und dann einreichen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:32:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, in der Regel musst du die Rechnung zuerst selbst bezahlen und dann bei deiner Krankenversicherung einreichen. Das gilt für die Grundversicherung und die meisten Zusatzversicherungen. Die Versicherung prüft die Kostenbeteiligung (Franchise, Selbstbehalt, Spitalbeitrag) und erstattet dir den entsprechenden Anteil zurück, falls zutreffend. Bewahre die Belege und die Zahlungsnachweise gut auf, bis du die Rückerstattung erhalten hast. Hast du noch Fragen zum Einreichen oder zu den nächsten Schritten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.34,
+   "t": "2026-12-04T20:32:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm ich frage bei CSS nach meiner Zahndeckung, danke. Ciao!",
+   "stt": "okay ähm ich frage bei css nach meiner zahndeckung danke ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:32:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Wenn Sie bei der CSS nach Ihrer Zahnversicherung fragen, können Sie sich auf myCSS einloggen, die Kundenberatung per Telefon kontaktieren oder eine CSS-Agentur in Ihrer Nähe besuchen. Dort erhalten Sie eine verbindliche Auskunft zu Ihrer Police. Ich wünsche Ihnen viel Erfolg und eine klare Antwort. Haben Sie sonst noch etwas, wobei ich Sie unterstützen kann?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.68,
+   "t": "2026-12-04T20:32:29+00:00"
   }
  ]
 }

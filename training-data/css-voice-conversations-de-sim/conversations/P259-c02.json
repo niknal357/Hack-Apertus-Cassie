@@ -1,0 +1,153 @@
+{
+ "conv_id": "P259-c02",
+ "persona_id": "P259",
+ "scenario": "Erste Arztrechnung und unklare Franchise bei lautem Staubsauger",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:40:44+00:00",
+ "ended": "2026-12-04T20:41:12+00:00",
+ "labels": {
+  "szenario": "Inês versucht bei Lärm ihre erste Rechnung und die verbleibende Franchise zu verstehen.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Widersprüchliches Nein auf die Frage, ob sie alles selbst zahlt; behauptet zunächst, volle Franchise bleibe bestehen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:40:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe Rechnung dreihundert Franken, aber meine Franchise ist tausendfünfhundert, glaube ich.",
+   "stt": "äh ich habe rechnung drei hundert franken aber meine frankreich ist tausend fünf hundert glaube ich",
+   "pause_before_s": 0.0,
+   "noise": "Staubsauger im Hotelgang",
+   "t": "2026-12-04T20:40:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe Sie nicht ganz verstanden. Welche Franchise haben Sie vereinbart? Und wie hoch ist die Rechnung genau? Damit ich Ihnen die Kostenbeteiligung korrekt erklären kann, benötige ich die Zahlen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.91,
+   "t": "2026-12-04T20:40:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also eintausendfünfhundert Franchise, Rechnung dreihundert. [Pause 3 s] Ist erste Rechnung.",
+   "stt": "also eintausend fünf hundert fronschise rechnung drei hundert ist erste rechnung",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:40:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer ersten Rechnung von CHF 300 und einer Franchise von CHF 1'500 bezahlen Sie die gesamten CHF 300 selbst. Da dies Ihre erste Rechnung des Jahres ist, wird noch nichts an den Selbstbehalt angerechnet. Der Rest des Jahres gilt weiter die Franchise von CHF 1'500. Möchten Sie wissen, wie sich das auf weitere Rechnungen auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.97,
+   "t": "2026-12-04T20:40:54+00:00",
+   "heard_text": "Bei einer ersten Rechnung von CHF 300 und",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, das heisst ich zahle alles selber jetzt?",
+   "stt": "äh das heisst ich zahle alles selber jetzt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:40:54+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Da Ihre Franchise CHF 1'500 beträgt, müssen Sie zuerst die Franchise selbst bezahlen. Bei CHF 300 Rechnung zahlen Sie die ersten CHF 300 selbst. Für die restlichen CHF 0 übernimmt die CSS die Kosten, abzüglich eines allfälligen Selbstbehalts. Dieser fällt erst an, wenn die Franchise im Jahr bereits erreicht ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.1,
+   "t": "2026-12-04T20:40:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber Sie sagen nein und dann dreihundert selber, äh, ich bin verwirrt.",
+   "stt": "aber sie sagen nein und dann drei hundert selber äh ich bin verwirrt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie zahlen die ersten CHF 300 selbst, weil das Ihre Franchise ist. Für den Rest von CHF 0 übernimmt die CSS die Kosten, sofern keine weiteren Kostenbeteiligungen wie Selbstbehalt anfallen. Das ist korrekt. Wenn Sie weitere Rechnungen haben, wird der Betrag angerechnet. Haben Sie noch weitere Fragen dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.8,
+   "t": "2026-12-04T20:41:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Selbstbehalt oder Prämien? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.67,
+   "t": "2026-12-04T20:41:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und danach, ähm, bleibt noch zwölfhundert bis die Kasse zahlt?",
+   "stt": "und danach ähm bleibt noch zwölf hundert bis die kasse zahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie bereits CHF 300 für die Franchise bezahlt haben, bleiben von den CHF 300 Rechnung noch CHF 0 offen, die Sie selbst tragen müssten. Für den Rest übernimmt die CSS die Kosten, sofern keine weiteren Kostenbeteiligungen wie Selbstbehalt anfallen.\n\nHinweis: Die Franchise gilt pro Kalenderjahr. Wenn Sie später im Jahr weitere Behandlungen haben, wird der bereits bezahlte Betrag angerechnet. Haben Sie noch weitere Fragen dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.19,
+   "t": "2026-12-04T20:41:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ich schaue die Police. Obrigada, tschüss.",
+   "stt": "okay ich schaue die police obrigada tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen und viel Erfolg beim Durchsehen der Police. Wenn Sie danach noch Fragen haben, bin ich gerne für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.67,
+   "t": "2026-12-04T20:41:12+00:00"
+  }
+ ]
+}
