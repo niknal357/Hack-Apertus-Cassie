@@ -61,15 +61,55 @@ export const supplementary: FaqEntry[] = [
           items: [
             {
               icon: 'hospital',
-              label: localized('Einzelzimmer', 'Chambre seule', 'Camera singola', 'Single room')[l],
+              label: localized(
+                'Einzelzimmer',
+                'Chambre individuelle',
+                'Camera singola',
+                'Single room',
+              )[l],
             },
             { icon: 'wallet', label: localized('Prämie', 'Prime', 'Premio', 'Premium')[l] },
           ],
           caption: localized(
-            'Ist Ihnen etwa ein Einzelzimmer die zusätzliche Prämie wert? Vergleichen Sie Angebote.',
-            'Une chambre individuelle vaut-elle pour vous la prime en plus ? Comparez les offres.',
-            'Quanto conta per lei una camera singola rispetto al premio in più? Confronti le offerte.',
-            'Would a single hospital room be worth the extra premium to you? Compare the offers.',
+            'Ob ein Einzelzimmer die zusätzliche Prämie wert ist, entscheiden Sie.',
+            'À vous de voir si une chambre individuelle justifie une prime plus élevée.',
+            'Valuti se per lei una camera singola vale il premio in più.',
+            'You decide whether a single hospital room is worth the extra premium.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'icon',
+          name: 'clipboard',
+          mark: 'question',
+          caption: localized(
+            'Klären Sie den Bedarf früh: Die Aufnahme kann von Ihrer Gesundheit beim Antrag abhängen.',
+            'Pensez-y assez tôt : l’admission peut dépendre de votre santé au moment de la demande.',
+            'Valuti per tempo: l’ammissione può dipendere dalla sua salute al momento della domanda.',
+            'Consider cover early. Acceptance can depend on your health at the time you apply.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'checklist',
+          items: [
+            { mark: 'question', label: localized('Spital', 'Hôpital', 'Ospedale', 'Hospital')[l] },
+            { mark: 'question', label: localized('Zähne', 'Dents', 'Denti', 'Dental care')[l] },
+            { mark: 'question', label: localized('Brille', 'Lunettes', 'Occhiali', 'Glasses')[l] },
+            {
+              mark: 'question',
+              label: localized('Ausland', 'Étranger', 'Estero', 'Travel abroad')[l],
+            },
+          ],
+          caption: localized(
+            'Welche Leistungen sind Ihnen wichtig? Der CSS-Kundendienst berät Sie.',
+            'Quelles prestations comptent pour vous ? Le service client de la CSS peut vous conseiller.',
+            'Quali prestazioni contano per lei? Il servizio clienti CSS può aiutarla a scegliere.',
+            'Which benefits matter to you? CSS customer service can help you decide.',
           )[l],
         },
       },
@@ -95,7 +135,7 @@ export const supplementary: FaqEntry[] = [
           ],
           highlight: 0,
           caption: localized(
-            'Die Grundversicherung deckt die allgemeine Abteilung. Dort teilen Sie meist das Zimmer.',
+            'Grundversicherung: allgemeine Abteilung im Listenspital, meist im Mehrbettzimmer.',
             'La base couvre la division commune d’un hôpital répertorié, souvent en chambre commune.',
             'La base copre il reparto comune di un ospedale in elenco, di solito in camera condivisa.',
             'Basic insurance covers the general ward at a listed hospital, usually in a shared room.',
@@ -140,10 +180,10 @@ export const supplementary: FaqEntry[] = [
             {
               mark: 'question',
               label: localized(
-                'Spital und Arztwahl',
-                'Hôpital et choix du médecin',
-                'Ospedale e scelta del medico',
-                'Hospital and doctor choice',
+                'Spital- und Arztwahl',
+                'Médecin et hôpital',
+                'Scelta di medico e ospedale',
+                'Doctor and hospital choice',
               )[l],
             },
             {
@@ -157,10 +197,24 @@ export const supplementary: FaqEntry[] = [
             },
           ],
           caption: localized(
-            'Bei einem Upgrade hängen Arztwahl und Mehrkosten für Sie vom Vertrag ab.',
-            'En division supérieure, vérifiez le choix du médecin et les frais à votre charge.',
-            'Per un reparto superiore, il contratto regola la scelta del medico e i costi a suo carico.',
-            'For an upgrade, check which doctors you can choose and what extra costs you will pay.',
+            'Halbprivat und privat bieten meist freie Arztwahl, oft auch schweizweite Spitalwahl.',
+            'Selon le contrat, vous choisissez votre médecin et votre hôpital dans toute la Suisse.',
+            'In semiprivato e privato si può spesso scegliere medico e ospedale in tutta la Svizzera.',
+            'Semi-private and private plans often offer doctor and hospital choice across Switzerland.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'icon',
+          name: 'wallet',
+          mark: 'question',
+          caption: localized(
+            'Fragen Sie CSS vor dem Eintritt, wie viel Sie für die gewünschte Abteilung selbst zahlen.',
+            'Avant l’admission, demandez à la CSS votre part pour la division choisie.',
+            'Prima del ricovero, chieda alla CSS quanto pagherà per il reparto scelto.',
+            'Before admission, ask CSS how much you will pay for your chosen ward.',
           )[l],
         },
       },
@@ -179,7 +233,7 @@ export const supplementary: FaqEntry[] = [
         seconds: 6,
         cue: {
           kind: 'icon',
-          name: 'bill',
+          name: 'checkup',
           mark: 'no',
           caption: localized(
             'Zahnkontrollen und übliche Zahnspangen zahlt die Grundversicherung in der Regel nicht.',
@@ -196,10 +250,24 @@ export const supplementary: FaqEntry[] = [
           name: 'health',
           mark: 'partly',
           caption: localized(
-            'Ausnahmen gibt es etwa bei bestimmten schweren Erkrankungen.',
-            'Des exceptions existent notamment en cas de certaines maladies graves.',
-            'Sono previste eccezioni, per esempio per alcune malattie gravi.',
-            'Exceptions include dental treatment required because of certain serious illnesses.',
+            'Bei bestimmten schweren Krankheiten zahlt die Kasse, bei Unfällen nur ohne andere Deckung.',
+            'Exceptions : certaines maladies graves et les accidents si aucune autre assurance ne paie.',
+            'Eccezioni: alcune malattie gravi e gli infortuni se nessun’altra assicurazione paga.',
+            'Exceptions include certain serious illnesses and accidents covered by no other insurer.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'icon',
+          name: 'calendar',
+          mark: 'question',
+          caption: localized(
+            'Für Kinder früh abklären, ob eine Zusatzversicherung spätere Zahnspangen mitfinanziert.',
+            'Pour un enfant, vérifiez tôt si une complémentaire participera aux frais d’orthodontie.',
+            'Per i bambini, verifichi per tempo se una complementare contribuirà ai costi ortodontici.',
+            'For children, check early whether a supplementary plan will help pay for braces later.',
           )[l],
         },
       },
@@ -236,7 +304,7 @@ export const supplementary: FaqEntry[] = [
           kind: 'row',
           items: [
             { icon: 'document', label: localized('Offerte', 'Devis', 'Preventivo', 'Estimate')[l] },
-            { icon: 'insurance', label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l] },
+            { icon: 'insurance', label: 'CSS' },
           ],
           arrows: true,
           caption: localized(
@@ -268,7 +336,7 @@ export const supplementary: FaqEntry[] = [
             'Gewöhnliche Brillen für Erwachsene zahlt die Grundversicherung in der Regel nicht.',
             'En général, la base ne paie pas les lunettes ordinaires des adultes.',
             'Di norma la base non paga gli occhiali comuni per adulti.',
-            'Basic cover usually excludes ordinary adult glasses.',
+            'Basic insurance rarely covers glasses for adults.',
           )[l],
         },
       },
@@ -287,16 +355,16 @@ export const supplementary: FaqEntry[] = [
         },
       },
       {
-        seconds: 6,
+        seconds: 4,
         cue: {
           kind: 'amount',
           icon: 'glasses',
           text: 'CHF 400',
           caption: localized(
-            'Beispiel: Die Brille kostet CHF 400. Ihr Zusatzvertrag deckt davon höchstens CHF 100.',
-            'Exemple : les lunettes coûtent CHF 400 et votre complémentaire couvre au plus CHF 100.',
-            'Esempio: gli occhiali costano CHF 400 e la sua complementare copre al massimo CHF 100.',
-            'Example: the glasses cost CHF 400 and your supplementary plan covers up to CHF 100.',
+            'Beispiel: Die Brille kostet CHF 400.',
+            'Exemple : les lunettes coûtent CHF 400.',
+            'Esempio: gli occhiali costano CHF 400.',
+            'Example: the glasses cost CHF 400.',
           )[l],
         },
       },
@@ -305,18 +373,15 @@ export const supplementary: FaqEntry[] = [
         cue: {
           kind: 'split',
           parts: [
-            {
-              value: 100,
-              label: localized('Kasse 100', 'Caisse 100', 'Cassa 100', 'Insurer 100')[l],
-            },
+            { value: 100, label: 'CSS 100' },
             { value: 300, label: localized('Sie 300', 'Vous 300', 'Lei 300', 'You 300')[l] },
           ],
           highlight: 0,
           caption: localized(
-            'Beispiel: Ist der Beitrag noch ganz verfügbar, zahlt die Kasse CHF 100 und Sie CHF 300.',
-            'Exemple : si le plafond est encore intact, la caisse paie CHF 100 et vous, CHF 300.',
-            'Esempio: se il contributo è ancora tutto disponibile, la cassa paga CHF 100 e lei CHF 300.',
-            'Example: with the full allowance available, the insurer pays CHF 100 and you pay CHF 300.',
+            'Beispiel: Sind noch CHF 100 für die Brille gedeckt, zahlen Sie die übrigen CHF 300.',
+            'Exemple : s’il reste CHF 100 de couverture pour les lunettes, vous payez CHF 300.',
+            'Esempio: se per gli occhiali restano CHF 100 di copertura, lei paga gli altri CHF 300.',
+            'Example: if CHF 100 is available for these glasses, you pay the remaining CHF 300.',
           )[l],
         },
       },
@@ -392,7 +457,7 @@ export const supplementary: FaqEntry[] = [
             {
               mark: 'question',
               label: localized(
-                'Person anerkannt?',
+                'Fachperson anerkannt?',
                 'Thérapeute reconnu ?',
                 'Terapista riconosciuto?',
                 'Therapist recognised?',
@@ -444,14 +509,14 @@ export const supplementary: FaqEntry[] = [
               icon: 'clipboard',
               label: localized('Antrag', 'Demande', 'Domanda', 'Application')[l],
             },
-            { icon: 'insurance', label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l] },
+            { icon: 'insurance', label: 'CSS' },
           ],
           arrows: true,
           caption: localized(
-            'Ja. Die Zusatzversicherung darf Gesundheitsfragen stellen. Antworten Sie vollständig.',
-            'Oui. La complémentaire peut vous interroger sur votre santé. Répondez à chaque question.',
-            'Sì. La complementare può fare domande sulla salute. Risponda in modo completo.',
-            'Yes. Supplementary insurers can ask health questions. Answer them fully.',
+            'Ja. Beantworten Sie Gesundheitsfragen vollständig. Falsche Angaben gefährden den Vertrag.',
+            'Oui. Répondez à toute question de santé. Une fausse déclaration met le contrat en péril.',
+            'Sì. Risponda a ogni domanda sulla salute. Risposte false possono causare la disdetta.',
+            'Yes. Answer health questions fully. False statements can lead to cancellation.',
           )[l],
         },
       },
@@ -484,10 +549,10 @@ export const supplementary: FaqEntry[] = [
           name: 'protection',
           mark: 'yes',
           caption: localized(
-            'Die Grundversicherung muss Sie an Ihrem Wohnort auch bei Krankheit aufnehmen.',
-            'Pour la base, une caisse de votre région doit vous accepter même si vous êtes malade.',
-            'Per la base, una cassa attiva al suo domicilio deve accettarla a prescindere dalla salute.',
-            'For basic insurance, a local insurer must accept you regardless of your health.',
+            'Jede Grundversicherung an Ihrem Wohnort muss Sie auch bei Krankheit aufnehmen.',
+            'Pour la base, toute caisse de votre région doit vous accepter même si vous êtes malade.',
+            'Per la base, ogni cassa attiva dove abita deve accettarla anche in caso di malattia.',
+            'Every basic insurer serving your place of residence must accept you, whatever your health.',
           )[l],
         },
       },
@@ -518,104 +583,103 @@ export const supplementary: FaqEntry[] = [
       'Dovrei assicurare il mio bambino prima della nascita?',
       'Should I insure my baby before it is born?',
     ),
-    steps: (l) => [
-      {
-        seconds: 6,
-        cue: {
-          kind: 'icon',
-          name: 'family',
-          mark: 'yes',
-          caption: localized(
-            'Ihr Baby braucht eine eigene Grundversicherung. Sie können es vor der Geburt anmelden.',
-            'Votre bébé a besoin de sa propre assurance de base. L’inscription prénatale est possible.',
-            'Può annunciare il bebè prima della nascita. Gli occorre un’assicurazione di base propria.',
-            'You can register your baby before birth. Your baby needs their own basic insurance.',
-          )[l],
+    steps: (l) => {
+      const points = [
+        localized('Antrag', 'Dépôt', 'Domanda', 'Apply')[l],
+        localized('Geburt', 'Naissance', 'Nascita', 'Birth')[l],
+        localized('3 Mon.', '3 mois', '3 mesi', '3 mo.')[l],
+      ];
+      return [
+        {
+          seconds: 6,
+          cue: {
+            kind: 'icon',
+            name: 'family',
+            mark: 'yes',
+            caption: localized(
+              'Ihr Baby braucht eine eigene Grundversicherung. Sie können es vor der Geburt anmelden.',
+              'Votre bébé a besoin de sa propre assurance de base. L’inscription prénatale est possible.',
+              'Può annunciare il bebè prima della nascita. Gli occorre un’assicurazione di base propria.',
+              'You can register your baby before birth. Your baby needs their own basic insurance.',
+            )[l],
+          },
         },
-      },
-      {
-        seconds: 6,
-        cue: {
-          kind: 'timeline',
-          points: [
-            localized('Geburt', 'Naissance', 'Nascita', 'Birth')[l],
-            localized('3 Monate', '3 mois', '3 mesi', '3 months')[l],
-          ],
-          span: [0, 1],
-          caption: localized(
-            'Bei Anmeldung innert drei Monaten nach der Geburt gilt die Grundversicherung ab Geburt.',
-            'Si vous inscrivez votre bébé dans les trois mois, la base le couvre dès sa naissance.',
-            'Se iscrive il bebè entro tre mesi dalla nascita, la base lo copre fin dalla nascita.',
-            'Register within three months of birth and basic insurance covers your baby from birth.',
-          )[l],
+        {
+          seconds: 6,
+          cue: {
+            kind: 'timeline',
+            points,
+            span: [1, 2],
+            caption: localized(
+              'Bei Anmeldung innert drei Monaten nach der Geburt gilt die Grundversicherung ab Geburt.',
+              'Si vous inscrivez votre bébé dans les trois mois, la base le couvre dès sa naissance.',
+              'Se iscrive il bebè entro tre mesi dalla nascita, la base lo copre fin dalla nascita.',
+              'Register within three months of birth and basic insurance covers your baby from birth.',
+            )[l],
+          },
         },
-      },
-      {
-        seconds: 6,
-        cue: {
-          kind: 'row',
-          items: [
-            {
-              icon: 'calendar',
-              label: localized(
-                'Vor Geburt',
-                'Avant la naissance',
-                'Prima del parto',
-                'Before birth',
-              )[l],
-            },
-            {
-              icon: 'extra',
-              label: localized(
-                'Zusatzversicherung',
-                'Complémentaire',
-                'Complementare',
-                'Supplementary',
-              )[l],
-            },
-          ],
-          arrows: true,
-          caption: localized(
-            'Je nach Zusatzvertrag ist die Aufnahme vor der Geburt ohne Gesundheitsfragen möglich.',
-            'Certaines complémentaires acceptent le bébé avant la naissance sans questions de santé.',
-            'Alcune complementari accettano il bebè prima della nascita senza domande sulla salute.',
-            'Some supplementary plans accept babies before birth without a health questionnaire.',
-          )[l],
+        {
+          seconds: 6,
+          cue: {
+            kind: 'timeline',
+            points,
+            highlight: 0,
+            caption: localized(
+              'Je nach Zusatzvertrag ist die Aufnahme vor der Geburt ohne Gesundheitsfragen möglich.',
+              'Certaines complémentaires acceptent le bébé avant la naissance sans questions de santé.',
+              'Alcune complementari accettano il bebè prima della nascita senza domande sulla salute.',
+              'Some supplementary plans accept babies before birth without a health questionnaire.',
+            )[l],
+          },
         },
-      },
-      {
-        seconds: 6,
-        cue: {
-          kind: 'checklist',
-          items: [
-            {
-              mark: 'question',
-              label: localized(
-                'Anmeldefrist',
-                'Délai d’inscription',
-                'Termine d’iscrizione',
-                'Application deadline',
-              )[l],
-            },
-            {
-              mark: 'question',
-              label: localized(
-                'Deckung ab Geburt',
-                'Couverture dès la naissance',
-                'Copertura dalla nascita',
-                'Cover from birth',
-              )[l],
-            },
-          ],
-          caption: localized(
-            'Fragen Sie die Kasse, bis wann der Antrag vorliegen muss und was ab Geburt gedeckt ist.',
-            'Demandez à la caisse le délai de demande et ce qui est couvert dès la naissance.',
-            'Chieda alla cassa entro quando fare domanda e cosa è coperto dalla nascita.',
-            'Ask the insurer when to apply and which benefits will be covered from birth.',
-          )[l],
+        {
+          seconds: 6,
+          cue: {
+            kind: 'timeline',
+            points,
+            caption: localized(
+              'Nach der Geburt sind bei Zusatzversicherungen Gesundheitsfragen und Vorbehalte möglich.',
+              'Après la naissance, des questions de santé et des réserves sont possibles.',
+              'Dopo la nascita, la complementare può fare domande sulla salute e applicare riserve.',
+              'After birth, supplementary insurers may ask health questions and exclude some conditions.',
+            )[l],
+            highlight: 1,
+          },
         },
-      },
-    ],
+        {
+          seconds: 6,
+          cue: {
+            kind: 'checklist',
+            items: [
+              {
+                mark: 'question',
+                label: localized(
+                  'Anmeldefrist',
+                  'Délai d’inscription',
+                  'Termine d’iscrizione',
+                  'Application deadline',
+                )[l],
+              },
+              {
+                mark: 'question',
+                label: localized(
+                  'Deckung ab Geburt',
+                  'Couverture dès la naissance',
+                  'Copertura dalla nascita',
+                  'Cover from birth',
+                )[l],
+              },
+            ],
+            caption: localized(
+              'Fragen Sie die Kasse, bis wann der Antrag vorliegen muss und was ab Geburt gedeckt ist.',
+              'Demandez à la caisse le délai de demande et ce qui est couvert dès la naissance.',
+              'Chieda alla cassa entro quando fare domanda e cosa è coperto dalla nascita.',
+              'Ask the insurer when to apply and which benefits will be covered from birth.',
+            )[l],
+          },
+        },
+      ];
+    },
   },
   {
     id: 'supplementary-08',
@@ -653,10 +717,49 @@ export const supplementary: FaqEntry[] = [
           name: 'world',
           mark: 'partly',
           caption: localized(
-            'In anderen Ländern ist der Beitrag der Grundversicherung an Notfallbehandlungen begrenzt.',
-            'Ailleurs, le remboursement des soins d’urgence par l’assurance de base est limité.',
-            'Negli altri Paesi la copertura della base per le cure d’urgenza è limitata.',
-            'Elsewhere, basic insurance pays only a limited amount towards emergency treatment.',
+            'Anderswo sind Notfälle gedeckt, wenn eine Heimreise medizinisch unmöglich ist.',
+            'Ailleurs, la base couvre les urgences si un retour est médicalement impossible.',
+            'Altrove la base copre le urgenze se il rientro è impossibile per motivi medici.',
+            'Elsewhere, basic insurance covers emergencies when you cannot return for medical reasons.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'bars',
+          bars: [
+            {
+              value: 1,
+              label: localized('Anteil in CH', 'Part en Suisse', 'Quota in CH', 'Swiss share')[l],
+              valueLabel: '1×',
+            },
+            {
+              value: 2,
+              label: localized('Höchstbetrag', 'Plafond', 'Massimo', 'Limit')[l],
+              valueLabel: '2×',
+            },
+          ],
+          highlight: 1,
+          caption: localized(
+            'Die Kasse zahlt bis zum Doppelten ihres Anteils für dieselbe Behandlung in der Schweiz.',
+            'La caisse paie au plus le double de sa part pour le même traitement en Suisse.',
+            'La cassa paga al massimo il doppio della sua quota per lo stesso trattamento in Svizzera.',
+            'The insurer pays at most twice its share of the cost of the same treatment in Switzerland.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'icon',
+          name: 'hospital',
+          mark: 'partly',
+          caption: localized(
+            'Bei Spitalaufenthalten zählt nur der Anteil der Kasse. Der Kantonsanteil entfällt.',
+            'En cas d’hospitalisation, seule la part de la caisse compte. Le canton ne contribue pas.',
+            'In caso di ricovero conta solo la quota della cassa. Il Cantone non contribuisce.',
+            'For inpatient care, only the insurer’s Swiss share counts. The canton does not contribute.',
           )[l],
         },
       },
@@ -699,7 +802,7 @@ export const supplementary: FaqEntry[] = [
           ],
           caption: localized(
             'Prüfen Sie vor der Reise, ob Ihr Zusatz- oder Reisevertrag Hilfe und Rücktransport deckt.',
-            'Votre assurance voyage ou complémentaire couvre-t-elle l’assistance et le rapatriement ?',
+            'Avant le voyage, vérifiez si votre police couvre l’assistance et le rapatriement.',
             'Prima del viaggio, verifichi se la sua polizza copre assistenza e rimpatrio.',
             'Before travel, check if your travel or supplementary policy covers help and repatriation.',
           )[l],
@@ -723,7 +826,7 @@ export const supplementary: FaqEntry[] = [
           items: [
             {
               icon: 'fitness',
-              label: localized('Fitnessabo', 'Abonnement', 'Abbonamento', 'Gym pass')[l],
+              label: localized('Fitnessabo', 'Fitness', 'Abbonamento', 'Gym pass')[l],
               mark: 'no',
             },
             {
@@ -779,10 +882,10 @@ export const supplementary: FaqEntry[] = [
           text: 'CHF 500',
           icon: 'fitness',
           caption: localized(
-            'Beispiel: Ein Abo kostet CHF 500. Ihr Vertrag zahlt die Hälfte, höchstens CHF 200 im Jahr.',
-            'Exemple : l’abonnement coûte CHF 500. Le contrat paie la moitié, au plus CHF 200 par an.',
-            'Esempio: l’abbonamento costa CHF 500. Il contratto copre metà, al massimo CHF 200 l’anno.',
-            'Example: a pass costs CHF 500. Your plan pays half, up to CHF 200 a year.',
+            'Beispiel: Abo CHF 500. Angenommen, die Hälfte ist gedeckt, bis CHF 200 im Jahr.',
+            'Exemple fictif : abonnement à CHF 500, remboursé à moitié, jusqu’à CHF 200 par an.',
+            'Esempio ipotetico: abbonamento di CHF 500, rimborsato a metà, fino a CHF 200 all’anno.',
+            'Example: a CHF 500 pass. Suppose the plan pays half, up to CHF 200 a year.',
           )[l],
         },
       },
@@ -791,18 +894,14 @@ export const supplementary: FaqEntry[] = [
         cue: {
           kind: 'row',
           items: [
-            {
-              icon: 'insurance',
-              label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l],
-              amount: 'CHF 200',
-            },
+            { icon: 'insurance', label: 'CSS', amount: 'CHF 200' },
             { icon: 'wallet', label: localized('Sie', 'Vous', 'Lei', 'You')[l], amount: 'CHF 300' },
           ],
           caption: localized(
-            'Beispiel: Ist der Jahresbeitrag noch verfügbar, zahlt die Kasse CHF 200 und Sie CHF 300.',
-            'Exemple : si le plafond annuel est intact, la caisse paie CHF 200 et vous, CHF 300.',
-            'Esempio: con l’intero contributo annuo disponibile, la cassa paga CHF 200 e lei CHF 300.',
-            'Example: with the full allowance left, the insurer pays CHF 200 and you pay CHF 300.',
+            'Beispiel: Ist der Jahresbeitrag noch verfügbar, zahlt CSS CHF 200 und Sie CHF 300.',
+            'Exemple : si le plafond annuel est intact, la CSS paie CHF 200 et vous, CHF 300.',
+            'Esempio: se il contributo annuo è ancora disponibile, la CSS paga CHF 200 e lei CHF 300.',
+            'Example: with the full allowance left, CSS pays CHF 200 and you pay CHF 300.',
           )[l],
         },
       },
@@ -839,7 +938,7 @@ export const supplementary: FaqEntry[] = [
           mark: 'question',
           caption: localized(
             'Bei gewissen geplanten Behandlungen braucht es vorher eine Kostengutsprache der Kasse.',
-            'Pour certains soins planifiés, il faut d’abord un accord de prise en charge de la caisse.',
+            'Certains soins planifiés nécessitent au préalable une garantie de prise en charge.',
             'Per alcune cure programmate serve prima una garanzia di assunzione dei costi della cassa.',
             'Some planned treatments need advance approval from the insurer.',
           )[l],
@@ -851,7 +950,7 @@ export const supplementary: FaqEntry[] = [
           kind: 'row',
           items: [
             { icon: 'hospital', label: localized('Spital', 'Hôpital', 'Ospedale', 'Hospital')[l] },
-            { icon: 'insurance', label: localized('Kasse', 'Caisse', 'Cassa', 'Insurer')[l] },
+            { icon: 'insurance', label: 'CSS' },
           ],
           arrows: true,
           arrowLabels: [localized('Anfrage', 'Demande', 'Richiesta', 'Request')[l]],
@@ -884,10 +983,24 @@ export const supplementary: FaqEntry[] = [
             },
           ],
           caption: localized(
-            'Klären Sie vorab schriftlich, für welchen Eingriff und welche Abteilung die Zusage gilt.',
-            'Avant le séjour, faites préciser par écrit l’intervention et la division couvertes.',
-            'Prima del ricovero, si faccia precisare per iscritto l’intervento e il reparto coperti.',
-            'Before admission, get written confirmation of the procedure, ward and costs covered.',
+            'Lassen Sie sich Eingriff, Abteilung und Ihren Kostenanteil vorab schriftlich bestätigen.',
+            'Faites confirmer par écrit l’intervention, la division et la part à votre charge.',
+            'Si faccia confermare per iscritto l’intervento, il reparto e la quota a suo carico.',
+            'Get written confirmation of the procedure, ward and your share of the cost beforehand.',
+          )[l],
+        },
+      },
+      {
+        seconds: 6,
+        cue: {
+          kind: 'icon',
+          name: 'wallet',
+          mark: 'partly',
+          caption: localized(
+            'Ohne Kostengutsprache zahlen Sie die Mehrkosten der höheren Abteilung womöglich selbst.',
+            'Sans garantie de prise en charge, le surcoût de la division supérieure peut vous revenir.',
+            'Senza garanzia, i costi aggiuntivi del reparto superiore potrebbero restare a suo carico.',
+            'Without approval, you may have to pay the extra cost of the higher ward yourself.',
           )[l],
         },
       },
@@ -899,7 +1012,7 @@ export const supplementary: FaqEntry[] = [
           mark: 'yes',
           caption: localized(
             'Im Notfall sofort Hilfe holen. Warten Sie nicht auf die Kostengutsprache.',
-            'En cas d’urgence, demandez de l’aide immédiatement, sans attendre l’accord de la caisse.',
+            'En cas d’urgence, faites-vous soigner sans attendre la garantie de prise en charge.',
             'In caso di urgenza, chieda subito aiuto senza attendere la garanzia della cassa.',
             'In an emergency, get help immediately. Do not wait for insurance approval.',
           )[l],
