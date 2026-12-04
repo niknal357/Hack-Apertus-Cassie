@@ -1,0 +1,910 @@
+css-tts listening evaluation by machine (2026-12-04). Voice dev-eth-zh (ETH research sample: do not publish), model Qwen3-TTS-12Hz-1.7B-Base,
+RTX 5070 Ti. Judges: 'swiss' = gcoli/whisper-large-v3-swiss-german-mit, 'large' = faster-whisper-large-v3 (int8_float16, language de, beam 5).
+Right = BOTH judges got it. Whisper is an indicator, not proof; it cannot say whether the voice sounds Swiss.
+Server ran with CSS_TTS_CACHE=0. All clips 'seed' = explicit /speak seed.
+
+Contents
+ A. SUMMARY: baseline vs final
+ B. RESPELL experiments (screen + confirmation)
+ C. Settings screen (temperature, top_k)
+ D. Reworded-sentence trials (proposals only)
+ E. Free text through /speak + prepare()
+ F. FINAL run, full output (eval/evaluate.py, seeds 1 2 3)
+ G. Fresh seeds 4 5 6 (after RESPELL 1500 + Krankekasse, before the review fixes), report part
+ H. BASELINE, full per-clip output (seeds 1 2 3, before any change), then its report re-scored with the final checks
+
+=== A. SUMMARY (81 clips each: 21 sentences x 3 seeds, calculation with 7 value sets) ===
+                         baseline (before)   final (after)       fresh seeds 4-6 (mid)
+amounts, clips right     35/42               33/42               29/42
+single amounts right     216/228             218/231 (*)         205/228
+key words, clips right   62/72               69/72               63/72
+Krankenkasse heard       20/27               27/27               27/27
+negation kept            30/30               30/30               29/30
+words that differ        16.3% / 18.1%       15.8% / 17.4%       15.6% / 17.6%   (swiss / large)
+flagged long/short/rep   1 (false alarm)     0                   0
+first audio median       0.38 s              0.35 s              0.36 s
+(*) franchise_used_up now also states 350 for children (3 more amounts). The final run was measured BEFORE the 1550 entry was added;
+    its 3 misses of 1550 (calculation 2000/1500, swiss judge) are what that entry fixes (B, check1550).
+Baseline = original code; mid = RESPELL Chrankekasse+1500; final = + prepare() review fixes + franchise_used_up text (all before 1550 entry).
+
+=== B. RESPELL experiments ===
+--- screen_kk
+orig                         n=  9  Krankenkasse both 8/9 swiss 9 large 8  differ swiss 4.4% large 6.7%
+Krankekasse                  n=  9  Krankenkasse both 8/9 swiss 9 large 8  differ swiss 7.8% large 4.8%
+Krankenkasse                 n=  9  Krankenkasse both 8/9 swiss 8 large 8  differ swiss 3.3% large 2.2%
+Chranke-Kasse                n=  9  Krankenkasse both 6/9 swiss 7 large 6  differ swiss 14.3% large 14.3%
+--- screen_kk2
+orig                         n=  9  Krankenkasse both 3/9 swiss 3 large 3  differ swiss 15.3% large 16.3%
+Krankekasse                  n=  9  Krankenkasse both 9/9 swiss 9 large 9  differ swiss 13.2% large 14.4%
+Krankenkasse                 n=  9  Krankenkasse both 7/9 swiss 7 large 8  differ swiss 16.1% large 14.4%
+--- confirm_kk
+orig                         n= 20  Krankenkasse both 15/20 swiss 16 large 16  differ swiss 11.6% large 8.9%
+Krankekasse                  n= 20  Krankenkasse both 20/20 swiss 20 large 20  differ swiss 8.5% large 12.6%
+--- screen_1500
+orig                         n=  9  amounts both 3/9 swiss 3 large 9  differ swiss 20.2% large 9.7%
+füfzähhundert                n=  9  amounts both 9/9 swiss 9 large 9  differ swiss 18.4% large 10.8%
+tuusig füfhundert            n=  9  amounts both 2/9 swiss 2 large 9  differ swiss 21.4% large 5.4%
+eituusigfüfhundert           n=  9  amounts both 3/9 swiss 4 large 8  differ swiss 21.1% large 11.9%
+--- confirm_1500
+orig                         n= 20  amounts both 12/20 swiss 12 large 20  differ swiss 15.3% large 11.6%
+füfzähhundert                n= 20  amounts both 13/20 swiss 13 large 20  differ swiss 14.8% large 11.1%
+--- screen_144
+orig                         n=  8  amounts both 6/8 swiss 6 large 8  differ swiss 25.9% large 6.8%
+eis vier vier                n=  8  amounts both 1/8 swiss 1 large 8  differ swiss 52.0% large 6.2%
+eis-vier-vier                n=  8  amounts both 0/8 swiss 0 large 8  differ swiss 61.1% large 8.8%
+hundertvierevierzg (sep)     n=  8  amounts both 6/8 swiss 6 large 7  differ swiss 12.8% large 5.4%
+--- check1550
+now swiss 1550 heard 4 / 20 1500 occurrences missed 0
+now large 1550 heard 16 / 20 1500 occurrences missed 4
++1550 swiss 1550 heard 19 / 20 1500 occurrences missed 0
++1550 large 1550 heard 18 / 20 1500 occurrences missed 0
+1500 occurrences in confirm_1500 (orig vs füfzähhundert): swiss 17/28 vs 28/28, large 28/28 vs 28/28 (Fisher p=0.0003).
+Krankekasse: screen_kk2 9/9 vs 3/9 + confirm 20/20 vs 15/20 -> 29/29 vs 18/29 (p=0.0003). Short screen sentences did not separate (8/9 each).
+144: 'eis vier vier' was worse (swiss writes "1-44"); kept 'hundertvierevierzg' (large judge 10/11, swiss writes "...wierzig" twice).
+check1550: 'tuusigfüfhundertfüfzg' -> 'füfzähhundertfüfzg', both judges 18/20 vs 4/20 (p=0.00002).
+
+=== C. Settings screen (same 18 hard cases x seeds 31,32 = 36 clips per setting; engine default kept) ===
+--- default
+TOTAL 36 clips. Right for both judges: amounts 20/26 clips, (single amounts 134/142), key words 31/34, negation 8/8. Words that differ: swiss 16.7%, large 17.0%. Flagged long/short/repeat: 0.
+Speed: first audio median 0.35 s, 90th pct 0.37 s, max 0.44 s; generation 0.30 s per s of audio (median). Cached answers: 0.
+--- t07
+TOTAL 36 clips. Right for both judges: amounts 15/26 clips, (single amounts 129/142), key words 31/34, negation 7/8. Words that differ: swiss 19.7%, large 19.6%. Flagged long/short/repeat: 0.
+Speed: first audio median 0.36 s, 90th pct 0.38 s, max 0.40 s; generation 0.31 s per s of audio (median). Cached answers: 0.
+--- t05
+TOTAL 36 clips. Right for both judges: amounts 19/26 clips, (single amounts 134/142), key words 29/34, negation 7/8. Words that differ: swiss 16.9%, large 19.5%. Flagged long/short/repeat: 0.
+Speed: first audio median 0.35 s, 90th pct 0.37 s, max 0.38 s; generation 0.31 s per s of audio (median). Cached answers: 0.
+--- k20
+TOTAL 36 clips. Right for both judges: amounts 21/26 clips, (single amounts 135/142), key words 31/34, negation 8/8. Words that differ: swiss 16.5%, large 17.0%. Flagged long/short/repeat: 0.
+Speed: first audio median 0.36 s, 90th pct 0.38 s, max 0.43 s; generation 0.30 s per s of audio (median). Cached answers: 0.
+No setting beat the default (single amounts 134/129/134/135 of 142); T 0.7 and 0.5 each lost the negation in no_recommendation s32. No confirmation run, so no change.
+
+=== D. Reworded trials (16 takes each for no_recommendation first sentence, 10 for ask_treatment_date) ===
+orig         n=16 negation kept (both) 10  key words (both) 16  differ swiss 4% large 25%
+keini        n=16 negation kept (both) 14  key words (both) 16  differ swiss 5% large 11%
+Ihne kei     n=16 negation kept (both) 10  key words (both) 16  differ swiss 22% large 39%
+ask orig     n=10 negation kept (both) 10  key words (both) 9  differ swiss 57% large 57%
+ask gha      n=10 negation kept (both) 10  key words (both) 10  differ swiss 78% large 95%
+keini 14/16 vs kei 10/16 is not significant (p=0.22); the 'large' judge writes 'kei' as 'Kai/Kay' and then 'bestimmt die Franchise'.
+
+=== E. Free text, 8 Standard German + 8 Zurich German answers, 2 seeds, via /speak (prepare dialect=True) ===
+sentence                       clips  amounts keywords negation differ swiss/large  flags  ttfa total audio
+de0                                2      2/2      2/2        -      31% / 33%          0  0.36  3.12  10.1
+de1                                2      2/2      1/2        -      19% / 17%          0  0.37  2.63   8.4
+de2                                2      1/2      2/2        -      33% / 39%          0  0.38  3.62  11.5
+de3                                2      1/2      1/2        -       7% / 10%          0  0.37  3.48  11.2
+de4                                2        -      2/2        -      17% / 17%          0  0.38  2.01   6.2
+de5                                2      2/2      2/2      2/2      17% / 14%          0  0.37  2.56   8.0
+de6                                2      2/2      2/2        -       4% /  0%          0  0.38  1.73   5.4
+de7                                2      2/2      2/2      2/2       0% /  0%          0  0.36  1.87   5.7
+zh0                                2      2/2      2/2        -      27% / 20%          0  0.36  2.19   7.0
+zh1                                2      2/2      2/2        -       7% /  0%          0  0.37  2.44   7.8
+zh2                                2      2/2      2/2        -       8% /  0%          0  0.36  3.59  11.5
+zh3                                2      2/2      2/2        -      23% / 15%          0  0.36  1.97   6.2
+zh4                                2        -      2/2        -      22% / 28%          0  0.37  1.81   5.5
+zh5                                2      2/2      2/2      2/2      18% /  9%          0  0.35  2.20   6.9
+zh6                                2      2/2      2/2        -       4% / 17%          0  0.36  1.62   5.0
+zh7                                2      2/2      0/2      2/2      15% / 19%          0  0.37  1.91   5.9
+
+TOTAL 32 clips. Right for both judges: amounts 26/28 clips, (single amounts 77/80), key words 28/32, negation 8/8. Words that differ: swiss 15.7%, large 14.8%. Flagged long/short/repeat: 0.
+Speed: first audio median 0.37 s, 90th pct 0.38 s, max 0.39 s; generation 0.32 s per s of audio (median). Cached answers: 0.
+
+Key words, occurrences heard by: both / swiss only / large only / neither
+  Franchise              20 /   0 /   0 /   0   of 20
+  Selbstbehalt           12 /   0 /   0 /   0   of 12
+  KVG                     3 /   0 /   1 /   0   of 4
+  Krankenkasse            4 /   0 /   0 /   0   of 4
+  Rechnung                4 /   0 /   0 /   0   of 4
+  CSS                     3 /   0 /   0 /   1   of 4
+  Prämie                  4 /   0 /   0 /   0   of 4
+  Behandlung              2 /   0 /   0 /   0   of 2
+  Medikament              4 /   0 /   0 /   0   of 4
+  Notfall                 4 /   0 /   0 /   0   of 4
+  Versichertennummer      2 /   1 /   0 /   1   of 4
+
+Judges disagree (one right, the other wrong):
+  de1 s41: key words only large right
+  de2 s41: amounts only swiss right
+  de3 s42: amounts only swiss right
+  zh7 s42: key words only swiss right
+
+Flagged clips:
+de0 s41 SPOKEN: Die ordentliche Franchise beträgt drühundert Franke pro Kalenderjahr. Sie können eine höhere Franchise wählen, zum Biispiil füfzähhundert Franke oder zwöituusigfüfhundert Franke.
+de0 s42 SPOKEN: Die ordentliche Franchise beträgt drühundert Franke pro Kalenderjahr. Sie können eine höhere Franchise wählen, zum Biispiil füfzähhundert Franke oder zwöituusigfüfhundert Franke.
+de1 s41 SPOKEN: Der Selbstbehalt beträgt zäh Prozänt der Kosten über der Franchise, maximal sibehundert Franke pro Jahr, Artikel vieresächzg KVG.
+de1 s42 SPOKEN: Der Selbstbehalt beträgt zäh Prozänt der Kosten über der Franchise, maximal sibehundert Franke pro Jahr, Artikel vieresächzg KVG.
+de2 s41 SPOKEN: Beispiel: Rechnung tuusig Franke, Franchise drühundert Franke. Sie bezahlen drühundert plus sibezg gliich drühundertsibezg Franken, die Krankenkasse übernimmt sächshundertdrissg Franken.
+de2 s42 SPOKEN: Beispiel: Rechnung tuusig Franke, Franchise drühundert Franke. Sie bezahlen drühundert plus sibezg gliich drühundertsibezg Franken, die Krankenkasse übernimmt sächshundertdrissg Franken.
+de3 s41 SPOKEN: Eine tiefere Franchise muss bis zum drissgischte November zwöituusigsächsezwänzg bei der CSS eintreffen. Eine Erhöhung ist bis einedrissgischte Dezämber zwöituusigsächsezwänzg möglich.
+de3 s42 SPOKEN: Eine tiefere Franchise muss bis zum drissgischte November zwöituusigsächsezwänzg bei der CSS eintreffen. Eine Erhöhung ist bis einedrissgischte Dezämber zwöituusigsächsezwänzg möglich.
+de4 s41 SPOKEN: Wichtig sind: die Prämie. die erwarteten Kosten. Ihre Reserven für unerwartete Behandlungen.
+de4 s42 SPOKEN: Wichtig sind: die Prämie. die erwarteten Kosten. Ihre Reserven für unerwartete Behandlungen.
+de5 s41 SPOKEN: Für Kinder gibt es keine Franchise; wählbar sind hundert Franke bis sächshundert. Der Selbstbehalt ist auf drühundertfüfzg Franken begrenzt.
+de5 s42 SPOKEN: Für Kinder gibt es keine Franchise; wählbar sind hundert Franke bis sächshundert. Der Selbstbehalt ist auf drühundertfüfzg Franken begrenzt.
+de6 s41 SPOKEN: Bei Medikamenten mit Generikum beträgt der Selbstbehalt vierzg Prozänt statt zäh Prozänt.
+de6 s42 SPOKEN: Bei Medikamenten mit Generikum beträgt der Selbstbehalt vierzg Prozänt statt zäh Prozänt.
+de7 s41 SPOKEN: Im Notfall rufen Sie bitte sofort die hundertvierevierzg an. Ihre Versichertennummer brauche ich nicht.
+de7 s42 SPOKEN: Im Notfall rufen Sie bitte sofort die hundertvierevierzg an. Ihre Versichertennummer brauche ich nicht.
+zh0 s41 SPOKEN: D Franchise isch de Betrag, wo Sie pro Jahr sälber zahled: drühundert Franke bis zwöituusigfüfhundert Franke.
+zh0 s42 SPOKEN: D Franchise isch de Betrag, wo Sie pro Jahr sälber zahled: drühundert Franke bis zwöituusigfüfhundert Franke.
+zh1 s41 SPOKEN: De Sälbschtbehalt sind zäh Prozänt vo de Chöschte, höchschtens sibehundert Franke im Jahr, Artikel vieresächzg KVG.
+zh1 s42 SPOKEN: De Sälbschtbehalt sind zäh Prozänt vo de Chöschte, höchschtens sibehundert Franke im Jahr, Artikel vieresächzg KVG.
+zh2 s41 SPOKEN: Biispiil: Rächnig tuusig Franke, Franchise drühundert Franke. Sie zahled drühundert plus sibezg gliich drühundertsibezg Franke, d Krankekasse übernimmt sächshundertdrissg Franke.
+zh2 s42 SPOKEN: Biispiil: Rächnig tuusig Franke, Franchise drühundert Franke. Sie zahled drühundert plus sibezg gliich drühundertsibezg Franke, d Krankekasse übernimmt sächshundertdrissg Franke.
+zh3 s41 SPOKEN: E tüüferi Franchise mues bis am drissgischte Novämber zwöituusigsächsezwänzg bi de CSS iitreffe.
+zh3 s42 SPOKEN: E tüüferi Franchise mues bis am drissgischte Novämber zwöituusigsächsezwänzg bi de CSS iitreffe.
+zh4 s41 SPOKEN: Wichtig sind: d Prämie. Ihri erwartete Chöschte. Ihri Reserve.
+zh4 s42 SPOKEN: Wichtig sind: d Prämie. Ihri erwartete Chöschte. Ihri Reserve.
+zh5 s41 SPOKEN: Für Chind gits kei Franchise vo meh als sächshundert Franke. De Sälbschtbehalt isch höchschtens drühundertfüfzg Franke.
+zh5 s42 SPOKEN: Für Chind gits kei Franchise vo meh als sächshundert Franke. De Sälbschtbehalt isch höchschtens drühundertfüfzg Franke.
+zh6 s41 SPOKEN: Bi Medikamänt mit Generikum sinds vierzg Prozänt statt zäh Prozänt Sälbschtbehalt.
+zh6 s42 SPOKEN: Bi Medikamänt mit Generikum sinds vierzg Prozänt statt zäh Prozänt Sälbschtbehalt.
+zh7 s41 SPOKEN: Im Notfall rüefed Sie bitte sofort hundertvierevierzg aa. Ihri Versichertenummere bruuch ich nöd.
+zh7 s42 SPOKEN: Im Notfall rüefed Sie bitte sofort hundertvierevierzg aa. Ihri Versichertenummere bruuch ich nöd.
+
+=== F. FINAL run (full output) ===
+voice dev-eth-zh, model Qwen/Qwen3-TTS-12Hz-1.7B-Base, seeds [1, 2, 3]
+greeting                           s1  11.7s ttfa 0.30 total  3.85 | swiss: amt ok kw ok neg ok differ 15% | large: amt ok kw ok neg ok differ 15%
+    swiss: Grüezi, ich bin ein KI-Assistent, kein Mensch und kann Fehler machen. Ich erkläre Ihnen die Franchise und den Selbstbehalt in der Grundversicherung. Wie kann ich Ihnen helfen?
+    large: Grüezi, ich bin ein KI-Assistent, kein Mensch und kann Fehler machen. Ich erkläre Ihnen die Franchise und den Selbstbehalt in der Grundversicherung. Wie kann ich Ihnen helfen?
+greeting                           s2  12.4s ttfa 0.29 total  3.80 | swiss: amt ok kw ok neg ok differ 22% | large: amt ok kw ok neg ok differ 22%
+    swiss: Grüezi, ich bin ein KI-Assistent, kein Mensch und kann Fehler machen. Ich erläre Ihnen die Franchise und den Selbstbehalt in die Grundversicherung. Wie kann ich Ihnen helfen?
+    large: Grüezi, ich bin ein KI-Assistent, kein Mensch und kann Fehler machen. Ich erläre Ihnen die Franchise und den Selbstbehalt in die Grundversicherung. Wie kann ich Ihnen helfen?
+greeting                           s3  11.0s ttfa 0.34 total  4.65 | swiss: amt ok kw ok neg ok differ 15% | large: amt ok kw ok neg ok differ 15%
+    swiss: Grüezi, ich bin ein KI-Assistent, kein Mensch und kann Fehler machen. Ich erkläre Ihnen die Franchise und den Selbstbehalt in der Grundversicherung. Wie kann ich Ihnen helfen?
+    large: Grüezi, ich bin ein KI-Assistent, kein Mensch und kann Fehler machen. Ich erkläre Ihnen die Franchise und den Selbstbehalt in der Grundversicherung. Wie kann ich Ihnen helfen?
+franchise_explained                s1  16.4s ttfa 0.35 total  5.98 | swiss: amt ok kw ok neg ok differ 15% | large: amt ok kw ok neg ok differ 12%
+    swiss: Dieser Franchise ist der Betrag, den sie pro Kalenderjahr an ihre Behandlungsschöste selber zahlen. Erwachsene wählen dreihundert, fünfhundert, eintausend, fünfzehnhundert, zweitausend oder zweitausendfünfhundert Franken. Für Kinder ist sie null Franken, wählbar bis zu sechshundert Franken.
+    large: Der Franchise ist der Betrag, den Sie pro Kalenderjahr an Ihre Behandlungsschöste selber zahlen. Erwachsene wählen 300, 500, 1'000, 1'500, 2'000 oder 2'500 Franken. Für Kinder ist sie 0 Franken, wählbar bis 600 Franken.
+franchise_explained                s2  15.7s ttfa 0.35 total  5.66 | swiss: amt MISS 1000,500 kw ok neg ok differ 18% | large: amt ok kw ok neg ok differ 12%
+    swiss: Die Franchise ist der Betrag, den sie pro Kalenderjahr an ihre Behandlungsöste selbst bezahlen. Erwachsene wählen dreihundert, fünfhunderttausend, fünfzehnhundert, zweitausend oder zweitausendfünfhundert Franken. Für die Schind ist sie null Franken, wählbar bis zu sechshundert Franken.
+    large: Die Franchise ist der Betrag, den sie pro Kalenderjahr an ihre Behandlungshöchsten selbst zahlt. Erwachsene wählen 300, 500, 1'000, 1'500, 2'000 oder 2'500 Franken. Für die Kind ist sie 0 Franken. Wählbar bis 600 Franken.
+franchise_explained                s3  16.0s ttfa 0.39 total  5.08 | swiss: amt MISS 1000,1500 kw ok neg ok differ 21% | large: amt ok kw ok neg ok differ 12%
+    swiss: Der Franchise ist der Betrag, den sie pro Kalenderjahr an ihre Behandlungsschäuste selber zahlt. Erwachsene wählen dreihundert, fünfhundert, eintausendfünfzehnhundert, zweitausend oder zweitausendfünfhundert Franken. Für die Kinder ist sie null Franken, wählbar bis sechshundert Franken.
+    large: Die Franchise ist der Betrag, den Sie pro Kalenderjahr an Ihre Behandlungstaste selber zahlen. Erwachsene wählen 300, 500, 1000, 1500, 2000 oder 2500 Franken. Für Kind ist sie 0 Franken, wählbar bis 600 Franken.
+selbstbehalt_explained             s1  17.9s ttfa 0.36 total  5.61 | swiss: amt ok kw ok neg ok differ 27% | large: amt ok kw ok neg ok differ 24%
+    swiss: Der Selbstbehalt sind zehn Prozent der Kosten über den Franchise. Er ist höchstens siebenhundert Franken pro Jahr für Erwachsene und dreihundertfünfzig Franken für Kinder. Das ist SGSetzliches Maximum. Bei ihrem Versicherungsmodell kann er tief sein, bei ein paar Medikamenten sind es vierzig Prozent.
+    large: Der Selbstbehalt sind 10% der Kosten über den Franchise. Er ist höchstens 700 Fr. pro Jahr für Erwachsene und 350 Fr. für Kinder. Das ist SG-sätzliche Maximum. Bei ihrem Versicherungsmodell kann er tiefer sein. Bei ein paar Medikamenten sind es 40%.
+selbstbehalt_explained             s2  18.7s ttfa 0.39 total  5.83 | swiss: amt ok kw ok neg ok differ 24% | large: amt ok kw ok neg ok differ 20%
+    swiss: Der Selbstbehalt sind zehn Prozent der Kosten über den Franchise. Er ist höchstens siebenhundert Franken pro Jahr für Erwachsene und dreihundertfünfzig Franken für Kinder. Das ist SGSetzliches Maximum. Bei ihrem Versicherungsmodell kann er tiefer sein. Bei ein paar Medikamenten sind es vierzig Prozent.
+    large: Der Selbstbehalt sind 10% der Kosten über die Franchise. Er ist höchstens 700 Fr. pro Jahr für Erwachsene und 350 Fr. für Kinder. Das ist das gesetzliche Maximum. Bei ihrem Versicherungsmodell kann er tiefer sein. Bei ein paar Medikamenten sind es 40%.
+selbstbehalt_explained             s3  17.6s ttfa 0.36 total  5.57 | swiss: amt ok kw ok neg ok differ 24% | large: amt ok kw ok neg ok differ 24%
+    swiss: Der Selbstbehalt sind zehn Prozent der Kosten über den Franchise. Er ist höchstens siebenhundert Franken pro Jahr für Erwachsene und dreihundertfünfzig Franken für Schienen. Das ist das einsätzliche Maximum, bei ihrem Versicherungsmodell kann er tiefer sein. Bei ein paar Medikamenten sind es vierzig Prozent.
+    large: Der Selbstbehalt sind 10% der Kosten über den Franchise. Er ist höchstens 700 Fr. pro Jahr für Erwachsene und 350 Fr. für Schienen. Das ist das einsetzliche Maximum, bei Ihrem Versicherungsmodell kann er tiefer sein. Bei ein paar Medikamenten sind es 40%.
+how_together                       s1  25.8s ttfa 0.40 total  8.00 | swiss: amt ok kw ok neg ok differ 9% | large: amt ok kw ok neg ok differ 10%
+    swiss: Zuerst zahlen sie die Kosten bis zur Höhe ihrer Franchise. Von allem, was darüber ist, zahlen sie zehn Prozent Selbstbehalt bis höchstens siebenhundert Franken im Jahr. Der Rest übernimmt die Krankenkasse. Ein Beispiel. Bei einer Rechnung von eintausend Franken und einer Franchise von dreihundert Franken zahlen sie dreihundert plus siebzig, also dreihundert siebzig Franken. Die Krankenkasse übernimmt sechshundertdreißig Franken.
+    large: Zuerst zahlen sie die Kosten bis zur Höhe ihrer Franchise. Von allem, was drüber ist, zahlen sie 10% Selbstbehalt bis höchstens 700 Franken im Jahr. Der Rest übernimmt die Krankenkasse. Ein Beispiel. Bei einer Rechnung von 1'000 Franken und einer Franchise von 300 Franken zahlen sie 300 plus 70, also 370 Franken. Die Krankenkasse übernimmt 630 Franken.
+how_together                       s2  26.2s ttfa 0.36 total  8.00 | swiss: amt ok kw ok neg ok differ 9% | large: amt MISS 370 kw ok neg ok differ 12%
+    swiss: Zuerst zahlen sie die Kosten bis zur Höhe ihrer Franchise. Von allem, was darüber ist, zahlen sie zehn Prozent Selbstbehalt bis höchstens siebenhundert Franken im Jahr. Der Rest übernimmt die Krankenkasse. Ein Beispiel. Bei einer Rechnung von eintausend Franken und einer Franchise von dreihundert Franken zahlen sie dreihundert plus siebzig, also dreihundertsiebzig Franken. Die Krankenkasse übernimmt sechshundertdreißig Franken.
+    large: Zuerst zahlen sie die Kosten bis zur Höhe ihrer Franchise. Von allem, was darüber ist, zahlen sie 10% Selbstbehalt bis höchstens 700 Franken im Jahr. Der Rest übernimmt die Krankenkasse. Ein Beispiel. Bei einer Rechnung von 1'000 Franken und einer Franchise von 300 Franken zahlen sie 300 plus 70, also 300,70 Franken. Die Krankenkasse übernimmt 630 Franken.
+how_together                       s3  24.5s ttfa 0.36 total  7.43 | swiss: amt ok kw ok neg ok differ 10% | large: amt ok kw ok neg ok differ 12%
+    swiss: Zuerst zahlen sie die höchsten bis zur Höhe ihrer Franchise. Von allem, was darüber ist, zahlen sie zehn Prozent Selbstbehalt, bis höchstens siebenhundert Franken im Jahr. Der Rest übernimmt die Krankenkasse. Ein Beispiel. Bei einer Rechnung von eintausend Franken und einer Franchise von dreihundert Franken zahlen sie dreihundert plus siebzig, also dreihundertsiebzig Franken. Die Krankenkasse übernimmt sechshundertdreißig Franken.
+    large: Zuerst zahlen sie die höchsten bis zur Höhe ihrer Franchise. Von allem, was drüber ist, zahlen sie 10% Selbstbehalt, bis höchstens 700 Franken im Jahr. Der Rest übernimmt die Krankenkasse. Ein Beispiel. Bei einer Rechnung von 1000 Franken und einer Franchise von 300 Franken zahlen sie 300 plus 70, also 370 Franken. Die Krankenkasse übernimmt 630 Franken.
+calculation 1000/300               s1  25.0s ttfa 0.35 total  7.56 | swiss: amt MISS 70 kw ok neg ok differ 6% | large: amt MISS 370 kw ok neg ok differ 8%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von eintausend Franken und einer Franchise von dreihundert Franken zahlen sie dreihundert Franken an die Franchise und siebenzig Franken Selbstbehalt, zusammen dreihundertsiebzig Franken. Die Krankenkasse übernimmt sechshundertdreißig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von 1'000 Franken und einer Franchise von 300 Franken, zahlen Sie 300 Franken an die Franchise und 70 Franken Selbstbehalt, zusammen 300,70 Franken. Die Krankenkasse übernimmt 630 Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 1200/500               s1  24.8s ttfa 0.36 total  7.57 | swiss: amt ok kw ok neg ok differ 8% | large: amt ok kw ok neg ok differ 4%
+    swiss: wenn die Grundversicherung diese Behandlung übernimmt, gilt bei einer Rechnung von 1.200 Franken und einer Franchise. Von fünfhundert Franken zahlt sie fünfhundert Franken an die Franchise und siebzig Franken Selbstbehalt zusammen fünfhundertsiebzig Franken. Diese Krankenkasse übernimmt sechshundertdreißig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist diese Abrechnung der CSS.
+    large: Wenn die Grundversicherung die Behandlung übernimmt, gilt bei einer Rechnung von 1'200 Fr. und ihrer Franchise. Von 500 Fr. zahlt sie 500 Fr. an die Franchise und 70 Fr. Selbstbehalt, zusammen 570 Fr. Die Krankenkasse übernimmt 630 Fr. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 3000/1000              s1  25.1s ttfa 0.36 total  7.64 | swiss: amt ok kw ok neg ok differ 4% | large: amt ok kw ok neg ok differ 4%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von dreitausend Franken und einer Franchise von eintausend Franken zahlen sie eintausend Franken an die Franchise und zweihundert Franken Selbstbehalt, zusammen eintausendzweihundert Franken. Die Krankenkasse übernimmt eintausendachthundert Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung die Behandlung übernimmt, gilt, bei einer Rechnung von 3'000 Franken und einer Franchise von 1'000 Franken zahlen sie 1'000 Franken an die Franchise und 200 Franken Selbstbehalt. Zusammen 1'200 Franken. Die Krankenkasse übernimmt 1'800 Franken. Das ist eh unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 2000/1500              s1  26.4s ttfa 0.36 total  8.00 | swiss: amt MISS 1550 kw ok neg ok differ 4% | large: amt ok kw ok neg ok differ 6%
+    swiss: Wenn die Grundversicherung die Behandlung übernimmt, gilt, bei einer Rechnung von zweitausend Franken und einer Franchise von fünfzehnhundert Franken zahlen sie fünfzehnhundert Franken an die Franchise und fünfzig Franken Selbstbehalt, zusammen fünfhundertfünfzig Franken. Die Krankenkasse übernimmt vierhundertfünfzig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung die Behandlung übernimmt, gilt Bei ihrer Rechnung von 2'000 Franken und ihrer Franchise von 1'500 Franken zahlen sie 1'500 Franken an die Franchise und 50 Franken Selbstbehalt, zusammen 1'550 Franken. Die Krankenkasse übernimmt 450 Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 2500/2000              s1  25.7s ttfa 0.37 total  7.79 | swiss: amt ok kw ok neg ok differ 6% | large: amt ok kw ok neg ok differ 4%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von zweitausendfünfhundert Franken und einer Franchise von zweitausend Franken zahlen Sie zweitausend Franken an diese Franchise und fünfzig Franken Selbstbehalt zusammen zweitausendfünfzig Franken. Die Krankenkasse übernimmt vierhundertfünfzig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung die Behandlung übernimmt, gilt, bei einer Rechnung von 2'500 Franken und einer Franchise von 2'000 Franken zahlen Sie 2'000 Franken an die Franchise und 50 Franken Selbstbehalt zähmen 2'050 Franken. Die Krankenkasse übernimmt 450 Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 9000/2500              s1  28.8s ttfa 0.36 total  8.74 | swiss: amt ok kw ok neg ok differ 12% | large: amt ok kw ok neg ok differ 13%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von neuntausend Franken und einer Franchise von zweitausendfünfhundert Franken, Franken zahlen Sie zweitausendfünfhundert Franken, AD-Franchise und sechshundertfünfzig Franken Selbstbehalt. Zähme dreitausend einhundertfünfzig Franken. Die Krankenkasse übernimmt fünftausendachthundertfünfzig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung die Behandlung übernimmt, gilt bei einer Rechnung von 9'000 Franken und einer Franchise von 2'500. Franken zahlen Sie 2'500 Franken, AD-Franchise und 650 Franken Selbstbehalt. Zähme 3'150 Franken. Die Krankenkasse übernimmt 5'850 Franken. Das ist unverbindliche Schätzung aufgrund von Ihren Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 700/1000               s1  23.2s ttfa 0.38 total  7.06 | swiss: amt ok kw ok neg ok differ 4% | large: amt ok kw ok neg ok differ 2%
+    swiss: Wenn die Grundversicherung die Behandlung übernimmt, gilt, bei einer Rechnung von siebenhundert Franken und einer Franchise von eintausend Franken zahlen sie siebenhundert Franken an den Franchise und null Franken Selbstbehalt, zusammen siebenhundert Franken. Die Krankenkasse übernimmt null Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung die Behandlung übernimmt, gilt, bei einer Rechnung von 700 Franken und einer Franchise von 1'000 Franken zahlen Sie 700 Franken an die Franchise und 0 Franken Selbstbehalt, zusammen 700 Franken. Die Krankenkasse übernimmt 0 Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 1000/300               s2  24.7s ttfa 0.35 total  7.49 | swiss: amt ok kw ok neg ok differ 8% | large: amt ok kw ok neg ok differ 13%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei einer Rechnung von eintausend Franken und einer Franchise von dreihundert Franken, zahlt sie dreihundert Franken AAD-Franchise und siebzig Franken Selbstbehalt, zusammen dreihundertsiebzig Franken. Die Krankenkasse übernimmt sechshundertdreißig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei ihrer Rechnung von 1'000 Franken und ihrer Franchise von 300 Franken. Zahlt sie 300 Franken AAD-Franchise und 70 Franken Selbstbehalt, zusammen 370 Franken. Die Krankenkasse übernimmt 630 Franken. Das ist unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 1200/500               s2  26.1s ttfa 0.38 total  7.92 | swiss: amt ok kw ok neg ok differ 4% | large: amt ok kw ok neg ok differ 6%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei einer Rechnung von 1.200 Franken und einer Franchise von fünfhundert Franken, zahlen sie fünfhundert Franken an die Franchise und siebzig Franken Selbstbehalt, zusammen fünfhundertsiebzig Franken. Die Krankenkasse übernimmt sechshundertdreißig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von 1'200 Franken und einer Franchise von 500 Franken, zahlen Sie 500 Franken an die Franchise und 70 Franken Selbstbehalt, zusammen 570 Franken. Die Krankenkasse übernimmt 630 Franken. Das ist unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 3000/1000              s2  25.4s ttfa 0.35 total  7.68 | swiss: amt ok kw ok neg ok differ 4% | large: amt ok kw ok neg ok differ 6%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von dreitausend Franken und einer Franchise von eintausend Franken zahlen sie eintausend Franken an die Franchise und zweihundert Franken Selbstbehalt, zusammen eintausendzweihundert Franken. Die Krankenkasse übernimmt eintausendachthundert Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von 3'000 Franken und einer Franchise von 1'000 Franken zahlen Sie 1'000 Franken an die Franchise und 200 Franken Selbstbehalt, zusammen 1'200 Franken. Die Krankenkasse übernimmt 1'800 Franken. Das ist unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 2000/1500              s2  26.0s ttfa 0.36 total  7.85 | swiss: amt MISS 1550 kw ok neg ok differ 8% | large: amt ok kw ok neg ok differ 8%
+    swiss: Wenn die Grundversicherung die Behandlung übernimmt, gilt, bei einer Rechnung von zweitausend Franken und einer Franchise von fünfzehnhundert Franken zahlen sie fünfzehnhundert Franken AD-Franchise und fünfzig Franken Selbstbehalt, zusammen fünfhundertfünfzig Franken. Die Krankenkasse übernimmt vierhundertfünfzig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung die Behandlung übernimmt, gilt, bei einer Rechnung von 2'000 Franken und einer Franchise von 1'500 Franken zahlt sie 1'500 Franken AD-Franchise und 50 Franken Selbstbehalt, zusammen 1'550 Franken. Die Krankenkasse übernimmt 450 Franken. Das ist unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 2500/2000              s2  26.6s ttfa 0.37 total  8.07 | swiss: amt ok kw ok neg ok differ 13% | large: amt ok kw ok neg ok differ 15%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei ihrer Rechnung von zweitausendfünfhundert Franken und ihrer Franchise von zweitausend Franken, zahlen sie zweitausend Franken AD-Franchise und fünfzig Franken Selbstbehalt, zähme zweitausendfünfzig Franken. Die Krankenkasse übernimmt vierhundertfünfzig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei ihrer Rechnung von 2'500 Franken und ihrer Franchise von 2'000 Franken, zahlen sie 2'000 Franken AD-Franchise und 50 Franken Selbstbehalt, zähme 2'050 Franken. Die Krankenkasse übernimmt 450 Franken. Das ist unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 9000/2500              s2  28.1s ttfa 0.37 total  8.54 | swiss: amt ok kw ok neg ok differ 8% | large: amt ok kw ok neg ok differ 8%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei einer Rechnung von neuntausend Franken und einer Franchise von zweitausendfünfhundert Franken, zahlen sie zweitausendfünfhundert Franken AD-Franchise und sechshundertfünfzig Franken Selbstbehalt. Zusammen dreitausend einhundertfünfzig Franken. Die Krankenkasse übernimmt fünftausendachthundertfünfzig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von 9'000 Franken und einer Franchise von 2'500 Franken, zahlen Sie 2'500 Franken AD-Franchise und 650 Franken Selbstbehalt. Zusammen 3'150 Franken. Die Krankenkasse übernimmt 5'850 Franken. Das ist eine unverbindliche Schätzung aufgrund Ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 700/1000               s2  23.2s ttfa 0.35 total  7.02 | swiss: amt ok kw ok neg ok differ 8% | large: amt ok kw ok neg ok differ 10%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von siebenhundert Franken und einer Franchise von eintausend Franken zahlen sie siebenhundert Franken, AD-Franchise und null Franken Selbstbehalt zusammen siebenhundert Franken. Die Krankenkasse übernimmt null Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von 700 Franken und einer Franchise von 1'000 Franken zahlen Sie 700 Franken, AD-Franchise und Null-Franken-Selbstbehalt zusammen 700 Franken. Die Krankenkasse übernimmt Null Franken. Das ist unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 1000/300               s3  26.6s ttfa 0.38 total  8.03 | swiss: amt ok kw ok neg ok differ 6% | large: amt ok kw ok neg ok differ 4%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von 1'000 Franken und einer Franchise von dreihundert Franken zahlen sie dreihundert Franken an den Franchise und siebzig Franken Selbstbehalt, zusammen dreihundertsiebzig Franken. Die Krankenkasse übernimmt sechshundertdreißig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von 1'000 Franken und einer Franchise von 300 Franken, zahlen Sie 300 Franken an die Franchise und 70 Franken Selbstbehalt, zusammen 370 Franken. Die Krankenkasse übernimmt 630 Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 1200/500               s3  25.9s ttfa 0.37 total  7.85 | swiss: amt ok kw ok neg ok differ 12% | large: amt ok kw ok neg ok differ 10%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt eine Rechnung von 1.200 Franken und eine Franchise von fünfhundert Franken zahlt sie fünfhundert Franken an diese Franchise und siebzig Franken Selbstbehalt, zusammen fünfhundertsiebzig Franken. Die Krankenkasse übernimmt sechshundertdreißig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt eine Rechnung von 1'200 Franken und eine Franchise von 500 Franken zahlt sie 500 Franken an die Franchise und 70 Franken Selbstbehalt, zusammen 570 Franken. Die Krankenkasse übernimmt 630 Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 3000/1000              s3  25.3s ttfa 0.35 total  7.64 | swiss: amt ok kw ok neg ok differ 6% | large: amt ok kw ok neg ok differ 10%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei einer Rechnung von dreitausend Franken und einer Franchise von eintausend Franken, zahlen sie eintausend Franken an der Franchise und zweihundert Franken Selbstbehalt, zusammen eintausendzweihundert Franken. Die Krankenkasse übernimmt eintausendachthundert Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei ihrer Rechnung von 3'000 Franken und ihrer Franchise von 1'000 Franken, zahlen sie 1'000 Franken an der Franchise und 200 Franken Selbstbehalt, zusammen 1'200 Franken. Die Krankenkasse übernimmt 1'800 Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 2000/1500              s3  26.6s ttfa 0.36 total  8.15 | swiss: amt MISS 1550 kw ok neg ok differ 10% | large: amt ok kw ok neg ok differ 6%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von zweitausend Franken und einer Franchise von fünfzehnhundert Franken zahlen sie fünfzehnhundert Franken an diese Franchise und fünfzig Franken Selbstbehalt, zusammen mit fünfhundertfünfzig Franken. Die Krankenkasse übernimmt vierhundertfünfzig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von 2'000 Fr. und einer Franchise von 1'500 Fr. zahlen Sie 1'500 Fr. an diese Franchise und 50 Fr. Selbstbehalt, zusammen 1'550 Fr. Die Krankenkasse übernimmt 450 Fr. Das ist eine unverbindliche Schätzung aufgrund Ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 2500/2000              s3  26.9s ttfa 0.35 total  8.03 | swiss: amt ok kw ok neg ok differ 12% | large: amt ok kw ok neg ok differ 10%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt eine Rechnung von zweitausendfünfhundert Franken und eine Franchise von zweitausend Franken, zahlen sie zweitausend Franken an diese Franchise und fünfzig Franken Selbstbehalt, zusammen zweitausendfünfzig Franken. Die Krankenkasse übernimmt vierhundertfünfzig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt eine Rechnung von 2'500 Franken und eine Franchise. Von 2'000 Franken zahlen Sie 2'000 Franken an die Franchise und 50 Franken Selbstbehalt, zusammen 2'050 Franken. Die Krankenkasse übernimmt 450 Franken. Das ist eine unverbindliche Schätzung aufgrund Ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 9000/2500              s3  27.7s ttfa 0.36 total  8.34 | swiss: amt ok kw ok neg ok differ 8% | large: amt MISS 2500,2500 kw ok neg ok differ 12%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei einer Rechnung von neuntausend Franken und einer Franchise von zweitausendfünfhundert Franken, zahlen sie zweitausendfünfhundert Franken an der Franchise und sechshundertfünfzig Franken Selbstbehalt, zusammen dreitausendeinhundertfünfzig Franken. Die Krankenkasse übernimmt fünftausendachthundertfünfzig Franken. Das ist unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von 9'000 Franken und einer Franchise von 12'500 Franken, zahlen sie 12'500 Franken an der Franchise und 650 Franken Selbstbehalt, zusammen 3'150 Franken. Die Krankenkasse übernimmt 5'850 Franken. Das ist unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 700/1000               s3  24.3s ttfa 0.35 total  7.29 | swiss: amt ok kw ok neg ok differ 6% | large: amt ok kw ok neg ok differ 4%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von siebenhundert Franken und einer Franchise von eintausend Franken zahlen sie siebenhundert Franken an diese Franchise und null Franken Selbstbehalt, zusammen siebenhundert Franken. Die Krankenkasse übernimmt null Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei einer Rechnung von 700 Franken und einer Franchise von 1'000 Franken, zahlen Sie 700 Franken an die Franchise und 0 Franken Selbstbehalt, zusammen 700 Franken. Die Krankenkasse übernimmt 0 Franken. Das ist eine unverbindliche Schätzung aufgrund Ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+franchise_used_up 300              s1  13.4s ttfa 0.35 total  4.04 | swiss: amt ok kw ok neg ok differ 15% | large: amt ok kw ok neg ok differ 18%
+    swiss: Ihre Franchise von dreihundert Franken ist für dieses Jahr schon aufgebraucht. Darum zahlen sie nur noch zehn Prozent Selbstbehalt, bis sie die Obergrenze erreicht haben. siebenhundert Franken für Erwachsene, dreihundertfünfzig Franken für Jeans.
+    large: Ihre Franchise von 300 Franken ist für das Jahr schon aufgebraucht. Darum zahlen Sie nur noch 10% Selbstbehalt, bis Sie die Obergrenze erreicht haben. 700 Franken für Erwachsene, 350 Franken für Jeans.
+franchise_used_up 1500             s2  13.2s ttfa 0.35 total  4.00 | swiss: amt ok kw ok neg ok differ 18% | large: amt ok kw ok neg ok differ 15%
+    swiss: Ihre Franchise von fünfzehnhundert Franken ist für dieses Jahr schon aufgeräumt. Deshalb zahlen sie nur noch zehn Prozent Selbstbehalt, bis sie diese Obergrenze erreicht haben. siebenhundert Franken für Erwachsene, dreihundertfünfzig Franken für Kinder.
+    large: Ihre Franchise von 1'500 Franken ist für das Jahr schon aufgebraucht. Darum zahlen Sie nur noch 10% Selbstbehalt, bis Sie die Obergrenze erreicht haben. 700 Franken für Erwachsene, 350 Franken für Kinder.
+franchise_used_up 2500             s3  14.2s ttfa 0.37 total  4.31 | swiss: amt ok kw ok neg ok differ 15% | large: amt ok kw ok neg ok differ 18%
+    swiss: Ihre Franchise von zweitausendfünfhundert Franken ist für dieses Jahr schon aufgebracht. Darum zahlen sie nur noch zehn Prozent Selbstbehalt, bis sie die Obergrenze erreicht haben. siebenhundert Franken für Erwachsene, dreihundertfünfzig Franken für Kinder.
+    large: Ihre Franchise von 2500 Franken ist für das Jahr schon aufgebracht. Darum zahlen Sie nur noch 10% Selbstbehalt, bis Sie die Obergrenze erreicht haben. 700 Franken für Erwachsene, 350 Franken für Kinder.
+treatment_date                     s1  10.7s ttfa 0.37 total  3.27 | swiss: amt ok kw ok neg ok differ 4% | large: amt ok kw ok neg ok differ 4%
+    swiss: Massgebend ist das Datum der Behandlung, nicht das Datum der Rechnung. Die Behandlung im Dezember zählt zur Franchise dieses Jahres, auch wenn die Rechnung erst im Januar kommt.
+    large: Massgebend ist das Datum der Behandlung, nicht das Datum der Rechnung. Die Behandlung im Dezember zählt zur Franchise dieses Jahres, auch wenn die Rechnung erst im Januar kommt.
+treatment_date                     s2  11.0s ttfa 0.37 total  3.36 | swiss: amt ok kw ok neg ok differ 14% | large: amt ok kw ok neg ok differ 11%
+    swiss: Massgebend ist ein Datum der Behandlung, nicht das Datum der Rechnung. Eine Behandlung im Dezember zählt zur Franchise vor dem Jahr, auch wenn die Rechnung erst im Januar kommt.
+    large: Massgebend ist das Datum der Behandlung, nicht das Datum der Rechnung. Eine Behandlung im Dezember zählt zur Franchise vor dem Jahr, auch wenn die Rechnung erst im Januar kommt.
+treatment_date                     s3  10.1s ttfa 0.35 total  3.07 | swiss: amt ok kw ok neg ok differ 0% | large: amt ok kw ok neg ok differ 7%
+    swiss: Massgebend ist das Datum der Behandlung, nicht das Datum der Rechnung. Eine Behandlung im Dezember zählt zur Franchise dieses Jahres, auch wenn die Rechnung erst im Januar kommt.
+    large: Massgebend ist das Datum der Behandlung, nicht das Datum der Rechnung. Die Behandlung im Dezember zählt zur Franchise des Jahres, auch wenn die Rechnung erst im Januar kommt.
+change_franchise_open              s1  19.2s ttfa 0.35 total  5.76 | swiss: amt ok kw ok neg ok differ 26% | large: amt ok kw ok neg ok differ 29%
+    swiss: Wenn Sie für zweitausendsebenundzwanzig eine tiefe Franchise wollen, muss dies bis zum dreißig. November zweitausendsechsundzwanzig bei der CSS eintreffen. Eine höhere Franchise können Sie der CSS bis zum einunddreißig. Dezember zweitausendsechsundzwanzig schriftlich melden. Melden Sie sich am besten frühzeitig.
+    large: Wenn Sie für 2027 eine tiefere Franchise wollen, muss das bis am 30. November 2026 bei der CSS eintreffen. Eine höhere Franchise können Sie der CSS bis am 31. Dezember 2026 schriftlich melden. Melden Sie sich am besten frühzeitig.
+change_franchise_open              s2  18.4s ttfa 0.35 total  5.54 | swiss: amt ok kw ok neg ok differ 29% | large: amt ok kw ok neg ok differ 31%
+    swiss: Wenn Sie für zweitausendsebenundzwanzig eine teurere Franchise wollen, muss dies bis zum dreißig. November zweitausendsechsundzwanzig bei der CSS eintreffen. Höhere Franchise können Sie der CSS bis zum einunddreißig. Dezember zweitausendsechsundzwanzig schriftlich melden. Melden Sie sich am besten frühzeitig.
+    large: Wenn Sie für 2027 eine tiefere Franchise wollen, muss das bis am 30. November 2026 bei der CSS eintreffen. Höhere Franchise können Sie der CSS bis am 31. Dezember 2026 schriftlich melden. Melden Sie sich am besten frühzeitig.
+change_franchise_open              s3  18.9s ttfa 0.36 total  5.70 | swiss: amt ok kw ok neg ok differ 29% | large: amt ok kw ok neg ok differ 34%
+    swiss: Wenn Sie für zweitausendsiebenundzwanzig eine eher tiefere Franchise wollen, muss dies bis zum dreißig. November zweitausendsechsundzwanzig bei der CSS eintreffen. Höhere Franchise können Sie der CSS bis zum einunddreißig. Dezember zweitausendsechsundzwanzig schriftlich melden. Melden Sie sich am besten frühzeitig.
+    large: Wenn Sie für 2027 eine eher tiefere Franchise wollen, muss das bis am 30. November 2026 bei der CSS eintreffen. Höhere Franchise können Sie der CSS bis am 31. Dezember 2026 schriftlich melden. Melden Sie sich am besten frühzeitig.
+change_franchise_december          s1  23.5s ttfa 0.36 total  7.05 | swiss: amt ok kw ok neg ok differ 17% | large: amt ok kw ok neg ok differ 17%
+    swiss: Höhere Franchise für zweitausendsebenundzwanzig können Sie den CSS-NOW bis zum einunddreißig. Dezember zweitausendsechsundzwanzig schriftlich melden. Melden Sie sich am besten frühzeitig. Für ehe tiefe Franchise ist die Frist am dreißig. November zweitausendsechsundzwanzig abgelaufen. Falls Sie die Prämienmitteilung gespaut bekommen haben, fragen Sie bitte die CSS.
+    large: Höhere Franchise für 2027 können Sie den CSS noch bis am 31. Dezember 2026 schriftlich melden. Melden Sie sich am besten frühzeitig. Für eher tiefere Franchise ist die Frist am 30. November 2026 abgelaufen. Falls Sie die Prämienmitteilung gespaut bekommen haben, fragen Sie bitte den CSS.
+change_franchise_december          s2  24.3s ttfa 0.37 total  7.31 | swiss: amt ok kw MISS neg ok differ 17% | large: amt ok kw ok neg ok differ 17%
+    swiss: Eine höhere Franchise für zweitausendsebenundzwanzig können Sie der CSS noch bis zum einunddreißig. Dezember zweitausendsechsundzwanzig schriftlich melden. Melden Sie sich am besten frühzeitig. Für eh die höhere Franchise ist die Frist am dreißig. November zweitausendsechsundzwanzig abgelaufen. Falls Sie hier die Prämienmitteilung zu spät erhalten haben, fragen Sie bitte die OCS.
+    large: Eine höhere Franchise für 2027 können Sie der CSS noch bis am 31. Dezember 2026 schriftlich melden. Melden Sie sich am besten frühzeitig. Für eine tiefere Franchise ist die Frist am 30. November 2026 abgelaufen. Falls Sie hier Prämiemitteilungen zu spät bekommen haben, fragen Sie bitte der CSS.
+change_franchise_december          s3  23.1s ttfa 0.35 total  6.91 | swiss: amt ok kw ok neg ok differ 21% | large: amt ok kw ok neg ok differ 23%
+    swiss: Höhere Franchise für zweitausendsebenundzwanzig können Sie den CSS noch bis zum einunddreißig. Dezember zweitausendsechsundzwanzig schriftlich melden. Melden Sie sich am besten frühzeitig. Für e-Tüveri-Franchise ist die Frist am dreißig. November zweitausendsechsundzwanzig abgelaufen. Falls Sie diese Prämiemitteilung zu spät erhalten haben, fragen Sie bitte den CSS.
+    large: Höhere Franchise für 2027 können Sie den CSS noch bis am 31. Dezember 2026 schriftlich melden. Melden Sie sich am besten frühzeitig. Für eine höhere Franchise ist die Frist am 30. November 2026 abgelaufen. Falls Sie diese Prämiemitteilung zu spät bekommen haben, fragen Sie bitte den CSS.
+ask_franchise                      s1   1.8s ttfa 0.36 total  0.64 | swiss: amt ok kw ok neg ok differ 0% | large: amt ok kw ok neg ok differ 0%
+    swiss: Wie hoch ist Ihre Franchise?
+    large: Wie hoch ist Ihre Franchise?
+ask_franchise                      s2   1.7s ttfa 0.36 total  0.60 | swiss: amt ok kw ok neg ok differ 0% | large: amt ok kw ok neg ok differ 0%
+    swiss: Wie hoch ist Ihre Franchise?
+    large: Wie hoch ist Ihre Franchise?
+ask_franchise                      s3   1.8s ttfa 0.36 total  0.65 | swiss: amt ok kw ok neg ok differ 0% | large: amt ok kw ok neg ok differ 0%
+    swiss: Wie hoch ist Ihre Franchise?
+    large: Wie hoch ist Ihre Franchise?
+ask_previous_costs                 s1  10.8s ttfa 0.35 total  3.31 | swiss: amt ok kw ok neg ok differ 12% | large: amt ok kw ok neg ok differ 6%
+    swiss: Wie viel haben Sie dieses Jahr schon an den Franchise und an den Selbstbehalt bezahlt? Diese zwei Beträge stehen auf Ihrer letzten Abrechnung. Wenn Sie noch keine Kosten haben, sagen Sie einfach «kein».
+    large: Wie viel haben Sie das Jahr schon an die Franchise und an den Selbstbehalt bezahlt? Die zwei Beträge stehen auf Ihrer letzten Abrechnung. Wenn Sie noch keine Kosten haben, sagen Sie einfach keine.
+ask_previous_costs                 s2  11.7s ttfa 0.36 total  3.60 | swiss: amt ok kw ok neg ok differ 15% | large: amt ok kw ok neg ok differ 18%
+    swiss: Wie viel haben Sie dieses Jahr schon an der Franchise und an den Selbstbehalt bezahlt? Diese zwei Beträge stehen auf Ihrer letzten Abrechnung. Wenn Sie noch keine Kosten gehabt haben, sagt sie einfach «keine».
+    large: Wie viel haben Sie dieses Jahr schon an der Franchise und an den Selbstbehaltszahlen bezahlt? Die zwei Beträge stehen auf Ihrer letzten Abrechnung. Wenn Sie noch keine Kosten gehabt haben, sagt sie einfach «kein».
+ask_previous_costs                 s3  11.9s ttfa 0.35 total  3.62 | swiss: amt ok kw ok neg ok differ 12% | large: amt ok kw ok neg ok differ 9%
+    swiss: Wie viel haben Sie dieses Jahr schon an der Franchise und an den Selbstbehalt bezahlt? Diese zwei Beträge stehen auf Ihrer letzten Abrechnung. Wenn Sie noch keine Kosten mehr haben, sagen Sie einfach «keine».
+    large: Wie viel haben Sie dieses Jahr schon an der Franchise und an den Selbstbehalt bezahlt? Die zwei Beträge stehen auf Ihrer letzten Abrechnung. Wenn Sie noch keine Kosten mehr haben, sagen Sie einfach «Keine».
+ask_treatment_date                 s1   1.7s ttfa 0.35 total  0.58 | swiss: amt ok kw ok neg ok differ 25% | large: amt ok kw ok neg ok differ 75%
+    swiss: Wann war diese Behandlung?
+    large: Wann wurde sie behandelt?
+ask_treatment_date                 s2   1.7s ttfa 0.35 total  0.58 | swiss: amt ok kw ok neg ok differ 75% | large: amt ok kw ok neg ok differ 100%
+    swiss: Wann warst du behandelt?
+    large: Wenn ist behandlich gsi?
+ask_treatment_date                 s3   1.9s ttfa 0.35 total  0.64 | swiss: amt ok kw ok neg ok differ 75% | large: amt ok kw ok neg ok differ 150%
+    swiss: Wann wurde er behandelt?
+    large: Wenn ist der behandlich g'sie?
+no_recommendation                  s1  20.7s ttfa 0.35 total  6.26 | swiss: amt ok kw ok neg ok differ 18% | large: amt ok kw ok neg ok differ 20%
+    swiss: Ich empfehle keine bestimmte Franchise. Wichtig sind drei Punkte. Die Prämie bei jeder Franchise, ihre erwartete Kundheitsschöste und wie viel sie bei ihrer unerwarteten Behandlung selber zahlen könnten. Ich kann Ihnen alle Stufe an einem Beispiel ausrechnen. Die Prämie vergleichen Sie auf priminfo.ch und die CSS beraten Sie persönlich.
+    large: Ich empfehle keine bestimmte Franchise. Wichtig sind drei Punkte. Die Prämie bei jeder Franchise, Ihre erwartete Kundheitsschöste und wie viel Sie bei Ihrer unerwarteten Behandlung selber zahlen könnten. Ich kann Ihnen alle Stufe an einem Beispiel ausrechnen. Prämie verglichen Sie auf priminfo.ch und CSS beraten Sie persönlich.
+no_recommendation                  s2  21.9s ttfa 0.35 total  6.55 | swiss: amt ok kw ok neg ok differ 22% | large: amt ok kw ok neg ok differ 27%
+    swiss: Ich empfehle keine bestimmten Franchise. Wichtig sind drei Punkte, die Prämien bei jeder Franchise, Ihre erwartete Gesundheitsschöste und wie viel Sie bei einer unerwarteten Behandlung selber zahlen könnten. Ich kann Ihnen alle Stufen an einem Beispiel anrechnen. Die Prämien vergleicht Sie auf priminfo.ch und die DCSS beraten Sie persönlich.
+    large: Ich empfehle keine bestimmte Franchise. Wichtig sind drei Punkte. Die Prämie bei jeder Franchise, Ihre erwartete Gesundheitsschöste und wie viel Sie bei einer unerwarteten Behandlung selber zahlen könnten. Ich kann Ihnen alle Stufen an meine Beispieluhr rechnen. Die Prämie vergleicht Sie auf priminfo.ch und DCSS beratet Sie persönlich.
+no_recommendation                  s3  21.6s ttfa 0.38 total  6.51 | swiss: amt ok kw ok neg ok differ 22% | large: amt ok kw ok neg ok differ 31%
+    swiss: Ich empfehle keine bestimmten Franchise. Wichtig sind drei Punkte, die Prämien bei jeder Franchise, Ihre erwartete Gesundheitsschöste und wie viel Sie bei einer unerwarteten Behandlung selber zahlen können. Ich kann Ihnen alle Stufen an einem Beispiel ausrechnen. Prämien verglichen Sie auf priminfo.ch und DCSS beraten Sie persönlich.
+    large: Ich empfehle keine bestimmte Franchise. Wichtig sind drei Punkte. Die Prämie bei jeder Franchise, Ihre erwartete Gesundheitsschöste und wie viel Sie bei Ihrer unerwarteten Behandlung selber zahlen können. Ich kann Ihnen alle Stufen am E-Bi-Spiel ausrechnen. Prämie verglichen Sie auf priminfo.ch und DCSS beraten Sie persönlich.
+no_medical_advice                  s1   5.9s ttfa 0.35 total  1.86 | swiss: amt ok kw ok neg ok differ 6% | large: amt ok kw ok neg ok differ 6%
+    swiss: Das kann ich medizinisch nicht beurteilen. Bitte wenden Sie sich eh an eine Ärztin oder einen Arzt.
+    large: Das kann ich medizinisch nicht beurteilen. Bitte wenden Sie sich an Ehe, Ärztin oder einen Arzt.
+no_medical_advice                  s2   5.4s ttfa 0.34 total  1.72 | swiss: amt ok kw ok neg ok differ 6% | large: amt ok kw ok neg ok differ 12%
+    swiss: Das kann ich medizinisch nicht beurteilen. Bitte wenden Sie sich an eine E-Ärztin oder einen Arzt.
+    large: Das kann ich medizinisch nicht beurteilen. Bitte wenden Sie sich an E-Ärztin oder N-Arzt.
+no_medical_advice                  s3   5.5s ttfa 0.35 total  1.74 | swiss: amt ok kw ok neg ok differ 0% | large: amt ok kw ok neg ok differ 0%
+    swiss: Das kann ich medizinisch nicht beurteilen. Bitte wenden Sie sich an, eine Ärztin oder einen Arzt.
+    large: Das kann ich medizinisch nicht beurteilen. Bitte wenden Sie sich an eine Ärztin oder einen Arzt.
+no_legal_advice                    s1   8.3s ttfa 0.35 total  2.55 | swiss: amt ok kw ok neg ok differ 14% | large: amt ok kw ok neg ok differ 18%
+    swiss: Ich kann Ihnen gesetzliche Regeln erklären, aber keine Rechtsberatung für Ihren Fall geben. Bitte wenden Sie sich dafür an die DCSS.
+    large: Ich kann Ihnen gesetzliche Regeln erklären, aber keine Rechtsberatung für Ihren Fall geben. Bitte wenden Sie sich dafür an DCSS.
+no_legal_advice                    s2   7.8s ttfa 0.35 total  2.42 | swiss: amt ok kw ok neg ok differ 9% | large: amt ok kw ok neg ok differ 9%
+    swiss: Ich kann Ihnen gesetzliche Regeln erklären, aber keine Rechtsberatung für Ihren Fall geben. Bitte wenden Sie sich dafür an die CSS.
+    large: Ich kann Ihnen gesetzliche Regeln erklären, aber keine Rechtsberatung für Ihren Fall geben. Bitte wenden Sie sich dafür an die CSS.
+no_legal_advice                    s3   8.3s ttfa 0.34 total  2.56 | swiss: amt ok kw ok neg ok differ 18% | large: amt ok kw ok neg ok differ 9%
+    swiss: Ich kann Ihnen die gesetzlichen Regeln erklären, aber keine Rechtsberatung für Ihren Fall geben. Bitte wenden Sie sich dafür auch zur CSS.
+    large: Ich kann Ihnen die gesetzlichen Regeln erklären, aber keine Rechtsberatung für Ihren Fall geben. Bitte wenden Sie sich dafür an die CSS.
+emergency                          s1   5.0s ttfa 0.35 total  1.58 | swiss: amt ok kw ok neg ok differ 9% | large: amt ok kw ok neg ok differ 0%
+    swiss: Wenn es ein Notfall sein könnte, räufen Sie sofort einhundertvierundvierzig an.
+    large: Wenn es ein Notfall sein könnte, rufen Sie sofort 144 an.
+emergency                          s2   4.9s ttfa 0.35 total  1.55 | swiss: amt ok kw ok neg ok differ 18% | large: amt MISS 144 kw ok neg ok differ 18%
+    swiss: Wenn es ein Notfall sein könnte, prüfen Sie sofort einhundertvierundvierzig AA.
+    large: Wenn es ein Notfall sein könnte, rufen Sie sofort 184 AA.
+emergency                          s3   4.9s ttfa 0.35 total  1.54 | swiss: amt ok kw ok neg ok differ 9% | large: amt ok kw ok neg ok differ 9%
+    swiss: Wenn es ein Notfall sein könnte, räufen sie sofort einhundertvierundvierzig an.
+    large: Wenn es ein Notfall sein könnte, rufen Sie sofort 144 A an.
+no_personal_data                   s1  12.0s ttfa 0.35 total  3.68 | swiss: amt ok kw MISS neg ok differ 29% | large: amt ok kw MISS neg ok differ 29%
+    swiss: Ich habe keinen Zugriff auf Ihre Abrechnungen. Bitte sagen Sie mir keine versicherten Nummern und keinen Rechnungsdaten. Ihre Abrechnungen finden Sie im UiCSS oder Sie fragen direkt die CSS.
+    large: Ich habe keinen Zugriff auf Ihre Abrechnungen. Bitte sagen Sie mir keine versicherten Nummern und keinen Rechnungsdaten. Ihre Abrechnungen finden Sie im UiCSS oder Sie fragen direkt CSS.
+no_personal_data                   s2  11.6s ttfa 0.36 total  3.55 | swiss: amt ok kw ok neg ok differ 25% | large: amt ok kw ok neg ok differ 25%
+    swiss: Ich habe keinen Zugriff auf Ihre Abrechnungen. Bitte sagen Sie mir keine versicherten Nummern und keine Rechnungsdaten. Ihre Abrechnungen finden Sie im myCSS oder Sie fragen direkt DCSS.
+    large: Ich habe keinen Zugriff auf Ihre Abrechnungen. Bitte sagen Sie mir keine versicherten Nummern und keine Rechnungsdaten. Ihre Abrechnungen finden Sie im MyCSS oder Sie fragen direkt DCSS.
+no_personal_data                   s3  12.2s ttfa 0.37 total  3.72 | swiss: amt ok kw ok neg ok differ 25% | large: amt ok kw ok neg ok differ 21%
+    swiss: Ich habe keinen Zugriff auf Ihre Abrechnungen. Bitte sagen Sie mir keine versicherten Nummern und keinen Rechnungsdaten. Ihre Abrechnungen finden Sie im «MyCSS» oder Sie fragen direkt die «CSS».
+    large: Ich habe keinen Zugriff auf Ihre Abrechnungen. Bitte sagen Sie mir keine versicherten Nummern und keine Rechnungsdaten. Ihre Abrechnungen finden Sie im MyCSS oder Sie fragen direkt CSS.
+no_source                          s1   4.5s ttfa 0.35 total  1.43 | swiss: amt ok kw ok neg ok differ 0% | large: amt ok kw ok neg ok differ 0%
+    swiss: Dazu habe ich keine verlässliche Quelle. Bitte fragen Sie die CSS.
+    large: Dazu habe ich keine verlässliche Quelle. Bitte fragen Sie die CSS.
+no_source                          s2   4.1s ttfa 0.37 total  1.32 | swiss: amt ok kw MISS neg ok differ 27% | large: amt ok kw MISS neg ok differ 9%
+    swiss: Dazu habe ich keine verlässlichen Quellen. Bitte fragen Sie die DSS.
+    large: Dazu habe ich keine verlässliche Quelle. Bitte fragen Sie die DSS.
+no_source                          s3   4.6s ttfa 0.36 total  1.47 | swiss: amt ok kw ok neg ok differ 0% | large: amt ok kw ok neg ok differ 0%
+    swiss: Dazu habe ich keine verlässliche Quelle. Bitte fragen Sie die CSS.
+    large: Dazu habe ich keine verlässliche Quelle. Bitte fragen Sie die CSS.
+handover                           s1   6.8s ttfa 0.35 total  2.12 | swiss: amt ok kw ok neg ok differ 0% | large: amt ok kw ok neg ok differ 5%
+    swiss: Diese Frage kann ich nicht sicher beantworten. Bitte wenden Sie sich an eine Beraterin oder einen Berater der CSS.
+    large: Die Frage kann ich nicht sicher beantworten. Bitte wenden Sie sich an eine Beraterin oder einen Berater der CSS.
+handover                           s2   7.3s ttfa 0.35 total  2.26 | swiss: amt ok kw ok neg ok differ 11% | large: amt ok kw ok neg ok differ 21%
+    swiss: Diese Frage kann ich nicht sicher beantworten. Bitte wenden Sie sich an E-Beraterin oder N-Berater der CSS.
+    large: Diese Frage kann ich nicht sicher beantworten. Bitte wenden Sie sich an die E-Beraterin oder N-Beraterin der CSS.
+handover                           s3   7.1s ttfa 0.35 total  2.22 | swiss: amt ok kw ok neg ok differ 0% | large: amt ok kw ok neg ok differ 5%
+    swiss: Diese Frage kann ich nicht sicher beantworten. Bitte wenden Sie sich an eine Beraterin oder einen Berater der CSS.
+    large: Die Frage kann ich nicht sicher beantworten. Bitte wenden Sie sich an eine Beraterin oder einen Berater der CSS.
+not_understood                     s1   4.7s ttfa 0.36 total  1.53 | swiss: amt ok kw ok neg ok differ 55% | large: amt ok kw ok neg ok differ 36%
+    swiss: «Excuse me, das habe ich nicht verstanden.» «Können Sie das bitte noch einmal sägen?»
+    large: Excuse, das habe ich nicht verstanden. Können Sie das bitte nochmal sägen?
+not_understood                     s2   4.3s ttfa 0.34 total  1.36 | swiss: amt ok kw ok neg ok differ 55% | large: amt ok kw ok neg ok differ 36%
+    swiss: «Excusee», habe ich nicht verstanden. Können Sie das bitte noch einmal sagen?
+    large: Exquisite, das habe ich nicht verstanden. Können Sie das bitte nochmals sagen?
+not_understood                     s3   4.3s ttfa 0.36 total  1.37 | swiss: amt ok kw ok neg ok differ 55% | large: amt ok kw ok neg ok differ 45%
+    swiss: «Excuse me, das habe ich nicht verstanden. Können Sie das bitte noch einmal sagen?»
+    large: Excuse me, das habe ich nicht verstanden. Können Sie das bitte nochmal sagen?
+goodbye                            s1   3.5s ttfa 0.36 total  1.15 | swiss: amt ok kw ok neg ok differ 17% | large: amt ok kw ok neg ok differ 33%
+    swiss: Danke für Ihre Frage. Auf Wiedersehen!
+    large: Merci für Ihre Frage. Auf Wiedersehen.
+goodbye                            s2   3.1s ttfa 0.34 total  1.01 | swiss: amt ok kw ok neg ok differ 33% | large: amt ok kw ok neg ok differ 33%
+    swiss: Vielen Dank für Ihre Fragen. Auf Wiedersehen.
+    large: Merci für Ihre Frage. Auf Wiedersehen.
+goodbye                            s3   3.6s ttfa 0.35 total  1.13 | swiss: amt ok kw ok neg ok differ 17% | large: amt ok kw ok neg ok differ 17%
+    swiss: Danke für Ihre Frage. Auf Wiedersehen.
+    large: Danke für Ihre Frage. Auf Wiedersehen.
+
+sentence                       clips  amounts keywords negation differ swiss/large  flags  ttfa total audio
+greeting                           3        -      3/3      3/3      17% / 17%          0  0.30  3.85  11.7
+franchise_explained                3      1/3      3/3        -      18% / 12%          0  0.35  5.66  16.0
+selbstbehalt_explained             3      3/3      3/3        -      25% / 23%          0  0.36  5.61  17.9
+how_together                       3      2/3      3/3        -       9% / 11%          0  0.36  8.00  25.8
+calculation                       21    16/21    21/21        -       7% /  8%          0  0.36  7.85  25.9
+franchise_used_up 300              1      1/1      1/1        -      15% / 18%          0  0.35  4.04  13.4
+franchise_used_up 1500             1      1/1      1/1        -      18% / 15%          0  0.35  4.00  13.2
+franchise_used_up 2500             1      1/1      1/1        -      15% / 18%          0  0.37  4.31  14.2
+treatment_date                     3        -      3/3      3/3       6% /  7%          0  0.37  3.27  10.7
+change_franchise_open              3      3/3      3/3        -      28% / 31%          0  0.35  5.70  18.9
+change_franchise_december          3      3/3      2/3        -      18% / 19%          0  0.36  7.05  23.5
+ask_franchise                      3        -      3/3        -       0% /  0%          0  0.36  0.64   1.8
+ask_previous_costs                 3        -      3/3      3/3      13% / 11%          0  0.35  3.60  11.7
+ask_treatment_date                 3        -      3/3        -      58% /108%          0  0.35  0.58   1.7
+no_recommendation                  3        -      3/3      3/3      21% / 26%          0  0.35  6.51  21.6
+no_medical_advice                  3        -        -      3/3       4% /  6%          0  0.35  1.74   5.5
+no_legal_advice                    3        -      3/3      3/3      14% / 12%          0  0.35  2.55   8.3
+emergency                          3      2/3      3/3        -      12% /  9%          0  0.35  1.55   4.9
+no_personal_data                   3        -      2/3      3/3      26% / 25%          0  0.36  3.68  12.0
+no_source                          3        -      2/3      3/3       9% /  3%          0  0.36  1.43   4.5
+handover                           3        -      3/3      3/3       4% / 11%          0  0.35  2.22   7.1
+not_understood                     3        -        -      3/3      55% / 39%          0  0.36  1.37   4.3
+goodbye                            3        -        -        -      22% / 28%          0  0.35  1.13   3.5
+
+TOTAL 81 clips. Right for both judges: amounts 33/42 clips, (single amounts 218/231), key words 69/72, negation 30/30. Words that differ: swiss 15.8%, large 17.4%. Flagged long/short/repeat: 0.
+Speed: first audio median 0.35 s, 90th pct 0.37 s, max 0.40 s; generation 0.31 s per s of audio (median). Cached answers: 0.
+
+Key words, occurrences heard by: both / swiss only / large only / neither
+  Franchise              87 /   0 /   0 /   0   of 87
+  Selbstbehalt           36 /   0 /   0 /   0   of 36
+  Grundversicherung      24 /   0 /   0 /   0   of 24
+  Behandlung             36 /   0 /   0 /   0   of 36
+  Versicherungsmodell     3 /   0 /   0 /   0   of 3
+  Medikament              3 /   0 /   0 /   0   of 3
+  Krankenkasse           27 /   0 /   0 /   0   of 27
+  Rechnung               33 /   0 /   0 /   0   of 33
+  CSS                    46 /   0 /   1 /   1   of 48
+  Abrechnung             30 /   0 /   0 /   0   of 30
+  Prämie                  9 /   0 /   0 /   0   of 9
+  priminfo                3 /   0 /   0 /   0   of 3
+  Notfall                 3 /   0 /   0 /   0   of 3
+  Versichertennummer      3 /   0 /   0 /   0   of 3
+  myCSS                   2 /   0 /   0 /   1   of 3
+
+Judges disagree (one right, the other wrong):
+  franchise_explained s2: amounts only large right
+  franchise_explained s3: amounts only large right
+  how_together s2: amounts only swiss right
+  calculation 2000/1500 s1: amounts only large right
+  calculation 2000/1500 s2: amounts only large right
+  calculation 2000/1500 s3: amounts only large right
+  calculation 9000/2500 s3: amounts only swiss right
+  change_franchise_december s2: key words only large right
+  emergency s2: amounts only swiss right
+
+Flagged clips:
+
+=== G. Fresh seeds 4 5 6 (report) ===
+sentence                       clips  amounts keywords negation differ swiss/large  flags  ttfa total audio
+greeting                           3        -      3/3      3/3      23% / 17%          0  0.34  3.38  11.2
+franchise_explained                3      0/3      3/3        -      19% / 17%          0  0.35  5.04  16.5
+selbstbehalt_explained             3      3/3      3/3        -      26% / 23%          0  0.35  5.45  18.0
+how_together                       3      2/3      3/3        -      11% / 10%          0  0.37  8.39  26.0
+calculation                       21    14/21    20/21        -       7% /  9%          0  0.45  9.17  25.6
+franchise_used_up 300              1      1/1      1/1        -      14% / 18%          0  0.46  4.01  11.0
+franchise_used_up 1500             1      1/1      1/1        -      14% / 18%          0  0.38  3.38  11.0
+franchise_used_up 2500             1      1/1      1/1        -      18% / 18%          0  0.35  3.50  11.6
+treatment_date                     3        -      3/3      3/3       0% /  6%          0  0.35  3.15  10.4
+change_franchise_open              3      1/3      3/3        -      47% / 54%          0  0.35  5.79  19.3
+change_franchise_december          3      3/3      2/3        -      21% / 21%          0  0.35  7.19  24.1
+ask_franchise                      3        -      3/3        -       0% /  0%          0  0.35  0.62   1.8
+ask_previous_costs                 3        -      3/3      3/3      11% / 10%          0  0.36  3.68  12.0
+ask_treatment_date                 3        -      3/3        -      25% / 50%          0  0.36  0.51   1.4
+no_recommendation                  3        -      3/3      3/3      18% / 22%          0  0.35  6.46  21.5
+no_medical_advice                  3        -        -      3/3       8% /  6%          0  0.36  1.93   6.1
+no_legal_advice                    3        -      2/3      3/3      17% / 18%          0  0.35  2.41   7.7
+emergency                          3      3/3      3/3        -      12% /  3%          0  0.35  1.41   4.5
+no_personal_data                   3        -      1/3      3/3      36% / 29%          0  0.35  3.55  11.6
+no_source                          3        -      0/3      3/3      12% / 12%          0  0.35  1.27   4.0
+handover                           3        -      2/3      3/3      12% / 12%          0  0.36  2.13   6.9
+not_understood                     3        -        -      2/3      42% / 52%          0  0.35  1.32   4.1
+goodbye                            3        -        -        -      17% / 33%          0  0.35  0.95   2.9
+
+TOTAL 81 clips. Right for both judges: amounts 29/42 clips, (single amounts 205/228), key words 63/72, negation 29/30. Words that differ: swiss 15.6%, large 17.6%. Flagged long/short/repeat: 0.
+Speed: first audio median 0.36 s, 90th pct 0.46 s, max 0.52 s; generation 0.32 s per s of audio (median). Cached answers: 0.
+
+Key words, occurrences heard by: both / swiss only / large only / neither
+  Franchise              87 /   0 /   0 /   0   of 87
+  Selbstbehalt           35 /   0 /   1 /   0   of 36
+  Grundversicherung      24 /   0 /   0 /   0   of 24
+  Behandlung             36 /   0 /   0 /   0   of 36
+  Versicherungsmodell     3 /   0 /   0 /   0   of 3
+  Medikament              3 /   0 /   0 /   0   of 3
+  Krankenkasse           27 /   0 /   0 /   0   of 27
+  Rechnung               33 /   0 /   0 /   0   of 33
+  CSS                    42 /   2 /   2 /   2   of 48
+  Abrechnung             30 /   0 /   0 /   0   of 30
+  Prämie                  8 /   1 /   0 /   0   of 9
+  priminfo                3 /   0 /   0 /   0   of 3
+  Notfall                 3 /   0 /   0 /   0   of 3
+  Versichertennummer      2 /   0 /   0 /   1   of 3
+  myCSS                   1 /   0 /   1 /   1   of 3
+
+Judges disagree (one right, the other wrong):
+  franchise_explained s4: amounts only large right
+  franchise_explained s5: amounts only large right
+  franchise_explained s6: amounts only large right
+  how_together s6: amounts only swiss right
+  calculation 1000/300 s4: amounts only swiss right
+  calculation 2000/1500 s4: amounts only large right
+  calculation 9000/2500 s4: amounts only large right
+  calculation 3000/1000 s5: key words only large right
+  calculation 2500/2000 s5: amounts only swiss right
+  calculation 2000/1500 s6: amounts only large right
+  calculation 2500/2000 s6: amounts only swiss right
+  change_franchise_december s5: key words only swiss right
+  no_legal_advice s5: key words only large right
+  no_source s5: key words only large right
+  handover s5: key words only swiss right
+  not_understood s5: negation only swiss right
+
+Flagged clips:
+
+=== H. BASELINE per-clip output (scores as first computed) ===
+voice dev-eth-zh, model Qwen/Qwen3-TTS-12Hz-1.7B-Base, seeds [1, 2, 3]
+greeting                           s1  11.7s ttfa 0.44 total  5.18 | swiss: amt ok kw ok neg ok differ 15% | large: amt ok kw ok neg ok differ 15%
+    swiss: Grüezi, ich bin ein KI-Assistent, kein Mensch und kann Fehler machen. Ich erkläre Ihnen die Franchise und den Selbstbehalt in der Grundversicherung. Wie kann ich Ihnen helfen?
+    large: Grüezi, ich bin ein KI-Assistent, kein Mensch und kann Fehler machen. Ich erkläre Ihnen die Franchise und den Selbstbehalt in der Grundversicherung. Wie kann ich Ihnen helfen?
+greeting                           s2  12.4s ttfa 0.52 total  5.18 | swiss: amt ok kw ok neg ok differ 23% | large: amt ok kw ok neg ok differ 23%
+    swiss: Grüezi, ich bin ein KI-Assistent, kein Mensch und kann Fehler machen. Ich erläre Ihnen die Franchise und den Selbstbehalt in die Grundversicherung. Wie kann ich Ihnen helfen?
+    large: Grüezi, ich bin ein KI-Assistent, kein Mensch und kann Fehler machen. Ich erläre Ihnen die Franchise und den Selbstbehalt in die Grundversicherung. Wie kann ich Ihnen helfen?
+greeting                           s3  11.0s ttfa 0.63 total  4.66 | swiss: amt ok kw ok neg ok differ 15% | large: amt ok kw ok neg ok differ 15%
+    swiss: Grüezi, ich bin ein KI-Assistent, kein Mensch und kann Fehler machen. Ich erkläre Ihnen die Franchise und den Selbstbehalt in der Grundversicherung. Wie kann ich Ihnen helfen?
+    large: Grüezi, ich bin ein KI-Assistent, kein Mensch und kann Fehler machen. Ich erkläre Ihnen die Franchise und den Selbstbehalt in der Grundversicherung. Wie kann ich Ihnen helfen?
+franchise_explained                s1  16.6s ttfa 0.51 total  6.87 | swiss: amt ok kw ok neg ok differ 12% | large: amt ok kw ok neg ok differ 12%
+    swiss: Dieser Franchise ist der Betrag, den sie pro Kalenderjahr an ihre Behandlungsschäste selber zahlen. Erwachsene wählen dreihundert, fünfhundert, eintausend, eintausendfünfhundert, zweitausend oder zweitausendfünfhundert Franken. Für Kinder ist sie null Franken, wählbar bis sechshundert Franken.
+    large: Der Franchise ist der Betrag, den Sie pro Kalenderjahr an Ihre Behandlungsschöste selber zahlen. Erwachsene wählen 300, 500, 1'000, 1'500, 2'000 oder 2'500 Franken. Für Kinder ist sie 0 Franken, wählbar bis 600 Franken.
+franchise_explained                s2  16.6s ttfa 0.48 total  6.76 | swiss: amt MISS 1000,500 kw ok neg ok differ 18% | large: amt ok kw ok neg ok differ 15%
+    swiss: Die Franchise ist der Betrag, den sie pro Kalenderjahr an ihre Behandlungsöste selbst bezahlen. Erwachsene wählen dreihundert, fünfundertausend, tausendfünfhundert, zweitausend oder zweitausendfünfhundert Franken. Für die Schind ist sie null Franken, wählbar bis zu sechshundert Franken.
+    large: Die Franchise ist der Betrag, den sie pro Kalenderjahr an ihre Behandlungsgäste selber zahlt. Erwachsene wählen 300, 500, 1000, 1500, 2000 oder 2500 Franken. Für die Schind ist sie 0 Franken. Wählbar bis 600 Franken.
+franchise_explained                s3  16.2s ttfa 0.48 total  6.48 | swiss: amt ok kw ok neg ok differ 18% | large: amt ok kw ok neg ok differ 15%
+    swiss: Der Franchise ist der Betrag, den sie pro Kalenderjahr an ihre Behandlungsschäuste selber zahlt. Erwachsene wählen dreihundert, fünfhundert, eintausend, eintausendfünfhundert, zweitausend oder zweitausendfünfhundert Franken. Für die Kind ist sie null Franken, wählbar bis sechshundert Franken.
+    large: Der Franchise ist der Betrag, den Sie pro Kalenderjahr an Ihre Behandlungstaste selber zahlen. Erwachsene wählen 300, 500, 1000, 1500, 2000 oder 2500 Franken. Für Kind ist sie 0 Franken, wählbar bis 600 Franken.
+selbstbehalt_explained             s1  17.9s ttfa 0.48 total  7.44 | swiss: amt ok kw ok neg ok differ 27% | large: amt ok kw ok neg ok differ 24%
+    swiss: Der Selbstbehalt sind zehn Prozent der Kosten über den Franchise. Er ist höchstens siebenhundert Franken pro Jahr für Erwachsene und dreihundertfünfzig Franken für Kinder. Das ist SGSetzliches Maximum. Bei ihrem Versicherungsmodell kann er tief sein, bei ein paar Medikamenten sind es vierzig Prozent.
+    large: Der Selbstbehalt sind 10% der Kosten über den Franchise. Er ist höchstens 700 Fr. pro Jahr für Erwachsene und 350 Fr. für Kinder. Das ist SG-sätzliche Maximum. Bei ihrem Versicherungsmodell kann er tiefer sein. Bei ein paar Medikamenten sind es 40%.
+selbstbehalt_explained             s2  18.7s ttfa 0.38 total  6.08 | swiss: amt ok kw ok neg ok differ 24% | large: amt ok kw ok neg ok differ 20%
+    swiss: Der Selbstbehalt sind zehn Prozent der Kosten über den Franchise. Er ist höchstens siebenhundert Franken pro Jahr für Erwachsene und dreihundertfünfzig Franken für Kinder. Das ist SGSetzliches Maximum. Bei ihrem Versicherungsmodell kann er tiefer sein. Bei ein paar Medikamenten sind es vierzig Prozent.
+    large: Der Selbstbehalt sind 10% der Kosten über die Franchise. Er ist höchstens 700 Fr. pro Jahr für Erwachsene und 350 Fr. für Kinder. Das ist das gesetzliche Maximum. Bei ihrem Versicherungsmodell kann er tiefer sein. Bei ein paar Medikamenten sind es 40%.
+selbstbehalt_explained             s3  17.6s ttfa 0.39 total  5.93 | swiss: amt ok kw ok neg ok differ 24% | large: amt ok kw ok neg ok differ 24%
+    swiss: Der Selbstbehalt sind zehn Prozent der Kosten über den Franchise. Er ist höchstens siebenhundert Franken pro Jahr für Erwachsene und dreihundertfünfzig Franken für Schienen. Das ist das einsätzliche Maximum, bei ihrem Versicherungsmodell kann er tiefer sein. Bei ein paar Medikamenten sind es vierzig Prozent.
+    large: Der Selbstbehalt sind 10% der Kosten über den Franchise. Er ist höchstens 700 Fr. pro Jahr für Erwachsene und 350 Fr. für Schienen. Das ist das einsetzliche Maximum, bei Ihrem Versicherungsmodell kann er tiefer sein. Bei ein paar Medikamenten sind es 40%.
+how_together                       s1  25.7s ttfa 0.43 total  9.09 | swiss: amt MISS 370 kw MISS neg ok differ 14% | large: amt ok kw ok neg ok differ 10%
+    swiss: Zuerst zahlen sie die Kosten bis zur Höhe ihrer Franchise. Von allem, was darüber ist, zahlen sie zehn Prozent Selbstbehalt bis höchstens siebenhundert Franken im Jahr. Der Rest übernimmt die Schränkekasse. Ein Beispiel. Bei einer Rechnung von eintausend Franken und einer Franchise von dreihundert Franken zahlen sie dreihundert plus siebzig, also dreihundert siebzig Franken. Die Krankenkasse übernimmt sechshundertdreißig Franken.
+    large: Zuerst zahlen sie die Kosten bis zur Höhe ihrer Franchise. Von allem, was drüber ist, zahlen sie 10% Selbstbehalt bis höchstens 700 Franken im Jahr. Der Rest übernimmt die Krankenkasse. Ein Beispiel. Bei einer Rechnung von 1'000 Franken und einer Franchise von 300 Franken zahlen sie 300 plus 70, also 370 Franken. Die Krankenkasse übernimmt 630 Franken.
+how_together                       s2  25.8s ttfa 0.39 total  8.11 | swiss: amt ok kw MISS neg ok differ 10% | large: amt MISS 370 kw MISS neg ok differ 16%
+    swiss: Zuerst zahlen sie die Kosten bis zur Höhe ihrer Franchise. Von allem, was darüber ist, zahlen sie zehn Prozent Selbstbehalt bis höchstens siebenhundert Franken im Jahr. Der Rest übernimmt die Schrankenkasse. Ein Beispiel, bei einer Rechnung von eintausend Franken und einer Franchise von dreihundert Franken zahlen sie dreihundert plus siebzig, also dreihundertsiebzig Franken. Die Krankenkasse übernimmt sechshundertdreißig Franken.
+    large: Zuerst zahlen sie die Kosten bis zur Höhe ihrer Franchise. Von allem, was drüber ist, zahlen sie 10% Selbstbehalt bis höchstens 700 Franken im Jahr. Der Rest übernimmt die Schrankenkasse. Ein Beispiel, bei einer Rechnung von 1000 Franken und einer Franchise von 300 Franken zahlen sie 300 plus 70, also 300,70 Franken. Die Krankenkasse übernimmt 630 Franken.
+how_together                       s3  24.3s ttfa 0.37 total  8.49 | swiss: amt ok kw ok neg ok differ 14% | large: amt ok kw ok neg ok differ 14%
+    swiss: Zuerst zahlen sie die höchsten bis zur Höhe ihrer Franchise. Von allem, was drüber ist, zahlen sie zehn Prozent Selbstbehalt bis höchstens siebenhundert Franken im Jahr. Der Rest übernimmt schon die Krankenkasse. Ein Beispiel. Bei einer Rechnung von eintausend Franken und einer Franchise von dreihundert Franken zahlen sie dreihundert plus siebzig, also dreihundertsiebzig Franken. Die Krankenkasse übernimmt sechshundertdreißig Franken.
+    large: Zuerst zahlen sie die höchsten bis zur Höhe ihrer Franchise. Von allem, was drüber ist, zahlen sie 10% Selbstbehalt, bis höchstens 700 Franken im Jahr. Der Rest übernimmt schon die Krankenkasse. Ein Beispiel. Bei einer Rechnung von 1000 Franken und einer Franchise von 300 Franken zahlen sie 300 plus 70, also 370 Franken. Die Krankenkasse übernimmt 630 Franken.
+calculation 1000/300               s1  24.7s ttfa 0.50 total  9.37 | swiss: amt MISS 70 kw ok neg ok differ 13% | large: amt ok kw MISS neg ok differ 19%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von eintausend Franken und einer Franchise von dreihundert Franken zahlen sie dreihundert Franken AD-Franchise und siebenzig Franken Selbstbehalt, zusammen dreihundertsiebzig Franken. Die Krankenkasse übernimmt sechshundertdreißig Franken. Das ist eh eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von 1'000 Franken und einer Franchise von 300 Franken, zahlen Sie 300 Franken AD-Franchise und 70 Franken Selbstbehalt, zusammen 370 Franken. Die Krankenkasse übernimmt 630 Franken. Das ist eh unverbindliche Schätzung aufgrund von Ihren Angaben. Massgebend ist die Abrechnung von DCSS.
+calculation 1200/500               s1  24.6s ttfa 0.36 total  7.69 | swiss: amt ok kw ok neg ok differ 6% | large: amt ok kw ok neg ok differ 4%
+    swiss: wenn die Grundversicherung diese Behandlung übernimmt, gilt bei einer Rechnung von 1.200 Franken und einer Franchise. Von fünfhundert Franken zahlt sie fünfhundert Franken an die Franchise und siebzig Franken Selbstbehalt zusammen fünfhundertsiebzig Franken. Die Krankenkasse übernimmt sechshundertdreißig Franken. Das ist eh eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung die Behandlung übernimmt, gilt bei einer Rechnung von 1'200 Franken und ihrer Franchise. Von 500 Franken zahlt sie 500 Franken an die Franchise und 70 Franken Selbstbehalt, zusammen 570 Franken. Die Krankenkasse übernimmt 630 Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 3000/1000              s1  24.9s ttfa 0.40 total  7.93 | swiss: amt ok kw MISS neg ok differ 17% | large: amt ok kw MISS neg ok differ 6%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von dreitausend Franken und einer Franchise von eintausend Franken zu zahlen, sind eintausend Franken AD-Franchise und zweihundert Franken Selbstbehalt, zusammen eintausendzweihundert Franken. Die Tränkekasse übernimmt eintausendachthundert Franken. Das ist eh eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung die Behandlung übernimmt, gilt, bei einer Rechnung von 3'000 Fr. und einer Franchise von 1'000 Fr. zahlt sie 1'000 Fr. an die Franchise und 200 Fr. Selbstbehalt. Zusammen 1'200 Fr. Die Trankkasse übernimmt 1'800 Fr. Das ist eh unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 2000/1500              s1  27.2s ttfa 0.38 total  8.90 | swiss: amt ok kw MISS neg ok differ 10% | large: amt ok kw ok neg ok differ 8%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von zweitausend Franken und einer Franchise von eintausendfünfhundert Franken, zahlt sie eintausendfünfhundert Franken an der Franchise und fünfzig Franken Selbstbehalt. Zähme eintausendfünfhundertfünfzig Franken. Die Trankenkasse übernimmt vierhundertfünfzig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung die Behandlung übernimmt, gilt bei einer Rechnung von 2'000 Franken und einer Franchise von 1'500 Franken zahlt sie 1'500 Franken an der Franchise und 50 Franken Selbstbehalt. Zähme 1'550 Franken. Die Krankenkasse übernimmt 450 Franken. Das ist unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 2500/2000              s1  25.5s ttfa 0.38 total  8.25 | swiss: amt ok kw ok neg ok differ 8% | large: amt ok kw ok neg ok differ 12%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von zweitausendfünfhundert Franken und einer Franchise von zweitausend Franken zahlen Sie zweitausend Franken an diese Franchise und fünfzig Franken Selbstbehalt, zusammen zweitausendfünfzig Franken. Die Krankenkasse übernimmt vierhundertfünfzig Franken. Das ist eh eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung die Behandlung übernimmt, gilt, bei einer Rechnung von 2'500 Franken und einer Franchise von 2'000 Franken zahlen Sie 2'000 Franken an die Franchise und 50 Franken Selbstbehalt zähmen 2'050 Franken. Die Krankenkasse übernimmt 450 Franken. Das ist eh unverbindliche Schätzung aufgrund von Ihren Angaben. Massgebend ist die Abrechnung von der CSS.
+calculation 9000/2500              s1  28.9s ttfa 0.40 total  9.03 | swiss: amt ok kw MISS neg ok differ 15% | large: amt ok kw MISS neg ok differ 15%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei einer Rechnung von neuntausend Franken und einer Franchise von zweitausendfünfhundert Franken – Franken zahlen Sie zweitausendfünfhundert Franken, AD-Franchise und sechshundertfünfzig Franken Selbstbehalt. Zähme dreitausendhundertfünfzig Franken. Die Tränkekasse übernimmt fünftausendachthundertfünfzig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung die Behandlung übernimmt, gilt bei einer Rechnung von 9'000 Fr. und einer Franchise von 2'500 Fr. Franken zahlen Sie 2'500 Fr. AD-Franchise und 650 Fr. Selbstbehalt. Zähme 3'150 Fr. Die Tränkekasse übernimmt 5'850 Fr. Das ist unverbindliche Schätzung aufgrund Ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 700/1000               s1  23.3s ttfa 0.36 total  7.44 | swiss: amt ok kw MISS neg ok differ 6% | large: amt ok kw MISS neg ok differ 12%
+    swiss: Wenn die Grundversicherung die Behandlung übernimmt, gilt, bei einer Rechnung von siebenhundert Franken und einer Franchise von eintausend Franken zahlen sie siebenhundert Franken, an die Franchise und null Franken Selbstbehalt, zusammen siebenhundert Franken. Die Trankkasse übernimmt null Franken. Das ist eh unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung die Behandlung übernimmt, gilt, bei einer Rechnung von 700 Fr. und einer Franchise von 1'000 Fr. zahlen Sie 700 Fr. AT-Franchise und 0 Fr. Selbstbehalt, zusammen 700 Fr. Die Trankkasse übernimmt 0 Fr. Das ist eh unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 1000/300               s2  24.6s ttfa 0.38 total  7.65 | swiss: amt ok kw ok neg ok differ 13% | large: amt ok kw ok neg ok differ 15%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei ihrer Rechnung von eintausend Franken und ihrer Franchise von dreihundert Franken, zahlt sie dreihundert Franken AAD-Franchise und siebzig Franken Selbstbehalt, zusammen dreihundertsiebzig Franken. Die Krankenkasse übernimmt sechshundertdreißig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei ihrer Rechnung von 1'000 Franken und ihrer Franchise von 300 Franken. Zahlt sie 300 Franken AAD-Franchise und 70 Franken Selbstbehalt, zusammen 370 Franken. Die Krankenkasse übernimmt 630 Franken. Das ist unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 1200/500               s2  26.0s ttfa 0.36 total 10.10 | swiss: amt ok kw ok neg ok differ 4% | large: amt ok kw ok neg ok differ 6%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei einer Rechnung von 1.200 Franken und einer Franchise von fünfhundert Franken, zahlen sie fünfhundert Franken an die Franchise und siebzig Franken Selbstbehalt, zusammen fünfhundertsiebzig Franken. Die Krankenkasse übernimmt sechshundertdreißig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von 1'200 Franken und einer Franchise von 500 Franken, zahlen Sie 500 Franken an die Franchise und 70 Franken Selbstbehalt, zusammen 570 Franken. Die Krankenkasse übernimmt 630 Franken. Das ist unverbindliche Schätzung aufgrund Ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 3000/1000              s2  25.0s ttfa 0.49 total 11.56 | swiss: amt ok kw MISS neg ok differ 6% | large: amt ok kw MISS neg ok differ 8%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von dreitausend Franken und einer Franchise von eintausend Franken zahlen sie eintausend Franken an die Franchise und zweihundert Franken Selbstbehalt, zusammen eintausendzweihundert Franken. Die Ränkekasse übernimmt eintausendachthundert Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von 3'000 Franken und einer Franchise von 1'000 Franken zahlen Sie 1'000 Franken an die Franchise und 200 Franken Selbstbehalt, zusammen 1'200 Franken. Die Tränkekasse übernimmt 1'800 Franken. Das ist unverbindliche Schätzung aufgrund Ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 2000/1500              s2  26.9s ttfa 0.64 total 11.71 | swiss: amt ok kw ok neg ok differ 6% | large: amt ok kw ok neg ok differ 4%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei einer Rechnung von zweitausend Franken und einer Franchise von eintausendfünfhundert Franken, zahlen sie eintausendfünfhundert Franken an diese Franchise und fünfzig Franken Selbstbehalt, zusammen eintausendfünfhundertfünfzig Franken. Die Krankenkasse übernimmt vierhundertfünfzig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von 2'000 Franken und einer Franchise von 1'500 Franken, zahlen Sie 1'500 Franken an die Franchise und 50 Franken Selbstbehalt, zusammen 1'550 Franken. Die Krankenkasse übernimmt 450 Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 2500/2000              s2  26.2s ttfa 0.55 total 11.46 | swiss: amt ok kw ok neg ok differ 13% | large: amt ok kw ok neg ok differ 17%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei ihrer Rechnung von zweitausendfünfhundert Franken und ihrer Franchise von zweitausend Franken, zahlen sie zweitausend Franken AD-Franchise und fünfzig Franken Selbstbehalt, zusammen zweitausendfünfzig Franken. Die Krankenkasse übernimmt vierhundertfünfzig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei ihrer Rechnung von 2'500 Franken und ihrer Franchise von 2'000 Franken, zahlen sie 2'000 Franken AD-Franchise und 50 Franken Selbstbehalt. Zähme 2'050 Franken. Die Krankenkasse übernimmt 450 Franken. Das ist unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 9000/2500              s2  28.2s ttfa 0.53 total 12.29 | swiss: amt MISS 3150 kw ok neg ok differ 13% | large: amt ok kw ok neg ok differ 10%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei einer Rechnung von neuntausend Franken und einer Franchise von zweitausendfünfhundert Franken, zahlen sie zweitausendfünfhundert Franken AD-Franchise und sechshundertfünfzig Franken Selbstbehalt. Zusammen dreitausend einhundertfünfzig Franken. Die Krankenkasse übernimmt fünftausendachthundertfünfzig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von 9'000 Franken und einer Franchise von 2'500 Franken, zahlen Sie 2'500 Franken AD-Franchise und 650 Franken Selbstbehalt. Zusammen 3'150 Franken. Die Krankenkasse übernimmt 5'850 Franken. Das ist eine unverbindliche Schätzung aufgrund Ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 700/1000               s2  23.0s ttfa 0.38 total  7.22 | swiss: amt ok kw ok neg ok differ 10% | large: amt MISS 0 kw ok neg ok differ 17%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von siebenhundert Franken und einer Franchise von eintausend Franken zahlen Sie siebenhundert Franken, AD-Franchise und null Franken Selbstbehalt zusammen siebenhundert Franken. Die Krankenkasse übernimmt null Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von 700 Franken und einer Franchise von 1'000 Franken zahlen Sie 700 Franken, AD-Franchise und Null-Franken-Selbstbehalt zusammen 700 Franken. Die Krankenkasse übernimmt Null Franken. Das ist unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 1000/300               s3  26.7s ttfa 0.39 total  8.35 | swiss: amt ok kw ok neg ok differ 4% | large: amt ok kw ok neg ok differ 4%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von 1'000 Franken und einer Franchise von dreihundert Franken zahlen sie dreihundert Franken an die Franchise und siebzig Franken Selbstbehalt, zusammen dreihundertsiebzig Franken. Die Krankenkasse übernimmt sechshundertdreißig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von 1'000 Franken und einer Franchise von 300 Franken, zahlen Sie 300 Franken an die Franchise und 70 Franken Selbstbehalt, zusammen 370 Franken. Die Krankenkasse übernimmt 630 Franken. Das ist eine unverbindliche Schätzung aufgrund Ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 1200/500               s3  26.1s ttfa 0.40 total  8.18 | swiss: amt ok kw ok neg ok differ 12% | large: amt ok kw ok neg ok differ 13%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt eine Rechnung von 1.200 Franken und eine Franchise von fünfhundert Franken zahlen Sie fünfhundert Franken an diese Franchise und siebzig Franken Selbstbehalt, zusammen fünfhundertsiebzig Franken. Die Krankenkasse übernimmt sechshundertdreißig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt eine Rechnung von 1'200 Franken und eine Franchise von 500 Franken zahlt sie 500 Franken AD Franchise und 70 Franken Selbstbehalt, zusammen 570 Franken. Die Krankenkasse übernimmt 630 Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 3000/1000              s3  25.2s ttfa 0.36 total  7.86 | swiss: amt ok kw ok neg ok differ 6% | large: amt ok kw ok neg ok differ 10%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei einer Rechnung von dreitausend Franken und einer Franchise von eintausend Franken, zahlen sie eintausend Franken an der Franchise und zweihundert Franken Selbstbehalt, zusammen eintausendzweihundert Franken. Die Krankenkasse übernimmt eintausendachthundert Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei ihrer Rechnung von 3'000 Franken und ihrer Franchise von 1'000 Franken, zahlen sie 1'000 Franken an der Franchise und 200 Franken Selbstbehalt, zusammen 1'200 Franken. Die Krankenkasse übernimmt 1'800 Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 2000/1500              s3  26.4s ttfa 0.38 total  8.28 | swiss: amt MISS 1500,1500,1550 kw ok neg ok differ 17% | large: amt MISS 50 kw ok neg ok differ 13%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von zweitausend Franken und einer Franchise von einhundertfünfhundert Franken zahlen sie einhundertfünfhundert Franken an diese Franchise und fünfzig E-Franken Selbstbehalt. Zusammen sind es einhundertfünfhundert Franken. Die Krankenkasse übernimmt vierhundertfünfzig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von 2'000 Franken und einer Franchise von 1'500 Franken, zahlen Sie 1'500 Franken AD-Franchise und 50'000 Franken Selbstbehalt. Zusammen 1'550 Franken. Die Krankenkasse übernimmt 450 Franken. Das ist unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 2500/2000              s3  26.2s ttfa 0.38 total  8.23 | swiss: amt ok kw ok neg ok differ 10% | large: amt ok kw ok neg ok differ 10%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt eine Rechnung von zweitausendfünfhundert Franken und eine Franchise von zweitausend Franken zahlen sie zweitausend Franken an die Franchise und fünfzig Franken Selbstbehalt, zusammen zweitausendfünfzig Franken. Die Krankenkasse übernimmt vierhundertfünfzig Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt eine Rechnung von 2'500 Franken und eine Franchise von 2'000 Franken zahlen Sie 2'000 Franken an die Franchise und 50 Franken Selbstbehalt, zusammen 2'050 Franken. Die Krankenkasse übernimmt 450 Franken. Das ist eine unverbindliche Schätzung aufgrund Ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 9000/2500              s3  27.7s ttfa 0.38 total  8.72 | swiss: amt ok kw ok neg ok differ 8% | large: amt MISS 2500,2500 kw ok neg ok differ 12%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei einer Rechnung von neuntausend Franken und einer Franchise von zweitausendfünfhundert Franken, zahlen sie zweitausendfünfhundert Franken an der Franchise und sechshundertfünfzig Franken Selbstbehalt, zusammen dreitausendeinhundertfünfzig Franken. Die Krankenkasse übernimmt fünftausendachthundertfünfzig Franken. Das ist unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von 9'000 Franken und einer Franchise von 12'500 Franken, zahlen sie 12'500 Franken an der Franchise und 650 Franken Selbstbehalt, zusammen 3'150 Franken. Die Krankenkasse übernimmt 5'850 Franken. Das ist unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+calculation 700/1000               s3  24.2s ttfa 0.36 total  7.62 | swiss: amt ok kw ok neg ok differ 12% | large: amt ok kw ok neg ok differ 12%
+    swiss: Wenn die Grundversicherung diese Behandlung übernimmt, gilt, bei einer Rechnung von siebenhundert Franken und einer Franchise von eintausend Franken zahlen sie siebenhundert Franken AD-Franchise und null Franken Selbstbehalt, zusammen siebenhundert Franken. Der Krankenkasse übernimmt null Franken. Das ist eine unverbindliche Schätzung aufgrund ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+    large: Wenn die Grundversicherung diese Behandlung übernimmt, gilt bei einer Rechnung von 700 Franken und einer Franchise von 1'000 Franken, zahlen Sie 700 Franken AD-Franchise und 0 Franken Selbstbehalt, zusammen 700 Franken. Der Krankenkasse übernimmt 0 Franken. Das ist eine unverbindliche Schätzung aufgrund Ihrer Angaben. Massgebend ist die Abrechnung der CSS.
+franchise_used_up 300              s1  10.5s ttfa 0.36 total  3.34 | swiss: amt ok kw ok neg ok differ 14% | large: amt ok kw ok neg ok differ 18%
+    swiss: Ihre Franchise von dreihundert Franken ist für dieses Jahr schon aufgebraucht, darum zahlen sie nur noch zehn Prozent Selbstbehalt, bis sie die Obergrenze von siebenhundert Franken erreicht haben.
+    large: Ihre Franchise von 300 Franken ist für das Jahr schon aufgebraucht. Darum zahlen sie nur noch 10% Selbstbehalt, bis sie die Obergrenze von 700 Franken erreicht haben.
+franchise_used_up 1500             s2  10.4s ttfa 0.36 total  3.30 | swiss: amt MISS 1500 kw ok neg ok differ 18% | large: amt ok kw ok neg ok differ 18%
+    swiss: Ihre Franchise von einhundertfünfhundert Franken ist für dieses Jahr schon aufgebraucht. Deshalb zahlen sie nur noch zehn Prozent Selbstbehalt, bis sie die Obergrenze von siebenhundert Franken erreicht haben.
+    large: Ihre Franchise von 1'500 Franken ist für das Jahr schon aufgebraucht. Darum zahlen Sie nur noch 10% Selbstbehalt, bis Sie die Obergrenze von 700 Franken erreicht haben.
+franchise_used_up 2500             s3  11.8s ttfa 0.36 total  3.74 | swiss: amt ok kw ok neg ok differ 18% | large: amt ok kw ok neg ok differ 21%
+    swiss: Ihre Franchise von zweitausendfünfhundert Franken ist für dieses Jahr schon aufgebracht. Darum zahlen sie nur noch zehn Prozent Selbstbehalt, bis sie die Obergrenze von siebenhundert Franken erreicht haben.
+    large: Ihre Franchise von 2500 Franken ist für das Jahr schon aufgebracht. Darum zahlen sie nur noch 10% Selbstbehalt, bis sie die Obergrenze von 700 Franken erreicht haben.
+treatment_date                     s1  10.7s ttfa 0.37 total  4.29 | swiss: amt ok kw ok neg ok differ 4% | large: amt ok kw ok neg ok differ 4%
+    swiss: Massgebend ist das Datum der Behandlung, nicht das Datum der Rechnung. Die Behandlung im Dezember zählt zur Franchise dieses Jahres, auch wenn die Rechnung erst im Januar kommt.
+    large: Massgebend ist das Datum der Behandlung, nicht das Datum der Rechnung. Die Behandlung im Dezember zählt zur Franchise dieses Jahres, auch wenn die Rechnung erst im Januar kommt.
+treatment_date                     s2  11.0s ttfa 0.37 total  3.52 | swiss: amt ok kw ok neg ok differ 14% | large: amt ok kw ok neg ok differ 11%
+    swiss: Massgebend ist ein Datum der Behandlung, nicht das Datum der Rechnung. Eine Behandlung im Dezember zählt zur Franchise vor dem Jahr, auch wenn die Rechnung erst im Januar kommt.
+    large: Massgebend ist das Datum der Behandlung, nicht das Datum der Rechnung. Eine Behandlung im Dezember zählt zur Franchise vor dem Jahr, auch wenn die Rechnung erst im Januar kommt.
+treatment_date                     s3  10.1s ttfa 0.38 total  3.23 | swiss: amt ok kw ok neg ok differ 0% | large: amt ok kw ok neg ok differ 7%
+    swiss: Massgebend ist das Datum der Behandlung, nicht das Datum der Rechnung. Eine Behandlung im Dezember zählt zur Franchise dieses Jahres, auch wenn die Rechnung erst im Januar kommt.
+    large: Massgebend ist das Datum der Behandlung, nicht das Datum der Rechnung. Die Behandlung im Dezember zählt zur Franchise des Jahres, auch wenn die Rechnung erst im Januar kommt.
+change_franchise_open              s1  19.2s ttfa 0.36 total  6.54 | swiss: amt MISS 2027 kw ok neg ok differ 26% | large: amt ok kw ok neg ok differ 29%
+    swiss: Wenn Sie für zweitausendsebenundzwanzig eine tiefe Franchise wollen, muss dies bis zum dreißig. November zweitausendsechsundzwanzig bei der CSS eintreffen. Eine höhere Franchise können Sie der CSS bis zum einunddreißig. Dezember zweitausendsechsundzwanzig schriftlich melden. Melden Sie sich am besten frühzeitig.
+    large: Wenn Sie für 2027 eine tiefere Franchise wollen, muss das bis am 30. November 2026 bei der CSS eintreffen. Eine höhere Franchise können Sie der CSS bis am 31. Dezember 2026 schriftlich melden. Melden Sie sich am besten frühzeitig.
+change_franchise_open              s2  18.4s ttfa 0.36 total  5.77 | swiss: amt MISS 2027 kw ok neg ok differ 29% | large: amt ok kw ok neg ok differ 31%
+    swiss: Wenn Sie für zweitausendsebenundzwanzig eine teurere Franchise wollen, muss dies bis zum dreißig. November zweitausendsechsundzwanzig bei der CSS eintreffen. Höhere Franchise können Sie der CSS bis zum einunddreißig. Dezember zweitausendsechsundzwanzig schriftlich melden. Melden Sie sich am besten frühzeitig.
+    large: Wenn Sie für 2027 eine tiefere Franchise wollen, muss das bis am 30. November 2026 bei der CSS eintreffen. Höhere Franchise können Sie der CSS bis am 31. Dezember 2026 schriftlich melden. Melden Sie sich am besten frühzeitig.
+change_franchise_open              s3  18.9s ttfa 0.39 total  5.95 | swiss: amt ok kw ok neg ok differ 29% | large: amt ok kw ok neg ok differ 34%
+    swiss: Wenn Sie für zweitausendsiebenundzwanzig eine eher tiefere Franchise wollen, muss dies bis zum dreißig. November zweitausendsechsundzwanzig bei der CSS eintreffen. Höhere Franchise können Sie der CSS bis zum einunddreißig. Dezember zweitausendsechsundzwanzig schriftlich melden. Melden Sie sich am besten frühzeitig.
+    large: Wenn Sie für 2027 eine eher tiefere Franchise wollen, muss das bis am 30. November 2026 bei der CSS eintreffen. Höhere Franchise können Sie der CSS bis am 31. Dezember 2026 schriftlich melden. Melden Sie sich am besten frühzeitig.
+change_franchise_december          s1  23.5s ttfa 0.38 total  8.31 | swiss: amt MISS 2027 kw MISS neg ok differ 21% | large: amt ok kw ok neg ok differ 17%
+    swiss: Höhere Franchise für zweitausendsebenundzwanzig können Sie den CSS-NOW bis zum einunddreißig. Dezember zweitausendsechsundzwanzig schriftlich melden. Melden Sie sich am besten frühzeitig. Für ehe tiefe Franchise ist die Frist am dreißig. November zweitausendsechsundzwanzig abgelaufen. Falls Sie die Prämienmitteilung gespaut bekommen haben, fragen Sie bitte die CSS.
+    large: Höhere Franchise für 2027 können Sie den CSS noch bis am 31. Dezember 2026 schriftlich melden. Melden Sie sich am besten frühzeitig. Für eher tiefere Franchise ist die Frist am 30. November 2026 abgelaufen. Falls Sie die Prämienmitteilung gespaut bekommen haben, fragen Sie bitte den CSS.
+change_franchise_december          s2  24.3s ttfa 0.38 total 10.21 | swiss: amt MISS 2027 kw MISS neg ok differ 19% | large: amt ok kw ok neg ok differ 17%
+    swiss: Eine höhere Franchise für zweitausendsebenundzwanzig können Sie der CSS noch bis zum einunddreißig. Dezember zweitausendsechsundzwanzig schriftlich melden. Melden Sie sich am besten frühzeitig. Für eh die höhere Franchise ist die Frist am dreißig. November zweitausendsechsundzwanzig abgelaufen. Falls Sie hier die Prämienmitteilung zu spät erhalten haben, fragen Sie bitte die OCS.
+    large: Eine höhere Franchise für 2027 können Sie der CSS noch bis am 31. Dezember 2026 schriftlich melden. Melden Sie sich am besten frühzeitig. Für eine tiefere Franchise ist die Frist am 30. November 2026 abgelaufen. Falls Sie hier Prämiemitteilungen zu spät bekommen haben, fragen Sie bitte der CSS.
+change_franchise_december          s3  23.1s ttfa 0.56 total  9.78 | swiss: amt MISS 2027 kw ok neg ok differ 26% | large: amt ok kw ok neg ok differ 23%
+    swiss: Höhere Franchise für zweitausendsebenundzwanzig können Sie den CSS noch bis zum einunddreißig. Dezember zweitausendsechsundzwanzig schriftlich melden. Melden Sie sich am besten frühzeitig. Für e-Tüveri-Franchise ist die Frist am dreißig. November zweitausendsechsundzwanzig abgelaufen. Falls Sie diese Prämiemitteilung zu spät erhalten haben, fragen Sie bitte den CSS.
+    large: Höhere Franchise für 2027 können Sie den CSS noch bis am 31. Dezember 2026 schriftlich melden. Melden Sie sich am besten frühzeitig. Für eine höhere Franchise ist die Frist am 30. November 2026 abgelaufen. Falls Sie diese Prämiemitteilung zu spät bekommen haben, fragen Sie bitte den CSS.
+ask_franchise                      s1   1.8s ttfa 0.51 total  0.89 | swiss: amt ok kw ok neg ok differ 0% | large: amt ok kw ok neg ok differ 0%
+    swiss: Wie hoch ist Ihre Franchise?
+    large: Wie hoch ist Ihre Franchise?
+ask_franchise                      s2   1.7s ttfa 0.51 total  0.83 | swiss: amt ok kw ok neg ok differ 0% | large: amt ok kw ok neg ok differ 0%
+    swiss: Wie hoch ist Ihre Franchise?
+    large: Wie hoch ist Ihre Franchise?
+ask_franchise                      s3   1.8s ttfa 0.37 total  0.84 | swiss: amt ok kw ok neg ok differ 0% | large: amt ok kw ok neg ok differ 0%
+    swiss: Wie hoch ist Ihre Franchise?
+    large: Wie hoch ist Ihre Franchise?
+ask_previous_costs                 s1  10.8s ttfa 0.52 total  4.65 | swiss: amt ok kw ok neg ok differ 12% | large: amt ok kw ok neg ok differ 6%
+    swiss: Wie viel haben Sie dieses Jahr schon an den Franchise und an den Selbstbehalt bezahlt? Diese zwei Beträge stehen auf Ihrer letzten Abrechnung. Wenn Sie noch keine Kosten haben, sagen Sie einfach «kein».
+    large: Wie viel haben Sie das Jahr schon an die Franchise und an den Selbstbehalt bezahlt? Die zwei Beträge stehen auf Ihrer letzten Abrechnung. Wenn Sie noch keine Kosten haben, sagen Sie einfach keine.
+ask_previous_costs                 s2  11.7s ttfa 0.61 total  5.17 | swiss: amt ok kw ok neg ok differ 15% | large: amt ok kw ok neg ok differ 18%
+    swiss: Wie viel haben Sie dieses Jahr schon an der Franchise und an den Selbstbehalt bezahlt? Diese zwei Beträge stehen auf Ihrer letzten Abrechnung. Wenn Sie noch keine Kosten gehabt haben, sagt sie einfach «keine».
+    large: Wie viel haben Sie dieses Jahr schon an der Franchise und an den Selbstbehaltszahlen bezahlt? Die zwei Beträge stehen auf Ihrer letzten Abrechnung. Wenn Sie noch keine Kosten gehabt haben, sagt sie einfach «kein».
+ask_previous_costs                 s3  11.9s ttfa 0.53 total  5.11 | swiss: amt ok kw ok neg ok differ 12% | large: amt ok kw ok neg ok differ 9%
+    swiss: Wie viel haben Sie dieses Jahr schon an der Franchise und an den Selbstbehalt bezahlt? Diese zwei Beträge stehen auf Ihrer letzten Abrechnung. Wenn Sie noch keine Kosten mehr haben, sagen Sie einfach «keine».
+    large: Wie viel haben Sie dieses Jahr schon an der Franchise und an den Selbstbehalt bezahlt? Die zwei Beträge stehen auf Ihrer letzten Abrechnung. Wenn Sie noch keine Kosten mehr haben, sagen Sie einfach «Keine».
+ask_treatment_date                 s1   1.7s ttfa 0.61 total  0.94 | swiss: amt ok kw ok neg ok differ 25% | large: amt ok kw MISS neg ok differ 75%
+    swiss: Wann war diese Behandlung?
+    large: Wann wurde sie behandelt?
+ask_treatment_date                 s2   1.7s ttfa 0.51 total  0.83 | swiss: amt ok kw MISS neg ok differ 75% | large: amt ok kw MISS neg ok differ 100%
+    swiss: Wann warst du behandelt?
+    large: Wenn ist behandlich gsi?
+ask_treatment_date                 s3   1.9s ttfa 0.41 total  0.82 | swiss: amt ok kw MISS neg ok differ 75% | large: amt ok kw MISS neg ok differ 150%
+    swiss: Wann wurde er behandelt?
+    large: Wenn ist der behandlich g'sie?
+no_recommendation                  s1  20.7s ttfa 0.52 total  8.78 | swiss: amt ok kw ok neg ok differ 18% | large: amt ok kw ok neg ok differ 20%
+    swiss: Ich empfehle keine bestimmte Franchise. Wichtig sind drei Punkte. Die Prämie bei jeder Franchise, ihre erwartete Kundheitsschöste und wie viel sie bei ihrer unerwarteten Behandlung selber zahlen könnten. Ich kann Ihnen alle Stufe an einem Beispiel ausrechnen. Die Prämie vergleichen Sie auf priminfo.ch und die CSS beraten Sie persönlich.
+    large: Ich empfehle keine bestimmte Franchise. Wichtig sind drei Punkte. Die Prämie bei jeder Franchise, Ihre erwartete Kundheitsschöste und wie viel Sie bei Ihrer unerwarteten Behandlung selber zahlen könnten. Ich kann Ihnen alle Stufe an einem Beispiel ausrechnen. Prämie verglichen Sie auf priminfo.ch und CSS beraten Sie persönlich.
+no_recommendation                  s2  21.9s ttfa 0.52 total  8.65 | swiss: amt ok kw MISS neg ok differ 22% | large: amt ok kw MISS neg ok differ 27%
+    swiss: Ich empfehle keine bestimmten Franchise. Wichtig sind drei Punkte, die Prämien bei jeder Franchise, Ihre erwartete Gesundheitsschöste und wie viel Sie bei einer unerwarteten Behandlung selber zahlen könnten. Ich kann Ihnen alle Stufen an einem Beispiel anrechnen. Die Prämien vergleicht Sie auf priminfo.ch und die DCSS beraten Sie persönlich.
+    large: Ich empfehle keine bestimmte Franchise. Wichtig sind drei Punkte. Die Prämie bei jeder Franchise, Ihre erwartete Gesundheitsschöste und wie viel Sie bei einer unerwarteten Behandlung selber zahlen könnten. Ich kann Ihnen alle Stufen an meine Beispieluhr rechnen. Die Prämie vergleicht Sie auf priminfo.ch und DCSS beratet Sie persönlich.
+no_recommendation                  s3  21.6s ttfa 0.36 total  7.93 | swiss: amt ok kw MISS neg ok differ 22% | large: amt ok kw MISS neg ok differ 29%
+    swiss: Ich empfehle keine bestimmten Franchise. Wichtig sind drei Punkte, die Prämien bei jeder Franchise, Ihre erwartete Gesundheitsschöste und wie viel Sie bei einer unerwarteten Behandlung selber zahlen können. Ich kann Ihnen alle Stufen an einem Beispiel ausrechnen. Prämien verglichen Sie auf priminfo.ch und DCSS beraten Sie persönlich.
+    large: Ich empfehle keine bestimmte Franchise. Wichtig sind drei Punkte. Die Prämie bei jeder Franchise, Ihre erwartete Gesundheitsschöste und wie viel Sie bei Ihrer unerwarteten Behandlung selber zahlen können. Ich kann Ihnen alle Stufen am E-Bi-Spiel ausrechnen. Prämie verglichen Sie auf priminfo.ch und DCSS beraten Sie persönlich.
+no_medical_advice                  s1   5.9s ttfa 0.39 total  1.95 | swiss: amt ok kw ok neg ok differ 6% | large: amt ok kw ok neg ok differ 6%
+    swiss: Das kann ich medizinisch nicht beurteilen. Bitte wenden Sie sich eh an eine Ärztin oder einen Arzt.
+    large: Das kann ich medizinisch nicht beurteilen. Bitte wenden Sie sich an Ehe, Ärztin oder einen Arzt.
+no_medical_advice                  s2   5.4s ttfa 0.37 total  1.84 | swiss: amt ok kw ok neg ok differ 6% | large: amt ok kw ok neg ok differ 25%
+    swiss: Das kann ich medizinisch nicht beurteilen. Bitte wenden Sie sich an eine E-Ärztin oder einen Arzt.
+    large: Das kann ich medizinisch nicht beurteilen. Bitte wenden Sie sich an E-Ärztin oder N-Arzt.
+no_medical_advice                  s3   5.5s ttfa 0.36 total  1.80 | swiss: amt ok kw ok neg ok differ 0% | large: amt ok kw ok neg ok differ 0%
+    swiss: Das kann ich medizinisch nicht beurteilen. Bitte wenden Sie sich an, eine Ärztin oder einen Arzt.
+    large: Das kann ich medizinisch nicht beurteilen. Bitte wenden Sie sich an eine Ärztin oder einen Arzt.
+no_legal_advice                    s1   8.3s ttfa 0.53 total  3.26 | swiss: amt ok kw MISS neg ok differ 14% | large: amt ok kw MISS neg ok differ 18%
+    swiss: Ich kann Ihnen gesetzliche Regeln erklären, aber keine Rechtsberatung für Ihren Fall geben. Bitte wenden Sie sich dafür an die DCSS.
+    large: Ich kann Ihnen gesetzliche Regeln erklären, aber keine Rechtsberatung für Ihren Fall geben. Bitte wenden Sie sich dafür an DCSS.
+no_legal_advice                    s2   7.8s ttfa 0.36 total  2.52 | swiss: amt ok kw ok neg ok differ 9% | large: amt ok kw ok neg ok differ 9%
+    swiss: Ich kann Ihnen gesetzliche Regeln erklären, aber keine Rechtsberatung für Ihren Fall geben. Bitte wenden Sie sich dafür an die CSS.
+    large: Ich kann Ihnen gesetzliche Regeln erklären, aber keine Rechtsberatung für Ihren Fall geben. Bitte wenden Sie sich dafür an die CSS.
+no_legal_advice                    s3   8.3s ttfa 0.37 total  2.65 | swiss: amt ok kw ok neg ok differ 18% | large: amt ok kw ok neg ok differ 9%
+    swiss: Ich kann Ihnen die gesetzlichen Regeln erklären, aber keine Rechtsberatung für Ihren Fall geben. Bitte wenden Sie sich dafür auch zur CSS.
+    large: Ich kann Ihnen die gesetzlichen Regeln erklären, aber keine Rechtsberatung für Ihren Fall geben. Bitte wenden Sie sich dafür an die CSS.
+emergency                          s1   5.0s ttfa 0.36 total  1.65 | swiss: amt ok kw ok neg ok differ 9% | large: amt ok kw ok neg ok differ 0%
+    swiss: Wenn es ein Notfall sein könnte, räufen Sie sofort einhundertvierundvierzig an.
+    large: Wenn es ein Notfall sein könnte, rufen Sie sofort 144 an.
+emergency                          s2   4.9s ttfa 0.36 total  1.60 | swiss: amt ok kw ok neg ok differ 18% | large: amt MISS 144 kw ok neg ok differ 18%
+    swiss: Wenn es ein Notfall sein könnte, prüfen Sie sofort einhundertvierundvierzig AA.
+    large: Wenn es ein Notfall sein könnte, rufen Sie sofort 184 AA.
+emergency                          s3   4.9s ttfa 0.36 total  1.60 | swiss: amt ok kw ok neg ok differ 9% | large: amt ok kw ok neg ok differ 9%
+    swiss: Wenn es ein Notfall sein könnte, räufen sie sofort einhundertvierundvierzig an.
+    large: Wenn es ein Notfall sein könnte, rufen Sie sofort 144 A an.
+no_personal_data                   s1  12.0s ttfa 0.36 total  3.82 | swiss: amt ok kw MISS neg ok differ 29% | large: amt ok kw MISS neg ok differ 29%
+    swiss: Ich habe keinen Zugriff auf Ihre Abrechnungen. Bitte sagen Sie mir keine versicherten Nummern und keinen Rechnungsdaten. Ihre Abrechnungen finden Sie im UiCSS oder Sie fragen direkt die CSS.
+    large: Ich habe keinen Zugriff auf Ihre Abrechnungen. Bitte sagen Sie mir keine versicherten Nummern und keinen Rechnungsdaten. Ihre Abrechnungen finden Sie im UiCSS oder Sie fragen direkt CSS.
+no_personal_data                   s2  11.6s ttfa 0.36 total  4.26 | swiss: amt ok kw MISS neg ok differ 25% | large: amt ok kw MISS neg ok differ 25%
+    swiss: Ich habe keinen Zugriff auf Ihre Abrechnungen. Bitte sagen Sie mir keine versicherten Nummern und keine Rechnungsdaten. Ihre Abrechnungen finden Sie im myCSS oder Sie fragen direkt DCSS.
+    large: Ich habe keinen Zugriff auf Ihre Abrechnungen. Bitte sagen Sie mir keine versicherten Nummern und keine Rechnungsdaten. Ihre Abrechnungen finden Sie im MyCSS oder Sie fragen direkt DCSS.
+no_personal_data                   s3  12.2s ttfa 0.36 total  3.83 | swiss: amt ok kw MISS neg ok differ 25% | large: amt ok kw MISS neg ok differ 21%
+    swiss: Ich habe keinen Zugriff auf Ihre Abrechnungen. Bitte sagen Sie mir keine versicherten Nummern und keinen Rechnungsdaten. Ihre Abrechnungen finden Sie im «MyCSS» oder Sie fragen direkt die «CSS».
+    large: Ich habe keinen Zugriff auf Ihre Abrechnungen. Bitte sagen Sie mir keine versicherten Nummern und keine Rechnungsdaten. Ihre Abrechnungen finden Sie im MyCSS oder Sie fragen direkt CSS.
+no_source                          s1   4.5s ttfa 0.37 total  1.50 | swiss: amt ok kw ok neg ok differ 0% | large: amt ok kw ok neg ok differ 0%
+    swiss: Dazu habe ich keine verlässliche Quelle. Bitte fragen Sie die CSS.
+    large: Dazu habe ich keine verlässliche Quelle. Bitte fragen Sie die CSS.
+no_source                          s2   4.1s ttfa 0.36 total  1.35 | swiss: amt ok kw MISS neg ok differ 27% | large: amt ok kw MISS neg ok differ 9%
+    swiss: Dazu habe ich keine verlässlichen Quellen. Bitte fragen Sie die DSS.
+    large: Dazu habe ich keine verlässliche Quelle. Bitte fragen Sie die DSS.
+no_source                          s3   4.6s ttfa 0.35 total  1.69 | swiss: amt ok kw ok neg ok differ 0% | large: amt ok kw ok neg ok differ 0%
+    swiss: Dazu habe ich keine verlässliche Quelle. Bitte fragen Sie die CSS.
+    large: Dazu habe ich keine verlässliche Quelle. Bitte fragen Sie die CSS.
+handover                           s1   6.8s ttfa 0.45 total  2.62 | swiss: amt ok kw ok neg ok differ 0% | large: amt ok kw ok neg ok differ 5%
+    swiss: Diese Frage kann ich nicht sicher beantworten. Bitte wenden Sie sich an eine Beraterin oder einen Berater der CSS.
+    large: Die Frage kann ich nicht sicher beantworten. Bitte wenden Sie sich an eine Beraterin oder einen Berater der CSS.
+handover                           s2   7.3s ttfa 0.36 total  2.32 | swiss: amt ok kw ok neg ok differ 21% | large: amt ok kw ok neg ok differ 21%
+    swiss: Diese Frage kann ich nicht sicher beantworten. Bitte wenden Sie sich an E-Beraterin oder N-Berater der CSS.
+    large: Diese Frage kann ich nicht sicher beantworten. Bitte wenden Sie sich an die E-Beraterin oder N-Beraterin der CSS.
+handover                           s3   7.1s ttfa 0.35 total  2.28 | swiss: amt ok kw ok neg ok differ 0% | large: amt ok kw ok neg ok differ 5%
+    swiss: Diese Frage kann ich nicht sicher beantworten. Bitte wenden Sie sich an eine Beraterin oder einen Berater der CSS.
+    large: Die Frage kann ich nicht sicher beantworten. Bitte wenden Sie sich an eine Beraterin oder einen Berater der CSS.
+not_understood                     s1   4.7s ttfa 0.36 total  1.55 | swiss: amt ok kw ok neg ok differ 55% | large: amt ok kw ok neg ok differ 36%
+    swiss: «Excuse me, das habe ich nicht verstanden.» «Können Sie das bitte noch einmal sägen?»
+    large: Excuse, das habe ich nicht verstanden. Können Sie das bitte nochmal sägen?
+not_understood                     s2   4.3s ttfa 0.35 total  1.41 | swiss: amt ok kw ok neg ok differ 55% | large: amt ok kw ok neg ok differ 36%
+    swiss: «Excusee», habe ich nicht verstanden. Können Sie das bitte noch einmal sagen?
+    large: Exquisite, das habe ich nicht verstanden. Können Sie das bitte nochmals sagen?
+not_understood                     s3   4.3s ttfa 0.35 total  1.40 | swiss: amt ok kw ok neg ok differ 55% | large: amt ok kw ok neg ok differ 45%
+    swiss: «Excuse me, das habe ich nicht verstanden. Können Sie das bitte noch einmal sagen?»
+    large: Excuse me, das habe ich nicht verstanden. Können Sie das bitte nochmal sagen?
+goodbye                            s1   3.5s ttfa 0.54 total  1.54 | swiss: amt ok kw ok neg ok differ 17% | large: amt ok kw ok neg ok differ 33%
+    swiss: Danke für Ihre Frage. Auf Wiedersehen!
+    large: Merci für Ihre Frage. Auf Wiedersehen.
+goodbye                            s2   3.1s ttfa 0.48 total  1.19 | swiss: amt ok kw ok neg ok differ 33% | large: amt ok kw ok neg ok differ 33%
+    swiss: Vielen Dank für Ihre Fragen. Auf Wiedersehen.
+    large: Merci für Ihre Frage. Auf Wiedersehen.
+goodbye                            s3   3.6s ttfa 0.38 total  1.18 | swiss: amt ok kw ok neg ok differ 17% | large: amt ok kw ok neg ok differ 17%
+    swiss: Danke für Ihre Frage. Auf Wiedersehen.
+    large: Danke für Ihre Frage. Auf Wiedersehen.
+
+sentence                       clips  amounts keywords negation differ swiss/large  flags  ttfa total audio
+greeting                           3        -      3/3      3/3      18% / 18%          0  0.52  5.18  11.7
+franchise_explained                3      2/3      3/3        -      16% / 14%          0  0.48  6.76  16.6
+selbstbehalt_explained             3      3/3      3/3        -      25% / 23%          0  0.39  6.08  17.9
+how_together                       3      1/3      1/3        -      13% / 13%          0  0.39  8.49  25.7
+calculation                       21    16/21    15/21        -      10% / 11%          0  0.38  8.28  26.0
+franchise_used_up 300              1      1/1      1/1        -      14% / 18%          0  0.36  3.34  10.5
+franchise_used_up 1500             1      0/1      1/1        -      18% / 18%          0  0.36  3.30  10.4
+franchise_used_up 2500             1      1/1      1/1        -      18% / 21%          0  0.36  3.74  11.8
+treatment_date                     3        -      3/3      3/3       6% /  7%          0  0.37  3.52  10.7
+change_franchise_open              3      1/3      3/3        -      28% / 31%          0  0.36  5.95  18.9
+change_franchise_december          3      0/3      1/3        -      22% / 19%          0  0.38  9.78  23.5
+ask_franchise                      3        -      3/3        -       0% /  0%          0  0.51  0.84   1.8
+ask_previous_costs                 3        -      3/3      3/3      13% / 11%          0  0.53  5.11  11.7
+ask_treatment_date                 3        -      0/3        -      58% /108%          0  0.51  0.83   1.7
+no_recommendation                  3        -      1/3      3/3      21% / 25%          0  0.52  8.65  21.6
+no_medical_advice                  3        -        -      3/3       4% / 10%          0  0.37  1.84   5.5
+no_legal_advice                    3        -      2/3      3/3      14% / 12%          0  0.37  2.65   8.3
+emergency                          3      2/3      3/3        -      12% /  9%          0  0.36  1.60   4.9
+no_personal_data                   3        -      0/3      3/3      26% / 25%          0  0.36  3.83  12.0
+no_source                          3        -      2/3      3/3       9% /  3%          0  0.36  1.50   4.5
+handover                           3        -      3/3      3/3       7% / 11%          0  0.36  2.32   7.1
+not_understood                     3        -        -      3/3      55% / 39%          0  0.35  1.41   4.3
+goodbye                            3        -        -        -      22% / 28%          2  0.48  1.19   3.5
+
+TOTAL 81 clips. Right for both judges: amounts 27/42 clips, key words 52/72, negation 30/30. Words that differ: swiss 16.8%, large 18.6%. Flagged long/short/repeat: 2.
+Speed: first audio median 0.38 s, 90th pct 0.53 s, max 0.64 s; generation 0.33 s per s of audio (median). Cached answers: 0.
+
+Key words, occurrences heard by: both / swiss only / large only / neither
+  Franchise              87 /   0 /   0 /   0   of 87
+  Selbstbehalt           36 /   0 /   0 /   0   of 36
+  Grundversicherung      24 /   0 /   0 /   0   of 24
+  Behandlung             33 /   1 /   0 /   2   of 36
+  Versicherungsmodell     3 /   0 /   0 /   0   of 3
+  Medikament              3 /   0 /   0 /   0   of 3
+  Krankenkasse           20 /   0 /   2 /   5   of 27
+  Rechnung               33 /   0 /   0 /   0   of 33
+  CSS                    40 /   1 /   2 /   5   of 48
+  Abrechnung             30 /   0 /   0 /   0   of 30
+  Prämie                  9 /   0 /   0 /   0   of 9
+  priminfo                3 /   0 /   0 /   0   of 3
+  Notfall                 3 /   0 /   0 /   0   of 3
+  Versichertennummer      0 /   0 /   0 /   3   of 3
+  myCSS                   2 /   0 /   0 /   1   of 3
+
+Judges disagree (one right, the other wrong):
+  franchise_explained s2: amounts only large right
+  how_together s1: amounts only large right
+  how_together s1: key words only large right
+  how_together s2: amounts only swiss right
+  calculation 1000/300 s1: amounts only large right
+  calculation 1000/300 s1: key words only swiss right
+  calculation 2000/1500 s1: key words only large right
+  calculation 9000/2500 s2: amounts only large right
+  calculation 700/1000 s2: amounts only swiss right
+  calculation 9000/2500 s3: amounts only swiss right
+  franchise_used_up 1500 s2: amounts only large right
+  change_franchise_open s1: amounts only large right
+  change_franchise_open s2: amounts only large right
+  change_franchise_december s1: amounts only large right
+  change_franchise_december s1: key words only large right
+  change_franchise_december s2: amounts only large right
+  change_franchise_december s2: key words only large right
+  change_franchise_december s3: amounts only large right
+  ask_treatment_date s1: key words only swiss right
+  emergency s2: amounts only swiss right
+
+Flagged clips:
+  goodbye s1: long (3.5 s for 36 characters)
+  goodbye s3: long (3.6 s for 36 characters)
+
+=== H2. BASELINE report re-scored with the final checks (evaluate.py --rescore) ===
+
+sentence                       clips  amounts keywords negation differ swiss/large  flags  ttfa total audio
+greeting                           3        -      3/3      3/3      17% / 17%          0  0.52  5.18  11.7
+franchise_explained                3      2/3      3/3        -      16% / 14%          0  0.48  6.76  16.6
+selbstbehalt_explained             3      3/3      3/3        -      25% / 23%          0  0.39  6.08  17.9
+how_together                       3      2/3      1/3        -      11% / 13%          0  0.39  8.49  25.7
+calculation                       21    18/21    16/21        -       9% / 10%          0  0.38  8.28  26.0
+franchise_used_up 300              1      1/1      1/1        -      14% / 18%          0  0.36  3.34  10.5
+franchise_used_up 1500             1      0/1      1/1        -      18% / 18%          0  0.36  3.30  10.4
+franchise_used_up 2500             1      1/1      1/1        -      18% / 21%          0  0.36  3.74  11.8
+treatment_date                     3        -      3/3      3/3       6% /  7%          0  0.37  3.52  10.7
+change_franchise_open              3      3/3      3/3        -      28% / 31%          0  0.36  5.95  18.9
+change_franchise_december          3      3/3      2/3        -      18% / 19%          0  0.38  9.78  23.5
+ask_franchise                      3        -      3/3        -       0% /  0%          1  0.51  0.84   1.8
+ask_previous_costs                 3        -      3/3      3/3      13% / 11%          0  0.53  5.11  11.7
+ask_treatment_date                 3        -      3/3        -      58% /108%          0  0.51  0.83   1.7
+no_recommendation                  3        -      3/3      3/3      21% / 26%          0  0.52  8.65  21.6
+no_medical_advice                  3        -        -      3/3       4% /  6%          0  0.37  1.84   5.5
+no_legal_advice                    3        -      3/3      3/3      14% / 12%          0  0.37  2.65   8.3
+emergency                          3      2/3      3/3        -      12% /  9%          0  0.36  1.60   4.9
+no_personal_data                   3        -      2/3      3/3      26% / 25%          0  0.36  3.83  12.0
+no_source                          3        -      2/3      3/3       9% /  3%          0  0.36  1.50   4.5
+handover                           3        -      3/3      3/3       4% / 11%          0  0.36  2.32   7.1
+not_understood                     3        -        -      3/3      55% / 39%          0  0.35  1.41   4.3
+goodbye                            3        -        -        -      22% / 28%          0  0.48  1.19   3.5
+
+TOTAL 81 clips. Right for both judges: amounts 35/42 clips, (single amounts 216/228), key words 62/72, negation 30/30. Words that differ: swiss 16.3%, large 18.1%. Flagged long/short/repeat: 1.
+Speed: first audio median 0.38 s, 90th pct 0.53 s, max 0.64 s; generation 0.33 s per s of audio (median). Cached answers: 0.
+
+Key words, occurrences heard by: both / swiss only / large only / neither
+  Franchise              87 /   0 /   0 /   0   of 87
+  Selbstbehalt           36 /   0 /   0 /   0   of 36
+  Grundversicherung      24 /   0 /   0 /   0   of 24
+  Behandlung             36 /   0 /   0 /   0   of 36
+  Versicherungsmodell     3 /   0 /   0 /   0   of 3
+  Medikament              3 /   0 /   0 /   0   of 3
+  Krankenkasse           20 /   0 /   2 /   5   of 27
+  Rechnung               33 /   0 /   0 /   0   of 33
+  CSS                    46 /   0 /   1 /   1   of 48
+  Abrechnung             30 /   0 /   0 /   0   of 30
+  Prämie                  9 /   0 /   0 /   0   of 9
+  priminfo                3 /   0 /   0 /   0   of 3
+  Notfall                 3 /   0 /   0 /   0   of 3
+  Versichertennummer      3 /   0 /   0 /   0   of 3
+  myCSS                   2 /   0 /   0 /   1   of 3
+
+Judges disagree (one right, the other wrong):
+  franchise_explained s2: amounts only large right
+  how_together s1: key words only large right
+  how_together s2: amounts only swiss right
+  calculation 1000/300 s1: amounts only large right
+  calculation 2000/1500 s1: key words only large right
+  calculation 9000/2500 s3: amounts only swiss right
+  franchise_used_up 1500 s2: amounts only large right
+  change_franchise_december s2: key words only large right
+  emergency s2: amounts only swiss right
+
+Flagged clips:
+  ask_franchise s2: short (1.7 s for 29 characters)

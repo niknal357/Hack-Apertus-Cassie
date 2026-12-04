@@ -1,0 +1,9 @@
+fastapi<0.140  # 0.165 crashed on every request with opentelemetry-api 1.46 (native telemetry, Dec 2026)
+uvicorn[standard]
+httpx
+anthropic
+faster-whisper
+mlx-whisper; sys_platform == "darwin" and platform_machine == "arm64"
+websockets  # wstest.py
+nvidia-cublas-cu12; sys_platform != "darwin"
+nvidia-cudnn-cu12; sys_platform != "darwin"

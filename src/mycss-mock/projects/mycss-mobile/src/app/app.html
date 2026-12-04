@@ -1,8 +1,12 @@
 <ion-app>
-  <ion-content [fullscreen]="true" [scrollY]="false">
+  <!--
+    While the assistant is open the start screen is inert. Ionic's own focus trap is off
+    for the assistant, because it cannot see the controls inside the element; loopFocus
+    leads Tab round them instead.
+  -->
+  <ion-content [fullscreen]="true" [scrollY]="false" [attr.inert]="assistantOpen() ? '' : null">
     <div class="screen">
       <div class="screen__top">
-        <p class="badge">{{ t().mockBadge }}</p>
         <button
           #helpButton
           type="button"
@@ -40,7 +44,7 @@
     class="help-sheet"
     [isOpen]="helpOpen()"
     [backdropDismiss]="true"
-    (didDismiss)="helpOpen.set(false)"
+    (willDismiss)="helpDismissed()"
     aria-labelledby="help-title"
   >
     <ng-template>
@@ -69,7 +73,7 @@
         </a>
 
         <!-- The one addition of this prototype. -->
-        <button type="button" class="help__row" (click)="openAssistant()">
+        <button type="button" class="help__row" (click)="openAssistant($event)">
           <span class="help__text">
             <span class="help__name">{{ t().assistantTitle }}</span>
             <span class="help__detail">{{ t().assistantHint }}</span>
@@ -86,21 +90,22 @@
   <ion-modal
     class="assistant-modal"
     [isOpen]="assistantOpen()"
+    [animated]="assistantAnimated()"
+    [focusTrap]="false"
+    (didPresent)="assistantShown()"
     (didDismiss)="closeAssistant()"
+    (keydown.tab)="loopFocus($event)"
+    (keydown.shift.tab)="loopFocus($event)"
     [attr.aria-label]="t().assistantTitle"
   >
     <ng-template>
-      <div class="assistant">
-        <button
-          type="button"
-          class="icon-button assistant__close"
-          [attr.aria-label]="t().close"
-          (click)="assistantOpen.set(false)"
-        >
-          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 7l14 14M21 7L7 21" /></svg>
-        </button>
-        <css-voicebot [attr.locale]="locale()"></css-voicebot>
-      </div>
+      <!-- The element brings its own logo, close button and mute button. -->
+      <css-voicebot
+        live="auto"
+        [attr.locale]="locale()"
+        language-switch="off"
+        (voicebot-close)="assistantOpen.set(false)"
+      ></css-voicebot>
     </ng-template>
   </ion-modal>
 
@@ -111,4 +116,6 @@
     position="bottom"
     (didDismiss)="noticeOpen.set(false)"
   ></ion-toast>
+
+  <div #bubble class="bubble" aria-hidden="true"></div>
 </ion-app>

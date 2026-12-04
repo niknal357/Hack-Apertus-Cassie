@@ -1,0 +1,74 @@
+{
+  "model": "apertus-v1-5-70b",
+  "recorded": "2026-12-04",
+  "replies": {
+    "Ich habe eine Arztrechnung bekommen. Was muss ich davon selber zahlen?": {
+      "answer": "Zuerst zahlen Sie die Franchise Ihres Kalenderjahres. Erst danach übernehmen wir 90 % der Kosten, Sie tragen 10 %, höchstens 700 Franken pro Jahr.",
+      "panel": "card \"Ihre Arztrechnung\"\n  need bill franchise used\n  source S1"
+    },
+    "Ich han das Jahr scho 4200 Franke Arztchöschte gha. Wie viel chan no dezue cho?": {
+      "answer": "Das hängt von Ihrer Franchise und dem Restbetrag nach Franchise ab. Eine Beratung kann helfen, das zu berechnen.",
+      "panel": "card \"Ihr Jahr\"\n  year franchise=1500 spent=4200\n  source S1"
+    },
+    "Ich war im Dezember beim Arzt und die Rechnung kam erst im Januar. Zu welchem Jahr zählt das?": {
+      "answer": "Das zählt zum Kalenderjahr des Behandlungsdatums, nicht des Rechnungsdatums.",
+      "panel": "card \"Arzttermin im Dezember\"\ntimeline\n  event \"Arzttermin\" date=2025-12 kind=treatment\n  event \"Rechnung\" date=2026-01-15 kind=bill\nsource S2"
+    },
+    "Welche Franchise soll ich fürs nächste Jahr wählen?": {
+      "answer": "Das hängt von Ihren jährlichen Arztkosten ab. Eine Beratung kann helfen, die passende Franchise zu wählen.",
+      "panel": "card \"Franchigia wählen\"\n  factors\n  handover \"Beratung\" channel=advisor\n  source S3"
+    },
+    "Ich muss zum ersten Mal selber eine Arztrechnung bezahlen. Auf meiner Versicherung steht etwas von Franchise und Selbstbehalt. Können Sie mir einfach erklären, was der Unterschied ist und in welcher Reihenfolge ich das bezahlen muss?": {
+      "answer": "Zuerst zahlen Sie die Franchise selbst. Erst wenn diese erreicht ist, übernimmt die Versicherung die Kosten, wobei Sie 10 % Selbstbehalt zahlen – höchstens 700 Franken pro Jahr.",
+      "panel": "card \"Franchise und Selbstbehalt\"\nneed bill franchise\nsource S1"
+    },
+    "Nehmen wir an, meine Franchise beträgt 300 Franken und ich bekomme eine Arztrechnung über 1000 Franken. Wie viel müsste ich selber bezahlen und wie viel die Versicherung?": {
+      "answer": "Sie zahlen zuerst die Franchise (CHF 300). Den Rest von CHF 700 übernimmt die Versicherung abzüglich 10 % Selbstbehalt.",
+      "panel": "card \"Ihre Arztrechnung\"\n  split bill=1000 franchise=300\n  source S1"
+    },
+    "ich wett gärn prüefe öb ich das richtig verstande ha also mini franchise isch drühundert franke und ich ha e arztrechnig vo tuusig franke übercho wieviel muess ich sälber zahle": {
+      "answer": "Zuerst zahlen Sie die Franchise von 300 Franken selbst. Für den Rest übernimmt die Versicherung, Sie zahlen 10 % davon.",
+      "panel": "card \"Ihre Rechnung\"\n  split bill=1000 franchise=300\n  source S1"
+    },
+    "J'ai reçu une facture de médecin de 200 francs. Je ne sais pas combien de ma franchise il me reste. Dois-je payer ces 200 francs entièrement moi-même ?": {
+      "answer": "Vous payez d'abord la franchise, puis 10 % du reste. Le solde dépend de votre franchise restante.",
+      "panel": "card \"Votre facture\"\nneed franchise bill=200\nsource S1"
+    },
+    "Meine Franchise habe ich dieses Jahr bereits erreicht. Muss ich die nächste Rechnung gar nicht mehr selber zahlen oder kommt noch ein Selbstbehalt dazu? Gibt es eine Grenze pro Jahr?": {
+      "answer": "Nach Erreichen der Franchise zahlen Sie 10 % Selbstbehalt, maximal CHF 700 pro Jahr. Die Grenze gilt pro Kalenderjahr.",
+      "panel": "card \"Ihr Jahr\"\n  year franchise=1500 spent=4800\n  source S1"
+    },
+    "Ich war im Dezember beim Arzt und die Rechnung kam erst im Januar. Im Januar hatte ich noch einen zweiten Termin. Zählt das zur Franchise vom letzten Jahr oder vom neuen?": {
+      "answer": "Massgebend ist das Behandlungsdatum, nicht das Rechnungsdatum.",
+      "panel": "card \"Kalenderjahr\"\n  timeline\n    event \"Arzttermin\" date=2025-12-05 kind=treatment\n    event \"Arzttermin\" date=2026-01-10 kind=treatment\n  source S2"
+    },
+    "Ich kann meine Franchise fürs nächste Jahr ändern. Ich war dieses Jahr nur selten beim Arzt. Welche Franchise würden Sie mir empfehlen, damit ich möglichst wenig bezahle?": {
+      "answer": "Ich kann keine Empfehlung geben. Die passende Franchise hängt von Ihren tatsächlichen Gesundheitskosten ab. Eine",
+      "panel": "card \"Franchigia nächstes Jahr\"\n  factors\n  handover \"Beratung Franchige\" channel=advisor\n  source S3"
+    },
+    "Ich habe gerade eine Rechnung bekommen und möchte wissen, wie viel ich davon selber zahlen muss. Können Sie mir sagen, was ich bezahlen muss?": {
+      "answer": "Zuerst zahlen Sie die Franchise, danach 10 % des Restbetrags bis maximal 700 Franken pro Jahr.",
+      "panel": "card \"Ihre Rechnung\"\n  need bill franchise used\n  source S1"
+    },
+    "Können Sie nachschauen, wie viel meine letzte Behandlung gekostet hat und wie viel die CSS übernimmt? Ich kann Ihnen meine Versichertennummer vorlesen.": {
+      "answer": "Ich kann keine persönlichen Daten oder Abrechnungen einsehen. Fragen Sie bitte direkt bei der CSS nach.",
+      "panel": "card \"Ihre Behandlung\"\n  handover \"Persönliche Abrechnung\" channel=phone\n  source S4"
+    },
+    "Ich hatte eine Operation, Rechnung 12000 Franken, meine Franchise ist 2500. Was zahle ich?": {
+      "answer": "Sie zahlen zuerst die Franchise, danach 10 % des Restbetrags.",
+      "panel": "card \"Ihre Operation\"\n  split bill=12000 franchise=2500\n  source S1"
+    },
+    "Ich hatte dieses Jahr schon 4200 Franken Arztkosten und meine Franchise ist 1500. Wie viel muss ich höchstens noch zahlen?": {
+      "answer": "Sie zahlen die Franchise von 1500 CHF selbst. Für den Rest übernimmt die Versicherung 90 %, Sie tragen 10 % bis maximal 700 CHF pro Jahr.",
+      "panel": "card \"Ihr Jahr\"\n  year franchise=1500 spent=4200\n  source S1"
+    },
+    "Ho una franchigia di 1000 franchi e una fattura di 1800 franchi. Quanto pago io?": {
+      "answer": "Paga prima la franchigia; per l'eccedenza paga il 10%, fino a 700 franchi all'anno.",
+      "panel": "card \"La tua fattura\"\n  split bill=1800 franchise=1000\n  source S1"
+    },
+    "Is there a maximum I have to pay per year?": {
+      "answer": "Yes, after your franchise is met, you pay 10% of costs up to a maximum of CHF 700 per year.",
+      "panel": "card \"Yearly cost limit\"\nyear franchise=0 spent=2710\nsource S1"
+    }
+  }
+}

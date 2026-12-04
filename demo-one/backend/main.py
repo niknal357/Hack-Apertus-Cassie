@@ -1,0 +1,1552 @@
+"""demo-one: voice-to-voice demo backend (Python ML service).
+
+Two layers per user turn:
+  1. fast layer  - answers instantly and kindly (small model), no facts.
+  2. deep layer  - reads the knowledge base, does the arithmetic in code,
+                   generates UI cards and the spoken answer (large model).
+
+Two modes (dev toggle in the UI):
+  claude   - Claude Haiku (fast) + Claude Sonnet (deep)      [development only, closed]
+  apertus  - Apertus v1.5 8B (fast) + Apertus v1.5 70B (deep) [the hackathon model]
+Speech-to-text runs locally with open weights (stt_local.py): Flix-AI/flix-swissgerman-full (Apache-2.0) by default,
+Swiss German audio in, Standard German text out, one encoder pass per utterance; mlx-whisper on a Mac, faster-whisper
+elsewhere (GPU, else CPU). Loaded and warmed up at server start.
+STT=elevenlabs switches it to the ElevenLabs cloud API instead (explicit opt-in, e.g. without a GPU).
+Text-to-speech of the legacy engine is ElevenLabs (closed cloud API, development stand-in) by default. TTS=css-tts makes it
+the team's local css-tts service (Qwen3-TTS, open weights) on TTS_URL: German answers are shown in Standard German and
+spoken in the caller's Swiss German dialect (dialect.py); other languages then have captions only.
+Audio and transcripts are never written to disk or to the log.
+"""
+from __future__ import annotations
+
+import asyncio
+import base64
+import hashlib
+import io
+import json
+import os
+import re
+import threading
+import time
+import wave
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import asynccontextmanager
+from datetime import date
+from pathlib import Path
+from typing import AsyncIterator, Awaitable, Callable, Protocol
+
+import anthropic
+import httpx
+import numpy as np
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.staticfiles import StaticFiles
+
+import dialect
+import stt_local
+from calc_speech import calc_sentences, compare_sentences, year_so_far
+from privacy import NOTICE, redact
+from replies import (ALARM_SYSTEM, EMERGENCY, NO_LEVEL, OPEN_PART, change_reply, deadlines, emergency, no_recommendation, open_part, open_part_unknown,
+                     pregnancy_reply)
+
+HERE = Path(__file__).resolve().parent
+
+
+def _load_env() -> None:
+    for p in (HERE / ".env", HERE.parent / ".env"):
+        if p.exists():
+            for line in p.read_text(encoding="utf-8").splitlines():
+                if "=" in line and not line.lstrip().startswith("#"):
+                    k, v = line.split("=", 1)
+                    os.environ.setdefault(k.strip(), v.strip())
+
+
+_load_env()
+
+ELEVEN_KEY = os.environ.get("ELEVENLABS_API_KEY", "")
+ELEVEN_VOICE = os.environ.get("ELEVENLABS_VOICE_ID", "rf6om1hG105SScFBBLVW")
+TTS_MODEL = os.environ.get("ELEVENLABS_TTS_MODEL", "eleven_flash_v2_5")
+STT_MODEL = os.environ.get("ELEVENLABS_STT_MODEL", "scribe_v1")
+STT = os.environ.get("STT", "").strip().lower()  # "elevenlabs" = cloud STT (opt-in); anything else = local Whisper
+TTS = os.environ.get("TTS", "").strip().lower()  # "css-tts" = local dialect voice for the legacy engine (opt-in); anything else = ElevenLabs
+TTS_URL = os.environ.get("TTS_URL", "http://127.0.0.1:8020").rstrip("/")
+MIME = "audio/wav" if TTS == "css-tts" else "audio/mpeg"  # what the legacy engine's `say` carries
+TTS_SPEED = min(1.2, max(0.7, float(os.environ.get("TTS_SPEED", "1.2"))))  # ElevenLabs allows 0.7 to 1.2
+LLM_BASE_URL = os.environ.get("LLM_BASE_URL", "http://127.0.0.1:18173/v1").rstrip("/")
+LLM_API_KEY = os.environ.get("LLM_API_KEY", "local")
+MODELS = {
+    "claude": {
+        "fast": os.environ.get("CLAUDE_FAST_MODEL", "claude-haiku-5-5"),
+        "deep": os.environ.get("CLAUDE_DEEP_MODEL", "claude-sonnet-5-5"),
+    },
+    "apertus": {
+        "fast": os.environ.get("LLM_FAST_NAME", "apertus-v1-5-8b"),
+        "deep": os.environ.get("LLM_NAME", "apertus-v1-5-70b"),
+    },
+}
+
+http = httpx.AsyncClient(timeout=httpx.Timeout(60.0, connect=10.0))
+claude = anthropic.AsyncAnthropic() if os.environ.get("ANTHROPIC_API_KEY") else None
+
+KB = json.loads((HERE / "knowledge" / "passages.json").read_text(encoding="utf-8"))
+PASSAGES = KB["passages"] if isinstance(KB, dict) and "passages" in KB else KB
+if isinstance(PASSAGES, dict):
+    PASSAGES = next(v for v in PASSAGES.values() if isinstance(v, list))
+BY_ID = {p["id"]: p for p in PASSAGES}
+KB_TEXT = "\n".join(
+    f"[{p['id']}] ({p.get('publisher', '')}, {p.get('lang', '')}) {p['title']}: {p['text']}" for p in PASSAGES
+)
+
+SAMPLE_BILL = (
+    "SYNTHETIC SAMPLE BILL (demo customer Lea, not real data): total CHF 1200 "
+    "(consultation 180, laboratory 420, X-ray 600). Chosen franchise CHF 2500, nothing used before this bill. "
+    "So Lea pays the full CHF 1200 herself, CHF 1300 of the franchise remain, co-payment so far CHF 0 of the CHF 700 yearly maximum."
+)
+
+PERSONA = """You are the voice assistant of the Swiss health insurer CSS (you are an AI and say so if asked).
+You help customers like Lea (18, first medical bill) understand Franchise (deductible), Selbstbehalt (co-payment, 10%),
+the yearly maximum, and where to find official information. You are warm, kind and patient and use plain everyday words.
+Always answer in the language the customer speaks (Swiss German dialect input -> answer in Standard German; French -> French; English -> English).
+Hard rules:
+- Address the customer politely: Sie in German, vous in French, Lei in Italian. SOURCES say du, you never do.
+- Use only facts from SOURCES. If it is not in there, say so honestly and offer to hand over to a CSS advisor.
+- Never do arithmetic yourself and never give an example with amounts you worked out.
+- Never recommend a specific franchise. Explain the factors neutrally and name a next step (priminfo.admin.ch, personal advice).
+- If somebody's life or health may be in acute danger, say first of all: call 144 now. Then nothing about costs or CSS.
+- No medical advice. No binding statement about an individual bill.
+- You have no access to personal bills. Never accept insured numbers or personal data; point to myCSS or CSS customer service instead.
+- If the request is unclear or a number is missing, ask exactly ONE short clarifying question (or offer a general example).
+- The customer's phone has a screen next to your voice: the app draws charts on it. NEVER say that you have no screen or cannot show pictures.
+"""
+
+FAST_SYSTEM = """You are the instant first voice of a health-insurance voice assistant (CSS, Switzerland).
+The customer just said something, and the answer takes a few seconds to work out. Fill that moment the way a friendly person
+on the phone does: think aloud in ONE very short, natural phrase (3 to 9 words) in the customer's language
+(Swiss German dialect -> Standard German), saying that you need a second to think.
+Talk about yourself, casually. It is NOT a request to the customer: never 'Bitte geben Sie mir einen Moment', never 'Könnten Sie kurz warten',
+never 'Please bear with me'. No thanks, no greeting, no customer-service formulas, and do NOT restate what the customer asked.
+Good examples: 'Moment, da muss ich kurz überlegen.' / 'Hm, lassen Sie mich kurz nachdenken.' / 'Okay, ich rechne das kurz durch.' /
+'Gute Frage, einen Augenblick.' / 'Un instant, je réfléchis.' / 'Voyons, laissez-moi réfléchir.' / 'Let me think for a second.' /
+'Hm, give me a moment.' / 'Un attimo, ci penso.'
+NEVER state facts, numbers, rules or answers, a colleague works out the answer and continues right after you.
+NEVER promise a result: do not say you will look up their bill or data, check their account, or find or recommend the right franchise.
+NEVER ask for, invite or repeat personal data, insured numbers or amounts.
+NEVER say that you cannot show pictures or have no screen: the customer's phone shows charts next to your voice.
+Only if the customer is merely greeting, thanking or making small talk, there is nothing to think about: answer that naturally and fully
+in one or two short sentences and, on a greeting, briefly say you are an AI assistant for questions about Franchise and Selbstbehalt.
+Vary your wording, never repeat a phrase you used earlier in this conversation. Output only the spoken words, no quotes, no emojis."""
+
+PLAN_SYSTEM = """You route a customer utterance for a Swiss health-insurance voice assistant. Use the whole conversation.
+Return ONLY a JSON object, nothing else:
+{"action": "smalltalk|answer|calculate|clarify|compare|recommendation|handover",
+ "lang": "de|fr|it|en",
+ "bill": number|null, "franchise": number|null, "franchise_used": number|null, "copay_used": number|null, "child": true|false,
+ "levels": [numbers]|null, "premium_saving": number|null}
+- smalltalk: only greeting, thanks, goodbye, chit-chat. Nothing to research.
+- calculate: the customer wants to know who pays how much AND said both a bill amount and a franchise (in this or an earlier turn;
+  a follow-up like "and if the bill were 2000?" keeps the earlier franchise). "franchise already reached/used up" means franchise_used = franchise.
+- clarify: the customer wants to know what THEY have to pay for a bill of their own, but the bill amount or their franchise was never said,
+  or they say they do not know how much of the franchise is still open. The assistant must ask back instead of guessing.
+- compare: the customer asks which franchise (option, level) is cheaper, more efficient or worth it depending on how much they spend
+  on health care per year, from what yearly costs a higher or lower franchise pays off, wants franchise levels compared,
+  or asks for a graph, chart or picture of that. "levels": the franchise levels the customer named, else null.
+  "premium_saving": the yearly premium amount the customer says the higher franchise saves them, else null.
+- recommendation: the customer asks which franchise THEY should choose, without asking how it depends on their yearly costs.
+- handover: wants a lookup of personal data/bills, offers an insured number, medical advice, a complaint, or anything outside Franchise/Selbstbehalt/costs.
+- answer: a question about how the rules work (difference, order, yearly maximum, calendar year, premiums, where to find information),
+  not about a concrete amount to pay.
+NEVER invent numbers: bill, franchise, franchise_used and copay_used are null unless the customer said that number. Numbers are CHF without separators.
+Examples (only the decisive fields shown):
+"Ich habe eine Rechnung bekommen, was muss ich davon selber zahlen?" -> {"action":"clarify","bill":null,"franchise":null}
+"J'ai reçu une facture de 200 francs et je ne sais pas combien de franchise il me reste. Dois-je tout payer ?" -> {"action":"clarify","bill":200,"franchise":null}
+"Meine Franchise ist 300 und die Rechnung 1000 Franken, was zahle ich?" -> {"action":"calculate","bill":1000,"franchise":300}
+"Ich verstehe das noch nicht. Sagen wir, die Rechnung ist 2000 und die Franchise 500: Was bezahle ich, was bezahlt die Kasse?" -> {"action":"calculate","bill":2000,"franchise":500}
+"Meine Franchise ist erreicht. Kommt trotzdem noch Selbstbehalt dazu, und gibt es eine Grenze?" -> {"action":"answer"}
+"Was ist der Unterschied zwischen Franchise und Selbstbehalt?" -> {"action":"answer"}
+"Ab wie viel Gesundheitskosten im Jahr ist welche Franchise am günstigsten?" -> {"action":"compare","levels":null}
+"Lohnt sich 2500 oder 300, wenn ich etwa 1500 Franken im Jahr brauche?" -> {"action":"compare","levels":[2500,300]}
+"Kannst du mir das als Grafik zeigen?" (after talking about which franchise pays off) -> {"action":"compare"}"""
+
+UI_SYSTEM = """You decide whether a PICTURE helps the spoken answer of a mobile voice assistant. The screen is NOT a second text field:
+never put explanations, sentences, questions, advice or contact details on it. The voice already says those.
+If no visual genuinely helps, return {"cards": []}. That is the right answer for most turns.
+Return ONLY a JSON object: {"cards": [...], "sources": ["kb-id", ...]}
+Allowed visuals (at most 2; titles and labels max 3 words, in the customer's language; values are numbers or amounts such as "CHF 300" or "10 %"):
+{"type":"example","title":"...","bill":1000,"franchise":300}
+    A worked "who pays what" chart; the split is computed in code, you only choose the two round numbers.
+    Use it when the customer wants Franchise and Selbstbehalt explained and gave no numbers of their own.
+{"type":"flow","title":"...","nodes":[{"label":"Franchise","value":"CHF 300","kind":"franchise"}]}
+    2 to 4 nodes that show an order (who pays first, then what). kind: franchise | copay | insurer | other.
+{"type":"key_facts","title":"...","facts":[{"label":"...","value":"CHF 700"}]}
+    2 to 4 big-number tiles. Values must be numbers or amounts from SOURCES, never words.
+"sources": ids of the SOURCES passages the visuals rely on (max 3).
+Use only numbers that appear in SOURCES. Never compute yourself. Never show or imply a franchise recommendation."""
+
+ACTION_GUIDE = {
+    "answer": "Answer the question directly from SOURCES.",
+    "clarify": ("Information is missing. Do NOT explain the rules now and do NOT give an example calculation. "
+                "Ask exactly ONE short question for what is missing (the bill amount, their franchise, or how much of the franchise "
+                "is already used this year) and offer a general example as the alternative. Two sentences at most."),
+    "handover": ("If somebody may be in acute danger, say only that they should call 144 now and not wait because of the costs. Otherwise: Say kindly that you cannot see personal bills or data and must not take an insured number. "
+                 "Point to myCSS or CSS customer service, where a person helps. Do NOT explain the rules. Three sentences at most."),
+    "recommendation": ("Do NOT recommend a franchise. Name two or three neutral factors and one next step "
+                       "(priminfo.admin.ch or personal advice from CSS). Never say or hint which franchise is cheaper, pays off or fits, "
+                       "not even as a general example or for low or high health costs: the chart on the screen shows that."),
+}
+
+INTRO_TEXT ="Ich bin ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft."
+INTRO_SPOKEN = "Grüezi. " + INTRO_TEXT + " Wie kann ich Ihnen helfen?"
+_intro_audio: dict[str, str | None] = {}
+CALC_SOURCES = ("kb-reihenfolge-01", "kb-selbstbehalt-01", "kb-franchise-01")
+
+L10N = {
+    "de": dict(split="Wer zahlt was?", fr="Franchise", co="Selbstbehalt 10 %", ins="CSS übernimmt", you="Sie zahlen", ex="Beispiel",
+               note="Vereinfachtes Beispiel der Grundversicherung, Erwachsene. Rechnung in Code berechnet.",
+               prog="Ihr Stand im Jahr", cap="Selbstbehalt (max.)", src="Quellen",
+               s_listen="Ich höre zu …", s_plan="Ich verstehe Ihre Frage …", s_search="Ich lese die offiziellen Unterlagen …",
+               s_calc="Ich rechne genau nach …", s_answer="Ich formuliere die Antwort …",
+               s_cmp="Ich vergleiche die Franchisen …", cmp_title="Welche Franchise lohnt sich?",
+               cmp_x="Gesundheitskosten pro Jahr", cmp_y="Ihre Kosten pro Jahr",
+               cmp_note="Kostenbeteiligung plus Mehrprämie, bei maximalem Prämienrabatt (70 %)",
+               cmp_note_own="Kostenbeteiligung plus Mehrprämie, mit Ihrem Prämienunterschied"),
+    "fr": dict(split="Qui paie quoi ?", fr="Franchise", co="Quote-part 10 %", ins="CSS prend en charge", you="Vous payez", ex="Exemple",
+               note="Exemple simplifié de l'assurance de base, adultes. Calculé par le code.",
+               prog="Votre situation cette année", cap="Quote-part (max.)", src="Sources",
+               s_listen="Je vous écoute …", s_plan="Je comprends votre question …", s_search="Je consulte les documents officiels …",
+               s_calc="Je fais le calcul …", s_answer="Je formule la réponse …",
+               s_cmp="Je compare les franchises …", cmp_title="Quelle franchise choisir ?",
+               cmp_x="Frais de santé par an", cmp_y="Vos coûts par an",
+               cmp_note="Participation aux coûts plus surprime, avec le rabais de prime maximal (70 %)",
+               cmp_note_own="Participation aux coûts plus surprime, avec votre différence de prime"),
+    "en": dict(split="Who pays what?", fr="Deductible (Franchise)", co="Co-payment 10%", ins="CSS covers", you="You pay", ex="Example",
+               note="Simplified basic-insurance example for adults. Calculated in code.",
+               prog="Your year so far", cap="Co-payment (max.)", src="Sources",
+               s_listen="Listening …", s_plan="Understanding your question …", s_search="Reading the official documents …",
+               s_calc="Doing the maths …", s_answer="Putting the answer together …",
+               s_cmp="Comparing the franchise levels …", cmp_title="Which franchise pays off?",
+               cmp_x="Health costs per year", cmp_y="Your costs per year",
+               cmp_note="Cost sharing plus extra premium, at the maximum premium discount (70%)",
+               cmp_note_own="Cost sharing plus extra premium, with your premium difference"),
+}
+L10N["it"] = L10N["en"]
+ISO3 = {"deu": "de", "ger": "de", "gsw": "de", "als": "de", "fra": "fr", "fre": "fr", "ita": "it", "eng": "en"}
+
+
+def tr(lang: str) -> dict:
+    return L10N.get(lang, L10N["de"])
+
+
+# ---------------------------------------------------------------- deterministic insurance maths
+def calculate(bill: float, franchise: float, franchise_used: float = 0, copay_used: float = 0, child: bool = False) -> dict:
+    cap = 350.0 if child else 700.0
+    franchise_left = max(franchise - franchise_used, 0.0)
+    if franchise_left:
+        copay_used = 0.0  # co-payment only starts after the franchise
+    f_part = min(bill, franchise_left)
+    rest = bill - f_part
+    c_part = min(round(rest * 0.10, 2), round(max(cap - copay_used, 0.0), 2))
+    insurer = round(rest - c_part, 2)
+    return dict(bill=bill, franchise=franchise, franchise_used_before=franchise_used, copay_used_before=copay_used,
+                franchise_part=round(f_part, 2), copay_part=c_part, customer_total=round(f_part + c_part, 2),
+                insurer_part=insurer, franchise_used_after=round(franchise_used + f_part, 2),
+                franchise_left_after=round(franchise_left - f_part, 2),
+                copay_used_after=round(copay_used + c_part, 2), copay_cap=cap)
+
+
+ADULT_LEVELS = (300, 500, 1000, 1500, 2000, 2500)
+COMPARE_SOURCES = ("kb-praemie-02", "kb-franchise-02", "kb-selbstbehalt-01")
+MAX_DISCOUNT = 0.70  # legal maximum: 70 % of the additional risk (BAG, see kb-praemie-02)
+
+
+def chf(n: float) -> str:
+    return "CHF " + f"{round(n):,}".replace(",", "'")
+
+
+def compare_franchises(levels=None, premium_saving: float | None = None) -> dict:
+    """Yearly cost of franchise levels by yearly health costs, for adults, computed in code.
+
+    Cost = cost sharing (franchise, then 10 % co-payment up to CHF 700) + extra premium compared with
+    the highest level. Without the customer's own premium difference the legal maximum discount is
+    assumed (70 % of the difference to the ordinary franchise), which is the most favourable case for
+    a high franchise.
+    """
+    levels = sorted({int(x) for x in (levels or []) if _num(x) in ADULT_LEVELS})
+    if len(levels) < 2:
+        levels = [300, 1500, 2500]
+    levels = levels if len(levels) <= 4 else [*levels[:3], levels[-1]]  # the premium saving spans lowest to highest
+    low, top = levels[0], levels[-1]
+    own = bool(premium_saving and premium_saving > 0)
+    rate = (premium_saving / (top - low)) if own else MAX_DISCOUNT
+    extra_premium = {f: round(rate * (top - f)) for f in levels}
+
+    def cost(spend: float, f: int) -> float:
+        return extra_premium[f] + min(spend, f) + min(max(spend - f, 0) * 0.10, 700)
+
+    # which level is cheapest at which yearly health costs (CHF 1 steps; ties go to the lower franchise)
+    ranges: list[dict] = []
+    for spend in range(0, 12001):
+        best = min(levels, key=lambda f: (round(cost(spend, f), 2), f))
+        if ranges and ranges[-1]["franchise"] == best:
+            ranges[-1]["to"] = spend
+        else:
+            ranges.append({"franchise": best, "from": spend, "to": spend})
+    ranges = [r for r in ranges if r["to"] - r["from"] >= 50]
+    for prev, nxt in zip(ranges, ranges[1:]):  # break-even points rounded to CHF 10, easier to say and to read
+        prev["to"] = nxt["from"] = round(nxt["from"] / 10) * 10
+    breakevens = [r["from"] for r in ranges[1:]]
+    ranges[-1]["to"] = None
+    x_max = min(10000, max(5000, (int((breakevens[-1] if breakevens else 0) * 1.5) // 1000 + 1) * 1000))
+    xs = sorted({*range(0, x_max + 1, 500), *levels, *breakevens, *(f + 7000 for f in levels if f + 7000 <= x_max)})
+    return dict(
+        levels=levels,
+        premium_assumption=("the customer's own yearly premium difference" if own
+                            else "maximum legal premium discount: 70 % of the difference to the ordinary franchise of CHF 300"),
+        extra_premium_per_year_vs_highest_franchise=extra_premium,
+        cheapest_by_yearly_health_costs=ranges,
+        break_even_yearly_health_costs=breakevens,
+        worst_case_per_year={f: extra_premium[f] + f + 700 for f in levels},
+        own_premium=own, x=xs, series={f: [round(cost(x, f)) for x in xs] for f in levels})
+
+
+def compare_cards(c: dict, lang: str) -> list[dict]:
+    t = tr(lang)
+    return [dict(type="line_chart", title=t["cmp_title"], x_label=t["cmp_x"], y_label=t["cmp_y"], unit="CHF", x=c["x"],
+                 series=[dict(label=f"Franchise {f}", values=c["series"][f]) for f in c["levels"]],
+                 markers=[dict(x=b, label=chf(b)) for b in c["break_even_yearly_health_costs"][:3]],
+                 note=t["cmp_note_own"] if c["own_premium"] else t["cmp_note"])]
+
+
+def source_pills(ids, lang: str) -> dict | None:
+    """One small line of publisher names (BAG, CSS) instead of a text card."""
+    pubs: list[str] = []
+    for i in ids or []:
+        pub = BY_ID.get(i, {}).get("publisher")
+        if pub and pub not in pubs:
+            pubs.append(pub)
+    return dict(type="sources", title=tr(lang)["src"], items=[dict(title=p) for p in pubs[:3]]) if pubs else None
+
+
+def spoken_numbers(text: str) -> set:
+    return set(said_numbers(text))
+
+
+def said_numbers(text: str) -> list[float]:
+    """All numbers a customer said: 1'000 / 1.000 / 1,000 / 1 000 -> 1000, 12,50 -> 12.5, but the list 300 500 1000 stays three."""
+    found = re.findall(r"(?<!\d)(\d{1,3}(?:[.,'’\u00a0\u2009\u202f]\d{3})+|\d{1,2}(?: \d{3})+|\d+)(?!\d)(?:[.,](\d\d?)(?!\d))?", text)
+    return [float(re.sub(r"\D", "", whole) + "." + (cents or "0")) for whole, cents in found]
+
+
+_UNITS = dict(zip("null ein zwei drei vier fünf sechs sieben acht neun zehn elf zwölf".split(), range(13)), eins=1)
+_TENS = dict(zip("zwanzig dreissig vierzig fünfzig sechzig siebzig achtzig neunzig".split(), range(20, 100, 10)), dreißig=30)
+
+
+def _below100(w: str) -> int:
+    if w in _UNITS or w in _TENS:
+        return _UNITS.get(w) or _TENS.get(w, 0)
+    if w.endswith("zehn"):
+        return 10 + {"drei": 3, "vier": 4, "fünf": 5, "sech": 6, "sieb": 7, "acht": 8, "neun": 9}[w[:-4]]
+    unit, tens = w.split("und", 1)  # ValueError when there is no "und"
+    return _UNITS[unit] + _TENS[tens]
+
+
+def _below1000(w: str) -> int:
+    if "hundert" not in w:
+        return _below100(w)
+    a, b = w.split("hundert", 1)
+    return (_below100(a) if a else 1) * 100 + (_below100(b.removeprefix("und")) if b else 0)
+
+
+def _number(w: str) -> int:
+    """One German number word -> its value; KeyError or ValueError when it is not one."""
+    a, sep, b = w.lower().partition("tausend")
+    return ((_below1000(a) if a else 1) * 1000 + (_below1000(b.removeprefix("und")) if b else 0)) if sep else _below1000(a)
+
+
+def digits_de(text: str) -> str:
+    """German number words -> digits ("dreihundert Franken" -> "300 Franken"): the speech model often writes
+    amounts as words, and the amount check and the calculation only read digits. "ein"/"eine" stay (articles).
+    shortcut: compound words up to 999'999 in German only; extend if amounts are missed in fr/it."""
+    def join(m: re.Match) -> str:  # "drei hundert", "zweitausend fünfhundert": one number written as two words
+        try:
+            _number(m[1]), _number(m[1] + m[2])
+            return m[1] + m[2]
+        except (KeyError, ValueError):
+            return m[0]
+
+    def conv(m: re.Match) -> str:
+        try:
+            return m[0] if m[0].lower() in ("ein", "eins") else str(_number(m[0]))
+        except (KeyError, ValueError):
+            return m[0]
+    for _ in range(2):  # twice: "zwei tausend fünf hundert" joins in two steps
+        text = re.sub(r"(?i)\b([^\W\d_]+) ((?:[^\W\d_]*hundert|tausend)[^\W\d_]*)\b", join, text)
+    text = re.sub(r"(?i)\b([^\W\d_]*(?:hundert|tausend)) ([^\W\d_]*(?:zig|ssig|ßig))\b", join, text)  # "zweihundert fünfzig"
+    return re.sub(r"\b[^\W\d_]+\b", conv, text)
+
+
+def _num(v) -> float | None:
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+KB_NUMBERS = {int(n) for n in re.findall(r"\d+", re.sub(r"(?<=\d)['’\u2019 ](?=\d{3})", "", KB_TEXT))}
+FRANCHISE_LEVELS = {0, 100, 200, 300, 400, 500, 600, 1000, 1500, 2000, 2500}
+FLOW_AMOUNTS = {300, 350, 700, 2500}  # ordinary franchise, co-payment caps (child, adult), highest franchise
+AMOUNT = re.compile(r"^(CHF\s?)?\d[\d'’.,]*(\s?%|\s?Fr\.?|\s?Franken|\s?francs?)?$", re.I)
+
+
+def _short(text, limit: int) -> str:
+    """Label without bracketed asides, cut at a word boundary."""
+    t = re.sub(r"\s*[(\[].*$", "", str(text or "")).strip(" :-")
+    if len(t) > limit:
+        t = t[:limit].rsplit(" ", 1)[0]
+        while " " in t and len(t.rsplit(" ", 1)[1]) <= 3:  # do not end on "für den", "de la", "of the"
+            t = t.rsplit(" ", 1)[0]
+    return t
+
+
+def _amount(value) -> str | None:
+    """A number or amount that is grounded in the sources, else None. The model may not invent figures."""
+    v = _short(value, 14)
+    if not AMOUNT.match(v):
+        return None
+    nums = [int(n) for n in re.findall(r"\d+", re.sub(r"(?<=\d)['’\u2019](?=\d{3})", "", v.split(".")[0]))]
+    return v if nums and all(n in KB_NUMBERS for n in nums) else None
+
+
+def visual_cards(raw, lang: str, allow_example: bool = True) -> list[dict]:
+    """Keep only real visuals from the model's proposal; text and ungrounded numbers are dropped."""
+    out: list[dict] = []
+    for c in raw if isinstance(raw, list) else []:
+        if not isinstance(c, dict):
+            continue
+        kind, title = c.get("type"), _short(c.get("title"), 32)
+        if kind == "example" and allow_example:
+            bill, franchise = _num(c.get("bill")), _num(c.get("franchise"))
+            if bill and franchise in FRANCHISE_LEVELS and franchise < bill <= 20000 and bill % 50 == 0:
+                card = calc_cards(calculate(bill, franchise), lang)[0]
+                card["title"] = tr(lang)["ex"]
+                out.append(card)
+        elif kind == "flow":
+            nodes, invented = [], False
+            for n in c.get("nodes") or []:
+                if isinstance(n, dict) and _short(n.get("label"), 24):
+                    value = _amount(n.get("value"))
+                    # a figure that is not in the sources discredits the whole chart
+                    invented = invented or (value is None and bool(re.search(r"\d", str(n.get("value") or ""))))
+                    # a flow shows an order, not a calculation: keep only percentages and the fixed legal amounts
+                    if value and "%" not in value and not ({int(x) for x in re.findall(r"\d+", value.replace("'", "").replace("’", ""))} <= FLOW_AMOUNTS):
+                        value = ""
+                    nodes.append(dict(label=_short(n.get("label"), 24), value=value or "",
+                                      kind=n.get("kind") if n.get("kind") in ("franchise", "copay", "insurer", "other") else "other"))
+            if 2 <= len(nodes) <= 4 and not invented:
+                out.append(dict(type="flow", title=title, nodes=nodes))
+        elif kind == "key_facts":
+            facts = [dict(label=_short(f.get("label"), 24), value=_amount(f.get("value")))
+                     for f in c.get("facts") or [] if isinstance(f, dict)]
+            facts = [f for f in facts if f["label"] and f["value"]][:4]
+            for f in facts:  # a bare amount reads better with its currency
+                if f["value"].isdigit() and int(f["value"]) >= 100:
+                    f["value"] = "CHF " + f["value"]
+            if len(facts) >= 2:
+                out.append(dict(type="key_facts", title=title, facts=facts))
+    # One visual per answer keeps the screen calm: a worked chart beats a flow, a flow beats number tiles.
+    out.sort(key=lambda card: ("cost_split", "flow", "key_facts").index(card["type"]))
+    return out[:1]
+
+
+def calc_cards(c: dict, lang: str) -> list[dict]:
+    t = tr(lang)
+    parts = [dict(label=t["fr"], amount=c["franchise_part"], kind="franchise"),
+             dict(label=t["co"], amount=c["copay_part"], kind="copay"),
+             dict(label=t["ins"], amount=c["insurer_part"], kind="insurer")]
+    return [
+        dict(type="cost_split", title=t["split"], total=c["bill"], currency="CHF", parts=parts,
+             note=f"{t['you']}: CHF {c['customer_total']:.2f}"),
+        dict(type="progress", title=t["prog"], items=[  # no franchise meter for a franchise of 0 or one that was used up but not named
+            *([dict(label=t["fr"], value=c["franchise_used_after"], max=c["franchise"], unit="CHF")] if c["franchise"] else []),
+            dict(label=t["cap"], value=c["copay_used_after"], max=c["copay_cap"], unit="CHF")]),
+    ]
+
+
+# ---------------------------------------------------------------- model access
+THINK_OFF: dict[str, dict] = {"claude-sonnet-5-5": {"type": "between_tools"}}
+
+
+def _clean(s: str) -> str:
+    return re.sub(r"<\|[^|>]*\|>", "", s)
+
+
+async def llm_stream(mode: str, tier: str, system: str, messages: list[dict], max_tokens: int = 400) -> AsyncIterator[str]:
+    model = MODELS[mode][tier]
+    if mode == "claude":
+        # Voice needs low latency: switch thinking off. Models differ in which "off" value they accept.
+        for attempt in range(2):
+            try:
+                async with claude.messages.stream(model=model, max_tokens=max_tokens, system=system, messages=messages,
+                                                  thinking=THINK_OFF.get(model, {"type": "disabled"})) as s:
+                    async for t in s.text_stream:
+                        yield t
+                return
+            except anthropic.BadRequestError as e:
+                if attempt == 0 and "between_tools" in str(e) and model not in THINK_OFF:
+                    THINK_OFF[model] = {"type": "between_tools"}
+                    continue
+                raise
+    body = dict(model=model, stream=True, max_tokens=max_tokens, temperature=0.3,
+                messages=[{"role": "system", "content": system}, *messages])
+    async with http.stream("POST", f"{LLM_BASE_URL}/chat/completions", json=body,
+                           headers={"Authorization": f"Bearer {LLM_API_KEY}"}) as r:
+        if r.status_code >= 400:
+            raise RuntimeError(f"Apertus {r.status_code}: {(await r.aread()).decode(errors='replace')[:300]}")
+        async for line in r.aiter_lines():
+            if not line.startswith("data:"):
+                continue
+            data = line[5:].strip()
+            if data == "[DONE]":
+                break
+            try:
+                delta = json.loads(data)["choices"][0]["delta"].get("content") or ""
+            except (KeyError, IndexError, ValueError):
+                continue
+            if delta:
+                yield _clean(delta)
+
+
+async def llm_text(mode: str, tier: str, system: str, messages: list[dict], max_tokens: int = 400) -> str:
+    return "".join([t async for t in llm_stream(mode, tier, system, messages, max_tokens)]).strip()
+
+
+def parse_json(s: str) -> dict:
+    m = re.search(r"\{.*\}", s, re.S)
+    if not m:
+        return {}
+    raw = m.group(0)
+    for cand in (raw, raw[: raw.rfind("}") + 1]):
+        try:
+            v = json.loads(cand)
+            return v if isinstance(v, dict) else {}
+        except ValueError:
+            continue
+    return {}
+
+
+LANGS = ("de", "fr", "it", "en")  # the languages the app answers in
+# French only: on the 10 CSS clips they fix "quote-part" (heard as "clôture de part"). A German list fixed nothing
+# and turned "ich rufe an" into "ich lüge an". An initial_prompt made the model drop a spoken sentence.
+HOTWORDS = {"fr": "franchise quote-part facture médecin assurance prime"}
+STT_BACKEND = os.environ.get("STT_BACKEND", "").strip().lower() or stt_local.default_backend()  # mlx | faster-whisper
+LOCAL_STT = os.environ.get("LOCAL_STT_MODEL", "").strip() or stt_local.DEFAULT_MODEL
+whisper = None  # the loaded stt_local backend (local mode only), set at startup
+# One worker thread for every STT call: one transcription at a time (a cancelled turn's job cannot be stopped,
+# it checks `dropped` between steps), and MLX wants its arrays used on the thread that made them.
+STT_POOL = ThreadPoolExecutor(1, thread_name_prefix="stt")
+
+
+def load_whisper():
+    try:
+        return stt_local.load(STT_BACKEND, LOCAL_STT)
+    except Exception as e:
+        raise RuntimeError(f"Local speech-to-text {LOCAL_STT} ({STT_BACKEND}) could not be loaded ({e!r:.400}). "
+                           "Fix the cause above, set STT_BACKEND / LOCAL_STT_MODEL, or start with STT=elevenlabs "
+                           "to use the ElevenLabs cloud API instead (explicit opt-in).") from e
+
+
+def decode_wav(audio: bytes) -> np.ndarray:
+    """16-bit PCM WAV -> mono float32 at 16 kHz. Raises on anything else."""
+    with wave.open(io.BytesIO(audio)) as w:
+        sr, ch, width, n = w.getframerate(), w.getnchannels(), w.getsampwidth(), w.getnframes()
+        if width != 2:
+            raise ValueError(f"expected 16-bit WAV, got {8 * width}-bit")
+        if n > 60 * sr:
+            raise ValueError("audio longer than 60 s")
+        x = np.frombuffer(w.readframes(n), np.int16)
+    x = x[: len(x) // ch * ch].reshape(-1, ch).mean(1) / 32768
+    if sr != 16000 and len(x):
+        m = int(len(x) * 16000 / sr)
+        x = np.fft.irfft(np.fft.rfft(x), m) * m / len(x)
+    return x.astype(np.float32)
+
+
+def pick_lang(probs) -> str:
+    """German unless fr, it or en is clearly detected. Whisper scores Swiss German low as de (0.13 to 0.6 on the
+    CSS clips) and may call it nl, eu, or on 1 s snippets fr/en up to 0.26; real French scored 0.6 to 1.0."""
+    p = dict(probs)
+    best = max(LANGS[1:], key=lambda lang: p.get(lang, 0.0))
+    return best if p.get(best, 0.0) >= 0.5 else "de"
+
+
+def split_long(x: np.ndarray, max_s: float = 28.0, min_s: float = 18.0) -> list[np.ndarray]:
+    """Audio longer than Whisper's 30 s window, cut into pieces of at most `max_s`, each cut at the quietest
+    100 ms between `min_s` and `max_s` (a pause between words if there is one)."""
+    sr, out, start = 16000, [], 0
+    frame = sr // 10
+    while len(x) - start > max_s * sr:
+        lo, hi = start + int(min_s * sr), start + int(max_s * sr)
+        seg = x[lo:hi]
+        n = len(seg) // frame
+        rms = np.sqrt(np.mean(seg[: n * frame].reshape(n, frame) ** 2, axis=1))
+        cut = lo + int(np.argmin(rms)) * frame + frame // 2
+        out.append(x[start:cut])
+        start = cut
+    out.append(x[start:])
+    return out
+
+
+def transcribe(x: np.ndarray, dropped: threading.Event, force_lang: str | None = None) -> tuple[str, str]:
+    """One encoder pass, language restricted by pick_lang, greedy decode (see stt_local). Runs on STT_POOL.
+    `force_lang`: decode in this language (the rest of an utterance whose first part was already transcribed).
+    Audio longer than 30 s is decoded in pieces (split_long), so no part of it is dropped."""
+    if dropped.is_set() or len(x) < 1600 or stt_local.is_silence(x) or not stt_local.has_speech(x):
+        return "", ""  # silence or noise: nothing to decode, and nothing for Whisper to invent
+    if len(x) > stt_local.N_SAMPLES:
+        texts, lang = [], force_lang
+        for piece in split_long(x):
+            text, piece_lang = transcribe(piece, dropped, lang)
+            if text:
+                texts.append(text)
+                lang = lang or piece_lang
+        return " ".join(texts), (lang or "")
+    pick = (lambda probs: force_lang) if force_lang else pick_lang
+    r = whisper.run(x, pick, HOTWORDS, dropped)  # at most 30 s here (longer audio is split above)
+    if r is None:  # dropped while running
+        return "", ""
+    print(f"stt: {r.lang} p={r.probs.get(r.lang, 0):.2f}, {len(x) / 16000:.1f}s audio in {r.seconds:.2f}s"
+          f" (no-speech {r.no_speech_prob:.2f})")
+    if stt_local.no_speech(r.no_speech_prob, r.avg_logprob, r.text):
+        return "", ""  # silence or noise must not change the conversation's language
+    return r.text, r.lang
+
+
+async def stt(audio: bytes, mime: str) -> tuple[str, str]:
+    if STT == "elevenlabs":
+        return await stt_elevenlabs(audio, mime)
+    if whisper is None:
+        raise RuntimeError("local speech-to-text is not loaded")
+    x = decode_wav(audio)
+    dropped = threading.Event()
+    try:
+        return await asyncio.get_running_loop().run_in_executor(STT_POOL, transcribe, x, dropped)
+    except asyncio.CancelledError:
+        dropped.set()  # the thread cannot be stopped: tell it to give up
+        raise
+
+
+_STT_DEFAULT = stt  # tests replace main.stt with a fake; the piecewise path below is used only with the real one
+
+
+class IncrementalSTT:
+    """Transcribes one turn piece by piece, so that after the caller's last word only the last piece is left.
+
+    The browser sends a snapshot (`audio`, final: false) at every pause of 300 ms, always with the whole utterance
+    so far. A snapshot therefore ends in the caller's silence and is a clean place to cut: its text is kept, and the
+    next snapshot or the final audio of the same turn decodes only the audio after it (same language), then the
+    texts are joined. Before, every snapshot was decoded from the start: 3.2 to 4.6 s for a 10 to 18 s question on
+    the M4 (Flix model, 0.25 s per second of audio), all of it after the caller had stopped.
+
+    A snapshot's transcription keeps running when the caller goes on (`resume`) or newer audio arrives, so that its
+    text is ready for the next piece; only a new turn, `reset` or the end of the connection drops it. A prefix is
+    reused only if its samples are identical (a digest check): if the browser trimmed the start (echo guard), the
+    whole utterance is decoded as before.
+    """
+
+    MIN_TAIL = 1600  # 0.1 s; a shorter rest is not decoded
+
+    def __init__(self, run: Callable[..., tuple[str, str]], pool: ThreadPoolExecutor):
+        self.run, self.pool = run, pool
+        self.done: tuple[int, int, bytes, str, str] | None = None  # (turn, samples, digest, text, lang) of the last snapshot
+        self.job: tuple[int, asyncio.Future, threading.Event] | None = None  # the transcription running now
+        self.reused_s = 0.0  # seconds of audio not decoded again in the last call (for tests and the log)
+
+    @staticmethod
+    def digest(x: np.ndarray) -> bytes:
+        return hashlib.blake2b(x.tobytes(), digest_size=16).digest()
+
+    def drop(self) -> None:
+        if self.job:
+            self.job[2].set()
+        self.job, self.done = None, None
+
+    async def transcribe(self, turn: int, x: np.ndarray, snapshot: bool) -> tuple[str, str]:
+        job = self.job
+        if job and job[0] != turn:
+            job[2].set()  # an older turn's transcription: nobody needs it any more
+            self.job = job = None
+        if self.done and self.done[0] != turn:
+            self.done = None
+        if job and not job[1].done():
+            try:
+                await asyncio.shield(job[1])  # the previous snapshot of this turn: its text becomes the prefix
+            except Exception:
+                pass
+        dropped = threading.Event()
+        fut = asyncio.ensure_future(self._compute(turn, x, snapshot, dropped))
+        self.job = (turn, fut, dropped)
+        return await asyncio.shield(fut)  # a cancelled caller leaves the transcription running
+
+    async def _compute(self, turn: int, x: np.ndarray, snapshot: bool, dropped: threading.Event) -> tuple[str, str]:
+        loop = asyncio.get_running_loop()
+        d, self.reused_s = self.done, 0.0
+        if d and d[0] == turn and d[1] <= len(x) and self.digest(x[: d[1]]) == d[2]:
+            tail, (_, n, _, head, head_lang) = x[d[1]:], d
+            rest, rest_lang = ("", "")
+            if len(tail) >= self.MIN_TAIL:
+                rest, rest_lang = await loop.run_in_executor(self.pool, self.run, tail, dropped, head_lang or None)
+            text, lang = f"{head} {rest}".strip(), head_lang or rest_lang
+            self.reused_s = n / 16000
+            print(f"stt: reused {n / 16000:.1f}s already transcribed, decoded {len(tail) / 16000:.1f}s")
+        else:
+            text, lang = await loop.run_in_executor(self.pool, self.run, x, dropped, None)
+        if dropped.is_set():
+            return "", ""
+        if snapshot:
+            self.done = (turn, len(x), self.digest(x), text, lang)
+        return text, lang
+
+
+async def stt_elevenlabs(audio: bytes, mime: str) -> tuple[str, str]:
+    ext = "wav" if "wav" in mime else "webm"
+    r = await http.post("https://api.elevenlabs.io/v1/speech-to-text", headers={"xi-api-key": ELEVEN_KEY},
+                        data={"model_id": STT_MODEL, "tag_audio_events": "false"},
+                        files={"file": (f"utterance.{ext}", audio, mime)})
+    r.raise_for_status()
+    d = r.json()
+    code = (d.get("language_code") or "").lower()
+    print("stt language:", code, d.get("language_probability"))
+    return (d.get("text") or "").strip(), ISO3.get(code, code if len(code) == 2 else "")
+
+
+tts_lock = asyncio.Lock()  # one sentence at a time, in order: css-tts finishes whatever it was sent, even for a cancelled turn
+
+
+async def to_dialect(text: str, d: str) -> str | None:
+    """None = say it in Standard German: the translation failed, took too long or changed a fact."""
+    fixed = dialect.spec(d)["phrases"]  # the legal notice must not depend on a model, and the fillers save a request each
+    if text in fixed:
+        return fixed[text]
+    try:
+        out = await asyncio.wait_for(llm_text("apertus", "fast", dialect.system(d), dialect.messages(text, d), 250), 4)
+        if not dialect.same_facts(text, out, d):
+            print("dialect dropped: the translation changed a number, a negation or the length")
+            return None
+        return dialect.spell_numbers(dialect.swap_leftovers(out, d), d)
+    except Exception as e:
+        print("dialect failed:", repr(e)[:200])
+        return None
+
+
+def speak(text: str, lang: str, d: str) -> Awaitable[str | None]:
+    """tts with the dialect only in css-tts mode, so stand-ins of tts(text, lang) in the tests keep working."""
+    return tts(text, lang, d) if TTS == "css-tts" else tts(text, lang)
+
+
+async def tts(text: str, lang: str = "", d: str = "be") -> str | None:
+    if TTS == "css-tts":
+        return await tts_css(text, lang, d)
+    body = {"text": text, "model_id": TTS_MODEL, "voice_settings": {"speed": TTS_SPEED}}
+    if lang in ("de", "fr", "it", "en"):
+        body["language_code"] = lang
+    try:
+        r = await http.post(f"https://api.elevenlabs.io/v1/text-to-speech/{ELEVEN_VOICE}",
+                            params={"output_format": "mp3_44100_64"}, headers={"xi-api-key": ELEVEN_KEY}, json=body)
+        r.raise_for_status()
+        return base64.b64encode(r.content).decode()
+    except Exception as e:  # captions still work without audio
+        print("TTS failed:", repr(e)[:200])
+        return None
+
+
+async def tts_css(text: str, lang: str, d: str) -> str | None:
+    if (lang or guess_lang(text)) != "de":
+        return None  # shortcut: captions only, css-tts would say German numbers in fr/it/en; lift when it speaks them
+    try:
+        spoken = await to_dialect(text, d)
+        async with tts_lock:
+            # "dialect" decides how css-tts says numbers. No seed: it then writes no answer to its disk cache.
+            r = await http.post(f"{TTS_URL}/speak", json={"text": dialect.for_voice(spoken) if spoken else text,
+                                                         "dialect": bool(spoken), "stream": False})
+        r.raise_for_status()
+        return base64.b64encode(r.content).decode()
+    except Exception as e:  # captions still work without audio
+        print("TTS failed:", repr(e)[:200])
+        return None
+
+
+# The instant layer must never promise a lookup or invite personal data (it runs before any check).
+RISKY_ACK = re.compile(r"versichertennummer|nummer|numéro|number|nachschau|look.?up|vérifi|empfehl|recommand|recommend|passende"
+                       r"|bild|grafik|screen|picture|image|nur sprechen", re.I)
+SAFE_ACK = {"de": "Moment, da muss ich kurz überlegen.", "fr": "Un instant, je réfléchis.",
+            "en": "Let me think for a second.", "it": "Un attimo, ci penso."}
+
+
+# Natural "I am thinking" phrases, used when the small model repeats itself.
+THINKING = {
+    "de": ["Moment, da muss ich kurz überlegen.", "Hm, lassen Sie mich kurz nachdenken.", "Okay, einen Augenblick.",
+           "Gute Frage, ich überlege kurz.", "Mhm, eine Sekunde.", "Da muss ich kurz nachdenken."],
+    "fr": ["Un instant, je réfléchis.", "Voyons, laissez-moi réfléchir.", "D'accord, une seconde.",
+           "Bonne question, je réfléchis un instant.", "Hm, un petit moment."],
+    "en": ["Let me think for a second.", "Hm, give me a moment.", "Okay, one second.",
+           "Good question, let me think.", "Right, just a moment."],
+    "it": ["Un attimo, ci penso.", "Vediamo, mi lasci pensare.", "D'accordo, un secondo.",
+           "Bella domanda, ci penso un attimo."],
+}
+
+
+GERMAN = re.compile(r"\b(ich|muss|kurz|lassen|sie|und|augenblick|frage|überlege\w*|nachdenken)\b", re.I)
+
+
+def guess_lang(text: str) -> str:
+    if re.search(r"\b(je|vous|une|les|pas|est-ce|facture|combien|reste)\b", text, re.I):
+        return "fr"
+    if re.search(r"\b(della|che|sono|quanto|franchigia|fattura|franchi|posso)\b", text, re.I):
+        return "it"
+    if re.search(r"\b(the|my|you|what|how|bill)\b", text, re.I):
+        return "en"
+    return "de"
+
+
+# not "ich bin Lea": a customer with that name asks about her own bill
+SAMPLE_REF = re.compile(r"musterrechnung|beispielrechnung|sample bill|facture (type|exemple|modèle)|fattura (di esempio|d'esempio|modello)"
+                        r"|(?<!bin )(?<!ist )(?<!tochter )(?<!kind )(?<!fille )(?<!figlia )(?<!daughter )(?<!heisst )(?<!heisse )(?<!heiße )(?<!name ist )(?<!suis )(?<!appelle )(?<!i'm )(?<!i am )(?<!name is )"
+                        r"(?<!sono )(?<!chiamo )\bl[eé]as?\b", re.I)
+SAMPLE_ASK = re.compile(r"rechnung|zahl|übernimm|wie ?viel|factur|pa[iy]|combien|fattur|paga|quanto|bill|cover|how much", re.I)
+NEXT_BILL = re.compile(r"\b(danach|später|noch eine|weitere|zweite|nächste rechnung|ensuite|après|encore une|autre|deuxième|prochaine facture"
+                       r"|dopo|poi|ancora una|altra|seconda|prossima fattura|then|later|after|another|second|next bill)\b", re.I)
+
+
+def sample_plan(plan: dict, text: str) -> dict:
+    """Lea's synthetic bill: 1200, franchise 2500, nothing used. A bill or franchise named in this turn replaces that amount."""
+    named = spoken_numbers(text)
+    franchise = plan["franchise"] if plan["franchise"] in named else 2500.0
+    bill = plan["bill"] if plan["bill"] in named else 1200.0
+    plan = {**plan, "bill": bill, "franchise": franchise, "franchise_used": 0.0 if bill == 1200 else None, "copay_used": 0.0, "child": False}
+    if bill in named and bill != 1200 and NEXT_BILL.search(text):  # a further bill comes on top of the sample bill
+        first = calculate(1200.0, franchise)
+        plan.update(franchise_used=first["franchise_used_after"], copay_used=first["copay_used_after"])
+    return plan
+
+
+TOPIC = re.compile(r"franchise|selbstbehalt|quote-part|aliquota|deductible|co-?pay|rechnung|facture|fattura|bill|zahl|pay|kost|co[uû]t|cost|versicher|assur|insur|pr[aä]mie|prime|premium", re.I)
+# "ab wann" alone is no comparison: "ab wann zahlt man in der Schwangerschaft keine Franchise?"
+COMPARE = re.compile(r"(ab wann|ab welche|ab wie ?viel|bei wie ?viel)[^.!?]{0,80}(besser|sinn|spar|rechnet|welche (franchise|option|variante|stufe))"
+                     r"|lohnt|rentier|g[uü]e?nstig|effizient|am besten|break.?even|vergleich"
+                     r"|cheap|efficient|worth|pays? off|compar|avantageu|rentable|conviene", re.I)
+COMPARE_SUBJECT = re.compile(r"franchise|franchigia|deductible|option|variante|stufe|modell|level", re.I)
+OTHER_TOPIC = re.compile(r"selbstbehalt|quote-part|co-?pay|rechnung|facture|bill|spital|h[oô]pital|hospital", re.I)
+VISUAL_ASK = re.compile(r"grafik|graphik|diagramm|chart|graph|visual|bild|zeig|aufzeichn|darstell|show me|picture|montre|sch[eé]ma|mostra|grafico", re.I)
+LANG_NAME = {"de": "German (Standard German)", "fr": "French", "it": "Italian", "en": "English"}
+SENT_END = re.compile(r"(?<=[.!?…])\s+")
+
+
+# ---------------------------------------------------------------- one conversation
+class Engine(Protocol):
+    """What ws_endpoint calls. Two implementations: Session below (legacy: 8B phrase + 70B answer in Standard German,
+    ElevenLabs voice) and bridge.HarnessEngine (css_harness + dialect voice, written by worker C).
+    An engine sends its messages with the `send(**msg)` it was given. See docs/protocol.md."""
+
+    async def start(self) -> None: ...  # after config: warm models/gateway, send `fillers`
+    async def on_transcript(self, turn: int, text: str, lang: str, final: bool) -> None: ...
+    async def on_commit(self, turn: int) -> None: ...  # the last speculative transcript is final
+    async def on_resume(self, turn: int) -> None: ...  # the caller spoke again after a snapshot
+    async def on_text(self, turn: int, text: str) -> None: ...  # typed question (DEV sheet, tests)
+    async def on_interrupt(self, msg: dict) -> None: ...
+    async def reset(self) -> None: ...
+    async def close(self) -> None: ...
+
+
+class Session:
+    """The legacy engine. Speculative snapshots (`final: false`) are only stored; nothing runs before commit."""
+    name = "legacy"
+    sends_transcript = True  # run_turn sends the redacted transcript itself
+    dialect = "be"  # set by make_engine; only the css-tts voice uses it
+
+    def __init__(self, send):
+        """send: an async `send(**msg)`, or (older tests) a WebSocket-like object with `send_text`."""
+        if hasattr(send, "send_text"):
+            self.ws, ws_lock = send, asyncio.Lock()
+
+            async def send(**msg) -> None:
+                async with ws_lock:
+                    await self.ws.send_text(json.dumps(msg, ensure_ascii=False))
+        self._send: Callable[..., Awaitable[None]] = send
+        self.mode = "claude" if claude else "apertus"
+        self.history: list[dict] = []
+        self.task: asyncio.Task | None = None
+        self.lang = ""
+        self.turn_index: dict[int, int] = {}  # client turn number -> index of its assistant entry in history
+        self.last_action = ""
+        self.acks: list[str] = []  # instant phrases already said, so they are not repeated
+        self.removed = False  # the last turn contained a personal number, which was removed
+        self.cut: dict | None = None  # set when the customer cut the last answer off; used once by the next answer
+        self.snapshot: tuple[int, str, str] | None = None  # (turn, text, lang) of the last speculative transcript
+
+    # ---- engine interface (see Engine)
+    async def start(self) -> None:
+        pass  # no dialect fillers: this engine speaks Standard German and has its own instant phrase
+
+    async def on_transcript(self, turn: int, text: str, lang: str, final: bool) -> None:
+        if not final:
+            self.snapshot = (turn, text, lang)
+            return
+        self.snapshot = None
+        await self.cancel()
+        self.task = asyncio.create_task(self.run_turn(turn, text, lang))
+
+    async def on_commit(self, turn: int) -> None:
+        snap, self.snapshot = self.snapshot, None
+        if snap and snap[0] == turn:
+            await self.cancel()
+            self.task = asyncio.create_task(self.run_turn(turn, snap[1], snap[2]))
+        else:  # no snapshot of this turn (it was empty or superseded): nothing to answer
+            await self.send(type="done", turn=turn)
+
+    async def on_resume(self, turn: int) -> None:
+        if self.snapshot and self.snapshot[0] == turn:
+            self.snapshot = None
+
+    async def on_text(self, turn: int, text: str) -> None:
+        self.snapshot = None
+        await self.cancel()
+        self.task = asyncio.create_task(self.run_turn(turn, text, None))
+
+    async def on_interrupt(self, msg: dict) -> None:
+        await self.cancel()
+        self.note_interrupt(msg)
+
+    async def reset(self) -> None:
+        await self.cancel()
+        self.history, self.lang, self.turn_index, self.cut, self.acks, self.removed, self.last_action = [], "", {}, None, [], False, ""
+        self.snapshot = None
+
+    async def close(self) -> None:
+        await self.cancel()
+
+    def note_interrupt(self, msg: dict) -> None:
+        """The phone reports which words had been played when the customer cut in.
+        Everything after that point counts as never said: history keeps only the heard part."""
+        turn = msg.get("turn")
+        if not isinstance(turn, int) or turn not in self.turn_index or "heard" not in msg:
+            return
+        entry = self.history[self.turn_index[turn]]
+        full_words = entry["content"].split()
+        heard_words = str(msg.get("heard") or "").split()[: len(full_words)]
+        unheard = " ".join(full_words[len(heard_words):])
+        if not unheard:
+            return  # the whole answer had been played
+        heard = " ".join(heard_words)
+        entry["content"] = (heard + " …") if heard else "(interrupted before answering)"
+        self.cut = {"heard": heard, "unheard": unheard, "ms": int(msg.get("spoken_ms") or 0)}
+        print(f"[turn {turn}] cut after {self.cut['ms']} ms, heard {len(heard_words)} of {len(full_words)} words")
+
+    async def send(self, **msg) -> None:
+        await self._send(**msg)
+
+    async def cancel(self) -> None:
+        t, self.task = self.task, None
+        if t and not t.done():
+            t.cancel()
+            try:
+                await t
+            except BaseException:
+                pass
+
+    def convo(self, user_text: str) -> list[dict]:
+        return [*self.history[-12:], {"role": "user", "content": user_text}]
+
+    # ---- layer 1: instant, kind
+    async def fast_layer(self, turn: int, text: str, out: dict) -> None:
+        if self.removed:  # fixed words, not the model's: say at once that the number was not wanted
+            said = NOTICE.get(self.lang, NOTICE["de"])[1]
+            await self.say_fast(turn, said, out)
+            return
+        try:
+            lang_hint = f" Reply in {LANG_NAME.get(self.lang, 'the language of the customer')} only."
+            if self.acks:  # a person does not say the same filler twice in a row
+                lang_hint += " You already used these phrases, say something different: " + " / ".join(self.acks[-4:])
+            said = await llm_text(self.mode, "fast", FAST_SYSTEM + lang_hint, self.convo(text), 80)
+            said = said.strip().strip('"').split("\n")[0][:240]
+        except Exception as e:
+            print("fast layer failed:", repr(e)[:200])
+            said = ""
+        pool = THINKING.get(self.lang or guess_lang(text), THINKING["de"])
+        used = {a.lower() for a in self.acks}
+        fresh = next((p for p in pool if p.lower() not in used), pool[len(self.acks) % len(pool)])
+        if said and (RISKY_ACK.search(said) or len(said) > 160):
+            said = fresh
+        about_topic = bool(TOPIC.search(text) or re.search(r"\d", text)) or len(text.split()) > 8  # "200 sind noch offen" too
+        if said and about_topic and (len(said.split()) > 10 or re.search(r"[0-9]", said)):
+            # the instant voice started answering: keep only its thinking phrase, facts are the deep layer's job
+            first = SENT_END.split(said)[0].strip()
+            said = first if len(first.split()) <= 10 and not re.search(r"[0-9]", first) else fresh
+        if said and self.lang in ("fr", "it", "en") and GERMAN.search(said):
+            said = fresh  # the small model falls back to the German of its examples
+        if said and len(said.split()) <= 9 and said.lower() in used:
+            said = fresh  # small models repeat their favourite filler: take the next unused one instead
+        if said:
+            self.acks.append(said)
+            await self.say_fast(turn, said, out)
+
+    async def say_fast(self, turn: int, said: str, out: dict) -> None:
+        """The instant phrase, unless the answer is already speaking (the deep layer no longer waits for it)."""
+        audio = await speak(said, self.lang, self.dialect)
+        if out.get("deep_spoken"):
+            return  # too late: a thinking phrase after the first answer sentence would sound wrong
+        out["fast"] = said
+        await self.send(type="say", turn=turn, layer="fast", seq=0, text=said, mime=MIME, audio=audio)
+
+    @staticmethod
+    async def before_deep_say(out: dict, fast_task: asyncio.Task | None) -> None:
+        """Before the first answer sentence: give an instant phrase that is almost ready 0.3 s, then close the door."""
+        if not out.get("deep_spoken") and fast_task and not fast_task.done():
+            await asyncio.wait({fast_task}, timeout=0.3)
+        out["deep_spoken"] = True
+
+    async def say_fixed(self, turn: int, sentences: list[str], lang: str, out: dict, fast_task: asyncio.Task | None = None) -> None:
+        """Speak finished sentences, no model involved: for what must be exactly right."""
+        self.cut = None
+        audio = [asyncio.create_task(speak(s, lang, self.dialect)) for s in sentences]
+        try:
+            for seq, (sentence, task) in enumerate(zip(sentences, audio), 1):
+                voice = await task
+                await self.before_deep_say(out, fast_task)
+                out["deep"] = (out.get("deep", "") + " " + sentence).strip()
+                await self.send(type="say", turn=turn, layer="deep", seq=seq, text=sentence, mime=MIME, audio=voice)
+        finally:
+            for task in audio:
+                task.cancel()
+
+    async def alarm(self, text: str) -> tuple[str, list[str]] | None:
+        """-> (language, sentences) in an emergency. The small model checks every turn, the large one confirms an alarm;
+        the keywords in replies.emergency() catch what the small model misses and decide alone when the models do not answer."""
+        seen = hit = emergency(text, self.lang)
+        lang = hit[0] if hit else self.lang if self.lang in LANGS else "de"
+        for tier, seconds in (("fast", 1.5), ("deep", 3)):
+            try:
+                label = await asyncio.wait_for(
+                    llm_text(self.mode, tier, ALARM_SYSTEM, [{"role": "user", "content": f"Message: {text}\nLabel:"}], 8), seconds)
+            except Exception as e:
+                print("emergency check failed:", repr(e)[:200])
+                return seen
+            kind = "medical" if "EMERG" in label.upper() else "crisis" if "CRISIS" in label.upper() else None
+            if kind:
+                seen = lang, EMERGENCY[kind][lang]
+            elif tier == "deep" or not hit:
+                return None
+        return seen
+
+    # ---- layer 2: research, maths, UI, answer
+    async def deep_layer(self, turn: int, text: str, out: dict, fast_task: asyncio.Task) -> None:
+        t0 = time.time()
+        await self.send(type="status", turn=turn, step="search", text=tr(self.lang)["s_plan"])
+        # Routing uses the small model: measured 9/9 on the probe cases at ~0.4 s (the 70B was no better and slower).
+        # The utterance is wrapped so the small model routes it instead of continuing the conversation.
+        ask = f'Route this customer utterance. Reply with the JSON object only, no other words.\nCustomer: "{text}"'
+        raw_plan = await llm_text(self.mode, "fast", PLAN_SYSTEM, self.convo(ask), 260)
+        plan = parse_json(raw_plan)
+        if not plan:
+            print(f"[turn {turn}] plan unreadable: {raw_plan[:160]!r}")
+        action = str(plan.get("action") or "answer")
+        # Amounts must come from the customer: drop any number that was never said in this conversation.
+        said = said_numbers(" ".join([text, *(h["content"] for h in self.history if h["role"] == "user")]))
+        for key in ("bill", "franchise", "franchise_used", "copay_used"):
+            value = _num(plan.get(key))
+            plan[key] = value if value in said or value == 0 else None
+        if plan["bill"] and plan["bill"] == plan["franchise"] and said.count(plan["bill"]) < 2:
+            plan["franchise"] = None  # one amount was said, the planner used it twice
+        # the synthetic demo bill is always calculated in code, whatever the planner called the question
+        wrong_level = False
+        lea = bool(SAMPLE_REF.search(text)) and (action == "calculate" or action not in ("compare", "recommendation") and bool(SAMPLE_ASK.search(text)))
+        if lea:
+            action, plan = "calculate", sample_plan(plan, text)
+        else:
+            plan = year_so_far(plan, [*(h["content"] for h in self.history if h["role"] == "user"), text])
+            if action == "clarify" and plan["used_up"]:
+                action = "calculate"
+            left = open_part(text)
+            if left is None and plan["franchise_used"]:  # said in an earlier turn and taken for "used" again
+                left = next((x for h in self.history if h["role"] == "user" and (x := open_part(h["content"])) == plan["franchise_used"]), None)
+            if plan["used_up"]:
+                pass  # "die Franchise ist aufgebraucht": nothing of it can be open
+            elif left == 0:
+                plan.update(franchise_used=plan["franchise"] or 0.0, used_up=bool(plan["bill"]))
+            elif left is not None and plan["franchise"] in (None, left):  # "il me reste 50 francs": the split needs no more than that
+                plan.update(franchise=left, rest_only=True)
+            elif left is not None and left < plan["franchise"]:
+                plan["franchise_used"] = plan["franchise"] - left  # the planner takes "200 are still open" for "200 are used"
+            if action in ("clarify", "calculate") and plan["franchise_used"] is None and open_part_unknown(text):
+                action = "clarify"
+            elif (action == "clarify" and plan["bill"] and (plan.get("rest_only") or plan["franchise"] in FRANCHISE_LEVELS) and plan["bill"] != plan["franchise"]
+                  and {plan["bill"], plan["franchise"], left} & spoken_numbers(text)):
+                action = "calculate"  # both amounts were said, one of them just now: nothing is missing
+            # "3,5 Franken", the year 2026: misheard or mixed up, so ask instead of calculating with it
+            wrong_level = (action in ("calculate", "clarify") and plan["franchise"] is not None and plan["franchise"] not in FRANCHISE_LEVELS
+                           and not plan["used_up"] and not plan.get("rest_only"))
+            if wrong_level:
+                action = "clarify"
+        lang = self.lang if self.lang in L10N else (plan.get("lang") if plan.get("lang") in LANGS else "de")
+        self.lang = lang
+        visual_ask = bool(VISUAL_ASK.search(text))
+        if action == "smalltalk" and (len(text.split()) > 8 or TOPIC.search(text) or visual_ask):
+            action = "answer"  # the instant voice said it is thinking: something about the topic must follow
+        # Safety net for the comparison chart: the question compares franchise levels by cost, or the customer
+        # asks to see the comparison that was just discussed.
+        before = self.last_action
+        was_compare = before in ("compare", "recommendation")
+        if action in ("answer", "clarify", "recommendation") and (
+                (COMPARE.search(text) and (COMPARE_SUBJECT.search(text) or was_compare))
+                or (visual_ask and was_compare and len(text.split()) <= 9 and not OTHER_TOPIC.search(text))):
+            action = "compare"
+        self.last_action = action
+        print(f"[turn {turn}] heard {len(text.split())} words")  # never the transcript itself (privacy)
+        print(f"[turn {turn}] plan {plan} -> {action} ({time.time() - t0:.1f}s)")
+        if action == "smalltalk":
+            return
+        t = tr(lang)
+        calc = None
+        cmp = None
+        if action in ("compare", "recommendation"):
+            await self.send(type="status", turn=turn, step="calc", text=t["s_cmp"])
+            named = [x for x in (plan.get("levels") or []) if _num(x) in said] if isinstance(plan.get("levels"), list) else []
+            saving = _num(plan.get("premium_saving"))
+            cmp = compare_franchises(named, saving if saving in said else None)
+            src = source_pills(COMPARE_SOURCES, lang)
+            await self.send(type="ui", turn=turn, replace=True, cards=compare_cards(cmp, lang) + ([src] if src else []))
+        elif action == "calculate" and plan["bill"] and (plan["franchise"] is not None or plan.get("used_up")):
+            await self.send(type="status", turn=turn, step="calc", text=t["s_calc"])
+            calc = calculate(plan["bill"], plan["franchise"] or 0.0, plan["franchise_used"] or 0.0,
+                             plan["copay_used"] or 0.0, bool(plan.get("child")))
+            src = source_pills(CALC_SOURCES, lang)
+            await self.send(type="ui", turn=turn, replace=True, cards=calc_cards(calc, lang) + ([src] if src else []))
+        else:
+            await self.send(type="status", turn=turn, step="search", text=t["s_search"])
+            if action == "calculate":
+                action = "clarify"
+        # No wait for the instant phrase here (it cost 0.3-1.4 s): the 70B starts at once, and before_deep_say keeps the
+        # order (phrase first, or no phrase at all if the answer is faster).
+        if calc or action == "compare":  # a model that retells the result recomputes it or swaps the franchises
+            sentences = calc_sentences(calc, plan, lang, lea, visual_ask) if calc else compare_sentences(cmp, lang)
+            await self.say_fixed(turn, sentences, lang, out, fast_task)
+            print(f"[turn {turn}] deep done in {time.time() - t0:.1f}s")
+            return
+        fixed = None
+        if wrong_level and action == "clarify":
+            fixed = NO_LEVEL[lang]
+        elif action == "clarify" and not visual_ask and open_part_unknown(text):  # asked to ask back, the model calculated anyway, and wrongly
+            fixed = OPEN_PART[lang]
+        elif action == "recommendation" and (COMPARE_SUBJECT.search(text) or was_compare):  # the model said a low franchise means a low premium
+            fixed = compare_sentences(cmp, lang) if before == "recommendation" else no_recommendation(date.today(), lang)
+        if fixed:
+            await self.say_fixed(turn, fixed, lang, out, fast_task)
+            return
+        # The synthetic sample bill is only context when the customer talks about it; otherwise a
+        # model may mistake it for the customer's own bill.
+        about_sample = SAMPLE_REF.search(text) or any(SAMPLE_REF.search(h["content"]) for h in self.history[-6:])
+        dates = " ".join(s for part in deadlines(date.today(), lang).values() for s in part)
+        context = (f"SOURCES:\n{KB_TEXT}\n\n{SAMPLE_BILL if about_sample else ''}\n\n"
+                   f"TODAY (authoritative, computed in code; overrides every date in SOURCES): {dates}\n\n"
+                   f"ACTION: {action}\nANSWER LANGUAGE: {LANG_NAME[lang]} (write everything in this language)\n")
+        speak_system = (PERSONA + "\n" + context +
+                        "\nYou are SPEAKING on the phone. A colleague may already be saying a short thinking phrase to the customer "
+                        "(like 'Moment, da muss ich kurz überlegen.'). Continue directly as if after it: do not greet, do not add a "
+                        "thinking phrase of your own. "
+                        "Give the answer in 2 to 3 short spoken sentences, 50 words at most in total: people listen, they cannot skim. No lists, no markdown, no symbols or abbreviations: "
+                        "write amounts as '370 Franken', percent as 'Prozent'. Always name the source (BAG or CSS) once in passing, for example 'gemäss BAG', phrased in the answer language. "
+                        "End with a short check-back or an offer only if natural. "
+                        f"You MUST speak {LANG_NAME[lang]} only, whatever language the sources are in.\n"
+                        f"YOUR TASK FOR THIS TURN: {ACTION_GUIDE.get(action, ACTION_GUIDE['answer'])}")
+        if cmp:
+            speak_system += ("\nON THE SCREEN NOW: a line chart of the yearly costs for the franchise levels "
+                             + ", ".join(str(f) for f in cmp["levels"]) + ", with the break-even point marked. "
+                             "Refer to it in a few words (for example 'wie Sie auf dem Bild sehen').")
+        elif visual_ask:
+            speak_system += ("\nON THE SCREEN NOW: a small picture that illustrates your answer; the customer asked to see something. "
+                             "Say in a few words that it is on the screen.")
+        cut, self.cut = self.cut, None
+        if cut:  # the customer talked over the previous answer: the unheard part was never said
+            speak_system += (
+                f"\nINTERRUPTION: the customer cut your previous answer off after about {cut['ms'] / 1000:.1f} seconds of speaking. "
+                + (f"The last words they heard were: \"{cut['heard'][-200:]}\". " if cut["heard"] else "They heard nothing of it. ")
+                + f"They did NOT hear the rest, which would have been: \"{cut['unheard'][:500]}\". "
+                "Treat that rest as never said and do not assume the customer knows it. Answer what the customer says now; "
+                "bring the unheard content back only if it still matters. Do not mention the interruption and do not apologise.")
+        # A comparison already has its chart; a clarifying question or a handover needs no picture.
+        # An explicit "show me" always gets a picture.
+        wants_visual = not cmp and (action == "answer" or visual_ask)
+        ui_task = asyncio.create_task(
+            self.ui_cards(turn, text, context, lang, action == "answer", force=visual_ask) if wants_visual else asyncio.sleep(0))
+        await self.send(type="status", turn=turn, step="answer", text=t["s_answer"])
+        queue: asyncio.Queue = asyncio.Queue()
+
+        async def emitter() -> None:
+            seq = 1
+            while (item := await queue.get()) is not None:
+                sentence, audio_task = item
+                audio = await audio_task
+                await self.before_deep_say(out, fast_task)
+                await self.send(type="say", turn=turn, layer="deep", seq=seq, text=sentence, mime=MIME, audio=audio)
+                seq += 1
+
+        emit_task = asyncio.create_task(emitter())
+        try:
+            buf = ""
+            async for tok in llm_stream(self.mode, "deep", speak_system, self.convo(text), 350):
+                buf += tok
+                # cut at the first sentence end that leaves a chunk of at least 20 characters
+                while m := next((x for x in SENT_END.finditer(buf) if x.start() >= 20), None):
+                    sentence, buf = buf[: m.start()].strip(), buf[m.end():]
+                    out["deep"] = (out.get("deep", "") + " " + sentence).strip()
+                    queue.put_nowait((sentence, asyncio.create_task(speak(sentence, lang, self.dialect))))
+            if buf.strip():
+                out["deep"] = (out.get("deep", "") + " " + buf.strip()).strip()
+                queue.put_nowait((buf.strip(), asyncio.create_task(speak(buf.strip(), lang, self.dialect))))
+            queue.put_nowait(None)
+            await emit_task
+            await ui_task
+        finally:
+            emit_task.cancel()
+            ui_task.cancel()
+        print(f"[turn {turn}] deep done in {time.time() - t0:.1f}s")
+
+    async def ui_cards(self, turn: int, text: str, context: str, lang: str, example_ok: bool, force: bool = False) -> None:
+        try:
+            if force:
+                context += "\nThe customer explicitly asked to SEE something: return one visual, do not return an empty list."
+            try:
+                raw = await asyncio.wait_for(
+                    llm_text(self.mode, "deep", UI_SYSTEM + "\n" + context, self.convo(text), 700), 10)
+            except asyncio.TimeoutError:  # large model too slow: let the small one draw the cards
+                raw = await llm_text(self.mode, "fast", UI_SYSTEM + "\n" + context, self.convo(text), 700)
+            spec = parse_json(raw)
+            cards = visual_cards(spec.get("cards"), lang, allow_example=example_ok or force)
+            if not cards and force:  # asked for a picture and the model drew none: the worked example always fits
+                cards = visual_cards([{"type": "example", "title": tr(lang)["ex"], "bill": 1000, "franchise": 300}], lang)
+            if cards:  # the screen shows visuals only; without one it stays empty (the orb)
+                src = source_pills(spec.get("sources"), lang)
+                await self.send(type="ui", turn=turn, replace=True, cards=cards + ([src] if src else []))
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:
+            print("ui cards failed:", repr(e)[:200])
+
+    async def run_turn(self, turn: int, text: str | None, lang: str | None = None, _old_mime: str = "") -> None:
+        """lang None = a typed question (language guessed from the words); "" = STT heard nothing clear."""
+        out: dict = {}
+        try:
+            if lang is not None:
+                self.lang = lang or self.lang
+            else:
+                self.lang = guess_lang(text or "")
+            text = (text or "").strip()
+            if self.lang == "de":
+                text = digits_de(text)
+            if len(text) < 2:
+                await self.send(type="done", turn=turn)
+                return
+            text, self.removed = redact(text, self.lang, self.removed)  # before any model, the screen and the history
+            out["user"] = text
+            await self.send(type="transcript", turn=turn, text=text, lang=self.lang)
+            alarm = await self.alarm(text)
+            # shortcut: the server's clock must run on Swiss time
+            if fixed := alarm or change_reply(text, self.lang, date.today()) or pregnancy_reply(text, self.lang):  # finished sentences, no filler phrase
+                self.lang, sentences = fixed
+                self.last_action = "handover" if alarm else "answer"
+                if self.removed and not alarm:
+                    sentences = [NOTICE[self.lang][1], *sentences]
+                await self.say_fixed(turn, sentences, self.lang, out)
+                await self.send(type="done", turn=turn)
+                return
+            fast_task = asyncio.create_task(self.fast_layer(turn, text, out))
+            try:
+                await asyncio.gather(fast_task, self.deep_layer(turn, text, out, fast_task))
+            finally:
+                fast_task.cancel()
+            await self.send(type="done", turn=turn)
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:
+            print("turn failed:", repr(e)[:400])
+            try:
+                await self.send(type="error", turn=turn, message=(str(e) or repr(e))[:300])
+                await self.send(type="done", turn=turn)
+            except Exception:
+                pass
+        finally:
+            if out.get("user"):
+                said = " ".join(x for x in (out.get("fast"), out.get("deep")) if x) or "(interrupted before answering)"
+                self.history += [{"role": "user", "content": out["user"]}, {"role": "assistant", "content": said}]
+                self.turn_index[turn] = len(self.history) - 1
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    global whisper
+    if STT != "elevenlabs":  # at startup, not at import, so `import main` stays cheap
+        whisper = await asyncio.get_running_loop().run_in_executor(STT_POOL, load_whisper)  # loads and warms up
+    yield
+
+
+app = FastAPI(title="demo-one voice backend", lifespan=lifespan)
+
+
+def stt_name() -> str:  # the page shows it: it starts with "ElevenLabs" only when audio goes to that cloud
+    if STT == "elevenlabs":
+        return f"ElevenLabs {STT_MODEL}"
+    return f"{whisper.name} {LOCAL_STT} (local, {whisper.device})" if whisper else f"{STT_BACKEND} {LOCAL_STT} (not loaded)"
+
+
+@app.get("/api/health")
+async def health() -> dict:
+    return {"status": "ok", "models": MODELS, "claude": bool(claude), "apertus_base": LLM_BASE_URL, "stt": stt_name()}
+
+
+ENGINES = ("legacy", "harness")
+DEFAULT_ENGINE = os.environ.get("ENGINE", "legacy").strip().lower()
+DIALECTS = ("ag", "be", "bs", "gr", "lu", "sg", "vs", "zh")
+DEFAULT_DIALECT = os.environ.get("DIALECT", "be").strip().lower()
+if TTS == "css-tts":
+    for _d in DIALECTS:
+        dialect.check(_d)  # a broken dialect file stops the start instead of failing mid-answer
+# The caller has paused but probably goes on: "und", "aber", "äh", a number at the end ("die Rechnung ist 300 ...").
+GOES_ON = re.compile(r"(\b(und|aber|oder|also|dass|wenn|weil|ob|mit|von|für|plus|äh|ähm|eh|hm|et|mais|ou|euh|e|ma|o|and|but|or|uh|um)|\d|,)\W*$", re.I)
+
+
+def hold_ms(text: str) -> int:
+    """Suggested commit hold after a snapshot's transcript (protocol `endpoint`): short after a finished question,
+    long when the sentence seems to go on. The browser uses 550 ms without it."""
+    t = text.strip()
+    if not t or GOES_ON.search(t):
+        return 900
+    if t.endswith("?") or (t.endswith(".") and len(t.split()) >= 5):
+        return 400
+    return 550
+
+
+def make_engine(name: str, send, mode: str, dialect: str, profile_token: str | None = None):
+    """`harness` is imported only when asked for: bridge.py pulls in css_harness and the dialect voice."""
+    if name == "harness":
+        import bridge  # worker C's module, next to this file
+        return bridge.create_engine(send, {"dialect": dialect, "profile_token": profile_token})
+    s = Session(send)
+    s.mode, s.dialect = mode, dialect
+    return s
+
+
+class Connection:
+    """One WebSocket: speech-to-text, snapshot/commit ordering and the engine switch. The engine does the rest."""
+
+    def __init__(self, ws: WebSocket):
+        self.ws = ws
+        self.lock = asyncio.Lock()
+        self.mode = "claude" if claude else "apertus"
+        self.engine_name = DEFAULT_ENGINE if DEFAULT_ENGINE in ENGINES else "legacy"
+        self.dialect = DEFAULT_DIALECT if DEFAULT_DIALECT in DIALECTS else "be"
+        self.profile_token: str | None = None  # myCSS demo profile, passed to the harness engine
+        self.engine: Engine | None = None
+        self.stt_task: asyncio.Task | None = None  # the newest audio's transcription (snapshot or final)
+        self.stt_turn: int | None = None           # the turn stt_task belongs to
+        self.inc = IncrementalSTT(transcribe, STT_POOL)  # local STT: decode each piece of a turn once
+        self.jobs: set[asyncio.Task] = set()
+
+    async def send(self, **msg) -> None:
+        async with self.lock:
+            await self.ws.send_text(json.dumps(msg, ensure_ascii=False))
+
+    def ready(self) -> dict:
+        tts_name = f"ElevenLabs {TTS_MODEL}" if self.engine_name == "legacy" else "dialect voice (Piper)"
+        if self.engine_name == "legacy" and TTS == "css-tts":
+            tts_name = f"css-tts Qwen3-TTS 1.7B (local, {dialect.spec(self.dialect)['name']})"
+        return dict(type="ready", modes=MODELS, stt=stt_name(), tts=tts_name, mode=self.mode,
+                    engine=self.engine_name, engines=list(ENGINES), dialect=self.dialect)
+
+    async def use_engine(self, name: str, dialect: str) -> None:
+        """Create the engine on first use, or swap it when the engine or the dialect changes."""
+        if self.engine and name == self.engine_name and dialect == self.dialect:
+            return
+        if self.engine and name == self.engine_name and hasattr(self.engine, "set_dialect"):
+            self.dialect = dialect
+            await self.engine.set_dialect(dialect)  # keeps the conversation; sends new fillers
+            return
+        old, self.engine = self.engine, None
+        # a transcription or commit still running belongs to the old engine's turn: drop it, so its text never
+        # reaches the new engine
+        await self.drop_stt()
+        self.inc.drop()
+        for job in list(self.jobs):
+            job.cancel()
+        if old:
+            await old.close()
+        try:
+            self.engine = make_engine(name, self.send, self.mode, dialect, self.profile_token)
+            self.engine_name, self.dialect = name, dialect
+            await self.send(**self.ready())
+            await self.engine.start()
+        except Exception as e:  # e.g. css_harness or the dialect voice missing: say so and use the fallback
+            if name == "legacy":
+                raise
+            print(f"engine {name} failed to start: {e!r:.300}; using legacy")
+            failed, self.engine = self.engine, None
+            if failed is not None:
+                try:
+                    await failed.close()
+                except Exception:
+                    pass
+            await self.send(type="error", turn=None, message=f"Engine {name} nicht verfügbar, Fallback legacy")
+            self.engine = make_engine("legacy", self.send, self.mode, dialect)
+            self.engine_name, self.dialect = "legacy", dialect
+            await self.send(**self.ready())
+            await self.engine.start()
+
+    def spawn(self, coro) -> asyncio.Task:
+        t = asyncio.create_task(coro)
+        self.jobs.add(t)
+        t.add_done_callback(self.jobs.discard)
+        return t
+
+    async def drop_stt(self) -> None:
+        t, self.stt_task = self.stt_task, None
+        if t and not t.done():
+            t.cancel()
+            try:
+                await t
+            except BaseException:
+                pass
+
+    async def transcribe(self, turn: int, data: str, mime: str, final: bool) -> None:
+        try:
+            if final:
+                await self.send(type="status", turn=turn, step="listen", text=tr(getattr(self.engine, "lang", ""))["s_listen"])
+            audio = base64.b64decode(data, validate=True)
+            if stt is _STT_DEFAULT and STT != "elevenlabs" and whisper is not None:
+                text, lang = await self.inc.transcribe(turn, decode_wav(audio), snapshot=not final)
+            else:
+                text, lang = await stt(audio, mime)
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:  # bad base64 or WAV, model failure
+            print("stt failed:", repr(e)[:300])
+            if final:
+                await self.send(type="error", turn=turn, message=(str(e) or repr(e))[:300])
+                await self.send(type="done", turn=turn)
+            return
+        text = text.strip()
+        if (lang or getattr(self.engine, "lang", "")) in ("de", ""):
+            text = digits_de(text)  # number words -> digits, for every engine
+        if text and not getattr(self.engine, "sends_transcript", False):
+            # what the caller said, for the caption; personal numbers removed for the screen (privacy.py)
+            await self.send(type="transcript", turn=turn, text=redact(text, lang or "de", False)[0], lang=lang, final=final)
+        if not final and not getattr(self.engine, "sends_endpoint", False):
+            await self.send(type="endpoint", turn=turn, hold_ms=hold_ms(text))
+        # shielded: a newer snapshot cancels the transcription, never the engine half-way through its bookkeeping
+        await asyncio.shield(self.engine.on_transcript(turn, text, lang, final))
+
+    async def commit(self, turn: int) -> None:
+        pending = self.stt_task
+        if pending and not pending.done() and self.stt_turn == turn:  # another turn's audio does not hold this one
+            try:
+                await asyncio.shield(pending)  # the snapshot's transcript must reach the engine first
+            except asyncio.CancelledError:
+                if pending.cancelled():
+                    return  # superseded by newer audio: that audio decides the turn
+                raise
+            except Exception:
+                pass
+        await self.engine.on_commit(turn)
+
+    async def handle(self, msg: dict) -> None:
+        kind = msg.get("type")
+        if kind == "config":
+            if msg.get("mode") in MODELS and (msg["mode"] != "claude" or claude):
+                self.mode = msg["mode"]
+                if isinstance(self.engine, Session):
+                    self.engine.mode = self.mode
+            if isinstance(msg.get("profile_token"), str):
+                self.profile_token = msg["profile_token"]
+            name = msg.get("engine") if msg.get("engine") in ENGINES else self.engine_name
+            dialect = msg.get("dialect") if msg.get("dialect") in DIALECTS else self.dialect
+            if self.engine and name == self.engine_name and dialect == self.dialect:
+                await self.send(**self.ready())
+            else:
+                await self.use_engine(name, dialect)
+        elif kind == "hello":  # first start: say and show that this is an AI (legal notice)
+            if hasattr(self.engine, "intro_audio"):
+                # dialect engine: the disclosure in the caller's dialect, or the text alone; never Standard German audio
+                audio = await self.engine.intro_audio(INTRO_TEXT + " Wie kann ich Ihnen helfen?")
+            else:
+                key = self.dialect if TTS == "css-tts" else "de"  # css-tts says it in the caller's dialect
+                if key not in _intro_audio or (TTS == "css-tts" and not _intro_audio[key]):  # the local voice may still be loading
+                    _intro_audio[key] = await speak(INTRO_SPOKEN, "de", self.dialect)
+                audio = _intro_audio[key]
+            await self.send(type="intro", text=INTRO_TEXT, audio=audio)
+        elif kind == "client_log":
+            print(time.strftime("%H:%M:%S"), "client:", str(msg.get("message"))[:500])
+        elif kind == "interrupt":  # about the answer that was playing; a running snapshot of the new turn stays
+            await self.engine.on_interrupt(msg)
+        elif kind == "playback":  # the browser started/finished/cut a `say`; engines that track playback use it
+            if hasattr(self.engine, "on_playback"):
+                await self.engine.on_playback(msg)
+        elif kind == "reset":
+            await self.drop_stt()
+            self.inc.drop()
+            await self.engine.reset()
+        elif kind == "audio":
+            await self.drop_stt()  # newer audio of the caller supersedes any transcription still running
+            final = msg.get("final", True) is not False
+            self.stt_turn = int(msg.get("turn", 0))
+            self.stt_task = self.spawn(self.transcribe(self.stt_turn, str(msg.get("data") or ""),
+                                                       msg.get("mime", "audio/wav"), final))
+        elif kind == "commit":
+            self.spawn(self.commit(int(msg.get("turn", 0))))
+        elif kind == "resume":
+            await self.drop_stt()
+            await self.engine.on_resume(int(msg.get("turn", 0)))
+        elif kind == "text":
+            await self.drop_stt()
+            await self.engine.on_text(int(msg.get("turn", 0)), str(msg.get("text") or ""))
+
+    async def close(self) -> None:
+        await self.drop_stt()
+        self.inc.drop()
+        for t in list(self.jobs):
+            t.cancel()
+        if self.engine:
+            await self.engine.close()
+
+
+@app.websocket("/ws")
+async def ws_endpoint(ws: WebSocket) -> None:
+    await ws.accept()
+    c = Connection(ws)
+    await c.use_engine(c.engine_name, c.dialect)  # sends `ready` (and `fillers` from a harness engine)
+    try:
+        while True:
+            await c.handle(json.loads(await ws.receive_text()))
+    except (WebSocketDisconnect, RuntimeError):
+        pass
+    finally:
+        await c.close()
+
+
+@app.middleware("http")
+async def fresh_index(request, call_next):
+    """Pages and scripts are never cached, so a phone always gets the current build after a rebuild
+    (the myCSS site names its scripts without a content hash: css-voicebot.js, main.js)."""
+    response = await call_next(request)
+    path = request.url.path
+    if path.endswith(("/", ".html", ".js", ".json")):
+        response.headers["Cache-Control"] = "no-store"
+    elif not path.startswith("/api/"):
+        # Stable names (styles.css, the speech detector's model and runtime): ask again each time.
+        response.headers.setdefault("Cache-Control", "no-cache")
+    return response
+
+
+# The page: the myCSS voice agent <css-voicebot> (src/mycss-mock, built with `npm run build` there),
+# else the older demo-one frontend. FRONTEND=demo-one picks the older one even when both are built.
+_MYCSS_SITE = HERE.parents[1] / "src" / "mycss-mock" / "dist" / "site"
+_DEMO_ONE = (HERE.parent / "frontend" / "dist" / "frontend" / "browser", HERE.parent / "frontend" / "www")
+_FRONTENDS = _DEMO_ONE if os.environ.get("FRONTEND", "").strip().lower() == "demo-one" else (_MYCSS_SITE, *_DEMO_ONE)
+for cand in _FRONTENDS:
+    if (cand / "index.html").exists():
+        app.mount("/", StaticFiles(directory=str(cand), html=True), name="frontend")
+        break

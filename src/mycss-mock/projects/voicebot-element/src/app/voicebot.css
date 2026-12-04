@@ -1,15 +1,15 @@
 /*
  * Theming contract of <css-voicebot>. A host page may set any of the public custom
- * properties --css-voicebot-brand, -brand-light, -navy, -background, -font and -orb-size
+ * properties --css-voicebot-brand, -navy, -background, -font, -orb-size and -caption-size
  * on the element or on any ancestor; the defaults follow the CSS look.
  */
 :host {
   /* Internal values: each reads the public property and falls back to the CSS look. */
   --_brand: var(--css-voicebot-brand, #00a4e0);
-  --_brand-light: var(--css-voicebot-brand-light, #3eb3e2);
   --_navy: var(--css-voicebot-navy, #00327d);
   --_background: var(--css-voicebot-background, #ffffff);
-  --_orb-size: var(--css-voicebot-orb-size, clamp(140px, 44vmin, 200px));
+  --_orb-size: var(--css-voicebot-orb-size, clamp(150px, 40vmin, 260px));
+  --_caption-size: var(--css-voicebot-caption-size, clamp(20px, 4.2cqi, 28px));
   --_font: var(
     --css-voicebot-font,
     'Museo Sans',
@@ -24,95 +24,504 @@
     Arial,
     sans-serif
   );
+  /* Fixed parts of the CSS look. */
+  --_blue: #0065aa;
+  --_text-soft: #4d70a4;
+  --_surface: #f2f5f9;
+  --_surface-strong: #e6ebf2;
+  /*
+   * Everything that moves starts slowly, is fastest half-way and arrives slowly: the same
+   * curve as a change of the orb's picture (changeEase in orb/orb-field.ts). This is the
+   * curve of this kind nearest to it (never more than a hundredth away), for browsers
+   * without linear(); the others get the curve itself below.
+   */
+  --_ease: cubic-bezier(0.5, 0, 0.5, 1);
+  /* Layout: where the top bar ends, and the space between the orb and the caption. */
+  --_bar: 88px;
+  --_caption-gap: 36px;
+  --_side: 32px;
 
   display: block;
   box-sizing: border-box;
   width: 100%;
   height: 100%;
-  min-height: 320px;
+  overflow: auto;
   background: var(--_background);
   color: var(--_navy);
   font-family: var(--_font);
-}
-
-.voicebot {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 40px;
-  width: 100%;
-  height: 100%;
-  min-height: inherit;
-  padding: 32px 24px;
-  text-align: center;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
   container-type: inline-size;
 }
 
-.orb {
+/* The curve itself, as its values at every twentieth of the time. */
+@supports (transition-timing-function: linear(0, 1)) {
+  :host {
+    --_ease: linear(
+      0,
+      0.0012,
+      0.0086,
+      0.0266,
+      0.0579,
+      0.1035,
+      0.1631,
+      0.2352,
+      0.3174,
+      0.4069,
+      0.5,
+      0.5931,
+      0.6826,
+      0.7648,
+      0.8369,
+      0.8965,
+      0.9421,
+      0.9734,
+      0.9914,
+      0.9988,
+      1
+    );
+  }
+}
+
+.agent {
   position: relative;
-  flex: none;
-  width: var(--_orb-size);
-  height: var(--_orb-size);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  /* Lower than this the host scrolls. */
+  min-height: 320px;
 }
 
-.orb span {
+/* Read out, not shown. */
+.unseen {
   position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  /* Darker than the logo blue, which is too faint on white for a focus mark. */
+  outline: 2px solid var(--_blue);
+  outline-offset: 2px;
+}
+
+/* Top bar: logo on the left, languages and close on the right */
+.top {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  /* The sides keep clear of a phone's rounded corners and camera when it is held sideways. */
+  padding: calc(env(safe-area-inset-top, 0px) + 48px)
+    max(var(--_side), env(safe-area-inset-right, 0px)) 0
+    max(var(--_side), env(safe-area-inset-left, 0px));
+}
+
+.logo {
+  display: block;
+  flex: none;
+  width: 88px;
+  height: auto;
+  /* The letters touch the edge of the drawing: never clip them. */
+  overflow: visible;
+  fill: var(--_brand);
+}
+
+/* The pen strokes are a mask: where the pen has been, the logo shows. */
+.logo__pen {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 6.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 3;
+  animation: logo-pen 0.5s cubic-bezier(0.45, 0, 0.3, 1) 0.1s both;
+}
+
+/* The second stroke sets off while the first is still on its way: one fluent movement. */
+.logo__pen--second {
+  animation-duration: 0.55s;
+  animation-delay: 0.3s;
+}
+
+/* Starts a little before the path, so the round pen tip is hidden too. */
+@keyframes logo-pen {
+  from {
+    stroke-dashoffset: 1.08;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  animation: fade-in 0.4s var(--_ease) 0.5s both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.lang {
+  display: flex;
+}
+
+.lang__item {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
+  background: transparent;
+  color: var(--_text-soft);
+  font-size: 14px;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition: background-color 0.25s var(--_ease);
 }
 
-.orb__glow {
-  inset: -14%;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--_brand) 26%, transparent) 0%,
-    color-mix(in srgb, var(--_brand) 10%, transparent) 52%,
-    transparent 70%
-  );
+.lang__item:hover {
+  background: var(--_surface);
 }
 
-.orb__core {
-  inset: 0;
-  background:
-    radial-gradient(
-      circle at 68% 76%,
-      color-mix(in srgb, var(--_navy) 78%, transparent) 0%,
-      transparent 58%
-    ),
-    radial-gradient(circle at 30% 24%, var(--_brand-light) 0%, transparent 56%),
-    linear-gradient(145deg, var(--_brand-light) 0%, var(--_brand) 46%, var(--_navy) 100%);
-  box-shadow:
-    0 18px 44px color-mix(in srgb, var(--_brand) 34%, transparent),
-    inset 0 -10px 28px color-mix(in srgb, var(--_navy) 34%, transparent);
+.lang__item--active,
+.lang__item--active:hover {
+  background: var(--_surface-strong);
+  color: var(--_navy);
+  font-weight: 500;
 }
 
-.orb__shine {
-  top: 11%;
-  left: 17%;
-  width: 46%;
-  height: 34%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255, 255, 255, 0.72) 0%,
-    rgba(255, 255, 255, 0) 70%
-  );
-  transform: rotate(-24deg);
+/* Quiet on purpose: it sits in the background, like the language buttons next to it. */
+.close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--_surface);
+  color: var(--_text-soft);
+  cursor: pointer;
+  transition:
+    background-color 0.25s var(--_ease),
+    color 0.25s var(--_ease);
 }
 
-.greeting {
-  margin: 0;
-  max-width: 22em;
-  font-size: clamp(19px, 5.8cqi, 28px);
-  font-weight: 300;
+.close:hover {
+  background: var(--_surface-strong);
+  color: var(--_navy);
+}
+
+.close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+/*
+ * The stage lies behind the two bars and is as tall as the whole screen. Two lines divide
+ * it: one a third of the way down, one in the exact middle. The orb has a place on each.
+ * While the assistant only listens the orb is all there is, and rests in the middle. While
+ * it answers the orb is on the upper line and the captions follow below it. On a low
+ * screen the upper line stays just far enough down to keep the orb clear of the top bar;
+ * the middle line never moves.
+ */
+.stage {
+  grid-area: 1 / 1 / -1 / -1;
+  display: grid;
+  grid-template-rows:
+    minmax(calc(env(safe-area-inset-top, 0px) + var(--_bar) + var(--_orb-size) * 0.62), 2fr)
+    minmax(0, 1fr)
+    50%;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  min-height: 0;
+  /* Presses fall through to whatever is beneath: nothing on the stage is a control. */
+  pointer-events: none;
+}
+
+/*
+ * The orb's box reaches from half an orb above the upper line to half an orb below the
+ * middle one, so it holds both places: the orb draws itself at the top or the bottom of it
+ * (see orb.ts). Not named .orb: the orb's own inner element has that name, and these rules
+ * reach it too.
+ */
+.orb-place {
+  position: relative;
+  grid-area: 2 / 1;
+  width: var(--_orb-size);
+  margin: calc(var(--_orb-size) / -2) 0;
+}
+
+/* Captions: a few words at a time, in the CSS type, where the eye already is. */
+.caption {
+  grid-area: 2 / 1 / -1 / -1;
+  align-self: start;
+  display: grid;
+  justify-items: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 1.3em;
+  margin-top: calc(var(--_orb-size) / 2 + var(--_caption-gap));
+  padding: 0 24px;
+  font-size: var(--_caption-size);
   line-height: 1.3;
-  letter-spacing: 0.005em;
+  text-align: center;
+  text-wrap: balance;
+  transition: translate 0.7s var(--_ease);
 }
 
-.greeting span {
+/* The focus rests here after an answer was pressed; it is no control, so it shows no ring. */
+.caption:focus {
+  outline: none;
+}
+
+/* A figure reaches further down than the orb: the captions move below it. */
+.stage--figure .caption {
+  translate: 0 calc(var(--_orb-size) * 0.42);
+}
+
+/*
+ * New words take the place of the old ones, in the same spot: the old ones are all but
+ * gone before the new ones show, so the two never read as one jumble.
+ */
+.caption__words {
+  grid-area: 1 / 1;
+  margin: 0;
+  animation: caption-in 0.18s var(--_ease) 0.07s both;
+}
+
+.caption__words--out {
+  animation: caption-out 0.09s var(--_ease) both;
+}
+
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.3em);
+  }
+}
+
+@keyframes caption-out {
+  to {
+    opacity: 0;
+    transform: translateY(-0.2em);
+  }
+}
+
+/* Answers to press: quiet pills below the question. The stage lets presses through; these take them. */
+.chips {
+  grid-area: 2 / 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  pointer-events: auto;
+  animation: fade-in 0.3s var(--_ease) both;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--_surface);
+  color: var(--_navy);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color 0.25s var(--_ease);
+}
+
+.chip:hover {
+  background: var(--_surface-strong);
+}
+
+/* Bottom bar: the microphone's mute button, in the right corner below the close button */
+.bottom {
+  position: relative;
+  z-index: 1;
+  grid-area: 3 / 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 0 max(var(--_side), env(safe-area-inset-right, 0px))
+    calc(env(safe-area-inset-bottom, 0px) + 32px) max(var(--_side), env(safe-area-inset-left, 0px));
+  animation: fade-in 0.4s var(--_ease) 0.5s both;
+}
+
+/* Where the answer comes from: one small line, bottom left. */
+.sources {
+  flex: 1;
+  min-width: 0;
+  margin: 0 0 14px;
+  color: var(--_text-soft);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.sources span {
   display: block;
 }
 
-.greeting__question {
-  font-weight: 500;
+.mute {
+  --_mute-background: var(--_surface);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--_mute-background);
+  color: var(--_navy);
+  cursor: pointer;
+  transition:
+    background-color 0.25s var(--_ease),
+    color 0.25s var(--_ease);
+}
+
+.mute:hover {
+  --_mute-background: var(--_surface-strong);
+}
+
+/* Muted: filled, with the microphone crossed out. */
+.mute--on,
+.mute--on:hover {
+  --_mute-background: var(--_navy);
+  color: #ffffff;
+}
+
+.mute svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A gap in the button's own colour, so the line reads as crossing the microphone out. */
+.mute .mute__gap {
+  stroke: var(--_mute-background);
+  stroke-width: 5;
+}
+
+/* Narrow hosts, such as the app or a phone browser */
+@container (max-width: 640px) {
+  .agent {
+    --_bar: 60px;
+    --_caption-gap: 28px;
+    --_side: 16px;
+  }
+
+  .top {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 20px);
+  }
+
+  .logo {
+    width: 64px;
+  }
+
+  .tools {
+    gap: 8px;
+  }
+
+  /* The visible circle stays small; the area that takes a tap is 44 px. */
+  .close {
+    position: relative;
+  }
+
+  .close::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+  }
+
+  .lang__item {
+    width: 36px;
+    height: 36px;
+  }
+
+  .bottom {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+  }
+}
+
+/* Short screens, such as a phone held sideways */
+@media (max-height: 520px) {
+  :host {
+    --_orb-size: var(--css-voicebot-orb-size, 110px);
+    --_caption-size: var(--css-voicebot-caption-size, 20px);
+  }
+
+  .agent {
+    --_bar: 56px;
+    --_caption-gap: 14px;
+  }
+
+  .top {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 16px);
+  }
+
+  .bottom {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  }
+
+  .mute {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* No intro and no motion for visitors who asked for less of it. */
+@media (prefers-reduced-motion: reduce) {
+  .logo__pen,
+  .tools,
+  .bottom,
+  .chips,
+  .caption__words,
+  .caption__words--out {
+    animation: none;
+  }
+
+  .lang__item,
+  .close,
+  .mute,
+  .chip,
+  .caption {
+    transition: none;
+  }
 }

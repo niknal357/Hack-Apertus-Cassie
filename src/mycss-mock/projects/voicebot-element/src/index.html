@@ -1,34 +1,52 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
   <head>
     <meta charset="utf-8" />
-    <title>css-voicebot element</title>
+    <title>CSS voice agent · Design mockup</title>
     <base href="./" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="icon" href="data:," />
-    <style>
-      html,
-      body {
-        height: 100%;
-        margin: 0;
-      }
-      css-voicebot {
-        display: block;
-        height: 100%;
-      }
-    </style>
+    <link rel="icon" type="image/svg+xml" href="brand/css-logo.svg" />
   </head>
   <body>
-    <!-- Standalone test page for the custom element. -->
-    <css-voicebot locale="en"></css-voicebot>
+    <!--
+      The voice agent page. It is its own page, so a site can add it under any path
+      (here: /web/voice-agent/). The whole screen is the <css-voicebot> element.
+    -->
+    <css-voicebot locale="de" live="auto"></css-voicebot>
     <script>
-      // ?lang=de|fr|it|en sets the element's locale attribute.
-      const lang = new URLSearchParams(location.search).get('lang');
-      if (lang) {
-        document.querySelector('css-voicebot').setAttribute('locale', lang);
-        document.documentElement.lang = lang.slice(0, 2);
+      // ?lang=de|fr|it|en picks the language; the page keeps it in the address.
+      const LOCALES = ['de', 'fr', 'it', 'en'];
+      const agent = document.querySelector('css-voicebot');
+      const pick = (value) =>
+        LOCALES.find((item) => item === (value ?? '').slice(0, 2).toLowerCase());
+      let locale =
+        pick(new URLSearchParams(location.search).get('lang')) ?? pick(navigator.language) ?? 'de';
+
+      function show(next) {
+        locale = next;
+        agent.setAttribute('locale', locale);
+        document.documentElement.lang = locale;
+        const address = new URL(location.href);
+        address.searchParams.set('lang', locale);
+        history.replaceState(null, '', address);
       }
+
+      show(locale);
+      // For demonstrations: ?demo=bill plays an example story (see the figure gallery),
+      // and ?figure={...} shows one cue.
+      const query = new URLSearchParams(location.search);
+      if (query.get('demo')) agent.setAttribute('demo', query.get('demo'));
+      if (query.get('figure')) agent.setAttribute('figure', query.get('figure'));
+      // Then the figures are the show: the spoken welcome stays away.
+      if (query.get('demo') || query.get('figure') || query.get('welcome') === 'off')
+        agent.setAttribute('welcome', 'off');
+      // A demonstration of figures does not talk for real.
+      if (query.get('demo') || query.get('figure')) agent.setAttribute('live', 'off');
+      agent.addEventListener('voicebot-locale', (event) => show(event.detail));
+      // Closing leaves the agent and returns to the page above it. The agent's own entry in
+      // the history is replaced, so "back" does not open it again.
+      agent.addEventListener('voicebot-close', () => location.replace(`../?lang=${locale}`));
     </script>
   </body>
 </html>

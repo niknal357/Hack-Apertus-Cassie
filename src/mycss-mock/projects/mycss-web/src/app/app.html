@@ -1,6 +1,5 @@
 <div class="page">
   <header class="header">
-    <p class="badge">{{ t().mockBadge }}</p>
     <img class="logo" src="brand/css-logo.svg" alt="CSS" width="88" height="37" />
 
     <nav class="lang lang--desktop" aria-label="Sprache / Langue / Lingua / Language">
@@ -76,7 +75,7 @@
       }}</a>
       <a href="https://www.css.ch/" rel="noopener">{{ t().cookiePolicy }}</a>
     </nav>
-    <p class="footer__note">{{ t().mockNotice }}</p>
+    <span></span>
     <button type="button" class="assistance" aria-haspopup="dialog" (click)="openHelp()">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path
@@ -88,7 +87,15 @@
   </footer>
 </div>
 
-<dialog #helpDialog class="help" aria-labelledby="help-title" (click)="closeOnBackdrop($event)">
+<dialog
+  #helpDialog
+  class="help"
+  [class.help--agent]="agentOpen()"
+  [attr.aria-labelledby]="agentOpen() ? null : 'help-title'"
+  [attr.aria-label]="agentOpen() ? t().assistantTitle : null"
+  (click)="closeOnBackdrop($event)"
+  (close)="helpClosed()"
+>
   <div class="help__card">
     <h2 id="help-title" class="help__title">{{ t().webHelpTitle }}</h2>
 
@@ -115,8 +122,11 @@
       </svg>
     </a>
 
-    <!-- The one addition of this prototype. -->
-    <button type="button" class="help__row" (click)="openAssistant()">
+    <!--
+      The one addition of this prototype. The link leads to the voice agent's own page; a
+      plain click opens the agent right here instead (see openAgent).
+    -->
+    <a class="help__row" [href]="'voice-agent/?lang=' + locale()" (click)="openAgent($event)">
       <span class="help__text">
         <span class="help__name">{{ t().assistantTitle }}</span>
         <span class="help__detail">{{ t().assistantHint }}</span>
@@ -124,27 +134,23 @@
       <svg class="help__chevron" viewBox="0 0 16 16" aria-hidden="true">
         <path d="M6 3.5l4.500 4.500L6 12.5" />
       </svg>
-    </button>
+    </a>
   </div>
-</dialog>
-
-<dialog
-  #assistantDialog
-  class="assistant"
-  [attr.aria-label]="t().assistantTitle"
-  (click)="closeOnBackdrop($event)"
->
-  <div class="assistant__panel">
-    <button
-      type="button"
-      class="assistant__close"
-      [attr.aria-label]="t().close"
-      (click)="closeAssistant()"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
-    </button>
-    <css-voicebot [attr.locale]="locale()"></css-voicebot>
-  </div>
+  <!--
+    The voice agent, full screen. It lives in the dialog, so the keyboard stays inside it
+    and Escape closes it. The element brings its own logo, languages and buttons.
+  -->
+  @if (agentOpen()) {
+    <css-voicebot
+      class="agent"
+      live="auto"
+      [attr.locale]="locale()"
+      (voicebot-close)="closeAgent()"
+      (voicebot-locale)="setLocale($any($event).detail)"
+    ></css-voicebot>
+  }
+  <!-- Inside the dialog, so it also covers the dialog itself. -->
+  <div #bubble class="bubble" aria-hidden="true"></div>
 </dialog>
 
 <p class="notice" role="status" [class.notice--visible]="noticeVisible()">
