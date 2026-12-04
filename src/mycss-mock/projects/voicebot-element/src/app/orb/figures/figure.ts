@@ -70,6 +70,8 @@ export function keepTogether(text: string): string {
     text
       .replace(/\b(CHF|Fr\.) (?=[\d’'.,-])/g, '$1\u00a0')
       .replace(/(\d) %/g, '$1\u00a0%')
+      // A number stays with its word: "30. November", "1er janvier", "3 Monate".
+      .replace(/\b(\d{1,2}(?:\.|er|°)?) (?=\p{L})/gu, '$1\u00a0')
       // French spacing: no line break inside « … » or before : ; ? !
       .replace(/« /g, '«\u202f')
       .replace(/ ([»:;?!])/g, '\u202f$1')
