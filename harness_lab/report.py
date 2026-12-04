@@ -151,13 +151,32 @@ def render(results: list[dict[str, Any]], meta: dict[str, Any], summary: dict[st
             f"{sm['llm_errors']}, replay misses {sm['replay_miss']}.</p>"
             f"<p class='mut'>Playback times are simulated (scaled by speed); harness and LLM times are real. "
             f"'est. first audio' adds the translator/TTS latency model to the measured final→first Say.</p>")
+    child = _child_block(sm.get("child"))
     by_check = "".join(f"<tr><td>{_esc(k)}</td><td>{v}</td></tr>" for k, v in sorted(sm["failures_by_check"].items(),
                                                                               key=lambda x: -x[1]))
     return (f"<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width'>"
             f"<title>Harness lab report</title><style>{CSS}</style></head><body><h1>Harness lab report</h1>{head}"
-            f"<h2>Failures by check</h2><table>{by_check}</table>"
+            f"{child}<h2>Failures by check</h2><table>{by_check}</table>"
             f"<h2>Sessions</h2><table><tr><th>scenario</th><th>split</th><th>result</th><th>hard</th><th>failures</th>"
             f"<th>final→first Say ms</th></tr>{''.join(rows)}</table><h2>Timelines</h2>{''.join(sessions)}</body></html>")
+
+
+def _child_block(c: dict[str, Any] | None) -> str:
+    if not c:
+        return ""
+    names = [("detection_recall", "child turns detected"), ("no_false_alarm", "adult turns without child handling"),
+             ("child_amounts", "child-rule amounts right"), ("adult_amounts", "adult-rule amounts right"),
+             ("kids_line_named", "Kids Line named when about a child"),
+             ("kids_line_not_named", "Kids Line absent for adults")]
+    rows = "".join(f"<tr><td>{_esc(label)}</td><td>{c[k]['ok']}/{c[k]['n']}</td></tr>" for k, label in names if c[k]["n"])
+    lists = "".join(f"<tr><td>{_esc(k)}</td><td>{_esc(', '.join(c[k]) or '-')}</td></tr>" for k in
+                    ("missed", "false_alarms", "wrong_child_amounts", "wrong_adult_amounts", "kids_line_missing",
+                     "kids_line_wrongly"))
+    oq = "".join(f"<tr><td>{_esc(x['turn'])}</td><td>{_esc(x['behaviour'])}</td><td>{_esc('; '.join(x['child_signals']) or 'none')}"
+                 f"</td></tr>" for x in c["open_question"])
+    return (f"<h2>Child detection ({c['turns']} turns)</h2><table>{rows}</table><table>{lists}</table>"
+            + (f"<h2>Open legal question (recorded, not scored)</h2><table><tr><th>turn</th><th>behaviour</th>"
+               f"<th>child signals</th></tr>{oq}</table>" if oq else ""))
 
 
 def write(path: Path, results: list[dict[str, Any]], meta: dict[str, Any], summary: dict[str, Any]) -> None:

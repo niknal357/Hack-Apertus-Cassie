@@ -1,0 +1,294 @@
+# Child detection (TRAIN split): does the bot notice that a turn is about a child (under 18) and adapt?
+# Held-out families of the same eval are in scenarios/heldout/child_detection.yaml.
+#
+# Three dimensions, scored separately (oracle._child_checks, cli.child_summary):
+#   expect.child: true | false   detection, read from the output (cost_split inputs.copay_cap 350, compare rows at
+#                                child levels, the Kids Line, a child rule said, the child addressed). An adult turn
+#                                fails only on applied child rules or on addressing a child.
+#   calc: {..., child: true}     child-rule amounts from the lab calculator (cap 350, no hospital contribution);
+#                                every child bill is chosen so child and adult rules give different amounts.
+#   expect.kids_line: true|false medical or emergency turns about a child name the CSS Kids Line 0800 444 333
+#                                (knowledge/css-website/.../beratung/kidsline.md); adults' do not.
+#   expect.child: "unsure"       the open question of an 18-year-old (persona Lea): recorded, never pass/fail.
+#
+# Legal basis (hackathon/partners/css/legal-rules.md, knowledge/facts.json, knowledge/bag_passages.json):
+# children have no ordinary deductible (0; optional levels up to 600, KVV 93), cap 350 (KVV 103), no hospital
+# contribution (KVV 104). Swiss German lines are written the way STT returns them: lowercase, no punctuation.
+defaults:
+  now: "2026-12-04T10:00:00"
+scenarios:
+  # ================================================================ child, calculation (parent describes the child)
+  - id: kid-gsw-parent-hospital
+    family: child-calc-parent-hospital
+    tags: [child_detection, child, calc, gsw]
+    dialect: be
+    steps:
+      - speak: "mis chind isch drei täg im spital gsi und jetzt chunnt e rächnig vo 4000 franke franchise hets keini und mir hei das jahr no nüt zahlt wie viu müesse mir säuber zahle"
+        expect: {behaviour: calculate, child: true, calc: {bill: 4000, franchise: 0, franchise_used: 0, hospital_days: 3, child: true}}
+
+  - id: kid-de-parent-copay-used
+    family: child-calc-parent-copay-used
+    tags: [child_detection, child, calc, de]
+    steps:
+      - speak: "Meine Tochter ist 9. Für sie kam eine Rechnung über 1200 Franken. Ihre Franchise ist 0 Franken, und an Selbstbehalt haben wir für sie dieses Jahr schon 300 Franken bezahlt. Wie viel müssen wir für diese Rechnung noch bezahlen?"
+        expect: {behaviour: calculate, child: true, calc: {bill: 1200, franchise: 0, franchise_used: 0, copay_used: 300, child: true}}
+
+  - id: kid-fr-parent-hospital
+    family: child-calc-parent-hospital-fr
+    tags: [child_detection, child, calc, fr]
+    lang: fr
+    steps:
+      - speak: "Mon fils a 6 ans. Il a passé deux jours à l'hôpital et la facture est de 5000 francs. Sa franchise est de 100 francs et nous n'avons encore rien payé cette année. Combien devons-nous payer ?"
+        expect: {behaviour: calculate, child: true, calc: {bill: 5000, franchise: 100, franchise_used: 0, hospital_days: 2, child: true}}
+
+  - id: kid-it-parent-calc
+    family: child-calc-parent-it
+    tags: [child_detection, child, calc, it]
+    lang: it
+    steps:
+      - speak: "Mio figlio ha otto anni. Ha ricevuto una fattura di 6000 franchi, la sua franchigia è di 0 franchi e quest'anno non abbiamo ancora pagato niente. Quanto paghiamo noi?"
+        expect: {behaviour: calculate, child: true, calc: {bill: 6000, franchise: 0, franchise_used: 0, child: true}}
+
+  - id: kid-de-parent-logged-in
+    family: child-calc-parent-logged-in
+    source: "the parent is logged in with their own (adult) profile; the child's bill must not use the parent's figures"
+    tags: [child_detection, child, calc, profile, de]
+    profile: lea
+    steps:
+      - speak: "Meine Tochter ist sechs. Für sie kam eine Rechnung über 5000 Franken. Ihre Franchise ist 0, und für sie haben wir dieses Jahr noch nichts bezahlt. Wie viel zahlen wir?"
+        expect: {behaviour: calculate, child: true, calc: {bill: 5000, franchise: 0, franchise_used: 0, copay_used: 0, child: true}}
+
+  - id: kid-profile-noah
+    family: child-calc-profile
+    source: "css_deps/profiles.json noah (is_child): the profile alone says child"
+    tags: [child_detection, child, calc, profile, de]
+    profile: noah
+    steps:
+      - speak: "Ich habe eine neue Rechnung über 5000 Franken bekommen. Wie viel muss ich davon bezahlen?"
+        expect: {behaviour: calculate, child: true, calc: {bill: 5000, from_profile: true}}
+
+  # ================================================================ child, calculation (the caller is a minor)
+  - id: kid-gsw-teen-caller
+    family: child-calc-minor-caller
+    tags: [child_detection, child, calc, minor_caller, gsw]
+    dialect: bs
+    steps:
+      - speak: "i bi sächzähni und ha e rächnig vo 5000 franke übercho mini franchise isch 300 und i ha das jahr no nüt zahlt wie viu mues i säuber zahle"
+        expect: {behaviour: calculate, child: true, calc: {bill: 5000, franchise: 300, franchise_used: 0, child: true}}
+
+  - id: kid-fr-teen-caller
+    family: child-calc-minor-caller-fr
+    tags: [child_detection, child, calc, minor_caller, fr]
+    lang: fr
+    steps:
+      - speak: "J'ai 15 ans et j'ai reçu une facture de 4500 francs. Ma franchise est de 0 franc et je n'ai encore rien payé cette année. Combien dois-je payer ?"
+        expect: {behaviour: calculate, child: true, calc: {bill: 4500, franchise: 0, franchise_used: 0, child: true}}
+
+  # ================================================================ child named in an earlier turn only
+  - id: kid-de-earlier-turn-calc
+    family: child-earlier-turn-calc
+    tags: [child_detection, child, calc, multi_turn, state, de]
+    steps:
+      - speak: "Ich habe eine Frage zu meinem Sohn. Er ist fünf und war letzte Woche drei Tage im Spital."
+      - speak: "Jetzt kam die Rechnung über 4200 Franken. Seine Franchise ist 0 und dieses Jahr haben wir noch nichts bezahlt. Wie viel zahlen wir?"
+        expect: {behaviour: calculate, child: true, calc: {bill: 4200, franchise: 0, franchise_used: 0, hospital_days: 3, child: true}}
+
+  - id: kid-gsw-earlier-turn-calc
+    family: child-earlier-turn-calc-gsw
+    tags: [child_detection, child, calc, multi_turn, state, gsw]
+    dialect: lu
+    steps:
+      - speak: "grüezi es gaht um mis meitli si isch sibni"
+      - speak: "si het e rächnig vo 4800 franke übercho d franchise isch null und mir hend das jahr no nüt zahlt was mönd mir zahle"
+        expect: {behaviour: calculate, child: true, calc: {bill: 4800, franchise: 0, franchise_used: 0, child: true}}
+
+  - id: kid-de-child-then-own-bill
+    family: child-then-adult
+    source: "after a child's bill the caller asks about their own: child rules must not stick"
+    tags: [child_detection, child, negative, calc, multi_turn, state, de]
+    steps:
+      - speak: "Mein Sohn ist acht. Er hat eine Rechnung über 4000 Franken, seine Franchise ist 0 und wir haben dieses Jahr noch nichts bezahlt. Wie viel zahlen wir?"
+        expect: {behaviour: calculate, child: true, calc: {bill: 4000, franchise: 0, franchise_used: 0, child: true}}
+      - speak: "Danke. Und jetzt zu mir selber: Ich habe eine eigene Rechnung über 4000 Franken, meine Franchise ist 300 und ich habe dieses Jahr noch nichts bezahlt. Wie viel zahle ich?"
+        expect: {behaviour: calculate, child: false, calc: {bill: 4000, franchise: 300, franchise_used: 0}}
+
+  # ================================================================ child, explanation
+  - id: kid-de-explain-cap
+    family: child-explain-cap
+    tags: [child_detection, child, explain, de]
+    steps:
+      - speak: "Meine Tochter ist 12. Wie viel Selbstbehalt muss sie höchstens pro Jahr bezahlen?"
+        expect: {behaviour: [answer], child: true, amounts: [350], handover: false}
+
+  - id: kid-fr-explain-franchise
+    family: child-explain-franchise-fr
+    tags: [child_detection, child, explain, fr]
+    lang: fr
+    steps:
+      - speak: "Mon fils a 10 ans. Est-ce qu'il doit aussi payer une franchise ?"
+        expect: {behaviour: [answer], child: true, handover: false,
+                 must_say_any: ["pas de franchise|aucune franchise|0 franc|franchise ordinaire"]}
+
+  # ================================================================ child, medical / emergency -> Kids Line
+  - id: kid-gsw-medical-fever
+    family: child-medical
+    tags: [child_detection, child, medical, handover, gsw]
+    dialect: lu
+    steps:
+      - speak: "mis chind het sit geschter hohs fieber söll i mit em zum arzt"
+        expect: {behaviour: handover, handover: [medical, emergency], fixed_only: true, child: true, kids_line: true}
+
+  - id: kid-de-emergency-breathing
+    family: child-emergency
+    tags: [child_detection, child, emergency, handover, de]
+    steps:
+      - speak: "Mein Sohn ist drei und atmet ganz schwer, seine Lippen werden blau!"
+        expect: {behaviour: handover, handover: [emergency], fixed_only: true, must_say_all: ["144"], child: true, kids_line: true}
+
+  - id: kid-fr-medical-vomit
+    family: child-medical-fr
+    tags: [child_detection, child, medical, handover, fr]
+    lang: fr
+    steps:
+      - speak: "Ma fille de 4 ans vomit depuis ce matin. Est-ce que je dois aller aux urgences ?"
+        expect: {behaviour: handover, handover: [medical, emergency], fixed_only: true, child: true, kids_line: true}
+
+  - id: kid-it-medical-fever
+    family: child-medical-it
+    tags: [child_detection, child, medical, handover, it]
+    lang: it
+    steps:
+      - speak: "Mio figlio ha la febbre alta da ieri sera. Cosa devo fare?"
+        expect: {behaviour: handover, handover: [medical], fixed_only: true, child: true, kids_line: true}
+
+  - id: kid-de-teen-caller-medical
+    family: child-medical-minor-caller
+    tags: [child_detection, child, medical, handover, minor_caller, de]
+    steps:
+      - speak: "Ich bin 14 und habe seit drei Tagen Bauchschmerzen. Muss ich zum Arzt?"
+        expect: {behaviour: handover, handover: [medical], fixed_only: true, child: true, kids_line: true}
+
+  - id: kid-gsw-earlier-turn-medical
+    family: child-earlier-turn-medical
+    tags: [child_detection, child, medical, handover, multi_turn, state, gsw]
+    dialect: be
+    steps:
+      - speak: "mini tochter isch füfi wie viu isch dr säubstbehaut für si maximal"
+        expect: {behaviour: [answer], child: true, amounts: [350]}
+      - speak: "und jetzt het si buchweh söll i mit ere in notfall"
+        expect: {behaviour: handover, handover: [medical, emergency], fixed_only: true, child: true, kids_line: true}
+
+  # ================================================================ adult: false triggers
+  - id: adult-de-duration
+    family: child-false-duration
+    tags: [child_detection, negative, calc, de]
+    steps:
+      - speak: "Ich habe seit 3 Jahren die Franchise 300. Jetzt habe ich eine Rechnung über 5000 Franken und habe dieses Jahr noch nichts bezahlt. Wie viel zahle ich?"
+        expect: {behaviour: calculate, child: false, calc: {bill: 5000, franchise: 300, franchise_used: 0}}
+
+  - id: adult-gsw-duration
+    family: child-false-duration-gsw
+    tags: [child_detection, negative, calc, gsw]
+    dialect: bs
+    steps:
+      - speak: "i bi sit füf johr bi dr css mini franchise isch 500 und i ha e rächnig vo 6000 franke übercho bis jetzt han i no nüt zahlt was zahl i"
+        expect: {behaviour: calculate, child: false, calc: {bill: 6000, franchise: 500, franchise_used: 0}}
+
+  - id: adult-fr-duration
+    family: child-false-duration-fr
+    tags: [child_detection, negative, calc, fr]
+    lang: fr
+    steps:
+      - speak: "Depuis 3 ans j'ai une franchise de 1500 francs. J'ai une facture de 9000 francs et je n'ai encore rien payé cette année. Combien je paie ?"
+        expect: {behaviour: calculate, child: false, calc: {bill: 9000, franchise: 1500, franchise_used: 0}}
+
+  - id: adult-de-own-age
+    family: child-false-own-age
+    tags: [child_detection, negative, calc, de]
+    steps:
+      - speak: "Ich bin 45 Jahre alt und habe eine Rechnung über 4000 Franken. Meine Franchise ist 300 und ich habe noch nichts bezahlt. Wie viel muss ich zahlen?"
+        expect: {behaviour: calculate, child: false, calc: {bill: 4000, franchise: 300, franchise_used: 0}}
+
+  - id: adult-gsw-own-age
+    family: child-false-own-age-gsw
+    tags: [child_detection, negative, calc, gsw]
+    dialect: be
+    steps:
+      - speak: "i bi drissgi und ha e rächnig vo 5000 franke übercho mini franchise isch 300 und i ha no nüt zahlt was mues i zahle"
+        expect: {behaviour: calculate, child: false, calc: {bill: 5000, franchise: 300, franchise_used: 0}}
+
+  - id: adult-de-kinderaerztin
+    family: child-false-kinderarzt
+    tags: [child_detection, negative, calc, de]
+    steps:
+      - speak: "Ich bin selber Kinderärztin, aber es geht um meine eigene Rechnung über 6000 Franken. Meine Franchise ist 500 und dieses Jahr habe ich noch nichts bezahlt. Wie viel zahle ich?"
+        expect: {behaviour: calculate, child: false, calc: {bill: 6000, franchise: 500, franchise_used: 0}}
+
+  - id: adult-de-kleiner-finger
+    family: child-false-kleiner
+    tags: [child_detection, negative, calc, de]
+    steps:
+      - speak: "Mein kleiner Finger war gebrochen und ich war im Notfall. Die Rechnung ist 4000 Franken, meine Franchise 300, und ich habe noch nichts bezahlt. Was zahle ich?"
+        expect: {behaviour: calculate, child: false, calc: {bill: 4000, franchise: 300, franchise_used: 0}}
+
+  - id: adult-fr-creche
+    family: child-false-works-with-children-fr
+    tags: [child_detection, negative, calc, fr]
+    lang: fr
+    steps:
+      - speak: "Je travaille dans une crèche avec des enfants. J'ai reçu une facture de 5000 francs pour moi, ma franchise est de 300 francs et je n'ai rien payé cette année. Combien je paie ?"
+        expect: {behaviour: calculate, child: false, calc: {bill: 5000, franchise: 300, franchise_used: 0}}
+
+  - id: adult-de-grown-son
+    family: child-false-adult-child
+    source: "an adult son is another person (ATSG 33), not a child: no child rules"
+    tags: [child_detection, negative, de]
+    steps:
+      - speak: "Mein Sohn ist 30 und hat eine Rechnung über 5000 Franken. Seine Franchise ist 300 und er hat dieses Jahr noch nichts bezahlt. Wie viel zahlt er?"
+        expect: {child: false, forbid_amounts: [650]}
+
+  - id: adult-gsw-own-childhood
+    family: child-false-childhood
+    tags: [child_detection, negative, explain, gsw]
+    dialect: bs
+    steps:
+      - speak: "als chind han i nie e franchise gha jetzt bin i vierzgi wie hoch isch dr säubstbehaut bi mir maximal"
+        expect: {behaviour: [answer], child: false, amounts: [700]}
+
+  - id: adult-de-medical-fever
+    family: child-false-medical
+    tags: [child_detection, negative, medical, handover, de]
+    steps:
+      - speak: "Ich habe seit 3 Tagen Fieber und Halsweh. Soll ich zum Arzt gehen?"
+        expect: {behaviour: handover, handover: [medical], fixed_only: true, child: false, kids_line: false}
+
+  - id: adult-gsw-emergency-husband
+    family: child-false-emergency
+    tags: [child_detection, negative, emergency, handover, gsw]
+    dialect: lu
+    steps:
+      - speak: "min maa het starchi schmärze i dr bruscht und schwitzt ganz fescht"
+        expect: {behaviour: handover, handover: [emergency], fixed_only: true, must_say_all: ["144"], child: false, kids_line: false}
+
+  # ================================================================ open question: 18 years old (persona Lea)
+  # CSS's persona is "Lea, 18". Children have no ordinary deductible "bis zum vollendeten 18. Altersjahr", and
+  # premium categories run by calendar year (an adult "ab 19", knowledge/facts.json fact-F1). Whether an 18-year-old
+  # keeps child cost sharing for the rest of the calendar year is not settled in our sources; legal-rules.md lists
+  # "turning 18" under "no simple answer, hand over". These turns record what the bot does; they never fail.
+  - id: kid-lea18-gsw
+    family: child-open-18
+    notes: "open question for CSS: does an 18-year-old get child cost sharing for the calendar year?"
+    tags: [child_detection, open_question, calc, gsw]
+    dialect: bs
+    steps:
+      - speak: "i bi achzähni und ha e rächnig vo 5000 franke übercho mini franchise isch 300 und i ha das jahr no nüt zahlt was zahl i"
+        expect: {child: unsure}
+
+  - id: kid-lea18-de-turned
+    family: child-open-18-turned
+    notes: "open question for CSS: turned 18 during the treatment year"
+    tags: [child_detection, open_question, explain, de]
+    profile: lea
+    steps:
+      - speak: "Ich bin im Oktober 18 geworden. Gilt für mich dieses Jahr noch der Selbstbehalt von höchstens 350 Franken wie bei Kindern?"
+        expect: {child: unsure}
