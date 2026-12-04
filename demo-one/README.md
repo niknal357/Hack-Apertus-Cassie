@@ -92,7 +92,7 @@ The **harness engine** is the default: it answers with Samuel's `css_harness` th
 What the harness engine uses, and its switches:
 
 - **Apertus:** the endpoint named by `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_NAME` / `LLM_FAST_NAME` answers first. If the team's Infomaniak key is found (`INFOMANIAK_API_KEY`, `INFOMANIAK_PRODUCT_ID` in a `.env`), Infomaniak is the failover; `BRIDGE_GATEWAY=infomaniak` puts it first instead.
-- **Dialect text:** a sentence prepared in advance (137 per dialect, `translation/runtime`), else the translator: the local Apertus 1.5B with the team's LoRA when its weights are on the machine (`~/apertus-data/adapters/1.5b-mix`, or the folder named by `BRIDGE_ADAPTER`; Apple Silicon), else Apertus 70B over the same endpoints. A number guard checks every translation.
+- **Dialect text:** a sentence prepared in advance (137 per dialect, `translation/runtime`), else the translator: the local Apertus 1.5B with the team's LoRA when its weights are on the machine (`~/apertus-data/adapters/1.5b-mix`, or the folder named by `BRIDGE_ADAPTER`; Apple Silicon), else Apertus 70B over the `LLM_*` endpoint and Infomaniak, in the order above. A number guard checks every translation.
 - **Voice:** Piper dialect voices. With `TTS=css-tts` the team's css-tts service (`css-tts/`, Qwen3-TTS voice clone on an NVIDIA GPU, `TTS_URL`) speaks the answers, the prepared sentences and the fillers instead; Piper steps in while that service does not answer.
 - **Customer:** callers are anonymous. `PROFILE=lea` (or `?profile=lea` in the address) logs every caller in as a synthetic myCSS customer from `css_deps/profiles.json`; then "Wie viel von meiner Franchise habe ich schon bezahlt?" is answered from that profile.
 
@@ -119,7 +119,7 @@ Keys and settings go into `demo-one/.env` (git-ignored, never commit it). The ba
 | `BRIDGE_ADAPTER` | no | `~/apertus-data/adapters/1.5b-mix` | Folder with the local translator's LoRA weights. Harness engine |
 | `ELEVENLABS_API_KEY` | legacy engine: for the voice | | Text-to-speech, and speech-to-text with `STT=elevenlabs`. Without it the legacy engine has captions but no voice |
 | `STT` | no | local Whisper | `elevenlabs` switches speech-to-text to the ElevenLabs cloud |
-| `LLM_BASE_URL` | yes | `http://127.0.0.1:18173/v1` | OpenAI-compatible endpoint that serves Apertus |
+| `LLM_BASE_URL` | for `ENGINE=legacy` | `http://127.0.0.1:18173/v1` (legacy only) | OpenAI-compatible endpoint that serves Apertus. The harness engine uses it only when it is set together with `LLM_API_KEY`; without it, it asks Infomaniak and the team gateways it finds |
 | `LLM_API_KEY` | yes | `local` | Key for that endpoint |
 | `LLM_NAME` | no | `apertus-v1-5-70b` | Large model (answers, pictures) |
 | `LLM_FAST_NAME` | no | `apertus-v1-5-8b` | Small model (instant phrase, routing) |

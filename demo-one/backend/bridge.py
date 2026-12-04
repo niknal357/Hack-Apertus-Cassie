@@ -233,7 +233,9 @@ def build_deps() -> Any:
         fast = os.environ.get("INFOMANIAK_FAST_MODEL", "").strip()
         inf_gw = Gateway("infomaniak", base.rstrip("/"), lambda k=key: k, {"deep": model, "fast": fast})
     env = llm_env_settings()
-    gws = order_gateways(inf_gw, default_gateways(), env[0] if env else None, gateway_first())
+    # the process env only, as `llm_env_settings` reads it: a .env in the folder the server happens to be started
+    # from must not give the harness an endpoint the translator does not know
+    gws = order_gateways(inf_gw, default_gateways(dict(os.environ)), env[0] if env else None, gateway_first())
     for g in gws:  # LLM_BASE_URL without LLM_NAME: the model the translator and main.py assume, not "skip this endpoint"
         if env and g.base_url.rstrip("/") == env[0] and not g.models.get("deep"):
             g.models["deep"] = env[2]
@@ -506,16 +508,20 @@ class GatewayTranslator:
         self._client = client
         self._pool: dict[str, list[tuple[str, str, set[str]]]] = {}
         self._pool_lock = threading.Lock()
+        self._down_until = 0.0  # an endpoint that did not answer at all is left out for RETRY_AFTER_S
+
+    RETRY_AFTER_S = 20.0
 
     @property
     def ready(self) -> bool:
-        return self._settings is not None
+        return self._settings is not None and time.monotonic() >= self._down_until
 
     def _http(self) -> Any:
-        if self._client is None:
-            import httpx
-            self._client = httpx.Client(timeout=httpx.Timeout(20.0, connect=5.0))
-        return self._client
+        with self._pool_lock:  # several sentences are translated at once: one client, not one per thread
+            if self._client is None:
+                import httpx
+                self._client = httpx.Client(timeout=httpx.Timeout(20.0, connect=5.0))
+            return self._client
 
     def _shots_for(self, dialect: str) -> list[tuple[str, str, set[str]]]:
         with self._pool_lock:
@@ -583,8 +589,14 @@ class GatewayTranslator:
         base, key, model = self._settings
         body = {"model": model, "messages": self.messages(text, dialect), "temperature": 0,
                 "max_tokens": 3 * len(text.split()) + 24, "stop": ["\n"]}  # one line: a long reply is a wrong one
-        r = self._http().post(base.rstrip("/") + "/chat/completions", json=body,
-                              headers={"Authorization": "Bearer " + key})
+        try:
+            r = self._http().post(base.rstrip("/") + "/chat/completions", json=body,
+                                  headers={"Authorization": "Bearer " + key})
+        except Exception:
+            # No answer at all (down, hanging): the next sentences go straight to the next translator instead of
+            # each waiting for the timeout again. A quick "no" (HTTP status) costs nothing and is asked again.
+            self._down_until = time.monotonic() + self.RETRY_AFTER_S
+            raise
         if r.status_code != 200:
             raise RuntimeError(f"gateway HTTP {r.status_code}")  # never the body: it may echo headers
         content = (r.json()["choices"][0]["message"].get("content") or "").strip()
@@ -632,11 +644,16 @@ class CssTTS:
         self._lock = threading.Lock()
 
     def _http(self) -> Any:
-        if self._client is None:
-            import httpx
-            # the service generates one answer at a time and lets the next one wait (CSS_TTS_WAIT, 30 s)
-            self._client = httpx.Client(timeout=httpx.Timeout(40.0, connect=2.0))
-        return self._client
+        with self._lock:
+            if self._client is None:
+                import httpx
+                # the service generates one answer at a time and lets the next one wait (CSS_TTS_WAIT, 30 s)
+                self._client = httpx.Client(timeout=httpx.Timeout(40.0, connect=2.0))
+            return self._client
+
+    def mark_away(self) -> None:
+        """The service did not answer: Piper speaks until it is asked again after `retry_after_s`."""
+        self._down_until = time.monotonic() + self.retry_after_s
 
     def fallback(self) -> Any:
         with self._lock:
@@ -675,9 +692,17 @@ class CssTTS:
             try:
                 return self.ask(text, dialect)
             except Exception as e:
-                self._down_until = time.monotonic() + self.retry_after_s
+                self.mark_away()
                 log(f"css-tts did not answer ({type(e).__name__}); Piper speaks for {self.retry_after_s:.0f} s")
         return self.fallback()(text, dialect)
+
+
+def voice_installed() -> bool:
+    """Can the harness engine speak? Piper is installed, or the css-tts service is the chosen voice."""
+    if TTS == "css-tts":
+        return True
+    from importlib.util import find_spec
+    return any(find_spec(m) is not None for m in ("piper", "piper_tts"))
 
 
 def default_tts() -> Any:
@@ -705,6 +730,7 @@ class DialectVoice:
         self._prepared_factory = prepared
         self._prepared: dict[str, Any] = {}
         self._own_fillers: dict[str, dict[str, list[tuple[str, str, bytes]]]] = {}  # per dialect, in the tts's own voice
+        self._own_fillers_lock = threading.Lock()  # two callers at once: rendered once
         self._order: asyncio.Lock | None = None  # translation stage: one sentence at a time, in order
 
     @staticmethod
@@ -770,24 +796,32 @@ class DialectVoice:
         if dialect in self._own_fillers:
             return self._own_fillers[dialect]
         tts = self._tts()
-        if getattr(tts, "away", False) or not hasattr(tts, "ask"):
+        if not hasattr(tts, "ask"):
             return None
-        pack: dict[str, list[tuple[str, str, bytes]]] = {}
-        try:
-            prepared = self.prepared(dialect)
-            if hasattr(prepared, "filler_texts"):  # the texts alone: no Piper recording has to exist for them
-                texts = prepared.filler_texts()
-            else:
-                texts = {kind: [(i, text) for i, text, _ in items] for kind, items in prepared.filler_pack().items()}
-            for kind, items in texts.items():
-                pack[kind] = [(i, text, tts.ask(text, dialect, seed=0)) for i, text in items]
-        except Exception as e:
-            log("fillers in the css-tts voice failed:", type(e).__name__)
-            return None
-        if not any(pack.values()):
-            return None  # nothing to say is not a pack worth keeping
-        self._own_fillers[dialect] = pack
-        return pack
+        with self._own_fillers_lock:
+            if dialect in self._own_fillers:
+                return self._own_fillers[dialect]
+            if getattr(tts, "away", False):
+                return None
+            pack: dict[str, list[tuple[str, str, bytes]]] = {}
+            try:
+                prepared = self.prepared(dialect)
+                if hasattr(prepared, "filler_texts"):  # the texts alone: no Piper recording has to exist for them
+                    texts = prepared.filler_texts()
+                else:
+                    texts = {kind: [(i, text) for i, text, _ in items]
+                             for kind, items in prepared.filler_pack().items()}
+                for kind, items in texts.items():
+                    pack[kind] = [(i, text, tts.ask(text, dialect, seed=0)) for i, text in items]
+            except Exception as e:
+                log("fillers in the css-tts voice failed:", type(e).__name__)
+                if hasattr(tts, "mark_away"):
+                    tts.mark_away()  # the answers do not wait on the same silence again
+                return None
+            if not any(pack.values()):
+                return None  # nothing to say is not a pack worth keeping
+            self._own_fillers[dialect] = pack
+            return pack
 
     # -- one sentence ------------------------------------------------------------------------
     def _translate(self, text_de: str, dialect: str) -> tuple[str, str] | None:
@@ -1064,6 +1098,9 @@ class HarnessEngine:
         """After `config`: open the harness session, send the dialect fillers, warm gateway, voice, translator."""
         if self.voice is None:
             self.voice = get_voice()
+        if getattr(self.voice, "tts", None) is None and not voice_installed():
+            # main.py then answers with the legacy engine and says so, instead of answers nobody hears
+            raise RuntimeError("no dialect voice installed (pip install -r requirements-harness.txt)")
         if self.session is None:
             self._new_session()
             await self._feed(SessionStart(session_id=uuid.uuid4().hex[:12], lang=self.lang,  # type: ignore[arg-type]
@@ -1143,7 +1180,19 @@ class HarnessEngine:
         """The fillers in the voice's own voice. While that voice is away Piper speaks the answers, so Piper's
         fillers go out once; the voice is asked again until it is back, and its pack then replaces them."""
         assert self.voice is not None
-        stand_in_sent = False
+        ready = getattr(self.voice, "_own_fillers", {}).get(dialect)
+        if ready is not None:
+            await self._send_pack(dialect, ready)
+            return
+        # Not rendered yet: Piper's go out at once, so the first question still gets its instant "mhm", and the
+        # notice is voiced before the fillers, so the service (one sentence at a time) is free for it.
+        stand_in = await asyncio.to_thread(self.voice.filler_pack, dialect)
+        if any(stand_in.values()) and dialect == self.dialect and not self._closed:
+            await self._send_pack(dialect, stand_in)
+        try:
+            await self.intro_audio(INTRO_DE)
+        except Exception as e:
+            log("intro before the fillers failed:", type(e).__name__)
         for _ in range(20):  # about ten minutes of asking, then Piper's stay
             pack = await asyncio.to_thread(self.voice.own_filler_pack, dialect)
             if dialect != self.dialect or self._closed:  # the caller picked another dialect, or hung up, meanwhile
@@ -1151,9 +1200,6 @@ class HarnessEngine:
             if pack is not None:
                 await self._send_pack(dialect, pack)
                 return
-            if not stand_in_sent:
-                stand_in_sent = True
-                await self._send_pack(dialect, await asyncio.to_thread(self.voice.filler_pack, dialect))
             await asyncio.sleep(float(getattr(self.voice.tts, "retry_after_s", 30.0)) + 1.0)
 
     async def set_profile(self, token: str | None) -> None:
