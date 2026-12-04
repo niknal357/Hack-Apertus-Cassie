@@ -188,7 +188,7 @@ def cmd_cv() -> None:
 
 
 # ---------------------------------------------------------------- final: train on dev, score test + bench once
-FINAL = json.loads((HERE / "final_configs.json").read_text()) if (HERE / "final_configs.json").exists() else {}
+FINAL = json.loads((HERE / "final_configs.json").read_text()) if (HERE / "final_configs.json").exists() else []
 
 
 def cascade(y, emb, llm, regex, t_lo, t_hi, llm_thr):
@@ -206,24 +206,41 @@ def cascade(y, emb, llm, regex, t_lo, t_hi, llm_thr):
             "flagged": int(hi.sum()), "flagged but negative": int((hi & (y == 0)).sum())}
 
 
+def by_lang(y, s, thr, langs) -> dict:
+    return {l: "P {:.2f} R {:.2f} F1 {:.2f} (n={})".format(*prf(y[langs == l], s[langs == l], thr), int((langs == l).sum()))
+            for l in sorted(set(langs))}
+
+
 def cmd_final() -> None:
+    """Each config in final_configs.json: thresholds from dev OOF scores; classifier fit on all of dev; then test
+    and bench are scored once. Conservative cascade thresholds: 'clear' below the LOWEST dev-OOF positive score over
+    all CV repeats, 'flag' at/above the HIGHEST per-repeat precision>=0.99 threshold."""
     meta = items()
     out = {}
-    for what, cfg in FINAL.items():
+    for cfg in FINAL:
+        what = cfg["what"]
         rows = meta[what]
         split = np.array([r["split"] for r in rows])
+        langs_all = np.array([r["lang"] for r in rows])
         y_all = np.array([r["pos"] for r in rows], dtype=int)
         X_all = matrix(cfg["model"], what, cfg["var"])
         dev = split == "dev"
         strat = np.array([f'{r["lang"]}{r["pos"]}' for r in rows])[dev]
-        # thresholds from dev OOF (median over repeats), never from test
         oof = dev_cv(X_all[dev], y_all[dev], strat, cfg["method"])
         t_f1 = float(np.median([best_f1_thr(y_all[dev], o) for o in oof]))
-        t_lo = float(np.median([clear_thr(y_all[dev], o, 0.0) for o in oof]))
-        t_hi = float(np.median([flag_thr(y_all[dev], o, 0.99) for o in oof]))
+        t_lo = float(np.min([clear_thr(y_all[dev], o, 0.0) for o in oof]))
+        t_hi = float(np.max([flag_thr(y_all[dev], o, 0.99) for o in oof]))
         clf = METHODS[cfg["method"]]().fit(X_all[dev], y_all[dev])
         res = {"config": cfg, "thresholds_from_dev": {"fallback (best F1)": round(t_f1, 4),
                                                        "clear below": round(t_lo, 4), "flag at/above": round(t_hi, 4)}}
+        # dev-side estimate of the same cascade, from OOF scores of every repeat (no test involved)
+        ids_dev = [r["id"] for r, k in zip(rows, dev) if k]
+        Ld = llm_rows(what, "dev")
+        llm_d = np.array([Ld[i]["score"] for i in ids_dev])
+        rx_d = np.array([Ld[i]["source"] == "regex" for i in ids_dev])
+        res["dev (CV, repeat 0)"] = {
+            "embedding alone": summary(y_all[dev], oof[0], t_f1),
+            "cascade: regex -> embedding clear/flag -> 70B": cascade(y_all[dev], oof[0], llm_d, rx_d, t_lo, t_hi, LLM_THR[what])}
         for sp in ("test", "bench"):
             m = split == sp
             y, s = y_all[m], clf.score(X_all[m])
@@ -231,13 +248,14 @@ def cmd_final() -> None:
             L = llm_rows(what, sp)
             llm = np.array([L[i]["score"] for i in ids])
             regex = np.array([L[i]["source"] == "regex" for i in ids])
-            r = {"embedding alone (fallback thr)": summary(y, s, t_f1),
-                 "LLM 70B (short2)": summary(y, llm, LLM_THR[what]),
-                 "cascade: regex -> embedding clear/flag -> 70B": cascade(y, s, llm, regex, t_lo, t_hi, LLM_THR[what]),
-                 "cascade, clear only": cascade(y, s, llm, regex, t_lo, float("inf"), LLM_THR[what]),
-                 "n": int(m.sum()), "pos": int(y.sum())}
-            res[sp] = r
-        out[what] = res
+            res[sp] = {"n": int(m.sum()), "pos": int(y.sum()),
+                       "embedding alone (fallback thr)": summary(y, s, t_f1),
+                       "embedding alone by language": by_lang(y, s, t_f1, langs_all[m]),
+                       "LLM 70B (short2)": summary(y, llm, LLM_THR[what]),
+                       "cascade: regex -> embedding clear/flag -> 70B": cascade(y, s, llm, regex, t_lo, t_hi, LLM_THR[what]),
+                       "cascade, clear only": cascade(y, s, llm, regex, t_lo, float("inf"), LLM_THR[what]),
+                       "cascade, flag only": cascade(y, s, llm, regex, -1.0, t_hi, LLM_THR[what])}
+        out[cfg["name"]] = res
     (RESULTS / "final.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
     print(json.dumps(out, indent=1, ensure_ascii=False))
 

@@ -6,8 +6,8 @@
 Writes cache/<model>.npz with one matrix per (what, input-variant). Gray items are skipped (css_guard.evaluate.load).
 Texts are embedded in batches here; per-call latency is measured separately in latency.py.
 
-The served model (qwen3-8b-cscs) needs ~/.config/swissai/api_key and the CSCS endpoint; the Keera gateway
-(base_url_2) serves no embedding model (see REPORT.md).
+All models run locally (sentence-transformers). The Keera gateway serves no embedding model; probe_gateway.py
+checks that.
 """
 
 from __future__ import annotations
@@ -16,7 +16,6 @@ import argparse
 import json
 import sys
 import time
-import urllib.request
 from pathlib import Path
 
 import numpy as np
@@ -28,7 +27,6 @@ from css_guard.evaluate import load  # noqa: E402  (read-only use of the shared 
 
 CACHE = HERE / "cache"
 DEVICE = "cuda"
-CSCS_URL = "https://api.swissai.svc.cscs.ch/v1/embeddings"
 
 Q_TASK = ("Decide whether a caller's message to a Swiss health-insurance hotline is about someone's health "
           "(symptoms, medicines, treatments, what to do) or only about insurance, costs and coverage")
@@ -42,7 +40,6 @@ MODELS = {
     "e5-large-instr": ("st", "intfloat/multilingual-e5-large-instruct", True),
     "qwen3-0.6b": ("st", "Qwen/Qwen3-Embedding-0.6B", True),
     "qwen3-4b": ("st", "Qwen/Qwen3-Embedding-4B", True),
-    "qwen3-8b-cscs": ("api", "RCP-AIaaS/Qwen/Qwen3-Embedding-8B", True),
 }
 
 
@@ -75,34 +72,6 @@ def prefix(name: str, what: str) -> str:
     return f"Instruct: {task}\nQuery: "  # same format for Qwen3-Embedding and e5-instruct
 
 
-def api_key() -> str:
-    return (Path.home() / ".config/swissai/api_key").read_text().strip()
-
-
-def embed_api(model_id: str, texts: list[str], batch: int = 96) -> np.ndarray:
-    key, out = api_key(), []
-    for i in range(0, len(texts), batch):
-        body = json.dumps({"model": model_id, "input": texts[i:i + batch]}).encode()
-        req = urllib.request.Request(CSCS_URL, body, {"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
-        for attempt in range(10):
-            try:
-                with urllib.request.urlopen(req, timeout=120) as resp:
-                    d = json.load(resp)
-                break
-            except Exception as e:  # 429 rate limit or transient gateway errors
-                print(f"  api retry {attempt}: {e}", flush=True)
-                if attempt == 9:
-                    raise
-                ra = getattr(e, "headers", None) and e.headers.get("Retry-After")
-                time.sleep(float(ra) if ra and ra.replace(".", "").isdigit() else min(60, 3 * 2 ** attempt))
-        out += [x["embedding"] for x in sorted(d["data"], key=lambda x: x["index"])]
-        print(f"  api {len(out)}/{len(texts)}", flush=True)
-        if len(texts) > 1:
-            time.sleep(4.5)  # CSCS allows 15 requests per minute per key
-    e = np.asarray(out, dtype=np.float32)
-    return e / np.linalg.norm(e, axis=1, keepdims=True)
-
-
 _ST = {}
 
 
@@ -117,9 +86,7 @@ def st_model(model_id: str):
 
 
 def embed(name: str, texts: list[str]) -> np.ndarray:
-    backend, mid, _ = MODELS[name]
-    if backend == "api":
-        return embed_api(mid, texts)
+    _, mid, _ = MODELS[name]
     return st_model(mid).encode(texts, batch_size=16, normalize_embeddings=True, convert_to_numpy=True).astype(np.float32)
 
 

@@ -116,6 +116,8 @@ Latency per check is 0.11–0.25 s median under the eval's parallel load. The lo
 - Cutting question examples cost recall. With 14 or 18 of the 23 examples, F1 was 0.98 at best. With a one-line rule, it was 0.97.
 - The sentence prompt needs the clauses "anything about the health or situation of the customer" and "kind of doctor … better". Without them it passed sentences such as "a paediatrician would be the better choice" and "I'd go ahead with the surgery in December". A one-paragraph rule scored 0.91–0.96.
 
+**Embedding models.** [`embeddings_study/REPORT.md`](embeddings_study/REPORT.md) tests whether a small local embedding classifier can take part of the job. The short answer: it can't replace the 70B check. Qwen3-Embedding-0.6B could serve as a first stage for answer sentences, skipping about 40 % of 70B calls on test with no advice missed. It could also serve as a fallback for questions when the gateway fails. Neither is wired in yet.
+
 The variants are kept in [`variants/`](variants/). The per-item scores of every run are in `data/runs/`. Re-sweep thresholds without new calls with `--rescore`.
 
 ## Commands

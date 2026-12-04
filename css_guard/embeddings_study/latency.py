@@ -2,7 +2,6 @@
 
     python css_guard/embeddings_study/latency.py --device cpu --models minilm-l12 bge-m3 ...
     python css_guard/embeddings_study/latency.py --device cuda --models ...
-    python css_guard/embeddings_study/latency.py --models qwen3-8b-cscs      # served, sequential calls
     python css_guard/embeddings_study/latency.py --llm                       # 70B numbers from the saved runs
 
 Appends to results/latency.json. Logistic-regression scoring on top of an embedding takes ~0.05 ms and is ignored.
@@ -46,26 +45,17 @@ def main() -> None:
     embed.DEVICE = args.device
     T = texts(args.n)
     for name in args.models:
-        backend, mid, _ = embed.MODELS[name]
+        _, mid, _ = embed.MODELS[name]
         pre = embed.prefix(name, "questions")
-        if backend == "api":
-            ms = []
-            for t in T[:30]:
-                t0 = time.perf_counter()
-                embed.embed_api(mid, [pre + t])
-                ms.append(1000 * (time.perf_counter() - t0))
-                time.sleep(0.5)
-            res[f"{name} (served, CSCS, sequential)"] = stats(ms)
-        else:
-            m = embed.st_model(mid)
-            for t in T[:5]:  # warm-up
-                m.encode([pre + t], normalize_embeddings=True)
-            ms = []
-            for t in T:
-                t0 = time.perf_counter()
-                m.encode([pre + t], normalize_embeddings=True)
-                ms.append(1000 * (time.perf_counter() - t0))
-            res[f"{name} ({args.device})"] = stats(ms)
+        m = embed.st_model(mid)
+        for t in T[:5]:  # warm-up
+            m.encode([pre + t], normalize_embeddings=True)
+        ms = []
+        for t in T:
+            t0 = time.perf_counter()
+            m.encode([pre + t], normalize_embeddings=True)
+            ms.append(1000 * (time.perf_counter() - t0))
+        res[f"{name} ({args.device})"] = stats(ms)
         print(name, args.device, res[[k for k in res if k.startswith(name)][-1]], flush=True)
     if args.llm:
         runs = HERE.parent / "data" / "runs"
