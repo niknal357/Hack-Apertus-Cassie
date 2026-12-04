@@ -66,6 +66,10 @@ InEvent = SessionStart | Transcript | Playback | UiEvent | SessionEnd
 class Status:
     turn_id: int
     state: Literal["listening", "thinking", "speaking", "idle"]
+    # v0.1.4, set on a second Status(thinking) as soon as the turn's plan is known (before any Say):
+    behaviour: str = ""  # answer / calculate / clarify / factors / handover / fixed (TurnDone.behaviour to come)
+    route: str = ""      # finer branch, e.g. "calc", "explain.topics", "explain.writer", "medical", "emergency"
+    filler: str = ""     # suggested filler kind for the voice layer: "ack" / "think" / "calc" / "handover" / "none"
     type: Literal["status"] = "status"
 
 

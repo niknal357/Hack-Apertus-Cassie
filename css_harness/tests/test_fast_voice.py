@@ -332,3 +332,37 @@ def test_session_start_warms_and_holds_keepalive_until_close():
     assert llm.held == 0
     s2 = _session(WarmLLM(), warm=False)
     assert s2.deps.llm.held == 0
+
+
+# ------------------------------------------------------------------ ack option and Status hints
+
+
+def _hint(out):
+    hints = [e for e in out if e.type == "status" and e.filler]
+    assert len(hints) == 1
+    i = out.index(hints[0])
+    assert not [e for e in out[:i] if e.type in ("say", "card")]  # the hint comes before any output
+    return hints[0]
+
+
+def test_status_hint_calc_emergency_writer(monkeypatch):
+    s = _session(GuardLLM(deep_delay=0.0))
+    h = _hint([e for _, e in run(_timed(s, 1, CALC))])
+    assert (h.state, h.behaviour, h.filler) == ("thinking", "calculate", "calc")
+    s = _session(GuardLLM(deep_delay=0.0))
+    h = _hint([e for _, e in run(_timed(s, 1, "Mein Vater hat starke Brustschmerzen und kann nicht mehr atmen"))])
+    assert (h.behaviour, h.filler) == ("handover", "none")
+    _force_writer(monkeypatch)
+    s = _session(SlowStreamLLM(WRITTEN, line_delay=0.01))
+    h = _hint([e for _, e in run(_timed(s, 1, QUESTION))])
+    assert (h.behaviour, h.route, h.filler) == ("answer", "explain.writer", "think")
+
+
+def test_ack_off_by_option():
+    slow = dict(deep_delay=0.0, delay=0.3)  # the reader takes 0.3 s, ack after 0.1 s
+    s = _session(GuardLLM(**slow), ack_ms=100)
+    out = [e for _, e in run(_timed(s, 1, CALC))]
+    assert of(out, "say")[0].layer == "fast" and "Moment" in of(out, "say")[0].text
+    s = _session(GuardLLM(**slow), ack_ms=100, ack=False)
+    out = [e for _, e in run(_timed(s, 1, CALC))]
+    assert all(e.layer == "deep" for e in of(out, "say")) and "Moment" not in text_of(out)

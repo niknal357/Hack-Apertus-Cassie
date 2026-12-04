@@ -37,6 +37,8 @@ DEFAULTS: dict[str, Any] = {
     "speculate_pause_ms": 250, # no new transcript for this long = a pause worth reading at
     "speculate_gap_s": 1.2,    # at least this long between two early reads
     "max_speculations": 4,     # early reads per turn
+    "ack": True,               # False = never say the Standard German "Einen Moment bitte." (the voice layer
+                               # plays dialect fillers; it picks the kind from Status.filler)
     "ack_ms": 700,             # say a fact-free "one moment" if nothing is ready by then (0 = never)
     "reader_timeout_s": 8.0,
     "writer_timeout_s": 12.0,
@@ -722,7 +724,7 @@ class HarnessSession:
                 self._cancel_spec(turn)
                 r = reader.rules_reading(text, self.state.lang)  # no model call needed
             else:
-                if self.opt["ack_ms"] and not flags & {"medical", "emergency"}:
+                if self.opt["ack"] and self.opt["ack_ms"] and not flags & {"medical", "emergency"}:
                     ack = turn.ack = self._spawn(self._ack(turn))
                 if turn.spec is not None and turn.spec_key == self._key(text):
                     try:
@@ -749,6 +751,7 @@ class HarnessSession:
                         emergency=r.emergency, health_advice=r.health_advice, lang=lang, route=pl.route,
                         removed=list(clean.removed), reused=reused)
             self.state.had_id = clean.had_id
+            self._emit(Status(tid, "thinking", behaviour=pl.behaviour, route=pl.route, filler=self._filler(pl)))
             late, turn.late = turn.late, None
             if late is not None:
                 if late[0] == self._key(text) and not (pl.handover and pl.handover[0] in ("medical", "emergency")):
@@ -776,6 +779,19 @@ class HarnessSession:
             if turn.late is not None and not turn.late[1].done():
                 turn.late[1].cancel()  # a parked 70B label no watcher took (emergency or backchannel path)
             turn.late = None
+
+    @staticmethod
+    def _filler(pl: planner.Plan) -> str:
+        """Which dialect filler fits the wait that follows (Status.filler)."""
+        if pl.route == "emergency" or (pl.handover and pl.handover[0] == "emergency"):
+            return "none"  # never a filler before the 144 sentence
+        if pl.behaviour == "handover":
+            return "handover"
+        if pl.behaviour == "calculate":
+            return "calc"
+        if pl.writer is not None:
+            return "think"  # the 70B writes: the longest wait
+        return "ack"
 
     async def _ack(self, turn: Turn) -> None:
         await asyncio.sleep(self.opt["ack_ms"] / 1000)

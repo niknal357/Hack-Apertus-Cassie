@@ -82,6 +82,7 @@ With `profile_token`, franchise and amounts used come from the synthetic profile
 | `guard_call` | `True` | separate medical/emergency label call(s) next to the reader; `False` = keyword rules only |
 | `guard` | `"both"` | `"70b"`: the 70B label is awaited before anything is said (the original). `"8b"`: only the few-shot 8B label (`fs8b`). `"both"`: 8B and 70B in parallel; the answer goes out once reader + rules + 8B are done, a later 70B label that adds EMERGENCY / MEDICAL / MIXED cancels the rest (`Cancel(reason="late_guard")`) and hands over; `TurnDone` waits for the 70B verdict. Without an 8B route (`deps.llm.has_route("fast")`) both run as `"70b"` (logged once) |
 | `guard_fast_threshold`, `guard_fast_timeout_s` | `0.1`, `2.0` | 8B flags at P(non-OK) ≥ 0.1 on first-token logprobs (label text if the gateway sends none); a later or failed 8B label means the 70B label is awaited |
+| `ack` | `True` | `False` = never say the Standard German "Einen Moment bitte." (use it when the voice layer plays dialect fillers) |
 | `ack_ms` | `700` | say "Einen Moment bitte." if nothing is ready by then; `0` = never |
 | `ask_used` | `"assume"` | own bill, amount already used unknown: calculate with "nothing used yet" said aloud, or `"ask"` first |
 | `writer`, `gate` | `True` | 70B-written explanations, and the grounding check before them |
