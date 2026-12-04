@@ -17,7 +17,7 @@ flowchart LR
     CALC["Calculations in code"]
     KB["Knowledge base<br/>27 passages"]
   end
-  STT["Speech-to-text<br/>ElevenLabs (stand-in)"]
+  STT["Speech-to-text<br/>Whisper, open weights, local"]
   TTS["Text-to-speech<br/>ElevenLabs (stand-in)"]
   LLM["Language model<br/>Apertus v1.5 8B / 70B<br/>or Claude (stand-in)"]
 
@@ -37,7 +37,8 @@ flowchart LR
 
 - **Browser:** captures the microphone, decides when an utterance starts and ends, sends it as a 16 kHz mono WAV, plays the answer sentence by sentence and draws the pictures. It never calls a model or a speech service itself.
 - **Python service:** one file, `backend/main.py`. It also serves the built frontend, so one address is enough.
-- **Outside services:** speech-to-text, text-to-speech and the language model. Only the Python service talks to them.
+- **Speech-to-text:** an open Whisper model that runs inside the Python service by default. `STT=elevenlabs` uses the ElevenLabs cloud instead.
+- **Outside services:** text-to-speech and the language model. Only the Python service talks to them.
 
 The CSS stack has a Java backend between browser and Python service. This demo leaves that hop out; the calculations and rules below are the part that belongs there.
 
@@ -69,7 +70,7 @@ sequenceDiagram
   S-->>B: done
 ```
 
-1. **Listen.** The browser sends the utterance. The service transcribes it; the detected language becomes the answer language (German, French or English; Swiss German is answered in Standard German).
+1. **Listen.** The browser sends the utterance. The service transcribes it; the detected language becomes the answer language (German, French, Italian or English; Swiss German is answered in Standard German).
 2. **Fast layer.** The small model produces one short phrase of someone thinking aloud ("Moment, da muss ich kurz überlegen."). It runs in parallel with everything else, so the customer hears something within about a second.
 3. **Route.** The small model returns a JSON object with the action and any amounts it found.
 4. **Calculate.** For a bill or a franchise comparison the numbers are computed in code and the picture is sent straight away, before the spoken answer.

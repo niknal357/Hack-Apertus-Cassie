@@ -158,7 +158,15 @@ import { VoiceSessionService } from '../../services/voice-session.service';
             </ion-button>
 
             <div class="dev-disclosure">
-              Voice &amp; transcription: ElevenLabs (closed cloud API, development only)
+              <!-- ready.stt names ElevenLabs only when the server runs with STT=elevenlabs -->
+              @let stt = session.readyInfo()?.stt;
+              @if (stt?.startsWith('ElevenLabs')) {
+                Voice &amp; transcription: ElevenLabs (closed cloud API, development only)
+              } @else if (stt) {
+                Voice: ElevenLabs (closed cloud API, development only). Transcription: open-weights Whisper model, run locally
+              } @else {
+                Voice: ElevenLabs (closed cloud API, development only)
+              }
             </div>
           </div>
         </div>

@@ -92,7 +92,7 @@ The browser sends short notes to the server, which prints them to its output (`b
 | `talk-over: own voice, resumed (…)` | False alarm; the answer went on |
 | `talk-over: last answer peak 0 bands (…)` | Printed with each new utterance: how close the last answer came to a suspicion |
 
-Server-side lines for the same turn: `[turn 3] heard: …` (the transcript), `plan {…} -> compare` (the routing), `cut after 1653 ms, heard 4 of 31 words` (the interruption), `deep done in 2.9s`.
+Server-side lines for the same turn: `[turn 3] heard 12 words` (the length only, never the transcript), `plan {…} -> compare` (the routing), `cut after 1653 ms, heard 4 of 31 words` (the interruption), `deep done in 2.9s`.
 
 ## Testing without a loudspeaker
 

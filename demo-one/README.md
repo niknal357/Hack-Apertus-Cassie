@@ -4,7 +4,7 @@ A hands-free voice assistant for questions about Franchise (deductible) and Selb
 
 Built on 4 Dec 2026 during Hack Apertus Basel for the CSS challenge.
 
-> **Status: demo, not the submission.** To move fast it uses closed cloud APIs for speech (ElevenLabs) and, in one of its two modes, for the language model (Claude). Both are development stand-ins. The hackathon rules allow only Apertus plus open-weights helper models at runtime; see [What has to change for the submission](#what-has-to-change-for-the-submission).
+> **Status: demo, not the submission.** To move fast it uses closed cloud APIs for the voice (ElevenLabs text-to-speech) and, in one of its two modes, for the language model (Claude). Both are development stand-ins. Speech-to-text is an open model that runs locally by default. The hackathon rules allow only Apertus plus open-weights helper models at runtime; see [What has to change for the submission](#what-has-to-change-for-the-submission).
 
 ## What it does
 
@@ -14,7 +14,7 @@ Built on 4 Dec 2026 during Hack Apertus Basel for the CSS challenge.
 - **Pictures on request or when they help.** Bill split, payment order, key figures, and a line chart that compares franchise levels.
 - **You can talk over it.** The assistant mutes at once, checks that it really was you, and remembers which of its words you had heard.
 - **It says what it is.** After the start it says and shows that it is an AI assistant giving general information; the notice stays on screen.
-- **Two engines** (DEV button): `Claude + ElevenLabs` or `Apertus + ElevenLabs`.
+- **Two engines** (DEV button): `Claude + ElevenLabs` or `Apertus + ElevenLabs`. ElevenLabs is the voice in both; speech-to-text is set on the server (see [Speech-to-text](#speech-to-text)).
 
 Things to say:
 
@@ -27,11 +27,11 @@ Things to say:
 | "Welche Franchise soll ich nehmen?" | No personal recommendation: neutral factors, the comparison chart and a next step. |
 | "Meine Versichertennummer ist …" | Declines personal data and points to myCSS or CSS customer service. |
 
-It understands Swiss German, German, French and English, and answers in Standard German, French or English.
+It understands Swiss German, German, French, Italian and English, and answers in Standard German, French, Italian or English.
 
 ## Quick start
 
-Requirements: Python 3.11, a current Node.js with npm (built with Node 26 and Angular 22), and keys for ElevenLabs and at least one language model (see [Configuration](#configuration)).
+Requirements: Python (speech-to-text was tested with 3.12), a current Node.js with npm (built with Node 26 and Angular 22), an NVIDIA GPU for fast speech-to-text (see [Speech-to-text](#speech-to-text)), and keys for ElevenLabs and at least one language model (see [Configuration](#configuration)).
 
 ```bash
 # 1. backend: API, WebSocket and the built frontend on http://127.0.0.1:8787
@@ -58,13 +58,23 @@ Then open `https://<machine>.<tailnet>.ts.net:8787` on the phone.
 
 On Windows with Git Bash, `bash backend/restart.sh` restarts the backend and writes its output to `backend/server.log` (the file starts empty on every restart).
 
+## Speech-to-text
+
+By default the backend runs the open Whisper model [`gcoli/whisper-large-v3-swiss-german-mit`](https://huggingface.co/gcoli/whisper-large-v3-swiss-german-mit) on this PC. It turns Swiss German speech into Standard German text; It also accepts French, Italian and English; spoken Italian and English have not been tested yet.
+
+- **GPU:** an NVIDIA GPU with about 4.3 GB free memory, about 1.2 s per question. Without one it falls back to the CPU, which is slow. On Linux the pip CUDA libraries must be on `LD_LIBRARY_PATH` (see the faster-whisper README); only Windows was tested.
+- **First start:** downloads about 3 GB from Hugging Face. The server answers only after the model is loaded.
+- **Cloud instead:** `STT=elevenlabs` sends the recorded audio to ElevenLabs (closed API, development only). It is never used unless you set it.
+- **Privacy:** either way the server writes no audio and no transcripts to disk or to the log. The routing line in the log (`plan {…}`) can contain amounts from the question.
+
 ## Configuration
 
 Keys and settings go into `demo-one/.env` (git-ignored, never commit it). The backend reads it at start.
 
 | Variable | Needed | Default | Meaning |
 | --- | --- | --- | --- |
-| `ELEVENLABS_API_KEY` | yes | | Speech-to-text and text-to-speech |
+| `ELEVENLABS_API_KEY` | for the voice | | Text-to-speech, and speech-to-text with `STT=elevenlabs`. Without it there are captions but no voice |
+| `STT` | no | local Whisper | `elevenlabs` switches speech-to-text to the ElevenLabs cloud |
 | `LLM_BASE_URL` | for Apertus mode | `http://127.0.0.1:18173/v1` | OpenAI-compatible endpoint that serves Apertus |
 | `LLM_API_KEY` | for Apertus mode | `local` | Key for that endpoint |
 | `LLM_NAME` | no | `apertus-v1-5-70b` | Large model (answers, pictures) |
@@ -83,11 +93,11 @@ Keys and settings go into `demo-one/.env` (git-ignored, never commit it). The ba
 | --- | --- | --- |
 | Instant phrase and routing | claude-haiku-5-5 | apertus-v1-5-8b |
 | Answer and pictures | claude-sonnet-5-5 | apertus-v1-5-70b |
-| Speech-to-text | ElevenLabs scribe_v1 | ElevenLabs scribe_v1 |
+| Speech-to-text | gcoli/whisper-large-v3-swiss-german-mit (open weights, MIT, local with faster-whisper) | same |
 | Text-to-speech | ElevenLabs eleven_flash_v2_5 | ElevenLabs eleven_flash_v2_5 |
 | Speech detection in the browser | Silero VAD v5 (open weights) | Silero VAD v5 (open weights) |
 
-Claude and ElevenLabs are closed cloud APIs and are used for development only. The DEV sheet names the engine and the speech service that are active.
+Claude and ElevenLabs are closed cloud APIs and are used for development only. With `STT=elevenlabs` speech-to-text is ElevenLabs scribe_v1 instead. The DEV sheet names the engine and the speech service that are active.
 
 ## Documentation
 
@@ -107,6 +117,7 @@ demo-one/
     main.py                 the whole backend: models, speech, routing, calculations, pictures, WebSocket
     knowledge/passages.json 27 short passages from public sources (BAG, CSS, ch.ch, FMH, Fedlex) with links
     wstest.py               sends one question over the WebSocket and prints the replies
+    test_stt.py             self-check of the speech-to-text
     restart.sh              restarts the backend (Git Bash on Windows)
   frontend/                 Ionic Angular app (standalone components)
     src/app/services/       voice session, audio playback, echo detector
@@ -118,12 +129,13 @@ demo-one/
 
 ## Check that it works
 
-There are no automated tests in this folder. These checks were used during the build:
+The only automated test is the speech-to-text self-check. The other checks were used during the build:
 
+- **Speech-to-text:** `./.venv/Scripts/python test_stt.py` checks the language choice, number words, WAV decoding, and that silence and noise give no text.
 - **Backend alone, typed question** (no microphone, no browser):
   `./.venv/Scripts/python wstest.py apertus "Meine Franchise ist 300, die Rechnung 1000. Was zahle ich?"`
-  It prints every message with its time. `--wav file.wav` in place of the question sends a recording.
-- **Health:** `curl http://127.0.0.1:8787/api/health` lists the active models.
+  It prints every message with its time. `--wav file.wav` in place of the question sends a recording (16 kHz mono 16-bit WAV, like the browser). `WSTEST_URL` selects another server.
+- **Health:** `curl http://127.0.0.1:8787/api/health` lists the active models and the speech-to-text in use.
 - **Typed question in the app:** DEV button, "Test ohne Mikrofon".
 - **Frontend with live reload:** `npx ng serve --port 4310` in `frontend/`; `/ws` and `/api` are passed on to the backend on 8787.
 - **Browser without a real microphone:** headless Chrome with `--use-fake-device-for-media-stream --use-file-for-fake-audio-capture=<file.wav>` plays a recording as the microphone. Two address flags help: `?debug=1` exposes the voice service as `window.__voice` (for example `window.__voice.sendTypedMessage("…")`), and `?echosim=1` mixes the assistant's own output into the microphone to imitate a loudspeaker.
@@ -138,6 +150,8 @@ There are no automated tests in this folder. These checks were used during the b
 | The assistant cuts itself off | Loudspeaker mode and a loud echo. The log shows `talk-over:` lines with the reason. "Anrufmodus" avoids it. |
 | Old screen after a rebuild | Reload. `index.html` is sent with `no-store`, so one reload is enough. |
 | Only Apertus mode is offered | `ANTHROPIC_API_KEY` is missing. |
+| The server takes long to start, or stops at once | It loads the speech-to-text model first (the first start downloads it). If loading fails, the log names the cause. |
+| Transcription takes several seconds | `STT WARNING: running on CPU` in the log: no usable NVIDIA GPU. Otherwise another program is using the GPU. |
 | Captions but no voice | The ElevenLabs call failed (`TTS failed` in the log): key or quota. |
 
 ## Known limits
@@ -152,7 +166,7 @@ There are no automated tests in this folder. These checks were used during the b
 
 ## What has to change for the submission
 
-- Speech-to-text and text-to-speech must become open-weights models (the team's tests and choices are in `hackathon/partners/css/rules-and-voice-stack.md` and `hackathon/partners/css/speech-benchmark/`).
+- Text-to-speech must become an open-weights model, and the `STT=elevenlabs` option must go (the team's tests and choices are in `hackathon/partners/css/rules-and-voice-stack.md` and `hackathon/partners/css/speech-benchmark/`).
 - Claude mode must be removed or disabled; Apertus does the core task.
 - The Java backend of the CSS stack belongs between browser and Python service, with the deterministic calculations (`calculate`, `compare_franchises`) and the answer rules moved into it.
 - Every model used has to be listed with version and role in the technical report.
