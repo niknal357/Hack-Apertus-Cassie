@@ -8,7 +8,7 @@ A Plan is everything a turn will emit, except when `writer` is set: then the ses
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 from typing import Any
 
@@ -118,7 +118,6 @@ def merge_figures(st: State, r: Reading, text: str = "") -> Figures:
     m = _NOT_THAT.search(text)
     if m:
         new, was = (float(m[1]), float(m[2])) if m[1] else (float(m[4]), float(m[3]))
-        from dataclasses import replace
         if was == old.franchise and new != old.franchise:
             r, what_if = replace(r, franchise=new, bill=None if r.bill == new else r.bill), True
         elif was == old.bill and new != old.bill:
@@ -131,6 +130,8 @@ def merge_figures(st: State, r: Reading, text: str = "") -> Figures:
     if what_if and old.example:
         r = _as_example(r)
     base = old if keep_old else Figures()
+    another_bill = bool(guards.ANOTHER_BILL.search(text))
+    same_bill = r.bill is None or (what_if and not another_bill)
     f = Figures(
         bill=r.bill if r.bill is not None else base.bill,
         franchise=r.franchise if r.franchise is not None else base.franchise,
@@ -138,7 +139,7 @@ def merge_figures(st: State, r: Reading, text: str = "") -> Figures:
         franchise_left=r.franchise_left if r.franchise_left is not None else base.franchise_left,
         franchise_all_used=r.franchise_all_used or base.franchise_all_used,
         copay_used=r.copay_used if r.copay_used is not None else base.copay_used,
-        hospital_days=r.hospital_days if r.hospital_days is not None else base.hospital_days,
+        hospital_days=r.hospital_days if r.hospital_days is not None else (base.hospital_days if same_bill else None),
         child=r.child or base.child,
         example=r.example if (r.bill is not None or r.franchise is not None or not keep_old) else base.example,
     )
@@ -147,16 +148,15 @@ def merge_figures(st: State, r: Reading, text: str = "") -> Figures:
             f.franchise_used, f.franchise_left, f.franchise_all_used = None, r.franchise_left, False
     # a further bill in the same year: the bill calculated before has used up deductible and co-payment
     a = st.after_bill
-    if (a and keep_old and not what_if and r.bill is not None and old.bill is not None and r.franchise_used is None
+    if (a and keep_old and another_bill and r.bill is not None and old.bill is not None and r.franchise_used is None
             and r.franchise_left is None and not r.franchise_all_used and r.copay_used is None
-            and (r.franchise is None or r.franchise == a["franchise"]) and guards.ANOTHER_BILL.search(text)):
+            and (r.franchise is None or r.franchise == a["franchise"])):
         f.franchise, f.franchise_used, f.copay_used = a["franchise"], a["franchise_used"], a["copay_used"]
         f.franchise_left, f.franchise_all_used, f.example = None, False, old.example
     return f
 
 
 def _as_example(r: Reading) -> Reading:
-    from dataclasses import replace
     return replace(r, example=True)
 
 
@@ -169,11 +169,12 @@ def _calc_inputs(f: Figures, st: State) -> tuple[dict | None, list[str], bool]:
     if p is not None:
         if franchise is None:
             franchise, used_profile = float(p.franchise), True
-        if used is None and f.franchise_left is None and not f.franchise_all_used and franchise == float(p.franchise):
-            used, used_profile = float(p.franchise_used), True
-        if copay_used is None:
-            copay_used, used_profile = float(p.copay_used), True
-        cap, child = float(p.copay_cap), child or p.is_child
+        if franchise == p.franchise:
+            if used is None and f.franchise_left is None and not f.franchise_all_used:
+                used, used_profile = float(p.franchise_used), True
+            if copay_used is None:
+                copay_used, used_profile = float(p.copay_used), True
+            cap, child = float(p.copay_cap), child or p.is_child
     missing: list[str] = []
     if f.bill is None:
         missing.append("bill")
@@ -469,7 +470,6 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
         i = rules_reading(ctx.text, lang).intent  # the reader's label has no support in the words
         kw = tuple(k for k, rx in guards.TOPIC_WORDS.items() if re.search(rx, ctx.text, re.I))
         if kw or i == "other_person":
-            from dataclasses import replace
             i, r = "explain", replace(r, topics=tuple(dict.fromkeys(kw + r.topics)))
     if i in ("explain", "coverage") and "recommend" in r.flags:
         i = "recommend"
@@ -480,7 +480,6 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
                           r"öppis zale|etwas zahlen", ctx.text, re.I)):
         i = "explain"  # the daily hospital contribution is a rule, not a coverage decision
     if i == "explain" and re.search(guards.TOPIC_WORDS["cap"].split("|grenze")[0], ctx.text, re.I):
-        from dataclasses import replace
         r = replace(r, topics=tuple(dict.fromkeys(("cap",) + r.topics)))  # "does the 10 percent ever stop?"
     if (i == "calc" and r.bill is None and "hospital" in r.topics and not guards.OWN_BILL.search(ctx.text)
             and re.search(r"pro tag|par jour|per day|daily|täglich", ctx.text, re.I)):
@@ -582,6 +581,13 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
             return Plan("fixed", _fixed("nothing_to_repeat", lang), route="repeat.nothing", substantive=False)
 
     if i == "calc":
+        # fact-F8 and lr-pregnancy-from-2027: explain maternity services without quoting a personal split.
+        if not r.example and ("maternity" in r.topics or re.search(guards.TOPIC_WORDS["maternity"], ctx.text, re.I)):
+            p = _explain(replace(r, topics=("maternity",)), st, ctx, detail)
+            if p.writer:
+                return _handover(_fixed("no_source", lang), "no_source", "explain.no_cards", "maternity")
+            p.figures = Figures()  # a later correction must not turn this bill into an ordinary calculation
+            return p
         f = merge_figures(st, r, ctx.text)
         if not f.example and guards.SPECIAL_MEDICINE.search(ctx.text):
             return _handover(_fixed("medicine_no_calc", lang), "out_of_scope", "calc.medicine", "a bill with medicines")
@@ -609,7 +615,7 @@ def _all_numbers(sentences: list[Sentence]) -> list[str]:
 def add_unheard_result(p: Plan, st: State, lang: str) -> None:
     """The caller cut a calculation off with another question: after the answer, the result they did not
     hear is said after all (with its cards, so the amounts stay grounded)."""
-    if p.behaviour != "answer" or p.resumed or not st.unheard or st.last_behaviour != "calculate":
+    if p.behaviour != "answer" or "maternity" in p.explained or p.resumed or not st.unheard or st.last_behaviour != "calculate":
         return
     total = [s for s in st.unheard if s.kind == "calc.total"]
     if not total:
