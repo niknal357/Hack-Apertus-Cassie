@@ -41,7 +41,7 @@ From the repo root, one command builds what is missing and serves everything on 
 
 Requirements: Python 3.12, Node.js 22 or newer with npm, and a key for an Apertus endpoint in `demo-one/.env` (see [Configuration](#configuration)). Speech-to-text runs on the Mac GPU (Apple Silicon) or an NVIDIA GPU (see [Speech-to-text](#speech-to-text)). ElevenLabs and Claude keys are only for the legacy engine.
 
-`./start.sh --verify` asks the running prototype a calculation, an emergency and a question from the sources (with `--wav question.wav` also a recorded one) and checks the pictures, the amounts, the dialect and the voice ([`backend/check_prototype.py`](backend/check_prototype.py)). `./start.sh --test` runs every test suite.
+`./start.sh --verify` asks the running prototype a calculation, an emergency and a question from the sources (with `--wav question.wav` also a recorded one) and checks the pictures, the amounts, the dialect and the voice ([`backend/check_prototype.py`](backend/check_prototype.py)). `./start.sh --test` runs the test suites of the parts (the harness ones need `uv`; it says so when they were left out).
 
 The same by hand:
 

@@ -9,7 +9,7 @@ One command starts everything behind one address:
 ```sh
 ./start.sh            # builds the myCSS site if needed, then serves http://127.0.0.1:8787
 ./start.sh --verify   # in a second terminal: asks the running prototype and checks the answers
-./start.sh --test     # every test suite of the parts, starts nothing
+./start.sh --test     # the test suites of the parts (the harness ones need uv), starts nothing
 ```
 
 Open `http://127.0.0.1:8787/mobile/` (the myCSS app, "?" opens Cassie), `/web/` (the myCSS web login, help panel, third entry) or `/element/` (the voice agent alone) in Chrome, tap the screen once, allow the microphone and speak Swiss German. Cassie answers by voice in dialect, and the orb turns into the figure of what she says.

@@ -681,6 +681,50 @@ class _Reply:
         return self._data
 
 
+def test_an_llm_endpoint_that_is_infomaniak_is_one_entry_with_its_own_settings():
+    """LLM_BASE_URL pointing at Infomaniak itself: the entry with the key and models given there is used, once."""
+    from css_deps import llm as llm_mod
+    inf = "https://api.example.test/2/ai/1/openai/v1"
+    env_gw = llm_mod.Gateway("env", inf + "/", lambda: "k", {"deep": "named-here", "fast": ""})
+    cscs = llm_mod.Gateway("cscs", "https://cscs.example.test/v1", lambda: None, {"deep": "", "fast": ""})
+    inf_gw = llm_mod.Gateway("infomaniak", inf, lambda: "k2", {"deep": "m", "fast": ""})
+    assert [g.name for g in bridge.order_gateways(inf_gw, [env_gw, cscs], inf, "env")] == ["env", "cscs"]
+    assert [g.name for g in bridge.order_gateways(inf_gw, [env_gw, cscs], inf, "infomaniak")] == ["infomaniak", "cscs"]
+
+
+def test_own_fillers_need_no_piper_recording_and_an_empty_pack_is_not_kept():
+    """The css-tts voice speaks the filler texts itself: they come from the text table, not from Piper's WAVs."""
+    class Texts(FakePrepared):
+        def filler_texts(self):
+            return {"ack": [("mhm", "Mhm.")], "think": [("luege", "Ich lueg grad.")]}
+
+        def filler_pack(self):
+            raise AssertionError("the recordings are not needed")
+
+    class Voice:
+        own_voice, away = True, False
+
+        def __init__(self):
+            self.asked: list[str] = []
+
+        def ask(self, text, dialect, seed=None):
+            self.asked.append(text)
+            return silent_wav(0.2)
+
+    tts = Voice()
+    voice = bridge.DialectVoice(translators=[], tts=tts, prepared=lambda d: Texts({}))
+    pack = voice.own_filler_pack("bs")
+    assert pack and [i for i, _, _ in pack["ack"]] == ["mhm"] and tts.asked == ["Mhm.", "Ich lueg grad."]
+    assert voice.own_filler_pack("bs") is pack and len(tts.asked) == 2  # kept
+
+    class NoTexts(FakePrepared):
+        def filler_texts(self):
+            return {"ack": []}
+
+    empty = bridge.DialectVoice(translators=[], tts=Voice(), prepared=lambda d: NoTexts({}))
+    assert empty.own_filler_pack("bs") is None and "bs" not in empty._own_fillers
+
+
 def test_gateway_translator_tries_the_next_endpoint():
     class Client:
         def __init__(self):
@@ -694,19 +738,46 @@ def test_gateway_translator_tries_the_next_endpoint():
             return _Reply(200, data={"choices": [{"message": {"content": "Iri Franchise isch 300 Franke.\nmehr"}}]})
 
     client = Client()
-    tr = bridge.GatewayTranslator(client=client)
-    tr._endpoints = [("https://first.test/v1", "k1", "m1"), ("https://second.test/v1", "k2", "m2")]
-    tr._settings = tr._endpoints[0]
-    tr._pool = {"bs": []}
-    assert tr(DE0, "bs") == "Iri Franchise isch 300 Franke."
-    assert client.urls == ["https://first.test/v1/chat/completions", "https://second.test/v1/chat/completions"]
-    tr._endpoints = tr._endpoints[:1]
+    first = bridge.GatewayTranslator(("https://first.test/v1", "k1", "m1"), client=client, name="api")
+    second = bridge.GatewayTranslator(("https://second.test/v1", "k2", "m2"), client=client, name="api-2")
+    first._pool = second._pool = {"bs": []}
     try:
-        tr(DE0, "bs")
+        first(DE0, "bs")
     except RuntimeError as e:
         assert "429" in str(e)
     else:
         raise AssertionError("a failed request must raise, so the next translator or the fallback takes over")
+    voice = bridge.DialectVoice(translators=[first, second], tts=FakeTTS(), prepared=lambda d: FakePrepared({}))
+    client.urls.clear()
+    assert voice._translate(DE0, "bs") == ("Iri Franchise isch 300 Franke.", "api-2")
+    assert client.urls == ["https://first.test/v1/chat/completions", "https://second.test/v1/chat/completions"]
+
+
+def test_a_translation_with_a_wrong_number_goes_to_the_next_endpoint():
+    """The number guard runs per endpoint: a first gateway that changes an amount does not end the search."""
+    class Client:
+        def post(self, url, json=None, headers=None):
+            text = "Iri Franchise isch 400 Franke." if "first" in url else "Iri Franchise isch 300 Franke."
+            return _Reply(200, data={"choices": [{"message": {"content": text}}]})
+
+    class Empty:
+        def post(self, url, json=None, headers=None):
+            return _Reply(200, data={"choices": [{"message": {"content": "  "}}]})
+
+    client = Client()
+    first = bridge.GatewayTranslator(("https://first.test/v1", "k1", "m1"), client=client, name="api")
+    second = bridge.GatewayTranslator(("https://second.test/v1", "k2", "m2"), client=client, name="api-2")
+    first._pool = second._pool = {"bs": []}
+    voice = bridge.DialectVoice(translators=[first, second], tts=FakeTTS(), prepared=lambda d: FakePrepared({}))
+    assert voice._translate(DE0, "bs") == ("Iri Franchise isch 300 Franke.", "api-2")
+    silent = bridge.GatewayTranslator(("https://first.test/v1", "k1", "m1"), client=Empty())
+    silent._pool = {"bs": []}
+    try:
+        silent(DE0, "bs")
+    except RuntimeError:
+        pass
+    else:
+        raise AssertionError("an empty reply is a failure, not a sentence")
 
 
 def test_local_translator_uses_the_adapter_named_by_the_environment(tmp_path=None):

@@ -129,13 +129,16 @@ async def conversation(url: str, dialect: str, wav: bytes | None) -> None:
         check(all(n in spoken for n in ("300", "70", "370", "630")), "the spoken answer names 300, 70, 370 and 630")
         check(bool(a["says"]) and all(m.get("text") and m.get("text") != m.get("text_de") for m in a["says"]),
               "every sentence is in dialect, with the Standard German behind it")
-        check(a["audio_s"] > 3, "every sentence has a voice", f"{a['audio_s']:.0f} s of audio, {a['seconds']:.1f} s to the end")
+        check(bool(a["says"]) and all(wav_seconds(m.get("audio")) > 0.2 for m in a["says"]), "every sentence has a voice",
+              f"{a['audio_s']:.0f} s of audio in {len(a['says'])} sentences, {a['seconds']:.1f} s to the end")
         check(not a["errors"], "no error", "; ".join(map(str, a["errors"])))
 
         print("\nAn emergency")
         e = await call.ask(EMERGENCY)
         first = (e["says"][0].get("text_de") or "") if e["says"] else ""
         check("144" in first, "144 comes first", first)
+        check(bool(e["says"]) and "144" in digits(e["says"][0].get("text") or "") and wav_seconds(e["says"][0].get("audio")) > 0.2,
+              "and is spoken, in dialect")
         check(not any(c.get("type") in ("cost_split", "flow", "line_chart") for c in e["cards"]), "nothing about costs")
 
         print("\nA question answered from the source cards (Apertus reads it, the translator does what is not prepared)")
@@ -146,6 +149,8 @@ async def conversation(url: str, dialect: str, wav: bytes | None) -> None:
         check(len(translated) == len(f["says"]) and not any(FALLBACK_HINT in t for t in texts),
               "every sentence was translated and voiced (no fallback sentence)",
               f"{len(translated)} of {len(f['says'])}")
+        check(any(c.get("type") == "sources" and c.get("items") for c in f["cards"]), "the answer names its source",
+              ", ".join(sorted({str(c.get("type")) for c in f["cards"]})))
         for m in f["says"][-2:]:
             print(f"        {m.get('text_de')}\n     -> {m.get('text')}")
 

@@ -36,18 +36,31 @@ find_python() {
 
 make_venv() {
   say "No Python environment found: creating demo-one/backend/.venv (once, a few minutes)" >&2
+  local vpy reqs=(-r "$BACKEND/requirements.txt" -r "$BACKEND/requirements-harness.txt")
+  # Off Apple Silicon the speech model is converted once at first start, which needs these extra packages.
+  [ "$(uname -s)" = Darwin ] || reqs+=("faster-whisper[conversion]")
   if command -v uv >/dev/null 2>&1; then
     uv venv --python 3.12 "$BACKEND/.venv" >&2
-    uv pip install --python "$BACKEND/.venv" -r "$BACKEND/requirements.txt" -r "$BACKEND/requirements-harness.txt" >&2
   else
-    python3 -m venv "$BACKEND/.venv" >&2
-    "$BACKEND/.venv/bin/python" -m pip install -q -r "$BACKEND/requirements.txt" -r "$BACKEND/requirements-harness.txt" >&2
+    "$(command -v python3 || command -v python)" -m venv "$BACKEND/.venv" >&2
   fi
-  if [ -x "$BACKEND/.venv/bin/python" ]; then echo "$BACKEND/.venv/bin/python"; else echo "$BACKEND/.venv/Scripts/python.exe"; fi
+  vpy="$BACKEND/.venv/bin/python"
+  [ -x "$vpy" ] || vpy="$BACKEND/.venv/Scripts/python.exe"  # Windows (Git Bash)
+  if command -v uv >/dev/null 2>&1; then
+    uv pip install --python "$vpy" "${reqs[@]}" >&2
+  else
+    "$vpy" -m pip install -q "${reqs[@]}" >&2
+  fi
+  echo "$vpy"
 }
 
 PY="$(find_python)"
 [ -n "$PY" ] || PY="$(make_venv)"
+
+# The Swiss German speech-to-text already converted on this machine, if any: no download at start.
+if [ -z "${LOCAL_STT_MODEL:-}" ] && [ -f "$HOME/.cache/demo-one-stt/mlx/flix/config.json" ]; then
+  export LOCAL_STT_MODEL="$HOME/.cache/demo-one-stt/mlx/flix"
+fi
 
 # ---------------------------------------------------------------- the myCSS site (the frontend)
 build_site() {
@@ -80,22 +93,32 @@ case "${1:-}" in
         failed=1
       fi
     }
-    say "Backend: bridge, WebSocket protocol, voice path, fixed replies"
-    for t in test_bridge test_ws_v2 test_tts test_privacy test_replies test_calc_speech test_stt_incremental; do
+    skipped=""
+    say "Backend: bridge, WebSocket protocol, voice path, fixed replies, speech-to-text"
+    for t in test_bridge test_ws_v2 test_tts test_privacy test_replies test_calc_speech test_stt_incremental test_stt; do
       suite "$BACKEND" "$PY" "$t.py"
     done
+    say "css-tts: the text it speaks (the voice itself needs an NVIDIA GPU)"
+    suite "$ROOT/css-tts" "$PY" test_dialect_text.py
     say "Dialect voice runtime (translation/runtime)"
     suite "$ROOT/translation/runtime" "$PY" -m pytest -q tests
     say "Harness, its dependencies and the test lab"
     if command -v uv >/dev/null 2>&1; then
       suite "$ROOT" uv run --group dev pytest -q
     else
-      echo "skipped: needs uv (https://docs.astral.sh/uv/)"
+      echo "SKIPPED: needs uv (https://docs.astral.sh/uv/)"
+      skipped="the harness suites (uv is missing)"
     fi
     say "myCSS site: orb figures, generative UI logic, live cards"
     [ -d "$SITE/node_modules" ] || (cd "$SITE" && npm ci --no-audit --no-fund)
     suite "$SITE" npm test
-    [ "$failed" = 0 ] && say "All suites pass" || say "Some suites failed (see above)"
+    if [ "$failed" != 0 ]; then
+      say "Some suites failed (see above)"
+    elif [ -n "$skipped" ]; then
+      say "The suites that ran pass. Not run: $skipped"
+    else
+      say "All suites pass"
+    fi
     exit "$failed"
     ;;
   --verify)
@@ -115,10 +138,6 @@ case "${1:-}" in
 esac
 
 # ---------------------------------------------------------------- settings
-# The Swiss German speech-to-text already converted on this machine, if any: no download at start.
-if [ -z "${LOCAL_STT_MODEL:-}" ] && [ -f "$HOME/.cache/demo-one-stt/mlx/flix/config.json" ]; then
-  export LOCAL_STT_MODEL="$HOME/.cache/demo-one-stt/mlx/flix"
-fi
 export PYTHONUNBUFFERED=1
 HOST="${HOST:-127.0.0.1}"
 PORT="${PORT:-8787}"

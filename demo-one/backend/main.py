@@ -1468,8 +1468,15 @@ class Connection:
                     self.engine.mode = self.mode
             if "profile_token" in msg:  # a name logs that synthetic customer in, null or "" logs out
                 token = msg["profile_token"]
-                self.profile_token = (token.strip() or None) if isinstance(token, str) else None
-                if self.engine is not None and hasattr(self.engine, "set_profile"):
+                token = (token.strip() or None) if isinstance(token, str) else None
+                changed, self.profile_token = token != self.profile_token, token
+                if changed and self.engine is not None and hasattr(self.engine, "set_profile"):
+                    # A question still being transcribed or committed was asked by the customer before: it must
+                    # not be answered from the next one's profile.
+                    await self.drop_stt()
+                    self.inc.drop()
+                    for job in list(self.jobs):
+                        job.cancel()
                     # the engine was created when the socket opened, before this message: tell it now
                     await self.engine.set_profile(self.profile_token)
             name = msg.get("engine") if msg.get("engine") in ENGINES else self.engine_name
