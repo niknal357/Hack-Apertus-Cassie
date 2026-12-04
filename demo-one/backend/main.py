@@ -572,8 +572,8 @@ def pick_lang(probs) -> str:
 
 def transcribe(x: np.ndarray, dropped: threading.Event) -> tuple[str, str]:
     """One encoder pass, language restricted by pick_lang, greedy decode (see stt_local). Runs on STT_POOL."""
-    if dropped.is_set() or len(x) < 1600 or stt_local.is_silence(x):
-        return "", ""
+    if dropped.is_set() or len(x) < 1600 or stt_local.is_silence(x) or not stt_local.has_speech(x):
+        return "", ""  # silence or noise: nothing to decode, and nothing for Whisper to invent
     r = whisper.run(x[: stt_local.N_SAMPLES], pick_lang, HOTWORDS, dropped)  # utterances are < 30 s; longer ones are cut
     if r is None:  # dropped while running
         return "", ""

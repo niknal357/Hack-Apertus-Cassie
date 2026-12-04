@@ -6,8 +6,9 @@ Every utterance is decoded in three steps that share one encoder output:
                  (main.pick_lang keeps it to de/fr/it/en),
   3. decode      greedy (beam 1), no timestamps, no VAD filter, no previous text.
 The old path ran `detect_language` and then `transcribe(beam_size=5, vad_filter=True)`: the encoder ran twice and
-the beam search five times wider. Silence and noise are caught by Whisper's own no-speech probability plus a level
-gate (see `is_silence` and `no_speech`), not by a VAD pass.
+the beam search five times wider. Silence and noise are caught before decoding by a level gate and a Silero speech
+check (`is_silence`, `has_speech`: a yes/no on the whole clip, ~5 ms, the audio is not cut), and after it by Whisper's
+own no-speech rule (`no_speech`).
 
 Two backends, chosen with STT_BACKEND:
   mlx             Apple Silicon GPU (mlx-whisper). Default on a Mac. Plain Hugging Face Whisper checkpoints
@@ -58,6 +59,14 @@ def is_silence(x: np.ndarray) -> bool:
         return True
     rms = np.sqrt((x[:n].reshape(-1, 480) ** 2).mean(1))
     return float(rms.max()) < 0.004
+
+
+def has_speech(x: np.ndarray) -> bool:
+    """Silero VAD (shipped with faster-whisper, ONNX on the CPU) finds at least 150 ms of speech. Without this check
+    Whisper writes sentences into white noise ("Wir haben es noch nicht."). The browser's VAD already sent only speech,
+    so this is a safety net; it does not trim the audio."""
+    from faster_whisper.vad import VadOptions, get_speech_timestamps
+    return bool(get_speech_timestamps(x, VadOptions(min_speech_duration_ms=150)))
 
 
 def no_speech(no_speech_prob: float, avg_logprob: float, text: str) -> bool:
@@ -227,5 +236,6 @@ def load(backend: str, model_id: str):
     b = MlxBackend(model_id) if backend == "mlx" else FasterWhisperBackend(model_id)
     import threading
     b.run(np.zeros(SAMPLE_RATE, np.float32), lambda p: "de", {}, threading.Event())  # warm-up: a silent second
+    has_speech(np.zeros(SAMPLE_RATE, np.float32))  # loads the Silero model
     print(f"STT: {model_id} on {b.name} ({b.device}), loaded and warmed in {time.time() - t0:.1f}s")
     return b

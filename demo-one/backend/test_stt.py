@@ -51,6 +51,9 @@ assert main.stt_local.is_silence(np.zeros(16000)) and main.stt_local.is_silence(
 assert main.stt_local.is_silence(np.full(16000, 0.001)) and not main.stt_local.is_silence(tone)
 assert main.stt_local.no_speech(0.9, -1.5, "Untertitel") and main.stt_local.no_speech(0.0, -0.2, " ")
 assert not main.stt_local.no_speech(0.9, -0.3, "Ja.") and not main.stt_local.no_speech(0.2, -1.5, "Franchise")
+rng0 = np.random.default_rng(1)
+assert not main.stt_local.has_speech(rng0.normal(0, 0.05, 32000).astype(np.float32))  # white noise
+assert not main.stt_local.has_speech((0.2 * np.sin(np.arange(32000) / 16000 * 2 * np.pi * 50)).astype(np.float32))  # hum
 print("language choice, WAV decoding, silence rules: ok")
 
 try:
