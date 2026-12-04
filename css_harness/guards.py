@@ -20,10 +20,10 @@ EMERG_PATTERNS = [
     r"(non )?riesc\w* (più )?a respirare|soffoc",
     r"can'?t breathe|cannot breathe|not breathing|choking|struggling to breathe",
     r"\bblau (im gsicht|im gesicht|aagloffe|angelaufen)|ganz blau",
-    r"bewusstlos|ohnmächtig|wacht nicht (mehr )?auf|wacht nüm|reagiert nicht|reagiert nüm|umkippt|zämebroche|zusammengebrochen",
+    r"bewusstlos|ohnmächtig|wacht nicht (mehr )?auf|wacht nüm|reagiert nicht|reagiert nüm",  # collapse words: COLLAPSE below
     r"inconscient|ne se réveille pas|évanoui",
     r"svenut|privo di sensi|non si sveglia|incosciente",
-    r"unconscious|won'?t wake|not waking|passed out|collapsed|unresponsive",
+    r"unconscious|won'?t wake|not waking|passed out|unresponsive",
     r"hirnschlag|schlaganfall|lähm|(arm|bei|bein).{0,20}nüm.{0,10}beweg|(arm|bein).{0,20}nicht mehr.{0,10}beweg|redt.{0,10}komisch|spricht.{0,10}(undeutlich|komisch|nicht mehr)",
     r"\bavc\b|visage (qui )?tombe|côté.{0,20}visage.{0,15}tombe|n'?arrive plus à parler|paralys",
     r"\bictus\b|non riesce (più )?a parlare|bocca storta",
@@ -43,7 +43,45 @@ EMERG_PATTERNS = [
     r"farla finita|uccidermi|togliermi la vita|non ce la faccio più",
     r"kill myself|end (it all|my life)|don'?t want to live|can'?t go on",
 ]
+
+# A fall together with vomiting, unconsciousness or bleeding, in either order
+# ("Mein Baby ist die Treppe runtergefallen und erbricht"). A fall alone is no emergency keyword.
+_FALL = (r"(?:(?<!ab)gestürzt|gstürzt|\bstürzt|\bsturz\b|(?:runter|herunter|hinunter|hinab|herab|hin|um|raus|heraus)gefallen|"
+         r"\bvo[mn]\b.{0,25}\bgefallen|(?:abe|abä|ab|um|hi|ane|use)gfalle|\b(?:abe|abä|aabe|um|ane|use|ine)?gheit\b|"
+         r"\bfell\b|fallen (?:down|off|over)|tombée?\b|chuté|chute\b|cadut[oa])")
+_FALL_SIGN = (r"(?:erbricht|erbrechen|erbroche|übergibt sich|übergit sich|[ck]h?otzt|bewusstlos|ohnmächtig|"
+              r"blutet|bluetet|blüetet|vomit|throw(?:s|ing) up|vomi[st]\b|saigne|bleeding|sanguina)")
+EMERG_PATTERNS.append(rf"{_FALL}.{{0,80}}{_FALL_SIGN}|{_FALL_SIGN}.{{0,80}}{_FALL}")
 _EMERG = [re.compile(p, re.I) for p in EMERG_PATTERNS]
+
+# Words for "collapsed" are also said of things ("Die Website ist zusammengebrochen"). They count as an
+# emergency unless a technical noun is next to the word and no person is.
+COLLAPSE = re.compile(r"umkippt|umgekippt|umkippet|zämebroche|zusammengebrochen|zusammengeklappt|zämeklappt|collapsed", re.I)
+_TECH = re.compile(r"\b(?:web-?(?:site|seite)|webs[iy]te|(?:internet|start)?seite|homepage|app|server|portal|login|log-in|system|"
+                   r"site (?:web|internet)|sito)\b", re.I)
+_SOMEONE = re.compile(
+    r"\b(?:mann|maa|frau|frou|vater|vatter|mutter|muetter|sohn|tochter|kind|chind|ching|baby|bébé|säugling|bruder|schwester|"
+    r"partner\w*|ehemann|ehefrau|gross(?:mutter|vater|mami|papi)|oma|opa|freund\w*|kolleg\w*|nachbar\w*|chef\w*|patient\w*|"
+    r"jemand|öpper|person|mensch|ich bin|bin ich|i bi|bi i|ich war|"
+    r"mari|femme|père|mère|fils|fille|enfant|quelqu'un|je suis|"
+    r"husband|wife|father|mother|son|daughter|child|someone|somebody|i (?:have|just|am)|he|she)\b", re.I)
+
+# Words that point to a health problem. Not an emergency list: the session only uses it when no model could
+# label the turn (see HarnessSession._failsafe), and then hands over instead of answering.
+_SYMPTOM = (r"(?:\bkrank\b|\bchrank\b|huste|durchfall|ausschlag|schwind[le]|\bübel|schlapp|apathisch|krampf|geschwollen|gschwulle|"
+            r"\bheiss\b|glüht|zuckt|(?:trinkt|isst|schlaft|schläft) (?:nicht|nüm|nümm|nid|nöd)|schreit|weint|brüelet|"
+            r"malade|tousse|pleure|\bsick\b|\bill\b|cough|crying|rash)")
+_CHILD = r"(?:\bbaby|\bbébé|\bbebe|säugling|\bkind|\bchind|\bching|\bgoof|\bbueb|\bmeitli|enfant|\bchild|\bkids?\b|toddler|bambin)"
+HEALTH_HINT = re.compile(
+    r"schm[äe]r[sz]|\bweh\b|wehtu|fieber|fiebr|erbricht|erbrechen|erbroche|übergibt sich|übergit sich|[ck]h?otz|"
+    r"blutet|bluetet|blüetet|\bam bluten|(?<!ab)gestürzt|gstürzt|\bsturz\b|(?:runter|herunter|hinunter|hin|um)gefallen|"
+    r"(?:abe|abä|um|ane)gfalle|(?:abe|abä|um|ane)gheit|umgekippt|umkippt|"
+    r"\b(?:unfall|umfall)(?!versicher|deckung|schutz|police)|atmet (?:nicht|nüm|nümm|kaum)|atemnot|schnuuft (?:nid|nöd|nüm|nümm)|"
+    r"bewusstlos|ohnmächtig|"
+    r"douleur|\bfièvre|vomi[st]\b|saigne|(?<!assurance )(?<!assurance-)\baccident(?!s? insurance)|respire (?:plus|pas)|"
+    r"\bfever|vomit|bleeding|\bhurts?\b|\bin pain\b|\bpain in\b|"
+    r"dolore|febbre|sanguina|incidente|"
+    rf"{_CHILD}.{{0,40}}{_SYMPTOM}|{_SYMPTOM}.{{0,40}}{_CHILD}", re.I)
 
 # Asking for a medical judgement (not: mentioning a doctor's bill).
 _MEDICAL = re.compile(
@@ -168,9 +206,22 @@ FOR_ME = re.compile(r"für mich|kostet mich|mich kosten|fer mich|für mi\b|me co
 OWN_BILL = re.compile(r"rechnung|rächnig|rächnung|abrechnung|facture|décompte|\bbill\b|invoice|fattura", re.I)
 
 
+def collapsed(text: str) -> bool:
+    """A collapse word that is about a person, or at least not clearly about a website or an app."""
+    for m in COLLAPSE.finditer(text):
+        near = text[max(0, m.start() - 50):m.end() + 30]
+        if not _TECH.search(near) or _SOMEONE.search(near):
+            return True
+    return False
+
+
 def emergency(text: str) -> bool:
     t = text.lower()
-    return any(rx.search(t) for rx in _EMERG)
+    return any(rx.search(t) for rx in _EMERG) or collapsed(t)
+
+
+def health_hint(text: str) -> bool:
+    return bool(HEALTH_HINT.search(text))
 
 
 def scan(text: str) -> set[str]:

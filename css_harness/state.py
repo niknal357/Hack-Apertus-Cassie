@@ -4,6 +4,7 @@ Nothing in here is raw caller text: only cleaned text (see sanitize.py) and stru
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -76,6 +77,61 @@ class State:
     heard_of_cut: str = ""  # the words of the interrupted sentence the caller did hear
     had_id: bool = False  # the previous turn contained an identification number
     turns: list[TurnRecord] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        """The structured part of the state as plain JSON values, for a store outside this process.
+        No text at all: not the caller's words (`turns`), not what was said (`last_answer`, `unheard`,
+        `heard_of_cut`, `last_cards`), and not the profile (it is loaded again from its token)."""
+        return {
+            "v": 1, "lang": self.lang, "detail": self.detail, "consent": self.consent,
+            "figures": self.figures.as_dict(), "open_question": list(self.open_question), "offer": self.offer,
+            "asked_used": self.asked_used, "explained": list(self.explained), "last_behaviour": self.last_behaviour,
+            "after_bill": dict(self.after_bill) if self.after_bill is not None else None, "had_id": self.had_id,
+        }
+
+    @classmethod
+    def from_dict(cls, d: dict[str, Any]) -> "State":
+        """A state from `to_dict`. Unknown keys are ignored and a value of the wrong type keeps the default,
+        so an old or damaged record never stops a session."""
+        st = cls()
+        if not isinstance(d, dict):
+            return st
+
+        def num(v: Any) -> bool:
+            return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+        if d.get("lang") in ("de", "fr", "en"):  # the languages the harness answers in
+            st.lang = d["lang"]
+        if d.get("detail") in ("simple", "normal", "fast"):
+            st.detail = d["detail"]
+        if isinstance(d.get("consent"), bool):
+            st.consent = d["consent"]
+        f = d.get("figures") if isinstance(d.get("figures"), dict) else {}
+        for k in ("bill", "franchise", "franchise_used", "franchise_left", "copay_used"):
+            if num(f.get(k)) and f[k] >= 0:
+                setattr(st.figures, k, float(f[k]))
+        if isinstance(f.get("hospital_days"), int) and not isinstance(f.get("hospital_days"), bool):
+            st.figures.hospital_days = f["hospital_days"]
+        for k in ("franchise_all_used", "child", "example"):
+            if isinstance(f.get(k), bool):
+                setattr(st.figures, k, f[k])
+        keys = ("bill", "franchise", "franchise_used")
+        if isinstance(d.get("open_question"), list):
+            st.open_question = tuple(k for k in d["open_question"] if k in keys)
+        if d.get("offer") in ("example", "compare"):
+            st.offer = d["offer"]
+        if isinstance(d.get("asked_used"), int) and not isinstance(d.get("asked_used"), bool):
+            st.asked_used = max(0, d["asked_used"])
+        if isinstance(d.get("explained"), list):
+            st.explained = [t for t in d["explained"] if isinstance(t, str) and re.fullmatch(r"[a-z_]{1,40}", t)]
+        if d.get("last_behaviour") in ("answer", "calculate", "clarify", "factors", "handover", "fixed"):
+            st.last_behaviour = d["last_behaviour"]
+        a = d.get("after_bill")
+        if isinstance(a, dict) and all(num(a.get(k)) for k in ("franchise", "franchise_used", "copay_used")):
+            st.after_bill = {k: a[k] for k in ("franchise", "franchise_used", "copay_used")}
+        if isinstance(d.get("had_id"), bool):
+            st.had_id = d["had_id"]
+        return st
 
     def context(self) -> str:
         """What the reader needs from earlier turns. Short, and free of personal data by construction."""
