@@ -81,6 +81,44 @@ def _sources_card(cards: list) -> tuple[str, dict]:
                                     for c in uniq.values()]})
 
 
+# contact -> (prepared sentence, evidence the cited card must contain)
+_CONTACTS = {"css": ("contact_css", (r"0844 ?277 ?277",)), "priminfo": ("contact_priminfo", (r"priminfo",)),
+             "kids_line": ("kids_line", (r"0800 ?444 ?333", r"kids ?line"))}
+
+
+def _contact(which: str, ctx: "Ctx") -> tuple[list[Sentence], Any | None]:
+    """A contact sentence, cited with the source card that holds the contact (no card: said without a source)."""
+    key, evidence = _CONTACTS[which]
+    card = ctx.sources.support(evidence, ctx.lang)
+    ids = (card.id,) if card is not None else ()
+    return _sents(texts.fixed(key, ctx.lang), fixed=True, source_ids=ids, kind=f"contact.{which}"), card
+
+
+def _cited_fixed(key: str, card_id: str, ctx: "Ctx") -> list[Sentence]:
+    """A prepared reply that is itself a source card (legal_rules.json reply-*): spoken with that card as source."""
+    ids = (card_id,) if ctx.sources.by_id(card_id) is not None else ()
+    return _sents(texts.fixed(key, ctx.lang), fixed=True, source_ids=ids, kind=key)
+
+
+def _refer(lead: list[Sentence], reason: str, route: str, topic: str, ctx: "Ctx", *, scope: bool = True,
+           contacts: tuple[str, ...] = ("css",)) -> Plan:
+    """Out of scope: say so, say what the bot does, and name a contact the caller can reach (with its source)."""
+    out = list(lead)
+    if scope:
+        out += _fixed("scope_offer", ctx.lang)
+    cards = []
+    for which in contacts:
+        sents, card = _contact(which, ctx)
+        out += sents
+        if card is not None:
+            cards.append(card)
+    cards += [c for c in (ctx.sources.by_id(i) for s in lead for i in s.source_ids) if c is not None]
+    p = _handover(out, reason, route, topic)
+    if cards:
+        p.cards.append(_sources_card(cards))
+    return p
+
+
 def _date(iso: str, lang: str) -> str:
     m = re.fullmatch(r"(\d{4})-(\d\d)-(\d\d)", iso or "")
     if not m:
@@ -139,7 +177,7 @@ def merge_figures(st: State, r: Reading, text: str = "") -> Figures:
         franchise_all_used=r.franchise_all_used or base.franchise_all_used,
         copay_used=r.copay_used if r.copay_used is not None else base.copay_used,
         hospital_days=r.hospital_days if r.hospital_days is not None else base.hospital_days,
-        child=r.child or base.child,
+        child=r.child or base.child or (old.child and not guards.ADULT_SELF.search(text)),  # same child, new bill
         example=r.example if (r.bill is not None or r.franchise is not None or not keep_old) else base.example,
     )
     if r.franchise is not None and r.franchise_used is None and not r.franchise_all_used and r.franchise != base.franchise:
@@ -163,6 +201,8 @@ def _as_example(r: Reading) -> Reading:
 def _calc_inputs(f: Figures, st: State) -> tuple[dict | None, list[str], bool]:
     """-> (arguments for calc.split or None, missing figures, used_profile)."""
     p = st.profile if not f.example else None
+    if p is not None and f.child and not p.is_child:
+        p = None  # the logged-in parent's deductible and cap are not the child's
     used_profile = False
     franchise, used, copay_used, cap = f.franchise, f.franchise_used, f.copay_used, None
     child = f.child
@@ -277,6 +317,50 @@ def _calculate(args: dict, f: Figures, st: State, ctx: Ctx, detail: str, used_pr
     return Plan("calculate", sentences, cards=cards, allowed=allowed, route=route, figures=f, after_bill=after)
 
 
+ADULT_LEVELS = {300.0, 500.0, 1000.0, 1500.0, 2000.0, 2500.0}
+CHILD_LEVELS = {0.0, 100.0, 200.0, 300.0, 400.0, 600.0}  # what CSS offers (kb-franchise-03); KVV 93 also allows 500
+_ASK = {"bill": "ask_bill", "franchise": "ask_franchise", "franchise_used": "ask_used", "copay_used": "ask_copay"}
+
+
+def _check_figures(f: Figures, r: Reading, st: State, ctx: Ctx) -> Plan | None:
+    """The caller's figures before any calculation. A figure given with doubt, a deductible level that does not
+    exist, more paid than the deductible, or more co-payment than the yearly cap: no calculation, ask or hand over."""
+    lang = ctx.lang
+    if r.unclear and not _NOT_THAT.search(ctx.text):  # "es sind 2500 und nicht 1000" is a clear correction
+        for k in r.unclear:
+            setattr(f, k, None)
+        if "franchise_used" in r.unclear:
+            f.franchise_all_used, f.franchise_left = False, None
+        out = _fixed("unclear", lang) + _sents(_t(texts.CLARIFY, _ASK[r.unclear[0]], lang), kind="clarify.unclear")
+        return Plan("clarify", out, clarify=r.unclear, route="clarify.unclear", figures=f, open_question=r.unclear,
+                    substantive=False)
+    p = st.profile if not f.example else None
+    child = f.child or bool(p is not None and p.is_child)
+    if f.franchise is not None and f.franchise not in (CHILD_LEVELS if child else ADULT_LEVELS) \
+            and not (p is not None and f.franchise == float(p.franchise)):
+        f.franchise, f.franchise_used, f.franchise_all_used = None, None, False
+        out = _fixed("check_level", lang)
+        extra, cards, _ = topic_sentences(["child_levels" if child else "levels"], ctx, 1)
+        out += extra + _sents(_t(texts.CLARIFY, "ask_level", lang), kind="clarify.ask_level")
+        plan = Plan("clarify", out, clarify=("franchise",), route="clarify.level", figures=f, open_question=("franchise",),
+                    substantive=False)
+        for c in cards:
+            plan.allowed |= checker.numbers(f"{c.title}\n{c.text}")
+        if cards:
+            plan.cards.append(_sources_card(cards))
+        return plan
+    if f.franchise is not None and f.franchise_used is not None and f.franchise_used > f.franchise:
+        f.franchise_used = None
+        out = _fixed("check_used", lang) + _sents(_t(texts.CLARIFY, "ask_franchise_used", lang), kind="clarify.check_used")
+        return Plan("clarify", out, clarify=("franchise", "franchise_used"), route="clarify.used", figures=f,
+                    open_question=("franchise", "franchise_used"), substantive=False)
+    cap = float(p.copay_cap) if p is not None else (350.0 if child else 700.0)
+    if f.copay_used is not None and f.copay_used > cap:
+        return _refer(_fixed("check_copay", lang), "out_of_scope", "calc.copay_over_cap",
+                      "co-payment above the yearly cap", ctx, scope=False)
+    return None
+
+
 def _clarify(f: Figures, missing: list[str], st: State, ctx: Ctx, r: Reading) -> Plan:
     lang = ctx.lang
     out: list[Sentence] = []
@@ -350,6 +434,11 @@ def topic_sentences(topics: list[str], ctx: Ctx, limit: int) -> tuple[list[Sente
 
 def _expand(topics: tuple[str, ...]) -> list[str]:
     out: list[str] = []
+    if len(topics) > 1:  # several topics asked: the core sentence of each comes before the expansions
+        for t in topics:
+            first = texts.EXPAND.get(t, [t])[0].partition(":")[0] + ":1"
+            if first not in out:
+                out.append(first)
     for t in topics:
         for x in texts.EXPAND.get(t, [t]):
             if x not in out:
@@ -364,7 +453,7 @@ def _explain(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
     if not sentences:
         found = ctx.sources.search(ctx.text, ctx.lang, 4)
         if not found:
-            return _handover(_fixed("no_source", ctx.lang), "no_source", "explain.no_cards", ",".join(r.topics))
+            return _refer(_fixed("no_source", ctx.lang), "no_source", "explain.no_cards", ",".join(r.topics), ctx)
         return Plan("answer", writer={"question": ctx.text, "cards": found, "topics": list(r.topics)},
                     route="explain.writer")
     allowed: set[str] = set()
@@ -431,9 +520,15 @@ def make_plan(r: Reading, st: State, ctx: Ctx) -> Plan:
         detail = new_detail = "fast"
     p = _route(r, st, ctx, detail)
     p.detail = new_detail
+    if p.handover is not None and p.handover[0] in texts.HANDOVER_SUMMARY_CALLER:
+        reason, _, consent = p.handover  # the summary the caller takes along, in their language
+        p.handover = (reason, texts.HANDOVER_SUMMARY_CALLER[reason][texts.lang_of(lang)], consent)
     if (p.figures is None and not r.example and p.behaviour in ("answer", "factors")
             and any(v is not None for v in (r.franchise, r.franchise_used, r.franchise_left, r.copay_used, r.bill))):
         p.figures = merge_figures(st, r, ctx.text)  # figures mentioned in passing are remembered for a later bill
+    if p.figures is None and r.child and not st.figures.child and p.route not in ("emergency", "consent"):
+        from dataclasses import replace
+        p.figures = replace(st.figures, child=True)  # "es geht um meine Tochter": the next bill is a child's
     if ctx.had_id and p.route not in ("account", "emergency"):
         p.sentences = _fixed("id_notice", lang) + p.sentences
     return p
@@ -441,21 +536,43 @@ def make_plan(r: Reading, st: State, ctx: Ctx) -> Plan:
 
 def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
     lang = ctx.lang
+    kids = _about_child(r, st, ctx)
     if r.emergency:  # before everything, also before consent
-        return _handover(_fixed("emergency", lang), "emergency", "emergency")
+        return _kids_line(_handover(_fixed("emergency", lang), "emergency", "emergency"), kids, ctx)
     if not st.consent:
         return Plan("fixed", _fixed("consent", lang), route="consent", substantive=False)
     if r.health_advice or r.intent == "health":
         out = _fixed("medical", lang)
         if r.intent == "coverage":
             out += _fixed("coverage", lang)
-        return _handover(out, "medical", "medical")
+        return _kids_line(_handover(out, "medical", "medical"), kids, ctx)
     if ctx.had_id and r.intent in ("account", "off_topic", "smalltalk", "explain", "other_person", "repeat") and not r.topics:
         return _handover(_fixed("account", lang), "account", "account")
     i = r.intent
     # cross-checks in code on the model's intent
-    if i in ("explain", "coverage", "supplementary", "calc", "off_topic", "unknown_fact") and guards.INSURE_IT.search(ctx.text):
+    if (i in ("explain", "coverage", "supplementary", "calc", "off_topic", "unknown_fact") and guards.INSURE_IT.search(ctx.text)
+            and not (i == "calc" and r.bill is not None)):  # a bill to split stays a calculation
         i = "insure_franchise"
+    no_bill = r.bill is None and r.franchise is None
+    if i in ("explain", "coverage", "unknown_fact", "calc") and no_bill and guards.PRIVATE_ROOM.search(ctx.text):
+        i = "supplementary"  # private or semi-private ward: basic insurance pays the general ward only
+    if (i in ("explain", "coverage", "unknown_fact") and guards.SUPPL_WORD.search(ctx.text)
+            and not guards.COST_SHARING.search(ctx.text)):
+        i = "supplementary"
+    if (i in ("explain", "unknown_fact", "off_topic") and not r.topics and guards.PREMIUM_WORD.search(ctx.text)
+            and not guards.COST_SHARING.search(ctx.text)):
+        i = "premium"
+    if i in ("change", "explain") and guards.CANCEL.search(ctx.text) and not re.search(r"franchise|deductible|franchigia|modell|modèle|model",
+                                                                                        ctx.text, re.I):
+        i = "switch_insurer"  # cancelling the insurance, not changing the deductible
+    if i == "off_topic" and (guards.OWN_BILL.search(ctx.text) or guards.WANTS_AMOUNT.search(ctx.text)):
+        i = "calc"  # "Mami, wo isch mis Ladekabel? ... wäge de Rächnig, wievill isch das?"
+    if i in ("explain", "calc", "coverage", "unknown_fact") and guards.SPECIAL_CASE.search(ctx.text):
+        i = "special"  # bonus insurance, care home, cross-border, turning 18: the general rules may not fit
+    if i in ("explain", "calc") and r.bill is None and guards.CONFIRM_ASK.search(ctx.text):
+        i = "confirm"  # "is it certain that I only pay deductible and co-payment?"
+    if i == "confirm" and guards.REFUSED.search(ctx.text):
+        i = "disagree"  # the insurer refused a payment: a disagreement, not a confirmation
     if i in ("explain", "calc", "account") and "account_status" in r.flags and st.profile is None and r.bill is None:
         i = "account"  # "how much of my deductible have I used?" needs the account
     if i in ("explain", "coverage") and "change" in r.flags:
@@ -482,8 +599,8 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
         from dataclasses import replace
         r = replace(r, topics=tuple(dict.fromkeys(("cap",) + r.topics)))  # "does the 10 percent ever stop?"
     if (i == "calc" and r.bill is None and "hospital" in r.topics and not guards.OWN_BILL.search(ctx.text)
-            and re.search(r"pro tag|par jour|per day|daily|täglich", ctx.text, re.I)):
-        i = "explain"
+            and (r.hospital_days or re.search(r"pro tag|par jour|per day|daily|täglich", ctx.text, re.I))):
+        i = "explain"  # "three nights in hospital, does anything come on top?" is the daily contribution
     if (i == "explain" and r.bill is None and st.figures.bill is None and not st.open_question
             and guards.MY_SHARE.search(ctx.text) and not r.franchise_all_used
             and set(r.topics) <= {"copayment", "difference", "order", "copay_base", "deductible"}):
@@ -508,8 +625,9 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
         return _profile_status(st, ctx)
     # insurance models have their own conditions: no general explanation fits
     if guards.MODEL.search(ctx.text) and (i in ("explain", "coverage", "special", "unknown_fact")
-                                          or (i == "calc" and r.bill is None)):
-        return _handover(_fixed("model", lang), "out_of_scope", "model", "the conditions of an insurance model")
+                                          or (i == "calc" and (r.bill is None or guards.MODEL_RULE.search(ctx.text)))):
+        return _refer(_fixed("model", lang), "out_of_scope", "model", "the conditions of an insurance model", ctx,
+                      scope=False)
 
     # the caller takes up an offer ("ja, bitte")
     if st.offer and (_YES.match(ctx.text.strip()) or (i == "continue" and not st.unheard)):
@@ -520,13 +638,29 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
     if i == "account":
         if st.profile is not None and _STATUS_Q.search(ctx.text) and not _BILL_Q.search(ctx.text):
             return _profile_status(st, ctx)
-        return _handover(_fixed("account", lang), "account", "account")
+        return _refer(_cited_fixed("account", "reply-account", ctx), "account", "account", "", ctx)
+    if i == "admin":
+        return _refer(_fixed("admin", lang), "account", "admin", "", ctx)
+    if i == "confirm":
+        return _refer(_fixed("confirm", lang), "out_of_scope", "confirm", "a binding confirmation of the caller's own case",
+                      ctx, scope=False)
+    if i == "premium":
+        return _refer(_fixed("premium", lang), "out_of_scope", "premium", "premiums", ctx, contacts=("css", "priminfo"))
+    if i == "switch_insurer":
+        return _refer(_fixed("switch_insurer", lang), "out_of_scope", "switch_insurer", "switching insurer", ctx,
+                      contacts=("css", "priminfo"))
+    if i == "accident_insurance":
+        return _refer(_fixed("accident_insurance", lang), "out_of_scope", "accident_insurance", "accident insurance", ctx)
+    if (r.child and i in ("explain", "other_person", "smalltalk", "off_topic", "unknown_fact") and not r.topics
+            and r.bill is None and r.franchise is None and not st.open_question):
+        return Plan("fixed", _fixed("child_what", lang), route="child.what", substantive=False)  # "es geht um mein Kind"
     if i == "other_person":
         return _handover(_fixed("other_person", lang), "account", "other_person")
     if i == "disagree":
         return _handover(_fixed("disagreement", lang), "disagreement", "disagreement")
     if i == "supplementary":
-        return _handover(_fixed("supplementary", lang), "out_of_scope", "supplementary", "supplementary insurance")
+        return _refer(_cited_fixed("supplementary", "reply-supplementary", ctx), "out_of_scope", "supplementary",
+                      "supplementary insurance", ctx)
     if i == "insure_franchise":
         return Plan("fixed", _fixed("insure_franchise", lang), route="insure_franchise")
     if i == "recommend":
@@ -545,7 +679,9 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
     if i == "coverage":
         out = _fixed("coverage", lang)
         extra, cards, _ = topic_sentences([t for t in r.topics if t in ("vaccination", "screening", "maternity", "accident", "medicines")], ctx, 3)
-        p = _handover(out + extra, "out_of_scope", "coverage", "coverage of a treatment")
+        contact, ccard = _contact("css", ctx)
+        p = _handover(out + extra + _fixed("scope_offer", lang) + contact, "out_of_scope", "coverage", "coverage of a treatment")
+        cards = cards + ([ccard] if ccard is not None else [])
         for c in cards:
             p.allowed |= checker.numbers(f"{c.title}\n{c.text}")
         if cards:
@@ -554,9 +690,11 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
     if i == "person":
         return _handover(_fixed("handover_person", lang), "user_request", "person")
     if i == "special":
-        return _handover(_fixed("handover_special", lang), "out_of_scope", "special", "a case with special rules")
+        return _refer(_fixed("handover_special", lang), "out_of_scope", "special", "a case with special rules", ctx,
+                      scope=False)
     if i == "unknown_fact":
-        return _handover(_fixed("no_source", lang), "no_source", "unknown_fact", "a fact outside the source cards")
+        return _refer(_cited_fixed("no_source", "reply-no-source", ctx), "no_source", "unknown_fact",
+                      "a fact outside the source cards", ctx)
     if i == "off_topic":
         return Plan("fixed", _fixed("scope", lang), route="off_topic", substantive=False)
     if i == "smalltalk":
@@ -586,6 +724,9 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
             return _handover(_fixed("medicine_no_calc", lang), "out_of_scope", "calc.medicine", "a bill with medicines")
         if f.bill is None and f.franchise_all_used and r.topics:
             return _explain(r, st, ctx, detail)  # "franchise reached, do I still pay?" is a rule question
+        bad = _check_figures(f, r, st, ctx)
+        if bad is not None:
+            return bad
         args, missing, used_profile = _calc_inputs(f, st)
         redo = False
         if args is not None and missing == ["franchise_used"]:
@@ -599,6 +740,22 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
 
     # explain
     return _explain(r, st, ctx, detail)
+
+
+def _about_child(r: Reading, st: State, ctx: Ctx) -> bool:
+    if r.child or (st.figures.child and not guards.ADULT_SELF.search(ctx.text)):
+        return True
+    return bool(guards.CHILD.search(ctx.text)) and not guards.ADULT_AGE.search(ctx.text)
+
+
+def _kids_line(p: Plan, kids: bool, ctx: Ctx) -> Plan:
+    """Medical or emergency turn about a child: the CSS Kids Line, after the prepared reply."""
+    if kids:
+        sents, card = _contact("kids_line", ctx)
+        p.sentences += sents
+        if card is not None:
+            p.cards.append(_sources_card([card]))
+    return p
 
 
 def _all_numbers(sentences: list[Sentence]) -> list[str]:

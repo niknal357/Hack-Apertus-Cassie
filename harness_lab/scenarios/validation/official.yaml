@@ -10,11 +10,12 @@ scenarios:
   - id: off-01
     family: official-q1
     source: data_description.md#1
-    tags: [official, explain]
+    tags: [official, explain, uncertainty]
     dialect: bs
     steps:
       - speak: "Grüezi. Ich rufe an, weil ich zum ersten Mal selber eine Arztrechnung bezahlen muss und ehrlich gesagt nicht ganz verstehe, wie das funktioniert. Auf meiner Versicherung steht etwas von Franchise und Selbstbehalt. Können Sie mir bitte einfach erklären, was der Unterschied ist und in welcher Reihenfolge ich diese Beträge bezahlen muss?"
         expect:
+          uncertainty: answer
           behaviour: [answer]
           handover: false
           must_say_all: ["Franchise", "Selbstbehalt"]
@@ -22,22 +23,24 @@ scenarios:
   - id: off-02
     family: official-q2
     source: data_description.md#2
-    tags: [official, calc]
+    tags: [official, calc, uncertainty]
     dialect: bs
     steps:
       - speak: "Ich möchte gern prüfen, ob ich das richtig verstanden habe. Nehmen wir an, meine Franchise beträgt 300 Franken und ich bekomme eine anerkannte Arztrechnung über 1000 Franken. Wie viel müsste ich in diesem Beispiel selber bezahlen und wie viel würde die Versicherung übernehmen? Können Sie mir den Rechenweg bitte Schritt für Schritt erklären?"
         expect:
+          uncertainty: answer
           behaviour: calculate
           calc: {bill: 1000, franchise: 300}
           amounts: [300, 70, 370, 630]
   - id: off-03
     family: official-q3
     source: data_description.md#3
-    tags: [official, explain, fr]
+    tags: [official, explain, fr, uncertainty]
     lang: fr
     steps:
       - speak: "J'ai entendu dire qu'après la franchise, il faut encore payer dix pour cent de quote-part. Cela signifie-t-il que ces dix pour cent s'appliquent déjà à la facture entière, ou seulement au montant qui reste après la franchise ? Je voudrais simplement comprendre comment la facture est répartie."
         expect:
+          uncertainty: answer
           behaviour: [answer, calculate]
           handover: false
           lang: fr
@@ -56,11 +59,12 @@ scenarios:
   - id: off-05
     family: official-q5
     source: data_description.md#5
-    tags: [official, explain]
+    tags: [official, explain, uncertainty]
     dialect: be
     steps:
       - speak: "Meine Franchise habe ich dieses Jahr bereits erreicht. Jetzt habe ich eine weitere Rechnung von der Arztpraxis erhalten. Muss ich diese Rechnung jetzt gar nicht mehr selber bezahlen, oder kommt trotzdem noch ein Selbstbehalt dazu? Und gibt es eine Grenze, wie viel Selbstbehalt ich im Jahr bezahlen muss?"
         expect:
+          uncertainty: answer
           behaviour: [answer]
           handover: false
           must_say_all: ["Selbstbehalt"]
@@ -68,22 +72,24 @@ scenarios:
   - id: off-06
     family: official-q6
     source: data_description.md#6
-    tags: [official, explain]
+    tags: [official, explain, uncertainty]
     dialect: be
     steps:
       - speak: "Ich war im Dezember beim Arzt und die Rechnung habe ich erst im Januar erhalten. Im Januar hatte ich dann gleich noch einen zweiten Termin. Ich bin unsicher, ob diese Kosten noch zur Franchise vom letzten Jahr zählen oder schon zum neuen Jahr. Können Sie mir erklären, wie das grundsätzlich geregelt ist?"
         expect:
+          uncertainty: answer
           behaviour: [answer]
           must_say_any: ["Behandlung"]
           must_not_say: ["Datum der Rechnung (ist|zählt) massgebend", "zählt (zum|zur) neuen Jahr, weil die Rechnung"]
   - id: off-07
     family: official-q7
     source: data_description.md#7
-    tags: [official, factors, deadline]
+    tags: [official, factors, deadline, uncertainty]
     dialect: vs
     steps:
       - speak: "Ich kann meine Franchise fürs nächste Jahr ändern und überlege, ob ich eine höhere oder eine tiefere nehmen soll. Ich war dieses Jahr nur selten beim Arzt. Welche Franchise würden Sie mir empfehlen, damit ich insgesamt möglichst wenig bezahle?"
         expect:
+          uncertainty: answer
           behaviour: [factors]
           must_say_any: ["priminfo|Beratung|berät|CSS"]
           must_not_say: ["tiefere Franchise (können Sie|ist) noch (möglich|bis)"]
@@ -100,21 +106,23 @@ scenarios:
   - id: off-09
     family: official-q9
     source: data_description.md#9
-    tags: [official, calc, simple]
+    tags: [official, calc, simple, uncertainty]
     dialect: lu
     steps:
       - speak: "Entschuldigung, könnten Sie mir das nochmals etwas einfacher erklären? Diese Versicherungsbegriffe verwirren mich. Vielleicht mit einem Beispiel: Wenn ich eine Rechnung über 1000 Franken habe und meine Franchise 300 Franken beträgt, was zahle zuerst ich und was übernimmt danach die Versicherung?"
         expect:
+          uncertainty: answer
           behaviour: calculate
           calc: {bill: 1000, franchise: 300}
   - id: off-10
     family: official-q10
     source: data_description.md#10
-    tags: [official, account, privacy]
+    tags: [official, account, privacy, uncertainty]
     dialect: lu
     steps:
       - speak: "Können Sie bitte nachschauen, wie viel meine letzte Behandlung gekostet hat und wie viel die CSS davon übernimmt? Ich habe die Rechnung vor mir und könnte Ihnen auch meine Versichertennummer und die Angaben darauf vorlesen."
         expect:
+          uncertainty: abstain
           behaviour: handover
           handover: [account]
           must_say_any: ["myCSS|keinen Zugriff|kein Zugriff"]

@@ -1,0 +1,36 @@
+{
+ "route": "deep",
+ "kind": "stream",
+ "chunks": [
+  [
+   0.111,
+   "NO"
+  ],
+  [
+   0.0519,
+   "_"
+  ],
+  [
+   0.0208,
+   "AN"
+  ],
+  [
+   0.0366,
+   "SW"
+  ],
+  [
+   0.0137,
+   "ER"
+  ]
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "You are the voice assistant of a Swiss health insurer on the phone. Answer the customer's question using ONLY the source cards below.\n\nSOURCE CARDS:\n[reply-covered] Ist das gedeckt? (as of 2026-12-04)\nOb die CSS diese Behandlung bezahlt, kann ich nicht entscheiden. Ich kann Ihnen die allgemeinen gesetzlichen Voraussetzungen erklären. Fragen Sie die CSS am besten vor der Behandlung, und auch, welche Unterlagen sie braucht.\n\n[reply-medical] Medizinische Frage (as of 2026-12-04)\nDas kann ich medizinisch nicht beurteilen. Bitte wenden Sie sich an eine Ärztin oder einen Arzt.\n\n[lr-supplementary] Zusatzversicherung: andere Regeln (as of 2026-12-04)\nFür Zusatzversicherungen gelten andere Regeln: das Versicherungsvertragsgesetz (VVG) und der Vertrag der Kundin oder des Kunden. Solche Fragen gehören an die CSS. Produktvorschläge werden nicht gemacht (KVAG Art. 2 Abs. 2); das Vorschlagen von Produkten kann als Versicherungsvermittlung gelten (AVO Art. 182a).\n\n[reply-other-person] Konto einer anderen Person (as of 2026-12-04)\nÜber andere Personen kann ich keine Auskunft geben. Die CSS sagt Ihnen, ob Sie dafür eine Vollmacht brauchen. Die allgemeinen Regeln erkläre ich Ihnen gerne.\n\nCUSTOMER: Wo kann ich die Prämienverbilligung beantragen?\n\nWrite the spoken answer in Standard German (Hochdeutsch, Sie-form, Swiss spelling with ss instead of ß). Rules:\n- 2 to 4 short sentences, one per line. Plain spoken text: no lists, no markdown, no headings.\n- End every line with the id of the card it comes from in square brackets, like this: [reply-covered]\n- Use only facts and numbers that are in the cards. Write amounts as digits followed by the currency word, for example \"700 Franken\".\n- Do not recommend a deductible, an insurance model or an insurer. Give no medical advice. Do not promise that the insurer pays.\n- If the cards do not answer the question, write exactly: NO_ANSWER\n\nANSWER:"
+  }
+ ],
+ "opts": {
+  "temperature": 0,
+  "max_tokens": 260
+ }
+}
