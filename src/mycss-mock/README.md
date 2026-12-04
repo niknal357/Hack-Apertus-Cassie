@@ -258,13 +258,25 @@ python scripts/make-showcase.py   # writes site/showcase/reel/*.mp3 and reel.jso
 node scripts/record-genui.mjs [http://127.0.0.1:8790]   # writes site/showcase/recorded.json
 ```
 
+## Live: talking for real with the voice backend
+
+The voice backend in [`demo-one/backend`](../../demo-one/README.md) serves this site (`dist/site`) and answers on the same address: `/api/health` and the WebSocket `/ws` ([protocol](../../demo-one/docs/protocol.md)). The element page (`/element/`, `/web/voice-agent/`), the web login mockup and the app mockup set `live="auto"` on `<css-voicebot>`: the element asks `/api/health`, and where the service answers it talks for real. Elsewhere, as with `npm start`, it stays the recorded prototype. The showcase does not set it.
+
+Live, the element uses the voice session of the demo (`projects/voicebot-element/src/app/live/`, from `demo-one/frontend`): the microphone with the Silero speech detector (`@ricky0123/vad-web`, its model and runtime under `/assets/vad/` and `/assets/onnx/`), turn-taking, fillers, talking over the assistant. The look stays the element's:
+
+- The service's spoken AI notice replaces the recorded welcome. A page opened directly asks for one tap first ("Zum Starten tippen"), because browsers allow the microphone and sound only after a press; opened from a button of the mockups it starts at once.
+- The orb follows the microphone while the customer speaks and the voice while Cassie answers, stirs while she thinks, and rises when there is something to show below it.
+- Captions show two or three words at a time, in step with the voice; what the customer said shows briefly as it is understood.
+- The backend's pictures become figures of the orb ([`live/cards.ts`](projects/voicebot-element/src/app/live/cards.ts), tested in `scripts/test-live.mjs`): the bill split (`cost_split`) as a split bar, `progress` as a meter, `flow` as a row with arrows, `key_facts` as an amount, a franchise comparison (`line_chart`) as the amount where it tips. The sources go into the line at the bottom.
+- The mute button mutes the microphone; a tap on the screen cuts the answer off; closing ends the session.
+
 ## What is real and what is not
 
 - The layouts were rebuilt from the public myCSS login page (`id.css.ch`) and a screenshot of the app's start screen. Sizes and colours were measured there; see [`css-brand-style-guide.md`](../../hackathon/partners/css/css-brand-style-guide.md).
 - The login fields are drawn, not real inputs. Nothing can be typed, stored or sent.
 - The app's "Login" and "Register" buttons and its loading screen are our estimate: the real ones were not visible in our reference.
 - The welcome and the example stories are fixed examples. Answers to questions come from Apertus through the gen-ui demo server, or from its recorded answers in the showcase; the figures and amounts of an answer are worked out by the element.
-- Speech recognition is not part of the prototype: the customer's words are typed. The microphone is not used.
+- On its own (`npm start`) the prototype has no speech recognition: the customer's words are typed and the microphone is not used. Served by the voice backend in [`demo-one/backend`](../../demo-one/README.md), the element talks for real (see [Live](#live-talking-for-real-with-the-voice-backend)).
 - Answers to typed questions are read by Piper only where the speech service runs (`scripts/say-server.py`), and only in German: the Zurich German voice reads Standard German text. Without it their captions run by the clock. The welcome and the showcase are recordings, made with Piper.
 - The model does not always pass on a number the customer said in a long sentence. Cassie then asks for it again.
 - The yearly limit on the co-payment is the adult one, CHF 700. The children's limit of CHF 350 is not handled.

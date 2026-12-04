@@ -1474,14 +1474,21 @@ async def ws_endpoint(ws: WebSocket) -> None:
 
 @app.middleware("http")
 async def fresh_index(request, call_next):
-    """The page itself is never cached, so a phone always gets the current build after a rebuild."""
+    """Pages and scripts are never cached, so a phone always gets the current build after a rebuild
+    (the myCSS site names its scripts without a content hash: css-voicebot.js, main.js)."""
     response = await call_next(request)
-    if request.url.path in ("/", "/index.html"):
+    path = request.url.path
+    if path.endswith(("/", ".html", ".js", ".json")):
         response.headers["Cache-Control"] = "no-store"
     return response
 
 
-for cand in (HERE.parent / "frontend" / "dist" / "frontend" / "browser", HERE.parent / "frontend" / "www"):
+# The page: the myCSS voice agent <css-voicebot> (src/mycss-mock, built with `npm run build` there),
+# else the older demo-one frontend. FRONTEND=demo-one picks the older one even when both are built.
+_MYCSS_SITE = HERE.parents[1] / "src" / "mycss-mock" / "dist" / "site"
+_DEMO_ONE = (HERE.parent / "frontend" / "dist" / "frontend" / "browser", HERE.parent / "frontend" / "www")
+_FRONTENDS = _DEMO_ONE if os.environ.get("FRONTEND", "").strip().lower() == "demo-one" else (_MYCSS_SITE, *_DEMO_ONE)
+for cand in _FRONTENDS:
     if (cand / "index.html").exists():
         app.mount("/", StaticFiles(directory=str(cand), html=True), name="frontend")
         break

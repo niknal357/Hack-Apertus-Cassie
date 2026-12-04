@@ -40,13 +40,13 @@ python -m venv .venv
 ./.venv/Scripts/python -m pip install -r requirements.txt     # Linux/macOS: ./.venv/bin/python
 ./.venv/Scripts/python -m uvicorn main:app --host 127.0.0.1 --port 8787
 
-# 2. frontend: build once, and again after every frontend change
-cd demo-one/frontend
-npm install
+# 2. frontend: the myCSS voice agent <css-voicebot> (src/mycss-mock); build once, and again after every change
+cd src/mycss-mock
+npm ci
 npm run build
 ```
 
-Open http://127.0.0.1:8787 in Chrome and allow the microphone.
+Open http://127.0.0.1:8787 in Chrome. The backend serves the myCSS site of `src/mycss-mock` (`dist/site`): the voice agent is at `/element/` (or `/web/voice-agent/`, or in the app mockup at `/mobile/` under "?"). Served by this backend, the element finds the service (`live="auto"`) and talks for real: tap the screen once, allow the microphone, and speak. Its orb, captions and figures replace the screen of `demo-one/frontend`; the backend's pictures (`ui` cards) become figures of the orb (`src/mycss-mock/projects/voicebot-element/src/app/live/cards.ts`). The older screen in `demo-one/frontend` is still there: build it and start the backend with `FRONTEND=demo-one`.
 
 **On a phone** the microphone needs HTTPS. With Tailscale on both devices:
 

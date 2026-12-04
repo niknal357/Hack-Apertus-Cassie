@@ -1,4 +1,4 @@
-<section class="agent" [attr.lang]="current()">
+<section class="agent" [attr.lang]="current()" (click)="tapStage($event)">
   <!-- The screen shows no text: this names it for people who move by headings. -->
   <h1 class="unseen">{{ text().orb }}</h1>
   <header class="top">
@@ -88,7 +88,7 @@
         </div>
       }
     </div>
-    @if (greeted() && !answer()) {
+    @if (greeted() && !answer() && !isLive()) {
       <p class="unseen" [attr.lang]="line().lang">{{ line().text }}</p>
     }
     <!-- Every answer in whole sentences, announced once. -->

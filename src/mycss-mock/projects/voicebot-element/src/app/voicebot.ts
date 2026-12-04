@@ -48,6 +48,8 @@ import {
   markAt,
   CAPTION_LINGER_SECONDS,
 } from './speech/spoken-line';
+import { figureForCards, sourcesOf } from './live/cards';
+import { VoiceSessionService } from './live/voice-session.service';
 import { WELCOME } from './speech/welcome';
 import welcomeSound from './speech/welcome.mp3';
 import { WELCOME_FIGURES, welcomeFigure } from './speech/welcome-figures';
@@ -60,7 +62,16 @@ interface Texts {
   orb: string;
   close: string;
   mute: string;
+  /** Live: shown when the browser needs a press before it lets the page use the microphone and sound. */
+  start: string;
+  /** Live: the link to the voice service is down. */
+  offline: string;
 }
+
+/** Live: the most words of a caption, as with the recorded voice. */
+const LIVE_CAPTION_WORDS = 3;
+/** Live: how long the check for a voice service may take before the recorded welcome plays instead. */
+const LIVE_PROBE_MS = 1200;
 
 /** Intro timing, in step with the CSS animations in voicebot.css. */
 const ORB_DELAY_MS = 350;
@@ -114,21 +125,29 @@ const TEXTS: Record<Locale, Texts> = {
     orb: 'Cassie, the CSS AI assistant',
     close: 'Close assistant',
     mute: 'Mute microphone',
+    start: 'Tap to start talking',
+    offline: 'Reconnecting…',
   },
   de: {
     orb: 'Cassie, die KI-Assistentin der CSS',
     close: 'Assistent schliessen',
     mute: 'Mikrofon stummschalten',
+    start: 'Zum Starten tippen',
+    offline: 'Verbindung wird wiederhergestellt…',
   },
   fr: {
     orb: 'Cassie, l’assistante IA de la CSS',
     close: 'Fermer l’assistant',
     mute: 'Couper le micro',
+    start: 'Touchez pour commencer',
+    offline: 'Reconnexion…',
   },
   it: {
     orb: 'Cassie, l’assistente IA della CSS',
     close: 'Chiudi l’assistente',
     mute: 'Disattiva il microfono',
+    start: 'Tocca per iniziare',
+    offline: 'Riconnessione…',
   },
 };
 
@@ -173,6 +192,14 @@ function toLocale(value: string | null | undefined): Locale {
  * `{ "kind": "amount", "text": "CHF 300", "icon": "health" }`, and to `null` for the
  * orb. The `demo` attribute plays one of the built-in example stories.
  *
+ * Live: with `live="auto"` the element checks for the voice service on its own site
+ * (`/api/health`, demo-one/backend) and, where it answers, talks for real: microphone,
+ * speech recognition, the answers of Apertus and its voice, over the WebSocket `/ws`
+ * (protocol in demo-one/docs/protocol.md). The service's greeting replaces the recorded
+ * welcome, its pictures become figures of the orb (live/cards.ts), and the mute button
+ * mutes the microphone. Without a service it stays the recorded prototype. `live="on"`
+ * skips the check.
+ *
  * Attributes: `locale` (de | fr | it | en), `language-switch` (on | off), `welcome`
  * (on | off), `assistant-url` (where the backend is), `voice-url` (where the speech
  * service is; without one an answer is shown in captions alone), `figure` (a cue as JSON
@@ -216,6 +243,8 @@ export class Voicebot {
   readonly voiceUrl = input<string>('', { alias: 'voice-url' });
   /** Reads the answers instead of the speech service, for hosts that reach a voice another way. */
   readonly speaker = input<Speaker | null>(null);
+  /** Attribute `live`: "auto" talks for real where the site has a voice service, "on" always, else never. */
+  readonly live = input<string>('');
   readonly closed = output<void>({ alias: 'voicebot-close' });
   readonly localePicked = output<Locale>({ alias: 'voicebot-locale' });
   readonly muteChanged = output<boolean>({ alias: 'voicebot-mute' });
@@ -243,6 +272,7 @@ export class Voicebot {
    * `figure` cue, else the one the spoken line is at, else the one that stayed.
    */
   protected readonly shown = computed<OrbFigure | null>(() => {
+    if (this.isLive()) return this.liveFigure();
     const step = this.storyCue();
     if (step !== undefined) return step ? buildFigure(step) : null;
     const cue = this.figure();
@@ -276,6 +306,7 @@ export class Voicebot {
   /** The question that stays below the figure once it has been asked. */
   private readonly asked = signal<string>('');
   protected readonly captions = computed(() => {
+    if (this.isLive()) return this.liveCaptions();
     const cue = this.cue() ?? (this.asked() ? { at: -1, text: this.asked() } : null);
     return cue ? [cue] : [];
   });
@@ -294,8 +325,65 @@ export class Voicebot {
   private voice: Voice | undefined;
   /** The figures of the line that are laid out already, by name and language. */
   private laidOut = new Map<string, OrbFigure | null>();
-  /** For the orb: how loud the voice is at this moment. */
-  protected readonly loudness = (): number => this.voice?.level() ?? 0;
+  /** For the orb: how loud the voice is at this moment (live: the answer's voice, else the microphone). */
+  protected readonly loudness = (): number =>
+    this.isLive() ? this.session.getAudioLevel() : (this.voice?.level() ?? 0);
+
+  /** The live conversation with the voice service (see `live`). */
+  private readonly session = inject(VoiceSessionService);
+  /** True once the element talks for real. */
+  protected readonly isLive = signal(false);
+  /** Live: the browser wants a press before the microphone and sound may start. */
+  protected readonly needsTap = signal(false);
+  /** Live: the figure for the pictures of the answer, `null` for the orb. */
+  private readonly liveFigure = computed<OrbFigure | null>(() => {
+    const spec = figureForCards(this.session.visibleCards());
+    return spec ? figureFromCue(spec) : null;
+  });
+  /** Live: when the service's greeting started to play, to pace its captions. */
+  private readonly introClock = signal(0);
+  /** Live: the words being said right now, at most three, or what the customer said. */
+  private readonly liveCaptions = computed<Cue[]>(() => {
+    if (this.needsTap()) return [{ at: -2, text: this.text().start }];
+    if (this.session.started() && !this.session.connected()) {
+      return [{ at: -3, text: this.text().offline }];
+    }
+    const error = this.session.lastError();
+    if (error) return [{ at: -4, text: error }];
+    if (this.session.introPhase() === 'centered') {
+      const words = this.session.introText().split(/\s+/).filter(Boolean);
+      const ms = this.session.introAudioMs();
+      if (!words.length || ms === null) return [];
+      const elapsed = this.introClock();
+      const chunk = Math.min(
+        Math.floor(((elapsed / ms) * words.length) / LIVE_CAPTION_WORDS),
+        Math.ceil(words.length / LIVE_CAPTION_WORDS) - 1,
+      );
+      const start = chunk * LIVE_CAPTION_WORDS;
+      return [{ at: 1e6 + chunk, text: words.slice(start, start + LIVE_CAPTION_WORDS).join(' ') }];
+    }
+    const state = this.session.captionState();
+    if (state.role === 'user') {
+      const said = state.userText.split(/\s+/).filter(Boolean);
+      return said.length
+        ? [{ at: state.resetKey * 1000 - 1, text: said.slice(-LIVE_CAPTION_WORDS * 2).join(' ') }]
+        : [];
+    }
+    if (state.role !== 'assistant' || this.session.orbState() !== 'speaking') return [];
+    const at = state.words.findIndex((word) => word.id === state.activeWordId);
+    if (at < 0) return [];
+    const chunk = Math.floor(at / LIVE_CAPTION_WORDS);
+    const start = chunk * LIVE_CAPTION_WORDS;
+    return [
+      {
+        at: state.resetKey * 1000 + chunk,
+        text: state.words
+          .slice(start, start + LIVE_CAPTION_WORDS)
+          .map((word) => word.text)
+          .join(' '),
+      },
+    ];
+  });
 
   private readonly genui = new GenUi(toLocale(this.locale()));
   /** Counts the questions, so that an answer that comes late is not shown over a newer one. */
@@ -309,6 +397,7 @@ export class Voicebot {
     inject(DestroyRef).onDestroy(() => {
       // An answer still on its way is not shown once the element has gone.
       ++this.question;
+      if (this.isLive()) this.session.stopSession();
       this.silence();
     });
     // The host page calls these on the element itself: document.querySelector('css-voicebot').ask('…').
@@ -322,18 +411,36 @@ export class Voicebot {
     host.reset = () => this.reset();
 
     afterNextRender(() => {
-      this.timer = setTimeout(() => {
-        // A host that asked or spoke first is not talked over by the welcome.
-        if (isOff(this.welcome()) || this.question > 0) return;
-        // The words are there to be read from now on, also where no sound can be made.
-        this.greeted.set(true);
-        this.perform({
-          line: WELCOME,
-          sound: welcomeSound,
-          figure: welcomeFigure,
-          names: WELCOME_FIGURES,
-        });
-      }, GREETS_AT_MS);
+      void this.liveOrWelcome();
+    });
+
+    // Live: the orb, the figures and the sources follow the conversation with the voice service.
+    effect(() => {
+      if (!this.isLive()) return;
+      const state = this.session.orbState();
+      // Thinking: the orb stirs by itself. Speaking and listening: it follows the sound.
+      this.speaking.set(state === 'thinking');
+      // The orb rises to make room whenever there are words or a figure to show below it.
+      this.answering.set(
+        state === 'speaking' || this.liveFigure() !== null || this.liveCaptions().length > 0,
+      );
+      this.muted.set(this.session.muted());
+      const cards = this.session.visibleCards();
+      this.sources.set(sourcesOf(cards));
+    });
+    // Live: the captions of the service's greeting are paced by its sound, frame by frame.
+    effect((onCleanup) => {
+      if (!this.isLive() || this.session.introPhase() !== 'centered') return;
+      const ms = this.session.introAudioMs();
+      if (ms === null) return;
+      const began = performance.now();
+      let frame = 0;
+      const tick = () => {
+        this.introClock.set(performance.now() - began);
+        frame = requestAnimationFrame(tick);
+      };
+      tick();
+      onCleanup(() => cancelAnimationFrame(frame));
     });
 
     // The assistant answers in the language of the screen unless the question tells another.
@@ -360,6 +467,64 @@ export class Voicebot {
         this.speaking.set(false);
       });
     });
+  }
+
+  /**
+   * Live where the site has a voice service and `live` asks for it, else the recorded
+   * welcome after its usual pause.
+   */
+  private async liveOrWelcome(): Promise<void> {
+    const mode = (this.live() ?? '').trim().toLowerCase();
+    const began = performance.now();
+    if (mode === 'on' || (mode === 'auto' && (await hasVoiceService()))) {
+      this.goLive();
+      return;
+    }
+    const wait = Math.max(0, GREETS_AT_MS - (performance.now() - began));
+    this.timer = setTimeout(() => {
+      // A host that asked or spoke first is not talked over by the welcome.
+      if (isOff(this.welcome()) || this.question > 0) return;
+      // The words are there to be read from now on, also where no sound can be made.
+      this.greeted.set(true);
+      this.perform({
+        line: WELCOME,
+        sound: welcomeSound,
+        figure: welcomeFigure,
+        names: WELCOME_FIGURES,
+      });
+    }, wait);
+  }
+
+  /** Talks for real from now on: microphone and voice service (see `live`). */
+  private goLive(): void {
+    this.silence();
+    this.settle();
+    this.isLive.set(true);
+    this.greeted.set(true);
+    // Browsers let a page use sound only after a press on it. Opening the element was one
+    // where a host opened it from a button; a page opened directly asks for a press first.
+    const pressed = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } })
+      .userActivation?.hasBeenActive;
+    if (pressed === false) {
+      this.needsTap.set(true);
+      return;
+    }
+    void this.session.startSession();
+  }
+
+  /**
+   * Live: a press on the screen, but not on one of its buttons, starts the conversation or
+   * cuts the answer off. (The stage lets presses through to the screen below it.)
+   */
+  protected tapStage(event: Event): void {
+    if (!this.isLive()) return;
+    if (event.composedPath().some((node) => node instanceof HTMLButtonElement)) return;
+    if (this.needsTap()) {
+      this.needsTap.set(false);
+      void this.session.startSession();
+      return;
+    }
+    this.session.interruptByTap();
   }
 
   /**
@@ -683,6 +848,7 @@ export class Voicebot {
 
   /** The close button: the voice falls silent at once, then the host decides what closing means. */
   protected close(): void {
+    if (this.isLive()) this.session.stopSession();
     this.reset();
     this.closed.emit();
   }
@@ -693,6 +859,11 @@ export class Voicebot {
   }
 
   protected toggleMute(): void {
+    if (this.isLive()) {
+      // The effect above shows the microphone's state once it has changed.
+      void this.session.toggleMute();
+      return;
+    }
     this.muted.update((value) => !value);
     this.muteChanged.emit(this.muted());
   }
@@ -702,4 +873,20 @@ export class Voicebot {
 function lastSentence(text: string): string {
   const sentences = text.match(/[^.!?]+[.!?]+/g) ?? [text];
   return sentences[sentences.length - 1].trim();
+}
+
+/** Whether this site has the voice service (demo-one/backend) that the live element talks to. */
+async function hasVoiceService(): Promise<boolean> {
+  const off = new AbortController();
+  const late = setTimeout(() => off.abort(), LIVE_PROBE_MS);
+  try {
+    const response = await fetch('/api/health', { signal: off.signal, cache: 'no-store' });
+    if (!response.ok) return false;
+    const health = (await response.json()) as { status?: string };
+    return health.status === 'ok';
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(late);
+  }
 }
