@@ -64,7 +64,7 @@ If the caller goes on after a snapshot, the browser sends `resume`, and at the n
 | `ready` | `modes`, `stt`, `tts`, `mode`, `engine`, `engines`, `dialect` | Sent on connect and after every `config`: the models, the speech services, the engine and dialect in use. Shown in the DEV sheet |
 | `fillers` | `dialect`, `clips: {kind: [{id, text, mime, audio}]}` | The dialect filler pack, sent after `ready` and after a dialect change (harness engine only). Kinds: `ack` ("mhm", "jo", at most 0.6 s), `think` ("Momänt, ich lueg"), `calc` ("Ich rechne das schnäll"), `handover`. The browser decodes it once |
 | `intro` | `text`, `audio` | The AI notice, spoken and shown after the start |
-| `transcript` | `turn`, `text`, `lang`, `final?` | What was understood, for the caption. Personal numbers are removed for the screen (`privacy.py`). Also sent for snapshots (`final: false`) |
+| `transcript` | `turn`, `text`, `lang`, `final?` | What was understood. The myCSS voice agent does not show it: its captions carry the assistant's words only. Personal numbers are removed in any case (`privacy.py`). Also sent for snapshots (`final: false`) |
 | `endpoint` | `turn`, `hold_ms` | Suggested commit hold after a snapshot's transcript: 400 after a finished question, 900 when the sentence seems to go on ("und", "aber", "äh", a number at the end), else 550 |
 | `status` | `turn`, `step` (`listen`, `search`, `calc`, `answer`), `text` | What the assistant is doing, in the customer's language (screen only) |
 | `filler` | `turn`, `kind` | Play a filler of this kind now, if nothing is playing and no `say` of the turn has arrived |
@@ -173,10 +173,15 @@ Two to four figures with a short label. Proposed by the model and filtered in co
 
 ### `sources`
 
-One small line that names the publishers of the sources used, never a text card.
+One small line that names the sources used, never a text card. Each item may carry the `url` of the page the
+source can be read on (http or https); the screen then shows its name as a link to that page. An item without a
+`url` (a file in the repository, a source with no page) is shown as its name only.
 
 ```json
-{"type": "sources", "title": "Quellen", "items": [{"title": "CSS"}, {"title": "BAG"}]}
+{"type": "sources", "title": "Quellen", "items": [
+  {"title": "KVG Art. 64", "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"},
+  {"title": "BAG", "url": "https://www.bag.admin.ch/de/krankenversicherung-wahlfranchisen"}
+]}
 ```
 
 Titles and labels are produced in the customer's language (German, French or English).

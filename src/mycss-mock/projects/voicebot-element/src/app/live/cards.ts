@@ -10,6 +10,7 @@ import type {
   KeyFactsCard,
   LineChartCard,
   ProgressCard,
+  SourcesCard,
   StageCard,
 } from './protocol';
 
@@ -122,4 +123,42 @@ export function figureForCards(cards: readonly StageCard[]): OrbFigureSpec | nul
     if (figure && readFigureSpec(figure)) return figure;
   }
   return null;
+}
+
+/** A source of an answer: its short name and, where there is one, the page it can be read on. */
+export interface ShownSource {
+  name: string;
+  url?: string;
+}
+
+/** The address as a link may carry it: a web page (http or https), else none. */
+export function webLink(address: unknown): string | undefined {
+  if (typeof address !== 'string' || !/^https?:\/\//i.test(address.trim())) return undefined;
+  try {
+    const url = new URL(address.trim());
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** The word a `sources` card puts before its sources ("Quellen"), in the customer's language; none: ''. */
+export function sourcesWord(cards: readonly StageCard[]): string {
+  const card = cards.find((item) => item.type === 'sources') as SourcesCard | undefined;
+  const word = typeof card?.title === 'string' ? card.title.trim() : '';
+  return word.length <= 24 ? word : '';
+}
+
+/** The sources named by a `sources` card, each once, with its page where the card gives one. */
+export function sourcesOf(cards: readonly StageCard[]): ShownSource[] {
+  const card = cards.find((item) => item.type === 'sources') as SourcesCard | undefined;
+  if (!card || !Array.isArray(card.items)) return [];
+  const sources: ShownSource[] = [];
+  for (const item of card.items) {
+    const name = typeof item?.title === 'string' ? item.title.trim() : '';
+    if (!name || sources.some((source) => source.name === name)) continue;
+    const url = webLink(item.url);
+    sources.push(url ? { name, url } : { name });
+  }
+  return sources;
 }

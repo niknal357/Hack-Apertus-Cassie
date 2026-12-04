@@ -121,7 +121,6 @@ export class VoiceSessionService implements OnDestroy {
   readonly captionState = signal<CaptionStripState>({
     resetKey: 0,
     role: 'empty',
-    userText: '',
     words: [],
     activeWordId: null,
   });
@@ -167,6 +166,14 @@ export class VoiceSessionService implements OnDestroy {
 
   private helloSent = false;
   private introStarted = false;
+  /**
+   * The greeting's timing, set by the screen. `introNotBefore`: the earliest moment it may be
+   * announced (a `performance.now()` time). `introLeadMs`: how long after that its sound starts.
+   * In between the screen makes room for the words (the orb moves up).
+   */
+  introNotBefore = 0;
+  introLeadMs = 0;
+  private introTimer: ReturnType<typeof setTimeout> | null = null;
   private introFallbackTimer: ReturnType<typeof setTimeout> | null = null;
   private pendingIntro: { text: string; audio: string | null } | null = null;
   private utteranceStartedDuringIntro = false;
@@ -445,7 +452,8 @@ export class VoiceSessionService implements OnDestroy {
     this.statusText.set(null);
     this.isThinking.set(true);
 
-    this.setUserCaption(text);
+    // What the customer wrote is not shown: the captions are the assistant's words only.
+    this.clearCaptions();
     this.sendJson({ type: 'text', turn, text });
   }
 
@@ -524,6 +532,7 @@ export class VoiceSessionService implements OnDestroy {
     this.introPhase.set('idle');
     this.isIntroActive.set(false);
     this.helloSent = false;
+    this.clearIntroTimer();
     this.introStarted = false;
     this.pendingIntro = null;
     this.micLevelSmoothed = 0;
@@ -1344,6 +1353,8 @@ export class VoiceSessionService implements OnDestroy {
     this.activeTurn = turn;
     this.serverDoneForTurn = false;
     this.typedCaptionTurn = null;
+    // The words of the answer before go now: a short "mhm" said first must not bring them back.
+    this.clearCaptions();
     this.cards.set([]);
     this.cardsTurn = null;
     this.statusText.set(null);
@@ -1595,11 +1606,12 @@ export class VoiceSessionService implements OnDestroy {
         if (!text) {
           break;
         }
+        // What the customer said is not shown: the captions are the assistant's words only.
+        // The words of the answer before go, unless this turn's answer is being said already.
         if (this.typedCaptionTurn === msg.turn) {
-          // Already displayed when user submitted typed text; avoid duplicate
-          this.typedCaptionTurn = null;
-        } else {
-          this.setUserCaption(text);
+          this.typedCaptionTurn = null; // cleared when the text was sent
+        } else if (this.assistantCaptionTurn !== msg.turn) {
+          this.clearCaptions();
         }
         break;
       }
@@ -1758,28 +1770,53 @@ export class VoiceSessionService implements OnDestroy {
     this.clearIntroFallbackTimer();
     this.introAudioMs.set(null); // set again when its sound starts, which anchors the captions
     this.introText.set(text);
-    this.introPhase.set('centered');
     this.isIntroActive.set(true);
     if (this.isUserSpeaking()) {
       this.utteranceStartedDuringIntro = true;
       this.isUserSpeaking.set(false);
     }
 
-    this.playback.enqueue({
-      text,
-      audioBase64,
-      noAudioDurationMs: INTRO_NO_AUDIO_DURATION_MS,
-      onStart: (durationSec) => {
-        // Caption strip stays empty during the intro; the UI times the intro text with this
-        this.introAudioMs.set(durationSec ? durationSec * 1000 : INTRO_NO_AUDIO_DURATION_MS);
-      },
-      onEnd: () => {
-        this.finishIntro();
-      },
-    });
+    const play = () => {
+      this.introTimer = null;
+      this.playback.enqueue({
+        text,
+        audioBase64,
+        noAudioDurationMs: INTRO_NO_AUDIO_DURATION_MS,
+        onStart: (durationSec) => {
+          // Caption strip stays empty during the intro; the UI times the intro text with this
+          this.introAudioMs.set(durationSec ? durationSec * 1000 : INTRO_NO_AUDIO_DURATION_MS);
+        },
+        onEnd: () => {
+          this.finishIntro();
+        },
+      });
+    };
+    // Announced first, said a moment later: the screen has that moment to make room for the words.
+    const announce = () => {
+      this.introPhase.set('centered');
+      if (this.introLeadMs > 0) {
+        this.introTimer = setTimeout(play, this.introLeadMs);
+      } else {
+        play();
+      }
+    };
+    const wait = this.introNotBefore - performance.now();
+    if (wait > 0) {
+      this.introTimer = setTimeout(announce, wait);
+    } else {
+      announce();
+    }
+  }
+
+  private clearIntroTimer(): void {
+    if (this.introTimer !== null) {
+      clearTimeout(this.introTimer);
+      this.introTimer = null;
+    }
   }
 
   private finishIntro(): void {
+    this.clearIntroTimer(); // a greeting that was cut off before its sound started is not said later
     this.isIntroActive.set(false);
     if (this.utteranceStartedDuringIntro) {
       // A speech segment is running: usually the intro's own echo, but the user may be answering
@@ -1795,25 +1832,12 @@ export class VoiceSessionService implements OnDestroy {
     }
   }
 
-  private setUserCaption(text: string): void {
-    this.clearWordTimers(false);
-    this.assistantCaptionTurn = null;
-    this.captionState.set({
-      resetKey: ++this.captionResetSeq,
-      role: 'user',
-      userText: text,
-      words: [],
-      activeWordId: null,
-    });
-  }
-
   private clearCaptions(): void {
     this.clearWordTimers(false);
     this.assistantCaptionTurn = null;
     this.captionState.set({
       resetKey: ++this.captionResetSeq,
       role: 'empty',
-      userText: '',
       words: [],
       activeWordId: null,
     });
@@ -1838,7 +1862,6 @@ export class VoiceSessionService implements OnDestroy {
       this.captionState.set({
         resetKey: ++this.captionResetSeq,
         role: 'assistant',
-        userText: '',
         words: [],
         activeWordId: null,
       });

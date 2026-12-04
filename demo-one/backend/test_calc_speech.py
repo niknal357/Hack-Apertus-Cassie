@@ -139,6 +139,13 @@ async def sessions() -> None:
     said, tiers, sent = await turns(("Meine Franchise ist 500, die Rechnung 1200. Was zahle ich?", dict(action="calculate", bill=1200, franchise=500)))
     assert said == [speak(1200, 500)] and set(tiers) == {"fast"}, (said, tiers)
     assert [c["type"] for m in sent if m["type"] == "ui" for c in m["cards"]] == ["cost_split", "progress", "sources"]
+    # Each source is named with the page it can be read on, so that the screen can link to it.
+    src = [c for m in sent if m["type"] == "ui" for c in m["cards"] if c["type"] == "sources"][0]
+    assert src["items"] and all(i["url"].startswith("https://") for i in src["items"]), src
+    pills = main.source_pills(["kb-franchise-01", "kb-franchise-03", "kb-franchise-02", "nope", 7], "de")
+    assert pills["items"] == [dict(title="BAG", url=main.BY_ID["kb-franchise-01"]["url"]),
+                              dict(title="CSS", url=main.BY_ID["kb-franchise-03"]["url"])], pills
+    assert main.source_pills([], "de") is None and main.source_pills(["nope"], "de") is None
 
     said, tiers, sent = await turns((OWN_05, dict(action="clarify", bill=200, franchise_used=695)))
     assert "insgesamt 5 Franken" in said[0] and "195 Franken" in said[0] and "deep" not in tiers, said

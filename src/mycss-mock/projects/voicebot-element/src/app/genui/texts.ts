@@ -386,6 +386,14 @@ export const SOURCES: Record<string, string> = {
   S4: 'CSS Kundendienst',
 };
 
+/** The page each of these sources can be read on, by its name. */
+export const SOURCE_LINKS: Record<string, string> = {
+  BAG: 'https://www.bag.admin.ch/de/krankenversicherung-kostenbeteiligung-fuer-in-der-schweiz-wohnhafte-versicherte',
+  'KVG Art. 64': 'https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_64',
+  'priminfo.admin.ch': 'https://www.priminfo.admin.ch',
+  'CSS Kundendienst': 'https://www.css.ch/de/privatkunden/schnell-erledigt/kontakt.html',
+};
+
 const WORDS: Record<Lang, RegExp> = {
   fr: /\b(je|j'|est|que|facture|quote-part|combien|dois|payer|mon|ma|les|des|une|qu'|ça)\b/g,
   it: /\b(ho|una|di|franchigia|fattura|quanto|pago|il|mi|che|aliquota|conviene)\b/g,
