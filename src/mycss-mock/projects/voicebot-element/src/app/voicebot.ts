@@ -16,7 +16,14 @@ import {
   viewChild,
 } from '@angular/core';
 
-import { type Assistant, type Turn, GenUi, TEXTS as SAID, httpAssistant } from './genui';
+import {
+  type Assistant,
+  type Turn,
+  GenUi,
+  TEXTS as SAID,
+  httpAssistant,
+  lastingStep,
+} from './genui';
 import {
   type OrbFigure,
   type OrbFigureSpec,
@@ -24,7 +31,7 @@ import {
   exampleStory,
   figureFromCue,
 } from './orb/figures';
-import { VoicebotOrb } from './orb/orb';
+import { ORB_MOVE_SECONDS, VoicebotOrb } from './orb/orb';
 import { pacedLine } from './speech/paced';
 import {
   type Speaker,
@@ -60,7 +67,7 @@ const ORB_DELAY_MS = 350;
 /** The assistant greets as the orb's last dots fall into place. */
 const GREETS_AT_MS = 1500;
 /** Seconds the orb has to get to its upper place before the first word (see orb.ts). */
-const RISE_SECONDS = 0.6;
+const RISE_SECONDS = ORB_MOVE_SECONDS;
 /** An example story waits this long as the plain orb before it starts again. */
 const STORY_PAUSE_MS = 2400;
 /** Longer than this, what the customer said is cut. */
@@ -76,10 +83,12 @@ interface Act {
   /** The marks of the line, to lay their figures out ahead. */
   names: readonly string[];
   /**
-   * What happens once the line is over. An answer stays: its last figure, and `caption`
-   * (the question the assistant asked) below it. Without `stays` the orb returns.
+   * What happens once the line is over. An answer stays: `caption` (the question the
+   * assistant asked), and above it the last figure that was up, or the one `figure` picks
+   * of the figures that were (`null`: none is worth keeping, the orb returns). Without
+   * `stays` the orb returns.
    */
-  stays?: { caption: string };
+  stays?: { caption: string; figure?: (shown: readonly string[]) => string | null };
   /** Whether the figure that was up before stays until the first one of this line. */
   keeps?: boolean;
   /** Called when the line is over (`true`) or was called off (`false`). */
@@ -518,7 +527,11 @@ export class Voicebot {
         figure: (name) => cues.get(name) ?? null,
         names: [...cues.keys()],
         // The question stays to be read. After a recording it is the recording's last sentence.
-        stays: { caption: question && voice ? lastSentence(voice.line.text) : question },
+        // Of the figures, a graph or an amount stays; a pictogram that only went with the words does not.
+        stays: {
+          caption: question && voice ? lastSentence(voice.line.text) : question,
+          figure: (shown) => lastingStep(scene, shown),
+        },
         keeps: turn.scene === null,
         done: (said) => {
           if (said) this.chips.set(turn.chips ?? null);
@@ -560,7 +573,7 @@ export class Voicebot {
       // Said and read.
       this.speaking.set(false);
       if (act.stays) {
-        this.held.set(untracked(this.shown));
+        this.held.set(this.lasting(act, act.line.seconds));
         this.asked.set(act.stays.caption);
       }
       this.act.set(null);
@@ -600,17 +613,30 @@ export class Voicebot {
     cancelAnimationFrame(this.frame);
     this.fetching?.abort();
     this.fetching = undefined;
+    const act = this.act();
+    if (act?.stays) this.held.set(this.lasting(act, this.voice?.position() ?? 0));
     this.voice?.stop();
     // With no voice left, the orb settles and the caption goes.
     this.voice = undefined;
-    const act = this.act();
-    if (act?.stays) this.held.set(untracked(this.shown));
     this.act.set(null);
     this.cue.set(null);
     this.mark.set(null);
     this.speaking.set(false);
     this.answering.set(this.held() !== null);
     act?.done?.(false);
+  }
+
+  /**
+   * The figure that stays of an answer, `seconds` into its line: the last one that was up,
+   * if it is worth looking at. Before the line's first figure, what was there stays.
+   */
+  private lasting(act: Act, seconds: number): OrbFigure | null {
+    const shown = (act.line.marks ?? [])
+      .filter((mark) => mark.at <= seconds)
+      .map((mark) => mark.figure);
+    if (!shown.length || !act.stays?.figure) return untracked(this.shown);
+    const name = act.stays.figure(shown);
+    return name ? this.shape(act, name, this.current()) : null;
   }
 
   /** Clears what stayed on the screen: the orb is the orb again. */

@@ -29,7 +29,13 @@
   --_text-soft: #4d70a4;
   --_surface: #f2f5f9;
   --_surface-strong: #e6ebf2;
-  --_ease: cubic-bezier(0.39, 0.575, 0.565, 1);
+  /*
+   * Everything that moves starts slowly, is fastest half-way and arrives slowly: the same
+   * curve as a change of the orb's picture (changeEase in orb/orb-field.ts). This is the
+   * curve of this kind nearest to it (never more than a hundredth away), for browsers
+   * without linear(); the others get the curve itself below.
+   */
+  --_ease: cubic-bezier(0.5, 0, 0.5, 1);
   /* Layout: where the top bar ends, and the space between the orb and the caption. */
   --_bar: 88px;
   --_caption-gap: 36px;
@@ -46,6 +52,35 @@
   font-weight: 300;
   -webkit-font-smoothing: antialiased;
   container-type: inline-size;
+}
+
+/* The curve itself, as its values at every twentieth of the time. */
+@supports (transition-timing-function: linear(0, 1)) {
+  :host {
+    --_ease: linear(
+      0,
+      0.0012,
+      0.0086,
+      0.0266,
+      0.0579,
+      0.1035,
+      0.1631,
+      0.2352,
+      0.3174,
+      0.4069,
+      0.5,
+      0.5931,
+      0.6826,
+      0.7648,
+      0.8369,
+      0.8965,
+      0.9421,
+      0.9734,
+      0.9914,
+      0.9988,
+      1
+    );
+  }
 }
 
 .agent {
@@ -139,7 +174,7 @@ a:focus-visible {
   display: flex;
   align-items: center;
   gap: 16px;
-  animation: fade-in 0.4s ease 0.5s both;
+  animation: fade-in 0.4s var(--_ease) 0.5s both;
 }
 
 @keyframes fade-in {
@@ -259,7 +294,7 @@ a:focus-visible {
   line-height: 1.3;
   text-align: center;
   text-wrap: balance;
-  transition: translate 0.5s var(--_ease);
+  transition: translate 0.7s var(--_ease);
 }
 
 /* The focus rests here after an answer was pressed; it is no control, so it shows no ring. */
@@ -283,7 +318,7 @@ a:focus-visible {
 }
 
 .caption__words--out {
-  animation: caption-out 0.09s ease both;
+  animation: caption-out 0.09s var(--_ease) both;
 }
 
 @keyframes caption-in {
@@ -309,7 +344,7 @@ a:focus-visible {
   gap: 8px;
   margin-top: 20px;
   pointer-events: auto;
-  animation: fade-in 0.3s ease both;
+  animation: fade-in 0.3s var(--_ease) both;
 }
 
 .chip {
@@ -341,7 +376,7 @@ a:focus-visible {
   gap: 16px;
   padding: 0 max(var(--_side), env(safe-area-inset-right, 0px))
     calc(env(safe-area-inset-bottom, 0px) + 32px) max(var(--_side), env(safe-area-inset-left, 0px));
-  animation: fade-in 0.4s ease 0.5s both;
+  animation: fade-in 0.4s var(--_ease) 0.5s both;
 }
 
 /* Where the answer comes from: one small line, bottom left. */

@@ -24,6 +24,7 @@ await build({
       export * from './figures/glyphs';
       export { thinDots } from './figures/ink';
       export * from './orb-field';
+      export * from './glide';
       export * from './fluid';
       export * from '../speech/spoken-line';
       export * from '../speech/welcome';
@@ -40,6 +41,8 @@ await build({
 const lib = await import(pathToFileURL(bundle).href);
 const {
   FIGURE_BUDGET,
+  Glide,
+  MORPH_SECONDS,
   FIGURE_REACH,
   ICON_NAMES,
   LIMITS,
@@ -51,6 +54,7 @@ const {
   Ink,
   OrbField,
   buildFigure,
+  changeEase,
   cueAt,
   exampleStory,
   figureFromCue,
@@ -750,6 +754,327 @@ test('orb: back from a figure at once, it is the whole orb again', () => {
   plain.draw(expected, 200, 200, 100, 8);
   assert.equal(ctx.fills.length, 1);
   assert.equal(ctx.fills[0].pieces.length, expected.fills[0].pieces.length);
+});
+
+/** How much a change of each colour is seen on white: the brand colour, the accent, the pale one. */
+const SEEN = [1, 1.5, 0.35];
+
+/**
+ * The picture as it is drawn, as a grid of points per colour: 1 where there is shape or a
+ * drop, 0 where there is none, in between on an edge. The shapes are read from the fluid
+ * that `draw` has just filled, on its own grid.
+ */
+function pictureOf(field, time) {
+  field.draw(recorder(), 0, 0, 1, time);
+  const fluid = field.fluid;
+  const points = Math.round(Math.sqrt(fluid.height[0].length));
+  const cell = (2 * fluid.reach) / (points - 1);
+  const layer = points * points;
+  const grid = new Float32Array(layer * fluid.height.length);
+  for (let tone = 0; tone < fluid.height.length; tone++) {
+    if (!fluid.has(tone)) continue;
+    const height = fluid.height[tone];
+    for (let p = 0; p < layer; p++) {
+      grid[tone * layer + p] = Math.min(1, Math.max(0, (height[p] - 1) * 4 + 0.5));
+    }
+  }
+  for (let i = 0; i < field.count; i++) {
+    const r = field.radius[i] / cell;
+    if (!(r > 0)) continue;
+    const cx = (field.x[i] + fluid.reach) / cell,
+      cy = (field.y[i] + fluid.reach) / cell;
+    for (let y = Math.max(0, Math.floor(cy - r - 1)); y <= Math.min(points - 1, cy + r + 1); y++) {
+      for (
+        let x = Math.max(0, Math.floor(cx - r - 1));
+        x <= Math.min(points - 1, cx + r + 1);
+        x++
+      ) {
+        const cover = Math.min(1, Math.max(0, r - Math.hypot(x - cx, y - cy) + 0.5));
+        const at = field.tone[i] * layer + y * points + x;
+        if (cover > grid[at]) grid[at] = cover;
+      }
+    }
+  }
+  return { grid, layer };
+}
+
+/**
+ * How much of a change has been seen after each share of its time: how much of the picture
+ * differs from one moment to the next, added up. The orb's own flowing is held still, so
+ * that only the change is measured.
+ */
+function seenOf(from, to, steps = 50, flowing = false) {
+  const field = new OrbField();
+  const place = field.place.bind(field);
+  if (!flowing) field.place = (time, ...rest) => place(10, ...rest);
+  field.update(10);
+  if (from) {
+    field.show(from, 10, 0);
+    field.update(10);
+  }
+  field.show(to, 10);
+  const rate = [];
+  let before = pictureOf(field, 10);
+  for (let n = 1; n <= steps; n++) {
+    // Not quite to the end: once a change to the orb is over, the fluid is no longer filled.
+    const now = pictureOf(field, 10 + (n / steps) * MORPH_SECONDS * 0.99999);
+    let change = 0;
+    for (let p = 0; p < now.grid.length; p++) {
+      change += Math.abs(now.grid[p] - before.grid[p]) * SEEN[Math.floor(p / now.layer)];
+    }
+    rate.push(change);
+    before = now;
+  }
+  const all = rate.reduce((sum, value) => sum + value, 0);
+  const seen = [0];
+  for (const value of rate) seen.push(seen.at(-1) + value / all);
+  return { rate, seen: (share) => seen[Math.round(share * steps)] };
+}
+
+test('orb: every change is slowest at its start and end and fastest in the middle', () => {
+  const [home, health, thousand, ten, row, chat, bars, line, ring, split, meter] = SAMPLE_CUES.map(
+    (cue) => figureFromCue(cue),
+  );
+  const changes = {
+    'orb to bars': [null, bars],
+    'orb to an icon with an amount': [null, health],
+    'bars to a ring': [bars, ring],
+    'ring to an amount': [ring, ten],
+    'amount to an icon': [ten, home],
+    'line to a split bar': [line, split],
+    'a sequence to an amount': [chat, ten],
+    'a row to a meter': [row, meter],
+    'amount to a split bar': [thousand, split],
+    'bars to the orb': [bars, null],
+    'amount to the orb': [ten, null],
+    'line to the orb': [line, null],
+  };
+  let offs = 0;
+  for (const [name, [from, to]] of Object.entries(changes)) {
+    const { rate, seen } = seenOf(from, to);
+    // The share seen follows the curve, whatever the two pictures are.
+    let worst = 0;
+    for (const share of [0.1, 0.25, 0.4, 0.5, 0.6, 0.75, 0.9]) {
+      const off = Math.abs(seen(share) - changeEase(share));
+      assert.ok(off < 0.16, `${name}: ${seen(share).toFixed(3)} seen after ${share} of the time`);
+      worst = Math.max(worst, off);
+    }
+    offs += worst;
+    // Hardly anything in the first and the last tenth, most of it in the middle.
+    assert.ok(seen(0.1) < 0.04 && 1 - seen(0.9) < 0.04, `${name}: slow at both ends`);
+    assert.ok(seen(0.3) < 0.3 && seen(0.7) > 0.7, `${name}: most of it in the middle`);
+    const fifths = [0, 1, 2, 3, 4].map((k) => seen((k + 1) / 5) - seen(k / 5));
+    assert.ok(fifths[0] < fifths[1] && fifths[1] < fifths[2], `${name}: speeds up to the middle`);
+    assert.ok(fifths[2] > fifths[3] && fifths[3] > fifths[4], `${name}: slows down from it`);
+    // Fluid: in between, the change never falls to half of what it is before and after.
+    for (let n = Math.round(rate.length * 0.2); n < rate.length * 0.8; n++) {
+      const around = Math.min(Math.max(...rate.slice(0, n)), Math.max(...rate.slice(n + 1)));
+      assert.ok(rate[n] > 0.5 * around, `${name}: a lull after ${n / rate.length} of the time`);
+    }
+  }
+  assert.ok(offs / Object.keys(changes).length < 0.08, 'close to the curve on the whole');
+  // With the orb flowing as it does, the change still has its middle in the middle.
+  const flowing = seenOf(null, bars, 50, true).seen;
+  assert.ok(flowing(0.3) < 0.35 && flowing(0.7) > 0.65);
+  // The curve itself: still at both ends, the same in both halves, steepest half-way.
+  assert.equal(changeEase(0), 0);
+  assert.equal(changeEase(1), 1);
+  assert.equal(changeEase(0.5), 0.5);
+  for (const p of [0.05, 0.2, 0.35]) {
+    assert.ok(Math.abs(changeEase(p) + changeEase(1 - p) - 1) < 1e-12);
+    assert.ok(changeEase(p + 0.01) - changeEase(p) < changeEase(0.51) - changeEase(0.5));
+  }
+});
+
+test('orb: no single blob races, also where only a part of a figure changes', () => {
+  const frames = 78;
+  let steps = 0;
+  for (const name of STORY_NAMES) {
+    const figures = [
+      null,
+      ...exampleStory(name, 'en').map((step) => figureFromCue(step.cue)),
+      null,
+    ];
+    for (let k = 1; k < figures.length; k++) {
+      const field = new OrbField();
+      const place = field.place.bind(field);
+      field.place = (time, ...rest) => place(10, ...rest);
+      field.update(10);
+      if (figures[k - 1]) {
+        field.show(figures[k - 1], 10, 0);
+        field.update(10);
+      }
+      field.show(figures[k], 10);
+      const title = `${name}, step ${k}`;
+      // The course of the change: from 0 to 1, never back, and nowhere steep.
+      const pace = Array.from(field.pace);
+      assert.equal(pace[0], 0);
+      assert.equal(pace.at(-1), 1);
+      for (let n = 1; n < pace.length; n++) {
+        const step = (pace[n] - pace[n - 1]) * (pace.length - 1);
+        assert.ok(step >= 0 && step <= 1.5 + 1e-4, `${title}: the course at ${n}`);
+      }
+      // The fastest blob that is to be seen, in every tenth of the time.
+      const fastest = new Array(10).fill(0);
+      let x = Float32Array.from(field.x),
+        y = Float32Array.from(field.y);
+      for (let n = 1; n <= frames; n++) {
+        field.update(10 + (n / frames) * MORPH_SECONDS * 0.99999);
+        const tenth = Math.min(9, Math.floor(((n - 0.5) / frames) * 10));
+        for (let i = 0; i < field.count; i++) {
+          if (!(field.radius[i] > 0.004 || field.mass[i] > 0)) continue;
+          const speed = Math.hypot(field.x[i] - x[i], field.y[i] - y[i]);
+          if (speed > fastest[tenth]) fastest[tenth] = speed;
+        }
+        x = Float32Array.from(field.x);
+        y = Float32Array.from(field.y);
+      }
+      const middle = Math.max(...fastest.slice(3, 7));
+      if (middle * frames < 0.1) continue; // nothing moves: only colours change
+      steps++;
+      const shown = fastest.map((speed) => (speed / middle).toFixed(2)).join(' ');
+      assert.ok(Math.max(fastest[0], fastest[9]) < 0.8 * middle, `${title}: ends ${shown}`);
+      assert.ok(Math.max(fastest[1], fastest[8]) < middle, `${title}: near the ends ${shown}`);
+    }
+  }
+  assert.ok(steps >= 15);
+});
+
+test('orb: a change cut short carries on without a stop and ends as the new picture', () => {
+  const frame = 1 / 60;
+  for (const cut of [0.3, 0.6, 0.9]) {
+    const field = new OrbField();
+    const still = new OrbField();
+    field.update(10);
+    field.show(figureFromCue(SAMPLE_CUES[1]), 10);
+    // How far the blobs that are to be seen move in one frame, on average.
+    let x = Float32Array.from(field.x),
+      y = Float32Array.from(field.y);
+    const moved = () => {
+      let sum = 0,
+        blobs = 0;
+      for (let i = 0; i < field.count; i++) {
+        if (!(field.radius[i] > 0.004 || field.mass[i] > 0)) continue;
+        sum += Math.hypot(field.x[i] - x[i], field.y[i] - y[i]);
+        blobs++;
+      }
+      x = Float32Array.from(field.x);
+      y = Float32Array.from(field.y);
+      return sum / blobs;
+    };
+    let time = 10;
+    let before = 0;
+    while (time < 10 + cut - 1e-9) {
+      time += frame;
+      field.update(time);
+      before = moved();
+    }
+    const [atX, atRadius, atMass] = [field.x, field.radius, field.mass].map((a) => Array.from(a));
+    field.show(null, time);
+    // Nothing jumps at the moment of turning round.
+    const same = (now, then) => now.every((value, i) => Math.abs(value - then[i]) < 1e-6);
+    assert.ok(same(field.x, atX) && same(field.radius, atRadius) && same(field.mass, atMass));
+    // The next frames move about as much as the last one did, and then less and less.
+    field.update((time += frame));
+    const after = moved();
+    assert.ok(after > 0.75 * before && after < 1.25 * before, `cut at ${cut}: ${before} ${after}`);
+    field.update((time += frame));
+    const later = moved();
+    assert.ok(later > 0.6 * after && later < 1.15 * after, `cut at ${cut}: ${after} ${later}`);
+    // And it ends exactly as the orb it would have been anyway.
+    field.update(time + MORPH_SECONDS + 0.1);
+    still.update(time + MORPH_SECONDS + 0.1);
+    assert.deepEqual(Array.from(field.x), Array.from(still.x));
+    assert.deepEqual(Array.from(field.y), Array.from(still.y));
+    assert.deepEqual(Array.from(field.radius), Array.from(still.radius));
+    assert.ok(field.mass.every((value) => value === 0) && field.tone.every((value) => value === 0));
+  }
+});
+
+test('glide: a move starts slowly, is fastest half-way and arrives slowly', () => {
+  const glide = new Glide(0);
+  assert.equal(glide.at(5), 0);
+  glide.go(1, 10, 0.8);
+  assert.equal(glide.goal, 1);
+  let last = 0;
+  let fastest = 0;
+  let fastestAt = 0;
+  for (let n = 1; n <= 80; n++) {
+    const s = n / 80;
+    const place = glide.at(10 + 0.8 * s);
+    assert.ok(Math.abs(place - changeEase(s)) < 1e-9, `the curve at ${s}`);
+    assert.ok(place >= last, 'never back');
+    if (place - last > fastest) {
+      fastest = place - last;
+      fastestAt = s;
+    }
+    last = place;
+  }
+  assert.ok(Math.abs(fastestAt - 0.5) < 0.02);
+  assert.equal(glide.at(10.8), 1);
+  assert.equal(glide.speed, 0);
+  assert.equal(glide.at(99), 1);
+  // One that waits sets off later, and is where it began if asked about a moment before.
+  const trail = new Glide(0);
+  trail.go(1, 10, 0.8, 0.2);
+  assert.equal(trail.at(10.19), 0);
+  assert.ok(Math.abs(trail.at(10.3) - changeEase(0.125)) < 1e-9);
+  assert.equal(trail.at(10.1), 0);
+  assert.equal(trail.speed, 0);
+  assert.equal(trail.at(11), 1);
+  // No time at all, or none that can be counted: it is simply there.
+  for (const seconds of [0, -1, Number.NaN, Number.POSITIVE_INFINITY]) {
+    const now = new Glide(0);
+    now.go(1, 2, seconds);
+    assert.equal(now.at(2), 1);
+  }
+  const odd = new Glide(0);
+  odd.go(1, 0, 1, Number.NaN);
+  assert.equal(odd.at(1), 1);
+});
+
+test('glide: sent back at any moment, it turns without a jump and stays between its places', () => {
+  // The two ends of the orb, as orb.ts moves them.
+  const MOVE = 0.7,
+    TRAIL = 0.15;
+  const ends = (from) => [new Glide(from), new Glide(from)];
+  const send = (pair, to, now) => pair.forEach((end, i) => end.go(to, now, MOVE, i ? TRAIL : 0));
+  for (const [from, to] of [
+    [0, 1],
+    [1, 0],
+  ]) {
+    for (let turn = 0.05; turn < 0.86; turn += 0.02) {
+      for (const again of [0, 0.05, 0.2, 0.5]) {
+        const pair = ends(from);
+        send(pair, to, 0);
+        const turns = again ? [turn, turn + again] : [turn];
+        let goal = to;
+        for (const moment of turns) {
+          goal = goal === to ? from : to;
+          for (const end of pair) {
+            const place = end.at(moment);
+            const speed = end.speed;
+            end.go(goal, moment, MOVE, end === pair[1] ? TRAIL : 0);
+            // It is where it was, as fast as it was.
+            assert.ok(Math.abs(end.at(moment + 1e-7) - place) < 1e-5);
+            assert.ok(Math.abs(end.speed - speed) < 1e-3, `speed carries on at ${moment}`);
+          }
+        }
+        const last = turns.at(-1);
+        for (let time = turns[0]; time < last + 1; time += 0.004) {
+          if (turns.some((moment) => moment > time)) continue;
+          for (const end of pair) {
+            const place = end.at(time);
+            assert.ok(place > -1e-9 && place < 1 + 1e-9, `at ${place} after turning at ${turns}`);
+          }
+        }
+        for (const end of pair) {
+          assert.equal(end.at(last + MOVE + TRAIL + 0.001), goal);
+          assert.equal(end.speed, 0);
+        }
+      }
+    }
+  }
 });
 
 test('FAQ cues: validate counts, clean lists and keep meanings after filtering', () => {

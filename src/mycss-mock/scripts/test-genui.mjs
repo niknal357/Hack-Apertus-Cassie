@@ -39,6 +39,7 @@ const {
   SOURCES,
   STEP_SECONDS,
   TEXTS,
+  askStep,
   billScene,
   caseScene,
   collect,
@@ -48,6 +49,7 @@ const {
   guessLang,
   handoverStep,
   httpAssistant,
+  lastingStep,
   money,
   num,
   numbersIn,
@@ -939,7 +941,11 @@ test('conversation: one main graphic, the comparison only for choosing a deducti
     'handover "Anrufen" channel=phone\nhandover "Chat" channel=chat',
   );
   assert.deepEqual(handovers.scene, [
-    { name: 'handover', cue: { kind: 'row', items: [{ icon: 'phone', label: 'Anrufen' }] } },
+    {
+      name: 'handover',
+      cue: { kind: 'row', items: [{ icon: 'phone', label: 'Anrufen' }] },
+      passing: true,
+    },
   ]);
 });
 
@@ -1741,4 +1747,35 @@ test('voice: what the second review found stays fixed', () => {
   );
   assert.ok(line.marks[2].at >= line.marks[1].at + 1.2 - 0.001);
   assert.ok(line.seconds >= line.marks[2].at + 1.2 - 0.001);
+});
+
+test('scenes: once an answer is said, only a figure worth looking at stays', () => {
+  const t = TEXTS.de;
+  const bill = billScene({ bill: 850, franchise: 300 }, t);
+  const shown = (scene) => scene.filter((step) => !step.extra).map((step) => step.name);
+  // A graph stays: the last step of a bill. Where a handover came after it, the orb returns.
+  const last = shown(bill).at(-1);
+  assert.equal(lastingStep(bill, shown(bill)), last);
+  const handed = [...bill, handoverStep(t.inMyCss, 'mycss')];
+  assert.equal(shown(handed).at(-1), 'handover');
+  assert.equal(lastingStep(handed, shown(handed)), null);
+  // Cut short while the graph was still up, the graph stays.
+  assert.equal(lastingStep(handed, shown(bill)), last);
+  // The case so far stays while a number is asked for.
+  const asking = caseScene('split', { bill: 850 }, 'franchise', t);
+  assert.equal(lastingStep(asking, shown(asking)), 'case');
+  // A pictogram alone only goes with the words: the orb returns.
+  const alone = [handoverStep('Kundendienst', 'phone')];
+  assert.equal(lastingStep(alone, shown(alone)), null);
+  assert.equal(lastingStep([], []), null);
+  // Cut short before the graph was up: nothing of it stays.
+  assert.equal(lastingStep(handed, []), null);
+  assert.equal(lastingStep(handed, shown(bill).slice(0, 1)), shown(bill)[0]);
+  // Every scene of the generative UI names what does not stay, and nothing else does so.
+  for (const scene of [bill, caseScene('year', {}, 'franchise', t), factorsScene(t)]) {
+    assert.ok(scene.every((step) => !step.passing));
+  }
+  // A question back to the customer is such a pictogram.
+  assert.equal(askStep().passing, true);
+  assert.equal(lastingStep([askStep()], ['ask']), null);
 });

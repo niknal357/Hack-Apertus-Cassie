@@ -62,10 +62,48 @@ export const ORB_COLOR = '#00A4E0';
 export const ORB_ACCENT = '#00327D';
 /** Seconds the orb takes to turn into a figure, or back. */
 export const MORPH_SECONDS = 1.3;
-/** Share of that time one blob needs for its own flight; the rest is the spread of their starts. */
-const FLIGHT = 0.58;
+/**
+ * Share of that time one blob needs for its own flight; the rest is the spread of their
+ * starts. Each flight starts and lands softly, and with this much of them overlapping the
+ * blobs taken together already move much as `changeEase` asks.
+ */
+const FLIGHT = 0.7;
 /** How far a flight bends to the side, as a share of its length. All bend the same way: a slight swirl. */
 const CURL = 0.12;
+/**
+ * The pace of a change. What there is to see of it (drops moving, shapes forming and
+ * dissolving) is slowest at its start, fastest at its middle and slowest again at its end:
+ * after the share `p` of its time, about the share `changeEase(p)` of it has happened,
+ * whatever the two pictures are. See `measure`.
+ */
+export const changeEase = (p: number): number => {
+  const k = Math.min(1, Math.max(0, p));
+  return k * k * k * (k * (6 * k - 15) + 10);
+};
+/** Moments of a change that are looked at to learn its pace, and the steps of the pace kept. */
+const PACE_SAMPLES = 32,
+  PACE_STEPS = 128;
+/** To learn the pace, the picture is looked at as a grid of this many cells each way. */
+const PACE_CELLS = 64;
+/** How much a change of each colour is seen on white: the brand colour, the accent, the pale one. */
+const PACE_SEEN = [1, 1.5, 0.35] as const;
+/** How often what was measured is evened out with its neighbours. */
+const PACE_SMOOTH = 2;
+/** The share of a change that goes evenly with its course, so that no stretch of it is skipped. */
+const PACE_EVEN = 0.01;
+/**
+ * No stretch of a change is gone through faster than this many times its even pace. The
+ * pace follows what is seen, but never so closely that single blobs would have to race:
+ * each of them is to start slowly, be fastest half-way and land slowly too.
+ */
+const PACE_STEEPEST = 1.5;
+/**
+ * A change that is cut short by the next one: the blobs in flight keep the speed they had
+ * and lose it over this many seconds, while they set off for their new places.
+ */
+const CAUGHT_SECONDS = 0.25;
+/** The most of that speed that is kept, in body radii a second. */
+const CAUGHT_FASTEST = 3;
 // What a blob does in a picture: flow with the orb, ride with the orb unseen, hold a
 // place in a figure, or (only as a starting point) wait wherever a change was cut short.
 const ROLE_FLOW = 0,
@@ -209,6 +247,18 @@ export class OrbField {
   private readonly fluid = new Fluid(FLUID_REACH, TONES);
   /** Per blob: when its flight starts within a change, 0..1. */
   private readonly start: Float32Array;
+  /** How far along its course the change is after the share k / PACE_STEPS of its time. */
+  private readonly pace = new Float32Array(PACE_STEPS + 1);
+  // The picture at two moments, as a coarse grid: how much of each cell is filled, per colour.
+  private seen = new Float32Array(PACE_CELLS * PACE_CELLS * TONES);
+  private seenBefore = new Float32Array(PACE_CELLS * PACE_CELLS * TONES);
+  private readonly hills = new Float32Array(PACE_CELLS * PACE_CELLS * TONES);
+  private readonly flowing: Float32Array; // x, y, radius of the flowing orb while a pace is learnt
+  // Where every blob was at the moment before the last one worked out, to tell its speed.
+  private readonly before: Float32Array;
+  private beforeTime = Number.NaN;
+  /** Per blob: the speed (x, y) it had when a change was cut short. */
+  private readonly carried: Float32Array;
   // The last moment worked out, so that `show` can start from the picture as it is.
   private lastTime = ORB_STILL_TIME;
   private lastBuild = Number.POSITIVE_INFINITY;
@@ -231,6 +281,9 @@ export class OrbField {
     this.fromTone = new Uint8Array(count);
     this.toTone = new Uint8Array(count);
     this.start = new Float32Array(count);
+    this.flowing = new Float32Array(count * 3);
+    this.before = new Float32Array(count * 2);
+    this.carried = new Float32Array(count * 2);
     this.x = new Float32Array(count);
     this.y = new Float32Array(count);
     this.radius = new Float32Array(count);
@@ -292,21 +345,41 @@ export class OrbField {
   update(time: number, build = Number.POSITIVE_INFINITY, energy = 0, tall = 1, taper = 0): void {
     const lively = Math.min(1, Math.max(0, energy));
     const height = Math.min(2.4, Math.max(0.5, tall));
+    if (this.changing && time > this.lastTime) {
+      // Kept for a change that is cut short: `show` tells every blob's speed from it.
+      for (let i = 0; i < this.count; i++) {
+        this.before[i * 2] = this.x[i];
+        this.before[i * 2 + 1] = this.y[i];
+      }
+      this.beforeTime = this.lastTime;
+    }
     this.lastTime = time;
     this.lastBuild = build;
     this.lastEnergy = lively;
     this.lastTall = height;
     this.lastTaper = taper;
+    this.flow();
+    if (!this.plain) this.pose(time, lively);
+    this.separate();
+  }
+
+  /** The flowing orb at the last moment worked out, before any figure. */
+  private flow(): void {
+    const { lastTime: time, lastBuild: build } = this;
     if (build >= ORB_BUILD_SECONDS) {
-      this.place(time, 1, lively, height, taper);
+      this.place(time, 1, this.lastEnergy, this.lastTall, this.lastTaper);
     } else {
       // Blobs appear in an order fixed at the moment the build-up began.
       const start = time - build;
       if (!(Math.abs(start - this.orderedFor) < 0.001)) this.arrange(start);
-      this.place(time, Math.max(0, build) / ORB_BUILD_SECONDS, lively, height, taper);
+      this.place(
+        time,
+        Math.max(0, build) / ORB_BUILD_SECONDS,
+        this.lastEnergy,
+        this.lastTall,
+        this.lastTaper,
+      );
     }
-    if (!this.plain) this.pose(time, lively);
-    this.separate();
   }
 
   /** The figure the orb is showing or turning into, or `null` for the orb itself. */
@@ -346,8 +419,20 @@ export class OrbField {
       this.lastTaper,
     );
     if (this.changing) {
-      // Called in mid-change: every blob sets off from where it happens to be.
+      // Called in mid-change: every blob sets off from where it happens to be, at the
+      // speed it has, so that none of them stops dead.
+      const step = this.lastTime - this.beforeTime;
+      const told = step > 0 && step <= 0.1;
       for (let i = 0; i < count; i++) {
+        let vx = told ? (x[i] - this.before[i * 2]) / step : 0,
+          vy = told ? (y[i] - this.before[i * 2 + 1]) / step : 0;
+        const speed = Math.hypot(vx, vy);
+        if (speed > CAUGHT_FASTEST) {
+          vx *= CAUGHT_FASTEST / speed;
+          vy *= CAUGHT_FASTEST / speed;
+        }
+        this.carried[i * 2] = vx;
+        this.carried[i * 2 + 1] = vy;
         fromRole[i] = ROLE_CAUGHT;
         fromSpot[i * 5] = x[i];
         fromSpot[i * 5 + 1] = y[i];
@@ -425,12 +510,197 @@ export class OrbField {
         this.start[i] = Math.min(1, Math.max(0, dot.order));
       }
     }
+    this.shareOut();
     this.target = figure;
     this.plain = false;
     this.changing = true;
     this.changeStart = time;
     this.changeSeconds = seconds;
-    if (!(seconds > 0)) this.settle();
+    this.beforeTime = Number.NaN;
+    if (seconds > 0 && Number.isFinite(seconds)) this.measure();
+    else this.settle();
+  }
+
+  /**
+   * The blobs that have anything to do in the change that begins set off one after the
+   * other at even intervals, in the order they had. A figure is drawn part by part, and
+   * left as it was the blobs would go over in waves with a lull between them; and where
+   * only a part of a figure changes (one bar is pointed out, a ring closes), the change
+   * would be over in a part of its time.
+   */
+  private shareOut(): void {
+    const { count, start, fromRole, toRole, fromSpot, toSpot, fromTone, toTone } = this;
+    // Cut short: every blob is on its way already.
+    if (fromRole[0] === ROLE_CAUGHT) return;
+    const busy: number[] = [];
+    for (let i = 0; i < count; i++) {
+      const from = fromRole[i];
+      const still =
+        from === toRole[i] &&
+        fromTone[i] === toTone[i] &&
+        (from !== ROLE_PLACE ||
+          (Math.abs(fromSpot[i * 5] - toSpot[i * 5]) < 0.002 &&
+            Math.abs(fromSpot[i * 5 + 1] - toSpot[i * 5 + 1]) < 0.002 &&
+            Math.abs(fromSpot[i * 5 + 3] - toSpot[i * 5 + 3]) < 1e-5));
+      if (!still) busy.push(i);
+    }
+    if (busy.length < 2) return;
+    busy.sort((a, b) => start[a] - start[b] || a - b);
+    for (let n = 0; n < busy.length; n++) start[busy[n]] = n / (busy.length - 1);
+  }
+
+  /**
+   * Learns the pace of the change that begins. Every blob flies in its own time, far or
+   * not, large or small, so how much there is to see at each moment differs from one pair
+   * of pictures to the next. The change is gone through once and looked at as a coarse
+   * picture: what changes in it from one moment to the next is added up, and from that
+   * `pace` tells where on its course the change has to be at each moment for the share
+   * `changeEase` of it to have been seen by then, as nearly as PACE_STEEPEST allows.
+   */
+  private measure(): void {
+    const { count, x, y, radius, mass, tone, spread, hills, flowing, pace } = this;
+    const time = this.lastTime;
+    this.flow();
+    for (let i = 0; i < count; i++) {
+      flowing[i * 3] = x[i];
+      flowing[i * 3 + 1] = y[i];
+      flowing[i * 3 + 2] = radius[i];
+    }
+    const cell = (2 * FLUID_REACH) / PACE_CELLS;
+    const layer = PACE_CELLS * PACE_CELLS;
+    // What changes between each moment looked at and the one before it.
+    const rate = new Float64Array(PACE_SAMPLES + 1);
+    for (let k = 0; k <= PACE_SAMPLES; k++) {
+      for (let i = 0; i < count; i++) {
+        x[i] = flowing[i * 3];
+        y[i] = flowing[i * 3 + 1];
+        radius[i] = flowing[i * 3 + 2];
+      }
+      this.fly(time, this.lastEnergy, k / PACE_SAMPLES);
+      // The picture now: `seen` holds the drops, `hills` what the blobs add to the shapes.
+      const before = this.seen;
+      const now = this.seenBefore;
+      this.seen = now;
+      this.seenBefore = before;
+      now.fill(0);
+      hills.fill(0);
+      for (let i = 0; i < count; i++) {
+        // Where the blob is in the grid: cell (cx, cy) has its middle at cx + 0.5, cy + 0.5.
+        const gx = (x[i] + FLUID_REACH) / cell - 0.5,
+          gy = (y[i] + FLUID_REACH) / cell - 0.5;
+        const first = tone[i] * layer;
+        if (radius[i] > 0) {
+          // A drop: its area in cells, shared among the four cells around it, so that a
+          // small move is a small change.
+          const cx = Math.floor(gx),
+            cy = Math.floor(gy);
+          if (cx >= 0 && cy >= 0 && cx < PACE_CELLS - 1 && cy < PACE_CELLS - 1) {
+            const area = (Math.PI * radius[i] * radius[i]) / (cell * cell);
+            const fx = gx - cx,
+              fy = gy - cy;
+            const at = first + cy * PACE_CELLS + cx;
+            now[at] += area * (1 - fx) * (1 - fy);
+            now[at + 1] += area * fx * (1 - fy);
+            now[at + PACE_CELLS] += area * (1 - fx) * fy;
+            now[at + PACE_CELLS + 1] += area * fx * fy;
+          }
+        }
+        if (mass[i] > 0 && spread[i] > 0) {
+          // What it adds to a shape: the same hill as in the fluid that is drawn (fluid.ts).
+          const reach = spread[i] / cell;
+          const peak = (6 * mass[i]) / (Math.PI * spread[i] * spread[i]);
+          const inverse = 1 / (reach * reach);
+          const top = Math.max(0, Math.ceil(gy - reach)),
+            bottom = Math.min(PACE_CELLS - 1, Math.floor(gy + reach));
+          const left = Math.max(0, Math.ceil(gx - reach)),
+            right = Math.min(PACE_CELLS - 1, Math.floor(gx + reach));
+          for (let row = top; row <= bottom; row++) {
+            const high = (row - gy) * (row - gy);
+            const at = first + row * PACE_CELLS;
+            for (let column = left; column <= right; column++) {
+              const d = 1 - ((column - gx) * (column - gx) + high) * inverse;
+              if (d > 0) hills[at + column] += peak * d * d;
+            }
+          }
+        }
+      }
+      let change = 0;
+      for (let t = 0; t < TONES; t++) {
+        let sum = 0;
+        for (let at = t * layer, end = at + layer; at < end; at++) {
+          // There is shape where the hills reach 1, with an edge about a cell wide; a cell
+          // full of shape cannot get any fuller. Drops never lie on one another, so their
+          // areas simply add up.
+          const shape = (hills[at] - 1) * 2 + 0.5;
+          const a = now[at] + (shape > 1 ? 1 : shape > 0 ? shape : 0);
+          now[at] = a;
+          const b = before[at];
+          sum += a > b ? a - b : b - a;
+        }
+        change += sum * PACE_SEEN[t];
+      }
+      // The first picture has none before it to differ from.
+      rate[k] = k > 0 ? change : 0;
+    }
+    // Evened out a little: a pace that follows every bump of it would make the blobs jerk.
+    for (let pass = 0; pass < PACE_SMOOTH; pass++) {
+      let before = rate[1];
+      for (let k = 1; k <= PACE_SAMPLES; k++) {
+        const here = rate[k];
+        const after = k < PACE_SAMPLES ? rate[k + 1] : here;
+        rate[k] = (before + 2 * here + after) / 4;
+        before = here;
+      }
+    }
+    const done = new Float64Array(PACE_SAMPLES + 1);
+    for (let k = 1; k <= PACE_SAMPLES; k++) done[k] = done[k - 1] + rate[k];
+    const all = done[PACE_SAMPLES];
+    for (let k = 0; k <= PACE_SAMPLES; k++) {
+      const even = k / PACE_SAMPLES;
+      done[k] = all > 0 ? (1 - PACE_EVEN) * (done[k] / all) + PACE_EVEN * even : even;
+    }
+    // Turned round: for each moment, how far along the change is to have shown its share by then.
+    let k = 1;
+    for (let n = 0; n <= PACE_STEPS; n++) {
+      const share = changeEase(n / PACE_STEPS);
+      while (k < PACE_SAMPLES && done[k] < share) k++;
+      const span = done[k] - done[k - 1];
+      pace[n] = (k - 1 + (span > 0 ? (share - done[k - 1]) / span : 1)) / PACE_SAMPLES;
+    }
+    pace[0] = 0;
+    pace[PACE_STEPS] = 1;
+    this.temper();
+    // Back to the picture as it is.
+    this.update(time, this.lastBuild, this.lastEnergy, this.lastTall, this.lastTaper);
+  }
+
+  /**
+   * Keeps the pace from racing. Where little is to be seen (shapes that only shift inside,
+   * the last blobs coming in) the pace found would hurry through, and the blobs with it.
+   * No step may be steeper than PACE_STEEPEST; what is cut off is made up by stretching
+   * all the others alike, so that the course still ends where it must.
+   */
+  private temper(): void {
+    const { pace } = this;
+    const steps = new Float64Array(PACE_STEPS);
+    for (let n = 0; n < PACE_STEPS; n++) steps[n] = pace[n + 1] - pace[n];
+    const most = PACE_STEEPEST / PACE_STEPS;
+    const whole = (stretch: number) => {
+      let sum = 0;
+      for (let n = 0; n < PACE_STEPS; n++) sum += Math.min(most, steps[n] * stretch);
+      return sum;
+    };
+    if (whole(1) >= 1 - 1e-9) return; // nothing is too steep
+    let low = 1,
+      high = 2;
+    while (whole(high) < 1 && high < 1e6) high *= 2;
+    for (let turn = 0; turn < 40; turn++) {
+      const middle = (low + high) / 2;
+      if (whole(middle) < 1) low = middle;
+      else high = middle;
+    }
+    for (let n = 0; n < PACE_STEPS; n++) pace[n + 1] = pace[n] + Math.min(most, steps[n] * high);
+    pace[PACE_STEPS] = 1;
   }
 
   /** Ends a change at once: the new picture is simply there. */
@@ -455,20 +725,35 @@ export class OrbField {
    * and on the way back the shape lets it go again.
    */
   private pose(time: number, energy: number): void {
-    const { count, x, y, radius, tone, mass, spread } = this;
-    const { fromRole, toRole, fromSpot, toSpot, fromTone, toTone } = this;
-    let progress = 1;
+    let along = 1;
     if (this.changing) {
-      progress = (time - this.changeStart) / this.changeSeconds;
-      if (progress >= 1) this.settle();
-      else if (progress < 0) progress = 0;
+      const progress = (time - this.changeStart) / this.changeSeconds;
+      if (progress >= 1) {
+        this.settle();
+      } else {
+        // Slow, fastest in the middle, slow: as far along as `measure` found for this moment.
+        const step = (progress > 0 ? progress : 0) * PACE_STEPS;
+        const n = Math.min(PACE_STEPS - 1, Math.floor(step));
+        along = this.pace[n] + (this.pace[n + 1] - this.pace[n]) * (step - n);
+      }
     }
     if (this.plain) {
-      tone.fill(0);
-      mass.fill(0);
+      this.tone.fill(0);
+      this.mass.fill(0);
       return;
     }
+    this.fly(time, energy, along);
+  }
+
+  /** The picture `progress` (0..1) of the way through a change, or the picture shown. */
+  private fly(time: number, energy: number, progress: number): void {
+    const { count, x, y, radius, tone, mass, spread } = this;
+    const { fromRole, toRole, fromSpot, toSpot, fromTone, toTone } = this;
     const changing = this.changing;
+    // How far a blob that was caught in flight has been carried on by the speed it had:
+    // the speed runs out as (1 − u)², this is its sum.
+    const u = Math.min(1, Math.max(0, (time - this.changeStart) / CAUGHT_SECONDS));
+    const carry = CAUGHT_SECONDS * (u - u * u + (u * u * u) / 3);
     // A figure breathes: it sways a little as one body and swells as a ripple passes, more so while speaking.
     const swayX = (px: number, py: number) => 0.011 * Math.sin(0.9 * time + 1.7 * py + 0.6 * px);
     const swayY = (px: number, py: number) => 0.011 * Math.sin(0.75 * time + 1.9 * px + 2);
@@ -517,8 +802,8 @@ export class OrbField {
         aDrop = fromSpot[i * 5 + 2];
         aMass = fromSpot[i * 5 + 3] * swell(px, py);
       } else if (role === ROLE_CAUGHT) {
-        ax = fromSpot[i * 5];
-        ay = fromSpot[i * 5 + 1];
+        ax = fromSpot[i * 5] + this.carried[i * 2] * carry;
+        ay = fromSpot[i * 5 + 1] + this.carried[i * 2 + 1] * carry;
         aDrop = fromSpot[i * 5 + 2];
         aMass = fromSpot[i * 5 + 3];
       } else if (role === ROLE_REST) {
@@ -526,7 +811,7 @@ export class OrbField {
       }
       // Its own flight within the change: a soft start, a soft landing.
       const local = Math.min(1, Math.max(0, (progress - this.start[i] * (1 - FLIGHT)) / FLIGHT));
-      const eased = local * local * local * (local * (6 * local - 15) + 10);
+      const eased = local * local * (3 - 2 * local);
       const arc = Math.sin(Math.PI * eased);
       const bend = CURL * arc * (0.5 + this.chance[i]);
       const dx = bx - ax,

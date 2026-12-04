@@ -31,7 +31,9 @@ export {
   billSteps,
   caseScene,
   factorsScene,
+  askStep,
   handoverStep,
+  lastingStep,
   timelineScene,
   yearScene,
 } from './scenes';
