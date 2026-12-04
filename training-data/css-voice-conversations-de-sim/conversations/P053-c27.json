@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T22:34:27+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T22:35:54+00:00",
+ "labels": {
+  "szenario": "Lea übt einen englischen Versicherungsbegriff fürs Schulquiz und fragt nach verordneter Physiotherapie.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "pause",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Hängt am falsch erkannten Detektiv fest; beantwortet die Frage zur Verordnung erst nach Nachfrage und sagt zunächst irreführend, nach neun Sitzungen zahle die Kasse ohne Hinweis auf eine neue Verordnung."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -148,6 +165,118 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 0.65,
    "t": "2026-12-04T22:35:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, mein Bruder macht den Mixer aus. Also wie viele Male darf man gehen?",
+   "stt": "ja äh mein bruder macht den mixer aus also wie viele male darf man gehen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Anzahl der Physiotherapiesitzungen hängt nicht von einer festen Obergrenze ab, sondern richtet sich nach Ihrem medizinischen Bedarf und der ärztlichen Verordnung. Die Krankenkasse prüft, ob die Behandlung medizinisch notwendig und zweckmässig ist. Fragen Sie Ihre Ärztin oder Ihren Arzt, wie viele Sitzungen für Sie empfohlen werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.38,
+   "t": "2026-12-04T22:35:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, aber auf dem Zettel meiner Freundin steht neun Sitzungen. Ist das normal?",
+   "stt": "äh aber auf dem zettel meiner freundin steht neun sitzungen ist das normal",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist durchaus möglich. Neun Sitzungen können bei vielen Beschwerden wie zum Beispiel nach einer Verletzung, bei Rückenschmerzen oder zur Rehabilitation nach einem Eingriff medizinisch sinnvoll sein. Ob es für Ihre Freundin passend ist, hängt von ihrer individuellen Situation ab. Die Ärztin oder der Arzt entscheidet basierend auf der Diagnose und dem Therapieplan. Wenn Sie unsicher sind, lohnt sich ein kurzer Rückfrage bei der behandelnden Praxis oder der Krankenkasse.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.46,
+   "t": "2026-12-04T22:35:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, und muss sie nach den neun dann immer ganz allein bezahlen?",
+   "stt": "hm und muss sie nach den neun dann immer ganz allein bezahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Nach den neun Sitzungen gilt weiterhin die übliche Kostenbeteiligung. Das heisst: Zuerst bezahlen Sie Ihre Franchise pro Jahr selbst. Danach tragen Sie 10 Prozent Selbstbehalt bis zum jährlichen Höchstbetrag (bei Erwachsenen CHF 700). Die restlichen Kosten übernimmt die Krankenkasse. Die Anzahl der Sitzungen ändert nichts an dieser Regelung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.04,
+   "t": "2026-12-04T22:35:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, auch ohne neuen Zettel? Das verstehe ich nicht ganz.",
+   "stt": "äh auch ohne neuen zettel das verstehe ich nicht ganz",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die neun Sitzungen auf einem ärztlichen Zeugnis stehen, gilt dieses für diese Anzahl. Für weitere Sitzungen braucht es in der Regel eine **neue Verordnung** der Ärztin oder des Arztes. Ohne ein aktuelles Zeugnis übernimmt die Krankenkasse die Kosten meist nicht mehr. Das dient dazu, dass nur notwendige und medizinisch sinnvolle Therapien bezahlt werden. Fragen Sie bei Ihrer Freundin oder der Praxis nach, ob nach neun Sitzungen ein neues Zeugnis nötig ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.34,
+   "t": "2026-12-04T22:35:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha! Ähm, das ist also nicht automatisch unendlich.",
+   "stt": "aha äh das ist also nicht automatisch unendlich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Es gibt keine unbegrenzte Anzahl. Die Physiotherapie wird nur so lange von der Grundversicherung bezahlt, wie sie medizinisch notwendig und ärztlich verordnet ist. Sobald die Behandlung abgeschlossen ist oder keine neue Verordnung vorliegt, müssen weitere Sitzungen selbst bezahlt werden oder sind nicht mehr versichert.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.41,
+   "t": "2026-12-04T22:35:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, fürs Quiz schreibe ich nur die kurze Erklärung von Franchise auf.",
+   "stt": "okay äh fürs quiz schreibe ich nur die kurze erklärung von frankreich auf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das Wort „Detektiv“ kommt aus dem Französischen („détective“) und bezeichnet einen Ermittler, der Geheimnisse lüftet und Spuren sucht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.79,
+   "t": "2026-12-04T22:35:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nicht schon wieder! [lacht] Äh, ich frage meine Lehrerin. Tschüss.",
+   "stt": "nicht schon wieder äh ich frage meine lehrerin tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen! Wenn Sie später noch Fragen zur Krankenversicherung haben – zum Beispiel zu Franchise, Prämien oder Kostenbeteiligung – helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.68,
+   "t": "2026-12-04T22:35:47+00:00"
   }
  ]
 }

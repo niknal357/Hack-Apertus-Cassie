@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T22:34:22+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T22:35:53+00:00",
+ "labels": {
+  "szenario": "Noah landet auf der Suche nach der Theatergarderobe bei CSS und fragt nach Hörtest und HMO.",
+  "edge_cases": [
+   "off_topic",
+   "stt_zahlenfehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "HMO-Frage mehrfach übergangen, Franchise falsch interpretiert und zunächst grob falsch gerechnet; nach Korrektur verbessert."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -115,6 +130,105 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 4.91,
    "t": "2026-12-04T22:35:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Zweitausendfünfhundert! Ähm, noch nichts bezahlt dieses Jahr, Test kostet zweihundert.",
+   "stt": "2000 500 äh noch nichts bezahlt dieses jahr test kostet zwei hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben eine Franchise von CHF 2000 pro Jahr und haben noch nichts bezahlt. Eine Rechnung über CHF 200 wird zuerst an Ihre Franchise angerechnet. Da CHF 200 unter CHF 2000 liegen, müssen Sie den ganzen Betrag selbst bezahlen. Es entsteht kein Selbstbehalt. Möchten Sie wissen, wie sich das ändert, wenn die Franchise bereits erreicht ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.0,
+   "t": "2026-12-04T22:35:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also zweihundert ganz selber. Und äh, wenn ich später noch dreihundert bezahle?",
+   "stt": "also zwei hundert ganz selber und äh wenn ich später noch drei hundert bezahle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie später im selben Jahr weitere CHF 300 an medizinischen Kosten haben, wird zuerst Ihre Franchise von CHF 2000 erreicht. Die restlichen CHF 100 (aus den CHF 300) werden dann nach dem Selbstbehalt von 10 Prozent berechnet. Sie zahlen also CHF 10 Selbstbehalt, den Rest übernimmt die Versicherung. Zusammen tragen Sie also CHF 200 (Franchise) + CHF 10 (Selbstbehalt) = CHF 210 für diese CHF 300 Rechnung. Möchten Sie wissen, wie hoch der Selbstbehalt maximal pro Jahr ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.22,
+   "t": "2026-12-04T22:35:21+00:00",
+   "heard_text": "Wenn Sie später im selben Jahr weitere CHF 300",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hä? Zweihundert plus dreihundert ist fünfhundert, nicht zweitausend! [Pause 2 s]",
+   "stt": "hä zwei hundert plus drei hundert ist 500 nicht 2000",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:25+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig, CHF 200 plus CHF 300 ergibt CHF 500. Ihre Franchise von CHF 2000 ist damit noch lange nicht erreicht. Sie tragen diese CHF 500 selbst. Erst wenn Ihre Kosten im Jahr die Franchise von CHF 2000 übersteigen, beteiligt sich die CSS an den weiteren Kosten mit dem Selbstbehalt von 10 Prozent (maximal CHF 700 pro Jahr). Möchten Sie wissen, wie sich die Kostenbeteiligung ändert, sobald die Franchise erreicht ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.87,
+   "t": "2026-12-04T22:35:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, und zählt der Hörtest überhaupt wenn es ein Geschäft statt Arzt ist?",
+   "stt": "okay ähm und zählt der hör fest überhaupt wenn es ein geschäft statt arzt ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der Selbstbehalt von 10 Prozent und die Franchise gelten nur für Leistungen der obligatorischen Krankenversicherung. Dazu gehören Arztbesuche, Spitalaufenthalte, Medikamente und bestimmte Therapien. Für Leistungen, die nicht von der Grundversicherung gedeckt sind – zum Beispiel ein privater Hörtest, Schönheitsbehandlungen oder Wellness – gibt es keine Kostenbeteiligung. Diese musst du in der Regel selbst bezahlen. Möchten Sie mehr über die Leistungen der Grundversicherung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.14,
+   "t": "2026-12-04T22:35:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, äh, also frage ich vorher bei der HMO Praxis und beim Geschäft nach?",
+   "stt": "aha äh also frage ich vorher bei der ha mo praxis und beim gesicht nach",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein sehr guter und wichtiger Schritt. Fragen Sie bei der Praxis oder beim Leistungserbringer genau nach, welche Kosten von der Grundversicherung übernommen werden und welche Sie selbst tragen müssen. So kommen Sie nicht überraschend vor Rechnungen zu stehen. Ich kann Ihnen nicht sagen, ob ein bestimmter Hörtest oder eine Schönheitsbehandlung versichert ist – das hängt vom konkreten Angebot ab. Möchten Sie wissen, wo Sie offizielle Informationen zu den Leistungen der Grundversicherung finden?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.72,
+   "t": "2026-12-04T22:35:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, ich suche jetzt meinen Mantel. Tschüss.",
+   "stt": "nein danke ich suche jetzt meinen mandel tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss und viel Erfolg beim Suchen. Falls Sie später noch Fragen zur Krankenversicherung haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.71,
+   "t": "2026-12-04T22:35:47+00:00"
   }
  ]
 }

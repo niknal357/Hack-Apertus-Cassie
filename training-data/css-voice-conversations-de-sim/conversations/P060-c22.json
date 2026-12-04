@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T22:33:44+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T22:35:35+00:00",
+ "labels": {
+  "szenario": "Noah vergleicht Vorsorge und Infektbehandlung in verschiedenen Schwangerschaftswochen und prüft die Kostenrechnung.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "arithmetik_pruefen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Widerspricht sich zur Befreiung vor und ab Woche 13, verkennt zunächst Infekt und verrechnet den Selbstbehalt; korrigiert Rechnung erst auf mehrfache Nachfrage."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -195,6 +210,54 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 5.57,
    "t": "2026-12-04T22:35:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, Sie hatten ausdrücklich alle anderen medizinischen Leistungen gesagt. Ich frage bei CSS nach.",
+   "stt": "nein äh sie hatten ausdrücklich alle anderen medizinischen leistungen gesagt ich frage bei ces es nach",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter und korrekter Weg.\n\nDie CSS kann Ihre persönliche Versicherungspolice, den aktuellen Stand Ihrer Franchise und die Details dieser beiden Rechnungen einsehen und Ihnen genau sagen, wie die Abrechnung korrekt laut Gesetz und Vertrag erfolgt.\n\nDa ich als Sprachassistent keine Einsicht in Ihre persönlichen Daten habe, kann ich keine verbindliche Auskunft zu dieser konkreten Abrechnung geben.\n\nKontaktieren Sie die CSS am besten über das Kundenportal myCSS oder rufen Sie den Kundendienst an. Sie können dort auch nachfragen, ob es bei bestimmten Leistungen in der frühen Schwangerschaft Ausnahmen gibt.\n\nIch wünsche Ihnen eine klare Klärung. Haben Sie sonst noch Fragen zu den allgemeinen Regeln von Franchise und Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.03,
+   "t": "2026-12-04T22:35:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Eine noch: äh, zählt die befreite Vorsorge überhaupt zur Franchise?",
+   "stt": "eine noch äh zählt die befreite vorsorge überhaupt zur fran schiese",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das tut sie nicht.\n\nDie Leistungen bei Mutterschaft sind von **Franchise und Selbstbehalt befreit**. Das bedeutet: Sie zahlen dafür keinen Teil der Franchise und keinen Selbstbehalt.\n\nDie Franchise wird nur für **nicht befreite Leistungen** angerechnet. Wenn Sie also eine Behandlung haben, die unter die Mutterschaftsleistungen fällt, wird diese Rechnung nicht auf Ihre Franchise angerechnet und reduziert diese nicht.\n\nFür andere medizinische Kosten gilt dann weiterhin die Reihenfolge: zuerst Franchise, dann Selbstbehalt.\n\nHaben Sie noch Fragen zu den allgemeinen Regeln oder möchten Sie wissen, wie Sie prüfen können, welche Leistungen befreit sind?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.17,
+   "t": "2026-12-04T22:35:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, ich notiere mir das und lasse die beiden Positionen separat prüfen. Danke.",
+   "stt": "okay ähm ich notiere mir das und lasse die beiden positionen separat prüfen danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne.\n\nNotieren Sie sich also: Leistungen bei Mutterschaft (ab der 13. Schwangerschaftswoche bis 8 Wochen nach Geburt) sind von Franchise und Selbstbehalt befreit. Sie zählen nicht auf Ihre Franchise an.\n\nFür die beiden Rechnungen Ihrer Partnerin lohnt sich eine separate Prüfung, da eine möglicherweise unter die Mutterschaftsleistungen fällt und die andere nicht.\n\nFalls Sie später noch Fragen zu den allgemeinen Regeln haben – zum Beispiel wie die Reihenfolge funktioniert oder wie Sie Franchisestufen wechseln – helfe ich gerne weiter.\n\nViel Erfolg bei der Klärung mit der CSS!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.99,
+   "t": "2026-12-04T22:35:28+00:00"
   }
  ]
 }

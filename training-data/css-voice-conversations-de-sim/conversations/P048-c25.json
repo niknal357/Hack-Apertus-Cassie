@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T22:33:55+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T22:35:34+00:00",
+ "labels": {
+  "szenario": "Farid fragt bei schlechter Verbindung nach Kündigungsfristen und Wechsel der Grund- und Zusatzversicherung.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Cassie widerspricht sich zur Kündigungsfrist und behauptet falsch, Postaufgabe am letzten Tag genüge; verwechselt später Grund- und Zusatzversicherung und nennt mögliche Ablehnung der Grundversicherung zu weitgehend."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -195,6 +209,54 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 5.52,
    "t": "2026-12-04T22:35:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, besser erst die Aufnahme bestätigen lassen bevor ich die alte kündige?",
+   "stt": "also äh besser erst die aufnahme bestätigen lassen bevor ich die alte kündige",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist der sicherste Weg. Sie sollten die schriftliche Aufnahmebestätigung der neuen Kasse abwarten, bevor Sie bei Ihrer aktuellen Kasse kündigen.\n\nOhne eine gültige neue Versicherung besteht eine Versicherungslücke, die Sie nicht riskieren sollten. Sobald Sie die Aufnahmebestätigung haben, wissen Sie, dass der Wechsel per 1. Januar wirksam wird. Erst dann können Sie bei Ihrer alten Kasse die Kündigung einreichen.\n\nKündigen Sie nicht vorschnell. Warten Sie auf die offizielle Bestätigung, bevor Sie den alten Vertrag auflösen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.31,
+   "t": "2026-12-04T22:35:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich meine die Zusatzversicherung, nicht eine Lücke in der Grundversicherung.",
+   "stt": "ähm ich meine die zusatz versicherung nicht eine lücke in der grund versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Eine Lücke in der obligatorischen Grundversicherung ist in der Schweiz nicht erlaubt. Sie müssen jederzeit krankenversichert sein.\n\nDeshalb ist es wichtig, dass Sie erst wechseln, wenn die neue Grundversicherung definitiv beginnt. Erst mit der Aufnahmebestätigung der neuen Kasse wissen Sie, dass die Deckung nahtlos fortgesetzt wird. Erst dann kündigen Sie bei Ihrer aktuellen Grundversicherung.\n\nFür die Zusatzversicherung gilt das nicht gleich, da sie freiwillig ist. Aber für die obligatorische Grundversicherung gilt: Erst die neue Aufnahmebestätigung erhalten, dann die alte Kündigung einreichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.15,
+   "t": "2026-12-04T22:35:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut äh, ich prüfe die Fristen selbst und frage die Kasse. Merci, auf Wiederhören.",
+   "stt": "gut äh ich prüfe die fristen selbst und frage die kasse merci auf wieder hören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Prüfen Sie die Fristen genau und holen Sie sich die Aufnahmebestätigung der neuen Kasse ein, bevor Sie kündigen.\n\nWenn Sie später noch Fragen haben – zum Beispiel zu Franchise, Selbstbehalt, Prämien oder Abrechnungen – sind wir für Sie da.\n\nAuf Wiederhören und alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.88,
+   "t": "2026-12-04T22:35:27+00:00"
   }
  ]
 }
