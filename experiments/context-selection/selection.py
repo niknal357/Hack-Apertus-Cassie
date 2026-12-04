@@ -144,14 +144,15 @@ def tokens(text: str) -> list:
 
 
 class BM25:
-    def __init__(self, texts: list, k1: float = 1.4, b: float = 0.7):
+    def __init__(self, texts: list, k1: float = 1.4, b: float = 0.7, tokenizer=None):
         self.k1, self.b = k1, b
+        self.tok = tokenizer or tokens
         self.n = len(texts)
         self.postings: dict = {}
         self.len = np.zeros(self.n)
         for i, text in enumerate(texts):
             tf: dict = {}
-            for t in tokens(text):
+            for t in self.tok(text):
                 tf[t] = tf.get(t, 0) + 1
             self.len[i] = sum(tf.values())
             for t, f in tf.items():
@@ -161,7 +162,7 @@ class BM25:
 
     def scores(self, query: str) -> np.ndarray:
         s = np.zeros(self.n)
-        for t in set(tokens(query)):
+        for t in set(self.tok(query)):
             for i, f in self.postings.get(t, ()):
                 s[i] += self.idf[t] * f * (self.k1 + 1) / (f + self.k1 * (1 - self.b + self.b * self.len[i] / self.avg))
         return s
