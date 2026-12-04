@@ -173,6 +173,9 @@ export class VoiceSessionService implements OnDestroy {
   private shouldReconnect = false;
   /** Tries since the service last answered (`ready`): sets the wait before the next one. */
   private reconnectAttempt = 0;
+  /** The count before the last `ready`: the server sends `ready` before its engine starts, so an engine
+   *  that then fails ("engine_unavailable") must not set the wait back to 1 s. */
+  private attemptBeforeReady = 0;
 
   private vad: MicVAD | null = null;
   /** The microphone being set up, so that only one is (see ensureVad). */
@@ -519,6 +522,7 @@ export class VoiceSessionService implements OnDestroy {
     this.lastError.set(null);
     this.notice.set(null);
     this.reconnectAttempt = 0;
+    this.attemptBeforeReady = 0;
     this.turnError = false;
     for (const node of this.micNodes) {
       try {
@@ -1624,6 +1628,9 @@ export class VoiceSessionService implements OnDestroy {
     }
 
     if (msg.type === 'ready') {
+      if (this.reconnectAttempt > 0) {
+        this.attemptBeforeReady = this.reconnectAttempt;
+      }
       this.reconnectAttempt = 0; // the service answers: the next break starts again at 1 s
       if (this.notice()?.code === 'busy' || this.notice()?.code === 'engine_unavailable') {
         this.notice.set(null);
@@ -1660,6 +1667,9 @@ export class VoiceSessionService implements OnDestroy {
         // Known trouble: a short line for the caller (asked to repeat, or to try again later).
         const text = typeof msg.message === 'string' && msg.message.trim() ? msg.message.trim() : null;
         this.notice.set({ code, text: code === 'stt_failed' ? text : null });
+        if (code !== 'stt_failed' && turn === null) {
+          this.reconnectAttempt = Math.max(this.reconnectAttempt, this.attemptBeforeReady); // keep backing off
+        }
       } else {
         this.lastError.set(msg.message || 'Unbekannter Fehler');
         this.turnError = turn !== null;
