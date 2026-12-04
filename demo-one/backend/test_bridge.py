@@ -1,0 +1,556 @@
+"""Tests for bridge.HarnessEngine. No model, no network, no audio device.
+
+    python test_bridge.py            # or: python -m pytest test_bridge.py
+    BRIDGE_LIVE=1 python test_bridge.py   # also the live test: real harness + Infomaniak 70B (+ Piper if installed)
+
+The fake harness session replays scripted `css_contract` events; the fake voice "translates" by prefixing
+"Dialäkt:" and the fake TTS returns silent WAVs, recording every text it was asked to speak, so the tests can
+check that no Standard German sentence ever reaches the voice.
+"""
+from __future__ import annotations
+
+import asyncio
+import base64
+import os
+import sys
+import time
+import types
+from dataclasses import dataclass
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import bridge  # noqa: E402
+from bridge import DialectVoice, HarnessEngine, map_card, short_source  # noqa: E402
+from css_contract import (  # noqa: E402
+    Cancel, Card, Handover, Playback, Say, Status, Trace, Transcript, TurnDone,
+)
+from dialect_voice.tts import pcm_to_wav  # noqa: E402
+
+DE0 = "Ihre Franchise beträgt 300 Franken."
+DE1 = "Vom Rest zahlen Sie 10 Prozent, also 70 Franken."
+DE2 = "Die CSS übernimmt 630 Franken."
+
+
+# ---------------------------------------------------------------------- fakes
+
+def silent_wav(seconds: float) -> bytes:
+    return pcm_to_wav(b"\x00\x00" * int(16000 * seconds), 16000)
+
+
+class FakeTTS:
+    def __init__(self, seconds_per_word: float = 0.05, delays: dict[str, float] | None = None):
+        self.texts: list[str] = []
+        self.spw = seconds_per_word
+        self.delays = delays or {}
+
+    def __call__(self, text: str, dialect: str) -> bytes:
+        for key, d in self.delays.items():
+            if key in text:
+                time.sleep(d)
+        self.texts.append(text)
+        return silent_wav(self.spw * max(1, len(text.split())))
+
+
+class FakeTranslator:
+    name = "fake"
+
+    def __init__(self, mode: str = "ok"):
+        self.mode = mode
+        self.calls: list[str] = []
+
+    def __call__(self, text: str, dialect: str) -> str:
+        self.calls.append(text)
+        if self.mode == "raise":
+            raise RuntimeError("down")
+        if self.mode == "bad_numbers":
+            return "Dialäkt: " + "".join(c for c in text if not c.isdigit())
+        return "Dialäkt: " + text
+
+
+@dataclass
+class Prepared:
+    text: str
+    wav: Path | None
+    source: str = "fixed:test"
+
+
+class FakePrepared:
+    def __init__(self, dialect: str, table: dict[str, Prepared] | None = None):
+        self.dialect = dialect
+        self.table = table or {}
+
+    def lookup(self, text: str):
+        return self.table.get(text)
+
+    def filler_pack(self):
+        return {"ack": [("bs-mhm", "Mhm, jo.", silent_wav(0.3))], "think": [("bs-luege", "Momänt.", silent_wav(0.5))]}
+
+
+class FakeHarness:
+    """`script(h, ev)` is called for every fed event and may `emit` output events."""
+
+    def __init__(self, script=None):
+        self.fed: list = []
+        self.q: asyncio.Queue = asyncio.Queue()
+        self.script = script
+        self.closed = False
+
+    async def feed(self, ev) -> None:
+        self.fed.append(ev)
+        if self.script is not None:
+            await self.script(self, ev)
+
+    def emit(self, *evs) -> None:
+        for ev in evs:
+            self.q.put_nowait(ev)
+
+    async def events(self):
+        while True:
+            ev = await self.q.get()
+            if ev is None:
+                return
+            yield ev
+
+    async def close(self) -> None:
+        if not self.closed:
+            self.closed = True
+            self.q.put_nowait(None)
+
+
+class Browser:
+    def __init__(self):
+        self.msgs: list[dict] = []
+        self.t0 = time.monotonic()
+
+    async def send(self, **msg) -> None:
+        msg["_t"] = time.monotonic()
+        self.msgs.append(msg)
+
+    def types(self) -> list[str]:
+        return [m["type"] for m in self.msgs]
+
+    def of(self, kind: str) -> list[dict]:
+        return [m for m in self.msgs if m["type"] == kind]
+
+    async def wait_for(self, kind: str, timeout: float = 5.0, **match) -> dict:
+        end = time.monotonic() + timeout
+        while time.monotonic() < end:
+            for m in self.msgs:
+                if m["type"] == kind and all(m.get(k) == v for k, v in match.items()):
+                    return m
+            await asyncio.sleep(0.01)
+        raise AssertionError(f"no {kind} {match} in {self.types()}")
+
+
+def make(script=None, translator=None, tts=None, prepared_table=None, filler_after_s=0.1):
+    b = Browser()
+    h = FakeHarness(script)
+    voice = DialectVoice(translators=[translator or FakeTranslator()], tts=tts or FakeTTS(),
+                         prepared=lambda d: FakePrepared(d, prepared_table))
+    eng = HarnessEngine(b.send, dialect="bs", session_factory=lambda cfg, deps: h, deps=types.SimpleNamespace(),
+                        voice=voice, filler_after_s=filler_after_s)
+    return eng, h, b, voice
+
+
+def answer_script(says=(DE0, DE1, DE2), route="calculate", delay=0.0, cards=True):
+    async def script(h: FakeHarness, ev) -> None:
+        if isinstance(ev, Transcript) and ev.kind == "final":
+            tid = ev.turn_id
+
+            async def go():
+                h.emit(Status(tid, "thinking"), Trace(tid, "read", {"route": route, "emergency": route == "emergency"}))
+                if delay:
+                    await asyncio.sleep(delay)
+                if cards:
+                    h.emit(Card(tid, "cost_split", {"bill": 1000, "franchise_open": 300, "franchise_part": 300, "copay": 70,
+                                                    "hospital": 0, "patient": 370, "insurer": 630, "year": 2026,
+                                                    "assumptions": [], "inputs": {"franchise": 300, "franchise_used": 0,
+                                                                                  "copay_used": 0, "copay_cap": 700}}))
+                for i, s in enumerate(says):
+                    h.emit(Say(tid, i, s, numbers=(), last=i == len(says) - 1))
+                h.emit(TurnDone(tid, "calculate", {"completed": True}))
+            asyncio.ensure_future(go())
+    return script
+
+
+def run(coro):
+    return asyncio.run(asyncio.wait_for(coro, 20))
+
+
+# ---------------------------------------------------------------------- tests
+
+def test_flow_ui_before_say_and_order():
+    async def main():
+        eng, h, b, voice = make(answer_script(), filler_after_s=1.0)
+        await eng.start()
+        await eng.on_transcript(1, "Franchise 300, Rechnung 1000, was zahle ich", "de", final=False)
+        await eng.on_commit(1)
+        await b.wait_for("done", turn=1)
+        await eng.close()
+        t = b.types()
+        assert t[0] == "fillers" and b.msgs[0]["dialect"] == "bs" and "ack" in b.msgs[0]["clips"]
+        assert t.index("ui") < t.index("say"), t
+        ui = b.of("ui")[0]
+        assert ui["replace"] is True and [c["type"] for c in ui["cards"]] == ["cost_split", "progress"]
+        says = b.of("say")
+        assert [s["seq"] for s in says] == [0, 1, 2]
+        assert [s["text_de"] for s in says] == [DE0, DE1, DE2]
+        assert all(s["text"].startswith("Dialäkt:") and s["mime"] == "audio/wav" for s in says)
+        assert all(base64.b64decode(s["audio"])[:4] == b"RIFF" for s in says)
+        assert [s["last"] for s in says] == [False, False, True]
+        assert t[-1] == "done" and "filler" not in t  # the answer came before the filler hint
+        # harness input: SessionStart, a stable transcript, then final with the same text
+        kinds = [(type(e).__name__, getattr(e, "kind", "")) for e in h.fed if not isinstance(e, Playback)]
+        assert kinds[:3] == [("SessionStart", ""), ("Transcript", "stable"), ("Transcript", "final")], kinds
+        assert h.fed[1].text == h.fed[2].text
+        assert h.fed[0].dialect == "bs"
+    run(main())
+
+
+def test_filler_hint_timing_and_kind():
+    async def main():
+        eng, h, b, _ = make(answer_script(delay=0.4), filler_after_s=0.15)
+        await eng.start()
+        await eng.on_text(1, "Franchise 300 und Rechnung 1000?")
+        t_commit = time.monotonic()
+        f = await b.wait_for("filler", turn=1)
+        assert f["kind"] == "calc"
+        assert 0.12 <= f["_t"] - t_commit <= 0.38, f["_t"] - t_commit  # before the say at 0.4 s
+        await b.wait_for("done", turn=1)
+        assert len(b.of("filler")) == 1
+        assert b.types().index("filler") < b.types().index("say")
+        await eng.close()
+    run(main())
+
+
+def test_no_filler_for_emergency():
+    async def main():
+        eng, h, b, _ = make(answer_script(says=("Rufen Sie sofort 144 an.",), route="emergency", delay=0.3, cards=False),
+                            filler_after_s=0.1)
+        await eng.start()
+        await eng.on_text(1, "Mein Vater hat Brustschmerzen und bekommt keine Luft")
+        await b.wait_for("done", turn=1)
+        assert "filler" not in b.types()
+        await eng.close()
+    run(main())
+
+
+def test_status_mapping():
+    async def main():
+        eng, h, b, _ = make(answer_script())
+        await eng.start()
+        await eng.on_text(1, "Franchise 300 und Rechnung 1000?")
+        await b.wait_for("done", turn=1)
+        steps = [m["step"] for m in b.of("status")]
+        assert "calc" in steps and all(s in ("listen", "search", "calc", "answer") for s in steps)
+        await eng.close()
+    run(main())
+
+
+def test_cancel_drops_unsent_sentences():
+    async def script(h, ev):
+        if isinstance(ev, Transcript) and ev.kind == "final":
+            async def go():
+                h.emit(Say(1, 0, DE0), Say(1, 1, DE1), Say(1, 2, DE2, last=True))
+                await asyncio.sleep(0.15)
+                h.emit(Cancel(1, 1), TurnDone(1, "calculate", {"completed": False}))
+            asyncio.ensure_future(go())
+
+    async def main():
+        tts = FakeTTS(delays={"Rest": 0.5, "CSS": 0.5})  # sentences 1 and 2 are slow to render
+        eng, h, b, _ = make(script, tts=tts)
+        await eng.start()
+        await eng.on_text(1, "Was zahle ich?")
+        await b.wait_for("done", turn=1)
+        await asyncio.sleep(0.6)  # the slow renders finish after the cancel: still nothing is sent
+        assert [s["seq"] for s in b.of("say")] == [0]
+        assert b.of("cancel") == [{"type": "cancel", "turn": 1, "_t": b.of("cancel")[0]["_t"]}]
+        assert b.types().index("cancel") < b.types().index("done")
+        await eng.close()
+    run(main())
+
+
+def test_interrupt_maps_heard_dialect_words_back_to_standard_german():
+    async def main():
+        tts = FakeTTS(seconds_per_word=2.0)  # long audio: the playback estimate has not finished anything yet
+        eng, h, b, _ = make(answer_script(says=(DE0, DE1)), tts=tts)
+        await eng.start()
+        await eng.on_text(1, "Was zahle ich?")
+        await b.wait_for("done", turn=1)
+        s0, s1 = b.of("say")
+        heard = s0["text"] + " " + " ".join(s1["text"].split()[:3])
+        await eng.on_interrupt({"type": "interrupt", "turn": 1, "heard": heard, "spoken_ms": 4000})
+        pb = [e for e in h.fed if isinstance(e, Playback)]
+        fin = [e for e in pb if e.kind == "finished"]
+        cut = [e for e in pb if e.kind == "interrupted"]
+        assert [(e.say_seq, e.heard_text) for e in fin] == [(0, DE0)], pb
+        n_gsw, de = len(s1["text"].split()), DE1.split()
+        assert [(e.say_seq, e.heard_text) for e in cut] == [(1, " ".join(de[:round(len(de) * 3 / n_gsw)]))], pb
+        await asyncio.sleep(0.3)
+        assert not [e for e in h.fed if isinstance(e, Playback) and e.say_seq == 1 and e.kind == "finished"]
+        await eng.close()
+    run(main())
+
+
+def test_interrupt_before_a_sentence_was_sent_cancels_the_rest():
+    async def script(h, ev):
+        if isinstance(ev, Transcript) and ev.kind == "final":
+            h.emit(Say(1, 0, DE0), Say(1, 1, DE1, last=True))
+        if isinstance(ev, Playback) and ev.kind == "interrupted":
+            h.emit(Cancel(1, ev.say_seq), TurnDone(1, "calculate", {"completed": False}))
+
+    async def main():
+        tts = FakeTTS(seconds_per_word=1.0, delays={"Rest": 0.6})
+        eng, h, b, _ = make(script, tts=tts)
+        await eng.start()
+        await eng.on_text(1, "Was zahle ich?")
+        s0 = await b.wait_for("say", turn=1)
+        await eng.on_interrupt({"turn": 1, "heard": s0["text"], "spoken_ms": 2000})
+        await b.wait_for("done", turn=1)
+        await asyncio.sleep(0.7)
+        assert [s["seq"] for s in b.of("say")] == [0]
+        cut = [e for e in h.fed if isinstance(e, Playback) and e.kind == "interrupted"]
+        assert [(e.say_seq, e.heard_text) for e in cut] == [(1, "")]
+        await eng.close()
+    run(main())
+
+
+def test_playback_estimate_reports_finished_sentences():
+    async def main():
+        eng, h, b, _ = make(answer_script(says=(DE0, DE1)), tts=FakeTTS(seconds_per_word=0.01))
+        await eng.start()
+        await eng.on_text(1, "Was zahle ich?")
+        await b.wait_for("done", turn=1)
+        fin: list = []
+        for _ in range(60):  # ~0.6 s of audio + slack; polled, so a loaded machine does not fail it
+            await asyncio.sleep(0.05)
+            fin = sorted(e.say_seq for e in h.fed if isinstance(e, Playback) and e.kind == "finished")
+            if fin == [0, 1]:
+                break
+        assert fin == [0, 1], fin
+        await eng.close()
+    run(main())
+
+
+def test_no_standard_german_audio_when_translation_fails():
+    for mode in ("raise", "bad_numbers"):
+        async def main():
+            tts = FakeTTS()
+            eng, h, b, _ = make(answer_script(says=(DE0, DE1)), translator=FakeTranslator(mode), tts=tts)
+            await eng.start()
+            await eng.on_text(1, "Was zahle ich?")
+            await b.wait_for("done", turn=1)
+            s0, s1 = b.of("say")
+            assert s0["text"] == bridge.FALLBACK_SCREEN["bs"] and s0["text_de"] == DE0 and s0["audio"]
+            assert s1["text"] == "" and s1["audio"] is None and s1["text_de"] == DE1  # caption only
+            assert tts.texts == [bridge.FALLBACK_SCREEN["bs"]] * 2 or tts.texts == [bridge.FALLBACK_SCREEN["bs"]]
+            assert not any(de in t for t in tts.texts for de in (DE0, DE1))
+            await eng.close()
+        run(main())
+
+
+def test_echoed_standard_german_counts_as_failure():
+    class Echo(FakeTranslator):
+        def __call__(self, text, dialect):
+            return text
+
+    async def main():
+        tts = FakeTTS()
+        eng, h, b, _ = make(answer_script(says=(DE1,)), translator=Echo(), tts=tts)
+        await eng.start()
+        await eng.on_text(1, "Was zahle ich?")
+        await b.wait_for("done", turn=1)
+        assert b.of("say")[0]["text"] == bridge.FALLBACK_SCREEN["bs"]
+        assert DE1 not in tts.texts
+        await eng.close()
+    run(main())
+
+
+def test_prepared_hit_skips_translator(tmp_path=None):
+    import tempfile
+    d = Path(tmp_path or tempfile.mkdtemp())
+    wav = silent_wav(0.4)
+    (d / "x.wav").write_bytes(wav)
+    table = {DE0: Prepared("Iri Franchise isch 300 Franke.", d / "x.wav"),
+             DE2: Prepared("D CSS zahlt 630 Franke.", None)}
+
+    async def main():
+        tr, tts = FakeTranslator(), FakeTTS()
+        eng, h, b, _ = make(answer_script(says=(DE0, DE1, DE2)), translator=tr, tts=tts, prepared_table=table)
+        await eng.start()
+        await eng.on_text(1, "Was zahle ich?")
+        await b.wait_for("done", turn=1)
+        s0, s1, s2 = b.of("say")
+        assert s0["text"] == "Iri Franchise isch 300 Franke." and base64.b64decode(s0["audio"]) == wav
+        assert s2["text"] == "D CSS zahlt 630 Franke."  # prepared text, Piper voice
+        assert tr.calls == [DE1]
+        assert "D CSS zahlt 630 Franke." in tts.texts
+        await eng.close()
+    run(main())
+
+
+def test_resume_keeps_listening_and_commit_uses_last_snapshot():
+    async def main():
+        eng, h, b, _ = make(answer_script())
+        await eng.start()
+        await eng.on_transcript(1, "Meine Franchise ist 300", "de", final=False)
+        await eng.on_resume(1)
+        await eng.on_transcript(1, "Meine Franchise ist 300 und die Rechnung 1000", "de", final=False)
+        await asyncio.sleep(0.2)
+        assert "say" not in b.types() and "filler" not in b.types()  # nothing before commit
+        await eng.on_commit(1)
+        await b.wait_for("done", turn=1)
+        tr = [e for e in h.fed if isinstance(e, Transcript)]
+        assert [e.kind for e in tr] == ["stable", "stable", "final"]
+        assert tr[-1].text == "Meine Franchise ist 300 und die Rechnung 1000"
+        assert [e.seq for e in tr] == [0, 1, 2]
+        await eng.close()
+    run(main())
+
+
+def test_harness_ack_is_never_spoken():
+    async def script(h, ev):
+        if isinstance(ev, Transcript) and ev.kind == "final":
+            h.emit(Say(1, 0, "Einen Moment bitte.", fixed=True, layer="fast"), Say(1, 1, DE0, last=True),
+                   TurnDone(1, "answer", {}))
+
+    async def main():
+        tts = FakeTTS()
+        eng, h, b, _ = make(script, tts=tts)
+        await eng.start()
+        await eng.on_text(1, "Was ist die Franchise?")
+        await b.wait_for("done", turn=1)
+        assert [s["text_de"] for s in b.of("say")] == [DE0]
+        assert b.of("filler")[0]["kind"] == "think"
+        assert eng.harness_options["ack_ms"] == 0
+        await eng.close()
+    run(main())
+
+
+def test_handover_card_and_empty_commit():
+    async def script(h, ev):
+        if isinstance(ev, Transcript) and ev.kind == "final":
+            h.emit(Say(1, 0, "Ich verbinde Sie mit einer Fachperson.", fixed=True, last=True),
+                   Handover(1, "medical", "", True), TurnDone(1, "handover", {}))
+
+    async def main():
+        eng, h, b, _ = make(script)
+        await eng.start()
+        await eng.on_text(1, "Ich habe Bauchschmerzen, was soll ich nehmen?")
+        await b.wait_for("done", turn=1)
+        assert [c["type"] for m in b.of("ui") for c in m["cards"]] == ["handover"]
+        await eng.on_transcript(2, "", "de", final=True)  # STT heard nothing
+        await b.wait_for("done", turn=2)
+        await eng.close()
+    run(main())
+
+
+def test_card_mapping():
+    cs = map_card("cost_split", {"bill": 1000, "franchise_open": 300, "franchise_part": 300, "copay": 70, "hospital": 30,
+                                 "patient": 400, "insurer": 600, "year": 2026, "assumptions": [],
+                                 "inputs": {"franchise": 300, "franchise_used": 0, "copay_used": 0, "copay_cap": 700}})
+    assert [c["type"] for c in cs] == ["cost_split", "progress"]
+    assert [p["kind"] for p in cs[0]["parts"]] == ["franchise", "copay", "other", "insurer"]
+    assert cs[0]["total"] == 1000 and cs[0]["note"] == "Sie zahlen: CHF 400"
+    assert cs[1]["items"][0] == {"label": "Franchise", "value": 300, "max": 300, "unit": "CHF"}
+    fl = map_card("calc_steps", {"steps": [{"step": "franchise_part", "value": "300"}, {"step": "copay", "value": "70"},
+                                           {"step": "insurer", "value": "630"}]})
+    assert fl[0]["type"] == "flow" and [n["value"] for n in fl[0]["nodes"]] == ["CHF 300", "CHF 70", "CHF 630"]
+    src = map_card("sources", {"sources": [
+        {"id": "kvg-64", "title": "Krankenversicherungsgesetz (KVG) Art. 64, Kostenbeteiligung"},
+        {"id": "kvv-94", "title": "KVV Art. 94 und BAG-Faktenblatt 2027, Wechsel der Franchise"},
+        {"id": "bag", "title": "Bundesamt für Gesundheit (BAG), Krankenversicherung: Franchise und Selbstbehalt"}]})
+    assert [i["title"] for i in src[0]["items"]] == ["KVG Art. 64", "KVV Art. 94", "BAG"]
+    dl = map_card("deadline", {"for_year": 2027, "lower": {"deadline": "2026-11-30"}, "higher": {"deadline": "2026-12-31"}})
+    assert [f["value"] for f in dl[0]["facts"]] == ["30.11.2026", "31.12.2026"]
+    cmp = map_card("compare", {"bill": 1000, "rows": [{"franchise": "300", "patient": "370", "insurer": "630"},
+                                                      {"franchise": "2500", "patient": "1000", "insurer": "0"}]})
+    assert cmp[0]["type"] == "line_chart" and cmp[0]["x"] == [300, 2500] and len(cmp[0]["series"]) == 2
+    pr = map_card("profile", {"year": 2026, "franchise": 2500, "franchise_used": 1200, "copay_used": 0, "copay_cap": 700})
+    assert pr[0]["type"] == "progress" and pr[0]["items"][0]["value"] == 1200
+    assert map_card("cost_split", cs and {"bill": 1, "patient": 1, "insurer": 0}, "fr")[0]["title"] == "Qui paie quoi ?"
+    assert short_source("Loi sur l'assurance-maladie (LAMal) art. 64, participation aux coûts") == "LAMal art. 64"
+
+
+def test_real_harness_rules_only():
+    """The real css_harness without any model (NoLLM): a calculation turn end to end through the bridge."""
+    from css_harness.dev import make_deps
+
+    async def main():
+        b = Browser()
+        tts = FakeTTS()
+        voice = DialectVoice(translators=[FakeTranslator()], tts=tts, prepared=lambda d: FakePrepared(d))
+        eng = HarnessEngine(b.send, dialect="be", deps=make_deps(), voice=voice, filler_after_s=5)
+        await eng.start()
+        q = "Meine Franchise ist 300 Franken und die Arztrechnung 1000 Franken. Wie viel muss ich selber bezahlen?"
+        await eng.on_transcript(1, q, "de", final=False)
+        await eng.on_commit(1)
+        await b.wait_for("done", turn=1, timeout=15)
+        t = b.types()
+        assert "ui" in t and "say" in t and t.index("ui") < t.index("say"), t
+        cards = [c["type"] for m in b.of("ui") for c in m["cards"]]
+        assert "cost_split" in cards, cards
+        assert any("370" in s["text_de"] for s in b.of("say")), [s["text_de"] for s in b.of("say")]
+        assert all(s["text"].startswith("Dialäkt:") for s in b.of("say"))
+        assert not any(s["text_de"] == t for s in b.of("say") for t in tts.texts)  # no German into the voice
+        # a second, real question after an interrupt is answered (not swallowed as a backchannel)
+        await eng.on_interrupt({"turn": 1, "heard": b.of("say")[0]["text"], "spoken_ms": 1500})
+        await eng.on_text(2, "Und wenn die Rechnung 2000 Franken ist?")
+        await b.wait_for("done", turn=2, timeout=15)
+        assert any(s["turn"] == 2 for s in b.of("say")), b.types()
+        await eng.close()
+    run(main())
+
+
+def test_live_infomaniak():
+    """BRIDGE_LIVE=1: real deps (Infomaniak 70B), real gateway translator, Piper if installed."""
+    if os.environ.get("BRIDGE_LIVE") != "1":
+        print("  (skipped: set BRIDGE_LIVE=1)")
+        return
+    assert bridge.infomaniak_settings() is not None, "INFOMANIAK_API_KEY / INFOMANIAK_PRODUCT_ID not found"
+
+    async def main():
+        b = Browser()
+        try:
+            tts = bridge.PiperTTS()
+            tts.warm("bs")
+        except Exception as e:
+            print("  Piper not available here, fake TTS:", type(e).__name__)
+            tts = FakeTTS()
+        voice = DialectVoice(translators=[bridge.GatewayTranslator()], tts=tts, prepared=bridge.prepared_voice)
+        eng = HarnessEngine(b.send, dialect="bs", voice=voice)
+        await eng.start()
+        q = ("Nehmen wir an, meine Franchise beträgt 300 Franken und ich bekomme eine anerkannte Arztrechnung über "
+             "1000 Franken. Wie viel müsste ich selber bezahlen und wie viel würde die Versicherung übernehmen?")
+        await eng.on_transcript(1, q, "de", final=False)
+        await asyncio.sleep(0.3)
+        t0 = time.monotonic()
+        await eng.on_commit(1)
+        await b.wait_for("done", turn=1, timeout=90)
+        says = [m for m in b.msgs if m["type"] == "say" and m["turn"] == 1]
+        first = says[0]["_t"] - t0 if says else None
+        print(f"  live: {len(says)} sentences, first say {first:.2f} s after commit" if first else "  live: no say")
+        for s in says:
+            print("   ", s["text"], "|", s["text_de"], "| audio" if s["audio"] else "| no audio")
+        assert says and b.types().index("ui") < b.types().index("say")
+        assert all(s["text"] != s["text_de"] for s in says)
+        # warm: a second question once the first answer has played
+        await asyncio.sleep(2)
+        t0 = time.monotonic()
+        await eng.on_text(2, "Und wenn die Rechnung 2000 Franken ist?")
+        s2 = await b.wait_for("say", turn=2, timeout=60)
+        print(f"  live, warm: first say {s2['_t'] - t0:.2f} s after commit: {s2['text']} | {s2['text_de']}")
+        await b.wait_for("done", turn=2, timeout=60)
+        await eng.close()
+    asyncio.run(main())
+
+
+if __name__ == "__main__":
+    tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]
+    for name, fn in tests:
+        t0 = time.monotonic()
+        fn()
+        print(f"ok  {name}  ({time.monotonic() - t0:.2f} s)")
+    print("bridge: ok")
