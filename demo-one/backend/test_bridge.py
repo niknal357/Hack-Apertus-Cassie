@@ -513,14 +513,30 @@ def test_handover_card_and_empty_commit():
 
 
 def test_commit_without_a_transcript_ends_the_turn():
-    """The snapshot's STT failed (no on_transcript): the commit must still end the turn."""
+    """The snapshot's STT failed (no on_transcript): the commit must still end the turn, and not silently: an
+    `error` the client can show ("please say it again") comes before the `done`."""
     async def main():
         eng, h, b, _ = make(answer_script())
         await eng.start()
         await eng.on_commit(7)
         await b.wait_for("done", turn=7)
         assert not [e for e in h.fed if isinstance(e, Transcript)]
+        err = b.of("error")
+        assert len(err) == 1 and (err[0]["turn"], err[0]["code"]) == (7, "stt_failed") and "noch einmal" in err[0]["message"]
+        assert b.types().index("error") < b.types().index("done")
+        # speech-to-text ran and found no speech (noise): nothing to answer and nothing to report
+        await eng.on_transcript(8, "", "de", final=False)
+        await eng.on_commit(8)
+        await b.wait_for("done", turn=8)
+        assert len(b.of("error")) == 1
         await eng.close()
+
+        fr = HarnessEngine(b.send, dialect="bs", lang="fr", session_factory=lambda cfg, deps: FakeHarness(),
+                           deps=types.SimpleNamespace(), voice=make()[3])
+        await fr.start()
+        await fr.on_commit(1)
+        assert "répéter" in b.of("error")[-1]["message"]
+        await fr.close()
     run(main())
 
 
@@ -938,16 +954,18 @@ def test_css_tts_voices_everything_itself_and_piper_steps_in(tmp_path=None):
         assert base64.b64decode(stand_in["clips"]["ack"][0]["audio"])[24:28] != (24000).to_bytes(4, "little")
         assert base64.b64decode(fillers["clips"]["ack"][0]["audio"])[24:28] == (24000).to_bytes(4, "little")  # its voice
         assert [x for x in service.bodies if x.get("seed") == 0 and x["text"] == "Mhm, jo."], service.bodies
+        before = len(service.bodies)  # the notice and the fillers were voiced by the service too
+        assert before > 2 and (bridge.DEFAULT_DIALECT, bridge.INTRO_DE, "css-tts") in bridge._INTRO
         await eng.on_text(1, "Was zahle ich?")
         await b.wait_for("done", turn=1)
         s0, s1 = b.of("say")
         assert s0["text"] == prepared_text and s0["text_de"] == DE0  # the screen keeps the dialect sentence
         assert base64.b64decode(s0["audio"])[24:28] == (24000).to_bytes(4, "little")  # not the prepared Piper recording
-        spoken = [x for x in service.bodies if "seed" not in x]
+        spoken = [x for x in service.bodies[before:] if "seed" not in x]
         assert spoken[0] == {"text": bridge.CssTTS.spoken(prepared_text, "bs"), "dialect": True, "stream": False}
         assert spoken[0]["text"] != prepared_text and "chind" in spoken[0]["text"] and "300" not in spoken[0]["text"]
         assert s1["text"] == "Dialäkt: " + DE1 and not piper.texts
-        service.down = True  # the service goes away: Piper speaks, and it is not asked again for a while
+        service.down = True  # the service goes away: Piper speaks, and after two failures it is not asked for a while
         await eng.on_text(2, "Und jetzt?")
         await b.wait_for("done", turn=2)
         assert tts.away and len(piper.texts) == 2 and all(m["audio"] for m in b.of("say"))
@@ -958,7 +976,10 @@ def test_css_tts_voices_everything_itself_and_piper_steps_in(tmp_path=None):
         service.down = True
         tts = bridge.CssTTS(url="http://tts.test", fallback=piper, client=service)
         eng, h, b, voice = make(answer_script(says=(DE1,)), tts=tts)
-        tts(DE1, "bs")  # one failed request marks it away
+        tts(DE1, "bs")
+        assert not tts.away  # one failed request can be chance
+        tts(DE1, "bs")
+        assert tts.away  # two in a row: away for a while
         await eng.start()
         fillers = await b.wait_for("fillers")  # Piper's own pack, as Piper speaks
         assert base64.b64decode(fillers["clips"]["ack"][0]["audio"])[24:28] == (16000).to_bytes(4, "little")
@@ -1071,6 +1092,7 @@ def test_resume_drops_the_partial_text():
         await eng.on_commit(1)
         await b.wait_for("done", turn=1)
         assert not [e for e in h.fed if isinstance(e, Transcript)]  # half a question is never answered
+        assert b.of("error")[0]["code"] == "stt_failed"  # ... and the caller is asked to say it again
         await eng.close()
     run(main())
 

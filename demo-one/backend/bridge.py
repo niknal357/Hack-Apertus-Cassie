@@ -76,7 +76,17 @@ Environment knobs (all optional): `BRIDGE_TRANSLATOR` = auto | local | api (defa
 gateway translator alike. `env` is the endpoint named by `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_NAME` (the names
 of the hackathon template); the other one is the failover. `BRIDGE_ADAPTER`: folder of the local translator's
 LoRA weights (default `~/apertus-data/adapters/1.5b-mix`). The team's css-tts service on `TTS_URL` speaks,
-see `CssTTS`; `TTS=piper` makes it Piper alone.
+see `CssTTS`; `TTS=piper` makes it Piper alone. `TTS_TIMEOUT_S` (10): how long one css-tts request may take;
+`TTS_AWAY_AFTER` (2): failed requests in a row before Piper speaks for everyone for a while.
+
+Many callers at once: one slow caller never holds up another. The sentences of one call are translated in
+order (a lock per call); `BRIDGE_TRANSLATE_CONC` (16) live translations run at once in the whole process and
+each sentence gets `BRIDGE_TRANSLATE_BUDGET_S` (6) for all its tries, then the prepared "see the screen"
+sentence is spoken. Prepared sentences (the emergency, handover and legal texts among them) never wait for a
+translator. Blocking work has its own bounded thread pools (`BRIDGE_VOICE_CONC` 16 for css-tts requests,
+`BRIDGE_CPU_CONC` 4 for Piper), never asyncio's default one. `VOICEBOT_NO_DOTENV=1`: no `.env` of the
+checkout is read (deployed: keys come from the process environment). `readiness()` is for the pipeline's
+`/api/ready`.
 """
 from __future__ import annotations
 
@@ -91,6 +101,7 @@ import threading
 import time
 import uuid
 import wave
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Awaitable, Callable
@@ -124,12 +135,64 @@ def log(*a: Any) -> None:
     print(time.strftime("%H:%M:%S"), "[bridge]", *a, flush=True)
 
 
+def _env_number(name: str, default: float, low: float) -> float:
+    try:
+        return max(low, float(os.environ.get(name, "").strip() or default))
+    except ValueError:
+        return default
+
+
+# ====================================================================== threads for blocking work
+# Blocking work never goes to asyncio's default executor (main.py's speech-to-text runs there, and a full one
+# stalls every caller). Each kind has its own bounded pool, so a slow service only fills its own.
+TRANSLATE_CONC = int(_env_number("BRIDGE_TRANSLATE_CONC", 16, 1))        # live translations at once, whole process
+TRANSLATE_BUDGET_S = _env_number("BRIDGE_TRANSLATE_BUDGET_S", 6.0, 0.1)  # one sentence, all tries and endpoints
+TTS_TIMEOUT_S = _env_number("TTS_TIMEOUT_S", 10.0, 0.5)                  # one css-tts request
+TTS_AWAY_AFTER = int(_env_number("TTS_AWAY_AFTER", 2, 1))                # failures in a row before css-tts counts as away
+_TRANSLATE_POOL = ThreadPoolExecutor(TRANSLATE_CONC + 2, "bridge-translate")  # gateway translator; +2: keep-alive, warm-up
+_VOICE_POOL = ThreadPoolExecutor(int(_env_number("BRIDGE_VOICE_CONC", 16, 1)), "bridge-voice")  # css-tts requests
+_CPU_POOL = ThreadPoolExecutor(int(_env_number("BRIDGE_CPU_CONC", min(4, os.cpu_count() or 2), 1)), "bridge-cpu")  # Piper
+_LOCAL_POOL = ThreadPoolExecutor(1, "bridge-local")        # the local translator (MLX): one sentence at a time
+_PREPARED_POOL = ThreadPoolExecutor(2, "bridge-prepared")  # prepared tables and recordings: nothing slow runs here
+_WARM_POOL = ThreadPoolExecutor(2, "bridge-warm")          # loading models at a call's start; may take long
+
+_SLOTS: tuple[Any, asyncio.Semaphore] | None = None
+_BUDGET = threading.local()  # .deadline (monotonic): when the translation running in this thread has to be done
+
+
+async def _in(pool: ThreadPoolExecutor, fn: Callable[..., Any], *args: Any) -> Any:
+    """Run blocking `fn` in `pool`."""
+    return await asyncio.get_running_loop().run_in_executor(pool, fn, *args)
+
+
+def _translate_slots() -> asyncio.Semaphore:
+    """The process-wide limit on live translations (`BRIDGE_TRANSLATE_CONC`), for the running event loop."""
+    global _SLOTS
+    loop = asyncio.get_running_loop()
+    if _SLOTS is None or _SLOTS[0] is not loop:
+        _SLOTS = (loop, asyncio.Semaphore(TRANSLATE_CONC))
+    return _SLOTS[1]
+
+
+def _time_left() -> float | None:
+    """Seconds this thread's translation may still take, or None when nobody set a limit."""
+    deadline = getattr(_BUDGET, "deadline", None)
+    return None if deadline is None else deadline - time.monotonic()
+
+
+def no_dotenv() -> bool:
+    """`VOICEBOT_NO_DOTENV=1` (deployed): keys come from the process environment, never from a checkout's `.env`."""
+    return os.environ.get("VOICEBOT_NO_DOTENV", "").strip().lower() in ("1", "true", "on", "yes")
+
+
 # ====================================================================== keys and harness deps
 
 def _env_files() -> list[Path]:
     out = []
     if os.environ.get("APERTUS_ENV_FILE"):
         out.append(Path(os.environ["APERTUS_ENV_FILE"]))
+    if no_dotenv():
+        return out  # only a file named on purpose: no walk through the checkout or the main worktree
     out += [REPO / ".env", HERE.parent / ".env", HERE / ".env"]
     git = REPO / ".git"
     if git.is_file():  # a git worktree: the main checkout holds the .env
@@ -386,6 +449,7 @@ class Rendered:
     duration: float           # seconds of audio
     source: str               # prepared:<id> | local | api | fallback | tts_error | no_voice
     numbers_ok: bool = True
+    voice: str = ""           # the voice that spoke it: css-tts | piper ("" = unknown or no audio)
 
 
 def wav_duration(wav: bytes) -> float:
@@ -445,6 +509,7 @@ def prepared_voice(dialect: str) -> Any:
 class LocalTranslator:
     """Apertus 1.5B + LoRA on mlx (Mac only). Loads in a thread; `ready` is False until then."""
     name = "local"
+    local = True  # runs on this machine: `DialectVoice` gives it the one-thread pool, one sentence at a time
 
     def __init__(self) -> None:
         self._tr: Any = None
@@ -471,6 +536,10 @@ class LocalTranslator:
     @property
     def ready(self) -> bool:
         return self._tr is not None
+
+    @property
+    def configured(self) -> bool:
+        return not self.failed
 
     def load(self, dialect: str) -> None:
         with self._lock:
@@ -511,10 +580,17 @@ class GatewayTranslator:
         self._down_until = 0.0  # an endpoint that did not answer at all is left out for RETRY_AFTER_S
 
     RETRY_AFTER_S = 20.0
+    FAIR_TRY_S = 2.0  # a request cut short by less time than this says nothing about the endpoint
+    PING_TIMEOUT_S = 5.0
 
     @property
     def ready(self) -> bool:
         return self._settings is not None and time.monotonic() >= self._down_until
+
+    @property
+    def configured(self) -> bool:
+        """An endpoint is set (it may be left out for a moment, see `ready`)."""
+        return self._settings is not None
 
     def _http(self) -> Any:
         with self._pool_lock:  # several sentences are translated at once: one client, not one per thread
@@ -569,7 +645,8 @@ class GatewayTranslator:
         """Keep-alive: a cheap GET that keeps the pooled connection open (no tokens)."""
         if self._settings is not None:
             base, key, _ = self._settings
-            self._http().get(base.rstrip("/") + "/models", headers={"Authorization": "Bearer " + key})
+            self._http().get(base.rstrip("/") + "/models", headers={"Authorization": "Bearer " + key},
+                             timeout=self.PING_TIMEOUT_S)
 
     def messages(self, text: str, dialect: str) -> list[dict]:
         from dialect_voice.translator import system_prompt
@@ -589,13 +666,18 @@ class GatewayTranslator:
         base, key, model = self._settings
         body = {"model": model, "messages": self.messages(text, dialect), "temperature": 0,
                 "max_tokens": 3 * len(text.split()) + 24, "stop": ["\n"]}  # one line: a long reply is a wrong one
+        left = _time_left()  # the sentence's budget (`DialectVoice._translate_live`); None: the client's 20 s
+        if left is not None and left <= 0.05:
+            raise TimeoutError("no time left for this sentence")
+        limit = {} if left is None else {"timeout": min(left, 20.0)}
         try:
             r = self._http().post(base.rstrip("/") + "/chat/completions", json=body,
-                                  headers={"Authorization": "Bearer " + key})
+                                  headers={"Authorization": "Bearer " + key}, **limit)
         except Exception:
             # No answer at all (down, hanging): the next sentences go straight to the next translator instead of
             # each waiting for the timeout again. A quick "no" (HTTP status) costs nothing and is asked again.
-            self._down_until = time.monotonic() + self.RETRY_AFTER_S
+            if left is None or left >= self.FAIR_TRY_S:
+                self._down_until = time.monotonic() + self.RETRY_AFTER_S
             raise
         if r.status_code != 200:
             raise RuntimeError(f"gateway HTTP {r.status_code}")  # never the body: it may echo headers
@@ -606,8 +688,32 @@ class GatewayTranslator:
         return line
 
 
+_FEWSHOT_WARNED = False
+
+
+def fewshot_loaded() -> bool:
+    """Is the gateway translator's few-shot pool (`BRIDGE_FEWSHOT_POOL`) there to read?"""
+    try:
+        return GatewayTranslator.POOL.is_file() and GatewayTranslator.POOL.stat().st_size > 0
+    except OSError:
+        return False
+
+
+def check_fewshot() -> bool:
+    """Says it once, loudly, when the pool is missing: the 70B then translates without examples, and the dialect
+    is clearly worse. Nothing else fails, so nobody would notice."""
+    global _FEWSHOT_WARNED
+    ok = fewshot_loaded()
+    if not ok and not _FEWSHOT_WARNED:
+        _FEWSHOT_WARNED = True
+        log("WARNING " * 3 + f"the few-shot pool {GatewayTranslator.POOL} is missing or empty: the gateway "
+            "translator works WITHOUT examples (worse dialect). Set BRIDGE_FEWSHOT_POOL to the training pairs.")
+    return ok
+
+
 class PiperTTS:
     """`dialect_voice.tts.DialectTTS` with `tts_normalize`; returns WAV bytes."""
+    name = "piper"
 
     def __init__(self, length_scale: float | None = None):
         from dialect_voice.tts import DialectTTS
@@ -622,6 +728,10 @@ class PiperTTS:
         return self._tts.synthesize(tts_normalize(text, dialect), dialect).wav_bytes()
 
 
+class TtsBusy(RuntimeError):
+    """css-tts answered 503: busy with another answer, or its model is still loading."""
+
+
 class CssTTS:
     """The team's css-tts service (`css-tts/`: Qwen3-TTS voice clone, needs an NVIDIA GPU) as the voice of the
     harness engine. The default, as for the legacy engine (`TTS=piper` turns it off); it runs on
@@ -629,17 +739,23 @@ class CssTTS:
 
     It gets the dialect sentence the caller is shown (prepared or translated, numbers checked), with whole
     numbers as words of the dialect and the "ch" spellings the voice needs (`dialect.spell_numbers`,
-    `dialect.for_voice`, as for the legacy engine; nobody sees that spelling). While the service does not
-    answer, `fallback` (Piper) speaks, and the service is asked again after `retry_after_s`: a caller hears
-    another voice rather than nothing."""
+    `dialect.for_voice`, as for the legacy engine; nobody sees that spelling). A caller hears another voice
+    rather than nothing: `fallback` (Piper) speaks the sentence the service did not voice. "Busy" (HTTP 503)
+    is about that one sentence. After `away_after` failed requests in a row (no connection, no answer within
+    `timeout_s`, a broken answer) the service counts as away for every caller and is asked again after
+    `retry_after_s`."""
     name = "css-tts"
     own_voice = True  # the prepared recordings and fillers are Piper's voice: with this one they are voiced anew
 
-    def __init__(self, url: str | None = None, fallback: Any = None, client: Any = None, retry_after_s: float = 30.0):
+    def __init__(self, url: str | None = None, fallback: Any = None, client: Any = None, retry_after_s: float = 30.0,
+                 timeout_s: float | None = None, away_after: int | None = None):
         self.url = (url or TTS_URL).rstrip("/")
         self._fallback = fallback
         self._client = client
         self.retry_after_s = retry_after_s
+        self.timeout_s = TTS_TIMEOUT_S if timeout_s is None else timeout_s
+        self.away_after = TTS_AWAY_AFTER if away_after is None else away_after
+        self._fails = 0  # failed requests in a row
         self._down_until = 0.0
         self._lock = threading.Lock()
 
@@ -647,19 +763,30 @@ class CssTTS:
         with self._lock:
             if self._client is None:
                 import httpx
-                # the service generates one answer at a time and lets the next one wait (CSS_TTS_WAIT, 30 s)
-                self._client = httpx.Client(timeout=httpx.Timeout(40.0, connect=2.0))
+                # the service generates one answer at a time; a request that waits longer than this gets Piper
+                self._client = httpx.Client(timeout=httpx.Timeout(self.timeout_s, connect=min(2.0, self.timeout_s)))
             return self._client
 
     def mark_away(self) -> None:
-        """The service did not answer: Piper speaks until it is asked again after `retry_after_s`."""
+        """The service does not answer: Piper speaks until it is asked again after `retry_after_s`."""
         self._down_until = time.monotonic() + self.retry_after_s
+
+    def _failed(self) -> None:
+        """One failed request can be chance; `away_after` in a row is a service that is away."""
+        with self._lock:
+            self._fails += 1
+            if self._fails >= self.away_after:
+                self.mark_away()
 
     def fallback(self) -> Any:
         with self._lock:
             if self._fallback is None:
                 self._fallback = PiperTTS()
             return self._fallback
+
+    @property
+    def fallback_name(self) -> str:
+        return getattr(self._fallback, "name", "piper")
 
     def warm(self, dialect: str) -> None:
         try:
@@ -673,28 +800,54 @@ class CssTTS:
         return voice_spelling.for_voice(voice_spelling.spell_numbers(text, dialect))
 
     def ask(self, text: str, dialect: str, seed: int | None = None) -> bytes:
-        """One request to the service; raises when it does not answer with audio. A `seed` makes the take
-        repeatable, and the service then keeps it in its disk cache (used for the fillers)."""
+        """One request to the service; raises when it does not answer with audio (`TtsBusy` for a 503, which
+        does not count as a failure). A `seed` makes the take repeatable, and the service then keeps it in its
+        disk cache (used for the fillers)."""
         body: dict[str, Any] = {"text": self.spoken(text, dialect), "dialect": True, "stream": False}
         if seed is not None:
             body["seed"] = seed
-        r = self._http().post(self.url + "/speak", json=body)
+        try:
+            r = self._http().post(self.url + "/speak", json=body)
+        except Exception:
+            self._failed()
+            raise
+        if r.status_code == 503:
+            raise TtsBusy("css-tts HTTP 503")
         if r.status_code != 200 or not r.content:
+            self._failed()
             raise RuntimeError(f"css-tts HTTP {r.status_code}")
+        self._fails = 0
         return r.content
 
     @property
     def away(self) -> bool:
         return time.monotonic() < self._down_until
 
+    def _why(self, e: Exception) -> str:
+        if isinstance(e, TtsBusy):
+            return "css-tts is busy; Piper speaks this sentence"
+        after = f"Piper speaks for {self.retry_after_s:.0f} s" if self.away else "Piper speaks this sentence"
+        return f"css-tts did not answer ({type(e).__name__}); {after}"
+
     def __call__(self, text: str, dialect: str) -> bytes:
+        """Blocking: the service, else Piper."""
         if not self.away:
             try:
                 return self.ask(text, dialect)
             except Exception as e:
-                self.mark_away()
-                log(f"css-tts did not answer ({type(e).__name__}); Piper speaks for {self.retry_after_s:.0f} s")
+                log(self._why(e))
         return self.fallback()(text, dialect)
+
+    async def speak(self, text: str, dialect: str) -> tuple[bytes, str]:
+        """The engine's way in: (WAV, name of the voice that spoke). The request to the service waits in the
+        voice pool, Piper works in the CPU pool, so callers who wait for the service leave Piper's threads free."""
+        if not self.away:
+            try:
+                return await _in(_VOICE_POOL, self.ask, text, dialect), self.name
+            except Exception as e:
+                log(self._why(e))
+        wav = await _in(_CPU_POOL, lambda: self.fallback()(text, dialect))
+        return wav, self.fallback_name
 
 
 def voice_installed() -> bool:
@@ -722,12 +875,16 @@ def _numbers_equal(a: str, b: str) -> bool:
 
 
 class DialectVoice:
-    """Standard German sentence in, dialect text + WAV out. Shared by all connections (models load once).
+    """Standard German sentence in, dialect text + WAV out. Shared by all connections (models load once), so
+    nothing in here may make one caller wait for another: see `render`.
 
     `translators`: callables (text_de, dialect) -> str | TranslationResult, tried in order; each may have
     `ready` (skipped while False) and `name`. `tts`: callable (text, dialect) -> WAV bytes, optional `warm`.
     `prepared`: callable dialect -> object with `lookup(text)` and `filler_pack()`.
     """
+    KEEPALIVE_S = 20.0   # between two pings of the translator's gateway connection
+    WARM_AGAIN_S = 20.0  # a dialect that was warmed this recently is not warmed again by the next caller
+    STEP_SHARE = 2 / 3   # of the time left, for a translator that is not the last one
 
     def __init__(self, translators: list[Any] | None = None, tts: Any = None,
                  prepared: Callable[[str], Any] = prepared_voice):
@@ -737,7 +894,11 @@ class DialectVoice:
         self._prepared: dict[str, Any] = {}
         self._own_fillers: dict[str, dict[str, list[tuple[str, str, bytes]]]] = {}  # per dialect, in the tts's own voice
         self._own_fillers_lock = threading.Lock()  # two callers at once: rendered once
-        self._order: asyncio.Lock | None = None  # translation stage: one sentence at a time, in order
+        self._own_fillers_wait: dict[str, asyncio.Lock] = {}  # ... and the others wait on the event loop, not in a thread
+        self._warm_at: dict[str, float] = {}
+        self._warm_lock = threading.Lock()
+        self._keepalive_users = 0
+        self._keepalive_task: asyncio.Task | None = None
 
     @staticmethod
     def _default_translators() -> list[Any]:
@@ -749,7 +910,9 @@ class DialectVoice:
             # one per endpoint: a failure, or a translation the number guard rejects, goes on to the next endpoint
             endpoints = translator_settings()
             out += [GatewayTranslator(s, name="api" if i == 0 else f"api-{i + 1}") for i, s in enumerate(endpoints)]
-            if not endpoints:
+            if endpoints:
+                check_fewshot()
+            else:
                 out.append(GatewayTranslator())  # not ready: skipped, and says so in `ready`
         return out
 
@@ -772,9 +935,25 @@ class DialectVoice:
         except Exception:
             return False
 
+    def voice_now(self) -> str:
+        """Name of the voice that would speak the next sentence: the stand-in's while the service is away."""
+        try:
+            tts = self._tts()
+        except Exception:
+            return ""
+        if getattr(tts, "away", False):
+            return getattr(tts, "fallback_name", "piper")
+        return getattr(tts, "name", "")
+
     # -- start of a session ------------------------------------------------------------------
     def warm(self, dialect: str) -> None:
-        """Blocking: load the voice, the prepared table and the local translator. Run in a thread."""
+        """Blocking: load the voice, the prepared table and the local translator. Run in the warm pool. Many
+        callers starting at once warm a dialect once, not once each."""
+        with self._warm_lock:
+            now = time.monotonic()
+            if now - self._warm_at.get(dialect, -1e9) < self.WARM_AGAIN_S:
+                return
+            self._warm_at[dialect] = now
         try:
             tts = self._tts()
             if hasattr(tts, "warm"):
@@ -820,93 +999,168 @@ class DialectVoice:
                 for kind, items in texts.items():
                     pack[kind] = [(i, text, tts.ask(text, dialect, seed=0)) for i, text in items]
             except Exception as e:
+                # the voice keeps its own count of failures (`CssTTS.ask`): busy is not away
                 log("fillers in the css-tts voice failed:", type(e).__name__)
-                if hasattr(tts, "mark_away"):
-                    tts.mark_away()  # the answers do not wait on the same silence again
                 return None
             if not any(pack.values()):
                 return None  # nothing to say is not a pack worth keeping
             self._own_fillers[dialect] = pack
             return pack
 
+    async def own_fillers(self, dialect: str) -> dict[str, list[tuple[str, str, bytes]]] | None:
+        """`own_filler_pack` for the engine: one thread of the voice pool renders a dialect's pack, the other
+        callers wait here for it instead of each blocking a thread."""
+        if dialect in self._own_fillers:
+            return self._own_fillers[dialect]
+        async with self._own_fillers_wait.setdefault(dialect, asyncio.Lock()):
+            return await _in(_VOICE_POOL, self.own_filler_pack, dialect)
+
     # -- one sentence ------------------------------------------------------------------------
+    def _translate_one(self, tr: Any, src: str, dialect: str, deadline: float | None = None) -> tuple[str, str] | None:
+        """Blocking: one translator's try, number guard included. `deadline` (monotonic) is passed to the
+        translator through `_BUDGET`, so its request gives up in time and frees the thread."""
+        from dialect_voice.guard import guarded_translate
+        name = getattr(tr, "name", "?")
+        _BUDGET.deadline = deadline
+        try:
+            g = guarded_translate(lambda s, _tr=tr: _tr(s, dialect), src)
+        except Exception as e:
+            log("translator", name, "error:", type(e).__name__)
+            return None
+        finally:
+            _BUDGET.deadline = None
+        if g.fallback or not g.ok:
+            log("translator", name, "guard fallback:", g.reason)
+            return None
+        if g.identical:  # Standard German echoed back: never spoken (short shared phrases belong in prepared data)
+            log("translator", name, "echoed Standard German")
+            return None
+        return g.text, getattr(tr, "name", "translator")
+
     def _translate(self, text_de: str, dialect: str) -> tuple[str, str] | None:
-        """Blocking. (dialect text, translator name) or None if every translator failed."""
-        from dialect_voice.guard import guarded_translate, strip_markdown
+        """Blocking, no time limit (tools and tests; the engine uses `_translate_live`). (dialect text,
+        translator name) or None if every translator failed."""
+        from dialect_voice.guard import strip_markdown
         src = strip_markdown(text_de)
         for tr in self.translators:
             if getattr(tr, "ready", True) is False:
                 continue
-            try:
-                g = guarded_translate(lambda s, _tr=tr: _tr(s, dialect), src)
-            except Exception as e:
-                log("translator", getattr(tr, "name", "?"), "error:", type(e).__name__)
-                continue
-            if g.fallback or not g.ok:
-                log("translator", getattr(tr, "name", "?"), "guard fallback:", g.reason)
-                continue
-            if g.identical:  # Standard German echoed back: never spoken (short shared phrases belong in prepared data)
-                log("translator", getattr(tr, "name", "?"), "echoed Standard German")
-                continue
-            return g.text, getattr(tr, "name", "translator")
+            got = self._translate_one(tr, src, dialect)
+            if got is not None:
+                return got
         return None
 
-    def _words_sync(self, text_de: str, lang: str, dialect: str, allow_fallback: bool = True
-                    ) -> tuple[str, str, bytes | None]:
-        """Stage 1 (blocking): dialect text, its source, and a prepared WAV if there is one."""
-        text, source, wav = "", "", None
+    async def _translate_live(self, text_de: str, dialect: str, budget_s: float | None = None) -> tuple[str, str] | None:
+        """(dialect text, translator name), or None when no translator gave one within `budget_s`
+        (`BRIDGE_TRANSLATE_BUDGET_S`): the wait for a free slot, every endpoint and the number guard's second try
+        together. At most `BRIDGE_TRANSLATE_CONC` sentences are translated at once in the whole process."""
+        from dialect_voice.guard import strip_markdown
+        src = strip_markdown(text_de)
+        budget = TRANSLATE_BUDGET_S if budget_s is None else budget_s
+        deadline = time.monotonic() + budget
+        slots = _translate_slots()
+        try:
+            await asyncio.wait_for(slots.acquire(), budget)
+        except asyncio.TimeoutError:
+            log("translation: no free slot in time")
+            return None
+        try:
+            for i, tr in enumerate(self.translators):
+                left = deadline - time.monotonic()
+                if left <= 0.05:
+                    log("translation: out of time")
+                    return None
+                if getattr(tr, "ready", True) is False:
+                    continue
+                # not the last one: it leaves time for the next, so one hanging endpoint does not cost the sentence
+                more = any(getattr(x, "ready", True) is not False for x in self.translators[i + 1:])
+                step = left * self.STEP_SHARE if more else left
+                pool = _LOCAL_POOL if getattr(tr, "local", False) else _TRANSLATE_POOL
+                try:
+                    # the thread gives up at the same moment (`_translate_one`); the short grace lets it say why
+                    got = await asyncio.wait_for(_in(pool, self._translate_one, tr, src, dialect, time.monotonic() + step),
+                                                 step + 0.25)
+                except asyncio.TimeoutError:
+                    log("translator", getattr(tr, "name", "?"), "took too long")
+                    continue
+                if got is not None:
+                    return got
+            return None
+        finally:
+            slots.release()
+
+    def _prepared_hit(self, text_de: str, dialect: str) -> tuple[str, str, str | None]:
+        """In memory, no model: (dialect text, source, path of a recording or None) of a prepared sentence, or
+        ("", "", None)."""
         try:
             hit = self.prepared(dialect).lookup(text_de)
         except Exception as e:
             log("prepared lookup error:", type(e).__name__)
             hit = None
-        if hit is not None and getattr(hit, "text", "") and _numbers_equal(hit.text, text_de):
-            text, source = hit.text, f"prepared:{getattr(hit, 'source', '')}"
-            p = None if self.own_voice else getattr(hit, "wav", None)  # the recording is Piper's voice
-            if p:
-                try:
-                    wav = Path(p).read_bytes()
-                except OSError:
-                    wav = None
-        if not text:
-            got = self._translate(text_de, dialect)
-            if got is not None:
-                text, source = got
-        if not text:
-            if not allow_fallback:
-                return "", "fallback_skipped", None
-            text, source = FALLBACK_SCREEN.get(dialect, FALLBACK_SCREEN[DEFAULT_DIALECT]), "fallback"
-        return text, source, wav
+        if hit is None or not getattr(hit, "text", "") or not _numbers_equal(hit.text, text_de):
+            return "", "", None
+        p = None if self.own_voice else getattr(hit, "wav", None)  # the recording is Piper's voice
+        return hit.text, f"prepared:{getattr(hit, 'source', '')}", str(p) if p else None
 
-    def _voice_sync(self, text: str, source: str, wav: bytes | None, dialect: str) -> Rendered:
-        """Stage 2 (blocking): Piper unless a prepared WAV exists."""
+    @staticmethod
+    def _read(path: str) -> bytes | None:
+        try:
+            return Path(path).read_bytes()
+        except OSError:
+            return None
+
+    async def voice(self, text: str, source: str, wav: bytes | None, dialect: str) -> Rendered:
+        """The audio of one dialect sentence: `wav` (a prepared recording) as it is, else the voice. A request
+        to the css-tts service waits in the voice pool, Piper works in the CPU pool."""
         if not text:
             return Rendered("", None, 0.0, source, numbers_ok=False)
+        tts = self._tts()
+        by = getattr(tts, "name", "")
         if wav is None:
             try:
-                wav = self._tts()(text, dialect)
+                if hasattr(tts, "speak"):
+                    wav, by = await tts.speak(text, dialect)
+                else:
+                    wav = await _in(_CPU_POOL, tts, text, dialect)
             except Exception as e:
                 log("tts error:", type(e).__name__)
                 return Rendered(text, None, 0.0, "tts_error")
-        return Rendered(text, wav, wav_duration(wav), source, numbers_ok=source != "fallback")
+        return Rendered(text, wav, wav_duration(wav), source, numbers_ok=source != "fallback", voice=by)
 
-    def _render_sync(self, text_de: str, lang: str, dialect: str, allow_fallback: bool = True) -> Rendered:
-        if lang != "de":
-            return Rendered(text_de, None, 0.0, "no_voice")
-        return self._voice_sync(*self._words_sync(text_de, lang, dialect, allow_fallback), dialect)
+    async def render(self, text_de: str, lang: str, dialect: str, allow_fallback: bool = True,
+                     order: asyncio.Lock | None = None) -> Rendered:
+        """One sentence, for any number of callers at once.
 
-    async def render(self, text_de: str, lang: str, dialect: str, allow_fallback: bool = True) -> Rendered:
-        """Two stages. Translation runs one sentence at a time in arrival order (asyncio.Lock is FIFO), so
-        sentence 1 never waits behind sentence 3 at the gateway; Piper for sentence N overlaps the
-        translation of N+1."""
+        1. The prepared table, in memory and before any lock: a prepared sentence (the emergency, handover and
+           legal texts are prepared) never waits for a translator, its own call's or another caller's.
+        2. A miss is translated. `order` is the calling engine's own lock: the sentences of one call are
+           translated one at a time in arrival order (asyncio.Lock is FIFO), so sentence 1 never waits behind
+           sentence 3 at the gateway. Other calls are not in that queue. `_translate_live` bounds the time.
+        3. The voice. Sentence N is voiced while N+1 is translated."""
         if lang != "de":
             return Rendered(text_de, None, 0.0, "no_voice")  # no French/English voice of ours yet
-        if self._order is None:
-            self._order = asyncio.Lock()
-        async with self._order:
-            words = await asyncio.to_thread(self._words_sync, text_de, lang, dialect, allow_fallback)
-        return await asyncio.to_thread(self._voice_sync, *words, dialect)
+        if dialect not in self._prepared:
+            try:
+                await _in(_PREPARED_POOL, self.prepared, dialect)  # first use: the table is read from disk
+            except Exception as e:
+                log("prepared table failed:", type(e).__name__)
+        text, source, path = self._prepared_hit(text_de, dialect)
+        wav = await _in(_PREPARED_POOL, self._read, path) if path else None
+        if not text:
+            if order is None:
+                got = await self._translate_live(text_de, dialect)
+            else:
+                async with order:
+                    got = await self._translate_live(text_de, dialect)
+            if got is not None:
+                text, source = got
+            elif not allow_fallback:
+                text, source = "", "fallback_skipped"
+            else:
+                text, source = FALLBACK_SCREEN.get(dialect, FALLBACK_SCREEN[DEFAULT_DIALECT]), "fallback"
+        return await self.voice(text, source, wav, dialect)
 
+    # -- the translator's gateway connection -------------------------------------------------
     def keepalive(self) -> None:
         for tr in self.translators:
             if hasattr(tr, "ping"):
@@ -915,14 +1169,36 @@ class DialectVoice:
                 except Exception:
                     pass
 
+    def acquire_keepalive(self) -> None:
+        """A call started: keep the translator's gateway connection open while any call is open (a cold TLS
+        setup costs ~1 s). One task for the whole process, however many calls (needs a running loop)."""
+        self._keepalive_users += 1
+        task = self._keepalive_task
+        if task is None or task.done() or task.get_loop() is not asyncio.get_running_loop():
+            self._keepalive_task = asyncio.ensure_future(self._keepalive_loop())
+
+    def release_keepalive(self) -> None:
+        """A call ended. The pings stop when no call holds the keep-alive any more."""
+        self._keepalive_users = max(0, self._keepalive_users - 1)
+        if self._keepalive_users == 0 and self._keepalive_task is not None:
+            self._keepalive_task.cancel()
+            self._keepalive_task = None
+
+    async def _keepalive_loop(self) -> None:
+        while self._keepalive_users > 0:
+            await asyncio.sleep(self.KEEPALIVE_S)
+            if self._keepalive_users > 0:
+                await _in(_TRANSLATE_POOL, self.keepalive)
+
 
 _VOICE: DialectVoice | None = None
 
 # The AI disclosure spoken at the first start (main.py `hello`), in the caller's dialect. The caption stays the
-# Standard German text from main.py. Rendered once per dialect and process (a few translator calls), then cached.
+# Standard German text from main.py. Rendered once per dialect, voice and process (a few translator calls), then
+# cached. The key names the voice that spoke it: Piper standing in for css-tts is not kept as css-tts's notice.
 INTRO_DE = ("Ich bin ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche "
             "Auskunft. Wie kann ich Ihnen helfen?")
-_INTRO: dict[tuple[str, str], str | None] = {}
+_INTRO: dict[tuple[str, str, str], str | None] = {}  # (dialect, text, voice) -> base64 WAV, or None: no dialect text
 _INTRO_LOCKS: dict[tuple[str, str], asyncio.Lock] = {}
 
 
@@ -948,6 +1224,29 @@ def get_voice() -> DialectVoice:
     if _VOICE is None:
         _VOICE = DialectVoice()
     return _VOICE
+
+
+def readiness() -> dict[str, Any]:
+    """What the pipeline's readiness check (`/api/ready`) needs to know about the dialect voice. Cheap: no model
+    is loaded and no service is asked. Before the first call it reports what the settings promise."""
+    voice = _VOICE
+    tts = getattr(voice, "tts", None)
+    try:
+        translators = voice.translators if voice is not None else DialectVoice._default_translators()
+    except Exception as e:
+        log("readiness: translators unknown:", type(e).__name__)
+        translators = []
+    usable = [t for t in translators if getattr(t, "configured", True)]
+    gateway = [t for t in usable if isinstance(t, GatewayTranslator)]
+    return {
+        "voice": getattr(tts, "name", "") or ("css-tts" if TTS == "css-tts" else "piper"),
+        "voice_installed": voice_installed(),
+        "voice_away": bool(getattr(tts, "away", False)),          # css-tts does not answer: Piper speaks meanwhile
+        "translator": [getattr(t, "name", "?") for t in usable],  # the ones that are set up, in the order they are asked
+        "translator_ready": bool(usable),
+        "fewshot_needed": bool(gateway),                          # only the gateway translator uses the pool
+        "fewshot_loaded": check_fewshot() if gateway else fewshot_loaded(),
+    }
 
 
 # ====================================================================== the engine
@@ -998,6 +1297,7 @@ class _Out:
 class _Turn:
     turn: int
     text: str = ""
+    heard: bool = False        # a transcript (even an empty one: no speech) arrived since the last resume
     lang: str = "de"
     tseq: int = 0              # Transcript.seq
     final: bool = False
@@ -1017,6 +1317,16 @@ class _Turn:
     guard_cut: bool = False    # css_guard found medical advice: the rest of the written answer is withdrawn
     any_say: bool = False      # a say with audio or text went out
     t_first_harness_say: float = 0.0
+
+
+# Shown when a turn's speech-to-text gave nothing to answer (the caller is asked to say it again).
+_STT_FAILED = {
+    "de": "Ich habe Sie leider nicht verstanden. Bitte sagen Sie es noch einmal.",
+    "fr": "Je ne vous ai pas compris. Pouvez-vous répéter, s'il vous plaît ?",
+    "it": "Non ho capito. Può ripetere, per favore?",
+    "en": "Sorry, I did not catch that. Please say it again.",
+}
+KEEP_TURNS = 8  # finished turns an engine remembers (the last answers may still be playing); older ones are dropped
 
 
 def fixed_intro(sentences: list[str], dialect: str) -> list[str] | None:
@@ -1067,6 +1377,8 @@ class HarnessEngine:
         self._playhead = 0.0      # estimated monotonic time when the browser's audio queue runs dry
         self._real_playback = False  # set when the browser reports playback itself (on_playback)
         self._closed = False
+        self._order = asyncio.Lock()  # this call's sentences are translated in order; no other call waits on it
+        self._keepalive_held = False
 
     # ------------------------------------------------------------------ helpers
     def _spawn(self, coro: Any) -> asyncio.Task:
@@ -1122,9 +1434,11 @@ class HarnessEngine:
             await self._feed(SessionStart(session_id=uuid.uuid4().hex[:12], lang=self.lang,  # type: ignore[arg-type]
                                           dialect=self.dialect, profile_token=self.profile_token))
         await self.send_fillers()
-        self._spawn(asyncio.to_thread(self.voice.warm, self.dialect))
+        self._spawn(_in(_WARM_POOL, self.voice.warm, self.dialect))
         self._spawn(self._warm_gateway())
-        self._spawn(self._keepalive())
+        if not self._keepalive_held and hasattr(self.voice, "acquire_keepalive"):
+            self._keepalive_held = True
+            self.voice.acquire_keepalive()  # one keep-alive for the whole process, released in `close`
         self._spawn(self.intro_audio(INTRO_DE))  # ready (cached) by the time the browser sends `hello`
 
     async def intro_audio(self, text_de: str = INTRO_DE) -> str | None:
@@ -1132,24 +1446,25 @@ class HarnessEngine:
         only). Every sentence goes through the same path as an answer (prepared, translator + number check,
         Piper); if any sentence fails, there is no audio at all: never Standard German audio, never half of it."""
         dialect = self.dialect
-        key = (dialect, text_de)
+        if self.voice is None:
+            self.voice = get_voice()
+        key = (dialect, text_de, self.voice.voice_now())
         if key in _INTRO:
             return _INTRO[key]
-        lock = _INTRO_LOCKS.setdefault(key, asyncio.Lock())
+        lock = _INTRO_LOCKS.setdefault((dialect, text_de), asyncio.Lock())
         async with lock:
+            key = (dialect, text_de, self.voice.voice_now())  # the voice may have gone away, or come back, meanwhile
             if key in _INTRO:
                 return _INTRO[key]
-            if self.voice is None:
-                self.voice = get_voice()
             sentences = re.split(r"(?<=[.?!])\s+", text_de.strip())
             fixed = fixed_intro(sentences, dialect)
-            wavs = []
+            wavs, spoke = [], set()
             for i, sentence in enumerate(sentences):
                 try:
                     if fixed is not None:  # the legal notice as written per dialect: no model in between
-                        r = await asyncio.to_thread(self.voice._voice_sync, fixed[i], "fixed:intro", None, dialect)
+                        r = await self.voice.voice(fixed[i], "fixed:intro", None, dialect)
                     else:
-                        r = await self.voice.render(sentence, "de", dialect, allow_fallback=False)
+                        r = await self.voice.render(sentence, "de", dialect, allow_fallback=False, order=self._order)
                 except Exception as e:
                     log("intro render failed:", type(e).__name__)
                     r = None
@@ -1158,18 +1473,14 @@ class HarnessEngine:
                         _INTRO[key] = None  # no dialect text for it: asking again would not help
                     return None  # the voice failed: not kept, it may be back for the next caller
                 wavs.append(r.wav)
-            joined = join_wavs(wavs)
-            if joined is None:  # two voices in one notice (css-tts went away half-way): text only, and try again later
+                spoke.add(r.voice)
+            # two voices in one notice (css-tts went away half-way): text only, and try again later
+            joined = join_wavs(wavs) if len(spoke) == 1 else None
+            if joined is None:
                 return None
-            _INTRO[key] = base64.b64encode(joined).decode()
-            return _INTRO[key]
-
-    async def _keepalive(self, every_s: float = 20.0) -> None:
-        """Keeps the translator's gateway connection open between questions (a cold TLS setup costs ~1 s)."""
-        while not self._closed:
-            await asyncio.sleep(every_s)
-            if self.voice is not None and hasattr(self.voice, "keepalive"):
-                await asyncio.to_thread(self.voice.keepalive)
+            audio = base64.b64encode(joined).decode()
+            _INTRO[(dialect, text_de, spoke.pop())] = audio  # under the voice that spoke it, which may be the stand-in
+            return audio
 
     async def set_dialect(self, dialect: str) -> None:
         """The caller picked another dialect chip: new voice and fillers from the next sentence on."""
@@ -1177,7 +1488,7 @@ class HarnessEngine:
             self.dialect = dialect
             await self.send_fillers()
             if self.voice is not None:
-                self._spawn(asyncio.to_thread(self.voice.warm, dialect))
+                self._spawn(_in(_WARM_POOL, self.voice.warm, dialect))
 
     async def send_fillers(self) -> None:
         assert self.voice is not None
@@ -1185,7 +1496,7 @@ class HarnessEngine:
             # another voice than Piper: its fillers take a moment the first time, so they follow on their own
             self._spawn(self._send_own_fillers(self.dialect))
             return
-        await self._send_pack(self.dialect, await asyncio.to_thread(self.voice.filler_pack, self.dialect))
+        await self._send_pack(self.dialect, await _in(_CPU_POOL, self.voice.filler_pack, self.dialect))
 
     async def _send_pack(self, dialect: str, pack: dict[str, list[tuple[str, str, bytes]]]) -> None:
         clips = {kind: [dict(id=i, text=txt, mime="audio/wav", audio=base64.b64encode(wav).decode())
@@ -1202,7 +1513,7 @@ class HarnessEngine:
             return
         # Not rendered yet: Piper's go out at once, so the first question still gets its instant "mhm", and the
         # notice is voiced before the fillers, so the service (one sentence at a time) is free for it.
-        stand_in = await asyncio.to_thread(self.voice.filler_pack, dialect)
+        stand_in = await _in(_CPU_POOL, self.voice.filler_pack, dialect)
         if any(stand_in.values()) and dialect == self.dialect and not self._closed:
             await self._send_pack(dialect, stand_in)
         try:
@@ -1210,7 +1521,7 @@ class HarnessEngine:
         except Exception as e:
             log("intro before the fillers failed:", type(e).__name__)
         for _ in range(20):  # about ten minutes of asking, then Piper's stay
-            pack = await asyncio.to_thread(self.voice.own_filler_pack, dialect)
+            pack = await self.voice.own_fillers(dialect)
             if dialect != self.dialect or self._closed:  # the caller picked another dialect, or hung up, meanwhile
                 return
             if pack is not None:
@@ -1247,6 +1558,7 @@ class HarnessEngine:
         if t.final:
             return
         t.text = (text or "").strip()
+        t.heard = True
         t.lang = lang if lang in ("de", "fr", "en", "it") else "de"
         if not t.text:
             if final:
@@ -1261,12 +1573,14 @@ class HarnessEngine:
 
     async def on_commit(self, turn: int) -> None:
         t = self._turns.get(turn)
-        if t is None:  # the snapshot's speech-to-text failed or found no speech: end the turn
-            await self._finish_empty(self._turn(turn))
+        if t is None or (not t.final and not t.heard):
+            # No transcript reached us for what the caller said (the snapshot's speech-to-text failed, or the
+            # caller went on and the rest was never transcribed). Not a silent end: the caller is asked again.
+            await self._stt_failed(self._turn(turn))
             return
         if t.final:
             return
-        if not t.text:
+        if not t.text:  # speech-to-text ran and found no speech (noise): nothing to answer, nothing to say
             await self._finish_empty(t)
             return
         await self._final(t)
@@ -1281,6 +1595,7 @@ class HarnessEngine:
         if t.filler_task is not None:
             t.filler_task.cancel()
         t.text = ""  # the snapshot's text is only part of the question now; the next snapshot brings all of it
+        t.heard = False
 
     async def on_text(self, turn: int, text: str) -> None:
         t = self._turn(turn)
@@ -1375,6 +1690,9 @@ class HarnessEngine:
             except Exception:
                 pass
         self._closed = True
+        if self._keepalive_held:
+            self._keepalive_held = False
+            self.voice.release_keepalive()  # type: ignore[union-attr]
         tasks = [t for t in self._tasks if not t.done()]
         for t in tasks:
             t.cancel()
@@ -1417,7 +1735,10 @@ class HarnessEngine:
         the team: the harness's own request check decides what is answered, and every written sentence is
         checked before it is spoken (`_render`). Never the caller's words."""
         try:
-            v = await self.guard.check_input(t.text)
+            # the gateway gets what the harness itself keeps: no insurance number, IBAN, mail or birth date
+            # (`t.text` stays as it is: the harness needs to see that a number was there)
+            from css_harness.sanitize import clean
+            v = await self.guard.check_input(clean(t.text).text)
             log(f"turn {t.turn}: guard on the question: {v.detail} ({v.score:.2f}, {v.ms} ms)")
         except Exception as e:
             log("guard on the question failed:", type(e).__name__)
@@ -1426,6 +1747,24 @@ class HarnessEngine:
         t.final = True
         t.done_sent = True
         await self._send(type="done", turn=t.turn)
+        self._prune_turns()
+
+    async def _stt_failed(self, t: _Turn) -> None:
+        """The turn ends without an answer because nothing was understood: `error` (code `stt_failed`, a short
+        text in the session's language for the screen), then `done`."""
+        t.final = True
+        t.done_sent = True
+        await self._send(type="error", turn=t.turn, code="stt_failed",
+                         message=_STT_FAILED.get(self.lang, _STT_FAILED["de"]))
+        await self._send(type="done", turn=t.turn)
+        self._prune_turns()
+
+    def _prune_turns(self) -> None:
+        """A long call does not keep every turn: only the last `KEEP_TURNS` finished ones (an interrupt or a
+        playback report can still name them) and the open ones."""
+        done = [k for k, t in self._turns.items() if t.done_sent]
+        for k in done[:-KEEP_TURNS]:
+            del self._turns[k]
 
     async def _filler_after(self, t: _Turn) -> None:
         await asyncio.sleep(self.filler_after_s)
@@ -1542,7 +1881,7 @@ class HarnessEngine:
         verdict = (asyncio.ensure_future(self.guard.check_sentence(o.text_de))
                    if self.guard is not None and not o.fixed else None)
         try:
-            r = await self.voice.render(o.text_de, lang, self.dialect)
+            r = await self.voice.render(o.text_de, lang, self.dialect, order=self._order)
         except asyncio.CancelledError:
             if verdict is not None:
                 verdict.cancel()
@@ -1580,7 +1919,7 @@ class HarnessEngine:
         o.text_de, o.fixed = texts.fixed("medical", lang), True
         await self._ui(t, map_card("handover", {"reason": "medical"}, t.lang))
         try:
-            return await self.voice.render(o.text_de, lang, self.dialect)
+            return await self.voice.render(o.text_de, lang, self.dialect, order=self._order)
         except asyncio.CancelledError:
             raise
         except Exception as e:
@@ -1630,9 +1969,13 @@ class HarnessEngine:
             await t.wake.wait()
         if t.filler_task is not None:
             t.filler_task.cancel()
+        for o in t.outs:  # audio that was rendered but never sent (dropped, cut off) is not kept either
+            if o.rendered is not None:
+                o.rendered.wav = None
         if not t.done_sent:
             t.done_sent = True
             await self._send(type="done", turn=t.turn)
+        self._prune_turns()
 
     async def _send_say(self, t: _Turn, o: _Out) -> None:
         r = o.rendered
@@ -1650,11 +1993,15 @@ class HarnessEngine:
         t.any_say = True
         if t.filler_task is not None:
             t.filler_task.cancel()
+        audio = base64.b64encode(r.wav).decode() if r.wav else None
+        # The bytes go to the browser and are not kept here: a long call would hold every answer's audio. Text
+        # and duration stay (an interrupt maps the heard words back, the playback estimate needs the length).
+        r.wav = None
         await self._send(type="say", turn=t.turn, layer=o.layer, seq=o.seq, text=r.text, text_de=o.text_de,
-                         mime="audio/wav", audio=base64.b64encode(r.wav).decode() if r.wav else None, last=o.last)
+                         mime="audio/wav", audio=audio, last=o.last)
         if o.cut or t.cancelled:
             return  # a Cancel or an interrupt came in while the say was being sent
-        if not r.wav and not r.text and not o.text_de:
+        if not audio and not r.text and not o.text_de:
             # nothing to play or show: the browser skips it and reports no playback, so the harness hears it here
             await self._playback(t, o, "finished", o.text_de)
             return
