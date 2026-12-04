@@ -298,7 +298,8 @@ class GatewayLLM:
         tasks = {first}
         try:
             done, _ = await asyncio.wait(tasks, timeout=self.hedge_after_s)
-            if not done:
+            cooling = any(g._next_slot > time.monotonic() for g in self.gateways)
+            if not done and not cooling:  # no hedge while a 429 cooldown runs: it would only burn the shared budget
                 self.hedges += 1
                 tasks.add(asyncio.ensure_future(self._chat_once(route, messages, **opts)))
             error: BaseException | None = None
