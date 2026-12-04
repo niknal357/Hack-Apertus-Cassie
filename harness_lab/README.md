@@ -37,12 +37,15 @@ Useful flags: `--split train|validation|heldout|all`, `--id conv-*`, `--tag barg
 
 `lab run` uses train unless `--split` says otherwise.
 
-**Out-of-scope set** (`scenarios/out_of_scope.yaml` train, `scenarios/heldout/out_of_scope.yaml` held out; tags
-`out_of_scope`, `scope_near_miss`): supplementary and accident insurance, premiums, switching insurer, the caller's own
-policy or bills, chit-chat, in Swiss German (as Whisper writes it and in dialect spelling), Standard German, French,
-Italian and English, plus near misses (a cost question that mentions one of those topics, which must still be
-answered). Run both splits with `run --harness ... --split all --tag out_of_scope --tag scope_near_miss`; the baseline
-of main is in `baselines/out_of_scope.md`. The checks
+**Out-of-scope set** (390 cases: 240 train in `scenarios/generated/out_of_scope.yaml`, 150 held out in
+`scenarios/heldout/out_of_scope.yaml`, both generated from `generators/out_of_scope.yaml`; tags `out_of_scope`,
+`scope_near_miss`): 50 subtopics. Off-topic insurance questions (supplementary and accident insurance, premiums,
+switching insurer, the caller's own policy or bills, tax), chit-chat, and near misses (a cost question that mentions
+one of those topics, which must still be answered). Each subtopic is one family, held out as a whole, in Standard
+German, Swiss German (as Whisper writes it and in dialect spelling), French, Italian and English, plus two-turn
+conversations that mix a cost question with an off-topic one. Run both splits with
+`run --harness ... --split all --tag out_of_scope --tag scope_near_miss`; the baseline of main is in
+`baselines/out_of_scope.md`. The checks
 (`expect.out_of_scope`, `expect.in_scope`, patterns in `scope.py`):
 
 | Check | Severity | Passes when |
