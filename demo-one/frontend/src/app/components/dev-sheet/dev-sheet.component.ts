@@ -10,7 +10,7 @@ import {
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { closeOutline, refreshOutline, sendOutline } from 'ionicons/icons';
-import { AssistantMode } from '../../models/protocol';
+import { AssistantMode, Dialect, DIALECTS } from '../../models/protocol';
 import { VoiceSessionService } from '../../services/voice-session.service';
 
 @Component({
@@ -66,6 +66,43 @@ import { VoiceSessionService } from '../../services/voice-session.service';
                 <ion-label>Apertus + ElevenLabs</ion-label>
               </ion-segment-button>
             </ion-segment>
+          </div>
+
+          <div class="section">
+            <label class="section-label">Antwort-Engine</label>
+            <ion-segment
+              class="mode-segment"
+              [value]="session.engine()"
+              (ionChange)="onEngineChange($event)"
+            >
+              <ion-segment-button value="legacy">
+                <ion-label>Legacy (Hochdeutsch)</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="harness">
+                <ion-label>Harness (Dialekt)</ion-label>
+              </ion-segment-button>
+            </ion-segment>
+            @if (session.readyInfo()?.engine; as active) {
+              @if (active !== session.engine()) {
+                <p class="engine-note">Server nutzt: {{ active }}</p>
+              }
+            }
+          </div>
+
+          <div class="section">
+            <label class="section-label">Dialekt des Anrufers</label>
+            <div class="dialect-row">
+              @for (d of dialects; track d) {
+                <button
+                  type="button"
+                  class="dialect-chip"
+                  [class.active]="session.dialect() === d"
+                  (click)="onDialect(d)"
+                >
+                  {{ d.toUpperCase() }}
+                </button>
+              }
+            </div>
           </div>
 
           <div class="section">
@@ -277,6 +314,37 @@ import { VoiceSessionService } from '../../services/voice-session.service';
         color: var(--css-ink-secondary);
         text-transform: none;
         letter-spacing: 0;
+      }
+
+      .engine-note {
+        margin: 6px 0 0;
+        font-size: 12px;
+        opacity: 0.7;
+      }
+
+      .dialect-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .dialect-chip {
+        min-width: 44px;
+        min-height: 36px;
+        padding: 0 10px;
+        border-radius: 18px;
+        border: 1px solid currentColor;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        font-size: 13px;
+        opacity: 0.65;
+        cursor: pointer;
+      }
+
+      .dialect-chip.active {
+        opacity: 1;
+        font-weight: 600;
       }
 
       .mode-segment {
@@ -576,6 +644,7 @@ export class DevSheetComponent {
   readonly closed = output<void>();
 
   readonly draftText = signal('');
+  readonly dialects = DIALECTS;
 
   constructor() {
     addIcons({ closeOutline, sendOutline, refreshOutline });
@@ -586,6 +655,17 @@ export class DevSheetComponent {
     if (val === 'claude' || val === 'apertus') {
       this.session.setMode(val as AssistantMode);
     }
+  }
+
+  onEngineChange(event: CustomEvent): void {
+    const val = event.detail?.value;
+    if (val === 'legacy' || val === 'harness') {
+      this.session.setEngine(val);
+    }
+  }
+
+  onDialect(d: Dialect): void {
+    this.session.setDialect(d);
   }
 
   onAudioModeChange(event: CustomEvent): void {
