@@ -72,7 +72,7 @@ interface Plot {
 }
 
 const MAX_SERIES = 4;
-const HEIGHT = 208;
+const HEIGHT = 176;
 
 /** A step of 1, 2, 2.5 or 5 times a power of ten that gives about `count` intervals. */
 function niceStep(span: number, count: number): number {
@@ -252,7 +252,7 @@ function niceStep(span: number, count: number): number {
       }
 
       .card-title {
-        margin: 0 0 16px;
+        margin: 0 0 12px;
         font-size: 18px;
         line-height: 25.2px;
         font-weight: var(--css-weight-medium);
@@ -373,7 +373,7 @@ function niceStep(span: number, count: number): number {
 
       .legend {
         list-style: none;
-        margin: 12px 0 0;
+        margin: 8px 0 0;
         padding: 0;
         display: flex;
         flex-direction: column;
@@ -383,7 +383,11 @@ function niceStep(span: number, count: number): number {
       .legend.is-inline {
         flex-direction: row;
         flex-wrap: wrap;
-        gap: 0 16px;
+        gap: 0 12px;
+      }
+
+      .legend.is-inline .swatch {
+        width: 12px;
       }
 
       .legend.is-inline .legend-item {
@@ -405,15 +409,15 @@ function niceStep(span: number, count: number): number {
         align-items: baseline;
         justify-content: space-between;
         gap: 16px;
-        padding: 4px 0;
-        font-size: 16px;
-        line-height: 25.6px;
+        padding: 2px 0;
+        font-size: 14px;
+        line-height: 22.4px;
       }
 
       .legend-left {
         display: flex;
         align-items: baseline;
-        gap: 8px;
+        gap: 6px;
         min-width: 0;
       }
 
@@ -440,11 +444,10 @@ function niceStep(span: number, count: number): number {
         white-space: nowrap;
       }
 
+      /* No divider here: the card has to fit a phone screen without scrolling */
       .card-note,
       .empty {
-        margin: 16px 0 0;
-        padding-top: 16px;
-        border-top: 1px solid var(--css-border-card);
+        margin: 8px 0 0;
         font-size: 14px;
         line-height: 22.4px;
         color: var(--css-ink-secondary);
@@ -453,8 +456,6 @@ function niceStep(span: number, count: number): number {
 
       .empty {
         margin-top: 0;
-        padding-top: 0;
-        border-top: 0;
       }
 
       .sr-only {
