@@ -1,6 +1,6 @@
 # CSS voicebot: event info, jury criteria and myCSS integration plan (2026-12-04)
 
-Sources: photos of the CSS challenge slides (marked "öffentlich") and the opening agenda, a screenshot of the public myCSS login screen, and the existing notes in this folder ([challenge_description.md](challenge_description.md), [kickoff-notes.md](kickoff-notes.md), [rules-and-voice-stack.md](rules-and-voice-stack.md), [../../ideation/css/synthesis.md](../../ideation/css/synthesis.md)).
+Sources: photos of the CSS challenge slides (marked "öffentlich") and the opening agenda, a screenshot of the public myCSS login screen, and the existing notes in this folder ([challenge_description.md](../../../challenge_description.md), [kickoff-notes.md](kickoff-notes.md), [rules-and-voice-stack.md](rules-and-voice-stack.md), [../../ideation/css/synthesis.md](../../ideation/css/synthesis.md)).
 
 ## 1. Agenda
 
