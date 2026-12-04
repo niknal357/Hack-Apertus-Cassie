@@ -1,5 +1,7 @@
 # Swiss German dialect translator + dialect voice
 
+> **Training is done on a teammate's NVIDIA GPU, not on the Mac.** Follow [`train_gpu/TRAINING.md`](train_gpu/TRAINING.md). Current data: ~45k training pairs (35k synthetic across all 8 dialects + real Wikipedia/city pairs), built by `scripts/download_data.sh`.
+
 This folder holds everything for the **spoken reply in the caller's dialect**: a small Apertus model, fine-tuned to translate Standard German ⇄ 8 Swiss German dialects sentence by sentence, plus the streaming runtime that turns the 70B's Standard German answer into Piper dialect audio.
 
 **Why and how it was decided:** [`hackathon/ideation/translation/synthesis.md`](../hackathon/ideation/translation/synthesis.md) (independent proposals: [astra.md](../hackathon/ideation/translation/astra.md), [neon.md](../hackathon/ideation/translation/neon.md)).
@@ -34,6 +36,7 @@ Dialect codes everywhere: `ag` Aargau · `be` Bern · `bs` Basel · `gr` Graubü
 | [`configs/`](configs/) | mlx-lm LoRA configs: `lora-1.5b-mix.yaml` (main), `lora-4b-mix.yaml`, `lora-1.5b-real.yaml` (real-data-only baseline) | training |
 | [`eval/`](eval/) | `run_eval.py` (chrF++/BLEU per dialect, numbers kept / inserted, raw vs. guarded, dialect-ID of output, latency; local MLX or 70B API), `dialect_id.py` (char n-gram classifier, [report](eval/DIALECT_ID.md)), `number_guard.py` (wrapper around the shared `runtime/dialect_voice/numparse.py`), `make_table.py` | baselines running |
 | [`runtime/`](runtime/README.md) | `dialect_voice` package: chunker, translator, number parser + guard, Piper TTS, fillers, `SpeakJob` pipeline, latency bench. 170 tests. **This is what the voicebot imports.** | done |
+| [`train_gpu/`](train_gpu/TRAINING.md) | **Training on NVIDIA GPUs (start here if you train):** PEFT LoRA/QLoRA for Apertus v1.1 1.5B/4B and v1.5 8B, CUDA eval, export back to MLX for the Mac runtime, back-translation. Step-by-step in `TRAINING.md`. | CPU-smoke-tested only |
 
 ## Setup (Apple Silicon, ~15 min)
 
