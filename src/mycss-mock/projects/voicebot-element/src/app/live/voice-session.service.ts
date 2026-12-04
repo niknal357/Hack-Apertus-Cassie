@@ -16,6 +16,7 @@ import {
 import { arrayBufferToBase64, encodeWav16kMono } from './audio-wav';
 import { AudioPlaybackService } from './audio-playback.service';
 import { EchoDetector } from './echo-detector';
+import { serviceAddress } from './service-address';
 
 // Not the keys of demo-one/frontend, which can be served from the same address: a mode, engine, dialect or audio
 // mode picked in that screen's DEV sheet must not follow the visitor into this one, which has no control to change it back.
@@ -149,6 +150,8 @@ export class VoiceSessionService implements OnDestroy {
 
   readonly hasCards = computed(() => this.visibleCards().length > 0);
 
+  /** Where the voice service is, if not on the page's own site (the element's `service-url`). */
+  serviceUrl = '';
   private ws: WebSocket | null = null;
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
   private shouldReconnect = false;
@@ -665,11 +668,13 @@ export class VoiceSessionService implements OnDestroy {
     ctx: AudioContext,
     getMicStream: () => Promise<MediaStream>
   ): Promise<MicVAD> {
+    const files = serviceAddress(this.serviceUrl, location);
     return MicVADClass.new({
       model: 'v5',
       // Absolute: the element is shown on pages at several depths (/element/, /web/voice-agent/, /mobile/).
-      baseAssetPath: '/assets/vad/',
-      onnxWASMBasePath: '/assets/onnx/',
+      // With `service-url` they come from the voice service, which serves them with the site.
+      baseAssetPath: files.vad,
+      onnxWASMBasePath: files.onnx,
       audioContext: ctx,
       startOnLoad: true,
       positiveSpeechThreshold: 0.52,
@@ -1420,8 +1425,7 @@ export class VoiceSessionService implements OnDestroy {
       return;
     }
 
-    const protocol = location.protocol === 'https:' ? 'wss://' : 'ws://';
-    const url = `${protocol}${location.host}/ws`;
+    const url = serviceAddress(this.serviceUrl, location).socket;
 
     try {
       const socket = new WebSocket(url);
