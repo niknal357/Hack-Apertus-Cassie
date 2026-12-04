@@ -174,8 +174,8 @@ ACTION_GUIDE = {
     "handover": ("Say kindly that you cannot see personal bills or data and must not take an insured number. "
                  "Point to myCSS or CSS customer service, where a person helps. Do NOT explain the rules. Three sentences at most."),
     "recommendation": ("Do NOT recommend a franchise. Name two or three neutral factors and one next step "
-                       "(priminfo.admin.ch or personal advice from CSS). If CALCULATION holds a comparison, you may add in one sentence, "
-                       "as a general example, up to which yearly health costs which franchise comes out cheapest."),
+                       "(priminfo.admin.ch or personal advice from CSS). Never say or hint which franchise is cheaper, pays off or fits, "
+                       "not even as a general example or for low or high health costs: the chart on the screen shows that."),
     "compare": ("CALCULATION holds a general comparison computed in code, and the chart on the screen shows it. "
                 "Pass on its 'facts' exactly as stated (which franchise is cheapest in which range of yearly health costs): "
                 "never swap the franchises or the ranges. "
@@ -835,8 +835,10 @@ class Session:
         # The synthetic sample bill is only context when the customer talks about it; otherwise a
         # model may mistake it for the customer's own bill.
         about_sample = SAMPLE_REF.search(text) or any(SAMPLE_REF.search(h["content"]) for h in self.history[-6:])
+        # A recommendation question gets no comparison facts: Apertus swapped them ("low costs: low franchise is cheaper").
+        facts = calc or (spoken_compare(cmp) if action == "compare" else None)
         context = (f"SOURCES:\n{KB_TEXT}\n\n{SAMPLE_BILL if about_sample else ''}\n\nACTION: {action}\nANSWER LANGUAGE: {LANG_NAME[lang]} (write everything in this language)\n"
-                   f"CALCULATION (authoritative, computed in code): {json.dumps(calc or spoken_compare(cmp)) if calc or cmp else 'none'}\n")
+                   f"CALCULATION (authoritative, computed in code): {json.dumps(facts) if facts else 'none'}\n")
         speak_system = (PERSONA + "\n" + context +
                         f"\nYou are SPEAKING on the phone. Your colleague already said to the customer: \"{out.get('fast', '')}\". "
                         "Continue directly from there, do not greet, do not repeat it. "
