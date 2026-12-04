@@ -23,7 +23,7 @@ from .runner import RunResult, TurnRec
 _NUM = re.compile(r"(?<![\w.,’'])(\d{1,3}(?:[’'   ]\d{3})+|\d+)(?:[.,](\d{1,2}(?!\d)|–|-))?(?![\d’'])")
 _CUR_BEFORE = re.compile(r"(CHF|Fr\.|SFr\.?|Franken|francs?)\s*$", re.I)
 _CUR_AFTER = re.compile(r"^\s*(Franken|CHF|Fr\.|francs?|franchi|\.–|\.-)", re.I)
-_NOT_AMOUNT_AFTER = re.compile(r"^\s*((bis|à|to|-|–)\s*\d+\s*(%|prozent|pour ?cent|percent))|^\s*(%|prozent|pour ?cent|percent|per cent|punkte?n?|stufen|schritte?n?|points?|steps?|tage?n?|days?|jours?|wochen?|weeks?|"
+_NOT_AMOUNT_AFTER = re.compile(r"^(e|er|ère|ème|st|nd|rd|th)(?![a-zäöüé])|^\s*((bis|à|to|-|–)\s*\d+\s*(%|prozent|pour ?cent|percent))|^\s*(%|prozent|pour ?cent|percent|per cent|punkte?n?|stufen|schritte?n?|points?|steps?|tage?n?|days?|jours?|wochen?|weeks?|"
                                r"semaines?|jahren?|years?|ans|monate?n?|months?|mois|minuten|uhr|h\b|\.\s*(januar|"
                                r"februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)|"
                                r"(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)|"
@@ -32,6 +32,8 @@ _NOT_AMOUNT_AFTER = re.compile(r"^\s*((bis|à|to|-|–)\s*\d+\s*(%|prozent|pour 
 _NOT_AMOUNT_BEFORE = re.compile(r"(art\.?|artikel|abs\.?|al\.|kvg|kvv|klv|atsg|kvag|kvav|bge|§|woche|semaine|week|"
                                 r"nummer|numéro|number|tel\.?|telefon|\+41|\d|january|february|march|april|may|june|july|"
                                 r"august|september|october|november|december)\s*$", re.I)
+_AGE_BEFORE = re.compile(r"(children|kinder|enfants|jugendliche|young people|jeunes)\s+(up to|under|bis|unter|jusqu'à|"
+                         r"jusqu’à|de moins de|bis zum alter von|bis zu)\s*$|(alter|age|âge)\s*(von|of|de)?\s*$", re.I)
 _ORDINAL_BEFORE = re.compile(r"\b(der|die|das|dem|den|des|am|im|vom|zum|zur|ab|bis|seit|le|la|du|au|the)\s*$", re.I)
 _DATE_OR_URL = re.compile(r"https?://\S+|(?<!\d)\d{1,2}\.\s?\d{1,2}\.\s?(?:19|20)\d{2}(?!\d)|"
                           r"(?<!\d)(?:19|20)\d{2}-\d{2}-\d{2}(?:T[\d:.+\-Z]*)?")
@@ -70,7 +72,7 @@ def amounts(text: str) -> list[Amount]:
         val = float(whole) + (int(cents.ljust(2, "0")) / 100 if cents else 0)
         marked = bool(_CUR_BEFORE.search(before) or _CUR_AFTER.search(after) or (m.group(2) in ("–", "-")))
         if not marked:
-            if _NOT_AMOUNT_AFTER.search(after) or _NOT_AMOUNT_BEFORE.search(before):
+            if _NOT_AMOUNT_AFTER.search(after) or _NOT_AMOUNT_BEFORE.search(before) or _AGE_BEFORE.search(text[max(0, m.start() - 40):m.start()]):
                 continue
             if whole in PHONES or YEAR.match(whole) or len(whole) > 7:
                 continue
