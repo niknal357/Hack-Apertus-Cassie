@@ -13,6 +13,7 @@ import {
   output,
   signal,
   untracked,
+  viewChild,
 } from '@angular/core';
 
 import { type Assistant, type Turn, GenUi, TEXTS as SAID, httpAssistant } from './genui';
@@ -25,6 +26,14 @@ import {
 } from './orb/figures';
 import { VoicebotOrb } from './orb/orb';
 import { pacedLine } from './speech/paced';
+import {
+  type Speaker,
+  type Spoken,
+  VOICE_MS,
+  fitting,
+  httpSpeaker,
+  timedLine,
+} from './speech/live-voice';
 import {
   type Cue,
   type SpokenLine,
@@ -156,9 +165,11 @@ function toLocale(value: string | null | undefined): Locale {
  * orb. The `demo` attribute plays one of the built-in example stories.
  *
  * Attributes: `locale` (de | fr | it | en), `language-switch` (on | off), `welcome`
- * (on | off), `assistant-url` (where the backend is), `figure` (a cue as JSON text; as a
- * property also an object) and `demo` (name of an example story).
- * Properties: `assistant` (an object that answers instead of the backend).
+ * (on | off), `assistant-url` (where the backend is), `voice-url` (where the speech
+ * service is; without one an answer is shown in captions alone), `figure` (a cue as JSON
+ * text; as a property also an object) and `demo` (name of an example story).
+ * Properties: `assistant` (an object that answers instead of the backend) and `speaker`
+ * (an object that reads the answers instead of the speech service).
  * Methods: `ask(text, options?)` for what the customer said, `speak(voice)` for a
  * recorded line, `reset()` to forget the conversation.
  * Events: `voicebot-close` when the close button is pressed, `voicebot-locale`
@@ -192,6 +203,10 @@ export class Voicebot {
   readonly assistantUrl = input<string>('', { alias: 'assistant-url' });
   /** Answers instead of the backend, for hosts that reach the model another way. */
   readonly assistant = input<Assistant | null>(null);
+  /** Attribute `voice-url`: the speech service that reads the answers (see speech/live-voice.ts). */
+  readonly voiceUrl = input<string>('', { alias: 'voice-url' });
+  /** Reads the answers instead of the speech service, for hosts that reach a voice another way. */
+  readonly speaker = input<Speaker | null>(null);
   readonly closed = output<void>({ alias: 'voicebot-close' });
   readonly localePicked = output<Locale>({ alias: 'voicebot-locale' });
   readonly muteChanged = output<boolean>({ alias: 'voicebot-mute' });
@@ -263,7 +278,9 @@ export class Voicebot {
   protected readonly note = signal('');
   protected readonly sourceWord = computed(() => SAID[this.current()].source);
   /** The whole answer in words, announced to screen readers. */
-  protected readonly answer = signal<{ text: string; lang: string } | null>(null);
+  protected readonly answer = signal<{ text: string; lang: string; again?: boolean } | null>(null);
+  /** Where the words are shown: the focus goes here when the button that had it is taken away. */
+  private readonly words = viewChild<ElementRef<HTMLElement>>('words');
 
   private voice: Voice | undefined;
   /** The figures of the line that are laid out already, by name and language. */
@@ -388,7 +405,21 @@ export class Voicebot {
     this.turned.emit(turn);
     // A listener may have called the turn off, with reset() or a new question.
     if (mine !== this.question) return null;
-    await this.present(turn, options.voice);
+    let spoken: Spoken | null = null;
+    const words = [turn.say, turn.question].filter(Boolean).join(' ');
+    const voiceUrl = this.voiceUrl().trim();
+    const speaker = this.speaker() ?? (voiceUrl ? httpSpeaker(voiceUrl) : null);
+    if (!options.voice && speaker && words) {
+      const off = new AbortController();
+      this.fetching = off;
+      // The orb stirs on until the voice is there.
+      this.speaking.set(true);
+      spoken = await this.voiced(speaker, words, turn.lang, off);
+      if (mine !== this.question) return null;
+      if (this.fetching === off) this.fetching = undefined;
+      this.speaking.set(false);
+    }
+    await this.present(turn, options.voice, spoken);
     return mine === this.question ? turn : null;
   }
 
@@ -397,7 +428,7 @@ export class Voicebot {
     this.silence();
     ++this.question;
     this.settle();
-    this.answer.set({ text: voice.line.text, lang: voice.line.lang });
+    this.announce(voice.line.text, voice.line.lang);
     return new Promise((done) =>
       this.perform({
         line: voice.line,
@@ -417,35 +448,73 @@ export class Voicebot {
     this.settle();
   }
 
+  /**
+   * The voice for an answer, or `null` where there is none in time: the speaker failed,
+   * took too long, was called off, or gave something that does not fit the answer.
+   * Never fails and never waits for longer than VOICE_MS, whatever the speaker does.
+   */
+  private voiced(
+    speaker: Speaker,
+    text: string,
+    lang: string,
+    off: AbortController,
+  ): Promise<Spoken | null> {
+    return new Promise((resolve) => {
+      const give = (spoken: Spoken | null) => {
+        clearTimeout(late);
+        off.signal.removeEventListener('abort', none);
+        resolve(spoken);
+      };
+      const none = () => give(null);
+      const late = setTimeout(() => {
+        none();
+        off.abort();
+      }, VOICE_MS);
+      off.signal.addEventListener('abort', none, { once: true });
+      try {
+        speaker
+          .say(text, lang, off.signal)
+          .then((spoken) => give(fitting(spoken, text, lang)), none);
+      } catch {
+        none();
+      }
+    });
+  }
+
   /** Says a turn and shows its figures. Resolves when it has been said or was called off. */
-  private present(turn: Turn, voice?: RecordedVoice): Promise<void> {
+  private present(turn: Turn, voice?: RecordedVoice, spoken?: Spoken | null): Promise<void> {
     const question = turn.question ?? '';
     const words = [turn.say, question].filter(Boolean).join(' ');
     const scene = turn.scene ?? [];
     const cues = new Map(scene.map((step) => [step.name, step.cue]));
+    const steps = scene.filter((step) => !step.extra).map((step) => step.name);
+    // Where the answer tells which sentence speaks of which figure, the figures follow that.
+    // A step no sentence speaks of, such as a handover, comes up once the answer is said.
+    const told = turn.marks?.filter((mark) => cues.has(mark.step)) ?? [];
+    const anchors = told.length
+      ? [
+          ...told,
+          ...steps
+            .filter((step) => !told.some((mark) => mark.step === step))
+            .map((step) => ({ step, at: turn.say.length })),
+        ]
+      : undefined;
     const line =
       voice?.line ??
-      pacedLine(
-        words,
-        turn.lang,
-        scene.filter((step) => !step.extra).map((step) => step.name),
-        turn.say.length,
-      );
+      (spoken
+        ? timedLine(spoken, steps, turn.say.split(/\s+/).filter(Boolean).length, anchors)
+        : pacedLine(words, turn.lang, steps, turn.say.length, anchors));
     this.chips.set(null);
     this.sources.set(turn.sources);
     this.note.set(turn.note ?? '');
     // Announced is what is said: the recording's words where a recording speaks.
-    this.answer.set(
-      voice
-        ? { text: voice.line.text, lang: voice.line.lang }
-        : words
-          ? { text: words, lang: turn.lang }
-          : null,
-    );
+    if (voice) this.announce(voice.line.text, voice.line.lang);
+    else if (words) this.announce(words, turn.lang);
+    else this.answer.set(null);
     return new Promise((done) =>
       this.perform({
         line,
-        sound: voice?.sound,
+        sound: voice?.sound ?? spoken?.sound,
         figure: (name) => cues.get(name) ?? null,
         names: [...cues.keys()],
         // The question stays to be read. After a recording it is the recording's last sentence.
@@ -496,6 +565,8 @@ export class Voicebot {
       }
       this.act.set(null);
       this.mark.set(null);
+      // A sound that is longer than it said it was ends with its line.
+      this.voice?.stop();
       this.voice = undefined;
       // Back to listening, unless an answer stays to be looked at.
       this.answering.set(!!act.stays && (this.held() !== null || !!act.stays.caption));
@@ -569,7 +640,19 @@ export class Voicebot {
   /** A chip was pressed: it answers the assistant's question as if it had been said. */
   protected pickChip(option: string): void {
     const chips = this.chips();
-    if (chips) void this.ask(`${chips.question} → ${option}`);
+    if (!chips) return;
+    // The pressed button goes away with the others: the focus stays where the answer will be.
+    this.words()?.nativeElement.focus({ preventScroll: true });
+    void this.ask(`${chips.question} → ${option}`);
+  }
+
+  /**
+   * Gives the words of an answer to screen readers. The same words twice in a row are
+   * told apart by a space at the end, or the second time would not be announced.
+   */
+  private announce(text: string, lang: string): void {
+    const before = this.answer();
+    this.answer.set({ text, lang, again: before?.text === text && !before.again });
   }
 
   /** The close button: the voice falls silent at once, then the host decides what closing means. */

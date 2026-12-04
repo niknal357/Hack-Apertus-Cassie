@@ -60,9 +60,11 @@ export interface BillSplit {
   rest: number;
   /** The customer's co-payment on the rest. */
   copayment: number;
+  /** Co-payment already paid this year before this bill, as far as known. */
+  copaymentBefore: number;
   /** What the insurer pays. */
   insurer: number;
-  /** The yearly limit cut the co-payment short. */
+  /** The yearly limit cut the co-payment short, or left none of it to pay. */
   capped: boolean;
   /** Deductible part and co-payment together. */
   you: number;
@@ -80,11 +82,16 @@ export function splitBill(numbers: Numbers): BillSplit | null {
   // In whole Rappen, so that the two shares always add up to the bill.
   const all = rappen(bill);
   const whole = rappen(franchise);
-  const used = Math.min(Math.max(rappen(numbers.used ?? 0), 0), whole);
+  // Where the costs of the year so far are known, they tell what is paid already:
+  // of the deductible (unless the customer said that themselves) and of the co-payment.
+  const year = numbers.spent === undefined ? null : yearSoFar({ franchise, spent: numbers.spent });
+  const paid = numbers.used ?? year?.deductible ?? 0;
+  const used = Math.min(Math.max(rappen(paid), 0), whole);
   const deductible = Math.min(all, whole - used);
   const rest = all - deductible;
   const raw = Math.round((rest * RATE) / 100);
-  const copayment = Math.min(raw, rappen(CAP));
+  const open = rappen(CAP) - rappen(year?.copayment ?? 0);
+  const copayment = Math.min(raw, open);
   return {
     bill: all / 100,
     franchise: whole / 100,
@@ -92,8 +99,9 @@ export function splitBill(numbers: Numbers): BillSplit | null {
     deductible: deductible / 100,
     rest: rest / 100,
     copayment: copayment / 100,
+    copaymentBefore: year?.copayment ?? 0,
     insurer: (rest - copayment) / 100,
-    capped: raw > rappen(CAP),
+    capped: raw > open,
     you: (deductible + copayment) / 100,
   };
 }

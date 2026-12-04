@@ -132,11 +132,13 @@ export function billSteps(split: BillSplit, t: Texts): Record<string, OrbFigureS
         }
       : amount(split.you, 'wallet');
   if (split.copayment > 0) {
+    // The limit is for the year: what was paid of it before this bill counts too.
+    const paid = split.copaymentBefore + split.copayment;
     steps['limit'] = {
       kind: 'meter',
-      value: split.copayment,
+      value: paid,
       max: CAP,
-      centre: `${money(split.copayment)}\n${t.of} ${plain(CAP)}`,
+      centre: `${money(paid)}\n${t.of} ${plain(CAP)}`,
     };
   }
   return steps;
@@ -151,7 +153,7 @@ export function billScene(numbers: Numbers, t: Texts): Scene {
   const steps = billSteps(split, t);
   // A co-payment cut short by the yearly limit is shown with that limit, or it has no reason.
   const order = split.capped
-    ? BILL_ORDER.flatMap((name) => (name === 'total' ? ['limit', name] : [name]))
+    ? BILL_ORDER.flatMap((name) => (name === 'second' ? [name, 'limit'] : [name]))
     : BILL_ORDER;
   return [
     ...order.filter((name) => steps[name]).map((name) => ({ name, cue: steps[name] })),

@@ -36,5 +36,5 @@ export {
   yearScene,
 } from './scenes';
 export { digitize, numbersIn, saidNumbers, wordNumber } from './spoken-numbers';
-export { type Lang, type Texts, LANGS, SOURCES, TEXTS, guessLang } from './texts';
+export { type Lang, type Part, type Texts, LANGS, SOURCES, TEXTS, guessLang, said } from './texts';
 export { type UidlNode, collect, parseUidl } from './uidl';

@@ -73,7 +73,7 @@
       Captions: only the two or three words being said right now, never a whole sentence.
       Screen readers get the whole line once instead of the pieces.
     -->
-    <div class="caption" [attr.lang]="captionLang()">
+    <div class="caption" #words tabindex="-1" [attr.lang]="captionLang()">
       @for (item of captions(); track item.at) {
         <p class="caption__words" aria-hidden="true" animate.leave="caption__words--out">
           {{ item.text }}
@@ -92,7 +92,9 @@
       <p class="unseen" [attr.lang]="line().lang">{{ line().text }}</p>
     }
     <!-- Every answer in whole sentences, announced once. -->
-    <p class="unseen" aria-live="polite" [attr.lang]="answer()?.lang">{{ answer()?.text }}</p>
+    <p class="unseen" aria-live="polite" [attr.lang]="answer()?.lang">
+      {{ answer()?.text }}{{ answer()?.again ? '\u00a0' : '' }}
+    </p>
   </div>
 
   <footer class="bottom">

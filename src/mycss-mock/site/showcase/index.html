@@ -357,6 +357,7 @@
       let reel = [];
       let recorded = { model: 'Apertus', recorded: '', replies: {} };
       let live = null;
+      let voiced = null;
       /** Counts reel runs: a run that is no longer the current one stops at its next step. */
       let run = 0;
       let playing = false;
@@ -386,13 +387,32 @@
         }
       }
 
+      // The speech service that reads typed answers aloud (scripts/say-server.py), if it runs.
+      async function findVoice() {
+        try {
+          const response = await fetch('../api/voice', { signal: AbortSignal.timeout(2000) });
+          const config = response.ok ? await response.json() : null;
+          return config && typeof config.voice === 'string' ? config.voice : null;
+        } catch {
+          return null;
+        }
+      }
+
       function showStatus() {
         if (live) {
           status.textContent = `Live: ${live}`;
-          return;
+        } else {
+          status.textContent = `Recorded answers of ${recorded.model} from `;
+          status.append(element('span', recorded.recorded));
         }
-        status.textContent = `Recorded answers of ${recorded.model} from `;
-        status.append(element('span', recorded.recorded));
+        status.append(
+          element(
+            'span',
+            voiced
+              ? ` · Answers in German are read by ${voiced}`
+              : ' · No speech service: typed answers are shown without a voice',
+          ),
+        );
       }
 
       // The side panel's play button takes over once the start card has gone.
@@ -551,6 +571,7 @@
       });
 
       const liveCheck = findLive();
+      const voiceCheck = findVoice();
       try {
         const [lines, answers, questions] = await Promise.all([
           json('reel.json'),
@@ -576,6 +597,8 @@
 
       live = await liveCheck;
       if (live) agent.setAttribute('assistant-url', '../');
+      voiced = await voiceCheck;
+      if (voiced) agent.setAttribute('voice-url', '../');
       // The methods are put on the element when its component is created, a moment after it is connected.
       await customElements.whenDefined('css-voicebot');
       for (let tries = 0; typeof agent.ask !== 'function' && tries < 300; tries++) await wait(20);

@@ -262,6 +262,11 @@ a:focus-visible {
   transition: translate 0.5s var(--_ease);
 }
 
+/* The focus rests here after an answer was pressed; it is no control, so it shows no ring. */
+.caption:focus {
+  outline: none;
+}
+
 /* A figure reaches further down than the orb: the captions move below it. */
 .stage--figure .caption {
   translate: 0 calc(var(--_orb-size) * 0.42);

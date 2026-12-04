@@ -38,14 +38,15 @@ npm start          # builds everything, then serves http://127.0.0.1:4300/
 
 Add `?lang=de`, `fr`, `it` or `en` to choose the language. `npm run build` only builds (`dist/site`); `npm run serve` only serves; `npm test` runs the tests of the orb's figure library and of the welcome (`scripts/test-orb.mjs`) and of the generative UI logic (`scripts/test-genui.mjs`): the sums, spoken numbers, the UIDL reader, the conversation logic, the recorded answers, and that the showcase voice names the same amounts as the logic.
 
-| Script                       | What it does                                                                                         |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `scripts/build-site.mjs`     | `npm run build`: builds the three projects and puts the site together in `dist/site`                 |
-| `scripts/serve-site.mjs`     | `npm run serve`: serves `dist/site`, and forwards `/api/*` to the generative UI backend              |
-| `scripts/make-orb-icons.mjs` | `npm run icons`: regenerates the pictogram data from the installed Ionicons package                  |
-| `scripts/make-welcome.py`    | Records Cassie's welcome with Piper (see [the welcome](#cassies-welcome-voice-captions-and-figures)) |
-| `scripts/make-showcase.py`   | Records Cassie's voice for the showcase with Piper                                                   |
-| `scripts/record-genui.mjs`   | Records Apertus's answers to the showcase's questions from a running backend                         |
+| Script                       | What it does                                                                                                             |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `scripts/build-site.mjs`     | `npm run build`: builds the three projects and puts the site together in `dist/site`                                     |
+| `scripts/serve-site.mjs`     | `npm run serve`: serves `dist/site`, forwards `/api/*` to the generative UI backend and `/api/say` to the speech service |
+| `scripts/say-server.py`      | The speech service of the showcase: reads an answer with Piper and tells when each word is said                          |
+| `scripts/make-orb-icons.mjs` | `npm run icons`: regenerates the pictogram data from the installed Ionicons package                                      |
+| `scripts/make-welcome.py`    | Records Cassie's welcome with Piper (see [the welcome](#cassies-welcome-voice-captions-and-figures))                     |
+| `scripts/make-showcase.py`   | Records Cassie's voice for the showcase with Piper                                                                       |
+| `scripts/record-genui.mjs`   | Records Apertus's answers to the showcase's questions from a running backend                                             |
 
 ## Use the element in another page
 
@@ -62,10 +63,12 @@ Add `?lang=de`, `fr`, `it` or `en` to choose the language. `npm run build` only 
 | `demo`            | Name of a built-in example story, played in a loop. For demonstrations only.                             | none    |
 | `welcome`         | `on`, `off`: `off` keeps Cassie from saying its welcome when the element appears                         | `on`    |
 | `assistant-url`   | Address of the backend that asks the language model, such as `/`. See Generative UI below.               | none    |
+| `voice-url`       | Address of the speech service that reads the answers. Without one an answer is shown in captions alone.  | none    |
 
 | Property or method    | What it does                                                                                                                                                            |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `assistant`           | An object with `answer(request, signal)` and `panel(request, signal)`, for a host that reaches the model another way. Used instead of `assistant-url`.                  |
+| `speaker`             | An object with `say(text, lang, signal)` that gives the voice of an answer, for a host that reaches a voice another way. Used instead of `voice-url`.                   |
 | `ask(text, options?)` | Takes what the customer said, as text. Cassie answers and the orb shows the case. Resolves with the turn, or `null` if a newer question or the close button came first. |
 | `speak(voice)`        | Says a recorded line that answers nothing, such as an introduction.                                                                                                     |
 | `reset()`             | Forgets the conversation; the orb is the orb again.                                                                                                                     |
@@ -181,8 +184,9 @@ Rules, enforced in the element and not only asked of the model:
 - **One main graphic per answer.** If the model writes several, dates come first, then the comparison, then a bill or a year, then the question for numbers.
 - **The comparison never points one side out**, and it appears only when the customer asks which deductible to choose. Otherwise the question is treated as one about their own bill.
 - **The spoken answer is short.** It is cut after its second sentence, and sentences about "the graphic" are dropped.
+- **A result is said by the sums, not by the model.** Once a bill or a year is complete, Cassie explains it in fixed sentences built from the same sums as the figure: the bill, the deductible, the co-payment, what CSS pays, what the customer pays. Each sentence names its figure step, so the figure changes with the sentence. The model's own sentence is said only while no result is shown (a general explanation, dates, the comparison, a handover).
 
-How a host uses it: name the backend with `assistant-url` (or pass an `assistant` object), and give the element what the customer said with `ask()`. Every answer also comes out as the event `voicebot-turn`; its `detail` is the turn: `say` (what Cassie says), `question` (what she asks next), `scene` (the figures, step by step), `chips` (answers to press), `sources`, `lang`, and `local` (true if worked out without the model).
+How a host uses it: name the backend with `assistant-url` (or pass an `assistant` object), and give the element what the customer said with `ask()`. Every answer also comes out as the event `voicebot-turn`; its `detail` is the turn: `say` (what Cassie says), `question` (what she asks next), `scene` (the figures, step by step), `marks` (where in `say` each figure step is spoken of), `chips` (answers to press), `sources`, `note`, `lang`, and `local` (true if worked out without the model).
 
 ```html
 <script type="module" src="css-voicebot.js"></script>
@@ -200,6 +204,8 @@ How a host uses it: name the backend with `assistant-url` (or pass an `assistant
 
 The backend offers two addresses, `POST {assistant-url}api/answer` and `POST {assistant-url}api/panel`. Both take `{ text, lang, history }` and answer with newline-delimited JSON: `{"t":"d","c":"…"}` for a piece of text, `{"t":"done"}` at the end, `{"t":"err","msg":"…"}` for a failure ([`assistant.ts`](projects/voicebot-element/src/app/genui/assistant.ts)). If the panel fails, the answer is still said; if the answer fails, Cassie says that it did not work. In the hackathon the backend is the gen-ui demo server (below). In production a Java backend would offer the same two addresses and hold the prompts.
 
+**The voice of an answer.** With `voice-url` (or a `speaker` object) the element asks for the voice of what it is about to say: `POST {voice-url}api/say` with `{ text, lang }`, answered with `{ lang, text, seconds, words, audio }`, where `words` holds the start and end second of every word and `audio` is the sound in base64 ([`live-voice.ts`](projects/voicebot-element/src/app/speech/live-voice.ts)). `204` means no voice for this language. The captions and the figures then follow the voice as they do for a recording. If the service does not answer within 8 seconds, the answer is shown in captions alone.
+
 The logic is a TypeScript port of the team's generative UI demo by niknal, on the branch `gen-ui-demo` in the folder `gen-ui/`: its UIDL, its prompts, its server, and a benchmark of Apertus 8B and 70B on UIDL (`gen-ui/bench/REPORT.md`). New here is how it is shown: instead of a panel of boxes, each graphic is drawn by the orb's own figures ([`scenes.ts`](projects/voicebot-element/src/app/genui/scenes.ts)).
 
 ## Showcase: a conversation with Cassie
@@ -216,6 +222,14 @@ cd src/mycss-mock && npm start
 ```
 
 **Recorded.** Without the server the showcase plays the recorded answers and still reads short replies itself. Only the recorded questions get an answer from the model that way.
+
+**A voice for typed questions.** Start the speech service next to it. `scripts/serve-site.mjs` forwards `/api/say` to `SAY_URL` (default `http://127.0.0.1:8791`), and the showcase then reads every German answer aloud with the Piper voice, also the recorded ones:
+
+```bash
+python scripts/say-server.py   # needs piper-tts and huggingface_hub; listens on 127.0.0.1:8791
+```
+
+The voice is the Zurich German one and reads the answer as it is written, in Standard German: amounts and a few words are respelled for it (`translation/runtime/dialect_voice/guard.py`), nothing is translated into dialect yet. That is the job of the team's dialect translator once its trained adapter is there. French, Italian and English answers have no voice.
 
 **Regenerate the voice.** Same needs as the welcome (Piper with alignments, `huggingface_hub`, ffmpeg). Change `REEL` at the top of the script to change what is said. The amounts Cassie names are written out as words; `npm test` checks them against what the element works out.
 
@@ -236,7 +250,7 @@ node scripts/record-genui.mjs [http://127.0.0.1:8790]   # writes site/showcase/r
 - The app's "Login" and "Register" buttons and its loading screen are our estimate: the real ones were not visible in our reference.
 - The welcome and the example stories are fixed examples. Answers to questions come from Apertus through the gen-ui demo server, or from its recorded answers in the showcase; the figures and amounts of an answer are worked out by the element.
 - Speech recognition is not part of the prototype: the customer's words are typed. The microphone is not used.
-- Answers to typed questions have no voice: their captions run by the clock. Only the welcome and the showcase are recordings, made with Piper.
+- Answers to typed questions are read by Piper only where the speech service runs (`scripts/say-server.py`), and only in German: the Zurich German voice reads Standard German text. Without it their captions run by the clock. The welcome and the showcase are recordings, made with Piper.
 - The model does not always pass on a number the customer said in a long sentence. Cassie then asks for it again.
 - The yearly limit on the co-payment is the adult one, CHF 700. The children's limit of CHF 350 is not handled.
 - Amounts are rounded to the Rappen, not to 5 Rappen.
