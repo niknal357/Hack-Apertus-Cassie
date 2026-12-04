@@ -77,7 +77,7 @@ Environment knobs (all optional): `BRIDGE_TRANSLATOR` = auto | local | api (defa
 gateway translator alike. `env` is the endpoint named by `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_NAME` (the names
 of the hackathon template); the other one is the failover. `BRIDGE_ADAPTER`: folder of the local translator's
 LoRA weights (default `~/apertus-data/adapters/1.5b-mix`). The team's css-tts service on `TTS_URL` speaks,
-see `CssTTS`; `TTS=piper` makes it Piper alone. `TTS_TIMEOUT_S` (10): how long one css-tts request may take;
+see `CssTTS`; `TTS=piper` makes it Piper alone. `TTS_TIMEOUT_S` (12): how long one css-tts request may take;
 `TTS_AWAY_AFTER` (2): failed requests in a row before Piper speaks for everyone for a while.
 
 Many callers at once: one slow caller never holds up another. The sentences of one call are translated in
@@ -106,6 +106,8 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Awaitable, Callable
+
+import httpx
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -148,7 +150,7 @@ def _env_number(name: str, default: float, low: float) -> float:
 # stalls every caller). Each kind has its own bounded pool, so a slow service only fills its own.
 TRANSLATE_CONC = int(_env_number("BRIDGE_TRANSLATE_CONC", 16, 1))        # live translations at once, whole process
 TRANSLATE_BUDGET_S = _env_number("BRIDGE_TRANSLATE_BUDGET_S", 6.0, 0.1)  # one sentence, all tries and endpoints
-TTS_TIMEOUT_S = _env_number("TTS_TIMEOUT_S", 10.0, 0.5)                  # one css-tts request
+TTS_TIMEOUT_S = _env_number("TTS_TIMEOUT_S", 12.0, 0.5)                  # one css-tts request
 TTS_AWAY_AFTER = int(_env_number("TTS_AWAY_AFTER", 2, 1))                # failures in a row before css-tts counts as away
 _TRANSLATE_POOL = ThreadPoolExecutor(TRANSLATE_CONC + 2, "bridge-translate")  # gateway translator; +2: keep-alive, warm-up
 _VOICE_POOL = ThreadPoolExecutor(int(_env_number("BRIDGE_VOICE_CONC", 16, 1)), "bridge-voice")  # css-tts requests
@@ -581,7 +583,6 @@ class GatewayTranslator:
         self._down_until = 0.0  # an endpoint that did not answer at all is left out for RETRY_AFTER_S
 
     RETRY_AFTER_S = 20.0
-    FAIR_TRY_S = 2.0  # a request cut short by less time than this says nothing about the endpoint
     PING_TIMEOUT_S = 5.0
 
     @property
@@ -596,7 +597,6 @@ class GatewayTranslator:
     def _http(self) -> Any:
         with self._pool_lock:  # several sentences are translated at once: one client, not one per thread
             if self._client is None:
-                import httpx
                 self._client = httpx.Client(timeout=httpx.Timeout(20.0, connect=5.0))
             return self._client
 
@@ -674,11 +674,12 @@ class GatewayTranslator:
         try:
             r = self._http().post(base.rstrip("/") + "/chat/completions", json=body,
                                   headers={"Authorization": "Bearer " + key}, **limit)
-        except Exception:
-            # No answer at all (down, hanging): the next sentences go straight to the next translator instead of
-            # each waiting for the timeout again. A quick "no" (HTTP status) costs nothing and is asked again.
-            if left is None or left >= self.FAIR_TRY_S:
+        except httpx.ReadTimeout:
+            if left is None:  # only the client's full read timeout says anything about the endpoint
                 self._down_until = time.monotonic() + self.RETRY_AFTER_S
+            raise
+        except (httpx.NetworkError, httpx.ConnectTimeout, httpx.RemoteProtocolError):
+            self._down_until = time.monotonic() + self.RETRY_AFTER_S
             raise
         if r.status_code != 200:
             raise RuntimeError(f"gateway HTTP {r.status_code}")  # never the body: it may echo headers
@@ -741,9 +742,8 @@ class CssTTS:
     It gets the dialect sentence the caller is shown (prepared or translated, numbers checked), with whole
     numbers as words of the dialect and the "ch" spellings the voice needs (`dialect.spell_numbers`,
     `dialect.for_voice`, as for the legacy engine; nobody sees that spelling). A caller hears another voice
-    rather than nothing: `fallback` (Piper) speaks the sentence the service did not voice. "Busy" (HTTP 503)
-    is about that one sentence. After `away_after` failed requests in a row (no connection, no answer within
-    `timeout_s`, a broken answer) the service counts as away for every caller and is asked again after
+    rather than nothing: `fallback` (Piper) speaks the sentence the service did not voice. "Busy" (HTTP 503 or a read timeout)
+    is about that one sentence. After `away_after` failed requests in a row (no connection or a broken answer) the service counts as away for every caller and is asked again after
     `retry_after_s`."""
     name = "css-tts"
     own_voice = True  # the prepared recordings and fillers are Piper's voice: with this one they are voiced anew
@@ -763,7 +763,6 @@ class CssTTS:
     def _http(self) -> Any:
         with self._lock:
             if self._client is None:
-                import httpx
                 # the service generates one answer at a time; a request that waits longer than this gets Piper
                 self._client = httpx.Client(timeout=httpx.Timeout(self.timeout_s, connect=min(2.0, self.timeout_s)))
             return self._client
@@ -809,15 +808,20 @@ class CssTTS:
             body["seed"] = seed
         try:
             r = self._http().post(self.url + "/speak", json=body)
+        except httpx.ReadTimeout as exc:
+            with self._lock:
+                self._fails = 0
+            raise TtsBusy("css-tts is still generating") from exc
         except Exception:
             self._failed()
             raise
-        if r.status_code == 503:
-            raise TtsBusy("css-tts HTTP 503")
-        if r.status_code != 200 or not r.content:
+        if r.status_code != 503 and (r.status_code != 200 or not r.content):
             self._failed()
             raise RuntimeError(f"css-tts HTTP {r.status_code}")
-        self._fails = 0
+        with self._lock:
+            self._fails = 0
+        if r.status_code == 503:
+            raise TtsBusy("css-tts HTTP 503")
         return r.content
 
     @property
@@ -1024,9 +1028,15 @@ class DialectVoice:
         translator through `_BUDGET`, so its request gives up in time and frees the thread."""
         from dialect_voice.guard import guarded_translate
         name = getattr(tr, "name", "?")
+
+        def translate(text: str):
+            if deadline is not None and time.monotonic() >= deadline:
+                raise TimeoutError("no time left for this sentence")
+            return tr(text, dialect)
+
         _BUDGET.deadline = deadline
         try:
-            g = guarded_translate(lambda s, _tr=tr: _tr(s, dialect), src)
+            g = guarded_translate(translate, src)
         except Exception as e:
             log("translator", name, "error:", type(e).__name__)
             return None

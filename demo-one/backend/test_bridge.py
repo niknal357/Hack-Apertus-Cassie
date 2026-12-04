@@ -18,6 +18,8 @@ import types
 from dataclasses import dataclass
 from pathlib import Path
 
+import httpx
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
@@ -830,7 +832,7 @@ def test_an_endpoint_that_does_not_answer_is_left_out_for_a_while():
 
         def post(self, url, json=None, headers=None):
             self.calls += 1
-            raise TimeoutError("no answer")
+            raise httpx.ReadTimeout("no answer")
 
     class Refusing:
         def post(self, url, json=None, headers=None):
@@ -1475,7 +1477,7 @@ def test_the_gateway_request_gives_up_when_the_sentence_has_no_time_left():
         def post(self, url, json=None, headers=None, **kw):
             self.timeouts.append(kw.get("timeout"))
             if self.fail:
-                raise TimeoutError("no answer")
+                raise httpx.ReadTimeout("no answer")
             return _Reply(200, data={"choices": [{"message": {"content": "Iri Franchise isch 300 Franke."}}]})
 
     client = Client()
@@ -1491,7 +1493,34 @@ def test_the_gateway_request_gives_up_when_the_sentence_has_no_time_left():
     late = bridge.GatewayTranslator(("https://first.test/v1", "k1", "m1"), client=Client(fail=True))
     late._pool = {"bs": []}
     assert voice._translate_one(late, DE0, "bs", time.monotonic() + 0.5) is None and late.ready  # cut short by us
-    assert voice._translate_one(late, DE0, "bs", time.monotonic() + 4.0) is None and not late.ready  # a fair try
+    assert voice._translate_one(late, DE0, "bs", time.monotonic() + 4.0) is None and late.ready  # still our sentence budget
+
+
+def test_local_translation_skips_an_expired_job():
+    tr = FakeTranslator()
+    voice = DialectVoice(translators=[tr], tts=FakeTTS(), prepared=FakePrepared)
+    assert voice._translate_one(tr, DE0, "bs", time.monotonic() - 1) is None
+    assert tr.calls == []
+
+
+def test_css_tts_read_timeout_leaves_the_service_available():
+    class Slow(BusyCssTts):
+        def post(self, url, json=None):
+            if self.status == 408:
+                raise httpx.ReadTimeout("still generating")
+            return super().post(url, json=json)
+
+    async def main():
+        service = Slow()
+        tts = bridge.CssTTS(url="http://tts.test", client=service, fallback=FakeTTS())
+        for _ in range(2):
+            service.status = 408
+            assert (await tts.speak(DE0, "bs"))[1] == "piper"
+            assert not tts.away
+        service.status = 200
+        assert (await tts.speak(DE1, "be"))[1] == "css-tts"
+
+    run(main())
 
 
 def test_blocking_work_stays_out_of_the_default_executor():
@@ -1639,7 +1668,8 @@ def test_one_busy_answer_or_one_failure_does_not_take_css_tts_away_from_everyone
     async def main():
         service, piper = BusyCssTts(), FakeTTS()
         tts = bridge.CssTTS(url="http://tts.test", fallback=piper, client=service, retry_after_s=60)
-        assert (tts.timeout_s, tts.away_after) == (10.0, 2) == (bridge.TTS_TIMEOUT_S, bridge.TTS_AWAY_AFTER)
+        assert tts.timeout_s == bridge.TTS_TIMEOUT_S and tts.timeout_s >= 8 + 3
+        assert tts.away_after == bridge.TTS_AWAY_AFTER == 2
         service.status = 503
         for _ in range(5):
             wav, by = await tts.speak(DE0, "bs")
