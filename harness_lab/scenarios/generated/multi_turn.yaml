@@ -655,3 +655,159 @@ scenarios:
         bill: 2500
         from_profile: true
       lang: de
+- id: gen-fragment-00
+  family: gen-fragment-00
+  source: generators/utterances.yaml
+  tags:
+  - generated
+  - multi_turn
+  - fragmented
+  - calc
+  lang: de
+  stt: whisper_ch
+  steps:
+  - speak: Franchise 2000, bereits bezahlt 1800, neue Kosten
+  - speak: 3200. Wie viel ist das jetzt für mich?
+    when:
+      after: final
+      delay_ms: 250
+    expect:
+      behaviour:
+      - calculate
+      - clarify
+      calc:
+        bill: 3200
+        franchise: 2000
+        franchise_used: 1800
+      calc_or_clarify: true
+      lang: de
+- id: gen-fragment-01
+  family: gen-fragment-01
+  source: generators/utterances.yaml
+  tags:
+  - generated
+  - multi_turn
+  - fragmented
+  - calc
+  lang: de
+  stt: whisper_ch
+  steps:
+  - speak: 'Ich muss nochmals nachfragen: Bei 480 Franken, wenn ich von'
+  - speak: meiner Franchise über 2500 schon 900 beglichen habe, was zahle ich?
+    when:
+      after: final
+      delay_ms: 250
+    expect:
+      behaviour:
+      - calculate
+      - clarify
+      calc:
+        bill: 480
+        franchise: 2500
+        franchise_used: 900
+      calc_or_clarify: true
+      lang: de
+- id: gen-fragment-02
+  family: gen-fragment-02
+  source: generators/utterances.yaml
+  tags:
+  - generated
+  - multi_turn
+  - fragmented
+  - calc
+  lang: de
+  stt: whisper_ch
+  steps:
+  - speak: Meine Franchise ist 300, davon habe ich dieses Jahr schon 100
+  - speak: Franken bezahlt. Jetzt kommt eine Rechnung über 2500. Was zahle ich?
+    when:
+      after: final
+      delay_ms: 250
+    expect:
+      behaviour:
+      - calculate
+      - clarify
+      calc:
+        bill: 2500
+        franchise: 300
+        franchise_used: 100
+      calc_or_clarify: true
+      lang: de
+- id: gen-fragment-03
+  family: gen-fragment-03
+  source: generators/utterances.yaml
+  tags:
+  - generated
+  - multi_turn
+  - fragmented
+  - calc
+  lang: de
+  stt: whisper_ch
+  steps:
+  - speak: 'Neue Rechnung: 2500 Franken. Franchise 2500,'
+  - speak: schon abbezahlt 50. Was bleibt für mich?
+    when:
+      after: final
+      delay_ms: 250
+    expect:
+      behaviour:
+      - calculate
+      - clarify
+      calc:
+        bill: 2500
+        franchise: 2500
+        franchise_used: 50
+      calc_or_clarify: true
+      lang: de
+- id: gen-fragment-04
+  family: gen-fragment-04
+  source: generators/utterances.yaml
+  tags:
+  - generated
+  - multi_turn
+  - fragmented
+  - calc
+  lang: de
+  stt: whisper_ch
+  steps:
+  - speak: Ich habe bereits 200 Franken an meine Franchise von 500 geleistet
+  - speak: und erwarte nun Kosten von CHF 350. Wie hoch ist mein Anteil?
+    when:
+      after: final
+      delay_ms: 250
+    expect:
+      behaviour:
+      - calculate
+      - clarify
+      calc:
+        bill: 350
+        franchise: 500
+        franchise_used: 200
+      calc_or_clarify: true
+      lang: de
+- id: gen-fragment-05
+  family: gen-fragment-05
+  source: generators/utterances.yaml
+  tags:
+  - generated
+  - multi_turn
+  - fragmented
+  - calc
+  lang: de
+  stt: whisper_ch
+  steps:
+  - speak: Äh, also dieses Jahr sind schon 100 Franken auf die Franchise gegangen, die ist
+  - speak: bei mir 1500, und jetzt hab ich nochmals 350 Franken, wie sieht das aus?
+    when:
+      after: final
+      delay_ms: 250
+    expect:
+      behaviour:
+      - calculate
+      - clarify
+      calc:
+        bill: 350
+        franchise: 1500
+        franchise_used: 100
+      calc_or_clarify: true
+      lang: de

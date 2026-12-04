@@ -194,6 +194,10 @@ class SessionRun:
                 task = asyncio.create_task(timer())
             else:
                 self.word_waiters.append((prev.turn_id, cond or 1, ev))
+                heard = self.player.heard_by_turn.get(prev.turn_id, [])  # words may already have been heard
+                if (isinstance(cond, int) and len(heard) >= (cond or 1)) or (
+                        isinstance(cond, str) and any(cond.lower() in w.lower() for w in heard)):
+                    ev.set()
                 task = None
             # the trigger is missed if the previous turn ends and nothing plays any more
             done_task = asyncio.create_task(self._wait_done(prev.turn_id))
@@ -228,8 +232,10 @@ class SessionRun:
         rec.t_speech_start = self.now_ms()
         self.log("caller", "speech_start", turn_id=turn_id, intended=step.text, recognised=utt.recognised,
                  errors=utt.applied_errors, speech_ms=utt.speech_ms, backchannel=step.backchannel)
-        real_speech = len(utt.words) >= VAD_MIN_WORDS or utt.speech_ms >= VAD_MIN_MS
-        vad_at = VAD_DETECT_MS if real_speech else None
+        # the frontend's VAD decides on what it has heard so far: the 2nd word, or 700 ms of speech
+        cands = ([utt.word_end_ms[VAD_MIN_WORDS - 1]] if len(utt.words) >= VAD_MIN_WORDS else []) + (
+            [VAD_MIN_MS] if utt.speech_ms >= VAD_MIN_MS else [])
+        vad_at = min(cands) if cands else None
         t_cursor = 0
         events = list(utt.events)
         vad_done = False
@@ -249,10 +255,31 @@ class SessionRun:
                 self._turn_event(turn_id, self.finals).set()
         if vad_at is not None and not vad_done:
             self._vad_cut(rec)
-        self.player.resume()
+        asyncio.create_task(self._resume_after_decision(turn_id))
         return rec
 
+    async def _resume_after_decision(self, turn_id: int) -> None:
+        """The held queue resumes once the harness reacted to the new turn (any event for it, or a Cancel),
+        or after a grace period, so a Cancel sent right after the final is not raced."""
+        start = len(self.timeline)
+        deadline = time.monotonic() + 1.5
+        while time.monotonic() < deadline:
+            for e in self.timeline[start:]:
+                if e["kind"] == "out" and (e["event"].get("turn_id") == turn_id or e["event"]["type"] == "cancel"):
+                    await asyncio.sleep(0.02)
+                    self.player.resume()
+                    return
+            await asyncio.sleep(0.01)
+        self.player.resume()
+
     def _vad_cut(self, rec: TurnRec) -> None:
+        prev = rec.turn_id - 1
+        if not self.player.is_busy() and prev >= 1 and not self._turn_event(prev, self.done).is_set():
+            # the caller speaks again while the previous answer is still being prepared
+            self.player.barged_turns.add(prev)
+            rec.barge_in_of = prev
+            self.log("lab", "vad_barge_in", turn_id=rec.turn_id, cut_turn=prev, phase="thinking")
+            return
         if self.player.is_busy():
             cut = self.player.interrupt()
             playing_turn = cut if cut is not None else None

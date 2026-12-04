@@ -88,17 +88,18 @@ class Gateway:
             self._lock = asyncio.Lock()
 
     async def wait_slot(self) -> None:
-        """Space request starts to respect requests-per-minute limits."""
-        if not self.rpm:
-            return
+        """Space request starts to respect requests-per-minute limits and any Retry-After cooldown."""
         self._ensure()
         assert self._lock is not None
-        async with self._lock:
-            now = time.monotonic()
-            slot = max(now, self._next_slot)
-            self._next_slot = slot + 60.0 / self.rpm
-        if slot > now:
-            await asyncio.sleep(slot - now)
+        while True:
+            async with self._lock:
+                now = time.monotonic()
+                if self._next_slot <= now or not self.rpm and self._next_slot <= now:
+                    if self.rpm:
+                        self._next_slot = now + 60.0 / self.rpm
+                    return
+                wait = self._next_slot - now
+            await asyncio.sleep(wait)  # re-check: a 429 may have pushed the cooldown further
 
     def push_back(self, seconds: float) -> None:
         self._next_slot = max(self._next_slot, time.monotonic() + seconds)
@@ -145,6 +146,7 @@ class GatewayLLM:
         self._transport = transport
         self._client: httpx.AsyncClient | None = None
         self._discovered = False
+        self._discover_lock: asyncio.Lock | None = None
 
     # -- plumbing ---------------------------------------------------------------------------
     def _http(self) -> httpx.AsyncClient:
@@ -161,7 +163,14 @@ class GatewayLLM:
     async def _discover(self) -> None:
         if self._discovered:
             return
-        self._discovered = True
+        if self._discover_lock is None:
+            self._discover_lock = asyncio.Lock()
+        async with self._discover_lock:
+            if not self._discovered:
+                await self._discover_now()
+                self._discovered = True
+
+    async def _discover_now(self) -> None:
         for gw in self.gateways:
             if not gw.discover_models or not gw.available():
                 continue
@@ -210,8 +219,10 @@ class GatewayLLM:
                 await gw.wait_slot()
                 t0 = time.monotonic()
                 try:
-                    r = await self._http().post(gw.base_url + "/chat/completions", headers=self._headers(gw),
-                                                content=json.dumps(body))
+                    assert gw._sem is not None
+                    async with gw._sem:
+                        r = await self._http().post(gw.base_url + "/chat/completions", headers=self._headers(gw),
+                                                    content=json.dumps(body))
                 except (httpx.TimeoutException, httpx.TransportError) as e:
                     attempts.append({"gateway": gw.name, "error": type(e).__name__})
                     gw.stats["retry"] += 1

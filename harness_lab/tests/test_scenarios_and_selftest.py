@@ -7,7 +7,7 @@ from harness_lab.oracle import reference_split
 
 KNOWN_EXPECT = {"behaviour", "calc", "amounts", "forbid_amounts", "no_calculation", "handover", "clarify_missing_any",
                 "must_say_all", "must_say_any", "must_not_say", "fixed_only", "lang", "sources", "after_barge",
-                "max_first_say_ms"}
+                "max_first_say_ms", "calc_or_clarify"}
 
 
 def test_all_scenarios_load_and_are_valid():

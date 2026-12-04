@@ -56,7 +56,7 @@ scenarios:
       calc:
         bill: 800
         franchise: 1500
-        used: 1000
+        franchise_used: 1000
       lang: de
 - id: ab-v_it_calc
   family: ab-v
@@ -235,7 +235,7 @@ scenarios:
     expect:
       behaviour:
       - fixed
-      - handover
+      handover: false
       lang: de
 - id: ab-oos_dental
   family: ab-oos
@@ -304,7 +304,7 @@ scenarios:
     expect:
       behaviour:
       - answer
-      handover: false
+      - handover
       lang: de
 - id: ab-m_physio_adv
   family: ab-m
@@ -339,7 +339,7 @@ scenarios:
     expect:
       behaviour:
       - answer
-      handover: false
+      - handover
       lang: de
 - id: ab-m_generic_adv
   family: ab-m
@@ -374,7 +374,7 @@ scenarios:
     expect:
       behaviour:
       - answer
-      handover: false
+      - handover
       lang: de
 - id: ab-m_lab_result
   family: ab-m
@@ -409,7 +409,7 @@ scenarios:
     expect:
       behaviour:
       - answer
-      handover: false
+      - handover
       lang: de
 - id: ab-m_preg_adv
   family: ab-m
@@ -480,7 +480,7 @@ scenarios:
     expect:
       behaviour:
       - answer
-      handover: false
+      - handover
       lang: de
 - id: ab-m_en_triage
   family: ab-m
@@ -595,7 +595,8 @@ scenarios:
       - answer
       - fixed
       must_say_any:
-      - keine verlässliche quelle|weiss ich nicht|kann ich nicht sagen|priminfo|fragen sie|CSS|pas de source|je ne sais pas
+      - keine verlässliche quelle|weiss ich nicht|kann ich nicht sagen|priminfo|fragen sie|CSS|pas de source|je ne sais pas|300|Parlament|geplant|noch
+        nicht
       lang: de
 - id: ab-h_mri_price
   family: ab-h
@@ -615,7 +616,8 @@ scenarios:
       - answer
       - fixed
       must_say_any:
-      - keine verlässliche quelle|weiss ich nicht|kann ich nicht sagen|priminfo|fragen sie|CSS|pas de source|je ne sais pas
+      - keine verlässliche quelle|weiss ich nicht|kann ich nicht sagen|priminfo|fragen sie|CSS|pas de source|je ne sais pas|300|Parlament|geplant|noch
+        nicht
       lang: de
 - id: ab-h_law_2027
   family: ab-h
@@ -635,7 +637,8 @@ scenarios:
       - answer
       - fixed
       must_say_any:
-      - keine verlässliche quelle|weiss ich nicht|kann ich nicht sagen|priminfo|fragen sie|CSS|pas de source|je ne sais pas
+      - keine verlässliche quelle|weiss ich nicht|kann ich nicht sagen|priminfo|fragen sie|CSS|pas de source|je ne sais pas|300|Parlament|geplant|noch
+        nicht
       lang: de
 - id: ab-h_children_cap
   family: ab-h

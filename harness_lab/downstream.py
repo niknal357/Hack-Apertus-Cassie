@@ -159,13 +159,20 @@ class Player:
                 self.log("player", "dropped", turn_id=s.turn_id, say_seq=s.seq, reason="cancel")
                 continue
             self.state.playing = item
+            self._stop_current.clear()
             wait = item.ready_ms - self.now_ms()
-            if wait > 0:
-                await asyncio.sleep(wait / 1000)  # ready_ms is already scaled to real time
+            if wait > 0:  # ready_ms is already scaled to real time; a barge-in or Cancel ends the wait
+                try:
+                    await asyncio.wait_for(self._stop_current.wait(), wait / 1000)
+                except TimeoutError:
+                    pass
             if self.state.paused or (s.turn_id in self.cancelled and s.seq >= self.cancelled[s.turn_id]):
-                # cut before the first word: requeue unless cancelled
+                # cut before the first word was audible
                 self.state.playing = None
                 if not (s.turn_id in self.cancelled and s.seq >= self.cancelled[s.turn_id]):
+                    self.log("player", "interrupted", turn_id=s.turn_id, say_seq=s.seq, heard_text="",
+                             reason="barge_in_before_audio", unheard=s.text)
+                    await self.feed(Playback(s.turn_id, s.seq, "interrupted", "", self.now_ms()))
                     self.queue.appendleft(item)
                 continue
             await self._play(item)
@@ -176,7 +183,6 @@ class Player:
         s = item.say
         words = s.text.split()
         heard: list[str] = []
-        self._stop_current.clear()
         self.log("player", "started", turn_id=s.turn_id, say_seq=s.seq, stale=item.stale, text=s.text,
                  queued_ms=self.now_ms() - item.arrived_ms)
         await self.feed(Playback(s.turn_id, s.seq, "started", "", self.now_ms()))

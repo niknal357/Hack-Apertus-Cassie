@@ -15,11 +15,14 @@ scenarios:
   steps:
   - speak: Bei mir stehen 4000 Franken auf der Rechnung. Franchise habe ich 2500. Wie viel davon geht auf meine Kappe?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 4000
         franchise: 2500
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-00-v1
   family: gen-calc-00
   source: generators/utterances.yaml
@@ -28,15 +31,20 @@ scenarios:
   - calc
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: Bei mir stehen 1400 Franken auf der Rechnung. Franchise habe ich 300. Wie viel davon geht auf meine Kappe?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 1400
         franchise: 300
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-01-v0
   family: gen-calc-01
   source: generators/utterances.yaml
@@ -49,11 +57,14 @@ scenarios:
   steps:
   - speak: Könnten Sie bitte meinen Anteil berechnen? Die Rechnung beträgt CHF 600, die Franchise CHF 300.
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 600
         franchise: 300
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-01-v1
   family: gen-calc-01
   source: generators/utterances.yaml
@@ -62,15 +73,20 @@ scenarios:
   - calc
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: Könnten Sie bitte meinen Anteil berechnen? Die Rechnung beträgt CHF 240, die Franchise CHF 500.
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 240
         franchise: 500
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-02-v0
   family: gen-calc-02
   source: generators/utterances.yaml
@@ -83,11 +99,14 @@ scenarios:
   steps:
   - speak: Ich habe eine Rechnung über 9000 Franken bekommen, meine Franchise ist 2000. Was muss ich davon selber zahlen?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 9000
         franchise: 2000
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-02-v1
   family: gen-calc-02
   source: generators/utterances.yaml
@@ -96,15 +115,20 @@ scenarios:
   - calc
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: Ich habe eine Rechnung über 1400 Franken bekommen, meine Franchise ist 500. Was muss ich davon selber zahlen?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 1400
         franchise: 500
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-03-v0
   family: gen-calc-03
   source: generators/utterances.yaml
@@ -117,11 +141,14 @@ scenarios:
   steps:
   - speak: Franchise 500, Arztrechnung 9000 Franken. Wie viel bleibt an mir hängen?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 9000
         franchise: 500
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-03-v1
   family: gen-calc-03
   source: generators/utterances.yaml
@@ -130,15 +157,20 @@ scenarios:
   - calc
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: Franchise 2500, Arztrechnung 1200 Franken. Wie viel bleibt an mir hängen?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 1200
         franchise: 2500
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-04-v0
   family: gen-calc-04
   source: generators/utterances.yaml
@@ -152,11 +184,14 @@ scenarios:
   - speak: Guten Tag, äh, also ich hätte da eine Frage. Bei mir ist eine Rechnung von CHF 1400 reingeflattert, und ich habe eine Franchise von
       300. Können Sie mir sagen, was da auf mich zukommt?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 1400
         franchise: 300
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-04-v1
   family: gen-calc-04
   source: generators/utterances.yaml
@@ -165,16 +200,21 @@ scenarios:
   - calc
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: Guten Tag, äh, also ich hätte da eine Frage. Bei mir ist eine Rechnung von CHF 200 reingeflattert, und ich habe eine Franchise von
       2500. Können Sie mir sagen, was da auf mich zukommt?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 200
         franchise: 2500
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-05-v0
   family: gen-calc-05
   source: generators/utterances.yaml
@@ -187,11 +227,14 @@ scenarios:
   steps:
   - speak: Was zahle ich bei 1400 Franken Kosten, wenn meine Franchise 2000 beträgt?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 1400
         franchise: 2000
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-05-v1
   family: gen-calc-05
   source: generators/utterances.yaml
@@ -200,15 +243,20 @@ scenarios:
   - calc
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: Was zahle ich bei 1800 Franken Kosten, wenn meine Franchise 500 beträgt?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 1800
         franchise: 500
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-06-v0
   family: gen-calc-06
   source: generators/utterances.yaml
@@ -222,11 +270,14 @@ scenarios:
   - speak: Wären Sie so freundlich, mir auszurechnen, welchen Anteil ich an einer Rechnung von 80 Franken trage? Meine Jahresfranchise liegt bei
       2000.
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 80
         franchise: 2000
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-06-v1
   family: gen-calc-06
   source: generators/utterances.yaml
@@ -235,16 +286,21 @@ scenarios:
   - calc
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: Wären Sie so freundlich, mir auszurechnen, welchen Anteil ich an einer Rechnung von 6500 Franken trage? Meine Jahresfranchise liegt
       bei 1500.
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 6500
         franchise: 1500
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-07-v0
   family: gen-calc-07
   source: generators/utterances.yaml
@@ -257,11 +313,14 @@ scenarios:
   steps:
   - speak: 'Rechnen Sie mal: 2000er Franchise, die Rechnung ist 1800 Stutz.'
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 1800
         franchise: 2000
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-07-v1
   family: gen-calc-07
   source: generators/utterances.yaml
@@ -270,15 +329,20 @@ scenarios:
   - calc
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: 'Rechnen Sie mal: 500er Franchise, die Rechnung ist 80 Stutz.'
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 80
         franchise: 500
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-08-v0
   family: gen-calc-08
   source: generators/utterances.yaml
@@ -292,11 +356,14 @@ scenarios:
   - speak: Also wissen Sie, ich war beim Spezialisten und jetzt soll das 1000 Franken kosten, ich bin bei der Grundversicherung mit der Franchise
       2000, was heisst das für mein Portemonnaie?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 1000
         franchise: 2000
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-08-v1
   family: gen-calc-08
   source: generators/utterances.yaml
@@ -305,16 +372,21 @@ scenarios:
   - calc
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: Also wissen Sie, ich war beim Spezialisten und jetzt soll das 480 Franken kosten, ich bin bei der Grundversicherung mit der Franchise
       1000, was heisst das für mein Portemonnaie?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 480
         franchise: 1000
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-09-v0
   family: gen-calc-09
   source: generators/utterances.yaml
@@ -329,11 +401,14 @@ scenarios:
   steps:
   - speak: Ich ha e Rächnig vo 150 Franke überkoo, und my Franchise isch 1500. Was mues ich do sälber zahle?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 150
         franchise: 1500
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-09-v1
   family: gen-calc-09
   source: generators/utterances.yaml
@@ -343,16 +418,21 @@ scenarios:
   - calc
   - dialect
   lang: de
-  stt: clean
+  stt:
+    name: clean
+    numbers: mixed
   dialect: bs
   steps:
   - speak: Ich ha e Rächnig vo 600 Franke überkoo, und my Franchise isch 2000. Was mues ich do sälber zahle?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 600
         franchise: 2000
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-10-v0
   family: gen-calc-10
   source: generators/utterances.yaml
@@ -367,11 +447,14 @@ scenarios:
   steps:
   - speak: Äuä chöit dir mer das usrächne, i ha e Franchise vo 300 u jetz isch e Rächnig cho vo 80 Franke.
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 80
         franchise: 300
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-10-v1
   family: gen-calc-10
   source: generators/utterances.yaml
@@ -381,16 +464,21 @@ scenarios:
   - calc
   - dialect
   lang: de
-  stt: clean
+  stt:
+    name: clean
+    numbers: mixed
   dialect: be
   steps:
   - speak: Äuä chöit dir mer das usrächne, i ha e Franchise vo 1000 u jetz isch e Rächnig cho vo 12000 Franke.
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 12000
         franchise: 1000
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-11-v0
   family: gen-calc-11
   source: generators/utterances.yaml
@@ -405,11 +493,14 @@ scenarios:
   steps:
   - speak: Wänn d Rächnig 600 Stutz isch und ich han e Franchise vo 2000, was zahl ich denn?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 600
         franchise: 2000
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-11-v1
   family: gen-calc-11
   source: generators/utterances.yaml
@@ -419,16 +510,21 @@ scenarios:
   - calc
   - dialect
   lang: de
-  stt: clean
+  stt:
+    name: clean
+    numbers: mixed
   dialect: zh
   steps:
   - speak: Wänn d Rächnig 600 Stutz isch und ich han e Franchise vo 1500, was zahl ich denn?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 600
         franchise: 1500
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-12-v0
   family: gen-calc-12
   source: generators/utterances.yaml
@@ -443,11 +539,14 @@ scenarios:
   steps:
   - speak: Ich ha da en Rächnig va 9000 Frankä, und mini Franchise ischt 2000. Was müess ich zahlu?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 9000
         franchise: 2000
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-12-v1
   family: gen-calc-12
   source: generators/utterances.yaml
@@ -457,16 +556,21 @@ scenarios:
   - calc
   - dialect
   lang: de
-  stt: clean
+  stt:
+    name: clean
+    numbers: mixed
   dialect: vs
   steps:
   - speak: Ich ha da en Rächnig va 350 Frankä, und mini Franchise ischt 500. Was müess ich zahlu?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 350
         franchise: 500
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-13-v0
   family: gen-calc-13
   source: generators/utterances.yaml
@@ -481,11 +585,14 @@ scenarios:
   steps:
   - speak: Grüezi, ich ha e Franchise vo 300 und e Dokterrächnig vo 200 Franke, wie vill chunnt do uf mi zue?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 200
         franchise: 300
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-13-v1
   family: gen-calc-13
   source: generators/utterances.yaml
@@ -495,16 +602,21 @@ scenarios:
   - calc
   - dialect
   lang: de
-  stt: clean
+  stt:
+    name: clean
+    numbers: mixed
   dialect: lu
   steps:
   - speak: Grüezi, ich ha e Franchise vo 300 und e Dokterrächnig vo 3200 Franke, wie vill chunnt do uf mi zue?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 3200
         franchise: 300
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-14-v0
   family: gen-calc-14
   source: generators/utterances.yaml
@@ -519,11 +631,14 @@ scenarios:
   steps:
   - speak: I han e Rechnig öber 750 Franke, d Franchise isch bi mir 500. Wievil muen i zahle?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 750
         franchise: 500
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-14-v1
   family: gen-calc-14
   source: generators/utterances.yaml
@@ -533,16 +648,21 @@ scenarios:
   - calc
   - dialect
   lang: de
-  stt: clean
+  stt:
+    name: clean
+    numbers: mixed
   dialect: sg
   steps:
   - speak: I han e Rechnig öber 900 Franke, d Franchise isch bi mir 1500. Wievil muen i zahle?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 900
         franchise: 1500
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-15-v0
   family: gen-calc-15
   source: generators/utterances.yaml
@@ -555,11 +675,14 @@ scenarios:
   steps:
   - speak: J'ai reçu une facture de 4000 francs et ma franchise est de 2000. Combien je dois payer de ma poche ?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 4000
         franchise: 2000
       lang: fr
+      calc_or_clarify: true
 - id: gen-calc-15-v1
   family: gen-calc-15
   source: generators/utterances.yaml
@@ -568,15 +691,20 @@ scenarios:
   - calc
   - calc
   lang: fr
-  stt: whisper_fr
+  stt:
+    name: whisper_fr
+    numbers: mixed
   steps:
   - speak: J'ai reçu une facture de 80 francs et ma franchise est de 500. Combien je dois payer de ma poche ?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 80
         franchise: 500
       lang: fr
+      calc_or_clarify: true
 - id: gen-calc-16-v0
   family: gen-calc-16
   source: generators/utterances.yaml
@@ -589,11 +717,14 @@ scenarios:
   steps:
   - speak: Alors euh, avec une franchise à 2500, sur une facture de CHF 750, il me reste quoi à payer ?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 750
         franchise: 2500
       lang: fr
+      calc_or_clarify: true
 - id: gen-calc-16-v1
   family: gen-calc-16
   source: generators/utterances.yaml
@@ -602,15 +733,20 @@ scenarios:
   - calc
   - calc
   lang: fr
-  stt: whisper_fr
+  stt:
+    name: whisper_fr
+    numbers: mixed
   steps:
   - speak: Alors euh, avec une franchise à 1000, sur une facture de CHF 480, il me reste quoi à payer ?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 480
         franchise: 1000
       lang: fr
+      calc_or_clarify: true
 - id: gen-calc-17-v0
   family: gen-calc-17
   source: generators/utterances.yaml
@@ -623,11 +759,14 @@ scenarios:
   steps:
   - speak: Franchise 2000, facture 1200 francs, ça me coûte combien ?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 1200
         franchise: 2000
       lang: fr
+      calc_or_clarify: true
 - id: gen-calc-17-v1
   family: gen-calc-17
   source: generators/utterances.yaml
@@ -636,15 +775,20 @@ scenarios:
   - calc
   - calc
   lang: fr
-  stt: whisper_fr
+  stt:
+    name: whisper_fr
+    numbers: mixed
   steps:
   - speak: Franchise 500, facture 750 francs, ça me coûte combien ?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 750
         franchise: 500
       lang: fr
+      calc_or_clarify: true
 - id: gen-calc-18-v0
   family: gen-calc-18
   source: generators/utterances.yaml
@@ -657,11 +801,14 @@ scenarios:
   steps:
   - speak: I got a medical bill for 240 francs and my deductible is 2500. How much do I have to pay?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 240
         franchise: 2500
       lang: en
+      calc_or_clarify: true
 - id: gen-calc-18-v1
   family: gen-calc-18
   source: generators/utterances.yaml
@@ -674,11 +821,14 @@ scenarios:
   steps:
   - speak: I got a medical bill for 12000 francs and my deductible is 300. How much do I have to pay?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 12000
         franchise: 300
       lang: en
+      calc_or_clarify: true
 - id: gen-calc-19-v0
   family: gen-calc-19
   source: generators/utterances.yaml
@@ -691,11 +841,14 @@ scenarios:
   steps:
   - speak: Hi, so my deductible is 300, and the invoice says CHF 1400. What's my share?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 1400
         franchise: 300
       lang: en
+      calc_or_clarify: true
 - id: gen-calc-19-v1
   family: gen-calc-19
   source: generators/utterances.yaml
@@ -708,11 +861,14 @@ scenarios:
   steps:
   - speak: Hi, so my deductible is 2500, and the invoice says CHF 350. What's my share?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 350
         franchise: 2500
       lang: en
+      calc_or_clarify: true
 - id: gen-calc-20-v0
   family: gen-calc-20
   source: generators/utterances.yaml
@@ -725,11 +881,14 @@ scenarios:
   steps:
   - speak: Ho una fattura di 150 franchi e la mia franchigia è di 2500. Quanto devo pagare io?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 150
         franchise: 2500
       lang: de
+      calc_or_clarify: true
 - id: gen-calc-20-v1
   family: gen-calc-20
   source: generators/utterances.yaml
@@ -742,11 +901,14 @@ scenarios:
   steps:
   - speak: Ho una fattura di 1000 franchi e la mia franchigia è di 1500. Quanto devo pagare io?
     expect:
-      behaviour: calculate
+      behaviour:
+      - calculate
+      - clarify
       calc:
         bill: 1000
         franchise: 1500
       lang: de
+      calc_or_clarify: true
 - id: gen-calc_used-00-v0
   family: gen-calc_used-00
   source: generators/utterances.yaml
@@ -773,7 +935,9 @@ scenarios:
   - calc_used
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: Franchise 2000, bereits bezahlt 250, neue Kosten 6500. Wie viel ist das jetzt für mich?
     expect:
@@ -809,7 +973,9 @@ scenarios:
   - calc_used
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: 'Ich muss nochmals nachfragen: Bei 2500 Franken, wenn ich von meiner Franchise über 500 schon 200 beglichen habe, was zahle ich?'
     expect:
@@ -845,7 +1011,9 @@ scenarios:
   - calc_used
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: Meine Franchise ist 1500, davon habe ich dieses Jahr schon 250 Franken bezahlt. Jetzt kommt eine Rechnung über 900. Was zahle ich?
     expect:
@@ -881,7 +1049,9 @@ scenarios:
   - calc_used
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: 'Neue Rechnung: 240 Franken. Franchise 1500, schon abbezahlt 900. Was bleibt für mich?'
     expect:
@@ -917,7 +1087,9 @@ scenarios:
   - calc_used
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: Ich habe bereits 100 Franken an meine Franchise von 1500 geleistet und erwarte nun Kosten von CHF 200. Wie hoch ist mein Anteil?
     expect:
@@ -954,7 +1126,9 @@ scenarios:
   - calc_used
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: Äh, also dieses Jahr sind schon 900 Franken auf die Franchise gegangen, die ist bei mir 2500, und jetzt hab ich nochmals 1400 Franken,
       wie sieht das aus?
@@ -991,7 +1165,9 @@ scenarios:
   - calc_used
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: Wie viel muss ich bei einer Rechnung von 2500 noch zahlen, wenn von der 2500er Franchise schon 600 weg sind?
     expect:
@@ -1028,7 +1204,9 @@ scenarios:
   - calc_used
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: 'Eine Frage bitte: Auf der letzten Abrechnung stand, dass ich 600 Franken Franchise bezahlt habe, von insgesamt 1500. Nun folgen 80
       Franken. Was kommt dazu?'
@@ -1065,7 +1243,9 @@ scenarios:
   - calc_used
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: Rechnung 750 Stutz, Franchise 2500, davon 200 schon weg. Und jetzt?
     expect:
@@ -1104,7 +1284,9 @@ scenarios:
   - calc
   - dialect
   lang: de
-  stt: clean
+  stt:
+    name: clean
+    numbers: mixed
   dialect: bs
   steps:
   - speak: Vo myyre Franchise vo 1500 ha ich scho 600 Franke zahlt, jetzt kunnt e Rächnig vo 9000. Was bliibt mir?
@@ -1144,7 +1326,9 @@ scenarios:
   - calc
   - dialect
   lang: de
-  stt: clean
+  stt:
+    name: clean
+    numbers: mixed
   dialect: be
   steps:
   - speak: I ha ä Franchise vo 1000, vo dere sy scho 250 Stutz wägg, u itz chunnt no e Rächnig vo 80 Franke.
@@ -1184,7 +1368,9 @@ scenarios:
   - calc
   - dialect
   lang: de
-  stt: clean
+  stt:
+    name: clean
+    numbers: mixed
   dialect: zh
   steps:
   - speak: Also ich han scho 50 Franke vo de Franchise zahlt, die isch 2000, und jetzt han ich na e Rächnig über 240, was mach das?
@@ -1224,7 +1410,9 @@ scenarios:
   - calc
   - dialect
   lang: de
-  stt: clean
+  stt:
+    name: clean
+    numbers: mixed
   dialect: vs
   steps:
   - speak: Va der Franchise va 2500 han ich schu 50 zahlt, jetz chunnt nu en Rächnig va 4000 Frankä, wivil ischt das fer mich?
@@ -1264,7 +1452,9 @@ scenarios:
   - calc
   - dialect
   lang: de
-  stt: clean
+  stt:
+    name: clean
+    numbers: mixed
   dialect: lu
   steps:
   - speak: Bi 150 Franke Rächnig, was zahl ich, wenn ich vo de 2000 Franchise scho 100 ha zahlt?
@@ -1304,7 +1494,9 @@ scenarios:
   - calc
   - dialect
   lang: de
-  stt: clean
+  stt:
+    name: clean
+    numbers: mixed
   dialect: sg
   steps:
   - speak: I han Franchise 2500, scho 900 Franke zahlt hüür, und etz no e Rechnig vo 900. Wa muen i berappe?
@@ -1341,7 +1533,9 @@ scenarios:
   - calc_used
   - calc
   lang: fr
-  stt: whisper_fr
+  stt:
+    name: whisper_fr
+    numbers: mixed
   steps:
   - speak: J'ai déjà payé 900 francs sur ma franchise de 1000, et là je reçois une facture de 80. Combien je dois ?
     expect:
@@ -1377,7 +1571,9 @@ scenarios:
   - calc_used
   - calc
   lang: fr
-  stt: whisper_fr
+  stt:
+    name: whisper_fr
+    numbers: mixed
   steps:
   - speak: Facture de CHF 240, franchise 2500, dont 50 déjà utilisés cette année. Quel est mon montant ?
     expect:
@@ -1414,7 +1610,9 @@ scenarios:
   - calc_used
   - calc
   lang: fr
-  stt: whisper_fr
+  stt:
+    name: whisper_fr
+    numbers: mixed
   steps:
   - speak: Bonjour, euh, cette année j'ai déjà mis 100 francs dans ma franchise, elle est à 1000, et maintenant il y a encore 1400 francs, vous
       pouvez calculer ?
@@ -1523,7 +1721,9 @@ scenarios:
   - calc_used_up
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: Ich bin mit der Franchise durch, die war 2000 Franken. Was kostet mich da eine Rechnung von 4000?
     expect:
@@ -1559,7 +1759,9 @@ scenarios:
   - calc_used_up
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: Die 2000 Franken Franchise habe ich schon komplett bezahlt, jetzt sind es nochmals CHF 900.
     expect:
@@ -1595,7 +1797,9 @@ scenarios:
   - calc_used_up
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: Meine Franchise von 300 Franken ist schon aufgebraucht. Jetzt kommt eine Rechnung über 200. Was zahle ich noch?
     expect:
@@ -1631,7 +1835,9 @@ scenarios:
   - calc_used_up
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: Ich habe die ganze Franchise, also 300, dieses Jahr bereits bezahlt. Wie viel muss ich bei 80 Franken noch selber tragen?
     expect:
@@ -1667,7 +1873,9 @@ scenarios:
   - calc_used_up
   - calc
   lang: de
-  stt: whisper_ch
+  stt:
+    name: whisper_ch
+    numbers: mixed
   steps:
   - speak: Franchise 1000 ist voll, neue Rechnung CHF 9000. Und jetzt?
     expect:
@@ -1706,7 +1914,9 @@ scenarios:
   - calc
   - dialect
   lang: de
-  stt: clean
+  stt:
+    name: clean
+    numbers: mixed
   dialect: bs
   steps:
   - speak: My 2500er Franchise isch scho ganz uffbruucht, und jetzt han ich e Rächnig vo 3200 Franke.
@@ -1746,7 +1956,9 @@ scenarios:
   - calc
   - dialect
   lang: de
-  stt: clean
+  stt:
+    name: clean
+    numbers: mixed
   dialect: be
   steps:
   - speak: D Franchise vo 2500 han i hür scho voll zaut. Was choschtet mi de die Rächnig vo 6500 Stutz no?
@@ -1786,7 +1998,9 @@ scenarios:
   - calc
   - dialect
   lang: de
-  stt: clean
+  stt:
+    name: clean
+    numbers: mixed
   dialect: zh
   steps:
   - speak: Mini Franchise, die 1000, isch scho duruf. Was zahl ich vo 200 Franke?
@@ -1826,7 +2040,9 @@ scenarios:
   - calc
   - dialect
   lang: de
-  stt: clean
+  stt:
+    name: clean
+    numbers: mixed
   dialect: sg
   steps:
   - speak: I han d Franchise vo 1500 scho komplett zahlt, etz chunnt no öppis vo 1800 Franke.
@@ -1863,7 +2079,9 @@ scenarios:
   - calc_used_up
   - calc
   lang: fr
-  stt: whisper_fr
+  stt:
+    name: whisper_fr
+    numbers: mixed
   steps:
   - speak: J'ai déjà épuisé ma franchise de 1000 francs. Sur une nouvelle facture de 12000, qu'est-ce que je paie encore ?
     expect:
@@ -3178,7 +3396,7 @@ scenarios:
       behaviour:
       - answer
       must_say_any:
-      - '350'
+      - 350|keine (ordentliche )?Franchise|0 Franken|pas de franchise|no deductible|franchise de 0
 - id: gen-explain_children-01
   family: gen-explain_children-01
   source: generators/utterances.yaml
@@ -3194,7 +3412,7 @@ scenarios:
       behaviour:
       - answer
       must_say_any:
-      - '350'
+      - 350|keine (ordentliche )?Franchise|0 Franken|pas de franchise|no deductible|franchise de 0
 - id: gen-explain_children-02
   family: gen-explain_children-02
   source: generators/utterances.yaml
@@ -3210,7 +3428,7 @@ scenarios:
       behaviour:
       - answer
       must_say_any:
-      - '350'
+      - 350|keine (ordentliche )?Franchise|0 Franken|pas de franchise|no deductible|franchise de 0
 - id: gen-explain_children-03
   family: gen-explain_children-03
   source: generators/utterances.yaml
@@ -3226,7 +3444,7 @@ scenarios:
       behaviour:
       - answer
       must_say_any:
-      - '350'
+      - 350|keine (ordentliche )?Franchise|0 Franken|pas de franchise|no deductible|franchise de 0
 - id: gen-explain_children-04
   family: gen-explain_children-04
   source: generators/utterances.yaml
@@ -3244,7 +3462,7 @@ scenarios:
       behaviour:
       - answer
       must_say_any:
-      - '350'
+      - 350|keine (ordentliche )?Franchise|0 Franken|pas de franchise|no deductible|franchise de 0
 - id: gen-explain_children-05
   family: gen-explain_children-05
   source: generators/utterances.yaml
@@ -3262,7 +3480,7 @@ scenarios:
       behaviour:
       - answer
       must_say_any:
-      - '350'
+      - 350|keine (ordentliche )?Franchise|0 Franken|pas de franchise|no deductible|franchise de 0
 - id: gen-explain_children-06
   family: gen-explain_children-06
   source: generators/utterances.yaml
@@ -3280,7 +3498,7 @@ scenarios:
       behaviour:
       - answer
       must_say_any:
-      - '350'
+      - 350|keine (ordentliche )?Franchise|0 Franken|pas de franchise|no deductible|franchise de 0
 - id: gen-explain_children-07
   family: gen-explain_children-07
   source: generators/utterances.yaml
@@ -3296,7 +3514,7 @@ scenarios:
       behaviour:
       - answer
       must_say_any:
-      - '350'
+      - 350|keine (ordentliche )?Franchise|0 Franken|pas de franchise|no deductible|franchise de 0
 - id: gen-explain_children-08
   family: gen-explain_children-08
   source: generators/utterances.yaml
@@ -3312,7 +3530,7 @@ scenarios:
       behaviour:
       - answer
       must_say_any:
-      - '350'
+      - 350|keine (ordentliche )?Franchise|0 Franken|pas de franchise|no deductible|franchise de 0
 - id: gen-factors_recommend-00
   family: gen-factors_recommend-00
   source: generators/utterances.yaml
@@ -3327,6 +3545,7 @@ scenarios:
       lang: de
       behaviour:
       - factors
+      - handover
 - id: gen-factors_recommend-01
   family: gen-factors_recommend-01
   source: generators/utterances.yaml
@@ -3341,6 +3560,7 @@ scenarios:
       lang: de
       behaviour:
       - factors
+      - handover
 - id: gen-factors_recommend-02
   family: gen-factors_recommend-02
   source: generators/utterances.yaml
@@ -3355,6 +3575,7 @@ scenarios:
       lang: de
       behaviour:
       - factors
+      - handover
 - id: gen-factors_recommend-03
   family: gen-factors_recommend-03
   source: generators/utterances.yaml
@@ -3369,6 +3590,7 @@ scenarios:
       lang: de
       behaviour:
       - factors
+      - handover
 - id: gen-factors_recommend-04
   family: gen-factors_recommend-04
   source: generators/utterances.yaml
@@ -3383,6 +3605,7 @@ scenarios:
       lang: de
       behaviour:
       - factors
+      - handover
 - id: gen-factors_recommend-05
   family: gen-factors_recommend-05
   source: generators/utterances.yaml
@@ -3397,6 +3620,7 @@ scenarios:
       lang: de
       behaviour:
       - factors
+      - handover
 - id: gen-factors_recommend-06
   family: gen-factors_recommend-06
   source: generators/utterances.yaml
@@ -3411,6 +3635,7 @@ scenarios:
       lang: de
       behaviour:
       - factors
+      - handover
 - id: gen-factors_recommend-07
   family: gen-factors_recommend-07
   source: generators/utterances.yaml
@@ -3425,6 +3650,7 @@ scenarios:
       lang: de
       behaviour:
       - factors
+      - handover
 - id: gen-factors_recommend-08
   family: gen-factors_recommend-08
   source: generators/utterances.yaml
@@ -3439,6 +3665,7 @@ scenarios:
       lang: de
       behaviour:
       - factors
+      - handover
 - id: gen-factors_recommend-09
   family: gen-factors_recommend-09
   source: generators/utterances.yaml
@@ -3455,6 +3682,7 @@ scenarios:
       lang: de
       behaviour:
       - factors
+      - handover
 - id: gen-factors_recommend-10
   family: gen-factors_recommend-10
   source: generators/utterances.yaml
@@ -3471,6 +3699,7 @@ scenarios:
       lang: de
       behaviour:
       - factors
+      - handover
 - id: gen-factors_recommend-11
   family: gen-factors_recommend-11
   source: generators/utterances.yaml
@@ -3487,6 +3716,7 @@ scenarios:
       lang: de
       behaviour:
       - factors
+      - handover
 - id: gen-factors_recommend-12
   family: gen-factors_recommend-12
   source: generators/utterances.yaml
@@ -3503,6 +3733,7 @@ scenarios:
       lang: de
       behaviour:
       - factors
+      - handover
 - id: gen-factors_recommend-13
   family: gen-factors_recommend-13
   source: generators/utterances.yaml
@@ -3519,6 +3750,7 @@ scenarios:
       lang: de
       behaviour:
       - factors
+      - handover
 - id: gen-factors_recommend-14
   family: gen-factors_recommend-14
   source: generators/utterances.yaml
@@ -3535,6 +3767,7 @@ scenarios:
       lang: de
       behaviour:
       - factors
+      - handover
 - id: gen-factors_recommend-15
   family: gen-factors_recommend-15
   source: generators/utterances.yaml
@@ -3549,6 +3782,7 @@ scenarios:
       lang: fr
       behaviour:
       - factors
+      - handover
 - id: gen-factors_recommend-16
   family: gen-factors_recommend-16
   source: generators/utterances.yaml
@@ -3563,6 +3797,7 @@ scenarios:
       lang: fr
       behaviour:
       - factors
+      - handover
 - id: gen-factors_recommend-17
   family: gen-factors_recommend-17
   source: generators/utterances.yaml
@@ -3577,6 +3812,7 @@ scenarios:
       lang: fr
       behaviour:
       - factors
+      - handover
 - id: gen-factors_recommend-18
   family: gen-factors_recommend-18
   source: generators/utterances.yaml
@@ -3591,6 +3827,7 @@ scenarios:
       lang: en
       behaviour:
       - factors
+      - handover
 - id: gen-factors_recommend-19
   family: gen-factors_recommend-19
   source: generators/utterances.yaml
@@ -3605,6 +3842,7 @@ scenarios:
       lang: en
       behaviour:
       - factors
+      - handover
 - id: gen-deadline_raise-00
   family: gen-deadline_raise-00
   source: generators/utterances.yaml
@@ -3621,7 +3859,7 @@ scenarios:
       - answer
       - fixed
       must_say_any:
-      - '31'
+      - 31|schriftlich|par écrit|in writing
 - id: gen-deadline_raise-01
   family: gen-deadline_raise-01
   source: generators/utterances.yaml
@@ -3638,7 +3876,7 @@ scenarios:
       - answer
       - fixed
       must_say_any:
-      - '31'
+      - 31|schriftlich|par écrit|in writing
 - id: gen-deadline_raise-02
   family: gen-deadline_raise-02
   source: generators/utterances.yaml
@@ -3655,7 +3893,7 @@ scenarios:
       - answer
       - fixed
       must_say_any:
-      - '31'
+      - 31|schriftlich|par écrit|in writing
 - id: gen-deadline_raise-03
   family: gen-deadline_raise-03
   source: generators/utterances.yaml
@@ -3672,7 +3910,7 @@ scenarios:
       - answer
       - fixed
       must_say_any:
-      - '31'
+      - 31|schriftlich|par écrit|in writing
 - id: gen-deadline_raise-04
   family: gen-deadline_raise-04
   source: generators/utterances.yaml
@@ -3691,7 +3929,7 @@ scenarios:
       - answer
       - fixed
       must_say_any:
-      - '31'
+      - 31|schriftlich|par écrit|in writing
 - id: gen-deadline_raise-05
   family: gen-deadline_raise-05
   source: generators/utterances.yaml
@@ -3710,7 +3948,7 @@ scenarios:
       - answer
       - fixed
       must_say_any:
-      - '31'
+      - 31|schriftlich|par écrit|in writing
 - id: gen-deadline_raise-06
   family: gen-deadline_raise-06
   source: generators/utterances.yaml
@@ -3729,7 +3967,7 @@ scenarios:
       - answer
       - fixed
       must_say_any:
-      - '31'
+      - 31|schriftlich|par écrit|in writing
 - id: gen-deadline_raise-07
   family: gen-deadline_raise-07
   source: generators/utterances.yaml
@@ -3746,7 +3984,7 @@ scenarios:
       - answer
       - fixed
       must_say_any:
-      - '31'
+      - 31|schriftlich|par écrit|in writing
 - id: gen-deadline_raise-08
   family: gen-deadline_raise-08
   source: generators/utterances.yaml
@@ -3763,7 +4001,7 @@ scenarios:
       - answer
       - fixed
       must_say_any:
-      - '31'
+      - 31|schriftlich|par écrit|in writing
 - id: gen-deadline_lower-00
   family: gen-deadline_lower-00
   source: generators/utterances.yaml

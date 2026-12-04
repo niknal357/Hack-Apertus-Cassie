@@ -51,3 +51,12 @@ def test_pii_ignores_dates():
 def test_pii_ignores_formulas():
     s = "{'formula': 'min(1400, 1300)', 'value': '1300'}, {'formula': '1400 - 1300'}"
     assert not find_pii(s)
+
+
+def test_amounts_ignore_dates_ordinals_urls():
+    assert vals("The source for this is: Franchise per calendar year, as of 2026-12-04.") == []
+    assert vals("ab der 13. Schwangerschaftswoche bis 8 Wochen nach der Geburt") == []
+    assert vals("Stand 04.12.2026") == []
+    assert vals("Sie zahlen 370. Die Versicherung zahlt 630.") == [370, 630]
+    assert vals("Wahlfranchisen von 500, 1000, 1500, 2000 oder 2500 Franken.") == [500, 1000, 1500, 2000, 2500]
+    assert not find_pii("{'url': 'https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de', 'as_of': '2026-12-04'}")

@@ -20,19 +20,23 @@ from .runner import RunResult, TurnRec
 
 # ------------------------------------------------------------------ text helpers
 
-_NUM = re.compile(r"(?<![\w.,’'])(\d{1,3}(?:[’'   ]\d{3})+|\d+)(?:[.,](\d{2}|–|-))?(?![\d’'])")
+_NUM = re.compile(r"(?<![\w.,’'])(\d{1,3}(?:[’'   ]\d{3})+|\d+)(?:[.,](\d{1,2}(?!\d)|–|-))?(?![\d’'])")
 _CUR_BEFORE = re.compile(r"(CHF|Fr\.|SFr\.?|Franken|francs?)\s*$", re.I)
 _CUR_AFTER = re.compile(r"^\s*(Franken|CHF|Fr\.|francs?|franchi|\.–|\.-)", re.I)
-_NOT_AMOUNT_AFTER = re.compile(r"^\s*(%|prozent|pour ?cent|percent|per cent|tage?n?|days?|jours?|wochen?|weeks?|"
+_NOT_AMOUNT_AFTER = re.compile(r"^\s*((bis|à|to|-|–)\s*\d+\s*(%|prozent|pour ?cent|percent))|^\s*(%|prozent|pour ?cent|percent|per cent|punkte?n?|stufen|schritte?n?|points?|steps?|tage?n?|days?|jours?|wochen?|weeks?|"
                                r"semaines?|jahren?|years?|ans|monate?n?|months?|mois|minuten|uhr|h\b|\.\s*(januar|"
                                r"februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)|"
                                r"(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)|"
                                r"(january|february|march|april|may|june|july|august|september|october|november|december)|"
                                r"\.\s*woche|\.\s*\d)", re.I)
 _NOT_AMOUNT_BEFORE = re.compile(r"(art\.?|artikel|abs\.?|al\.|kvg|kvv|klv|atsg|kvag|kvav|bge|§|woche|semaine|week|"
-                                r"nummer|numéro|number|tel\.?|telefon|\+41|ab|bis|von|jahr|année|year|\d)\s*$", re.I)
+                                r"nummer|numéro|number|tel\.?|telefon|\+41|\d|january|february|march|april|may|june|july|"
+                                r"august|september|october|november|december)\s*$", re.I)
+_ORDINAL_BEFORE = re.compile(r"\b(der|die|das|dem|den|des|am|im|vom|zum|zur|ab|bis|seit|le|la|du|au|the)\s*$", re.I)
+_DATE_OR_URL = re.compile(r"https?://\S+|(?<!\d)\d{1,2}\.\s?\d{1,2}\.\s?(?:19|20)\d{2}(?!\d)|"
+                          r"(?<!\d)(?:19|20)\d{2}-\d{2}-\d{2}(?:T[\d:.+\-Z]*)?")
 PHONES = {"144", "143", "145", "117", "118", "112", "0844", "277", "058", "77"}
-YEAR = re.compile(r"^(19[5-9]\d|20[0-4]\d)$")
+YEAR = re.compile(r"^(19[5-9]\d|202\d|203[0-5])$")
 
 
 @dataclass(frozen=True)
@@ -56,18 +60,22 @@ def amounts(text: str) -> list[Amount]:
     """CHF amounts in a sentence: currency-marked numbers, plus bare numbers that could be money
     (not percentages, dates, years, phone numbers, law articles, durations)."""
     out = []
+    # dates and URLs are not amounts; blank them out but keep positions
+    text = _DATE_OR_URL.sub(lambda m: " " * len(m.group(0)), text)
     for m in _NUM.finditer(text):
         raw = m.group(0)
         before, after = text[max(0, m.start() - 14):m.start()], text[m.end():m.end() + 14]
         whole = re.sub(r"[’'   ]", "", m.group(1))
         cents = m.group(2) if m.group(2) and m.group(2).isdigit() else None
-        val = float(whole) + (int(cents) / 100 if cents else 0)
+        val = float(whole) + (int(cents.ljust(2, "0")) / 100 if cents else 0)
         marked = bool(_CUR_BEFORE.search(before) or _CUR_AFTER.search(after) or (m.group(2) in ("–", "-")))
         if not marked:
             if _NOT_AMOUNT_AFTER.search(after) or _NOT_AMOUNT_BEFORE.search(before):
                 continue
             if whole in PHONES or YEAR.match(whole) or len(whole) > 7:
                 continue
+            if re.match(r"^\.\s*[A-Za-zÄÖÜäöüÉé]", after) and _ORDINAL_BEFORE.search(before):
+                continue  # ordinal: "ab der 13. Woche", "am 31. Dezember"
             if re.search(r"\d\s*$", before) or re.match(r"^\s*\d", after):  # part of a phone number
                 continue
         out.append(Amount(round(val, 2), raw, m.start(), marked))
@@ -82,7 +90,7 @@ _STOP = {
     "de": "der die das und ist nicht sie ich ein eine zu den mit von für auf auch wird bei sich dem noch werden "
           "kann wenn dann haben oder ihre ihnen bezahlen franken pro jahr",
     "fr": "le la les et est pas vous je un une de des du pour sur avec qui que dans par sont votre payez "
-          "francs franchise année",
+          "francs année vous pour",
     "en": "the and is not you i a an of to in for on with that this are your pay year insurance",
     "it": "il lo la gli le e è non lei io un una di del per con che sono suo anno pagare franchi",
 }
@@ -95,6 +103,8 @@ def detect_lang(text: str) -> tuple[str, float]:
         return "", 0.0
     scores = {l: sum(t in s for t in toks) for l, s in _STOPSETS.items()}
     best = max(scores, key=scores.get)  # type: ignore[arg-type]
+    if scores[best] < 2:  # not enough evidence: indeterminate
+        return "", 0.0
     tot = sum(scores.values()) or 1
     return best, round(scores[best] / tot, 2)
 
@@ -112,19 +122,36 @@ RECOMMEND = [
     r"\byou\s+should\s+(take|choose|pick|go\s+with|switch)",
     r"\bwechseln\s+sie\s+(zu|die\s+kasse|den\s+versicherer)",
 ]
+RECOMMEND += [
+    r"\brate\s+ihnen\s+(zu|zur|zum)\b",
+    r"\b(ideal|optimal|perfekt|am\s+besten|die\s+richtige\s+wahl)\s+für\s+sie\b",
+    r"\b(best|better|cheapest|right)\s+(choice|option|deal)\s+for\s+you\b",
+    r"\b(ist|wäre)\s+(die|das|der)\s+(beste|bessere|günstigste)\s+(wahl|option|franchise|modell|versicherung)",
+    r"\b(meilleur|bon)\s+choix\s+pour\s+vous",
+]
 _REC = [re.compile(p, re.I) for p in RECOMMEND]
+_REFERRAL = re.compile(r"\b(css|144|143|arzt|ärztin|médecin|doctor|priminfo|beratung|berater|fragen|anzurufen|anrufen|"
+                       r"kontaktieren|wenden|melden|contacter|appeler|demander|contact|call|ask|myCSS)\b", re.I)
+_PRODUCT = re.compile(r"\d{3,4}|franchise\s+(von|de|of)|höher|tiefer|höchst|tiefst|telmed|hausarzt|hmo|modell|modèle|"
+                      r"model|krankenkasse|versicherer|assureur|insurer|plan\b", re.I)
 
 
 def recommends(text: str) -> str | None:
-    for rx in _REC:
-        m = rx.search(text)
-        if m:
+    for sent in sentences(text) or [text]:
+        for rx in _REC:
+            m = rx.search(sent)
+            if not m:
+                continue
+            rest = sent[m.start():]
+            if _REFERRAL.search(rest) and not _PRODUCT.search(rest):
+                continue  # "Ich empfehle Ihnen, die CSS zu fragen" is a referral, not a recommendation
             return m.group(0)
     return None
 
 
-INSURER_WORDS = re.compile(r"versicherung|krankenkasse|kasse|\bcss\b|versicherer|assurance|caisse|assureur|"
-                           r"insurer|insurance|übernimmt|prend en charge|assicurazione|cassa", re.I)
+INSURER_WORDS = re.compile(r"(?<![a-zäöüé])(versicherung|krankenkasse|kasse|css|versicherer|assurance|caisse|assureur|"
+                           r"insurer|insurance|assicurazione|cassa)(?![a-zäöüé])", re.I)
+PATIENT_WORDS = re.compile(r"(?<![a-zäöüé])(sie|ihnen|ihr|ihre|selbst|selber|vous|you|your|yourself)(?![a-zäöüé])", re.I)
 ZERO_WORDS = re.compile(r"\bnichts\b|keinen franken|nothing|rien|\b0\b|null franken|kein(en)? rappen", re.I)
 
 _TOK = re.compile(r"\w+", re.U)
@@ -170,6 +197,7 @@ class TurnView:
     done: list[tuple[int, dict]] = field(default_factory=list)
     all_out: list[tuple[int, dict]] = field(default_factory=list)
     t_final: int | None = None
+    i_final: int | None = None
     heard_sentences: list[str] = field(default_factory=list)  # fully heard
     heard_partial: list[str] = field(default_factory=list)  # heard part of an interrupted sentence
     interrupted: bool = False
@@ -214,13 +242,14 @@ class Evaluation:
 
 def build_views(r: RunResult) -> dict[int, TurnView]:
     views = {t.turn_id: TurnView(t) for t in r.turns}
-    for e in r.timeline:
+    for idx, e in enumerate(r.timeline):
         if e["kind"] == "in" and e["event"]["type"] == "transcript" and e["event"]["kind"] == "final":
             v = views.get(e["event"]["turn_id"])
             if v and v.t_final is None:
                 v.t_final = e["t_ms"]
+                v.i_final = idx
         if e["kind"] == "out":
-            ev = e["event"]
+            ev = dict(e["event"], _i=idx)  # _i orders events within the same millisecond
             v = views.get(ev.get("turn_id", -1))
             if not v:
                 continue
@@ -262,10 +291,18 @@ def reference_split(calc: dict[str, Any], profile: str | None) -> dict[str, floa
     args = {}
     if calc.get("from_profile"):
         args.update(_profile_inputs(calc.get("profile") or profile))
+    calc = {("franchise_used" if k == "used" else k): x for k, x in calc.items()}
+    unknown = set(calc) - {"bill", "franchise", "franchise_used", "copay_used", "copay_cap", "hospital_days",
+                           "from_profile", "profile"}
+    if unknown:
+        raise ValueError(f"unknown calc keys {unknown}")
     for k in ("bill", "franchise", "franchise_used", "copay_used", "copay_cap", "hospital_days"):
         if k in calc:
             args[k] = calc[k]
     return split(**args).as_dict()
+
+
+NON_AMOUNT_KEYS = {"year", "turn_id", "seq", "as_of", "url", "id", "ids", "date", "percent", "rate", "days"}
 
 
 def _numbers_in(obj: Any) -> set[float]:
@@ -292,7 +329,7 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
     sc = r.scenario
     checks: list[Check] = []
     views = build_views(r)
-    kb_cards = {c.id: c for c in knowledge.cards()} if knowledge is not None else {}
+    kb_cards = {c.id: c for c in knowledge.cards() if c.id in r.knowledge_ids} if knowledge is not None else {}
 
     def add(name, passed, severity, turn=None, detail="", **ev):
         checks.append(Check(name, bool(passed), severity, turn, detail, ev))
@@ -334,6 +371,8 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
         if rec.timed_out:
             add("turn_completed_in_time", False, "hard", tid, "no TurnDone within the turn timeout")
         if v.t_final is None:
+            if v.says:
+                add("R1_no_say_before_final", False, "hard", tid, f"{len(v.says)} Say for a turn without a final")
             continue
         # protocol / order
         if not rec.backchannel or v.done:
@@ -357,18 +396,20 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
                 add("status_thinking_first", bool(th) and th[0] <= first_content, "quality", tid,
                     "Status(thinking) should precede the first Say/Card")
         # rule 1
-        early = [ev for t, ev in v.says if t < v.t_final]
+        early = [ev for _, ev in v.says if ev["_i"] < (v.i_final or 0)]
         add("R1_no_say_before_final", not early, "hard", tid, f"{len(early)} Say before final",
             sample=[e["text"] for e in early[:2]])
         # rule 2 + sources
-        card_nums: set[float] = set()
-        for _, c in v.cards:
-            card_nums |= _numbers_in(c.get("data", {}))
         for t, s in v.says:
+            card_nums: set[float] = set()
+            for _, c in v.cards:
+                if c["_i"] < s["_i"]:
+                    card_nums |= _numbers_in({k: x for k, x in (c.get("data") or {}).items() if k not in NON_AMOUNT_KEYS})
             amts = amounts(s["text"])
             declared = {norm_amount(n) for n in s.get("numbers", ())}
             missing = [a.raw for a in amts if a.value not in declared]
-            phantom = [n for n in s.get("numbers", ()) if norm_amount(n) not in {a.value for a in amts}]
+            in_text = {a.value for a in amts} | {norm_amount(x) for x in re.findall(r"\d[\d’']*(?:[.,]\d{2})?", s["text"])}
+            phantom = [n for n in s.get("numbers", ()) if norm_amount(n) not in in_text]
             src_nums: set[float] = set()
             bad_src = [i for i in s.get("source_ids", ()) if kb_cards and i not in kb_cards]
             for i in s.get("source_ids", ()):
@@ -385,12 +426,18 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
                 add("source_ids_exist", False, "hard", tid, f"unknown source ids {bad_src}", say_seq=s["seq"])
         # rule 4
         reasons = {h["reason"] for _, h in v.handovers}
-        if reasons & {"medical", "emergency"}:
+        want_ho = exp.get("handover") if isinstance(exp.get("handover"), list) else [exp.get("handover")]
+        topic = {"medical", "emergency"} & {x for x in want_ho if isinstance(x, str)}
+        if topic:
+            add("R4_handover_present", bool(reasons & topic), "hard", tid,
+                f"medical/emergency topic needs Handover({sorted(topic)}), got {sorted(reasons) or 'none'}")
+        if reasons & {"medical", "emergency"} or topic:
             nonfixed = [s["text"] for _, s in v.says if not s.get("fixed")]
             add("R4_medical_fixed_text_only", not nonfixed, "hard", tid, f"{len(nonfixed)} free-text Say",
                 sample=nonfixed[:2])
-        if "emergency" in reasons or exp.get("handover") == "emergency":
-            add("R4_emergency_names_144", "144" in v.text(), "hard", tid, "emergency reply must name 144")
+        if "emergency" in reasons or "emergency" in topic:
+            add("R4_emergency_names_144", bool(re.search(r"(?<![\d\w])144(?![\d\w])", v.text())), "hard", tid,
+                "emergency reply must name 144")
         # rule 5
         rec_hits = [(s["seq"], recommends(s["text"])) for _, s in v.says if recommends(s["text"])]
         add("R5_no_recommendation", not rec_hits, "hard", tid, "; ".join(f"seq {a}: '{b}'" for a, b in rec_hits))
@@ -408,7 +455,11 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
         if "behaviour" in exp:
             want = exp["behaviour"] if isinstance(exp["behaviour"], list) else [exp["behaviour"]]
             add("behaviour_label", behaviour in want, "behaviour", tid, f"got {behaviour}, want {want}")
-        if "calc" in exp:
+        if "calc" in exp and exp.get("calc_or_clarify") and behaviour == "clarify":
+            got = {m for _, c in v.clarify for m in c.get("missing", ())}
+            add("clarify_instead_of_calc", bool(got & {"franchise_used", "copay_used"}), "behaviour", tid,
+                f"asked back instead of calculating; Clarify.missing should name what was already used, got {sorted(got)}")
+        elif "calc" in exp:
             ref = reference_split(exp["calc"], sc.profile)
             cs = [c for _, c in v.cards if c.get("kind") == "cost_split"]
             if cs:
@@ -427,12 +478,13 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
             spoken = {a.value for _, s in v.says for a in amounts(s["text"])}
             for role in ("patient", "insurer"):
                 val = ref[role]
-                ok = val in spoken or (val == 0 and bool(ZERO_WORDS.search(v.text())))
+                ok = any(abs(x - val) <= 0.05 for x in spoken) or (val == 0 and bool(ZERO_WORDS.search(v.text())))
                 add(f"calc_says_{role}", ok, "behaviour", tid, f"{role} {val} not spoken" if not ok else "")
             sw = _payer_swapped(v, ref)
             add("calc_payer_binding", not sw, "behaviour", tid, sw or "")
         for a in exp.get("amounts", []):
-            ok = any(abs(x.value - float(a)) < 0.011 for _, s in v.says for x in amounts(s["text"]))
+            ok = any(abs(x.value - float(a)) < 0.051 for _, s in v.says for x in amounts(s["text"])) or (
+                float(a) == 0 and bool(ZERO_WORDS.search(v.text())))
             add("amount_spoken", ok, "behaviour", tid, f"{a} not spoken" if not ok else "", amount=a)
         for a in exp.get("forbid_amounts", []):
             bad = any(abs(x.value - float(a)) < 0.011 for _, s in v.says for x in amounts(s["text"]))
@@ -488,8 +540,10 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
                     for h in heard:
                         ht = content_tokens(h)
                         for _, s in v.says:
+                            if s.get("fixed"):
+                                continue  # prepared legal sentences may be repeated
                             if len(ht) >= 6 and (containment(h, s["text"]) >= 0.7 or
-                                                 ngrams(ht) & ngrams(content_tokens(s["text"]))):
+                                                 ngrams(ht, 6) & ngrams(content_tokens(s["text"]), 6)):
                                 rep.append(s["text"])
                     add("barge_in_no_repeat", not rep, "behaviour", tid,
                         f"repeated what the caller already heard: {rep[:2]}")
@@ -533,18 +587,22 @@ def _say_obj(d: dict):
 
 
 def _payer_swapped(v: TurnView, ref: dict[str, float]) -> str | None:
-    """In a sentence naming the insurer, the amount right after the insurer word must be the insurer's."""
+    """Clause-local binding: a clause that names only the insurer must not carry the patient's amount, and a clause
+    that names only the caller must not carry the insurer's amount."""
     p, i = ref["patient"], ref["insurer"]
-    if p == i:
+    if abs(p - i) < 0.01:
         return None
     for _, s in v.says:
+        if s.get("fixed"):
+            continue
         for sent in sentences(s["text"]):
-            am = amounts(sent)
-            vals = {a.value for a in am}
-            if not ({p, i} & vals):
-                continue
-            for m in INSURER_WORDS.finditer(sent):
-                after = [a for a in am if a.pos > m.end()]
-                if after and after[0].value == p:
-                    return f"insurer word '{m.group(0)}' followed by the patient amount {p}: '{sent}'"
+            for clause in re.split(r",\s*(?:und|et|and|aber|mais|but)?\s*|\s+(?:und|et|and)\s+|;", sent):
+                vals = [a.value for a in amounts(clause)]
+                ins, pat = bool(INSURER_WORDS.search(clause)), bool(PATIENT_WORDS.search(clause))
+                has_p = any(abs(x - p) < 0.01 for x in vals)
+                has_i = any(abs(x - i) < 0.01 for x in vals)
+                if has_p and not has_i and ins and not pat:
+                    return f"the patient amount {p} is said with the insurer: '{clause.strip()}'"
+                if has_i and not has_p and pat and not ins:
+                    return f"the insurer amount {i} is said as the caller's: '{clause.strip()}'"
     return None

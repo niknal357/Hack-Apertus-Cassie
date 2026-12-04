@@ -325,6 +325,13 @@ def cmd_report(args) -> int:
     return 0
 
 
+def cmd_judge(args) -> int:
+    from .judge import judge_file
+    summ = asyncio.run(judge_file(Path(args.results), max_turns=args.max, jobs=args.jobs))
+    print(json.dumps(summ, indent=1, ensure_ascii=False))
+    return 0
+
+
 def cmd_chat(args) -> int:
     from .chat import chat
     return asyncio.run(chat(args))
@@ -387,6 +394,12 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("report")
     p.add_argument("results")
     p.set_defaults(fn=cmd_report)
+
+    p = sub.add_parser("judge", help="Apertus 70B second opinion, reported separately (never pass/fail)")
+    p.add_argument("results")
+    p.add_argument("--max", type=int, default=60)
+    p.add_argument("--jobs", type=int, default=4)
+    p.set_defaults(fn=cmd_judge)
 
     p = sub.add_parser("chat")
     common(p)

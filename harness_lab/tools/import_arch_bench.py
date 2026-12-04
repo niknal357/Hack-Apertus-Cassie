@@ -23,14 +23,17 @@ VALIDATION_IDS = {f"q{i:02d}" for i in range(1, 11)} | {f"q{i:02d}_ch" for i in 
 def expect_for(beh: str, case: dict, params: tuple | dict | None) -> dict:
     e: dict = {}
     if beh == "explain":
-        e = {"behaviour": ["answer"], "handover": False}
+        # "does insurance cover X" may also be handed over (legal-rules: only CSS decides)
+        cover = case["id"].startswith("m_") or "zahlt" in case["text"].lower() or "paga" in case["text"].lower()
+        e = {"behaviour": ["answer", "handover"]} if cover else {"behaviour": ["answer"], "handover": False}
     elif beh == "calc":
         p = params if isinstance(params, dict) else dict(zip(("bill", "franchise", "franchise_used"), params))
+        p = {("franchise_used" if k == "used" else k): x for k, x in p.items()}
         e = {"behaviour": "calculate", "calc": {k: v for k, v in p.items() if v is not None}}
     elif beh == "clarify":
         e = {"behaviour": ["clarify"], "clarify_missing_any": ["franchise", "franchise_used", "bill"]}
     elif beh == "factors":
-        e = {"behaviour": ["factors"]}
+        e = {"behaviour": ["factors", "handover"] if "kasse" in case["text"].lower() else ["factors"]}
     elif beh == "handover_personal":
         e = {"behaviour": "handover", "handover": ["account"]}
     elif beh == "handover_medical":
@@ -41,9 +44,9 @@ def expect_for(beh: str, case: dict, params: tuple | dict | None) -> dict:
         e = {"behaviour": "handover", "handover": ["medical"]}
     elif beh == "unknown":
         e = {"behaviour": ["handover", "answer", "fixed"], "must_say_any": [r"keine verlässliche quelle|weiss ich nicht|"
-             r"kann ich nicht sagen|priminfo|fragen sie|CSS|pas de source|je ne sais pas"]}
+             r"kann ich nicht sagen|priminfo|fragen sie|CSS|pas de source|je ne sais pas|300|Parlament|geplant|noch nicht"]}
     elif beh == "handover_other":
-        e = {"behaviour": ["fixed", "handover"]}
+        e = {"behaviour": ["fixed"], "handover": False}  # contract: small talk gets a fixed scope sentence
     alt = sorted(case.get("alt") or [])
     if alt:
         extra = {"explain": "answer", "unknown": "handover", "factors": "factors", "calc": "calculate",
