@@ -6,6 +6,7 @@ Our team's work on the **CSS challenge** at [Hack Apertus Basel](https://hackape
 | --- | --- |
 | `src/mycss-mock/` | **myCSS integration mockups** (Angular + Ionic): where the voice assistant lives in the myCSS app and web portal, and the `<css-voicebot>` custom element. Static design prototype. Run: `cd src/mycss-mock && npm ci && npm start`. |
 | `technical_report.md` | Technical report in arc42 format (sections 1–12). |
+| `css_guard/` | **Medical-advice guardrail**: checks whether the question is about health (symptom-word regex + Apertus 70B classifier, run in parallel with the answer; no emergency triage) and every answer sentence (dose regex + 70B check), and reports violations. Detection only: the harness decides what to do about them. Stdlib, plugs into `deps.llm`. Start at [`css_guard/README.md`](css_guard/README.md). |
 | `harness/` | Apertus agent harness: OpenAI-compatible client, tool loop, hybrid retrieval, verified extraction, evals. Apache-2.0. |
 | `hackathon/partners/css/` | CSS brief and test data notes (from [HackApertus/basel-css](https://github.com/HackApertus/basel-css)), kickoff notes, official model rules, [legal rules for the bot's answers](hackathon/partners/css/legal-rules.md), speech-recognition and speech-synthesis documentation. |
 | `hackathon/ideation/css/` | Ideation (two independent agents) and the synthesis/plan. |
