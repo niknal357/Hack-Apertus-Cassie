@@ -104,19 +104,18 @@ test('the bill is split by the amounts of the backend, the insurer held back', (
   assert.equal(spec.caption, 'Du zahlst: CHF 370.00');
 });
 
-test('a franchise comparison shows where it tips; without a marker, bars', () => {
+test('a franchise comparison shows where it tips; without that point, no figure', () => {
   assert.deepEqual(figureForCard(LINE_CHART), {
     kind: 'amount',
     text: "CHF 2'010",
     icon: 'statistics',
     caption: 'Welche Franchise lohnt sich?',
   });
-  const bars = figureForCard({ ...LINE_CHART, markers: [] });
-  assert.equal(bars.kind, 'bars');
-  assert.deepEqual(
-    bars.bars.map((bar) => bar.valueLabel),
-    ["CHF 2'310", "CHF 2'750"],
+  assert.equal(
+    figureForCard({ ...LINE_CHART, x_label: 'Gesundheitskosten pro Jahr' }).caption,
+    'Gesundheitskosten pro Jahr: Welche Franchise lohnt sich?',
   );
+  assert.equal(figureForCard({ ...LINE_CHART, markers: [] }), null);
 });
 
 test('text and sources are no figure; the first card with one wins', () => {

@@ -66,6 +66,10 @@ interface Texts {
   start: string;
   /** Live: the link to the voice service is down. */
   offline: string;
+  /** Live: the microphone could not be used. */
+  noMic: string;
+  /** Live: something went wrong with an answer. */
+  failed: string;
 }
 
 /** Live: the most words of a caption, as with the recorded voice. */
@@ -127,6 +131,8 @@ const TEXTS: Record<Locale, Texts> = {
     mute: 'Mute microphone',
     start: 'Tap to start talking',
     offline: 'Reconnecting…',
+    noMic: 'No microphone. Tap to try again',
+    failed: 'That did not work. Please ask again',
   },
   de: {
     orb: 'Cassie, die KI-Assistentin der CSS',
@@ -134,6 +140,8 @@ const TEXTS: Record<Locale, Texts> = {
     mute: 'Mikrofon stummschalten',
     start: 'Zum Starten tippen',
     offline: 'Verbindung wird wiederhergestellt…',
+    noMic: 'Kein Mikrofon. Zum Wiederholen tippen',
+    failed: 'Das hat nicht geklappt. Bitte nochmals fragen',
   },
   fr: {
     orb: 'Cassie, l’assistante IA de la CSS',
@@ -141,6 +149,8 @@ const TEXTS: Record<Locale, Texts> = {
     mute: 'Couper le micro',
     start: 'Touchez pour commencer',
     offline: 'Reconnexion…',
+    noMic: 'Pas de micro. Touchez pour réessayer',
+    failed: 'Cela n’a pas marché. Veuillez redemander',
   },
   it: {
     orb: 'Cassie, l’assistente IA della CSS',
@@ -148,6 +158,8 @@ const TEXTS: Record<Locale, Texts> = {
     mute: 'Disattiva il microfono',
     start: 'Tocca per iniziare',
     offline: 'Riconnessione…',
+    noMic: 'Nessun microfono. Tocca per riprovare',
+    failed: 'Non ha funzionato. Chiedi di nuovo',
   },
 };
 
@@ -349,8 +361,11 @@ export class Voicebot {
     if (this.session.started() && !this.session.connected()) {
       return [{ at: -3, text: this.text().offline }];
     }
-    const error = this.session.lastError();
-    if (error) return [{ at: -4, text: error }];
+    // The service's own error texts are long and in German: the strip says it short.
+    if (this.session.lastError()) {
+      const noMic = this.session.started() && !this.session.micAvailable();
+      return [{ at: noMic ? -4 : -5, text: noMic ? this.text().noMic : this.text().failed }];
+    }
     if (this.session.introPhase() === 'centered') {
       const words = this.session.introText().split(/\s+/).filter(Boolean);
       const ms = this.session.introAudioMs();
@@ -532,6 +547,11 @@ export class Voicebot {
       this.startLive();
       return;
     }
+    if (this.session.started() && !this.session.micAvailable()) {
+      // The microphone was refused or failed: a tap asks for it again.
+      void this.session.toggleMute();
+      return;
+    }
     this.session.interruptByTap();
   }
 
@@ -553,6 +573,11 @@ export class Voicebot {
       .trim()
       .slice(0, MOST_SAID);
     if (!text) return null;
+    if (this.isLive()) {
+      // Live, the voice service answers: the question goes to it as if it had been said.
+      this.session.sendTypedMessage(text);
+      return null;
+    }
     this.silence();
     const mine = ++this.question;
     // The question before and the answers offered for it no longer apply.
@@ -863,7 +888,11 @@ export class Voicebot {
 
   /** The close button: the voice falls silent at once, then the host decides what closing means. */
   protected close(): void {
-    if (this.isLive()) this.session.stopSession();
+    if (this.isLive()) {
+      this.session.stopSession();
+      // A host that keeps the element: a tap starts a new conversation.
+      this.needsTap.set(true);
+    }
     this.reset();
     this.closed.emit();
   }

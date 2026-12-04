@@ -267,7 +267,7 @@ Live, the element uses the voice session of the demo (`projects/voicebot-element
 - The service's spoken AI notice replaces the recorded welcome. A page opened directly asks for one tap first ("Zum Starten tippen"), because browsers allow the microphone and sound only after a press; opened from a button of the mockups it starts at once.
 - The orb follows the microphone while the customer speaks and the voice while Cassie answers, stirs while she thinks, and rises when there is something to show below it.
 - Captions show two or three words at a time, in step with the voice; what the customer said shows briefly as it is understood.
-- The backend's pictures become figures of the orb ([`live/cards.ts`](projects/voicebot-element/src/app/live/cards.ts), tested in `scripts/test-live.mjs`): the bill split (`cost_split`) as a split bar, `progress` as a meter, `flow` as a row with arrows, `key_facts` as an amount, a franchise comparison (`line_chart`) as the amount where it tips. The sources go into the line at the bottom.
+- The backend's pictures become figures of the orb ([`live/cards.ts`](projects/voicebot-element/src/app/live/cards.ts), tested in `scripts/test-live.mjs`): the bill split (`cost_split`) as a split bar, `progress` as a meter, `flow` as a row with arrows, `key_facts` as an amount, a franchise comparison (`line_chart`) as the amount where it tips (none without that point). The sources go into the line at the bottom.
 - The mute button mutes the microphone; a tap on the screen cuts the answer off; closing ends the session.
 
 ## What is real and what is not

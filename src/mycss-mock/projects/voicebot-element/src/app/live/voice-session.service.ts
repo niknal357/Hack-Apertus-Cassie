@@ -484,6 +484,16 @@ export class VoiceSessionService implements OnDestroy {
     this.segmentSuspect = false;
     this.lastError.set(null);
     this.turnError = false;
+    for (const node of this.micNodes) {
+      try {
+        node.disconnect();
+      } catch {
+        // Ignore
+      }
+    }
+    this.micNodes = [];
+    this.detector = null;
+    this.introAudioMs.set(null);
     this.micAvailable.set(false);
     this.isUserSpeaking.set(false);
     this.isThinking.set(false);
@@ -1725,6 +1735,7 @@ export class VoiceSessionService implements OnDestroy {
     }
     this.introStarted = true;
     this.clearIntroFallbackTimer();
+    this.introAudioMs.set(null); // set again when its sound starts, which anchors the captions
     this.introText.set(text);
     this.introPhase.set('centered');
     this.isIntroActive.set(true);

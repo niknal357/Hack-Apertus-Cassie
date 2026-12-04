@@ -100,19 +100,9 @@ export function figureForCard(any: StageCard): OrbFigureSpec | null {
           caption: card.x_label ? `${card.x_label}: ${card.title ?? ''}`.replace(/: $/, '') : card.title,
         };
       }
-      const series = (card.series ?? []).slice(0, 4);
-      if (!series.length) return null;
-      return {
-        kind: 'bars',
-        bars: series.map((line) => {
-          const value = line.values[line.values.length - 1] ?? 0;
-          return { value, label: line.label, valueLabel: money(value) };
-        }),
-        // The bars are the last point of each line: say where that is.
-        caption: [card.title, card.x.length ? `${card.x_label ?? ''} ${money(card.x[card.x.length - 1])}`.trim() : '']
-          .filter(Boolean)
-          .join(' · '),
-      };
+      // Without a point where it tips, the orb's single line or bars would tell only part of the
+      // comparison (and not which franchise): the orb stays the orb.
+      return null;
     }
     default:
       return null;
