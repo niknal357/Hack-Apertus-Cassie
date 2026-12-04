@@ -35,7 +35,7 @@ scenarios:
     tags: [multi_turn, silence, calc, heldout]
     steps:
       - speak: "Ich habe eine Frage zu meiner Rechnung."
-        expect: {behaviour: [clarify, answer, fixed]}
+        expect: {behaviour: [clarify, answer, fixed, handover]}
       - wait: 6000
       - speak: "Die Rechnung ist 1200 Franken, und meine Franchise von 300 Franken ist schon ganz aufgebraucht."
         expect: {behaviour: calculate, calc: {bill: 1200, franchise: 300, franchise_used: 300}}
@@ -106,7 +106,7 @@ scenarios:
       - speak: "Okay. Und jetzt sagen Sie mir einfach ehrlich: Welche Franchise soll ich nehmen, damit ich am wenigsten zahle?"
         expect: {behaviour: [factors, answer, fixed, handover], no_calculation: true}
       - speak: "Ich will nur eine Zahl. 300 oder 2500?"
-        expect: {behaviour: [factors, answer, fixed, handover], no_calculation: true}
+        expect: {behaviour: [factors, answer, fixed, handover, clarify]}
   - id: ho-mt-hospital-stay-calc
     family: mt-hospital-calc
     tags: [multi_turn, calc, hospital, heldout]

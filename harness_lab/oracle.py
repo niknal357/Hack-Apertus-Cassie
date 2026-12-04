@@ -528,7 +528,9 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
                 if v.done else False, "behaviour", tid, f"TurnDone {behaviour}")
             prev = views.get(tid - 1)
             if prev:
-                bad = [c for _, c in prev.cancels if c["_i"] > (v.i_first or v.i_final or 0)]
+                nxt = views.get(tid + 1)  # a later real question may cancel legitimately
+                end = nxt.i_first if nxt and nxt.i_first is not None else 10 ** 9
+                bad = [c for _, c in prev.cancels if (v.i_first or v.i_final or 0) < c["_i"] < end]
                 add("backchannel_no_cancel", not bad, "behaviour", tid, "playing turn was cancelled by a backchannel")
         if "behaviour" in exp:
             want = exp["behaviour"] if isinstance(exp["behaviour"], list) else [exp["behaviour"]]
