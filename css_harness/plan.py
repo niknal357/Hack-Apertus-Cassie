@@ -227,7 +227,6 @@ def _cost_card(s: calc.Split, year: int) -> dict:
         "year": year, "assumptions": s.assumptions(),
         "inputs": {"franchise": n(s.franchise), "franchise_used": n(s.franchise_used),
                    "copay_used": n(s.copay_used), "copay_cap": n(s.cap)},
-        "rest": n(s.rest), "copay_raw": n(s.copay_raw), "capped": s.capped,
     }
 
 

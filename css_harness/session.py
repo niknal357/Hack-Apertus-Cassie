@@ -463,6 +463,10 @@ class HarnessSession:
                     await self._speak_plan(turn, planner.Plan("fixed", planner._fixed("not_understood", self.state.lang),
                                                               route="empty", substantive=False), self.state.lang)
                     return
+            elif guards.backchannel(text) and self.state.unheard and not self.state.offer:
+                # "ja genau" cut the answer off (the player stops for two words): carry on where we were
+                self._cancel_spec(turn)
+                r = reader.Reading(lang=self.state.lang, intent="continue", source="rules")
             elif "emergency" in flags or not self.state.consent:
                 self._cancel_spec(turn)
                 r = reader.rules_reading(text, self.state.lang)  # no model call needed
