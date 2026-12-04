@@ -36,6 +36,7 @@ import run_cards_eval as R
 from check_knowledge import norm_url, norm_text, numbers_of
 
 HERE = Path(__file__).parent
+REPO_KB = HERE.parents[1] / "knowledge" / "css-website"
 
 ANSWER_SYSTEM = (
     "Du bist der Sprachassistent der Schweizer Krankenversicherung CSS und sprichst mit einer Kundin oder einem "
@@ -188,7 +189,7 @@ def official_questions() -> list:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("question", nargs="?")
-    ap.add_argument("--kb", required=True)
+    ap.add_argument("--kb", default=str(REPO_KB), help="knowledge folder; default: knowledge/css-website in this repo")
     ap.add_argument("--env", default=None)
     ap.add_argument("--official", action="store_true")
     ap.add_argument("--light", default="apertus-v1-5-8b")

@@ -36,20 +36,19 @@ code; no embedding model, nothing closed at runtime.
 cd experiments/context-selection
 python -m venv .venv && .venv/Scripts/pip install numpy
 # env file with LLM_BASE_URL and LLM_API_KEY (the same one demo-one uses)
-PYTHONUTF8=1 .venv/Scripts/python pipeline.py --kb <css-website-knowledge> --env <env file> "Was isch dr Unterschied zwüsche Franchise und Selbschtbhalt?"
-PYTHONUTF8=1 .venv/Scripts/python pipeline.py --kb <css-website-knowledge> --env <env file> --official
-PYTHONUTF8=1 .venv/Scripts/python -u run_cards_eval.py --kb <css-website-knowledge> --env <env file> --pages scope --section-words 90
+PYTHONUTF8=1 .venv/Scripts/python pipeline.py --env <env file> "Was isch dr Unterschied zwüsche Franchise und Selbschtbhalt?"
+PYTHONUTF8=1 .venv/Scripts/python pipeline.py --env <env file> --official
+PYTHONUTF8=1 .venv/Scripts/python -u run_cards_eval.py --kb ../../knowledge/css-website --env <env file> --pages scope --section-words 90
 ```
 
-`<css-website-knowledge>` must be the folder **with** `pages/`. The copy in the repo
-(`knowledge/css-website`) has the digests only and gives clearly worse results (answer in the first
-three entries for 43 % instead of about 70 %). The handoff zip contains a working copy.
+The knowledge is in the repo at `knowledge/css-website` (digests, 652 German pages, 354 PDF texts),
+so this works from a fresh clone. `pipeline.py` reads that folder unless `--kb` names another one.
 
 ## Use it from the backend
 
 ```python
 import pipeline
-kn = pipeline.Knowledge("path/to/css-website-knowledge")   # once at start, about 3 s
+kn = pipeline.Knowledge(pipeline.REPO_KB)                  # knowledge/css-website; once at start, about 4 s
 llm = pipeline.gateway("path/to/.env")
 sel = pipeline.select(kn, llm, question)
 if sel["nothing_fits"]:
@@ -94,9 +93,9 @@ every section. None of them improved the first three entries.
 
 ## Open decisions for ktr0a
 
-- **May the crawled CSS pages go into the public repo?** The selection needs them. They are CSS's
-  own texts, so only the digests are committed so far.
 - Whether the assistant may use account data at all (official question 10 forbids personal lookups).
+
+Decided on 4 Dec: the page and PDF texts the selection needs are committed to the repo.
 
 ## Where things are
 

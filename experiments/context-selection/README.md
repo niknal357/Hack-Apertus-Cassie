@@ -147,8 +147,9 @@ it is off by default.
 
 ## Run it
 
-Round 2 (needs the full local copy of the knowledge with `pages/`; the copy in `knowledge/css-website`
-has the digests only):
+Round 2 (`<css-website-knowledge>` is `../../knowledge/css-website` in this repo; `pipeline.py` uses it
+when `--kb` is left out). `questions_8b.jsonl` holds the customer questions Apertus 8B wrote for
+every section; add `--questions questions_8b.jsonl` to `run_cards_eval.py` to test with them:
 
 ```
 PYTHONUTF8=1 .venv/Scripts/python cards.py --kb <css-website-knowledge>                     # digests -> cards
@@ -158,7 +159,8 @@ PYTHONUTF8=1 .venv/Scripts/python pipeline.py --kb <css-website-knowledge> --env
 PYTHONUTF8=1 .venv/Scripts/python pipeline.py --kb <css-website-knowledge> --env <env file> "Zahlt die CSS meine Brille?"
 ```
 
-Round 1:
+Round 1 (ran on all 1,842 German pages of the full crawl; the repo holds 652 of them, so a rerun
+from the repo copy gives other numbers):
 
 ```
 python -m venv .venv && .venv/Scripts/pip install numpy

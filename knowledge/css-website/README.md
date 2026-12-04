@@ -100,7 +100,7 @@ README and the inventory are in English, like the other project notes.
 1. **Crawl** (`_tools/crawl.py`): the four sitemaps of css.ch (de, fr, it, en) plus two rounds of
    links found on the pages themselves (718 pages are not in any sitemap). `robots.txt` was
    respected (it only excludes `/content/css/*`). Four requests in parallel, about three per second.
-   Public pages only: no login, no form was submitted, no personal data sent. 41 linked URLs
+   Public pages only: no login, no form was submitted, no personal data sent. 19 linked URLs
    returned 404.
 2. **Markdown**: the main content of each page, with tables, FAQ accordions, product comparison
    grids and the labels of online forms. Left out: navigation, footer, images, share and feedback
@@ -116,7 +116,9 @@ README and the inventory are in English, like the other project notes.
 Models used (development only; none of this runs in the product): Claude Fable 5.2 (crawler,
 conversion, reference lists, viewer, this README) and DeepSeek (digests 01 through 14 and the check of digest 02). These belong in the model list of the technical report.
 
-To refresh: `python _tools/crawl.py fetch`, `… extract`, `python _tools/pdfs.py fetch`, `… extract`,
+Where every file came from, in detail: `HANDOFF.md`.
+
+To refresh: save the four sitemaps into `_raw/sitemaps/`, then `python _tools/crawl.py fetch`, `… extract`, `python _tools/pdfs.py fetch`, `… extract`,
 `python _tools/build_reference.py`, `python _tools/build_viewer.py` (Python 3.11, packages
 `requests beautifulsoup4 lxml markdownify pymupdf pymupdf4llm markdown`).
 
