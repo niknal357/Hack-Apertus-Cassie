@@ -259,6 +259,12 @@ a:focus-visible {
   line-height: 1.3;
   text-align: center;
   text-wrap: balance;
+  transition: translate 0.5s var(--_ease);
+}
+
+/* A figure reaches further down than the orb: the captions move below it. */
+.stage--figure .caption {
+  translate: 0 calc(var(--_orb-size) * 0.42);
 }
 
 /*
@@ -425,7 +431,8 @@ a:focus-visible {
 
   .lang__item,
   .close,
-  .mute {
+  .mute,
+  .caption {
     transition: none;
   }
 }

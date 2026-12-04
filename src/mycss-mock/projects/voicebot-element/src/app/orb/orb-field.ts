@@ -9,10 +9,21 @@
  * and no two blobs ever touch: sizes are limited each frame so that a minimum
  * gap to every neighbour is kept, also where the current pushes them together.
  *
- * Plain drawing maths with no Angular imports. The picture is a pure function
+ * The orb can also turn into a figure (a pictogram, a chart, an amount: see
+ * figures/): `show` sends the blobs flying to the figure's dots, where they
+ * flow together into solid shapes (see fluid.ts) that keep breathing like
+ * water, and `show(null)` lets the shapes break up into blobs that return to
+ * the ball. As long as blobs are separate drops they never touch.
+ *
+ * Plain drawing maths with no Angular imports. The orb itself is a pure function
  * of `time`, built from frequencies that share no common period, so the motion
- * never visibly repeats and any moment can be drawn on its own.
+ * never visibly repeats and any moment can be drawn on its own. A figure adds
+ * only what `show` was told and when.
  */
+
+import type { OrbFigure } from './figures/figure';
+import { thinDots } from './figures/ink';
+import { Fluid } from './fluid';
 
 /** Just enough of a 2D canvas context to draw the orb (a real canvas or a test double). */
 export interface OrbCanvas {
@@ -20,6 +31,8 @@ export interface OrbCanvas {
   beginPath(): void;
   moveTo(x: number, y: number): void;
   quadraticCurveTo(cpx: number, cpy: number, x: number, y: number): void;
+  globalAlpha: number;
+  lineTo(x: number, y: number): void;
   arc(x: number, y: number, radius: number, startAngle: number, endAngle: number): void;
   ellipse(
     x: number,
@@ -39,10 +52,34 @@ export interface OrbFieldOptions {
   dots?: number;
   /** Blob colour. Defaults to the CSS logo blue. */
   color?: string;
+  /** Colour of the blobs a figure points out. Defaults to the CSS dark blue. */
+  accent?: string;
 }
 
 /** The flat blue of the CSS logo. */
 export const ORB_COLOR = '#00A4E0';
+/** The dark blue of the CSS texts, for the parts of a figure that are pointed out. */
+export const ORB_ACCENT = '#00327D';
+/** Seconds the orb takes to turn into a figure, or back. */
+export const MORPH_SECONDS = 1.3;
+/** Share of that time one blob needs for its own flight; the rest is the spread of their starts. */
+const FLIGHT = 0.58;
+/** How far a flight bends to the side, as a share of its length. All bend the same way: a slight swirl. */
+const CURL = 0.12;
+// What a blob does in a picture: flow with the orb, ride with the orb unseen, hold a
+// place in a figure, or (only as a starting point) wait wherever a change was cut short.
+const ROLE_FLOW = 0,
+  ROLE_REST = 1,
+  ROLE_PLACE = 2,
+  ROLE_CAUGHT = 3;
+/** Colours a figure can use: the brand colour, the accent, and the brand colour made pale. */
+const TONES = 3;
+/** Strength of the pale colour. */
+const PALE = 0.3;
+/** The pale colour is drawn first, the accent last, so that what is pointed out lies on top. */
+const DRAW_ORDER = [2, 0, 1] as const;
+/** How far the fluid of a figure may reach from the centre, in body radii. */
+const FLUID_REACH = 1.85;
 /** A moment that makes a good still picture (used when motion is reduced). */
 export const ORB_STILL_TIME = 7.4;
 /** Seconds from the first blob appearing to the complete orb. */
@@ -103,16 +140,18 @@ function randomSource(seed: number) {
 
 /** Largest circle a blob may ask for, in body radii. */
 const LARGEST = 0.07;
-// Neighbour search grid over the picture, in body radii. A cell is at least as
-// wide as two of the largest blobs plus the gap, so blobs that could come too
-// close are always in the same or a neighbouring cell.
-const GRID = 17,
-  GRID_FROM = -1.4,
-  GRID_CELL = 2.8 / GRID;
+// Neighbour search grid over the picture, in body radii: wide enough for the
+// orb's outbursts and for figures. A cell is at least as wide as two of the
+// largest blobs plus the gap, so blobs that could come too close are always in
+// the same or a neighbouring cell. Anything further out counts to the edge cells.
+const GRID = 23,
+  GRID_FROM = -1.9,
+  GRID_CELL = 3.8 / GRID;
 
 export class OrbField {
   readonly count: number;
   readonly color: string;
+  readonly accent: string;
   /**
    * After `update`: blob centres in body radii (origin at the orb's centre, y
    * down) and the radius of the circle each blob stays inside. Radius 0 means
@@ -121,6 +160,15 @@ export class OrbField {
   readonly x: Float32Array;
   readonly y: Float32Array;
   readonly radius: Float32Array;
+  /** After `update`: the colour of each blob. 0 brand, 1 accent (pointed out), 2 pale (held back). */
+  readonly tone: Uint8Array;
+  /**
+   * After `update`: the area each blob adds to the solid shape of a figure, and
+   * how far that mass spreads. A blob that is fully part of a shape has radius 0
+   * and only its mass shows.
+   */
+  readonly mass: Float32Array;
+  readonly spread: Float32Array;
 
   private readonly home: Float32Array;
   private readonly spacing: number;
@@ -143,10 +191,46 @@ export class OrbField {
   private readonly shrink: Float32Array;
   private readonly corners = new Float64Array(CORNERS * 2);
 
+  // Turning into a figure and back. Every blob has a role and, if it holds a place, a spot
+  // in the picture being left ("from") and in the picture being formed ("to").
+  // When nothing is changing, "to" is simply the picture shown.
+  private target: OrbFigure | null = null;
+  /** True while the orb is just the orb: no figure and no change under way. */
+  private plain = true;
+  private changing = false;
+  private changeStart = 0;
+  private changeSeconds = MORPH_SECONDS;
+  private readonly fromRole: Uint8Array;
+  private readonly toRole: Uint8Array;
+  private readonly fromSpot: Float32Array; // x, y, radius as a drop, mass, spread per blob
+  private readonly toSpot: Float32Array;
+  private readonly fromTone: Uint8Array;
+  private readonly toTone: Uint8Array;
+  private readonly fluid = new Fluid(FLUID_REACH, TONES);
+  /** Per blob: when its flight starts within a change, 0..1. */
+  private readonly start: Float32Array;
+  // The last moment worked out, so that `show` can start from the picture as it is.
+  private lastTime = ORB_STILL_TIME;
+  private lastBuild = Number.POSITIVE_INFINITY;
+  private lastEnergy = 0;
+  private lastTall = 1;
+  private lastTaper = 0;
+
   constructor(options: OrbFieldOptions = {}) {
     const count = Math.max(60, Math.min(3000, Math.round(options.dots ?? 600)));
     this.count = count;
     this.color = options.color ?? ORB_COLOR;
+    this.accent = options.accent ?? ORB_ACCENT;
+    this.tone = new Uint8Array(count);
+    this.fromRole = new Uint8Array(count);
+    this.toRole = new Uint8Array(count);
+    this.mass = new Float32Array(count);
+    this.spread = new Float32Array(count);
+    this.fromSpot = new Float32Array(count * 5);
+    this.toSpot = new Float32Array(count * 5);
+    this.fromTone = new Uint8Array(count);
+    this.toTone = new Uint8Array(count);
+    this.start = new Float32Array(count);
     this.x = new Float32Array(count);
     this.y = new Float32Array(count);
     this.radius = new Float32Array(count);
@@ -208,6 +292,11 @@ export class OrbField {
   update(time: number, build = Number.POSITIVE_INFINITY, energy = 0, tall = 1, taper = 0): void {
     const lively = Math.min(1, Math.max(0, energy));
     const height = Math.min(2.4, Math.max(0.5, tall));
+    this.lastTime = time;
+    this.lastBuild = build;
+    this.lastEnergy = lively;
+    this.lastTall = height;
+    this.lastTaper = taper;
     if (build >= ORB_BUILD_SECONDS) {
       this.place(time, 1, lively, height, taper);
     } else {
@@ -216,7 +305,272 @@ export class OrbField {
       if (!(Math.abs(start - this.orderedFor) < 0.001)) this.arrange(start);
       this.place(time, Math.max(0, build) / ORB_BUILD_SECONDS, lively, height, taper);
     }
+    if (!this.plain) this.pose(time, lively);
     this.separate();
+  }
+
+  /** The figure the orb is showing or turning into, or `null` for the orb itself. */
+  get figure(): OrbFigure | null {
+    return this.target;
+  }
+
+  /**
+   * Turns the orb into `figure`, or back into the orb for `null`, starting at
+   * the moment `time` and taking `seconds` (0 changes at once). Further calls to
+   * `update` and `draw` show the change. It may be called at any moment, also
+   * in the middle of an earlier change: the blobs set off from wherever they are.
+   */
+  show(figure: OrbFigure | null, time: number, seconds = MORPH_SECONDS): void {
+    if (figure === this.target) return;
+    const {
+      count,
+      x,
+      y,
+      radius,
+      tone,
+      mass,
+      fromRole,
+      toRole,
+      fromSpot,
+      toSpot,
+      fromTone,
+      toTone,
+    } = this;
+    // The picture as it is at this moment.
+    const since = time - this.lastTime;
+    this.update(
+      time,
+      this.lastBuild + (since > 0 ? since : 0),
+      this.lastEnergy,
+      this.lastTall,
+      this.lastTaper,
+    );
+    if (this.changing) {
+      // Called in mid-change: every blob sets off from where it happens to be.
+      for (let i = 0; i < count; i++) {
+        fromRole[i] = ROLE_CAUGHT;
+        fromSpot[i * 5] = x[i];
+        fromSpot[i * 5 + 1] = y[i];
+        fromSpot[i * 5 + 2] = radius[i];
+        fromSpot[i * 5 + 3] = mass[i];
+        fromSpot[i * 5 + 4] = this.spread[i];
+        fromTone[i] = tone[i];
+      }
+    } else {
+      fromRole.set(toRole);
+      fromSpot.set(toSpot);
+      fromTone.set(toTone);
+    }
+
+    if (!figure) {
+      toRole.fill(ROLE_FLOW);
+      toTone.fill(0);
+      // Back into the ball in no particular order.
+      this.start.set(this.chance);
+    } else {
+      // A figure with more dots than there are blobs is thinned out evenly.
+      const dots = thinDots(figure.dots, count);
+      const used = dots.length;
+      const dotOf = (n: number) => dots[n];
+      // The blobs that are showing take the places: those already part of a shape
+      // first, then the largest drops. The others rest.
+      const showing = (i: number) => radius[i] + (mass[i] > 0 ? 1 : 0);
+      const blobs = Array.from({ length: count }, (_, i) => i).sort(
+        (a, b) => showing(b) - showing(a) || a - b,
+      );
+      // Blobs are paired with dots by where they are: left to left, top to top.
+      // A blob that already holds a spot is judged by that exact spot, so that a
+      // figure with the same dots as the last one moves nothing.
+      const blobX = new Float32Array(count),
+        blobY = new Float32Array(count);
+      for (let i = 0; i < count; i++) {
+        const held = fromRole[i] === ROLE_PLACE;
+        blobX[i] = held ? fromSpot[i * 5] : x[i];
+        blobY[i] = held ? fromSpot[i * 5 + 1] : y[i];
+      }
+      const dotX = new Float32Array(used),
+        dotY = new Float32Array(used);
+      for (let n = 0; n < used; n++) {
+        dotX[n] = dotOf(n).x;
+        dotY[n] = dotOf(n).y;
+      }
+      const dotFor = new Int32Array(count).fill(-1);
+      pair(
+        blobs.slice(0, used),
+        Array.from({ length: used }, (_, n) => n),
+        blobX,
+        blobY,
+        dotX,
+        dotY,
+        dotFor,
+        0,
+      );
+      for (let i = 0; i < count; i++) {
+        const n = dotFor[i];
+        if (n < 0) {
+          toRole[i] = ROLE_REST;
+          toTone[i] = fromTone[i];
+          // Blobs without a place leave early.
+          this.start[i] = 0.5 * this.chance[i];
+          continue;
+        }
+        const dot = dotOf(n);
+        toRole[i] = ROLE_PLACE;
+        toSpot[i * 5] = dot.x;
+        toSpot[i * 5 + 1] = dot.y;
+        toSpot[i * 5 + 2] = Math.min(LARGEST, Math.max(0, dot.r));
+        toSpot[i * 5 + 3] = Math.max(0, dot.mass);
+        toSpot[i * 5 + 4] = Math.max(0.02, dot.spread);
+        toTone[i] = dot.tone === 1 || dot.tone === 2 ? dot.tone : 0;
+        this.start[i] = Math.min(1, Math.max(0, dot.order));
+      }
+    }
+    this.target = figure;
+    this.plain = false;
+    this.changing = true;
+    this.changeStart = time;
+    this.changeSeconds = seconds;
+    if (!(seconds > 0)) this.settle();
+  }
+
+  /** Ends a change at once: the new picture is simply there. */
+  settle(): void {
+    if (!this.changing) return;
+    this.changing = false;
+    this.plain = this.target === null;
+    if (this.plain) {
+      // Nothing is left of the figure: every blob is a drop of the orb's own colour again.
+      this.tone.fill(0);
+      this.mass.fill(0);
+    }
+  }
+
+  /**
+   * Moves every blob to where it belongs while a figure is shown or forming:
+   * on its spot in the figure, on its way there, or on its way back to the ball.
+   * Called after `place`, which has worked out the flowing orb.
+   *
+   * A blob on its spot is no longer a drop: it has given its mass to the solid
+   * shape. On the way there it is a drop that melts into the shape as it lands,
+   * and on the way back the shape lets it go again.
+   */
+  private pose(time: number, energy: number): void {
+    const { count, x, y, radius, tone, mass, spread } = this;
+    const { fromRole, toRole, fromSpot, toSpot, fromTone, toTone } = this;
+    let progress = 1;
+    if (this.changing) {
+      progress = (time - this.changeStart) / this.changeSeconds;
+      if (progress >= 1) this.settle();
+      else if (progress < 0) progress = 0;
+    }
+    if (this.plain) {
+      tone.fill(0);
+      mass.fill(0);
+      return;
+    }
+    const changing = this.changing;
+    // A figure breathes: it sways a little as one body and swells as a ripple passes, more so while speaking.
+    const swayX = (px: number, py: number) => 0.011 * Math.sin(0.9 * time + 1.7 * py + 0.6 * px);
+    const swayY = (px: number, py: number) => 0.011 * Math.sin(0.75 * time + 1.9 * px + 2);
+    const swell = (px: number, py: number) =>
+      1 +
+      0.05 * Math.sin(1.6 * time - 2.4 * px - 1.1 * py) +
+      0.09 * energy * Math.sin(5.2 * time - 3.1 * px + 0.8 * py);
+
+    for (let i = 0; i < count; i++) {
+      // Where the blob is in the new picture, how large it is as a drop, and what it adds to the shape.
+      const toPlace = toRole[i] === ROLE_PLACE;
+      let bx = x[i],
+        by = y[i],
+        bDrop = radius[i],
+        bMass = 0;
+      if (toPlace) {
+        const px = toSpot[i * 5],
+          py = toSpot[i * 5 + 1];
+        bx = px + swayX(px, py);
+        by = py + swayY(px, py);
+        bDrop = toSpot[i * 5 + 2];
+        bMass = toSpot[i * 5 + 3] * swell(px, py);
+      } else if (toRole[i] === ROLE_REST) {
+        bDrop = 0;
+      }
+      if (!changing) {
+        x[i] = bx;
+        y[i] = by;
+        radius[i] = toPlace ? 0 : bDrop;
+        mass[i] = bMass;
+        spread[i] = toSpot[i * 5 + 4];
+        tone[i] = toTone[i];
+        continue;
+      }
+      // The same for the old picture.
+      const role = fromRole[i];
+      let ax = x[i],
+        ay = y[i],
+        aDrop = radius[i],
+        aMass = 0;
+      if (role === ROLE_PLACE) {
+        const px = fromSpot[i * 5],
+          py = fromSpot[i * 5 + 1];
+        ax = px + swayX(px, py);
+        ay = py + swayY(px, py);
+        aDrop = fromSpot[i * 5 + 2];
+        aMass = fromSpot[i * 5 + 3] * swell(px, py);
+      } else if (role === ROLE_CAUGHT) {
+        ax = fromSpot[i * 5];
+        ay = fromSpot[i * 5 + 1];
+        aDrop = fromSpot[i * 5 + 2];
+        aMass = fromSpot[i * 5 + 3];
+      } else if (role === ROLE_REST) {
+        aDrop = 0;
+      }
+      // Its own flight within the change: a soft start, a soft landing.
+      const local = Math.min(1, Math.max(0, (progress - this.start[i] * (1 - FLIGHT)) / FLIGHT));
+      const eased = local * local * local * (local * (6 * local - 15) + 10);
+      const arc = Math.sin(Math.PI * eased);
+      const bend = CURL * arc * (0.5 + this.chance[i]);
+      const dx = bx - ax,
+        dy = by - ay;
+      x[i] = ax + dx * eased - dy * bend;
+      y[i] = ay + dy * eased + dx * bend;
+
+      // Leaving a shape: its mass lets go early in the flight and the drop appears.
+      // Joining one: the drop lands, then melts into the shape.
+      const left = 1 - eased;
+      const aPart =
+        role === ROLE_PLACE
+          ? smooth(0.45, 1, left)
+          : role === ROLE_CAUGHT
+            ? 1 - smooth(0, 0.5, eased)
+            : 0;
+      const bPart = toPlace ? smooth(0.45, 1, eased) : 0;
+      if (role === ROLE_PLACE) aDrop *= 1 - smooth(0.6, 1, left);
+      if (toPlace) bDrop *= 1 - smooth(0.6, 1, eased);
+      // A drop in flight is a little smaller, like one that has let go.
+      let drop = (aDrop + (bDrop - aDrop) * eased) * (1 - 0.28 * arc);
+      let part = aMass * aPart + bMass * bPart;
+      let reach = bPart > 0 ? toSpot[i * 5 + 4] : fromSpot[i * 5 + 4];
+      if (fromTone[i] === toTone[i]) {
+        tone[i] = toTone[i];
+        if (role === ROLE_PLACE && toPlace) {
+          // From one shape to another in the same colour: a blob that hardly
+          // moves stays part of the fluid, so that what does not change stays calm.
+          const still = 1 - Math.min(1, Math.hypot(dx, dy) / 0.25);
+          if (still > 0) {
+            part += (aMass + (bMass - aMass) * eased - part) * still;
+            drop *= 1 - still;
+            reach = fromSpot[i * 5 + 4] + (toSpot[i * 5 + 4] - fromSpot[i * 5 + 4]) * eased;
+          }
+        }
+      } else {
+        // The colour changes in mid-flight, while the drop dips out of sight for a moment.
+        tone[i] = eased < 0.5 ? fromTone[i] : toTone[i];
+        drop *= Math.abs(1 - 2 * eased) ** 0.6;
+      }
+      radius[i] = drop;
+      mass[i] = part;
+      spread[i] = reach;
+    }
   }
 
   /** Scattered first appearances near the middle, spreading to the rim. */
@@ -468,66 +822,110 @@ export class OrbField {
     taper = 0,
   ): void {
     this.update(time, build, energy, tall, taper);
-    const { x, y, radius, lobes, corners } = this;
-    ctx.fillStyle = this.color;
-    // One path for all blobs: a single flat fill, like the logo.
-    ctx.beginPath();
-    for (let i = 0; i < this.count; i++) {
-      const r = radius[i] * bodyRadius;
-      if (r < 0.3) continue;
-      const blobX = centreX + x[i] * bodyRadius,
-        blobY = centreY + y[i] * bodyRadius;
-      if (r < 1.1) {
-        // Too small for any outline to show.
-        ctx.moveTo(blobX + r, blobY);
-        ctx.arc(blobX, blobY, r, 0, TAU);
-        continue;
-      }
-      if (r < 3.2) {
-        // Small enough that a slowly turning oval is all the eye can make out; one call instead of a curve per corner.
-        const turned = (lobes[i * 6 + 2] + lobes[i * 6 + 4] * time) / 2;
-        ctx.moveTo(blobX + r * Math.cos(turned), blobY + r * Math.sin(turned));
-        ctx.ellipse(blobX, blobY, r, r * (1 - 1.7 * lobes[i * 6]), turned, 0, TAU);
-        continue;
-      }
-      // A soft uneven outline: the corners sit at varying distances from the
-      // centre, none further than r, and a smooth curve is drawn inside them.
-      const two = lobes[i * 6],
-        three = lobes[i * 6 + 1];
-      const twoAt = lobes[i * 6 + 2] + lobes[i * 6 + 4] * time,
-        threeAt = lobes[i * 6 + 3] + lobes[i * 6 + 5] * time;
-      const c2 = Math.cos(twoAt),
-        s2 = Math.sin(twoAt),
-        c3 = Math.cos(threeAt),
-        s3 = Math.sin(threeAt);
-      const fit = r / (1 + two + three);
-      for (let k = 0; k < CORNERS; k++) {
-        const c = CORNER_COS[k],
-          s = CORNER_SIN[k];
-        // cos(2a - p) and cos(3a - q), from the corner's own cos and sin.
-        const cos2 = (2 * c * c - 1) * c2 + 2 * s * c * s2;
-        const cos3 = (4 * c * c * c - 3 * c) * c3 + (3 * s - 4 * s * s * s) * s3;
-        const reach = fit * (1 + two * cos2 + three * cos3);
-        corners[k * 2] = blobX + c * reach;
-        corners[k * 2 + 1] = blobY + s * reach;
-      }
-      // From the middle of one side to the middle of the next, bending toward the corner between them.
-      let fromX = corners[CORNERS * 2 - 2],
-        fromY = corners[CORNERS * 2 - 1];
-      ctx.moveTo((fromX + corners[0]) / 2, (fromY + corners[1]) / 2);
-      for (let k = 0; k < CORNERS; k++) {
-        const next = ((k + 1) % CORNERS) * 2;
-        fromX = corners[k * 2];
-        fromY = corners[k * 2 + 1];
-        ctx.quadraticCurveTo(
-          fromX,
-          fromY,
-          (fromX + corners[next]) / 2,
-          (fromY + corners[next + 1]) / 2,
-        );
-      }
-      ctx.closePath();
+    const { x, y, radius, tone, mass, spread, lobes, corners, fluid } = this;
+    if (!this.plain) {
+      fluid.clear();
+      for (let i = 0; i < this.count; i++)
+        if (mass[i] > 0) fluid.add(tone[i], x[i], y[i], mass[i], spread[i]);
     }
-    ctx.fill();
+    // The orb is one flat colour, like the logo. A figure may use two more.
+    const passes = this.plain ? 1 : TONES;
+    for (let n = 0; n < passes; n++) {
+      const pass = this.plain ? 0 : DRAW_ORDER[n];
+      ctx.fillStyle = pass === 1 ? this.accent : this.color;
+      ctx.globalAlpha = pass === 2 ? PALE : 1;
+      // One path for everything of a colour, the solid shapes and the drops: a single flat fill.
+      ctx.beginPath();
+      if (!this.plain) fluid.trace(pass, ctx, centreX, centreY, bodyRadius);
+      for (let i = 0; i < this.count; i++) {
+        if (tone[i] !== pass) continue;
+        const r = radius[i] * bodyRadius;
+        if (r < 0.3) continue;
+        const blobX = centreX + x[i] * bodyRadius,
+          blobY = centreY + y[i] * bodyRadius;
+        if (r < 1.1) {
+          // Too small for any outline to show.
+          ctx.moveTo(blobX + r, blobY);
+          ctx.arc(blobX, blobY, r, 0, TAU);
+          continue;
+        }
+        if (r < 3.2) {
+          // Small enough that a slowly turning oval is all the eye can make out; one call instead of a curve per corner.
+          const turned = (lobes[i * 6 + 2] + lobes[i * 6 + 4] * time) / 2;
+          ctx.moveTo(blobX + r * Math.cos(turned), blobY + r * Math.sin(turned));
+          ctx.ellipse(blobX, blobY, r, r * (1 - 1.7 * lobes[i * 6]), turned, 0, TAU);
+          continue;
+        }
+        // A soft uneven outline: the corners sit at varying distances from the
+        // centre, none further than r, and a smooth curve is drawn inside them.
+        const two = lobes[i * 6],
+          three = lobes[i * 6 + 1];
+        const twoAt = lobes[i * 6 + 2] + lobes[i * 6 + 4] * time,
+          threeAt = lobes[i * 6 + 3] + lobes[i * 6 + 5] * time;
+        const c2 = Math.cos(twoAt),
+          s2 = Math.sin(twoAt),
+          c3 = Math.cos(threeAt),
+          s3 = Math.sin(threeAt);
+        const fit = r / (1 + two + three);
+        for (let k = 0; k < CORNERS; k++) {
+          const c = CORNER_COS[k],
+            s = CORNER_SIN[k];
+          // cos(2a - p) and cos(3a - q), from the corner's own cos and sin.
+          const cos2 = (2 * c * c - 1) * c2 + 2 * s * c * s2;
+          const cos3 = (4 * c * c * c - 3 * c) * c3 + (3 * s - 4 * s * s * s) * s3;
+          const reach = fit * (1 + two * cos2 + three * cos3);
+          corners[k * 2] = blobX + c * reach;
+          corners[k * 2 + 1] = blobY + s * reach;
+        }
+        // From the middle of one side to the middle of the next, bending toward the corner between them.
+        let fromX = corners[CORNERS * 2 - 2],
+          fromY = corners[CORNERS * 2 - 1];
+        ctx.moveTo((fromX + corners[0]) / 2, (fromY + corners[1]) / 2);
+        for (let k = 0; k < CORNERS; k++) {
+          const next = ((k + 1) % CORNERS) * 2;
+          fromX = corners[k * 2];
+          fromY = corners[k * 2 + 1];
+          ctx.quadraticCurveTo(
+            fromX,
+            fromY,
+            (fromX + corners[next]) / 2,
+            (fromY + corners[next + 1]) / 2,
+          );
+        }
+        ctx.closePath();
+      }
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
   }
+}
+
+/**
+ * Pairs blobs with dots so that both lists are cut in the same way: sorted
+ * along one direction and halved, then each half along the other direction,
+ * and so on. Blobs on the left end up with dots on the left, those at the top
+ * with dots at the top, and flights rarely cross.
+ */
+function pair(
+  blobs: number[],
+  dots: number[],
+  blobX: Float32Array,
+  blobY: Float32Array,
+  dotX: Float32Array,
+  dotY: Float32Array,
+  dotFor: Int32Array,
+  direction: 0 | 1,
+): void {
+  if (blobs.length <= 1) {
+    if (blobs.length) dotFor[blobs[0]] = dots[0];
+    return;
+  }
+  const [blobMain, blobOther] = direction ? [blobY, blobX] : [blobX, blobY];
+  const [dotMain, dotOther] = direction ? [dotY, dotX] : [dotX, dotY];
+  blobs.sort((a, b) => blobMain[a] - blobMain[b] || blobOther[a] - blobOther[b] || a - b);
+  dots.sort((a, b) => dotMain[a] - dotMain[b] || dotOther[a] - dotOther[b] || a - b);
+  const half = blobs.length >> 1;
+  const next = direction ? 0 : 1;
+  pair(blobs.slice(0, half), dots.slice(0, half), blobX, blobY, dotX, dotY, dotFor, next);
+  pair(blobs.slice(half), dots.slice(half), blobX, blobY, dotX, dotY, dotFor, next);
 }

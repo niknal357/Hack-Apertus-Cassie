@@ -69,7 +69,8 @@ flowchart LR
 ```
 | Interface | Protocol | Data |
 |---|---|---|
-| Host page to `<css-voicebot>` | HTML attribute `locale`, CSS custom properties, DOM events `voicebot-close` and `voicebot-locale` | Language and theme in, "close" and the chosen language out. |
+| Host page to `<css-voicebot>` | HTML attributes `locale`, `language-switch`, `welcome` and `demo`, property `figure`, CSS custom properties, DOM events `voicebot-close`, `voicebot-locale` and `voicebot-mute` | Language, theme and the figure to show in; "close", the chosen language and the mute state out. |
+| Pipeline to `<css-voicebot>`: figure cue (format built, sender planned) | JSON object in the turn's answer, one per sentence at most | Kind of figure (pictogram, amount, row, bars, line, ring, split bar, meter), finished numbers and texts in the customer's language. No personal data. |
 | `<css-voicebot>` to Voicebot API (planned) | HTTPS, JSON and audio (OpenAPI 3) | Audio or text of one turn, an opaque session ID. Audio is not kept after transcription. |
 | Voicebot API to pipeline (planned) | HTTP inside the sovereign zone | Same as above. |
 | Pipeline to Apertus | OpenAI-compatible chat API | Transcript after local removal of personal data, retrieved source excerpts. |
@@ -117,7 +118,8 @@ flowchart TB
 
 | Building block | Responsibility | Technology | Status |
 |---|---|---|---|
-| `css-voicebot` element | The assistant's full screen: logo, language switch, close button, orb and mute button today; microphone, transcript, answer, sources and handover card later. | Angular standalone component packaged with `@angular/elements`, Shadow DOM | Built (static) |
+| `css-voicebot` element | The assistant's full screen: logo, language switch, close button, orb, captions and mute button, and a recorded welcome with figures today; microphone, transcript, answer, sources and handover card later. | Angular standalone component packaged with `@angular/elements`, Shadow DOM | Built (static) |
+| Orb figure library | Turns the orb into a simple solid figure that shows what is being said: 57 pictograms, written amounts, bars, line, ring, split bar, meter. Checks each cue, draws it, describes it for screen readers. Does no calculation. | TypeScript and Canvas 2D inside the element, no further dependency; pictogram outlines from Ionicons (MIT) | Built, with example cues |
 | myCSS app mockup | Start screen with loading screen, help sheet with the third entry "AI voice assistant". | Ionic 9 with Angular 22 | Built |
 | myCSS web login mockup | Login page layout, "Get help" panel with the third entry. Fields are drawn, not real inputs. | Angular 22 | Built |
 | Voicebot API | Session and turn endpoints, rate limiting, audit log without content. | Java (CSS backend standard) | Planned |
@@ -132,7 +134,7 @@ flowchart TB
 
 | Project | Content |
 |---|---|
-| `projects/voicebot-element` | `Voicebot` component and `main.ts`, which registers it as `<css-voicebot>`. Output: one file, `css-voicebot.js`. |
+| `projects/voicebot-element` | `Voicebot` component and `main.ts`, which registers it as `<css-voicebot>`. Output: one file, `css-voicebot.js`. The orb and its figure library are in `src/app/orb/`; `npm test` runs the library's tests. |
 | `projects/mycss-mobile` | Ionic app. Loads `css-voicebot.js` with a script tag and uses the element in an `ion-modal`. |
 | `projects/mycss-web` | Angular app. Loads the same file and uses the element in a native `<dialog>`. |
 | `projects/shared` | Design tokens, texts in German, French, Italian and English, logo. |
@@ -202,10 +204,10 @@ flowchart TB
 ```
 | Node | Notes |
 |---|---|
-| Customer device | The element is a static file of 114 kB (34 kB compressed). It ships inside the app bundle (Ionic) and with the web portal. No third-party requests. |
+| Customer device | The element is a static file of 493 kB (233 kB compressed): about 110 kB Angular, 130 kB the figure library with its pictograms, and 230 kB the recorded welcome, which is demo content and leaves with the real voice. It ships inside the app bundle (Ionic) and with the web portal. No third-party requests. |
 | CSS web delivery | The web portal is an Angular SPA on Azure today; the element is one more static asset there. Only static, non-personal files are served from it. |
 | Sovereign zone | Audio and text of a turn are processed here only. Hackathon reference: Phönix with Apertus inference from CSCS. Air-gapped variant: Apertus 8B and the speech models on one GPU host. |
-| Prototype today | Needs Node.js 22 or newer. `cd src/mycss-mock && npm ci && npm start` builds a static site (`dist/site`) with `/web/`, `/mobile/` and `/element/` and serves it at `http://127.0.0.1:4300/`. Details: [`src/mycss-mock/README.md`](src/mycss-mock/README.md). |
+| Prototype today | Needs Node.js 22 or newer. `cd src/mycss-mock && npm ci && npm start` builds a static site (`dist/site`) with `/web/` (and the voice agent page `/web/voice-agent/`), `/mobile/`, `/element/` and the figure gallery `/figures/` and serves it at `http://127.0.0.1:4300/`. Details: [`src/mycss-mock/README.md`](src/mycss-mock/README.md). |
 
 ## 8. Cross-cutting concepts
 
@@ -214,6 +216,7 @@ flowchart TB
 - **Privacy by design.** The assistant runs before login, receives no identity and stores nothing on the device. Personal data is removed from the transcript before language-model calls; audio and removed data are not stored or logged. Sessions are opaque and short-lived.
 - **Grounding and uncertainty.** Every factual sentence comes from a dated source excerpt or from the calculator; the answer shows its sources and says when it does not know.
 - **No model arithmetic.** Amounts are computed in integer rappen by code.
+- **Showing, not only saying.** The assistant is called Cassie. An answer sentence can carry a figure cue; the orb then turns into that figure and back. The cue holds numbers the calculator produced and texts from the grounded answer, so a figure can never show something the answer did not say. The element validates every cue and ignores what it cannot show. Figures use three tones and no decoration, and each has a text description for screen readers. The prototype shows this with a recorded welcome (Piper SwissDial, Zurich German, non-commercial test voice): Cassie greets and works through test question 2 while the orb turns into the amounts, the split of the bill and the yearly limit, in step with the words.
 - **Accessibility.** Text is always shown, so speech output is optional. Dialogs trap focus and close with Escape; controls have accessible names; motion is reduced when the system asks for it.
 - **Configuration.** One model endpoint through `LLM_NAME`, `LLM_BASE_URL`, `LLM_API_KEY`.
 - **Disclosure (model rule 6).** Models used so far and planned, with role:
@@ -242,6 +245,7 @@ No proprietary model is called at runtime. This table is updated whenever a mode
 | ADR-5 | Java service as the API facade, Python for the pipeline. | Matches the CSS stack: Java backend, Python for machine learning. | A Python-only public API. |
 | ADR-6 | Fonts and scripts are bundled; the commercial CSS font is not redistributed. | Works air-gapped; respects the font licence. | Loading fonts from a public CDN. |
 | ADR-7 | The login fields in the web mockup are drawn, not real inputs. | A public copy of a login page must not be able to collect credentials. | Real, disabled input fields. |
+| ADR-8 | Figures are drawn by the orb itself from a small JSON cue, with our own drawing code. | The figure stays part of the one element and of the CSS look; the cue is plain JSON that the Java API can pass through unchanged; no chart or animation library to licence, audit and ship. | A chart library (heavy, its own look, a new dependency outside the stack); images or video from the server (not sharp, not themable, more data); letting the language model write SVG (unchecked output on screen). |
 
 ## 10. Quality requirements
 
@@ -261,12 +265,12 @@ No proprietary model is called at runtime. This table is updated whenever a mode
 
 | Risk or debt | Effect | Mitigation |
 |---|---|---|
-| The assistant element is static today. | No voice interaction can be shown yet. | Pipeline is the next step; the element's contract (attribute, tokens, planned API) is fixed first so both parts can proceed in parallel. |
+| The assistant element only plays a recording today. | No real voice interaction can be shown yet. | Pipeline is the next step; the element's contract (attribute, tokens, planned API) is fixed first so both parts can proceed in parallel. |
 | The mockups are rebuilt from public screens, not from CSS source code. | Details differ from the real apps; the app's start and loading screens are partly estimated. | Review with CSS mentors; all values are in one token file. |
 | CSS logo and name are used in a public repository. | Trademark concern. | Marked as not covered by the licence; pages labelled as mockups and not indexed; remove on request. Ask CSS mentors. |
 | The CSS font (Museo Sans) is commercial. | The mockups show an open substitute (Mulish) unless Museo Sans is installed on the device. | CSS's own build would use its licensed font; the stack names it first. |
 | Speech-to-text flips meaning on some dialect phrases. | Wrong answers. | Read-back of numbers and of yes/no facts. |
-| Angular runs twice on a host page (host and element). | 114 kB extra (34 kB compressed). | Acceptable for a prototype; in production the element can share the host's Angular or be rebuilt as part of it. |
+| Angular runs twice on a host page (host and element). | About 110 kB extra (34 kB compressed). | Acceptable for a prototype; in production the element can share the host's Angular or be rebuilt as part of it. |
 | Dialect voices are licensed non-commercially. | Not usable in production as is. | Optional module with a standard-language fallback voice. |
 
 ## 12. Glossary

@@ -131,6 +131,30 @@ export interface SayOptions {
   onStart?: () => void;
   /** Seconds between `onSoon` and the first sound: time for the screen to get ready. */
   lead?: number;
+  /** Called if the line cannot be said after all, because its sound cannot be read. */
+  onFail?: () => void;
+}
+
+/**
+ * A line that is "said" without any sound, at the pace of the clock: for where the
+ * browser has no audio output or cannot read the sound. Captions and figures follow it
+ * as they would follow the voice.
+ */
+export function sayWithoutSound(options: SayOptions = {}): Voice {
+  let startedAt = Number.NaN;
+  options.onSoon?.();
+  const timer = setTimeout(
+    () => {
+      startedAt = performance.now();
+      options.onStart?.();
+    },
+    (options.lead ?? 0) * 1000,
+  );
+  return {
+    level: () => 0,
+    position: () => (Number.isNaN(startedAt) ? -1 : (performance.now() - startedAt) / 1000),
+    stop: () => clearTimeout(timer),
+  };
 }
 
 /**
@@ -199,8 +223,11 @@ export function say(sound: Uint8Array, options: SayOptions = {}): Voice | undefi
     .catch(() => {
       // A sound that cannot be decoded is simply not said: stop waiting for the output too.
       decoded.delete(sound);
+      const called = off.signal.aborted;
       off.abort();
       release();
+      // Not if it was called off, and not if it had already begun to sound.
+      if (!called && Number.isNaN(startedAt)) options.onFail?.();
     });
 
   return {

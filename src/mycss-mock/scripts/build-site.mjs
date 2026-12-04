@@ -47,6 +47,15 @@ for (const [project, folder] of [
     cpSync(licences, join(site, folder, '3rdpartylicenses.txt'));
   }
 }
+// The element contains pictogram outlines from Ionicons (MIT): its licence goes with every copy.
+for (const folder of ['element', 'web', 'web/voice-agent', 'mobile']) {
+  cpSync(
+    join(root, 'node_modules', 'ionicons', 'LICENSE'),
+    join(site, folder, 'ionicons-licence.txt'),
+  );
+}
 cpSync(join(root, 'site'), site, { recursive: true });
+// The notice on trademarks, the font, the pictograms and the test voice goes with the site.
+cpSync(join(root, 'NOTICE.md'), join(site, 'NOTICE.md'));
 
 console.log(`\nSite ready: ${site}`);

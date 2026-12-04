@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
-"""Renders the voice agent's test greeting with Piper and writes its captions.
+"""Renders Cassie's welcome with Piper and writes its captions and figure marks.
 
-The greeting is a stand-in for the real voice: it lets us see how the orb and the
-captions behave while something is spoken. Voice: Piper SwissDial, Zurich German
+The welcome is what the voice agent says when it opens: a greeting, then one worked
+example (test question 2 of the challenge: a deductible of CHF 300 and a bill of
+CHF 1'000) during which the orb turns into figures. It is a stand-in for the real
+voice and the real answers: it lets us see how the orb, the captions and the figures
+behave while something is spoken. Voice: Piper SwissDial, Zurich German
 (HF d41k4n/piper-swissdial, CC BY-NC 4.0, see NOTICE.md). There is no Zug voice.
 
 Writes, next to the element's sources:
-  greeting.mp3   the spoken greeting (mono, 22.05 kHz)
-  greeting.ts    the same words in groups of two or three, with the second each group starts
+  welcome.mp3   the spoken welcome (mono, 22.05 kHz)
+  welcome.ts    the same words in groups of two or three, with the second each group
+                starts, and the second each figure is due
+
+A mark in square brackets, such as [bill], names the figure the orb turns into just
+before the word that follows it; [orb] turns it back. What each name shows is in
+speech/welcome-figures.ts, and that file's test checks the two against each other.
 
 Piper reports how long each sound lasts, so the timings come from the voice itself and
 not from a guess.
@@ -15,7 +23,7 @@ not from a guess.
 Needs: piper-tts with alignments (`pip install "piper-tts[alignment]"`), huggingface_hub,
 and ffmpeg on the PATH. Run from anywhere:
 
-    python src/mycss-mock/scripts/make-greeting.py
+    python src/mycss-mock/scripts/make-welcome.py
 """
 
 from __future__ import annotations
@@ -34,14 +42,31 @@ OUT = HERE.parent / "projects" / "voicebot-element" / "src" / "app" / "speech"
 
 DIALECT = "zh"
 LANG = "gsw-CH"
-TEXT = "Grüezi, ich bin Cassie, Ihri KI-Assistäntin vo de CSS. Wie chan ich Ihne hälfe?"
+SCRIPT = (
+    "Grüezi, ich bin Cassie, Ihri KI-Assistäntin vo de CSS. "
+    "Ich zeig Ihne churz, wie ich öppis erkläre. "
+    "Nämed mer aa, [deductible] Ihri Franchise isch drühundert Franke, "
+    "und Si überchömed [bill] e Arztrechnig über tuusig Franke. "
+    "[first] Zerscht zahled Si d Franchise, also drühundert Franke. "
+    "Vom Räscht zahled Si [share] zäh Prozänt Selbstbehalt. "
+    "[second] Das sind sibezg Franke. "
+    "[third] Di übrige sächshundertdriissg Franke übernimmt d CSS. "
+    "[total] Si zahled also drühundertsibezg Franke sälber. "
+    "[limit] De Selbstbehalt isch für Erwachseni begränzt, uf höchschtens sibehundert Franke pro Jahr. "
+    "[orb] Wie chan ich Ihne hälfe?"
+)
+MARK = re.compile(r"\[([a-z]+)\]")
+# The words alone, as they are spoken and shown.
+TEXT = " ".join(MARK.sub(" ", SCRIPT).split())
+# The orb needs a moment to change: a figure sets off this long before its word.
+MARK_LEAD = 0.35
 # Words the voice would read the German way, respelled for it only. One word stays one word.
 SAID_AS = {"Cassie": "Kässi"}
 # Seconds of silence between sentences, and the most words shown at once.
-SENTENCE_PAUSE = 0.12
+SENTENCE_PAUSE = 0.55
 MAX_WORDS = 3
 CLAUSE_END = ",.;:?!"
-BITRATE = "48k"
+BITRATE = "40k"
 
 sys.path.insert(0, str(REPO / "translation" / "runtime"))
 
@@ -159,24 +184,47 @@ def cues(words: list[tuple[float, float]]) -> list[dict]:
     return out
 
 
+def marks(words: list[tuple[float, float]]) -> list[dict]:
+    """The figure marks of the script, each with the second it is due."""
+    out, index = [], 0
+    for token in SCRIPT.split():
+        found = MARK.fullmatch(token)
+        if not found:
+            index += 1
+            continue
+        if index >= len(words):
+            raise SystemExit(f"The mark {token} has no word after it.")
+        at = max(0.0, words[index][0] - MARK_LEAD)
+        if out and at <= out[-1]["at"]:
+            raise SystemExit(f"The mark {token} is due no later than the one before it.")
+        out.append({"at": round(at, 2), "figure": found.group(1)})
+    return out
+
+
 def number(value: float) -> str:
     """Two decimals at most and no trailing zeros, the way the code formatter writes numbers."""
     return f"{value:.2f}".rstrip("0").rstrip(".")
 
 
-def write_typescript(path: Path, seconds: float, captions: list[dict]) -> None:
+def write_typescript(path: Path, seconds: float, captions: list[dict], figures: list[dict]) -> None:
     quote = lambda value: "'" + value.replace("\\", "\\\\").replace("'", "\\'") + "'"  # noqa: E731
     lines = [
-        "// Written by scripts/make-greeting.py together with greeting.mp3. Do not edit by hand.",
+        "// Written by scripts/make-welcome.py together with welcome.mp3. Do not edit by hand.",
         "import type { SpokenLine } from './spoken-line';",
         "",
-        "/** The test greeting: Piper SwissDial, Zurich German. A stand-in for the real voice. */",
-        "export const GREETING: SpokenLine = {",
+        "/**",
+        " * Cassie's welcome: a greeting and one worked example. Piper SwissDial, Zurich German.",
+        " * A stand-in for the real voice and the real answers.",
+        " */",
+        "export const WELCOME: SpokenLine = {",
         f"  lang: {quote(LANG)},",
         f"  text: {quote(TEXT)},",
         f"  seconds: {number(seconds)},",
         "  cues: [",
         *[f"    {{ at: {number(cue['at'])}, text: {quote(cue['text'])} }}," for cue in captions],
+        "  ],",
+        "  marks: [",
+        *[f"    {{ at: {number(mark['at'])}, figure: {quote(mark['figure'])} }}," for mark in figures],
         "  ],",
         "};",
         "",
@@ -187,10 +235,11 @@ def write_typescript(path: Path, seconds: float, captions: list[dict]) -> None:
 def main() -> None:
     pcm, rate, words = synthesize()
     captions = cues(words)
+    figures = marks(words)
     seconds = len(pcm) / 2 / rate
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as folder:
-        source = Path(folder) / "greeting.wav"
+        source = Path(folder) / "welcome.wav"
         with wave.open(str(source), "wb") as file:
             file.setnchannels(1)
             file.setsampwidth(2)
@@ -199,11 +248,11 @@ def main() -> None:
         subprocess.run(
             ["ffmpeg", "-loglevel", "error", "-y", "-i", str(source), "-ac", "1"]
             + ["-codec:a", "libmp3lame", "-b:a", BITRATE, "-map_metadata", "-1"]
-            + [str(OUT / "greeting.mp3")],
+            + [str(OUT / "welcome.mp3")],
             check=True,
         )
-    write_typescript(OUT / "greeting.ts", seconds, captions)
-    print(json.dumps({"seconds": round(seconds, 2), "cues": captions}, ensure_ascii=False, indent=1))
+    write_typescript(OUT / "welcome.ts", seconds, captions, figures)
+    print(json.dumps({"seconds": round(seconds, 2), "marks": figures, "cues": captions}, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

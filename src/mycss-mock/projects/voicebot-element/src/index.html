@@ -27,10 +27,20 @@
         locale = next;
         agent.setAttribute('locale', locale);
         document.documentElement.lang = locale;
-        history.replaceState(null, '', `?lang=${locale}`);
+        const address = new URL(location.href);
+        address.searchParams.set('lang', locale);
+        history.replaceState(null, '', address);
       }
 
       show(locale);
+      // For demonstrations: ?demo=bill plays an example story (see the figure gallery),
+      // and ?figure={...} shows one cue.
+      const query = new URLSearchParams(location.search);
+      if (query.get('demo')) agent.setAttribute('demo', query.get('demo'));
+      if (query.get('figure')) agent.setAttribute('figure', query.get('figure'));
+      // Then the figures are the show: the spoken welcome stays away.
+      if (query.get('demo') || query.get('figure') || query.get('welcome') === 'off')
+        agent.setAttribute('welcome', 'off');
       agent.addEventListener('voicebot-locale', (event) => show(event.detail));
       // Closing leaves the agent and returns to the page above it. The agent's own entry in
       // the history is replaced, so "back" does not open it again.

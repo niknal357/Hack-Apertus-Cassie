@@ -58,13 +58,15 @@
     </div>
   </header>
 
-  <div class="stage">
+  <div class="stage" [class.stage--figure]="figured()">
     <div class="orb-place">
       <voicebot-orb
         [label]="text().orb"
         [startDelay]="orbDelayMs"
         [level]="loudness"
         [raised]="answering()"
+        [speaking]="speaking()"
+        [figure]="shown()"
       />
     </div>
     <!--

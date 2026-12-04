@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Orb figures · Design mockups</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <style>
+      :root {
+        --navy: #00327d;
+        --soft: #4d70a4;
+        --surface: #f2f5f9;
+        --divider: #e6ebf2;
+        --blue: #0065aa;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #ffffff;
+        color: var(--navy);
+        font-family:
+          'Museo Sans',
+          'Mulish',
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          Arial,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 32px 16px 56px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(26px, 4.5vw, 36px);
+        font-weight: 300;
+        line-height: 1.2;
+      }
+      h2 {
+        margin: 28px 0 10px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      h2:first-child {
+        margin-top: 0;
+      }
+      .lede,
+      .hint {
+        margin: 10px 0 0;
+        max-width: 68ch;
+        color: var(--soft);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      .hint {
+        margin: 0 0 10px;
+        font-size: 14px;
+      }
+      a {
+        color: var(--blue);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(320px, 440px) minmax(0, 1fr);
+        gap: 32px;
+        margin-top: 28px;
+        align-items: start;
+      }
+      .stage {
+        position: sticky;
+        top: 16px;
+        height: min(640px, calc(100vh - 32px));
+        min-height: 420px;
+        border: 1px solid var(--divider);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      css-voicebot {
+        display: block;
+        height: 100%;
+      }
+      .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        padding: 8px 12px;
+        border: 1px solid var(--divider);
+        border-radius: 999px;
+        background: #ffffff;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: var(--surface);
+      }
+      button[aria-pressed='true'] {
+        border-color: var(--navy);
+        background: var(--navy);
+        color: #ffffff;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      select,
+      input {
+        padding: 8px 10px;
+        border: 1px solid var(--divider);
+        border-radius: 8px;
+        background: #ffffff;
+        font-size: 14px;
+      }
+      input {
+        width: 11em;
+      }
+      pre {
+        margin: 10px 0 0;
+        padding: 12px;
+        border-radius: 8px;
+        background: var(--surface);
+        font:
+          13px/1.5 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          Consolas,
+          monospace;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 860px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .stage {
+          position: static;
+          height: 520px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>What the orb can turn into</h1>
+      <p class="lede">
+        While the assistant speaks, the orb can show what it is saying: its dots fly together and
+        melt into a pictogram, an amount, a few bars, a line or a ring, and then return to the ball.
+        Each figure is described by a small JSON cue that the answer pipeline would send. Everything
+        here is an example; the assistant does not listen or answer yet.
+        <a href="../">Back to the start page</a>
+      </p>
+
+      <div class="layout">
+        <div class="stage">
+          <css-voicebot locale="en" language-switch="off" welcome="off"></css-voicebot>
+        </div>
+
+        <div>
+          <h2>Example explanations</h2>
+          <p class="hint">
+            Each plays the cues for one topic in a loop, as they would follow the spoken answer.
+          </p>
+          <div class="row">
+            <div class="buttons" id="stories"></div>
+            <select id="locale" aria-label="Language of the examples">
+              <option value="de">Deutsch</option>
+              <option value="fr">Français</option>
+              <option value="it">Italiano</option>
+              <option value="en" selected>English</option>
+            </select>
+          </div>
+
+          <h2>Single figures</h2>
+          <div class="buttons" id="cues"></div>
+
+          <h2>An amount of your own</h2>
+          <div class="row">
+            <input id="amount" value="CHF 300" maxlength="12" aria-label="Amount to write" />
+            <select id="icon" aria-label="Pictogram above the amount"></select>
+            <button type="button" id="write">Show</button>
+          </div>
+
+          <h2>All pictograms</h2>
+          <div class="buttons" id="icons"></div>
+
+          <h2>The cue being shown</h2>
+          <pre id="cue">null</pre>
+          <p class="hint" style="margin-top: 10px">
+            <button type="button" id="orb">Back to the orb</button>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="../element/css-voicebot.js"></script>
+    <script>
+      const agent = document.querySelector('css-voicebot');
+      const shownCue = document.getElementById('cue');
+
+      // The example stories built into the element (attribute "demo").
+      const STORIES = {
+        bill: 'A bill, step by step',
+        copayment: 'Co-payment',
+        deductibles: 'Deductible',
+        year: 'Calendar year',
+        hospital: 'Hospital stay',
+        models: 'Insurance models',
+        cover: 'Basic and supplementary',
+        advice: 'Personal advice',
+      };
+
+      // One cue of every kind (property "figure").
+      const CUES = {
+        Pictogram: { kind: 'icon', name: 'home', caption: 'A pictogram' },
+        Amount: { kind: 'amount', text: 'CHF 300', icon: 'health', caption: 'An amount' },
+        Bars: {
+          kind: 'bars',
+          bars: [
+            { value: 370, label: 'You', valueLabel: 'CHF 370' },
+            { value: 630, label: 'Insurer', valueLabel: 'CHF 630' },
+          ],
+          highlight: 0,
+          caption: 'Bars compare amounts',
+        },
+        Line: {
+          kind: 'line',
+          values: [310, 322, 330, 351, 349, 380, 402],
+          labels: ['2020', '2026'],
+          endLabel: 'CHF 402',
+          caption: 'A line shows a development (invented numbers)',
+        },
+        Ring: {
+          kind: 'donut',
+          parts: [
+            { value: 55, label: 'Basic' },
+            { value: 30, label: 'Supplementary' },
+            { value: 15, label: 'Hospital' },
+          ],
+          highlight: 0,
+          caption: 'A ring shows shares of a whole (invented numbers)',
+        },
+        'Split bar': {
+          kind: 'split',
+          parts: [
+            { value: 370, label: 'You\nCHF 370', emphasis: 'accent' },
+            { value: 630, label: 'Insurer\nCHF 630' },
+          ],
+          caption: 'A split bar shows who pays what',
+        },
+        Meter: {
+          kind: 'meter',
+          value: 180,
+          max: 300,
+          centre: 'CHF 180',
+          caption: 'A meter shows progress towards a limit',
+        },
+        Choice: {
+          kind: 'row',
+          items: [
+            { icon: 'person', label: 'Free choice' },
+            { icon: 'home', label: 'Family doctor' },
+            { icon: 'phone', label: 'Telemedicine' },
+          ],
+          highlight: 1,
+          caption: 'A row shows choices, one pointed out',
+        },
+        Sequence: {
+          kind: 'row',
+          arrows: true,
+          items: [{ icon: 'document' }, { icon: 'calculator' }, { icon: 'money' }],
+          caption: 'With arrows, a row shows a sequence',
+        },
+      };
+
+      // Every pictogram the orb knows. scripts/test-orb.mjs checks this list against the library.
+      const ICONS =
+        'insurance protection health checkup pulse doctor medical treatment fever lab hospital clinic pharmacy home phone video app chat letter document bill calculator calendar time waiting money wallet card person family body accessibility sport fitness nutrition nature accident travel abroad glasses eye hearing education work place privacy yes question warning info extra up down change happy star bonus'.split(
+          ' ',
+        );
+
+      let pressed;
+      function press(button) {
+        pressed?.setAttribute('aria-pressed', 'false');
+        pressed = button;
+        pressed?.setAttribute('aria-pressed', 'true');
+      }
+
+      function showCue(cue, button) {
+        agent.removeAttribute('demo');
+        agent.figure = cue;
+        shownCue.textContent = JSON.stringify(cue, null, 2);
+        press(button);
+      }
+
+      function playStory(name, button) {
+        agent.figure = null;
+        agent.setAttribute('demo', name);
+        shownCue.textContent = `(the element plays the example story "${name}")`;
+        press(button);
+      }
+
+      function addButton(parent, text, action) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = text;
+        button.setAttribute('aria-pressed', 'false');
+        button.addEventListener('click', () => action(button));
+        document.getElementById(parent).append(button);
+      }
+
+      for (const [name, title] of Object.entries(STORIES))
+        addButton('stories', title, (button) => playStory(name, button));
+      for (const [title, cue] of Object.entries(CUES))
+        addButton('cues', title, (button) => showCue(cue, button));
+      for (const name of ICONS)
+        addButton('icons', name, (button) => showCue({ kind: 'icon', name }, button));
+
+      const iconSelect = document.getElementById('icon');
+      iconSelect.append(new Option('no pictogram', ''));
+      for (const name of ICONS) iconSelect.append(new Option(name, name));
+      iconSelect.value = 'health';
+      document.getElementById('write').addEventListener('click', () => {
+        const cue = { kind: 'amount', text: document.getElementById('amount').value };
+        if (iconSelect.value) cue.icon = iconSelect.value;
+        showCue(cue, undefined);
+      });
+
+      document.getElementById('locale').addEventListener('change', (event) => {
+        agent.setAttribute('locale', event.target.value);
+      });
+      document.getElementById('orb').addEventListener('click', () => showCue(null, undefined));
+      agent.addEventListener('voicebot-close', () => (location.href = '../'));
+    </script>
+  </body>
+</html>

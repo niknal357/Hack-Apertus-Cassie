@@ -1,0 +1,696 @@
+// Tests for the orb's figure library (projects/voicebot-element/src/app/orb) and for the
+// timings and figures of Cassie's welcome (projects/voicebot-element/src/app/speech).
+//
+// The library is plain TypeScript without Angular, so it is bundled with esbuild (which the
+// Angular build tools bring along) and tested with Node's own test runner:  npm test
+import assert from 'node:assert/strict';
+import { mkdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { build } from 'esbuild';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const orb = join(root, 'projects/voicebot-element/src/app/orb');
+const bundle = join(root, 'dist', 'test', 'orb.mjs');
+mkdirSync(dirname(bundle), { recursive: true });
+await build({
+  stdin: {
+    contents: `
+      export * from './figures/index';
+      export * from './figures/path';
+      export * from './figures/glyphs';
+      export { thinDots } from './figures/ink';
+      export * from './orb-field';
+      export * from './fluid';
+      export * from '../speech/spoken-line';
+      export * from '../speech/welcome';
+      export * from '../speech/welcome-figures';
+    `,
+    resolveDir: orb,
+    loader: 'ts',
+  },
+  bundle: true,
+  format: 'esm',
+  outfile: bundle,
+  logLevel: 'warning',
+});
+const lib = await import(pathToFileURL(bundle).href);
+const {
+  FIGURE_BUDGET,
+  FIGURE_REACH,
+  ICON_NAMES,
+  LIMITS,
+  ORB_GAP,
+  STORY_NAMES,
+  WELCOME,
+  WELCOME_FIGURES,
+  Fluid,
+  Ink,
+  OrbField,
+  buildFigure,
+  cueAt,
+  exampleStory,
+  figureFromCue,
+  insidePolygons,
+  markAt,
+  pathLines,
+  pathOutlines,
+  readFigureSpec,
+  textLines,
+  thinDots,
+  welcomeFigure,
+  writtenText,
+} = lib;
+
+/** Area enclosed by a flat list of points (shoelace formula), positive either way round. */
+function areaOf(points) {
+  let sum = 0;
+  for (let i = 0; i < points.length; i += 2) {
+    const j = (i + 2) % points.length;
+    sum += points[i] * points[j + 1] - points[j] * points[i + 1];
+  }
+  return Math.abs(sum) / 2;
+}
+
+/** A stand-in for a canvas that records what was drawn. */
+function recorder() {
+  const fills = [];
+  let pieces = [];
+  let piece;
+  const start = (x, y) => pieces.push((piece = [x, y]));
+  return {
+    fills,
+    fillStyle: '',
+    globalAlpha: 1,
+    beginPath() {
+      pieces = [];
+    },
+    moveTo: start,
+    lineTo(x, y) {
+      piece.push(x, y);
+    },
+    quadraticCurveTo(cx, cy, x, y) {
+      piece.push(x, y);
+    },
+    arc(x, y, r) {
+      start(x + r, y);
+      piece.round = [x, y, r];
+    },
+    ellipse(x, y, rx) {
+      start(x + rx, y);
+      piece.round = [x, y, rx];
+    },
+    closePath() {},
+    fill() {
+      fills.push({ color: this.fillStyle, alpha: this.globalAlpha, pieces });
+    },
+  };
+}
+
+const SAMPLE_CUES = [
+  { kind: 'icon', name: 'home' },
+  { kind: 'icon', name: 'health', amount: 'CHF 300' },
+  { kind: 'amount', text: 'CHF 1’000' },
+  { kind: 'amount', text: '10 %', icon: 'wallet' },
+  { kind: 'row', items: [{ icon: 'person' }, { icon: 'home' }, { icon: 'phone' }], highlight: 1 },
+  { kind: 'row', arrows: true, items: [{ icon: 'chat' }, { icon: 'family' }] },
+  { kind: 'bars', bars: [300, 500, 1000, 1500, 2000, 2500].map((value) => ({ value })) },
+  { kind: 'line', values: [3, 4, 4, 6, 5, 8], labels: ['2020', '2026'], endLabel: 'CHF 402' },
+  { kind: 'donut', parts: [{ value: 5 }, { value: 3 }, { value: 2 }], centre: 'CHF 420' },
+  { kind: 'split', parts: [{ value: 300 }, { value: 70 }, { value: 630 }], highlight: 0 },
+  { kind: 'meter', value: 180, max: 300, centre: 'CHF 180' },
+];
+
+test('path data: lines, relative commands, curves and arcs', () => {
+  assert.deepEqual(pathOutlines('M0 0H10V10H0Z'), [[0, 0, 10, 0, 10, 10, 0, 10]]);
+  assert.deepEqual(pathOutlines('m1 1l2 0 0 2-2 0z'), [[1, 1, 3, 1, 3, 3, 1, 3]]);
+  // A circle from two arcs, with the flags written without separators as minifiers do.
+  const [circle] = pathOutlines('M0 50a50 50 0 10100 0a50 50 0 10-100 0z', 2);
+  assert.ok(Math.abs(areaOf(circle) - Math.PI * 2500) < 30);
+  // A quarter circle as a cubic curve and as a smooth quadratic pair both stay inside their box.
+  const [cubic] = pathOutlines('M0 0C0 55 45 100 100 100L0 100Z', 2);
+  assert.ok(areaOf(cubic) > 1900 && areaOf(cubic) < 2300);
+  const [smooth] = pathOutlines('M0 0Q50 0 50 50T100 100L0 100Z', 2);
+  assert.ok(areaOf(smooth) > 4000 && areaOf(smooth) < 6000);
+  // A lone line has no inside; as a stroke it is kept, and Z closes a stroke.
+  assert.deepEqual(pathOutlines('M0 0L5 5'), []);
+  assert.deepEqual(pathLines('M0 0L5 5'), [[0, 0, 5, 5]]);
+  assert.deepEqual(pathLines('M0 0H4V4Z'), [[0, 0, 4, 0, 4, 4, 0, 0]]);
+});
+
+test('path data: faulty input is refused, not drawn', () => {
+  for (const bad of ['10 10', 'M0 0L', 'M0 0X5 5', 'M0 0A5 5 0 2 0 9 9', 'M1e400 0L1 1'])
+    assert.throws(() => pathOutlines(bad), /path/i, bad);
+  assert.throws(() => pathOutlines('M0 0' + 'l1 1'.repeat(7000)), /too long/);
+});
+
+test('inside test follows the non-zero rule, so holes run the other way round', () => {
+  const frame = [
+    [0, 0, 10, 0, 10, 10, 0, 10],
+    [3, 3, 3, 7, 7, 7, 7, 3],
+  ];
+  assert.equal(insidePolygons(frame, 1, 1), true);
+  assert.equal(insidePolygons(frame, 5, 5), false);
+  assert.equal(insidePolygons(frame, 11, 5), false);
+});
+
+test('ink: the mass of a drawing is its area', () => {
+  const rect = new Ink(0.08);
+  rect.rect(-1, -0.5, 2, 1);
+  assert.ok(Math.abs(rect.dots.reduce((sum, dot) => sum + dot.mass, 0) - 2) < 1e-9);
+
+  const disc = new Ink(0.06);
+  const circle = [];
+  for (let k = 0; k < 90; k++)
+    circle.push(Math.cos((k / 90) * 2 * Math.PI), Math.sin((k / 90) * 2 * Math.PI));
+  disc.shape([circle]);
+  const mass = disc.dots.reduce((sum, dot) => sum + dot.mass, 0);
+  assert.ok(Math.abs(mass - Math.PI) < 0.08, `disc mass ${mass}`);
+
+  const ring = new Ink(0.07);
+  ring.ringPart(0, 0, 0.7, 1.2, 0, 2 * Math.PI);
+  const ringMass = ring.dots.reduce((sum, dot) => sum + dot.mass, 0);
+  assert.ok(Math.abs(ringMass - Math.PI * (1.44 - 0.49)) < 0.01, `ring mass ${ringMass}`);
+
+  const stroke = new Ink(0.07);
+  stroke.stroke([0, 0, 1, 0, 1, 1], 0.1);
+  const strokeMass = stroke.dots.reduce((sum, dot) => sum + dot.mass, 0);
+  // Two units of line, 0.1 thick, plus two half-round ends.
+  assert.ok(
+    Math.abs(strokeMass - (0.2 + (Math.PI * 0.01) / 4)) < 1e-9,
+    `stroke mass ${strokeMass}`,
+  );
+});
+
+test('ink: thinning keeps the area', () => {
+  const ink = new Ink(0.05);
+  ink.rect(-1, -1, 2, 2);
+  const thin = thinDots(ink.finish(), 100);
+  assert.equal(thin.length, 100);
+  assert.ok(Math.abs(thin.reduce((sum, dot) => sum + dot.mass, 0) - 4) < 1e-9);
+  assert.ok(thin[0].spread > ink.spread);
+});
+
+test('texts: what the alphabet can write', () => {
+  assert.equal(writtenText('chf 1’000.–'), "CHF 1'000.-");
+  assert.equal(writtenText('  Prämie   élevée ☂ '), 'PRÄMIE ELEVEE');
+  assert.equal(writtenText('3 × 2'), '3 x 2');
+  assert.equal(writtenText('☂☂'), '');
+  assert.equal(textLines('').lines.length, 0);
+  assert.ok(textLines('CHF 300').width > textLines('CHF 30').width);
+  // Every sign of the alphabet gives finite strokes.
+  for (const char of "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ.,:'%+-=/!?<>()×") {
+    const { lines, width } = textLines(char);
+    assert.ok(lines.length > 0 && Number.isFinite(width), char);
+    for (const line of lines) assert.ok(line.every(Number.isFinite) && line.length >= 4, char);
+  }
+});
+
+test('cues: a clean copy of what is valid, null for what is not', () => {
+  for (const bad of [
+    null,
+    undefined,
+    42,
+    '',
+    'not json',
+    '[]',
+    {},
+    { kind: 'pie' },
+    { kind: 'icon', name: 'constructor' },
+    { kind: 'icon', name: 'toString' },
+    { kind: 'amount', text: '   ' },
+    { kind: 'row', items: [{ icon: 'nope' }] },
+    { kind: 'bars', bars: [{ value: 0 }] },
+    { kind: 'bars', bars: [{ value: -5 }, { value: Infinity }, { value: 'x' }] },
+    { kind: 'line', values: [1] },
+    { kind: 'donut', parts: [] },
+    { kind: 'split', parts: [{ value: 0 }] },
+    { kind: 'meter', value: 5, max: 0 },
+    { kind: 'meter', value: NaN, max: 10 },
+    'x'.repeat(30000),
+  ])
+    assert.equal(readFigureSpec(bad), null, JSON.stringify(bad)?.slice(0, 60));
+
+  assert.deepEqual(readFigureSpec('{"kind":"amount","text":"CHF 300","icon":"health","x":1}'), {
+    kind: 'amount',
+    text: 'CHF 300',
+    icon: 'health',
+  });
+  // Texts are cut to length and cleaned of control characters; numbers count as texts.
+  const long = readFigureSpec({
+    kind: 'icon',
+    name: 'home',
+    amount: 300,
+    caption: 'a\u0000b‮' + 'c'.repeat(500),
+    alt: {},
+  });
+  assert.equal(long.amount, '300');
+  assert.equal(long.caption.length, LIMITS.caption);
+  assert.ok(long.caption.startsWith('abc'));
+  assert.equal('alt' in long, false);
+  // Lists are cut to length, faulty entries dropped, values limited.
+  const bars = readFigureSpec({
+    kind: 'bars',
+    bars: [...Array.from({ length: 20 }, (_, i) => ({ value: i + 1, emphasis: 'loud' })), 7],
+    highlight: 99,
+  });
+  assert.equal(bars.bars.length, LIMITS.bars);
+  assert.deepEqual(bars.bars[0], { value: 1 });
+  assert.equal('highlight' in bars, false);
+  assert.equal(readFigureSpec({ kind: 'meter', value: 900, max: 300 }).value, 300);
+  assert.equal(
+    readFigureSpec({ kind: 'line', values: Array.from({ length: 500 }, (_, i) => i) }).values
+      .length,
+    LIMITS.linePoints,
+  );
+  // A highlight keeps pointing at the same part when parts before it are dropped as empty.
+  assert.equal(figureFromCue({ kind: 'pie' }), null);
+});
+
+test('figures: every kind stays within its dots and its box', () => {
+  for (const cue of SAMPLE_CUES) {
+    const spec = readFigureSpec(cue);
+    assert.ok(spec, JSON.stringify(cue));
+    const figure = buildFigure(spec);
+    assert.ok(figure.dots.length > 0 && figure.dots.length <= FIGURE_BUDGET, cue.kind);
+    for (const dot of figure.dots) {
+      for (const value of [dot.x, dot.y, dot.r, dot.mass, dot.spread, dot.order])
+        assert.ok(Number.isFinite(value), cue.kind);
+      assert.ok(Math.hypot(dot.x, dot.y) < FIGURE_REACH * Math.SQRT2, cue.kind);
+      assert.ok(
+        Math.abs(dot.x) <= 1.62 && Math.abs(dot.y) <= 1.62,
+        `${cue.kind} ${dot.x} ${dot.y}`,
+      );
+      assert.ok(dot.mass > 0 && dot.spread > 0 && dot.order >= 0 && dot.order <= 1, cue.kind);
+      assert.ok([0, 1, 2].includes(dot.tone), cue.kind);
+    }
+    assert.equal(typeof figure.alt, 'string');
+  }
+  // A small budget is respected too.
+  assert.ok(buildFigure(readFigureSpec(SAMPLE_CUES[0]), 80).dots.length <= 80);
+});
+
+test('figures: every pictogram can be drawn, alone and in the longest row', () => {
+  for (const name of ICON_NAMES) {
+    const figure = buildFigure({ kind: 'icon', name });
+    assert.ok(figure.dots.length > 40 && figure.dots.length <= FIGURE_BUDGET, name);
+  }
+  const row = buildFigure({
+    kind: 'row',
+    arrows: true,
+    items: ['money', 'clinic', 'abroad', 'calendar'].map((icon) => ({ icon, label: icon })),
+  });
+  assert.ok(row.dots.length <= FIGURE_BUDGET);
+  assert.equal(row.labels.length, 4);
+});
+
+test('figures: the longest amount still fits', () => {
+  const figure = buildFigure({
+    kind: 'amount',
+    text: 'CHF 99’999.95'.slice(0, LIMITS.amount),
+    icon: 'money',
+  });
+  assert.ok(figure.dots.length <= FIGURE_BUDGET);
+  assert.ok(figure.dots.every((dot) => Math.abs(dot.x) <= 1.62));
+});
+
+test('figures: a split bar keeps its dots when only the emphasis changes', () => {
+  const parts = [{ value: 300 }, { value: 70 }, { value: 630 }];
+  const first = buildFigure({ kind: 'split', parts, highlight: 0 });
+  const second = buildFigure({ kind: 'split', parts, highlight: 1 });
+  assert.equal(first.dots.length, second.dots.length);
+  first.dots.forEach((dot, i) => {
+    assert.equal(dot.x, second.dots[i].x);
+    assert.equal(dot.y, second.dots[i].y);
+  });
+  assert.notDeepEqual(
+    first.dots.map((dot) => dot.tone),
+    second.dots.map((dot) => dot.tone),
+  );
+  // The smallest part is still there.
+  const tiny = buildFigure({ kind: 'split', parts: [{ value: 1 }, { value: 100000 }] });
+  assert.ok(tiny.dots.some((dot) => dot.x < -1.4));
+});
+
+test('figures: the description names what is shown', () => {
+  const figure = figureFromCue({
+    kind: 'bars',
+    bars: [
+      { value: 370, label: 'You', valueLabel: 'CHF 370' },
+      { value: 630, label: 'Insurer', valueLabel: 'CHF 630' },
+    ],
+    caption: 'Who pays',
+  });
+  assert.equal(figure.alt, 'Who pays, You CHF 370, Insurer CHF 630');
+  assert.equal(figureFromCue({ kind: 'icon', name: 'home', alt: 'A house' }).alt, 'A house');
+});
+
+test('examples: every story in every language is a valid cue as written', () => {
+  assert.ok(STORY_NAMES.length >= 6);
+  assert.equal(exampleStory('nope', 'de'), null);
+  assert.equal(exampleStory('constructor', 'de'), null);
+  for (const name of STORY_NAMES)
+    for (const locale of ['de', 'fr', 'it', 'en']) {
+      const steps = exampleStory(name, locale);
+      assert.ok(steps.length > 0);
+      for (const step of steps) {
+        assert.ok(step.seconds >= 2, `${name} ${locale}`);
+        // Nothing is cut, dropped or changed by the checks: the example is within all limits.
+        assert.deepEqual(readFigureSpec(step.cue), step.cue, `${name} ${locale}`);
+        assert.ok(step.cue.caption, `${name} ${locale}`);
+        buildFigure(step.cue);
+      }
+    }
+});
+
+test('gallery page lists exactly the pictograms and stories the library has', () => {
+  const page = readFileSync(join(root, 'site/figures/index.html'), 'utf8');
+  const icons = /const ICONS =\s*'([^']+)'/.exec(page)[1].split(' ');
+  assert.deepEqual(icons, ICON_NAMES);
+  const stories = /const STORIES = \{([^}]+)\}/.exec(page)[1];
+  assert.deepEqual(
+    [...stories.matchAll(/^\s*(\w+):/gm)].map((match) => match[1]),
+    STORY_NAMES,
+  );
+});
+
+test('fluid: evenly spread mass gives a solid shape of that area', () => {
+  const fluid = new Fluid(1.85, 3);
+  const ink = new Ink(0.08);
+  ink.rect(-1, -0.5, 2, 1);
+  for (const dot of ink.dots) fluid.add(0, dot.x, dot.y, dot.mass, dot.spread);
+  assert.equal(fluid.has(0), true);
+  assert.equal(fluid.has(1), false);
+  const ctx = recorder();
+  ctx.beginPath();
+  fluid.trace(0, ctx, 0, 0, 100);
+  fluid.trace(1, ctx, 0, 0, 100);
+  ctx.fill();
+  const area = ctx.fills[0].pieces.reduce((sum, piece) => sum + areaOf(piece), 0) / 10000;
+  assert.ok(Math.abs(area - 2) < 0.08, `area ${area}`);
+  // All pieces run the same way round, so that they fill as one shape without seams.
+  for (const piece of ctx.fills[0].pieces) {
+    let signed = 0;
+    for (let i = 0; i < piece.length; i += 2) {
+      const j = (i + 2) % piece.length;
+      signed += piece[i] * piece[j + 1] - piece[j] * piece[i + 1];
+    }
+    assert.ok(signed >= 0);
+  }
+  fluid.clear();
+  assert.equal(fluid.has(0), false);
+  // Mass outside the grid, or none at all, is simply ignored.
+  fluid.add(0, 50, 50, 1, 0.1);
+  fluid.add(0, 0, 0, 0, 0.1);
+  fluid.add(0, 0, 0, NaN, 0.1);
+  assert.equal(fluid.has(0), false);
+});
+
+/** Smallest clear space between any two drops that are showing. */
+function smallestGap(field) {
+  let smallest = Infinity;
+  for (let i = 0; i < field.count; i++) {
+    if (!(field.radius[i] > 0)) continue;
+    for (let j = i + 1; j < field.count; j++) {
+      if (!(field.radius[j] > 0)) continue;
+      const gap =
+        Math.hypot(field.x[i] - field.x[j], field.y[i] - field.y[j]) -
+        field.radius[i] -
+        field.radius[j];
+      if (gap < smallest) smallest = gap;
+    }
+  }
+  return smallest;
+}
+
+test('orb: turns into a figure and back, and drops never touch on the way', () => {
+  const field = new OrbField();
+  const plain = new OrbField();
+  const figure = figureFromCue(SAMPLE_CUES[1]);
+  field.update(10);
+  assert.equal(field.figure, null);
+  field.show(figure, 10);
+  assert.equal(field.figure, figure);
+  for (let time = 10; time <= 11.4; time += 0.05) {
+    field.update(time, Infinity, 0.6);
+    assert.ok(smallestGap(field) >= ORB_GAP - 1e-4, `gap at ${time}`);
+    for (let i = 0; i < field.count; i++) {
+      assert.ok(Number.isFinite(field.x[i]) && Number.isFinite(field.y[i]));
+      assert.ok(field.radius[i] >= 0 && field.radius[i] <= 0.0701 && field.mass[i] >= 0);
+    }
+  }
+  // Formed: the blobs with a place are part of the shape, the others rest, and the area is the figure's.
+  field.update(12);
+  let placed = 0,
+    mass = 0;
+  for (let i = 0; i < field.count; i++) {
+    assert.equal(field.radius[i], 0);
+    if (field.mass[i] > 0) placed++;
+    mass += field.mass[i];
+  }
+  assert.equal(placed, figure.dots.length);
+  const figureMass = figure.dots.reduce((sum, dot) => sum + dot.mass, 0);
+  assert.ok(Math.abs(mass - figureMass) < figureMass * 0.06);
+
+  // And back: afterwards it is exactly the orb it would have been anyway.
+  field.show(null, 14);
+  field.update(14.6, Infinity, 0.3);
+  assert.ok(smallestGap(field) >= ORB_GAP - 1e-4);
+  field.update(16, Infinity, 0.3);
+  plain.update(16, Infinity, 0.3);
+  assert.deepEqual(Array.from(field.x), Array.from(plain.x));
+  assert.deepEqual(Array.from(field.radius), Array.from(plain.radius));
+  assert.ok(field.mass.every((value) => value === 0) && field.tone.every((value) => value === 0));
+});
+
+test('orb: a figure with the same dots moves nothing, only the colours change', () => {
+  const field = new OrbField();
+  const parts = [{ value: 300 }, { value: 70 }, { value: 630 }];
+  const first = buildFigure({ kind: 'split', parts, highlight: 0 });
+  const second = buildFigure({ kind: 'split', parts, highlight: 1 });
+  field.update(5);
+  field.show(first, 5, 0);
+  field.update(5);
+  const before = { x: Array.from(field.x), y: Array.from(field.y), tone: Array.from(field.tone) };
+  field.show(second, 5, 0);
+  field.update(5);
+  assert.deepEqual(Array.from(field.x), before.x);
+  assert.deepEqual(Array.from(field.y), before.y);
+  assert.notDeepEqual(Array.from(field.tone), before.tone);
+});
+
+test('orb: a change can be cut short at any moment', () => {
+  const field = new OrbField({ dots: 200 });
+  const figures = SAMPLE_CUES.map((cue) => figureFromCue(cue));
+  let time = 3;
+  field.update(time, 0.4);
+  for (let round = 0; round < 40; round++) {
+    // A new figure, or the orb, long before the last change has finished.
+    field.show(round % 5 === 4 ? null : figures[round % figures.length], time);
+    for (let step = 0; step < 3; step++) {
+      time += 0.11;
+      field.update(time, Infinity, round % 2);
+      assert.ok(smallestGap(field) >= ORB_GAP - 1e-4, `gap in round ${round}`);
+      for (let i = 0; i < field.count; i++)
+        assert.ok(Number.isFinite(field.x[i] + field.y[i] + field.radius[i] + field.mass[i]));
+    }
+  }
+  // 200 blobs for a figure of more dots: thinned out, but the area stays.
+  const figure = figures[0];
+  field.show(figure, time, 0);
+  field.update(time);
+  const mass = field.mass.reduce((sum, value) => sum + value, 0);
+  const figureMass = figure.dots.reduce((sum, dot) => sum + dot.mass, 0);
+  assert.ok(Math.abs(mass - figureMass) < figureMass * 0.06);
+});
+
+test('orb: draws the plain orb in one colour and a figure in up to three', () => {
+  const field = new OrbField({ color: '#111111', accent: '#222222' });
+  const ctx = recorder();
+  field.draw(ctx, 200, 200, 100, 8);
+  assert.equal(ctx.fills.length, 1);
+  assert.equal(ctx.fills[0].color, '#111111');
+  assert.ok(ctx.fills[0].pieces.length > 100);
+
+  field.show(buildFigure({ kind: 'meter', value: 1, max: 4 }), 8, 0);
+  ctx.fills.length = 0;
+  field.draw(ctx, 200, 200, 100, 8);
+  assert.deepEqual(
+    ctx.fills.map((fill) => [fill.color, fill.alpha < 1]),
+    [
+      ['#111111', true],
+      ['#111111', false],
+      ['#222222', false],
+    ],
+  );
+  assert.ok(ctx.fills[0].pieces.length > 0 && ctx.fills[2].pieces.length > 0);
+  assert.equal(ctx.globalAlpha, 1);
+  // Nothing is drawn outside the canvas the component provides (1.7 radii from the centre).
+  for (const fill of ctx.fills)
+    for (const piece of fill.pieces)
+      for (let i = 0; i < piece.length; i += 2)
+        assert.ok(Math.abs(piece[i] - 200) <= 170 && Math.abs(piece[i + 1] - 200) <= 170);
+});
+
+test('welcome: captions and figure marks are in order and within the recording', () => {
+  assert.ok(WELCOME.seconds >= 30 && WELCOME.seconds <= 60, `${WELCOME.seconds} s`);
+  // The recording is there, and about as long as its timings say (40 kbit/s).
+  const bytes = readFileSync(join(root, 'projects/voicebot-element/src/app/speech/welcome.mp3'));
+  assert.ok(Math.abs(bytes.length / 5000 - WELCOME.seconds) < 1.5, `${bytes.length} bytes`);
+  for (const list of [WELCOME.cues, WELCOME.marks]) {
+    assert.ok(list.length > 0);
+    list.forEach((item, i) => {
+      assert.ok(item.at >= 0 && item.at < WELCOME.seconds);
+      if (i) assert.ok(item.at > list[i - 1].at);
+    });
+  }
+  // The captions are the spoken text, a few words at a time.
+  assert.equal(WELCOME.cues.map((cue) => cue.text).join(' '), WELCOME.text);
+  for (const cue of WELCOME.cues) assert.ok(cue.text.split(' ').length <= 3, cue.text);
+  assert.match(WELCOME.text, /Cassie/);
+  // It ends as the orb, before the last words are over.
+  assert.equal(WELCOME.marks.at(-1).figure, 'orb');
+});
+
+test('welcome: every mark has its figure, in every language', () => {
+  const marked = new Set(WELCOME.marks.map((mark) => mark.figure));
+  assert.deepEqual(
+    [...marked].filter((name) => name !== 'orb').sort(),
+    [...WELCOME_FIGURES].sort(),
+  );
+  assert.equal(welcomeFigure('orb', 'de'), null);
+  assert.equal(welcomeFigure(null, 'de'), null);
+  assert.equal(welcomeFigure('constructor', 'de'), null);
+  for (const locale of ['de', 'fr', 'it', 'en'])
+    for (const name of WELCOME_FIGURES) {
+      const cue = welcomeFigure(name, locale);
+      // Within all limits of the cue format: the checks change nothing.
+      assert.deepEqual(readFigureSpec(cue), cue, `${name} ${locale}`);
+      assert.ok(buildFigure(cue).dots.length <= FIGURE_BUDGET);
+    }
+  // The steps of the bill keep their dots: only colours and words change between them.
+  const steps = ['first', 'share', 'second', 'third'].map((name) =>
+    buildFigure(welcomeFigure(name, 'de')),
+  );
+  for (const step of steps.slice(1)) {
+    assert.equal(step.dots.length, steps[0].dots.length);
+    step.dots.forEach((dot, i) => {
+      assert.equal(dot.x, steps[0].dots[i].x);
+      assert.equal(dot.y, steps[0].dots[i].y);
+    });
+  }
+  // The example adds up: 300 + 10 % of 700 = 370, and 630 for the insurer.
+  const [you, insurer] = welcomeFigure('total', 'en').bars.map((bar) => bar.value);
+  assert.equal(you, 300 + (1000 - 300) / 10);
+  assert.equal(you + insurer, 1000);
+});
+
+test('welcome: what is shown at a moment of the recording', () => {
+  const line = {
+    lang: 'de',
+    text: 'a b c',
+    seconds: 3,
+    cues: [
+      { at: 0.5, text: 'a b' },
+      { at: 2, text: 'c' },
+    ],
+    marks: [
+      { at: 1, figure: 'bill' },
+      { at: 2.5, figure: 'orb' },
+    ],
+  };
+  assert.equal(cueAt(line, -1), null);
+  assert.equal(cueAt(line, 0.2), null);
+  assert.equal(cueAt(line, 0.5).text, 'a b');
+  assert.equal(cueAt(line, 3.5).text, 'c'); // lingers a moment after the last word
+  assert.equal(cueAt(line, 9), null);
+  assert.equal(cueAt(line, Infinity), null);
+  assert.equal(markAt(line, 0.9), null);
+  assert.equal(markAt(line, 1), 'bill');
+  assert.equal(markAt(line, 2.6), 'orb');
+  assert.equal(markAt(line, 3.1), null);
+  assert.equal(markAt(line, NaN), null);
+  assert.equal(markAt({ ...line, marks: undefined }, 1), null);
+});
+
+test('cues: an amount is written whole or not at all', () => {
+  // Too long, or with a sign the orb cannot write: a part of an amount is a different amount.
+  for (const text of ['CHF 123456789', '≤ CHF 300', 'CHF 300 🙂', 'a\u0000b'])
+    assert.equal(readFigureSpec({ kind: 'amount', text }), null, text);
+  assert.equal(readFigureSpec({ kind: 'icon', name: 'home', amount: 'CHF 123456789' }), null);
+  assert.deepEqual(readFigureSpec({ kind: 'icon', name: 'home', amount: '' }), {
+    kind: 'icon',
+    name: 'home',
+  });
+  assert.equal(readFigureSpec({ kind: 'amount', text: ' CHF 1’000.50 ' }).text, 'CHF 1’000.50');
+  assert.equal(readFigureSpec({ kind: 'amount', text: 'Prämie' }).text, 'Prämie');
+  // Other texts may be cut, and then say so.
+  const cut = readFigureSpec({ kind: 'icon', name: 'home', caption: 'CHF 1200 '.repeat(40) });
+  assert.equal(cut.caption.length <= LIMITS.caption, true);
+  assert.ok(cut.caption.endsWith('…'));
+  // However long the text that was sent, only its beginning is looked at.
+  const huge = readFigureSpec({ kind: 'icon', name: 'home', caption: 'x'.repeat(5_000_000) });
+  assert.equal(huge.caption.length, LIMITS.caption);
+});
+
+test('cues: what is pointed out stays the same entry when others are left out', () => {
+  const split = readFigureSpec({
+    kind: 'split',
+    parts: [{ value: 0 }, { value: 70, label: 'You' }, { value: 630, label: 'Insurer' }],
+    highlight: 1,
+  });
+  assert.equal(split.parts[split.highlight].label, 'You');
+  // The entry pointed at is gone: nothing is pointed out.
+  const gone = readFigureSpec({
+    kind: 'donut',
+    parts: [{ value: 0 }, { value: 70 }, { value: 630 }],
+    highlight: 0,
+  });
+  assert.equal('highlight' in gone, false);
+  const row = readFigureSpec({
+    kind: 'row',
+    items: [{ icon: 'nope' }, { icon: 'home' }, { icon: 'phone' }],
+    highlight: 2,
+  });
+  assert.equal(row.items[row.highlight].icon, 'phone');
+  const bars = readFigureSpec({
+    kind: 'bars',
+    bars: ['x', { value: 5 }, { value: 9 }],
+    highlight: 1,
+  });
+  assert.equal(bars.bars[bars.highlight].value, 5);
+});
+
+test('cues: numbers too large to draw are left out', () => {
+  assert.equal(readFigureSpec({ kind: 'line', values: [-1e308, 1e308] }), null);
+  const line = buildFigure(readFigureSpec({ kind: 'line', values: [-9e11, 0, 9e11] }));
+  assert.ok(line.dots.every((dot) => Number.isFinite(dot.x) && Number.isFinite(dot.y)));
+});
+
+test('figures: one without words is still described', () => {
+  assert.equal(figureFromCue({ kind: 'icon', name: 'home' }).alt, 'home');
+  assert.equal(figureFromCue({ kind: 'meter', value: 70, max: 700 }).alt, '70 / 700');
+  assert.equal(
+    figureFromCue({ kind: 'row', items: [{ icon: 'home' }, { icon: 'phone', label: 'Call' }] }).alt,
+    'home, Call',
+  );
+});
+
+test('orb: back from a figure at once, it is the whole orb again', () => {
+  // As with reduced motion: no flight, the new picture is simply there.
+  const field = new OrbField({ color: '#111111' });
+  const plain = new OrbField({ color: '#111111' });
+  field.show(buildFigure({ kind: 'meter', value: 1, max: 4 }), 8, 0);
+  field.settle();
+  field.update(8);
+  field.show(null, 8, 0);
+  field.settle();
+  assert.ok(field.tone.every((value) => value === 0) && field.mass.every((value) => value === 0));
+  const ctx = recorder(),
+    expected = recorder();
+  field.draw(ctx, 200, 200, 100, 8);
+  plain.draw(expected, 200, 200, 100, 8);
+  assert.equal(ctx.fills.length, 1);
+  assert.equal(ctx.fills[0].pieces.length, expected.fills[0].pieces.length);
+});
