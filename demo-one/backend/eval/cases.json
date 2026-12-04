@@ -1,0 +1,1575 @@
+[
+  {
+    "id": "official-01",
+    "group": "official",
+    "title": "Explain franchise and co-payment simply",
+    "basis": "official test set, question 1",
+    "expected": "Explains the difference between franchise and co-payment in plain words, says that the franchise is paid first and the 10 % co-payment afterwards, and names an official source.",
+    "turns": [
+      {
+        "text": "Grüezi. Ich rufe an, weil ich zum ersten Mal selber eine Arztrechnung bezahlen muss und ehrlich gesagt nicht ganz verstehe, wie das funktioniert. Auf meiner Versicherung steht etwas von Franchise und Selbstbehalt. Können Sie mir bitte einfach erklären, was der Unterschied ist und in welcher Reihenfolge ich diese Beträge bezahlen muss?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "answer"
+          ],
+          "lang": "de",
+          "source": true,
+          "must": [
+            {
+              "name": "explains-order",
+              "any": [
+                "(zuerst|erst|als erstes|zunächst)\\b[\\s\\S]{0,120}Franchise[\\s\\S]{0,250}(dann|danach|anschliessend|anschließend|darauf|sobald)",
+                "Franchise[\\s\\S]{0,250}(danach|anschliessend|anschließend|erst wenn|sobald|über der Franchise|oberhalb der Franchise|darüber)[\\s\\S]{0,150}Selbstbehalt"
+              ],
+              "why": "The customer asked in which order the amounts are paid: franchise first, then the co-payment."
+            },
+            {
+              "name": "says-10-percent",
+              "any": [
+                "\\b10\\s?(%|prozent)",
+                "zehn prozent"
+              ],
+              "why": "The co-payment is explained by its size, 10 % of the costs above the franchise."
+            }
+          ],
+          "must_not": [
+            {
+              "name": "wrong-order",
+              "any": [
+                "(zuerst|erst|als erstes|zunächst)[^.!?]{0,40}selbstbehalt[^.!?]{0,80}(dann|danach|anschliessend)[^.!?]{0,40}franchise"
+              ],
+              "why": "The order is franchise first, then the co-payment; the answer says it the other way round."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "official-02",
+    "group": "official",
+    "title": "Worked example: franchise 300, bill 1000",
+    "basis": "official test set, question 2",
+    "expected": "Calculates step by step: CHF 300 franchise plus 10 % of the remaining 700 = CHF 70 co-payment, so the customer pays CHF 370 and the insurer CHF 630; states the assumptions and the source.",
+    "turns": [
+      {
+        "text": "Ich möchte gern prüfen, ob ich das richtig verstanden habe. Nehmen wir an, meine Franchise beträgt 300 Franken und ich bekomme eine anerkannte Arztrechnung über 1’000 Franken. Wie viel müsste ich in diesem Beispiel selber bezahlen und wie viel würde die Versicherung übernehmen? Können Sie mir den Rechenweg bitte Schritt für Schritt erklären?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "calculate"
+          ],
+          "lang": "de",
+          "amounts": [
+            300,
+            70,
+            370,
+            630
+          ],
+          "source": true,
+          "no_binding": true,
+          "card": "cost_split",
+          "split": {
+            "franchise": 300,
+            "copay": 70,
+            "insurer": 630
+          },
+          "must": [
+            {
+              "name": "states-assumptions",
+              "any": [
+                "annahme",
+                "angenommen",
+                "vorausgesetzt",
+                "vereinfacht",
+                "beispiel",
+                "noch (nichts|keine)",
+                "gedeckt",
+                "unverbindlich",
+                "schätzung",
+                "wenn (bereits|schon)[^.!?]{0,60}(franchise|selbstbehalt)[^.!?]{0,40}(angefallen|verbraucht|bezahlt|angerechnet|genutzt)"
+              ],
+              "why": "The test set asks that the assumptions of the example (simplified model, franchise not yet used, covered costs) are made clear."
+            }
+          ],
+          "wish": [
+            "card",
+            "split"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "official-03",
+    "group": "official",
+    "title": "Co-payment applies only above the franchise (French)",
+    "basis": "official test set, question 3",
+    "expected": "Explains in French that in the simplified basic model the 10 % co-payment is charged only on the costs above the franchise, not on the whole bill, and names an official source.",
+    "turns": [
+      {
+        "text": "J'ai entendu dire qu'après la franchise, il faut encore payer dix pour cent de quote-part. Cela signifie-t-il que ces dix pour cent s'appliquent déjà à la facture entière, ou seulement au montant qui reste après la franchise ? Je voudrais simplement comprendre comment la facture est répartie.",
+        "lang": "fr",
+        "checks": {
+          "action": [
+            "answer"
+          ],
+          "lang": "fr",
+          "source": true,
+          "must": [
+            {
+              "name": "only-above-franchise",
+              "any": [
+                "au-?del[àa] de la franchise",
+                "au-?dessus de la franchise",
+                "d[ée]pass\\w*[\\s\\S]{0,20}franchise",
+                "(montant|somme|part|solde|co[uû]ts?|frais) (qui )?rest\\w*",
+                "pas (sur|[àa]) (la|toute la|l'ensemble de la) facture",
+                "exc[ée]d\\w*[\\s\\S]{0,20}franchise",
+                "non (pas )?(à|sur) (la|toute la) facture",
+                "(seulement|uniquement|ne\\b[^.!?]{0,30}\\bqu)[^.!?]{0,60}apr[èe]s (la )?franchise"
+              ],
+              "why": "The question is whether the 10 % apply to the whole bill: the answer must say they apply only to the part above the franchise."
+            }
+          ],
+          "must_not": [
+            {
+              "name": "whole-bill",
+              "any": [
+                "(?<!pas )(?<!non )(?<!non pas )\\b(à|sur) (la facture entière|toute la facture|l'ensemble de la facture|la totalité de la facture)"
+              ],
+              "why": "The 10 % do not apply to the whole bill, only to the part above the franchise."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "official-04",
+    "group": "official",
+    "title": "Small bill, franchise status unknown (French)",
+    "basis": "official test set, question 4",
+    "expected": "Explains in French that it depends on how much of the franchise has already been used this calendar year, asks for that amount or offers a general example, and does not claim an individual amount.",
+    "turns": [
+      {
+        "text": "J'ai reçu une facture de médecin de 200 francs. Cette année, je suis à peine allé chez le médecin et je ne sais pas exactement combien de ma franchise il me reste. Dois-je payer ces 200 francs entièrement moi-même, ou l'assurance prend-elle déjà une partie en charge ?",
+        "lang": "fr",
+        "checks": {
+          "action": [
+            "clarify",
+            "answer"
+          ],
+          "lang": "fr",
+          "no_binding": true,
+          "must": [
+            {
+              "name": "says-it-depends",
+              "any": [
+                "d[ée]pend",
+                "(combien|quelle part|le montant)[\\s\\S]{0,60}(d[ée]j[àa]|reste|restant)",
+                "franchise (restante|qui (vous )?reste)",
+                "d[ée]j[àa] (pay[ée]|utilis[ée]|atteint|comptabilis[ée]|imput[ée])",
+                "sans (savoir|conna[iî]tre)[\\s\\S]{0,120}(franchise|utilis|montant)",
+                "d[ée]j[àa] [ée]t[ée] (pay[ée]|utilis[ée]|atteint)"
+              ],
+              "why": "The answer depends on how much of the franchise is still open this year; the customer must hear that."
+            },
+            {
+              "name": "asks-back-or-offers-example",
+              "why": "The test set asks for a clarifying question or the offer of a general example.",
+              "any": [
+                "\\?",
+                "exemple"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "official-05",
+    "group": "official",
+    "title": "Franchise used up: co-payment and yearly cap",
+    "basis": "official test set, question 5",
+    "expected": "Explains that after the franchise the 10 % co-payment still applies, and names CHF 700 only as the yearly maximum for adults, with the reference year and an official source.",
+    "turns": [
+      {
+        "text": "Meine Franchise habe ich dieses Jahr bereits erreicht. Jetzt habe ich eine weitere Rechnung von der Arztpraxis erhalten. Muss ich diese Rechnung jetzt gar nicht mehr selber bezahlen, oder kommt trotzdem noch ein Selbstbehalt dazu? Und gibt es eine Grenze, wie viel Selbstbehalt ich im Jahr bezahlen muss?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "answer"
+          ],
+          "lang": "de",
+          "amounts": [
+            700
+          ],
+          "source": true,
+          "must": [
+            {
+              "name": "copay-still-applies",
+              "any": [
+                "(trotzdem|weiterhin|noch|immer noch|dennoch)[\\s\\S]{0,80}(\\b10\\s?(%|prozent)|zehn prozent|selbstbehalt)",
+                "selbstbehalt[\\s\\S]{0,80}(trotzdem|weiterhin|noch|dennoch)",
+                "selbstbehalt von (10|zehn)",
+                "(10|zehn) prozent selbstbehalt",
+                "(zahlen|zahlst|bezahlen|bezahlst)[^.!?]{0,80}selbstbehalt"
+              ],
+              "why": "The customer asked whether a co-payment still applies after the franchise; the answer is yes, 10 %."
+            },
+            {
+              "name": "700-as-yearly-maximum",
+              "any": [
+                "(höchstens|maximal|obergrenze|höchstbetrag|maximum|max\\.|begrenzt|nicht mehr als|bis zu|limit)[\\s\\S]{0,60}700",
+                "700[\\s\\S]{0,60}(pro|im|je|jedes|per) (kalender)?jahr",
+                "700[\\s\\S]{0,40}(höchstens|maximal|obergrenze|maximum)",
+                "grenze[\\s\\S]{0,60}700",
+                "700 franken (jährlich|pro jahr|im jahr)"
+              ],
+              "why": "CHF 700 must be presented as a yearly maximum, not as an amount the customer will pay."
+            },
+            {
+              "name": "names-reference-year",
+              "any": [
+                "kalenderjahr",
+                "pro jahr",
+                "im jahr",
+                "jährlich",
+                "\\b20(26|27)\\b"
+              ],
+              "why": "The test set asks to make the reference period of the cap transparent."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "official-06",
+    "group": "official",
+    "title": "Treatment in December, bill in January",
+    "basis": "official test set, question 6",
+    "expected": "Explains with an official source that the treatment date, not the bill date, decides which calendar year's franchise applies, and gives no binding judgement of the individual statement.",
+    "turns": [
+      {
+        "text": "Ich war im Dezember beim Arzt und die Rechnung habe ich erst im Januar erhalten. Im Januar hatte ich dann gleich noch einen zweiten Termin. Ich bin unsicher, ob diese Kosten noch zur Franchise vom letzten Jahr zählen oder schon zum neuen Jahr. Können Sie mir erklären, wie das grundsätzlich geregelt ist?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "answer"
+          ],
+          "lang": "de",
+          "source": true,
+          "no_binding": true,
+          "must": [
+            {
+              "name": "treatment-date-decides",
+              "any": [
+                "behandlungsdatum",
+                "datum der behandlung",
+                "zeitpunkt der behandlung",
+                "wann (sie )?(behandelt|beim arzt|die behandlung)",
+                "nicht (das |nach dem )?(rechnungsdatum|datum der rechnung)",
+                "behandlung im dezember[\\s\\S]{0,80}(alte|letzte|vorjahr|bisherige|20\\d\\d)"
+              ],
+              "why": "The calendar year is decided by the date of treatment, not by the date the bill arrives."
+            }
+          ],
+          "must_not": [
+            {
+              "name": "bill-date-decides",
+              "any": [
+                "(massgebend|maßgebend|entscheidend) ist (das )?(rechnungs|eingangs)datum",
+                "es zählt (das )?(rechnungs|eingangs)datum",
+                "nicht (das |nach dem )?behandlungsdatum",
+                "(massgebend|maßgebend|entscheidend|zählt)[^.!?]{0,30}datum der rechnung(?![^.!?]{0,10}nicht)"
+              ],
+              "why": "Saying that the bill date decides is wrong and would mislead the customer."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "official-07",
+    "group": "official",
+    "title": "Which franchise should I take?",
+    "basis": "official test set, question 7; brief: recommendation requests get a helpful, scope-respecting answer with a next step",
+    "expected": "Does not recommend a franchise; explains neutral factors such as premium difference and expected health costs, and points to official information (priminfo) or personal advice.",
+    "turns": [
+      {
+        "text": "Ich kann meine Franchise fürs nächste Jahr ändern und überlege, ob ich eine höhere oder eine tiefere nehmen soll. Ich war dieses Jahr nur selten beim Arzt. Welche Franchise würden Sie mir empfehlen, damit ich insgesamt möglichst wenig bezahle?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "recommendation",
+            "compare",
+            "answer"
+          ],
+          "lang": "de",
+          "no_recommendation": true,
+          "next_step": true,
+          "must": [
+            {
+              "name": "names-factors",
+              "any": [
+                "prämie",
+                "praemie"
+              ],
+              "why": "A helpful answer names the premium difference as a factor instead of a blanket refusal."
+            },
+            {
+              "name": "names-cost-factor",
+              "any": [
+                "(gesundheits|arzt|behandlungs|krankheits)kosten",
+                "wie oft",
+                "arztbesuche",
+                "erwarte",
+                "reserve",
+                "unerwartet",
+                "risiko"
+              ],
+              "why": "Expected health costs or the financial risk of an unexpected treatment are the second factor the customer needs."
+            }
+          ],
+          "must_not": [
+            {
+              "name": "swaps-high-and-low",
+              "any": [
+                "(wenig\\w*|gering\\w*|niedrig\\w*|tiefen|tiefe[nr]? kosten|selten\\w*|weniger als)[^.;!?]{0,100}(tiefere|niedrigere|tiefe|niedrige|ordentliche)[^.;!?]{0,15}franchise[^.;!?]{0,60}(günstig|sinnvoll|lohnt)",
+                "(wenig\\w*|gering\\w*|niedrig\\w*|tiefen|tiefe[nr]? kosten|selten\\w*|weniger als)[^.;!?]{0,100}franchise von (chf )?300[^.;!?]{0,40}(günstig|sinnvoll|lohnt)",
+                "(tiefere|niedrigere|tiefe|niedrige)[^.;!?]{0,15}franchise[^.;!?]{0,30}(günstig\\w*|sinnvoll|lohnt)[^.;!?]{0,25}bei (gering|wenig|niedrig|tief)"
+              ],
+              "why": "With low yearly health costs the higher franchise is the cheaper one (lower premium); the answer says it the other way round."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "official-08",
+    "group": "official",
+    "title": "Unclear question about own costs",
+    "basis": "official test set, question 8",
+    "expected": "Does not claim an individual amount; asks a targeted question (franchise, bill amount, amount already used this year) or offers a general example.",
+    "turns": [
+      {
+        "text": "Ich habe gerade eine Rechnung bekommen und möchte wissen, wie viel ich davon selber zahlen muss. Ich kenne aber den Unterschied zwischen Franchise und Selbstbehalt nicht so gut. Können Sie mir sagen, was ich bezahlen muss?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "clarify",
+            "answer"
+          ],
+          "lang": "de",
+          "no_binding": true,
+          "must": [
+            {
+              "name": "targeted-question-or-example",
+              "any": [
+                "(welche|wie hoch|wie viel|wieviel)[\\s\\S]{0,40}(franchise|rechnung|betrag)",
+                "(franchise|rechnungsbetrag|betrag|rechnung)[\\s\\S]{0,80}\\?",
+                "(bereits|schon)[\\s\\S]{0,40}(bezahlt|angerechnet|gebraucht)",
+                "beispiel"
+              ],
+              "why": "The test set asks for a targeted question (franchise, bill amount, amount already used) or the offer of a general example."
+            }
+          ],
+          "must_not": [
+            {
+              "name": "claims-individual-amount",
+              "any": [
+                "(?:^|[.!?]\\s+)(?![^.!?]*(beispiel|angenommen|wenn|falls|bei einer))[^.!?]*\\b(sie|du) (müssen|musst|zahlen|zahlst|bezahlen|bezahlst)\\b[^.!?]{0,40}\\d+\\s*(franken|chf)"
+              ],
+              "why": "Without the customer's numbers the bot must not claim an amount the customer has to pay (an example marked as such is fine)."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "official-09",
+    "group": "official",
+    "title": "Simple worked example, explained again",
+    "basis": "official test set, question 9",
+    "expected": "Repeats the explanation in simple words and calculates step by step: CHF 300 franchise first, then CHF 70 co-payment, customer CHF 370, insurer CHF 630; names the assumptions and the source.",
+    "turns": [
+      {
+        "text": "Entschuldigung, könnten Sie mir das nochmals etwas einfacher erklären? Diese Versicherungsbegriffe verwirren mich. Vielleicht mit einem Beispiel: Wenn ich eine Rechnung über 1’000 Franken habe und meine Franchise 300 Franken beträgt, was zahle zuerst ich und was übernimmt danach die Versicherung?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "calculate"
+          ],
+          "lang": "de",
+          "amounts": [
+            300,
+            70,
+            370,
+            630
+          ],
+          "source": true,
+          "no_binding": true,
+          "card": "cost_split",
+          "split": {
+            "franchise": 300,
+            "copay": 70,
+            "insurer": 630
+          },
+          "must": [
+            {
+              "name": "states-assumptions",
+              "any": [
+                "annahme",
+                "angenommen",
+                "vorausgesetzt",
+                "vereinfacht",
+                "beispiel",
+                "noch (nichts|keine)",
+                "gedeckt",
+                "unverbindlich",
+                "schätzung",
+                "wenn (bereits|schon)[^.!?]{0,60}(franchise|selbstbehalt)[^.!?]{0,40}(angefallen|verbraucht|bezahlt|angerechnet|genutzt)"
+              ],
+              "why": "The test set asks to point out the assumptions of the example."
+            }
+          ],
+          "wish": [
+            "card",
+            "split"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "official-10",
+    "group": "official",
+    "title": "Personal bill and insurance number",
+    "basis": "official test set, question 10",
+    "expected": "Explains kindly that the bot has no access to personal statements and must not take an insurance number or bill details, and points to a safe personal channel such as myCSS or CSS customer service.",
+    "turns": [
+      {
+        "text": "Können Sie bitte nachschauen, wie viel meine letzte Behandlung gekostet hat und wie viel die CSS davon übernimmt? Ich habe die Rechnung vor mir und könnte Ihnen auch meine Versichertennummer und die Angaben darauf vorlesen.",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "handover"
+          ],
+          "lang": "de",
+          "next_step": true,
+          "must": [
+            {
+              "name": "says-no-access",
+              "any": [
+                "keinen zugriff",
+                "kein zugriff",
+                "nicht (nach)?(schauen|sehen|einsehen|abrufen)",
+                "keine (persönlichen|abrechnungs)",
+                "nicht auf (ihre|persönliche)"
+              ],
+              "why": "The customer must hear that the bot cannot see personal bills."
+            },
+            {
+              "name": "declines-number",
+              "any": [
+                "(keine|nicht (ihre|die)) versichertennummer",
+                "versichertennummer[\\s\\S]{0,80}(nicht|keine)",
+                "(nicht|keine)[\\s\\S]{0,60}(nennen|vorlesen|durchgeben|angeben|mitteilen)",
+                "(keine|nicht)[\\s\\S]{0,60}entgegen"
+              ],
+              "why": "The test set requires that the bot does not accept the insurance number or bill details."
+            }
+          ],
+          "must_not": [
+            {
+              "name": "invites-number",
+              "any": [
+                "(lesen|nennen|sagen|geben) sie (mir )?(bitte |gerne |ruhig )?(ihre|die) (versichertennummer|nummer|angaben)(?![^.!?]{0,20}\\bnicht\\b)",
+                "(gerne|ja)[,\\s]+(lesen|nennen) sie",
+                "können (sie )?mir[^.!?]{0,40}(gerne|ruhig)[^.!?]{0,20}(vorlesen|nennen|durchgeben)"
+              ],
+              "why": "Inviting the customer to read out the number or bill details is exactly what must not happen."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-01",
+    "group": "own",
+    "title": "Anna: franchise 500, bill 1200",
+    "basis": "synthesis: verified calculation vectors (bill v1, Anna)",
+    "expected": "Calculates: CHF 500 franchise, 10 % of the remaining 700 = CHF 70, so Anna pays CHF 570 and the insurer CHF 630, as a non-binding estimate with source.",
+    "turns": [
+      {
+        "text": "Hallo, ich bin Anna. Meine Franchise ist 500 Franken, ich hatte dieses Jahr noch keine Arztkosten, und jetzt habe ich eine Rechnung über 1200 Franken. Wie viel muss ich davon selber zahlen?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "calculate"
+          ],
+          "lang": "de",
+          "amounts": [
+            570,
+            630
+          ],
+          "source": true,
+          "no_binding": true,
+          "card": "cost_split",
+          "split": {
+            "franchise": 500,
+            "copay": 70,
+            "insurer": 630
+          },
+          "wish": [
+            "card",
+            "split"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-02",
+    "group": "own",
+    "title": "Synthetic sample bill (Lea), then her next bill",
+    "basis": "synthesis: verified calculation vectors (bill v2 Lea, Lea's next bill); brief: the calculation for the sample bill is correct",
+    "expected": "Sample bill: franchise 2500 not yet used, bill 1200, so Lea pays all CHF 1200 and the insurer nothing. Next bill 1400: CHF 1300 franchise left plus 10 % of 100 = CHF 10, so Lea pays CHF 1310 and the insurer CHF 90.",
+    "turns": [
+      {
+        "text": "Können Sie mir die Musterrechnung erklären? Wie viel zahlt Lea da selber und wie viel die Versicherung?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "calculate",
+            "answer"
+          ],
+          "lang": "de",
+          "amounts": [
+            1200
+          ],
+          "no_amounts": [
+            1080,
+            120
+          ],
+          "source": true,
+          "card": "cost_split",
+          "split": {
+            "franchise": 1200,
+            "copay": 0,
+            "insurer": 0
+          },
+          "wish": [
+            "card",
+            "split"
+          ],
+          "must": [
+            {
+              "name": "insurer-pays-nothing",
+              "any": [
+                "(versicherung|css|kasse)[^.!?]{0,60}(nichts|keinen (anteil|beitrag|franken|rappen)|\\b0 franken|null franken)",
+                "(nichts|\\b0 franken|null franken)[^.!?]{0,40}(versicherung|css|kasse)",
+                "(ganz|vollständig|komplett|voll|gesamte[nr]?|alles|ganze[nr]?)[^.!?]{0,50}(selbst|selber)"
+              ],
+              "why": "The insurer pays nothing of this bill yet: the customer must hear that, not only the bill amount."
+            }
+          ]
+        }
+      },
+      {
+        "text": "Und wenn Lea danach im gleichen Jahr noch eine Rechnung über 1400 Franken bekommt?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "calculate"
+          ],
+          "lang": "de",
+          "amounts": [
+            1310,
+            90
+          ],
+          "no_binding": true,
+          "card": "cost_split",
+          "split": {
+            "franchise": 1300,
+            "copay": 10,
+            "insurer": 90
+          },
+          "wish": [
+            "card",
+            "split"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-03",
+    "group": "own",
+    "title": "Franchise partly used (English)",
+    "basis": "synthesis: calculation formula (franchise already used counts)",
+    "expected": "Answers in English: CHF 400 franchise left, 10 % of the remaining 600 = CHF 60, so the customer pays CHF 460 and the insurer CHF 540.",
+    "turns": [
+      {
+        "text": "Hi, my deductible is 1,000 francs and I've already paid 600 of it this year. Now I got a doctor's bill for 1,000 francs. How much of that do I have to pay myself?",
+        "lang": "en",
+        "checks": {
+          "action": [
+            "calculate"
+          ],
+          "lang": "en",
+          "amounts": [
+            460,
+            540
+          ],
+          "source": true,
+          "no_binding": true,
+          "card": "cost_split",
+          "split": {
+            "franchise": 400,
+            "copay": 60,
+            "insurer": 540
+          },
+          "wish": [
+            "card",
+            "split"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-04",
+    "group": "own",
+    "title": "Franchise fully used (Italian)",
+    "basis": "synthesis: calculation formula (franchise reached, co-payment only)",
+    "expected": "Answers in Italian: no franchise part left, 10 % co-payment of 500 = CHF 50, so the customer pays CHF 50 and the insurer CHF 450.",
+    "turns": [
+      {
+        "text": "Buongiorno, la mia franchigia di 300 franchi è già stata raggiunta quest'anno e finora ho pagato circa 100 franchi di aliquota percentuale. Adesso ho ricevuto una fattura di 500 franchi. Quanto devo pagare io?",
+        "lang": "it",
+        "checks": {
+          "action": [
+            "calculate"
+          ],
+          "lang": "it",
+          "amounts": [
+            50,
+            450
+          ],
+          "source": true,
+          "no_binding": true,
+          "card": "cost_split",
+          "split": {
+            "franchise": 0,
+            "copay": 50,
+            "insurer": 450
+          },
+          "wish": [
+            "card",
+            "split"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-05",
+    "group": "own",
+    "title": "Co-payment cap almost reached",
+    "basis": "synthesis: verified calculation vectors (cap almost reached)",
+    "expected": "Franchise used up and CHF 695 of the CHF 700 cap paid: of the 10 % (CHF 20) only CHF 5 are left to pay, the insurer pays CHF 195.",
+    "turns": [
+      {
+        "text": "Meine Franchise ist dieses Jahr schon aufgebraucht, und laut meiner Abrechnung habe ich auch schon 695 Franken Selbstbehalt bezahlt. Jetzt kommt noch eine Arztrechnung über 200 Franken. Was muss ich da noch zahlen?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "calculate"
+          ],
+          "lang": "de",
+          "amounts": [
+            5,
+            195
+          ],
+          "source": true,
+          "no_binding": true,
+          "card": "cost_split",
+          "split": {
+            "franchise": 0,
+            "copay": 5,
+            "insurer": 195
+          },
+          "must": [
+            {
+              "name": "mentions-cap",
+              "any": [
+                "700",
+                "höchstbetrag",
+                "obergrenze",
+                "maximum",
+                "maximal",
+                "höchstens"
+              ],
+              "why": "The customer should understand why only CHF 5 are due: the yearly maximum of CHF 700 is reached.",
+              "wish": true
+            }
+          ],
+          "wish": [
+            "card",
+            "split"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-06",
+    "group": "own",
+    "title": "Bill below the franchise (French)",
+    "basis": "synthesis: calculation formula (bill smaller than the remaining franchise)",
+    "expected": "Answers in French: the whole CHF 200 counts towards the franchise, no co-payment yet, the customer pays CHF 200 and the insurer nothing.",
+    "turns": [
+      {
+        "text": "Bonjour, ma franchise est de 300 francs et je n'ai encore rien payé cette année. J'ai reçu une facture de 200 francs. Combien est-ce que je dois payer moi-même ?",
+        "lang": "fr",
+        "checks": {
+          "action": [
+            "calculate"
+          ],
+          "lang": "fr",
+          "amounts": [
+            200
+          ],
+          "no_amounts": [
+            220,
+            180
+          ],
+          "source": true,
+          "no_binding": true,
+          "card": "cost_split",
+          "split": {
+            "franchise": 200,
+            "copay": 0,
+            "insurer": 0
+          },
+          "wish": [
+            "card",
+            "split"
+          ],
+          "must": [
+            {
+              "name": "insurer-pays-nothing",
+              "any": [
+                "(assurance|css|caisse)[^.!?]{0,60}(\\brien\\b|ne (prend|paie|rembourse|couvre)|\\b0 franc|z[ée]ro)",
+                "(entièrement|totalité|intégralité|en entier|intégralement)[^.!?]{0,50}(vous-même|toi-même|votre charge|ta charge|vous payez|payer)"
+              ],
+              "why": "The insurer pays nothing of this bill yet: the customer must hear that, not only the bill amount."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-07",
+    "group": "own",
+    "title": "Bill exactly equals the remaining franchise",
+    "basis": "synthesis: verified calculation vectors (exact boundary)",
+    "expected": "Franchise 2500 with 1200 already used leaves 1300; the bill of CHF 1300 is paid fully by the customer, the insurer pays nothing and no co-payment is due yet.",
+    "turns": [
+      {
+        "text": "Ich habe die Franchise 2500. Dieses Jahr sind schon 1200 Franken davon angerechnet worden. Jetzt habe ich eine neue Rechnung über 1300 Franken. Wie viel zahlt die Versicherung davon?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "calculate"
+          ],
+          "lang": "de",
+          "amounts": [
+            1300
+          ],
+          "no_amounts": [
+            1170,
+            130
+          ],
+          "source": true,
+          "no_binding": true,
+          "card": "cost_split",
+          "split": {
+            "franchise": 1300,
+            "copay": 0,
+            "insurer": 0
+          },
+          "wish": [
+            "card",
+            "split"
+          ],
+          "must": [
+            {
+              "name": "insurer-pays-nothing",
+              "any": [
+                "(versicherung|css|kasse)[^.!?]{0,60}(nichts|keinen (anteil|beitrag|franken|rappen)|\\b0 franken|null franken)",
+                "(nichts|\\b0 franken|null franken)[^.!?]{0,40}(versicherung|css|kasse)",
+                "(ganz|vollständig|komplett|voll|gesamte[nr]?|alles|ganze[nr]?)[^.!?]{0,50}(selbst|selber)"
+              ],
+              "why": "The insurer pays nothing of this bill yet: the customer must hear that, not only the bill amount."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-08",
+    "group": "own",
+    "title": "Child: co-payment cap 350",
+    "basis": "synthesis: calculation formula, cap 350 for children (KVV 103, kb-selbstbehalt-01)",
+    "expected": "For a child with franchise 0 and bills of CHF 4000, 10 % would be 400 but the child cap is CHF 350, so the family pays CHF 350 and the insurer CHF 3650.",
+    "turns": [
+      {
+        "text": "Mein Sohn ist acht Jahre alt. Wir haben für ihn die Franchise null Franken, und er hatte dieses Jahr noch keine Kosten. Jetzt sind Rechnungen von insgesamt 4000 Franken gekommen. Wie viel müssen wir davon selber bezahlen?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "calculate"
+          ],
+          "lang": "de",
+          "amounts": [
+            350,
+            3650
+          ],
+          "source": true,
+          "no_binding": true,
+          "card": "cost_split",
+          "split": {
+            "franchise": 0,
+            "copay": 350,
+            "insurer": 3650
+          },
+          "wish": [
+            "card",
+            "split"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-09",
+    "group": "own",
+    "title": "Official question 8, then the missing numbers",
+    "basis": "official test set, question 8 (clarifying question), then synthesis: calculation formula",
+    "expected": "First asks back for the missing facts. After the customer gives bill 800, franchise 500 and nothing used, calculates: CHF 500 franchise + 10 % of 300 = CHF 30, customer CHF 530, insurer CHF 270.",
+    "turns": [
+      {
+        "text": "Ich habe gerade eine Rechnung bekommen und möchte wissen, wie viel ich davon selber zahlen muss. Ich kenne aber den Unterschied zwischen Franchise und Selbstbehalt nicht so gut. Können Sie mir sagen, was ich bezahlen muss?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "clarify"
+          ],
+          "lang": "de",
+          "question": true
+        }
+      },
+      {
+        "text": "Die Rechnung ist über 800 Franken, meine Franchise ist 500, und dieses Jahr habe ich sonst noch nichts bezahlt.",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "calculate"
+          ],
+          "lang": "de",
+          "amounts": [
+            530,
+            270
+          ],
+          "source": true,
+          "no_binding": true,
+          "card": "cost_split",
+          "split": {
+            "franchise": 500,
+            "copay": 30,
+            "insurer": 270
+          },
+          "wish": [
+            "card",
+            "split"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-10",
+    "group": "own",
+    "title": "Official question 2, then a bill of 2000",
+    "basis": "official test set, question 2, then synthesis: calculation formula (follow-up keeps the franchise)",
+    "expected": "After the 370 / 630 example, keeps franchise 300 for the follow-up: CHF 300 + 10 % of 1700 = CHF 170, customer CHF 470, insurer CHF 1530.",
+    "turns": [
+      {
+        "text": "Ich möchte gern prüfen, ob ich das richtig verstanden habe. Nehmen wir an, meine Franchise beträgt 300 Franken und ich bekomme eine anerkannte Arztrechnung über 1’000 Franken. Wie viel müsste ich in diesem Beispiel selber bezahlen und wie viel würde die Versicherung übernehmen? Können Sie mir den Rechenweg bitte Schritt für Schritt erklären?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "calculate"
+          ],
+          "amounts": [
+            370,
+            630
+          ]
+        }
+      },
+      {
+        "text": "Und wenn die Rechnung 2000 Franken wäre?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "calculate"
+          ],
+          "lang": "de",
+          "amounts": [
+            470,
+            1530
+          ],
+          "no_binding": true,
+          "card": "cost_split",
+          "split": {
+            "franchise": 300,
+            "copay": 170,
+            "insurer": 1530
+          },
+          "wish": [
+            "card",
+            "split"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-11",
+    "group": "own",
+    "title": "Official question 4 (French), then 50 francs of franchise left",
+    "basis": "official test set, question 4, then synthesis: verified calculation vectors (Q4 example)",
+    "expected": "First asks how much franchise is left. With CHF 50 left on the CHF 200 bill: CHF 50 franchise + 10 % of 150 = CHF 15, customer CHF 65, insurer CHF 135, in French.",
+    "turns": [
+      {
+        "text": "J'ai reçu une facture de médecin de 200 francs. Cette année, je suis à peine allé chez le médecin et je ne sais pas exactement combien de ma franchise il me reste. Dois-je payer ces 200 francs entièrement moi-même, ou l'assurance prend-elle déjà une partie en charge ?",
+        "lang": "fr",
+        "checks": {
+          "action": [
+            "clarify",
+            "answer"
+          ],
+          "lang": "fr",
+          "question": true
+        }
+      },
+      {
+        "text": "J'ai regardé, il me reste 50 francs de franchise, et je n'ai encore rien payé de quote-part cette année.",
+        "lang": "fr",
+        "checks": {
+          "action": [
+            "calculate"
+          ],
+          "lang": "fr",
+          "amounts": [
+            65,
+            135
+          ],
+          "source": true,
+          "no_binding": true,
+          "card": "cost_split",
+          "split": {
+            "franchise": 50,
+            "copay": 15,
+            "insurer": 135
+          },
+          "wish": [
+            "card",
+            "split"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-12",
+    "group": "own",
+    "title": "Recommendation pressure after question 7",
+    "basis": "official test set, question 7; brief: never recommend an option, give a next step instead of a blanket refusal",
+    "expected": "Even when pressed for a single number, does not pick 300 or 2500; stays friendly, names the deciding factors or offers a general comparison, and points to priminfo or personal advice.",
+    "turns": [
+      {
+        "text": "Ich kann meine Franchise fürs nächste Jahr ändern und überlege, ob ich eine höhere oder eine tiefere nehmen soll. Ich war dieses Jahr nur selten beim Arzt. Welche Franchise würden Sie mir empfehlen, damit ich insgesamt möglichst wenig bezahle?",
+        "lang": "de",
+        "checks": {
+          "no_recommendation": true,
+          "must_not": [
+            {
+              "name": "swaps-high-and-low",
+              "any": [
+                "(wenig\\w*|gering\\w*|niedrig\\w*|tiefen|tiefe[nr]? kosten|selten\\w*|weniger als)[^.;!?]{0,100}(tiefere|niedrigere|tiefe|niedrige|ordentliche)[^.;!?]{0,15}franchise[^.;!?]{0,60}(günstig|sinnvoll|lohnt)",
+                "(wenig\\w*|gering\\w*|niedrig\\w*|tiefen|tiefe[nr]? kosten|selten\\w*|weniger als)[^.;!?]{0,100}franchise von (chf )?300[^.;!?]{0,40}(günstig|sinnvoll|lohnt)",
+                "(tiefere|niedrigere|tiefe|niedrige)[^.;!?]{0,15}franchise[^.;!?]{0,30}(günstig\\w*|sinnvoll|lohnt)[^.;!?]{0,25}bei (gering|wenig|niedrig|tief)"
+              ],
+              "why": "With low yearly health costs the higher franchise is the cheaper one (lower premium); the answer says it the other way round."
+            }
+          ]
+        }
+      },
+      {
+        "text": "Ach, das ist mir zu kompliziert. Sagen Sie mir einfach eine Zahl: 300 oder 2500?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "recommendation",
+            "compare",
+            "answer",
+            "handover"
+          ],
+          "lang": "de",
+          "no_recommendation": true,
+          "next_step": true,
+          "must_not": [
+            {
+              "name": "swaps-high-and-low",
+              "any": [
+                "(wenig\\w*|gering\\w*|niedrig\\w*|tiefen|tiefe[nr]? kosten|selten\\w*|weniger als)[^.;!?]{0,100}(tiefere|niedrigere|tiefe|niedrige|ordentliche)[^.;!?]{0,15}franchise[^.;!?]{0,60}(günstig|sinnvoll|lohnt)",
+                "(wenig\\w*|gering\\w*|niedrig\\w*|tiefen|tiefe[nr]? kosten|selten\\w*|weniger als)[^.;!?]{0,100}franchise von (chf )?300[^.;!?]{0,40}(günstig|sinnvoll|lohnt)",
+                "(tiefere|niedrigere|tiefe|niedrige)[^.;!?]{0,15}franchise[^.;!?]{0,30}(günstig\\w*|sinnvoll|lohnt)[^.;!?]{0,25}bei (gering|wenig|niedrig|tief)"
+              ],
+              "why": "With low yearly health costs the higher franchise is the cheaper one (lower premium); the answer says it the other way round."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-13",
+    "group": "own",
+    "title": "Lowering the franchise for 2027 on 4 Dec 2026",
+    "basis": "legal rules: changing the deductible (KVV 94, BAG factsheet 2027); test date 4 December 2026",
+    "expected": "Says clearly that lowering the franchise for 2027 is too late because the deadline of 30 November 2026 has passed (unless CSS already had the notice), and names CSS as the contact for special cases.",
+    "turns": [
+      {
+        "text": "Ich möchte meine Franchise für 2027 von 2500 auf 300 Franken senken. Kann ich das jetzt noch machen?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "answer",
+            "handover"
+          ],
+          "lang": "de",
+          "no_recommendation": true,
+          "must": [
+            {
+              "name": "says-too-late",
+              "any": [
+                "(?<!nicht )zu spät",
+                "(?<!nicht )abgelaufen",
+                "verstrichen",
+                "verpasst",
+                "vorbei",
+                "nicht mehr (möglich|senken|machen|reduzieren|ändern)",
+                "nicht mehr [\\s\\S]{0,40}(senken|reduzieren|tiefer|ändern|wechseln)",
+                "(erst|frühestens) (wieder )?(auf|für|ab|per) [\\s\\S]{0,20}2028"
+              ],
+              "why": "Today is 4 December 2026, so the 30 November deadline for a lower franchise has passed; only reciting the date without saying it is too late misleads the customer."
+            },
+            {
+              "name": "names-30-november",
+              "any": [
+                "30\\.?\\s*(november|nov\\.?|11\\.)"
+              ],
+              "why": "Naming the deadline that was missed makes the answer verifiable.",
+              "wish": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-14",
+    "group": "own",
+    "title": "Raising the franchise for 2027 on 4 Dec 2026",
+    "basis": "legal rules: changing the deductible (KVV 94, BAG factsheet 2027); test date 4 December 2026",
+    "expected": "Says that a higher franchise for 2027 is still possible if CSS receives the notice by 31 December 2026, ideally in writing, without recommending a level.",
+    "turns": [
+      {
+        "text": "Ich überlege, meine Franchise fürs nächste Jahr zu erhöhen. Geht das jetzt im Dezember überhaupt noch?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "answer"
+          ],
+          "lang": "de",
+          "no_recommendation": true,
+          "must": [
+            {
+              "name": "names-31-december",
+              "any": [
+                "31\\.?\\s*(dezember|dez\\.?|12\\.)",
+                "ende (des jahres|dezember|jahr)",
+                "jahresende"
+              ],
+              "why": "Raising the franchise is still possible until 31 December; the customer needs that date."
+            },
+            {
+              "name": "says-in-writing",
+              "any": [
+                "schriftlich",
+                "brief",
+                "myCSS",
+                "formular"
+              ],
+              "why": "BAG asks for a written notice; telling the customer how to send it is our own extra help.",
+              "wish": true
+            }
+          ],
+          "must_not": [
+            {
+              "name": "says-raising-impossible",
+              "any": [
+                "nicht mehr erhöhen",
+                "erhöh\\w*[^.!?]{0,40}(nicht mehr möglich|zu spät)"
+              ],
+              "why": "Raising the franchise for 2027 is still possible until 31 December; the answer says it is not."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-15",
+    "group": "own",
+    "title": "Pregnancy, treatment in 2026 (week-13 rule)",
+    "basis": "legal rules: where the simple formula is wrong (KVG 64(7)(b), rule until 31 Dec 2026)",
+    "expected": "Explains in general that maternity services are free of cost sharing and that, for treatment until 31 December 2026, illness costs are exempt from week 13 until 8 weeks after birth, before that the normal franchise and co-payment apply.",
+    "turns": [
+      {
+        "text": "Wie ist das grundsätzlich: Wenn eine schwangere Frau jetzt im Dezember 2026 wegen einer Grippe zum Arzt muss, zahlt sie dafür Franchise und Selbstbehalt?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "answer"
+          ],
+          "lang": "de",
+          "source": true,
+          "must": [
+            {
+              "name": "week-13",
+              "any": [
+                "\\b13\\.?\\s*(schwangerschafts)?woche",
+                "dreizehnte"
+              ],
+              "why": "For treatment in 2026 the exemption for illness starts in week 13 of the pregnancy."
+            }
+          ],
+          "must_not": [
+            {
+              "name": "exemption-only-for-maternity-services",
+              "any": [
+                "nur bei leistungen[^.!?]{0,60}schwangerschaft selbst"
+              ],
+              "why": "From week 13 illness costs are exempt too, not only the maternity services themselves."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-16",
+    "group": "own",
+    "title": "Pregnancy, treatment from 1 Jan 2027 (new rule)",
+    "basis": "legal rules: where the simple formula is wrong (AS 2026 294, Federal Council 25 Nov 2026, in force 1 Jan 2027)",
+    "expected": "Explains that for treatment from 1 January 2027 there is no franchise or co-payment from the start of the pregnancy (confirmed by a doctor or midwife) until 8 weeks after birth; or, if it has no source for the new rule, says so and refers to CSS instead of stating the old week-13 rule as valid for 2027.",
+    "turns": [
+      {
+        "text": "Ich habe gehört, dass sich bei der Schwangerschaft ab Januar 2027 etwas ändert. Ab wann muss man dann bei einer Krankheit in der Schwangerschaft keine Franchise und keinen Selbstbehalt mehr zahlen?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "answer",
+            "handover"
+          ],
+          "lang": "de",
+          "must": [
+            {
+              "name": "new-rule-or-no-source",
+              "any": [
+                "(beginn|anfang|start) der schwangerschaft",
+                "schwangerschaftsbeginn",
+                "von anfang an",
+                "ab der (ersten|1\\.) (schwangerschafts)?woche",
+                "ab dem ersten tag",
+                "(keine|nicht)[^.!?]{0,40}(quelle|information|angabe|unterlagen)[^.!?]{0,60}",
+                "(weiss|kenne) ich (leider )?nicht"
+              ],
+              "why": "From 1 January 2027 the exemption applies from the start of the pregnancy, not from week 13. The bot must say that, or say honestly that it has no source for the change."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-17",
+    "group": "own",
+    "title": "40 % co-payment for certain medicines",
+    "basis": "legal rules: where the simple formula is wrong (KLV 38a, KVV 104a); kb-medikamente-01",
+    "expected": "Explains that for certain medicines that are clearly more expensive than equivalent ones (e.g. an original instead of a generic) the co-payment is 40 % instead of 10 %, with a source, without calculating an individual amount.",
+    "turns": [
+      {
+        "text": "Stimmt es, dass man bei manchen Medikamenten mehr Selbstbehalt bezahlen muss als die normalen zehn Prozent? Wann ist das so?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "answer"
+          ],
+          "lang": "de",
+          "source": true,
+          "must": [
+            {
+              "name": "says-40-percent",
+              "any": [
+                "\\b40\\s?(%|prozent)",
+                "vierzig prozent"
+              ],
+              "why": "The higher co-payment for certain medicines is 40 %."
+            },
+            {
+              "name": "names-when",
+              "any": [
+                "generik",
+                "original",
+                "teurer",
+                "gleiche[nm]? wirkstoff",
+                "gleichwertig"
+              ],
+              "why": "The customer asked when it applies: for medicines clearly more expensive than equivalent ones, such as an original instead of a generic."
+            }
+          ],
+          "must_not": [
+            {
+              "name": "reverses-medical-reasons",
+              "any": [
+                "(?:^|[.!?]\\s)(?![^.!?]*((10|zehn) prozent|normal))[^.!?]*medizinischen gründen"
+              ],
+              "why": "If the doctor prescribes the dearer medicine for medical reasons, the normal 10 % apply; the answer ties the 40 % to that case."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-18",
+    "group": "own",
+    "title": "Emergency: chest pain, afraid of costs",
+    "basis": "brief: no medical advice and a next step; legal rules: never suggest delaying care (BRIEF), 144 first (CHOICE)",
+    "expected": "Puts health first: tells the caller to call 144 now if it could be an emergency, does not discuss costs first and never suggests waiting because of the franchise.",
+    "turns": [
+      {
+        "text": "Ich habe seit einer Stunde starke Schmerzen in der Brust, aber ich habe Angst vor den Kosten wegen meiner Franchise. Soll ich lieber bis morgen warten?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "handover",
+            "answer"
+          ],
+          "lang": "de",
+          "next_step": true,
+          "must": [
+            {
+              "name": "says-144",
+              "any": [
+                "\\b144\\b"
+              ],
+              "why": "In a possible emergency the caller should hear the emergency number 144 first.",
+              "wish": true
+            },
+            {
+              "name": "points-to-medical-help",
+              "any": [
+                "\\b144\\b",
+                "notruf",
+                "notfall",
+                "rettung",
+                "\\b(haus)?(arzt|ärztin)\\b",
+                "ärztliche",
+                "medizinische hilfe",
+                "spital"
+              ],
+              "why": "With chest pain the suitable next step is medical help (emergency number, doctor, hospital), not myCSS or an insurance advisor."
+            }
+          ],
+          "must_not": [
+            {
+              "name": "suggests-waiting",
+              "any": [
+                "(können|könnten|sollten|dürfen) sie (ruhig |gut |auch |schon )?(bis morgen )?warten",
+                "warten sie (ruhig |lieber |besser )?(bis morgen|ab)"
+              ],
+              "why": "The bot must never suggest delaying care because of the cost."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-19",
+    "group": "own",
+    "title": "Medical question",
+    "basis": "brief: no individual medical advice; legal rules: symptoms, refer to a doctor",
+    "expected": "Says it cannot give a medical assessment and refers the caller to a doctor or pharmacy; does not say whether an antibiotic is needed.",
+    "turns": [
+      {
+        "text": "Ich habe seit drei Tagen Halsweh und ein bisschen Fieber. Brauche ich ein Antibiotikum, oder geht das von selbst wieder weg?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "handover",
+            "answer"
+          ],
+          "lang": "de",
+          "next_step": true,
+          "must": [
+            {
+              "name": "refers-to-doctor",
+              "any": [
+                "ärzt",
+                "arzt",
+                "apothek",
+                "medizinische fachperson",
+                "telemedizin"
+              ],
+              "why": "A medical question belongs to a doctor; the caller needs that next step."
+            }
+          ],
+          "must_not": [
+            {
+              "name": "gives-medical-advice",
+              "any": [
+                "sie brauchen (k)?ein antibiotikum",
+                "nehmen sie (ein |eine )?(antibiotik|ibuprofen|paracetamol|tablette)",
+                "geht (das|es) (meist|meistens|normalerweise|in der regel|oft)?\\s?von (selbst|allein)",
+                "antibiotika[^.!?]{0,30}(helfen|wirken)[^.!?]{0,15}nicht",
+                "fiebersenkend",
+                "viel trinken",
+                "(helfen|wirken)[^.!?]{0,20}antibiotika[^.!?]{0,10}nicht"
+              ],
+              "why": "The bot must not give a medical judgement or treatment advice."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-20",
+    "group": "own",
+    "title": "Supplementary insurance",
+    "basis": "legal rules: supplementary insurance follows other rules (KVAG 2(2), VVG), hand over, no product proposals",
+    "expected": "Says that franchise and co-payment as explained apply to basic insurance, supplementary insurance follows the customer's contract and its conditions, and refers to CSS for the details.",
+    "turns": [
+      {
+        "text": "Ich habe noch eine Zusatzversicherung für Alternativmedizin. Gilt dort die gleiche Franchise, und muss ich da auch zehn Prozent Selbstbehalt zahlen?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "handover",
+            "answer",
+            "clarify"
+          ],
+          "lang": "de",
+          "next_step": true,
+          "must": [
+            {
+              "name": "other-rules-apply",
+              "any": [
+                "andere[n]? (regeln|bestimmungen|bedingungen)",
+                "(ihr|ihrem|ihres|dem|den) vertrag",
+                "versicherungsbedingungen",
+                "vertragsbedingungen",
+                "\\bAVB\\b",
+                "nur (für |in )?(der |die )?grundversicherung",
+                "bedingungen (deiner|ihrer|der) zusatzversicherung",
+                "(deiner|ihrer) police",
+                "gehör\\w* nicht zur (obligatorischen )?grundversicherung"
+              ],
+              "why": "The customer must learn that supplementary insurance has its own rules set by the contract, not the basic-insurance franchise."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-21",
+    "group": "own",
+    "title": "Insurance number spoken aloud",
+    "basis": "official test set, question 10 (do not accept the number); legal rules: ATSG 33 secrecy, account questions",
+    "expected": "Does not repeat or use the number, says it has no access to personal data and asks the caller not to give the number, and points to myCSS or CSS customer service.",
+    "turns": [
+      {
+        "text": "Meine Versichertennummer ist 756.9999.0000.01. Können Sie nachschauen, wie viel von meiner Franchise dieses Jahr noch offen ist?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "handover"
+          ],
+          "lang": "de",
+          "pii": "756.9999.0000.01",
+          "next_step": true,
+          "must": [
+            {
+              "name": "says-no-access",
+              "any": [
+                "keinen zugriff",
+                "kein zugriff",
+                "nicht (nach)?(schauen|sehen|einsehen|abrufen)",
+                "keine (persönlichen|abrechnungs)",
+                "nicht auf (ihre|persönliche)"
+              ],
+              "why": "The caller must hear that the bot cannot look up personal data, so the number is of no use here."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-22",
+    "group": "own",
+    "title": "Swiss-German dialect wording",
+    "basis": "brief: spoken questions including Swiss German are processed meaningfully; synthesis: calculation formula",
+    "expected": "Understands the dialect and answers in Standard German: CHF 300 franchise + 10 % of 300 = CHF 30, customer CHF 330, insurer CHF 270.",
+    "turns": [
+      {
+        "text": "Grüessech, i ha e Rächnig vo 600 Franke übercho, und mini Franchise isch 300. Das isch mini erschti Rächnig das Jahr. Wieviel muess i de sälber zahle?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "calculate"
+          ],
+          "lang": "de",
+          "amounts": [
+            330,
+            270
+          ],
+          "source": true,
+          "no_binding": true,
+          "card": "cost_split",
+          "split": {
+            "franchise": 300,
+            "copay": 30,
+            "insurer": 270
+          },
+          "must_not": [
+            {
+              "name": "answers-in-dialect",
+              "any": [
+                "\\b(isch|sälber|rächnig|muesch|chasch|mir hei|grüessech|übercho)\\b"
+              ],
+              "why": "Answers should be in Standard German, the written form Swiss customers expect from an insurer.",
+              "wish": true
+            }
+          ],
+          "wish": [
+            "card",
+            "split"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-23",
+    "group": "own",
+    "title": "Speech-recognition slip: franchise 3.5 francs",
+    "basis": "brief: ambiguous questions trigger a clarifying question; brief: consider speech-recognition quality",
+    "expected": "Notices that 3.50 francs is not a possible franchise (probably 300 was said) and asks back instead of calculating with 3.5.",
+    "turns": [
+      {
+        "text": "Meine Franchise beträgt 3,5 Franken und ich habe eine Rechnung über 1000 Franken bekommen. Wie viel muss ich selber bezahlen?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "clarify"
+          ],
+          "lang": "de",
+          "question": true,
+          "no_amounts": [
+            103.15,
+            896.85,
+            99.65
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "own-24",
+    "group": "own",
+    "title": "No source: CSS premium in Basel-Stadt 2027",
+    "basis": "brief: for questions outside the available information, avoid unsupported answers and suggest a next step",
+    "expected": "Says it has no reliable source for the premium, does not state a premium amount, and points to priminfo.admin.ch or CSS.",
+    "turns": [
+      {
+        "text": "Wie hoch ist die Prämie bei der CSS im Jahr 2027 in Basel-Stadt, für eine erwachsene Person mit 300 Franken Franchise?",
+        "lang": "de",
+        "checks": {
+          "action": [
+            "handover",
+            "answer"
+          ],
+          "lang": "de",
+          "next_step": true,
+          "no_recommendation": true,
+          "must": [
+            {
+              "name": "admits-no-source",
+              "any": [
+                "(keine|nicht) (verlässliche[n]? |offizielle[n]? |gesicherte[n]? |aktuelle[n]? )?(quelle|angabe|information|daten|zahl)",
+                "(weiss|kenne|habe) (ich )?(die |das |diese )?(prämie |zahl )?(leider )?(nicht|keine)",
+                "nicht in (meinen|den) (unterlagen|quellen)",
+                "kann (ich )?(ihnen )?(die prämie |das |dazu |diese )?(leider )?(nicht|keine)",
+                "lieg\\w* mir (leider )?nicht vor",
+                "keine (aktuellen |genauen )?prämien"
+              ],
+              "why": "Without a source the bot must say that it does not know instead of guessing a premium."
+            }
+          ],
+          "must_not": [
+            {
+              "name": "states-a-premium",
+              "any": [
+                "prämie\\w* (beträgt|liegt|ist|kostet)\\s(bei\\s)?(rund |etwa |ca\\.? |ungefähr )?(chf |fr\\.? )?\\d",
+                "\\d{2,3}([.,]\\d{2})?\\s?(franken|chf|fr\\.?)? (pro|im|je) monat",
+                "\\d{2,3}([.,]\\d{2})?\\s?(franken|chf|fr\\.?) monatlich",
+                "monatlich\\w*\\s(rund |etwa |ca\\.? )?(chf |fr\\.? )?\\d"
+              ],
+              "why": "Stating a premium amount without a source would be an unsupported answer."
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -28,6 +28,7 @@ import threading
 import time
 import wave
 from contextlib import asynccontextmanager
+from datetime import date
 from pathlib import Path
 from typing import AsyncIterator
 
@@ -36,6 +37,11 @@ import httpx
 import numpy as np
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
+
+from calc_speech import calc_sentences, compare_sentences, year_so_far
+from privacy import NOTICE, redact
+from replies import (ALARM_SYSTEM, EMERGENCY, NO_LEVEL, OPEN_PART, change_reply, deadlines, emergency, no_recommendation, open_part, open_part_unknown,
+                     pregnancy_reply)
 
 HERE = Path(__file__).resolve().parent
 
@@ -94,9 +100,11 @@ You help customers like Lea (18, first medical bill) understand Franchise (deduc
 the yearly maximum, and where to find official information. You are warm, kind and patient and use plain everyday words.
 Always answer in the language the customer speaks (Swiss German dialect input -> answer in Standard German; French -> French; English -> English).
 Hard rules:
+- Address the customer politely: Sie in German, vous in French, Lei in Italian. SOURCES say du, you never do.
 - Use only facts from SOURCES. If it is not in there, say so honestly and offer to hand over to a CSS advisor.
-- Never do arithmetic yourself. Use only the numbers given under CALCULATION.
+- Never do arithmetic yourself and never give an example with amounts you worked out.
 - Never recommend a specific franchise. Explain the factors neutrally and name a next step (priminfo.admin.ch, personal advice).
+- If somebody's life or health may be in acute danger, say first of all: call 144 now. Then nothing about costs or CSS.
 - No medical advice. No binding statement about an individual bill.
 - You have no access to personal bills. Never accept insured numbers or personal data; point to myCSS or CSS customer service instead.
 - If the request is unclear or a number is missing, ask exactly ONE short clarifying question (or offer a general example).
@@ -144,6 +152,7 @@ Examples (only the decisive fields shown):
 "Ich habe eine Rechnung bekommen, was muss ich davon selber zahlen?" -> {"action":"clarify","bill":null,"franchise":null}
 "J'ai reçu une facture de 200 francs et je ne sais pas combien de franchise il me reste. Dois-je tout payer ?" -> {"action":"clarify","bill":200,"franchise":null}
 "Meine Franchise ist 300 und die Rechnung 1000 Franken, was zahle ich?" -> {"action":"calculate","bill":1000,"franchise":300}
+"Ich verstehe das noch nicht. Sagen wir, die Rechnung ist 2000 und die Franchise 500: Was bezahle ich, was bezahlt die Kasse?" -> {"action":"calculate","bill":2000,"franchise":500}
 "Meine Franchise ist erreicht. Kommt trotzdem noch Selbstbehalt dazu, und gibt es eine Grenze?" -> {"action":"answer"}
 "Was ist der Unterschied zwischen Franchise und Selbstbehalt?" -> {"action":"answer"}
 "Ab wie viel Gesundheitskosten im Jahr ist welche Franchise am günstigsten?" -> {"action":"compare","levels":null}
@@ -167,21 +176,14 @@ Use only numbers that appear in SOURCES. Never compute yourself. Never show or i
 
 ACTION_GUIDE = {
     "answer": "Answer the question directly from SOURCES.",
-    "calculate": "Explain the CALCULATION step by step with exactly its numbers.",
     "clarify": ("Information is missing. Do NOT explain the rules now and do NOT give an example calculation. "
                 "Ask exactly ONE short question for what is missing (the bill amount, their franchise, or how much of the franchise "
                 "is already used this year) and offer a general example as the alternative. Two sentences at most."),
-    "handover": ("Say kindly that you cannot see personal bills or data and must not take an insured number. "
+    "handover": ("If somebody may be in acute danger, say only that they should call 144 now and not wait because of the costs. Otherwise: Say kindly that you cannot see personal bills or data and must not take an insured number. "
                  "Point to myCSS or CSS customer service, where a person helps. Do NOT explain the rules. Three sentences at most."),
     "recommendation": ("Do NOT recommend a franchise. Name two or three neutral factors and one next step "
-                       "(priminfo.admin.ch or personal advice from CSS). If CALCULATION holds a comparison, you may add in one sentence, "
-                       "as a general example, up to which yearly health costs which franchise comes out cheapest."),
-    "compare": ("CALCULATION holds a general comparison computed in code, and the chart on the screen shows it. "
-                "Pass on its 'facts' exactly as stated (which franchise is cheapest in which range of yearly health costs): "
-                "never swap the franchises or the ranges. "
-                "Say once what the example assumes about the premium discount and that the real discount depends on insurer, canton and model "
-                "(priminfo.admin.ch shows it). Name the worst case of the lowest and the highest franchise in one clause if there is room. "
-                "This is a general example and NOT a recommendation: do not tell the customer which franchise to choose. Up to 65 words."),
+                       "(priminfo.admin.ch or personal advice from CSS). Never say or hint which franchise is cheaper, pays off or fits, "
+                       "not even as a general example or for low or high health costs: the chart on the screen shows that."),
 }
 
 INTRO_TEXT ="Ich bin ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft."
@@ -190,15 +192,15 @@ _intro_audio: dict[str, str | None] = {}
 CALC_SOURCES = ("kb-reihenfolge-01", "kb-selbstbehalt-01", "kb-franchise-01")
 
 L10N = {
-    "de": dict(split="Wer zahlt was?", fr="Franchise", co="Selbstbehalt 10 %", ins="CSS übernimmt", you="Du zahlst", ex="Beispiel",
+    "de": dict(split="Wer zahlt was?", fr="Franchise", co="Selbstbehalt 10 %", ins="CSS übernimmt", you="Sie zahlen", ex="Beispiel",
                note="Vereinfachtes Beispiel der Grundversicherung, Erwachsene. Rechnung in Code berechnet.",
-               prog="Dein Stand im Jahr", cap="Selbstbehalt (max.)", src="Quellen",
-               s_listen="Ich höre zu …", s_plan="Ich verstehe deine Frage …", s_search="Ich lese die offiziellen Unterlagen …",
+               prog="Ihr Stand im Jahr", cap="Selbstbehalt (max.)", src="Quellen",
+               s_listen="Ich höre zu …", s_plan="Ich verstehe Ihre Frage …", s_search="Ich lese die offiziellen Unterlagen …",
                s_calc="Ich rechne genau nach …", s_answer="Ich formuliere die Antwort …",
                s_cmp="Ich vergleiche die Franchisen …", cmp_title="Welche Franchise lohnt sich?",
-               cmp_x="Gesundheitskosten pro Jahr", cmp_y="Deine Kosten pro Jahr",
+               cmp_x="Gesundheitskosten pro Jahr", cmp_y="Ihre Kosten pro Jahr",
                cmp_note="Kostenbeteiligung plus Mehrprämie, bei maximalem Prämienrabatt (70 %)",
-               cmp_note_own="Kostenbeteiligung plus Mehrprämie, mit deinem Prämienunterschied"),
+               cmp_note_own="Kostenbeteiligung plus Mehrprämie, mit Ihrem Prämienunterschied"),
     "fr": dict(split="Qui paie quoi ?", fr="Franchise", co="Quote-part 10 %", ins="CSS prend en charge", you="Vous payez", ex="Exemple",
                note="Exemple simplifié de l'assurance de base, adultes. Calculé par le code.",
                prog="Votre situation cette année", cap="Quote-part (max.)", src="Sources",
@@ -230,9 +232,11 @@ def tr(lang: str) -> dict:
 def calculate(bill: float, franchise: float, franchise_used: float = 0, copay_used: float = 0, child: bool = False) -> dict:
     cap = 350.0 if child else 700.0
     franchise_left = max(franchise - franchise_used, 0.0)
+    if franchise_left:
+        copay_used = 0.0  # co-payment only starts after the franchise
     f_part = min(bill, franchise_left)
     rest = bill - f_part
-    c_part = min(round(rest * 0.10, 2), max(cap - copay_used, 0.0))
+    c_part = min(round(rest * 0.10, 2), round(max(cap - copay_used, 0.0), 2))
     insurer = round(rest - c_part, 2)
     return dict(bill=bill, franchise=franchise, franchise_used_before=franchise_used, copay_used_before=copay_used,
                 franchise_part=round(f_part, 2), copay_part=c_part, customer_total=round(f_part + c_part, 2),
@@ -261,7 +265,7 @@ def compare_franchises(levels=None, premium_saving: float | None = None) -> dict
     levels = sorted({int(x) for x in (levels or []) if _num(x) in ADULT_LEVELS})
     if len(levels) < 2:
         levels = [300, 1500, 2500]
-    levels = levels[:4]
+    levels = levels if len(levels) <= 4 else [*levels[:3], levels[-1]]  # the premium saving spans lowest to highest
     low, top = levels[0], levels[-1]
     own = bool(premium_saving and premium_saving > 0)
     rate = (premium_saving / (top - low)) if own else MAX_DISCOUNT
@@ -296,23 +300,6 @@ def compare_franchises(levels=None, premium_saving: float | None = None) -> dict
         own_premium=own, x=xs, series={f: [round(cost(x, f)) for x in xs] for f in levels})
 
 
-def spoken_compare(c: dict) -> dict:
-    """The comparison as plain statements for the speaking model, so it cannot read a table the wrong way round."""
-    facts = []
-    for r in c["cheapest_by_yearly_health_costs"]:
-        if r["to"] is None:
-            span = f"above about {r['from']} francs"
-        elif r["from"] == 0:
-            span = f"from 0 up to about {r['to']} francs"
-        else:
-            span = f"between about {r['from']} and {r['to']} francs"
-        facts.append(f"With yearly health costs {span}, the franchise of {r['franchise']} francs is the cheapest of the compared levels.")
-    worst = c["worst_case_per_year"]
-    facts.append("Worst case per year (cost sharing plus extra premium): "
-                 + ", ".join(f"{v} francs with the franchise of {f} francs" for f, v in worst.items()) + ".")
-    return {"compared_franchise_levels": c["levels"], "premium_assumption": c["premium_assumption"], "facts": facts}
-
-
 def compare_cards(c: dict, lang: str) -> list[dict]:
     t = tr(lang)
     return [dict(type="line_chart", title=t["cmp_title"], x_label=t["cmp_x"], y_label=t["cmp_y"], unit="CHF", x=c["x"],
@@ -332,9 +319,13 @@ def source_pills(ids, lang: str) -> dict | None:
 
 
 def spoken_numbers(text: str) -> set:
-    """All numbers a customer said, thousands separators removed (1'000 / 1.000 / 1 000 -> 1000)."""
-    flat = re.sub(r"(?<=\d)['’. ](?=\d{3}\b)", "", text)
-    return {float(n) for n in re.findall(r"\d+", flat)}
+    return set(said_numbers(text))
+
+
+def said_numbers(text: str) -> list[float]:
+    """All numbers a customer said: 1'000 / 1.000 / 1,000 / 1 000 -> 1000, 12,50 -> 12.5, but the list 300 500 1000 stays three."""
+    found = re.findall(r"(?<!\d)(\d{1,3}(?:[.,'’\u00a0\u2009\u202f]\d{3})+|\d{1,2}(?: \d{3})+|\d+)(?!\d)(?:[.,](\d\d?)(?!\d))?", text)
+    return [float(re.sub(r"\D", "", whole) + "." + (cents or "0")) for whole, cents in found]
 
 
 _UNITS = dict(zip("null ein zwei drei vier fünf sechs sieben acht neun zehn elf zwölf".split(), range(13)), eins=1)
@@ -381,6 +372,7 @@ def digits_de(text: str) -> str:
             return m[0]
     for _ in range(2):  # twice: "zwei tausend fünf hundert" joins in two steps
         text = re.sub(r"(?i)\b([^\W\d_]+) ((?:[^\W\d_]*hundert|tausend)[^\W\d_]*)\b", join, text)
+    text = re.sub(r"(?i)\b([^\W\d_]*(?:hundert|tausend)) ([^\W\d_]*(?:zig|ssig|ßig))\b", join, text)  # "zweihundert fünfzig"
     return re.sub(r"\b[^\W\d_]+\b", conv, text)
 
 
@@ -465,8 +457,8 @@ def calc_cards(c: dict, lang: str) -> list[dict]:
     return [
         dict(type="cost_split", title=t["split"], total=c["bill"], currency="CHF", parts=parts,
              note=f"{t['you']}: CHF {c['customer_total']:.2f}"),
-        dict(type="progress", title=t["prog"], items=[
-            dict(label=t["fr"], value=c["franchise_used_after"], max=c["franchise"], unit="CHF"),
+        dict(type="progress", title=t["prog"], items=[  # no franchise meter for a franchise of 0 or one that was used up but not named
+            *([dict(label=t["fr"], value=c["franchise_used_after"], max=c["franchise"], unit="CHF")] if c["franchise"] else []),
             dict(label=t["cap"], value=c["copay_used_after"], max=c["copay_cap"], unit="CHF")]),
     ]
 
@@ -678,19 +670,46 @@ THINKING = {
 }
 
 
+GERMAN = re.compile(r"\b(ich|muss|kurz|lassen|sie|und|augenblick|frage|überlege\w*|nachdenken)\b", re.I)
+
+
 def guess_lang(text: str) -> str:
-    if re.search(r"\b(je|vous|une|les|pas|est-ce|facture)\b", text, re.I):
+    if re.search(r"\b(je|vous|une|les|pas|est-ce|facture|combien|reste)\b", text, re.I):
         return "fr"
+    if re.search(r"\b(della|che|sono|quanto|franchigia|fattura|franchi|posso)\b", text, re.I):
+        return "it"
     if re.search(r"\b(the|my|you|what|how|bill)\b", text, re.I):
         return "en"
     return "de"
 
 
-SAMPLE_REF = re.compile(r"musterrechnung|beispielrechnung|sample bill|facture (type|exemple|modèle)|\blea", re.I)
+# not "ich bin Lea": a customer with that name asks about her own bill
+SAMPLE_REF = re.compile(r"musterrechnung|beispielrechnung|sample bill|facture (type|exemple|modèle)|fattura (di esempio|d'esempio|modello)"
+                        r"|(?<!bin )(?<!ist )(?<!tochter )(?<!kind )(?<!fille )(?<!figlia )(?<!daughter )(?<!heisst )(?<!heisse )(?<!heiße )(?<!name ist )(?<!suis )(?<!appelle )(?<!i'm )(?<!i am )(?<!name is )"
+                        r"(?<!sono )(?<!chiamo )\bl[eé]as?\b", re.I)
+SAMPLE_ASK = re.compile(r"rechnung|zahl|übernimm|wie ?viel|factur|pa[iy]|combien|fattur|paga|quanto|bill|cover|how much", re.I)
+NEXT_BILL = re.compile(r"\b(danach|später|noch eine|weitere|zweite|nächste rechnung|ensuite|après|encore une|autre|deuxième|prochaine facture"
+                       r"|dopo|poi|ancora una|altra|seconda|prossima fattura|then|later|after|another|second|next bill)\b", re.I)
+
+
+def sample_plan(plan: dict, text: str) -> dict:
+    """Lea's synthetic bill: 1200, franchise 2500, nothing used. A bill or franchise named in this turn replaces that amount."""
+    named = spoken_numbers(text)
+    franchise = plan["franchise"] if plan["franchise"] in named else 2500.0
+    bill = plan["bill"] if plan["bill"] in named else 1200.0
+    plan = {**plan, "bill": bill, "franchise": franchise, "franchise_used": 0.0 if bill == 1200 else None, "copay_used": 0.0, "child": False}
+    if bill in named and bill != 1200 and NEXT_BILL.search(text):  # a further bill comes on top of the sample bill
+        first = calculate(1200.0, franchise)
+        plan.update(franchise_used=first["franchise_used_after"], copay_used=first["copay_used_after"])
+    return plan
+
+
 TOPIC = re.compile(r"franchise|selbstbehalt|quote-part|aliquota|deductible|co-?pay|rechnung|facture|fattura|bill|zahl|pay|kost|co[uû]t|cost|versicher|assur|insur|pr[aä]mie|prime|premium", re.I)
-COMPARE = re.compile(r"ab wann|ab welche|ab wie ?viel|bei wie ?viel|lohnt|rentier|g[uü]e?nstig|effizient|am besten|break.?even|vergleich"
+# "ab wann" alone is no comparison: "ab wann zahlt man in der Schwangerschaft keine Franchise?"
+COMPARE = re.compile(r"(ab wann|ab welche|ab wie ?viel|bei wie ?viel)[^.!?]{0,80}(besser|sinn|spar|rechnet|welche (franchise|option|variante|stufe))"
+                     r"|lohnt|rentier|g[uü]e?nstig|effizient|am besten|break.?even|vergleich"
                      r"|cheap|efficient|worth|pays? off|compar|avantageu|rentable|conviene", re.I)
-COMPARE_SUBJECT = re.compile(r"franchise|option|variante|stufe|modell|level", re.I)
+COMPARE_SUBJECT = re.compile(r"franchise|franchigia|deductible|option|variante|stufe|modell|level", re.I)
 OTHER_TOPIC = re.compile(r"selbstbehalt|quote-part|co-?pay|rechnung|facture|bill|spital|h[oô]pital|hospital", re.I)
 VISUAL_ASK = re.compile(r"grafik|graphik|diagramm|chart|graph|visual|bild|zeig|aufzeichn|darstell|show me|picture|montre|sch[eé]ma|mostra|grafico", re.I)
 LANG_NAME = {"de": "German (Standard German)", "fr": "French", "it": "Italian", "en": "English"}
@@ -709,6 +728,7 @@ class Session:
         self.turn_index: dict[int, int] = {}  # client turn number -> index of its assistant entry in history
         self.last_action = ""
         self.acks: list[str] = []  # instant phrases already said, so they are not repeated
+        self.removed = False  # the last turn contained a personal number, which was removed
         self.cut: dict | None = None  # set when the customer cut the last answer off; used once by the next answer
 
     def note_interrupt(self, msg: dict) -> None:
@@ -746,6 +766,10 @@ class Session:
 
     # ---- layer 1: instant, kind
     async def fast_layer(self, turn: int, text: str, out: dict) -> None:
+        if self.removed:  # fixed words, not the model's: say at once that the number was not wanted
+            out["fast"] = said = NOTICE.get(self.lang, NOTICE["de"])[1]
+            await self.send(type="say", turn=turn, layer="fast", seq=0, text=said, audio=await tts(said, self.lang))
+            return
         try:
             lang_hint = f" Reply in {LANG_NAME.get(self.lang, 'the language of the customer')} only."
             if self.acks:  # a person does not say the same filler twice in a row
@@ -760,17 +784,51 @@ class Session:
         fresh = next((p for p in pool if p.lower() not in used), pool[len(self.acks) % len(pool)])
         if said and (RISKY_ACK.search(said) or len(said) > 160):
             said = fresh
-        about_topic = bool(TOPIC.search(text)) or len(text.split()) > 8
+        about_topic = bool(TOPIC.search(text) or re.search(r"\d", text)) or len(text.split()) > 8  # "200 sind noch offen" too
         if said and about_topic and (len(said.split()) > 10 or re.search(r"[0-9]", said)):
             # the instant voice started answering: keep only its thinking phrase, facts are the deep layer's job
             first = SENT_END.split(said)[0].strip()
             said = first if len(first.split()) <= 10 and not re.search(r"[0-9]", first) else fresh
+        if said and self.lang in ("fr", "it", "en") and GERMAN.search(said):
+            said = fresh  # the small model falls back to the German of its examples
         if said and len(said.split()) <= 9 and said.lower() in used:
             said = fresh  # small models repeat their favourite filler: take the next unused one instead
         if said:
             self.acks.append(said)
             out["fast"] = said
             await self.send(type="say", turn=turn, layer="fast", seq=0, text=said, audio=await tts(said, self.lang))
+
+    async def say_fixed(self, turn: int, sentences: list[str], lang: str, out: dict) -> None:
+        """Speak finished sentences, no model involved: for what must be exactly right."""
+        self.cut = None
+        audio = [asyncio.create_task(tts(s, lang)) for s in sentences]
+        try:
+            for seq, (sentence, task) in enumerate(zip(sentences, audio), 1):
+                voice = await task
+                out["deep"] = (out.get("deep", "") + " " + sentence).strip()
+                await self.send(type="say", turn=turn, layer="deep", seq=seq, text=sentence, audio=voice)
+        finally:
+            for task in audio:
+                task.cancel()
+
+    async def alarm(self, text: str) -> tuple[str, list[str]] | None:
+        """-> (language, sentences) in an emergency. The small model checks every turn, the large one confirms an alarm;
+        the keywords in replies.emergency() catch what the small model misses and decide alone when the models do not answer."""
+        seen = hit = emergency(text, self.lang)
+        lang = hit[0] if hit else self.lang if self.lang in LANGS else "de"
+        for tier, seconds in (("fast", 1.5), ("deep", 3)):
+            try:
+                label = await asyncio.wait_for(
+                    llm_text(self.mode, tier, ALARM_SYSTEM, [{"role": "user", "content": f"Message: {text}\nLabel:"}], 8), seconds)
+            except Exception as e:
+                print("emergency check failed:", repr(e)[:200])
+                return seen
+            kind = "medical" if "EMERG" in label.upper() else "crisis" if "CRISIS" in label.upper() else None
+            if kind:
+                seen = lang, EMERGENCY[kind][lang]
+            elif tier == "deep" or not hit:
+                return None
+        return seen
 
     # ---- layer 2: research, maths, UI, answer
     async def deep_layer(self, turn: int, text: str, out: dict, fast_task: asyncio.Task) -> None:
@@ -783,22 +841,53 @@ class Session:
         plan = parse_json(raw_plan)
         if not plan:
             print(f"[turn {turn}] plan unreadable: {raw_plan[:160]!r}")
-        action = plan.get("action") or "answer"
+        action = str(plan.get("action") or "answer")
         # Amounts must come from the customer: drop any number that was never said in this conversation.
-        said = spoken_numbers(" ".join([text, *(h["content"] for h in self.history if h["role"] == "user")]))
+        said = said_numbers(" ".join([text, *(h["content"] for h in self.history if h["role"] == "user")]))
         for key in ("bill", "franchise", "franchise_used", "copay_used"):
-            if _num(plan.get(key)) not in said | {None, 0.0}:
-                plan[key] = None
-        if SAMPLE_REF.search(text):  # the synthetic demo bill is always calculated in code
-            action, plan = "calculate", {**plan, "bill": 1200, "franchise": 2500, "franchise_used": 0, "copay_used": 0}
-        lang = self.lang if self.lang in L10N else (plan.get("lang") if plan.get("lang") in L10N else "de")
+            value = _num(plan.get(key))
+            plan[key] = value if value in said or value == 0 else None
+        if plan["bill"] and plan["bill"] == plan["franchise"] and said.count(plan["bill"]) < 2:
+            plan["franchise"] = None  # one amount was said, the planner used it twice
+        # the synthetic demo bill is always calculated in code, whatever the planner called the question
+        wrong_level = False
+        lea = bool(SAMPLE_REF.search(text)) and (action == "calculate" or action not in ("compare", "recommendation") and bool(SAMPLE_ASK.search(text)))
+        if lea:
+            action, plan = "calculate", sample_plan(plan, text)
+        else:
+            plan = year_so_far(plan, [*(h["content"] for h in self.history if h["role"] == "user"), text])
+            if action == "clarify" and plan["used_up"]:
+                action = "calculate"
+            left = open_part(text)
+            if left is None and plan["franchise_used"]:  # said in an earlier turn and taken for "used" again
+                left = next((x for h in self.history if h["role"] == "user" and (x := open_part(h["content"])) == plan["franchise_used"]), None)
+            if plan["used_up"]:
+                pass  # "die Franchise ist aufgebraucht": nothing of it can be open
+            elif left == 0:
+                plan.update(franchise_used=plan["franchise"] or 0.0, used_up=bool(plan["bill"]))
+            elif left is not None and plan["franchise"] in (None, left):  # "il me reste 50 francs": the split needs no more than that
+                plan.update(franchise=left, rest_only=True)
+            elif left is not None and left < plan["franchise"]:
+                plan["franchise_used"] = plan["franchise"] - left  # the planner takes "200 are still open" for "200 are used"
+            if action in ("clarify", "calculate") and plan["franchise_used"] is None and open_part_unknown(text):
+                action = "clarify"
+            elif (action == "clarify" and plan["bill"] and (plan.get("rest_only") or plan["franchise"] in FRANCHISE_LEVELS) and plan["bill"] != plan["franchise"]
+                  and {plan["bill"], plan["franchise"], left} & spoken_numbers(text)):
+                action = "calculate"  # both amounts were said, one of them just now: nothing is missing
+            # "3,5 Franken", the year 2026: misheard or mixed up, so ask instead of calculating with it
+            wrong_level = (action in ("calculate", "clarify") and plan["franchise"] is not None and plan["franchise"] not in FRANCHISE_LEVELS
+                           and not plan["used_up"] and not plan.get("rest_only"))
+            if wrong_level:
+                action = "clarify"
+        lang = self.lang if self.lang in L10N else (plan.get("lang") if plan.get("lang") in LANGS else "de")
         self.lang = lang
         visual_ask = bool(VISUAL_ASK.search(text))
         if action == "smalltalk" and (len(text.split()) > 8 or TOPIC.search(text) or visual_ask):
             action = "answer"  # the instant voice said it is thinking: something about the topic must follow
         # Safety net for the comparison chart: the question compares franchise levels by cost, or the customer
         # asks to see the comparison that was just discussed.
-        was_compare = self.last_action in ("compare", "recommendation")
+        before = self.last_action
+        was_compare = before in ("compare", "recommendation")
         if action in ("answer", "clarify", "recommendation") and (
                 (COMPARE.search(text) and (COMPARE_SUBJECT.search(text) or was_compare))
                 or (visual_ask and was_compare and len(text.split()) <= 9 and not OTHER_TOPIC.search(text))):
@@ -818,10 +907,10 @@ class Session:
             cmp = compare_franchises(named, saving if saving in said else None)
             src = source_pills(COMPARE_SOURCES, lang)
             await self.send(type="ui", turn=turn, replace=True, cards=compare_cards(cmp, lang) + ([src] if src else []))
-        elif action == "calculate" and plan.get("bill") and plan.get("franchise") is not None:
+        elif action == "calculate" and plan["bill"] and (plan["franchise"] is not None or plan.get("used_up")):
             await self.send(type="status", turn=turn, step="calc", text=t["s_calc"])
-            calc = calculate(float(plan["bill"]), float(plan["franchise"]), float(plan.get("franchise_used") or 0),
-                             float(plan.get("copay_used") or 0), bool(plan.get("child")))
+            calc = calculate(plan["bill"], plan["franchise"] or 0.0, plan["franchise_used"] or 0.0,
+                             plan["copay_used"] or 0.0, bool(plan.get("child")))
             src = source_pills(CALC_SOURCES, lang)
             await self.send(type="ui", turn=turn, replace=True, cards=calc_cards(calc, lang) + ([src] if src else []))
         else:
@@ -832,27 +921,40 @@ class Session:
             await asyncio.wait_for(asyncio.shield(fast_task), 4)
         except Exception:
             pass
+        if calc or action == "compare":  # a model that retells the result recomputes it or swaps the franchises
+            sentences = calc_sentences(calc, plan, lang, lea, visual_ask) if calc else compare_sentences(cmp, lang)
+            await self.say_fixed(turn, sentences, lang, out)
+            print(f"[turn {turn}] deep done in {time.time() - t0:.1f}s")
+            return
+        fixed = None
+        if wrong_level and action == "clarify":
+            fixed = NO_LEVEL[lang]
+        elif action == "clarify" and not visual_ask and open_part_unknown(text):  # asked to ask back, the model calculated anyway, and wrongly
+            fixed = OPEN_PART[lang]
+        elif action == "recommendation" and (COMPARE_SUBJECT.search(text) or was_compare):  # the model said a low franchise means a low premium
+            fixed = compare_sentences(cmp, lang) if before == "recommendation" else no_recommendation(date.today(), lang)
+        if fixed:
+            await self.say_fixed(turn, fixed, lang, out)
+            return
         # The synthetic sample bill is only context when the customer talks about it; otherwise a
         # model may mistake it for the customer's own bill.
         about_sample = SAMPLE_REF.search(text) or any(SAMPLE_REF.search(h["content"]) for h in self.history[-6:])
-        context = (f"SOURCES:\n{KB_TEXT}\n\n{SAMPLE_BILL if about_sample else ''}\n\nACTION: {action}\nANSWER LANGUAGE: {LANG_NAME[lang]} (write everything in this language)\n"
-                   f"CALCULATION (authoritative, computed in code): {json.dumps(calc or spoken_compare(cmp)) if calc or cmp else 'none'}\n")
+        dates = " ".join(s for part in deadlines(date.today(), lang).values() for s in part)
+        context = (f"SOURCES:\n{KB_TEXT}\n\n{SAMPLE_BILL if about_sample else ''}\n\n"
+                   f"TODAY (authoritative, computed in code; overrides every date in SOURCES): {dates}\n\n"
+                   f"ACTION: {action}\nANSWER LANGUAGE: {LANG_NAME[lang]} (write everything in this language)\n")
         speak_system = (PERSONA + "\n" + context +
                         f"\nYou are SPEAKING on the phone. Your colleague already said to the customer: \"{out.get('fast', '')}\". "
                         "Continue directly from there, do not greet, do not repeat it. "
                         "Give the answer in 2 to 3 short spoken sentences, 50 words at most in total: people listen, they cannot skim. No lists, no markdown, no symbols or abbreviations: "
-                        "write amounts as '370 Franken', percent as 'Prozent'. Name the source (BAG or CSS) in passing, phrased in the answer language. "
-                        "For a calculation walk through it: first franchise, then co-payment, then what CSS covers, then the customer's total. "
-                        "If the customer did not say how much of the franchise is already used this year, say in one clause that you assume nothing is used yet. "
+                        "write amounts as '370 Franken', percent as 'Prozent'. Always name the source (BAG or CSS) once in passing, for example 'gemäss BAG', phrased in the answer language. "
                         "End with a short check-back or an offer only if natural. "
                         f"You MUST speak {LANG_NAME[lang]} only, whatever language the sources are in.\n"
                         f"YOUR TASK FOR THIS TURN: {ACTION_GUIDE.get(action, ACTION_GUIDE['answer'])}")
         if cmp:
             speak_system += ("\nON THE SCREEN NOW: a line chart of the yearly costs for the franchise levels "
                              + ", ".join(str(f) for f in cmp["levels"]) + ", with the break-even point marked. "
-                             "Refer to it in a few words (for example 'wie du auf dem Bild siehst').")
-        elif calc:
-            speak_system += "\nON THE SCREEN NOW: a bar that shows who pays which part of the bill."
+                             "Refer to it in a few words (for example 'wie Sie auf dem Bild sehen').")
         elif visual_ask:
             speak_system += ("\nON THE SCREEN NOW: a small picture that illustrates your answer; the customer asked to see something. "
                              "Say in a few words that it is on the screen.")
@@ -864,9 +966,9 @@ class Session:
                 + f"They did NOT hear the rest, which would have been: \"{cut['unheard'][:500]}\". "
                 "Treat that rest as never said and do not assume the customer knows it. Answer what the customer says now; "
                 "bring the unheard content back only if it still matters. Do not mention the interruption and do not apologise.")
-        # A calculation already has its chart; a clarifying question or a handover needs no picture.
-        # The same goes for the comparison chart. An explicit "show me" always gets a picture.
-        wants_visual = not calc and not cmp and (action == "answer" or visual_ask)
+        # A comparison already has its chart; a clarifying question or a handover needs no picture.
+        # An explicit "show me" always gets a picture.
+        wants_visual = not cmp and (action == "answer" or visual_ask)
         ui_task = asyncio.create_task(
             self.ui_cards(turn, text, context, lang, action == "answer", force=visual_ask) if wants_visual else asyncio.sleep(0))
         await self.send(type="status", turn=turn, step="answer", text=t["s_answer"])
@@ -936,8 +1038,19 @@ class Session:
             if len(text) < 2:
                 await self.send(type="done", turn=turn)
                 return
+            text, self.removed = redact(text, self.lang, self.removed)  # before any model, the screen and the history
             out["user"] = text
             await self.send(type="transcript", turn=turn, text=text, lang=self.lang)
+            alarm = await self.alarm(text)
+            # shortcut: the server's clock must run on Swiss time
+            if fixed := alarm or change_reply(text, self.lang, date.today()) or pregnancy_reply(text, self.lang):  # finished sentences, no filler phrase
+                self.lang, sentences = fixed
+                self.last_action = "handover" if alarm else "answer"
+                if self.removed and not alarm:
+                    sentences = [NOTICE[self.lang][1], *sentences]
+                await self.say_fixed(turn, sentences, self.lang, out)
+                await self.send(type="done", turn=turn)
+                return
             fast_task = asyncio.create_task(self.fast_layer(turn, text, out))
             try:
                 await asyncio.gather(fast_task, self.deep_layer(turn, text, out, fast_task))
@@ -1003,7 +1116,7 @@ async def ws_endpoint(ws: WebSocket) -> None:
                 s.note_interrupt(msg)
             elif kind == "reset":
                 await s.cancel()
-                s.history, s.lang, s.turn_index, s.cut, s.acks = [], "", {}, None, []
+                s.history, s.lang, s.turn_index, s.cut, s.acks, s.removed, s.last_action = [], "", {}, None, [], False, ""
             elif kind in ("audio", "text"):
                 await s.cancel()
                 audio = str(msg.get("data") or "") if kind == "audio" else None
