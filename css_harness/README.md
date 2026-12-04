@@ -51,13 +51,15 @@ Card … Say … Clarify / Handover … TurnDone
 - **The model reads, code decides.** This follows `experiments/arch-bench` (reading only: 94 %, model does everything: 83 %, routing and maths in code: 0 errors in 756 rows). The 70B never does arithmetic and never chooses the behaviour.
 - **Figures must have been said.** A figure in the reader's JSON is dropped unless that number is in the caller's words or in the conversation state.
 - **Safety flags only add.** An emergency keyword, the reader's flag or the guard call can each raise "emergency" or "medical"; none can clear it. An emergency keyword answers with the fixed 144 sentence without any model call.
+- **No label, no answer from rules alone.** If no usable model safety label arrives (no 70B label; an 8B "OK" alone is not one) and the reader failed or the caller's words hint at a health problem (`guards.HEALTH_HINT`: pain, fever, vomiting, bleeding, a fall, an accident, a child with a symptom), the turn is a handover with the fixed 144 sentence followed by the fixed medical sentence (`Handover(medical)`, route `failsafe`, `checks["failsafe"]`). So a gateway outage ends every turn this way. With `reader=False` (rules only by option) only the health hint triggers it. Without consent the consent sentence stays.
+- **One deadline per turn.** `turn_budget_s` (15 s) covers reader, guard and writer. When it runs out before the question is read, the turn ends with the fixed "no reliable source" handover, or with the fail-safe handover if no 70B label arrived. A written answer that is cut by it ends with its source line, or with the same handover if nothing was said.
 - **No source, no sentence.** Every prepared explanation sentence names the evidence a card must contain (for example "Selbstbehalt" and "700" in the same card). With a reduced card set the sentence is not spoken, and if nothing is left the turn is a handover with "no reliable source".
 - **Cards before sentences.** A calculation emits `cost_split` and `calc_steps` first; every amount spoken is a value in them.
 - **Written answers stream.** When the 70B writes, each sentence that passes the writer check and the session check is a `Say` at once. The gate is decided before sentence 1, numbers are checked against the cards cited so far, a `sources` card (updated when a new card is cited) comes before the sentence that cites it, and the source line closes the answer with `last=True`. If no sentence passes, the turn is the usual "no reliable source" handover.
 
 ### Listening while the caller speaks
 
-When the caller pauses (no new transcript for 250 ms) on a text of six words or more, the reader and the guard call start early: at most four such starts per turn, at least 1.2 s apart. The result is tagged with the cleaned text it was based on. At `final`, the same text (trailing "bitte", "merci" ignored) reuses it; a changed text is read again. A `stable` that is only a prefix of a partial already seen changes nothing. Nothing is spoken before `final`. A cut turn cancels its early read. If the model fails, early reads stop for 20 s and the rules-only reader takes over.
+When the caller pauses (no new transcript for 250 ms) on a text of six words or more, the reader and the guard call start early: at most four such starts per turn, at least 1.2 s apart. The result is tagged with the cleaned text it was based on. At `final`, the same text (trailing "bitte", "merci" ignored) reuses it; a changed text is read again. A `stable` that is only a prefix of a partial already seen changes nothing. Nothing is spoken before `final`. A cut turn cancels its early read. If the reader fails twice, early reads and the reader stop for 20 s and the rules-only reading is used; the guard calls still run on every turn in that time.
 
 ### Barge-in and backchannels
 
@@ -69,6 +71,10 @@ When the caller pauses (no new transcript for 250 ms) on a text of six words or 
 ### Conversation state (`state.py`)
 
 Figures (bill, franchise, amounts used, child, example or own bill), the open question, a pending offer, the detail level (`simple` / `normal` / `fast`), the profile, what was heard and what was cut. It holds cleaned text only.
+
+- In `guard="both"` a turn that was spoken on the 8B label changes the state only after a clean 70B verdict. If the 70B label takes the turn over, or the caller cuts in before the verdict, the state stays as it was.
+- The session keeps the last 20 finished turns (plus the open ones and the turn that is playing). The output queue holds 512 events: when nobody reads it, `Trace` and then `Status` events are dropped, never a `Say`, `Cancel`, `Card`, `Clarify`, `Handover` or `TurnDone`; if only those are left, the session closes.
+- `State.to_dict()` / `State.from_dict()` give the structured fields as JSON values (figures, open question, offer, detail level, language, consent, `after_bill`): no text and no profile. Nothing uses them yet; they are the hook for a session store.
 
 ### Profile mode
 
@@ -90,6 +96,7 @@ With `profile_token`, franchise and amounts used come from the synthetic profile
 | `writer`, `gate` | `True` | 70B-written explanations, and the grounding check before them |
 | `stream_writer` | `True` | speak each written sentence as soon as it passes its checks, while the 70B writes the next one (`False` = collect all first, the old behaviour) |
 | `reader` | `True` | `False` = rules only, no model call |
+| `turn_budget_s` | `15.0` | one deadline over reader, guard and writer of a turn; then a fixed handover and `TurnDone` |
 | `warm` | `True` | at `SessionStart`, warm the gateway (`deps.llm.warm`, not awaited) and keep it alive while the session is open (`acquire_keepalive` / `release_keepalive`), if `deps.llm` has these methods |
 
 ## Results
@@ -143,7 +150,8 @@ From **this repo**: the reader prompt, number-word list and reply templates star
 ## Known limits
 
 - **Italian** is understood but answered in German. French and English replies are our own translations of the German prepared texts and need a native check.
-- **Keyword lists** (emergency, medical advice, backchannel) were written with the dev cases in view.
+- **Keyword lists** (emergency, medical advice, health hint, backchannel) were written with the dev cases in view. A word for "collapsed" next to "Website", "App", "Server", "Portal", "Login" or "System" and no person is not an emergency; "Das Glas ist umgekippt" still is.
+- **A caller who cuts in before the 70B verdict** (`guard="both"`, the short time after the 8B release) loses that turn's figures: the plan was not committed yet.
 - **The writer path is rarely used** and has only unit tests: prepared sentences cover the dev cases.
 - **UI events** (contract v0.1.3): `repeat`, `card_tap` and `handover_request` come with their own `turn_id` and get their own `TurnDone`. While another turn is open, `handover_request` joins that turn's answer (`checks={"merged": True}`), the other two are dropped (`checks={"dropped": True}`). A tap without `turn_id` is ignored.
 - **Managed-care models, 40 % medicines, part-year cover, EU residents:** the bot explains or hands over; it does not calculate them.

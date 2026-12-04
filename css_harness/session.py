@@ -14,8 +14,9 @@ import asyncio
 import logging
 import re
 import time
+from collections import deque
 from collections.abc import AsyncIterator
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from css_contract import (
@@ -28,6 +29,8 @@ from .state import Sentence, Spoken, State, TurnRecord
 
 _END = object()
 log = logging.getLogger("css_harness")
+MAX_TURNS = 20   # finished turns kept in memory (the open ones are always kept)
+MAX_OUT = 512    # output events waiting for the reader of events()
 _FILLER = re.compile(r"(?:\s+(?:bitte|danke|merci|please|gell|oder|ja|hein|s'il vous plaît))+$", re.I)
 
 DEFAULTS: dict[str, Any] = {
@@ -42,7 +45,7 @@ DEFAULTS: dict[str, Any] = {
     "ack_ms": 700,             # say a fact-free "one moment" if nothing is ready by then (0 = never)
     "reader_timeout_s": 8.0,
     "writer_timeout_s": 12.0,
-    "turn_budget_s": 15.0,
+    "turn_budget_s": 15.0,     # one deadline over reader + guard + writer of a turn; then a fixed handover
     "writer": True,            # let the 70B write explanations no prepared sentence covers
     "stream_writer": True,     # speak each written sentence as soon as it passes its checks (False = collect all first)
     "gate": True,              # grounding check before a written answer
@@ -63,6 +66,18 @@ DEFAULTS: dict[str, Any] = {
     "words_per_second": 2.6,   # playback estimate, only when the player sends no Playback events
     "warm": True,              # at SessionStart: deps.llm.warm(routes) and acquire_keepalive(), if deps.llm has them
 }
+
+
+class _OutQueue(asyncio.Queue):
+    """The output queue. Unbounded for asyncio, so `put_nowait` never blocks or raises; the session keeps it at
+    MAX_OUT itself (HarnessSession._emit) and uses `drop_oldest` to make room."""
+
+    def drop_oldest(self, kinds: tuple[type, ...]) -> bool:
+        for i, ev in enumerate(self._queue):  # type: ignore[attr-defined]  # the deque of asyncio.Queue
+            if isinstance(ev, kinds):
+                del self._queue[i]  # type: ignore[attr-defined]
+                return True
+        return False
 
 
 @dataclass
@@ -95,6 +110,8 @@ class Turn:
     ack: asyncio.Task | None = None  # the pending "one moment" timer, cancelled by the first real sentence
     late: tuple[str, asyncio.Task] | None = None  # (text key, pending 70B guard call) after an 8B release
     watch: asyncio.Task | None = None  # waits for that 70B verdict and can take the turn over (_watch_late)
+    deadline: float = 0.0  # monotonic time at which the turn budget ends (0 = no budget: UI turns)
+    seen: dict[str, dict[str, str]] = field(default_factory=dict)  # text key -> guard labels that arrived ("70b", "8b")
 
 
 class HarnessSession:
@@ -104,8 +121,10 @@ class HarnessSession:
         self.opt = {**DEFAULTS, **(config.options or {})}
         self.state = State(lang=texts.lang_of(config.lang), detail=config.detail_level or "normal")
         self.sources = checker.Sources(deps.knowledge)
-        self._out: asyncio.Queue = asyncio.Queue()
+        self._out: _OutQueue = _OutQueue()
+        self._out_dropped = 0  # Trace / Status events dropped because nobody read the queue
         self._turns: dict[int, Turn] = {}
+        self._gone: deque[int] = deque(maxlen=64)  # ids of turns dropped from memory: a late event must not reopen them
         self._last_turn_id = 0
         self._tasks: set[asyncio.Task] = set()
         self._profile_task: asyncio.Task | None = None
@@ -115,6 +134,7 @@ class HarnessSession:
         self._playback_seen = False
         self._llm_down_until = 0.0
         self._closed = False
+        self._close_task: asyncio.Future | None = None  # close() scheduled because the output queue overflowed
         self._session_id = ""
         self._guard_note = ""  # why the guard mode fell back, logged once per session
         self._keepalive_held = False
@@ -157,7 +177,7 @@ class HarnessSession:
             t.cancel()
         if tasks:
             await asyncio.gather(*tasks, return_exceptions=True)
-        for turn in self._turns.values():
+        for turn in list(self._turns.values()):
             if turn.final and not turn.record.done and not turn.record.cancelled:
                 self._turn_done(turn, completed=False)
         self._out.put_nowait(_END)
@@ -165,7 +185,23 @@ class HarnessSession:
     # ------------------------------------------------------------------ small helpers
 
     def _emit(self, ev: Any) -> None:
-        self._out.put_nowait(ev)
+        """Never blocks. A full queue means nobody reads events(): debug records go first (Trace, then Status).
+        Say, Cancel, Card, Clarify, Handover and TurnDone are never dropped; if only those are left, the reader
+        is gone and the session closes, so the queue stops growing."""
+        q = self._out
+        if q.qsize() >= MAX_OUT:
+            if isinstance(ev, Trace):
+                self._out_dropped += 1
+                return
+            if q.drop_oldest((Trace,)) or q.drop_oldest((Status,)):
+                self._out_dropped += 1
+            elif isinstance(ev, Status):
+                self._out_dropped += 1
+                return
+            elif not self._closed and self._close_task is None:
+                log.warning("output queue full (%d events unread): closing the session", q.qsize())
+                self._close_task = asyncio.ensure_future(self.close())  # not in _tasks: close() cancels those
+        q.put_nowait(ev)
 
     def _trace(self, turn_id: int, stage: str, **data: Any) -> None:
         """Structured values only. Never the caller's words."""
@@ -267,7 +303,7 @@ class HarnessSession:
     def _ui_turn(self, ev: UiEvent, p: dict) -> None:
         """A tap that asks for speech is a turn of its own (contract v0.1.3, clarification 11)."""
         tid = getattr(ev, "turn_id", None)
-        if tid is None or tid in self._turns:
+        if tid is None or tid in self._turns or tid in self._gone:
             self._trace(self._last_turn_id, "ui_ignored", action=ev.action)  # never attach to another turn
             return
         open_turn = any(not t.record.done and t not in self._merged for t in self._turns.values())
@@ -405,6 +441,8 @@ class HarnessSession:
     def _on_transcript(self, ev: Transcript) -> None:
         turn = self._turns.get(ev.turn_id)
         if turn is None:
+            if ev.turn_id in self._gone:
+                return  # a late transcript of a turn that ended long ago
             turn = Turn(ev.turn_id, TurnRecord(ev.turn_id))
             self._turns[ev.turn_id] = turn
             self.state.turns.append(turn.record)
@@ -544,7 +582,10 @@ class HarnessSession:
             raw = await asyncio.wait_for(
                 self._chat(turn, [{"role": "user", "content": reader.GUARD_PROMPT.format(text=text)}],
                            temperature=0, max_tokens=4), self.opt["reader_timeout_s"])
-            return reader.parse_label(raw)
+            label = reader.parse_label(raw)
+            if label is not None:
+                turn.seen.setdefault(self._key(text), {})["70b"] = label
+            return label
         except asyncio.CancelledError:
             raise
         except Exception:
@@ -562,7 +603,10 @@ class HarnessSession:
                                    [{"role": "user", "content": reader.GUARD_PROMPT.format(text=text)}],
                                    temperature=0, max_tokens=4, logprobs=True, top_logprobs=8),
                 self.opt["guard_fast_timeout_s"])
-            return reader.fast_label(resp, self.opt["guard_fast_threshold"])
+            label = reader.fast_label(resp, self.opt["guard_fast_threshold"])
+            if label is not None:
+                turn.seen.setdefault(self._key(text), {})["8b"] = label
+            return label
         except asyncio.CancelledError:
             raise
         except Exception:
@@ -571,19 +615,29 @@ class HarnessSession:
         finally:
             turn.timings["guard_fast_ms"] = round((time.monotonic() - t0) * 1000, 1)
 
-    async def _labels(self, turn: Turn, text: str, g70: asyncio.Task | None, g8: asyncio.Task | None) -> str | None:
-        """The guard label the answer is released on. In "both" mode a still-running 70B call is parked on the
-        turn (`turn.late`) for _watch_late; the caller must then not cancel it."""
+    async def _labels(self, turn: Turn, text: str, g70: asyncio.Task | None,
+                      g8: asyncio.Task | None) -> tuple[str | None, str]:
+        """The guard label the answer is released on, and whether a model vouches for the turn:
+        "safety_label" (a 70B label, or any positive label), "label_pending" (released on an 8B "OK", the 70B
+        verdict is still coming) or "" (no usable label: an 8B "OK" alone is not one).
+        In "both" mode a still-running 70B call is parked on the turn (`turn.late`) for _watch_late; the caller
+        must then not cancel it."""
+        def mark(label: str | None, deep: str | None) -> str:
+            return "safety_label" if deep is not None or label in reader.POSITIVE else ""
+
         if g8 is None:
-            return await g70 if g70 is not None else None
+            deep = await g70 if g70 is not None else None
+            return deep, mark(deep, deep)
         fast = await g8
         if g70 is None:
-            return fast
+            return fast, mark(fast, None)
         if g70.done() or fast is None:  # 70B already there, or no usable 8B label: decide on the 70B as before
-            return reader.strongest(fast, await g70)
+            deep = await g70
+            label = reader.strongest(fast, deep)
+            return label, mark(label, deep)
         self._park_late(turn, text, g70)
         turn.timings["released_on_8b"] = 1.0
-        return fast
+        return fast, mark(fast, None) or "label_pending"
 
     def _park_late(self, turn: Turn, text: str, g70: asyncio.Task) -> None:
         old = turn.late
@@ -599,14 +653,20 @@ class HarnessSession:
             turn.watch.cancel()
 
     async def _read(self, turn: Turn, text: str, context: str) -> reader.Reading:
-        """Model reading with one retry, then rules only. The rule guards and guard labels are always merged in."""
+        """Model reading with one retry, then rules only. The rule guards and guard labels are always merged in.
+
+        After a reader failure the reader is skipped for 20 s (`_llm_down_until`); the guard calls are not: they
+        run on every read. The returned flags also say what happened: "reader_failed" (failed, or skipped in
+        those 20 s) and "safety_label" / "label_pending" (see _labels). _failsafe decides on them."""
+        if not self.opt["reader"]:  # rules only by option: no model call at all
+            return reader.merge_guards(reader.rules_reading(text, self.state.lang), text)
         said = reader.numbers_in(text) | reader.numbers_in(context)
-        if self.opt["reader"] and time.monotonic() >= self._llm_down_until:
-            mode = self._guard_mode()
-            g70 = self._spawn(self._guard(turn, text)) if mode in ("70b", "both") else None
-            g8 = self._spawn(self._guard_fast(turn, text)) if mode in ("8b", "both") else None
-            try:
-                r: reader.Reading | None = None
+        mode = self._guard_mode()
+        g70 = self._spawn(self._guard(turn, text)) if mode in ("70b", "both") else None
+        g8 = self._spawn(self._guard_fast(turn, text)) if mode in ("8b", "both") else None
+        try:
+            r: reader.Reading | None = None
+            if time.monotonic() >= self._llm_down_until:
                 for _ in range(2):
                     try:
                         raw = await asyncio.wait_for(
@@ -621,22 +681,69 @@ class HarnessSession:
                     except Exception:
                         pass
                 if r is None:
-                    self._llm_down_until = time.monotonic() + 20.0  # no speculation for a while after a failure
-                    r = reader.rules_reading(text, self.state.lang)
-                return reader.merge_guards(r, text, await self._labels(turn, text, g70, g8))
-            finally:
-                parked = turn.late[1] if turn.late is not None else None
-                for g in (g70, g8):
-                    if g is not None and g is not parked and not g.done():
-                        g.cancel()
-        return reader.rules_reading(text, self.state.lang)
+                    self._llm_down_until = time.monotonic() + 20.0  # no reader call for a while after a failure
+            failed = r is None
+            if r is None:
+                r = reader.rules_reading(text, self.state.lang)
+            label, vouched = await self._labels(turn, text, g70, g8)
+            r = reader.merge_guards(r, text, label)
+            marks = (("reader_failed",) if failed else ()) + ((vouched,) if vouched else ())
+            return replace(r, flags=r.flags + marks)
+        finally:
+            parked = turn.late[1] if turn.late is not None else None
+            for g in (g70, g8):
+                if g is not None and g is not parked and not g.done():
+                    g.cancel()
+
+    # ------------------------------------------------------------------ fail-safe
+
+    @staticmethod
+    def _unvouched(r: reader.Reading, text: str) -> bool:
+        """What makes a turn unsafe to answer when no model label vouches for it: the reader failed too, or the
+        caller's words hint at a health problem (guards.HEALTH_HINT)."""
+        return "reader_failed" in r.flags or guards.health_hint(text)
+
+    def _failsafe(self, r: reader.Reading, text: str, watched: bool = False) -> bool:
+        """True when the turn must be handed over because no usable model safety label arrived. A label that is
+        still pending counts only while _watch_late waits for it (it applies the same rule when it fails)."""
+        if "safety_label" in r.flags or ("label_pending" in r.flags and watched):
+            return False
+        return self._unvouched(r, text)
+
+    @staticmethod
+    def _failsafe_plan(lang: str) -> planner.Plan:
+        """The fixed 144 sentence, then the fixed medical sentence, and a handover. No new texts."""
+        return planner._handover(planner._fixed("emergency", lang) + planner._fixed("medical", lang), "medical", "failsafe")
+
+    @staticmethod
+    def _safety_handover(pl: planner.Plan) -> bool:
+        return pl.handover is not None and pl.handover[0] in ("medical", "emergency")
+
+    def _budget_plan(self, turn: Turn, text: str, lang: str, had_id: bool) -> planner.Plan:
+        """The turn budget ran out before the question was read. A guard label that did arrive still counts;
+        without a 70B label nothing vouches for the turn and the fail-safe applies (the reader did not finish)."""
+        seen = turn.seen.get(self._key(text), {})
+        label = reader.strongest(seen.get("8b"), seen.get("70b"))
+        turn.checks["turn_budget"] = False
+        self._trace(turn.turn_id, "budget", budget_s=self.opt["turn_budget_s"], label=label)
+        r = reader.merge_guards(reader.rules_reading(text, lang), text, label)
+        if r.emergency or r.health_advice:
+            pl = planner.make_plan(r, self.state, self._ctx(text, lang, had_id))
+            if self._safety_handover(pl):
+                return pl
+        if "70b" not in seen and label not in reader.POSITIVE:
+            turn.checks["failsafe"] = True
+            return self._failsafe_plan(lang)
+        return planner._handover(planner._fixed("no_source", lang), "no_source", "budget")
 
     async def _watch_late(self, turn: Turn, r: reader.Reading, text: str, lang: str, had_id: bool,
-                          g70: asyncio.Task) -> bool:
+                          g70: asyncio.Task, handed: bool = False) -> bool:
         """Waits for the 70B label of a turn that was released on the 8B label. If it adds EMERGENCY / MEDICAL /
         MIXED (flags only add), this task takes the turn over: the answer task is cancelled, the rest of its
         output is cancelled with Cancel(reason="late_guard"), and the turn ends with the handover the 70B label
-        would have produced from the start. Returns True if it took over."""
+        would have produced from the start. If no 70B verdict comes (failure or timeout) the fail-safe rule
+        applies (_unvouched), unless the turn already is a medical handover (`handed`). Returns True if it took
+        over. The answer's plan is committed to the state only after this returned False (_speak_plan)."""
         try:
             await asyncio.wait({g70}, timeout=self.opt["reader_timeout_s"])
             label = g70.result() if g70.done() and not g70.cancelled() else None
@@ -644,13 +751,21 @@ class HarnessSession:
             raise
         except Exception:
             label = None
-        if label not in reader.POSITIVE or turn.barged or turn.record.done:
+        if not g70.done():
+            g70.cancel()  # no verdict in time
+        if turn.barged or turn.record.done:
             return False
-        r2 = reader.merge_guards(r, text, label)
-        if not ((r2.emergency and not r.emergency) or (r2.health_advice and not r.health_advice)):
-            return False  # nothing new (e.g. a MEDICAL label on a request the reader saw as harmless)
-        pl = planner.make_plan(r2, self.state, self._ctx(text, lang, had_id))
-        if pl.handover is None or pl.handover[0] not in ("medical", "emergency"):
+        if label in reader.POSITIVE:
+            r2 = reader.merge_guards(r, text, label)
+            if not ((r2.emergency and not r.emergency) or (r2.health_advice and not r.health_advice)):
+                return False  # nothing new (e.g. a MEDICAL label on a request the reader saw as harmless)
+            pl = planner.make_plan(r2, self.state, self._ctx(text, lang, had_id))
+            if not self._safety_handover(pl):
+                return False
+        elif label is None and "label_pending" in r.flags and not handed and self._unvouched(r, text):
+            pl = self._failsafe_plan(lang)
+            turn.checks["failsafe"] = True
+        else:
             return False
         # take the turn over from the answer task
         me = asyncio.current_task()
@@ -706,50 +821,74 @@ class HarnessSession:
         text = clean.text
         self._emit(Status(tid, "thinking"))
         ack: asyncio.Task | None = None
+        budget = float(self.opt["turn_budget_s"])
+        turn.deadline = time.monotonic() + budget  # one deadline for reader + guard, and for the writer after them
         try:
-            if self._profile_task is not None and not self._profile_task.done():
-                await asyncio.wait({self._profile_task}, timeout=1.0)
             flags = guards.scan(text)
+            r: reader.Reading | None = None
+            empty = reused = False
             t0 = time.monotonic()
-            reused = False
-            if not text.strip(" .,!?") or text.strip() == sanitize.MARK:
-                r = reader.rules_reading(text, self.state.lang)
-                if clean.had_id:
-                    r = reader.Reading(lang=self.state.lang, intent="account", source="rules")
-                elif not text.strip(" .,!?"):
-                    self._cancel_spec(turn)
-                    await self._speak_plan(turn, planner.Plan("fixed", planner._fixed("not_understood", self.state.lang),
-                                                              route="empty", substantive=False), self.state.lang)
-                    return
-            elif guards.backchannel(text) and self.state.unheard and not self.state.offer:
-                # "ja genau" cut the answer off (the player stops for two words): carry on where we were
+            try:
+                async with asyncio.timeout(budget):
+                    if self._profile_task is not None and not self._profile_task.done():
+                        await asyncio.wait({self._profile_task}, timeout=1.0)
+                    t0 = time.monotonic()
+                    if not text.strip(" .,!?") or text.strip() == sanitize.MARK:
+                        r = reader.rules_reading(text, self.state.lang)
+                        if clean.had_id:
+                            r = reader.Reading(lang=self.state.lang, intent="account", source="rules")
+                        elif not text.strip(" .,!?"):
+                            empty = True
+                    elif guards.backchannel(text) and self.state.unheard and not self.state.offer:
+                        # "ja genau" cut the answer off (the player stops for two words): carry on where we were
+                        self._cancel_spec(turn)
+                        r = reader.Reading(lang=self.state.lang, intent="continue", source="rules")
+                    elif "emergency" in flags or not self.state.consent:
+                        self._cancel_spec(turn)
+                        r = reader.rules_reading(text, self.state.lang)  # no model call needed
+                    else:
+                        if self.opt["ack"] and self.opt["ack_ms"] and not flags & {"medical", "emergency"}:
+                            ack = turn.ack = self._spawn(self._ack(turn))
+                        if turn.spec is not None and turn.spec_key == self._key(text):
+                            try:
+                                r = await asyncio.shield(turn.spec)
+                                reused = True
+                            except asyncio.CancelledError:
+                                task = asyncio.current_task()
+                                if turn.barged or self._closed or (task is not None and task.cancelling()):
+                                    raise  # this turn was cancelled (or ran out of time): it must not go on
+                                r = await self._read(turn, text, self.state.context())
+                            except Exception:
+                                r = await self._read(turn, text, self.state.context())
+                        else:
+                            self._cancel_spec(turn)
+                            r = await self._read(turn, text, self.state.context())
+            except TimeoutError:
+                r = None
+            if r is None:  # the turn budget ran out while reading: a fixed handover, and the turn ends
+                if ack is not None:
+                    ack.cancel()
                 self._cancel_spec(turn)
-                r = reader.Reading(lang=self.state.lang, intent="continue", source="rules")
-            elif "emergency" in flags or not self.state.consent:
+                lang = self._language(turn, text, None)
+                await self._speak_plan(turn, self._budget_plan(turn, text, lang, clean.had_id), lang)
+                return
+            if empty:
                 self._cancel_spec(turn)
-                r = reader.rules_reading(text, self.state.lang)  # no model call needed
-            else:
-                if self.opt["ack"] and self.opt["ack_ms"] and not flags & {"medical", "emergency"}:
-                    ack = turn.ack = self._spawn(self._ack(turn))
-                if turn.spec is not None and turn.spec_key == self._key(text):
-                    try:
-                        r = await asyncio.shield(turn.spec)
-                        reused = True
-                    except asyncio.CancelledError:
-                        task = asyncio.current_task()
-                        if turn.barged or self._closed or (task is not None and task.cancelling()):
-                            raise  # this turn was cancelled: it must not speak
-                        r = await self._read(turn, text, self.state.context())
-                    except Exception:
-                        r = await self._read(turn, text, self.state.context())
-                else:
-                    self._cancel_spec(turn)
-                    r = await self._read(turn, text, self.state.context())
+                await self._speak_plan(turn, planner.Plan("fixed", planner._fixed("not_understood", self.state.lang),
+                                                          route="empty", substantive=False), self.state.lang)
+                return
             turn.timings["reader_ms"] = round((time.monotonic() - t0) * 1000, 1)
             turn.timings["speculation_reused"] = 1.0 if reused else 0.0
             lang = self._language(turn, text, r)
             self.state.lang = lang
             pl = planner.make_plan(r, self.state, self._ctx(text, lang, clean.had_id))
+            late, turn.late = turn.late, None
+            watched = late is not None and late[0] == self._key(text)
+            if pl.route != "consent" and self._failsafe(r, text, watched) and not self._safety_handover(pl):
+                # No usable model safety label, and the reader failed or the words hint at a health problem.
+                # (Without consent nothing is answered and no model is asked: the consent sentence stays.)
+                pl = self._failsafe_plan(lang)
+                turn.checks["failsafe"] = True
             self._trace(tid, "read", intent=r.intent, source=r.source, flags=list(r.flags), topics=list(r.topics),
                         figures={k: v for k, v in (("bill", r.bill), ("franchise", r.franchise),
                                                    ("franchise_used", r.franchise_used)) if v is not None},
@@ -757,12 +896,12 @@ class HarnessSession:
                         removed=list(clean.removed), reused=reused)
             self.state.had_id = clean.had_id
             self._emit(Status(tid, "thinking", behaviour=pl.behaviour, route=pl.route, filler=self._filler(pl)))
-            late, turn.late = turn.late, None
             if late is not None:
                 # A medical handover is still watched: a late 70B EMERGENCY must upgrade it to the 144 sentence
                 # (_watch_late takes over only if the 70B label adds something; MEDICAL on MEDICAL adds nothing).
-                if late[0] == self._key(text) and not (pl.handover and pl.handover[0] == "emergency"):
-                    turn.watch = self._spawn(self._watch_late(turn, r, text, lang, clean.had_id, late[1]))
+                if watched and pl.route != "failsafe" and not (pl.handover and pl.handover[0] == "emergency"):
+                    turn.watch = self._spawn(self._watch_late(turn, r, text, lang, clean.had_id, late[1],
+                                                              handed=self._safety_handover(pl)))
                 elif not late[1].done():
                     late[1].cancel()  # read on another text, or already an emergency handover
             if pl.writer is not None:
@@ -790,7 +929,7 @@ class HarnessSession:
     @staticmethod
     def _filler(pl: planner.Plan) -> str:
         """Which dialect filler fits the wait that follows (Status.filler)."""
-        if pl.route == "emergency" or (pl.handover and pl.handover[0] == "emergency"):
+        if pl.route in ("emergency", "failsafe") or (pl.handover and pl.handover[0] == "emergency"):
             return "none"  # never a filler before the 144 sentence
         if pl.behaviour == "handover":
             return "handover"
@@ -832,8 +971,11 @@ class HarnessSession:
         spoken: list[Sentence] = []     # streamed: those that also passed the session check and were said
         used: list = []                 # streamed: cards cited by spoken sentences, in citation order
         failed = 0
+        timeout = float(self.opt["writer_timeout_s"])
+        if turn.deadline:  # what is left of the turn budget
+            timeout = max(0.05, min(timeout, turn.deadline - time.monotonic()))
         try:
-            async with asyncio.timeout(self.opt["writer_timeout_s"]):
+            async with asyncio.timeout(timeout):
                 async for sent, checks in writer.write(
                         lambda m, **o: self._chat(turn, m, **o), lambda m, **o: self._stream(turn, m, **o),
                         job["question"], cards, lang, self.state.detail, use_gate=self.opt["gate"]):
@@ -850,6 +992,8 @@ class HarnessSession:
             raise
         except Exception:
             turn.checks["writer"] = False
+            if turn.deadline and time.monotonic() >= turn.deadline:
+                turn.checks["turn_budget"] = False
         self._trace(turn.turn_id, "write", kept=len(sentences), dropped=failed, cards=[c.id for c in cards],
                     streamed=len(spoken))
         if stream_out:
@@ -956,14 +1100,15 @@ class HarnessSession:
                 person = planner._handover(planner._fixed("handover_person", lang), "user_request", "ui.person")
                 ok = ok + person.sentences
                 pl.handover, pl.behaviour = person.handover, "handover"
+        watch = turn.watch if finish else None
+        if watch is not None and (watch is asyncio.current_task() or watch.done()):
+            watch = None
         if finish:
             turn.behaviour = pl.behaviour
-            if pl.streamed:  # the state remembers the whole answer, streamed part and tail
-                from dataclasses import replace
-                planner.commit(self.state, replace(pl, sentences=pl.streamed + pl.sentences,
-                                                   cards=pl.streamed_cards + pl.cards))
-            else:
-                planner.commit(self.state, pl)
+            if watch is None:
+                self._commit(pl)
+            # else: released on the 8B label, the 70B verdict is pending. The state (figures, after_bill, last
+            # answer) changes only once that verdict is clean; see the end of this method.
         for kind, data in pl.cards:
             self._emit(Card(tid, kind, data))  # type: ignore[arg-type]
         for i, s in enumerate(ok):
@@ -984,12 +1129,18 @@ class HarnessSession:
         self._trace(tid, "plan", route=pl.route, behaviour=pl.behaviour, sentences=len(ok) + len(pl.streamed),
                     dropped=len(pl.sentences) - len(ok) if pl.sentences else 0)
         if finish:
-            watch = turn.watch
-            if watch is not None and watch is not asyncio.current_task():
+            if watch is not None:
                 # "both" mode: the answer is out, but the turn ends only after the 70B verdict. If that verdict
-                # takes the turn over, _watch_late cancels this task here and ends the turn itself.
+                # takes the turn over, _watch_late cancels this task here and ends the turn itself: the plan is
+                # then never committed. A barge-in before the verdict cancels this task the same way.
                 await asyncio.wait({watch})
+                self._commit(pl)
             self._turn_done(turn, completed=True)
+
+    def _commit(self, pl: planner.Plan) -> None:
+        if pl.streamed:  # the state remembers the whole answer, streamed part and tail
+            pl = replace(pl, sentences=pl.streamed + pl.sentences, cards=pl.streamed_cards + pl.cards)
+        planner.commit(self.state, pl)
 
     def _turn_done(self, turn: Turn, completed: bool) -> None:
         if turn.record.done:
@@ -1015,6 +1166,22 @@ class HarnessSession:
             waiting, self._merged = self._merged, []
             for m in waiting:
                 self._turn_done(m, completed=True)
+        self._prune()
+
+    def _prune(self) -> None:
+        """Keep the last MAX_TURNS finished turns, so a long call does not grow without end. Never dropped: a
+        turn that is open, the newest turn, and the last turn that spoke (it may still be playing, and a
+        barge-in must find it, also after many "mhm" turns)."""
+        speaking = next((t for t in reversed(list(self._turns.values())) if t.record.says), None)
+        old = [t for t in self._turns.values()
+               if t.record.done and (t.task is None or t.task.done() or t.task is asyncio.current_task())
+               and t.turn_id != self._last_turn_id and t is not speaking and t not in self._merged]
+        if len(old) <= MAX_TURNS:
+            return
+        for t in old[:-MAX_TURNS]:
+            del self._turns[t.turn_id]
+            self._gone.append(t.turn_id)
+        self.state.turns[:] = [rec for rec in self.state.turns if rec.turn_id in self._turns]
 
 
 def create_session(config: SessionConfig, deps: Deps) -> HarnessSession:

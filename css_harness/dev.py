@@ -264,6 +264,8 @@ async def _main(args: argparse.Namespace) -> None:
     deps = make_deps(llm, clock=FixedClock() if args.frozen else SystemClock())
     questions = OFFICIAL if args.official else [(args.lang, q) for q in args.text]
     options: dict[str, Any] = {"warm": not args.no_warm}
+    if args.rules:
+        options["reader"] = False  # rules only by option; a reader that fails is handed over (fail-safe)
     if args.guard:
         options["guard"] = args.guard
     if args.warm and hasattr(llm, "warm"):
