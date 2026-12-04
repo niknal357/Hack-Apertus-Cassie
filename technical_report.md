@@ -7,7 +7,7 @@ Hack Apertus Basel, CSS challenge. This report follows the [arc42](https://arc42
 ## 1. Introduction and goals
 
 ### 1.1 Task
-A voice-first assistant that helps customers, for example "Lea, 18", understand how the deductible (Franchise), the co-payment (Selbstbehalt) and the annual cap work together. It understands Swiss German and French, answers in text with sources, asks a clarifying question when a request is unclear, gives no personal recommendation and no medical advice, and hands over to a human channel when it cannot answer reliably ([challenge description](hackathon/partners/css/challenge_description.md)).
+A voice-first assistant that helps customers, for example "Lea, 18", understand how the deductible (Franchise), the co-payment (Selbstbehalt) and the annual cap work together. It understands Swiss German and French, answers in text with sources, asks a clarifying question when a request is unclear, gives no personal recommendation and no medical advice, and hands over to a human channel when it cannot answer reliably ([challenge description](challenge_description.md)).
 
 ### 1.2 Quality goals
 | Priority | Quality goal | Scenario |
