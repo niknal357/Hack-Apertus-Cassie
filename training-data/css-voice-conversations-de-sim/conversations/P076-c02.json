@@ -1,0 +1,81 @@
+{
+ "conv_id": "P076-c02",
+ "persona_id": "P076",
+ "scenario": "Rechnung im Lieferwagen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:09:23+00:00",
+ "ended": "2026-12-04T19:10:37+00:00",
+ "labels": {
+  "szenario": "Rechnung und falsch erkannte Franchise bei Fahrt",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "fahrlaerm"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Cassie nannte zuerst 2550 und dann 550 Franken für eine Rechnung von 800 bei ungenutzter Franchise 2500; korrekt wären hier 800. Zwei Rückfragen auf einmal."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:09:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, meine Rechnung ist 800 Franken und die Franchise 2500. Was zahle ich?",
+   "stt": "äh meine rechnung ist 800 franken und die franchise 25 100 was zahle ich",
+   "pause_before_s": 0.0,
+   "noise": "Motor und Verkehr",
+   "t": "2026-12-04T19:09:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich muss kurz nachfragen: Ist mit „franchise 25 100“ CHF 2'500 gemeint? Und haben Sie dieses Jahr bereits etwas für die Franchise bezahlt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.87,
+   "t": "2026-12-04T19:09:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, zweitausendfünfhundert. Dieses Jahr noch nichts bezahlt.",
+   "stt": "ja äh zweitausendfünfhundert dieses jahr noch nichts bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 800 und einer Franchise von CHF 2'500 bezahlen Sie zuerst die Franchise selbst. Da Sie noch nichts bezahlt haben, übernehmen Sie die ersten CHF 2'500. Der Restbetrag von CHF 500 wird nach dem Selbstbehalt von 10 % abgerechnet. Sie zahlen also CHF 2'500 Franchise plus CHF 50 Selbstbehalt, also insgesamt CHF 2'550. Die CSS übernimmt den Rest. Prüfen Sie Ihre Leistungsabrechnung; dort sehen Sie die genaue Aufteilung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.25,
+   "t": "2026-12-04T19:09:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä? Die Rechnung ist nur achthundert! Wie soll ich 2550 zahlen?",
+   "stt": "hä die rechnung ist nur achthundert wie soll ich 2550 zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise von CHF 2'500 wird nur dann fällig, wenn Ihre Gesundheitskosten im Jahr die Franchise übersteigen. Bei einer einzelnen Rechnung von CHF 800 zahlen Sie nur die Kosten, die über der Franchise liegen – hier also CHF 500 – zuzüglich 10 % Selbstbehalt (CHF 50). Sie zahlen also CHF 550, nicht CHF 2'550. Die Franchise von CHF 2'500 wird erst aufgebraucht, wenn Sie weitere Leistungen im selben Jahr in Anspruch nehmen, die zusammen die CHF 2'500 überschreiten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.65,
+   "t": "2026-12-04T19:10:24+00:00"
+  }
+ ]
+}

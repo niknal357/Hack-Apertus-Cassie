@@ -1,0 +1,86 @@
+{
+ "conv_id": "P223-c01",
+ "persona_id": "P223",
+ "scenario": "Erste Rechnung und Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:12:55+00:00",
+ "ended": "2026-12-04T20:13:16+00:00",
+ "labels": {
+  "szenario": "Arta fragt nach ihrer ersten Arztrechnung und korrigiert eine falsch verstandene Zahl.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Die Spracherkennung verstand den Rechnungsbetrag zunächst falsch."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:12:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, ich habe eine Rechnung vom Arzt, dreizehnhundert Franken. Muss ich das alles zahlen?",
+   "stt": "grüezi äh ich habe eine rechnung vom arzt drei hundert franken muss ich das alles zahlen",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T20:12:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ob Sie alles zahlen müssen, hängt von Ihrer gewählten Franchise ab. Erst wenn Ihre Gesundheitskosten im Jahr die Franchise übersteigen, beteiligt sich die Versicherung. Die ordentliche Franchise beträgt CHF 300 pro Jahr. Falls Sie eine höhere Franchise gewählt haben, tragen Sie den Betrag selbst. Falls Sie die CHF 300 im Jahr noch nicht erreicht haben, zahlen Sie den vollen Betrag selbst. Für eine genaue Berechnung nennen Sie bitte den Betrag Ihrer Franchise und ob Sie im laufenden Jahr schon Kosten bezahlt haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.6,
+   "t": "2026-12-04T20:12:59+00:00",
+   "heard_text": "Grüezi. Ob Sie alles zahlen müssen, hängt von Ihrer gewählten Franchise ab.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, dreizehnhundert, nicht dreihundert. Meine Franchise ist äh zweitausendfünfhundert, bisher nichts bezahlt.",
+   "stt": "nein dreizehn hundert nicht dreihundert meine frankreich ist äh 2500 bisher nichts bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:11+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2500 zahlen Sie die ersten CHF 2500 pro Jahr selbst. Da Sie bisher nichts bezahlt haben, müssen Sie die gesamten CHF 300 selbst übernehmen. Die Versicherung beteiligt sich erst, wenn Ihre Kosten im Jahr die Franchise von CHF 2500 übersteigen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.03,
+   "t": "2026-12-04T20:13:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also diese Rechnung bezahle ich selber, ja? Und die nächste zählt dazu?",
+   "stt": "also diese rechnung bezahle ich selber ja und die nächste zählt dazu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Diese Rechnung zahlen Sie vollständig selbst. Der Betrag zählt auf Ihre Franchise an. Sobald Sie im Jahr CHF 2500 an Kosten selbst bezahlt haben, übernimmt die CSS den Rest der gedeckten Leistungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.67,
+   "t": "2026-12-04T20:13:15+00:00"
+  }
+ ]
+}

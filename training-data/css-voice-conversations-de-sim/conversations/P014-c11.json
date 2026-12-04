@@ -1,0 +1,155 @@
+{
+ "conv_id": "P014-c11",
+ "persona_id": "P014",
+ "scenario": "Auslandsreise mit Zwillingen und Versicherungskarte",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:36:48+00:00",
+ "ended": "2026-12-04T19:37:55+00:00",
+ "labels": {
+  "szenario": "Noé fragt vor der Frankreichreise nach Versicherungskarten und Versorgung für die Zwillinge.",
+  "edge_cases": [
+   "stt_auslassung",
+   "stt_wortverwechslung",
+   "unterbrechung",
+   "stille",
+   "pause",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet widersprüchlich, eine persönliche Karte könne für beide Kinder gelten; suggeriert fälschlich eine Karte für beide und Probleme bei der Einreise. Deckt Auslandskostenbeteiligung und Vorsorge pauschal und ungenau ab."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:36:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh wir fahren nach Frankreich mit den Babys. Braucht jedes eine Versicherungskarte?",
+   "stt": "äh wir fahren nach frankreich mit den babys braucht jedes eine sicherungskarte",
+   "pause_before_s": 0.0,
+   "noise": "Zwillinge weinen, Freisprechanlage",
+   "t": "2026-12-04T19:36:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Reisen nach Frankreich mit Babys ist eine Europäische Krankenversicherungskarte (EKVK) wichtig. Diese erhalten Sie bei Ihrer Krankenversicherung (hier CSS) und deckt medizinisch notwendige Behandlungen im Notfall. Für Babys ist sie ebenso gültig wie für Erwachsene. Prüfen Sie vor der Abreise, ob die Karte aktuell und für alle Familienmitglieder gültig ist. Für weitere Details zu Auslandreisen und Versicherungsschutz kontaktieren Sie bitte direkt Ihre CSS-Agentur oder schauen auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.73,
+   "t": "2026-12-04T19:36:57+00:00",
+   "heard_text": "Für Reisen nach Frankreich mit Babys ist eine Europäische Krankenversicherungskarte (EKVK) wichtig. Diese erhalten Sie bei",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, Karte von mir gilt nicht für beide? [Pause 2 s] Ich finde nur eine.",
+   "stt": "äh karte von mir gilt für beide ich finde nur eine",
+   "pause_before_s": 0.0,
+   "noise": "Baby schreit ins Mikrofon",
+   "t": "2026-12-04T19:37:02+00:00",
+   "interrupted_cassie_after_words": 16
+  },
+  {
+   "role": "cassie",
+   "text": "Sie können die Karte für beide Kinder nutzen, wenn sie auf Ihren Namen ausgestellt ist. Für jedes Kind braucht es jedoch eine eigene Karte, falls die Versicherung separate ausstellt. Prüfen Sie das auf Ihrer Karte oder im Kundenportal myCSS. Für eine verbindliche Auskunft rufen Sie bitte die CSS-Kundenberatung unter 058 860 60 60 an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.91,
+   "t": "2026-12-04T19:37:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, Sie sagen beides. Können Babys meine Karte benutzen oder nicht?",
+   "stt": "aber äh sie sagen beides können babys meine karte benutzen oder nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:37:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Europäische Krankenversicherungskarte gilt für jede versicherte Person einzeln. Für jedes Baby muss also eine eigene Karte vorliegen oder die Karte muss explizit beide Kinder abdecken. Da Sie nur eine Karte haben, empfehle ich Ihnen dringend, vor der Abreise die CSS-Kundenberatung unter 058 860 60 60 zu kontaktieren. Nur so erhalten Sie eine verbindliche Bestätigung für Ihre spezifische Situation.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.35,
+   "t": "2026-12-04T19:37:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh und wenn eine Karte noch nicht gekommen? Kann ich Ersatz bestellen?",
+   "stt": "äh und wenn karte noch nicht gekommen kann ersatz stellen",
+   "pause_before_s": 0.0,
+   "noise": "Kind schreit, Geschirr klappert",
+   "t": "2026-12-04T19:37:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ein Ersatz für die Europäische Krankenversicherungskarte kann die CSS ausstellen, wenn die Karte verloren oder noch nicht eingetroffen ist. Rufen Sie bitte sofort die CSS-Kundenberatung unter 058 860 60 60 an. Sie können eine provisorische Bestätigung oder einen Ersatz anfordern, damit Sie bei der Einreise nach Frankreich keine Probleme haben. Ohne gültige Karte müssen Sie im Notfall oft vorstrecken und die Kosten später zurückfordern.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.68,
+   "t": "2026-12-04T19:37:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": "Baby schreit, Tür fällt zu",
+   "t": "2026-12-04T19:37:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zur Ersatzkarte oder zur Reise nach Frankreich?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.73,
+   "t": "2026-12-04T19:37:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, gilt das für alle Arztbesuche oder nur wenn Baby krank wird dort?",
+   "stt": "ja äh gilt das für arzt besuche oder nur wenn baby krank wird",
+   "pause_before_s": 0.0,
+   "noise": "Kleinkind weint laut",
+   "t": "2026-12-04T19:37:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Europäische Krankenversicherungskarte gilt für alle medizinisch notwendigen Leistungen während der Reise, also auch für Vorsorgeuntersuchungen und bei akuten Beschwerden. Sie ermöglicht Ihnen Zugang zur medizinischen Versorgung in Frankreich zu den gleichen Bedingungen wie für Versicherte vor Ort. Die Kostenbeteiligung (Franchise und Selbstbehalt) richtet sich nach Ihrer Schweizer Police, sobald Sie Leistungen beziehen. Für eine genaue Aufstellung Ihrer Kostenbeteiligung bei einer Behandlung im Ausland wenden Sie sich bitte nach der Behandlung an die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.73,
+   "t": "2026-12-04T19:37:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich frage CSS vorher wegen beide Karten. Merci, ich muss gehen.",
+   "stt": "äh ich frage css vorher wegen karten merci ich muss gehen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:37:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Merci, das ist gut zu hören. Rufen Sie die CSS-Kundenberatung vor der Abreise nochmals an, um alles zu klären. Eine gute Reise nach Frankreich und bleiben Sie gesund!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.58,
+   "t": "2026-12-04T19:37:48+00:00"
+  }
+ ]
+}

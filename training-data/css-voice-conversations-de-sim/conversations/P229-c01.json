@@ -1,0 +1,103 @@
+{
+ "conv_id": "P229-c01",
+ "persona_id": "P229",
+ "scenario": "Elif fragt wegen ihrer ersten Rechnung nach Franchise und Selbstbehalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:14:33+00:00",
+ "ended": "2026-12-04T20:15:17+00:00",
+ "labels": {
+  "szenario": "Elif klärt ihre erste Arztrechnung und korrigiert eine falsch erkannte Franchise.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Verlangt einen bereits genannten Betrag erneut und bezeichnet irreführend 380 Franken als Franchise."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:14:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe eine Arztrechnung über dreihundertachtzig Franken. Zählt das jetzt zur Franchise oder zum Selbstbehalt?",
+   "stt": "ähm ich habe eine arztrechnung über dreihundert achtzig franken zählt das jetzt zur franchise oder zum selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise ist der Betrag, den du pro Jahr selbst zahlst, bevor die Versicherung etwas übernimmt. Der Selbstbehalt ist 10 Prozent der Kosten, die über der Franchise liegen. Ob die CHF 380 zur Franchise oder zum Selbstbehalt gehören, hängt von deiner gewählten Franchise ab.\n\nBitte sag mir deine gewählte Jahresfranchise und ob du im laufenden Jahr bereits etwas an Franchise bezahlt hast. Dann kann ich dir genau berechnen, wie viel du selbst zahlst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.41,
+   "t": "2026-12-04T20:14:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also zweitausendfünfhundert, und vorher war noch nichts. [Pause 2 s] Muss ich dann alles zahlen?",
+   "stt": "also 2000 500 und vorher war noch nichts muss ich dann alles zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2000 zahlst du die ersten CHF 2000 deiner medizinischen Kosten pro Jahr selbst. Da du noch nichts bezahlt hast, kommen die gesamten CHF 380 auf deine Franchise.\n\nDu musst also die gesamten CHF 380 selbst bezahlen. Die Versicherung übernimmt erst Kosten, wenn deine Franchise erreicht ist. Für den Rest des Jahres zahlst du dann 10 Prozent Selbstbehalt auf alle weiteren Kosten, bis maximal CHF 700 erreicht sind.\n\nMöchtest du wissen, wie das genau auf diese Rechnung wirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.13,
+   "t": "2026-12-04T20:14:54+00:00",
+   "heard_text": "Bei einer Franchise von CHF 2000 zahlst du",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, Moment, ich meinte zweitausendfünfhundert, nicht zweitausend. Ändert das was?",
+   "stt": "nein moment ich meinte zweitausendfünfhundert nicht zweitausend ändert das was",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:59+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2500 zahlst du die ersten CHF 2500 deiner medizinischen Kosten dieses Jahres selbst. Der Rest wird nach der Regel Franchise zuerst, dann 10 Prozent Selbstbehalt berechnet.\n\nBitte sag mir den Rechnungsbetrag von CHF 380. Dann berechne ich dir genau, wie viel du selbst trägst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.0,
+   "t": "2026-12-04T20:15:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Die dreihundertachtzig habe ich doch gesagt. Ähm, egal, danke.",
+   "stt": "die dreihundert achtzig habe ich doch gesagt ähm egal danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich habe den Betrag überlesen. Bei einer Franchise von CHF 2500 zahlst du die ersten CHF 2500 pro Jahr selbst. Da du noch nichts bezahlt hast, musst du die gesamten CHF 380 selbst übernehmen.\n\nDie Franchise ist also CHF 380 für dieses Jahr. Der Selbstbehalt käme erst zum Tragen, wenn deine Kosten im Jahr die Franchise von CHF 2500 übersteigen würden.\n\nHast du noch Fragen zu Franchise oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.85,
+   "t": "2026-12-04T20:15:11+00:00"
+  }
+ ]
+}

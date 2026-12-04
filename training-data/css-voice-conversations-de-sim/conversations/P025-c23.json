@@ -1,0 +1,234 @@
+{
+ "conv_id": "P025-c23",
+ "persona_id": "P025",
+ "scenario": "Laborrechnung und Verwechslung von Tiers payant und Tiers garant",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:04:21+00:00",
+ "ended": "2026-12-04T22:05:57+00:00",
+ "labels": {
+  "szenario": "James klärt eine direkte Laborrechnung und den Ablauf beim Tiers garant.",
+  "edge_cases": [
+   "sprachwechsel",
+   "inline_pause",
+   "stille",
+   "unterbrechung",
+   "verstaendnisfrage"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet wiederholt pauschal, Einreichen vor Bezahlen sei unmöglich; sagt zunächst Ja zur Erstattung obwohl Franchise noch offen ist."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:04:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Labor schickt Rechnung an mich, aber Arzt sagte Versicherung zahlt direkt. Why?",
+   "stt": "ähm labor schickt rechnung an mich aber arzt sagte versicherung zahlt direkt wei",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:04:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Im System Tiers payant bezahlt die Krankenversicherung die Rechnung direkt beim Leistungserbringer (hier das Labor), und du bekommst eine Leistungsabrechnung von der Versicherung zugeschickt. Darin siehst du, wie viel Franchise und Selbstbehalt abgezogen wurden und was du noch zahlen musst. Hast du eine konkrete Frage zu dieser Abrechnung oder zur Berechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.65,
+   "t": "2026-12-04T22:04:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber ich habe Rechnung zum Zahlen, nicht Abrechnung. Ähm, ist das andere System?",
+   "stt": "aber ich habe rechnung zum zahlen nicht abrechnung ähm ist das andere system",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:04:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du eine Rechnung direkt vom Labor zum Bezahlen bekommst, handelt es sich um das System Tiers garant. Du bezahlst die Rechnung selbst und reichst sie bei deiner Krankenversicherung ein. Die Versicherung prüft sie und erstattet dir ihren Anteil zurück – abzüglich Franchise und Selbstbehalt. Das ist der normale Ablauf bei Tiers garant.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.62,
+   "t": "2026-12-04T22:04:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wie sage ich diese Wort? Tiers garant? Ich verstehe nicht Französisch gut.",
+   "stt": "äh wie sage ich diese wort tier garant ich verstehe nicht französisch gut",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:04:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tiers garant ist ein französisches Wort, das sich in der Schweiz eingebürgert hat. Es bedeutet einfach: Du bezahlst die Rechnung zuerst selbst und forderst den Anteil der Versicherung danach zurück. Du musst also die Rechnung vom Labor zuerst überweisen oder bezahlen und die Kopie dann bei deiner Krankenkasse einreichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.29,
+   "t": "2026-12-04T22:04:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. [Pause 3 s] Aber muss ich erst bezahlen, oder kann ich Rechnung schon einreichen?",
+   "stt": "okay aber muss ich erst bezahlen oder kann ich rechnung schon einreichen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:04:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei Tiers garant musst du die Rechnung zuerst selbst bezahlen oder zumindest begleichen. Erst danach reichst du sie bei deiner Krankenversicherung ein, damit sie ihren Anteil übernimmt. Du kannst sie nicht einfach ohne Zahlung einreichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.94,
+   "t": "2026-12-04T22:04:47+00:00",
+   "heard_text": "Bei Tiers garant musst du die Rechnung zuerst selbst bezahlen oder zumindest",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Really? Ähm, App hat Knopf Rechnung einreichen. Warum muss ich warten?",
+   "stt": "riehli ähm app hat knopf rechnung einreichen warum muss ich warten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:04:52+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Der Knopf «Rechnung einreichen» in der App ist meist für die Einreichung einer Kopie, nicht für die Zahlung. Du musst die Rechnung zuerst selbst bezahlen oder zumindest begleichen, damit die Versicherung den Betrag überprüfen und dir ihren Anteil zurückerstatten kann. Ohne Zahlungsnachweis kann die Abwicklung länger dauern.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.74,
+   "t": "2026-12-04T22:04:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, was bedeutet begleichen? Langsamer bitte, mein Deutsch ist nicht perfekt.",
+   "stt": "also was bedeutet begleichen langsamer bitte mein deutsch ist nicht perfekt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:04:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Begleichen bedeutet bezahlen. Du musst die Rechnung zuerst bezahlen – also den Betrag überweisen oder in bar/mit Karte zahlen – bevor du sie in der App hochlädst. Erst dann kann die Versicherung prüfen, was sie übernehmen muss, und dir den Rest erstatten. Ohne Zahlungsnachweis kann es länger dauern, bis du dein Geld zurückbekommst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.79,
+   "t": "2026-12-04T22:05:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:05:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Rechnung, Franchise oder zum Ablauf bei Tiers garant?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.44,
+   "t": "2026-12-04T22:05:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, die Laborrechnung ist vierhundert und meine Franchise ist noch nicht voll. Bekomme ich überhaupt Geld?",
+   "stt": "ja äh die labor rechnung ist 400 und meine franchise ist noch nicht voll bekomme ich überhaupt geld",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:05:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Da deine Franchise noch nicht erreicht ist, zahlst du zuerst die Franchise selbst. Bei CHF 400 Rechnung und noch nicht bezahlter Franchise zahlst du den Betrag bis zu deiner gewählten Franchise selbst. Den Rest übernimmt die Versicherung abzüglich 10 Prozent Selbstbehalt, sobald die Franchise im Jahr überschritten ist. Wie hoch deine Franchise ist, entscheidet darüber, wie viel du selbst zahlst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.31,
+   "t": "2026-12-04T22:05:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh wenn noch tausend offen, dann vierhundert ganz von mir?",
+   "stt": "also äh wenn noch 1000 offen dann 400 ganz von mir",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:05:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Wenn deine Franchise noch CHF 1000 offen hat, zahlst du die gesamte CHF 400 Rechnung selbst. Die Versicherung übernimmt erst Kosten, wenn deine Franchise im laufenden Jahr überschritten ist. Danach zahlst du pro Rechnung zusätzlich noch 10 Prozent Selbstbehalt, bis du maximal CHF 700 Selbstbehalt erreicht hast.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.86,
+   "t": "2026-12-04T22:05:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, muss ich trotzdem senden, damit die vierhundert zählt?",
+   "stt": "und äh muss ich trotzdem senden damit die 400 zählt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:05:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Du musst die Rechnung unbedingt einreichen – entweder als Scan oder Foto in der App oder per Post. Nur so kann die Versicherung sehen, dass du die CHF 400 tatsächlich bezahlt hast und diese auf deine Franchise anrechnen. Ohne Einreichung zählt die Rechnung nicht für die Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.83,
+   "t": "2026-12-04T22:05:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh okay. Und wenn Foto ist unscharf, bekomme ich Nachricht?",
+   "stt": "äh okay und wenn foto ist unscharf bekomme ich nachricht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:05:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Wenn das Foto unscharf oder die Zahlen nicht lesbar sind, sendet dir die CSS meist eine Nachricht oder ruft dich an, um eine klare Kopie anzufordern. Es ist wichtig, dass alle Beträge und deine Versichertennummer deutlich erkennbar sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.6,
+   "t": "2026-12-04T22:05:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ich frage trotzdem Kundendienst wegen vorher einreichen. Danke, tschüss.",
+   "stt": "okay ich frage trotzdem kundendienst wegen vorher einreichen danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:05:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Wenn Sie unsicher sind, ist der Kundendienst der beste Weg. Sie erreichen die CSS unter der Nummer 058 860 00 00 oder via myCSS. Danke für das Gespräch und auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.64,
+   "t": "2026-12-04T22:05:49+00:00"
+  }
+ ]
+}

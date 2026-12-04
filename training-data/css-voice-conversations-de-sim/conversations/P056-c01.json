@@ -1,0 +1,66 @@
+{
+ "conv_id": "P056-c01",
+ "persona_id": "P056",
+ "scenario": "Drei Rechnungen und bereits bezahlte Franchise nachrechnen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:07:52+00:00",
+ "ended": "2026-12-04T19:08:23+00:00",
+ "labels": {
+  "szenario": "Marianne prüft eine Rechnung nach bereits bezahlter Franchise und widerspricht Cassies Rechnung.",
+  "edge_cases": [
+   "arithmetik_pruefen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Cassie nennt 315 und nach korrektem Widerspruch 120 Franken. Bei gedeckter Rechnung und nicht ausgeschöpftem Selbstbehalt sind es 100 Restfranchise plus 40 Selbstbehalt, also 140 Franken."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:07:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, Franchise dreihundert, schon zweihundert bezahlt. Jetzt kommt eine Rechnung über fünfhundert Franken. Was zahle ich?",
+   "stt": "also franchise 300 schon 200 bezahlt jetzt kommt eine rechnung über 500 franken was zahle ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:07:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von 500 Franken, einer Franchise von 300 Franken und bereits bezahlten 200 Franken Franchise zahlst du noch 300 Franken Franchise (den Rest bis zur Franchise) plus 10 Prozent Selbstbehalt auf den Betrag über der Franchise. Das sind 15 Franken Selbstbehalt. Du zahlst also insgesamt 315 Franken. Quelle: CSS Merkblatt zur Kostenbeteiligung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.26,
+   "t": "2026-12-04T19:08:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, dreihundert minus zweihundert gibt hundert. Und zehn Prozent von vierhundert sind vierzig, also hundertvierzig, oder?",
+   "stt": "moment äh 300 minus 200 gibt 100 und 10 prozent von 400 sind 40 also 140 oder?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist falsch. Zuerst zahlst du die Franchise bis zu deinem Limit. Du hast noch 100 Franken Franchise zu bezahlen. Danach kommt der Selbstbehalt von 10 Prozent nur auf den Betrag, der über der Franchise liegt. Das sind 500 Franken minus 300 Franken Franchise = 200 Franken. 10 Prozent von diesen 200 Franken sind 20 Franken. Insgesamt zahlst du also 100 Franken Franchise plus 20 Franken Selbstbehalt = 120 Franken. Quelle: CSS Merkblatt zur Kostenbeteiligung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.77,
+   "t": "2026-12-04T19:08:15+00:00"
+  }
+ ]
+}

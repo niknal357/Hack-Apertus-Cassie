@@ -1,0 +1,120 @@
+{
+ "conv_id": "P001-c03",
+ "persona_id": "P001",
+ "scenario": "Rollerunfall und erste Rechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:07:25+00:00",
+ "ended": "2026-12-04T19:13:05+00:00",
+ "labels": {
+  "szenario": "Luca fragt nach einer Rechnung nach einem Rollerunfall und der Unfallversicherung seines Arbeitgebers.",
+  "edge_cases": [
+   "fluchen",
+   "hintergrundlaerm",
+   "unterbrechung",
+   "unfall"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Cassie ignoriert die mögliche Zuständigkeit der Arbeitgeber-Unfallversicherung und schickt ihn wiederholt zur Krankenkasse; sie behauptet pauschal Franchise und Selbstbehalt bei Unfall."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:07:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, scheisse, nach dem Rollerunfall kam eine Rechnung für 480 Stutz. Zahlt ihr das jetzt?",
+   "stt": "äh scheisse nach dem rollerunfall kam eine rechnung für 480 stutz zahlt ihr das jetzt",
+   "pause_before_s": 0.0,
+   "noise": "Werkstattmotor",
+   "t": "2026-12-04T19:07:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann dir nur erklären, wie die Kostenbeteiligung funktioniert. Ich habe keinen Zugriff auf deine Police oder deine Rechnung. Zuerst zahlst du deine Franchise, dann 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Ob die CSS die Rechnung übernimmt, hängt von deiner gewählten Franchise ab. Gib mir bitte deine Franchise an, dann kann ich dir eine grobe Berechnung machen.\n\nOder du lässt dir deine Police auf myCSS ansehen oder rufst deine CSS-Agentur an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.17,
+   "t": "2026-12-04T19:08:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, keine Ahnung welche Franchise. Aber ist das nicht Unfall und mein Chef zahlt das?",
+   "stt": "äh keine ahnung welche franchise aber ist das nicht unfall und mein chef zahlt das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei Unfällen übernimmt die obligatorische Krankenversicherung nur Leistungen der Grundversicherung, wenn es sich um eine medizinische Behandlung handelt (zum Beispiel Arzt, Spital, Medikamente). Die Kostenbeteiligung (Franchise und Selbstbehalt) gilt auch bei Unfällen. Dein Chef zahlt deine Krankenkassenprämien nicht – die bezahlst du selbst. Die Kostenbeteiligung trägst du auch selbst.\n\nUm zu sagen, wie viel du von den CHF 480 selbst bezahlen musst, brauche ich deine Franchise. Hast du eine gewisse Franchise gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.59,
+   "t": "2026-12-04T19:09:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh nein, aber ich arbeite mehr als acht Stunden pro Woche. Ist das nicht Unfallversicherung vom Arbeitgeber?",
+   "stt": "äh nein aber ich arbeite mehr als acht stunden pro woche ist das nicht unfallversicherung vom arbeitgeber",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist korrekt: Für Unfälle während der Arbeit oder auf dem Arbeitsweg ist in der Regel die obligatorische Unfallversicherung (Suva oder private Unfallversicherung deines Arbeitgebers) zuständig. Die Krankenversicherung übernimmt nur die medizinische Behandlung nach KVG, und dafür gilt deine gewählte Franchise und der Selbstbehalt.\n\nUm deine Kostenbeteiligung zu berechnen, muss ich deine Franchise wissen. Hast du eine Franchise gewählt, zum Beispiel CHF 300, 500, 1000 usw.?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.81,
+   "t": "2026-12-04T19:10:13+00:00",
+   "heard_text": "Das ist korrekt: Für Unfälle während der Arbeit oder auf dem Arbeitsweg",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Mann, äh, du sagst gleichzeitig Chef und Krankenkasse. Soll ich die Rechnung jetzt wohin schicken?",
+   "stt": "mann äh du sagst gleichzeitig chef und krankenkasse soll ich die rechnung jetzt wohin schicken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:51+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Schick die Rechnung an deine Krankenkasse. Dein Arbeitgeber ist für die Unfallversicherung zuständig, nicht für die Kostenbeteiligung der Grundversicherung. Die Adresse findest du auf deiner Police oder im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.02,
+   "t": "2026-12-04T19:10:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh nee, ich frag meinen Chef. Das klingt widersprüchlich. Tschüss.",
+   "stt": "äh nee ich frag meinen chef das klingt widersprüchlich tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss. Falls du deine Rechnung doch noch einreichen möchtest, schick sie bitte an deine Krankenkasse (Adresse auf deiner Police oder myCSS). Dein Arbeitgeber übernimmt keine Franchise oder Selbstbehalte der Grundversicherung. Wenn du Fragen zu deiner Police hast, ruf deine CSS-Agentur an oder schau auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.53,
+   "t": "2026-12-04T19:11:51+00:00"
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "conv_id": "P344-c04",
+ "persona_id": "P344",
+ "scenario": "Zwanzig Fragen und Rechnungsbetrag",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:38:31+00:00",
+ "ended": "2026-12-04T21:39:47+00:00",
+ "labels": {
+  "szenario": "Dario möchte Zwanzig Fragen spielen und rechnet danach zwei Arztkostenbeispiele durch.",
+  "edge_cases": [
+   "sprachwechsel",
+   "absurd",
+   "unterbrechung",
+   "stt_zahlenfehler",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Versteht zunächst Zahlen nicht, behauptet dann bei zweiter Rechnung den Gesamtbetrag plus Selbstbehalt zu zahlen, korrigiert sich erst auf Nachfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:38:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, spielen wir zwanzig Fragen? Ich denke an einen Gegenstand.",
+   "stt": "ähm spielen wir 20 fragen ich denke an einen gegenstand",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:38:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin ein Sprachassistent für die Krankenversicherung der CSS. Ich kann keine Spiele spielen, keine Gegenstände erraten und keine 20 Fragen beantworten. \n\nIch helfe dir jedoch gerne mit Fragen zu Franchise, Selbstbehalt, Prämien oder offiziellen Informationen der Grundversicherung. Was möchtest du wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.5,
+   "t": "2026-12-04T21:38:33+00:00",
+   "heard_text": "Ich bin ein Sprachassistent für die Krankenversicherung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nur einmal, äh, stell einfach eine Frage! Was soll das?",
+   "stt": "nur einmal äh stell einfach eine frage was soll das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:38:38+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin ein Sprachassistent für die Krankenversicherung. Ich helfe Ihnen gerne mit Fragen zu Franchise, Selbstbehalt, Prämien oder Leistungen der Grundversicherung. Was möchten Sie wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.2,
+   "t": "2026-12-04T21:38:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Mamma mia, äh, du bist ja stur. Dann meine Rechnung: dreizehnhundert Franken.",
+   "stt": "mama mia äh du bist ja stur dann meine rechnung 300 franken",
+   "pause_before_s": 0.0,
+   "noise": "Werkzeug fällt",
+   "t": "2026-12-04T21:38:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf persönliche Daten, Rechnungen oder Verträge. Ich kann keine Rechnungen einsehen oder bewerten. Für Ihre individuelle Leistungsabrechnung nutzen Sie bitte das Kundenportal myCSS oder kontaktieren Sie die Kundenberatung der CSS. Wie kann ich Ihnen sonst helfen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.56,
+   "t": "2026-12-04T21:38:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, nur ein Beispiel. Franchise tausend, Rechnung dreizehnhundert.",
+   "stt": "nein äh nur ein beispiel frankreich 1000 rechnung 300",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:38:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein Beispiel für eine Rechnung. Um die Kostenbeteiligung zu berechnen, benötige ich den Rechnungsbetrag und Ihre gewählte Franchise. Mit einer ordentlichen Franchise von CHF 300 würden Sie hier CHF 300 selbst tragen und die Versicherung würde den Rest übernehmen, abzüglich eines allfälligen Selbstbehalts. Mit einer höheren Franchise tragen Sie mehr selbst, die Prämie sinkt. Haben Sie eine Franchise gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.7,
+   "t": "2026-12-04T21:38:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Tausend! [Pause 3 s] Die Rechnung ist tausenddreihundert, nicht dreihundert.",
+   "stt": "1000 die rechnung ist 1300 nicht 300",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:39:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 1300 und einer Franchise von CHF 1000 zahlen Sie die ersten CHF 1000 selbst. Vom Restbetrag von CHF 300 zahlen Sie zusätzlich 10 Prozent Selbstbehalt, also CHF 30. Die Versicherung übernimmt den Rest. Zusammen zahlen Sie also CHF 1030. Der jährliche Höchstbetrag für den Selbstbehalt beträgt CHF 700 für Erwachsene. Haben Sie diesen bereits erreicht?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.46,
+   "t": "2026-12-04T21:39:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:39:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da. Haben Sie noch eine Frage zu Franchise, Selbstbehalt, Prämien oder Leistungen der Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.47,
+   "t": "2026-12-04T21:39:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh nein, noch nichts bezahlt dieses Jahr. Also tausenddreissig, richtig?",
+   "stt": "äh nein noch nichts bezahlt dieses jahr also 1030 richtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:39:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, bei einer Rechnung von CHF 1300 und einer gewählten Franchise von CHF 1000 zahlen Sie CHF 1000 Franchise plus CHF 30 Selbstbehalt (10 Prozent von CHF 300), also insgesamt CHF 1030 selbst. Da Sie noch nichts für dieses Jahr bezahlt haben, ist dieser Betrag vollständig auf Ihre Franchise und den Selbstbehalt dieses Jahres angerechnet. Der jährliche Höchstbetrag für den Selbstbehalt beträgt CHF 700. Falls Sie weitere Rechnungen haben, wird der Selbstbehalt weiter bis zu diesem Limit angerechnet. Haben Sie noch Fragen dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.35,
+   "t": "2026-12-04T21:39:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, bei der nächsten Rechnung über zweihundert, was dann?",
+   "stt": "und äh bei der nächsten rechnung über 200 was dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:39:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei der nächsten Rechnung über CHF 200 zahlen Sie den gesamten Betrag selbst, weil Ihre Franchise von CHF 1000 bereits erreicht ist. Der Selbstbehalt läuft weiter – Sie zahlen weiterhin 10 Prozent auf den Betrag über der Franchise, bis Sie den jährlichen Höchstbetrag von CHF 700 erreicht haben. Bei CHF 200 wären das CHF 20 Selbstbehalt zusätzlich. Haben Sie noch Fragen zu Ihrer Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.22,
+   "t": "2026-12-04T21:39:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Alles plus zwanzig? Äh, das kann nicht stimmen, oder?",
+   "stt": "alles plus 20 äh das kann nicht stimmen oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:39:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, ich habe mich verrechnet.\n\nBei einer Franchise von CHF 1000 ist die Franchise erreicht. Für jede weitere Rechnung zahlen Sie nur noch den **Selbstbehalt von 10 Prozent**, und zwar auf den gesamten Rechnungsbetrag (weil die Franchise bereits verbraucht ist).\n\nFür eine Rechnung von CHF 200 wären das also **CHF 20 Selbstbehalt**. Es wird nichts mehr an die Franchise angerechnet.\n\nEntschuldigung für die Verwirrung. Haben Sie noch andere Fragen zu Ihrer Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.27,
+   "t": "2026-12-04T21:39:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, danke für die Korrektur. Auf Wiederhören.",
+   "stt": "okay äh danke für die korrektur auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:39:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag! Auf Wiederhören! Falls Sie später noch Fragen zur Krankenversicherung haben, bin ich gerne für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.62,
+   "t": "2026-12-04T21:39:40+00:00"
+  }
+ ]
+}

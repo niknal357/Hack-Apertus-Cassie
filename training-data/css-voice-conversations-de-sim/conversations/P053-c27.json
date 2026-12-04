@@ -1,0 +1,282 @@
+{
+ "conv_id": "P053-c27",
+ "persona_id": "P053",
+ "scenario": "Lea will mit Cassie für ein Schulquiz Englisch üben und fragt nach Beiträgen für die Physiotherapie",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:34:27+00:00",
+ "ended": "2026-12-04T22:35:54+00:00",
+ "labels": {
+  "szenario": "Lea übt einen englischen Versicherungsbegriff fürs Schulquiz und fragt nach verordneter Physiotherapie.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "pause",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Hängt am falsch erkannten Detektiv fest; beantwortet die Frage zur Verordnung erst nach Nachfrage und sagt zunächst irreführend, nach neun Sitzungen zahle die Kasse ohne Hinweis auf eine neue Verordnung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:34:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, für unser Quiz: What is a deductible? Heisst das Franchise?",
+   "stt": "ähm für unser kuss watt ist ein detektiv heisst das frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Bruder und laufender Mixer",
+   "t": "2026-12-04T22:34:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das Wort \"Detektiv\" kommt aus dem Französischen: \"détective\". Es bedeutet einen Privatermittler oder einen Ermittler, der Spuren sucht und Geheimnisse lüftet. In der Schweiz verwenden wir das Wort genauso wie in Deutschland. Für Ihre Versicherung habe ich keine passende Antwort – möchten Sie etwas zu Franchise, Prämien oder Kostenbeteiligung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.47,
+   "t": "2026-12-04T22:34:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, deductible auf Englisch, ähm, das Wort steht auf unserem Blatt.",
+   "stt": "nein die daktibel auf englisch äh das wort steht auf unserem blatt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:34:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, aber ich verstehe die Frage nicht. Es gibt kein bekanntes Wort „daktibel“ auf Deutsch oder Englisch. Falls Sie einen Begriff falsch geschrieben haben oder sich vertan haben, sagen Sie mir bitte noch einmal genau, was Sie meinen. Ich helfe gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.07,
+   "t": "2026-12-04T22:34:38+00:00",
+   "heard_text": "Entschuldigung, aber ich verstehe die Frage nicht. Es gibt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, egal. Was heisst Franchise ganz kurz? Ich muss das erklären.",
+   "stt": "äh egal was heisst frankreich ganz kurz ich muss das erklären",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:34:42+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Ein Detektiv ist ein Ermittler, der Geheimnisse lüftet und Spuren sucht. Das Wort kommt aus dem Französischen (\"détective\").",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.69,
+   "t": "2026-12-04T22:34:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Franchise! Ähm, nicht Frankreich und nicht Detektiv, das mit der Krankenkasse.",
+   "stt": "fran schiese äh nicht frankreich und nicht detektiv das mit der kranken kasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:34:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das Wort, das Sie meinen, ist wahrscheinlich **franchise**. Das ist der Betrag, den Sie pro Jahr selbst an Ihre Gesundheitskosten bezahlen, bevor die Krankenkasse einspringt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.45,
+   "t": "2026-12-04T22:34:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, ähm [Pause 3 s] gilt das auch für Physiotherapie?",
+   "stt": "ah äh gilt das auch für physio therapie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:34:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Für physiotherapeutische Leistungen gilt die Franchise und der Selbstbehalt genau gleich wie für Arztbesuche oder Spitalaufenthalte. Zuerst bezahlen Sie die Franchise, dann 10 Prozent Selbstbehalt bis zum jährlichen Höchstbetrag. Prüfen Sie in Ihrer Police, welche Franchise Sie gewählt haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.29,
+   "t": "2026-12-04T22:34:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber zahlt die Kasse jede Physio, auch wenn ich einfach hingehe?",
+   "stt": "äh aber zahlt die kasse jede füsio auch wenn ich einfach hingehe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:34:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Krankenkasse übernimmt die Kosten einer Physiotherapie erst, nachdem Sie Ihre Franchise im laufenden Jahr bereits selbst bezahlt haben. Bis dahin müssen Sie die Rechnungen für die Physiotherapie zunächst selbst tragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.64,
+   "t": "2026-12-04T22:34:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich meine, äh, brauche ich eine Verordnung von der Ärztin?",
+   "stt": "nein ich meine äh brauche ich eine verordnung von der ärztin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Für physiotherapeutische Leistungen ist in der Regel eine ärztliche Verordnung (oder ein ärztliches Zeugnis) nötig. Ohne diese Verordnung übernimmt die Grundversicherung die Kosten meist nicht. Fragen Sie Ihre Ärztin oder Ihren Arzt, ob eine Verordnung ausgestellt werden kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.74,
+   "t": "2026-12-04T22:35:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt oder zur Physiotherapie? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.65,
+   "t": "2026-12-04T22:35:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, mein Bruder macht den Mixer aus. Also wie viele Male darf man gehen?",
+   "stt": "ja äh mein bruder macht den mixer aus also wie viele male darf man gehen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Anzahl der Physiotherapiesitzungen hängt nicht von einer festen Obergrenze ab, sondern richtet sich nach Ihrem medizinischen Bedarf und der ärztlichen Verordnung. Die Krankenkasse prüft, ob die Behandlung medizinisch notwendig und zweckmässig ist. Fragen Sie Ihre Ärztin oder Ihren Arzt, wie viele Sitzungen für Sie empfohlen werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.38,
+   "t": "2026-12-04T22:35:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, aber auf dem Zettel meiner Freundin steht neun Sitzungen. Ist das normal?",
+   "stt": "äh aber auf dem zettel meiner freundin steht neun sitzungen ist das normal",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist durchaus möglich. Neun Sitzungen können bei vielen Beschwerden wie zum Beispiel nach einer Verletzung, bei Rückenschmerzen oder zur Rehabilitation nach einem Eingriff medizinisch sinnvoll sein. Ob es für Ihre Freundin passend ist, hängt von ihrer individuellen Situation ab. Die Ärztin oder der Arzt entscheidet basierend auf der Diagnose und dem Therapieplan. Wenn Sie unsicher sind, lohnt sich ein kurzer Rückfrage bei der behandelnden Praxis oder der Krankenkasse.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.46,
+   "t": "2026-12-04T22:35:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, und muss sie nach den neun dann immer ganz allein bezahlen?",
+   "stt": "hm und muss sie nach den neun dann immer ganz allein bezahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Nach den neun Sitzungen gilt weiterhin die übliche Kostenbeteiligung. Das heisst: Zuerst bezahlen Sie Ihre Franchise pro Jahr selbst. Danach tragen Sie 10 Prozent Selbstbehalt bis zum jährlichen Höchstbetrag (bei Erwachsenen CHF 700). Die restlichen Kosten übernimmt die Krankenkasse. Die Anzahl der Sitzungen ändert nichts an dieser Regelung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.04,
+   "t": "2026-12-04T22:35:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, auch ohne neuen Zettel? Das verstehe ich nicht ganz.",
+   "stt": "äh auch ohne neuen zettel das verstehe ich nicht ganz",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die neun Sitzungen auf einem ärztlichen Zeugnis stehen, gilt dieses für diese Anzahl. Für weitere Sitzungen braucht es in der Regel eine **neue Verordnung** der Ärztin oder des Arztes. Ohne ein aktuelles Zeugnis übernimmt die Krankenkasse die Kosten meist nicht mehr. Das dient dazu, dass nur notwendige und medizinisch sinnvolle Therapien bezahlt werden. Fragen Sie bei Ihrer Freundin oder der Praxis nach, ob nach neun Sitzungen ein neues Zeugnis nötig ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.34,
+   "t": "2026-12-04T22:35:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha! Ähm, das ist also nicht automatisch unendlich.",
+   "stt": "aha äh das ist also nicht automatisch unendlich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Es gibt keine unbegrenzte Anzahl. Die Physiotherapie wird nur so lange von der Grundversicherung bezahlt, wie sie medizinisch notwendig und ärztlich verordnet ist. Sobald die Behandlung abgeschlossen ist oder keine neue Verordnung vorliegt, müssen weitere Sitzungen selbst bezahlt werden oder sind nicht mehr versichert.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.41,
+   "t": "2026-12-04T22:35:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, fürs Quiz schreibe ich nur die kurze Erklärung von Franchise auf.",
+   "stt": "okay äh fürs quiz schreibe ich nur die kurze erklärung von frankreich auf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das Wort „Detektiv“ kommt aus dem Französischen („détective“) und bezeichnet einen Ermittler, der Geheimnisse lüftet und Spuren sucht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.79,
+   "t": "2026-12-04T22:35:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nicht schon wieder! [lacht] Äh, ich frage meine Lehrerin. Tschüss.",
+   "stt": "nicht schon wieder äh ich frage meine lehrerin tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen! Wenn Sie später noch Fragen zur Krankenversicherung haben – zum Beispiel zu Franchise, Prämien oder Kostenbeteiligung – helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.68,
+   "t": "2026-12-04T22:35:47+00:00"
+  }
+ ]
+}

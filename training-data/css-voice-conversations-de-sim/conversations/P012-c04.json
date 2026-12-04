@@ -1,0 +1,112 @@
+{
+ "conv_id": "P012-c04",
+ "persona_id": "P012",
+ "scenario": "Lärm und Unterbrechungen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:43+00:00",
+ "ended": "2026-12-04T19:11:59+00:00",
+ "labels": {
+  "szenario": "Prämie, Selbstbehalt und Franchise.",
+  "edge_cases": [
+   "kind_schreit"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Erklärungen überwiegend verständlich, teils zu lang."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also die Prämie für meine Tochter, äh, ist das dasselbe wie Selbstbehalt?",
+   "stt": "also die prämie für meine tochter äh ist das dasselbe wie selbstbehalt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Prämie bezahlen Sie jeden Monat, egal ob Sie Leistungen brauchen oder nicht. Der Selbstbehalt zahlen Sie nur, wenn Sie tatsächlich Arzt, Spital oder Medikamente in Anspruch nehmen. Die Prämie ist Ihr monatlicher Beitrag für den Versicherungsschutz, der Selbstbehalt ist Ihr Anteil an den Kosten, die Sie im Krankheitsfall selbst tragen müssen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.15,
+   "t": "2026-12-04T19:09:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, also monatlich die Prämie. [zum Kind:] Nicht auf den Tisch! Ähm, danke.",
+   "stt": "ah also monatlich die prämie  nicht auf den tisch ähm danke",
+   "pause_before_s": 0.0,
+   "noise": "Kind schreit",
+   "t": "2026-12-04T19:09:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist korrekt. Die Prämie wird monatlich abgebucht oder in Rechnung gestellt – sie ist Ihr Beitrag für den Versicherungsschutz, den Sie immer bezahlen. Der Selbstbehalt hingegen fällt erst an, wenn Sie medizinische Leistungen beziehen, und wird direkt von Ihrer Rechnung abgezogen. Danke für die Rückfrage.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.31,
+   "t": "2026-12-04T19:09:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und die Franchise ist nochmals etwas anderes?",
+   "stt": "ähm und die franchise ist nochmals etwas anderes",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft Papa",
+   "t": "2026-12-04T19:10:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Die Franchise ist ein fester Betrag pro Jahr, den Sie selbst bezahlen, bevor die Versicherung beginnt, sich zu beteiligen. Erst wenn Sie diesen Betrag im Jahr erreicht haben, übernimmt die CSS die Kosten für medizinische Leistungen – abzüglich des Selbstbehalts von 10 Prozent. Die Prämie bezahlen Sie monatlich, die Franchise und den Selbstbehalt zahlen Sie nur im Krankheitsfall.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.0,
+   "t": "2026-12-04T19:10:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zahle ich die Franchise jedes Jahr neu?",
+   "stt": "ähm zahle ich die franchise jedes jahr neu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Franchise wird jedes Kalenderjahr neu berechnet und beginnt am 1. Januar bei null. Sie zahlen den Betrag also jedes Jahr erneut, bis Sie ihn im selben Jahr durch Ihre Gesundheitskosten erreicht haben. Danach zahlen Sie nur noch den Selbstbehalt von 10 Prozent auf die darüber liegenden Kosten, bis das Jahresmaximum erreicht ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.53,
+   "t": "2026-12-04T19:10:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, jedes Jahr neu. Ähm, danke, ich muss jetzt los.",
+   "stt": "ah jedes jahr neu ähm danke ich muss jetzt los",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Alles Gute für den Tag! Wenn Sie später noch Fragen zur Franchise, Prämie oder Selbstbehalt haben, helfe ich Ihnen gerne weiter. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.98,
+   "t": "2026-12-04T19:11:17+00:00"
+  }
+ ]
+}

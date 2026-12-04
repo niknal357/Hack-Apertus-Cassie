@@ -1,0 +1,149 @@
+{
+ "conv_id": "P185-c08",
+ "persona_id": "P185",
+ "scenario": "Brief der CSS und Sprachwechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:58:29+00:00",
+ "ended": "2026-12-04T20:03:07+00:00",
+ "labels": {
+  "szenario": "Samira versucht einen Prämienbrief mit Farsi und Englisch zu verstehen und fragt nach der Kinderprämie.",
+  "edge_cases": [
+   "sprachwechsel",
+   "absurd",
+   "stt_fehler",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Sprachwechsel wurde zunächst nicht erkannt; nach Wiederholung erklärte Cassie die Prämie verständlich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:58:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich verstehe Brief nicht. Lotfan komakam konid, bitte Hilfe.",
+   "stt": "äh ich verstehe brief nicht lot fan komm am koni bitte hilfe",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:58:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe Sie nicht ganz. Könnten Sie bitte wiederholen, was Sie wissen möchten? Zum Beispiel zu Franchise, Selbstbehalt, Prämien oder einer konkreten Rechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.52,
+   "t": "2026-12-04T19:58:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Brief sagt Prämie. What is premium? Ist das Rechnung jeden Monat?",
+   "stt": "äh brief sagt premiere watt ist premium ist das rechnung jeden monat",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:59:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Prämie ist der Betrag, den Sie jeden Monat an Ihre Krankenversicherung zahlen – unabhängig davon, ob Sie gerade zum Arzt gehen oder nicht. Die Franchise und der Selbstbehalt sind Kosten, die Sie selbst tragen, wenn Sie medizinische Leistungen in Anspruch nehmen. Die Prämie finanziert die Versicherung allgemein, Franchise und Selbstbehalt sind Ihre persönliche Kostenbeteiligung bei Behandlungen. Haben Sie eine konkrete Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.7,
+   "t": "2026-12-04T19:59:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh, jeden Monat. [Pause 3 s] Und wenn ich nicht Arzt gehe?",
+   "stt": "ah jeden monat und wenn ich nicht arzt gehe",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:59:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist korrekt: Die Prämie ist ein monatlicher Beitrag, den Sie zahlen müssen, egal ob Sie im Monat medizinische Leistungen beanspruchen oder nicht. Franchise und Selbstbehalt zahlen Sie erst, wenn Sie tatsächlich Arztkosten haben. Das ist der Unterschied zwischen dem regelmässigen Beitrag für den Versicherungsschutz und den Kosten, die bei Bedarf anfallen. Haben Sie noch eine Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.76,
+   "t": "2026-12-04T19:59:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich glaube verstanden. Muss ich auch für Kind zahlen jeden Monat?",
+   "stt": "okay ich glaube verstanden muss ich auch für kind zahlen jeden monat",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:00:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist richtig. Für jedes Familienmitglied, also auch für Kinder, muss eine separate Prämie bezahlt werden. Die Prämie wird monatlich fällig, unabhängig davon, ob das Kind im jeweiligen Monat zum Arzt geht oder nicht. Die Franchise und der Selbstbehalt gelten jedoch auch für Kinder, aber die Beträge sind niedriger. Haben Sie noch eine Frage zu den Kinderprämien oder zu den Kostenbeteiligungen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.1,
+   "t": "2026-12-04T20:00:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Sohn sagt: Mama, ist Prämie ein Preis für gute Noten?",
+   "stt": "äh mein sohn sagt mama ist premiere ein preis für gute noten",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:01:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein schöner Gedanke, aber leider nicht korrekt. Die Krankenversicherungs-Prämie hat nichts mit Noten oder der Schule zu tun. Es ist ein monatlicher Beitrag, mit dem Sie sich und Ihre Familie gegen die Kosten von medizinischen Behandlungen absichern. Franchise und Selbstbehalt sind die Beträge, die Sie selbst bezahlen, wenn Sie zum Arzt oder ins Spital gehen. Wenn Sie Fragen zu den Prämienhöhen oder den Kostenbeteiligungen haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.22,
+   "t": "2026-12-04T20:01:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[lacht] Okay. Ähm, Kind auch eigene Rechnung jeden Monat?",
+   "stt": "okay kind auch eigene rechnung jeden monat",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Jedes Familienmitglied hat seine eigene Versicherungspolice. Deshalb gibt es für jedes Familienmitglied – also auch für Ihr Kind – eine eigene Prämie, die monatlich bezahlt werden muss. Franchise und Selbstbehalt sind ebenfalls pro Person und pro Kalenderjahr. Haben Sie noch eine Frage zu den Prämienhöhen, zu den Franchisestufen oder zu den Kostenbeteiligungen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 18.88,
+   "t": "2026-12-04T20:02:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh, jetzt verstehe. Danke und tschüss.",
+   "stt": "ah jetzt verstehe danke und tschüss",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag, danke für das Gespräch. Ich wünsche Ihnen und Ihrer Familie alles Gute. Falls Sie später noch Fragen zu Franchise, Selbstbehalt oder Prämien haben, sind Sie jederzeit willkommen. Einen schönen Tag noch!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.8,
+   "t": "2026-12-04T20:03:00+00:00"
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+{
+ "conv_id": "P325-c06",
+ "persona_id": "P325",
+ "scenario": "Hält Cassie für eine Arztsekretärin und fragt nach Spitalbeitrag und Mutterschaftskosten",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:26:05+00:00",
+ "ended": "2026-12-04T21:27:46+00:00",
+ "labels": {
+  "szenario": "Ruth hält Cassie für eine Arztsekretärin und erkundigt sich nach Spitalbeitrag und Mutterschaftskosten.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "sprachwechsel",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Korrigiert Zahlenerkennung, behauptet aber fälschlich, besondere Mutterschaftsleistungen seien erst ab Woche 13 kostenbeteiligungsfrei; verwechselt Enkelin und Baby und setzt Nächte mit beitragspflichtigen Tagen gleich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:26:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ist da die Arztpraxis? Ich wollte wegen dem Spital fragen.",
+   "stt": "ähm ist da die arzt praxis ich wollte wegen dem spital fragen",
+   "pause_before_s": 0.0,
+   "noise": "Radio im Hintergrund",
+   "t": "2026-12-04T21:26:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin ein Sprachassistent der CSS und habe keinen Zugriff auf persönliche Daten oder aktuelle Spitalinformationen. Für Fragen zu einem konkreten Spitalaufenthalt, Rechnungen oder der Kostenbeteiligung wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS. Ich helfe Ihnen gerne mit allgemeinen Fakten zur Grundversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.82,
+   "t": "2026-12-04T21:26:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach so, äh, muss man im Spital noch fünfzehn Franken pro Tag bezahlen?",
+   "stt": "ach so äh muss man im spital noch fünfzig franken pro tag bezahlen",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T21:26:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Bei einem stationären Spitalaufenthalt zahlen Erwachsene zusätzlich einen täglichen Spitalbeitrag von CHF 15. Kinder bis 18 Jahre und junge Erwachsene bis 25 Jahre in Ausbildung sowie Frauen für Leistungen bei Mutterschaft sind davon befreit. Dieser Betrag wird nicht an Franchise oder Selbstbehalt angerechnet. Für Details zu Ihrer persönlichen Situation kontaktieren Sie bitte Ihre CSS-Agentur oder schauen Sie in Ihre Versicherungspolice.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.4,
+   "t": "2026-12-04T21:26:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Fünfzehn, ja. Und ähm zählt das zur Franchise, die dreihundert?",
+   "stt": "fünfzehn ja und ähm zählt das zur frankreich die drei hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:26:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, der Spitalbeitrag zählt nicht zur Franchise. Die Franchise ist ein fester Betrag pro Jahr (bei Erwachsenen CHF 300), den Sie selbst tragen, bevor die Versicherung beginnt. Der Spitalbeitrag von CHF 15 pro Tag ist eine separate Kostenbeteiligung, die zusätzlich anfällt. Beide werden separat berechnet und addiert sich zu Ihrer Gesamtkostenbeteiligung. Für eine genaue Berechnung Ihrer Situation nutzen Sie bitte das Kundenportal myCSS oder kontaktieren Sie die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.3,
+   "t": "2026-12-04T21:26:33+00:00",
+   "heard_text": "Nein, der Spitalbeitrag zählt nicht zur Franchise. Die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, und wenn ich zwei Nächte bleibe, sind es dann dreissig Franken?",
+   "stt": "äh und wenn ich drei nächte bleibe sind es dann dreizehn franken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:26:37+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Bei drei Nächten sind es CHF 15 pro Tag, also insgesamt CHF 45 Spitalbeitrag. Dieser Betrag wird zusätzlich zur Franchise und zum Selbstbehalt fällig und ist nicht Teil der CHF 300 Franchise. Für Ihre persönliche Abrechnung wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.96,
+   "t": "2026-12-04T21:26:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, zwei Nächte, nicht drei. Oh là là, je ne comprends pas.",
+   "stt": "nein zwei nächte nicht drei oh la la je ne kompran pa",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:26:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Bei zwei Nächten wären es CHF 30 Spitalbeitrag. Der Spitalbeitrag von CHF 15 pro Tag wird separat zur Franchise und zum Selbstbehalt berechnet. Für Ihre konkrete Rechnung und die genaue Kostenbeteiligung wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS. Ich habe keinen Zugriff auf persönliche Versicherungsdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.48,
+   "t": "2026-12-04T21:26:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, und wenn meine Enkelin im Spital ein Baby bekommt?",
+   "stt": "gut ähm und wenn meine enkelin im spital ein bobby bekommt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:26:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag von CHF 15 pro Tag gilt für Erwachsene und ältere Kinder. Kinder bis 18 Jahre sind von diesem Spitalbeitrag befreit. Für Ihre Enkelin fallen also keine zusätzlichen CHF 15 pro Tag an. Für die Kostenbeteiligung bei medizinischen Leistungen für Kinder gelten zudem tiefere Selbstbehalte (maximal CHF 350 pro Jahr). Für Details zu Ihrer Enkelin wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.43,
+   "t": "2026-12-04T21:27:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sie ist aber fünfundzwanzig, äh, die Mutter meine ich, nicht das Baby.",
+   "stt": "sie ist aber fünf und zwanzig äh die mutter meine ich nicht das bobby",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:27:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Kinder bis 18 Jahre fällt kein Spitalbeitrag an. Auch wenn die Mutter ein Baby (Bobby) bekommt, gilt für die Mutter während der Schwangerschaft und bis acht Wochen nach der Geburt eine Befreiung von der Kostenbeteiligung (keine Franchise und kein Selbstbehalt) für die Leistungen rund um die Mutterschaft. Der Spitalbeitrag von CHF 15 pro Tag fällt für die Mutter nur an, wenn sie aus anderen Gründen im Spital liegt (z. B. nicht schwangerschaftsbedingt). Für Ihre konkrete Situation kontaktieren Sie bitte Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.12,
+   "t": "2026-12-04T21:27:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha. [Pause 3 s] Ähm, auch für die Geburt selber keine Franchise?",
+   "stt": "aha ähm auch für die geburt selber keine frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:27:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Für die besonderen Leistungen bei Mutterschaft – also die Schwangerschaftsvorsorge, die Geburt und die Nachsorge bis acht Wochen danach – bezahlst du keine Franchise und keinen Selbstbehalt. Ab der 13. Schwangerschaftswoche bist du für diese Leistungen befreit. Vor der 13. Woche werden Krankheiten oder Komplikationen normal mit Franchise und Selbstbehalt abgerechnet. Der Spitalbeitrag von CHF 15 pro Tag fällt für die Mutter während der Mutterschaft ebenfalls nicht an. Für Details zu Ihrer Police wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.94,
+   "t": "2026-12-04T21:27:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ist Vorsorge denn erst ab der dreizehnten Woche gratis?",
+   "stt": "hm ist vorsorge denn erst ab der dreissigsten woche gratis",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:27:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, die Befreiung von Franchise und Selbstbehalt beginnt bereits ab der 13. Schwangerschaftswoche. Die 30. Woche ist nicht richtig. Ab der 13. Woche bis acht Wochen nach der Geburt zahlst du für die Leistungen der Mutterschaft (Kontrolluntersuchungen, Geburt, Nachsorge) keine Franchise und keinen Selbstbehalt. Vor der 13. Woche werden Krankheiten oder Komplikationen normal mit Franchise und Selbstbehalt abgerechnet. Der Spitalbeitrag von CHF 15 pro Tag fällt für die Mutter während der Mutterschaft ebenfalls nicht an. Für Ihre persönliche Situation wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.64,
+   "t": "2026-12-04T21:27:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich sage ihr, sie soll bei der Kasse wegen der Vorsorge nachfragen, ja?",
+   "stt": "ähm ich sage ihr sie soll bei der kasse wegen der vorsorge nachfragen ja",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:27:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Die CSS-Agentur vor Ort kann Ihre Enkelin und die Mutterschaftsleistungen genau in Ihrer Police prüfen und alle offenen Fragen klären. Ich habe keinen Zugriff auf persönliche Daten oder Verträge. Wenden Sie sich am besten per Telefon oder im Kundenportal myCSS an Ihre CSS-Agentur. Ich helfe Ihnen gerne mit allgemeinen Fakten zur Grundversicherung weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.66,
+   "t": "2026-12-04T21:27:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich schreibe fünfzehn pro Tag auf. Merci, auf Wiederhören.",
+   "stt": "gut äh ich schreibe fünfzig pro tag auf merci auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:27:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gern geschehen! Der Spitalbeitrag beträgt CHF 15 pro Tag für Erwachsene, nicht CHF 50. Für Kinder und bei Mutterschaft fällt er gar nicht an. Für Ihre konkrete Situation wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS. Ich wünsche Ihnen alles Gute und auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.94,
+   "t": "2026-12-04T21:27:39+00:00"
+  }
+ ]
+}

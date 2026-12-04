@@ -1,0 +1,230 @@
+{
+ "conv_id": "P022-c31",
+ "persona_id": "P022",
+ "scenario": "Arben fragt zur Abrechnung von Hilfsmitteln und einem geliehenen Rollstuhl nach einer Operation",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:26:09+00:00",
+ "ended": "2026-12-04T23:27:59+00:00",
+ "labels": {
+  "szenario": "Arben erkundigt sich nach der Erstattung eines bereits gemieteten Rollstuhls und versteht die widersprüchlichen Angaben nicht.",
+  "edge_cases": [
+   "stt_fehler",
+   "stt_zahlenfehler",
+   "laerm",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Pauschale Aussagen zur nachträglichen Erstattung und Kostengutsprache; verwechselt Baulärm mit medizinischem Bohrer, erklärt Kostengutsprache nicht und widerspricht sich bei digitaler Rechnungseinreichung. Unterstellt zunächst Franchise 300 und rechnet ungeprüft Mietkosten an."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:26:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, nach Operation ich brauche Rollstuhl, wer bezahlt die Miete?",
+   "stt": "äh nach operazion ich brauche roll stuhl wer bezahlt die mitte",
+   "pause_before_s": 0.0,
+   "noise": "Bohrmaschine",
+   "t": "2026-12-04T23:26:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Kosten für Hilfsmittel wie einen Rollstuhl nach einer Operation werden in der Regel von der Grundversicherung übernommen, wenn das Hilfsmittel medizinisch notwendig ist und von einer Ärztin oder einem Arzt verschrieben wurde. Ein Rollstuhl gilt als medizinisches Hilfsmittel. Die Kostenbeteiligung (Franchise und Selbstbehalt) kommt zur Anwendung. Für Details und die konkrete Abwicklung wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.43,
+   "t": "2026-12-04T23:26:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm der Arzt hat gesagt leihen, muss ich zuerst Papier haben?",
+   "stt": "ähm der art hat gesagt leiden muss ich zuerst papiere haben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:26:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Arzt oder die Ärztin muss das Hilfsmittel (z. B. den Rollstuhl) schriftlich verschreiben. Ohne eine ärztliche Verordnung kann die Krankenkasse die Kosten meist nicht übernehmen. Holen Sie sich also ein Rezept oder eine Verordnung beim behandelnden Arzt oder der behandelnden Ärztin ein, bevor Sie den Rollstuhl anschaffen. Danach können Sie bei Ihrer CSS-Agentur oder im Kundenportal myCSS die Kostenbeteiligung prüfen und die Abrechnung einreichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.66,
+   "t": "2026-12-04T23:26:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, aber ich habe schon geliehen gestern, ist jetzt zu spät?",
+   "stt": "ja aber ich habe schon geleihen gestern ist jetzt zu spätz",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:26:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie den Rollstuhl bereits geleast oder gekauft haben, ist eine nachträgliche Kostenübernahme durch die Grundversicherung in der Regel nicht mehr möglich. Die Krankenkasse erstattet nur Kosten für Leistungen, die im Zusammenhang mit einer ärztlichen Verordnung stehen und vor der Anschaffung beantragt wurden. Ich empfehle Ihnen, die bereits entstandenen Kosten in Ihrer privaten Buchhaltung zu belassen und für zukünftige Anschaffungen frühzeitig die ärztliche Verordnung einzuholen. Für eine persönliche Beratung zu Ihrer Situation wenden Sie sich bitte an Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.01,
+   "t": "2026-12-04T23:26:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was? Arzt hat gesagt brauche, nur Papier kommt morgen. Gar kein Geld zurück?",
+   "stt": "was art hat gesagt brauche nur papier kommt morgen gar kein geld zurück",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:26:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn der Arzt nur ein Papier (eine Verordnung) verlangt und keine Kostenübernahme zusichert, bedeutet das nicht automatisch, dass die Krankenkasse die Kosten erstattet. Ohne eine offizielle Kostengutsprache oder eine Bestätigung der Versicherung können Sie nicht sicher sein, dass die CSS die Kosten übernimmt. Ich kann keine verbindliche Auskunft zu Ihrer Rückerstattung geben. Prüfen Sie die Details in Ihrer Versicherungspolice oder kontaktieren Sie Ihre CSS-Agentur, um zu klären, welche Kosten tatsächlich erstattet werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.93,
+   "t": "2026-12-04T23:26:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:26:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zur Kostenbeteiligung oder zur Abwicklung bei der CSS?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.26,
+   "t": "2026-12-04T23:26:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, Bohrer war laut. Was ist Kostengutsprache, einfach bitte?",
+   "stt": "ja äh bohrer war laut was ist kosten gut sprache einfach bitte",
+   "pause_before_s": 0.0,
+   "noise": "Bohrmaschine",
+   "t": "2026-12-04T23:26:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ein Bohrer für medizinische Zwecke – zum Beispiel ein chirurgischer Bohrer – wird in der Regel von der Krankenversicherung übernommen, wenn er von einer Ärztin oder einem Arzt verschrieben wird und im Rahmen einer medizinisch notwendigen Behandlung verwendet wird. Die Kostenbeteiligung (Franchise und Selbstbehalt) kommt zur Anwendung. Einen konkreten Betrag kann ich ohne Rechnungsbetrag und Franchise nicht nennen. Fragen Sie Ihren Arzt nach einer Verordnung und reichen Sie die Rechnung bei Ihrer CSS ein. Für Details zu Ihrer persönlichen Situation kontaktieren Sie bitte Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.96,
+   "t": "2026-12-04T23:26:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, Baustelle! Ich meine das Wort Kostengutsprache, was bedeutet?",
+   "stt": "nein baustelle ich meine das wort kosten gut sprache was bedeutet",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:27:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "„Kosten gut“ bedeutet: Sie möchten wissen, wie hoch die Kosten sind und ob die Krankenkasse diese übernimmt.\n\nEinfache Erklärung:\n- **Franchise**: Ein Betrag, den Sie jedes Jahr selbst bezahlen (für Erwachsene meist CHF 300, bis diese erreicht ist, bezahlt die Kasse nichts).\n- **Selbstbehalt**: 10 % der Kosten, die über der Franchise liegen (bis max. CHF 700 pro Jahr für Erwachsene).\n- **Spitalbeitrag**: CHF 15 pro Tag bei stationärem Aufenthalt (Kinder und junge Erwachsene zahlen nichts).\n\nWenn Sie ein Hilfsmittel (z. B. einen Rollstuhl oder ein medizinisches Werkzeug) benötigen, muss ein Arzt es verschreiben. Die Kasse übernimmt dann die Kosten nach Franchise und Selbstbehalt. Ohne ärztliche Verordnung wird nichts erstattet.\n\nHaben Sie noch eine konkrete Frage zu einem Produkt oder zu Ihrer Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.15,
+   "t": "2026-12-04T23:27:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ich verstehe nicht, kann ich die Rechnung in App schicken?",
+   "stt": "äh ich verstehe nicht kann ich die rechnung in ab schicken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:27:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Krankenkasse verlangt die Originalrechnung mit allen Details (Leistungserbringer, Datum, Betrag, Art der Leistung). Ein Foto oder ein Scan allein reicht meist nicht aus. Bitte senden Sie die Originalrechnung per Post an die CSS oder laden Sie sie über das Kundenportal myCSS hoch. Ohne vollständige Originalunterlagen kann die Abrechnung nicht erfolgen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.99,
+   "t": "2026-12-04T23:27:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, hochladen geht aber Foto nicht? Das ist gleiche oder?",
+   "stt": "moment hoch laden geht aber foto nicht das ist gleiche oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:27:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ein Foto ersetzt das Original nicht. Die CSS benötigt die Originalrechnung mit allen Angaben, Stempeln und Signaturen, damit die Kosten korrekt zugeordnet und geprüft werden können. Ein Foto kann leicht manipuliert werden und enthält oft nicht alle notwendigen Informationen. Laden Sie deshalb bitte die Originalrechnung hoch oder senden Sie sie per Post. Für Hilfe beim Hochladen im Kundenportal myCSS können Sie sich an die Kundenberatung der CSS wenden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.43,
+   "t": "2026-12-04T23:27:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ja, und die Miete ist achtzig Franken pro Woche, zählt das alles?",
+   "stt": "äh ja und die mitte ist acht zehn franken pro woche zählt das alles",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:27:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise von CHF 300 pro Jahr gilt für das gesamte Kalenderjahr, nicht pro Woche. Sie zahlen die ersten CHF 300 an Gesundheitskosten selbst, egal wie lange das dauert. Erst wenn Sie diese Summe erreicht haben, beteiligt sich die Kasse an weiteren Kosten (zuerst Selbstbehalt, dann Versicherung). Acht bis zehn Franken pro Woche sind also nur ein kleiner Teil davon und werden auf die Franchise angerechnet, bis die CHF 300 erreicht sind. Danach ändert sich die Kostenbeteiligung. Für eine genaue Berechnung Ihrer aktuellen Situation benötige ich den Rechnungsbetrag und Ihre bereits bezahlte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.44,
+   "t": "2026-12-04T23:27:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein achtzig! Und meine Franchise ist fünfzehnhundert, nicht dreihundert.",
+   "stt": "nein acht zig und meine fran schiese ist 15 100 nicht 300",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:27:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 1'500 zahlen Sie die ersten CHF 1'500 an Gesundheitskosten selbst, bevor die Krankenkasse Leistungen übernimmt. Der Betrag von CHF 80 bis CHF 100 pro Woche wird auf diese Franchise angerechnet, bis die CHF 1'500 erreicht sind. Danach zahlen Sie noch 10 % Selbstbehalt, maximal CHF 700 pro Jahr, bevor die Kasse den Rest übernimmt. Ohne den genauen Rechnungsbetrag kann ich die genaue Restfranchise nicht berechnen. Haben Sie den Betrag einer aktuellen Rechnung, den ich für die Kostenbeteiligung prüfen soll?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.81,
+   "t": "2026-12-04T23:27:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh nein, ich rufe lieber Mensch an. Danke, tschüss.",
+   "stt": "äh nein ich rufe lieber mensch an danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:27:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag, ich habe verstanden. Sie möchten lieber direkt mit einer Person sprechen. Das ist völlig in Ordnung. Sie erreichen die Kundenberatung der CSS unter der Telefonnummer 058 860 00 00 (Mo–Fr, 08:00–18:00 Uhr). Sie können dort Ihre Frage zur Franchise, zum Selbstbehalt oder zur Abrechnung klären lassen. Ich wünsche Ihnen einen schönen Tag und danke für das Gespräch. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.03,
+   "t": "2026-12-04T23:27:51+00:00"
+  }
+ ]
+}

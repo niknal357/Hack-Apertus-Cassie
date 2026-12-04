@@ -1,0 +1,155 @@
+{
+ "conv_id": "P262-c04",
+ "persona_id": "P262",
+ "scenario": "Prämie und spöttische Frage",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:46:52+00:00",
+ "ended": "2026-12-04T20:47:50+00:00",
+ "labels": {
+  "szenario": "Tobias fragt zur Prämie und einer kleinen Rechnung und verliert wegen widersprüchlicher Zahlen die Geduld.",
+  "edge_cases": [
+   "absurd",
+   "unterbrechung",
+   "inline_pause",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verwechselt bereits gezahlten Betrag mit Franchise, behauptet 1000 sei unrealistisch und dass bezahlte 100 die Franchise nicht berührten."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:46:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, geht meine Monatsprämie eigentlich an die Franchise? In Deutschland ging das ja gleich vom Lohn ab.",
+   "stt": "ähm geht meine monatspremiere eigentlich an die frankreich in deutschland ging das ja gleich vom lohn ab",
+   "pause_before_s": 0.0,
+   "noise": "Werkstatt",
+   "t": "2026-12-04T20:46:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. In der Schweiz wird die Krankenkassenprämie nicht vom Lohn abgezogen, sondern Sie erhalten eine Prämienrechnung und bezahlen diese selbst – meist monatlich oder quartalsweise. Das ist anders als in einigen anderen Ländern. Haben Sie eine Frage zu Ihrer Prämie bei der CSS, etwa zur Höhe, zum Modell oder zum Bezahlen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.63,
+   "t": "2026-12-04T20:46:53+00:00",
+   "heard_text": "Grüezi. In der Schweiz wird die Krankenkassenprämie nicht",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, aber wird das auf meine Franchise angerechnet? Oder frisst ein Roboter mein Geld?",
+   "stt": "ja ähm aber wird das auf meine franchise angerechnet oder frisst ein roboter mein geld",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:59+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die monatliche Prämie und die Franchise sind zwei verschiedene Dinge. Die Prämie ist ein fester Betrag pro Monat, den du unabhängig von Behandlungen zahlst. Die Franchise zahlst du erst selbst, wenn du medizinische Leistungen in Anspruch nimmst und die Kosten deine Franchise übersteigen. Ein Roboter frisst kein Geld; ich bin nur eine KI, die Informationen gibt. Für Details zu deiner Police wende dich an den Kundendienst der CSS oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.79,
+   "t": "2026-12-04T20:47:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, also Prämie zählt nicht dazu, verstanden. Aber auch unter der Franchise muss ich doch zahlen?",
+   "stt": "ähm also prämie zählt nicht dazu verstanden aber auch unter der franchise muss ich doch zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Genau. Die Franchise zahlst du selbst, wenn deine Gesundheitskosten im Jahr deine gewählte Franchise übersteigen. Erst danach beteiligt sich die Versicherung. Die Prämie ist separat und wird jeden Monat fällig, unabhängig davon, ob du krank bist oder nicht. Für deine konkrete Situation: Prüfe deine Police oder kontaktiere die CSS direkt. Ich habe keinen Zugriff auf deine persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.8,
+   "t": "2026-12-04T20:47:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, das beantwortet es nicht. [Pause 3 s] Wenn ich hundert Franken Rechnung habe und tausend Franchise?",
+   "stt": "hm das beantwortet es nicht wenn ich hundert franken rechnung habe und tausend franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann die Kostenbeteiligung nur berechnen, wenn ich den Betrag der bereits bezahlten Franchise im laufenden Jahr kenne. Können Sie mir sagen, wie viel Franchise Sie dieses Jahr bereits selbst bezahlt haben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.01,
+   "t": "2026-12-04T20:47:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, nehmen wir mal null bisher. Was passiert mit den hundert?",
+   "stt": "äh nehmen wir mal null bisher was passiert mit den hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Rechnung von CHF 100 und einer Franchise von CHF 0 bezahlen Sie die gesamten CHF 100 selbst. Da die Franchise noch nicht erreicht ist, fällt kein Selbstbehalt an. Die Versicherung übernimmt in diesem Fall nichts, weil die Kosten unter der gewählten Franchise liegen. Für Ihre konkrete Police prüfen Sie bitte myCSS oder wenden sich an die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.04,
+   "t": "2026-12-04T20:47:25+00:00",
+   "heard_text": "Grüezi. Bei einer Rechnung von CHF 100",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, null bisher bezahlt, Franchise tausend! Ähm, das ist ja zum Mäusemelken.",
+   "stt": "nein null bisher bezahlt franchise tausend ähm das ist ja zum mäusemelken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:29+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist tatsächlich nicht möglich. Die Franchise beträgt maximal CHF 2'500 pro Kalenderjahr für Erwachsene. Eine Franchise von CHF 1'000 ist zulässig, aber bei einer Rechnung von CHF 100 und null bereits bezahlter Franchise im Jahr müssten Sie die CHF 100 selbst bezahlen. Von einer Franchise von CHF 1'000 wäre noch nichts verbraucht. Möchten Sie die Kostenbeteiligung für eine realistische Franchise berechnen, zum Beispiel CHF 300 oder CHF 500?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.36,
+   "t": "2026-12-04T20:47:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sie sagen doch selbst tausend ist zulässig! Ähm, ich lass das jetzt.",
+   "stt": "sie sagen doch selbst tausend ist zulässig ähm ich lasse das jetzt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Franchise von CHF 1'000 ist tatsächlich zulässig. Bei einer Rechnung von CHF 100 und noch keiner bezahlten Franchise im Jahr würden Sie die CHF 100 selbst tragen. Die Franchise von CHF 1'000 wäre damit noch nicht berührt. Möchten Sie wissen, wie sich das ändert, wenn die Rechnung höher wäre, oder wie sich eine höhere Franchise auf die Prämie auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.51,
+   "t": "2026-12-04T20:47:45+00:00"
+  }
+ ]
+}

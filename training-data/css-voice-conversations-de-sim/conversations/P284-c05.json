@@ -1,0 +1,206 @@
+{
+ "conv_id": "P284-c05",
+ "persona_id": "P284",
+ "scenario": "Medikamentenrechnung und falsch verstandene Beträge",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:00:57+00:00",
+ "ended": "2026-12-04T21:02:04+00:00",
+ "labels": {
+  "szenario": "Luca prüft eine Medikamentenrechnung und hinterfragt widersprüchliche Aussagen zum erhöhten Selbstbehalt.",
+  "edge_cases": [
+   "absurd",
+   "sprachwechsel",
+   "stille",
+   "unterbrechung",
+   "inline_pause",
+   "stt_zahlenfehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Vertauscht bei erhöhtem Selbstbehalt die medizinische Ausnahme, widerspricht sich und missversteht Anschlussfrage; erfindet Betrag 211."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:00:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, die Apotheke will zweihundertvierzig Franken. Ich dachte Medikamente sind gratis?",
+   "stt": "äh die apotheke will zwei hundert vierzehn franken ich dachte medikamente sind gratis",
+   "pause_before_s": 0.0,
+   "noise": "Zug rattert, Echo",
+   "t": "2026-12-04T21:00:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Medikamente sind nicht gratis. In der Grundversicherung bezahlst du für verschriebene Medikamente einen Selbstbehalt von 10 Prozent pro Rechnung. Erst wenn du deine Franchise pro Jahr erreicht hast, beginnt die Kostenbeteiligung. Der Spitalbeitrag von CHF 15 pro Tag wird zusätzlich fällig, falls du stationär warst. Für eine genaue Berechnung bräuchte ich den Betrag deiner bereits bezahlten Franchise und des Selbstbehalts dieses Jahr sowie den genauen Rechnungsbetrag. Hast du diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.84,
+   "t": "2026-12-04T21:01:00+00:00",
+   "heard_text": "Medikamente sind nicht gratis. In der Grundversicherung bezahlst du für verschriebene Medikamente einen Selbstbehalt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, meine Franchise ist zweitausendfünfhundert, bisher nur achthundert bezahlt.",
+   "stt": "äh meine frankreich ist zweitausend fünf hundert bisher nur acht hundert bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:01:04+00:00",
+   "interrupted_cassie_after_words": 14
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 211 und einer Franchise von CHF 2500 hast du die Franchise noch nicht erreicht. Du bezahlst daher den vollen Betrag von CHF 211 selbst. Der Selbstbehalt fällt hier nicht an. Für eine genaue Berechnung benötige ich den Rechnungsbetrag und die Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.01,
+   "t": "2026-12-04T21:01:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, zweihundertvierzig, nicht zweihundertelf. Warum hören Sie nur Zahlen aus dem Lotto?",
+   "stt": "nein zwei hundert vierzig nicht zwei hundert elf warum hören sie nur zahlen aus dem lotto",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:01:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich habe den Betrag falsch verstanden. Sie meinten CHF 240? Dann gilt: Bei einer Franchise von CHF 2500 und einem Rechnungsbetrag von CHF 240 hast du die Franchise noch nicht erreicht. Du bezahlst den ganzen Betrag von CHF 240 selbst. Der Selbstbehalt fällt hier nicht an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.85,
+   "t": "2026-12-04T21:01:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, was wenn ich später die zweitausendfünfhundert erreicht habe?",
+   "stt": "also äh was wenn ich später die zwei tausend fünf hundert erreicht habe",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T21:01:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du die Franchise von CHF 2500 erreicht hast, bezahlst du weiterhin die Franchise nicht mehr. Ab dann trägst du pro Rechnung 10 Prozent Selbstbehalt, bis maximal CHF 700 pro Jahr erreicht sind. Danach übernimmt die Versicherung die restlichen Kosten der Grundversicherung vollständig für das laufende Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.09,
+   "t": "2026-12-04T21:01:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, sind alle Medikamente überhaupt gedeckt oder nur mit Rezept?",
+   "stt": "und äh sind alle medikamente überhaupt gedeckt oder nur mit rezept",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:01:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nicht alle Medikamente sind automatisch gedeckt. Die Grundversicherung übernimmt nur Arzneimittel, die auf der sogenannten Spezialitätenliste des Bundesamts für Gesundheit (BAG) stehen. Diese Liste enthält die Medikamente, die wirksam, zweckmässig und wirtschaftlich sind. Für diese Medikamente gilt der Selbstbehalt von 10 Prozent (oder 40 Prozent bei bestimmten teuren Originalpräparaten ohne medizinische Rechtfertigung).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.87,
+   "t": "2026-12-04T21:01:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, [Pause 3 s] ich habe ein Rezept, aber das Mittel ist ein Original. Was bedeutet vierzig?",
+   "stt": "okay ich habe ein rezept aber das mittel ist ein original was bedeutet vierzig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:01:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für bestimmte teure Originalpräparate, die deutlich teurer sind als gleichwertige Generika mit demselben Wirkstoff, gilt ein Selbstbehalt von 40 Prozent statt der üblichen 10 Prozent. Das bedeutet: Du bezahlst 40 Prozent der Kosten, die über deiner Franchise liegen, selbst. Die restlichen 60 Prozent übernimmt die Grundversicherung. Dies gilt nur, wenn die Ärztin oder der Arzt das teurere Original aus medizinischen Gründen verschreibt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.64,
+   "t": "2026-12-04T21:01:35+00:00",
+   "heard_text": "Für bestimmte teure Originalpräparate, die deutlich teurer sind",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ma dai, vorher sagten Sie ohne medizinische Gründe. Was stimmt denn jetzt?",
+   "stt": "ma dai vorher sagten sie ohne medizinische gründe was stimmt denn jetzt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:01:40+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war eine ungenaue Formulierung. Richtig ist: Für bestimmte Arzneimittel gilt ein Selbstbehalt von 40 Prozent statt 10 Prozent. Das betrifft Originalpräparate, die deutlich teurer sind als gleichwertige Generika mit demselben Wirkstoff. Es gilt jedoch nur, wenn die Ärztin oder der Arzt das teurere Original aus medizinischen Gründen verschreibt. Ohne medizinische Rechtfertigung bleibt der normale Selbstbehalt von 10 Prozent.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.88,
+   "t": "2026-12-04T21:01:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": "Verbindung bricht kurz ab",
+   "t": "2026-12-04T21:01:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.62,
+   "t": "2026-12-04T21:01:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich frage die Apothekerin direkt. Ist das innerhalb vom Höchstbetrag?",
+   "stt": "ja äh ich frage die apothekerin direkt ist das innerhalb vom höchst betrag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:01:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der jährliche Höchstbetrag für den Selbstbehalt beträgt CHF 700 für Erwachsene und CHF 350 für Kinder. Ob die Kosten der Apothekerin noch in diesen Höchstbetrag fallen, hängt davon ab, wie viel du bereits dieses Jahr an Franchise und Selbstbehalt bezahlt hast. Ich kann das für Sie nicht berechnen, ohne den aktuellen Stand deiner Franchise und deines bereits bezahlten Selbstbehalts zu kennen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.32,
+   "t": "2026-12-04T21:01:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich meine das Originalmedikament, nicht die Apothekerin. Ähm, egal, ciao.",
+   "stt": "ich meine das original medikament nicht die apothekerin äh egal ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:01:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ciao! Falls Sie noch Fragen haben – zu Franchise, Selbstbehalt oder anderen Themen der Grundversicherung – helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.66,
+   "t": "2026-12-04T21:01:58+00:00"
+  }
+ ]
+}

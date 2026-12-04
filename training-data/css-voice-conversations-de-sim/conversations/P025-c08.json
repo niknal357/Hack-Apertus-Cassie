@@ -1,0 +1,203 @@
+{
+ "conv_id": "P025-c08",
+ "persona_id": "P025",
+ "scenario": "Spitalbeitrag und Ausnahmen bei Ausbildung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:19:49+00:00",
+ "ended": "2026-12-04T19:23:03+00:00",
+ "labels": {
+  "szenario": "James fragt nach Spitalbeitrag, Ausbildung und ambulantem Aufenthalt.",
+  "edge_cases": [
+   "stille",
+   "unterbrechung",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Erklärt Spitalbeitrag zunächst grösstenteils korrekt, behauptet aber falsch Franchise und Selbstbehalt liefen parallel, mit einem widersprüchlichen Zahlenbeispiel."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:19:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich studiere neben Job. Wenn Spital, zahle ich fünfzehn pro Tag auch?",
+   "stt": "ähm ich studiere neben job wenn spital zahle ich fünfzehn pro tag auch",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht. Bei einem stationären Spitalaufenthalt zahlen Sie zusätzlich einen Spitalbeitrag von CHF 15 pro Tag. Dieser Beitrag wird nicht an die Franchise oder den jährlichen Selbstbehalt angerechnet und hat keine Obergrenze. Kinder bis 18 Jahre, junge Erwachsene bis 25 Jahre in Ausbildung sowie Frauen für Leistungen bei Mutterschaft bezahlen keinen Spitalbeitrag. Für Ihre persönliche Situation und die korrekte Abrechnung Ihrer Rechnungen empfehle ich das Kundenportal myCSS oder eine Beratung bei Ihrer CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.31,
+   "t": "2026-12-04T19:20:10+00:00",
+   "heard_text": "Sie haben recht. Bei einem stationären Spitalaufenthalt zahlen Sie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich bin achtunddreissig. Ausnahme für Ausbildung gilt dann nicht?",
+   "stt": "äh ich bin 38 ausnahme für ausbildung gilt dann nicht",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:22+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Für Erwachsene gilt die Ausnahmeregel für junge Erwachsene in Ausbildung nicht. Sie zahlen den Spitalbeitrag von CHF 15 pro Tag. Er wird nicht an die Franchise oder den Selbstbehalt angerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.45,
+   "t": "2026-12-04T19:20:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und wenn ich nur ambulant im Spital bin, auch Tag bezahlen?",
+   "stt": "ähm und wenn ich nur ambulant im spital bin auch tag bezahlen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einem ambulanten Spitalbesuch zahlen Sie keinen Spitalbeitrag. Der CHF 15 pro Tag gilt nur bei einem stationären Aufenthalt. Für ambulante Leistungen gelten die Franchise und der Selbstbehalt wie gewohnt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.26,
+   "t": "2026-12-04T19:20:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Selbstbehalt oder Spitalbeitrag?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.39,
+   "t": "2026-12-04T19:20:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, wenn ich über Nacht bleibe, ist automatisch stationär?",
+   "stt": "ja ähm wenn ich über nacht bleibe ist automatisch stationär",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, wenn Sie über Nacht im Spital bleiben, gilt das als stationärer Aufenthalt. Dann zahlen Sie den Spitalbeitrag von CHF 15 pro Tag. Ambulante Behandlungen ohne Übernachtung sind davon ausgenommen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.16,
+   "t": "2026-12-04T19:21:08+00:00",
+   "heard_text": "Ja, wenn Sie über Nacht im Spital bleiben, gilt das",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber wenn Übernachtung nur Beobachtung? Kann Klassifikation anders sein?",
+   "stt": "ähm aber wenn übernachtung nur beobachtung kann klassifikation anders sein",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:25+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Die Klassifikation hängt vom medizinischen Zweck ab, nicht vom subjektiven Eindruck. Eine Übernachtung ist stationär, wenn die Behandlung eine stationäre Versorgung erfordert – also wenn Sie unter ärztlicher Aufsicht bleiben müssen, auch nur zur Beobachtung. Bei rein ambulanten Behandlungen bleiben Sie den ganzen Tag und gehen abends nach Hause. Ob es als stationär abgerechnet wird, entscheidet der Leistungserbringer und der Krankenversicherer anhand der medizinischen Notwendigkeit.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.82,
+   "t": "2026-12-04T19:21:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, Abrechnung prüfen. Ist der Tagessatz zusätzlich zu Selbstbehalt?",
+   "stt": "okay äh abrechnung prüfen ist der tagessatz zusätzlich zu selbstbehalt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, der Spitalbeitrag von CHF 15 pro Tag wird **zusätzlich** zur Franchise und zum Selbstbehalt fällig.\n\nEr wird nicht an diese angerechnet. Sie zahlen also:\n1.  **Franchise:** Zuerst bis zum Betrag deiner gewählten Franchise.\n2.  **Selbstbehalt:** Danach 10 % der Kosten, die über der Franchise liegen (limitiert auf CHF 700 pro Jahr für Erwachsene).\n3.  **Spitalbeitrag:** Zusätzlich CHF 15 pro Tag stationären Aufenthalts.\n\nHaben Sie eine konkrete Rechnung vorliegen, die Sie prüfen möchten? Dann nennen Sie mir bitte den Rechnungsbetrag und Ihre gewählte Franchise, damit ich Ihnen die Kostenbeteiligung berechnen kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.93,
+   "t": "2026-12-04T19:21:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, kein Rechnung. Was wenn Selbstbehalt schon Maximum ist?",
+   "stt": "nein ähm kein rechnung was wenn selbstbehalt schon maximum ist",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie den jährlichen Höchstbetrag des Selbstbehalts bereits erreicht haben – für Erwachsene sind das CHF 700 pro Kalenderjahr – dann zahlen Sie für den Rest des Jahres **keinen Selbstbehalt mehr**.\n\nDas bedeutet konkret:\n*   **Für alle weiteren Rechnungen** bis Ende Jahr zahlen Sie **nur noch Ihre Franchise** (und den Spitalbeitrag von CHF 15 pro Tag bei stationären Aufenthalten).\n*   Der Anteil der Krankenversicherung steigt entsprechend, da sie den Rest der Kosten übernimmt.\n\nDie Franchise läuft jedoch weiter, bis sie im neuen Jahr wieder bei null beginnt.\n\nHaben Sie noch andere Fragen zu Franchise, Prämien oder Abrechnungen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.24,
+   "t": "2026-12-04T19:22:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wie kann Selbstbehalt Maximum erreicht sein, wenn Franchise noch offen?",
+   "stt": "ähm wie kann selbstbehalt maximum erreicht sein wenn franchise noch offen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Hinweis auf eine mögliche Verwirrung: Die Franchise und der Selbstbehalt laufen **parallel** im selben Kalenderjahr.\n\nEs ist möglich, dass der Selbstbehalt das Jahresmaximum erreicht hat, obwohl die Franchise noch nicht ganz bezahlt ist.\n\nBeispiel:\n*   Ihre Franchise beträgt CHF 300.\n*   Sie haben bereits CHF 250 Franchise bezahlt.\n*   Sie haben bereits CHF 650 Selbstbehalt bezahlt (was das Maximum von CHF 700 für Erwachsene fast erreicht hat).\n\nIn diesem Fall zahlen Sie bei der nächsten Rechnung nur noch die Franchise (bis die CHF 300 erreicht sind), aber **keinen Selbstbehalt mehr**, da das Maximum bereits ausgeschöpft ist.\n\nHaben Sie eine konkrete Situation oder eine Rechnung vorliegen, die Sie prüfen möchten? Dann helfe ich gerne mit einer Berechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.76,
+   "t": "2026-12-04T19:22:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, das Beispiel macht keinen Sinn. Ich prüfe das anderswo. Tschüss.",
+   "stt": "äh das beispiel macht keinen sinn ich prüfe das anderswo tschüss",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Wenn Sie Fragen zur Franchise, zum Selbstbehalt oder zu anderen Themen der Grundversicherung haben, bin ich gerne für Sie da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.66,
+   "t": "2026-12-04T19:22:42+00:00"
+  }
+ ]
+}

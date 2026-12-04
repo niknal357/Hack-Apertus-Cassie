@@ -1,0 +1,152 @@
+{
+ "conv_id": "P058-c21",
+ "persona_id": "P058",
+ "scenario": "Rückerstattung bei später korrigierter Apothekenrechnung und bereits ausgeschöpfter Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:27:02+00:00",
+ "ended": "2026-12-04T22:27:59+00:00",
+ "labels": {
+  "szenario": "Eine korrigierte Apothekenrechnung wirft Fragen zur Rückerstattung des Selbstbehalts auf.",
+  "edge_cases": [
+   "pause",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Zunächst irreführende Aussage zur korrigierten Franchise; pauschale Annahme zur Einreichung, obwohl Kundin selbst eingereicht hat."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:27:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, die Apotheke hat mir zweihundertvierzig verrechnet, später auf hundertachtzig korrigiert. Franchise schon bezahlt.",
+   "stt": "hm die apotheke hat mir 240 verrechnet später auf 180 korrigiert franchise schon bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:27:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise wird pro Kalenderjahr einmalig fällig. Wenn Sie bereits CHF 300 oder Ihre gewählte Franchise bezahlt haben, gilt sie für das Jahr als erreicht, auch wenn die Rechnung korrigiert wurde. Die Differenz von CHF 60 wird nicht mehr an die Franchise angerechnet. Prüfen Sie auf Ihrer Leistungsabrechnung, ob die CHF 60 als Selbstbehalt oder Spitalbeitrag erscheinen. Für eine genaue Auskunft zu Ihrer persönlichen Abrechnung wenden Sie sich bitte an den Kundendienst der CSS oder schauen Sie in myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.19,
+   "t": "2026-12-04T22:27:12+00:00",
+   "heard_text": "Die Franchise wird pro Kalenderjahr einmalig fällig. Wenn Sie bereits",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hm, die dreihundert hatte ich schon vor dieser Apotheke bezahlt, nicht wegen ihr.",
+   "stt": "hm die 300 hatte ich schon vor dieser apotheke bezahlt nicht wegen ihr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:27:16+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Dann ist Ihre Franchise für dieses Jahr bereits erreicht. Für diese Apothekenrechnung zahlen Sie nur den Selbstbehalt von 10 Prozent auf den Betrag über der Franchise. Da Ihre Franchise von CHF 300 bereits verbraucht ist, zahlen Sie also 10 Prozent von CHF 180, also CHF 18. Die CSS übernimmt den Rest. Prüfen Sie Ihre Leistungsabrechnung genau.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.56,
+   "t": "2026-12-04T22:27:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, [Pause 3 s] vorher waren es vierundzwanzig Franken Selbstbehalt. Differenz sechs?",
+   "stt": "aha vorher waren es 24 franken selbstbehalt differenz sechs",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T22:27:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist korrekt: Bei der ersten Rechnung von CHF 240 wären CHF 240 über der Franchise gewesen, davon 10 Prozent Selbstbehalt also CHF 24. Nach der Korrektur auf CHF 180 zahlen Sie nur noch 10 Prozent von CHF 180, also CHF 18. Die Differenz CHF 6 ist der korrigierte Selbstbehalt. Das entspricht den Regeln.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.75,
+   "t": "2026-12-04T22:27:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, und kommt das automatisch zurück oder muss ich die korrigierte Rechnung schicken?",
+   "stt": "hm und kommt das automatisch zurück oder muss ich die korrigierte rechnung schicken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:27:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Apotheke muss die Rechnung korrigieren und an Ihre Versicherung weiterleiten. Sie müssen die korrigierte Rechnung in der Regel nicht selbst einreichen. Prüfen Sie aber Ihre Leistungsabrechnung, sobald sie von der CSS kommt, um sicherzugehen, dass der korrigierte Betrag berücksichtigt wurde. Falls Sie unsicher sind, kontaktieren Sie die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.46,
+   "t": "2026-12-04T22:27:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:27:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zur Franchise, zum Selbstbehalt oder zu Ihrer Leistungsabrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.57,
+   "t": "2026-12-04T22:27:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, hm, ich suche den Beleg. Ich habe die Rechnung selbst eingereicht, wissen Sie.",
+   "stt": "ja hm ich suche den beleg ich habe die rechnung selbst eingereicht wissen sie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:27:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf persönliche Versicherungsdaten, Rechnungen oder Verträge. Ich kann nicht sehen, ob Sie einen Beleg eingereicht haben oder wo er ist. Für diese Fragen wenden Sie sich bitte direkt an den Kundendienst der CSS, zum Beispiel per Telefon oder über das Kundenportal myCSS. Ich helfe Ihnen gerne weiter mit allgemeinen Informationen zur Krankenversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.41,
+   "t": "2026-12-04T22:27:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich rufe die Beratung an mit beiden Belegen. Danke, auf Wiederhören.",
+   "stt": "gut ähm ich rufe die beratung an mit beiden belegen danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:27:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Das ist ein guter Schritt, um Ihre Situation genau zu klären. Die Beratung der CSS kann Ihre konkreten Unterlagen prüfen und Ihnen verbindlich sagen, wie viel Sie tatsächlich zahlen müssen. Auf Wiederhören und viel Erfolg beim Telefonat!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.03,
+   "t": "2026-12-04T22:27:52+00:00"
+  }
+ ]
+}

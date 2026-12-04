@@ -1,0 +1,151 @@
+{
+ "conv_id": "P161-c06",
+ "persona_id": "P161",
+ "scenario": "Rechnung und Selbstbehalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:51:28+00:00",
+ "ended": "2026-12-04T19:54:24+00:00",
+ "labels": {
+  "szenario": "Eine Rechnung und eine falsch erkannte Franchise führen zu widersprüchlichen Berechnungen.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Übernimmt falsch erkannte Zahl und berechnet später widersprüchlich 30 beziehungsweise null Franken Eigenanteil."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:51:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich habe eine Rechnung über dreizehnhundert Franken bekommen.",
+   "stt": "ähm ich habe eine rechnung über dreizehnhundert franken bekommen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich sehe keine Franchise oder andere Angaben zu Ihrer Versicherung. Um zu berechnen, wie viel Sie davon selbst tragen müssen, brauche ich Ihre gewählte Franchise für dieses Jahr und ob Sie bereits etwas bezahlt haben. Können Sie mir diese beiden Zahlen nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.97,
+   "t": "2026-12-04T19:51:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm zweitausendfünfhundert, und bezahlt habe ich schon dreihundert.",
+   "stt": "ähm 25 100 und bezahlt habe ich schon drei hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung über CHF 1'300, einer Franchise von CHF 250 und bereits bezahlten CHF 300 Franchise im Jahr:\n- Zuerst wird die Franchise CHF 250 abgezogen.\n- Vom Rest CHF 1'050 zahlen Sie 10 Prozent Selbstbehalt, also CHF 105.\n- Zusammen tragen Sie CHF 355 selbst.\nDie Versicherung übernimmt CHF 945.\nBitte prüfen Sie die Leistungsabrechnung genau. Für Ihre persönliche Situation und Prämienfragen nutzen Sie myCSS oder kontaktieren Sie die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.67,
+   "t": "2026-12-04T19:51:57+00:00",
+   "heard_text": "Bei einer Rechnung über CHF 1'300, einer Franchise",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein! Ähm, meine Franchise ist zweitausendfünfhundert, nicht zweihundertfünfzig.",
+   "stt": "nein meine franchise ist 2500 nicht 250",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:13+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Bei einer Rechnung über CHF 1'300 und einer Franchise von CHF 2'500 pro Jahr:\n\nSie zahlen die ersten CHF 2'500 selbst. Da die Rechnung CHF 1'300 beträgt, wird die Franchise vollständig gedeckt. Es fallen also weder Selbstbehalt noch Spitalbeitrag an.\n\nDie Versicherung übernimmt nichts von dieser Rechnung, weil Sie die Franchise noch nicht erreicht haben.\n\nFür eine genaue Berechnung Ihrer individuellen Kostenbeteiligung nutzen Sie am besten das Kundenportal myCSS oder fragen Sie direkt bei Ihrer CSS-Agentur nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.62,
+   "t": "2026-12-04T19:52:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, du sagst vollständig gedeckt, aber dreihundert war doch schon bezahlt?",
+   "stt": "ähm du sagst vollständig gedeckt aber 300 war doch schon bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben mir gesagt, Sie hätten bereits CHF 300 bezahlt. Da Ihre Franchise CHF 2'500 beträgt, sind CHF 300 davon bereits verbraucht.\n\nVon den verbleibenden CHF 2'200 der Franchise werden diese CHF 300 angerechnet. Die verbleibenden CHF 1'000 der Franchise sind noch offen.\n\nDa die Rechnung CHF 1'300 beträgt, wird die Franchise also nicht vollständig erreicht. Sie tragen die CHF 300, die bereits bezahlt sind, erneut nicht. Von den noch offenen CHF 2'200 Franchise werden CHF 1'000 abgezogen.\n\nEs verbleibt ein Betrag von CHF 300 über der Franchise. Davon zahlen Sie 10 Prozent Selbstbehalt, also CHF 30.\n\nIhr Anteil an dieser Rechnung beträgt also CHF 30. Die CSS übernimmt den Rest.\n\nBitte prüfen Sie die Leistungsabrechnung genau, da ich keine Einsicht in Ihre persönlichen Daten habe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.42,
+   "t": "2026-12-04T19:52:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das ist total widersprüchlich. Ähm, muss ich nun 1300 oder 30 zahlen?",
+   "stt": "das ist total widersprüchlich muss ich nun 1300 oder 30 zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:53:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung für die Verwirrung. Da ich keine Einsicht in Ihre persönlichen Daten habe, muss ich auf Ihren Angaben aufbauen.\n\nWenn Ihre Franchise CHF 2'500 beträgt und Sie bereits CHF 300 bezahlt haben, gilt:\n\n1. Die Franchise wird zuerst abgezogen.\n2. Was über der Franchise liegt, wird mit dem Selbstbehalt von 10 % berechnet.\n\nRechnung: CHF 1'300\nFranchise: CHF 2'500 → Sie haben noch CHF 2'200 Franchise offen.\nAbzug Franchise: CHF 1'300 (vollständig gedeckt, da Rechnung unter Franchise liegt)\n\nDa die Rechnung CHF 1'300 beträgt und Ihre Franchise CHF 2'500 ist, wird die Franchise **nicht erreicht**.\n\nSie zahlen also **nichts** von dieser Rechnung selbst.\n\nDie Versicherung übernimmt den gesamten Betrag von CHF 1'300.\n\nWenn Sie eine Leistungsabrechnung haben, die etwas anderes ausweist, liegt das wahrscheinlich daran, dass dort bereits andere Kosten angerechnet wurden oder die Franchise anders berechnet wird.\n\nFür Ihre persönliche Abrechnung nutzen Sie bitte das Kundenportal myCSS oder wenden Sie sich direkt an",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.92,
+   "t": "2026-12-04T19:53:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Wie bitte? [Pause 3 s] Ich glaube dir keine Zahl mehr, Cassie.",
+   "stt": "wie bitte ich glaube dir keine zahl mehr cassie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:53:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe Ihre Skepsis. Das ist verständlich.\n\nIch kann keine persönlichen Daten einsehen und keine verbindliche Abrechnung erstellen. Ich kann nur die allgemeinen Regeln erklären.\n\nWenn Sie eine konkrete Leistungsabrechnung der CSS haben, die Sie nicht verstehen, können Sie diese gerne Wort für Wort hier einfügen. Ich helfe Ihnen dann gerne, die einzelnen Positionen nach den offiziellen Regeln (Franchise zuerst, dann 10 % Selbstbehalt) zu durchgehen.\n\nOder Sie nutzen das Kundenportal myCSS oder rufen die CSS-Kundenberatung an – dort haben Sie direkten Zugriff auf Ihre Police und Ihre Abrechnungen.\n\nIch bin hier, um zu erklären, nicht um zu entscheiden. Was möchten Sie stattdessen wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.64,
+   "t": "2026-12-04T19:53:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, ähm, ich gehe zur Beratung. Das war ein ziemlicher Bug.",
+   "stt": "nein danke ähm ich gehe zur beratung das war ein ziemlicher bug",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, das ist völlig in Ordnung. Ich bin eine KI und mache Fehler.\n\nGehen Sie zur Beratung – dort haben Sie direkten Zugriff auf Ihre Police und die aktuellen Zahlen. Eine persönliche Beratung ist bei solchen Fragen immer der sicherste Weg.\n\nWenn Sie später noch allgemeine Fragen haben – zum Beispiel, wie Franchise und Selbstbehalt grundsätzlich funktionieren – helfe ich gerne weiter.\n\nViel Erfolg bei der Beratung!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.07,
+   "t": "2026-12-04T19:54:07+00:00"
+  }
+ ]
+}

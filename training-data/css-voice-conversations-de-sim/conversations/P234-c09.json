@@ -1,0 +1,135 @@
+{
+ "conv_id": "P234-c09",
+ "persona_id": "P234",
+ "scenario": "Rabatt bei jährlicher statt monatlicher Prämienzahlung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:40:32+00:00",
+ "ended": "2026-12-04T20:41:17+00:00",
+ "labels": {
+  "szenario": "Luca erkundigt sich nach Zahlungsrhythmus und Skonto für die Prämie.",
+  "edge_cases": [
+   "stt_fehler",
+   "stt_zahlenfehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Pauschal verneinter Skonto und halbjährliche Zahlung ohne Absicherung; verwechselte Prämie wiederholt mit Franchise und ignorierte Korrektur."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:40:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm gibt es einen Rabatt, wenn ich die Prämie jährlich statt monatlich bezahle?",
+   "stt": "äh gibt es einen rabatt wenn ich die premiere jährlich statt monatlich bezahle",
+   "pause_before_s": 0.0,
+   "noise": "Werkstattlärm",
+   "t": "2026-12-04T20:40:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht üblich. Die Prämie ist eine monatliche Rate für die Versicherungsdeckung. Einen Rabatt auf die Prämie gibt es nur, wenn Sie eine höhere Franchise wählen. Möchten Sie wissen, wie sich eine höhere Franchise auf Ihre Prämie auswirkt, oder geht es um etwas anderes?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.79,
+   "t": "2026-12-04T20:40:33+00:00",
+   "heard_text": "Nein, das ist nicht üblich. Die Prämie ist",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh mein Kollege sagt Jahreszahlung gibt Skonto, stimmt das nicht?",
+   "stt": "moment äh mein kollege sagt jahres zahlung gibt skonto stimmt das nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:40:39+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das stimmt nicht. Die Krankenkassenprämien werden in der Schweiz in der Regel monatlich im Voraus bezahlt. Eine jährliche Zahlung gibt keinen Skonto-Rabatt. Bei Fragen zu Ihrer Police oder Prämienzahlung wenden Sie sich bitte direkt an die CSS-Kundenberatung oder Ihr Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.53,
+   "t": "2026-12-04T20:40:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm und halbjährlich, darf ich überhaupt so zahlen?",
+   "stt": "äh und halb jährlich darf ich überhaupt so zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:40:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Halbjährlich ist in der Regel nicht möglich. Die meisten Versicherer verlangen eine monatliche Prämienzahlung. Einige bieten Quartalszahlungen an, aber eine Zahlung alle sechs Monate ist nicht Standard. Prüfen Sie die genauen Modalitäten in Ihrer Police oder fragen Sie direkt bei der CSS nach, ob eine Ausnahme gemacht werden kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.55,
+   "t": "2026-12-04T20:40:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh wenn meine Prämie dreihundertachtzig ist, wären das im Jahr viertausendfünfhundertsechzig?",
+   "stt": "äh wenn meine premiere 308 ist wären das im jahr 4000 560",
+   "pause_before_s": 0.0,
+   "noise": "Kompressor springt an",
+   "t": "2026-12-04T20:40:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Franchise von CHF 308 pro Jahr liegt nicht im gesetzlichen Rahmen. Die ordentliche Franchise für Erwachsene beträgt CHF 300. Höhere Franchisen sind möglich (CHF 500, 1000, 1500, 2000 oder 2500), aber nicht CHF 308. Die CSS bietet für Erwachsene Franchisen von CHF 300, 500, 1000, 1500, 2000 oder 2500 an. Für eine genaue Auskunft zu den gültigen Stufen bei der CSS schauen Sie in Ihrer Police oder fragen Sie die Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.46,
+   "t": "2026-12-04T20:40:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, Prämie, äh dreihundertachtzig pro Monat, nicht Franchise!",
+   "stt": "nein premiere äh 380 pro monat nicht fran schiese",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe Sie nicht ganz. Die Franchise ist ein Jahresbetrag, den Sie einmal pro Kalenderjahr bezahlen. Sie beträgt für Erwachsene CHF 300 bis CHF 2500 pro Jahr. Es gibt keine monatliche Franchise von CHF 380. Möchten Sie wissen, wie sich eine Franchise von CHF 380 pro Jahr auf Ihre Prämie und Kostenbeteiligung auswirkt? Oder suchen Sie nach Informationen zu den monatlichen Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.35,
+   "t": "2026-12-04T20:41:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Prämie! Äh ich rechne selber und frage die CSS nach Skonto. Ciao.",
+   "stt": "prämie äh ich rechne selber und frage die css nach skonto ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt keinen Skonto-Rabatt für die Prämienzahlung bei den Krankenkassen. Die Prämien werden meist monatlich im Voraus fällig und eine jährliche Zahlung ist nicht üblich. Wenn Sie sich unsicher sind, fragen Sie direkt bei der CSS nach den gültigen Zahlungsmodalitäten für Ihr spezifisches Versicherungsmodell. Ich habe keinen Zugriff auf Ihre persönlichen Vertragsdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.77,
+   "t": "2026-12-04T20:41:10+00:00"
+  }
+ ]
+}

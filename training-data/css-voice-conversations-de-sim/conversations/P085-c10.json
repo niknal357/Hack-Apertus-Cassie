@@ -1,0 +1,172 @@
+{
+ "conv_id": "P085-c10",
+ "persona_id": "P085",
+ "scenario": "Nadia fragt für ihre Nachbarin nach Unfallversicherung und einer Rechnung nach einem Sturz",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:28:57+00:00",
+ "ended": "2026-12-04T19:31:21+00:00",
+ "labels": {
+  "szenario": "Nadia erkundigt sich nach Unfallkosten und Einreichung einer Rechnung für ihre pensionierte Nachbarin.",
+  "edge_cases": [
+   "stt_fehler",
+   "pause",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet zunächst pauschal, Praxis sende die Rechnung und ein Unfall müsse nicht gemeldet werden; erklärt erst auf Nachfrage Tiers garant. Ungenaue Aussage zum UVG über früheren Arbeitgeber."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:28:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, meine Nachbarin ist gestürzt und bekam eine Arztrechnung. Zählt das zur Franchise?",
+   "stt": "hm meine nachbarin ist gestürzt bekam eine arztrechnung zählt das zu frankreich",
+   "pause_before_s": 2.0,
+   "noise": "Radio im Hintergrund",
+   "t": "2026-12-04T19:29:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das zählt nicht zu Frankreich. Die Franchise ist ein Betrag, den du pro Kalenderjahr selbst für medizinische Leistungen aus deiner Grundversicherung bezahlst. Ein Sturz mit einer Arztrechnung in der Schweiz wird nach den Regeln der Schweizer Krankenversicherung abgerechnet: Zuerst deine Franchise, dann 10 Prozent Selbstbehalt. Frankreich hat damit nichts zu tun. Brauchen Sie Hilfe bei der Berechnung oder Fragen zur Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.86,
+   "t": "2026-12-04T19:29:08+00:00",
+   "heard_text": "Nein, das zählt nicht zu Frankreich. Die Franchise ist",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nicht Frankreich, Franchise. Sie ist pensioniert, gilt Unfall dann auch über Krankenkasse?",
+   "stt": "ähm nicht frankreich franchise sie ist pensioniert gilt unfall dann auch über krankenkasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:29:12+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, Unfälle sind in der Grundversicherung nicht automatisch über die Franchise und den Selbstbehalt gedeckt. Für Unfallfolgen gilt die Kostenbeteiligung wie bei jeder anderen Krankheit: Franchise zuerst, dann 10 Prozent Selbstbehalt bis zum Jahresmaximum. Ausnahme: Wenn die Unfallversicherung (UVG) zuständig ist, übernimmt sie die Leistungen. Ihre Pension ändert nichts an der Franchise, aber bei Unfällen prüft die Krankenkasse, ob eine Unfallversicherung (z. B. über Arbeitgeber oder UVG) vorrangig zahlt. Fragen Sie zur Abrechnung am besten direkt bei Ihrer CSS-Kundenberatung oder im myCSS-Portal nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.6,
+   "t": "2026-12-04T19:29:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, sie arbeitet nicht mehr. [Pause 3 s] Wie sieht sie, ob Unfall eingeschlossen ist?",
+   "stt": "hm sie arbeitet nicht mehr wie sieht sie ob unfall ausgeschlossen ist",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:29:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ohne aktuelle Versicherungspolice kann ich das nicht mit Sicherheit sagen. Grundsätzlich gilt: In der obligatorischen Krankenversicherung (OKP) sind Unfälle nur über die normale Kostenbeteiligung (Franchise und Selbstbehalt) gedeckt, wenn kein Unfallversicherer vorrangig zuständig ist. Viele Personen sind über die obligatorische Unfallversicherung (UVG) versichert, zum Beispiel über einen früheren Arbeitgeber, oder sie haben eine private Unfallversicherung. Bei einer pensionierten Person ohne UVG-Versicherungsschutz würde die Grundversicherung die Unfallbehandlung übernehmen – dann greifen Franchise und Selbstbehalt wie bei jeder anderen medizinischen Behandlung.\n\nUm sicher zu sein, ob ein Unfall bei Ihrer Nachbarin ausgeschlossen ist, muss man ihre Police prüfen. Ich habe keinen Zugriff auf persönliche Daten. Bitte sie, die Versicherungspolice zu konsultieren oder direkt bei der CSS anzurufen. Dort kann man anhand der Versichertennummer und des Geburtsdatums prüfen, welche Leistungen bei Unfällen gelten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.02,
+   "t": "2026-12-04T19:29:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:29:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.18,
+   "t": "2026-12-04T19:29:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, hm, ich muss das aufschreiben. Wenn es über die Krankenkasse läuft, meldet sie den Sturz dort?",
+   "stt": "ja hm ich muss das aufschreiben wenn es über die krankenkasse läuft meldet sie den sturz dort",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:30:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn der Sturz zu einer medizinischen Behandlung führt, die von der obligatorischen Krankenversicherung (OKP) übernommen wird, muss die Leistungserbringerin (z. B. Arztpraxis oder Spital) die Rechnung an Ihre Krankenkasse senden. Ihre Nachbarin muss nichts „melden\" – das regelt die Praxis oder das Spital automatisch mit der Kasse.\n\nDie Kostenbeteiligung (Franchise und Selbstbehalt) wird dann wie bei jeder anderen Behandlung berechnet: zuerst die Franchise, dann 10 Prozent Selbstbehalt bis zum Jahresmaximum. Ob die Franchise schon verbraucht ist, hängt vom bisherigen Jahr ab.\n\nFür die Abrechnung braucht die Kasse die Rechnung des Leistungserbringers. Falls Sie Fragen zu einer konkreten Rechnung haben, kann Ihre Nachbarin diese im myCSS-Portal einsehen oder die CSS-Kundenberatung kontaktieren. Ich habe keinen Zugriff auf persönliche Daten oder Rechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.71,
+   "t": "2026-12-04T19:30:20+00:00",
+   "heard_text": "Wenn der Sturz zu einer medizinischen Behandlung führt, die von der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hm, aber die Rechnung liegt doch bei ihr. Muss sie die nicht einreichen?",
+   "stt": "hm aber die rechnung liegt doch bei ihr muss sie die nicht einreichen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:30:28+00:00",
+   "interrupted_cassie_after_words": 11
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das stimmt nicht. Sie muss die Rechnung nicht selbst einreichen, wenn sie über die Grundversicherung abgerechnet wird. Das System heißt Tiers payant. Die Arztpraxis oder das Spital schickt die Rechnung direkt an die Krankenkasse. Die Kasse prüft die Kostenbeteiligung (Franchise und Selbstbehalt) und stellt ihr danach eine Leistungsabrechnung zu. Darin steht, was sie selbst bezahlen muss und was die Kasse übernimmt.\n\nNur wenn sie im System Tiers garant ist, muss sie die Rechnung zuerst selbst bezahlen und dann bei der Kasse einreichen. Ob Tiers payant oder Tiers garant gilt, hängt von der Leistung, dem Kanton und dem Leistungserbringer ab.\n\nFalls sie sich unsicher ist, was auf ihrer Rechnung steht oder wie viel sie bezahlen muss, kann sie die Leistungsabrechnung der CSS genau prüfen oder direkt bei der Kundenberatung der CSS nachfragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.15,
+   "t": "2026-12-04T19:30:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, hm, es gibt zwei Arten. Wir fragen lieber, was auf dem Zettel steht.",
+   "stt": "aha hm es gibt zwei arten wir fragen lieber was auf dem zettel steht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:30:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf dem Rechnungszettel (oder der Leistungsabrechnung der Kasse) steht genau aufgeschlüsselt, was Sie selbst bezahlen müssen und was die Krankenkasse übernimmt. Meistens sehen Sie dort:\n\n- Den Gesamtbetrag der Behandlung\n- Den Anteil Franchise (bis zu Ihrer gewählten Franchise)\n- Den Anteil Selbstbehalt (10 % der Kosten über der Franchise, bis zum Jahresmaximum)\n- Den Spitalbeitrag (falls zutreffend)\n- Den Betrag, den die Kasse übernimmt\n\nWenn Sie den Zettel genau lesen, sehen Sie also direkt, wie viel Sie tragen müssen und wie viel die Versicherung zahlt. Falls etwas unklar ist, fragen Sie bei der CSS-Kundenberatung nach – sie erklären die einzelnen Positionen gerne.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.89,
+   "t": "2026-12-04T19:30:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, wir nehmen ihre Unterlagen und rufen zusammen an. Merci.",
+   "stt": "gut ähm wir nehmen ihre unterlagen und rufen zusammen an merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Das ist eine gute Idee. Nehmen Sie bitte Ihre Versicherungspolice, die Versichertennummer und die Leistungsabrechnung zur Hand. Wenn Sie den Anruf tätigen, können Sie die Details direkt durchgeben und erhalten eine klare Auskunft zu Franchise, Selbstbehalt oder Spitalbeitrag.\n\nFalls Sie den richtigen Kontakt nicht finden: Die CSS-Kundenberatung ist unter der Nummer 058 860 86 86 erreichbar (Mo–Fr, 08:00–18:00 Uhr). Alternativ können Sie sich im myCSS-Portal einloggen und dort Ihre Abrechnungen einsehen.\n\nViel Erfolg beim Anruf!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.08,
+   "t": "2026-12-04T19:31:14+00:00"
+  }
+ ]
+}

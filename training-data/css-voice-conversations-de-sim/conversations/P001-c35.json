@@ -1,0 +1,163 @@
+{
+ "conv_id": "P001-c35",
+ "persona_id": "P001",
+ "scenario": "Luca fragt nach Deckung und Zugang für einen Hautarzttermin und wechselt kurz ins Englische.",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:15:00+00:00",
+ "ended": "2026-12-04T23:16:06+00:00",
+ "labels": {
+  "szenario": "Luca fragt nach dem Zugang zum Hautarzt im möglichen Hausarztmodell und nach der Kostenbeteiligung.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet mehrfach, ein Hautarzt könne im Hausarztmodell ohne Erstkontakt aufgesucht werden, und schwächt dies erst später ab; verwechselt am Ende eine Absicht mit einem Auftrag."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:15:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich will zum Hautarzt. [Pause 3 s] Muss ich da erst irgendwen fragen?",
+   "stt": "ähm ich will zum hautarzt muss ich da erst irgendwen fragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:15:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, Sie können direkt einen Termin beim Hautarzt vereinbaren. Für die Kostenbeteiligung der Grundversicherung (Franchise und Selbstbehalt) gilt: Sie zahlen diese Beträge erst, wenn Ihre Gesundheitskosten im Jahr die gewählte Franchise übersteigen. Für den ersten Arztbesuch im Jahr tragen Sie die Kosten bis zur Höhe Ihrer Franchise selbst. Möchten Sie wissen, wie sich das konkret auf Ihre Kosten auswirkt, oder haben Sie Fragen zu Franchise und Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.62,
+   "t": "2026-12-04T23:15:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Auch wenn ich äh Hausarztmodell habe? Keine Ahnung, ob das stimmt.",
+   "stt": "auch wenn ich äh hausarztmodell habe keine ahnung ob das stimmt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:15:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das \"Hausarztmodell\" ist ein Versicherungsmodell, das die Grundversicherung ergänzt. Für die Kostenbeteiligung der Grundversicherung (Franchise und Selbstbehalt) gilt unabhängig vom Modell immer das Gesetz: Sie zahlen zuerst Ihre Franchise, dann 10 Prozent Selbstbehalt, bis der Jahreshöchstbetrag erreicht ist. Das Modell beeinflusst nur die Prämie und die Wahl des Leistungserbringers, nicht die gesetzliche Kostenbeteiligung. Möchten Sie wissen, wie sich eine Wahlfranchise auf Ihre Prämie auswirkt, oder haben Sie eine konkrete Rechnung zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.78,
+   "t": "2026-12-04T23:15:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nee, äh, ich meine ob ich beim Hausarzt zuerst anrufen muss, bevor ich zum Hautarzt gehe.",
+   "stt": "nee äh ich meine ob ich beim hausarzt zuerst anrufen muss bevor ich zum hautarzt gehe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:15:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das müssen Sie nicht. Sie können direkt einen Termin beim Hautarzt vereinbaren. Ihr Hausarzt ist nicht zwingend die erste Anlaufstelle für einen Spezialisten wie den Hautarzt. Wenn Sie jedoch eine Überweisung benötigen oder unsicher sind, ob eine Kostenbeteiligung anfällt, können Sie Ihre Versicherung jederzeit kontaktieren. Für eine persönliche Einschätzung Ihrer Situation wenden Sie sich am besten an den Kundendienst der CSS oder nutzen Sie das Portal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.29,
+   "t": "2026-12-04T23:15:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh my friend says referral first. Warum sagt der was anderes?",
+   "stt": "aber äh mai frend says referal först warum sagt der was anderes",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:15:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein gängiges Missverständnis. Für die Grundversicherung benötigen Sie keine Überweisung vom Hausarzt, um einen Spezialisten wie den Hautarzt aufzusuchen. Sie können direkt einen Termin beim Facharzt vereinbaren. Eine Überweisung ist nur dann nötig, wenn eine Zusatzversicherung oder eine spezielle Vereinbarung mit Ihrer Versicherung dies vorsieht – das ist aber nicht die Regel bei der obligatorischen Grundversicherung.\n\nWenn Ihr Freund das sagt, meint er vielleicht etwas anderes, zum Beispiel eine Praxis, die nur mit Überweisung arbeitet, oder er verwechselt Zusatzversicherungen mit der Grundversicherung. Für die Grundversicherung der CSS gilt: Sie gehen direkt zum Spezialisten.\n\nMöchten Sie trotzdem wissen, wie sich die Kostenbeteiligung bei einem Hautarztbesuch konkret berechnet, oder haben Sie eine Rechnung zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.15,
+   "t": "2026-12-04T23:15:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das klingt komisch. Ähm, ich schaue erst in meine Police. Wo steht dieses Modell?",
+   "stt": "das klingt komisch ähm ich schaue erst in meine police wo steht dieses modell",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:15:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein sehr guter Schritt. Ihre Police ist die einzige verbindliche Quelle für die Regelungen in Ihrem spezifischen Vertrag. Schauen Sie dort nach den Punkten zu den Versicherungsmodellen und den Kostenbeteiligungen.\n\nIn der Grundversicherung benötigen Sie für einen Besuch beim Hautarzt in der Regel keine Überweisung vom Hausarzt. Wenn in Ihrer Police jedoch explizit ein Hausarztmodell aufgeführt ist, das eine solche Pflicht vorsieht, dann müssten Sie dem folgen. Das ist aber bei der obligatorischen Grundversicherung eher selten.\n\nFalls Sie unsicher sind, was genau in Ihrer Police steht, oder wenn Sie die Police nicht finden, können Sie sich jederzeit an den Kundendienst der CSS wenden. Sie erreichen uns telefonisch oder über das Portal myCSS.\n\nHaben Sie die Police schon gefunden, oder benötigen Sie Hilfe beim Lesen bestimmter Begriffe wie „Franchise\" oder „Selbstbehalt\"?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.73,
+   "t": "2026-12-04T23:15:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, noch nicht. Zählt der Besuch denn zur Franchise, wenn der Arzt zugelassen ist?",
+   "stt": "äh noch nicht zählt der besuch denn zur franchise wenn der arzt zugelassen ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:15:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Wenn der Arzt oder die Ärztin in der Schweiz zugelassen ist und über eine kantonale Bewilligung zur Berufsausübung verfügt, zählen alle Kosten für Leistungen der obligatorischen Grundversicherung an Ihre Franchise an.\n\nDie Franchise ist ein fester Betrag pro Kalenderjahr, den Sie selbst tragen müssen, bevor Ihre Krankenversicherung beginnt, sich an den Kosten zu beteiligen. Ob Sie den Arzt direkt aufsuchen oder über eine Überweisung – solange die Leistung in der Grundversicherung gedeckt ist, wird der Betrag bis zur Höhe Ihrer Franchise von Ihnen selbst bezahlt.\n\nEine Ausnahme gilt nur, wenn es sich um Leistungen der Mutterschaft handelt (ab der 13. Schwangerschaftswoche bis 8 Wochen nach der Geburt), dann sind Sie von der Kostenbeteiligung befreit. Für alle anderen medizinischen Behandlungen zählt der Besuch beim zugelassenen Arzt zur Franchise.\n\nMöchten Sie wissen, wie sich das konkret auf Ihre Kosten auswirkt, wenn Sie eine bestimmte Franchise haben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.86,
+   "t": "2026-12-04T23:15:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nein, erstmal nicht. Was wenn es nur um eine kosmetische Behandlung geht?",
+   "stt": "ähm nein erstmal nicht was wenn es nur um eine kosmetische behandlung geht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:15:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn es sich um eine rein kosmetische Behandlung handelt, die nicht medizinisch notwendig ist, wird diese in der Regel von der obligatorischen Grundversicherung nicht übernommen. Die Franchise und der Selbstbehalt kommen dann gar nicht zum Tragen, da die Kosten vollständig von Ihnen privat zu tragen sind.\n\nDie Grundversicherung deckt nur Leistungen ab, die der Diagnose oder Behandlung einer Krankheit, eines Unfalls oder deren Folgen dienen. Schönheitsoperationen, ästhetische Eingriffe oder Behandlungen ohne medizinische Indikation gehören nicht dazu.\n\nMöchten Sie wissen, welche Leistungen in der obligatorischen Grundversicherung genau gedeckt sind, oder haben Sie eine andere Frage zur Kostenbeteiligung bei medizinisch notwendigen Behandlungen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.04,
+   "t": "2026-12-04T23:15:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich ruf sicherheitshalber zuerst meinen Hausarzt an. Danke, tschüss.",
+   "stt": "okay äh ich ruf sicherheitshalber zuerst meinen hausarzt an danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:15:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag, ich habe Sie verstanden. Ich kann keine Anrufe tätigen. Sie können Ihren Hausarzt jederzeit selbst kontaktieren, wenn Sie das für sicherer halten.\n\nWenn Sie später Fragen zu Franchise, Selbstbehalt oder den Leistungen der Grundversicherung haben, bin ich für Sie da. Ich wünsche Ihnen einen schönen Tag und bis bald.\n\nCassie (CSS)",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.55,
+   "t": "2026-12-04T23:16:01+00:00"
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "conv_id": "P021-c06",
+ "persona_id": "P021",
+ "scenario": "Kostenbeteiligung bei Mutterschaft und nach Geburt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:15:25+00:00",
+ "ended": "2026-12-04T19:17:25+00:00",
+ "labels": {
+  "szenario": "Inês fragt nach der Kostenbeteiligung für Schwangerschaftskontrollen ihrer Freundin.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "stille",
+   "kind",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt fälschlich, normale Mutterschaftskontrollen vor der 13. Woche unterlägen generell der Kostenbeteiligung; widerspricht der ersten Antwort."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:15:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Freundin ist schwanger. [Pause 3 s] Muss sie Franchise zahlen für Kontrolle?",
+   "stt": "ähm meine freundin ist schwanger muss sie frankreich zahlen für kontrolle",
+   "pause_before_s": 2.0,
+   "noise": "Geschirr in der Küche",
+   "t": "2026-12-04T19:15:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die besonderen Leistungen bei Mutterschaft – wie Kontrolluntersuchungen, Geburt, Geburtsvorbereitung und Stillberatung – zahlst du keine Franchise und keinen Selbstbehalt. Ab der 13. Schwangerschaftswoche bis 8 Wochen nach der Geburt bist du zudem für alle medizinischen Leistungen der Grundversicherung von der Kostenbeteiligung befreit. Vor der 13. Woche werden Krankheiten oder Komplikationen normal abgerechnet. Für eine Bestätigung deiner konkreten Police oder Fragen zur Abrechnung wende dich am besten an deine Versicherung oder nutze das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.14,
+   "t": "2026-12-04T19:15:38+00:00",
+   "heard_text": "Grüezi. Für die besonderen Leistungen bei Mutterschaft – wie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, vor dreizehn Woche auch Kontrolle gratis? [Pause 2 s] Ich verstehe nicht.",
+   "stt": "ähm vor dreissig woche auch kontrolle gratis ich verstehe nicht",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:15:50+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Vor der 13. Schwangerschaftswoche gilt die normale Kostenbeteiligung: Franchise und Selbstbehalt. Ab der 13. Woche bis 8 Wochen nach der Geburt zahlst du für die medizinischen Leistungen der Grundversicherung nichts – weder Franchise noch Selbstbehalt. Die Kontrolluntersuchungen sind dann also kostenlos.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.74,
+   "t": "2026-12-04T19:15:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber ähm, Sie sagen zuerst Kontrolle ohne Franchise. Auch vor dreizehn?",
+   "stt": "aber ähm sie sagen zuerst kontrolle ohne frankreich auch vor dreizehn",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist korrekt. Ab Beginn der Schwangerschaft bis zur 13. Woche bezahlst du für die medizinischen Leistungen der Grundversicherung normal deine Franchise und den Selbstbehalt. Ab der 13. Schwangerschaftswoche bis 8 Wochen nach der Geburt sind die Leistungen bei Mutterschaft von der Kostenbeteiligung befreit.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.67,
+   "t": "2026-12-04T19:16:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, also auch diese normale Schwangerschaftskontrolle vor Woche dreizehn muss sie zahlen?",
+   "stt": "ähm also auch diese normale schwangerschaftskontrolle vor woche dreizehn muss sie zahlen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist richtig. Bis zur 13. Schwangerschaftswoche gelten die üblichen Regeln der Grundversicherung: Du bezahlst deine gewählte Franchise und den Selbstbehalt. Ab der 13. Woche bis 8 Wochen nach der Geburt sind die Leistungen bei Mutterschaft von der Kostenbeteiligung befreit.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.17,
+   "t": "2026-12-04T19:16:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder den Leistungen bei Mutterschaft?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.55,
+   "t": "2026-12-04T19:16:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, mein Sohn hat Tasse fallen lassen. Ich sage Freundin sie fragt Beratung. Danke.",
+   "stt": "ja ähm mein sohn hat tasse fallen lassen ich sage freundin sie fragt beratung danke",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft und Geschirr klirrt",
+   "t": "2026-12-04T19:17:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für eine persönliche Beratung zu Ihrer Situation oder der Ihrer Freundin wenden Sie sich bitte direkt an die CSS. Nutzen Sie das Kundenportal myCSS, rufen Sie unsere Kundenberatung an oder besuchen Sie eine Agentur in Ihrer Nähe. Ich kann hier keine individuellen Empfehlungen geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.49,
+   "t": "2026-12-04T19:17:08+00:00"
+  }
+ ]
+}

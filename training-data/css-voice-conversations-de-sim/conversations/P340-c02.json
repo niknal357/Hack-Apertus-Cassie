@@ -1,0 +1,166 @@
+{
+ "conv_id": "P340-c02",
+ "persona_id": "P340",
+ "scenario": "Rabatt weil sie gesund bleibt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:39:47+00:00",
+ "ended": "2026-12-04T21:40:45+00:00",
+ "labels": {
+  "szenario": "Elena fragt nach Rabatt für gesunde Jahre und vergleicht Modelle für sich und ihren Sohn.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Behauptet zunächst Rabatte hingen nur von Franchise ab; widersprüchliche Faustregeln zu Modellen und unklare Telmed-Ausnahmen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:39:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich war vier Jahre nie beim Arzt. Gibt es Rabatt für mich?",
+   "stt": "äh ich war vier jahre nie beim arzt gibt es rabatt für mich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:39:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Garantie für einen Rabatt gibt es nicht. Die Prämie hängt von der gewählten Franchise und deinem Wohnkanton ab. Eine höhere Franchise senkt die Prämie, erhöht aber deinen Anteil bei künftigen Kosten. Prüfen Sie die Unterschiede auf priminfo.admin.ch oder lassen Sie sich von Ihrer CSS-Agentur beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.06,
+   "t": "2026-12-04T21:39:49+00:00",
+   "heard_text": "Eine Garantie für einen Rabatt gibt es nicht.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, nicht Franchise. Ich meine Treuerabatt, weil ich nie eine Rechnung schicke.",
+   "stt": "äh nicht franchise ich meine treuerabatt weil ich nie eine rechnung schicke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:39:54+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt keinen Treuerabatt der Krankenversicherung für vier Jahre ohne Arztbesuch. Prämienrabatte hängen von der gewählten Franchise ab, nicht von der Nutzungsdauer. Je höher die Franchise, desto tiefer die Prämie, aber desto mehr zahlst du selbst bei Bedarf.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.32,
+   "t": "2026-12-04T21:39:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm. [Pause 3 s] Und wenn ich das Hausarztmodell nehme statt Telmed?",
+   "stt": "hm und wenn ich das hausarztmodell nehme statt telmed",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:40:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das Hausarztmodell (Hausarztmodell) ist ein alternatives Versicherungsmodell. Es bietet eine Prämienreduktion, wenn du für medizinische Fragen zuerst eine Hausärztin oder einen Hausarzt konsultierst. Ob es für Sie finanziell günstiger ist, hängt von Ihrer Situation ab: Wenn Sie selten medizinische Hilfe benötigen, kann es sich lohnen. Wenn Sie häufig Termine brauchen, könnte ein anderes Modell besser sein.\n\nFür eine konkrete Berechnung benötige ich Ihre Region, Ihr Alter und die gewünschte Franchise. Die Prämien variieren zudem je nach Kanton und Versicherer. Nutzen Sie priminfo.admin.ch für den offiziellen Vergleich oder sprechen Sie mit Ihrer CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.37,
+   "t": "2026-12-04T21:40:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, also Telmed kann auch billiger sein? Ich bin in Sion.",
+   "stt": "äh also telmed kann auch billiger sein ich bin in sion",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:40:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Telmed kann in Sion durchaus günstiger sein als das Hausarztmodell, aber das hängt von Ihrer persönlichen Situation ab. Ohne Franchise und ohne Ihr Alter zu kennen, kann ich keine konkrete Zahl nennen.\n\nAls Faustregel gilt: Telmed ist oft attraktiv, wenn Sie selten medizinische Leistungen beanspruchen. Das Hausarztmodell lohnt sich eher, wenn Sie regelmässig eine Hausärztin oder einen Hausarzt konsultieren möchten, da Sie dafür eine Prämienreduktion erhalten.\n\nFür Sion und Ihre persönlichen Verhältnisse lohnt sich ein Vergleich auf priminfo.admin.ch. Dort können Sie die Prämien für verschiedene Franchisen und Modelle direkt vergleichen. Haben Sie eine bestimmte Franchise im Kopf?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.82,
+   "t": "2026-12-04T21:40:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Dreihundert, glaube ich. Äh, muss ich bei Telmed immer zuerst anrufen?",
+   "stt": "dreihundert glaube ich äh muss ich bei telmed immer zuerst anrufen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:40:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, bei Telmed ist das Prinzip so: Sie rufen zuerst eine telefonische Beratungsstelle an, bevor Sie einen Arzt, eine Ärztin oder ein Spital aufsuchen. Dort wird entschieden, ob ein persönlicher Termin nötig ist oder ob eine Beratung am Telefon ausreicht.\n\nEs gibt keine feste Regel, dass Sie *immer* zuerst anrufen müssen – aber für jede medizinische Konsultation, die über eine Notfallversorgung hinausgeht, ist der Anruf empfohlen oder vorgeschrieben, damit die Kostenbeteiligung korrekt läuft.\n\nWenn Sie unsicher sind, ob ein Anruf nötig ist, rufen Sie kurz bei Ihrer CSS an oder schauen Sie in Ihrer Versicherungspolice nach den genauen Bedingungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.72,
+   "t": "2026-12-04T21:40:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, und für meinen Sohn, äh, hat er das gleiche Modell wie ich automatisch?",
+   "stt": "ah und für meinen sohn äh hat er das gleiche modell wie ich automatisch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:40:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht automatisch so. Jeder Versicherte wählt sein Modell und seine Franchise individuell. Ihr Sohn muss ein eigenes Versicherungsmodell und eine eigene Franchise wählen. Er kann das gleiche Modell wie Sie haben, muss es aber explizit so angeben.\n\nDie Franchise und das Versicherungsmodell werden pro Person separat festgelegt und sind nicht vererbbar oder automatisch identisch. Er kann sich im Kundenportal myCSS oder bei Ihrer CSS-Agentur informieren, welche Optionen für ihn passend sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.74,
+   "t": "2026-12-04T21:40:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Er ist erst acht. Ähm, ich schaue in seinen Unterlagen nach.",
+   "stt": "er ist erst acht äh ich schaue in seinen unterlagen nach",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:40:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee, um die genauen Details zu sehen. In den Unterlagen Ihres Sohnes finden Sie, welche Franchise und welches Modell er aktuell hat.\n\nFalls Sie etwas nicht verstehen oder die Prämien für ihn vergleichen möchten, helfe ich Ihnen gerne weiter – zum Beispiel mit Informationen zu den Unterschieden zwischen den Modellen oder wie Sie auf priminfo.admin.ch die Prämien für Kinder in Sion vergleichen können.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.94,
+   "t": "2026-12-04T21:40:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Merci, das mache ich. Auf Wiederhören.",
+   "stt": "merci das mache ich auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:40:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören! Wenn Sie Fragen zu Franchise, Prämien oder Modellen haben, bin ich jederzeit für Sie da. Viel Erfolg beim Durchsehen der Unterlagen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.9,
+   "t": "2026-12-04T21:40:37+00:00"
+  }
+ ]
+}

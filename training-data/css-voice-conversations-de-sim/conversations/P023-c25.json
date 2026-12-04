@@ -1,0 +1,184 @@
+{
+ "conv_id": "P023-c25",
+ "persona_id": "P023",
+ "scenario": "Pflegeheim und Beteiligung an Pflegekosten",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:05:50+00:00",
+ "ended": "2026-12-04T22:06:57+00:00",
+ "labels": {
+  "szenario": "Tharshini fragt für eine Bewohnerin nach Pflegeheimkosten und Ergänzungsleistungen.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Trennt Pflege und Unterkunft widersprüchlich und behauptet pauschal, altersbedingte Grundpflege sei nicht gedeckt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:05:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich arbeite im Pflegeheim. Eine Bewohnerin fragt, zahlt Krankenkasse auch Zimmer und Essen?",
+   "stt": "äh ich arbeite im pflege heim eine bewohnerin fragt zahlt kranken kasse auch zimmer und essen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T22:05:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung der Krankenkasse zahlt nur medizinische Leistungen wie Arztbesuche, Spitalaufenthalte, Medikamente und Pflege, die medizinisch notwendig sind. Zimmer und Essen in einem Pflegeheim gehören nicht dazu. Diese Kosten werden über die Ergänzungsleistungen (EL) oder aus dem eigenen Vermögen finanziert. Für Details zur Finanzierung von Pflegeheimaufenthalten wenden Sie sich bitte an die Sozialberatung Ihrer Gemeinde oder direkt an die CSS über myCSS oder den Kundendienst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.92,
+   "t": "2026-12-04T22:05:57+00:00",
+   "heard_text": "Grüezi. Die Grundversicherung der Krankenkasse zahlt nur medizinische Leistungen wie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, alle bekommen Ergänzungsleistungen automatisch, oder muss man zuerst beantragen?",
+   "stt": "äh alle bekommen ergänzungs leistungen automatisch oder muss man zuerst bean tragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:06:02+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ergänzungsleistungen sind keine Leistung der Krankenkasse. Sie werden vom Bund und Kanton finanziert und müssen bei der zuständigen Ausgleichskasse beantragt werden. Ich kann Ihnen nicht sagen, ob Sie Anspruch haben; das hängt von Ihren Einkünften und Vermögenswerten ab. Für eine Einschätzung wenden Sie sich an die Ausgleichskasse Ihres Kantons oder nutzen Sie den EL-Berechner auf der Website des Bundesamts für Sozialversicherungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.49,
+   "t": "2026-12-04T22:06:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Und Pflege, äh, muss sie auch Franchise bezahlen für Pflegeheim?",
+   "stt": "okay und pflege äh muss sie auch frankreich bezahlen für pflege heim",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:06:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Kostenbeteiligung der Grundversicherung (Franchise und Selbstbehalt) gilt auch für Aufenthalte im Pflegeheim. Sie zahlen also die gewählte Franchise und den 10‑Prozent‑Selbstbehalt auf die medizinisch notwendigen Kosten. Für die Pflege selbst (Unterkunft, Essen, Betreuung) übernimmt die Krankenkasse nichts; diese Kosten werden über die Pflegefinanzierung geregelt. Für Details zu Ihrer persönlichen Situation kontaktieren Sie bitte die CSS Kundenberatung oder schauen Sie in Ihrer Police nach den geltenden Franchisestufen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.23,
+   "t": "2026-12-04T22:06:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Pflege selbst, Sie sagen Kasse zahlt zuerst Pflege, jetzt nichts. Was heisst?",
+   "stt": "äh pflege selbst sie sagen kasse zahlt zuerst pflege jetzt nichts was heisst",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T22:06:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe gesagt, dass die Grundversicherung nur medizinische Leistungen übernimmt – das heisst, Kosten für ärztliche Behandlungen, Medikamente und bestimmte Pflegeleistungen, die ärztlich angeordnet sind. Für die reine Pflege, Unterkunft und Verpflegung im Heim zahlt die Krankenkasse nichts. Diese Kosten werden entweder von der Pflegefinanzierung, der Zusatzversicherung oder von Ihnen selbst getragen. Wenn Sie unsicher sind, was bei Ihrer Bewohnerin genau abgerechnet wird, empfehle ich Ihnen, die Leistungsabrechnung der CSS einzusehen oder die Kundenberatung zu kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.37,
+   "t": "2026-12-04T22:06:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber das Waschen und Anziehen, äh, ist das nicht auch Pflegeleistung bei Bedarf?",
+   "stt": "aber das waschen und anziehen äh ist das nicht auch pflege leistung bei bedarf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:06:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Körperpflege wie Waschen und Anziehen gilt als Grundpflege. Die Grundversicherung der Krankenkasse übernimmt diese Kosten jedoch nur, wenn die Pflege medizinisch notwendig ist – zum Beispiel bei einer akuten Erkrankung, nach einem Unfall oder bei einer chronischen Erkrankung, die eine solche Unterstützung erfordert. Bei rein altersbedingter Pflege oder bei allgemeinem Wohlbefinden im Heim wird dies in der Regel nicht von der Grundversicherung bezahlt. Für die Kostenübernahme muss eine ärztliche Anordnung vorliegen. Wenn Sie unsicher sind, was bei Ihrer Bewohnerin abgerechnet wird, empfehle ich Ihnen, die Leistungsabrechnung der CSS zu prüfen oder die Kundenberatung zu kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.79,
+   "t": "2026-12-04T22:06:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich will nicht Bewohnerin falsch informieren. Ähm, kann Sozialdienst das erklären?",
+   "stt": "hm ich will nicht bewohnerin falsch informieren äh kann sozial dienst das erklären",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:06:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie haben recht, es ist wichtig, korrekt informiert zu sein. Der Sozialdienst im Pflegeheim ist die beste Anlaufstelle, um Fragen zu den Gesamtkosten, zur Pflegefinanzierung und zur Kostenbeteiligung der Krankenkasse zu klären. Er kennt die individuelle Situation der Bewohnerin und kann genau sagen, welche Kosten durch die Grundversicherung, die Pflegefinanzierung oder privat getragen werden. Ich als Sprachassistentin kann allgemeine Regeln erklären, aber für die konkrete Abrechnung und Beratung ist der Sozialdienst zuständig. Möchten Sie, dass ich Ihnen den Weg zum Sozialdienst beschreibe oder haben Sie noch andere Fragen zur Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.43,
+   "t": "2026-12-04T22:06:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, ich kenne ihn, der sitzt bei uns im Büro. [lacht]",
+   "stt": "nein danke ich kenne ihn der sitzt bei uns im büro",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:06:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Dann wissen Sie ja bereits, wo Sie hingehen können. Wenn Sie trotzdem noch allgemeine Fragen zur Grundversicherung, Franchise oder zum Selbstbehalt haben, helfe ich Ihnen gerne weiter. Ansonsten wünsche ich Ihnen einen guten Tag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.01,
+   "t": "2026-12-04T22:06:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:06:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie noch eine Frage zur Krankenversicherung, zum Beispiel zu Franchise, Selbstbehalt oder Prämien? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.04,
+   "t": "2026-12-04T22:06:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh nein, ich war müde. Danke, tschüss.",
+   "stt": "äh nein ich war müde danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:06:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Es war schön, dass ich helfen konnte. Wenn Sie sich später noch einmal melden möchten, bin ich für Sie da. Einen schönen Abend und auf Wiedersehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.08,
+   "t": "2026-12-04T22:06:51+00:00"
+  }
+ ]
+}

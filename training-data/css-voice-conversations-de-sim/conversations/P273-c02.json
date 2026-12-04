@@ -1,0 +1,138 @@
+{
+ "conv_id": "P273-c02",
+ "persona_id": "P273",
+ "scenario": "Hausarztmodell und Ferien im Ausland",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:47:44+00:00",
+ "ended": "2026-12-04T20:48:30+00:00",
+ "labels": {
+  "szenario": "Leonie fragt nach dem Hausarztmodell bei nicht dringender Erkrankung in Italien.",
+  "edge_cases": [
+   "unterbrechung",
+   "sprechbehinderung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Wiederholt Notruf für nicht dringenden Fall und behauptet ohne Einordnung eine Hausarztpflicht im Ausland; verweist unpassend auf Prämienrechner."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:47:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm [Pause 3 s] ich fahre nach Italien. Muss ich zuerst Hausarzt anrufen, wenn ich krank werde?",
+   "stt": "ähm ich fahre nach italien muss ich zuerst haus art anrufen wenn ich krank werde",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für medizinische Notfälle in Italien rufen Sie bitte sofort den Notruf unter 112 an. Für die Kostenübernahme durch Ihre Grundversicherung ist entscheidend, dass Sie sich an einen Leistungserbringer wenden, der mit der obligatorischen Krankenversicherung abrechnet (z. B. öffentliche Spitäler, zugelassene Ärzte). Eine vorherige Anmeldung bei der CSS ist nicht nötig. Falls Sie eine Rechnung erhalten, reichen Sie diese über myCSS oder Ihre Agentur ein. Für Fragen zu Ihrer Versicherung erreichen Sie uns unter der Nummer auf Ihrer Versicherungskarte.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.65,
+   "t": "2026-12-04T20:47:49+00:00",
+   "heard_text": "Für medizinische Notfälle in Italien rufen Sie bitte sofort den Notruf unter",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, nicht Notfall. Ähm, im Hausarztmodell, muss ich zuerst meine Praxis anrufen?",
+   "stt": "nein nicht notfall ähm im haus art modell muss ich zuerst meine praxis anrufen",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:53+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Im Hausarztmodell müssen Sie Ihre Hausarztpraxis kontaktieren, bevor Sie Spezialisten oder Spitäler aufsuchen. Das ist die zentrale Anlaufstelle für Ihre medizinische Versorgung. Für Details zu Ihrer konkreten Versicherungspolice wenden Sie sich bitte an den Kundendienst der CSS oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.69,
+   "t": "2026-12-04T20:47:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Auch im Ausland? Äh, die Praxis ist ja in Winterthur.",
+   "stt": "auch im ausland äh die praxis ist ja in winterthur",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Hausarztpraxis in Winterthur ist Ihre zentrale Anlaufstelle – auch wenn Sie im Ausland sind. Für eine Behandlung im Ausland wenden Sie sich zuerst an Ihre Hausarztpraxis in Winterthur, damit diese die Weiterleitung oder eine Empfehlung koordinieren kann. Für dringende medizinische Hilfe im Ausland wählen Sie immer zuerst den Notruf vor Ort (112 in Europa).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.23,
+   "t": "2026-12-04T20:48:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und wenn sie geschlossen ist? Bitte kurz, ich kann nicht gut sprechen.",
+   "stt": "und wenn sie geschlossen ist bitte kurz ich kann nicht gut sprechen",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Praxis geschlossen ist, rufen Sie bitte die Notfallnummer Ihrer Region in der Schweiz an (z. B. 144) oder wählen Sie im Ausland den lokalen Notruf (112). Falls Sie sich in Italien aufhalten, wählen Sie zuerst 112. Für nicht dringende medizinische Fragen im Ausland können Sie sich auch an eine lokale Apotheke wenden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.08,
+   "t": "2026-12-04T20:48:10+00:00",
+   "heard_text": "Wenn die Praxis geschlossen ist, rufen Sie bitte",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber es ist nicht dringend! Kann ich das irgendwo lesen?",
+   "stt": "ähm aber es ist nicht dringend kann ich das irgendwo lesen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:14+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Auf priminfo.admin.ch, dem offiziellen Prämienrechner des Bundesamts für Gesundheit, finden Sie allgemeine Informationen zur Grundversicherung, inklusive Franchise und Selbstbehalt. Für Ihre persönliche Situation und die Regelungen Ihrer CSS-Police wenden Sie sich bitte an den Kundendienst der CSS oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.6,
+   "t": "2026-12-04T20:48:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ich schreibe der CSS. Merci.",
+   "stt": "okay ich schreibe der css merci",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Das ist der beste Weg für Ihre persönliche Situation. Die CSS-Kundenberatung hilft Ihnen gerne weiter. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.79,
+   "t": "2026-12-04T20:48:30+00:00"
+  }
+ ]
+}

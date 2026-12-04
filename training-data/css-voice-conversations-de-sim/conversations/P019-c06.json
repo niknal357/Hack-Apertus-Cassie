@@ -1,0 +1,204 @@
+{
+ "conv_id": "P019-c06",
+ "persona_id": "P019",
+ "scenario": "Giuseppe fragt nach Kosten für ambulante Rehabilitation und Verordnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:41:28+00:00",
+ "ended": "2026-12-04T19:43:17+00:00",
+ "labels": {
+  "szenario": "Giuseppe fragt zur Kostenbeteiligung für Therapie zu Hause und Arztbesuch und erhält zunächst widersprüchliche Aussagen.",
+  "edge_cases": [
+   "stt_fachwortfehler",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "stille",
+   "lange_pausen",
+   "verbindungsrauschen"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet zunächst falsch, die Franchise werde für jede Rechnung einzeln erreicht, korrigiert dies erst später; berechnet ohne zu klären, ob vorher bereits Kosten angefallen sind, und duzt ungefragt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:41:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Arzt schreibt Therapie nach Spital. [Pause 3 s] Ist das in meiner Franchise?",
+   "stt": "äh arzt schreibt therapie nach spital ist das in meine frankreich",
+   "pause_before_s": 4.0,
+   "noise": "Verbindung knistert",
+   "t": "2026-12-04T19:41:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Therapie nach einem Spitalaufenthalt gehört in der Regel zur medizinischen Nachbehandlung und wird von der Grundversicherung übernommen, sofern sie medizinisch notwendig ist. Ob und wie viel du selbst bezahlst, hängt von deiner Franchise und dem bereits erreichten Selbstbehalt ab. Der Spitalbeitrag von 15 Franken pro Tag fällt zusätzlich an, wird aber nicht an die Franchise angerechnet. Für eine genaue Berechnung brauche ich den Rechnungsbetrag und deine gewählte Franchise. Hast du diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.36,
+   "t": "2026-12-04T19:41:36+00:00",
+   "heard_text": "Eine Therapie nach einem Spitalaufenthalt gehört in der Regel zur medizinischen Nachbehandlung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, Therapie ist zu Hause, nicht im Spital. Warum fünfzehn Franken am Tag?",
+   "stt": "äh therapie ist zu hause nicht im spital warum 50 franken am tag",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:41:41+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag von CHF 15 pro Tag fällt bei stationärem Aufenthalt im Spital an. Für eine Therapie zu Hause, zum Beispiel bei einer Pflegefachperson oder Physiotherapie zuhause, gilt dieser CHF 15 Beitrag pro Tag nicht. Was genau auf Ihrer Rechnung steht, hängt von der Art der Leistung ab; prüfen Sie die Leistungsabrechnung oder fragen Sie bei Ihrer CSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.43,
+   "t": "2026-12-04T19:41:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah äh. Und die Rechnung von Arzt und Therapie zusammen, gleiche Franchise?",
+   "stt": "ah äh und die rechnung von arzt und therapie zusammen gleiche frankreich",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:41:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht automatisch so. Die Franchise und der Selbstbehalt werden pro Kalenderjahr und pro Person berechnet. Wenn Arzt und Therapeut verschiedene Rechnungen stellen, werden die Kosten getrennt betrachtet: zuerst wird die Franchise für jede Rechnung einzeln erreicht, dann der Selbstbehalt von 10 Prozent auf dem Betrag, der über der Franchise liegt. Ich kann die genaue Aufteilung für Sie nicht vorhersagen, ohne den Rechnungsbetrag und Ihre gewählte Franchise zu kennen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.12,
+   "t": "2026-12-04T19:41:51+00:00",
+   "heard_text": "Nein, das ist nicht automatisch so. Die Franchise und der Selbstbehalt werden",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also äh, ich zahle meine fünfhundert zweimal? Das verstehe ich nicht.",
+   "stt": "also äh ich zahle meine 500 zwei mal das verstehe ich nicht",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:41:55+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe den Betrag von CHF 500 nicht genannt. Es gibt keinen pauschalen CHF 500 Beitrag auf jede Rechnung.\n\nDer Spitalbeitrag von CHF 15 pro Tag gilt nur bei einem stationären Spitalaufenthalt. Für eine ambulante Therapie zu Hause oder eine Arztbehandlung fallen diese CHF 15 nicht an.\n\nDie Kostenbeteiligung setzt sich aus Franchise, maximal CHF 700 Selbstbehalt pro Jahr und gegebenenfalls Spitalbeitrag zusammen. Für eine genaue Aufteilung Ihrer konkreten Rechnung benötige ich den Rechnungsbetrag und Ihre gewählte Franchise. Möchten Sie diese Zahlen nennen, damit ich Ihnen die Aufteilung erkläre?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.05,
+   "t": "2026-12-04T19:42:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:42:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da. Möchten Sie den Rechnungsbetrag und Ihre gewählte Franchise nennen, damit ich Ihnen die Kostenbeteiligung genau aufschlüssel?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.53,
+   "t": "2026-12-04T19:42:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Franchise ist fünfhundert. Rechnung Arzt zweihundert, Therapie hundert. Beide dieses Jahr.",
+   "stt": "äh frankreich ist 500 rechnung arzt 200 therapie 100 beide dieses jahr",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:42:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung über CHF 200 für den Arzt und CHF 100 für die Therapie, also insgesamt CHF 300, sieht die Kostenbeteiligung bei einer gewählten Franchise von CHF 500 pro Jahr wie folgt aus:\n\nDa die Franchise von CHF 500 noch nicht erreicht ist, zahlst du zunächst die Franchise von CHF 500 selbst – die CHF 300 Rechnung übersteigt diese jedoch nicht. Du trägst also die gesamten CHF 300 selbst.\n\nDer Selbstbehalt von 10 Prozent wird erst fällig, wenn die Franchise im laufenden Jahr erreicht ist. Bis dahin zahlst du alle Kosten selbst, bis du die Franchise von CHF 500 erreicht hast.\n\nMöchtest du wissen, wie es aussieht, wenn du die Franchise bereits erreicht hast, oder brauchst du Hilfe beim Prämienvergleich fürs nächste Jahr?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 18.61,
+   "t": "2026-12-04T19:42:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, also beide zusammen dreihundert? Nicht fünfhundert für jede Rechnung?",
+   "stt": "äh also beide zusammen 300 nicht 500 für jede rechnung",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:42:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Bei einer Gesamtrechnung von CHF 300 und einer Franchise von CHF 500 zahlst du die gesamten CHF 300 selbst.\n\nDie Franchise von CHF 500 wird erst dann erreicht, wenn deine Gesundheitskosten in einem Kalenderjahr zusammen CHF 500 überschreiten. Erst dann beginnt der Selbstbehalt von 10 Prozent auf den Betrag, der über der Franchise liegt.\n\nFür diese konkrete Rechnung über CHF 300 trägst du also den ganzen Betrag selbst. Brauchst du noch etwas anderes erklärt, zum Beispiel wie du deine Franchise im nächsten Jahr wählen kannst?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.05,
+   "t": "2026-12-04T19:42:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, vorher sagten Sie für jede Rechnung einzeln. Ich bin jetzt verwirrt.",
+   "stt": "äh vorher sagten sie für jede rechnung einzeln ich bin jetzt verwirrt",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:42:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das habe ich missverständlich formuliert.\n\nDer Spitalbeitrag von CHF 15 pro Tag gilt nur bei einem stationären Spitalaufenthalt. Für eine ambulante Therapie zu Hause oder eine Arztbehandlung zuhause fällt dieser CHF 15 Beitrag pro Tag nicht an.\n\nDie Franchise von CHF 500 pro Jahr ist ein Jahresbetrag. Sie wird nicht pro einzelne Rechnung fällig.\n\nFür Ihre Rechnung von CHF 200 (Arzt) + CHF 100 (Therapie) = CHF 300 gilt: Da die Franchise von CHF 500 im laufenden Jahr noch nicht erreicht ist, zahlst du die gesamten CHF 300 selbst.\n\nDer Selbstbehalt von 10 Prozent kommt erst zum Tragen, wenn deine Franchise im selben Jahr bereits erreicht ist.\n\nFalls Sie eine Leistungsabrechnung haben, auf der etwas anderes steht, prüfen Sie bitte die Art der Leistung und das Behandlungsdatum. Für Ihre persönliche Situation hilft eine Beratung bei der CSS oder im myCSS-Portal weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.73,
+   "t": "2026-12-04T19:42:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh gut, ich schaue die Abrechnung mit meinem Sohn an. Danke.",
+   "stt": "äh gut ich schaue die abrechnung mit meinem sohn an danke",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:42:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Wenn Sie die Leistungsabrechnung genau anschauen, sehen Sie für jede Position, ob die Franchise angerechnet wurde, wie viel Selbstbehalt anfällt und was die CSS übernimmt.\n\nDer Spitalbeitrag von CHF 15 pro Tag gilt nur bei stationären Spitalaufenthalten. Für Arzt- oder Therapiebesuche zu Hause sollten diese CHF 15 nicht auf jeder Rechnung stehen.\n\nWenn Sie unsicher sind, was auf der Abrechnung genau bedeutet, oder wenn eine Position nicht klar erscheint, können Sie sich jederzeit an den Kundendienst der CSS wenden oder im myCSS-Portal Ihre Versicherungsdaten einsehen.\n\nHaben Sie noch eine konkrete Frage zur Abrechnung, die ich beantworten kann?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.38,
+   "t": "2026-12-04T19:43:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein äh, genug. Auf Wiederhören.",
+   "stt": "nein äh genug auf wiederhören",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:43:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören und alles Gute! Wenn Sie später noch Fragen zur Krankenversicherung haben, bin ich für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.62,
+   "t": "2026-12-04T19:43:10+00:00"
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "conv_id": "P110-c03",
+ "persona_id": "P110",
+ "scenario": "Telmed und Facharzt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:49:18+00:00",
+ "ended": "2026-12-04T19:50:28+00:00",
+ "labels": {
+  "szenario": "Luca fragt nach der Kontaktpflicht im Telmed-Modell und wird wiederholt missverstanden.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "unterbrechung",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verneint die Kontaktpflicht pauschal und beschreibt das telefonische Versicherungsmodell fälschlich als blossen Kundendienstkanal."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:49:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, ich habe Telmed. Darf ich direkt zum Hautarzt oder muss ich anrufen?",
+   "stt": "grüezi äh ich habe tell met darf ich direkt zum haut arzt oder muss ich anrufen",
+   "pause_before_s": 0.0,
+   "noise": "Kompressor",
+   "t": "2026-12-04T19:49:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für medizinische Notfälle rufen Sie sofort die Notrufnummer 144 an. Für einen Termin bei einem Facharzt oder Hausarzt rufen Sie in der Regel die Praxis direkt an und vereinbaren einen Termin. Ob Sie eine Überweisung benötigen, hängt von der Praxis und Ihrer Versicherung ab. Fragen Sie bei Ihrer CSS-Versicherung oder auf myCSS nach den genauen Bedingungen für Ihre Police.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.52,
+   "t": "2026-12-04T19:49:22+00:00",
+   "heard_text": "Grüezi. Für medizinische Notfälle rufen Sie sofort die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ma no, äh, Telmed. Muss ich zuerst die telefonische Beratung anrufen?",
+   "stt": "ma no äh tell met muss ich zuerst die telefonische beratung anrufen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:27+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für eine medizinische Entscheidung ist das Telefon nicht vorgeschrieben. Bei akuten Beschwerden oder Notfällen gehen Sie direkt zum Arzt oder rufen Sie die Notrufnummer 144. Für eine allgemeine Beratung zur Grundversicherung erreichen Sie die CSS unter der Nummer 058 800 00 00.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.85,
+   "t": "2026-12-04T19:49:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, wozu heisst es Telmed? [Pause 3 s] Es geht um meine Police, nicht Symptome.",
+   "stt": "aber äh wozu heisst es tell met es geht um meine polizei nicht symptome",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn es nicht um Ihre Gesundheit oder einen Notfall geht, sondern zum Beispiel um die Franchise, Prämien oder Ihre Versicherungspolice, können Sie die CSS-Kundenberatung unter der Nummer 058 800 00 00 anrufen. Für medizinische Fragen wenden Sie sich bitte an einen Arzt oder die Notrufnummer 144.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.15,
+   "t": "2026-12-04T19:49:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da. Haben Sie noch eine Frage zur Krankenversicherung, zum Beispiel zu Franchise, Prämien oder Leistungen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.0,
+   "t": "2026-12-04T19:49:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, scusi, der Kompressor. Ähm, was ist Telmed überhaupt?",
+   "stt": "ja skusi der kompressor äh was ist tell met überhaupt",
+   "pause_before_s": 0.0,
+   "noise": "Kompressor",
+   "t": "2026-12-04T19:49:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. In der Krankenversicherung ist der Begriff «Kompressor» nicht üblich. Meinen Sie vielleicht die Kostenbeteiligung? Das sind Franchise, Selbstbehalt und Spitalbeitrag, die Sie selbst tragen müssen, bevor die Versicherung die restlichen Kosten übernimmt. Oder meinen Sie etwas anderes, zum Beispiel ein Gerät für die Behandlung? Dann ist das nicht Teil der Grundversicherung und wird nicht von der CSS übernommen. Ich helfe gerne weiter, wenn Sie mir genauer sagen, was Sie meinen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.18,
+   "t": "2026-12-04T19:49:53+00:00",
+   "heard_text": "Grüezi. In der Krankenversicherung ist der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Mamma mia, die Maschine hört Kompressor! Tel-med, telefonisches Modell!",
+   "stt": "mamma mia die maschine hört kompressor tel med telefonisches modell",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:57+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe Sie nicht verstanden. Könnten Sie bitte Ihre Frage zur Krankenversicherung in ganzen Sätzen formulieren? Zum Beispiel: „Was ist die Franchise?“ oder „Wie hoch ist der Selbstbehalt?“",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.91,
+   "t": "2026-12-04T19:49:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was bedeutet das telefonische Versicherungsmodell bei der CSS?",
+   "stt": "was bedeutet das telefonische versicherungsmodell bei der css",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das telefonische Versicherungsmodell der CSS ist ein Service, bei dem Sie Ihre Leistungsabrechnungen und Fragen zur Grundversicherung per Telefon klären können. Sie können Ihre Rechnungen einreichen, den Stand Ihrer Franchise und Selbstbehalte abfragen oder Beratung zu Leistungen erhalten – alles über ein Telefonat mit der Kundenberatung der CSS. Es ist kein alternatives Versicherungsprodukt, sondern ein Kommunikationsweg für Ihre bestehenden Leistungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.09,
+   "t": "2026-12-04T19:50:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, das ist doch Unsinn. Ich rufe die Kasse selber an. Tschüss.",
+   "stt": "nein das ist doch unsinn ich rufe die kasse selber an tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Sie die CSS direkt anrufen möchten, erreichen Sie die Kundenberatung unter der Nummer 058 800 00 00. Ich bin für allgemeine Fragen zur Grundversicherung hier. Möchten Sie noch etwas zu Franchise, Prämien oder den Leistungen wissen, bevor Sie auflegen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.77,
+   "t": "2026-12-04T19:50:19+00:00"
+  }
+ ]
+}

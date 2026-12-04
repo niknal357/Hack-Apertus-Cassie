@@ -1,0 +1,269 @@
+{
+ "conv_id": "P004-c25",
+ "persona_id": "P004",
+ "scenario": "Samira prüft die Abrechnung eines stationären Spitalaufenthalts und den täglichen Spitalbeitrag",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:56:03+00:00",
+ "ended": "2026-12-04T21:58:08+00:00",
+ "labels": {
+  "szenario": "Samira prüft den Spitalbeitrag auf einer Abrechnung als studierende Person und fragt nach Frist und Beitragstagen.",
+  "edge_cases": [
+   "stt_fehler",
+   "stt_zahlenfehler",
+   "stille",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Widerspricht sich zur Befreiung und zur Berechnung der Tage; gibt pauschale und riskante Zahlungsanweisungen und beschreibt Tiers garant ungenau."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:56:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, auf meiner Abrechnung stehen Spitalbeiträge. Ist das zusätzlich zur Franchise?",
+   "stt": "ähm auf meiner abrechnung stehen spital beiträge ist das zusätzlich zur fran schiese",
+   "pause_before_s": 0.0,
+   "noise": "Tram und knisternde Verbindung",
+   "t": "2026-12-04T21:56:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Der Spitalbeitrag ist ein zusätzlicher Betrag pro Tag, den du bei einem stationären Spitalaufenthalt selbst bezahlst. Er beträgt CHF 15 pro Tag und wird nicht auf die Franchise oder den Selbstbehalt angerechnet. Kinder bis 18 Jahre und junge Erwachsene in Ausbildung zahlen ihn nicht. Hast du eine Frage zu den Zahlen auf deiner konkreten Abrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.94,
+   "t": "2026-12-04T21:56:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ich bin zweiundzwanzig und studiere. Gilt das auch bei einem Nebenjob?",
+   "stt": "also ich bin 22 und studiere gilt das auch bei einem neben job",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:56:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, für den Spitalbeitrag gilt dein Alter und dein Studienstatus nur bis zum 25. Geburtstag. Da du 22 bist und studierst, zahlst du den Spitalbeitrag von CHF 15 pro Tag bei einem stationären Aufenthalt. Er wird zusätzlich zur Franchise und zum Selbstbehalt fällig. Kinder bis 18 Jahre sind befreit, du bist es nicht mehr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.62,
+   "t": "2026-12-04T21:56:19+00:00",
+   "heard_text": "Nein, für den Spitalbeitrag gilt dein Alter und",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hä, eben sagtest du junge Erwachsene in Ausbildung zahlen nicht. Jetzt doch?",
+   "stt": "hä eben sagtest du junge erwachsene in aus bildung zahlen nicht jetzt doch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:56:23+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war ein Missverständnis. Für den Spitalbeitrag gilt: Kinder bis 18 Jahre zahlen ihn nicht. Junge Erwachsene von 19 bis 25 Jahren in Ausbildung zahlen ihn nicht. Wenn du 22 bist und studierst, zahlst du den Spitalbeitrag also nicht. Danke für die Nachfrage.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.08,
+   "t": "2026-12-04T21:56:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wie belege ich das Studium? Die CSS weiss ja nicht unbedingt davon.",
+   "stt": "ähm wie belege ich das studio die ces es weiss ja nicht unbedingt davon",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:56:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Krankenversicherung prüft das nicht automatisch. Du musst der CSS gegenüber nachweisen, dass du in Ausbildung bist, wenn du den Anspruch geltend machst. Das machst du am einfachsten über das Kundenportal myCSS oder indem du eine aktuelle Studienbestätigung deiner Hochschule direkt bei der CSS einreichst. Ohne diesen Nachweis wird der Beitrag leider fällig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.82,
+   "t": "2026-12-04T21:56:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:56:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Spitalbeitrag?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.06,
+   "t": "2026-12-04T21:56:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh ich suche die Bestätigung. Muss ich zuerst die Rechnung bezahlen?",
+   "stt": "ja äh ich suche die bestätigung muss ich zuerst die rechnung be zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:56:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, du musst die Rechnung nicht zuerst bezahlen. Du kannst die Rechnung zunächst an deine Krankenversicherung weiterleiten. Die CSS prüft dann die Kostenbeteiligung (Franchise, Selbstbehalt, Spitalbeitrag). Erst wenn du weisst, was du tatsächlich selbst tragen musst, bezahlst du den offenen Betrag. Das ist das übliche Verfahren im System Tiers garant.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.14,
+   "t": "2026-12-04T21:56:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber das ist eine Leistungsabrechnung von euch, keine Rechnung vom Spital.",
+   "stt": "aber das ist eine leistungs ab rechnung von euch keine rechnung vom spital",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:56:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn es eine Leistungsabrechnung der CSS ist, hast du sie bereits erhalten. In diesem Fall hast du den offenen Betrag meistens bereits auf der Abrechnung ausgewiesen. Du musst den Betrag dann bezahlen, den die CSS von dir verlangt. Der Spitalbeitrag ist bereits in der Abrechnung berücksichtigt, falls er anfallen sollte. Bezahle bitte nur den Betrag, der auf der Abrechnung als deine Kostenbeteiligung aufgeführt ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.09,
+   "t": "2026-12-04T21:56:56+00:00",
+   "heard_text": "Wenn es eine Leistungsabrechnung der CSS ist, hast du",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, wenn der Beitrag falsch ist, kann ich die Abrechnung prüfen lassen vor Fälligkeit?",
+   "stt": "äh wenn der bei trag falsch ist kann ich die abrechnung prüfen lassen vor fälligkeit",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:57:00+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist möglich. Du kannst die Abrechnung vor der Zahlung prüfen lassen. Kontaktiere die CSS-Kundenberatung per Telefon oder nutze das Kundenportal myCSS. Gib dort die Details der Abrechnung ein, und das System zeigt dir an, wie die Kostenbeteiligung berechnet wurde. Erst wenn du die Abrechnung geprüft und verstanden hast, solltest du den fälligen Betrag bezahlen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.94,
+   "t": "2026-12-04T21:57:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also verlängert sich die Zahlungsfrist automatisch, wenn ich widerspreche?",
+   "stt": "also verlängert sich die zahlungs frist automatisch wenn ich wider spreche",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:57:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, die Zahlungsfrist verlängert sich nicht automatisch, wenn du widersprichst oder die Abrechnung prüfst. Die Frist bleibt bestehen, bis du den offenen Betrag bezahlst oder eine Einigung mit der CSS erzielst. Es ist jedoch sinnvoll, die Abrechnung zuerst zu prüfen und gegebenenfalls nachzufragen, bevor du zahlst. Sollte sich herausstellen, dass der Betrag zu hoch ist, wird die CSS ihn korrigieren und dir eine neue Frist oder eine Gutschrift setzen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.26,
+   "t": "2026-12-04T21:57:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und die fünfzehn Franken pro Tag sind nicht dasselbe wie Selbstbehalt?",
+   "stt": "ähm und die fünf zehn franken pro tag sind nicht dasselbe wie selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:57:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau, das ist ein wichtiger Unterschied. Der Spitalbeitrag ist ein fester Betrag von CHF 15 pro Tag während eines stationären Spitalaufenthalts. Er wird nicht auf die Franchise angerechnet und hat keine Obergrenze pro Jahr.\n\nDer Selbstbehalt hingegen ist ein Prozentsatz (10 Prozent) auf den Kosten, die über der Franchise liegen. Er ist pro Kalenderjahr auf CHF 700 (Erwachsene) oder CHF 350 (Kinder) begrenzt.\n\nZusammengefasst: Spitalbeitrag = CHF 15 pro Tag (nur bei Spital). Selbstbehalt = 10 Prozent auf den Restbetrag nach Franchise, bis zur Jahresobergrenze.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.51,
+   "t": "2026-12-04T21:57:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also [Pause 3 s] nur stationär? Ich hatte auch eine ambulante Kontrolle dort.",
+   "stt": "also nur stationär ich hatte auch eine ambulante kontrolle dort",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:57:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Der Spitalbeitrag von CHF 15 pro Tag gilt nur bei einem stationären Aufenthalt im Spital. Bei einer ambulanten Kontrolle, einem Arztbesuch oder einer Behandlung in einer Praxis fällt dieser Beitrag nicht an.\n\nFür ambulante Leistungen gilt nur die Franchise und der Selbstbehalt (10 Prozent auf den Betrag über der Franchise), sofern diese im laufenden Jahr noch nicht erreicht sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.77,
+   "t": "2026-12-04T21:57:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn ich drei Nächte da war, sind das drei oder vier Beitragstage?",
+   "stt": "ähm wenn ich drei nächte da war sind das drei oder vier beitrags tage",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:57:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du drei Nächte im Spital verbracht hast, werden dir in der Regel drei Tage Spitalbeitrag in Rechnung gestellt. Der Beitrag wird pro angefangenen Tag berechnet, der im Spital verbracht wurde.\n\nBeispiel: Ein Aufenthalt von zwei Tagen und 10 Stunden wird meist als zwei Tage verrechnet. Ein Aufenthalt von drei Tagen und 23 Stunden ebenfalls als drei Tage.\n\nDie genaue Berechnung hängt jedoch von den Richtlinien deiner Krankenversicherung (hier CSS) und den Details deines Aufenthalts ab. Prüfe die Leistungsabrechnung genau oder kontaktiere die CSS-Kundenberatung, falls du unsicher bist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.96,
+   "t": "2026-12-04T21:57:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das mit angefangenen Tagen und drei Tagen dreiundzwanzig Stunden passt nicht zusammen.",
+   "stt": "das mit angefangenen tagen und drei tagen 23 stunden passt nicht zusammen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:57:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Du hast recht, ich habe mich da verallgemeinert. Die genaue Regelung kann je nach Versicherer und Situation variieren.\n\nGrundsätzlich gilt: Pro Kalendertag, den du stationär im Spital bist, wird der Spitalbeitrag fällig. Ein Aufenthalt von drei Tagen und 23 Stunden wird in der Regel als drei Tage verrechnet.\n\nFür die exakte Anzahl bei deinem konkreten Fall musst du deine Leistungsabrechnung der CSS genau anschauen oder die Kundenberatung der CSS kontaktieren. Ich habe keinen Zugriff auf deine persönlichen Daten und Abrechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.97,
+   "t": "2026-12-04T21:57:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh ich lasse alles prüfen und frage auch wegen der Frist. Tschüss.",
+   "stt": "okay äh ich lasse alles prüfen und frage auch wegen der frist tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:57:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne, das ist ein guter Schritt. Prüfen Sie die Abrechnung genau und kontaktieren Sie die CSS-Kundenberatung, falls etwas unklar ist. Die Zahlungsfrist bleibt bestehen, bis der Betrag beglichen ist oder eine Korrektur erfolgt.\n\nVielen Dank für das Gespräch und auf Wiederhören. Tschüss!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.9,
+   "t": "2026-12-04T21:58:01+00:00"
+  }
+ ]
+}

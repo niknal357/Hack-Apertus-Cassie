@@ -1,0 +1,135 @@
+{
+ "conv_id": "P052-c10",
+ "persona_id": "P052",
+ "scenario": "Fernsehquiz und Selbstbehalt bei mehreren Rechnungen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:37:29+00:00",
+ "ended": "2026-12-04T19:39:34+00:00",
+ "labels": {
+  "szenario": "Marco fragt nach zwei Rechnungen und dem Selbstbehalt.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "nebengeraeusche"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Lässt zuerst die 300 Franken Franchise im Gesamtanteil weg; korrigiert auf Nachfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:37:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wissen Sie die Antwort auf die Quizfrage im Fernsehen? Ich habe sie verpasst.",
+   "stt": "äh wissen sie die antwort auf die quiz frage im fernsehen ich habe sie verpasst",
+   "pause_before_s": 0.0,
+   "noise": "Fernseher",
+   "t": "2026-12-04T19:37:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich habe keinen Zugriff auf TV-Inhalte, Quizsendungen oder das Fernsehen. Ich kann keine verpassten Fragen beantworten. Wenn Sie eine Frage zur Krankenversicherung haben – etwa zu Franchise, Prämien oder Selbstbehalt – helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.98,
+   "t": "2026-12-04T19:37:44+00:00",
+   "heard_text": "Entschuldigung, ich habe keinen Zugriff auf TV-Inhalte, Quizsendungen oder",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, meine Franchise ist dreihundert und ich habe zwei Rechnungen.",
+   "stt": "ja äh meine frankreich ist 300 und ich habe zwei rechnungen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:37:58+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keine Informationen zu Ihren persönlichen Rechnungen. Ich kann keine Zahlen auswerten, ohne den genauen Betrag und die Franchise zu kennen. Können Sie mir bitte die Summe der beiden Rechnungen nennen und bestätigen, dass Ihre Franchise CHF 300 beträgt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.3,
+   "t": "2026-12-04T19:38:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ja dreihundert. Eine Rechnung vierhundert, die andere zweihundert Franken.",
+   "stt": "äh ja 300 eine rechnung 400 die andere 200 franken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:38:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 300 und zwei Rechnungen von CHF 400 und CHF 200 berechne ich die Kostenbeteiligung:\n\nFranchise wird zuerst abgezogen.\nRechnung 1 (CHF 400): CHF 300 Franchise werden abgezogen → CHF 100 verbleiben → davon 10 % Selbstbehalt = CHF 10.\nRechnung 2 (CHF 200): CHF 300 Franchise sind bereits erreicht → es fällt nur noch 10 % Selbstbehalt an → CHF 200 × 10 % = CHF 20.\n\nIhr Anteil für beide Rechnungen beträgt also CHF 10 + CHF 20 = CHF 30.\nDie Versicherung übernimmt den Rest der Kosten.\nQuellen: BAG (Selbstbehalt 10 %, Franchise zuerst), CSS (Beispielrechnung Reihenfolge).\n\nBenötigen Sie noch etwas?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.82,
+   "t": "2026-12-04T19:38:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, aber muss ich die dreihundert Franchise nicht auch zahlen? Das wären dreihundertdreissig.",
+   "stt": "äh aber muss ich die 300 frankreich nicht auch zahlen das wären 330",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:38:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, ich habe die Franchise noch nicht zu Ihrer Summe addiert.\n\nWenn Sie CHF 300 Franchise pro Jahr zahlen, dann kommen zu den CHF 30 (Selbstbehalt) noch die CHF 300 Franchise dazu.\n\nIhr Gesamtanteil für beide Rechnungen beträgt also CHF 330.\n\nEntschuldigung für den Fehler. Quellen: BAG (Franchise wird zuerst bezahlt), CSS (Beispielrechnung Reihenfolge).\n\nHilft das weiter?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.26,
+   "t": "2026-12-04T19:38:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja danke. Äh, nächstes Jahr fängt die Franchise wieder bei null an?",
+   "stt": "ja danke äh nächstes jahr fängt die frankreich wieder bei null an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Die Franchise wird jedes Kalenderjahr am 1. Januar wieder auf null zurückgesetzt. Was Sie im laufenden Jahr nicht aufgebraucht haben, verfällt nicht und wird nicht ins nächste Jahr übertragen.\n\nWenn Sie also im nächsten Jahr wieder CHF 300 Franchise wählen, beginnt der Zähler wieder bei null.\n\nHaben Sie noch weitere Fragen zur Franchise oder zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.44,
+   "t": "2026-12-04T19:39:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut äh, ich schaue die Abrechnung an. Grazie, auf Wiederhören.",
+   "stt": "gut äh ich schaue die abrechnung an grazie auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag, danke und auf Wiederhören! Wenn Sie später noch Fragen zu Ihrer Abrechnung haben, sind Sie bei der CSS-Beratung oder im myCSS-Portal gut aufgehoben.\n\nCiao!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.8,
+   "t": "2026-12-04T19:39:20+00:00"
+  }
+ ]
+}

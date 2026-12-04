@@ -1,0 +1,135 @@
+{
+ "conv_id": "P202-c02",
+ "persona_id": "P202",
+ "scenario": "Hausarztmodell auf Ferienreise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:06:31+00:00",
+ "ended": "2026-12-04T20:09:57+00:00",
+ "labels": {
+  "szenario": "Arjun fragt nach Hausarztmodell und Behandlung während einer Italienreise.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Geht anfangs an der Frage vorbei und stellt Schweizer Kostenbeteiligung im Ausland zu pauschal dar; bei EKVK-Behandlung können lokale Regeln gelten."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:06:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich fahre nach Italien nächste Woche. Muss ich meinen Hausarzt anrufen wenn ich dort krank werde?",
+   "stt": "äh ich fahre nach Italien nächste Woche muss ich meinen Haus Art anrufen wenn ich dort krank werde",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:06:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Grundversicherung gilt Ihr Vertrag mit der CSS in der Schweiz. Sie sind auch in Italien und anderen EU-Staaten über die Europäische Krankenversicherungskarte (EKVK) versichert. Rufen Sie im Notfall die Notrufnummer 112 an. Für Arztbesuche in Italien reicht die EKVK-Karte meist aus. Falls Sie die Karte nicht haben, kontaktieren Sie die CSS-Kundenberatung vor der Reise, um eine provisorische Ersatzkarte zu beantragen. Für Ihre konkrete Situation und Unterlagen fragen Sie bitte den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 27.27,
+   "t": "2026-12-04T20:06:59+00:00",
+   "heard_text": "Grüezi. Für die Grundversicherung gilt Ihr Vertrag mit der CSS",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja, aber äh, muss ich meine Hausarztpraxis vorher kontaktieren, wegen Modell?",
+   "stt": "ja aber äh muss ich meine Haus Arzt Praxis vorher kontaktieren wegen Modell",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:15+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Grundversicherung gilt Ihr Vertrag mit der CSS. Sie müssen Ihre Hausarztpraxis nicht speziell für ein Modell kontaktieren, bevor Sie nach Italien reisen. Die Versicherung gilt im EU/EWR und in der Schweiz. Bei einer Behandlung im Ausland reichen Versicherungskarte und Ausweis. Für Details prüfen Sie Ihre Police oder fragen Sie bei der CSS-Beratung nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 21.24,
+   "t": "2026-12-04T20:07:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich meine wenn ich dort krank bin, nicht vor Reise. Äh, darf ich direkt zum Arzt?",
+   "stt": "nein ich meine wenn ich dort krank bin nicht vor Reise äh darf ich direkt zum Arzt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das dürfen Sie. Sie können direkt einen Arzt oder ein Spital aufsuchen. Zeigen Sie Ihre Versicherungskarte vor. Die Kostenbeteiligung (Franchise und Selbstbehalt) wird wie in der Schweiz berechnet, sobald die Rechnung bei der CSS eintrifft. Für Notfälle gilt das auch. Prüfen Sie Ihre Police auf besondere Bedingungen. Für Ihre persönliche Situation hilft eine Beratung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.83,
+   "t": "2026-12-04T20:08:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, und wenn es kein Notfall ist? Äh, ich habe gehört nur notwendige Behandlung ist gedeckt.",
+   "stt": "hm und wenn es kein Notfall ist äh ich habe gehört nur notwendige Behandlung ist gedeckt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig: Die Grundversicherung übernimmt nur Leistungen, die medizinisch notwendig sind. Was als notwendig gilt, entscheidet die behandelnde Ärztin oder der behandelnde Arzt. Sie dürfen auch im Ausland eine notwendige Behandlung in Anspruch nehmen. Die Kostenbeteiligung (Franchise und Selbstbehalt) wird wie in der Schweiz abgerechnet, sobald die Rechnung bei der CSS eintrifft. Bei Unsicherheiten bezüglich der Kostenübernahme hilft eine Anfrage bei Ihrer CSS-Agentur oder im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 21.93,
+   "t": "2026-12-04T20:08:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber in Italien ist doch eine andere Kostenbeteiligung, no? How does that work?",
+   "stt": "ähm aber in Italien ist doch eine andere Kosten Beteiligung no hau das dat werk",
+   "pause_before_s": 0.0,
+   "noise": "Tram fährt an",
+   "t": "2026-12-04T20:08:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein häufiges Missverständnis. Für die Grundversicherung der CSS gilt schweizerisches Recht. Die Franchise und der Selbstbehalt sind pro Kalenderjahr festgelegt und werden nach den Regeln des KVG berechnet, egal wo Sie sich aufhalten. Die Höhe hängt von Ihrer gewählten Franchise ab (z. B. CHF 300, 500, 1000 usw.), nicht vom Land. In Italien zahlen Sie also Ihre Franchise und den Selbstbehalt nach Schweizer Ansätzen, sobald die Rechnung bei der CSS eintrifft. Für Details prüfen Sie Ihre Police oder fragen Sie die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 28.21,
+   "t": "2026-12-04T20:09:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, okay, ich prüfe mit CSS vor der Reise. Danke.",
+   "stt": "äh okay ich prüfe mit ces es vor der Reise danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:09:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Prüfen Sie Ihre Police auf myCSS oder fragen Sie die CSS-Beratung. So sind Sie für die Reise gut informiert. Haben Sie noch weitere Fragen zur Kostenbeteiligung oder zu Ihrem Versicherungsschutz?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.47,
+   "t": "2026-12-04T20:09:37+00:00"
+  }
+ ]
+}

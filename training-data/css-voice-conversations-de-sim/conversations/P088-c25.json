@@ -1,0 +1,174 @@
+{
+ "conv_id": "P088-c25",
+ "persona_id": "P088",
+ "scenario": "Franchise bei unterjährigem Zuzug eines ausländischen Mitarbeiters",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:06:32+00:00",
+ "ended": "2026-12-04T23:08:59+00:00",
+ "labels": {
+  "szenario": "Restaurantbesitzerin fragt nach Versicherungsbeginn und Franchise eines zuziehenden Mitarbeiters, mit englischem Satz.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause",
+   "unterbrechung",
+   "hintergrundlärm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Widerspricht sich zum rückwirkenden Schutz und zur Prämienpflicht; stellt den Zeitpunkt der Wohnsitzanmeldung zu pauschal dar."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:06:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Mitarbeiter zieht im Juli in die Schweiz. [Pause 3 s] Muss er sofort eine Krankenkasse haben?",
+   "stt": "ähm mitarbeiter zieht im juli in die schweiz muss er sofort eine krankenkasse haben",
+   "pause_before_s": 0.0,
+   "noise": "Küchengeräusche",
+   "t": "2026-12-04T23:06:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, in der Schweiz besteht eine Versicherungspflicht für alle Personen, die ihren Wohnsitz in der Schweiz haben. Sobald Ihr Mitarbeiter seinen Wohnsitz anmeldet, muss er sich innerhalb von drei Monaten bei einer anerkannten Krankenkasse versichern. Es ist also sinnvoll, sobald er einreist und sich anmeldet, den Versicherungsschutz zu regeln. Er kann sich direkt bei einer Kasse seiner Wahl anmelden. Für individuelle Fragen zur passenden Franchise oder Prämie empfehle ich eine persönliche Beratung bei der CSS oder über priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.89,
+   "t": "2026-12-04T23:06:44+00:00",
+   "heard_text": "Grüezi. Ja, in der Schweiz besteht eine",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, also drei Monate. Coverage starts when? Ab Anmeldung oder ab Einreise?",
+   "stt": "ähm also drei monate kofferisch starts wen ab anmeldung oder ab einreise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:06:49+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Versicherungspflicht beginnt in der Regel mit der Anmeldung bei der Wohngemeinde. Sobald Sie sich offiziell anmelden, müssen Sie sich innerhalb weniger Wochen bei einer Krankenkasse versichern. Eine Einreise allein löst die Pflicht nicht aus; erst mit dem offiziellen Wohnsitzwechsel und der Anmeldung greift die Versicherungspflicht. Für genauere Fristen und die Wahl einer Kasse wenden Sie sich am besten direkt an die CSS oder prüfen Sie priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.79,
+   "t": "2026-12-04T23:06:52+00:00",
+   "heard_text": "Grüezi. Die Versicherungspflicht beginnt in der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, rückwirkend ab Wohnsitznahme oder erst beim Vertragsabschluss? Kurz!",
+   "stt": "ähm rückwirkend ab wohnsitznahme oder erst beim vertragsabschluss kurz",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:06:56+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Versicherungspflicht beginnt mit der Anmeldung beim Wohnsitz. Der Vertrag wird ab diesem Datum wirksam. Für die konkreten Fristen und die Wahl der Franchise wenden Sie sich bitte direkt an die CSS oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.51,
+   "t": "2026-12-04T23:06:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und Prämien zahlt er rückwirkend für die Monate davor?",
+   "stt": "ähm und prämien zahlt er rückwirkend für die monate davor",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:07:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein. Die Prämien werden ab dem Datum der Anmeldung und Vertragsunterzeichnung fällig. Für die Monate vor der Anmeldung müssen keine Prämien nachbezahlt werden. Für Details zu Ihrer konkreten Situation kontaktieren Sie bitte die CSS direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.26,
+   "t": "2026-12-04T23:07:07+00:00",
+   "heard_text": "Grüezi. Nein. Die Prämien werden ab",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Warten Sie, ähm, Deckung rückwirkend, aber keine Prämie für diese Zeit?",
+   "stt": "warten sie ähm deckung rückwirkend aber keine prämie für diese zeit",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:07:30+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein. Eine rückwirkende Deckung ist in der obligatorischen Grundversicherung nach KVG nicht möglich. Die Versicherung beginnt erst ab dem Datum der Anmeldung beim Wohnsitz. Für die Monate davor besteht kein Versicherungsschutz und keine Prämienbefreiung. Bitte klären Sie den genauen Zeitpunkt der Anmeldung direkt mit der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.69,
+   "t": "2026-12-04T23:07:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, er meldet Wohnsitz im Juli, schliesst im September ab. Was gilt im August?",
+   "stt": "ähm er meldet wohnsitz im juli schliesst im september ab was gilt im august",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:07:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Der Versicherungsschutz beginnt mit der Anmeldung beim Wohnsitz, also ab dem Zeitpunkt, ab dem er offiziell in der Schweiz gemeldet ist. Der Monat August fällt somit unter die Versicherungspflicht, sofern er sich bereits im Juli angemeldet hat. Die Prämien werden ab dem Datum der Anmeldung fällig. Für die genaue Abrechnung und die Franchise wenden Sie sich bitte direkt an die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.57,
+   "t": "2026-12-04T23:08:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gut. Ist die Jahresfranchise dann halbiert, weil er erst im Juli einzieht?",
+   "stt": "ähm gut ist die jahresfranchise dann halbiert weil er erst im juli einzieht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:08:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, die Franchise ist nicht halbiert. Sie gilt für das ganze Kalenderjahr und wird nicht anteilig berechnet. Wird die Franchise im Juli erreicht, ändert sich nichts an der Höhe. Sie gilt bis zum 31. Dezember, unabhängig davon, wann er im Jahr einzieht. Für eine persönliche Beratung zu den Franchisestufen und Prämien wenden Sie sich bitte direkt an die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.29,
+   "t": "2026-12-04T23:08:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich lasse ihn das bei CSS prüfen. Die Gäste warten, tschüss.",
+   "stt": "ähm ich lasse ihn das bei css prüfen die gäste warten tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:08:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Prüfen Sie die konkreten Werte und Prämien direkt bei der CSS. Sie erreichen die Kundenberatung zum Beispiel unter der Nummer, die auf Ihrer Versicherungspolice steht, oder über das Kundenportal myCSS. Ich wünsche Ihnen und Ihrem Gast einen guten Start in der Schweiz. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.46,
+   "t": "2026-12-04T23:08:45+00:00"
+  }
+ ]
+}

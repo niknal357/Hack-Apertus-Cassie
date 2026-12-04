@@ -1,0 +1,205 @@
+{
+ "conv_id": "P258-c03",
+ "persona_id": "P258",
+ "scenario": "Unfall und Saisonende",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:42:08+00:00",
+ "ended": "2026-12-04T20:43:03+00:00",
+ "labels": {
+  "szenario": "Luca fragt nach der Freizeitunfallversicherung während und nach der Erntearbeit.",
+  "edge_cases": [
+   "absurd",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Cassie interpretierte berufliches Apfelpflücken als Freizeit und verwies bei 40 Arbeitsstunden fälschlich auf Grundversicherung für Freizeitunfälle."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:42:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ich pflücke Äpfel vierzig Stunden pro Woche. Bin ich für einen Unfall am Sonntag versichert?",
+   "stt": "also ich pflücke äpfel vierzehn stunden pro woche bin ich für einen unfall am sonntag versichert",
+   "pause_before_s": 0.0,
+   "noise": "Wind im Mikrofon",
+   "t": "2026-12-04T20:42:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Unfälle während der Arbeit oder auf dem Arbeitsweg gilt die obligatorische Unfallversicherung (Suva oder private Unfallversicherung). Beim Apfelpflücken handelt es sich rechtlich meist um eine Freizeitaktivität.\n\nFür Unfälle in der Freizeit greift die Grundversicherung der Krankenkasse, aber nur für medizinische Leistungen. Die Kostenbeteiligung (Franchise und Selbstbehalt) bleibt bestehen.\n\nEin Unfall ist ein Unfall – egal ob bei der Arbeit oder beim Hobby – und wird medizinisch behandelt. Die Versicherung übernimmt die Heilungskosten nach KVG, abzüglich Franchise und Selbstbehalt.\n\nFalls Sie sich Sorgen machen, ob Sie eine private Unfallversicherung brauchen, kann ich Ihnen gerne erklären, wie diese funktioniert und wo Sie die Prämien vergleichen können. Möchten Sie das?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.68,
+   "t": "2026-12-04T20:42:12+00:00",
+   "heard_text": "Für Unfälle während der Arbeit oder auf dem Arbeitsweg",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich arbeite dort, das ist kein Hobby! Vierzig Stunden für den Bauern.",
+   "stt": "nein äh ich arbeite dort das ist kein hobby vierzig stunden für den bauern",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:49+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Für Unfälle während der Arbeit gilt die obligatorische Unfallversicherung (Suva oder private Versicherung des Arbeitgebers). Für Unfälle in der Freizeit (z. B. am Sonntag beim Apfelpflücken) bist du über die Grundversicherung deiner Krankenkasse versichert. Diese übernimmt die Kosten nach Franchise und Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.66,
+   "t": "2026-12-04T20:42:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und Sonntag, [Pause 3 s] bin ich über den Arbeitgeber auch ausserhalb der Arbeit gedeckt?",
+   "stt": "und sonntag bin ich über den arbeit geber auch ausserhalb der arbeit gedeckt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die obligatorische Unfallversicherung des Arbeitgebers (UVG) schützt nur bei Unfällen während der Arbeit und auf dem direkten Arbeitsweg. Für den Sonntag beim Apfelpflücken bist du über deine Grundversicherung der Krankenkasse versichert.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.09,
+   "t": "2026-12-04T20:42:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Meine Kollegin sagt ab acht Stunden ja. Ähm stimmt das?",
+   "stt": "meine kollegin sagt ab acht stunden ja ähm stimmt das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das stimmt nicht. Es gibt keine allgemeine Regel, dass man erst ab acht Stunden versichert ist. Für Unfälle während der Arbeit gilt die Unfallversicherung deines Arbeitgebers (UVG). Für Unfälle in der Freizeit, egal wie lange du arbeitest, gilt die Grundversicherung deiner Krankenkasse.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.53,
+   "t": "2026-12-04T20:42:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 4.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.6,
+   "t": "2026-12-04T20:42:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Dann nach Ende der Ernte, wie lange gilt diese Unfallversicherung noch?",
+   "stt": "dann nach ende der ernte wie lange gilt diese unfall versicherung noch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Unfallversicherung des Arbeitgebers (UVG) gilt nur für Unfälle während der Arbeit und auf dem direkten Arbeitsweg. Sobald die Arbeit beendet ist und du nach Hause fährst, endet dieser Schutz. Für Unfälle nach der Ernte, also in der Freizeit, bist du über deine Grundversicherung bei der Krankenkasse versichert.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.68,
+   "t": "2026-12-04T20:42:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ich fahre im Oktober heim, äh, kann ich die Deckung verlängern?",
+   "stt": "also ich fahre im oktober heim äh kann ich die deckung verlängern",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das geht nicht. Die Unfallversicherung des Arbeitgebers endet automatisch mit dem Ende der Arbeit und dem Verlassen des Arbeitsplatzes bzw. des Arbeitswegs. Für den Heimweg nach der Ernte im Oktober bist du nur noch über deine Grundversicherung der Krankenkasse versichert.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.93,
+   "t": "2026-12-04T20:42:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und wenn ich nur eine Woche Pause habe vor der Seilbahn, muss ich etwas melden?",
+   "stt": "und wenn ich nur eine woche pause habe vor der seil bahn muss ich etwas melden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das musst du nicht melden. Die Unfallversicherung des Arbeitgebers gilt nur für Unfälle während der Arbeit und auf dem Arbeitsweg. Für die freie Zeit zwischen den Einsätzen, also auch während einer Pause oder auf dem Weg nach Hause, bist du über deine Grundversicherung bei der Krankenkasse abgesichert.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.43,
+   "t": "2026-12-04T20:43:00+00:00",
+   "heard_text": "Nein, das musst du nicht melden. Die Unfallversicherung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Madonna, du redest wie ein Traktor. Ähm sag mir einfach wen ich frage!",
+   "stt": "madonna du redest wie ein traktor ähm sag mir einfach wen ich frage",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:00+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Für Fragen zu deiner persönlichen Unfallversicherung wende dich direkt an deinen Arbeitgeber oder an die Unfallversicherung deines Betriebs (Suva oder private Versicherung). Für die Grundversicherung (Krankenkasse) ist die CSS deine Anlaufstelle.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.37,
+   "t": "2026-12-04T20:43:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja gut, ich frage den Bauern und den Versicherer. Danke.",
+   "stt": "ja gut ich frage den bauern und den versicherer danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. So ist es richtig: Dein Arbeitgeber (der Bauer) und dessen Unfallversicherung klären die Arbeitssituation, und deine Krankenkasse (CSS) kümmert sich um die Grundversorgung bei Unfällen in der Freizeit. Alles Gute und bleiben Sie unverletzt!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.29,
+   "t": "2026-12-04T20:43:03+00:00"
+  }
+ ]
+}

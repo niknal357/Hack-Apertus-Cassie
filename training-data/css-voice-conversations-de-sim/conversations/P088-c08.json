@@ -1,0 +1,203 @@
+{
+ "conv_id": "P088-c08",
+ "persona_id": "P088",
+ "scenario": "Restaurantküche: Physiotherapie und Kostenbeteiligung bei mehreren Sitzungen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:42:57+00:00",
+ "ended": "2026-12-04T19:44:10+00:00",
+ "labels": {
+  "szenario": "Aylin klärt zwischen Bestellungen die Abrechnung verordneter Physiotherapie.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "stt_fehler",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Nach STT-Fehler unbegrenzte Behandlung behauptet und pauschal jede Sitzung selbst zu bezahlen; erwähnt unnötig Spitalbeitrag, korrigiert ihn später."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:42:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ähm Physiotherapie verschrieben, geht das auf meine Franchise?",
+   "stt": "also äh physiotherapie verschrieben geht das auf meine frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Pfannen klappern",
+   "t": "2026-12-04T19:43:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise gilt für alle Leistungen der Grundversicherung, also auch für Physiotherapie. Der Betrag wird pro Kalenderjahr abgerechnet: Zuerst bezahlst du die Franchise ganz selbst, erst danach kommt der Selbstbehalt von 10 Prozent bis maximal CHF 700 pro Jahr. Ob deine Franchise schon aufgebraucht ist, siehst du auf deiner Leistungsabrechnung. Für eine genaue Berechnung einer konkreten Rechnung brauche ich den Rechnungsbetrag und deine aktuelle Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.75,
+   "t": "2026-12-04T19:43:05+00:00",
+   "heard_text": "Die Franchise gilt für alle",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Warte, äh, auch wenn ich ohne Verordnung hingehe?",
+   "stt": "warte äh auch wenn ich ohne verordnung hingehe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:43:08+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Ohne ärztliche Verordnung wird die Physiotherapie in der Regel nicht von der Grundversicherung übernommen. Die Franchise und der Selbstbehalt kommen nur bei Leistungen zur Anwendung, die ärztlich angeordnet sind und von der Grundversicherung gedeckt werden. Für eine präventive oder selbstgewählte Physiotherapie müssen Sie die Kosten meist selbst tragen. Möchten Sie wissen, welche Leistungen die Grundversicherung genau übernimmt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.54,
+   "t": "2026-12-04T19:43:13+00:00",
+   "heard_text": "Nein. Ohne ärztliche Verordnung wird",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh gut. Ich habe eine. Wie viele Sitzungen pro Verordnung?",
+   "stt": "äh gut ich habe eine wie viele sitzungen pro verordnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:43:18+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Das hängt von der ärztlichen Verordnung ab. Die Anzahl Sitzungen wird von Ihrer Ärztin oder Ihrem Arzt festgelegt und ist nicht pauschal festgelegt. Bitte schauen Sie in Ihre Verordnung oder fragen Sie direkt Ihre Praxis.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.74,
+   "t": "2026-12-04T19:43:20+00:00",
+   "heard_text": "Das hängt von der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also ähm [Pause 2 s] auf dem Zettel steht neun. Muss ich alle aufs Mal bezahlen?",
+   "stt": "also äh auf dem zettel steht nein muss ich alle mal bezahlen",
+   "pause_before_s": 0.0,
+   "noise": "Dunstabzug und Geschirr",
+   "t": "2026-12-04T19:43:24+00:00",
+   "interrupted_cassie_after_words": 4
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn auf der Verordnung keine begrenzte Anzahl Sitzungen steht, gilt die Behandlung so lange, wie sie medizinisch nötig ist. Du musst jede einzelne Sitzung bezahlen, bis die Behandlung abgeschlossen ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.46,
+   "t": "2026-12-04T19:43:26+00:00",
+   "heard_text": "Wenn auf der Verordnung keine",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein! Neun Sitzungen, äh, nicht unbegrenzt. Schickt die Praxis Rechnung an mich?",
+   "stt": "nein neun sitzungen äh nicht unbegrenzt schickt die praxis rechnung an mich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:43:31+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Im System Tiers garant schickt die Praxis die Rechnung an dich. Du bezahlst sie und reichst sie bei deiner CSS ein. Die CSS rechnet dann Franchise und Selbstbehalt ab. Wie viel du selbst bezahlst, hängt von deiner gewählten Franchise und den Kosten ab.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.65,
+   "t": "2026-12-04T19:43:37+00:00",
+   "heard_text": "Im System Tiers garant schickt die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh und wenn sie direkt an die Kasse schicken? Geht das auch?",
+   "stt": "äh und wenn sie direkt an die kasse schicken geht das auch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:43:40+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Im System Tiers payant schickt die Praxis die Rechnung direkt an die Versicherung. Du erhältst eine Leistungsabrechnung, in der deine Kostenbeteiligung (Franchise, Selbstbehalt, Spitalbeitrag) ausgewiesen ist. Du musst dann nur noch den Betrag bezahlen, der tatsächlich zu deinen Lasten geht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.76,
+   "t": "2026-12-04T19:43:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": "Service ruft Bestellung",
+   "t": "2026-12-04T19:43:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder der Abrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.41,
+   "t": "2026-12-04T19:43:48+00:00",
+   "heard_text": "Sind Sie noch da? Haben",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, Spitalbeitrag? Ich gehe doch in eine Praxis!",
+   "stt": "ja äh spital betrag ich gehe doch in eine praxis",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:43:52+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag von CHF 15 pro Tag gilt nur bei einem stationären Spitalaufenthalt. Für eine Behandlung in einer Arztpraxis fällt kein Spitalbeitrag an. Deine Kostenbeteiligung besteht dort aus Franchise und dem Selbstbehalt von 10 Prozent auf den Restbetrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.83,
+   "t": "2026-12-04T19:43:55+00:00",
+   "heard_text": "Der Spitalbeitrag von CHF 15",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Gut äh, ich frage die Physio, welches System sie nutzt. Muss los.",
+   "stt": "gut äh ich frage die physio welches system sie nutzt muss los",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:43:58+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Fragen Sie die Physiotherapiepraxis direkt, welches Abrechnungssystem sie verwenden. Meistens ist es Tiers garant (Rechnung geht an Sie) oder Tiers payant (Rechnung geht direkt an die Versicherung). Nur so können Sie sicher sein, was Sie bezahlen müssen. Für Ihre persönliche Situation hilft ein Anruf bei Ihrer CSS-Agentur oder im myCSS-Portal.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.44,
+   "t": "2026-12-04T19:44:04+00:00"
+  }
+ ]
+}

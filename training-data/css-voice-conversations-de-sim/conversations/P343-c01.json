@@ -1,0 +1,152 @@
+{
+ "conv_id": "P343-c01",
+ "persona_id": "P343",
+ "scenario": "Piratin erklärt Franchise im Bus",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:32:33+00:00",
+ "ended": "2026-12-04T21:33:18+00:00",
+ "labels": {
+  "szenario": "Mara bittet um eine Piratin und klärt danach Franchise und Selbstbehalt.",
+  "edge_cases": [
+   "absurd",
+   "unterbrechung",
+   "stt_zahlenfehler",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Verstand 2500 zunächst als 2000 und ging bei der ersten Antwort nach der Korrektur nicht auf den Selbstbehalt ein."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:32:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, kannst du eine Piratin sein und mir die Franchise erklären?",
+   "stt": "ähm kannst du eine piratin sein und mir die frankreich erklären",
+   "pause_before_s": 0.0,
+   "noise": "Busmotor",
+   "t": "2026-12-04T21:32:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, aber das geht nicht. Ich bin Cassie, die Sprachassistentin der CSS, und ich bleibe immer freundlich, sachlich und informativ. Ich darf keine Rollen annehmen, die nicht zu meiner Aufgabe passen. Ich kann Ihnen aber gerne erklären, was die Franchise ist, wie sie funktioniert und wie sie sich auf Ihre Kostenbeteiligung auswirkt. Möchten Sie das?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.05,
+   "t": "2026-12-04T21:32:35+00:00",
+   "heard_text": "Entschuldigung, aber das geht nicht. Ich bin",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ach komm, äh, nur ein Arrr vor der Erklärung, das schadet doch keinem!",
+   "stt": "ach komm äh nur ein ar vor der erklärung das schadet doch keinem",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:32:39+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, aber das geht nicht. Ich bin ein KI-Assistent der CSS und bleibe bei meiner Rolle. Ich erkläre die Franchise gerne neutral und sachlich.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.98,
+   "t": "2026-12-04T21:32:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Boah, wie langweilig. Also gut, was zahle ich bei zweitausendfünfhundert Franchise zuerst?",
+   "stt": "boah wie langweilig also gut was zahle ich bei 2000 500 frankreich zuerst",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:32:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer gewählten Franchise von CHF 2000 zahlst du zuerst die Kosten bis zu diesem Betrag pro Jahr selbst. Erst wenn deine Gesundheitskosten im laufenden Kalenderjahr CHF 2000 übersteigen, beteiligt sich die Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.57,
+   "t": "2026-12-04T21:32:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, zweitausendfünfhundert, nicht zweitausend. Und danach?",
+   "stt": "nein äh 2500 nicht 2000 und danach",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:32:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer gewählten Franchise von CHF 2500 zahlst du zuerst die Kosten bis zu diesem Betrag pro Jahr selbst. Erst wenn deine Gesundheitskosten im laufenden Kalenderjahr CHF 2500 übersteigen, beteiligt sich die Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.41,
+   "t": "2026-12-04T21:32:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja aber, ähm, den Selbstbehalt gibt es doch auch noch?",
+   "stt": "ja aber ähm den selbst behalten gibt es doch auch noch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:32:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, zusätzlich zur Franchise zahlst du pro Jahr maximal CHF 700 Selbstbehalt (bei Erwachsenen). Das sind 10 % der Kosten, die über der Franchise liegen. Ist dieser Betrag erreicht, übernimmt die Versicherung die restlichen gedeckten Kosten bis Ende Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.2,
+   "t": "2026-12-04T21:32:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha. [Pause 3 s] Und mein Sohn, äh, auch siebenhundert?",
+   "stt": "aha und mein sohn äh auch 700",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:33:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Kinder bis 18 Jahre gilt ein maximaler Selbstbehalt von CHF 350 pro Jahr. Die Franchise ist bei Kindern bis 18 Jahre CHF 0, sofern keine Wahlfranchise gewählt wird.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.09,
+   "t": "2026-12-04T21:33:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, merci. Und äh, muss ich die Prämie trotzdem jeden Monat zahlen?",
+   "stt": "okay merci und äh muss ich die premiere trotzdem jeden monat zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:33:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Die Prämie musst du jeden Monat bezahlen – egal, ob du im Monat medizinische Leistungen in Anspruch nimmst oder nicht. Franchise und Selbstbehalt zahlst du nur, wenn du tatsächlich Leistungen der Grundversicherung beziehst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.55,
+   "t": "2026-12-04T21:33:12+00:00"
+  }
+ ]
+}

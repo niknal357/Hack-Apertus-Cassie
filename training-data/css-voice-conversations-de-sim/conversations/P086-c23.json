@@ -1,0 +1,151 @@
+{
+ "conv_id": "P086-c23",
+ "persona_id": "P086",
+ "scenario": "Nina will eine Rechnung für eine Brille und die Deckung für ihren Sohn klären",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:02:06+00:00",
+ "ended": "2026-12-04T23:02:57+00:00",
+ "labels": {
+  "szenario": "Nina fragt zur Deckung einer Kinderbrille und zur nötigen Verordnung.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "hintergrundlärm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Geht zunächst nicht auf Brille ein und verneint pauschal einen Jahresbetrag für Kinderbrillengläser; verwirrt bei der Reihenfolge der Kostenbeteiligung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:02:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also mein Sohn braucht eine Brille, äh, zahlt die Grundversicherung was? Kurz!",
+   "stt": "also mein sohn braucht eine grille äh zahlt die grund versicherung was kurz",
+   "pause_before_s": 0.0,
+   "noise": "Kaffeemaschine",
+   "t": "2026-12-04T23:02:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für medizinische Leistungen der Grundversicherung gilt: Zuerst bezahlst du die Franchise (bei deinem Sohn CHF 0 bis CHF 600 je nach gewählter Franchise), dann 10 Prozent Selbstbehalt bis maximal CHF 350 pro Jahr. Erst danach übernimmt die Versicherung den Rest. Der Spitalbeitrag von CHF 15 pro Tag fällt nur bei stationären Aufenthalten an. Für eine genaue Berechnung brauche ich den Rechnungsbetrag und die gewählte Franchise deines Sohnes.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.64,
+   "t": "2026-12-04T23:02:09+00:00",
+   "heard_text": "Für medizinische Leistungen der Grundversicherung gilt:",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, Brille! Äh, ist die überhaupt gedeckt?",
+   "stt": "nein brille äh ist die überhaupt gedeckt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:02:13+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, eine Brille ist grundsätzlich gedeckt, aber nur unter bestimmten Bedingungen. Die Grundversicherung übernimmt die Kosten für eine einfache und wirtschaftliche Brille, wenn eine Sehschwäche vorliegt und ein Augenarzt oder eine Augenärztin diese medizinisch bestätigt hat. Die Kostenbeteiligung (Franchise und Selbstbehalt) gelten dabei wie bei anderen Leistungen. Für besonders teure Gläser, Fassungen oder Mehrfachbeschichtungen musst du unter Umständen einen Teil selbst tragen. Prüfe die Details in deiner Police oder frage deine CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.96,
+   "t": "2026-12-04T23:02:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, er ist neun. Braucht es ein Rezept vom Augenarzt oder reicht der Optiker?",
+   "stt": "äh er ist neun braucht es ein rezept vom augen arzt oder reicht der optik er",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:02:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Kostenübernahme durch die Grundversicherung ist ein ärztliches Rezept oder eine medizinische Verordnung notwendig. Der Optiker oder die Optikerin kann die Brille anfertigen, aber die medizinische Notwendigkeit muss durch einen Augenarzt oder eine Augenärztin bestätigt sein. Ohne diese Verordnung übernimmt die Grundversicherung die Kosten für die Brille nicht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.09,
+   "t": "2026-12-04T23:02:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, ist da ein Höchstbetrag pro Jahr? Ich muss gleich los.",
+   "stt": "und äh ist da ein höchst betrag pro jahr ich muss gleich los",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:02:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, es gibt einen jährlichen Höchstbetrag für den Selbstbehalt. Für Erwachsene liegt dieser bei maximal CHF 700 pro Kalenderjahr. Für Kinder bis 18 Jahre sind es maximal CHF 350 pro Jahr. Sobald du diesen Betrag erreicht hast, übernimmt die Grundversicherung die gedeckten Kosten für den Rest des Jahres vollständig. Deine Franchise musst du jedoch weiterhin selbst bezahlen, bis sie im neuen Jahr wieder bei null beginnt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.26,
+   "t": "2026-12-04T23:02:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, Betrag für die Gläser! Äh, wie viel zahlt die Kasse dafür?",
+   "stt": "nein betrag für die gläser äh wie viel zahlt die kasse da vor",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:02:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt keinen pauschalen Jahresbetrag für Brillen, den die Kasse einfach „übernimmt“. Die Grundversicherung erstattet nur den Teil einer Brille, der medizinisch notwendig ist und wirtschaftlich ist (einfache und zweckmässige Lösung). Deine Kostenbeteiligung (Franchise und Selbstbehalt) wird auf den Rechnungsbetrag der Brille angerechnet – bis zu den oben genannten Höchstbeträgen (CHF 700 für Erwachsene, CHF 350 für Kinder). Der genaue Anteil hängt vom Preis der Gläser und der Fassung ab.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.06,
+   "t": "2026-12-04T23:02:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich frage lieber direkt. Brauchen die dann Rezept und Rechnung?",
+   "stt": "hm ich frage lieber direkt brauchen die dann rezept und rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:02:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für die Kostenübernahme durch die Grundversicherung braucht es beides: ein ärztliches Rezept oder eine Verordnung sowie die Rechnung des Optikers oder der Optikerin. Ohne Rezept wird die Brille nicht von der Grundversicherung gedeckt. Die Rechnung musst du bei deiner Krankenversicherung einreichen; sie prüft dann, ob die Kostenbeteiligung (Franchise, Selbstbehalt) berücksichtigt wurde.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.76,
+   "t": "2026-12-04T23:02:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich kläre den Beitrag vorher. Tschüss, Kunde wartet.",
+   "stt": "okay äh ich kläre den bei trag vorher tschüss kunde wartet",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:02:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss und alles Gute für Ihren Sohn. Wenn Sie Fragen zu Ihrer Police, den Prämien oder einer konkreten Abrechnung haben, sind wir für Sie da. Bis bald!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.02,
+   "t": "2026-12-04T23:02:51+00:00"
+  }
+ ]
+}

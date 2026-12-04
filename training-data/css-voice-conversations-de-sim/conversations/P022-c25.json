@@ -1,0 +1,151 @@
+{
+ "conv_id": "P022-c25",
+ "persona_id": "P022",
+ "scenario": "Versicherungsschutz bei geplanter Behandlung im Ausland",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:10:24+00:00",
+ "ended": "2026-12-04T22:11:26+00:00",
+ "labels": {
+  "szenario": "Geplante Behandlung in Albanien und vorgängige Kostenabklärung.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Nach Unterbrechung unnötige Nachfrage nach Rechnungsbetrag; Aussage, Rechnung nur mit Zusage einzureichen, zu kategorisch."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:10:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ich möchte geplant Behandlung in Albanien machen, zahlt Grundversicherung?",
+   "stt": "äh ich möchte geplant behandlung in albanien machen zahlt grundversicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:10:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung nach KVG übernimmt nur Leistungen in der Schweiz und im Notfall im Ausland. Eine geplante Behandlung im Ausland wird in der Regel nicht übernommen. Ausnahmen gibt es nur in seltenen Fällen, zum Beispiel bei einem medizinischen Grund, der eine Behandlung in der Schweiz unmöglich macht. Für eine verbindliche Auskunft wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.15,
+   "t": "2026-12-04T22:10:32+00:00",
+   "heard_text": "Grüezi. Die Grundversicherung nach KVG übernimmt nur",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber äh dort kostet viel weniger, warum nicht?",
+   "stt": "aber äh dort kostet viel weniger warum nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:10:35+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keine vollständige Information gehört. Könnten Sie bitte den ungefähren Rechnungsbetrag nennen und Ihre gewählte Franchise? Dann kann ich Ihnen anhand der Regeln erklären, wie viel die Versicherung übernehmen würde.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.63,
+   "t": "2026-12-04T22:10:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Jo, jo, nuk kuptoj. Äh ich meine nicht Rechnung, nur ob gedeckt.",
+   "stt": "jo jo nuk kuptoi äh ich meine nicht rechnung nur ob gedeckt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:10:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung (obligatorische Krankenpflegeversicherung) übernimmt medizinisch notwendige Behandlungen nur in der Schweiz oder in Notfällen im Ausland. Eine geplante Behandlung in Albanien wird in der Regel nicht übernommen.\n\nAusnahmen sind sehr eng gefasst: Notfallbehandlungen während einer vorübergehenden Auslandsreise oder eine Behandlung, die in der Schweiz nicht rechtzeitig erbracht werden kann. Für eine geplante Behandlung im Ausland müssen Sie meist selbst bezahlen.\n\nFür eine verbindliche Auskunft zu Ihrer konkreten Situation wenden Sie sich bitte an Ihre CSS-Agentur oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.72,
+   "t": "2026-12-04T22:10:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh Ausnahme muss ich vorher schriftlich fragen oder nachher Rechnung senden?",
+   "stt": "äh ausnahme muss ich vorher schriftlich fragen oder nachher rechnung senden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:10:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für eine Ausnahme muss die CSS vorher wissen, dass Sie eine Behandlung im Ausland planen. Sie sollten die CSS rechtzeitig, idealerweise vor der Behandlung, schriftlich informieren und um eine Kostengutsprache ersuchen. Ohne vorgängige Anfrage wird eine geplante Behandlung im Ausland meist nicht übernommen.\n\nSenden Sie die Rechnung nachträglich nur, wenn Sie bereits eine schriftliche Zusage der CSS haben. Ohne vorherige Absprache riskieren Sie, dass die Kosten vollständig zu Ihren Lasten gehen.\n\nFür Details zu den Fristen und dem Vorgehen wenden Sie sich bitte direkt an Ihre CSS-Agentur oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.92,
+   "t": "2026-12-04T22:10:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh was bedeutet Kostengutsprache, sprechen Sie einfach bitte?",
+   "stt": "äh was bedeutet kostengutsprache sprechen sie einfach bitte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:11:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Kostengutsprache ist eine schriftliche Zusage Ihrer Krankenversicherung (hier der CSS), dass sie die Kosten für eine geplante Behandlung im Ausland übernehmen wird.\n\nSie müssen die CSS vor der Behandlung kontaktieren und die Details schildern. Die CSS prüft dann, ob die Behandlung medizinisch notwendig ist und ob keine gleichwertige Behandlung in der Schweiz rechtzeitig möglich ist. Wenn die Voraussetzungen erfüllt sind, erhalten Sie eine schriftliche Bestätigung.\n\nOhne diese Bestätigung übernimmt die Grundversicherung eine geplante Behandlung im Ausland in der Regel nicht. Für eine Kostengutsprache wenden Sie sich bitte direkt an Ihre CSS-Agentur oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.52,
+   "t": "2026-12-04T22:11:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh Zusatzversicherung kann andere Regel haben, ja?",
+   "stt": "und äh zusatzversicherung kann andere regel haben ja",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:11:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist korrekt. Zusatzversicherungen unterliegen dem Versicherungsvertragsgesetz (VVG) und nicht dem Krankenversicherungsgesetz (KVG) wie die Grundversicherung. Deshalb können Zusatzversicherungen andere Regeln haben: Sie können zum Beispiel geplante Behandlungen im Ausland übernehmen, die die Grundversicherung nicht deckt, oder sie können Leistungen ausweiten, die in der Grundversicherung begrenzt sind.\n\nDie genauen Bedingungen hängen jedoch von Ihrem spezifischen Zusatzversicherungsvertrag ab. Ich habe keinen Zugriff auf Ihre persönlichen Policen. Für Details zu Ihrer Zusatzversicherung wenden Sie sich bitte direkt an Ihre CSS-Agentur oder schauen Sie in Ihre Versicherungspolice.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.85,
+   "t": "2026-12-04T22:11:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut äh ich frage bevor ich buche. Faleminderit, tschüss.",
+   "stt": "gut äh ich frage bevor ich buche fallen minderit tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:11:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein sehr guter Schritt. Bitte kontaktieren Sie die CSS vor der Buchung, um die Kostengutsprache für die geplante Behandlung im Ausland einzuholen. Ohne eine schriftliche Bestätigung übernimmt die Grundversicherung die Kosten meist nicht.\n\nFür die Anfrage nutzen Sie am besten das Kundenportal myCSS oder wenden Sie sich direkt an Ihre CSS-Agentur in Ihrer Nähe.\n\nViel Erfolg bei der Planung und bleiben Sie gesund. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.89,
+   "t": "2026-12-04T22:11:21+00:00"
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "conv_id": "P017-c33",
+ "persona_id": "P017",
+ "scenario": "Walter fragt zu Kosten einer ärztlich verordneten Fusspflege bei Diabetes",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:22:19+00:00",
+ "ended": "2026-12-04T23:23:17+00:00",
+ "labels": {
+  "szenario": "Walter fragt nach Verordnung und Kostenbeteiligung bei Fusspflege wegen Diabetes.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Nennt die Voraussetzungen für podologische Leistungen ungenau und verwechselt eine Fachperson mit einer verordnenden Person; wiederholt Begrüssungen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:22:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also mein Arzt empfiehlt Fusspflege wegen Diabetes. Zahlt das die Grundversicherung?",
+   "stt": "also mein arzt empfiehlt fuss pflege wegen die abtes zahlt das die grund versicherung",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T23:22:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Grundsätzlich übernimmt die Grundversicherung medizinisch notwendige Fusspflege, wenn sie von einer medizinischen Fachperson (z. B. Podologin oder Arzt) verordnet wird. Ob und wie viel die Versicherung zahlt, hängt von der konkreten Situation und der Tarifvereinbarung ab. Für eine verbindliche Auskunft zu Ihrer Rechnung benötige ich den Rechnungsbetrag und Ihre gewählte Franchise. Haben Sie diese beiden Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.9,
+   "t": "2026-12-04T23:22:25+00:00",
+   "heard_text": "Grüezi. Grundsätzlich übernimmt die Grundversicherung medizinisch notwendige Fusspflege, wenn",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, warten Sie, ich habe noch keine Rechnung. Braucht es zuerst eine Verordnung?",
+   "stt": "nein warten sie ich habe noch keine rechnung braucht es zuerst eine ver ordnung",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T23:22:30+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für eine Kostenübernahme braucht es in der Regel eine ärztliche Verordnung oder ein Rezept. Ohne Verordnung kann die Versicherung die medizinische Notwendigkeit nicht prüfen. Fragen Sie Ihren Arzt, ob er eine solche Verordnung ausstellt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.63,
+   "t": "2026-12-04T23:22:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, muss ich zu einer bestimmten Podologin, oder geht meine Fusspflegerin?",
+   "stt": "äh muss ich zu einer bestimmten pathologin oder geht meine fuss pflegerin",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T23:22:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für eine ärztliche Verordnung für Fusspflege reicht in der Regel Ihr Hausarzt oder ein Facharzt (z. B. Dermatologe oder Orthopäde) aus. Eine Pathologin ist für Gewebeuntersuchungen nötig, nicht für die Fusspflege. Fragen Sie Ihren Hausarzt oder Ihre Hausärztin nach einem entsprechenden Rezept.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.81,
+   "t": "2026-12-04T23:22:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, Podologin sagte ich. Äh, wer darf denn die Behandlung durchführen?",
+   "stt": "nein podo login sagte ich äh wer darf denn die behaltung durchführen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T23:22:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Fusspflege darf von einer ausgebildeten Podologin oder einem Podologen durchgeführt werden. Diese Fachpersonen sind speziell für die medizinische und pflegerische Behandlung der Füsse ausgebildet und arbeiten oft auf ärztliche Verordnung hin. Für die Kostenübernahme durch die Grundversicherung ist die fachliche Qualifikation entscheidend. Fragen Sie Ihren Arzt nach einer Verordnung für eine Podologin oder einen Podologen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.22,
+   "t": "2026-12-04T23:22:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, gilt da meine Franchise von dreihundert und dann der Selbstbehalt?",
+   "stt": "also gilt da meine frank schiese von drei hundert und dann der selbst behalten",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T23:22:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, Ihre Franchise von CHF 300 gilt für das laufende Kalenderjahr. Das bedeutet: Zuerst bezahlen Sie CHF 300 Ihrer Gesundheitskosten selbst. Erst wenn Ihre Kosten im Jahr die Franchise übersteigen, beteiligt sich die Versicherung. Vom Betrag, der über der Franchise liegt, zahlen Sie zusätzlich 10 Prozent Selbstbehalt – bis maximal CHF 700 pro Jahr. Danach übernimmt die Versicherung die gedeckten Kosten vollständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.89,
+   "t": "2026-12-04T23:22:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn ich die dreihundert beim Hausarzt schon bezahlt habe, fängt das nicht neu an?",
+   "stt": "äh wenn ich die drei hundert beim haus art schon bezahlt habe fängt das nicht neu an",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise wird pro Kalenderjahr nur einmal berechnet und fängt nicht neu an. Wenn Sie Ihre CHF 300 Franchise im laufenden Jahr bereits erreicht haben, zahlen Sie bei weiteren Behandlungen nur noch den 10 Prozent Selbstbehalt – bis maximal CHF 700 pro Jahr. Danach übernimmt die Versicherung die gedeckten Kosten für den Rest des Jahres ganz.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.41,
+   "t": "2026-12-04T23:23:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, also dann frage ich den Arzt nach dem Formular. Besten Dank.",
+   "stt": "gut also dann frage ich den arzt nach dem formular besten dank",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein guter Plan. Bitten Sie Ihren Arzt einfach um eine Verordnung für medizinisch notwendige Fusspflege. Er weiss genau, was er ausfüllen muss. Danach können Sie mit der Fachperson die Behandlung vereinbaren. Haben Sie noch weitere Fragen zur Kostenbeteiligung oder zur Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.08,
+   "t": "2026-12-04T23:23:11+00:00"
+  }
+ ]
+}

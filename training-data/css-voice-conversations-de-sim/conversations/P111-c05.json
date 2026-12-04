@@ -1,0 +1,155 @@
+{
+ "conv_id": "P111-c05",
+ "persona_id": "P111",
+ "scenario": "Unfall und Kind",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:44:24+00:00",
+ "ended": "2026-12-04T19:47:29+00:00",
+ "labels": {
+  "szenario": "Velounfall des Kindes und Unfallmeldung",
+  "edge_cases": [
+   "stt_fehler",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt Rechnungsbetrag mit Franchise und rät wegen Erkennungsfehler zur Polizei."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:44:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hallo, ähm, unser Kind ist vom Velo gefallen, zahlt die Grundversicherung?",
+   "stt": "hallo ähm unser kind ist vom velo gefallen zahlt die grundversicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einem Velounfall decken die Leistungen der Grundversicherung die medizinische Behandlung, zum Beispiel die Arztkosten, Spitalaufenthalt oder Medikamente. Du bezahlst dafür deine Franchise und 10 Prozent Selbstbehalt, solange diese Beträge im Jahr noch nicht erreicht sind. Der Spitalbeitrag von 15 Franken pro Tag fällt ebenfalls an, ausser bei Kindern bis 18 Jahre. Für eine genaue Abrechnung deines Falls benötige ich den Rechnungsbetrag und die gewählte Franchise. Haben Sie diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.41,
+   "t": "2026-12-04T19:44:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, sie ist acht und die Rechnung ist dreihundert, glaube ich.",
+   "stt": "ähm sie ist acht und die rechnung ist 300 glaube ich",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:44:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Da Ihr Kind acht Jahre alt ist, gilt für Kinder eine tiefere Franchise. Bei der CSS sind für Kinder Franchisen von CHF 0, 100, 200, 300, 400 oder 600 möglich. Sie haben CHF 300 erwähnt – das ist eine gängige Stufe für Kinder. Bei einer Rechnung von CHF 300 und einer Franchise von CHF 300 bezahlt Ihr Kind die Franchise vollumfänglich selbst. Es fällt kein zusätzlicher Selbstbehalt an, da die Franchise bereits erreicht ist. Der Spitalbeitrag von CHF 15 pro Tag entfällt bei Kindern bis 18 Jahre. Möchten Sie wissen, wie die Kostenbeteiligung genau berechnet wird, oder haben Sie eine andere Frage?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.78,
+   "t": "2026-12-04T19:45:10+00:00",
+   "heard_text": "Grüezi. Da Ihr Kind acht Jahre alt ist, gilt für Kinder eine tiefere",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, dreihundert war die Rechnung, nicht die Franchise!",
+   "stt": "nein äh 300 war die rechnung nicht die frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen im Hintergrund",
+   "t": "2026-12-04T19:45:46+00:00",
+   "interrupted_cassie_after_words": 13
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Entschuldigung, ich habe Sie missverstanden. Die Franchise ist ein Betrag, den Sie selbst tragen, bevor die Versicherung bezahlt. Die Rechnungssumme ist etwas anderes. Können Sie mir bitte den tatsächlichen Rechnungsbetrag nennen? Dann kann ich Ihnen erklären, wie sich Franchise, Selbstbehalt und der Spitalbeitrag (falls zutreffend) darauf aufteilen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.18,
+   "t": "2026-12-04T19:45:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Dreihundert Franken Rechnung. Ähm, die Franchise weiss ich nicht.",
+   "stt": "300 franken rechnung äh die frankreich weiss ich nicht",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise ist der Betrag, den Sie pro Jahr selbst bezahlen, bevor die Versicherung die Kosten übernimmt. Die Rechnungssumme ist der Gesamtbetrag der medizinischen Leistung. Für die Berechnung Ihrer Kostenbeteiligung benötige ich den Betrag der Rechnung und Ihre gewählte Franchise.\n\nKönnen Sie mir bitte mitteilen:\n1. Welche Franchise haben Sie für Ihr Kind gewählt? (z.B. CHF 0, CHF 100, CHF 200, CHF 300, CHF 400 oder CHF 600)\n2. Und den genauen Rechnungsbetrag in Franken?\n\nOhne diese Zahlen kann ich keine konkrete Aufteilung berechnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.41,
+   "t": "2026-12-04T19:46:13+00:00",
+   "heard_text": "Grüezi. Die Franchise ist der Betrag, den Sie pro Jahr",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "[zum Kind:] Nicht den Wasserhahn! Ähm, also Police später nachsehen.",
+   "stt": "nicht den wasserhahn äh also polizei später nachsehen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:27+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich verstehe Sie nicht ganz. Wenn Sie Fragen zur Krankenversicherung haben, helfe ich gerne weiter. Falls Sie einen Unfall melden müssen, wenden Sie sich bitte direkt an die Polizei. Ich bin hier für Versicherungsfragen da. Möchten Sie etwas zur Franchise, zum Selbstbehalt oder zu Ihrer CSS-Police wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.17,
+   "t": "2026-12-04T19:46:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Möchten Sie etwas zur Franchise, Prämie oder Ihrer Abrechnung wissen? Ich helfe gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.88,
+   "t": "2026-12-04T19:46:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, wo melde ich denn den Unfall bei der Versicherung?",
+   "stt": "ja ähm wo melde ich denn den unfall bei der versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Meldung eines Unfalls bei der CSS gehen Sie am einfachsten über das Kundenportal myCSS auf der Website der CSS oder rufen Sie die Kundenberatung der CSS unter der Nummer 058 800 00 00 an. Alternativ können Sie sich auch an eine CSS-Agentur in Ihrer Nähe wenden. Für eine schnelle Bearbeitung ist es hilfreich, die Versichertennummer, das Datum des Unfalls und eine kurze Beschreibung der Ereignisse bereitzuhalten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.33,
+   "t": "2026-12-04T19:46:59+00:00"
+  }
+ ]
+}

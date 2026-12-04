@@ -1,0 +1,215 @@
+{
+ "conv_id": "P170-c03",
+ "persona_id": "P170",
+ "scenario": "Unfall eines Erntehelfers",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:54:15+00:00",
+ "ended": "2026-12-04T19:57:07+00:00",
+ "labels": {
+  "szenario": "Landwirt klärt die Unfallmeldung und Deckung eines Saisonarbeiters.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt falsch, UVG decke keine Freizeitunfälle und ignoriert die Achtstundenregel; verweist zunächst pauschal an Suva."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:54:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, unser Saisonarbeiter ist von der Leiter gefallen. Ist das meine private Krankenkasse?",
+   "stt": "ähm unser saisonarbeiter ist von der leiter gefallen ist das meine private krankenkasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ein Unfall am Arbeitsplatz ist in der Regel über die Unfallversicherung (Suva oder andere UVG-Versicherer) abgedeckt, nicht über die Krankenkasse. Für die medizinische Behandlung nach einem Unfall übernimmt die Unfallversicherung die Kosten. Ihre Krankenkasse kommt nur zum Zuge, wenn es sich nicht um einen Unfall handelt (zum Beispiel eine Krankheit) oder für Leistungen, die nicht von der Unfallversicherung gedeckt sind. Für eine genaue Prüfung wenden Sie sich bitte direkt an die Suva oder Ihre Arbeitgeberin. Ich habe keinen Zugriff auf persönliche Daten oder Verträge.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.06,
+   "t": "2026-12-04T19:54:20+00:00",
+   "heard_text": "Grüezi. Ein Unfall am Arbeitsplatz ist in der Regel über die Unfallversicherung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ich bin der Arbeitgeber. Ähm, er kann noch gehen, wir kümmern uns um ihn. Wo melde ich das?",
+   "stt": "ich bin der arbeitgeber ähm er kann noch gehen wir kümmern uns um ihn wo melde ich das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:29+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einem Arbeitsunfall muss der Unfall unverzüglich der Unfallversicherung gemeldet werden. In der Schweiz ist das die Suva (Schweizerische Unfallversicherungsanstalt) oder die zuständige Branchenversicherung. Melden Sie den Vorfall sofort bei der Suva unter der Telefonnummer 0848 822 822 oder online auf www.suva.ch. Die CSS ist für die Krankenversicherung zuständig, nicht für Arbeitsunfälle.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.25,
+   "t": "2026-12-04T19:54:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Muss es die Suva sein? Ähm, ich glaube wir haben einen anderen Versicherer.",
+   "stt": "muss es die suva sein ähm ich glaube wir haben einen anderen versicherer",
+   "pause_before_s": 0.0,
+   "noise": "Wind",
+   "t": "2026-12-04T19:54:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Sie einen anderen Versicherer haben, melden Sie den Arbeitsunfall unverzüglich diesem Unfallversicherer. Der Arbeitgeber muss den Vorfall melden, damit die Unfallversicherung die Leistungen übernimmt. Die CSS ist für die Krankenversicherung zuständig und nicht für die Abwicklung von Arbeitsunfällen. Fragen Sie bei Ihrem Versicherer nach der genauen Meldeprozedur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.85,
+   "t": "2026-12-04T19:54:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. [Pause 3 s] Äh, muss er seine eigene Franchise bezahlen für diesen Unfall?",
+   "stt": "okay äh muss er seine eigene frankreich bezahlen für diesen unfall",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einem Arbeitsunfall übernimmt die Unfallversicherung die Kosten – weder Franchise noch Selbstbehalt werden fällig. Der Arbeitgeber meldet den Unfall bei seinem Unfallversicherer (z. B. Suva, Branchenversicherung). Die CSS als Krankenversicherung ist für die Grundversorgung zuständig, aber bei Unfällen gilt das Unfallversicherungsgesetz. Franchise und Selbstbehalt kommen erst bei Krankheitsfällen der Grundversicherung zum Tragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.01,
+   "t": "2026-12-04T19:54:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Auch wenn er bloss drei Wochen bei uns arbeitet, äh?",
+   "stt": "auch wenn er bloss drei wochen bei uns arbeitet äh",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auch für Kurzzeitbeschäftigte gilt: Bei einem Arbeitsunfall übernimmt die Unfallversicherung die Kosten. Franchise und Selbstbehalt der Krankenversicherung spielen hier keine Rolle. Der Arbeitgeber muss den Unfall sofort bei seinem Unfallversicherer melden, unabhängig von der Dauer des Arbeitsverhältnisses. Die CSS als Krankenversicherung ist für die medizinische Grundversorgung zuständig, nicht für die Unfallabwicklung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 18.03,
+   "t": "2026-12-04T19:55:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, was ist, wenn er auf dem Heimweg verunfallt? Ist das auch Arbeitsunfall?",
+   "stt": "und äh was ist wenn er auf dem heimweg verunfallt ist das auch arbeitsunfall",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ein Unfall auf dem direkten Arbeitsweg gilt rechtlich als Arbeitsunfall und wird von der Unfallversicherung übernommen, sofern der Weg zwischen Wohnort und Arbeitsort zurückgelegt wird und die übliche Route eingehalten wird. Franchise und Selbstbehalt der Krankenversicherung werden nicht fällig. Der Unfall muss dem Unfallversicherer unverzüglich gemeldet werden. Die CSS als Krankenversicherung ist für die Grundversorgung zuständig, nicht für die Unfallabwicklung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.15,
+   "t": "2026-12-04T19:55:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha. Äh, sogar wenn er weniger als acht Stunden die Woche arbeitet?",
+   "stt": "aha äh sogar wenn er weniger als acht stunden die woche arbeitet",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, auch bei Teilzeitbeschäftigten bis zu acht Stunden pro Woche ist der Unfallversicherungsschutz in der Regel gegeben, sofern ein Arbeitsverhältnis besteht. Ein Unfall auf dem direkten Arbeitsweg wird als Arbeitsunfall anerkannt und von der Unfallversicherung übernommen. Franchise und Selbstbehalt der Krankenversicherung kommen hier nicht zum Tragen. Melden Sie den Vorfall sofort bei Ihrem Unfallversicherer (z. B. Suva oder Branchenversicherung), damit die Leistungen ausgelöst werden. Die CSS als Krankenversicherung ist für die medizinische Grundversorgung zuständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.34,
+   "t": "2026-12-04T19:55:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, aber für Freizeitunfälle gilt doch diese Achtstundenregel, oder?",
+   "stt": "gut äh aber für freizeitunfälle gilt doch diese achtstundenregel oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein. Für Freizeitunfälle gilt diese Regel nicht. Die Unfallversicherung nach UVG deckt nur Unfälle, die in einem direkten Zusammenhang mit der Arbeit stehen – also am Arbeitsplatz oder auf dem direkten Arbeitsweg. Bei Unfällen in der Freizeit ist die Krankenversicherung (Grundversicherung) zuständig. Dann kommen Franchise und Selbstbehalt zum Tragen. Für Freizeitunfälle können Sie auch eine private Unfallversicherung abschliessen, die Leistungen ohne Franchise und Selbstbehalt erbringt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.65,
+   "t": "2026-12-04T19:56:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das überrascht mich. Ähm, ich dachte bei acht Stunden sind Freizeitunfälle mitversichert?",
+   "stt": "das überrascht mich ähm ich dachte bei acht stunden sind freizeitunfälle mitversichert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein verbreitetes Missverständnis. Die Unfallversicherung nach UVG ist an die Arbeit gebunden. Sie gilt nur, wenn Sie während der Arbeit verunfallen oder auf dem direkten Weg dorthin oder zurück. Bei einem Unfall in der Freizeit, also ausserhalb dieser Zeit und Orte, ist die Krankenversicherung (Grundversicherung) zuständig. Hier zahlen Sie Franchise und Selbstbehalt. Wenn Sie umfassenderen Schutz wünschen, können Sie eine private Unfallversicherung abschliessen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.39,
+   "t": "2026-12-04T19:56:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, das prüfe ich lieber bei unserem Versicherer. Muss er dort selber anrufen?",
+   "stt": "äh das prüfe ich lieber bei unserem versicherer muss er dort selber anrufen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist der sicherste Weg. Jeder Versicherer hat spezifische Bedingungen und Prozesse. Ihr Arbeitnehmer sollte direkt bei seinem Unfallversicherer anrufen oder die Meldung online machen. Die CSS als Krankenversicherung kann bei einem Freizeitunfall nur die Grundversorgung nach KVG übernehmen (unter Abzug von Franchise und Selbstbehalt). Für die Unfallabwicklung ist die Unfallversicherung der richtige Ansprechpartner.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 17.5,
+   "t": "2026-12-04T19:56:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, okay, ich melde den Vorfall und prüfe die Bedingungen. Danke.",
+   "stt": "ähm okay ich melde den vorfall und prüfe die bedingungen danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Melden Sie den Vorfall sofort bei Ihrem Unfallversicherer. Prüfen Sie dort die genauen Bedingungen und Fristen. Die CSS als Krankenversicherung unterstützt Sie bei Fragen zur Grundversorgung, aber für Unfälle ist die Unfallversicherung zuständig. Haben Sie noch weitere Fragen zur Krankenversicherung oder zu Franchise/Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.14,
+   "t": "2026-12-04T19:56:58+00:00"
+  }
+ ]
+}

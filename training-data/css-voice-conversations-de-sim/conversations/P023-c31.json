@@ -1,0 +1,213 @@
+{
+ "conv_id": "P023-c31",
+ "persona_id": "P023",
+ "scenario": "Kosten und Abrechnung für eine ärztlich verordnete Laboruntersuchung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:22:49+00:00",
+ "ended": "2026-12-04T23:24:29+00:00",
+ "labels": {
+  "szenario": "Tharshini fragt nach Laborrechnung und rechnet eine offene Franchise nach.",
+  "edge_cases": [
+   "stille",
+   "stt_zahlenfehler",
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt die Restfranchise und rechnet dieselbe Rechnung erneut an; beantwortet zunächst die Zahlungsfrage nicht."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:22:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm meine Ärztin hat Blut ins Labor geschickt. Geht das auch auf meine Franchise?",
+   "stt": "ähm meine ärztin hat blut ins labor geschickt geht das auch auf meine fran schiese",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:22:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Laboruntersuchungen gehören zu den Leistungen der Grundversicherung und werden über Franchise und Selbstbehalt abgerechnet. Wie viel genau Sie selbst bezahlen müssen, hängt von Ihrer gewählten Franchise und davon ab, wie viel Sie dieses Jahr bereits selbst bezahlt haben. Ich kann den Anteil nicht berechnen, ohne den Rechnungsbetrag und Ihre bisherige Kostenbeteiligung zu kennen. Können Sie mir den Betrag der Laborrechnung nennen und sagen, wie viel Sie dieses Jahr bereits an Franchise und Selbstbehalt bezahlt haben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.86,
+   "t": "2026-12-04T23:22:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh noch keine Rechnung, aber sie sagen Labor schickt separat, ist das zweimal bezahlen?",
+   "stt": "äh noch keine rechnung aber sie sagen labor schickt separat ist das zwei mal bezahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht zwei Mal bezahlen. Es ist ein einziger medizinischer Fall, der in einer oder mehreren Rechnungen erfasst wird. Laboruntersuchungen gehören zu den Leistungen der Grundversicherung und werden über Ihre Franchise und den Selbstbehalt abgerechnet – egal, ob die Rechnung von der Ärztin oder dem Labor kommt. Sobald die Rechnung eintrifft, wird der Betrag einmalig nach der üblichen Reihenfolge (zuerst Franchise, dann 10 Prozent Selbstbehalt) aufgeteilt. Sie zahlen nur den Anteil, den Sie selbst tragen müssen, und die Versicherung übernimmt den Rest der gedeckten Kosten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.73,
+   "t": "2026-12-04T23:23:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zu Franchise, Selbstbehalt oder der Abrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.02,
+   "t": "2026-12-04T23:23:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, ich suche Papier. Was wenn Laborrechnung kommt zu mir und nicht Kasse?",
+   "stt": "ja äh ich suche papier was wenn labor rechnung kommt zu mir und nicht kasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt kein einzelnes „Papier“, aber Sie finden alle Infos in Ihrer Versicherungspolice und in Ihrer Leistungsabrechnung. Auf der Leistungsabrechnung steht genau, wie viel an die Franchise angerechnet wird, wie viel Selbstbehalt anfällt und was die CSS übernimmt. Zusätzlich finden Sie auf priminfo.admin.ch, dem offiziellen Prämienrechner des Bundesamts für Gesundheit, eine Übersicht zur Kostenbeteiligung. Für Ihre persönliche Situation hilft auch ein Blick ins Kundenportal myCSS oder ein Anruf bei der CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.83,
+   "t": "2026-12-04T23:23:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein äh ich meine muss ich Labor selber zahlen und Rechnung schicken?",
+   "stt": "nein äh ich meine muss ich labor selber zahlen und rechnung schicken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie müssen die Rechnung nicht selbst an die CSS schicken. Wenn das Labor die Rechnung direkt an Ihre Krankenkasse sendet (Tiers payant), wird die Versicherung direkt zahlen und Ihnen Ihre Kostenbeteiligung mit einer Leistungsabrechnung in Rechnung stellen. Sie brauchen nichts weiter zu unternehmen. Falls die Rechnung an Sie adressiert ist (Tiers garant), zahlen Sie sie selbst und reichen sie bei Ihrer CSS ein. In beiden Fällen wird der Betrag nach Franchise und Selbstbehalt aufgeteilt. Möchten Sie wissen, wie Sie erkennen, welches System bei Ihnen gilt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.07,
+   "t": "2026-12-04T23:23:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja bitte äh wie erkenne ich ob das Kopie ist oder ich muss zahlen?",
+   "stt": "ja bitte äh wie erkenne ich ob das kopie ist oder ich muss zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie eine Rechnung direkt vom Labor oder Spital erhalten, die an Sie adressiert ist, zahlen Sie diese in der Regel selbst und reichen sie bei Ihrer CSS ein (Tiers garant). Sie erkennen das daran, dass die Rechnung an Sie persönlich adressiert ist und Sie eine Zahlungsaufforderung sehen.\n\nWenn die Rechnung direkt an Ihre Krankenkasse adressiert ist oder Sie nur eine Leistungsabrechnung von der CSS erhalten, hat die Versicherung direkt bezahlt (Tiers payant). In diesem Fall sehen Sie auf der Leistungsabrechnung der CSS, wie viel Franchise und Selbstbehalt angerechnet wurden und was Sie selbst tragen müssen.\n\nFalls Sie unsicher sind, wer die Rechnung schickt oder wer zahlt, schauen Sie auf dem Dokument nach dem Absender und dem Zahlungsempfänger. Haben Sie eine konkrete Rechnung vorliegen, die Sie prüfen möchten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.13,
+   "t": "2026-12-04T23:23:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm nein noch nicht. Wenn Test kostet hundertachtzig und Franchise noch dreihundert offen?",
+   "stt": "ähm nein noch nicht wenn test kostet hundert achtzig und frankreich noch drei tausend offen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann die Kostenbeteiligung nicht berechnen, ohne zu wissen, wie viel Sie dieses Jahr bereits an Franchise und Selbstbehalt bezahlt haben. Der Betrag hängt davon ab, ob die Franchise bereits erreicht ist und wie viel Selbstbehalt Sie noch offen haben.\n\nBitte nennen Sie mir:\n1. Ihre gewählte Jahresfranchise (z. B. CHF 300, 500, 1000, 1500, 2000 oder 2500)\n2. Den Betrag, den Sie dieses Jahr bereits an Franchise bezahlt haben (falls bekannt)\n\nMit diesen Zahlen kann ich den Anteil berechnen, den Sie selbst tragen müssen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.69,
+   "t": "2026-12-04T23:23:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh dreihundert Franchise und noch gar nichts bezahlt. Test hundertachtzig, nur Beispiel.",
+   "stt": "äh drei hundert fran schiese und noch gar nichts bezahlt test hundert achtzig nur beispiel",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 180 und einer Franchise von CHF 300 zahlen Sie den vollen Betrag selbst, da die Franchise noch nicht erreicht ist. Es fällt noch kein Selbstbehalt an. Sie tragen also CHF 180 selbst.\n\nDa Sie noch nichts an Franchise bezahlt haben, bleibt Ihr Franchise-Bestand bei CHF 180 offen für das restliche Jahr. Sobald Sie weitere medizinische Kosten haben, werden diese in der Reihenfolge Franchise zuerst, dann 10 Prozent Selbstbehalt angerechnet.\n\nMöchten Sie wissen, wie sich das ändert, wenn die Franchise bereits erreicht wäre?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.84,
+   "t": "2026-12-04T23:23:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm Moment, dreihundert minus hundertachtzig ist hundertzwanzig noch offen, ja?",
+   "stt": "äh moment drei hundert minus hundert achtzig ist hundert zwanzig noch offen ja",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:24:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig, bei einer Franchise von CHF 300 und einer bereits bezahlten Franchise von CHF 180 sind noch CHF 120 offen.\n\nFür die aktuelle Laborrechnung von CHF 180 zahlen Sie den gesamten Betrag selbst, da er unter dem noch offenen Franchise-Betrag liegt. Es fällt noch kein Selbstbehalt von 10 Prozent an.\n\nIhr Franchise-Bestand sinkt damit auf CHF 0. Für alle weiteren Leistungen im laufenden Jahr werden dann 10 Prozent Selbstbehalt fällig, bis Sie maximal CHF 700 (Erwachsene) erreicht haben.\n\nHaben Sie noch Fragen zur Franchise oder zur Leistungsabrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.38,
+   "t": "2026-12-04T23:24:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein nein, nur eine Rechnung, nicht zwei! Ähm ich frage lieber die CSS mit Papier.",
+   "stt": "nein nein nur eine rechnung nicht zwei äh ich frage lieber die ces es mit papier",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:24:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Schritt. Fragen Sie die CSS direkt – am besten per Telefon oder im Kundenportal myCSS. Die Mitarbeitenden können Ihnen anhand Ihrer Versichertennummer und der Rechnungsdetails genau sagen, wie viel Sie bezahlen müssen und ob die Rechnung korrekt an die Kasse weitergeleitet wurde. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Abrechnungen, daher kann ich keine verbindliche Auskunft geben.\n\nHaben Sie noch etwas anderes zur Krankenversicherung, das ich Ihnen erklären kann?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.56,
+   "t": "2026-12-04T23:24:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein äh danke, ich bin verwirrt mit Zahl. Auf Wiederhören.",
+   "stt": "nein äh danke ich bin verwirrt mit zahl auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:24:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören, dann. Ich wünsche Ihnen alles Gute und hoffe, die Klärung bei der CSS klappt schnell. Wenn Sie später noch Fragen zur Franchise, zum Selbstbehalt oder zu Leistungsabrechnungen haben, bin ich gerne für allgemeine Erklärungen da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.11,
+   "t": "2026-12-04T23:24:21+00:00"
+  }
+ ]
+}

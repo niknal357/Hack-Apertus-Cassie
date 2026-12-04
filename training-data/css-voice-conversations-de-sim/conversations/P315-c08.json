@@ -1,0 +1,133 @@
+{
+ "conv_id": "P315-c08",
+ "persona_id": "P315",
+ "scenario": "Sportunfall und irritierter Freund",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:13:37+00:00",
+ "ended": "2026-12-04T21:16:48+00:00",
+ "labels": {
+  "szenario": "Nach einem Sportunfall fragt der Lernende nach der Unfallversicherung des Arbeitgebers.",
+  "edge_cases": [
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet falsch, die Arbeitgeber-Unfallversicherung decke Freizeitunfälle bei Vollzeit und ab acht Wochenstunden nicht."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:13:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich bin beim Fussball umgeknickt, wer bezahlt die Rechnung?",
+   "stt": "äh ich bin beim fussball umgeknickt wer bezahlt die rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:13:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einem Unfall beim Sport gilt die obligatorische Grundversicherung der Krankenkasse. Die Kosten für die Behandlung (Arzt, Spital, Medikamente) werden von der CSS übernommen, abzüglich Franchise und Selbstbehalt. Der Spitalbeitrag von CHF 15 pro Tag fällt ebenfalls an, wenn ein stationärer Aufenthalt nötig ist. Bitte melden Sie den Unfall Ihrer CSS, damit wir die Kostenbeteiligung korrekt berechnen können. Für Details zu Ihrer persönlichen Situation wenden Sie sich an den Kundendienst der CSS oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.4,
+   "t": "2026-12-04T21:14:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Chef hat doch eine Unfallversicherung für mich? Ich arbeite Vollzeit.",
+   "stt": "ähm mein chef hat doch eine unfallversicherung für mich ich arbeite vollzeit",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:14:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Ihr Arbeitgeber eine Unfallversicherung für Sie abgeschlossen hat, ist in der Regel die Unfallversicherung (UVG) für die Behandlungskosten zuständig, nicht die Krankenkasse. Das gilt für Unfälle während der Arbeit und auf dem Arbeitsweg. Die Krankenkasse kommt nur zum Zuge, wenn der Unfall nicht arbeitsbedingt ist (z. B. beim Hobby-Fussball) oder wenn die UVG-Leistungen nicht ausreichen. Prüfen Sie bitte Ihre UVG-Police oder fragen Sie Ihren Arbeitgeber, wer in Ihrem Fall die Kosten übernimmt. Für Ihre persönliche Situation kontaktieren Sie am besten Ihre CSS oder den Kundendienst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.88,
+   "t": "2026-12-04T21:14:24+00:00",
+   "heard_text": "Wenn Ihr Arbeitgeber eine Unfallversicherung für Sie abgeschlossen hat,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, bin ich nicht auch in der Freizeit versichert, wenn ich Vollzeit arbeite?",
+   "stt": "aber äh bin ich nicht auch in der freizeit versichert wenn ich vollzeit arbeite",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:14:45+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Für Unfälle in der Freizeit sind Sie in der Regel über die obligatorische Krankenversicherung (Grundversicherung) bei Ihrer Krankenkasse versichert. Die Unfallversicherung des Arbeitgebers deckt meist nur Unfälle während der Arbeit und auf dem Arbeitsweg ab. Für Fussballspiele in der Freizeit gilt also Ihre Krankenkasse. Die Kostenbeteiligung (Franchise und Selbstbehalt) bleibt bestehen, aber die Behandlung wird von der CSS übernommen. Prüfen Sie Ihre Police bei der CSS oder fragen Sie Ihren Arbeitgeber genau nach dem Deckungsumfang.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.58,
+   "t": "2026-12-04T21:14:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, mein Kollege sagt ab acht Stunden die Woche auch Freizeit. Stimmt das?",
+   "stt": "äh mein kollege sagt ab acht stunden die woche auch freizeit stimmt das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:15:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das stimmt nicht. Die Unfallversicherung des Arbeitgebers deckt Unfälle in der Regel nur während der Arbeitszeit und auf dem direkten Arbeitsweg ab. Für die Freizeit sind Sie über Ihre obligatorische Krankenversicherung (Grundversicherung) bei der CSS versichert. Eine Mindestarbeitszeit von acht Stunden pro Woche ändert nichts daran: Die Unfallversicherung des Arbeitgebers gilt nicht für Hobbys wie Fussball ausserhalb der Arbeit. Fragen Sie bei Ihrer CSS oder Ihrem Arbeitgeber nach, was genau in Ihrer Police steht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.52,
+   "t": "2026-12-04T21:15:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das klingt anders als bei meinem Chef. Ähm, wo kann ich das prüfen?",
+   "stt": "das klingt anders als bei meinem chef ähm wo kann ich das prüfen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:15:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Prüfen Sie das in Ihrer Versicherungspolice der Krankenkasse oder im Versicherungsausweis, den Sie von der CSS erhalten haben. Auch im Kundenportal myCSS finden Sie Ihre aktuellen Vertragsbedingungen. Für eine verbindliche Auskunft wenden Sie sich direkt an den Kundendienst der CSS unter der Telefonnummer, die auf Ihrer Prämienrechnung steht, oder besuchen Sie eine CSS-Agentur in Ihrer Nähe. Ich habe keinen Zugriff auf Ihre persönlichen Daten und kann keine Auskunft aus Ihrer Police geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.01,
+   "t": "2026-12-04T21:15:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich frage meinen Arbeitgeber. Danke und tschüss.",
+   "stt": "okay äh ich frage meinen arbeitgeber danke und tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:16:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Ich wünsche Ihnen alles Gute und eine schnelle Genesung. Bei Fragen zur Krankenversicherung sind wir für Sie da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.99,
+   "t": "2026-12-04T21:16:30+00:00"
+  }
+ ]
+}

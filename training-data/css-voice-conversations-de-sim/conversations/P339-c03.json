@@ -1,0 +1,233 @@
+{
+ "conv_id": "P339-c03",
+ "persona_id": "P339",
+ "scenario": "Sommerpause der Grundversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:31:47+00:00",
+ "ended": "2026-12-04T21:33:17+00:00",
+ "labels": {
+  "szenario": "Reto möchte die Grundversicherung während Frankreichferien pausieren und fragt nach der Deckung.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Falsch: EKVK garantiert Schweizer Tarife in Frankreich; Unfalldeckung und Kinderfranchise pauschal dargestellt; unnötiger Hinweis auf gefälschte Quittungen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:31:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich mache meinen Laden im Sommer zu. Kann ich die Krankenkasse zwei Monate pausieren?",
+   "stt": "äh ich mache meinen laden im sommer zu kann ich die krankenkasse zwei monate pausieren",
+   "pause_before_s": 0.0,
+   "noise": "Kühlaggregat und Stimmen",
+   "t": "2026-12-04T21:31:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe Sie. Das ist leider nicht möglich. Die Grundversicherung nach KVG ist ein Jahresvertrag, der nicht pausiert oder unterbrochen werden kann. Die Prämien müssen auch im Sommer weiterbezahlt werden, sonst drohen Mahngebühren und Schulden. Wenn Sie finanzielle Sorgen haben, kontaktieren Sie bitte die CSS direkt – es gibt Lösungen wie Ratenzahlungen oder Sozialhilfe, aber keine Pause der Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.3,
+   "t": "2026-12-04T21:31:53+00:00",
+   "heard_text": "Ich verstehe Sie. Das ist leider nicht möglich. Die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, ich bin doch gar nicht hier, ich fahre nach Frankreich.",
+   "stt": "aber äh ich bin doch gar nicht hier ich fahre nach frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:31:57+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe Sie. Die Krankenversicherung in der Schweiz ist ein gesetzlich geregeltes System und kann nicht pausiert werden. Auch ein Umzug ins Ausland ändert nichts an der Versicherungspflicht, solange Sie in der Schweiz wohnen. Für Fragen zu einem Auslandaufenthalt wenden Sie sich bitte an die CSS oder prüfen Sie die Regelungen unter priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.44,
+   "t": "2026-12-04T21:32:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, Ferien nur. [Pause 3 s] Ähm, zahlt sie dort überhaupt, wenn ich hinfalle?",
+   "stt": "ja ferien nur ähm zahlt sie dort überhaupt wenn ich hinfalle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:32:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Unfälle in Frankreich gilt die Schweizer Grundversicherung. Sollten Sie medizinische Leistungen in Anspruch nehmen müssen, übernimmt die CSS die Kosten nach den Regeln der Grundversicherung (Franchise, Selbstbehalt, Spitalbeitrag). Es ist jedoch wichtig, dass Sie eine Europäische Krankenversicherungskarte (EKVK) mitnehmen. Diese können Sie bei Ihrer CSS anfordern. Prämien müssen Sie auch während des Auslandaufenthalts weiterhin bezahlen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.75,
+   "t": "2026-12-04T21:32:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Die Karte ist doch auf der Rückseite meiner Karte, oder? Äh, ich bin angestellt nebenbei.",
+   "stt": "die karte ist doch auf der rückseite meiner karte oder äh ich bin angestellt nebenbei",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:32:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Europäische Krankenversicherungskarte (EKVK) ist meist auf der Rückseite Ihrer Schweizer Krankenversicherungskarte aufgedruckt. Wenn Sie angestellt sind und eine Hauptversicherung haben, gilt diese auch im Ausland für Notfälle und notwendige Behandlungen. Dennoch empfehle ich: Bestätigen Sie vor der Abreise bei Ihrer CSS, dass Ihre Karte gültig und aktuell ist. Für längere Aufenthalte oder besondere Situationen kann eine zusätzliche Reiseversicherung sinnvoll sein.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.68,
+   "t": "2026-12-04T21:32:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha. Und äh, wenn ich nur im Juli keine Arztbesuche mache, wird mir etwas zurückgezahlt?",
+   "stt": "aha und äh wenn ich nur im juli keine arztbesuche mache wird mir etwas zurückgezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:32:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht möglich. Die Franchise und der Selbstbehalt werden nur fällig, wenn Sie tatsächlich medizinische Leistungen in Anspruch nehmen. Wenn Sie im Juli keine Arztbesuche haben, entstehen Ihnen keine Kosten und es wird auch nichts zurückgezahlt. Die Prämie für die Versicherung zahlen Sie unabhängig davon jeden Monat.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.79,
+   "t": "2026-12-04T21:32:19+00:00",
+   "heard_text": "Nein, das ist nicht möglich. Die Franchise",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Keine Kosten? Die Prämie doch schon, oder? Das widerspricht sich.",
+   "stt": "keine kosten die prämie doch schon oder das widerspricht sich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:32:24+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Das widerspricht sich nicht. Die Prämie ist Ihr monatlicher Beitrag für die Versicherungsdeckung, unabhängig davon, ob Sie im Juli einen Arzt besuchen oder nicht. Die Franchise und der Selbstbehalt sind Kostenbeteiligungen, die nur anfallen, wenn Sie medizinische Leistungen in Anspruch nehmen. Wenn Sie im Juli keine Arztbesuche machen, zahlen Sie also nur die Prämie – Franchise und Selbstbehalt werden erst fällig, wenn Sie tatsächlich Leistungen beziehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.56,
+   "t": "2026-12-04T21:32:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ja, jetzt verstehe ich den Unterschied. [Pause 2 s] Muss ich die Ferien irgendwo melden?",
+   "stt": "äh ja jetzt verstehe ich den unterschied muss ich die ferien irgendwo melden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:32:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, Sie müssen Ihre Ferien nicht melden. Die Krankenversicherung gilt automatisch, solange Sie in der Schweiz wohnen und versichert sind. Es ist auch nicht nötig, der CSS mitzuteilen, dass Sie verreisen. Wichtig ist nur, dass Ihre Versicherungskarte gültig ist und Sie im Notfall die Europäische Krankenversicherungskarte (EKVK) vorweisen können. Diese finden Sie meist auf der Rückseite Ihrer Karte.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.33,
+   "t": "2026-12-04T21:32:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, gilt das auch für meine Tochter, die fährt mit?",
+   "stt": "gut äh gilt das auch für meine tochter die fährt mit",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:32:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das gilt auch für Ihre Tochter. Auch für Kinder gilt die Schweizer Grundversicherung automatisch während des gesamten Kalenderjahres, egal wo sie sich aufhalten. Sie sollte ebenfalls eine Europäische Krankenversicherungskarte mitnehmen, falls sie medizinische Hilfe benötigt. Für Kinder bis 18 Jahre beträgt die Franchise CHF 0, aber der Selbstbehalt von 10 Prozent pro Jahr (max. CHF 350) gilt dennoch. Prämien müssen auch für sie weiter bezahlt werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.5,
+   "t": "2026-12-04T21:32:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, sie hat eine eigene Karte, ja. Und zahlen wir französische Preise oder Schweizer?",
+   "stt": "äh sie hat eine eigene karte ja und zahlen wir französische preise oder schweizer",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:32:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie zahlen die Leistungen nach den Schweizer Regeln und Tarifen. Die Europäische Krankenversicherungskarte (EKVK) garantiert, dass die Kosten nach den gleichen Sätzen wie in der Schweiz abgerechnet werden. Sie bezahlen also keine französischen Preise direkt, sondern die Rechnung wird nach Schweizer KVG-Tarifen gestellt. Ihre Kostenbeteiligung (Franchise und Selbstbehalt) richtet sich nach Ihrer Versicherungspolice. Die CSS rechnet nach Schweizer Vorgaben ab, unabhängig vom Behandlungsort in der EU.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.38,
+   "t": "2026-12-04T21:32:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Komisch, mein Kollege musste dort sofort zahlen. Ähm, was wenn der Arzt die Karte nicht nimmt?",
+   "stt": "komisch mein kollege musste dort sofort zahlen ähm was wenn der arzt die karte nicht nimmt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:32:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn ein Arzt die Europäische Krankenversicherungskarte (EKVK) nicht akzeptiert, sollten Sie höflich nach einer schriftlichen Bestätigung verlangen, dass er die Karte nicht annimmt. In diesem Fall müssen Sie die Behandlung zunächst selbst bezahlen und die Originalrechnung sowie Quittungen sammeln. Nach Ihrer Rückkehr reichen Sie diese Unterlagen bei Ihrer CSS ein. Die Versicherung erstattet Ihnen die Kosten gemäss den Regeln der Grundversicherung zurück (abzüglich Franchise und Selbstbehalt). Wichtig: Lassen Sie sich keine gefälschten Quittungen geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.4,
+   "t": "2026-12-04T21:32:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gefälscht? Nein! Äh, ich frage lieber die CSS vor der Reise.",
+   "stt": "gefälscht nein äh ich frage lieber die css vor der reise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:33:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine sehr gute Idee. Die CSS kann Ihnen sagen, was genau in Ihrem Fall gilt, welche Unterlagen Sie benötigen und ob es für Ihre Tochter besondere Hinweise für Frankreich gibt. Zudem können sie bestätigen, dass Ihre Karte gültig ist und die EKVK aktuell ist. Kontaktieren Sie die CSS am besten per Telefon oder über das Kundenportal myCSS vor Ihrer Abreise. So sind Sie bestens vorbereitet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.74,
+   "t": "2026-12-04T21:33:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, danke. Wiederhören.",
+   "stt": "okay danke wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:33:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Ich wünsche Ihnen eine sichere und gesunde Reise nach Frankreich. Wenn Sie vor der Abreise noch Fragen haben oder etwas unklar ist, melden Sie sich gerne bei Ihrer CSS. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.56,
+   "t": "2026-12-04T21:33:10+00:00"
+  }
+ ]
+}

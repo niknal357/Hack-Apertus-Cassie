@@ -1,0 +1,118 @@
+{
+ "conv_id": "P155-c05",
+ "persona_id": "P155",
+ "scenario": "Prämie bei Abwesenheit",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:47:17+00:00",
+ "ended": "2026-12-04T19:50:08+00:00",
+ "labels": {
+  "szenario": "Prämienpflicht während Aufenthalt im Ausland",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Bestreitet fälschlich Modellrabatte."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:47:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich meine Prämie zahlen, wenn ich fünf Monate in Spanien bin?",
+   "stt": "ähm muss ich meine prämie zahlen wenn ich fünf monate in spanien bin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie müssen Ihre Krankenversicherungsprämie in der Schweiz weiterhin bezahlen, solange Sie hier obligatorisch versichert sind. Die Prämie hängt von Ihrer gewählten Franchise und Ihrem Wohnkanton ab und wird monatlich in Rechnung gestellt. Sie zahlen unabhängig davon, ob Sie sich gerade im Ausland aufhalten. Für Leistungen, die Sie in Spanien erhalten, gelten andere Regeln (zum Beispiel die Europäische Krankenversicherungskarte), aber die Prämie bleibt fällig. Haben Sie noch Fragen zu Franchise, Selbstbehalt oder Prämienrabatten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.88,
+   "t": "2026-12-04T19:47:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, ich gehe ja dort gar nie zum Arzt. Gibt es keinen Rabatt?",
+   "stt": "aber äh ich gehe ja dort gar nie zum arzt gibt es keinen rabatt",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, einen Rabatt auf die Prämie gibt es nur für eine höhere Franchise. Dafür müssen Sie im Jahr mehr selbst bezahlen, wenn Sie tatsächlich Leistungen beanspruchen. Da Sie fünf Monate im Ausland verbringen und dort keine Leistungen der Grundversicherung beanspruchen, ändert das nichts an Ihrer Prämie. Die Prämie richtet sich nach Ihrem gewählten Modell und Kanton – nicht nach Ihrem Aufenthaltsort. Möchten Sie wissen, wie sich eine höhere Franchise auf Ihre Prämie auswirkt, wenn Sie im nächsten Jahr wieder mehr in der Schweiz sind?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.03,
+   "t": "2026-12-04T19:47:47+00:00",
+   "heard_text": "Nein, einen Rabatt auf die Prämie gibt es",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nur bei höherer Franchise? Mein Hausarztmodell gibt doch auch einen Rabatt, oder?",
+   "stt": "äh nur bei höherer frankreich mein haus art modell gibt doch auch einen rabatt oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:21+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, der Rabatt auf die Prämie entsteht nur, wenn Sie eine höhere Wahlfranchise wählen (zum Beispiel CHF 500, 1000 usw.). Bei der ordentlichen Franchise von CHF 300 gibt es keinen solchen Rabatt. Je höher die Franchise, desto tiefer die Prämie – aber desto mehr tragen Sie selbst, wenn Sie medizinische Leistungen brauchen. Ob sich das für Sie lohnt, hängt von Ihrer persönlichen Situation ab. Lassen Sie sich auf priminfo.admin.ch offiziell die Prämien vergleichen oder beraten Sie sich bei Ihrer CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.75,
+   "t": "2026-12-04T19:48:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber das Modell selber gibt doch Rabatt? Mein Nachbar zahlt weniger wegen Telmed.",
+   "stt": "äh aber das modell selber gibt doch rabatt mein nachbar zahlt weniger wegen tell met",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Prämienrabatt hängt primär von der gewählten Franchise ab (CHF 300, 500, 1000 usw.), nicht vom Modellnamen wie «Tell me». Jedes Modell hat eine Prämie für jede Franchise-Stufe. Vielleicht hat Ihr Nachbar eine höhere Franchise gewählt oder profitiert von einem anderen Rabattfaktor (z. B. junge Erwachsene bis 25, bestimmte Regionen). Die Prämien unterscheiden sich zudem je nach Kanton und Versicherer. Vergleichen Sie die Prämien offiziell auf priminfo.admin.ch mit Ihren persönlichen Daten, um die genaue Differenz zu sehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.4,
+   "t": "2026-12-04T19:49:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach, äh, Sie haben Telmed falsch gehört. Ist ja egal, ich schaue selbst. Danke.",
+   "stt": "ach äh sie haben telmed falsch gehört ist ja egal ich schaue selbst danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Schauen Sie auf priminfo.admin.ch, dort können Sie die Prämien aller Versicherer für Ihre Region, Ihr Alter und Ihre gewünschte Franchise vergleichen. Wenn Sie Fragen zu Franchise, Selbstbehalt oder einer konkreten Leistungsabrechnung haben, helfe ich Ihnen gerne weiter. Alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.56,
+   "t": "2026-12-04T19:49:23+00:00"
+  }
+ ]
+}

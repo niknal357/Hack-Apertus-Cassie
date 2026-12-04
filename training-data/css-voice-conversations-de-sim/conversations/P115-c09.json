@@ -1,0 +1,135 @@
+{
+ "conv_id": "P115-c09",
+ "persona_id": "P115",
+ "scenario": "Familienpolice nach Umzug",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:50:45+00:00",
+ "ended": "2026-12-04T19:52:21+00:00",
+ "labels": {
+  "szenario": "Nora fragt nach Prämien und Adressmeldung beim Umzug.",
+  "edge_cases": [
+   "stt_fehler",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet zunächst, Umzug ändere die Prämie nicht, und widerspricht sich zur Meldung; reagiert auf STT-Fehler Mai."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:50:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 3 s] wir ziehen mit den Kindern um. Ändert sich dann ihre Prämie?",
+   "stt": "ähm wir ziehen mit den kindern um ändert sich dann ihre premiere",
+   "pause_before_s": 0.0,
+   "noise": "Kinderlärm und Wasser",
+   "t": "2026-12-04T19:50:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie mit den Kindern umziehen, ändert sich die Prämie nicht automatisch. Die Prämie hängt von Kanton, Alter, gewähltem Modell und Franchise ab. Ein Umzug ändert diese Faktoren nicht. Prüfen Sie Ihre Prämie im Kundenportal myCSS oder auf priminfo.admin.ch. Möchten Sie wissen, wie sich eine andere Franchise auf die Prämie auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.39,
+   "t": "2026-12-04T19:51:01+00:00",
+   "heard_text": "Wenn Sie mit den Kindern umziehen, ändert sich die Prämie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber wir ziehen nach Bern statt Biel, ist das nicht eine andere Prämienregion?",
+   "stt": "ähm aber wir ziehen nach bern statt biel ist das nicht eine andere premier region",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:10+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist eine andere Region. Prämien variieren je nach Kanton und Wohnort. Für eine genaue Auskunft prüfen Sie priminfo.admin.ch oder wenden Sie sich an Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.79,
+   "t": "2026-12-04T19:51:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, ähm, muss ich den Umzug auch für beide Kinder einzeln melden?",
+   "stt": "aha äh muss ich den umzug für kinder melden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, Sie müssen den Umzug nicht speziell für die Krankenkasse melden. Die Prämie richtet sich nach Ihrem Wohnort. Änderungen Ihrer persönlichen Daten wie Adresse oder Familienstand melden Sie aber im Kundenportal myCSS oder bei Ihrer Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.72,
+   "t": "2026-12-04T19:51:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, also doch die neue Adresse melden. Geht das im myCSS für die ganze Familie?",
+   "stt": "ähm also die neue adresse melden geht das im mai ces für die familie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie können Adressänderungen jederzeit im Kundenportal myCSS oder bei Ihrer CSS-Agentur melden. Es gibt keine Frist wie beim Wechsel der Franchise. Ein Umzug im Mai ist also kein Problem.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.09,
+   "t": "2026-12-04T19:51:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nicht im Mai, ich meinte das Portal. Braucht jedes Kind einen eigenen Zugang?",
+   "stt": "äh nicht im mai ich meinte portal braucht jedes kind eigenen zugang",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, für Kinder braucht es keinen eigenen Zugang zum myCSS-Portal. Die Adressänderung für die ganze Familie melden Sie einfach einmalig über Ihr eigenes Konto oder telefonisch bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.96,
+   "t": "2026-12-04T19:51:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, ich frage die CSS, ob alle Kinder richtig erfasst sind. Merci.",
+   "stt": "okay äh ich frage die css ob alle kinder richtig erfasst sind merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Das ist ein guter Schritt. Fragen Sie die CSS direkt, ob alle Kinder in Ihrer Police korrekt eingetragen sind. Sie erreichen den Kundendienst telefonisch oder über das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.33,
+   "t": "2026-12-04T19:52:08+00:00"
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+{
+ "conv_id": "P259-c03",
+ "persona_id": "P259",
+ "scenario": "Saisonende, Rückreise und Versicherungsende",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:41:18+00:00",
+ "ended": "2026-12-04T20:42:00+00:00",
+ "labels": {
+  "szenario": "Nach Ende ihres Hotelvertrags fragt Inês nach Abmeldung und Versicherungsdeckung bis zur späteren Ausreise.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "stille",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet fälschlich, Grundversicherung ende zwingend mit Arbeitsvertrag und Schutz könne nicht verlängert werden; widerspricht dem Hinweis auf Abmeldung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:41:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm mein Vertrag endet im April und ich gehe nach Portugal zurück. Wann endet meine Versicherung?",
+   "stt": "äh mein vertrag endet im april und ich gehe nach portugal zurück wann endet meine versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung endet automatisch am Ende des Monats, in dem Sie aus der Schweiz ausreisen, sofern Sie sich nicht anders anmelden. Da Ihr Vertrag im April endet, endet Ihre Versicherung bei der CSS also voraussichtlich Ende April. Für den genauen Termin und die Formalitäten wenden Sie sich bitte direkt an den Kundendienst der CSS oder schauen Sie in Ihrer Police nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.42,
+   "t": "2026-12-04T20:41:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Auch wenn ich erst Mitte Mai abreise? Also Vertrag ist nicht gleich Abreise.",
+   "stt": "auch wenn ich erst mitte mai abreise also vertrag ist nicht gleich abreise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Ihr Vertrag im April endet, endet die Versicherung bei der CSS in der Regel Ende April. Eine Verlängerung bis Mitte Mai ist nicht möglich, da die Versicherung an den Vertrag gebunden ist. Sobald Ihr Vertrag endet, sind Sie nicht mehr versichert. Für die Zeit nach der Rückkehr in ein EU-Land wie Portugal benötigen Sie eine neue Krankenversicherung dort. Kontaktieren Sie die CSS für Details zu Ihrer aktuellen Police und für Informationen zu einer neuen Versicherung im Ausland.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.24,
+   "t": "2026-12-04T20:41:30+00:00",
+   "heard_text": "Wenn Ihr Vertrag im April endet, endet die Versicherung bei",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich mich irgendwo abmelden oder macht das Hotel?",
+   "stt": "ähm muss ich mich irgendwo abmelden oder macht das hotel",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:30+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Sie müssen sich nicht beim Hotel abmelden. Für die Krankenversicherung ist entscheidend, dass Sie sich bei der Einwohnerkontrolle abmelden und Ihren Wegzug der CSS mitteilen. Ohne Abmeldung bei der Gemeinde und ohne Information an die CSS kann es zu Prämienforderungen kommen. Wenden Sie sich für die Details bitte direkt an den Kundendienst der CSS oder nutzen Sie das Portal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.59,
+   "t": "2026-12-04T20:41:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und welche Papiere brauchen die? [Pause 2 s] Ich habe noch keinen Flug.",
+   "stt": "und welche papiere brauchen die ich habe noch keinen flug",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Mitteilung an die CSS benötigen Sie in der Regel keine physischen Papiere, sondern nur Ihre Versichertennummer und den genauen Ausreisedatum. Diese finden Sie auf Ihrer Police oder im Kundenportal myCSS. Ohne Versichertennummer kann ich leider keine konkrete Auskunft geben. Für die Abmeldung bei der Einwohnerkontrolle brauchen Sie Ihren Ausweis und die Bestätigung des neuen Wohnorts im Ausland. Der Flug allein löst keine Versicherungsänderung aus.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.53,
+   "t": "2026-12-04T20:41:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber eben, Sie sagen Vertrag Ende April und auch Abmeldung. Bin ich Mai dann ohne Schutz?",
+   "stt": "aber eben sie sagen vertrag ende april und auch abmeldung bin ich mai dann ohne schutz",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Ihr Vertrag im April endet und Sie sich erst im Mai abmelden, besteht zwischen Ende April und Ihrer Abmeldung eine Versicherungslücke. In dieser Zeit sind Sie nicht mehr bei der CSS versichert und haften für allfällige medizinische Kosten selbst. Das kann teuer werden. Melden Sie sich bitte so schnell wie möglich bei der CSS und bei der Einwohnerkontrolle ab, um die Lücke zu vermeiden. Für eine genaue Beratung wenden Sie sich direkt an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.63,
+   "t": "2026-12-04T20:41:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bleibe hier wohnen bis Mai. Das ist doch nicht schon Portugal?",
+   "stt": "ähm ich bleibe hier wohnen bis mai das ist doch nicht schon portugal",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie bis Mitte Mai in der Schweiz wohnen bleiben, gilt Ihr Vertrag bei der CSS bis zum Ende des Monats April weiter. Sie sind bis dahin versichert. Sobald Sie aus der Schweiz ausreisen und sich abmelden, endet die Versicherung. Bleiben Sie bis Mai hier wohnhaft, müssen Sie sich also nicht abmelden und sind weiterhin geschützt. Erst bei der definitiven Ausreise im Mai sollten Sie den Wechsel oder die Abmeldung vornehmen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.08,
+   "t": "2026-12-04T20:41:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zu Franchise, Prämien oder dem Wechsel ins Ausland?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.25,
+   "t": "2026-12-04T20:41:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ich rufe CSS an. Welche Nummer muss ich suchen?",
+   "stt": "also ich rufe css an welche nummer muss ich suchen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für den Kundendienst der CSS rufen Sie die kostenlose Nummer **0800 22 22 20** an. Sie erreichen dort eine Beratung zu Ihrer Police, Prämien, Franchise und Abmeldung. Die Nummer ist rund um die Uhr erreichbar.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.45,
+   "t": "2026-12-04T20:41:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich hab die Karte hier, äh, steht hinten drauf?",
+   "stt": "ich hab die karte hier äh steht hinten drauf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Ihre Versicherungskarte (die Krankenversicherungskarte) hinterlegt ist, finden Sie dort meist die Kundenberatung und eine Telefonnummer. Oft steht dort auch die Nummer **0800 22 22 20** für den Kundendienst der CSS. Rufen Sie diese Nummer an, um direkt mit einer Beratung zu sprechen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.61,
+   "t": "2026-12-04T20:41:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ich kontrolliere das jetzt. Merci.",
+   "stt": "gut ich kontrolliere das jetzt merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen! Wenn Sie Fragen zur Franchise, zum Selbstbehalt oder zu den Formalitäten haben, sind wir für Sie da. Viel Erfolg beim Nachschauen und einen guten Start in Portugal!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.98,
+   "t": "2026-12-04T20:42:00+00:00"
+  }
+ ]
+}

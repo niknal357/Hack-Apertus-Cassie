@@ -1,0 +1,220 @@
+{
+ "conv_id": "P185-c02",
+ "persona_id": "P185",
+ "scenario": "Police und Franchise finden",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:58:29+00:00",
+ "ended": "2026-12-04T20:06:10+00:00",
+ "labels": {
+  "szenario": "Samira sucht ihre Franchise auf der Police und fragt nach dem Jahreswechsel und einer Beispielrechnung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stille",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptete zunächst falsch, die Franchise betrage höchstens 300 Franken, und verwechselte später bezahlte Franchise mit ausgeschöpftem Selbstbehalt; die Zahlen waren widersprüchlich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:58:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wo steht meine Franchise? Ich habe viele Papier und verstehe nicht.",
+   "stt": "äh wo steht meine frankreich ich habe viele papier und verstehe nicht",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:58:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann keine persönlichen Daten oder konkrete Policen einsehen. Ihre Franchise steht in Ihrer Versicherungspolice oder auf den Leistungsabrechnungen der CSS. Schauen Sie bitte dort nach oder nutzen Sie das Kundenportal myCSS. Gerne erkläre ich Ihnen die Regeln: Sie zahlen zuerst Ihre Franchise (bis CHF 300 für Erwachsene), dann 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Haben Sie eine bestimmte Rechnung vor sich, bei der ich Ihnen die Aufteilung erklären soll?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 17.55,
+   "t": "2026-12-04T19:58:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, nur dreihundert? Meine Freundin sagt zweitausendfünfhundert. Ist das auch Franchise?",
+   "stt": "äh nur drei hundert meine freundin sagt 2000 500 ist das auch frankreich",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:59:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, CHF 500 und CHF 2000 sind ebenfalls mögliche Franchisewerte für Erwachsene. Die ordentliche Franchise beträgt CHF 300 pro Jahr. Wenn Sie eine höhere Franchise wählen, sinkt Ihre monatliche Prämie, aber Sie tragen mehr Kosten selbst, wenn Sie medizinische Leistungen brauchen. Ob CHF 500 oder CHF 2000 für Sie passt, hängt von Ihren Gesundheitskosten und Ihrer finanziellen Situation ab. Vergleichen Sie die Prämien auf priminfo.admin.ch oder lassen Sie sich in einer CSS-Agentur beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 20.68,
+   "t": "2026-12-04T19:59:25+00:00",
+   "heard_text": "Grüezi. Ja, CHF 500 und CHF 2000 sind ebenfalls mögliche",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 3 s] mein Brief sagt 2500. Das ist viel. Muss ich immer zahlen?",
+   "stt": "äh mein brief sagt 25 100 das ist viel muss ich immer zahlen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:59:43+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. CHF 2500 Franchise pro Jahr ist die höchste Stufe für Erwachsene. Sie zahlen dann weniger Prämie pro Monat, tragen aber die ersten CHF 2500 Ihrer Gesundheitskosten selbst. Erst wenn Sie diese Summe im Jahr überschreiten, beteiligt sich die CSS. Wenn Sie sich unsicher sind, lohnt sich ein Vergleich der Prämien und Ihrer erwarteten Kosten auf priminfo.admin.ch oder eine Beratung bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 22.76,
+   "t": "2026-12-04T20:00:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh, also erste Rechnungen ich bezahle. Auch wenn erst im Dezember?",
+   "stt": "ah also erste rechnungen ich bezahle auch wenn erst im dezember",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:00:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Genau. Das Kalenderjahr ist entscheidend: Rechnungen mit Behandlungsdatum im Dezember zählen zum alten Jahr, auch wenn sie erst im Januar kommen. Sie zahlen die Franchise also nicht pro Rechnung, sondern pro Jahr. Wenn Sie im Dezember eine Behandlung haben und die Franchise noch nicht erreicht ist, zahlen Sie die Kosten selbst – auch wenn das Jahr schon fast vorbei ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.7,
+   "t": "2026-12-04T20:00:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:00:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.01,
+   "t": "2026-12-04T20:00:49+00:00",
+   "heard_text": "Sind Sie noch da? Haben Sie noch eine",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, Kind hat gerufen. Also Januar wieder neu, ja?",
+   "stt": "ja kind hat gerufen also januar wieder neu ja",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:01:16+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, genau. Am 1. Januar beginnt ein neues Kalenderjahr. Ihre Franchise und Ihr Selbstbehalt werden dann auf null zurückgesetzt. Was Sie im alten Jahr nicht bezahlt haben, verfällt nicht, aber für neue Behandlungen im neuen Jahr zahlen Sie wieder von vorne. Möchten Sie wissen, wie sich Franchise und Selbstbehalt auf eine konkrete Rechnung auswirken?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.23,
+   "t": "2026-12-04T20:01:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ja, wenn Rechnung hundert und Franchise noch offen, alles ich?",
+   "stt": "äh wenn rechnung 100 und frankreich noch offen alles ich",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Rechnung von CHF 100 und einer offenen Franchise zahlen Sie den ganzen Betrag selbst, da er unter Ihrer Franchise liegt. Der Selbstbehalt kommt erst zum Tragen, wenn Sie die Franchise im Jahr bereits erreicht haben. Haben Sie Ihre aktuelle Franchise-Stufe (z. B. CHF 300 oder höher) und ob die Franchise bereits erreicht ist, genannt? Dann kann ich Ihnen die genaue Aufteilung berechnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 20.32,
+   "t": "2026-12-04T20:02:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, 2500 steht. [Pause 2 s] Und wenn Rechnung drei tausend?",
+   "stt": "ja 25 100 steht und wenn rechnung drei tausend",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Rechnung von CHF 3000 und einer Franchise von CHF 2500 zahlen Sie zuerst die Franchise von CHF 2500 selbst. Von den verbleibenden CHF 500 zahlen Sie 10 Prozent Selbstbehalt, also CHF 50. Die CSS übernimmt den Rest von CHF 450. Total zahlen Sie CHF 2550. \n\nDer jährliche Höchstbetrag für den Selbstbehalt bei Erwachsenen liegt bei CHF 700. Falls Sie diesen bereits erreicht haben, fällt kein zusätzlicher Selbstbehalt mehr an. Haben Sie noch Fragen dazu oder möchten Sie wissen, wie sich eine andere Franchise auf die Prämie auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 26.18,
+   "t": "2026-12-04T20:03:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, 2550, viel Geld. Und wenn ich schon 1000 bezahlt habe dieses Jahr?",
+   "stt": "äh 25 50 viel geld und wenn ich schon 1000 bezahlt habe dieses jahr",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:03:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Sie dieses Jahr bereits CHF 1000 an Franchise bezahlt haben, sind davon noch CHF 1500 offen. Bei der Rechnung von CHF 3000 werden zuerst die CHF 1500 der offenen Franchise angerechnet. Der Rest von CHF 1500 wird dann für den Selbstbehalt verwendet: Sie zahlen 10 Prozent, also CHF 150. Die CSS übernimmt den Rest von CHF 1350.\n\nIhr Selbstbehalts-Höchstbetrag liegt bei CHF 700 pro Jahr. Da Sie bereits CHF 1000 an Franchise bezahlt haben, ist der Selbstbehalt hier bereits voll ausgeschöpft. Für den Rest des Jahres zahlen Sie bei weiteren Rechnungen also nichts mehr von sich aus – die CSS übernimmt die gedeckten Kosten vollständig.\n\nMöchten Sie wissen, wie sich das auf Ihre Prämie auswirkt, wenn Sie die Franchise im nächsten Jahr senken?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 50.37,
+   "t": "2026-12-04T20:04:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Sie sagen 150 Selbstbehalt und auch schon fertig? Ich verstehe nicht.",
+   "stt": "äh sie sagen 150 selbst behalten und auch schon fertig ich verstehe nicht",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:04:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das bedeutet Folgendes: Für diese Rechnung zahlen Sie CHF 150 selbst – das ist Ihr Anteil am Selbstbehalt. Da Sie dieses Jahr bereits CHF 1000 an Franchise bezahlt haben und der jährliche Höchstbetrag für den Selbstbehalt bei CHF 700 liegt, ist dieser Betrag von CHF 150 bereits Ihr letzter Selbstbehalt für dieses Jahr. Die CSS übernimmt den Rest von CHF 1350.\n\nFür alle weiteren Rechnungen dieses Jahres zahlen Sie nichts mehr von sich aus – weder Franchise noch Selbstbehalt. Falls Sie es noch genauer nachvollziehen möchten, können Sie die Leistungsabrechnung der CSS genau durchgehen. Haben Sie noch eine Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 25.51,
+   "t": "2026-12-04T20:05:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 3 s] aber tausend Franchise ist nicht Selbstbehalt, oder?",
+   "stt": "äh aber tausend frankreich ist nicht selbst behalten oder",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:05:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig: Die CHF 1000 sind Ihre Franchise, nicht Ihr Selbstbehalt. Das sind zwei verschiedene Dinge:\n\n*   **Franchise:** Ein fester Betrag pro Jahr, den Sie immer zuerst selbst bezahlen, egal wie hoch die Rechnung ist (bis zu diesem Betrag).\n*   **Selbstbehalt:** Erst wenn die Franchise erreicht ist, zahlen Sie 10 % von den Kosten darüber – bis maximal CHF 700 pro Jahr.\n\nSie haben also CHF 1000 Franchise bereits bezahlt. Von den restlichen CHF 1500 der Rechnung zahlen Sie 10 % (CHF 150) als Selbstbehalt. Der Rest wird von der CSS übernommen.\n\nHaben Sie noch eine Frage zu Ihrer Abrechnung oder möchten Sie wissen, wie sich Franchise und Prämie zueinander verhalten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 39.93,
+   "t": "2026-12-04T20:06:02+00:00"
+  }
+ ]
+}

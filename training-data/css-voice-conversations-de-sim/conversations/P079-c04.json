@@ -1,0 +1,113 @@
+{
+ "conv_id": "P079-c04",
+ "persona_id": "P079",
+ "scenario": "Rechnung in ruhigem Zimmer",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:12:29+00:00",
+ "ended": "2026-12-04T19:14:36+00:00",
+ "labels": {
+  "szenario": "Rechnung im ruhigen Zimmer",
+  "edge_cases": [
+   "rechnung",
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Zunächst falsche Aussage, nichts aus Franchise; später korrigiert. Ungefragtes Duzen und lange Antwort."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:12:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, meine Rechnung ist 200 Franken und meine Franchise 500. Noch nichts bezahlt.",
+   "stt": "also meine rechnung ist 200 franken und meine franchise 500 noch nichts bezahlt",
+   "pause_before_s": 0.0,
+   "noise": "ruhiges Zimmer",
+   "t": "2026-12-04T19:12:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 200 und einer Franchise von CHF 500 ist die Franchise noch nicht erreicht. Du zahlst also nichts aus Franchise. Der Selbstbehalt kommt erst zum Tragen, wenn die Franchise im Jahr überschritten ist. Für deine aktuelle Rechnung übernimmt die CSS nichts, da die Franchise noch nicht erreicht ist. Prüfe im Verlauf des Jahres, wie viel du bereits selbst bezahlt hast. Hast du noch andere Fragen zur Franchise oder zu den Leistungen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.15,
+   "t": "2026-12-04T19:12:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, nichts aus Franchise? Aber ich bezahle doch die 200 selbst?",
+   "stt": "hm nichts aus franchise aber ich bezahle doch die 200 selbst",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist korrekt. Bei einer Franchise von CHF 500 trägst du die Kosten selbst, bis du diese Summe im laufenden Kalenderjahr erreicht hast. Die CHF 200 gehen also an deine Franchise – sie werden angerechnet, aber die Versicherung beteiligt sich noch nicht daran. Erst wenn du im Jahr insgesamt CHF 500 selbst bezahlt hast, übernimmt die CSS die Leistungen abzüglich des 10 Prozent Selbstbehalts. Hast du noch Fragen zur Franchise oder zu den nächsten Schritten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.62,
+   "t": "2026-12-04T19:13:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh, vorher sagten Sie nichts aus Franchise. Das war verwirrend.",
+   "stt": "ah äh vorher sagten sie nichts aus franchise das war verwirrend",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:13:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war ungenau von mir. Richtig ist: Bei CHF 200 Rechnung und CHF 500 Franchise zahlst du die CHF 200 selbst – das ist deine Franchise. Die Versicherung beteiligt sich noch nicht. Erst wenn du die CHF 500 Franchise im Jahr erreicht hast, kommt der Selbstbehalt zum Tragen. Danke für den Hinweis, das war missverständlich. Möchtest du wissen, wie viel Franchise du noch offen hast, oder wie der Selbstbehalt später funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.25,
+   "t": "2026-12-04T19:13:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, und wenn später noch eine Rechnung kommt?",
+   "stt": "hm und wenn später noch eine rechnung kommt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:13:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn später eine weitere Rechnung kommt, wird zunächst wieder die Franchise abgezogen. Solange du die CHF 500 Franchise im laufenden Jahr noch nicht erreicht hast, zahlst du den vollen Betrag der neuen Rechnung selbst – bis die CHF 500 erreicht sind.\n\nSobald die Franchise erreicht ist, zahlst du nur noch 10 Prozent Selbstbehalt auf den Betrag, der über der Franchise liegt. Dieser Selbstbehalt ist pro Jahr auf maximal CHF 700 begrenzt.\n\nBeispiel: Wenn du nach den CHF 200 noch eine Rechnung über CHF 400 hast, dann hast du die Franchise erreicht (200 + 400 = 600). Auf die CHF 100 über der Franchise zahlst du 10 Prozent Selbstbehalt, also CHF 10. Die CSS übernimmt den Rest.\n\nHast du noch Fragen dazu oder möchtest du wissen, wie du deine Franchise im nächsten Jahr anpassen kannst?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.27,
+   "t": "2026-12-04T19:13:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das Beispiel hilft. Merci.",
+   "stt": "ähm das beispiel hilft merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:14:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Wenn du noch weitere Fragen hast – zum Beispiel zu den verschiedenen Franchisestufen, wie du deine Franchise wechseln kannst oder wie du deine Prämien mit einer höheren Franchise senken könntest – lass es mich wissen. Ich helfe dir gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.4,
+   "t": "2026-12-04T19:14:04+00:00"
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "conv_id": "P029-c04",
+ "persona_id": "P029",
+ "scenario": "Ruhige Frage zur Prämie",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:34+00:00",
+ "ended": "2026-12-04T19:12:08+00:00",
+ "labels": {
+  "szenario": "Urs fragt nach Prämie und Franchise bei niedrigen Kosten.",
+  "edge_cases": [
+   "missverstaendnis",
+   "wiederholung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt falsch, unterhalb der Franchise müsse man keine Kosten tragen; ungefragtes Duzen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zahle ich die Prämie auch, wenn ich gar nicht zum Arzt gehe?",
+   "stt": "ähm zahle ich die prämie auch wenn ich gar nicht zum arzt gehe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Prämie ist eine monatliche Zahlung für den Versicherungsschutz, und du musst sie bezahlen, auch wenn du im betreffenden Monat keine medizinischen Leistungen in Anspruch nimmst. Die Kostenbeteiligung wie Franchise und Selbstbehalt zahlst du erst, wenn du tatsächlich Leistungen beziehst. Quelle: ch.ch (Bundesamt für Gesundheit).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.79,
+   "t": "2026-12-04T19:08:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, ähm, und die Franchise bezahle ich nur bei einer Rechnung?",
+   "stt": "aha ähm und die franchise bezahle ich nur bei einer rechnung",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Die Franchise ist ein fester Betrag pro Kalenderjahr, den du selbst trägst. Du bezahlst sie nicht monatlich, sondern nur dann, wenn deine Gesundheitskosten im Jahr die Höhe deiner gewählten Franchise überschreiten. Erst ab diesem Betrag beteiligt sich die Versicherung. Quelle: BAG (Bundesamt für Gesundheit).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.07,
+   "t": "2026-12-04T19:09:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber wenn ich nur hundert Franken Kosten habe, zahle ich die doch auch?",
+   "stt": "ähm aber wenn ich nur hundert franken kosten habe zahle ich die doch auch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Wenn deine Gesundheitskosten im Jahr unter der Höhe deiner gewählten Franchise liegen, zahlst du die Franchise nicht. Sie wird erst fällig, sobald deine Kosten die Franchise überschreiten. Beispiel: Bei einer ordentlichen Franchise von CHF 300 zahlst du erst ab CHF 300.10 selbst etwas dazu. Quelle: BAG (Bundesamt für Gesundheit).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.86,
+   "t": "2026-12-04T19:10:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was? Ähm, das widerspricht dem, was ich verstanden habe. Wer zahlt die ersten hundert?",
+   "stt": "was ähm das widerspricht dem was ich verstanden habe wer zahlt die ersten hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung für die Verwirrung. Sie haben recht, wenn ich gesagt habe, die Franchise wird erst fällig, wenn die Kosten die Franchise überschreiten.\n\nDas bedeutet konkret: Solange deine Gesundheitskosten im laufenden Kalenderjahr unter dem Betrag deiner gewählten Franchise liegen, zahlst du die Franchise nicht.\n\nBeispiel: Bei einer Franchise von CHF 300 zahlst du erst dann selbst etwas, wenn deine Kosten CHF 300.01 oder mehr betragen. Die ersten CHF 300 trägst du selbst nur dann, wenn die Kosten diesen Schwellenwert erreichen.\n\nQuelle: BAG (Bundesamt für Gesundheit).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.43,
+   "t": "2026-12-04T19:10:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also wirklich? Ich glaube Ihnen das nicht mehr. Ähm, ich frage die Agentur.",
+   "stt": "also wirklich ich glaube ihnen das nicht mehr ähm ich frage die agentur",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist Ihr gutes Recht. Wenn Sie sich unsicher fühlen oder eine konkrete Abrechnung prüfen möchten, ist die direkte Beratung durch die CSS-Agentur oder das Kundenportal myCSS der beste Weg.\n\nIch habe keinen Zugriff auf Ihre persönlichen Daten, Abrechnungen oder Versicherungsverträge und kann keine verbindliche Auskunft zu Ihrer individuellen Situation geben.\n\nDie CSS bietet persönliche Beratung an – nutzen Sie diese. Quelle: CSS (Kundeninformation).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.23,
+   "t": "2026-12-04T19:11:12+00:00"
+  }
+ ]
+}

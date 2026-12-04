@@ -1,0 +1,115 @@
+{
+ "conv_id": "P035-c05",
+ "persona_id": "P035",
+ "scenario": "Elsbeth verwechselt Franchise und Prämie",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:23+00:00",
+ "ended": "2026-12-04T19:12:01+00:00",
+ "labels": {
+  "szenario": "Prämie und Franchise verwechselt, Erklärung bleibt widersprüchlich.",
+  "edge_cases": [
+   "begriffe_verwechseln",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt, Franchise falle erst bei Überschreiten an; nennt Franchise Selbstbehalt und verwirrt die Kundin."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bezahle jeden Monat die Franchise, nicht wahr?",
+   "stt": "ähm ich bezahle jeden monat die franchise nicht wahr",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:08:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist ein weit verbreitetes Missverständnis. Die Franchise bezahlst du nicht monatlich, sondern nur dann, wenn du medizinische Leistungen in Anspruch nimmst und die Kosten dafür deine Franchise übersteigen. Du zahlst jeden Monat deine Krankenkassenprämie. Die Franchise wird nur einmal pro Kalenderjahr fällig, wenn du krank bist und die Kosten dafür deine gewählte Franchise erreichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.42,
+   "t": "2026-12-04T19:08:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, ähm, muss ich die ersten Kosten nicht auch bezahlen, wenn sie unter der Franchise liegen?",
+   "stt": "moment ähm muss ich die ersten kosten nicht auch bezahlen wenn sie unter der franchise liegen",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Solange die Kosten für eine Behandlung unter deiner gewählten Franchise liegen, bezahlst du sie selbst. Erst wenn die Kosten deiner Franchise im selben Kalenderjahr überschreiten, beteiligt sich die Krankenversicherung. Bis dahin trägst du diese Kosten allein.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.27,
+   "t": "2026-12-04T19:09:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha. Ähm, und die Prämie muss ich trotzdem monatlich zahlen?",
+   "stt": "aha ähm und die prämie muss ich trotzdem monatlich zahlen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, absolut. Die Prämie ist deine monatliche Zahlung für den Versicherungsschutz. Du zahlst sie unabhängig davon, ob du im Monat krank bist oder nicht. Die Franchise und der Selbstbehalt sind zusätzliche Kosten, die nur anfallen, wenn du medizinische Leistungen beziehst und die Kosten deine Franchise übersteigen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.97,
+   "t": "2026-12-04T19:09:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber Sie sagten eben, die Franchise falle erst an, wenn die Kosten sie übersteigen?",
+   "stt": "ähm aber sie sagten eben die franchise falle erst an wenn die kosten sie übersteigen",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:10:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Die Franchise ist ein Selbstbehalt pro Jahr. Solange die Kosten für deine medizinischen Behandlungen unter der Höhe deiner gewählten Franchise liegen, zahlst du diese Kosten selbst. Erst wenn die Kosten im selben Kalenderjahr deine Franchise überschreiten, beteiligt sich die Krankenversicherung. Die Franchise fällt also nur dann an, wenn du krank bist und die Kosten hoch genug sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.8,
+   "t": "2026-12-04T19:10:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin jetzt verwirrt. Ich frage meine Tochter. Danke.",
+   "stt": "ähm ich bin jetzt verwirrt ich frage meine tochter danke",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, das ist ein häufiges Thema. Die Franchise ist kein monatlicher Betrag, den du immer zahlst, sondern ein jährlicher Selbstbehalt. Du zahlst ihn nur dann, wenn deine Gesundheitskosten im selben Jahr höher sind als deine Franchise. Die monatliche Prämie zahlst du immer, unabhängig davon, ob du krank bist oder nicht.\n\nWenn Sie oder Ihre Tochter noch Fragen haben, kann ich gerne erklären, wie die Kostenbeteiligung genau berechnet wird, sobald ein Rechnungsbetrag und die Franchise bekannt sind. Oder sie können sich auf myCSS einloggen oder die Beratung der CSS anrufen.\n\nHaben Sie noch eine konkrete Rechnung oder Franchise im Kopf, bei der Sie wissen möchten, wie viel Sie selbst bezahlen müssten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.21,
+   "t": "2026-12-04T19:11:02+00:00"
+  }
+ ]
+}

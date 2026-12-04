@@ -1,0 +1,183 @@
+{
+ "conv_id": "P014-c28",
+ "persona_id": "P014",
+ "scenario": "Kinderbetreuung im Spital bei ungeplanter eigener Hospitalisation",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:06:16+00:00",
+ "ended": "2026-12-04T22:07:21+00:00",
+ "labels": {
+  "szenario": "Noé fragt vor einem geplanten Spitalaufenthalt nach Betreuung der Zwillinge und eigenen Kosten.",
+  "edge_cases": [
+   "pause",
+   "unterbrechung",
+   "baby_weint"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Behauptet zunächst, der Spitalbeitrag falle erst nach Erreichen der Franchise an; Abschlusszeitpunkt der Zusatzversicherung pauschal."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:06:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wenn ich ins Spital muss, zahlt die Grundversicherung jemanden für die Zwillinge zu Hause?",
+   "stt": "äh wenn ich ins spital muss zahlt die grundversicherung jemanden für die zwillinge zu hause",
+   "pause_before_s": 0.0,
+   "noise": "Baby quengelt",
+   "t": "2026-12-04T22:06:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Betreuung von Kindern zu Hause übernimmt die obligatorische Grundversicherung der Krankenkasse keine Kosten. Das ist keine medizinische Leistung der Grundversicherung. Wenn Sie Unterstützung brauchen, erkundigen Sie sich bei der Gemeinde, der Pro Senectute oder der Spitex. Für Fragen zu Ihrer Versicherungspolice oder Prämien wende ich mich gerne an den CSS-Kundendienst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.52,
+   "t": "2026-12-04T22:06:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh, mein Partner arbeitet dann. Gibt es vielleicht etwas bei Zusatzversicherung?",
+   "stt": "ah äh mein partner arbeitet dann gibt es vielleicht etwas bei zusatz versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:06:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die obligatorische Grundversicherung deckt keine Haushaltshilfe ab. Zusatzversicherungen können Leistungen wie Haushaltshilfe oder Betreuung von Angehörigen enthalten – aber nur, wenn Sie eine entsprechende Zusatzversicherung abgeschlossen haben. Ob und welche Leistungen genau versichert sind, hängt von Ihrem konkreten Vertrag ab. Prüfen Sie Ihre Police oder fragen Sie direkt Ihre Versicherung. Ich habe keinen Zugriff auf Ihre persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.76,
+   "t": "2026-12-04T22:06:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich weiss nicht ob ich eine habe. Wo sehe ich das in myCSS?",
+   "stt": "hm ich weiss nicht ob ich eine habe wo sehe ich das in mycss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:06:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "In myCSS sehen Sie alle Ihre aktuellen Versicherungsprodukte und Policen auf einen Blick. Melden Sie sich mit Ihren Zugangsdaten an, gehen Sie zum Bereich «Meine Versicherungen» und wählen Sie dort die entsprechende Police aus. Dort sind auch die Leistungen der Zusatzversicherungen detailliert aufgeführt. Falls Sie keinen Zugang haben oder Hilfe beim Einloggen brauchen, rufen Sie die CSS-Kundenberatung an oder besuchen eine Agentur in Ihrer Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.76,
+   "t": "2026-12-04T22:06:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, kann ich das jetzt abschliessen, wenn der Eingriff schon geplant ist?",
+   "stt": "äh kann ich das jetzt abschliessen wenn der eingriff schon geplant ist",
+   "pause_before_s": 0.0,
+   "noise": "Baby weint",
+   "t": "2026-12-04T22:06:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Zusatzversicherung mit Leistungen wie Haushaltshilfe kann meist erst ab dem nächsten Versicherungsjahr abgeschlossen werden. Leistungen für bereits geplante oder laufende Ereignisse sind in der Regel nicht rückwirkend versicherbar. Zudem prüfen Versicherungen vor Vertragsabschluss den Gesundheitszustand. Für eine verbindliche Auskunft und um zu sehen, welche Optionen in Ihrer Situation möglich sind, kontaktieren Sie bitte direkt die CSS-Kundenberatung oder eine Agentur. Ich habe keinen Zugriff auf Ihre persönlichen Daten und Vertragsdetails.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.96,
+   "t": "2026-12-04T22:06:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Oh. [Pause 3 s] Ähm, die Kosten von meinem Spital selbst gehen aber über die Grundversicherung?",
+   "stt": "oh ähm die kosten von meinem spital selbst gehen aber über die grundversicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:06:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist korrekt: Die obligatorische Grundversicherung übernimmt die medizinisch notwendigen Kosten des Spitalaufenthalts. Sie bezahlen jedoch Ihre Franchise und den Selbstbehalt, bis diese im Kalenderjahr erreicht sind. Nach Erreichen der Franchise zahlen Sie zudem 10 Prozent Selbstbehalt pro Rechnung, maximal CHF 700 pro Jahr für Erwachsene (CHF 350 für Kinder). Der Spitalbeitrag von CHF 15 pro Tag fällt zusätzlich an. Für die genaue Berechnung Ihrer Kostenbeteiligung benötige ich den Rechnungsbetrag und Ihre gewählte Franchise. Haben Sie diese Zahlen griffbereit?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.5,
+   "t": "2026-12-04T22:06:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, noch keine Rechnung. Ähm, fünfzehn Franken jeden Tag auch wenn ich schon Franchise bezahlt habe?",
+   "stt": "nein noch keine rechnung ähm fünfzehn franken jeden tag auch wenn ich schon franchise bezahlt habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:06:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Der Spitalbeitrag von CHF 15 pro Tag wird zusätzlich zur Franchise und zum Selbstbehalt erhoben. Er wird nicht auf die Franchise angerechnet und hat keine Jahresobergrenze. Er gilt pro Tag des stationären Aufenthalts und muss von Ihnen bezahlt werden, sobald die Franchise im laufenden Jahr bereits erreicht wurde. Kinder bis 18 Jahre sowie junge Erwachsene in Ausbildung und Frauen bei Mutterschaft bezahlen diesen Beitrag nicht. Haben Sie noch Fragen dazu oder möchten Sie wissen, wie die Reihenfolge Franchise und Selbstbehalt funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.46,
+   "t": "2026-12-04T22:06:56+00:00",
+   "heard_text": "Ja, das ist korrekt. Der Spitalbeitrag von",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, nur wenn Franchise erreicht? Oder immer bei Spital?",
+   "stt": "äh nur wenn franchise erreicht oder immer bei spital",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:06:59+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag von CHF 15 pro Tag fällt immer an, wenn Sie stationär im Spital sind – unabhängig davon, ob Sie Ihre Franchise bereits erreicht haben oder nicht. Er wird zusätzlich zur Franchise und zum Selbstbehalt fällig. Er hat keine Obergrenze pro Jahr und wird nicht an die Franchise oder den maximalen Selbstbehalt angerechnet. Kinder bis 18 Jahre und junge Erwachsene in Ausbildung zahlen ihn nicht. Haben Sie noch Fragen zur Kostenbeteiligung oder möchten Sie die Prämien für verschiedene Franchisestufen vergleichen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.9,
+   "t": "2026-12-04T22:07:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah okay. Ähm, ich kläre Betreuung bei der Gemeinde und die Police bei CSS.",
+   "stt": "ah okay ähm ich kläre betreuung bei der gemeinde und die police bei css",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:07:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Schritt. Die Gemeinde kann Sie über mögliche Unterstützung informieren, und in Ihrer CSS-Police sehen Sie, was Ihre Zusatzversicherung abdeckt. Für allgemeine Fragen zur Grundversicherung oder zum Wechsel der Franchise stehe ich weiterhin zur Verfügung. Wenn Sie später eine konkrete Leistungsabrechnung haben und wissen möchten, wie sich Franchise, Selbstbehalt und Spitalbeitrag genau aufteilen, nennen Sie mir den Rechnungsbetrag und Ihre gewählte Franchise. Ich berechne es gerne für Sie.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.85,
+   "t": "2026-12-04T22:07:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Merci, ich muss jetzt los, die beiden sind wach. Au revoir.",
+   "stt": "merci ich muss jetzt los die beiden sind wach au revoir",
+   "pause_before_s": 0.0,
+   "noise": "Baby weint",
+   "t": "2026-12-04T22:07:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen! Wenn Sie später noch Fragen zur Versicherung haben, rufen Sie die CSS-Kundenberatung an oder melden Sie sich im myCSS-Portal an. Alles Gute für den Moment mit den Zwillingen!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.01,
+   "t": "2026-12-04T22:07:15+00:00"
+  }
+ ]
+}

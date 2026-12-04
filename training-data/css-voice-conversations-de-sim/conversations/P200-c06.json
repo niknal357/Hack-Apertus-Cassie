@@ -1,0 +1,264 @@
+{
+ "conv_id": "P200-c06",
+ "persona_id": "P200",
+ "scenario": "Franchisewechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:04:30+00:00",
+ "ended": "2026-12-04T20:13:20+00:00",
+ "labels": {
+  "szenario": "Peter fragt nach Fristen für den Franchisewechsel und rechnet ein Beispiel nach.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_zahlenfehler",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Die STT-Zahlenverwechslung blieb trotz Korrektur bestehen; die Fristen wurden erklärt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:04:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hallo, ähm, bis wann kann ich meine Franchise fürs nächste Jahr ändern?",
+   "stt": "hallo ähm bis wann kann ich meine franchise fürs nächste jahr ändern",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:04:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bis zum 31. Dezember können Sie die Franchise erhöhen. Möchten Sie sie senken, muss die Mitteilung bis zum 30. November bei Ihrer Versicherung eingehen. Prüfen Sie die genauen Fristen und Bedingungen in Ihrer Police oder bei Ihrer CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 18.83,
+   "t": "2026-12-04T20:05:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke. Also wenn ich senken will, muss es Ende November dort sein?",
+   "stt": "danke also wenn ich senken will muss es ende november dort sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:05:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Wenn Sie die Franchise für das neue Jahr senken möchten, muss Ihre Mitteilung spätestens bis zum 30. November bei Ihrer CSS eintreffen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.54,
+   "t": "2026-12-04T20:05:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, danke. Dann notiere ich mir das. Auf Wiederhören.",
+   "stt": "gut danke dann notiere ich mir das auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:06:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Auf Wiederhören und viel Erfolg beim Planen. Falls Sie Fragen zu Prämien oder anderen Modellen haben, bin ich gerne für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.75,
+   "t": "2026-12-04T20:06:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Oh, warten Sie, noch etwas: Kann ich die Änderung auch per Post schicken?",
+   "stt": "oh warten sie noch etwas kann ich die änderung auch per post schicken",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T20:07:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie können die Änderung auch per Post einreichen. Wichtig ist, dass das Schreiben vor dem Stichtag bei der CSS eintrifft. Achten Sie auf eine eindeutige Versichertennummer und Ihre Unterschrift. Für die Sicherheit empfehle ich, das Schreiben per Einschreiben zu versenden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.11,
+   "t": "2026-12-04T20:07:07+00:00",
+   "heard_text": "Ja, Sie können die Änderung auch per Post einreichen. Wichtig ist, dass",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aha. Ähm, kann ich die Franchise eigentlich mitten im Jahr senken?",
+   "stt": "aha ähm kann ich die franchise eigentlich mitten im jahr senken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:43+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht möglich. Eine Senkung der Franchise gilt immer erst ab dem 1. Januar des neuen Kalenderjahres. Eine Änderung mitten im Jahr ist rechtlich nicht vorgesehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.56,
+   "t": "2026-12-04T20:07:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Verstehe. Und kann ich sie dann nächstes Jahr wieder erhöhen?",
+   "stt": "verstehe und kann ich sie dann nächstes jahr wieder erhöhen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das können Sie. Sie dürfen die Franchise jedes Jahr bis zum 31. Dezember beliebig erhöhen oder wieder auf die ordentliche Stufe zurücksetzen. Eine Senkung ist hingegen nur bis zum 30. November möglich.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.2,
+   "t": "2026-12-04T20:08:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, ähm, deductible heisst also Franchise? Ich habe das auf Englisch gelesen.",
+   "stt": "ah ähm die daktibel heisst also frankreich ich habe das auf englisch gelesen",
+   "pause_before_s": 0.0,
+   "noise": "Radio im Hintergrund",
+   "t": "2026-12-04T20:09:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist kein Missverständnis. Franchise ist ein Begriff aus dem Schweizer Krankenversicherungswesen und heisst auf Deutsch «Franchise». Auf Englisch wird es ebenfalls «deductible» oder «franchise» genannt. Es hat nichts mit Frankreich zu tun.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.9,
+   "t": "2026-12-04T20:09:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, gut. Vielen Dank, auf Wiederhören.",
+   "stt": "ah gut vielen dank auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:09:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Auf Wiederhören und alles Gute für den Rest des Tages.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.0,
+   "t": "2026-12-04T20:09:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Entschuldigung, eine letzte Frage: Ist die Franchise von dreihundert die niedrigste für Erwachsene?",
+   "stt": "entschuldigung eine letzte frage ist die frankreich von 300 die niedrigste für erwachsene",
+   "pause_before_s": 0.0,
+   "noise": "Radio im Hintergrund",
+   "t": "2026-12-04T20:10:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die ordentliche Franchise für Erwachsene beträgt CHF 300 pro Kalenderjahr. Das ist die gesetzlich niedrigste Stufe. Höhere Franchisen sind Wahlfranchisen, die Sie selbst wählen können.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.93,
+   "t": "2026-12-04T20:10:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke. [Pause 3 s] Und der Selbstbehalt ist danach immer zehn Prozent?",
+   "stt": "danke und der selbst behalten ist danach immer zehn prozent",
+   "pause_before_s": 0.0,
+   "noise": "Radio im Hintergrund",
+   "t": "2026-12-04T20:10:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Sobald Ihre Franchise im laufenden Jahr erreicht ist, zahlen Sie auf die darüber liegenden Kosten 10 Prozent Selbstbehalt. Dieser ist pro Jahr auf maximal CHF 700 begrenzt (für Erwachsene).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.2,
+   "t": "2026-12-04T20:11:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, bei einer Franchise von dreihundert und einer Rechnung von fünfzehnhundert, was bleibt?",
+   "stt": "ähm bei einer frankreich von 300 und einer rechnung von 15 100 was bleibt",
+   "pause_before_s": 0.0,
+   "noise": "Radio im Hintergrund",
+   "t": "2026-12-04T20:11:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich darf keine konkreten Abrechnungen erstellen, da ich keinen Zugriff auf Ihre persönlichen Daten habe. Zudem fehlt hier der bereits bezahlte Teil der Franchise und der bisherige Selbstbehalt.\n\nAls grobe Orientierung: Bei CHF 1'510 Rechnungsbetrag und CHF 300 Franchise wären CHF 1'210 über der Franchise. Davon wären 10 Prozent Selbstbehalt CHF 121. Sie müssten also etwa CHF 421 selbst tragen (CHF 300 Franchise + CHF 121 Selbstbehalt). Die Versicherung übernimmt den Rest.\n\nFür Ihre persönliche Rechnung nutzen Sie das Kundenportal myCSS oder kontaktieren Sie die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.8,
+   "t": "2026-12-04T20:11:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich sagte fünfzehnhundert, nicht fünfzehnhundertzehn. Das Radio ist wohl zu laut.",
+   "stt": "ähm ich sagte 15 100 nicht 1510 das radio ist wohl zu laut",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war ein Missverständnis. Bei einer Rechnung von CHF 1'510 und einer Franchise von CHF 300 wären CHF 1'210 über der Franchise. Davon wären 10 Prozent Selbstbehalt CHF 121. Sie müssten also CHF 421 selbst bezahlen (CHF 300 Franchise plus CHF 121 Selbstbehalt).\n\nBitte beachten Sie, dass dies eine vereinfachte Rechnung ohne bereits bezahlte Beträge ist. Für Ihre genaue Abrechnung nutzen Sie bitte das Kundenportal myCSS oder wenden sich an die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.75,
+   "t": "2026-12-04T20:12:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Franchise dreihundert, Rechnung fünfzehnhundert, also zwölfhundert bleiben übrig?",
+   "stt": "ähm frankreich 300 rechnung 15 100 also 1200 bleiben übrig",
+   "pause_before_s": 0.0,
+   "noise": "Radio",
+   "t": "2026-12-04T20:12:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 1'510 und einer Franchise von CHF 300 sind CHF 1'210 über der Franchise. Davon zahlen Sie 10 Prozent als Selbstbehalt, also CHF 121.\n\nIhr Anteil beträgt also CHF 421 (CHF 300 Franchise + CHF 121 Selbstbehalt). Die Versicherung übernimmt den Restbetrag von CHF 1'089.\n\nBitte prüfen Sie Ihre persönliche Abrechnung im Kundenportal myCSS, da bereits bezahlte Beträge oder Spitalbeiträge das Ergebnis verändern können.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.72,
+   "t": "2026-12-04T20:12:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, fünfzehnhundert Franken, nicht fünfzehnhundertzehn. Ähm, jetzt frage ich die Beratung.",
+   "stt": "nein 15 100 franken nicht 1510 ähm jetzt frage ich die beratung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie eine konkrete Abrechnung prüfen möchten oder sich unsicher sind, wie genau sich Franchise, Selbstbehalt und Spitalbeitrag bei Ihrer persönlichen Rechnung verteilen, ist der beste Weg die persönliche Beratung der CSS.\n\nSie erreichen die CSS unter der Telefonnummer **058 860 86 86** (Mo–Fr, 08:00–18:00 Uhr) oder über das Kundenportal **myCSS**.\n\nIch habe keinen Zugriff auf Ihre Versicherungsdaten und kann keine verbindliche Abrechnung erstellen. Die Beraterinnen und Berater können Ihre Police einsehen und Ihnen genau sagen, wie viel Sie bezahlen müssen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.04,
+   "t": "2026-12-04T20:13:01+00:00"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "conv_id": "P087-c02",
+ "persona_id": "P087",
+ "scenario": "Verwechslung von Prämie und Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:10:38+00:00",
+ "ended": "2026-12-04T19:11:33+00:00",
+ "labels": {
+  "szenario": "Marco verwechselt Prämie und Franchise.",
+  "edge_cases": [
+   "unterbrechung",
+   "zeitdruck"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Zunächst missverständlich, Franchise werde erst nach Überschreiten getragen; auf Nachfrage korrigiert."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:10:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich zahl Prämie jeden Monat, ist das auch Franchise?",
+   "stt": "äh, ich zahl prämie jeden monat, ist das auch franchise?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht dasselbe. Die Prämie ist die monatliche Gebühr für den Versicherungsschutz, die du bezahlst, egal ob du medizinische Leistungen in Anspruch nimmst oder nicht. Die Franchise ist ein Betrag, den du pro Jahr selbst trägst, sobald deine Gesundheitskosten die Franchise übersteigen. Erst dann zahlst du zusätzlich noch den Selbstbehalt (10 Prozent auf den Restbetrag).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.52,
+   "t": "2026-12-04T19:10:50+00:00",
+   "heard_text": "Nein, das ist nicht dasselbe. Die Prämie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, ich zahl die Franchise erst wenn sie überschritten ist?",
+   "stt": "moment, äh, ich zahl die franchise erst wenn sie überschritten ist?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:04+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, die Franchise ist ein fester Betrag pro Jahr, den du selbst trägst, sobald du medizinische Leistungen beziehst. Du zahlst sie nicht monatlich, sondern sie wird im Verlauf des Jahres bei deinen Rechnungen abgezogen. Erst wenn deine Kosten die Franchise erreichen, beteiligt sich die Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.83,
+   "t": "2026-12-04T19:11:12+00:00"
+  }
+ ]
+}

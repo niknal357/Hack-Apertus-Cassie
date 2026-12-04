@@ -1,0 +1,115 @@
+{
+ "conv_id": "P048-c02",
+ "persona_id": "P048",
+ "scenario": "Ich habe eine Rechnung, ähm, von dreihundert Franken. Meine Franchise ist 2500.",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:23+00:00",
+ "ended": "2026-12-04T19:11:28+00:00",
+ "labels": {
+  "szenario": "Nachtportier fragt nach Rechnung trotz bereits fast ausgeschöpfter Franchise.",
+  "edge_cases": [
+   "zahlen",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Bei 2400 bereits bezahlter Franchise und neuer gedeckter Rechnung von 300 behauptet Cassie wiederholt, alle 300 seien selbst zu zahlen; korrekt wären grundsätzlich 100 plus 10 Prozent von 200."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich habe eine Rechnung, ähm, von dreihundert Franken. Meine Franchise ist 2500.",
+   "stt": "ich habe eine rechnung ähm von dreihundert franken meine franchise ist 2500",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 300 und einer Franchise von CHF 2500 zahlst du diese Rechnung selbst, da der Betrag unter deiner Franchise liegt. Die Franchise ist im laufenden Jahr noch nicht erreicht. Für eine genaue Berechnung einer späteren Rechnung kannst du das Kostenbeteiligungs-Werkzeug nutzen, sobald die Franchise erreicht ist. Möchten Sie wissen, wie das Werkzeug funktioniert oder etwas anderes zur Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.46,
+   "t": "2026-12-04T19:08:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn ich schon 2400 bezahlt habe dieses Jahr, ist das auch so?",
+   "stt": "ähm wenn ich schon 2400 bezahlt habe dieses jahr ist das auch so",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:09:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Wenn du in diesem Jahr bereits CHF 2400 an deiner Franchise bezahlt hast und eine neue Rechnung CHF 300 beträgt, bleibt diese Rechnung vollumfänglich zu deinen Lasten. Du hast noch CHF 100 bis zur Erreichung der CHF 2500 Franchise übrig. Erst wenn deine kumulierten Kosten die Franchise übersteigen, übernimmt die Versicherung einen Anteil.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.59,
+   "t": "2026-12-04T19:09:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, ähm, warum alles? Es fehlen doch nur hundert bis 2500?",
+   "stt": "moment ähm warum alles es fehlen doch nur hundert bis 2500",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Weil die Franchise pro Kalenderjahr als Pauschale gilt. Du musst den vollen Betrag von CHF 2500 erst erreichen, bevor die Versicherung bei weiteren Kosten einen Anteil übernimmt. Die bereits bezahlten CHF 2400 zählen bereits dazu. Die verbleibenden CHF 100 musst du selbst tragen, bis die Franchise im laufenden Jahr vollständig ausgeschöpft ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.39,
+   "t": "2026-12-04T19:09:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, ähm, von der 300 Rechnung bleiben 200. Zahlt CSS davon etwas?",
+   "stt": "also ähm von der 300 rechnung bleiben 200. zahlt css davon etwas",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:10:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, bei dieser Rechnung zahlt die CSS nichts. Da der Rechnungsbetrag von CHF 300 unter deiner Franchise von CHF 2500 liegt, trägst du die gesamten CHF 300 selbst. Erst wenn deine medizinischen Kosten im laufenden Jahr die Franchise von CHF 2500 übersteigen, beteiligt sich die CSS an den darüberliegenden Kosten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.89,
+   "t": "2026-12-04T19:10:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das passt für mich nicht zusammen. Ähm, ich rufe die Beratung an.",
+   "stt": "das passt für mich nicht zusammen ähm ich rufe die beratung an",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Schritt. Die Beratung der CSS kann deine persönliche Situation genau prüfen und dir erklären, wie es bei deiner Police konkret aussieht. Ich habe keinen Zugriff auf deine persönlichen Daten oder Verträge. Ruf die Kundenberatung der CSS unter der Nummer an, die auf deiner Versicherungspolice steht, oder nutze das Kundenportal myCSS. Ich bin hier, wenn du Fragen zu allgemeinen Fakten hast.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.13,
+   "t": "2026-12-04T19:10:49+00:00"
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "conv_id": "P011-c07",
+ "persona_id": "P011",
+ "scenario": "Leistungsabrechnung mit Behandlung über Jahreswechsel verstehen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:23:11+00:00",
+ "ended": "2026-12-04T19:24:14+00:00",
+ "labels": {
+  "szenario": "Mara fragt, welchem Kalenderjahr Behandlungen auf einer Rechnung über den Jahreswechsel zugeordnet werden.",
+  "edge_cases": [
+   "nachfragen",
+   "unterbrechung",
+   "inline_pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Formuliert den alten Stand als abgezogen etwas missverständlich; die Jahreszuordnung wird ansonsten erklärt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:23:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich war im Dezember beim Arzt, die Rechnung kam erst im Januar. Welches Jahr zählt?",
+   "stt": "ähm ich war im dezember beim arzt die rechnung kam erst im januar welches jahr zählt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Franchise und den Selbstbehalt zählt das Datum der Behandlung, nicht das Datum der Rechnung. Eine Behandlung im Dezember zählt also zum alten Kalenderjahr, auch wenn die Rechnung erst im Januar eintrifft. Das ist in der Krankenversicherung so gesetzlich geregelt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.8,
+   "t": "2026-12-04T19:23:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah ähm, auch wenn ich sie erst im Februar bezahle?",
+   "stt": "ah ähm auch wenn ich sie erst im februar bezahle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das spielt keine Rolle. Für die Franchise und den Selbstbehalt zählt immer das Datum der medizinischen Leistung (Behandlung). Wann Sie die Rechnung bezahlen, beeinflusst die Zuordnung zum Jahr nicht. Das Jahr richtet sich nach dem Datum auf der Quittung oder dem Behandlungsbeleg.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.54,
+   "t": "2026-12-04T19:23:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm und wenn da zwei Termine stehen, einer im Dezember und einer im Januar?",
+   "stt": "ähm und wenn da zwei termine stehen einer im dezember und einer im januar",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für jeden Behandlungstermin wird einzeln geprüft. Ein Termin im Dezember zählt zum alten Jahr, ein Termin im Januar zum neuen Jahr. Die Franchise und der Selbstbehalt werden pro Kalenderjahr separat berechnet. Wenn Sie im Januar eine Behandlung hatten, wird die Franchise für dieses Jahr neu abgerechnet, unabhängig von der Dezember-Behandlung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.86,
+   "t": "2026-12-04T19:23:40+00:00",
+   "heard_text": "Für jeden Behandlungstermin wird einzeln geprüft. Ein Termin im Dezember",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also ähm [Pause 3 s] selbst wenn beides auf einem Blatt steht?",
+   "stt": "also ähm selbst wenn beides auf einem blatt steht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:45+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Dann zählt jeder Termin einzeln nach seinem Behandlungstag. Ein Termin im Dezember wird dem alten Jahr zugeordnet, ein Termin im Januar dem neuen Jahr. Die Franchise und der Selbstbehalt werden pro Kalenderjahr separat berechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.73,
+   "t": "2026-12-04T19:23:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich hatte letztes Jahr schon viel bezahlt. Verfällt das denn im Januar?",
+   "stt": "ähm ich hatte letztes jahr schon viel bezahlt verfällt das denn im januar",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das verfällt nicht. Franchise und Selbstbehalt gelten pro Kalenderjahr und werden nicht übertragen. Am 1. Januar beginnt für jedes Jahr ein neuer Zähler bei null. Was Sie im letzten Jahr bereits bezahlt haben, bleibt dort und wird nicht abgezogen. Für das neue Jahr zahlen Sie die Franchise und den Selbstbehalt neu auf Basis der Behandlungen in diesem Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.84,
+   "t": "2026-12-04T19:23:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, also für den Dezember zählt der alte Stand noch, auch wenn ich sie jetzt schicke?",
+   "stt": "hm also für den dezember zählt der alte stand noch auch wenn ich sie jetzt schicke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Für die Behandlung im Dezember gilt Ihr Franchise- und Selbstbehalt-Stand aus dem alten Jahr. Der neue Jahresstand beginnt erst am 1. Januar. Was Sie jetzt für diese Dezember-Behandlung bezahlen, wird also vom alten Stand abgezogen, nicht vom neuen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.47,
+   "t": "2026-12-04T19:24:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay ähm, ich prüfe die Daten auf der Abrechnung. Danke, auf Wiederhören.",
+   "stt": "okay ähm ich prüfe die daten auf der abrechnung danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Auf Wiederhören und bleiben Sie gesund!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.37,
+   "t": "2026-12-04T19:24:08+00:00"
+  }
+ ]
+}

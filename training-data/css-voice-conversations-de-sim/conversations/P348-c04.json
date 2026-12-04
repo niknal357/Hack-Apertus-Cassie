@@ -1,0 +1,151 @@
+{
+ "conv_id": "P348-c04",
+ "persona_id": "P348",
+ "scenario": "Deckung einer Behandlung im Urlaub",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:45:29+00:00",
+ "ended": "2026-12-04T21:46:18+00:00",
+ "labels": {
+  "szenario": "Luca fragt nach medizinischer Deckung und Rücktransport auf einer Italienreise.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "weinen"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt zunächst Auslandssystem und Geltung der europäischen Karte und behauptet pauschal Schweizer Kostenbeteiligung in Italien; empfiehlt voreilig Zusatzversicherung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:45:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich gehe nach Italien, wenn ich dort krank werde, bezahlt die Grundversicherung?",
+   "stt": "ähm ich gehe nach italien wenn ich dort krank werde bezahlt die grund versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:45:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für medizinische Notfälle im Ausland übernimmt die Grundversicherung Leistungen nach KVG, aber nur bis zur Höhe, die sie in der Schweiz bezahlen würde. Das bedeutet: Franchise und Selbstbehalt werden trotzdem fällig, und die Kosten sind oft höher. Für eine Reise nach Italien empfehle ich dringend eine zusätzliche Reiseversicherung für medizinische Kosten. Prüfen Sie die Details in Ihrer Police oder bei der CSS-Beratung. Für Notfälle im Ausland wählen Sie 144 (Schweiz) oder die örtliche Notrufnummer.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.05,
+   "t": "2026-12-04T21:45:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm nur Notfälle? Ich fahre zu meiner Schwester, sie hat Angst um mich seit der Scheidung.",
+   "stt": "ähm nur notfälle ich fahre zu meiner schwester sie hat angst um mich seit der scheidung",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:45:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einem Notfall im Ausland übernimmt die Grundversicherung Ihre medizinischen Kosten bis zur Höhe der schweizerischen Leistungen. Franchise und Selbstbehalt gelten jedoch weiterhin. Zudem können die Kosten im Ausland höher sein. Für die Reise empfehle ich eine zusätzliche Reiseversicherung für medizinische Behandlungen. Ihre Schwester ist nicht verpflichtet, Ihre Kosten zu übernehmen. Für Notfälle wählen Sie bitte die örtliche Notrufnummer oder kontaktieren Sie die Schweizer Notrufzentrale unter 144. Haben Sie noch Fragen zur Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.9,
+   "t": "2026-12-04T21:45:41+00:00",
+   "heard_text": "Bei einem Notfall im Ausland übernimmt die Grundversicherung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "[lacht] Meine Schwester muss zahlen? Das habe ich gar nicht gesagt! Äh, was ist mit der Karte?",
+   "stt": "meine schwester muss zahlen das habe ich gar nicht gesagt äh was ist mit der karte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:45:44+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Die Versicherungskarte (Krankenkassenkarte) allein löst keine Zahlungen aus. Sie dient als Nachweis gegenüber Leistungserbringern im Inland. Im Ausland muss die Karte zusammen mit einer Reiseversicherung oder einer Zusatzversicherung genutzt werden, sonst übernimmt die Grundversicherung nur einen Teil der Kosten nach Schweizer Standards. Für die Kostenbeteiligung (Franchise, Selbstbehalt) gilt das Gleiche wie in der Schweiz, egal wo Sie behandelt werden. Eine Zusatzversicherung kann zusätzliche Kosten übernehmen. Prüfen Sie Ihre Police oder fragen Sie die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.46,
+   "t": "2026-12-04T21:45:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber hinten steht europäische Krankenversicherungskarte! Ähm, gilt die nicht in Italien?",
+   "stt": "aber hinten steht europäische kranken versicherungskarte äh gilt die nicht in italien",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:45:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Europäische Krankenversicherungskarte (EKVK) gilt in Italien für Notfälle und notwendige Behandlungen, die nicht aufgeschoben werden können, und deckt Leistungen nach dem italienischen System ab. Das bedeutet: Sie erhalten medizinische Versorgung, aber die Kostenbeteiligung (Franchise, Selbstbehalt) wird trotzdem nach Schweizer Regeln berechnet, sobald die Franchise im laufenden Jahr noch nicht erreicht ist. Für nicht dringende Behandlungen oder zusätzliche Kosten empfiehlt sich eine private Reiseversicherung. Prüfen Sie Ihre Police oder kontaktieren Sie die CSS-Beratung für Details zu Ihrer Deckung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.24,
+   "t": "2026-12-04T21:45:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[weint] Madonna, ich will nur meine Schwester besuchen. Ähm muss ich jetzt eine Versicherung kaufen?",
+   "stt": "madonna ich will nur meine schwester besuchen äh muss ich jetzt eine versicherung kaufen",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T21:45:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für einen reinen Besuch bei Ihrer Schwester müssen Sie keine Zusatzversicherung abschliessen. Die Grundversicherung mit der Europäischen Krankenversicherungskarte deckt medizinisch notwendige Behandlungen im Notfall in Italien ab. Die Franchise und der Selbstbehalt werden wie in der Schweiz fällig, sobald Kosten entstehen. Für reine Vorsorge oder nicht dringende Behandlungen ist keine Zusatzversicherung nötig. Wenn Sie sich unsicher sind, was genau in Ihrer Police abgedeckt ist, fragen Sie die CSS-Beratung oder schauen Sie im Kundenportal myCSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.38,
+   "t": "2026-12-04T21:45:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, also ich nehme die Karte mit. Was ist mit Rücktransport, ist der drin?",
+   "stt": "ähm also ich nehme die karte mit was ist mit rück transport ist der drin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:46:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Rücktransport in die Schweiz ist in der obligatorischen Grundversicherung nicht automatisch enthalten. Die Grundversicherung übernimmt nur die medizinische Behandlung vor Ort nach den Regeln des jeweiligen Landes (inklusive Franchise und Selbstbehalt). Für den Rücktransport müssen Sie eine private Reiseversicherung abschliessen, die diesen Service explizit beinhaltet. Prüfen Sie Ihre aktuelle Police oder fragen Sie die CSS-Beratung, ob Sie eine entsprechende Zusatzversicherung abschliessen können.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.1,
+   "t": "2026-12-04T21:46:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh gut. Ich schaue erst, was ich schon habe. Grazie, und sorry fürs Schimpfen.",
+   "stt": "ah äh gut ich schaue erst was ich schon habe gras sie und sorry fürs schimpfen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:46:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, ich verstehe. Es ist völlig in Ordnung, wenn man verwirrt ist. Schauen Sie in Ihrer Police nach, was genau abgedeckt ist, und fragen Sie die CSS-Beratung, wenn etwas unklar bleibt. Ich wünsche Ihnen eine schöne und gesunde Reise zu Ihrer Schwester. Haben Sie noch weitere Fragen zur Grundversicherung oder zur Europäischen Krankenversicherungskarte?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.57,
+   "t": "2026-12-04T21:46:12+00:00"
+  }
+ ]
+}

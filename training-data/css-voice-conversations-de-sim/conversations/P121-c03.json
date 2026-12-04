@@ -1,0 +1,135 @@
+{
+ "conv_id": "P121-c03",
+ "persona_id": "P121",
+ "scenario": "Neue Brille nach Sehtest",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:45:08+00:00",
+ "ended": "2026-12-04T19:48:11+00:00",
+ "labels": {
+  "szenario": "Mutter widerspricht der Auskunft zu Brillen für ihr Kind.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Cassie verneint wiederholt den Beitrag für ärztlich verordnete Sehhilfen bei Kindern."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:45:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, meine neue Brille kostet 530 Franken. Wie viel zahlt die Grundversicherung?",
+   "stt": "also meine neue brille kostet 530 franken wie viel zahlt die grundversicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Brille gehört nicht zur Grundversicherung. Die Grundversicherung übernimmt Kosten für medizinisch notwendige Behandlungen und Medikamente nach KVG. Für Brillen gibt es keine Leistungen. Fragen Sie Ihre Versicherung oder den Optiker nach Möglichkeiten wie Zusatzversicherungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.42,
+   "t": "2026-12-04T19:45:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was? Äh [Pause 3 s] nicht einmal einen kleinen Beitrag?",
+   "stt": "was äh nicht einmal einen kleinen beitrag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die obligatorische Grundversicherung nach Krankenversicherungsgesetz (KVG) übernimmt keine Kosten für Brillen, Kontaktlinsen oder Sehtests. Auch keinen kleinen Beitrag. Wenn Sie eine Zusatzversicherung haben, prüfen Sie bitte die Police oder fragen Sie Ihre Versicherung direkt nach den Leistungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.02,
+   "t": "2026-12-04T19:45:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, e per i bambini? Meine Tochter braucht auch eine Brille.",
+   "stt": "äh per i bambini meine tochter braucht auch eine brille",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Kinder gilt dasselbe wie für Erwachsene: Die obligatorische Grundversicherung nach KVG übernimmt keine Kosten für Brillen, Kontaktlinsen oder Sehtests. Auch keinen Beitrag. Prüfen Sie Ihre Zusatzversicherung oder fragen Sie Ihre Versicherung direkt, ob Leistungen für Brillen bei Kindern eingeschlossen sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.95,
+   "t": "2026-12-04T19:46:13+00:00",
+   "heard_text": "Für Kinder gilt dasselbe wie für Erwachsene:",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber sie ist zwölf! Ähm, der Optiker sagte doch ein Beitrag pro Jahr?",
+   "stt": "aber sie ist zwölf äh der optiker sagte doch ein beitrag pro jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:44+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Der Optiker hat Sie möglicherweise über Zusatzversicherungen informiert. Die obligatorische Grundversicherung nach KVG übernimmt keine Kosten für Brillen oder Kontaktlinsen – weder für Erwachsene noch für Kinder. Ein jährlicher Beitrag der Grundversicherung existiert nicht. Prüfen Sie Ihre Zusatzversicherung oder fragen Sie direkt bei Ihrer Versicherung nach den Leistungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.58,
+   "t": "2026-12-04T19:46:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das kann doch nicht sein. Muss ich für meine Tochter ein Rezept vom Augenarzt haben?",
+   "stt": "ähm das kann doch nicht sein muss ich für meine tochter ein rezept vom augenarzt haben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ein Rezept vom Augenarzt ist für die Brille nicht zwingend nötig. Der Optiker darf Brillen auch ohne ärztliches Rezept anpassen und verkaufen. Für die Kostenübernahme durch die Grundversicherung (KVG) ist ein Rezept jedoch nicht relevant, da diese Leistungen nicht finanziert werden. Falls Sie eine Zusatzversicherung haben, prüfen Sie die Bedingungen dort.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.72,
+   "t": "2026-12-04T19:47:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich kläre das direkt ab. Das irritiert mich jetzt. Tschüss.",
+   "stt": "gut äh ich kläre das direkt ab das irritiert mich jetzt tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen! Wenn Sie Fragen zu Franchise, Selbstbehalt, Prämien oder anderen Themen der Grundversicherung haben, helfe ich gerne weiter. Kontaktieren Sie Ihre Versicherung direkt für Details zu Zusatzversicherungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.27,
+   "t": "2026-12-04T19:47:49+00:00"
+  }
+ ]
+}

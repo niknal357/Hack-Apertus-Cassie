@@ -1,0 +1,166 @@
+{
+ "conv_id": "P197-c08",
+ "persona_id": "P197",
+ "scenario": "Abrechnung und Behandlungsdatum",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:06:31+00:00",
+ "ended": "2026-12-04T20:12:22+00:00",
+ "labels": {
+  "szenario": "Zuordnung von Leistungen zum Kalenderjahr",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Nennt zunächst sowohl Ausstellungs- als auch Abgabedatum, präzisiert danach."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:06:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, ich habe im Dezember eine Behandlung gehabt und die Rechnung kommt im Januar. Welches Jahr zählt?",
+   "stt": "grüezi ich habe im dezember eine behandlung gehabt und die rechnung kommt im januar welches jahr zählt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:06:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Franchise und den Selbstbehalt zählt das Behandlungsdatum, nicht das Rechnungsdatum. Eine Behandlung im Dezember zählt also zum alten Kalenderjahr, auch wenn die Rechnung erst im Januar eintrifft.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.32,
+   "t": "2026-12-04T20:07:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah gut. Und ähm, wenn die Behandlung über beide Jahre läuft?",
+   "stt": "ah gut und ähm wenn die behandlung über beide jahre läuft",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Dann wird die Franchise pro Kalenderjahr berechnet. Das heisst: Die Kosten der Behandlung werden dem Jahr zugeordnet, in dem die Behandlung stattgefunden hat. Was im Dezember behandelt wurde, wird also im alten Jahr angerechnet, unabhängig vom Rechnungsdatum.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.57,
+   "t": "2026-12-04T20:07:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und der Termin im Januar gehört dann zum neuen Jahr, ja?",
+   "stt": "und der termin im januar gehört dann zum neuen jahr ja",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Ein Termin im Januar zählt zum neuen Kalenderjahr. Die Franchise und der Selbstbehalt werden jeweils pro Jahr getrennt berechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.59,
+   "t": "2026-12-04T20:08:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, merci. Ähm, zählt das auch bei Medikamenten nach dem Datum des Bezugs?",
+   "stt": "gut merci ähm zählt das auch bei medikamenten nach dem datum des bezugs",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, auch bei Medikamenten zählt das Ausstellungs- oder Abgabedatum für die Zuordnung zum Kalenderjahr. Die Franchise und der Selbstbehalt werden pro Jahr separat berechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.6,
+   "t": "2026-12-04T20:09:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, Ausstellungsdatum oder Abgabedatum? Das kann ja ein anderes Jahr sein.",
+   "stt": "hm ausstellungsdatum oder abgabedatum das kann ja ein anderes jahr sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:09:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Zuordnung zum Kalenderjahr zählt das Datum der Behandlung oder der Abgabe. Wenn ein Medikament im Dezember abgegeben wurde, zählt es zum alten Jahr, auch wenn die Rechnung erst im Januar ausgestellt wird.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.67,
+   "t": "2026-12-04T20:10:04+00:00",
+   "heard_text": "Für die Zuordnung zum Kalenderjahr zählt das Datum der Behandlung oder der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Okay, danke. Ähm, muss ich die Rechnung dann vor Jahresende einreichen?",
+   "stt": "okay danke ähm muss ich die rechnung dann vor jahresende einreichen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:10:45+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das Datum der Rechnung spielt für die Franchise und den Selbstbehalt keine Rolle. Entscheidend ist allein das Datum der Behandlung. Sie können die Rechnung also in Ruhe im Januar einreichen; sie wird korrekt dem Jahr zugeordnet, in dem die Leistung erfolgt ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.26,
+   "t": "2026-12-04T20:10:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, deductible heisst auf Deutsch Franchise, stimmt das?",
+   "stt": "okay ähm die daktibel heisst auf deutsch franchise stimmt das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das stimmt. Franchise ist der korrekte deutsche Begriff für den Betrag, den Sie pro Jahr selbst bezahlen müssen, bevor die Versicherung Leistungen übernimmt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.49,
+   "t": "2026-12-04T20:11:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Prima, danke. Dann schaue ich das Datum auf der Rechnung an. Auf Wiederhören.",
+   "stt": "prima danke dann schaue ich das datum auf der rechnung an auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören. Wenn Sie Fragen zu einer konkreten Abrechnung haben, nutzen Sie das Kundenportal myCSS oder kontaktieren Sie die CSS-Beratung. Ich wünsche Ihnen einen schönen Tag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.19,
+   "t": "2026-12-04T20:12:02+00:00"
+  }
+ ]
+}

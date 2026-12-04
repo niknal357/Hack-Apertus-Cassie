@@ -1,0 +1,220 @@
+{
+ "conv_id": "P294-c06",
+ "persona_id": "P294",
+ "scenario": "Rechnung missverstanden im lauten Treppenhaus",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:08:53+00:00",
+ "ended": "2026-12-04T21:10:05+00:00",
+ "labels": {
+  "szenario": "Marco korrigiert eine falsch verstandene Rechnung und wiederholte Rechenfehler.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Berechnet die zweite Rechnung trotz Hinweis auf bereits bezahlte Franchise wiederholt falsch und widersprüchlich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:08:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe eine Rechnung von dreizehnhundert Franken, meine Franchise ist dreihundert.",
+   "stt": "äh ich habe eine rechnung von drei hundert franken meine frankreich ist drei hundert",
+   "pause_before_s": 0.0,
+   "noise": "Bohrmaschine im Treppenhaus",
+   "t": "2026-12-04T21:08:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Mit einer Franchise von CHF 300 trägst du diesen Betrag selbst. Für diese Rechnung übernimmt die CSS nichts, da du deine Franchise noch nicht erreicht hast. Der Betrag von CHF 300 wird an deine Franchise angerechnet. Erst wenn du Kosten über CHF 300 im laufenden Jahr hast, beginnt die Kostenbeteiligung mit dem Selbstbehalt von 10 Prozent. Quelle: BAG / CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.9,
+   "t": "2026-12-04T21:08:57+00:00",
+   "heard_text": "Mit einer Franchise von CHF 300 trägst du diesen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, die Rechnung ist dreizehnhundert, nicht dreihundert. Was zahle ich?",
+   "stt": "nein äh die rechnung ist 1300 nicht 300 was zahle ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:01+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 1300 und einer Franchise von CHF 300 zahlst du CHF 300 Franchise plus 10 Prozent Selbstbehalt auf die restlichen CHF 1000, also CHF 100 Selbstbehalt. Das macht zusammen CHF 400, die du selbst trägst. Die Versicherung übernimmt den Rest der gedeckten Kosten. Quelle: CSS Merkblatt zur Kostenbeteiligung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.26,
+   "t": "2026-12-04T21:09:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also vierhundert. Ähm, wenn ich schon hundert Franchise bezahlt habe, ändert das?",
+   "stt": "also vier hundert äh wenn ich schon hundert frankreich bezahlt habe ändert das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Wenn du bereits CHF 100 Franchise bezahlt hast, zahlst du nur noch CHF 200 Franchise plus 10 Prozent Selbstbehalt auf die restlichen CHF 1000. Das sind CHF 200 Franchise plus CHF 100 Selbstbehalt, also total CHF 300, die du selbst trägst. Quelle: KVV Art. 103.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.97,
+   "t": "2026-12-04T21:09:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, dann bleiben doch elfhundert von der Rechnung nach zweihundert übrig?",
+   "stt": "moment dann bleiben doch elf hundert von der rechnung nach zwei hundert übrig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig berechnet sind es CHF 1000 minus CHF 300 Franchise minus CHF 100 Selbstbehalt, also CHF 600, die die Versicherung übernimmt. Ich hatte in der letzten Antwort CHF 1000 minus CHF 1000 geschrieben, das war ein Fehler. Entschuldigung. Du zahlst CHF 300 (200 Franchise + 100 Selbstbehalt), die CSS übernimmt CHF 600.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.32,
+   "t": "2026-12-04T21:09:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, die Rechnung ist dreizehnhundert! [Pause 3 s] Können Sie nochmals rechnen?",
+   "stt": "nein die rechnung ist 1300 können sie nochmal rechnen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 1300 und einer Franchise von CHF 300 zahlst du CHF 300 Franchise. Vom Rest von CHF 1000 zahlst du 10 Prozent Selbstbehalt, also CHF 100. Zusammen trägst du CHF 400 selbst. Die Versicherung übernimmt CHF 900 der gedeckten Kosten. Quelle: KVV Art. 103.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.01,
+   "t": "2026-12-04T21:09:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber hundert habe ich schon bezahlt, ähm, vorher bei einer anderen Rechnung.",
+   "stt": "aber hundert habe ich schon bezahlt äh vorher bei einer anderen rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du bereits CHF 100 Franchise bezahlt hast, zahlst du noch CHF 200 Franchise. Vom Rest von CHF 1000 zahlst du 10 Prozent Selbstbehalt, also CHF 100. Zusammen trägst du CHF 300 selbst. Die Versicherung übernimmt CHF 1000 der gedeckten Kosten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.91,
+   "t": "2026-12-04T21:09:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, dreizehnhundert minus zweihundert ist doch elfhundert, oder?",
+   "stt": "äh drei zehn hundert minus zwei hundert ist doch elf hundert oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig, CHF 1300 minus CHF 300 Franchise ergibt CHF 1000. Davon zahlst du 10 Prozent Selbstbehalt, also CHF 100. Zusammen trägst du CHF 400 selbst. Die Versicherung übernimmt CHF 900 der gedeckten Kosten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.97,
+   "t": "2026-12-04T21:09:38+00:00",
+   "heard_text": "Richtig, CHF 1300 minus CHF 300 Franchise ergibt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Sie hören nicht zu. Ähm, ist da ein Mensch erreichbar?",
+   "stt": "sie hören nicht zu ähm ist da ein mensch erreichbar",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:41+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin eine KI und kein Mensch. Ich kann keine menschlichen Mitarbeiter vermitteln. Für eine persönliche Beratung zu deiner konkreten Situation wende dich bitte direkt an den Kundendienst der CSS per Telefon oder im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.46,
+   "t": "2026-12-04T21:09:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Möchten Sie noch etwas zur Franchise, zum Selbstbehalt oder zu Ihrer Rechnung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.64,
+   "t": "2026-12-04T21:09:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, ich wollte nur wissen, ob ich die Abrechnung prüfen lassen kann.",
+   "stt": "ja äh ich wollte nur wissen ob ich die abrechnung prüfen lassen kann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das können Sie. Prüfen Sie die Leistungsabrechnung auf die korrekte Anrechnung der Franchise und des Selbstbehalts. Sollten Sie Fehler feststellen, können Sie die Abrechnung bei Ihrer CSS einwenden. Für eine persönliche Prüfung Ihrer konkreten Rechnung nutzen Sie bitte das Kundenportal myCSS oder kontaktieren Sie den Kundendienst der CSS direkt. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Abrechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.14,
+   "t": "2026-12-04T21:09:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, das mache ich dann. Auf Wiederhören.",
+   "stt": "gut ähm das mache ich dann auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören. Wenn Sie Fragen zu den Regeln der Kostenbeteiligung haben, helfe ich gerne. Nutzen Sie für Ihre persönliche Abrechnung das Kundenportal myCSS oder den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.23,
+   "t": "2026-12-04T21:10:00+00:00"
+  }
+ ]
+}

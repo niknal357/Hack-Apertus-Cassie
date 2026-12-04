@@ -1,0 +1,86 @@
+{
+ "conv_id": "P337-c03",
+ "persona_id": "P337",
+ "scenario": "Versicherung nur am Wochenende",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:31:15+00:00",
+ "ended": "2026-12-04T21:31:33+00:00",
+ "labels": {
+  "szenario": "Luca möchte seine Grundversicherung nur für Velofahrten am Wochenende.",
+  "edge_cases": [
+   "absurd",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Etwas pauschal zu allen Risiken; Unfallabdeckung hängt vom Einschluss ab."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:31:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, ich fahre nur am Wochenende riskant Velo. Kann ich mich nur dann versichern?",
+   "stt": "grüezi äh ich fahre nur am wochenende riskant velo kann ich mich nur dann versichern",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:31:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung bei der CSS und jeder anderen anerkannten Krankenkasse gilt das ganze Jahr, nicht nur am Wochenende. Du bist Tag und Nacht versichert. Das heisst: Wenn du unter der Woche stürzt, bist du ebenso abgesichert wie am Wochenende. Für die Kostenbeteiligung (Franchise und Selbstbehalt) gilt immer ein Kalenderjahr, egal wann du fährst. Möchten Sie wissen, wie die Kostenbeteiligung bei einer Behandlung funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.9,
+   "t": "2026-12-04T21:31:19+00:00",
+   "heard_text": "Grüezi. Die Grundversicherung bei der CSS und",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, aber wenn ich unter der Woche gar nicht aufs Velo steige, zahle ich trotzdem?",
+   "stt": "äh aber wenn ich unter der woche gar nicht aufs velo steige zahle ich trotzdem",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:31:23+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Krankenversicherung in der Schweiz ist ein Jahr für alle Risiken, die eintreten können. Du bist das ganze Jahr versichert, auch wenn du unter der Woche nicht fährst. Die Prämie und die Franchise gelten für das ganze Kalenderjahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.25,
+   "t": "2026-12-04T21:31:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, schade. Merci, tschüss.",
+   "stt": "okay schade merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:31:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Wiederhören. Wenn Sie später noch Fragen zur Franchise, zu Prämien oder zu Leistungen haben, sind wir für Sie da. Tschüss.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.82,
+   "t": "2026-12-04T21:31:33+00:00"
+  }
+ ]
+}

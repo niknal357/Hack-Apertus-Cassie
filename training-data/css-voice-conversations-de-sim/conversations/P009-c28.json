@@ -1,0 +1,66 @@
+{
+ "conv_id": "P009-c28",
+ "persona_id": "P009",
+ "scenario": "Mika fragt scherzhaft ob die Versicherung das gestohlene Velo ersetzt.",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:55:28+00:00",
+ "ended": "2026-12-04T21:55:49+00:00",
+ "labels": {
+  "szenario": "Mika fragt scherzhaft, ob ein gestohlenes Velo als Patient ersetzt wird.",
+  "edge_cases": [
+   "absurd"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Verweist auch auf Privathaftpflicht, die eigenen Velodiebstahl normalerweise nicht deckt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:55:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, mein Velo wurde geklaut. Zahlt meine Krankenkasse ein neues, wenn ich es als Patienten anmelde?",
+   "stt": "äh mein velo wurde geklaut zahlt meine krankenkasse ein neues wenn ich es als patienten anmelde",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:55:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, die Krankenkasse übernimmt kein neues Velo, auch nicht als Patient. Sie zahlt nur Leistungen der medizinischen Grundversicherung, wie Arztbesuche, Medikamente oder Spitalaufenthalte. Für ein gestohlenes Velo wenden Sie sich bitte an Ihre Hausratversicherung oder Ihre Privathaftpflichtversicherung. Haben Sie noch eine Frage zu Ihrer Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.62,
+   "t": "2026-12-04T21:55:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Haha, okay, mein armer Patient. Äh, Hausrat also. Danke, ciao.",
+   "stt": "haha okay mein armer patient äh hausrat also danke ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:55:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Falls Sie später Fragen zu Franchise, Prämien oder Kostenbeteiligung haben, bin ich für Sie da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.36,
+   "t": "2026-12-04T21:55:42+00:00"
+  }
+ ]
+}

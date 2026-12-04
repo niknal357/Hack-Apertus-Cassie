@@ -1,0 +1,185 @@
+{
+ "conv_id": "P068-c22",
+ "persona_id": "P068",
+ "scenario": "Prämienvergleich nach Umzug in andere Prämienregion",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:34:24+00:00",
+ "ended": "2026-12-04T22:35:29+00:00",
+ "labels": {
+  "szenario": "Samira fragt, welche Prämienregion nach einem Umzug für den Vergleich gilt und wann sie die Adresse meldet.",
+  "edge_cases": [
+   "pause",
+   "stille",
+   "unterbrechung",
+   "kind"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt pauschal, eine Umzugsprämie ändere erst im Januar; missversteht Frage zur Adressmeldung als Meldung von verschüttetem Saft."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:34:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wir ziehen bald um. Nehme ich alte Postleitzahl für Prämienvergleich oder neue?",
+   "stt": "äh wir ziehen bald um nehme ich alte postleitzahl für prämien vergleich oder neue",
+   "pause_before_s": 0.0,
+   "noise": "Kinder und Radio",
+   "t": "2026-12-04T22:34:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für den Prämienvergleich ist ausschliesslich Ihre aktuelle Wohnadresse massgebend, also die neue Postleitzahl. Prämien hängen vom Kanton und der Gemeinde ab. Nutzen Sie priminfo.admin.ch, dort geben Sie Ihre neue Adresse ein, um die korrekten Prämien zu sehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.15,
+   "t": "2026-12-04T22:34:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, wir wohnen noch bis Dezember hier. Ab wann gilt denn neue Prämie?",
+   "stt": "aber äh wir wohnen noch bis dezember hier ab wann gilt denn neue prämie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:34:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die neue Prämie gilt immer erst ab dem 1. Januar des Folgejahres. Für das aktuelle Jahr bleiben die bisherigen Prämien bestehen, auch wenn Sie im Dezember umziehen. Prüfen Sie die Prämien für das neue Jahr frühzeitig auf priminfo.admin.ch mit Ihrer neuen Adresse.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.69,
+   "t": "2026-12-04T22:34:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also egal wann Umzug, erst Januar? [Pause 2 s] Das klingt komisch.",
+   "stt": "also egal wann umzug erst januar das klingt komisch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:34:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist korrekt und gesetzlich so geregelt. Die Prämien werden pro Kalenderjahr berechnet. Ein Umzug im Dezember ändert nichts an der Prämie für das laufende Jahr, diese läuft bis zum 31. Dezember ab. Die neue Prämie startet erst am 1. Januar mit dem neuen Wohnort.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.67,
+   "t": "2026-12-04T22:34:43+00:00",
+   "heard_text": "Das ist korrekt und gesetzlich so geregelt. Die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh und wenn ich im März statt Dezember umziehe?",
+   "stt": "äh und wenn ich im märz statt dezember umziehe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:34:49+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Das ändert nichts. Die Prämie für die Grundversicherung richtet sich nach dem Wohnort am 1. Januar des Jahres. Ein Umzug im März führt erst ab dem 1. Januar des nächsten Jahres zu einer Änderung der Prämie. Für das laufende Jahr bleibt Ihre aktuelle Prämie gültig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.35,
+   "t": "2026-12-04T22:34:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, meine Freundin hat aber nach Umzug mitten im Jahr neuen Betrag bekommen.",
+   "stt": "äh meine freundin hat aber nach umzug mitten im jahr neuen betrag bekommen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:34:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ungewöhnlich. Ein Wechsel der Prämie mitten im Jahr ist nicht nach den gängigen Regeln der Grundversicherung vorgesehen. Prämien ändern sich nur per 1. Januar. Es könnte sich um eine Zusatzversicherung handeln, bei der andere Fristen gelten, oder um ein Missverständnis. Fragen Sie Ihre Versicherung direkt nach der Begründung für diesen Wechsel. Ich habe keinen Zugriff auf persönliche Policen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.49,
+   "t": "2026-12-04T22:34:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Franchise, den Prämien oder etwas anderem aus der Grundversicherung? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.86,
+   "t": "2026-12-04T22:35:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, Kind hat Saft verschüttet. Muss ich Adresse selber melden?",
+   "stt": "ja äh kind hat saft verschüttet muss ich adresse selber melden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Grundversicherung ist die Meldepflicht bei Umzug wichtig, aber nicht für alltägliche Dinge wie einen verschütteten Saft. Das ist kein meldepflichtiger Vorfall für die Krankenversicherung. Falls Sie Fragen zu Ihrer Versicherung haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.4,
+   "t": "2026-12-04T22:35:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, die neue Wohnadresse meine ich. Melde ich die bei CSS?",
+   "stt": "nein äh die neue wohnadresse meine ich melde ich die bei css",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie müssen der CSS Ihre neue Adresse melden. Das können Sie einfach im Kundenportal myCSS machen oder telefonisch über die Kundenberatung der CSS. Es reicht meist eine kurze Mitteilung mit Name, Versichertennummer und der neuen Adresse. Das ist wichtig für die Korrektheit Ihrer Policen und Abrechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.28,
+   "t": "2026-12-04T22:35:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich frage dort auch wegen dem Datum. Tschüss.",
+   "stt": "gut ähm ich frage dort auch wegen dem datum tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen! Wenn Sie Fragen zur Franchise, zum Selbstbehalt, zu Prämien oder zu anderen Themen der Grundversicherung haben, sind Sie jederzeit willkommen. Ich wünsche Ihnen einen guten Tag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.02,
+   "t": "2026-12-04T22:35:21+00:00"
+  }
+ ]
+}

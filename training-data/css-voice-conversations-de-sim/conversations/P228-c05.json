@@ -1,0 +1,179 @@
+{
+ "conv_id": "P228-c05",
+ "persona_id": "P228",
+ "scenario": "Zusatzversicherung und Gesundheitsfragen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:24:13+00:00",
+ "ended": "2026-12-04T20:27:49+00:00",
+ "labels": {
+  "szenario": "Baran fragt nach Gesundheitsfragen und dem Wechsel einer Zusatzversicherung.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Rät gleichzeitig zu kündigen und behauptet fälschlich, die Kündigung werde erst mit Annahme durch die neue Versicherung wirksam; auch widersprüchliche Aussagen zum Umfang der Gesundheitsfragen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:24:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm [Pause 3 s] ich überlege eine Zusatzversicherung. Muss ich da Gesundheitsfragen beantworten?",
+   "stt": "äh ich überlege eine zusatz versicherung muss ich da gesundheits fragen beantworten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:24:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, bei einer Zusatzversicherung müssen Sie in der Regel Gesundheitsfragen beantworten. Die Versicherung prüft Ihr Risiko anhand dieser Angaben. Die Fragen können nach Vorerkrankungen, Operationen oder laufenden Behandlungen fragen. Je nach Antworten kann die Aufnahme gewährt, eingeschränkt oder abgelehnt werden. Die CSS stellt Ihnen vor der Antragstellung einen Fragebogen zur Verfügung. Wenn Sie unsicher sind, sprechen Sie mit Ihrer CSS-Agentur oder nutzen Sie die persönliche Beratung. Ich habe keinen Zugriff auf Ihre medizinischen Daten und kann keine individuelle Einschätzung geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 17.14,
+   "t": "2026-12-04T20:24:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich hatte mal eine Behandlung. Muss ich auch alte Sachen angeben?",
+   "stt": "okay äh ich hatte mal eine behandlung muss ich auch alte sachen angeben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:24:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie müssen alle relevanten medizinischen Vorfälle angeben, egal wie lange sie zurückliegen. Das gilt für frühere Operationen, chronische Erkrankungen, psychische Behandlungen oder stationäre Spitalaufenthalte. Auch wenn Sie sich vollständig erholt haben, ist die Information wichtig für die Risikoeinschätzung der Versicherung. Verschweigen von Fakten kann später zu Leistungsverweigerungen oder Vertragsauflösungen führen. Die Versicherung prüft die Angaben sorgfältig. Wenn Sie unsicher sind, was genau zu erwähnen ist, fragen Sie direkt bei Ihrer CSS-Agentur nach oder nutzen Sie die persönliche Beratung. Ich habe keinen Zugriff auf Ihre medizinische Vorgeschichte.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.1,
+   "t": "2026-12-04T20:25:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, auch wenn der Fragebogen nur nach den letzten fünf Jahren fragt?",
+   "stt": "äh auch wenn der fragebogen nur nach den letzten fünf jahren fragt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Fragebogen fragt oft nur nach den letzten fünf Jahren, aber das bedeutet nicht, dass Sie ältere Vorfälle weglassen dürfen, wenn sie für die Einschätzung relevant sind. Wenn eine frühere Behandlung einen Einfluss auf die aktuelle Risikobeurteilung hat, muss sie angegeben werden. Die Versicherung kann auch weiter zurückliegende Daten einholen oder bei Unklarheiten nachfragen. Es ist Ihre Pflicht, korrekt und vollständig Auskunft zu geben. Falsche oder unvollständige Angaben können den Vertrag gefährden. Wenn Sie unsicher sind, ob ein alter Vorfall anzugeben ist, fragen Sie direkt bei Ihrer CSS-Agentur nach oder nutzen Sie die persönliche Beratung. Ich habe keinen Zugriff auf Ihre medizinischen Unterlagen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.89,
+   "t": "2026-12-04T20:25:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, das klingt komisch. Also soll ich den genauen Wortlaut prüfen und nachfragen?",
+   "stt": "hm das klingt komisch also soll ich den genauen wortlaut prüfen und nachfragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Prüfen Sie den genauen Wortlaut der Fragen im Antrag genau. Wenn Sie unsicher sind, ob ein früherer Vorfall relevant ist oder wie Sie etwas formulieren sollen, fragen Sie direkt bei Ihrer CSS-Agentur oder der Kundenberatung nach. Sie können auch ein Beratungsgespräch vereinbaren – das ist kostenlos und hilft, Fehler zu vermeiden. Ich habe keinen Zugriff auf Ihre medizinischen Daten und kann keine individuelle Auskunft geben. Bleiben Sie bei der Wahrheit und geben Sie nur das an, was gefragt wird.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.09,
+   "t": "2026-12-04T20:25:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, baba, bunu sonra konuşuruz. Kann eine Zusatzversicherung mich ablehnen?",
+   "stt": "okay äh baba buno sonna konus urus kann eine zusatz versicherung mich ablehnen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, eine Zusatzversicherung kann Sie ablehnen. Die Versicherungen bewerten Ihr individuelles Risiko. Wenn Sie Vorerkrankungen haben, die mit hohen Kosten verbunden sind, oder wenn Sie in den letzten Jahren häufig Leistungen bezogen haben, kann das zu einer Ablehnung oder zu einem Risikoausschluss führen. Auch Ihr Alter und Ihr Gesundheitszustand spielen eine Rolle. Es gibt keine Garantie auf Aufnahme. Wenn ein Antrag abgelehnt wird, erhalten Sie in der Regel eine schriftliche Begründung. Sie können sich dann bei anderen Versicherern erkundigen oder eine andere Versicherungsform prüfen. Für eine Einschätzung Ihrer persönlichen Situation wenden Sie sich an Ihre CSS-Agentur oder nutzen Sie die persönliche Beratung. Ich habe keinen Zugriff auf Ihre Daten und kann keine individuelle Prognose abgeben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.85,
+   "t": "2026-12-04T20:26:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ist das bei der Grundversicherung auch so, kann die mich ablehnen?",
+   "stt": "äh ist das bei der grund versicherung auch so kann die mich ablehnen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, die Grundversicherung nach KVG kann Sie nicht ablehnen. Jeder in der Schweiz wohnhafte Mensch hat das Recht auf Aufnahme bei einer Krankenkasse. Es gibt keine Gesundheitsfragen und keine Ablehnung aufgrund von Vorerkrankungen. Die Grundversicherung ist obligatorisch und muss Sie aufnehmen. Zusatzversicherungen hingegen sind freiwillig und unterliegen dem Versicherungsvertragsgesetz (VVG). Dort ist eine Risikoeinschätzung und damit eine mögliche Ablehnung erlaubt. Für Fragen zur Grundversicherung, Prämien oder Leistungen wenden Sie sich direkt an Ihre CSS-Agentur oder das Kundenportal myCSS. Ich habe keinen Zugriff auf Ihre persönlichen Versicherungsdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.59,
+   "t": "2026-12-04T20:26:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh kann ich die Zusatzversicherung bei einer anderen Kasse haben als die Grundversicherung?",
+   "stt": "und äh kann ich die zusatz versicherung bei einer anderen kasse haben als die grund versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist möglich und durchaus üblich. Sie können Ihre Zusatzversicherung bei einer anderen Krankenkasse abschliessen als Ihre Grundversicherung. Viele Personen wählen für die Grundversicherung die günstigste Kasse und für die Zusatzversicherung eine andere, die spezifisch bessere Leistungen oder günstigere Prämien für ihr Modell anbietet. Die Versicherungen sind voneinander unabhängig. Wechseln Sie die Zusatzversicherung, müssen Sie den Vertrag bei der bisherigen Kasse kündigen und bei der neuen Kasse neu beantragen. Achten Sie auf die Kündigungsfristen und die Wartezeiten für bestimmte Leistungen. Für eine genaue Planung Ihrer Prämien und Leistungen vergleichen Sie die Angebote auf priminfo.admin.ch oder lassen Sie sich von einer CSS-Agentur beraten. Ich habe keinen Zugriff auf Ihre persönlichen Versicherungsdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.0,
+   "t": "2026-12-04T20:26:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, muss ich vor einer Kündigung zuerst die neue Zusage abwarten?",
+   "stt": "okay äh muss ich vor einer kündigung zuerst die neue zusage abwarten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, Sie müssen nicht warten. Sie können den Wechsel der Zusatzversicherung jederzeit einleiten und bei einer neuen Kasse anmelden. Es gibt keine Sperrfristen oder Wartezeiten, die Sie zwingen würden, zuerst eine Aufnahmebestätigung zu erhalten. Sie können den Antrag stellen und gleichzeitig bei Ihrer aktuellen Kasse kündigen. Wichtig ist jedoch, dass Sie den Wechsel rechtzeitig vornehmen, damit keine Lücke entsteht. Prüfen Sie die Kündigungsfrist bei Ihrer aktuellen Kasse (oft drei Monate auf Ende eines Monats). Die neue Versicherung startet dann zum gewünschten Zeitpunkt. Für eine genaue Planung und um Doppelzahlungen zu vermeiden, besprechen Sie den Wechsel am besten mit Ihrer CSS-Agentur oder nutzen Sie die persönliche Beratung. Ich habe keinen Zugriff auf Ihre Vertragsdetails.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.09,
+   "t": "2026-12-04T20:27:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wenn die neue mich ablehnt, wäre ich nach der Kündigung doch ohne Zusatzversicherung?",
+   "stt": "äh wenn die neue mich ablehnt wäre ich nach der kündigung doch ohne zusatz versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Wenn Sie Ihre aktuelle Zusatzversicherung kündigen, bevor Sie eine neue Zusicherung haben, besteht zwischen den beiden Zeitpunkten kein Versicherungsschutz mehr. Die Kündigung wird erst wirksam, wenn die neue Versicherung den Vertrag angenommen und den Beginn bestätigt hat. Es entsteht eine Lücke, während der Sie nicht versichert sind. Deshalb ist es wichtig, dass Sie den neuen Antrag stellen, bevor Sie bei der alten Kasse kündigen, oder zumindest sicherstellen, dass die neue Versicherung den Beginn garantiert. Prüfen Sie die Aufnahmebedingungen genau. Wenn Sie unsicher sind, vereinbaren Sie ein Beratungsgespräch bei Ihrer CSS-Agentur oder mit der neuen Kasse. Ich habe keinen Zugriff auf Ihre persönlichen Daten und kann keine individuelle Garantie geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.57,
+   "t": "2026-12-04T20:27:36+00:00"
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "conv_id": "P039-c04",
+ "persona_id": "P039",
+ "scenario": "Prämie und Selbstbehalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:05+00:00",
+ "ended": "2026-12-04T19:11:53+00:00",
+ "labels": {
+  "szenario": "Koch fragt trotz Prämienzahlung nach dem Selbstbehalt und nach Kinderfranchisen.",
+  "edge_cases": [
+   "hintergrundlaerm",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Ungefragter Wechsel zum Du; Aussagen zur vollständigen Kostenübernahme sind pauschal."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich zahle jeden Monat Prämie. Warum muss ich noch Selbstbehalt zahlen?",
+   "stt": "äh, ich zahle jeden monat prämie. warum muss ich noch selbstbehalt zahlen?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die monatliche Prämie deckt die Grundversicherung ab, aber sie ist nicht für jede einzelne Behandlung gedacht. Franchise und Selbstbehalt sind deine persönliche Kostenbeteiligung pro Jahr: Du trägst zuerst einen fixen Betrag selbst (Franchise), dann 10 Prozent von den darüber liegenden Kosten (Selbstbehalt), bis ein Jahresmaximum erreicht ist. Das hält die Prämien für alle niedriger. Quelle: Bundesamt für Gesundheit (BAG).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.39,
+   "t": "2026-12-04T19:08:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, erst Franchise und dann zehn Prozent? Auch für Medikamente?",
+   "stt": "also äh, erst fronschiese und dann zehn prozent? auch für medikamente?",
+   "pause_before_s": 0.0,
+   "noise": "Dunstabzug",
+   "t": "2026-12-04T19:08:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau in dieser Reihenfolge. Zuerst zahlst du die Franchise pro Jahr komplett selbst. Erst danach kommt der Selbstbehalt von 10 Prozent auf den Restbetrag jeder Rechnung, bis du maximal CHF 700 (Erwachsene) oder CHF 350 (Kinder) erreicht hast. Das gilt auch für Medikamente der Grundversicherung. Quelle: BAG, KVV.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.95,
+   "t": "2026-12-04T19:09:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, bei meinem Kind ist das Maximum 350, richtig?",
+   "stt": "und äh, bei meinem kind ist das maximum 350, richtig?",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:09:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für Kinder bis 18 Jahre ist der jährliche Selbstbehalt auf maximal CHF 350 begrenzt. Erst wenn dieser Betrag erreicht ist, übernimmt die Grundversicherung die Kosten für medizinische Leistungen im Rest des Jahres vollständig. Quelle: Bundesamt für Gesundheit (BAG).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.45,
+   "t": "2026-12-04T19:09:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha. Und äh, ist die Franchise bei Kindern immer null?",
+   "stt": "aha. und äh, ist die franchise bei kindern immer null?",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, nicht immer null. Für Kinder bis 18 Jahre beträgt die ordentliche Franchise CHF 0, aber du kannst freiwillig eine höhere Wahlfranchise wählen, zum Beispiel CHF 100, 200, 300 oder 400 pro Jahr. Eine höhere Franchise senkt die Prämie, erhöht aber deinen Anteil an den Kosten, bis die Franchise erreicht ist. Quelle: BAG und CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.94,
+   "t": "2026-12-04T19:10:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich schaue nach, was für meine Tochter steht. Danke.",
+   "stt": "gut, äh, ich schaue nach, was für meine tochter steht. danke.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Schauen Sie auf Ihrer Police oder im Kundenportal myCSS nach, welche Franchise für Ihre Tochter aktuell gewählt ist. Wenn Sie unsicher sind oder die Prämien bei verschiedenen Franchisewerten vergleichen möchten, nutzen Sie priminfo.admin.ch. Ich bin hier, wenn Sie noch Fragen haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.25,
+   "t": "2026-12-04T19:10:55+00:00"
+  }
+ ]
+}

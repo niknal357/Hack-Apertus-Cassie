@@ -1,0 +1,151 @@
+{
+ "conv_id": "P194-c03",
+ "persona_id": "P194",
+ "scenario": "Familienfranchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:00:12+00:00",
+ "ended": "2026-12-04T20:07:23+00:00",
+ "labels": {
+  "szenario": "Der Kunde erkundigt sich nach den Franchisen und dem Selbstbehalt seines Kindes.",
+  "edge_cases": [
+   "stt_fachwort",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt falsch, Kinder zahlten keinen Selbstbehalt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:00:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, meine Kinder und ich, haben wir eine gemeinsame Franchise?",
+   "stt": "also meine kinder und ich haben wir eine gemeinsame frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:01:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine gemeinsame Franchise ist in der Schweiz nicht möglich. Jede versicherte Person muss eine eigene Franchise wählen. Für Ihre Kinder gelten andere, tiefere Franchisemöglichkeiten als für Erwachsene. Ich kann Ihnen gerne die genauen Stufen für Erwachsene und Kinder bei der CSS nennen oder erklären, wie Sie die Prämien bei verschiedenen Franchisewahlen vergleichen können.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.01,
+   "t": "2026-12-04T20:01:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, bitte die Stufen. Äh, mein Sohn ist neun.",
+   "stt": "ja bitte die stufen äh mein sohn ist neun",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Ihr Kind im Alter von neun Jahren bietet die CSS folgende Franchisemöglichkeiten an: CHF 0, CHF 100, CHF 200, CHF 300, CHF 400 oder CHF 600 pro Kalenderjahr. Je höher die Franchise, desto tiefer die Prämie, aber desto mehr tragen Sie selbst, wenn Ihr Sohn medizinische Leistungen benötigt. Für Erwachsene beträgt die ordentliche Franchise CHF 300, mit Wahlfranchisen bis CHF 2500. Prämien können Sie offiziell auf priminfo.admin.ch vergleichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 26.12,
+   "t": "2026-12-04T20:02:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, null Franchise beim Kind heisst, dass ich gar nichts zahle?",
+   "stt": "äh null frankreich beim kind heisst dass ich gar nichts zahle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:03:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Bei einer Franchise von CHF 0 für Ihr Kind zahlen Sie im Krankheitsfall weder Franchise noch Selbstbehalt für Leistungen der Grundversicherung. Die Prämie ist dafür etwas höher als bei einer höheren Franchise. Wenn Sie eine höhere Franchise wählen, sparen Sie monatlich an der Prämie, tragen aber im Krankheitsfall mehr Kosten selbst. Prämien und Franchisewirkung können Sie auf priminfo.admin.ch für Ihre Region und Ihre Versicherung vergleichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.54,
+   "t": "2026-12-04T20:03:20+00:00",
+   "heard_text": "Genau. Bei einer Franchise von CHF 0 für Ihr Kind",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Wirklich kein Selbstbehalt für Kinder? Meine Partnerin sagte zehn Prozent.",
+   "stt": "wirklich kein selbst behalten für kinder meine partnerin sagte zehn prozent",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:03:53+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das stimmt nicht für Kinder. Der Selbstbehalt von 10 Prozent gilt nur für Erwachsene. Für Kinder bis 18 Jahre gibt es keinen Selbstbehalt. Sie zahlen lediglich die Franchise, die Sie gewählt haben. Erst wenn die Franchise erreicht ist, übernimmt die Versicherung die Kosten der Grundversicherung vollständig. Haben Sie noch Fragen zu den Franchisestufen oder zum Prämienvergleich?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 28.48,
+   "t": "2026-12-04T20:04:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Meine Frau hat für das Kind zehn Prozent gezahlt. [Pause 3 s] Sind Sie sicher?",
+   "stt": "meine frau hat für das kind zehn prozent gezahlt sind sie sicher",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:05:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin mir sicher: Für Kinder bis 18 Jahre gilt in der Grundversicherung kein Selbstbehalt von 10 Prozent. Sie zahlen nur die gewählte Franchise. Falls Ihre Frau bereits etwas bezahlt hat, könnte es sich um eine andere Kostenbeteiligung handeln oder um eine private Zusatzversicherung, die ich nicht abklären kann. Ich empfehle Ihnen, die Leistungsabrechnung genau zu prüfen oder sich direkt bei Ihrer CSS-Kundenberatung zu erkundigen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 23.37,
+   "t": "2026-12-04T20:05:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm. Dann frage ich die Kundenberatung. Ähm, wo finde ich die Abrechnung?",
+   "stt": "hm dann frage ich die kundenberatung ähm wo finde ich die abrechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:06:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Leistungsabrechnungen finden Sie im Kundenportal myCSS oder werden Ihnen per Post zugestellt. Sie können auch die Kundenberatung der CSS anrufen unter der Nummer, die auf Ihrer Versicherungspolice steht. Falls Sie unsicher sind, ob eine Zahlung korrekt war, prüfen Sie auf der Abrechnung, ob dort Franchise und Spitalbeitrag separat ausgewiesen sind. Ich habe keinen Zugriff auf Ihre persönlichen Unterlagen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.14,
+   "t": "2026-12-04T20:06:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ich schaue nach. Ähm, danke und auf Wiederhören.",
+   "stt": "gut ich schaue nach ähm danke und auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:06:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Auf Wiederhören und viel Erfolg beim Nachschauen. Falls Sie später noch Fragen zu Prämien, Modellen oder allgemeinen Fakten haben, bin ich für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.44,
+   "t": "2026-12-04T20:07:01+00:00"
+  }
+ ]
+}

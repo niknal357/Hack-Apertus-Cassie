@@ -1,0 +1,278 @@
+{
+ "conv_id": "P022-c23",
+ "persona_id": "P022",
+ "scenario": "Grenzgänger zieht in die Schweiz und fragt nach Beginn und Anmeldung der Grundversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:07:46+00:00",
+ "ended": "2026-12-04T22:09:25+00:00",
+ "labels": {
+  "szenario": "Fragen zur Anmeldung nach Zuzug und Deckung einer Vorerkrankung.",
+  "edge_cases": [
+   "stt_fehler",
+   "laerm",
+   "stille",
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Wiederholt falsch behauptet, bei fristgerechter Anmeldung beginne Deckung und Prämie erst bei Anmeldung statt grundsätzlich mit Zuzug; widersprüchliche Aussagen zu Vorerkrankung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:07:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh mein Bruder zieht hierher, wann muss er Krankenversicherung machen?",
+   "stt": "äh mein bruder zieht hier her wann muss er kranken versicherung machen",
+   "pause_before_s": 0.0,
+   "noise": "Bohrer",
+   "t": "2026-12-04T22:07:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sobald er in der Schweiz wohnt oder arbeitet, muss er sich innerhalb von drei Monaten bei einer anerkannten Krankenversicherung anmelden. Er kann sofort loslegen, idealerweise vor dem ersten Arztbesuch. Für eine persönliche Beratung und die Wahl der richtigen Franchise wende er sich an die CSS oder prüfe priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.84,
+   "t": "2026-12-04T22:07:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh drei Monate ab Umzug? Er war vorher Grenzgänger in Deutschland.",
+   "stt": "äh drei monate ab um zug er war vorher grenzen gänger in deutschland",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:07:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig, er muss sich innerhalb von drei Monaten nach dem Zuzug in die Schweiz versichern. Da er vorher als Grenzgänger in Deutschland lebte, ist dies eine neue Anmeldung für die schweizerische Grundversicherung. Er sollte den Schritt zeitnah in Angriff nehmen, damit er bei Bedarf sofort versichert ist. Für Details zu Franchise und Prämien lohnt sich ein Blick auf priminfo.admin.ch oder ein Gespräch mit der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.94,
+   "t": "2026-12-04T22:08:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh wenn er erst nach zwei Monate unterschreibt, ab wann beginnt Deckung?",
+   "stt": "äh wenn er erst nach zwei monate unterschreibt ab wann beginnt die decke",
+   "pause_before_s": 0.0,
+   "noise": "Maschine",
+   "t": "2026-12-04T22:08:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Versicherungsdeckung beginnt im Normalfall ab dem Datum der Anmeldung, nicht erst am 1. Januar des neuen Jahres. Wenn er erst nach zwei Monaten unterschreibt, ist er ab diesem Anmeldedatum versichert. Die Franchise und der Selbstbehalt fangen dann sofort an zu laufen, sobald er Leistungen in Anspruch nimmt. Für die genaue Regelung und die Wahl der Franchise empfiehlt sich ein Blick auf die Police oder eine Beratung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.08,
+   "t": "2026-12-04T22:08:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh ich dachte rückwirkend ab Einreise, nicht erst Unterschrift?",
+   "stt": "aber äh ich dachte rück wirkend ab ein reise nicht erst unter schrift",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:08:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein häufiges Missverständnis. Die Versicherungsdeckung beginnt nicht rückwirkend auf das Datum der Einreise oder einer früheren Reise. Sie startet erst ab dem Tag, an dem die Anmeldung bei der Versicherung erfolgt und der Vertrag unterzeichnet ist. Leistungen vor diesem Datum werden in der Regel nicht übernommen. Für eine genaue Prüfung seiner Situation und die richtige Wahl der Franchise kann er sich gerne persönlich bei der CSS beraten lassen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.26,
+   "t": "2026-12-04T22:08:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:08:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ist alles klar oder haben Sie noch eine Frage zur Versicherung? Ich bin gerne für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.42,
+   "t": "2026-12-04T22:08:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh Kollege redet. Wenn Bruder krank in erste Monat, Rechnung bleibt ganz bei ihm?",
+   "stt": "ja äh kollege redet wenn bruder krank in erste mond rechnung bleibt ganz bei ihm",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:08:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist korrekt. Solange die Franchise im neuen Jahr noch nicht erreicht ist, musst du die Kosten bis zur Höhe der gewählten Franchise selbst tragen. Erst wenn die Franchise im laufenden Kalenderjahr überschritten ist, übernimmt die Versicherung ihren Anteil an den weiteren Kosten, abzüglich des Selbstbehalts. Die Reihenfolge ist immer: zuerst Franchise, dann Selbstbehalt. Für eine genaue Berechnung einer konkreten Rechnung kann ich das mit dem Tool machen, wenn Sie mir den Rechnungsbetrag und die gewählte Franchise nennen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.39,
+   "t": "2026-12-04T22:08:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein äh ich meine Arzt vor Anmeldung, nicht Franchise, verstehen Sie?",
+   "stt": "nein äh ich meine arzt vor an meldung nicht frankreich verstehen sie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:08:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Verstanden. Wenn er sich noch nicht angemeldet hat und vor der Anmeldung zum Arzt geht, übernimmt die Krankenversicherung die Kosten für diese Behandlung in der Regel nicht. Er muss die Rechnung dann selbst bezahlen. Sobald er die Anmeldung bei der Versicherung abgeschlossen hat, gilt die Versicherungsdeckung für zukünftige Leistungen. Für die Kosten vor der Anmeldung gibt es keine Rückerstattung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.74,
+   "t": "2026-12-04T22:08:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh und Prämie auch nur ab Anmeldung, nicht ab Umzug dann?",
+   "stt": "äh und premiere auch nur ab an meldung nicht ab um zug dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:08:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig. Die Prämie beginnt ebenfalls erst ab dem Datum der Anmeldung bei der Versicherung. Vor diesem Zeitpunkt fällt keine Prämie an und es besteht kein Versicherungsschutz. Sobald der Vertrag unterzeichnet ist, beginnt die Zahlungspflicht für die Prämie und die Kostenbeteiligung (Franchise, Selbstbehalt) läuft ab diesem Moment für zukünftige Behandlungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.82,
+   "t": "2026-12-04T22:08:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm. Äh muss CSS ihn annehmen auch wenn er schon Krankheit hat?",
+   "stt": "hm äh muss ces es ihn an nehmen auch wenn er schon krank heit hat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:08:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein. Die Krankenversicherung nach KVG ist keine Unfall- oder Krankheitsversicherung, die bereits bestehende Erkrankungen übernimmt. Sie deckt nur zukünftige Kosten ab, die nach der Anmeldung entstehen. Bereits bestehende Krankheiten oder Behandlungen vor dem Versicherungsbeginn werden nicht rückwirkend übernommen. Er muss die Kosten für eine bereits bestehende Krankheit selbst tragen, auch wenn er sich danach anmeldet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.9,
+   "t": "2026-12-04T22:08:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was? Äh wenn er Diabetes schon hat, darf er gar nicht Grundversicherung?",
+   "stt": "was äh wenn er diabetes schon hat darf er gar nicht grund versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:08:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein weit verbreitetes Missverständnis. Er darf die obligatorische Grundversicherung der Krankenversicherung KVG auf jeden Fall abschliessen. Es gibt keine Ausschlüsse wegen bereits bestehender Krankheiten wie Diabetes. Die Versicherung übernimmt ab dem Anmeldedatum die Kosten für die notwendige Behandlung dieser Krankheit (ärztliche Kontrollen, Medikamente, Therapien), abzüglich Franchise und Selbstbehalt. Ein bestehender Diabetes hindert ihn nicht am Abschluss der Grundversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.93,
+   "t": "2026-12-04T22:08:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh gut, aber vorher Sie sagen er muss Behandlung selber zahlen, das verwirrt.",
+   "stt": "äh gut aber vorher sie sagen er muss behandlung selber zahlen das verwirrt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:08:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist richtig. Die obligatorische Grundversicherung ist keine Versicherung, die bereits bestehende Krankheiten abdeckt. Wenn er sich erst nach der Diagnose oder nach Beginn der Behandlung anmeldet, werden die Kosten für die Behandlung vor der Anmeldung nicht erstattet. Er muss diese Rechnungen selbst bezahlen. Ab dem Datum seiner Anmeldung übernimmt die CSS dann die Kosten für die weitere Behandlung, aber nicht die Vergangenheit. Das ist ein Unterschied zu privaten Versicherungen, aber so ist es im KVG geregelt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.78,
+   "t": "2026-12-04T22:08:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh wer sagt uns sicher wann Anfang ist? Gemeinde oder Versicherung?",
+   "stt": "äh wer sagt uns sicher wann an fang ist gemeinde oder versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:09:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Versicherung selbst entscheidet über den genauen Beginn der Deckung. Sie legt das Datum fest, ab dem die Police gültig ist – in der Regel ab dem Datum der Anmeldung und der Vertragsunterzeichnung. Die Gemeinde spielt dabei keine Rolle für den Versicherungsbeginn. Die Versicherung teilt Ihnen das genaue Datum in der Police und den Bestätigungsschreiben mit. Falls Sie unsicher sind, fragen Sie direkt bei Ihrer CSS-Agentur oder im Kundenportal myCSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.97,
+   "t": "2026-12-04T22:09:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh seine Frau kommt einen Monat später, sie hat eigene Frist?",
+   "stt": "und äh seine frau kommt einen mond später sie hat eigene frisst",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:09:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Jede Person muss sich einzeln versichern. Auch seine Frau muss sich innerhalb von drei Monaten nach ihrem Zuzug in die Schweiz bei einer anerkannten Krankenversicherung anmelden. Ihr Versicherungsbeginn richtet sich nach ihrem Anmeldedatum, nicht nach dem von ihm. Sie kann sich unabhängig von ihm bei der CSS oder einer anderen Versicherung anmelden. Für beide gelten die gleichen Regeln: Keine Rückwirkung auf frühere Behandlungen, Franchise und Prämie beginnen erst ab dem jeweiligen Anmeldedatum.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.1,
+   "t": "2026-12-04T22:09:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh kann sie andere Kasse wählen oder müssen beide gleiche?",
+   "stt": "äh kann sie andere kasse wählen oder müssen beide gleiche",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:09:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Jede Person kann selbst entscheiden, bei welcher Krankenversicherung sie sich versichern lässt. Sie müssen nicht bei derselben Kasse sein. Er kann bei der CSS bleiben, sie kann sich für eine andere Versicherung entscheiden – oder umgekehrt. Es gibt keine Vorschrift, dass Ehepartner oder Familienmitglieder bei derselben Kasse versichert sein müssen. Jeder Vertrag wird individuell abgeschlossen und richtet sich nach der persönlichen Situation (Franchise, Prämie, Modell).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.19,
+   "t": "2026-12-04T22:09:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ich bin unsicher wegen Anfang, ich frage offizielle Stelle. Danke tschüss.",
+   "stt": "äh ich bin unsicher wegen an fang ich frage offizielle stelle danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:09:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Für offizielle, aktuelle und verbindliche Informationen besuchen Sie priminfo.admin.ch – das ist der offizielle Prämienrechner und Informationsportal des Bundesamts für Gesundheit. Oder Sie wenden sich direkt an Ihre CSS-Agentur vor Ort oder im Kundenportal myCSS. Ich wünsche Ihnen alles Gute und einen guten Abschluss. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.88,
+   "t": "2026-12-04T22:09:20+00:00"
+  }
+ ]
+}

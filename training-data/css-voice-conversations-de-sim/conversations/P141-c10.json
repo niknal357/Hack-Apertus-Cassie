@@ -1,0 +1,168 @@
+{
+ "conv_id": "P141-c10",
+ "persona_id": "P141",
+ "scenario": "Mara fragt aus Lyon, ob ein Physiotherapietermin zum Jahreswechsel für die alte oder neue Franchise zählt.",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:07:13+00:00",
+ "ended": "2026-12-04T20:10:33+00:00",
+ "labels": {
+  "szenario": "Mara klärt die Zuordnung einer Physiotherapierechnung über den Jahreswechsel und entdeckt einen Rechenfehler.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stt_fehler",
+   "unterbrechung",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Erst behauptet Cassie, auf der gesamten Rechnung falle kein Selbstbehalt an; danach rechnet sie 100 plus 8 falsch als 88 und korrigiert erst auf Nachfrage. Die Zuordnung nach Behandlungsdatum erklärt sie korrekt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:07:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm hallo, ich hab eine Physio im Dezember gehabt, die Rechnung kam erst im Januar.",
+   "stt": "ähm hallo ich hab eine füsio im dezember gehabt die rechnung kam erst im januar",
+   "pause_before_s": 0.0,
+   "noise": "Wind am Natel",
+   "t": "2026-12-04T20:07:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist kein Problem. Für die Franchise zählt das Datum der Behandlung, nicht das Rechnungsdatum. Der Dezember-Behandlungsbetrag wird also dem alten Jahr zugeordnet. Die Franchise beginnt jedes Jahr am 1. Januar wieder bei null. Haben Sie eine Frage zu Franchise, Selbstbehalt oder Spitalbeitrag, oder möchten Sie wissen, wie die Kostenbeteiligung bei einer Rechnung berechnet wird?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 23.66,
+   "t": "2026-12-04T20:07:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah okay, äh, und wenn ich sie erst im Februar einreiche, bleibt das trotzdem Dezember?",
+   "stt": "ah okay äh und wenn ich sie erst im februar einreiche bleibt das trotzdem dezember",
+   "pause_before_s": 1.2,
+   "noise": null,
+   "t": "2026-12-04T20:07:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das bleibt so. Das Kalenderjahr ist entscheidend. Die Franchise wird pro Kalenderjahr berechnet. Auch wenn die Rechnung erst im Februar bei der CSS eintrifft, wird der Dezember-Behandlungsbetrag dem Jahr zugeordnet, in dem Sie die Leistung in Anspruch genommen haben. Die Franchise beginnt am 1. Januar wieder bei null. Möchten Sie wissen, wie sich das konkret auf eine Rechnung auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 20.19,
+   "t": "2026-12-04T20:08:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, es waren hundertachtzig Franken, und die alte Franchise war zweitausendfünfhundert.",
+   "stt": "ja äh es waren hundert achtzig franken und die alte fran schiese war 2000 500",
+   "pause_before_s": 0.0,
+   "noise": "Bus fährt vorbei",
+   "t": "2026-12-04T20:08:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Um die Kostenbeteiligung korrekt zu berechnen, benötige ich den bereits bezahlten Teil der Franchise im laufenden Jahr. Haben Sie bereits andere Kosten in diesem Jahr selbst bezahlt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.12,
+   "t": "2026-12-04T20:08:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Im alten Jahr waren es, äh, zweitausendvierhundert Franken vor dieser Rechnung.",
+   "stt": "im alten jahr waren es äh 2000 400 franken vor dieser rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, verstanden. Für diese Rechnung von CHF 180 übernimmt die CSS erst etwas, wenn die Franchise überschritten ist. Da Ihre Franchise CHF 2'500 beträgt und Sie im alten Jahr bereits CHF 2'400 selbst bezahlt haben, bleibt für diese Rechnung noch eine Lücke von CHF 100 bis zur Franchise.\n\nSie müssen also noch CHF 100 selbst tragen. Der Selbstbehalt fällt hier nicht an, weil die Franchise noch nicht erreicht ist. Der Spitalbeitrag CHF 15 pro Tag gilt nur bei stationären Spitalaufenthalten.\n\nMöchten Sie wissen, wie sich das genau auf die Rechnung verteilt, oder haben Sie eine andere Frage zu Franchise und Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 24.25,
+   "t": "2026-12-04T20:08:49+00:00",
+   "heard_text": "Okay, verstanden. Für diese Rechnung von CHF 180 übernimmt die CSS erst etwas, wenn die Franchise überschritten ist. Da Ihre Franchise CHF 2'500 beträgt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, was passiert denn mit den übrigen achtzig Franken?",
+   "stt": "moment äh was passiert denn mit den übrigen achtzig franken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:53+00:00",
+   "interrupted_cassie_after_words": 24
+  },
+  {
+   "role": "cassie",
+   "text": "Die CHF 180 werden zuerst auf Ihre Franchise CHF 2'500 angerechnet. Da Sie bereits CHF 2'400 aus dem alten Jahr bezahlt haben, fehlen noch CHF 100, um die Franchise zu erreichen.\n\nVon den verbleibenden CHF 80 zahlen Sie den Selbstbehalt von 10 Prozent, also CHF 8. Den Rest von CHF 72 übernimmt die CSS.\n\nIhr Anteil an dieser Rechnung beträgt also CHF 88 (CHF 100 Franchise + CHF 8 Selbstbehalt).\n\nHinweis: Der Spitalbeitrag CHF 15 pro Tag fällt hier nicht an, da es sich um eine Physiotherapie handelt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 31.0,
+   "t": "2026-12-04T20:09:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä, äh, hundert plus acht ist doch hundertacht, nicht achtundachtzig?",
+   "stt": "hä äh hundert plus acht ist doch hundert acht nicht acht und achtzig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:09:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, ich habe mich verrechnet.\n\nDie CHF 180 werden auf die Franchise angerechnet. Da Sie bereits CHF 2'400 aus dem alten Jahr bezahlt haben, fehlen noch CHF 100, um die Franchise von CHF 2'500 zu erreichen.\n\nVon den verbleibenden CHF 80 zahlen Sie den Selbstbehalt von 10 Prozent, also CHF 8.\n\nIhr Anteil an dieser Rechnung beträgt also CHF 108 (CHF 100 Franchise + CHF 8 Selbstbehalt).\n\nEntschuldigung für den Fehler.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 28.85,
+   "t": "2026-12-04T20:10:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm [Pause 2 s] und die Sitzung im Januar zählt dann wieder zur neuen Franchise?",
+   "stt": "okay ähm und die sitzung im januar zählt dann wieder zur neuen fran schiese",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen und Verkehr",
+   "t": "2026-12-04T20:10:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Für die Franchise zählt das Datum der Behandlung.\n\nDie Physiotherapie-Sitzung im Januar wird auf die Franchise des neuen Jahres angerechnet, die am 1. Januar bei null beginnt.\n\nDie CHF 180 aus dem Dezember bleiben bei der Franchise des alten Jahres. Im neuen Jahr zahlen Sie die Franchise neu ab, beginnend bei CHF 0.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.37,
+   "t": "2026-12-04T20:10:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich kontrolliere die Abrechnung dann selber. Merci, tschüss.",
+   "stt": "gut äh ich kontrolliere die abrechnung dann selber merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:10:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Viel Erfolg bei der Kontrolle.\n\nFalls Sie später noch Fragen haben oder etwas unklar ist, sind Sie bei der CSS jederzeit willkommen. Einen schönen Tag noch.\n\nAuf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.85,
+   "t": "2026-12-04T20:10:26+00:00"
+  }
+ ]
+}

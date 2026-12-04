@@ -1,0 +1,237 @@
+{
+ "conv_id": "P117-c03",
+ "persona_id": "P117",
+ "scenario": "Velounfall im italienischen Urlaub",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:46:34+00:00",
+ "ended": "2026-12-04T19:51:56+00:00",
+ "labels": {
+  "szenario": "Velounfall in Italien und Meldung an UVG",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "stille",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet zunächst UVG sei für Auslandsunfall nicht zuständig, später korrigiert; Auslandsdeckung und Kostenbeteiligung unzuverlässig."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:46:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, sono caduto in bici. In Italien, zahlt die Versicherung das Spital?",
+   "stt": "ähm so eine kaduto in bitschi in italien zahlt die versicherung das spital",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Im Rahmen der obligatorischen Grundversicherung übernimmt die CSS die Kosten für stationäre Spitalbehandlungen in der Regel nach Abzug von Franchise und Selbstbehalt.\n\nEin Spitalbeitrag von CHF 15 pro Tag fällt zusätzlich an, den musst du selbst tragen. Kinder bis 18 Jahre sowie junge Erwachsene bis 25 Jahre in Ausbildung und Frauen für Leistungen bei Mutterschaft bezahlen keinen Spitalbeitrag.\n\nFür eine genaue Abrechnung benötige ich den Rechnungsbetrag und deine gewählte Franchise. Hast du diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.67,
+   "t": "2026-12-04T19:46:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, aber ich war in Italien, nicht im Schweizer Spital. Gilt das trotzdem?",
+   "stt": "äh aber ich war in italien nicht im schweizer spital gilt das trotzdem",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das gilt trotzdem. Die obligatorische Grundversicherung deckt medizinisch notwendige stationäre Behandlungen im Ausland, wenn sie dort erbracht werden und eine Notfallbehandlung vor Ort nicht möglich oder zumutbar war.\n\nAllerdings werden die Kostenbeteiligung (Franchise und Selbstbehalt) sowie der Spitalbeitrag wie in der Schweiz berechnet. Die Franchise und der Selbstbehalt werden pro Kalenderjahr verbraucht, unabhängig vom Land.\n\nFür eine konkrete Berechnung benötige ich den Rechnungsbetrag und deine gewählte Franchise. Hast du diese Zahlen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.22,
+   "t": "2026-12-04T19:47:26+00:00",
+   "heard_text": "Ja, das gilt trotzdem. Die obligatorische Grundversicherung deckt medizinisch",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Die Rechnung ist äh zwölfhundert Euro. Gilt die europäische Karte dort?",
+   "stt": "die rechnung ist äh 1200 euro gilt die europäische karte dort",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:58+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Die Europäische Krankenversicherungskarte (EKVK) gilt in den meisten EU-/EFTA-Ländern, aber sie ersetzt nicht die Franchise und den Selbstbehalt der Schweizer Grundversicherung.\n\nFür die Kostenbeteiligung in der Schweiz zählen trotzdem deine Franchise und der Selbstbehalt. Der Spitalbeitrag von CHF 15 pro Tag fällt ebenfalls an, ausser bei den genannten Ausnahmen.\n\nDie Versicherung übernimmt den Rest nach Abzug dieser Beträge. Für eine genaue Berechnung brauche ich den Rechnungsbetrag in CHF und deine gewählte Franchise. Hast du diese Zahlen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.73,
+   "t": "2026-12-04T19:48:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Möchten Sie die Franchise und den Selbstbehalt für Ihre Versicherung besprechen oder haben Sie eine Frage zur Abrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.29,
+   "t": "2026-12-04T19:48:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich suche den Beleg. Unfallversicherung über meinen Arbeitgeber gilt auch dort?",
+   "stt": "ja äh ich suche den beleg unfallversicherung über meinen arbeitgeber gilt auch dort",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Unfallversicherung über deinen Arbeitgeber (obligatorische UVG-Versicherung) gilt primär für Unfälle und Berufskrankheiten während der Arbeit oder auf dem Arbeitsweg.\n\nFür medizinische Leistungen im Ausland (wie in Italien) ist die UVG-Versicherung jedoch nicht zuständig. Sie deckt keine Krankheiten oder Behandlungen ab, die nicht unfallbedingt sind.\n\nFür solche Fälle kommt deine obligatorische Krankenversicherung (Grundversicherung) zum Zug, inklusive Franchise, Selbstbehalt und Spitalbeitrag.\n\nFalls du unsicher bist, welche Versicherung für welche Behandlung aufkommt, kann dir die CSS gerne im persönlichen Gespräch weiterhelfen. Möchten Sie die Franchise Ihrer Krankenversicherung besprechen oder haben Sie eine Frage zur Abrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.05,
+   "t": "2026-12-04T19:48:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach so? Äh, sogar wenn ich Vollzeit angestellt bin und im Urlaub stürze?",
+   "stt": "ach so äh sogar wenn ich vollzeit angestellt bin und im urlaub stürze",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auch im Urlaub gilt: Die Unfallversicherung über deinen Arbeitgeber (UVG) kommt nur für Unfälle auf. Wenn du im Urlaub erkrankst oder eine medizinische Behandlung brauchst, die nicht unfallbedingt ist, ist die obligatorische Krankenversicherung zuständig.\n\nFür die Kostenbeteiligung zählen dann trotzdem deine Franchise, der Selbstbehalt von 10 Prozent und der Spitalbeitrag von CHF 15 pro Tag (sofern du nicht von einer Ausnahme profitierst).\n\nWenn du im Urlaub stürzt und dich dabei verletzt (Unfall), muss der Arzt auf der Rechnung einen unfallbedingten Befund dokumentieren. Dann prüft die UVG-Versicherung, ob sie Leistungen erbringt.\n\nFür eine konkrete Abrechnung brauche ich den Rechnungsbetrag in CHF und deine gewählte Franchise. Hast du diese Zahlen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.85,
+   "t": "2026-12-04T19:49:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, also UVG soll prüfen. Ähm, muss ich den Beleg meinem Chef schicken?",
+   "stt": "aha also uvg soll prüfen ähm muss ich den beleg meinem chef schicken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Unfallversicherung (UVG) musst du den Beleg in der Regel nicht direkt deinem Chef schicken.\n\nWenn du dich im Urlaub verletzten hast, solltest du den Unfall sofort deiner Arbeitgeberin melden. Sie leitet die Meldung an die zuständige Unfallversicherung weiter.\n\nDer Arzttermin und die Rechnung müssen nicht zwingend zuerst über den Chef laufen. Du gehst zum Arzt, lässt dich behandeln und erhältst eine Rechnung. Diese Rechnung reicht du entweder direkt bei deiner Krankenversicherung ein (für Krankheitskosten) oder du meldest den Unfall deiner Arbeitgeberin, damit sie die Unfallversicherung informiert (für unfallbedingte Kosten).\n\nWichtig: Bei einem Unfall musst du den Vorfall und die Verletzung nachweisen können. Bewahre die Unterlagen gut auf.\n\nHast du noch Fragen zur Kostenbeteiligung bei deiner Krankenversicherung (Franchise, Selbstbehalt)?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.37,
+   "t": "2026-12-04T19:49:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und brauche ich für den Beleg eine Übersetzung aus dem Italienischen?",
+   "stt": "ähm und brauche ich für den beleg eine übersetzung aus dem italienischen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Abrechnung bei deiner obligatorischen Krankenversicherung (Grundversicherung) brauchst du in der Regel keine Übersetzung des italienischen Arztbelegs.\n\nDie Rechnung muss jedoch folgende Angaben enthalten, damit die Versicherung sie prüfen kann:\n- Dein Name und Geburtsdatum\n- Datum der Behandlung\n- Art der Leistung (z. B. Arztbesuch, Medikamente, Spital)\n- Rechnungsbetrag\n- Unterschrift oder Stempel des Leistungserbringers\n\nFalls die Rechnung nur auf Italienisch ist, reicht das meist aus. Die CSS kann die Rechnung einsehen.\n\nFür die Unfallversicherung (UVG) über deinen Arbeitgeber ist eine Übersetzung manchmal hilfreich, falls der Befund oder die Unfallursache unklar sind. Dein Arbeitgeber oder die Unfallversicherung kann dir dazu Auskunft geben.\n\nHast du noch Fragen zur Franchise oder zum Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.89,
+   "t": "2026-12-04T19:49:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm [Pause 3 s] und wenn ich nur einen Kassenzettel hab, reicht das?",
+   "stt": "ähm und wenn ich nur einen kassen zettel hab reicht das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ein Kassenbeleg allein reicht in der Regel nicht aus für eine korrekte Abrechnung mit deiner Krankenversicherung (Grundversicherung).\n\nFür die Kostenbeteiligung (Franchise, Selbstbehalt) benötigt die Versicherung eine detaillierte Rechnung mit:\n- Deinem Namen und Geburtsdatum\n- Datum und Art der Leistung\n- Rechnungsbetrag\n- Unterschrift oder Stempel der Praxis/des Spitals\n\nEin kurzer Kassenbeleg zeigt oft nur den bezahlten Betrag, aber nicht die medizinische Leistung im Detail. Ohne diese Angaben kann die Versicherung nicht prüfen, wie viel auf deine Franchise und deinen Selbstbehalt angerechnet wird.\n\nBitte besorge dir eine detaillierte Rechnung vom Leistungserbringer. Diese kannst du dann bei deiner CSS einreichen.\n\nMöchtest du wissen, wie die Kostenbeteiligung bei einer konkreten Rechnung berechnet wird, sobald du den Betrag und deine Franchise kennst?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.42,
+   "t": "2026-12-04T19:50:25+00:00",
+   "heard_text": "Ein Kassenbeleg allein reicht in der Regel nicht aus für",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, die Unfallnummer hab ich noch nicht. Wo bekomme ich die?",
+   "stt": "nein äh die unfall nummer habe ich noch nicht wo bekomme ich die",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:44+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Unfallversicherung (UVG) bekommst du die Unfallnummer erst nach der Meldung des Unfalls bei deiner Arbeitgeberin oder direkt bei der zuständigen Unfallversicherung.\n\nHier sind die nächsten Schritte:\n1.  **Unfall melden:** Informiere deine Arbeitgeberin so schnell wie möglich über den Unfall. Sie ist verpflichtet, den Vorfall der Unfallversicherung zu melden.\n2.  **Versicherer kontaktieren:** Deine Arbeitgeberin nennt dir den Namen der Unfallversicherung oder du findest ihn auf deinem Lohnausweis (oft unter \"UVG-Versicherer\").\n3.  **Unfallnummer:** Die Nummer wird dir nach der Meldung vom Versicherer mitgeteilt oder auf den Formularen stehen, die sie dir zuschicken.\n\nBis dahin bewahre alle Unterlagen auf (Arztbericht, Rechnung, Fotos vom Unfallort, Zeugenaussagen).\n\nMöchtest du wissen, wie die Kostenbeteiligung bei deiner Krankenversicherung (Franchise, Selbstbehalt) funktioniert, falls keine Unfallversicherung aufkommt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.96,
+   "t": "2026-12-04T19:50:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, wenn ich den Unfall erst nächste Woche melde, ist alles verloren?",
+   "stt": "okay ähm wenn ich den unfall erst nächste woche melde ist alles verloren",
+   "pause_before_s": 0.0,
+   "noise": "Radio und Stimmen im Hintergrund",
+   "t": "2026-12-04T19:51:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, es ist nicht verloren, aber je später du meldest, desto schwieriger wird es, den genauen Sachverhalt zu rekonstruieren.\n\nFür die Unfallversicherung (UVG) gilt zwar kein strikter Fristenlauf wie bei der Krankenversicherung, aber es empfiehlt sich, den Unfall **unverzüglich** zu melden.\n\nSpätestens bei der ersten Behandlung oder wenn du merkst, dass Kosten anfallen, solltest du handeln. Wichtig ist, dass du den Unfallhergang glaubhaft schildern und belegen kannst (Zeugen, Fotos, Arztbericht).\n\nWenn du die Meldung erst nächste Woche machst, musst du dich darauf einstellen, dass der Versicherer genau prüft, ob der Vorfall wirklich ein Unfall war und ob die Verletzung unfallbedingt ist.\n\nHast du noch Fragen zur Kostenbeteiligung bei deiner Krankenversicherung (Franchise, Selbstbehalt), falls die Unfallversicherung nicht aufkommt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.67,
+   "t": "2026-12-04T19:51:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, äh, ich spreche mit meinem Chef. Merci.",
+   "stt": "nein danke äh ich spreche mit meinem chef merci",
+   "pause_before_s": 0.0,
+   "noise": "Radio und Stimmen im Hintergrund",
+   "t": "2026-12-04T19:51:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Sprechen Sie mit Ihrem Chef – er kann den Unfall melden und die weiteren Schritte einleiten.\n\nFalls Sie später noch Fragen zur Krankenversicherung (Franchise, Selbstbehalt) haben, bin ich für Sie da. Einen schönen Tag noch!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.22,
+   "t": "2026-12-04T19:51:40+00:00"
+  }
+ ]
+}

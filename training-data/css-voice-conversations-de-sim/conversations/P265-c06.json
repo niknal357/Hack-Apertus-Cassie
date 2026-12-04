@@ -1,0 +1,201 @@
+{
+ "conv_id": "P265-c06",
+ "persona_id": "P265",
+ "scenario": "Hausarztmodell, Verspätung und Roboterscherz",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:50:56+00:00",
+ "ended": "2026-12-04T20:52:28+00:00",
+ "labels": {
+  "szenario": "Lena sucht nach den Regeln für einen Arztwechsel im Hausarztmodell und scherzt über Cassies Antworten.",
+  "edge_cases": [
+   "absurd",
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Ignoriert das Hausarztmodell und behauptet mehrfach uneingeschränkte freie Arztwahl und keine Meldepflicht; schildert Folgen spekulativ."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:50:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin umgezogen und mein Hausarzt ist jetzt weit weg. Wie wechsel ich den im Modell?",
+   "stt": "ähm ich bin umgezogen und mein hausarzt ist jetzt weit weg wie wechsle ich den im modell",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie können Ihren Hausarzt jederzeit wechseln. Es gibt keine Fristen oder Einschränkungen durch die CSS. Melden Sie den Wechsel einfach Ihrem neuen Arzt und informieren Sie gegebenenfalls Ihre Apotheke. Für Ihre Versicherungspolice und administrative Änderungen nutzen Sie am besten das Kundenportal myCSS oder kontaktieren Sie die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.04,
+   "t": "2026-12-04T20:50:58+00:00",
+   "heard_text": "Sie können Ihren Hausarzt jederzeit wechseln. Es gibt keine Fristen oder Einschränkungen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Auch wenn ich dieses Hausarztmodell habe? Ähm, muss die Praxis nicht auf einer Liste sein?",
+   "stt": "auch wenn ich dieses hausarzt modell habe ähm muss die praxis nicht auf einer liste sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:51:05+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Für die Grundversicherung gibt es keine Liste mit zugelassenen Praxen. Sie können jede Ärztin oder jeden Arzt frei wählen, die oder der eine Zulassung zur Tätigkeit zu Lasten der Grundversicherung hat.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.22,
+   "t": "2026-12-04T20:51:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das klingt, äh, als würden Sie das Modell ignorieren. [Pause 3 s] Muss ich den Wechsel melden?",
+   "stt": "das klingt äh als würden sie das modell ignorieren muss ich den wechsel melden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:51:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das Modell ignoriert man nicht. Aber: Sie müssen den Wechsel nicht bei der CSS melden. Die Krankenversicherung weiss nicht, bei wem Sie in Behandlung sind. Sie melden den Wechsel nur, wenn Sie sich für das Hausarztmodell entscheiden oder dieses wechseln wollen. Für den Wechsel der Person selbst ist keine Meldung nötig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.69,
+   "t": "2026-12-04T20:51:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Mensch, äh, wo steht denn das? In Deutschland konnte ich den Arzt auch wechseln, aber hier ist es doch ein Rabattmodell.",
+   "stt": "mensch äh wo steht denn das in deutschland konnte ich den arzt auch wechseln aber hier ist es doch ein rabattmodell",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:51:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "In der Schweiz ist das anders als in Deutschland. Bei uns ist der Wechsel jederzeit und ohne Meldung möglich. Das Hausarztmodell ist ein Rabattmodell, aber es bindet Sie nicht an eine Person. Sie wählen den Arzt frei. Es ist kein Vertrag, den man kündigen muss. Wenn Sie Fragen zu den Prämienrabatten haben oder vergleichen möchten, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.74,
+   "t": "2026-12-04T20:51:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sind Sie ein Roboter oder ein Orakel? [lacht] Ähm, wo finde ich meine Vertragsbedingungen?",
+   "stt": "sind sie ein roboter oder ein orakel ähm wo finde ich meine vertragsbedingungen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:51:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin eine KI, kein Roboter und kein Orakel. Ich habe keinen Zugriff auf persönliche Daten oder Verträge.\n\nIhre Vertragsbedingungen finden Sie in Ihrer Police oder in den allgemeinen Versicherungsbedingungen (AVB) der CSS. Diese liegen meist im Kundenportal myCSS oder wurden Ihnen bei Vertragsabschluss ausgehändigt. Für eine Einsicht in Ihre persönlichen Unterlagen wenden Sie sich bitte direkt an den Kundendienst der CSS oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.73,
+   "t": "2026-12-04T20:51:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:51:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da. Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt oder zu den Versicherungsbedingungen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.6,
+   "t": "2026-12-04T20:51:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, sorry, Kind an der Tür. Ist die erste Anlaufstelle immer dieser Hausarzt?",
+   "stt": "ja äh sorry kind an der tür ist die erste anlaufstelle immer dieser hausarzt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:51:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Kinder gilt in der Schweiz nicht automatisch, dass der Hausarzt die erste Anlaufstelle ist. Es ist eine Wahlfreiheit der Eltern.\n\nSie können jede Ärztin oder jeden Arzt frei wählen, die oder der eine Zulassung zur Tätigkeit zu Lasten der Grundversicherung hat. Bei akuten Notfällen gehen Sie direkt in die Notfallstation eines Spitals oder rufen Sie die 144.\n\nFür eine persönliche Empfehlung für Ihr Kind oder Fragen zu Leistungen bei Mutterschaft und Kindern wenden Sie sich am besten an Ihren Kinderarzt oder die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.55,
+   "t": "2026-12-04T20:51:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich rede von mir. Äh, bei Spezialisten muss ich erst meinen Hausarzt fragen?",
+   "stt": "nein ich rede von mir äh bei spezialisten muss ich erst meinen hausarzt fragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:51:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist ein weit verbreiteter Irrtum. Sie müssen nicht zwingend zuerst Ihren Hausarzt konsultieren, um zu einem Spezialisten überwiesen zu werden.\n\nFür die Grundversicherung gilt die freie Arztwahl. Sie können direkt eine Fachärztin oder einen Facharzt aufsuchen. Die Überweisung durch den Hausarzt ist oft eine organisatorische Vereinbarung zwischen den Ärzten oder eine Empfehlung, aber rechtlich nicht vorgeschrieben.\n\nEs gibt Ausnahmen: Für gewisse Leistungen (wie zum Beispiel gewisse stationäre Behandlungen oder bestimmte Therapien) kann eine Überweisung notwendig sein, damit die Kosten von der Grundversicherung gedeckt werden. Das hängt aber von der konkreten Leistung ab, nicht davon, ob Sie zuerst einen Hausarzt besucht haben.\n\nFür Ihre persönliche Situation und um sicherzugehen, welche Schritte nötig sind, empfehle ich Ihnen eine Beratung bei Ihrer CSS oder im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.92,
+   "t": "2026-12-04T20:52:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, mein Modell steht ausdrücklich auf meiner Karte. Was passiert, wenn ich die Regeln verletze?",
+   "stt": "also äh mein modell steht ausdrücklich auf meiner karte was passiert wenn ich die regeln verletze",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:52:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Einblick in Ihre Police oder Ihre Vertragsunterlagen. Daher kann ich nicht sagen, was genau in Ihrem spezifischen Modell «ausdrücklich» steht.\n\nAllgemein gilt aber: Wenn Sie gegen die Bedingungen eines Versicherungsmodells verstossen (zum Beispiel eine Leistung in Anspruch nehmen, die nur über den Hausarzt abgerechnet wird, ohne diesen zu konsultieren), kann dies Konsequenzen haben.\n\nTypische Folgen können sein:\n- Die Kostenbeteiligung wird nicht nach den vereinbarten Rabatten berechnet (höhere Franchise und Selbstbehalt).\n- Die Leistung wird nicht übernommen und Sie müssen den vollen Betrag selbst bezahlen.\n- In Extremfällen kann die Versicherung den Vertrag kündigen.\n\nDa ich keine persönlichen Daten habe, kann ich das für Sie nicht prüfen. Für eine verbindliche Auskunft schauen Sie bitte in Ihre Police oder kontaktieren Sie direkt die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.67,
+   "t": "2026-12-04T20:52:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Na super, jetzt bin ich noch unsicherer. Ich ruf die CSS an. Tschüss.",
+   "stt": "na super jetzt bin ich noch unsicherer ich rufe die css an tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:52:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es tut mir leid, dass ich Ihnen nicht weiterhelfen konnte. Das ist verständlich, wenn die Informationen verwirrend sind.\n\nWenn Sie anrufen möchten, die Nummer der CSS lautet: 058 860 10 10 (Mo–Fr, 08:00–18:00 Uhr).\n\nIch bin hier, wenn Sie später noch Fragen haben. Tschüss.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.36,
+   "t": "2026-12-04T20:52:28+00:00"
+  }
+ ]
+}

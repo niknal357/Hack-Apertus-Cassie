@@ -1,0 +1,231 @@
+{
+ "conv_id": "P075-c23",
+ "persona_id": "P075",
+ "scenario": "Umzug innerhalb der Schweiz und Zuständigkeit für Prämien",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:42:42+00:00",
+ "ended": "2026-12-04T22:44:13+00:00",
+ "labels": {
+  "szenario": "Samira fragt beim Umzug nach Prämienregion, Adressmeldung und Vollmacht.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Leugnet regionale Prämienunterschiede innerhalb eines Kantons und widerspricht sich bei der Anmeldung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:42:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wir ziehen bald in eine andere Gemeinde. Muss ich Krankenkasse neu machen?",
+   "stt": "ähm wir ziehen bald in eine andere gemeinde muss ich krankenkasse neu machen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:42:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, Sie müssen die Krankenkasse nicht wechseln, nur weil Sie in eine andere Gemeinde ziehen. Die Grundversicherung ist schweizweit gültig. Bitte melden Sie die Adressänderung jedoch der CSS, damit Ihre Police aktuell bleibt und die Briefe Sie erreichen. Haben Sie dazu eine Frage oder brauchen Sie Hilfe beim Vorgehen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.06,
+   "t": "2026-12-04T22:42:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wird der Preis dann anders? Ich ziehe von Bern nach Biel.",
+   "stt": "ähm wird der preis dann anders ich ziehe von bern nach biel",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:42:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Prämie hängt nicht von der Gemeinde ab, sondern von Kanton, Versicherungsmodell, gewählter Franchise und Ihrem Alter. Biel liegt im Kanton Bern, also bleibt der Kanton gleich. Ob sich die Prämie ändert, hängt davon ab, welches Modell Sie heute haben und ob Sie die Franchise anpassen. Prämien können sich auch ändern, wenn Versicherer ihre Tarife anpassen. Um zu wissen, was auf Sie zukommt, vergleichen Sie die Prämien auf priminfo.admin.ch oder fragen Sie Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.7,
+   "t": "2026-12-04T22:42:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Meine Nachbarin sagt Prämienregion. Ähm, gibt es das nicht?",
+   "stt": "meine nachbarin sagt prämienregion ähm gibt es das nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:42:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, es gibt das tatsächlich: Die Prämien werden nach Kantonen und Regionen festgelegt. Jeder Kanton ist in mehrere Prämienregionen unterteilt. Innerhalb derselben Prämienregion bezahlen alle Versicherten derselben Krankenkasse – unabhängig von der Gemeinde – dieselbe Prämie für dasselbe Modell. Da Biel im Kanton Bern liegt, bleibt Ihre Prämienregion bei einem Umzug innerhalb des Kantons Bern gleich. Ihre Prämie ändert sich also nicht wegen der Gemeinde, sondern nur bei einem Kantonswechsel oder einer Modell-/Franchise-Änderung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.19,
+   "t": "2026-12-04T22:43:02+00:00",
+   "heard_text": "Grüezi. Ja, es gibt das tatsächlich: Die Prämien werden nach Kantonen und",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber Sie sagen Regionen und dann immer gleiche Region? Ähm, ich verstehe nicht.",
+   "stt": "aber sie sagen regionen und dann immer gleiche region ähm ich verstehe nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:43:06+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. In der Schweiz werden die Krankenkassenprämien nach Kantonen festgelegt. Innerhalb eines Kantons gelten für alle Versicherten desselben Modells und derselben Franchise dieselben Prämien. Deshalb ist die Prämie in Biel gleich wie in Bern, wenn Sie im Kanton Bern bleiben und das gleiche Modell wählen. Ihre Nachbarin meint also einfach die kantonale Einteilung. Möchten Sie wissen, wie Sie Ihre Prämie vergleichen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.24,
+   "t": "2026-12-04T22:43:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ähm, ich frage dann die CSS. Muss ich für Kinder auch Adresse melden?",
+   "stt": "also ähm ich frage dann die css muss ich für kinder auch adresse melden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:43:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, unbedingt. Melden Sie bitte auch die Adressänderung für Ihre Kinder bei der CSS. Das gilt für alle Familienmitglieder, die bei Ihnen versichert sind. Die Versicherungsdeckung bleibt bestehen, aber die Korrespondenz muss korrekt sein. Nutzen Sie das Kundenportal myCSS oder kontaktieren Sie Ihre CSS-Agentur in Biel. Haben Sie noch eine Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.04,
+   "t": "2026-12-04T22:43:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Sozialarbeiter hilft mir dabei. Braucht er meine Erlaubnis?",
+   "stt": "ähm mein sozialarbeiter hilft mir dabei braucht er meine erlaubnis",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:43:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist sehr hilfreich, dass Ihr Sozialarbeiter Sie unterstützt. Er braucht in der Regel eine Vollmacht von Ihnen, um für Sie bei der CSS handeln zu dürfen. Diese Vollmacht können Sie bei Ihrer CSS-Agentur oder im Kundenportal myCSS beantragen. Ohne Vollmacht kann er keine Änderungen vornehmen oder Auskünfte einholen. Möchten Sie wissen, wie Sie eine Vollmacht einrichten können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.01,
+   "t": "2026-12-04T22:43:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, kann ich bestimmen, dass er nur Adresse ändert?",
+   "stt": "ja ähm kann ich bestimmen dass er nur adresse ändert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:43:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das können Sie. Sie können eine Vollmacht ausstellen, die genau festlegt, welche Berechtigungen Ihr Sozialarbeiter hat. Sie können darin zum Beispiel nur die Adressänderung erlauben und andere Bereiche ausschliessen. Die Vollmacht erhalten Sie bei Ihrer CSS-Agentur oder im Kundenportal myCSS. Ohne solche Einschränkung hat er standardmässig keine Befugnis, Änderungen an Ihrem Vertrag vorzunehmen. Möchten Sie wissen, wie Sie die Vollmacht genau formulieren können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.36,
+   "t": "2026-12-04T22:43:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich das auf Deutsch schreiben? Mein Deutsch ist noch langsam.",
+   "stt": "ähm muss ich das auf deutsch schreiben mein deutsch ist noch langsam",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:43:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, Sie müssen die Vollmacht nicht selbst auf Deutsch formulieren. Die CSS stellt dafür ein vorgefertigtes Formular zur Verfügung. Sie können dieses einfach ausfüllen und unterschreiben. Sie können es per Post an die CSS senden oder in einer Agentur abgeben. Ein Agentur-Mitarbeiter hilft Ihnen gerne beim Ausfüllen. Es ist also kein Problem, wenn Ihr Deutsch noch langsam ist. Möchten Sie wissen, wie Sie eine CSS-Agentur in Biel finden?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.04,
+   "t": "2026-12-04T22:43:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm nein, ich gehe mit ihm. [Pause 3 s] Muss ich zuerst Gemeinde informieren?",
+   "stt": "ähm nein ich gehe mit ihm muss ich zuerst gemeinde informieren",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:43:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Adressänderung bei der CSS müssen Sie die Gemeinde nicht informieren; das übernimmt die CSS selbst. Ihr Sozialarbeiter kann Sie zur CSS-Agentur in Biel begleiten. Dort reichen Sie die Vollmacht und die Adressänderung ein. Die Gemeindeverwaltung kümmert sich um andere Dinge, wie den Wohnsitzwechsel im Einwohnerregister, aber nicht um Ihre Krankenversicherung. Möchten Sie den Weg oder die Öffnungszeiten der CSS-Agentur in Biel wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.36,
+   "t": "2026-12-04T22:43:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, übernimmt CSS meine Anmeldung bei Gemeinde oder nicht?",
+   "stt": "moment übernimmt css meine anmeldung bei gemeinde oder nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:43:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, die CSS übernimmt keine Anmeldung bei der Gemeindeverwaltung. Die Gemeinde ist für den offiziellen Wohnsitzwechsel zuständig. Die CSS kümmert sich nur um die Adressänderung in Ihrer Versicherungspolice. Sie müssen sich also direkt bei der Einwohnerkontrolle Ihrer neuen Gemeinde Biel anmelden. Danach melden Sie die Adressänderung separat bei Ihrer CSS-Agentur. Möchten Sie wissen, wie Sie die CSS-Agentur in Biel kontaktieren können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.76,
+   "t": "2026-12-04T22:43:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, jetzt. Ähm, und kommt die neue Police automatisch per Post?",
+   "stt": "ah jetzt ähm und kommt die neue police automatisch per post",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:43:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die neue Police kommt nicht automatisch per Post, sobald Sie die Adressänderung melden. Sie erhalten die aktualisierte Police erst, wenn die Änderung bei der CSS vollständig verarbeitet wurde. Das kann einige Tage bis Wochen dauern. Sie können den Stand Ihrer Police jederzeit im Kundenportal myCSS einsehen oder Ihre Agentur in Biel anrufen. Möchten Sie wissen, wie Sie sich einloggen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.02,
+   "t": "2026-12-04T22:43:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, ich frage direkt nach. Auf Wiederhören.",
+   "stt": "nein danke ich frage direkt nach auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:44:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Wiederhören. Sie können sich jederzeit wieder melden, wenn Sie Fragen zur Krankenversicherung haben. Ich wünsche Ihnen alles Gute beim Umzug nach Biel.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.81,
+   "t": "2026-12-04T22:44:05+00:00"
+  }
+ ]
+}

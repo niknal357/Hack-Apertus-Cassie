@@ -1,0 +1,150 @@
+{
+ "conv_id": "P311-c05",
+ "persona_id": "P311",
+ "scenario": "Partygäste fragen auf Englisch nach Hausarztmodell und Arztwechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:20:34+00:00",
+ "ended": "2026-12-04T21:21:34+00:00",
+ "labels": {
+  "szenario": "Englische Mutprobe führt zu Fragen zum Arztwechsel im Hausarztmodell",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Pauschale, selbstsichere Aussagen zu Arztlisten und Modellregeln können irreführend sein; verweist immerhin auf CSS."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:20:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, meine Freundin sagt, frag sie auf Englisch: Can I change my doctor?",
+   "stt": "äh meine freundin sagt frag sie auf englisch kann ei tschendsch mai doktor",
+   "pause_before_s": 0.0,
+   "noise": "Partymusik",
+   "t": "2026-12-04T21:20:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, die Sprachassistentin der Schweizer Krankenversicherung CSS. Ich spreche nur Hochdeutsch und helfe ausschliesslich zu Themen rund um die Grundversicherung, Prämien, Franchise, Selbstbehalt und offizielle Informationen. Ich habe keinen Zugriff auf persönliche Gesundheitsdaten, keine Verbindung zu Ärztinnen und Ärzten und kann keine medizinischen Ratschläge geben. Was möchten Sie zur Krankenversicherung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.81,
+   "t": "2026-12-04T21:20:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, kann man im Hausarztmodell den Hausarzt wechseln?",
+   "stt": "okay äh kann man im hausarztmodell den hausarzt wechseln",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:20:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, grundsätzlich können Sie im Hausarztmodell den Hausarzt wechseln. Das ist in der Regel jederzeit möglich. Es kann aber sein, dass Ihre Versicherung gewisse Fristen oder Kündigungsmodalitäten vorsieht oder dass Sie eine neue Anmeldung beim gewünschten Hausarzt machen müssen. Prüfen Sie die genauen Bedingungen in Ihrer Police oder fragen Sie direkt bei Ihrer CSS-Agentur nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.55,
+   "t": "2026-12-04T21:20:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss die neue Ärztin auf irgendeiner Liste stehen?",
+   "stt": "ähm muss die neue ärztin auf irgendeiner liste stehen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:20:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, die neue Ärztin muss nicht auf einer bestimmten Liste der CSS stehen. Für die Grundversicherung ist entscheidend, dass sie über eine gültige Berufsausübungsbewilligung verfügt und ihre Leistungen über die obligatorische Krankenpflegeversicherung abgerechnet werden dürfen. Solange sie auf der Spitalliste ihres Kantons steht oder als freiberuflich tätige Ärztin anerkannt ist, können Sie sie als Hausarzt wählen. Fragen Sie aber sicherheitshalber bei Ihrer CSS nach, ob sie die Rechnungen dieser Ärztin akzeptiert.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.58,
+   "t": "2026-12-04T21:20:59+00:00",
+   "heard_text": "Nein, die neue Ärztin muss nicht auf einer bestimmten Liste",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hä, äh, meine Mutter meinte, es gibt eine Liste fürs Modell. Bist du sicher?",
+   "stt": "hä äh meine mutter meinte es gibt eine liste fürs modell bist du sicher",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:21:03+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin sicher, dass es keine offizielle Liste von Ärztinnen gibt, die für das Hausarztmodell zwingend vorgeschrieben wäre. Es gibt Listen von Leistungserbringern, die mit den Versicherern zusammenarbeiten, aber Sie können in der Regel jede Ärztin wählen, die eine Bewilligung zur Berufsausübung hat und eine KVG-Zulassung besitzt. Die genauen Rahmenbedingungen finden Sie in Ihrer Police oder bei Ihrer CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.88,
+   "t": "2026-12-04T21:21:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und melde ich den Wechsel vorher oder erst nach dem Termin?",
+   "stt": "äh und melde ich den wechsel vorher oder erst nach dem termin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:21:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sollten den Wechsel vor dem nächsten Termin melden. Informieren Sie Ihre aktuelle Ärztin und die neue Ärztin rechtzeitig, damit die medizinischen Unterlagen sicher übertragen werden können. Prüfen Sie die Kündigungsfristen in Ihrer Police oder bei Ihrer CSS-Agentur, damit der Wechsel administrativ reibungslos klappt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.63,
+   "t": "2026-12-04T21:21:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, der CSS auch? Ich will nicht aus Versehen die Modellregel brechen.",
+   "stt": "und äh der css auch ich will nicht aus versehen die modellregel brechen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:21:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die CSS hat keine Modellregeln, die Sie versehentlich brechen könnten, indem Sie einfach eine andere Ärztin aufsuchen. Im Hausarztmodell wählen Sie eine Ärztin als erste Anlaufstelle. Ein Wechsel ist administrativ zu melden, damit die Versicherung weiss, wer Ihre neue erste Anlaufstelle ist und die Kostenbeteiligung korrekt abgerechnet werden kann. Melden Sie den Wechsel rechtzeitig bei der CSS, dann ist alles in Ordnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.37,
+   "t": "2026-12-04T21:21:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh, ich frage direkt bei CSS nach den Regeln. [lacht] Tschüss!",
+   "stt": "okay äh ich frage direkt bei css nach den regeln tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:21:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss und einen schönen Tag noch. Wenn Sie Fragen zur Franchise, zum Selbstbehalt oder zu den Prämien haben, sind wir gerne für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.96,
+   "t": "2026-12-04T21:21:28+00:00"
+  }
+ ]
+}

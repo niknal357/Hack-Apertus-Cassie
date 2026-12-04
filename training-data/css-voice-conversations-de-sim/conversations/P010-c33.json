@@ -1,0 +1,166 @@
+{
+ "conv_id": "P010-c33",
+ "persona_id": "P010",
+ "scenario": "Jonas fragt nach Kosten eines ambulanten Labortests und Rechnungsweg",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:18:59+00:00",
+ "ended": "2026-12-04T23:20:04+00:00",
+ "labels": {
+  "szenario": "Jonas fragt nach der Kostenbeteiligung und Abrechnung einer ärztlich veranlassten Blutuntersuchung.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet mehrfach fälschlich, Laborleistungen zählten nicht zur Franchise und vor Erreichen seien nur zehn Prozent zu zahlen; verwechselt Kostenvoranschlag mit Kostengutsprache."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:18:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Ärztin will eine Blutuntersuchung machen. Muss ich das Labor extra bezahlen?",
+   "stt": "ähm meine ärztin will eine blut unter suchung machen muss ich das labor extra bezahlen",
+   "pause_before_s": 0.0,
+   "noise": "Geschirrklappern",
+   "t": "2026-12-04T23:19:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für Laboruntersuchungen im Rahmen der Grundversicherung musst du meistens einen Selbstbehalt bezahlen. Die Franchise wird nur bei ärztlichen oder zahnärztlichen Behandlungen angerechnet, nicht bei Laboranalysen. Der Selbstbehalt beträgt 10 Prozent der Kosten, die über der Franchise liegen, maximal CHF 700 pro Jahr für Erwachsene. Wenn deine Franchise im laufenden Jahr bereits erreicht ist, zahlst du nur noch den 10-Prozent-Selbstbehalt.\n\nDie genaue Höhe hängt von deiner gewählten Franchise und deinen bisherigen Kosten dieses Jahres ab. Für eine konkrete Berechnung brauche ich den Rechnungsbetrag der Blutuntersuchung und deine aktuelle Franchise. Hast du diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.73,
+   "t": "2026-12-04T23:19:10+00:00",
+   "heard_text": "Ja, für Laboruntersuchungen im Rahmen der Grundversicherung musst du meistens einen Selbstbehalt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, ähm, zählt Labor jetzt zur Franchise oder nicht? Das war widersprüchlich.",
+   "stt": "moment ähm zählt labor jetzt zur fran schiese oder nicht das war wider sprüchlich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:15+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Labor zählt nicht zur Franchise. Du bezahlst dafür den Selbstbehalt von 10 Prozent auf den Betrag, der über deiner Franchise liegt. Der Spitalbeitrag von 15 Franken pro Tag fällt hier nicht an. Welche Franchise du gewählt hast, bestimmt nur, wie viel du selbst zahlst, bevor die Versicherung ihren Anteil übernimmt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.32,
+   "t": "2026-12-04T23:19:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, also selbst wenn ich noch nichts bezahlt habe, nur zehn Prozent für das Labor?",
+   "stt": "ähm also selbst wenn ich noch nichts bezahlt habe nur zehn pro zent für das labor",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Solange du deine Franchise im laufenden Jahr noch nicht erreicht hast, bezahlst du für Laborleistungen den Selbstbehalt von 10 Prozent. Erst wenn du deine Franchise bereits voll ausgeschöpft hast, übernimmt die Versicherung den vollen Anteil der Laborrechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.54,
+   "t": "2026-12-04T23:19:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, wo könnte ich das nachlesen? Ich will nicht überrascht werden von einer Rechnung.",
+   "stt": "hm wo könnte ich das nach lesen ich will nicht überrascht werden von einer rechn ung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die genauen Regeln findest du auf priminfo.admin.ch (dem offiziellen Prämienrechner des Bundesamts für Gesundheit) und in deiner Versicherungspolice. Dort steht auch, wie die Kostenbeteiligung Franchise, Selbstbehalt und Spitalbeitrag genau berechnet wird. Für deine persönliche Situation hilft zudem das Kundenportal myCSS oder eine Beratung deiner CSS-Agentur in deiner Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.13,
+   "t": "2026-12-04T23:19:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, bekomme ich die Laborrechnung direkt oder schickt das Labor sie an die Kasse?",
+   "stt": "ähm bekomme ich die labor rechnung direkt oder schickt das labor sie an die tasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das hängt vom System ab. In der Grundversicherung gilt meistens das System Tiers garant: Die Arztpraxis oder das Labor schickt dir die Rechnung direkt zu. Du bezahlst sie und reichst sie bei deiner Krankenversicherung ein. Die Versicherung erstattet dir dann ihren Anteil zurück, abzüglich Franchise und Selbstbehalt.\n\nAusnahmen sind zum Beispiel stationäre Spitalaufenthalte oder häufig auch Apothekenrechnungen, wo das System Tiers payant gilt: Die Rechnung geht direkt an die Versicherung, und du erhältst von ihr eine Abrechnung mit deiner Kostenbeteiligung.\n\nFalls du unsicher bist, schau auf deiner letzten Leistungsabrechnung nach oder frage direkt beim Labor oder deiner Arztpraxis nach ihrem Vorgehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.8,
+   "t": "2026-12-04T23:19:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, wenn ich vorher zahle, brauche ich dann einen Beleg für die Rückerstattung?",
+   "stt": "und äh wenn ich vorher zahle brauche ich dann einen beleg für die rück erstattung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für die Rückerstattung brauchst du einen Zahlungsnachweis. Bewahre die Originalrechnung und den Einzahlungsbeleg gut auf. Bei einer Zahlung per Banküberweisung ist der Kontoauszug ein Nachweis. Ohne Beleg kann die Versicherung die Kostenbeteiligung nicht erstatten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.68,
+   "t": "2026-12-04T23:19:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich frage meine Ärztin zuerst, was es kostet. Gibt es einen Kostenvoranschlag?",
+   "stt": "ähm ich frage meine ärztin zuerst was es kostet gibt es einen kosten vor anschlag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist ein gutes Vorgehen. Viele Arztpraxen und Labore können dir vor der Behandlung eine Kostenschätzung geben. Das nennt man oft Kostenvoranschlag oder Kostengutsprache. So weisst du, was auf dich zukommt, und kannst besser planen, ob du die Kosten selbst tragen musst oder wie hoch der Selbstbehalt sein wird. Frage deine Ärztin oder das Labor direkt danach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.99,
+   "t": "2026-12-04T23:19:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich frage auch die CSS direkt wegen der Franchise. Danke, auf Wiederhören.",
+   "stt": "gut ähm ich frage auch die ces es direkt wegen der fran schiese danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Sie können sich bei Fragen zur Franchise und Kostenbeteiligung jederzeit an die CSS wenden – per Telefon, im Kundenportal myCSS oder in einer Agentur in Ihrer Nähe. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.94,
+   "t": "2026-12-04T23:19:57+00:00"
+  }
+ ]
+}

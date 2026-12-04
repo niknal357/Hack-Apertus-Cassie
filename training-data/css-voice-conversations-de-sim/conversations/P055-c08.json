@@ -1,0 +1,207 @@
+{
+ "conv_id": "P055-c08",
+ "persona_id": "P055",
+ "scenario": "Katzengeburtstag und Rechnung bei Wechsel der Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:31:12+00:00",
+ "ended": "2026-12-04T19:34:29+00:00",
+ "labels": {
+  "szenario": "Noah fragt nach dem Franchisejahr und erhält widersprüchliche Berechnungen.",
+  "edge_cases": [
+   "off_topic",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Berechnet zuerst 2515 und dann null Franken auf eine Rechnung von 400 Franken, obwohl Franchise noch offen ist."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:31:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, meine Katze hat Geburtstag. Hast du ein Geschenk für sie?",
+   "stt": "äh meine katze hat geburtstag hast du ein geschenk für sie",
+   "pause_before_s": 0.0,
+   "noise": "Musik",
+   "t": "2026-12-04T19:31:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin Cassie, die Sprachassistentin der CSS, und helfe zu Themen der Krankenversicherung. Für Katzen-Geschenke bin ich nicht zuständig. Für Fragen zu Franchise, Prämien oder Kostenbeteiligung stehe ich gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.71,
+   "t": "2026-12-04T19:31:24+00:00",
+   "heard_text": "Ich bin Cassie, die Sprachassistentin der CSS, und",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, echte Frage: ich ändere Franchise. Welche gilt für eine Dezemberbehandlung?",
+   "stt": "okay äh echte frage ich ändere frankreich welche gilt für eine dezember behandlung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:35+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Zuordnung zu einem Kalenderjahr zählt das Datum der Behandlung, nicht das Datum der Rechnung. Eine Behandlung im Dezember zählt zum alten Jahr, auch wenn die Rechnung erst im Januar kommt. Welche Franchise für Sie gilt, hängt von Ihrer Police ab. Prüfen Sie diese oder fragen Sie Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.18,
+   "t": "2026-12-04T19:31:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, also die alte? Auch wenn die Rechnung nach dem Wechsel ankommt?",
+   "stt": "äh also die alte auch wenn die rechnung nach dem wechsel ankommt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Das Kalenderjahr ist entscheidend. Eine Behandlung im Dezember wird mit der Franchise des Jahres abgerechnet, in dem sie stattgefunden hat – egal, wann die Rechnung bei Ihnen eintrifft. Für Ihre aktuelle Franchise und Prämien gilt also noch das bisherige Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.29,
+   "t": "2026-12-04T19:31:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Äh, ich hatte 2500 und nächstes Jahr 300. Die Rechnung ist 400.",
+   "stt": "okay äh ich hatte 2000 500 und nächstes jahr 300 die rechnung ist 400",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Rechnung von CHF 400 bei einer Franchise von CHF 300 wird wie folgt berechnet: Du bezahlst die ersten CHF 300 Franchise selbst. Vom Rest von CHF 100 zahlst du 10 Prozent Selbstbehalt, also CHF 10. Die Versicherung übernimmt den Rest von CHF 90. Das Jahr läuft erst ab dem 1. Januar wieder bei null.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.47,
+   "t": "2026-12-04T19:32:17+00:00",
+   "heard_text": "Eine Rechnung von CHF 400 bei einer Franchise von",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, du hast doch gesagt altes Jahr. Äh, das waren 2500!",
+   "stt": "moment du hast doch gesagt altes jahr äh das waren 2500",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:29+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe gesagt, dass das Behandlungsdatum zählt. Wenn die Behandlung im alten Jahr stattfand und Sie damals eine Franchise von CHF 2500 hatten, gilt diese alte Franchise für diese Rechnung. Die neue Franchise von CHF 300 gilt erst ab dem 1. Januar des neuen Jahres.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.07,
+   "t": "2026-12-04T19:32:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Äh, ich hatte davon noch gar nichts bezahlt im alten Jahr. Wie viel bei 400?",
+   "stt": "gut äh ich hatte davon noch gar nichts bezahlt im alten jahr wie viel bei 400",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2500 und einer Rechnung von CHF 400 musst du zuerst die Franchise bezahlen. Da du im alten Jahr noch nichts bezahlt hast, trägst du die ersten CHF 2500 selbst. Vom Rest von CHF 150 zahlst du 10 Prozent Selbstbehalt, also CHF 15. Du bezahlst also insgesamt CHF 2515. Die Versicherung übernimmt nichts von dieser Rechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.33,
+   "t": "2026-12-04T19:32:59+00:00",
+   "heard_text": "Bei einer Franchise von CHF 2500 und einer Rechnung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hä? Äh, wie soll ich 2515 auf eine Rechnung von 400 zahlen?",
+   "stt": "hä äh wie soll ich 2515 auf eine rechnung von 400 zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:13+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist nicht korrekt. Bei einer Franchise von CHF 2500 zahlen Sie die ersten CHF 2500 Ihrer Gesundheitskosten im Jahr selbst. Bei einer Rechnung von CHF 400 zahlen Sie nur den Teil, der über der Franchise liegt.\n\nHier wird die Kostenbeteiligung berechnet:\n\nRechnung: CHF 400\nFranchise: CHF 2500\n\nDa die Rechnung unter Ihrer Franchise liegt, zahlen Sie nichts aus Ihrer Franchise. Der Selbstbehalt fällt hier ebenfalls nicht an, da die Franchise noch nicht erreicht ist.\n\nSie zahlen also für diese Rechnung: CHF 0.\n\nFür eine genaue Berechnung Ihrer persönlichen Situation und Ihrer Police wende Sie sich bitte an den Kundendienst der CSS oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.18,
+   "t": "2026-12-04T19:33:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.9,
+   "t": "2026-12-04T19:33:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. Äh, null ist auch falsch, oder? Wo kann ich das prüfen lassen?",
+   "stt": "ja äh null ist auch falsch oder wo kann ich das prüfen lassen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine persönlichen Abrechnungen einsehen oder prüfen. Ich habe keinen Zugriff auf Ihre Versichertennummer, Ihre Police oder Ihre Rechnungen.\n\nFür eine korrekte Prüfung Ihrer Abrechnung wenden Sie sich bitte direkt an den Kundendienst der CSS oder nutzen Sie Ihr Kundenportal myCSS. Dort sehen Sie exakt, wie viel Franchise Sie bereits im Jahr verbraucht haben und wie Ihre aktuelle Rechnung abgerechnet wird.\n\nIch kann Ihnen gerne die Grundregeln erklären oder den offiziellen Prämienrechner priminfo.admin.ch empfehlen, um die Prämien und Franchisestufen zu vergleichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.66,
+   "t": "2026-12-04T19:33:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ja, ich rufe dort an. Ciao.",
+   "stt": "äh ja ich rufe dort an ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gute Idee. Bei der CSS-Agentur oder im Kundenportal myCSS erhalten Sie eine verbindliche Auskunft zu Ihrer aktuellen Police und Ihrer Abrechnung.\n\nFalls Sie später noch Fragen zu den Grundbegriffen Franchise, Selbstbehalt oder Spitalbeitrag haben, bin ich gerne für Sie da. Ich wünsche Ihnen einen schönen Tag und bis bald. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.37,
+   "t": "2026-12-04T19:34:18+00:00"
+  }
+ ]
+}

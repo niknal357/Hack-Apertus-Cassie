@@ -1,0 +1,154 @@
+{
+ "conv_id": "P055-c22",
+ "persona_id": "P055",
+ "scenario": "Noah fragt wegen eines Wasserschadens nach Hausrat und wechselt ins Englische",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:26:00+00:00",
+ "ended": "2026-12-04T22:26:48+00:00",
+ "labels": {
+  "szenario": "Noah sucht nach einem Wasserschaden den Hausratversicherer und fragt auf Englisch nach dem Selbstbehalt.",
+  "edge_cases": [
+   "off_topic",
+   "sprachwechsel",
+   "pause",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet falsch, CSS decke ausschliesslich Grundversicherung; verweist für Hausrat auf den Prämienrechner der Krankenversicherung und missversteht die Frage zum Teppich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:26:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh mein Geschirrspüler ist ausgelaufen, zahlt meine Versicherung den Teppich?",
+   "stt": "äh mein geschirrspüler ist ausgelaufen zahlt meine versicherung den teppich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:26:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung der Krankenversicherung zahlt keine Schäden im Haushalt wie einen ausgelaufenen Geschirrspüler oder einen beschädigten Teppich. Dafür benötigen Sie eine private Hausratsversicherung. Für eine Beratung zu Versicherungslösungen kontaktieren Sie bitte die CSS persönlich oder nutzen Sie den offiziellen Prämienrechner priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.43,
+   "t": "2026-12-04T22:26:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, äh, aber CSS macht doch auch Hausrat, oder habe ich da etwas verwechselt?",
+   "stt": "aha äh aber css macht doch auch hausrat oder habe ich da etwas verwechselt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:26:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, die CSS Krankenversicherung bietet keine Hausratsversicherung an. Sie deckt ausschliesslich Leistungen der obligatorischen Krankenpflegeversicherung ab, wie Arztkosten, Medikamente, Spitalaufenthalte und bestimmte Präventionsmassnahmen. Für Schäden im Haushalt wenden Sie sich bitte an eine private Versicherungsgesellschaft oder Ihren aktuellen Hausratversicherer.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.5,
+   "t": "2026-12-04T22:26:11+00:00",
+   "heard_text": "Grüezi. Nein, die CSS Krankenversicherung bietet keine Hausratsversicherung an. Sie deckt ausschliesslich",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, is there a deductible? Ich meine beim Teppich, nicht bei meinem Knie.",
+   "stt": "okay ähm ist der ä dedaktibel ich meine beim teppich nicht bei meinem knie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:26:14+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung der Krankenversicherung übernimmt keine Kosten für Haushaltsgegenstände wie einen Teppich. Für medizinische Behandlungen am Knie – zum Beispiel nach einem Unfall – prüft die Versicherung die Kostenbeteiligung (Franchise und Selbstbehalt). Für eine konkrete Einschätzung Ihrer Kostenbeteiligung benötige ich den Rechnungsbetrag und Ihre gewählte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.07,
+   "t": "2026-12-04T22:26:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, nein, das Knie ist heil. [Pause 3 s] Ich suche einfach meine Police.",
+   "stt": "nein nein das knie ist heil ich suche einfach meine police",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:26:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keinen Zugriff auf persönliche Daten wie Versicherungsnummern oder Policen. Für Ihre Police wenden Sie sich bitte direkt an die CSS. Sie können diese über das Kundenportal myCSS einsehen oder die Kundenberatung der CSS kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.15,
+   "t": "2026-12-04T22:26:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:26:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Krankenversicherung oder zu Prämien, Franchise oder Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.59,
+   "t": "2026-12-04T22:26:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, hier steht tatsächlich ein anderer Name auf dem Hausratvertrag. Gefunden.",
+   "stt": "ja äh hier steht tatsächlich ein anderer name auf dem hausratvertrag gefunden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:26:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin ein Sprachassistent der CSS für Fragen zur Krankenversicherung. Für Ihren Hausratvertrag wenden Sie sich bitte an den Versicherer, bei dem Sie diesen abgeschlossen haben. Ich kann keine Auskunft zu anderen Versicherungsprodukten oder anderen Gesellschaften geben. Möchten Sie etwas zur Grundversicherung, Franchise oder Prämien wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.33,
+   "t": "2026-12-04T22:26:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, danke, dann rufe ich dort an. Tschüss.",
+   "stt": "nein danke dann rufe ich dort an tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:26:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Wiederhören und viel Erfolg beim Anruf! Falls Sie später doch noch Fragen zur Krankenversicherung haben, bin ich für Sie da. Tschüss!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.34,
+   "t": "2026-12-04T22:26:43+00:00"
+  }
+ ]
+}

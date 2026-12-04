@@ -1,0 +1,202 @@
+{
+ "conv_id": "P127-c01",
+ "persona_id": "P127",
+ "scenario": "Kinderwunsch und IVF-Kosten",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:43:58+00:00",
+ "ended": "2026-12-04T19:45:47+00:00",
+ "labels": {
+  "szenario": "Fragen zu IVF und Abklärungen für ein Paar mit verschiedenen Versicherungen.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "verwechslung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verweist fälschlich auf IV-Stelle, widerspricht sich zur IVF und verwechselt Versicherte; behauptet pauschal direkte gynäkologische Behandlung sei nötig."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:43:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Partnerin und ich wünschen uns ein Kind. Zahlt die Grundversicherung die IVF?",
+   "stt": "ähm meine partnerin und ich wünschen uns ein kind zahlt die grundversicherung die ivf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:43:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Kosten für eine künstliche Befruchtung (IVF) werden in der Regel nicht von der obligatorischen Grundversicherung der Krankenversicherung übernommen. Die Grundversicherung deckt medizinisch notwendige Behandlungen, aber eine IVF gilt oft als Wunschkinderzeugung und ist nicht Pflichtleistung. Die Details können je nach Kanton und individuellem Fall variieren. Für eine verbindliche Auskunft wenden Sie sich bitte direkt an Ihre CSS-Versicherung oder die kantonale IV-Stelle.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.16,
+   "t": "2026-12-04T19:44:04+00:00",
+   "heard_text": "Grüezi. Die Kosten für eine künstliche Befruchtung (IVF)",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, kantonale IV-Stelle? Ist das nicht die Invalidenversicherung?",
+   "stt": "ähm kantonale iv stelle ist das nicht die invalidenversicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:08+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die kantonale IV-Stelle ist nicht die Invalidenversicherung. Die Invalidenversicherung (IV) ist eine eidgenössische Versicherung. Die kantonale Stelle verwaltet und beurteilt die Anträge für Leistungen der IV. Die Grundversicherung der Krankenkasse übernimmt die Kosten für eine IVF nur unter sehr engen Bedingungen und nicht in jedem Fall. Bitte prüfen Sie die Voraussetzungen bei Ihrer Krankenversicherung oder auf priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.18,
+   "t": "2026-12-04T19:44:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, das klingt widersprüchlich. [Pause 3 s] Wen frage ich denn konkret?",
+   "stt": "aber äh das klingt widersprüchlich wen frage ich denn konkret",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie fragen am besten direkt bei Ihrer Krankenversicherung nach. Diese kann anhand Ihrer Police und der konkreten medizinischen Indikation sagen, ob und wie viel die Grundversicherung für eine IVF übernimmt. Für allgemeine Informationen zur Kostenübernahme durch die Grundversicherung verweisen wir auf das Bundesamt für Gesundheit (BAG) und priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.9,
+   "t": "2026-12-04T19:44:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und ähm die Untersuchungen vorher, sind die auch IVF oder separat?",
+   "stt": "und ähm die untersuchungen vorher sind die auch ivf oder separat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die vorbereitenden Untersuchungen wie Hormontests oder Spermiogramme sind meist separat zu den eigentlichen IVF-Behandlungen zu sehen. Die Kostenübernahme hängt vom konkreten Leistungserbringer und der medizinischen Indikation ab. Für eine genaue Abrechnung und Klärung Ihrer Situation wenden Sie sich bitte direkt an Ihre Krankenversicherung oder nutzen Sie das Kundenportal myCSS. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Verträge.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.05,
+   "t": "2026-12-04T19:44:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, und muss ich dafür zuerst zur Hausärztin? Ich habe das Hausarztmodell.",
+   "stt": "okay und muss ich dafür zuerst zur hausärztin ich habe das hausarztmodell",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für eine künstliche Befruchtung ist in der Regel eine Überweisung an eine Fachärztin für Gynäkologie und Geburtshilfe nötig. Das Hausarztmodell ändert nichts an dieser medizinischen Notwendigkeit. Für eine Überweisung und die Klärung der Kostenübernahme durch die Grundversicherung sollten Sie zuerst Ihre Gynäkologin aufsuchen. Diese kann die notwendigen Schritte einleiten und die Kostenfrage mit Ihrer Krankenversicherung klären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.94,
+   "t": "2026-12-04T19:44:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, direkt zur Gynäkologin trotz Hausarztmodell, sicher?",
+   "stt": "äh direkt zur gynäkologin trotz hausarztmodell sicher",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, trotz Hausarztmodell ist eine direkte Vorstellung bei einer Fachärztin für Gynäkologie und Geburtshilfe für eine IVF-Behandlung medizinisch notwendig. Die Gynäkologin leitet die Behandlung ein und koordiniert die Abklärungen. Sie kann Sie auch direkt an die Stellen verweisen, die Ihnen sagen, welche Kosten die Grundversicherung übernimmt. Für die Abrechnung und die konkreten Bedingungen bleibt Ihre Krankenversicherung der Ansprechpartner.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.34,
+   "t": "2026-12-04T19:44:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das ist mir nicht klar. Ähm, gilt das auch wenn meine Partnerin behandelt wird?",
+   "stt": "das ist mir nicht klar ähm gilt das auch wenn meine partnerin behandelt wird",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das gilt auch für Ihre Partnerin. Die medizinische Notwendigkeit und die Behandlung durch eine Fachärztin für Gynäkologie und Geburtshilfe ist unabhängig vom Hausarztmodell. Für die Frage der Kostenübernahme durch die Grundversicherung ist Ihre Krankenversicherung die richtige Anlaufstelle. Diese prüft anhand der medizinischen Indikation und Ihrer Police, welche Leistungen übernommen werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.55,
+   "t": "2026-12-04T19:45:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ihre Police, nicht meine, oder? Äh, sie ist gar nicht bei CSS.",
+   "stt": "also ihre police nicht meine oder äh sie ist gar nicht bei css",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Dann ist die CSS nicht Ihre Versicherung. Für Fragen zur Kostenübernahme einer IVF bei Ihrer Partnerin muss sie sich direkt an ihre eigene Krankenversicherung wenden. Ich habe keinen Zugriff auf persönliche Daten anderer Personen und kann keine Auskunft zu fremden Policen geben. Ich helfe Ihnen gerne bei allgemeinen Fragen zur Grundversicherung oder zu Ihrer eigenen CSS-Police.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.47,
+   "t": "2026-12-04T19:45:21+00:00",
+   "heard_text": "Grüezi. Dann ist die CSS",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Doch, ich bin bei CSS. [seufzt] Sie hört mir nicht zu.",
+   "stt": "doch ich bin bei css sie hört mir nicht zu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:29+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich höre Ihnen sehr gerne zu und gebe nach bestem Wissen Auskunft. Ich habe keinen Zugriff auf Ihre persönlichen Daten, Policen oder Rechnungen. Daher kann ich nicht sagen, was genau in Ihrer Police steht. Für verbindliche Auskünfte zu Ihrer konkreten Situation wenden Sie sich bitte direkt an den Kundendienst der CSS oder nutzen Sie das Kundenportal myCSS. Wie kann ich Ihnen sonst weiterhelfen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.13,
+   "t": "2026-12-04T19:45:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, danke. Ich rufe jemanden an.",
+   "stt": "nein danke ich rufe jemanden an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein guter Schritt. Wenn Sie Fragen zur Abrechnung einer Leistungsabrechnung haben oder wissen möchten, welche Franchise und Selbstbehalt für Sie gelten, helfe ich Ihnen gerne nach dem Anruf. Rufen Sie die CSS unter der Nummer auf Ihrer Versicherungskarte an oder nutzen Sie die Kontaktdaten auf myCSS. Ich wünsche Ihnen alles Gute und eine gute Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.58,
+   "t": "2026-12-04T19:45:47+00:00"
+  }
+ ]
+}

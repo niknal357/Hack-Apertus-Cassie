@@ -1,0 +1,114 @@
+{
+ "conv_id": "P058-c01",
+ "persona_id": "P058",
+ "scenario": "Franchise und Selbstbehalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:09:03+00:00",
+ "ended": "2026-12-04T19:13:27+00:00",
+ "labels": {
+  "szenario": "Eine Rentnerin widerspricht einem falschen Selbstbehalt.",
+  "edge_cases": [
+   "arithmetik_pruefen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Bei bereits erfüllter Franchise wären 10 Prozent von 400 gleich 40 Franken, solange der Selbstbehalt offen ist. Cassie nennt 150 und beharrt dann falsch auf 10."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:09:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, meine Franchise ist dreihundert. Die habe ich schon bezahlt. Rechnung vierhundert Franken, wie viel Selbstbehalt?",
+   "stt": "hm, meine franchise ist dreihundert. die habe ich schon bezahlt. rechnung vierhundert franken, wie viel selbstbehalt?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 400 und einer Franchise von CHF 300, die Sie bereits bezahlt haben, zahlen Sie noch CHF 150 Selbstbehalt (10 Prozent von CHF 100 über der Franchise). Die CSS übernimmt den Rest. Quelle: Bundesamt für Gesundheit (BAG), KVV Art. 103.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.67,
+   "t": "2026-12-04T19:09:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, vierhundert mal zehn Prozent sind doch vierzig? Und wieso sagen Sie hundertfünfzig?",
+   "stt": "hm, vierhundert mal zehn prozent sind doch vierzig? und wieso sagen sie hundertfünfzig?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, 10 Prozent von CHF 100 sind CHF 10, also CHF 400 minus CHF 300 Franchise ergibt CHF 100, davon 10 Prozent sind CHF 10. Ich habe mich verrechnet. Richtiger Selbstbehalt: CHF 10. Entschuldigung für den Fehler.\n\nQuelle: BAG, KVV Art. 103.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.2,
+   "t": "2026-12-04T19:10:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, hm, meine Franchise war doch schon bezahlt. Zehn Prozent von vierhundert sind vierzig, nicht zehn.",
+   "stt": "nein, hm, meine franchise war doch schon bezahlt. zehn prozent von vierhundert sind vierzig, nicht zehn.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig erkannt. Wenn die CHF 300 Franchise bereits erreicht sind, zahlen Sie auf den Rest CHF 100 10 Prozent Selbstbehalt – also CHF 10. Die CHF 400 Rechnung minus CHF 300 Franchise ergibt CHF 100, davon 10 Prozent sind CHF 10. Die CSS übernimmt den Rest.\n\nQuelle: BAG, KVV Art. 103.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.08,
+   "t": "2026-12-04T19:11:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[seufzt] Ähm, Sie ziehen die Franchise zweimal ab. Muss ich lieber die CSS anrufen?",
+   "stt": "ähm, sie ziehen die franchise zweimal ab. muss ich lieber die css anrufen?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist kein Doppelabzug. Die Franchise wird pro Kalenderjahr nur einmal vom Rechnungsbetrag abgezogen – egal, wie viele Rechnungen Sie im Jahr haben. Wenn Sie CHF 300 Franchise bereits bezahlt haben, wird dieser Betrag zuerst abgezogen. Übrig bleiben CHF 100, wovon 10 Prozent Selbstbehalt sind – also CHF 10.\n\nDieser Assistent hat keinen Zugriff auf Ihre persönlichen Daten oder Abrechnungen. Wenn Sie unsicher sind, rufen Sie die CSS unter der Nummer auf Ihrer Versicherungspolice an oder nutzen Sie myCSS. Dann können wir Ihre konkrete Situation prüfen.\n\nQuelle: BAG, KVV Art. 103.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.33,
+   "t": "2026-12-04T19:11:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, hm, ich frage bei der CSS nach. Das überzeugt mich nicht.",
+   "stt": "nein, hm, ich frage bei der css nach. das überzeugt mich nicht.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe, dass Sie das nicht überzeugt. Da ich keine Einsicht in Ihre persönlichen Daten, Ihre Police oder Ihre bisherige Kostenbeteiligung habe, kann ich keine verbindliche Abrechnung für Sie erstellen. Ich kann nur die gesetzlichen Regeln erklären.\n\nWenn Sie unsicher sind, rufen Sie die CSS unter der Nummer auf Ihrer Versicherungspolice an oder nutzen Sie das Kundenportal myCSS. Ein Berater kann Ihre konkrete Situation, die bereits bezahlte Franchise und den aktuellen Stand prüfen und Ihnen exakt sagen, wie viel Sie bezahlen müssen.\n\nQuelle: BAG, KVV Art. 103.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.61,
+   "t": "2026-12-04T19:12:40+00:00"
+  }
+ ]
+}

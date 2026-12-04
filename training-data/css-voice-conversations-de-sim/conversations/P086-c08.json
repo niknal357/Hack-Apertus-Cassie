@@ -1,0 +1,225 @@
+{
+ "conv_id": "P086-c08",
+ "persona_id": "P086",
+ "scenario": "Nina fragt nach stationärem Spitalbeitrag für sich und ihr Kind.",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:25:30+00:00",
+ "ended": "2026-12-04T19:27:18+00:00",
+ "labels": {
+  "szenario": "Nina fragt zwischen Kunden nach Spitalbeitrag, Ausnahmen und Abrechnung.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "stt_zahlenfehler",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Antwortet bei der Frage nach Eintritt und Austritt zunächst unsinnig, Franchise und Selbstbehalt zählten als ein Tag; pauschale Aussage zur Zusatzversicherung fraglich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:25:30+00:00",
+   "heard_text": "Grüezi. Ich bin Cassie, ein KI-Assistent",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, was kostet ein Tag im Spital zusätzlich, wenn ich stationär bin?",
+   "stt": "äh was kostet ein tag im spital zusätzlich wenn ich stationär bin",
+   "pause_before_s": 0.0,
+   "noise": "Kaffeemaschine",
+   "t": "2026-12-04T19:25:34+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Für einen stationären Spitalaufenthalt zahlst du zusätzlich einen Spitalbeitrag von 15 Franken pro Tag. Kinder bis 18 Jahre und junge Erwachsene bis 25 Jahre in Ausbildung zahlen keinen Spitalbeitrag. Dieser Beitrag wird nicht an die Franchise oder den Selbstbehalt angerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.41,
+   "t": "2026-12-04T19:25:39+00:00",
+   "heard_text": "Für einen stationären Spitalaufenthalt zahlst du",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also äh fünfzehn zusätzlich? [Pause 2 s] Auch für meinen neunjährigen Sohn?",
+   "stt": "also äh fünfzig zusätzlich auch für meinen neunjährigen sohn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:44+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Für deinen Sohn bis 18 Jahren fällt kein Spitalbeitrag an. Er muss also keine zusätzlichen CHF 15 pro Tag bezahlen. Für dich als Erwachsene sind es CHF 15 pro Tag. Quelle: BAG, Spitalbeitrag bei stationärem Aufenthalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.97,
+   "t": "2026-12-04T19:25:50+00:00",
+   "heard_text": "Für deinen Sohn bis 18",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Gut. Ähm wenn ich nur ambulant hingehe und abends heim, auch fünfzehn?",
+   "stt": "gut ähm wenn ich nur ambulant hingehe und abends heim auch 15",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:55+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine ambulante Behandlung ohne Übernachtung zahlst du keinen Spitalbeitrag. Bei einem stationären Aufenthalt (Übernachtung) beträgt der Spitalbeitrag pro Tag CHF 15. Kinder bis 18 Jahre zahlen keinen Spitalbeitrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.78,
+   "t": "2026-12-04T19:25:57+00:00",
+   "heard_text": "Für eine ambulante Behandlung ohne Übernachtung zahlst",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh und wenn Franchise schon voll ist, bleiben die fünfzehn trotzdem?",
+   "stt": "und wenn frankreich schon voll ist bleiben die 15 trotzdem",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:02+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, der Spitalbeitrag von CHF 15 pro Tag bleibt bestehen. Er wird nicht an die Franchise oder den Selbstbehalt angerechnet und hat keine Obergrenze.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.59,
+   "t": "2026-12-04T19:26:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": "Kasse klingelt",
+   "t": "2026-12-04T19:26:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu den Kostenbeteiligungen oder zu Ihrer Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.49,
+   "t": "2026-12-04T19:26:11+00:00",
+   "heard_text": "Sind Sie noch da? Haben",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "[zur Kollegin:] Bin gleich da! Ähm, steht das separat auf der Abrechnung?",
+   "stt": "bin gleich da äh steht das separat auf der abrechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:16+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, der Spitalbeitrag wird auf der Leistungsabrechnung separat ausgewiesen. Du siehst dort den Betrag für die Behandlung, die Franchise, den Selbstbehalt und den Spitalbeitrag einzeln aufgelistet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.32,
+   "t": "2026-12-04T19:26:21+00:00",
+   "heard_text": "Ja, der Spitalbeitrag wird auf der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh und zahlt eine Zusatzversicherung diesen Beitrag immer?",
+   "stt": "äh und zahlt eine zusatzversicherung diesen beitrag immer",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:25+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, eine Zusatzversicherung der Krankenversicherung deckt in der Regel keine Spitalbeiträge der obligatorischen Grundversicherung ab. Der CHF 15 pro Tag musst du aus der Grundversicherung selbst bezahlen. Einige Zusatzversicherungen decken Spitalkosten wie das Einzelzimmer ab, aber nicht den gesetzlichen Spitalbeitrag. Prüfe deine Police oder frage deine Versicherung direkt, was deine Zusatzversicherung genau abdeckt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.76,
+   "t": "2026-12-04T19:26:33+00:00",
+   "heard_text": "Nein, eine Zusatzversicherung der Krankenversicherung deckt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also Police ansehen, okay. Ähm, zählt An- und Austritt als je ein Tag?",
+   "stt": "also police ansehen okay äh zählt an und austritt als je ein tag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:39+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Ein stationärer Aufenthalt zählt für die Franchise und den Selbstbehalt als ein einziger Tag, auch wenn er mehrere Kalendertage umfasst. Der Spitalbeitrag von CHF 15 wird pro Tag des stationären Aufenthalts separat berechnet. Für die Franchise und den Selbstbehalt zählt der Aufenthalt als ein Tag, sobald er beginnt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.95,
+   "t": "2026-12-04T19:26:45+00:00",
+   "heard_text": "Ein stationärer Aufenthalt zählt für",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich fragte wegen dem Tagesbeitrag, äh Eintritt Montag Austritt Mittwoch?",
+   "stt": "nein ich fragte wegen dem tagesbeitrag äh eintritt montag austritt mittwoch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:51+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Ein stationärer Aufenthalt zählt für jeden vollen Kalendertag, an dem du im Spital bist. Ein Eintritt am Montag und Austritt am Mittwoch zählt also für Montag, Dienstag und Mittwoch – also drei Tage. Für jeden dieser Tage wird der Spitalbeitrag von CHF 15 separat berechnet und fällig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.27,
+   "t": "2026-12-04T19:26:56+00:00",
+   "heard_text": "Ein stationärer Aufenthalt zählt für",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh ich prüfe die Rechnung dann. Merci, muss an die Kasse.",
+   "stt": "okay äh ich prüfe die rechnung dann merci muss an die kasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:27:01+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Prüfen Sie auf der Leistungsabrechnung, ob der Spitalbeitrag von CHF 15 pro Tag korrekt aufgeführt ist. Für weitere Fragen oder Unklarheiten erreichen Sie die CSS-Kundenberatung unter der Nummer, die auf Ihrer Police steht. Merci und auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.62,
+   "t": "2026-12-04T19:27:10+00:00"
+  }
+ ]
+}

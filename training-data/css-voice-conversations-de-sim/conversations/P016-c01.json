@@ -1,0 +1,83 @@
+{
+ "conv_id": "P016-c01",
+ "persona_id": "P016",
+ "scenario": "Erste Arztrechnung und Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:07:26+00:00",
+ "ended": "2026-12-04T19:08:09+00:00",
+ "labels": {
+  "szenario": "Elisabeth fragt nach ihrer Arztrechnung und versteht ein Rechenbeispiel zur Franchise.",
+  "edge_cases": [
+   "stt_fachwortfehler",
+   "lange_pausen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Das Beispiel setzt voraus, dass die Franchise noch vollständig offen ist und der Selbstbehalt noch nicht ausgeschöpft ist; das wurde nicht ausdrücklich geklärt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:07:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe eine Arztrechnung, 480 Franken. Was ist denn diese Franchise?",
+   "stt": "ähm ich habe eine arztrechnung 480 franken was ist denn diese frankreich",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:07:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich habe Sie nicht richtig verstanden. Es scheint, als hätten Sie «Franchise» gemeint, nicht «Frankreich». Die Franchise ist ein Betrag, den Sie selbst bezahlen müssen, bevor die Krankenkasse Leistungen übernimmt. Bei einer Rechnung von 480 Franken hängt Ihr Anteil davon ab, welche Franchise Sie gewählt haben. Ohne diese Zahl kann ich keine Berechnung machen. Welche Franchise haben Sie vereinbart?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.57,
+   "t": "2026-12-04T19:07:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, dreihundert, glaube ich. Und dann zahlt die Kasse alles?",
+   "stt": "ähm dreihundert glaube ich und dann zahlt die kasse alles",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:07:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie eine Franchise von CHF 300 haben, zahlen Sie zuerst diese CHF 300 selbst. Bei einer Rechnung von CHF 480 übernimmt die Krankenkasse den Restbetrag von CHF 180, abzüglich eines allfälligen Selbstbehalts von 10 Prozent auf den Betrag über der Franchise. Das wären CHF 180 minus 10 Prozent von CHF 180 – also CHF 162 von der Kasse und CHF 18 von Ihnen als Selbstbehalt. Das ist ein Beispiel; die exakte Abrechnung hängt von Ihrer Police ab. Prüfen Sie Ihre Leistungsabrechnung oder fragen Sie bei der CSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.26,
+   "t": "2026-12-04T19:07:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach so, äh, also zusammen 318 für mich? Merci, jetzt verstehe ich es.",
+   "stt": "ach so äh also zusammen 318 für mich merci jetzt verstehe ich es",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:07:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist korrekt nach dem Beispiel: CHF 300 Franchise plus CHF 18 Selbstbehalt ergeben CHF 318, die Sie selbst tragen. Die CSS übernimmt CHF 162. Das gilt, wenn keine weiteren Besonderheiten in Ihrer Police vorliegen. Bitte prüfen Sie Ihre Leistungsabrechnung, da der Betrag je nach Versicherer und Modell leicht abweichen kann. Für Fragen zu Ihrer persönlichen Abrechnung nutzen Sie das Kundenportal myCSS oder kontaktieren Sie die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.26,
+   "t": "2026-12-04T19:08:02+00:00"
+  }
+ ]
+}

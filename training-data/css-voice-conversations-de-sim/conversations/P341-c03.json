@@ -1,0 +1,238 @@
+{
+ "conv_id": "P341-c03",
+ "persona_id": "P341",
+ "scenario": "20 Fragen zu einer Spitalrechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:35:05+00:00",
+ "ended": "2026-12-04T21:36:23+00:00",
+ "labels": {
+  "szenario": "Mara spielt zwanzig Fragen und erkundigt sich nach Spitalbeitrag und Mutterschaft.",
+  "edge_cases": [
+   "absurd",
+   "rollenspiel",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Verliert das Spiel zeitweise aus dem Blick, beantwortet eine Rückfrage zum Spitalbeitrag zunächst mit Franchise und Selbstbehalt und behauptet pauschal, Rechnungen würden nicht automatisch korrigiert."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:35:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, spielen wir zwanzig Fragen? Ich denke an eine Spitalrechnung, du fragst!",
+   "stt": "ähm spielen wir zwanzig fragen ich denke an eine spital rechnung du fragst",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:35:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Ich bin bereit für das Spiel. Ich habe keine Rechnung vor mir, aber ich kann Fragen dazu beantworten. Sie denken an eine fiktive oder eine echte Rechnung? Ich behalte meine Rolle als Sprachassistentin der CSS bei. Was ist Ihre erste Frage?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.34,
+   "t": "2026-12-04T21:35:08+00:00",
+   "heard_text": "Verstanden. Ich bin bereit für das Spiel. Ich",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, du fragst! Äh, ja, sie ist echt. Rat mal, was ich wissen will.",
+   "stt": "nein du fragst äh ja sie ist echt rat mal was ich wissen will",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:35:12+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, ich verstehe. Ich stelle Fragen zu einer fiktiven Spitalrechnung für die Grundversicherung. Sie antworten mit Ja, Nein oder Ich weiss es nicht. Ich sage nichts, was ich nicht wissen kann. Los geht's: Ist die Franchise auf dieser Rechnung bereits im laufenden Jahr erreicht?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.16,
+   "t": "2026-12-04T21:35:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm nein, glaube ich nicht. Aber echt, nicht fiktiv!",
+   "stt": "ähm nein glaube ich nicht aber echt nicht fiktiv",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:35:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, ich gehe davon aus, dass die Franchise auf dieser Rechnung noch nicht erreicht ist. Was möchten Sie als Nächstes wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.89,
+   "t": "2026-12-04T21:35:20+00:00",
+   "heard_text": "Okay, ich gehe davon aus,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Du musst weiterraten, Mensch! Äh, stell die nächste Frage.",
+   "stt": "du musst weiter raten mensch äh stell die nächste frage",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:35:25+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Ist der Rechnungsbetrag höher als deine gewählte Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.44,
+   "t": "2026-12-04T21:35:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, also deutlich höher. [Pause 2 s] Was kommt jetzt?",
+   "stt": "ja also deutlich höher was kommt jetzt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:35:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Jetzt zahlst du zuerst die Franchise selbst. Vom Restbetrag über die Franchise zahlst du 10 Prozent als Selbstbehalt, den Rest übernimmt die Krankenversicherung. Der Spitalbeitrag von CHF 15 pro Tag wird zusätzlich fällig, falls es ein stationärer Aufenthalt war.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.36,
+   "t": "2026-12-04T21:35:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha! Äh, das mit fünfzehn pro Tag wollte ich wissen. Auch für Kinder?",
+   "stt": "aha äh das mit fünfzehn pro tag wollte ich wissen auch für kinder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:35:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag von CHF 15 pro Tag gilt nicht für Kinder bis 18 Jahre und für junge Erwachsene bis 25 Jahre in Ausbildung. Für sie fällt dieser Betrag weg.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.14,
+   "t": "2026-12-04T21:35:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, bei Schwangerschaft? Meine Schwester war zur Geburt dort.",
+   "stt": "und äh bei schwangerschaft meine schwester war zur geburt dort",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:35:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei Leistungen bei Mutterschaft, wie der Geburt und den Kontrolluntersuchungen, zahlst du weder Franchise noch Selbstbehalt. Das gilt ab der 13. Schwangerschaftswoche bis acht Wochen nach der Geburt für alle medizinischen Leistungen der Grundversicherung. Vor der 13. Woche werden Krankheiten oder Komplikationen normal mit Franchise und Selbstbehalt abgerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.48,
+   "t": "2026-12-04T21:35:45+00:00",
+   "heard_text": "Bei Leistungen bei Mutterschaft, wie der Geburt und den Kontrolluntersuchungen,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber ich fragte den Spitalbeitrag, äh, muss sie den zahlen?",
+   "stt": "aber ich fragte den spitalbeitrag äh muss sie den zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:35:49+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Für Leistungen bei Mutterschaft, wie der Geburt und den Kontrolluntersuchungen, musst du keinen Spitalbeitrag zahlen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.86,
+   "t": "2026-12-04T21:35:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Und äh, gilt das für alle Tage oder nur den Tag der Geburt?",
+   "stt": "okay und äh gilt das für alle tage oder nur den tag der geburt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:35:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das gilt für alle Tage während der Schwangerschaft ab der 13. Woche bis 8 Wochen nach der Geburt. Für die gesamte Zeit dieser Periode zahlst du für die medizinischen Leistungen der Grundversicherung weder Franchise noch Selbstbehalt. Vor der 13. Woche gelten die normalen Kostenbeteiligungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.12,
+   "t": "2026-12-04T21:35:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Mhm, [Pause 2 s] also wird die Rechnung automatisch korrigiert, wenn es falsch drauf ist?",
+   "stt": "mhm also wird die rechnung automatisch korrigiert wenn es falsch drauf ist",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:36:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Rechnung wird nicht automatisch korrigiert. Du musst die Rechnung auf Richtigkeit prüfen und bei Unstimmigkeiten mit dem Leistungserbringer oder deiner Versicherung Kontakt aufnehmen. Sie erstatten dir nur den gesetzlich vorgesehenen Anteil zurück, basierend auf deiner Franchise und deinem Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.02,
+   "t": "2026-12-04T21:36:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, meine Schwester soll also dort nachfragen. Kann sie das in myCSS machen?",
+   "stt": "okay äh meine schwester soll also dort nachfragen kann sie das in my css machen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:36:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, sie kann das in myCSS machen. Das Kundenportal myCSS ist der schnellste Weg, um deine Versicherungsdaten einzusehen, Prämien zu bezahlen und Fragen zu Abrechnungen zu klären. Alternativ kann sie die Kundenberatung der CSS unter der Telefonnummer 058 860 99 99 kontaktieren oder eine Agentur in ihrer Nähe aufsuchen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.83,
+   "t": "2026-12-04T21:36:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, das sag ich ihr. Das Spiel war etwas kurz, aber merci. Tschüss.",
+   "stt": "gut äh das sage ich ihr das spiel war etwas kurz aber merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:36:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss! Es war schön, Ihnen helfen zu dürfen. Falls Ihre Schwester oder Sie später noch Fragen zur Krankenversicherung haben, sind Sie jederzeit bei mir oder beim Kundendienst der CSS willkommen. Einen schönen Tag noch!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.23,
+   "t": "2026-12-04T21:36:23+00:00"
+  }
+ ]
+}

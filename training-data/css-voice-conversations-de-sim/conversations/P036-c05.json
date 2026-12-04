@@ -1,0 +1,80 @@
+{
+ "conv_id": "P036-c05",
+ "persona_id": "P036",
+ "scenario": "Prämie und Kostenbeteiligung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:07:55+00:00",
+ "ended": "2026-12-04T19:11:52+00:00",
+ "labels": {
+  "szenario": "Mutter verwechselt Kinderprämie und Franchise.",
+  "edge_cases": [],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Ungefragter Wechsel zum Du."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:07:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Die Prämie für mein Kind, ähm, zählt die zur Franchise?",
+   "stt": "die prämie für mein kind, ähm, zählt die zur franchise?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:07:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Prämie ist der monatliche Beitrag, den du unabhängig von medizinischen Leistungen zahlst. Franchise und Selbstbehalt sind Kosten, die du erst trägst, wenn du Leistungen beziehst. Sie zählen nicht zur Prämie. Quelle: ch.ch (Prämien und Kostenbeteiligung sind nicht dasselbe).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.38,
+   "t": "2026-12-04T19:07:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, okay. Und der Selbstbehalt kommt erst nach der Franchise, oder?",
+   "stt": "ah, okay. und der selbstbehalt kommt erst nach der franchise, oder?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Erst bezahlst du deine Franchise bis zum Jahresbetrag. Erst danach kommt der Selbstbehalt von 10 Prozent auf die Kosten, die über der Franchise liegen. Quelle: CSS (Reihenfolge: zuerst Franchise, dann Selbstbehalt).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.12,
+   "t": "2026-12-04T19:08:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, dann habe ich es verwechselt. Merci.",
+   "stt": "gut, ähm, dann habe ich es verwechselt. merci.",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:09:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Wenn Sie später eine konkrete Rechnung haben, helfe ich Ihnen gerne, die Kostenbeteiligung zu berechnen. Sonst: priminfo.admin.ch bietet einen offiziellen Prämienvergleich. Haben Sie noch eine Frage zur Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.06,
+   "t": "2026-12-04T19:09:33+00:00"
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "conv_id": "P170-c09",
+ "persona_id": "P170",
+ "scenario": "Stark windiger Anruf zu Medikamentenrechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:05:33+00:00",
+ "ended": "2026-12-04T20:08:25+00:00",
+ "labels": {
+  "szenario": "Landwirt klärt bei Wind eine Medikamentenrechnung und verbleibende Franchise.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "STT-Zahlenfehler musste korrigiert werden; konkrete Deckung hängt von Medikament und Abrechnung ab."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:05:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, die Apotheke hat mir eine Rechnung über achthundert geschickt. Geht das auf die Franchise?",
+   "stt": "grüezi die apotheke hat mir eine rechnung über 1800 geschickt geht das auf die frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Starker Lärm und schlechte Verbindung",
+   "t": "2026-12-04T20:05:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise wird pro Kalenderjahr und pro Person berechnet. Ob CHF 1'800 auf Ihre Franchise angerechnet werden, hängt von Ihrer individuellen Franchise ab. Wenn Sie zum Beispiel eine Franchise von CHF 300 haben, bezahlen Sie CHF 300 selbst, und die Versicherung übernimmt den Rest abzüglich Selbstbehalt. Falls Sie eine höhere Franchise gewählt haben, wird diese zuerst abgezogen. Für eine genaue Berechnung benötige ich Ihre gewählte Franchise und ob Sie bereits Kosten dieses Jahr bezahlt haben. Quelle: BAG und CSS Merkblätter. Möchten Sie Ihre Franchise nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 25.49,
+   "t": "2026-12-04T20:05:59+00:00",
+   "heard_text": "Grüezi. Die Franchise wird pro Kalenderjahr und pro",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, achthundert, äh, nicht achtzehnhundert. Meine Franchise ist zweitausendfünfhundert.",
+   "stt": "nein 800 äh nicht 1800 meine frankreich ist 2000 500",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:06:06+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Franchise von CHF 2000 zahlst du die ersten CHF 2000 deiner medizinischen Kosten selbst. Erst wenn deine Kosten im Jahr CHF 2000 übersteigen, beteiligt sich die CSS. Für die restlichen Kosten zahlst du zusätzlich 10 Prozent Selbstbehalt, bis du maximal CHF 700 erreicht hast. Möchten Sie wissen, wie sich eine konkrete Rechnung unter diesen Bedingungen aufteilt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 24.69,
+   "t": "2026-12-04T20:06:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Zweitausendfünfhundert, nicht zweitausend. Ähm, es war meine erste Rechnung.",
+   "stt": "2500 nicht 2000 äh es war meine erste rechnung",
+   "pause_before_s": 0.0,
+   "noise": "Lärm",
+   "t": "2026-12-04T20:06:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Franchise von CHF 2500 trägst du die ersten CHF 2500 deiner medizinischen Kosten selbst. Erst danach beteiligt sich die CSS. Für den Teil über der Franchise zahlst du 10 Prozent Selbstbehalt, maximal CHF 700 pro Jahr. Möchten Sie wissen, wie sich eine Rechnung mit einem bestimmten Betrag unter diesen Bedingungen aufteilt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.47,
+   "t": "2026-12-04T20:06:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, achthundert Franken für Medikamente. Also alles selbst zahlen, falls sie gedeckt sind?",
+   "stt": "ja äh 800 franken für medikamente also alles selbst zahlen falls sie gedeckt sind",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Franchise von CHF 2500 zahlst du die ersten CHF 2500 deiner medizinischen Kosten selbst. Da Ihre Rechnung CHF 800 beträgt, werden diese CHF 800 vollständig von Ihrer Franchise abgezogen. Sie müssen also CHF 800 selbst bezahlen. Die CSS übernimmt nichts davon, solange die Franchise noch nicht erreicht ist. Möchten Sie wissen, wie es weitergeht, wenn Sie im Jahr noch weitere Kosten haben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 28.62,
+   "t": "2026-12-04T20:07:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wie viel Franchise bleibt danach noch übrig?",
+   "stt": "äh wie viel frankreich bleibt danach noch übrig",
+   "pause_before_s": 0.0,
+   "noise": "Lärm",
+   "t": "2026-12-04T20:07:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nach dieser Rechnung von CHF 800 bleiben Ihnen noch CHF 1700 von Ihrer gewählten Franchise von CHF 2500 übrig. Das heisst, bis zum Ende des Kalenderjahres müssen Sie noch weitere CHF 1700 an medizinischen Kosten selbst tragen, bevor die CSS beginnt, sich zu beteiligen. Danach zahlen Sie zusätzlich 10 Prozent Selbstbehalt bis zum jährlichen Maximum von CHF 700. Haben Sie noch weitere Fragen zu Ihrer Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 17.81,
+   "t": "2026-12-04T20:08:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Alles klar, äh, danke. Ich schaue die Abrechnung an. Adieu.",
+   "stt": "alles klar äh danke ich schaue die abrechnung an adieu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Schauen Sie die Leistungsabrechnung genau an. Wenn Sie Fragen dazu haben oder unsicher sind, wie der Betrag berechnet wurde, melden Sie sich jederzeit bei uns. Adieu und bleiben Sie gesund.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.32,
+   "t": "2026-12-04T20:08:25+00:00"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "conv_id": "P108-c07",
+ "persona_id": "P108",
+ "scenario": "Verlorene Versicherungskarte",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:44:38+00:00",
+ "ended": "2026-12-04T19:45:47+00:00",
+ "labels": {
+  "szenario": "Luca fragt nach Ersatz für seine verlorene Karte.",
+  "edge_cases": [
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Versichertennummer als Voraussetzung zu kategorisch dargestellt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:44:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich habe Karte verloren, wie bekomme ich eine neue?",
+   "stt": "äh ich habe karte verloren wie bekomme ich eine neue",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:44:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, aber ich kann keine neue Versicherungskarte ausstellen. Für eine Ersatzkarte wenden Sie sich bitte direkt an den Kundendienst der CSS. Die Kontaktdaten finden Sie auf der Website css.ch unter „Kontakt“ oder rufen Sie die kostenlose Nummer 0800 800 800 an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.19,
+   "t": "2026-12-04T19:45:06+00:00",
+   "heard_text": "Entschuldigung, aber ich kann keine neue Versicherungskarte ausstellen. Für eine Ersatzkarte wenden Sie sich",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, kann ich heute trotzdem zum Arzt ohne Karte?",
+   "stt": "okay äh kann ich heute trotzdem zum arzt ohne karte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:27+00:00",
+   "interrupted_cassie_after_words": 14
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, ohne Versicherungskarte können Sie trotzdem zum Arzt gehen. Die Versicherung übernimmt die Kosten nach den Regeln der Grundversicherung, sobald Sie Ihre Versichertennummer nennen. Bezahlen müssen Sie zunächst selbst nach Franchise und Selbstbehalt. Für eine neue Karte kontaktieren Sie bitte die CSS direkt über myCSS oder die Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.46,
+   "t": "2026-12-04T19:45:32+00:00"
+  }
+ ]
+}

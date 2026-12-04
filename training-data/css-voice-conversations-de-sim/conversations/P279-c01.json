@@ -1,0 +1,86 @@
+{
+ "conv_id": "P279-c01",
+ "persona_id": "P279",
+ "scenario": "erste Rechnung und Franchise im Bahnhofslärm",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:51:09+00:00",
+ "ended": "2026-12-04T20:51:34+00:00",
+ "labels": {
+  "szenario": "Erste Rechnung wird im Bahnhofslärm falsch verstanden.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Fragt nach 500 oder 2000 und geht von einer ordentlichen Franchise von 300 aus, ohne die tatsächliche Police zu kennen; STT verfälschte Zahlen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:51:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, bro, ich habe eine Rechnung über dreizehnhundert Franken, was zahlt die Franchise?",
+   "stt": "äh bro ich habe eine rechnung über dreihundert franken was zahlt die frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Bahnhofsdurchsage",
+   "t": "2026-12-04T20:51:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin eine KI der Schweizer Krankenversicherung CSS und habe keinen Zugriff auf persönliche Daten oder deine Versicherungspolice. Ich kann deine Rechnung nicht einsehen.\n\nAllgemein gilt: Zuerst zahlst du deine Franchise selbst. Erst wenn deine Kosten die Franchise übersteigen, kommt der Selbstbehalt von 10 Prozent zum Tragen.\n\nDa du CHF 300 Rechnung hast und die ordentliche Franchise CHF 300 beträgt, zahlst du diese Rechnung voraussichtlich ganz selbst. Der Selbstbehalt fällt erst an, wenn du im Jahr bereits mehr als CHF 300 selbst bezahlt hast und weitere Kosten entstehen.\n\nFür deine konkrete Situation und Abrechnung wende dich bitte an den Kundendienst der CSS oder schau in dein Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.88,
+   "t": "2026-12-04T20:51:14+00:00",
+   "heard_text": "Ich bin eine KI der Schweizer Krankenversicherung CSS",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, dreizehnhundert, wallah. Und meine Franchise ist zweitausendfünfhundert, glaube ich.",
+   "stt": "nein äh dreihundert wallah und meine frankreich ist 2000 500 glaube ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:51:19+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Um die Kostenbeteiligung zu berechnen, benötige ich den genauen Betrag deiner Franchise und den Rechnungsbetrag von CHF 300. Hast du die Franchise von CHF 500 oder von CHF 2000 gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.27,
+   "t": "2026-12-04T20:51:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Digga, nein, du hörst mich falsch. Ich schaue später in der App, ciao.",
+   "stt": "digga nein du hörst mich falsch ich schaue später in der app ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:51:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, kein Problem. Wenn Sie Fragen zu Franchise, Selbstbehalt oder Prämien haben, helfe ich gerne – auch später. Rufen Sie uns an oder nutzen Sie myCSS. Auf Wiedersehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.49,
+   "t": "2026-12-04T20:51:27+00:00"
+  }
+ ]
+}

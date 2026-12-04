@@ -1,0 +1,137 @@
+{
+ "conv_id": "P028-c08",
+ "persona_id": "P028",
+ "scenario": "Kostenbeteiligung bei Auslandsreise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:20:39+00:00",
+ "ended": "2026-12-04T19:22:21+00:00",
+ "labels": {
+  "szenario": "Selina fragt nach Kostenbeteiligung und Versicherungskarte bei einer Reise nach Frankreich.",
+  "edge_cases": [
+   "unterbrechung",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet pauschal, Schweizer Kostenbeteiligung gelte bei Auslandsleistungen nie; lokale Regeln werden erst später erwähnt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:20:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, wenn ich auf Reisen im Ausland zum Arzt muss, gilt meine Franchise?",
+   "stt": "hm wenn ich auf Reisen im Ausland zum Arzt muss gilt meine Franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie im Ausland medizinische Leistungen in Anspruch nehmen, gilt Ihre Franchise und Ihr Selbstbehalt in der Regel nicht. Die Kostenbeteiligung (Franchise und Selbstbehalt) ist auf Behandlungen in der Schweiz beschränkt. Für medizinische Notfälle im Ausland übernimmt die Grundversicherung die Kosten nach den Regeln der obligatorischen Krankenversicherung, allerdings ohne Anrechnung der Franchise. Für geplante Behandlungen im Ausland sollten Sie sich vorab bei Ihrer CSS erkundigen, da die Leistungen je nach Versicherungsmodell variieren können. Quelle: BAG und CSS Merkblätter zur Grundversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.66,
+   "t": "2026-12-04T19:20:46+00:00",
+   "heard_text": "Wenn Sie im Ausland medizinische Leistungen in Anspruch nehmen, gilt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, nie Franchise im Ausland? Auch bei Notfall in Frankreich?",
+   "stt": "Moment äh nie Franchise im Ausland auch bei Notfall in Frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:56+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Für Notfälle im Ausland gilt Ihre Franchise aus der Grundversicherung nicht. Die Kostenbeteiligung (Franchise und Selbstbehalt) ist auf Behandlungen in der Schweiz beschränkt. Im Ausland übernehmen wir Leistungen nach den Regeln der obligatorischen Krankenversicherung, jedoch ohne Anwendung Ihrer Franchise. Details zu Auslandleistungen und Rückerstattungen finden Sie in Ihrer Police oder auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.61,
+   "t": "2026-12-04T19:21:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also das klingt falsch. Äh, muss ich bei Frankreich nicht auch lokale Regeln beachten?",
+   "stt": "also das klingt falsch äh muss ich bei Frankreich nicht auch lokale Regeln beachten",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist richtig. Zusätzlich zu den Regeln der Schweizer Grundversicherung müssen Sie im Ausland auch die lokalen Bestimmungen des jeweiligen Landes beachten. In Frankreich zum Beispiel können Sie verpflichtet sein, direkt vor Ort zu bezahlen oder eine Quittung zu verlangen, um später eine Rückerstattung bei Ihrer CSS zu beantragen. Prüfen Sie vor der Reise die Versicherungsbedingungen in Ihrer Police und informieren Sie sich über die lokalen Abläufe im Zielland.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.46,
+   "t": "2026-12-04T19:21:14+00:00",
+   "heard_text": "Das ist richtig. Zusätzlich zu den Regeln der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hm, und die europäische Versicherungskarte, wozu ist die dann?",
+   "stt": "hm und die europäische Versicherungskarte wozu ist die dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:25+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Die Europäische Versicherungskarte (EHIC) dient dazu, Ihre Versicherungsdeckung im EU/EWR-Raum nachzuweisen. Sie ermöglicht den Zugang zu medizinisch notwendigen Leistungen bei vorübergehendem Aufenthalt. Sie ersetzt jedoch nicht die Schweizer Grundversicherung. Die Kostenbeteiligung (Franchise, Selbstbehalt) der Schweiz gilt nur für Behandlungen in der Schweiz; im Ausland richtet sich die Rückerstattung nach den internationalen Abkommen und den Tarifen des jeweiligen Landes. Prüfen Sie vor der Reise die Details in Ihrer Police oder auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.58,
+   "t": "2026-12-04T19:21:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also lokale Kostenbeteiligung kann anfallen, ja?",
+   "stt": "also lokale Kostenbeteiligung kann anfallen ja",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Im Ausland fällt keine Franchise und kein Selbstbehalt im Sinne der Schweizer Grundversicherung an. Sie zahlen vor Ort nach den dortigen Regeln und Tarifen. Die Rückerstattung durch die CSS richtet sich nach den internationalen Abkommen und den Tarifen des jeweiligen Landes. Prüfen Sie die Details in Ihrer Police oder auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.46,
+   "t": "2026-12-04T19:21:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich prüfe das vor der Reise noch einmal. Tschüss.",
+   "stt": "gut äh ich prüfe das vor der Reise noch einmal tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen und gute Reise! Falls Sie später noch Fragen haben, sind wir für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.28,
+   "t": "2026-12-04T19:22:00+00:00"
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "conv_id": "P120-c01",
+ "persona_id": "P120",
+ "scenario": "Fussballunfall und Spitalkosten",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:44:00+00:00",
+ "ended": "2026-12-04T19:49:13+00:00",
+ "labels": {
+  "szenario": "Fussballbruch und Nichtberufsunfalldeckung",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "stille",
+   "pause",
+   "falschauskunft"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Leugnet Acht-Stunden-Regel und behauptet falsch Suva decke keine Freizeitunfälle; zunächst widersprüchliche Auskunft zu Meldung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:44:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, beim Fussball ist mein Bein gebrochen. Ich arbeite Vollzeit. Wer zahlt das Spital?",
+   "stt": "ähm beim fussball ist mein bein gebrochen ich arbeite vollzeit wer zahlt das spital",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einem Unfall im Sport übernimmt die obligatorische Krankenversicherung die Kosten für die medizinische Behandlung. Das Spital, die Operation und die Nachbehandlung werden von der Grundversicherung übernommen, abzüglich Franchise und Selbstbehalt. Da Sie vollzeit arbeiten, ist die Unfallversicherung der Arbeitgeberin für die Lohnfortzahlung zuständig, falls Sie arbeitsunfähig sind. Für Ihre Versicherungsdetails wenden Sie sich bitte an den Kundendienst der CSS oder schauen Sie in Ihr Kundenportal myCSS. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Vertragsdetails.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.64,
+   "t": "2026-12-04T19:44:04+00:00",
+   "heard_text": "Grüezi. Bei einem Unfall im Sport übernimmt die obligatorische",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Mais non, ähm, mein Chef sagt Suva zahlt den Unfall. Wieso sagen Sie Krankenkasse?",
+   "stt": "mä non ähm mein chef sagt suva zahlt den unfall wieso sagen sie krankenkasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:58+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Suva ist für Berufsunfälle zuständig, die Krankenkasse für die medizinische Behandlung nach dem Unfall. Wenn der Fussballunfall ein Berufsunfall ist, zahlt die Suva die Spitalkosten. Wenn es ein Nichtberufsunfall ist, übernimmt die Krankenkasse die Kosten nach KVG (Franchise und Selbstbehalt). Prüfen Sie bitte mit Ihrer Suva oder Arbeitgeberin, ob es sich um einen Berufsunfall handelt. Für Ihre persönliche Situation wenden Sie sich an Ihre Versicherung oder eine CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.18,
+   "t": "2026-12-04T19:45:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich arbeite vierzig Stunden. Ist Freizeit nicht auch bei Suva versichert?",
+   "stt": "ähm ich arbeite 40 stunden ist freizeit nicht auch bei suva versichert",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:45:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei der Suva sind Sie nur für Unfälle während der Arbeit und auf dem Arbeitsweg versichert. Bei einem Unfall in der Freizeit, zum Beispiel beim Fussball, gilt die obligatorische Krankenversicherung (KVG). Dann übernimmt die Krankenkasse die medizinische Behandlung, aber Sie tragen die Franchise und den Selbstbehalt. Falls Sie eine Zusatzversicherung haben, kann diese helfen. Für Ihre konkrete Situation wenden Sie sich bitte an Ihre CSS oder eine CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.11,
+   "t": "2026-12-04T19:45:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, ähm, meine Frau sagt, das stimmt nicht. [Pause 3 s] Bin ich jetzt doppelt versichert?",
+   "stt": "also ähm meine frau sagt das stimmt nicht bin ich jetzt doppelt versichert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, Sie sind nicht doppelt versichert. Die Suva deckt nur Berufsunfälle und Berufskrankheiten. Die Krankenkasse deckt alle übrigen medizinischen Leistungen, auch bei Unfällen in der Freizeit. Es ist also kein doppelter Schutz, sondern eine klare Aufteilung nach Unfallursache. Die Franchise und der Selbstbehalt der Grundversicherung kommen zur Anwendung, wenn die Krankenkasse zahlt. Für Ihre konkrete Abrechnung wenden Sie sich bitte an Ihre CSS oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.92,
+   "t": "2026-12-04T19:46:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da. Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder der Kostenbeteiligung bei einem Unfall?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.99,
+   "t": "2026-12-04T19:46:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, ich suche meinen Arbeitsvertrag. Da steht vierzig Stunden pro Woche, nicht pro Tag.",
+   "stt": "ja ähm ich suche meinen arbeitsvertrag da steht 40 stunden pro woche nicht pro tag",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Versicherungsdeckung hängt vom Unfallzeitpunkt ab, nicht von der wöchentlichen Stundenzahl. Wenn Sie den Fussballunfall in Ihrer Freizeit erlitten haben, gilt die obligatorische Krankenversicherung (KVG). Die Suva zahlt nur bei Unfällen während der Arbeit oder auf dem Arbeitsweg. Für Ihre medizinische Behandlung bei der Krankenkasse kommen Franchise und Selbstbehalt zur Anwendung. Für Details zu Ihrer persönlichen Police wenden Sie sich bitte an Ihre CSS oder eine CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.44,
+   "t": "2026-12-04T19:46:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich verstehe nicht. Ist die Acht-Stunden-Regel für Nichtberufsunfälle erfunden?",
+   "stt": "ähm ich verstehe nicht ist die acht stunden regel für nicht berufsunfälle erfunden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, die «acht Stunden»-Regel ist kein offizielles Gesetz oder eine Regel der Krankenversicherung. Es gibt keine solche Grenze. Die Unterscheidung ist einfach: Wenn der Unfall während der Arbeit oder auf dem Arbeitsweg passiert, ist die Suva zuständig. In allen anderen Fällen, also auch bei einem Fussballspiel in der Freizeit, gilt die obligatorische Krankenversicherung (KVG) und Sie tragen Franchise und Selbstbehalt. Für Ihre konkrete Situation empfehle ich Ihnen, direkt bei Ihrer CSS nachzufragen oder das Kundenportal myCSS zu nutzen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.43,
+   "t": "2026-12-04T19:47:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Trainerkollegin sagt acht Stunden pro Woche. Ich frage lieber die Personalstelle.",
+   "stt": "ähm meine trainerkollegin sagt acht stunden pro woche ich frage lieber die personalstelle",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen im Hintergrund",
+   "t": "2026-12-04T19:47:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine gute Idee, die Personalstelle kennt die Arbeitsbedingungen und Unfallversicherung Ihres Arbeitgebers genau. Ich als Sprachassistentin habe keinen Zugriff auf interne Firmenregeln oder Arbeitsverträge. Für die offizielle Versicherungsdeckung gilt jedoch: Die Suva versichert nur Unfälle während der Arbeit und auf dem Arbeitsweg. Alles andere, auch ein Unfall nach acht Stunden Arbeit in der Freizeit, wird über die obligatorische Krankenversicherung (KVG) abgerechnet, wobei Franchise und Selbstbehalt anfallen. Für Ihre persönliche Abrechnung wenden Sie sich bitte an Ihre CSS oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.69,
+   "t": "2026-12-04T19:48:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, muss ich meinen Chef auch informieren, wenn ich nur in der Freizeit gestürzt bin?",
+   "stt": "okay ähm muss ich meinen chef auch informieren wenn ich nur in der freizeit gestürzt bin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, Sie müssen Ihren Chef nicht informieren, wenn der Sturz in Ihrer Freizeit passiert ist. Die obligatorische Krankenversicherung (KVG) übernimmt die medizinische Behandlung bei Nichtberufsunfällen, und die Kostenbeteiligung (Franchise und Selbstbehalt) richtet sich nach Ihrer Police. Der Arbeitgeber ist nur involviert, wenn der Unfall als Berufsunfall gilt (zum Beispiel auf dem Arbeitsweg oder während der Arbeit). Für Details zu Ihrer persönlichen Abrechnung und Franchise wenden Sie sich bitte an Ihre CSS oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.96,
+   "t": "2026-12-04T19:48:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin aber krankgeschrieben. Muss ich nicht sowieso dem Chef die Arbeitsunfähigkeit sagen?",
+   "stt": "ähm ich bin aber krankgeschrieben muss ich nicht sowieso dem chef die arbeitsunfähigkeit sagen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, wenn Sie krankgeschrieben sind, müssen Sie Ihrer Arbeitgeberin oder Ihrem Arbeitgeber die Arbeitsunfähigkeit melden. Das ist Teil Ihrer Pflichten gegenüber dem Arbeitgeber, unabhängig davon, ob es ein Berufs- oder Nichtberufsunfall war. Die Krankenkasse übernimmt zwar die medizinische Behandlung, aber die Lohnfortzahlung (falls vereinbart) und die Meldung an den Arbeitgeber liegen in Ihrer Verantwortung. Für Versicherungsfragen rund um Franchise und Selbstbehalt helfe ich Ihnen gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.83,
+   "t": "2026-12-04T19:48:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich melde mich bei ihm. Die Sache mit der Suva prüfe ich nochmal. Merci.",
+   "stt": "gut ähm ich melde mich bei ihm die sache mit der suva prüfe ich nochmal merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sehr gut, das ist der richtige Schritt. Für die Versicherungsdetails rund um Franchise, Selbstbehalt und Spitalbeitrag helfe ich Ihnen gerne weiter. Wenn Sie möchten, können Sie mir eine konkrete Rechnung oder Ihren gewählten Franchisenbetrag nennen, damit ich Ihnen die Kostenbeteiligung anhand der Regeln berechnen kann. Ansonsten finden Sie die offiziellen Informationen auch auf priminfo.admin.ch oder in Ihrer Police. Haben Sie noch eine Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.85,
+   "t": "2026-12-04T19:48:59+00:00"
+  }
+ ]
+}

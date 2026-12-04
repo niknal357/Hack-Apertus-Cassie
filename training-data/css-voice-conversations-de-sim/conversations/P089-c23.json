@@ -1,0 +1,150 @@
+{
+ "conv_id": "P089-c23",
+ "persona_id": "P089",
+ "scenario": "Patrick fragt nach Kosten eines medizinischen Hilfsmittels und einer Rechnung für eine Schiene.",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:59:28+00:00",
+ "ended": "2026-12-04T23:00:35+00:00",
+ "labels": {
+  "szenario": "Patrick fragt zu einer Handgelenkschiene und deren Kostenbeteiligung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Missversteht die Franchise wiederholt und behauptet falsch, die Kasse zahle erst nach dem gesamten jährlichen Selbstbehalt; die Frage zum Höchstbetrag bleibt offen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:59:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ärztlich verordnete Handgelenkschiene: zahlt die Grundversicherung, und zählt die Franchise?",
+   "stt": "äh ärztlich verordnete hand gelenk schiene zahlt die grund versicherung und zählt die fran schiese",
+   "pause_before_s": 0.0,
+   "noise": "Videokonferenz",
+   "t": "2026-12-04T22:59:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, ärztlich verordnete Hilfsmittel wie eine Handgelenk-Schiene werden in der Regel von der Grundversicherung übernommen, sofern sie den gesetzlichen Kriterien entsprechen (z. B. Zweckmässigkeit, Wirtschaftlichkeit). Ob sie auf deine Franchise angerechnet wird, hängt von der Kostenbeteiligung ab: Zuerst bezahlst du deine Franchise pro Jahr selbst, erst danach kommen Selbstbehalt und Spitalbeitrag zum Tragen. Für eine konkrete Berechnung benötige ich den Rechnungsbetrag und deine gewählte Franchise. Hast du diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.48,
+   "t": "2026-12-04T22:59:35+00:00",
+   "heard_text": "Ja, ärztlich verordnete Hilfsmittel wie eine Handgelenk-Schiene werden in",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, Spitalbeitrag für eine Schiene? Ich bin nicht im Spital.",
+   "stt": "moment äh spital beitrag für eine schiene ich bin nicht im spital",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:59:40+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag von CHF 15 pro Tag gilt nur bei einem stationären Spitalaufenthalt. Für eine Handgelenk-Schiene, die du ambulant bekommst, fällt kein Spitalbeitrag an. Die Kostenbeteiligung richtet sich nach Franchise und Selbstbehalt. Für Details zu deiner persönlichen Situation kontaktiere bitte deine CSS-Versicherung oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.16,
+   "t": "2026-12-04T22:59:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Äh, zweihundertvierzig Franken, Franchise zweitausendfünfhundert, bisher tausend bezahlt.",
+   "stt": "gut äh 240 franken fran schiese 2000 500 bisher 1000 bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:59:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer gewählten Franchise von CHF 2000 und bereits CHF 1000 bezahlter Franchise bleibt noch CHF 1000 Franchise offen. Der Rechnungsbetrag von CHF 240 wird zuerst auf deine Franchise angerechnet. Solange die Franchise nicht erreicht ist, zahlst du diesen Betrag selbst. Erst wenn die Franchise von CHF 2000 im laufenden Jahr überschritten ist, würde sich der 10‑Prozent‑Selbstbehalt auf den darüber liegenden Betrag anwenden. Hast du eine Rechnung mit einem höheren Betrag, die nach der Franchise abgerechnet werden soll?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.45,
+   "t": "2026-12-04T22:59:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, zweitausendfünfhundert, äh Sie haben die fünfhundert verschluckt.",
+   "stt": "nein 2000 500 äh sie haben die fünf hundert verschluckt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:59:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das habe ich falsch verstanden. Wenn Sie CHF 500 Franchise gewählt haben, sind davon bereits CHF 1000 bezahlt worden? Das ist nicht möglich, da die Franchise pro Jahr nur einmal anfällt und maximal CHF 500 beträgt. Bitte prüfen Sie Ihre Angaben oder wenden Sie sich an Ihre CSS-Versicherung für die korrekte Abrechnung. Ich kann keine Berechnung starten, wenn die Zahlen nicht plausibel sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.18,
+   "t": "2026-12-04T22:59:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Zwei fünf null null! Äh, egal, wo prüfe ich die Liste der Hilfsmittel?",
+   "stt": "zwei fünf null null äh egal wo prüfe ich die liste der hilfs mittel",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:00:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Liste der Hilfsmittel der Grundversicherung prüfen Sie bitte die offizielle Website des Bundesamts für Gesundheit (BAG): www.bag.admin.ch → Themen → Krankenversicherung → Leistungen → Hilfsmittel. Dort finden Sie den Hilfsmittelkatalog mit allen anerkannten Produkten wie beispielsweise Handgelenk-Schienen. Für Ihre konkrete Situation und die Kostenbeteiligung wenden Sie sich an Ihre CSS-Versicherung oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.33,
+   "t": "2026-12-04T23:00:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh übernimmt die Kasse den ganzen Preis oder nur einen Höchstbetrag?",
+   "stt": "und äh übernimmt die kasse den ganzen preis oder nur einen höchst betrag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:00:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Krankenkasse übernimmt nicht den ganzen Preis. Sie zahlt erst, nachdem du deine Franchise und deinen jährlichen Selbstbehalt bezahlt hast. Für Hilfsmittel gilt zudem ein Tarifvertrag zwischen den Leistungserbringern und den Versicherern. Der genaue Betrag hängt vom Produkt, dem Tarif und deiner gewählten Franchise ab. Prüfe deine Leistungsabrechnung oder kontaktiere deine CSS-Versicherung für die konkreten Kosten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.94,
+   "t": "2026-12-04T23:00:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Na gut, äh ich frage beim Kundendienst, muss weg.",
+   "stt": "na gut äh ich frage beim kunden dienst muss weg",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:00:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, ich wünsche Ihnen einen guten Kontakt mit dem Kundendienst der CSS. Sie erreichen die CSS unter der Telefonnummer 058 860 86 86 (Mo–Fr, 07:30–19:00 Uhr) oder über das Kundenportal myCSS. Falls Sie noch eine letzte Frage haben – ich bin noch da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.47,
+   "t": "2026-12-04T23:00:27+00:00"
+  }
+ ]
+}

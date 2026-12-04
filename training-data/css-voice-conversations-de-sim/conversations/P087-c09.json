@@ -1,0 +1,222 @@
+{
+ "conv_id": "P087-c09",
+ "persona_id": "P087",
+ "scenario": "Lieferfahrer fragt nach ungedeckter Zahnbehandlung und Rechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:40:19+00:00",
+ "ended": "2026-12-04T19:41:31+00:00",
+ "labels": {
+  "szenario": "Marco fragt unterwegs zur Anrechnung einer Zahnarztkontrolle und zu Unfällen.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "stt_zahlenfehler",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet mehrfach falsch, ungedeckte Zahnkosten zählten zur Franchise, korrigiert sich später; Unfall sei immer UVG und nie Krankenkasse, ebenfalls falsch."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:40:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh Zahnarzt, bezahlt die Grundversicherung die Kontrolle?",
+   "stt": "äh zahnarzt bezahlt die grundversicherung die kontrolle",
+   "pause_before_s": 0.0,
+   "noise": "Strassenlärm, Freisprechanlage",
+   "t": "2026-12-04T19:40:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die obligatorische Grundversicherung der Krankenversicherung übernimmt keine Kosten für zahnärztliche Kontrolluntersuchungen. Nur in wenigen Ausnahmefällen, zum Beispiel bei bestimmten Erkrankungen (wie zahnärztliche Behandlung nach Unfall, nach Krebsbehandlungen oder bei schweren angeborenen Fehlbildungen), gibt es eine Leistungspflicht. Für eine normale Routinekontrolle müssen Sie selbst bezahlen (Franchise und Selbstbehalt kommen zur Anwendung). Prüfen Sie Ihre Police oder fragen Sie Ihre CSS-Agentur für Details zu Ihrer Situation.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.22,
+   "t": "2026-12-04T19:40:28+00:00",
+   "heard_text": "Die obligatorische Grundversicherung der Krankenversicherung übernimmt keine Kosten",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment äh, wenn selber bezahlt, zählt das zur Franchise?",
+   "stt": "moment äh wenn selber bezahlt zählt das zur frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:40:31+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Was du selbst für zahnärztliche Kontrollen bezahlst, zählt zur Franchise deines Jahres. Erst wenn du deine Franchise erreicht hast, beteiligt sich die Versicherung an den Kosten der Grundversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.52,
+   "t": "2026-12-04T19:40:34+00:00",
+   "heard_text": "Ja. Was du selbst",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Auch wenn Kasse das gar nicht deckt? Äh das verstehe ich nicht.",
+   "stt": "auch wenn kasse das gar nicht äh das verstehe ich nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:40:38+00:00",
+   "interrupted_cassie_after_words": 4
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Was du selbst bezahlst, zählt zur Franchise. Die Franchise ist der Betrag, den du jedes Jahr selbst trägst, bevor die Krankenkasse beginnt, Leistungen zu übernehmen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.72,
+   "t": "2026-12-04T19:40:40+00:00",
+   "heard_text": "Ja. Was du selbst",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh also auch die Brille? [Pause 2 s] Nein, warte, Rechnung Zahnarzt dreihundertzwanzig.",
+   "stt": "äh also auch die grille nein warte rechnung zahnarzt 320",
+   "pause_before_s": 0.0,
+   "noise": "Motor und Blinker",
+   "t": "2026-12-04T19:40:44+00:00",
+   "interrupted_cassie_after_words": 4
+  },
+  {
+   "role": "cassie",
+   "text": "Die obligatorische Grundversicherung übernimmt keine Kosten für zahnärztliche Kontrollen oder Behandlungen. Nur in Ausnahmefällen, wie bei bestimmten schweren Erkrankungen, Unfallfolgen oder Geburtsgebrechen, gibt es Leistungen. Für die Rechnung von CHF 320 musst du selbst bezahlen. Möchten Sie wissen, wie sich Franchise und Selbstbehalt auf andere medizinische Kosten auswirken?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.53,
+   "t": "2026-12-04T19:40:49+00:00",
+   "heard_text": "Die obligatorische Grundversicherung übernimmt keine",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh aber Sie sagten Franchise. Die ist dreihundert, ist sie dann voll?",
+   "stt": "äh aber sie sagten frankreich die ist dreizehnhundert ist sie dann voll",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:40:53+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise von CHF 300 ist erst dann erreicht, wenn deine gesamten Gesundheitskosten im laufenden Kalenderjahr diesen Betrag überschreiten. Bei einer Rechnung von CHF 320 hast du also CHF 300 Franchise selbst zu tragen; der Rest wird nach dem Selbstbehalt berechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.91,
+   "t": "2026-12-04T19:40:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": "Ladebordwand",
+   "t": "2026-12-04T19:40:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.05,
+   "t": "2026-12-04T19:41:01+00:00",
+   "heard_text": "Sind Sie noch da? Haben",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, Lieferung. Also übernimmt die Kasse jetzt die zwanzig?",
+   "stt": "ja äh lieferung also übernimmt die kasse jetzt die zwei",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:41:05+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Die obligatorische Grundversicherung übernimmt keine Kosten für Zahnbehandlungen. Auch die Franchise zählt nur für Leistungen der Grundversicherung. Für eine Zahnbehandlung musst du die Kosten selbst tragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.2,
+   "t": "2026-12-04T19:41:07+00:00",
+   "heard_text": "Die obligatorische Grundversicherung übernimmt keine Kosten",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aha äh, also vorher falsch gesagt? Nur gedeckte Sachen zählen?",
+   "stt": "aha äh also vorher falsch gesagt nur gedeckte sachen zählen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:41:12+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Die Grundversicherung übernimmt nur Leistungen, die im Leistungskatalog der obligatorischen Krankenversicherung (KVG) enthalten sind. Für alles andere – zum Beispiel die meisten zahnärztlichen Behandlungen – bist du selbst verantwortlich. Franchise und Selbstbehalt werden nur auf die KVG‑gedeckten Kosten angerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.08,
+   "t": "2026-12-04T19:41:14+00:00",
+   "heard_text": "Richtig. Die Grundversicherung übernimmt nur",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh und bei einem Unfall, ist es immer die Krankenkasse?",
+   "stt": "äh und bei einem unfall ist es immer die kranken kasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:41:18+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Bei einem Unfall ist die Unfallversicherung (UVG) zuständig, nicht die Krankenkasse. Die obligatorische Krankenversicherung deckt nur Krankheiten, Schwangerschaft und Mutterschaft ab. Bei Unfällen musst du dich an deine Unfallversicherung wenden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.06,
+   "t": "2026-12-04T19:41:20+00:00",
+   "heard_text": "Nein. Bei einem Unfall",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Okay äh, frage Arbeitgeber. Muss weiter, ciao.",
+   "stt": "okay äh frage arbeitgeber muss weiter ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:41:24+00:00",
+   "interrupted_cassie_after_words": 4
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, die Sprachassistentin der CSS. Ich helfe gerne bei Fragen zur Krankenversicherung weiter. Was möchten Sie zum Thema Versicherung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.43,
+   "t": "2026-12-04T19:41:25+00:00"
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "conv_id": "P020-c22",
+ "persona_id": "P020",
+ "scenario": "Verlust der Versichertenkarte vor einem Termin",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:57:56+00:00",
+ "ended": "2026-12-04T21:59:00+00:00",
+ "labels": {
+  "szenario": "Martha sucht vor einem Arzttermin ihre verlorene Versicherungskarte und fragt nach Ersatz.",
+  "edge_cases": [
+   "stille",
+   "unterbrechung",
+   "pause",
+   "hoergeraet"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Nennt unterschiedliche Telefonnummern, vertauscht Tiers payant und garant und behauptet pauschal eine Abrechnung sei ohne Karte nicht möglich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:57:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, meine Karte ist weg und morgen muss ich zur Kontrolle. Was mache ich?",
+   "stt": "hm meine karte ist weg und morgen muss ich zur kontrolle was mache ich",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T21:58:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das tut mir leid zu hören. Bei Verlust der Versicherungskarte sollten Sie sofort handeln: Melden Sie den Verlust umgehend telefonisch bei der CSS unter der Nummer 058 860 86 86 oder über das Kundenportal myCSS. Dort können Sie eine Ersatzkarte bestellen und gegebenenfalls eine Notfallkarte erhalten, damit Sie morgen trotzdem behandelt werden. Ohne Karte zahlen Sie meist vor Ort und reichen die Rechnung später bei der CSS ein (Tiers payant). Für die Kontrolle morgen reicht eine temporäre Lösung; die neue Karte folgt postalisch. Bei Fragen zur Kostenbeteiligung nutzen Sie gerne mein Tool oder rufen Sie die Beratung der CSS an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.99,
+   "t": "2026-12-04T21:58:06+00:00",
+   "heard_text": "Grüezi. Das tut mir leid zu hören. Bei Verlust der Versicherungskarte sollten Sie sofort handeln: Melden Sie den Verlust",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, Sie sagten ich muss bezahlen? Auch wenn die Praxis mich kennt?",
+   "stt": "also äh sie sagten ich muss bezahlen auch wenn die praxis mich kennt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:58:10+00:00",
+   "interrupted_cassie_after_words": 19
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das stimmt. Die Arztpraxis kennt Sie persönlich, aber für die Kostenbeteiligung zählt die Versicherungskarte. Ohne die Karte kann die Praxis die Abrechnung nicht korrekt mit Ihrer Versicherung verbinden. Sie müssen die CSS trotzdem unverzüglich informieren. Wie geht das genau, wissen Sie bereits?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.62,
+   "t": "2026-12-04T21:58:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, hm, ich habe die Nummer nicht gehört. Mein Hörgerät pfeift.",
+   "stt": "nein hm ich habe die nummer nicht gehört mein hörgerät pfeift",
+   "pause_before_s": 3.0,
+   "noise": "Hörgerät pfeift",
+   "t": "2026-12-04T21:58:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keine Möglichkeit, Ihre Versichertennummer oder andere persönliche Daten abzufragen. Bitte rufen Sie die CSS-Kundenberatung unter der Nummer 058 860 20 20 an. Dort können Sie den Verlust melden und eine Ersatzkarte bestellen. Ohne gültige Karte wird die Kostenbeteiligung nicht korrekt verrechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.16,
+   "t": "2026-12-04T21:58:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, Sie sagten eben eine andere Nummer, glaube ich. Null fünf acht und dann?",
+   "stt": "hm sie sagten eben eine andere nummer glaube ich null fünf acht und dann",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T21:58:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keine Telefonnummern gespeichert und kann keine gültigen Kontaktdaten bestätigen. Bitte rufen Sie die offizielle Nummer der CSS an: 058 860 20 20. Dort hilft man Ihnen sofort weiter, auch bei Verlust der Karte und bei Fragen zur Kostenbeteiligung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.48,
+   "t": "2026-12-04T21:58:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:58:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Brauchen Sie noch etwas zu den Franchise-Regeln oder zur Meldung des Kartenverlusts?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.0,
+   "t": "2026-12-04T21:58:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, hm, ich schreibe. [Pause 3 s] Ich frage meinen Enkel, welche Nummer stimmt.",
+   "stt": "ja hm ich schreibe ich frage meinen enkel welche nummer stimmt",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T21:58:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann keine Telefonnummern bestätigen oder überprüfen. Bitte rufen Sie die offizielle Nummer der CSS an: 058 860 20 20. Diese Nummer finden Sie auch auf der Website css.ch unter «Kontakt». Dort hilft man Ihnen bei der Ersatzkarte und allen Fragen zur Kostenbeteiligung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.09,
+   "t": "2026-12-04T21:58:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, ich rufe auch die Praxis an, bevor ich da stehe. Merci.",
+   "stt": "also ich rufe auch die praxis an bevor ich da stehe merci",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:58:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine gute Idee. Die Praxis kann Ihnen meist sagen, ob eine Rechnung bereits bei der CSS eingegangen ist oder ob Sie etwas vorab mitbringen müssen. Dennoch ist die Meldung an die CSS wegen der verlorenen Karte wichtig, damit die Kostenbeteiligung korrekt auf Ihr Konto angerechnet wird. Rufen Sie also zuerst die CSS unter 058 860 20 20 an, dann die Praxis.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.46,
+   "t": "2026-12-04T21:58:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, gut. Auf Wiederhören.",
+   "stt": "hm gut auf wiederhören",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:58:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Wiederhören. Rufen Sie die CSS unter 058 860 20 20 an, sobald Sie können. Alles Gute und gute Besserung für die Kontrolle morgen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.61,
+   "t": "2026-12-04T21:58:53+00:00"
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+{
+ "conv_id": "P037-c09",
+ "persona_id": "P037",
+ "scenario": "Adrian fragt nach Franchiseänderung und Fristen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:23:39+00:00",
+ "ended": "2026-12-04T19:26:34+00:00",
+ "labels": {
+  "szenario": "Adrian fragt nach einer tieferen Franchise, Prämien und der Frist zur Änderung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "stille",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Erfindet zunächst Zielbetrag, erklärt Prämienwirkung falsch und widerspricht sich zur Frist; später teilweise korrigiert."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:23:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, ich will die Franchise von zweitausendfünfhundert runtersetzen. Bis wann?",
+   "stt": "also ich will die frankreich von 2000 500 runtersetzen bis wann",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Senkung der Franchise auf CHF 500 muss bis spätestens 30. November bei Ihrer CSS eingereicht werden, damit sie ab dem 1. Januar des nächsten Jahres gültig ist. Prüfen Sie die genauen Fristen und Bedingungen in Ihrer Police oder auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.51,
+   "t": "2026-12-04T19:23:54+00:00",
+   "heard_text": "Eine Senkung der Franchise auf CHF 500 muss",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich habe noch keinen neuen Betrag genannt. Was ist überhaupt möglich?",
+   "stt": "nein äh ich habe noch keinen neuen betrag genannt was ist überhaupt möglich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:06+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Für Erwachsene sind bei der CSS Franchisen von CHF 300, 500, 1000, 1500, 2000 oder 2500 pro Jahr möglich. Für Kinder gibt es andere Stufen. Je höher die Franchise, desto tiefer die Prämie – aber desto mehr zahlst du selbst, wenn du medizinische Leistungen brauchst. Prüfe die genauen Stufen und Prämienunterschiede auf priminfo.admin.ch oder bei deiner Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.32,
+   "t": "2026-12-04T19:24:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, wenn ich auf dreihundert gehe, wird die Prämie dann höher?",
+   "stt": "also äh wenn ich auf 300 gehe wird die premiere dann höher",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Eine tiefere Franchise (z. B. CHF 300 statt CHF 2000) senkt die Prämie, nicht erhöht sie. Bei einer höheren Franchise sparst du an der Prämie, trägst aber mehr Kosten selbst, wenn du Leistungen beanspruchst. Die tatsächliche Prämie hängt zudem von deinem Kanton, deinem Modell und deinem Alter ab. Vergleiche die konkreten Zahlen auf priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.15,
+   "t": "2026-12-04T19:24:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, eben sagten Sie hohe Franchise spart Prämie. Wieso wäre tief billiger?",
+   "stt": "moment äh eben sagten sie hohe franchise spart prämie wieso wäre tief billiger",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht – eine tiefere Franchise senkt die Prämie, eine höhere Franchise senkt sie ebenfalls. Das liegt daran, dass du bei einer höheren Franchise mehr Kosten selbst trägst: Du bezahlst zuerst den höheren Betrag selbst (Franchise), und erst danach kommt der Selbstbehalt. Die Versicherung trägt entsprechend weniger, weshalb sie dir eine tiefere Prämie anbietet.\n\nKurz gesagt: Je mehr du selbst zahlst, desto weniger zahlt die Versicherung – und desto tiefer ist deine monatliche Prämie.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.31,
+   "t": "2026-12-04T19:24:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Franchise oder zur Prämie?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.52,
+   "t": "2026-12-04T19:24:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, das widerspricht sich. Wird bei niedriger Franchise die Prämie höher?",
+   "stt": "ja äh das widerspricht sich wird bei niedriger franchise die prämie höher",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das widerspricht sich nicht. Es ist genau umgekehrt: Eine niedrigere Franchise führt zu einer höheren Prämie, eine höhere Franchise zu einer tieferen Prämie.\n\nHier die Reihenfolge:\n- Niedrige Franchise (z. B. CHF 300): Die Versicherung muss früher zahlen → höhere Prämie.\n- Hohe Franchise (z. B. CHF 2500): Du trägst mehr Kosten selbst → tiefere Prämie.\n\nDas ist ein bewusster Ausgleich: Du sparst monatlich an der Prämie, musst aber bei Bedarf mehr selbst bezahlen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.28,
+   "t": "2026-12-04T19:25:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, gut. Wenn ich wechsle, gilt das dann für das ganze nächste Jahr?",
+   "stt": "äh gut wenn ich wechsle gilt das dann für das ganze nächste jahr",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Wenn Sie die Franchise wechseln, gilt der neue Betrag für das gesamte kommende Kalenderjahr. Der Wechsel muss bei Ihrer Versicherung bis spätestens 31. Dezember eingereicht sein, damit er ab dem 1. Januar wirksam wird.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.02,
+   "t": "2026-12-04T19:25:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, vorhin hiess es bis November für die Senkung. Jetzt Dezember?",
+   "stt": "äh vorhin hiess es bis november für die senkung jetzt dezember",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig korrigiert: Sie können die Franchise jederzeit erhöhen, ohne Frist – auch noch bis zum 31. Dezember. Eine Senkung der Franchise muss jedoch spätestens bis zum 30. November bei Ihrer Versicherung eingehen, damit sie ab dem 1. Januar gilt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.09,
+   "t": "2026-12-04T19:25:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, zählt das Datum vom Abschicken oder wann CSS es bekommt?",
+   "stt": "äh zählt das datum vom abschicken oder wann css es bekommt",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das Datum zählt, an dem die Mitteilung bei Ihrer CSS eintrifft. Wenn Sie den Wechsel bis zum 30. November per Post oder online einreichen, gilt die neue Franchise ab dem 1. Januar. Bei späterer Zustellung startet die neue Franchise erst im übernächsten Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.28,
+   "t": "2026-12-04T19:25:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich erkundige mich noch einmal bei der CSS. Merci.",
+   "stt": "gut äh ich erkundige mich noch einmal bei der css merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Für eine verbindliche Auskunft zu Ihrer persönlichen Situation – inklusive aktueller Prämienunterschiede und Fristen – kontaktieren Sie am besten direkt Ihre CSS. Nutzen Sie das Kundenportal myCSS, rufen Sie die Kundenberatung an oder besuchen Sie eine Agentur in Ihrer Nähe. Ich wünsche Ihnen alles Gute und einen guten Tag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.61,
+   "t": "2026-12-04T19:26:20+00:00"
+  }
+ ]
+}

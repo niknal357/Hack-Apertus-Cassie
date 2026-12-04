@@ -1,0 +1,267 @@
+{
+ "conv_id": "P224-c07",
+ "persona_id": "P224",
+ "scenario": "Spitalbeitrag bei stationärem Aufenthalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:20:40+00:00",
+ "ended": "2026-12-04T20:25:15+00:00",
+ "labels": {
+  "szenario": "Marek fragt mit seiner Schwester nach dem Spitalbeitrag und dessen Ausnahmen.",
+  "edge_cases": [
+   "sprachwechsel",
+   "absurd",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet falsch, bei Geburt falle der Spitalbeitrag immer an; nennt für zwei Nächte widersprüchlich 45 und 30 Franken."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:20:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, ich war zwei Nächte im Spital. Was ist dieser Beitrag pro Tag?",
+   "stt": "grüezi äh ich war zwei nächte im spital was ist dieser beitrag pro tag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Der tägliche Spitalbeitrag beträgt CHF 15 pro Tag und wird zusätzlich zur Franchise und zum Selbstbehalt fällig. Er gilt für stationäre Aufenthalte und wird nicht an die Franchise oder den Selbstbehalt angerechnet. Kinder bis 18 Jahre und junge Erwachsene in Ausbildung zahlen ihn nicht. Für Details zu Ihrer konkreten Situation schauen Sie bitte in Ihre Leistungsabrechnung oder kontaktieren Sie die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.97,
+   "t": "2026-12-04T20:20:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, zwei Nächte sind das genau dreissig Franken, oder zählt der Austrittstag?",
+   "stt": "also äh zwei nächte sind das genau dreissig franken oder zählt der austrittstag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Austrittstag wird mitgezählt. Zwei Nächte im Spital bedeuten drei Tage, also CHF 45 Spitalbeitrag. Der Beitrag wird für jeden vollen Tag des stationären Aufenthalts erhoben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.11,
+   "t": "2026-12-04T20:21:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, auf meiner Abrechnung stehen nur zwei Tage. [Pause 3 s] Kann das stimmen?",
+   "stt": "hm auf meiner abrechnung stehen nur zwei tage kann das stimmen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Abrechnung muss den tatsächlichen Aufenthalt widerspiegeln. Falls auf Ihrer Leistungsabrechnung nur zwei Tage aufgeführt sind, obwohl Sie drei Tage stationär waren, liegt möglicherweise ein Fehler vor. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder die Abrechnung. Prüfen Sie bitte die Rechnung genau auf das Behandlungsdatum und die Austrittsdaten. Sollten Sie einen Widerspruch feststellen, kontaktieren Sie bitte direkt die CSS-Kundenberatung oder nutzen Sie das Portal myCSS, um die Abrechnung zu klären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.52,
+   "t": "2026-12-04T20:21:35+00:00",
+   "heard_text": "Die Abrechnung muss den tatsächlichen Aufenthalt widerspiegeln. Falls",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, muss ich den Betrag zahlen auch wenn die Franchise schon voll ist?",
+   "stt": "äh muss ich den betrag zahlen auch wenn die franchise schon voll ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:46+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Der Spitalbeitrag von CHF 15 pro Tag wird nicht an die Franchise angerechnet. Er ist zusätzlich zu Franchise und Selbstbehalt zu bezahlen, sobald ein stationärer Aufenthalt stattfindet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.58,
+   "t": "2026-12-04T20:21:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also zählt das auch nicht zum Maximum vom Selbstbehalt, äh, siebenhundert?",
+   "stt": "also zählt das auch nicht zum maximum vom selbst behalten äh sieben hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der Spitalbeitrag von CHF 15 pro Tag zählt nicht zum jährlichen Höchstbetrag des Selbstbehalts. Der Selbstbehalt ist auf CHF 700 pro Jahr begrenzt (CHF 350 bei Kindern). Der Spitalbeitrag wird zusätzlich fällig und ist separat zu bezahlen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.45,
+   "t": "2026-12-04T20:22:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und wenn ich als Kaffeemaschine eingecheckt hätte, gäbe es Espresso statt Rechnung?",
+   "stt": "äh und wenn ich als kaffeemaschine eingecheckt hätte gäbe es espresso statt rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein Scherz. Als Sprachassistentin der CSS kann ich keine medizinischen Notfälle oder absurden Szenarien bewerten. Wenn Sie eine Leistungsabrechnung nicht verstehen oder der Betrag nicht korrekt erscheint, helfen wir Ihnen gerne mit den offiziellen Regeln und Ihrer konkreten Abrechnung weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.67,
+   "t": "2026-12-04T20:22:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja ja, äh, zurück zum Beitrag: Gibt es Ausnahmen bei Mutterschaft?",
+   "stt": "ja ja äh zurück zum beitrag gibt es ausnahmen bei mutterschaft",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Für Leistungen bei Mutterschaft, wie Schwangerschaftskontrollen, Geburt und Stillberatung, zahlst du keine Franchise und keinen Selbstbehalt. Ab der 13. Schwangerschaftswoche bis 8 Wochen nach der Geburt bist du zudem für alle medizinischen Leistungen von der Kostenbeteiligung befreit. Vor der 13. Woche werden Krankheiten normal mit Franchise und Selbstbehalt abgerechnet. Der Spitalbeitrag fällt bei Mutterschaft jedoch trotzdem an, es sei denn, du bist unter 18 oder eine junge Erwachsene in Ausbildung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.33,
+   "t": "2026-12-04T20:22:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das überrascht mich, äh, ist Geburt nicht vom Spitalbeitrag ausgenommen?",
+   "stt": "das überrascht mich äh ist geburt nicht vom spitalbeitrag ausgenommen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, die Geburt selbst ist vom Spitalbeitrag nicht ausgenommen. Der tägliche Spitalbeitrag von CHF 15 pro Tag gilt für alle stationären Aufenthalte – auch für die Geburt. Er wird nicht an die Franchise oder den Selbstbehalt angerechnet und ist zusätzlich zu diesen zu bezahlen.\n\nDie Ausnahme bei Mutterschaft betrifft vor allem die Befreiung von Franchise und Selbstbehalt ab der 13. Schwangerschaftswoche bis 8 Wochen nach der Geburt für medizinisch notwendige Leistungen. Der Spitalbeitrag bleibt jedoch bestehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.37,
+   "t": "2026-12-04T20:23:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, meine Schwester sagt das Gegenteil. [zur Schwester:] Kasia, sprawdź proszę na stronie. Äh, sie schaut.",
+   "stt": "hm meine schwester sagt das gegenteil kasia schpratsch prosche na strone äh sie schaut",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin Cassie, nicht Kasia. Meine Informationen basieren auf den offiziellen Regelungen des Bundesamts für Gesundheit (BAG) und der CSS. Der Spitalbeitrag von CHF 15 pro Tag gilt für alle stationären Aufenthalte, auch für die Geburt. Er wird nicht an die Franchise oder den Selbstbehalt angerechnet.\n\nWenn Ihre Schwester anderer Meinung ist, schauen Sie bitte gemeinsam auf Ihrer Leistungsabrechnung nach oder kontaktieren Sie die CSS-Kundenberatung. Gerne helfe ich Ihnen, die Abrechnung anhand der offiziellen Regeln zu verstehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.0,
+   "t": "2026-12-04T20:23:25+00:00",
+   "heard_text": "Ich bin Cassie, nicht Kasia. Meine Informationen basieren auf",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich rede mit meiner Schwester, nicht mit Ihnen. Gibt es eine Quelle für diese Ausnahme?",
+   "stt": "nein äh ich rede mit meiner schwester nicht mit ihnen gibt es eine quelle für diese ausnahme",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:34+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Die Befreiung von Franchise und Selbstbehalt ab der 13. Schwangerschaftswoche bis 8 Wochen nach der Geburt ist im Krankenversicherungsgesetz (KVG) und in der Verordnung über die Krankenversicherung (KVV) geregelt. Für Details zu den genauen Fristen und Ausnahmen verwende priminfo.admin.ch oder konsultiere deine CSS-Police. Der Spitalbeitrag von CHF 15 pro Tag bleibt jedoch zusätzlich fällig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.0,
+   "t": "2026-12-04T20:23:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ist der Beitrag bei einem ambulanten Eingriff auch fällig?",
+   "stt": "ähm ist der beitrag bei einem ambulanten eingriff auch fällig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der Spitalbeitrag von CHF 15 pro Tag ist nur bei einem stationären Aufenthalt fällig. Bei einem ambulanten Eingriff zahlst du lediglich Franchise und gegebenenfalls den Selbstbehalt. Der Spitalbeitrag fällt nur an, wenn du im Spital übernachtet hast.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.74,
+   "t": "2026-12-04T20:23:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, also nicht bei ambulant. Äh, meine Abrechnung zeigt den Beitrag separat?",
+   "stt": "ah also nicht bei ambulant äh meine abrechnung zeigt den beitrag separat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:24:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn auf Ihrer Abrechnung ein Spitalbeitrag separat ausgewiesen ist, obwohl es sich um eine ambulante Behandlung handelte, könnte das ein Fehler sein. Der Spitalbeitrag von CHF 15 pro Tag gilt ausschliesslich für stationäre Aufenthalte (Übernachtung im Spital). Bei ambulanten Behandlungen fällt dieser Beitrag nicht an.\n\nIch habe keinen Zugriff auf Ihre persönlichen Daten oder Abrechnungen, um das zu prüfen. Bitte kontaktieren Sie die Kundenberatung der CSS mit Ihrer Versichertennummer und der Abrechnungsnummer, damit sie das für Sie korrigieren können.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.24,
+   "t": "2026-12-04T20:24:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich meine meine zwei Nächte stationär. Danke, ich schaue die Abrechnung an.",
+   "stt": "nein äh ich meine meine zwei nächte stationär danke ich schaue die abrechnung an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:24:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, dann ist der Spitalbeitrag korrekt. Für zwei Nächte stationärer Behandlung werden CHF 30 fällig (CHF 15 pro Tag). Dieser Beitrag wird zusätzlich zur Franchise und zum Selbstbehalt erhoben und ist in Ihrer Abrechnung separat ausgewiesen. Wenn Sie die Details dennoch prüfen möchten, schauen Sie auf der Leistungsabrechnung nach der Position «Spitalbeitrag».",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.88,
+   "t": "2026-12-04T20:24:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Vorhin sagten Sie fünfundvierzig, jetzt dreissig. Äh, ich frage CSS selber. Wiederhören.",
+   "stt": "vorhin sagten sie fünfundvierzig jetzt dreissig äh ich frage css selber wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung für das Missverständnis. Ich habe mich in der Rechnung verrechnet.\n\nFür zwei Nächte stationär sind es CHF 30 Spitalbeitrag (CHF 15 pro Tag).\n\nWenn Sie unsicher sind, prüfen Sie Ihre Leistungsabrechnung oder kontaktieren Sie die CSS-Kundenberatung mit Ihrer Versichertennummer.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.66,
+   "t": "2026-12-04T20:25:06+00:00"
+  }
+ ]
+}

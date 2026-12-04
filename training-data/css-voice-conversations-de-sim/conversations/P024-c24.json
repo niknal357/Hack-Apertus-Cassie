@@ -1,0 +1,151 @@
+{
+ "conv_id": "P024-c24",
+ "persona_id": "P024",
+ "scenario": "Krankenkasse und gestohlene Veloversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:04:43+00:00",
+ "ended": "2026-12-04T22:05:46+00:00",
+ "labels": {
+  "szenario": "Olena fragt scherzhaft, ob ihre Krankenkasse das gestohlene Velo ersetzt.",
+  "edge_cases": [
+   "absurd",
+   "unterbrechung",
+   "laerm"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet fälschlich, Unfälle seien in der Grundversicherung nur mit Zusatzversicherung gedeckt; verweist bei Körperverletzungen auf Hausrat oder Haftpflicht."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:04:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Velo ist gestohlen vor Bäckerei. Zahlt Krankenkasse neues Velo?",
+   "stt": "äh mein velo ist gestohlen vor bäckerei zahlt kranken kasse neues velo",
+   "pause_before_s": 0.0,
+   "noise": "Kaffeemaschine",
+   "t": "2026-12-04T22:04:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, aber die Krankenkasse übernimmt keine Kosten für gestohlene Gegenstände wie Velos. Sie zahlt nur Leistungen für medizinische Behandlungen und Pflege. Für Schäden oder Diebstähle brauchen Sie eine private Versicherung (z.B. Hausratversicherung). Haben Sie Fragen zu Ihrer Krankenversicherung, Franchise oder Prämie?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.96,
+   "t": "2026-12-04T22:04:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hausrat? Äh, Velo hat doch auch Unfall, vielleicht es krank jetzt. [lacht]",
+   "stt": "haus rat äh velo hat doch auch unfall vielleicht ist krank jetzt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T22:04:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung der Krankenkasse deckt Unfälle nur, wenn Sie eine Zusatzversicherung haben. Ohne Zusatzversicherung müssen Sie Unfälle selbst bezahlen. Für ein gestohlenes Velo oder einen Unfall mit dem Velo ohne Zusatzversicherung zahlt die Krankenkasse nichts. Möchten Sie wissen, wie Franchise und Selbstbehalt bei einer medizinischen Behandlung funktionieren, oder wie Sie eine Zusatzversicherung prüfen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.51,
+   "t": "2026-12-04T22:04:59+00:00",
+   "heard_text": "Die Grundversicherung der Krankenkasse deckt Unfälle nur,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, mein Körper wenn Unfall auch nicht? Ähm, ich dachte Grundversicherung hat Unfall drin.",
+   "stt": "moment mein körper wenn unfall auch nicht äh ich dachte grund versicherung hat unfall drin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:05:03+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Grundversicherung der Krankenkasse deckt Unfälle nur, wenn Sie eine zusätzliche Unfallversicherung abgeschlossen haben. Ohne diese Zusatzversicherung zahlt die Grundversicherung bei Unfällen nichts. Für ein gestohlenes Velo oder Körperverletzungen durch Unfälle ohne Zusatzversicherung müssen Sie eine private Versicherung (z.B. Hausrat- oder Privathaftpflichtversicherung) haben. Möchten Sie wissen, wie Sie Ihre Franchise oder Prämie bei der CSS prüfen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.61,
+   "t": "2026-12-04T22:05:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Arbeitgeber hat Unfallversicherung, vielleicht dort? Ich arbeite Bäckerei.",
+   "stt": "äh meine arbeit geber hat unfall versicherung vielleicht dort ich arbeite bäckerei",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:05:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist möglich. Viele Arbeitgeber bieten eine Unfallversicherung für Arbeitsunfälle und den Arbeitsweg an. Diese deckt Verletzungen, die im Zusammenhang mit Ihrer Arbeit oder auf dem direkten Weg zur und von der Arbeit entstehen. Für einen Diebstahl des Velos vor der Bäckerei ist das aber nicht zuständig. Für Schäden am Velo oder den Diebstahl selbst müssten Sie eine private Versicherung (z.B. Hausratversicherung) haben. Die Krankenkasse bezahlt nur medizinische Leistungen, wenn Sie krank sind oder sich verletzen. Möchten Sie wissen, wie Sie Ihre Franchise bei der CSS wählen oder die Prämien vergleichen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.11,
+   "t": "2026-12-04T22:05:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also für Velo Hausrat, nicht CSS. Äh, muss ich Polizei auch sagen?",
+   "stt": "also für velo haus rat nicht ces es äh muss ich polizei auch sagen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:05:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für ein gestohlenes Velo ist eine private Versicherung (Hausratversicherung) der richtige Weg. Die Polizei zu informieren ist eine gute Idee, um den Diebstahl zu dokumentieren und eine Versicherung in Anspruch nehmen zu können. Die Krankenkasse bezahlt keine Kosten für gestohlene Gegenstände. Möchten Sie wissen, wie Sie Ihre Franchise bei der CSS anpassen oder die Prämien für Ihr Modell vergleichen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.2,
+   "t": "2026-12-04T22:05:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich rufe Tochter, sie hilft mit Anzeige. Ähm, vielen Dank.",
+   "stt": "hm ich rufe tochter sie hilft mit anzeige äh vielen dank",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T22:05:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee, Ihre Tochter kann Sie bei der Anzeige und den Formalitäten unterstützen. Für den Diebstahl des Velos bleibt es aber wichtig, dass Sie sich an Ihre private Versicherung (Hausratversicherung) wenden, falls Sie eine haben. Die Krankenkasse kann hier leider nicht helfen. Haben Sie noch Fragen zu Ihrer Versicherung bei der CSS, zum Beispiel zu Franchise, Prämien oder Leistungen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.63,
+   "t": "2026-12-04T22:05:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, jetzt muss wieder arbeiten. Auf Wiederhören.",
+   "stt": "nein jetzt muss wieder arbeiten auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:05:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören und viel Erfolg bei der Anzeige und bei der Arbeit. Wenn Sie später Fragen zu Ihrer Krankenversicherung bei der CSS haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.02,
+   "t": "2026-12-04T22:05:39+00:00"
+  }
+ ]
+}

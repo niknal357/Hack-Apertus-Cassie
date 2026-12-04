@@ -1,0 +1,168 @@
+{
+ "conv_id": "P017-c07",
+ "persona_id": "P017",
+ "scenario": "Walter fragt nach unterschiedlichem Datum von Behandlung und Rechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:25:49+00:00",
+ "ended": "2026-12-04T19:27:16+00:00",
+ "labels": {
+  "szenario": "Walter fragt nach zwei Behandlungsterminen über den Jahreswechsel auf einer Rechnung und widerspricht einer falschen Antwort.",
+  "edge_cases": [
+   "stt_fachwortfehler",
+   "unterbrechung",
+   "stille",
+   "lange_pausen",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Behauptet zunächst fälschlich, das erste Behandlungsdatum bestimme die Zuordnung beider Termine; korrigiert sich nach Widerspruch."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:25:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, Behandlung im Dezember, Rechnung erst Januar. [Pause 3 s] Welches Jahr für die Franchise?",
+   "stt": "also behandlung im dezember rechnung erst januar welches jahr für die frankreich",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Kostenbeteiligung wird nach dem Behandlungsdatum berechnet, nicht nach dem Rechnungsdatum. Eine Behandlung im Dezember zählt zum alten Kalenderjahr, auch wenn die Rechnung erst im Januar kommt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.44,
+   "t": "2026-12-04T19:25:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also das alte. Und wenn der Arzt zwei Termine auf dieselbe Rechnung schreibt?",
+   "stt": "also das alte und wenn der arzt zwei termine auf dieselbe rechnung schreibt",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das spielt keine Rolle. Entscheidend ist das Datum der Behandlung. Wenn beide Termine im Dezember stattfanden, zählt die gesamte Rechnung zum alten Jahr, unabhängig davon, dass sie auf einer einzigen Rechnung zusammengefasst ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.46,
+   "t": "2026-12-04T19:26:04+00:00",
+   "heard_text": "Das spielt keine Rolle. Entscheidend ist das Datum der Behandlung.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, also einer im Dezember, einer im Januar. Hören Sie doch zu.",
+   "stt": "nein also einer im dezember einer im januar hören sie doch zu",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:11+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich habe Sie verstanden. Wenn ein Arzt zwei Termine auf eine Rechnung schreibt, zählt das Datum der ersten Behandlung für die Zuordnung zum Jahr. Die Franchise wird pro Kalenderjahr verbraucht, beginnend mit dem Behandlungsdatum.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.65,
+   "t": "2026-12-04T19:26:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also beide aufs alte Jahr? Auch der Januar? Das glaube ich nicht.",
+   "stt": "also beide aufs alte jahr auch der januar das glaube ich nicht",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, das ist nicht korrekt. Jede einzelne Behandlung hat ein eigenes Behandlungsdatum. Eine Behandlung im Januar zählt zum neuen Jahr. Nur die Behandlung im Dezember zählt zum alten Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.17,
+   "t": "2026-12-04T19:26:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Franchise oder zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.33,
+   "t": "2026-12-04T19:26:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, also ich notiere das. Im Januar fange ich mit den dreihundert wieder an?",
+   "stt": "ja also ich notiere das im januar fange ich mit den 300 wieder an",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Am 1. Januar beginnt die Franchise jedes Jahr wieder bei null. Wenn Sie im Januar eine Behandlung haben, wird der Betrag zunächst von Ihrer neuen Jahresfranchise abgezogen. Die Franchise läuft nicht über das Jahr hinweg weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.47,
+   "t": "2026-12-04T19:26:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, kann ich auf der Abrechnung sehen, welchem Jahr jeder Termin zugeordnet wurde?",
+   "stt": "also kann ich auf der abrechnung sehen welchem jahr jeder termin zugeordnet wurde",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, auf Ihrer Leistungsabrechnung der CSS sollte das Behandlungsdatum für jede einzelne Position aufgeführt sein. Anhand dieses Datums sehen Sie, welcher Kalenderjahr die Kosten zugeordnet wurden. Wenn Sie unsicher sind, können Sie die Abrechnung mit Ihrer Versicherung oder einer CSS-Agentur besprechen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.44,
+   "t": "2026-12-04T19:26:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich prüfe das selber. Auf Wiederhören.",
+   "stt": "gut ähm ich prüfe das selber auf wiederhören",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:27:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Prüfen Sie die Behandlungsdaten auf Ihrer Leistungsabrechnung. Falls Sie Fragen zu den Beträgen haben oder etwas nicht nachvollziehen können, helfe ich Ihnen gerne weiter. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.65,
+   "t": "2026-12-04T19:27:10+00:00"
+  }
+ ]
+}

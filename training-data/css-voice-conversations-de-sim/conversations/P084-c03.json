@@ -1,0 +1,115 @@
+{
+ "conv_id": "P084-c03",
+ "persona_id": "P084",
+ "scenario": "Rechnung des Sohnes",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:10:12+00:00",
+ "ended": "2026-12-04T19:12:38+00:00",
+ "labels": {
+  "szenario": "Vater fragt zur Rechnung des Sohnes und korrigiert Rechnung mit bereits bezahlter Franchise.",
+  "edge_cases": [
+   "rechenfehler",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Berechnet nach bereits bezahlter Franchise wiederholt 130 statt 150 Franken und verwechselt Vorleistung mit Zahlung auf diese Rechnung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:10:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, mein Sohn hat Rechnung 600 Franken und Franchise 300. Wie viel bezahlt er?",
+   "stt": "äh, mein sohn hat rechnung 600 franken und franchise 300. wie viel bezahlt er?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Er muss zuerst seine Franchise von CHF 300 selbst bezahlen. Von den restlichen CHF 300 fallen zusätzlich 10 Prozent Selbstbehalt an, also CHF 30. Insgesamt bezahlt er also CHF 330 selbst. Die CSS übernimmt den Rest. Für eine genaue Berechnung benötige ich den bereits bezahlten Anteil der Franchise im laufenden Jahr. Ist dieser bereits vollständig bezahlt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.36,
+   "t": "2026-12-04T19:10:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, nein, er hat erst 200 bezahlt. Wie viel jetzt?",
+   "stt": "äh, nein, er hat erst 200 bezahlt. wie viel jetzt?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Er muss zuerst den Rest der Franchise bezahlen: CHF 300 minus CHF 200 = CHF 100. Dazu kommen 10 Prozent Selbstbehalt auf die CHF 300 über der Franchise, also CHF 30. Insgesamt bezahlt er CHF 130. Die CSS übernimmt den Rest. Diese Berechnung gilt für die Grundversicherung. Details zu Ihrer Police finden Sie im Kundenportal myCSS oder bei Ihrer Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.0,
+   "t": "2026-12-04T19:10:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, sind es nicht 500 über der restlichen Franchise?",
+   "stt": "äh, sind es nicht 500 über der restlichen franchise?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist ein Missverständnis. Die Franchise von CHF 300 gilt pro Kalenderjahr als Pauschale. Wenn er bereits CHF 200 bezahlt hat, muss er nur noch CHF 100 nachzahlen. Der Selbstbehalt von 10 Prozent wird nur auf den Betrag berechnet, der über der Franchise liegt – also auf den verbleibenden CHF 300 der Rechnung. Daher sind es CHF 30 Selbstbehalt. Zusammen CHF 130.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.86,
+   "t": "2026-12-04T19:11:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich verstehe das nicht. Rechnung 600 minus 100 ist doch 500.",
+   "stt": "äh, ich verstehe das nicht. rechnung 600 minus 100 ist doch 500.",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:11:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, die Rechnung beträgt CHF 600 und er hat bereits CHF 200 bezahlt. Damit sind noch CHF 400 offen.\n\nVon diesen CHF 400 gilt zuerst die Franchise. Da er noch CHF 100 Franchise offen hat (CHF 300 minus CHF 200), bezahlt er diese CHF 100 zuerst selbst.\n\nVom Restbetrag von CHF 300 (CHF 400 minus CHF 100 Franchise) fallen dann 10 Prozent Selbstbehalt an. Das sind CHF 30.\n\nInsgesamt bezahlt er also CHF 130 selbst (CHF 100 Franchise + CHF 30 Selbstbehalt). Die CSS übernimmt den Rest.\n\nHaben Sie noch weitere Fragen dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.22,
+   "t": "2026-12-04T19:11:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, die 200 waren eine andere Rechnung. Ich rufe jemanden an.",
+   "stt": "nein, äh, die 200 waren eine andere rechnung. ich rufe jemanden an.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Wenn Sie Fragen zu dieser spezifischen Rechnung haben, wenden Sie sich bitte direkt an die Kundenberatung der CSS oder nutzen Sie das Portal myCSS für Ihre persönlichen Daten. Ich bin hier nur für allgemeine Informationen da. Gute Besserung Ihrem Sohn. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.97,
+   "t": "2026-12-04T19:12:03+00:00"
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "conv_id": "P127-c06",
+ "persona_id": "P127",
+ "scenario": "Sterilisation und Zusatzversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:47:26+00:00",
+ "ended": "2026-12-04T19:51:37+00:00",
+ "labels": {
+  "szenario": "Sterilisation und ein Beispiel zur Kostenbeteiligung.",
+  "edge_cases": [
+   "absurd",
+   "unterbrechung",
+   "pause",
+   "stt_zahlenfehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Nimmt nach Erkennungsfehler mehrfach den falschen bereits bezahlten Betrag an; nennt einen falschen erhöhten Medikamentenselbstbehalt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:47:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich überlege eine Sterilisation. Was kostet mich das mit Zusatzversicherung?",
+   "stt": "ähm ich überlege eine sterilisation was kostet mich das mit zusatzversicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Sterilisation ist eine medizinische Behandlung. Die Grundversicherung übernimmt die Kosten für eine Sterilisation, wenn sie medizinisch notwendig ist. Die Zusatzversicherung zahlt in der Regel nichts dazu, da es sich um eine Vorsorge handelt.\n\nDie Kostenbeteiligung hängt von Ihrer gewählten Franchise ab. Ohne Zusatzversicherung zahlen Sie Ihre Franchise plus 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr.\n\nUm Ihre genaue Kostenbeteiligung zu berechnen, brauche ich den Rechnungsbetrag und Ihre gewählte Franchise. Haben Sie diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.97,
+   "t": "2026-12-04T19:47:31+00:00",
+   "heard_text": "Eine Sterilisation ist eine medizinische Behandlung. Die Grundversicherung übernimmt die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe noch keine Rechnung. Franchise ist fünfzehnhundert.",
+   "stt": "ähm ich habe noch keine rechnung frankreich ist 15 100",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:49+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine verbindliche Berechnung für Ihre persönliche Situation machen, da ich keine Versicherungsdaten habe. Die Grundversicherung übernimmt die Kosten für eine Sterilisation, aber es fallen Franchise und Selbstbehalt an.\n\nMit einer Franchise von CHF 1'500 zahlst du zuerst diesen Betrag selbst, bevor die Versicherung etwas übernimmt. Zusätzlich kommt der Selbstbehalt von 10 Prozent auf den Restbetrag, bis maximal CHF 700 pro Jahr erreicht sind.\n\nFür eine genaue Aufteilung benötige ich den Rechnungsbetrag. Können Sie mir den Betrag der Kostenaufstellung nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.42,
+   "t": "2026-12-04T19:47:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nehmen wir zweitausend Franken als Beispiel, noch nichts bezahlt.",
+   "stt": "ähm nehmen wir 2000 franken als beispiel noch nichts bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 2'000 und einer Franchise von CHF 1'500 gilt:\n\n- Du bezahlst zuerst die Franchise von CHF 1'500 selbst.\n- Der Restbetrag beträgt CHF 500.\n- Vom Rest bezahlst du 10 Prozent als Selbstbehalt: CHF 50.\n- Die Versicherung übernimmt den Rest von CHF 450.\n\nDeine Kostenbeteiligung beträgt also CHF 1'550 (CHF 1'500 Franchise + CHF 50 Selbstbehalt).\n\nHinweis: Dies ist ein Beispiel. Die tatsächliche Abrechnung hängt vom Rechnungsbetrag und deiner Versicherungspolice ab. Für deine persönliche Abrechnung nutze das Kundenportal myCSS oder kontaktiere die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.42,
+   "t": "2026-12-04T19:48:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, fünfzig Selbstbehalt auf den Rest. Ähm, wenn ich schon tausend bezahlt habe?",
+   "stt": "okay fünfzig selbst behalten auf den rest ähm wenn ich schon 100 bezahlt habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du dieses Jahr bereits CHF 100 an Franchise bezahlt hast, reduziert sich der zu zahlende Betrag entsprechend.\n\nBei einer Rechnung von CHF 2'000 und einer Franchise von CHF 1'500:\n\n- Du zahlst zuerst die restliche Franchise: CHF 1'500 minus CHF 100 = CHF 1'400.\n- Der Restbetrag beträgt CHF 600.\n- Vom Rest bezahlst du 10 Prozent Selbstbehalt: CHF 60.\n- Die Versicherung übernimmt CHF 540.\n\nDeine Kostenbeteiligung beträgt also CHF 1'460 (CHF 1'400 Franchise + CHF 60 Selbstbehalt).\n\nHinweis: Dies ist eine vereinfachte Darstellung. Für deine genaue Abrechnung prüfe bitte deine Leistungsabrechnung oder wende dich an die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.96,
+   "t": "2026-12-04T19:48:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, tausend, nicht hundert! Ähm, so rechnet mein Toaster besser. [lacht]",
+   "stt": "nein tausend nicht hundert ähm so rechnet mein toaster besser",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine Geräte vergleichen, aber ich verstehe, dass die Rechnung verwirrend sein kann.\n\nBei CHF 2'000 Rechnung und CHF 1'500 Franchise:\n\n- Du bezahlst die Franchise von CHF 1'500 zuerst selbst.\n- Vom Rest (CHF 500) zahlst du 10 Prozent Selbstbehalt, also CHF 50.\n- Die Versicherung übernimmt CHF 450.\n\nDeine Kostenbeteiligung beträgt CHF 1'550.\n\nFalls du eine andere Franchise wählst (z. B. CHF 500), ändert sich der Betrag. Für eine persönliche Prüfung deiner Optionen und Prämienunterschiede nutze priminfo.admin.ch oder kontaktiere die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.11,
+   "t": "2026-12-04T19:49:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, bitte rechnen mit tausend schon verbraucht, nicht null.",
+   "stt": "ja ähm bitte rechnen mit 1000 schon verbraucht nicht null",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 2'000 und einer Franchise von CHF 1'500, wobei du bereits CHF 100 an Franchise bezahlt hast:\n\n- Du zahlst den Rest der Franchise: CHF 1'500 minus CHF 100 = CHF 1'400.\n- Der Restbetrag beträgt CHF 600.\n- Vom Rest bezahlst du 10 Prozent Selbstbehalt: CHF 60.\n- Die Versicherung übernimmt CHF 540.\n\nDeine Kostenbeteiligung beträgt somit CHF 1'460 (CHF 1'400 Franchise + CHF 60 Selbstbehalt).\n\nHinweis: Dies ist eine vereinfachte Darstellung. Für deine exakte Leistungsabrechnung nutze das Kundenportal myCSS oder kontaktiere die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.27,
+   "t": "2026-12-04T19:49:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das stimmt wieder nicht. [Pause 3 s] Tausend bereits bezahlt, wie viel bleibt von der Franchise?",
+   "stt": "das stimmt wieder nicht tausend bereits bezahlt wie viel bleibt von der franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du bereits CHF 1'000 an Franchise bezahlt hast, bleibt von deiner Franchise von CHF 1'500 noch CHF 500 zu deiner Last.\n\nBei einer Rechnung von CHF 2'000 zahlst du also zuerst die restlichen CHF 500 Franchise. Vom Betrag darüber (CHF 1'500) zahlst du 10 Prozent Selbstbehalt, also CHF 150.\n\nDeine Kostenbeteiligung beträgt CHF 650 (CHF 500 Franchise + CHF 150 Selbstbehalt).\n\nDie Versicherung übernimmt CHF 1'350.\n\nHinweis: Dies ist ein Beispielrechnung. Prüfe deine Leistungsabrechnung oder wende dich für deine persönliche Situation an die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.12,
+   "t": "2026-12-04T19:50:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, jetzt stimmt es. Ähm, gilt das Beispiel nur falls die Leistung gedeckt ist?",
+   "stt": "ah jetzt stimmt es ähm gilt das beispiel nur falls die leistung gedeckt ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Diese Berechnung gilt nur für Leistungen, die in der obligatorischen Grundversicherung gedeckt sind. Nicht alle medizinischen Kosten sind automatisch versichert.\n\nZudem hängt die tatsächliche Abrechnung von Details ab, die ich nicht kenne: ob es sich um eine stationäre oder ambulante Behandlung handelt (Spitalbeitrag), ob ein Medikament mit erhöhtem Selbstbehalt von 40 Prozent betroffen ist, oder ob du bereits die Franchise und den Selbstbehalt für das Jahr erreicht hast.\n\nFür deine persönliche Abrechnung nutze bitte das Kundenportal myCSS oder kontaktiere die CSS-Beratung. Ich habe keinen Zugriff auf deine Versicherungsdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.65,
+   "t": "2026-12-04T19:50:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Vierzig Prozent? Ähm, ich dachte das wären bei manchen Medikamenten zwanzig?",
+   "stt": "vierzig prozent ähm ich dachte das wären bei manchen medikamenten zwanzig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Selbstbehalt beträgt grundsätzlich 10 Prozent der Kosten, die über der Franchise liegen.\n\nEs gibt jedoch eine Ausnahme: Für bestimmte Arzneimittel gilt ein erhöhter Selbstbehalt von 40 Prozent.\n\nDas betrifft Medikamente, die deutlich teurer sind als gleichwertige Präparate mit demselben Wirkstoff (zum Beispiel ein Originalpräparat statt eines Generikums), wenn die Ärztin das teurere Mittel aus medizinischen Gründen verschreibt.\n\nWenn du unsicher bist, ob ein Medikament betroffen ist, prüfe die Leistungsabrechnung oder frage deine Ärztin bzw. den Apotheker. Für eine Prüfung deiner konkreten Rechnung wende dich an die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.76,
+   "t": "2026-12-04T19:50:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das Mikrofon knistert. Ist der Selbstbehalt schon in den fünfzehnhundert drin?",
+   "stt": "ähm das mikrofon ist da selbst behalten schon in den 15 100 drin",
+   "pause_before_s": 0.0,
+   "noise": "Wasser läuft",
+   "t": "2026-12-04T19:51:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keine Einsicht in deine persönlichen Versicherungsdaten, Abrechnungen oder den aktuellen Stand deiner Kostenbeteiligung.\n\nDer Selbstbehalt von maximal CHF 700 pro Jahr wird erst fällig, wenn deine Franchise erreicht ist und du weitere medizinische Leistungen beziehst. Der Betrag hängt vom Rechnungsbetrag ab.\n\nWenn du wissen willst, wie viel du dieses Jahr bereits bezahlt hast, musst du deine Leistungsabrechnungen prüfen oder das Kundenportal myCSS nutzen.\n\nFür eine genaue Auskunft kontaktiere bitte die CSS-Beratung oder schau in deinem Portal nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.75,
+   "t": "2026-12-04T19:51:15+00:00"
+  }
+ ]
+}

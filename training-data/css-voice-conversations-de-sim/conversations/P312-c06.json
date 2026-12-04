@@ -1,0 +1,167 @@
+{
+ "conv_id": "P312-c06",
+ "persona_id": "P312",
+ "scenario": "Partygesellschaft fragt nach Wechsel der Grundversicherung bei Umzug",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:23:48+00:00",
+ "ended": "2026-12-04T21:24:53+00:00",
+ "labels": {
+  "szenario": "Fragen zum Umzug und zur Meldung einer neuen Adresse an CSS",
+  "edge_cases": [
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt Kassenwechsel mit Franchise und widerspricht sich zur Prämienänderung; irreführende Aussagen zur Adressmeldung und Police."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:23:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wir ziehen um. Muss ich dann meine Krankenkasse wechseln?",
+   "stt": "ähm wir ziehen um muss ich dann meine krankenkasse wechseln",
+   "pause_before_s": 0.0,
+   "noise": "Party und Stimmen",
+   "t": "2026-12-04T21:23:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, ein Umzug ändert nichts an der Krankenversicherungspflicht in der Schweiz. Sie bleiben bei Ihrer aktuellen Versicherung, bis Sie aktiv wechseln. Ein Wechsel ist erst zum Jahresende möglich, mit Frist bis 30. November für eine Senkung oder bis 31. Dezember für eine Erhöhung. Prüfen Sie die Prämien für Ihre neue Adresse auf priminfo.admin.ch oder fragen Sie Ihre Versicherung nach den Bedingungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.26,
+   "t": "2026-12-04T21:23:55+00:00",
+   "heard_text": "Nein, ein Umzug ändert nichts an der Krankenversicherungspflicht in der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, du meinst gerade Franchisefristen? Ich fragte nach der Kasse.",
+   "stt": "äh du meinst gerade franchisefristen ich fragte nach der kasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:23:59+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ein Umzug ändert nichts an Ihrer Krankenversicherungspflicht oder Ihrer Versicherung. Sie bleiben bei Ihrer aktuellen Kasse versichert. Möchten Sie wissen, wie Sie die Franchise wechseln können oder welche Franchise für Sie sinnvoll ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.53,
+   "t": "2026-12-04T21:24:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh. Kann die Prämie bei einer anderen Postleitzahl höher werden?",
+   "stt": "nein äh kann die prämie bei einer anderen postleitzahl höher werden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:24:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Prämie kann sich ändern. Sie hängt vom Wohnkanton und der Region ab. Prämien sind kantonal und regional unterschiedlich geregelt. Prüfen Sie die Prämien auf priminfo.admin.ch mit Ihrer neuen Postleitzahl, um einen Vergleich zu machen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.02,
+   "t": "2026-12-04T21:24:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:24:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Prämien oder Ihrem Versicherungsschutz?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.93,
+   "t": "2026-12-04T21:24:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, mein Kollege sucht die Adresse. Wie melde ich den Umzug?",
+   "stt": "ja äh mein kollege sucht die adresse wie melde ich den umzug",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:24:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für einen Umzug müssen Sie sich nicht bei der Krankenkasse melden. Die Versicherung bleibt bestehen. Den offiziellen Umzug melden Sie beim zuständigen Einwohneramt oder Zivilstandsamt Ihrer neuen Gemeinde. Dort wird Ihre Adresse im Personenstandsregister aktualisiert. Für Ihre CSS-Versicherung reicht es, wenn Sie Ihre neue Adresse im Kundenportal myCSS ändern.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.01,
+   "t": "2026-12-04T21:24:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä, äh, im Portal ändern ist doch die Meldung an die Kasse?",
+   "stt": "hä äh im portal ändern ist doch die meldung an die kasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:24:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, die Adressänderung im Kundenportal myCSS aktualisiert nur Ihre persönlichen Daten bei der CSS. Sie dient der internen Verwaltung und der Zustellung von Unterlagen. Für die offizielle Meldung Ihres Wohnsitzwechsels an die Behörden (Einwohnerkontrolle, Zivilstandsamt) ist das Portal nicht zuständig. Diese Meldung erfolgt direkt bei Ihrer neuen Gemeinde.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.94,
+   "t": "2026-12-04T21:24:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ja, die Gemeinde mach ich auch. Bekomme ich dann eine neue Police?",
+   "stt": "äh ja die gemeinde mache ich auch bekomme ich dann eine neue police",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:24:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, Sie erhalten keine neue Police. Die Police bleibt dieselbe, nur Ihre Adresse wird aktualisiert. Die Versicherungsbedingungen, Ihre gewählte Franchise und Ihre Prämie ändern sich durch einen Umzug nicht. Wenn Sie trotzdem eine neue Police wünschen, müssten Sie die Versicherung wechseln, was einen Wechsel der Kasse bedeutet. Möchten Sie wissen, wie Sie die Adresse in myCSS ändern oder wie ein Wechsel der Kasse funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.39,
+   "t": "2026-12-04T21:24:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, vorhin sagtest du die Prämie kann sich ändern. Ich frage lieber direkt nach. Tschüss.",
+   "stt": "ähm vorhin sagtest du die prämie kann sich ändern ich frage lieber direkt nach tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:24:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss, auf Wiedersehen. Wenn Sie später Fragen zur Franchise, Prämie oder Ihrer Versicherung haben, sind wir gerne für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.34,
+   "t": "2026-12-04T21:24:46+00:00"
+  }
+ ]
+}

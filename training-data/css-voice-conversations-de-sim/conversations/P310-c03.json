@@ -1,0 +1,151 @@
+{
+ "conv_id": "P310-c03",
+ "persona_id": "P310",
+ "scenario": "Hund und eigene Versicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:12:36+00:00",
+ "ended": "2026-12-04T21:13:27+00:00",
+ "labels": {
+  "szenario": "Enzo fragt nach Tierarztkosten und rechnet seine eigene Kostenbeteiligung durch.",
+  "edge_cases": [
+   "absurd",
+   "sprachwechsel",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Rechenbeispiel setzt gedeckte Leistung und noch offenen Selbstbehalt voraus, ohne dies ausdrücklich zu sagen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:12:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Hund war beim Tierarzt. Zählt das zu meiner Franchise?",
+   "stt": "ähm mein hund war beim tierarzt zählt das zu meiner franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:12:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Franchise und der Selbstbehalt der Grundversicherung gelten nur für medizinische Leistungen von Menschen. Behandlungen für Haustiere sind nicht durch die Krankenversicherung abgedeckt. Für Tierarztkosten benötigen Sie eine separate Tierversicherung. Haben Sie noch Fragen zur Krankenversicherung für sich selbst?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.7,
+   "t": "2026-12-04T21:12:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, muss ich denn eine Tierversicherung haben oder kann ich selber zahlen?",
+   "stt": "hm muss ich denn eine tierversicherung haben oder kann ich selber zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:12:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine gesetzliche Krankenversicherung übernimmt keine Kosten für Haustiere. Sie müssen die Tierarztkosten selbst tragen oder eine private Tierversicherung abschliessen. Das Gesetz verpflichtet Sie nicht zu einer Tierversicherung; es liegt in Ihrer Verantwortung, diese Kosten zu übernehmen oder zu versichern. Für Fragen zu Ihrer eigenen Krankenversicherung bin ich gerne da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.12,
+   "t": "2026-12-04T21:12:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, capisco. Äh, meine eigene Franchise ist dreihundert. Ist das jedes Jahr neu?",
+   "stt": "ah kapisko äh meine eigene franchise ist dreihundert ist das jedes jahr neu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:12:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Ihre Franchise beginnt jedes Kalenderjahr am 1. Januar wieder bei null. Sobald Sie im neuen Jahr medizinische Leistungen in Anspruch nehmen und die Kosten die Franchise übersteigen, zahlen Sie wieder selbst, bis der Betrag von CHF 300 erreicht ist. Danach übernimmt die CSS den Anteil der gedeckten Kosten. Haben Sie noch Fragen dazu, wie die Kostenbeteiligung funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.08,
+   "t": "2026-12-04T21:12:53+00:00",
+   "heard_text": "Ja, genau. Ihre Franchise beginnt jedes Kalenderjahr am 1. Januar wieder bei null. Sobald Sie im neuen Jahr",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, danach kommt aber noch der Selbstbehalt, richtig?",
+   "stt": "ähm danach kommt aber noch der selbstbehalt richtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:12:59+00:00",
+   "interrupted_cassie_after_words": 18
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Nach der Franchise zahlen Sie pro Rechnung zusätzlich 10 Prozent Selbstbehalt, bis maximal CHF 700 pro Jahr erreicht sind. Erst dann übernimmt die Versicherung die Kosten vollständig. Haben Sie noch eine konkrete Rechnung, bei der ich die Kostenbeteiligung berechnen soll?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.64,
+   "t": "2026-12-04T21:13:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Eine über hundert Franken, äh, wenn die dreihundert schon erreicht sind?",
+   "stt": "eine über hundert franken äh wenn die dreihundert schon erreicht sind",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:13:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Ihre Franchise von CHF 300 bereits erreicht ist, zahlen Sie für jede weitere Rechnung nur noch den 10‑Prozent‑Selbstbehalt auf den Betrag, der über der Franchise liegt.\n\nBitte nennen Sie mir den genauen Rechnungsbetrag, damit ich die Kostenbeteiligung berechnen kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.72,
+   "t": "2026-12-04T21:13:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hundert Franken genau, hm, ich meinte nicht über hundert.",
+   "stt": "hundert franken genau hm ich meinte nicht über hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:13:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Ihre Franchise von CHF 300 bereits erreicht ist, zahlen Sie für eine Rechnung von CHF 100 noch CHF 10 Selbstbehalt. Die Versicherung übernimmt CHF 90.\n\nHaben Sie noch weitere Rechnungen oder Fragen dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.8,
+   "t": "2026-12-04T21:13:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, für mich, nicht für den Hund. Merci und tschüss.",
+   "stt": "gut äh für mich nicht für den hund merci und tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:13:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Ich wünsche Ihnen alles Gute. Wenn Sie später noch Fragen zur Krankenversicherung haben, bin ich gerne für Sie da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.03,
+   "t": "2026-12-04T21:13:27+00:00"
+  }
+ ]
+}

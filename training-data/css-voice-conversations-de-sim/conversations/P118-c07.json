@@ -1,0 +1,186 @@
+{
+ "conv_id": "P118-c07",
+ "persona_id": "P118",
+ "scenario": "Rechnung und Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:46:34+00:00",
+ "ended": "2026-12-04T19:50:34+00:00",
+ "labels": {
+  "szenario": "Zahlenfehler bei Rechnung und Berechnung der noch offenen Franchise",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stille",
+   "pause",
+   "unterbrechung",
+   "absurd"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Anfangs wiederholt falsche Zahlen und behauptet Versicherer zahle unter Franchise alles; später korrekte Rechnung nach Nachfragen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:46:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, die Rechnung ist dreizehnhundert Franken und meine Franchise fünfhundert. Wie viel zahle ich?",
+   "stt": "ähm die rechnung ist dreihundert franken und meine frankreich fünf hundert wie viel zahle ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben eine Franchise von CHF 500. Da die Rechnung CHF 300 beträgt, ist die Franchise noch nicht erreicht. Sie zahlen also nichts aus der Franchise. Da noch keine Franchise angefallen ist, fällt auch kein Selbstbehalt an. Sie tragen somit keine Kostenbeteiligung für diese Rechnung. Die Versicherung übernimmt den gesamten Betrag, falls die Leistung gedeckt ist. Für eine genaue Abrechnung prüfen Sie bitte Ihre Leistungsabrechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.46,
+   "t": "2026-12-04T19:46:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, dreizehnhundert, nicht dreihundert. Und ist das wirklich null bei dreihundert?",
+   "stt": "nein ähm dreizehnhundert nicht dreihundert und ist das wirklich null bei dreihundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben eine Franchise von CHF 1500. Da die Rechnung CHF 1300 beträgt, ist die Franchise von CHF 1500 noch nicht erreicht. Sie zahlen also nichts aus der Franchise. Da noch keine Franchise angefallen ist, fällt auch kein Selbstbehalt an. Sie tragen somit keine Kostenbeteiligung für diese Rechnung. Die Versicherung übernimmt den gesamten Betrag, falls die Leistung gedeckt ist. Prüfen Sie die Leistungsabrechnung für die Details.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.9,
+   "t": "2026-12-04T19:47:26+00:00",
+   "heard_text": "Sie haben eine Franchise von CHF 1500. Da die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein! [Pause 3 s] Fünfhundert Franchise. Und ich zahle doch zuerst selbst?",
+   "stt": "nein fünfhundert franchise und ich zahle doch zuerst selbst",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:58+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig, bei einer Franchise von CHF 500 zahlen Sie die Kosten bis zu diesem Betrag selbst. Für die Rechnung von CHF 300 müssen Sie also CHF 300 selbst übernehmen. Da die Franchise noch nicht erreicht ist, fällt noch kein Selbstbehalt von 10 Prozent an. Sie tragen also CHF 300 für diese Rechnung. Prüfen Sie Ihre Leistungsabrechnung für die korrekte Zuordnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.18,
+   "t": "2026-12-04T19:48:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Möchten Sie noch etwas zur Franchise, zum Selbstbehalt oder zu Ihrer Leistungsabrechnung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.91,
+   "t": "2026-12-04T19:48:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ich bin noch da. Ähm, dreizehnhundert war die Rechnung, nicht dreihundert.",
+   "stt": "ja ich bin noch da ähm dreizehnhundert war die rechnung nicht dreihundert",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich habe mich vertan. Bei einer Rechnung von CHF 1300 und einer Franchise von CHF 500 gilt Folgendes: Sie zahlen CHF 500 Franchise selbst. Vom Restbetrag von CHF 800 zahlen Sie 10 Prozent Selbstbehalt, also CHF 80. Zusammen tragen Sie CHF 580. Die Versicherung übernimmt CHF 720, sofern die Leistung gedeckt ist. Prüfen Sie Ihre Abrechnung auf die korrekte Zuordnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.25,
+   "t": "2026-12-04T19:48:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke. Ähm, mein Sohn meint, die Franchise sei ein französisches Brötchen. [lacht]",
+   "stt": "danke ähm mein sohn meint die franchise sei ein französisches brötchen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein schöner Gedanke, aber leider nicht korrekt. Die Franchise ist ein fester Betrag in Franken, den Sie pro Jahr selbst an Ihre Gesundheitskosten bezahlen. Ein französisches Brötchen hilft nicht, diese Kosten zu reduzieren. Möchten Sie wissen, wie die Franchise bei Kindern konkret funktioniert oder wie Sie die Prämien für Ihre Familie vergleichen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.4,
+   "t": "2026-12-04T19:49:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nein danke. Gilt die Rechnung von 1300 auch so, wenn ich schon 200 bezahlt habe?",
+   "stt": "ähm nein danke gilt die rechnung von 1300 auch so wenn ich schon 200 bezahlt habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Wenn Sie bereits CHF 200 an Ihrer Franchise für dieses Jahr bezahlt haben, bleiben noch CHF 300 offen. Von der Rechnung von CHF 1300 zahlen Sie zuerst die restlichen CHF 300 Franchise. Vom verbleibenden Betrag von CHF 1000 zahlen Sie 10 Prozent Selbstbehalt, also CHF 100. Insgesamt tragen Sie CHF 400. Die Versicherung übernimmt CHF 900, sofern die Leistung gedeckt ist. Prüfen Sie Ihre Abrechnung auf die korrekte Anrechnung Ihrer bereits bezahlten CHF 200.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.52,
+   "t": "2026-12-04T19:49:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, ähm, also vierhundert zusätzlich zu den zweihundert, wenn alles gedeckt ist?",
+   "stt": "ah ähm also 400 zusätzlich zu den 200 wenn alles gedeckt ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Wenn die Rechnung von CHF 1300 vollständig gedeckt ist, zahlen Sie CHF 400 aus Ihrer Kostenbeteiligung. Das setzt sich zusammen aus den noch offenen CHF 300 Franchise plus CHF 100 Selbstbehalt (10 Prozent von CHF 1000). Ihre bereits bezahlten CHF 200 werden von der noch offenen Franchise abgezogen. Die Versicherung übernimmt den Restbetrag von CHF 900.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.5,
+   "t": "2026-12-04T19:49:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, jetzt hab ich es verstanden. Merci und tschüss.",
+   "stt": "okay ähm jetzt habe ich es verstanden merci und tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Merci vielmals für das Gespräch, ich wünsche Ihnen einen schönen Tag! Falls Sie später noch Fragen zu Ihrer Versicherung haben, sind Sie bei der CSS jederzeit willkommen. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.39,
+   "t": "2026-12-04T19:50:19+00:00"
+  }
+ ]
+}

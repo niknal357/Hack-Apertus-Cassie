@@ -1,0 +1,150 @@
+{
+ "conv_id": "P180-c05",
+ "persona_id": "P180",
+ "scenario": "Brille und Sehhilfe",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:12:06+00:00",
+ "ended": "2026-12-04T20:14:34+00:00",
+ "labels": {
+  "szenario": "Noah fragt nach dem Beitrag an seine Brille; das Alter und Brille werden zunächst falsch erkannt.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Beantwortet die Frage nach dem Beitrag nicht und behauptet fälschlich, es gebe keinen fixen Betrag; nennt zuletzt das Erwachsenenmaximum."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:12:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich brauch eine neue Brille, zahlt die Grundversicherung bei Siebzehnjährigen etwas?",
+   "stt": "ähm ich brauche eine neue grille zahlt die grund versicherung bei siebzigjährigen etwas",
+   "pause_before_s": 0.0,
+   "noise": "Freunde reden und kichern im Hintergrund",
+   "t": "2026-12-04T20:12:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Sie als 70-Jährige gilt die ordentliche Franchise von CHF 300 pro Jahr (wie für alle Erwachsenen). Die Grundversicherung übernimmt die Kosten erst, wenn Ihre Franchise erreicht ist. Danach zahlen Sie 10 Prozent Selbstbehalt – maximal CHF 700 pro Jahr. Leistungen bei Mutterschaft sind davon befreit. Für eine konkrete Berechnung benötige ich den Rechnungsbetrag und Ihre gewählte Franchise. Haben Sie diese Zahlen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.52,
+   "t": "2026-12-04T20:12:27+00:00",
+   "heard_text": "Für Sie als 70-Jährige gilt die ordentliche Franchise",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, siebzehn! Äh ich frage nach einer Brille, nicht Mutterschaft.",
+   "stt": "nein siebzehn äh ich frage nach einer grille nicht mutterschaft",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:40+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine «grille» im Zusammenhang mit der Krankenversicherung ist mir nicht bekannt. Vielleicht meinen Sie die Franchise? Für Erwachsene beträgt die ordentliche Franchise CHF 300 pro Jahr, bei der CSS wählbar auch höher (bis CHF 2500). Höhere Franchise senkt die Prämie, aber Sie zahlen mehr selbst, wenn Sie medizinische Leistungen brauchen. Für eine passende Franchise hilft priminfo.admin.ch oder eine Beratung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.27,
+   "t": "2026-12-04T20:12:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Brille! Für die Augen. Ähm ich bin siebzehn, nicht siebzig.",
+   "stt": "brille für die augen äh ich bin siebzehn nicht siebzig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung für das Missverständnis. Eine Brille für die Augen ist keine Leistung der Grundversicherung. Die Grundversicherung übernimmt nur Kosten für medizinisch notwendige Brillen bei Kindern und Jugendlichen bis zum vollendeten 18. Lebensjahr. Als 17-Jährige könnten Sie unter Umständen Anspruch haben, wenn eine Brille aus medizinischen Gründen verschrieben wird. Für eine verbindliche Auskunft prüfen Sie bitte Ihre Police oder kontaktieren Sie die CSS direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.47,
+   "t": "2026-12-04T20:13:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm wie oft bezahlt sie etwas für die Brille?",
+   "stt": "okay ähm wie oft bezahlt sie etwas für die grille",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen und Kichern",
+   "t": "2026-12-04T20:13:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung bezahlt erst nach der Franchise. Das heisst: Sie zahlen die Kosten bis zur Höhe Ihrer gewählten Franchise selbst. Erst wenn Ihre Gesundheitskosten im selben Kalenderjahr diesen Betrag überschreiten, beteiligt sich die Versicherung. Die Franchise wird pro Jahr nur einmal fällig, nicht pro Behandlung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.22,
+   "t": "2026-12-04T20:13:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, wie oft gibt es einen Beitrag an die Brille? Ähm jährlich?",
+   "stt": "nein wie oft gibt es einen beitrag an die brille ähm jährlich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung übernimmt die Kosten für eine Brille nur einmal pro Kalenderjahr, und nur wenn eine medizinische Notwendigkeit vorliegt. Das bedeutet: Wenn Sie im Jahr 2024 eine Brille benötigen und die Kostenbeteiligung erfüllt ist, bezahlt die Versicherung ihren Anteil. Für eine weitere Brille im gleichen Jahr müssen Sie die Kosten normalerweise selbst tragen, es sei denn, sich die Sehstärke wesentlich verändert hat und eine neue Brille medizinisch notwendig ist. Für eine verbindliche Prüfung Ihrer Situation kontaktieren Sie die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.83,
+   "t": "2026-12-04T20:13:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm meine Augenärztin hat mir ein Rezept gegeben. Wie hoch ist der Beitrag ungefähr?",
+   "stt": "ähm meine augen ärztin hat mir ein rezept gegeben wie hoch ist der bei trag ungefähr",
+   "pause_before_s": 0.0,
+   "noise": "Freunde sprechen im Hintergrund",
+   "t": "2026-12-04T20:13:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf Ihr persönliches Rezept oder Ihre Versicherungsdaten. Der Beitrag der Grundversicherung hängt von Ihrer gewählten Franchise und dem Rechnungsbetrag ab. Die Versicherung bezahlt erst nach Erreichen der Franchise und übernimmt dann 90 Prozent der Kosten. Um Ihren genauen Anteil zu berechnen, benötige ich den Rechnungsbetrag und Ihre gewählte Franchise. Können Sie diese beiden Zahlen nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.43,
+   "t": "2026-12-04T20:14:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm aber du hast nicht gesagt wie viel für die Brille. Ist es ein fixer Betrag?",
+   "stt": "ähm aber du hast nicht gesagt wie viel für die brille ist es ein fixer betrag",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen im Hintergrund",
+   "t": "2026-12-04T20:14:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt keinen fixen Betrag für die Brille in der Grundversicherung. Die Kostenbeteiligung funktioniert nach dem Prinzip Franchise zuerst, dann Selbstbehalt. Das bedeutet: Sie zahlen die Kosten bis zur Höhe Ihrer gewählten Franchise selbst. Erst wenn diese erreicht ist, übernimmt die Versicherung 90 Prozent der restlichen Kosten, Sie tragen 10 Prozent Selbstbehalt (bis maximal CHF 700 pro Jahr). Der genaue Betrag hängt also von Ihrer persönlichen Franchise und dem Rechnungsbetrag ab. Für eine konkrete Berechnung benötige ich den Rechnungsbetrag und Ihre Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.83,
+   "t": "2026-12-04T20:14:20+00:00"
+  }
+ ]
+}

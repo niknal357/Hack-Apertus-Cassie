@@ -1,0 +1,134 @@
+{
+ "conv_id": "P023-c30",
+ "persona_id": "P023",
+ "scenario": "Kosten für eine ärztlich verordnete Spitex",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:18:51+00:00",
+ "ended": "2026-12-04T22:20:33+00:00",
+ "labels": {
+  "szenario": "Tharshini fragt nach Spitex-Pflege, Haushaltshilfe und einer zusätzlichen Patientenbeteiligung.",
+  "edge_cases": [
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verneint pauschal eine kantonal geregelte Patientenbeteiligung an Pflegekosten und vereinfacht die Pflegefinanzierung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:18:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 3 s] meine Tante bekommt Spitex zu Hause. Zahlt Grundversicherung diese Pflege?",
+   "stt": "äh meine tante bekommt spit ex zu hause zahlt grundversicherung diese pflege",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T22:18:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Im Rahmen der obligatorischen Grundversicherung übernimmt die Krankenkasse Kosten für medizinisch notwendige Pflege zu Hause (Spitex), aber nicht die gesamte Pflege. Es gilt die Kostenbeteiligung: Du zahlst zuerst deine Franchise und dann 10 Prozent Selbstbehalt pro Jahr (maximal CHF 700 für Erwachsene). Die restlichen Kosten übernimmt die Versicherung.\n\nOb und wie viel die Grundversicherung zahlt, hängt von der ärztlichen Verordnung und der Tarifvereinbarung ab. Für Details zu den Kosten und der Abrechnung solltest du die Leistungsabrechnung der CSS genau prüfen oder dich direkt an deinen Kundendienst wenden.\n\nQuelle: BAG, KVV Art. 25a und Art. 64 KVG sowie CSS Merkblätter zur Grundversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.67,
+   "t": "2026-12-04T22:19:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 2 s] was wenn sie auch putzen und einkaufen für Tante? Ist das gleich?",
+   "stt": "äh was wenn sie auch putzen und einkaufen für tante ist das gleich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:19:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das gilt nicht gleich. Die obligatorische Grundversicherung übernimmt nur medizinisch notwendige Pflegeleistungen, die von einer Fachperson (z. B. Pflegefachfrau) oder unter deren Anleitung erbracht werden.\n\nHaushaltsarbeiten wie Putzen, Wäsche machen oder Einkaufen zählen nicht zu den Leistungen der Grundversicherung. Für solche Unterstützung musst du auf andere Lösungen zurückgreifen, zum Beispiel auf die Spitex für medizinische Pflege oder auf private Dienste, die du selbst bezahlst.\n\nQuelle: BAG, KVV Art. 7 und KVG Art. 25a (medizinische Pflege) sowie CSS Informationen zur Grundversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.05,
+   "t": "2026-12-04T22:19:22+00:00",
+   "heard_text": "Nein, das gilt nicht gleich. Die obligatorische Grundversicherung übernimmt nur",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ah. Ähm, bekommt sie dann zwei Rechnungen oder steht alles auf eine?",
+   "stt": "ah äh bekommt sie dann zwei rechnungen oder steht alles auf eine",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:19:27+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt meist eine Rechnung pro Leistungserbringer. Für die medizinische Pflege zu Hause bekommt deine Tante eine Rechnung von der Spitex. Für Einkäufe und Putzen, die nicht medizinisch indiziert sind, wird die Krankenversicherung keine Kosten übernehmen – dafür gibt es keine Rechnung an die Versicherung.\n\nDie Versicherung prüft die Spitex-Rechnung anhand der ärztlichen Verordnung und verrechnet Franchise und Selbstbehalt wie bei jeder anderen medizinischen Leistung.\n\nQuelle: KVG Art. 25a, KVV Art. 7a sowie CSS Abrechnungsrichtlinien.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.97,
+   "t": "2026-12-04T22:19:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und Patientenbeteiligung für Pflege, ist das noch extra?",
+   "stt": "äh und patienten beteiligung für pflege ist das noch extra",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:19:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für medizinisch notwendige Pflege zu Hause gilt die übliche Kostenbeteiligung: Du bezahlst zuerst deine Franchise und dann 10 Prozent Selbstbehalt pro Jahr (maximal CHF 700 für Erwachsene). Die restlichen Kosten übernimmt die Grundversicherung.\n\nFür nicht-medizinische Hilfe wie Einkaufen oder Putzen gibt es keine Kostenbeteiligung der Krankenversicherung – diese Kosten trägt deine Tante selbst oder über andere Leistungen (z. B. Ergänzungsversicherung, Sozialhilfe).\n\nQuelle: KVG Art. 64, KVV Art. 103–105, CSS Merkblatt zur Kostenbeteiligung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.45,
+   "t": "2026-12-04T22:19:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich meine ausser Franchise, äh, kantonale Patientenbeteiligung pro Tag. Gibt es?",
+   "stt": "ich meine ausser franchise äh kantonale patienten beteiligung pro tag gibt es",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:20:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, es gibt keine kantonale Patientenbeteiligung pro Tag. Für die obligatorische Grundversicherung sind die Kostenbeteiligungen gesetzlich festgelegt:\n\n- Franchise (jährlich)\n- Selbstbehalt 10 % (jährlich, maximal CHF 700 für Erwachsene)\n- Spitalbeitrag CHF 15 pro Tag (nur stationäre Spitalaufenthalte)\n\nKantone erheben keine zusätzlichen Pauschalen oder täglichen Beiträge an die Grundversicherung. Zusätzliche Kosten können über freiwillige Zusatzversicherungen abgedeckt werden, aber nicht über die obligatorische Grundversicherung.\n\nQuelle: KVG Art. 64, KVV Art. 93–105 (Bundesrecht, gültig für alle Kantone).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.76,
+   "t": "2026-12-04T22:20:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, das frage ich bei Spitex nochmals. Ähm danke, auf Wiederhören.",
+   "stt": "hm das frage ich bei spitex nochmals äh danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:20:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Wenn die Spitex eine Rechnung stellt, prüfen Sie bitte den Betrag genau. Die Franchise und der Selbstbehalt werden von der Versicherung automatisch abgezogen, sobald die Rechnung bei uns eingeht.\n\nFalls Sie unsicher sind, wie viel Sie selbst bezahlen müssen, können Sie uns den Rechnungsbetrag und Ihre gewählte Franchise nennen. Dann berechne ich Ihnen die Kostenbeteiligung.\n\nFalls Sie keine Fragen mehr haben, wünsche ich Ihnen einen schönen Tag und auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.09,
+   "t": "2026-12-04T22:20:26+00:00"
+  }
+ ]
+}
