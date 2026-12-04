@@ -1,0 +1,188 @@
+{
+ "conv_id": "P074-c06",
+ "persona_id": "P074",
+ "scenario": "Franchise bei Behandlung über den Jahreswechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:16:50+00:00",
+ "ended": "2026-12-04T19:18:28+00:00",
+ "labels": {
+  "szenario": "Daniel fragt nach der Jahreszuordnung einer Dezemberbehandlung und eines Labors.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "pause",
+   "verbindung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Einleitendes Ja bei Frage nach keiner Behandlung ist widersprüchlich; Laborzuordnung wird ohne Prüfung des konkreten Leistungsdatums zu sicher behauptet."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:16:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, mein Termin war im Dezember, Rechnung kam erst im Januar. Welches Jahr zählt?",
+   "stt": "äh mein termin war im dezember rechnung kam erst im januar welches jahr zählt",
+   "pause_before_s": 0.0,
+   "noise": "schlechte Verbindung",
+   "t": "2026-12-04T19:16:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Franchise und den Selbstbehalt zählt das Datum der Behandlung, nicht das Datum der Rechnung. Eine Behandlung im Dezember zählt zum alten Kalenderjahr, auch wenn die Rechnung erst im Januar kommt. Das Jahr beginnt jeweils am 1. Januar wieder bei null.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.36,
+   "t": "2026-12-04T19:16:54+00:00",
+   "heard_text": "Für die Franchise und den Selbstbehalt zählt das Datum der Behandlung, nicht",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also äh, [Pause 3 s] wenn ich im Januar nochmal gehe, fang ich von vorne an?",
+   "stt": "also äh wenn ich im januar nochmal gehe fang ich von vorne an",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:00+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Das Behandlungsdatum im Dezember zählt zum alten Jahr. Im Januar beginnt die Franchise und der Selbstbehalt wieder bei null.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.43,
+   "t": "2026-12-04T19:17:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und die dreihundert bleiben einfach jedes Jahr gleich?",
+   "stt": "äh und die drei hundert bleiben einfach jedes jahr gleich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die ordentliche Franchise beträgt CHF 300 pro Kalenderjahr und bleibt für Erwachsene gleich. Du musst sie also jedes Jahr wieder voll bezahlen, wenn du Kosten über CHF 300 hast.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.98,
+   "t": "2026-12-04T19:17:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm. Auch wenn ich gar nicht zum Arzt gehe?",
+   "stt": "hm auch wenn ich gar nicht zum arzt gehe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Die Franchise ist ein fester Betrag pro Kalenderjahr, den du bezahlst, sobald deine Gesundheitskosten die Franchise übersteigen. Gehst du keinmal zum Arzt, zahlst du sie nicht. Sie verfällt nicht automatisch, sondern beginnt jedes Jahr am 1. Januar wieder bei null.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.58,
+   "t": "2026-12-04T19:17:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.36,
+   "t": "2026-12-04T19:17:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. Äh, ich habe auf dem Zettel zwei Daten. Behandlung und Rechnungsdatum. Das erste also?",
+   "stt": "ja äh ich habe auf dem zettel zwei daten behandlung und rechnungsdatum das erste also",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das Behandlungsdatum ist entscheidend für die Zuordnung zum Kalenderjahr. Das Rechnungsdatum spielt keine Rolle. Eine Behandlung im Dezember zählt zum alten Jahr, auch wenn die Rechnung erst im Januar bei dir eintrifft.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.04,
+   "t": "2026-12-04T19:17:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, aber das Labor war dann erst im Januar. Ist das separat?",
+   "stt": "gut äh aber das labor war dann erst im januar ist das separat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist separat. Jede Behandlung wird einzeln betrachtet. Ein Labor im Januar zählt zum neuen Kalenderjahr und beginnt dort mit der Franchise und dem Selbstbehalt wieder bei null. Das Dezember-Termin gilt nur für die damalige Behandlung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.85,
+   "t": "2026-12-04T19:17:59+00:00",
+   "heard_text": "Ja, das ist separat. Jede Behandlung wird einzeln betrachtet. Ein",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, auch wenn die Probe im Dezember abgenommen wurde?",
+   "stt": "äh auch wenn die probe im dezember abgenommen wurde",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:05+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Wenn die Probe im Dezember abgenommen wurde, zählt das Behandlungsdatum Dezember. Die Franchise wird für diese Behandlung aus dem alten Jahr verwendet, auch wenn die Laborrechnung erst im Januar kommt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.66,
+   "t": "2026-12-04T19:18:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Na, äh, das war jetzt anders. Ich frag die Abrechnung direkt. Danke.",
+   "stt": "na äh das war jetzt anders ich frag die abrechnung direkt danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Das war ein wichtiges Detail zur Jahreszuordnung. Für eine konkrete Abrechnung Ihrer CSS-Leistungen habe ich keinen Zugriff auf persönliche Daten oder Rechnungen. Nutzen Sie bitte myCSS oder kontaktieren Sie die Kundenberatung der CSS. Haben Sie noch eine andere Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.97,
+   "t": "2026-12-04T19:18:21+00:00"
+  }
+ ]
+}

@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:15:29+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:16:32+00:00",
+ "labels": {
+  "szenario": "Nadine fragt nach Überweisung und Hausarztwechsel nach einem Umzug und bezweifelt die Auskunft.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "verkehrslaerm",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet pauschal freie Arztwahl ohne Liste und jederzeitigen Wechsel trotz Hausarztmodell; verallgemeinert Augenarztüberweisung und korrigiert die Aussage auf Nachfrage nicht."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -121,6 +137,22 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.44,
    "t": "2026-12-04T19:16:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das glaube ich nicht, äh im Modell gibt es doch ein Netz! Ich frage die CSS selber.",
+   "stt": "das glaube ich nicht äh im Modell gibt es doch ein Netz ich frage die CSS selber",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sollten die CSS direkt fragen, das ist der sicherste Weg für Ihre persönliche Situation. Ich habe keinen Zugriff auf Ihre Versicherungsdaten und kenne Ihr konkretes Modell nicht. Rufen Sie die CSS-Kundenberatung an oder nutzen Sie das Portal myCSS, um verbindliche Auskunft zu Ihrem Versicherungsnetz zu erhalten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.59,
+   "t": "2026-12-04T19:16:24+00:00"
   }
  ]
 }

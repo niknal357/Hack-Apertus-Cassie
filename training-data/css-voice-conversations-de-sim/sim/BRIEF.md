@@ -148,3 +148,6 @@ with the TV on gets many.
 Use topics that differ from your c01 to c05 calls (read their `szenario` labels with `show`).
 Check yourself as you go: `python3 sim/cassie.py stats --ids P001,P002,P003,P004,P005 --min-call 06`.
 Before you report, make sure every quota is met; if not, run extra calls (c11, c12, …) until it is.
+
+**Keep going.** Round 2 is a long job of several hundred commands. Do not end your turn after one or a few calls and
+do not ask whether to continue: run call after call until every call exists and every quota is met, then report.

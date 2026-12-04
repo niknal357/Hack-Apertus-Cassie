@@ -1,0 +1,201 @@
+{
+ "conv_id": "P074-c08",
+ "persona_id": "P074",
+ "scenario": "Medikamente und Kostenbeteiligung in der Apotheke",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:20:23+00:00",
+ "ended": "2026-12-04T19:21:58+00:00",
+ "labels": {
+  "szenario": "Daniel fragt nach Vorauszahlung und Anrechnung von Medikamenten aus der Apotheke.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "pause",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt falsch, nicht gedeckte Medikamente würden an die Franchise angerechnet, und Pflichtleistungen kosteten nichts; Tiers payant und Medikamentenliste übermässig pauschal dargestellt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:20:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich habe ein Rezept. Muss ich in der Apotheke alles selber zahlen?",
+   "stt": "äh ich habe ein rezept muss ich in der apotheke alles selber zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, nicht alles. Zuerst zahlst du deine Franchise pro Jahr selbst. Sobald diese erreicht ist, zahlst du 10 Prozent Selbstbehalt auf die Kosten, die darüber liegen, maximal CHF 700 pro Jahr. Der Spitalbeitrag von CHF 15 pro Tag fällt zusätzlich an, wird aber nicht an Franchise oder Selbstbehalt angerechnet. Ob du die Rechnung direkt an die Versicherung schickst (Tiers payant) oder selbst bezahlst und rückforderst (Tiers garant), hängt vom Leistungserbringer ab. Für deine konkrete Situation und die aktuelle Franchise empfehle ich das Kundenportal myCSS oder eine Beratung bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.1,
+   "t": "2026-12-04T19:20:31+00:00",
+   "heard_text": "Nein, nicht alles. Zuerst zahlst du deine Franchise pro",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Warten Sie, äh, ich fragte nach der Apotheke. Muss ich dort Geld hinlegen?",
+   "stt": "warten sie äh ich fragte nach apotheke muss ich dort geld hinlegen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:36+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Im System Tiers payant bezahlt die Versicherung direkt an die Apotheke. Du erhältst eine Leistungsabrechnung, auf der deine Kostenbeteiligung – Franchise und Selbstbehalt – ausgewiesen sind. Du musst also nicht die ganze Rechnung sofort bar an der Kasse zahlen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.81,
+   "t": "2026-12-04T19:20:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, woher weiss ich, ob die Apotheke das so macht?",
+   "stt": "äh woher weiss ich ob die apotheke das so macht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Apotheke muss dir eine Kopie der Rechnung geben. Darauf siehst du, dass die Versicherung die Leistung bereits in Rechnung gestellt hat. Falls die Apotheke trotzdem sofort Barzahlung verlangt, wende dich an deine CSS oder die Apotheke. Das System Tiers payant ist in der Grundversicherung Standard.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.1,
+   "t": "2026-12-04T19:20:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, [Pause 3 s] ich frage vorher an der Kasse. Was wenn das Medikament gar nicht gedeckt ist?",
+   "stt": "also äh ich frage vorher an der kasse was wenn das medikament gar nicht gedeckt ist",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn ein Medikament nicht in der Spezialitätenliste des Bundesamts für Gesundheit (BAG) steht, übernimmt die Grundversicherung nichts. Du musst den vollen Betrag selbst bezahlen. Das ist unabhängig von Franchise oder Selbstbehalt. Prüfe vor dem Kauf in der Apotheke oder bei deiner CSS, ob das Medikament im Leistungskatalog enthalten ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.57,
+   "t": "2026-12-04T19:21:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, zählt das selber Bezahlte dann zu meinen dreihundert?",
+   "stt": "äh zählt das selber bezahlte dann zu meinen drei hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Was du selbst für das Medikament bezahlst, wird an deine Franchise angerechnet. Sobald du deine Franchise von 300 Franken im Jahr erreicht hast, übernimmt die Versicherung die folgenden Kosten der Grundversicherung, abzüglich des Selbstbehalts von 10 Prozent. Für nicht gedeckte Leistungen zahlst du immer selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.77,
+   "t": "2026-12-04T19:21:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Auch wenn es nicht gedeckt ist? Äh, das meinten Sie gerade?",
+   "stt": "auch wenn es nicht gedeckt ist äh das meinten sie gerade",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Wenn das Medikament nicht in der Spezialitätenliste des BAG enthalten ist, gilt es als nicht versichert. Die Kosten musst du dann selbst tragen. Diese Kosten werden zwar an deine Franchise angerechnet, aber die Versicherung leistet keinen Beitrag daran. Sobald deine Franchise erreicht ist, ändert sich das nur für die versicherten Leistungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.3,
+   "t": "2026-12-04T19:21:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind noch Fragen offen? Ich bin da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.57,
+   "t": "2026-12-04T19:21:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, komisch. Gilt das auch für ein Mittel ohne Rezept?",
+   "stt": "ja äh komisch gilt das auch für ein mittel ohne rezept",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für nicht verschreibungspflichtige Arzneimittel (OTC), die nicht in der Spezialitätenliste des Bundesamts für Gesundheit (BAG) stehen, gilt das Gleiche: Die Grundversicherung übernimmt nichts. Du musst den vollen Betrag selbst bezahlen. Auch diese Kosten werden an deine Franchise angerechnet, es sei denn, es handelt sich um eine Pflichtleistung der Grundversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.77,
+   "t": "2026-12-04T19:21:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wieso ausgerechnet nicht bei Pflichtleistung? Das ist doch verkehrt herum.",
+   "stt": "äh wieso ausgerechnet nicht bei pflichtleistung das ist doch verkehrt herum",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war ein Missverständnis. Bei Pflichtleistungen der Grundversicherung musst du nichts bezahlen. Franchise und Selbstbehalt fallen nur an, wenn du Leistungen beziehst, die in der Grundversicherung gedeckt sind. Wenn eine Leistung nicht in der Grundversicherung enthalten ist (sei es verschreibungspflichtig oder nicht), musst du die Kosten selbst tragen – und diese werden dann an deine Franchise angerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.63,
+   "t": "2026-12-04T19:21:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, das ergibt keinen Sinn. Ich frage die Apotheke. Auf Wiederhören.",
+   "stt": "nein äh das ergibt keinen sinn ich frage die apotheke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist der beste Schritt. Die Apotheke kann dir genau sagen, ob das Medikament in der Spezialitätenliste (SL) des BAG gelistet ist und wie hoch deine Kostenbeteiligung wäre. Sie kann dir auch erklären, ob es Alternativen gibt, die von der Grundversicherung übernommen werden. Ich habe keinen Zugriff auf deine persönliche Police oder die aktuelle Medikamentenliste.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.52,
+   "t": "2026-12-04T19:21:52+00:00"
+  }
+ ]
+}

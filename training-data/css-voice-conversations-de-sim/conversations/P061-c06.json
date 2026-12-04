@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:15:47+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:16:41+00:00",
+ "labels": {
+  "szenario": "Marianne klärt die Zuordnung einer verspäteten Therapierechnung über den Jahreswechsel.",
+  "edge_cases": [
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Die Aussage, alle Sitzungen zählten zusammen, war bei Sitzungen in verschiedenen Jahren zunächst missverständlich; danach wurde das Behandlungsdatum jeder Sitzung genannt."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -81,6 +95,38 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.91,
    "t": "2026-12-04T19:16:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und wenn mehrere Sitzungen auf einer Rechnung sind?",
+   "stt": "ähm und wenn mehrere sitzungen auf einer rechnung sind",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Dann zählen alle Sitzungen zusammen. Für die Franchise und den Selbstbehalt wird der Gesamtbetrag der Leistungen auf dieser einen Rechnung betrachtet. Das Datum dieser Rechnung ist nicht entscheidend, sondern das Datum jeder einzelnen Sitzung darauf. Wenn mehrere Termine im Dezember waren, zählt der Gesamtbetrag dieser Rechnung zum alten Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.68,
+   "t": "2026-12-04T19:16:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, ähm, die Januarsitzung wäre also im neuen Jahr. Gut, merci.",
+   "stt": "aha ähm die januarsitzung wäre also im neuen jahr gut merci",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gern geschehen. Die Januarsitzung zählt dann zum neuen Kalenderjahr und wird separat auf die Franchise und den Selbstbehalt angerechnet. Falls Sie eine konkrete Rechnung prüfen möchten, nutzen Sie das Kundenportal myCSS oder wenden Sie sich an eine CSS-Agentur in Ihrer Nähe. Ich bin hier für allgemeine Fragen da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.32,
+   "t": "2026-12-04T19:16:35+00:00"
   }
  ]
 }

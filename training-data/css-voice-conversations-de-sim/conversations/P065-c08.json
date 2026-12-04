@@ -1,0 +1,189 @@
+{
+ "conv_id": "P065-c08",
+ "persona_id": "P065",
+ "scenario": "Nadine versucht herauszufinden, ob Physiotherapie in der Grundversicherung eine Verordnung benötigt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:21:19+00:00",
+ "ended": "2026-12-04T19:22:51+00:00",
+ "labels": {
+  "szenario": "Nadine fragt nach Physiotherapieverordnung und Abrechnung und hinterfragt die pauschalen Aussagen.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "pause",
+   "stt_zahlenfehler",
+   "zuglaerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Cassie behauptet erst fälschlich, die Therapeutin entscheide über die Verordnung, dann pauschal, die versicherte Person müsse Sammelrechnungen einreichen. Sie korrigiert das Abrechnungssystem erst auf Nachfrage. Bei vielen Sitzungen ist ihre kategorische Aussage, es sei keine Genehmigung nötig, unzuverlässig und ignoriert mögliche Prüfverfahren."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:21:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, meine Physiotherapeutin sagt, ich brauche eine neue Verordnung. [Pause 3 s] Warum eigentlich?",
+   "stt": "äh meine physiotherapeutin sagt ich brauche eine neue verordnung warum eigentlich",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine neue Verordnung bedeutet, dass die Behandlung fortgesetzt werden soll. Das entscheidet die Therapeutin aufgrund deines aktuellen Gesundheitszustands und deines Therapieplans. Ich kann nicht beurteilen, ob das medizinisch notwendig ist. Für eine persönliche Einschätzung wende dich direkt an deine Physiotherapeutin oder an deine Hausarztpraxis.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.41,
+   "t": "2026-12-04T19:21:31+00:00",
+   "heard_text": "Eine neue Verordnung bedeutet, dass die Behandlung fortgesetzt werden soll.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich meine die Versicherung. Wer stellt sie aus, die Therapeutin oder die Ärztin?",
+   "stt": "nein äh ich meine die versicherung wer stellt sie aus die therapeutin oder die ärztin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:36+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Die Verordnung für Physiotherapie stellt die Ärztin oder der Arzt aus. Die Therapeutin führt die Behandlung dann nach dieser Verordnung durch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.9,
+   "t": "2026-12-04T19:21:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, heisst das automatisch, dass die CSS alles bezahlt?",
+   "stt": "okay ähm heisst das automatisch dass die ces es alles bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die CSS übernimmt die Kosten nur, wenn die Behandlung medizinisch notwendig ist und von einer Ärztin oder einem Arzt verordnet wurde. Du trägst jedoch deine Franchise und den Selbstbehalt. Prüfe deine Police oder frage die CSS, wie hoch deine Franchise ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.33,
+   "t": "2026-12-04T19:21:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Meine Franchise kenne ich, fünfzehnhundert. Äh, muss ich jede Sitzung einzeln einreichen?",
+   "stt": "meine frankreich kenne ich 15 100 äh muss ich jede sitzung einzeln einreichen",
+   "pause_before_s": 0.0,
+   "noise": "Zug fährt ein",
+   "t": "2026-12-04T19:21:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Abrechnung musst du nicht jede Sitzung einzeln einreichen. Deine Therapeutin stellt eine Sammelrechnung pro Quartal oder Monat aus. Du musst diese Rechnung zusammen mit der ärztlichen Verordnung bei deiner CSS einreichen. Prüfe deine Leistungsabrechnung danach auf Franchise und Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.32,
+   "t": "2026-12-04T19:21:56+00:00",
+   "heard_text": "Für die Abrechnung musst du nicht jede Sitzung einzeln einreichen. Deine Therapeutin",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Warten Sie, äh, die Praxis rechnet doch manchmal direkt ab? Muss ich das zwingend selber schicken?",
+   "stt": "warten sie äh die praxis rechnet doch manchmal direkt ab muss ich das zwingend selber schicken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:00+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, zwingend musst du die Rechnungen nicht selbst einreichen. Im System Tiers payant bezahlt die CSS direkt und stellt dir deine Kostenbeteiligung in Rechnung. Im System Tiers garant schickt dir die Praxis die Rechnung, die du dann bei der CSS einreichst. Welches System gilt, hängt von der Praxis und deinem Versicherungsmodell ab. Prüfe deine Leistungsabrechnung oder frage deine CSS nach dem Ablauf für deine Therapie.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.71,
+   "t": "2026-12-04T19:22:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zur Kostenbeteiligung oder zum Einreichen der Rechnungen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.65,
+   "t": "2026-12-04T19:22:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, der Zug war laut. Ich frage dann die Praxis, welches System sie nutzt.",
+   "stt": "ja äh der zug war laut ich frage dann die praxis welches system sie nutzt",
+   "pause_before_s": 0.0,
+   "noise": "Zuggeräusch",
+   "t": "2026-12-04T19:22:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Fragen Sie direkt in Ihrer Physiotherapiepraxis nach, ob sie im System Tiers payant oder Tiers garant abrechnen. Das entscheidet darüber, ob die Rechnung direkt an die CSS geht oder ob Sie sie einreichen müssen. Ihre Praxis kann Ihnen das am besten sagen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.36,
+   "t": "2026-12-04T19:22:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Äh, und wer klärt, ob die nächste Serie übernommen wird, wenn es viele Sitzungen sind?",
+   "stt": "gut äh und wer klärt ob die nächste serie übernommen wird wenn es viele sitzungen sind",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die CSS prüft im Rahmen der obligatorischen Grundversicherung, ob die Physiotherapie medizinisch notwendig ist. Das entscheidet die CSS anhand der eingereichten Verordnung und der medizinischen Begründung der Ärztin oder des Arztes. Sie müssen also keine Genehmigung einholen, aber die Verordnung muss korrekt und aktuell sein. Bei Unsicherheit hilft eine Rückfrage bei der CSS oder in der Praxis weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.9,
+   "t": "2026-12-04T19:22:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, auch wenn es schon sehr viele Termine waren? Ich frage zur Sicherheit nach. Danke.",
+   "stt": "äh auch wenn es schon sehr viele termine waren ich frage zur sicherheit nach danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, auch bei vielen Terminen gilt: Die CSS prüft die medizinische Notwendigkeit anhand der ärztlichen Verordnung. Solange diese aktuell ist und die Behandlung medizinisch begründet ist, wird sie übernommen. Für absolute Sicherheit können Sie bei Ihrer CSS oder in der Praxis nachfragen, ob die aktuelle Verordnung für die weitere Serie ausreicht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.07,
+   "t": "2026-12-04T19:22:44+00:00"
+  }
+ ]
+}

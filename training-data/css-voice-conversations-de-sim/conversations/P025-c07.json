@@ -1,0 +1,136 @@
+{
+ "conv_id": "P025-c07",
+ "persona_id": "P025",
+ "scenario": "Prämie nach Umzug in anderen Kanton",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:17:58+00:00",
+ "ended": "2026-12-04T19:19:42+00:00",
+ "labels": {
+  "szenario": "James fragt nach Prämienanpassung und Adressmeldung bei Kantonswechsel.",
+  "edge_cases": [
+   "stille",
+   "unterbrechung",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Widerspricht sich zum Zeitpunkt der Prämienänderung und behauptet anschliessend pauschal eine Änderung erst im Folgejahr."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:17:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn ich von Waadt nach Genf umziehe, ändert Prämie sofort?",
+   "stt": "ähm wenn ich von waadt nach genf umziehe ändert prämie sofort",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie von einem Kanton in einen anderen ziehen, ändert sich Ihre Prämie ab dem Datum des Zuzugs. Sie müssen Ihre Versicherung über den Umzug informieren, damit sie die Prämie anpasst. Für eine genaue Auskunft zu Ihrer persönlichen Situation wenden Sie sich bitte an den Kundendienst der CSS oder schauen Sie in Ihrer Police nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.26,
+   "t": "2026-12-04T19:18:16+00:00",
+   "heard_text": "Wenn Sie von einem Kanton in einen anderen ziehen,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, genau am Umzugstag? Wenn mitten im Monat, anteilig?",
+   "stt": "ähm genau am umzugstag wenn mitten im monat anteilig",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:27+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Der Umzugstag ändert den Prämienanspruch nicht sofort. Die Prämie richtet sich nach dem Versicherungsort am Jahresanfang. Für eine anteilige Prämienberechnung bei einem Umzug mitten im Monat wenden Sie sich bitte direkt an Ihre CSS-Agentur oder nutzen Sie das Kundenportal myCSS. Ich habe keinen Zugriff auf Ihre persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.75,
+   "t": "2026-12-04T19:18:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, zuerst sagst du ab Zuzug, jetzt Jahresanfang. Was stimmt?",
+   "stt": "äh zuerst sagst du ab zuzug jetzt jahresanfang was stimmt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, ich habe mich missverständlich ausgedrückt. Wenn Sie mitten im Jahr umziehen, ändert sich Ihre Prämie erst ab dem nächsten Jahresbeginn (1. Januar). Für eine anteilige Berechnung im laufenden Jahr kontaktieren Sie bitte die CSS direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.99,
+   "t": "2026-12-04T19:18:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.99,
+   "t": "2026-12-04T19:18:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. Ähm, ich werde das mit CSS prüfen, nicht ganz klar. Kann ich Adresse online melden?",
+   "stt": "ja ähm ich werde das mit css prüfen nicht ganz klar kann ich adresse online melden",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie können Änderungen wie eine neue Adresse über das Kundenportal myCSS oder direkt bei Ihrer CSS-Agentur melden. Ich habe keinen Zugriff auf Ihre persönlichen Daten und kann keine Änderungen vornehmen. Nutzen Sie den offiziellen Weg für Ihre Police. Haben Sie noch weitere Fragen dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.87,
+   "t": "2026-12-04T19:19:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, ich frage direkt wegen Zeitpunkt. Danke, tschüss.",
+   "stt": "okay ähm ich frage direkt wegen zeitpunkt danke tschüss",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag, ich wünsche Ihnen alles Gute und einen guten Tag. Bei weiteren Fragen rund um Ihre Versicherung erreichen Sie die CSS jederzeit über das Kundenportal myCSS oder Ihre lokale Agentur. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.14,
+   "t": "2026-12-04T19:19:26+00:00"
+  }
+ ]
+}

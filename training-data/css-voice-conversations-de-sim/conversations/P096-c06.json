@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:16:14+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:17:33+00:00",
+ "labels": {
+  "szenario": "Nach der Spätschicht fragt Marcel nach rückwirkender Senkung und Fristen für die Franchiseänderung.",
+  "edge_cases": [
+   "stt_fehler",
+   "pause",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Cassie nennt für eine Erhöhung zugleich keinen Stichtag und den 31. Dezember und verspricht eine sofortige Portalbestätigung ohne erkennbare Grundlage; sie begrüsst wiederholt."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -32,6 +48,122 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 4.56,
    "t": "2026-12-04T19:16:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm hallo, ich komme grad von der Schicht. [Pause 3 s] Kann ich meine Franchise noch rückwirkend senken?",
+   "stt": "äh hallo ich komme grad von der schicht kann ich meine frankreich noch rückwirkend senken",
+   "pause_before_s": 2.0,
+   "noise": "Musik aus Küchenradio",
+   "t": "2026-12-04T19:16:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Franchiseänderung ist nicht rückwirkend möglich. Änderungen gelten immer erst ab dem 1. Januar. Für das laufende Jahr bleibt Ihre aktuelle Franchise bestehen. Möchten Sie wissen, wie Sie die Franchise für das kommende Jahr anpassen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.21,
+   "t": "2026-12-04T19:16:31+00:00",
+   "heard_text": "Grüezi. Eine Franchiseänderung ist nicht rückwirkend möglich. Änderungen gelten immer erst ab dem 1. Januar. Für das laufende",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also äh für nächstes Jahr, bis wann muss ich das denn sagen?",
+   "stt": "also äh für nächstes jahr bis wann muss ich das denn sagen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:35+00:00",
+   "interrupted_cassie_after_words": 18
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für eine Senkung der Franchise auf den 1. Januar des nächsten Jahres muss Ihre Mitteilung bis spätestens 30. November bei der CSS eingehen. Für eine Erhöhung gilt kein Stichtag; das können Sie bis 31. Dezember tun. Prüfen Sie die genauen Fristen in Ihrer Police oder auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.11,
+   "t": "2026-12-04T19:16:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, kein Stichtag, aber Dezember? Das ist doch auch ein Datum, oder?",
+   "stt": "äh kein stichtag aber dezember das ist doch auch ein datum oder",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Korrekt: Für eine Erhöhung gibt es keinen festen Stichtag wie beim Senken. Sie können die Franchise bis zum 31. Dezember erhöhen, egal ob Sie gerade gesund oder krank sind. Für eine Senkung gilt jedoch: Die Mitteilung muss bis spätestens 30. November bei der CSS sein.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.21,
+   "t": "2026-12-04T19:16:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Prämien oder Abrechnungen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.25,
+   "t": "2026-12-04T19:16:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, Radio aus. [Pause 3 s] Muss ich das schriftlich schicken oder geht das im Portal?",
+   "stt": "ja äh radio aus muss ich das schriftlich schicken oder geht das im portal",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für eine Franchiseänderung können Sie das im Kundenportal myCSS selbst vornehmen oder schriftlich per Brief an die CSS senden. Beide Wege sind möglich. Im Portal ist es oft schneller und Sie sehen die Änderung sofort. Für den Brief beachten Sie bitte die Adresse auf Ihrer Police. Haben Sie noch Fragen dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.61,
+   "t": "2026-12-04T19:17:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm sehe ich sie sofort, obwohl sie erst im Januar gilt?",
+   "stt": "äh sehe ich sie sofort obwohl sie erst im januar gilt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, im Portal myCSS sehen Sie die Änderung sofort nach dem Speichern. Sie gilt erst ab dem 1. Januar, aber Sie haben sofort eine Bestätigung, dass die Änderung für das kommende Jahr gespeichert ist. Möchten Sie wissen, wie Sie im Portal genau vorgehen oder welche Franchisestufen bei der CSS möglich sind?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.01,
+   "t": "2026-12-04T19:17:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut ähm ich schaue morgen. Merci, gute Nacht.",
+   "stt": "gut ähm ich schaue morgen merci gute nacht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gute Nacht und einen erholsamen Feierabend. Wenn Sie morgen Fragen zu Franchise, Prämien oder Abrechnungen haben, bin ich da. Schlaf gut!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.38,
+   "t": "2026-12-04T19:17:21+00:00"
   }
  ]
 }

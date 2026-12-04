@@ -6,8 +6,23 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:15:56+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:16:51+00:00",
+ "labels": {
+  "szenario": "Miriam klärt für ihre Frau, welchem Jahr eine Behandlung und die Kostenbeteiligung zugeordnet werden.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Das anfängliche Nein zur neuen Franchise im Januar war verwirrend; erst auf Nachfrage wurde der jährliche Neustart klar."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -67,6 +82,54 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 4.33,
    "t": "2026-12-04T19:16:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ähm, [Pause 3 s] der Betrag muss im neuen Jahr nochmals erreicht werden, richtig?",
+   "stt": "also ähm der betrag muss im neuen jahr nochmals erreicht werden richtig",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Die Franchise gilt für das gesamte Kalenderjahr und wird nicht pro Behandlung zurückgesetzt. Im neuen Jahr beginnt sie wieder bei null. Wenn Ihre Frau im Januar erneut zum Arzt geht, wird der Betrag für die neue Franchise des laufenden Jahres angerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.2,
+   "t": "2026-12-04T19:16:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Ähm, und der Selbstbehalt, beginnt der auch wieder bei null?",
+   "stt": "gut ähm und der selbstbehalt beginnt der auch wieder bei null",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, der Selbstbehalt beginnt ebenfalls am 1. Januar eines jeden Kalenderjahres wieder bei null. Er ist pro Jahr auf maximal CHF 700 begrenzt (Erwachsene) und wird erst wieder aufgebraucht, wenn Sie im neuen Jahr Kosten über der Franchise haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.75,
+   "t": "2026-12-04T19:16:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gut. Ich erkläre ihr das so. Merci und auf Wiederhören.",
+   "stt": "ähm gut ich erkläre ihr das so merci und auf wiederhören",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.94,
+   "t": "2026-12-04T19:16:44+00:00"
   }
  ]
 }

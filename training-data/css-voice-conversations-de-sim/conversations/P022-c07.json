@@ -1,0 +1,137 @@
+{
+ "conv_id": "P022-c07",
+ "persona_id": "P022",
+ "scenario": "Unbezahlte Prämien und Mahnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:17:57+00:00",
+ "ended": "2026-12-04T19:19:42+00:00",
+ "labels": {
+  "szenario": "Arben fragt wegen einer Prämienmahnung nach Raten und Gebühren.",
+  "edge_cases": [
+   "stt_fehler",
+   "stille",
+   "unterbrechung",
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verweist für Ratenzahlung an CSS; missversteht die Frage nach Mahngebühren als Kosten eines Bohrers und nennt eine nicht verifizierte Nummer."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:17:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Mahnung für Prämie. Kann ich das in Raten zahlen?",
+   "stt": "äh mahnung für premiere kann ich das in raten zahlen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Prämienmahnung kann ich nicht für Sie bearbeiten. Prämien sind monatlich im Voraus zu bezahlen. Bei Zahlungsschwierigkeiten wenden Sie sich bitte direkt an die CSS-Kundenberatung oder nutzen Sie das Kundenportal myCSS. Dort können Sie Lösungen wie Ratenzahlungen besprechen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.79,
+   "t": "2026-12-04T19:18:15+00:00",
+   "heard_text": "Eine Prämienmahnung kann ich nicht für Sie bearbeiten. Prämien",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, also ich muss anrufen, Sie machen nicht? Ich habe zwei Monate offen.",
+   "stt": "äh also ich muss anrufen sie machen nicht ich habe zwei monate offen",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:27+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig, ich kann keine Zahlungen entgegennehmen oder Mahnungen bearbeiten. Für Ratenzahlungen oder eine Mahnung rufen Sie bitte direkt die Kundenberatung der CSS unter der Nummer 058 860 20 20 an. Ich helfe Ihnen gerne mit allgemeinen Fragen zur Franchise, zum Selbstbehalt oder zu den Versicherungsmodellen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.06,
+   "t": "2026-12-04T19:18:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, warten. Kann ich einfach nur Hälfte zahlen ohne sie fragen?",
+   "stt": "äh warten kann ich einfach nur hälfte zahlen ohne sie fragen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine Zahlungsmodalitäten bewilligen oder Änderungen an Ihrer Prämienzahlung vornehmen. Ob und wie Sie die Prämie in Raten zahlen können, entscheidet die CSS. Bitte kontaktieren Sie die Kundenberatung der CSS unter der Nummer 058 860 20 20, um eine Lösung zu finden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.09,
+   "t": "2026-12-04T19:18:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Ihrer Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.3,
+   "t": "2026-12-04T19:18:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, Bohrer war laut. Mahnung kostet extra Gebühr?",
+   "stt": "ja äh bohrer war laut mahnung kostet extra gebühr",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Kostenbeteiligung für Arztbehandlungen wird nach Franchise und Selbstbehalt berechnet. Eine separate \"Gebühr\" für einen Bohrer ist nicht vorgesehen; der Materialeinsatz ist Teil der Behandlungskosten und wird entsprechend verrechnet. Falls eine zusätzliche Rechnung oder Gebühr im Raum steht, prüfen Sie bitte die Leistungsabrechnung genau oder kontaktieren Sie die Kundenberatung der CSS unter 058 860 20 20 für eine Klärung Ihrer speziellen Rechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.04,
+   "t": "2026-12-04T19:19:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, Mahnung! Nicht Bohrer beim Arzt. Ich rufe dort an, tschüss.",
+   "stt": "nein äh mahnung nicht bohrer beim arzt ich rufe dort an tschüss",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, ich wünsche Ihnen viel Erfolg beim Anruf bei der CSS unter 058 860 20 20. Wenn Sie später noch Fragen zu Franchise, Selbstbehalt oder den Versicherungsmodellen haben, bin ich gerne für Sie da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.75,
+   "t": "2026-12-04T19:19:28+00:00"
+  }
+ ]
+}

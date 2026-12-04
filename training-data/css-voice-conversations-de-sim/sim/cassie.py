@@ -291,7 +291,10 @@ def cmd_say(a):
         prev["interrupted"] = True
         turn["interrupted_cassie_after_words"] = n
     d["turns"].append(turn)
-    d["turns"].append(_cassie_turn(d))
+    reply = _cassie_turn(d)
+    if not reply["text"]:
+        sys.exit("Cassie returned an empty answer; nothing was saved. Retry the same turn.")
+    d["turns"].append(reply)
     _save(d)
     c = d["turns"][-1]
     if c["tool_calls"]:

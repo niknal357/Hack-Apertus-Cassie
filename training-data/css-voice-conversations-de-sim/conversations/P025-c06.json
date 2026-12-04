@@ -6,8 +6,22 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:15:50+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:17:24+00:00",
+ "labels": {
+  "szenario": "James fragt nach Unfalldeckung bei Teilzeitarbeit und Ausschluss aus der Krankenversicherung.",
+  "edge_cases": [
+   "unterbrechung",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt falsch, Arbeitgeberversicherung decke Freizeitunfälle nie und die Unfalldeckung könne nicht aus der Grundversicherung ausgeschlossen werden; verneint fälschlich die Achtstundenregel und nennt unbestätigte Telefonnummer."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -51,6 +65,54 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 3.56,
    "t": "2026-12-04T19:16:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das klingt widersprüchlich. Arbeitgeber hat doch Unfallversicherung für Freizeit ab acht Stunden?",
+   "stt": "ähm das klingt widersprüchlich arbeitgeber hat doch unfallversicherung für freizeit ab acht stunden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein verbreitetes Missverständnis. Der Arbeitgeber ist nur für Unfälle während der Arbeitszeit und auf dem Arbeitsweg (z. B. auf dem Weg von der Haustür zum Arbeitsplatz) versichert. Für Freizeitunfälle – also am Wochenende, nach Feierabend oder auf dem Weg nach Hause – bist du über die obligatorische Unfallversicherung (UVG) versichert. Diese ist bei deiner Krankenkasse integriert oder bei einem speziellen Unfallversicherer angeschlossen.\n\nEs gibt keine Regel, die besagt, dass der Arbeitgeber auch für Freizeitunfälle aufkommt, nur weil du mehr als acht Stunden arbeitest.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.91,
+   "t": "2026-12-04T19:16:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich prüfe das mit Arbeitgeber. Kann ich Unfall bei CSS aus Police entfernen?",
+   "stt": "okay äh ich prüfe das mit arbeitgeber kann ich unfall bei css aus police entfernen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das geht nicht. Die obligatorische Unfallversicherung ist gesetzlich vorgeschrieben (UVG). Sie ist Teil der Grundversicherung und kann nicht aus der Police entfernt werden. Dein Arbeitgeber ist nur für Unfälle während der Arbeit und auf dem Arbeitsweg zuständig. Für Freizeitunfälle bist du automatisch über die UVG-Versicherung bei deiner Krankenkasse (oder einem UVG-Versicherer) abgesichert.\n\nFalls du Fragen zu deiner Police hast oder unsicher bist, was genau bei dir versichert ist, rufen Sie uns an oder schauen Sie in Ihr Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.78,
+   "t": "2026-12-04T19:16:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich möchte nicht falsche Änderung machen. Ich frage lieber HR, danke.",
+   "stt": "ähm ich möchte nicht falsche änderung machen ich frage lieber hr danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein sehr vernünftiger Entscheid. Danke, dass Sie vorsichtig sind. Gerne helfen wir Ihnen im persönlichen Gespräch oder Sie schauen in Ihrem Kundenportal myCSS nach, was aktuell in Ihrer Police steht. Wenn Sie möchten, können Sie uns für eine Beratung unter der Nummer 058 860 50 50 anrufen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.75,
+   "t": "2026-12-04T19:17:08+00:00"
   }
  ]
 }

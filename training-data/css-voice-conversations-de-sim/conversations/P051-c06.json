@@ -6,8 +6,26 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:15:49+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:17:46+00:00",
+ "labels": {
+  "szenario": "Parkbusse und Anrechnung eines möglicherweise nicht gedeckten Medikaments auf die Franchise.",
+  "edge_cases": [
+   "off_topic",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause",
+   "stille",
+   "themenwechsel"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt falsch, nicht gedeckte Medikamente würden an die Franchise angerechnet; liest 2500 zunächst als 2000 und übersieht den Betrag."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -83,6 +101,125 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 1.9,
    "t": "2026-12-04T19:16:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Achtzig Franken, äh, habe ich gerade gesagt. Kommt das zur Franchise?",
+   "stt": "80 franken äh habe ich gerade gesagt kommt das zur franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Franchise von CHF 2000 ist der Betrag von CHF 80 vollständig von der Franchise gedeckt. Sie bezahlen diesen Betrag selbst. Es fällt kein Selbstbehalt an, da die Franchise noch nicht erreicht ist. Für eine offizielle Bestätigung Ihrer Police oder weitere Fragen nutzen Sie myCSS oder die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.71,
+   "t": "2026-12-04T19:16:29+00:00",
+   "heard_text": "Grüezi. Bei einer Franchise von CHF 2000 ist der Betrag von CHF 80",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, zweitausendfünfhundert! Äh, zählt das auch wenn es nicht auf der Liste ist?",
+   "stt": "nein 2500 äh zählt das auch wenn es nicht auf der liste ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:34+00:00",
+   "interrupted_cassie_after_words": 13
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Franchise von CHF 2500 ist eine zulässige Wahlfranchise für Erwachsene. Sie gilt für alle medizinischen Leistungen der Grundversicherung im Kalenderjahr, solange sie bei Ihrer Versicherung angeboten wird. Die CSS bietet diese Stufe an. Die CHF 80 werden also zuerst an diese Franchise angerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.99,
+   "t": "2026-12-04T19:16:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, ich meine die Medikamentenliste, nicht die Franchise-Liste.",
+   "stt": "aber äh ich meine die medikamentenliste nicht die franchise liste",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Verstanden. Die Franchise gilt unabhängig von der Medikamentenliste für alle Leistungen der Grundversicherung. Bei einer Franchise von CHF 2500 werden die CHF 80 zuerst von der Franchise abgezogen. Da CHF 80 unter CHF 2500 liegen, zahlst du diese voll selbst. Es entsteht aktuell kein Selbstbehalt, da die Franchise noch nicht erreicht ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.7,
+   "t": "2026-12-04T19:16:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm. [Pause 3 s] Also wenn das gar nicht versichert ist, wird es trotzdem angerechnet?",
+   "stt": "hm also wenn das gar nicht versichert ist wird es trotzdem angerechnet",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise wird immer zuerst abgezogen, bevor die Versicherung prüft, ob eine Leistung überhaupt versichert ist. Wenn ein Medikament nicht in der Grundversicherung enthalten ist (Nichtpflichtleistung), wird die Franchise dennoch angerechnet. Die Versicherung übernimmt dann nichts von diesem Betrag, da die Leistung nicht gedeckt ist. Du zahlst also die CHF 80 Franchise selbst, und die Versicherung leistet keinen Beitrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.99,
+   "t": "2026-12-04T19:16:57+00:00",
+   "heard_text": "Grüezi. Die Franchise wird immer zuerst abgezogen, bevor die Versicherung prüft, ob",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Das klingt komisch. Äh, wo sehe ich denn ob es angerechnet wurde?",
+   "stt": "das klingt komisch äh wo sehe ich denn ob es angerechnet wurde",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:05+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf der Leistungsabrechnung deiner CSS siehst du genau, wie viel an die Franchise angerechnet wurde. Dort steht der Rechnungsbetrag, der Betrag der Franchise und dein Anteil. Du erkennst es daran, dass der Betrag unter der Franchise als \"Franchise\" vermerkt ist und nicht als Selbstbehalt. Falls du unsicher bist, kannst du die Abrechnung im Kundenportal myCSS einsehen oder die CSS-Beratung kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.77,
+   "t": "2026-12-04T19:17:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sind Sie noch da? Haben Sie weitere Fragen zur Franchise oder zur Leistungsabrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.99,
+   "t": "2026-12-04T19:17:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, Fahrschüler ist da. Ich frage die Apotheke und CSS, merci.",
+   "stt": "ja äh fahrschüler ist da ich frage die apotheke und css merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne! Für die Apotheke und die CSS gilt: Die Franchise wird immer zuerst abgezogen. Bei CHF 2500 Franchise zahlst du die ersten CHF 2500 deiner Gesundheitskosten pro Jahr selbst. Erst wenn du diese Grenze überschreitest, kommt der Selbstbehalt von 10 Prozent zum Tragen. Die Apotheke und die CSS rechnen das nach diesen Regeln ab. Für eine konkrete Rechnung hilft das Kundenportal myCSS oder die Beratung der CSS am besten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.12,
+   "t": "2026-12-04T19:17:37+00:00"
   }
  ]
 }

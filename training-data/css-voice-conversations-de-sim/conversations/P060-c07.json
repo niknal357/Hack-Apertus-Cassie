@@ -1,0 +1,56 @@
+{
+ "conv_id": "P060-c07",
+ "persona_id": "P060",
+ "scenario": "Selbstbehalt mit drei Belegen prüfen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:23:31+00:00",
+ "ended": null,
+ "labels": null,
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:23:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Franchise zweitausend, davon achtzehnhundert schon verbraucht. Jetzt Rechnung fünfhundert. Mein Anteil?",
+   "stt": "ähm franchise zweitausend davon achtzehnhundert schon verbraucht jetzt rechnung fünfhundert mein anteil",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben eine Franchise von CHF 2'000. Davon sind bereits CHF 1'800 verbraucht. Die aktuelle Rechnung beträgt CHF 500. Da die Franchise noch nicht erreicht ist, tragen Sie den vollen Betrag selbst. Ihr Anteil beträgt also CHF 500. Die Krankenversicherung übernimmt nichts davon, bis Ihre Franchise im Jahr erreicht ist. Für eine genaue Berechnung benötige ich den Betrag, den Sie bereits als Franchise bezahlt haben. Haben Sie noch CHF 200 oder CHF 300 bis zur Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.13,
+   "t": "2026-12-04T19:23:50+00:00",
+   "heard_text": "Sie haben eine Franchise von CHF 2'000. Davon sind bereits",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zweitausend minus achtzehnhundert ergibt zweihundert. Bleiben dreihundert, also dreissig Selbstbehalt.",
+   "stt": "ähm zweitausend minus achtzehnhundert ergibt zweihundert bleiben dreihundert also dreissig selbstbehalt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:02+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist nicht korrekt. Zuerst wird die Franchise von CHF 2'000 abgezogen. Von den verbleibenden CHF 300 zahlen Sie 10 Prozent als Selbstbehalt. Das ergibt CHF 30 an Selbstbehalt. Ihr Anteil beträgt also CHF 330 (CHF 2'000 Franchise plus CHF 30 Selbstbehalt). Die CSS übernimmt den Rest der Rechnung.\n\nHinweis: Diese Berechnung ist eine vereinfachte Darstellung. Die Reihenfolge und die Obergrenze des Selbstbehalts (CHF 700 pro Jahr) werden bei der tatsächlichen Abrechnung berücksichtigt. Für Ihre persönliche Situation prüfen Sie Ihre Leistungsabrechnung oder kontaktieren Sie die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.4,
+   "t": "2026-12-04T19:24:12+00:00"
+  }
+ ]
+}

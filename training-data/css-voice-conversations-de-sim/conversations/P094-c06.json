@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:16:18+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:18:24+00:00",
+ "labels": {
+  "szenario": "Jonas versucht eine Rechnung vom Dezember und den Jahreswechsel bei Franchise und Selbstbehalt zu verstehen.",
+  "edge_cases": [
+   "stille",
+   "lange_pausen",
+   "unterbrechung",
+   "stt_fehler",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Widersprach sich mehrfach: nach erreichter Franchise nannte sie zuerst 200 Franken Franchise und dann nichts zu zahlen, bevor sie den Selbstbehalt korrekt erklärte."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -16,6 +33,173 @@
    "model": "fixed-intro",
    "latency_s": 0,
    "t": "2026-12-04T19:16:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Rechnung ist erst im Januar gekommen, der Termin war im Dezember. Welches Jahr zählt?",
+   "stt": "ähm meine rechnung ist erst im januar gekommen termin war im dezember welches jahr zählt",
+   "pause_before_s": 5.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Zuordnung zum Kalenderjahr zählt das Behandlungsdatum, nicht das Rechnungsdatum. Eine Behandlung im Dezember gehört zum alten Jahr, auch wenn die Rechnung erst im Januar eintrifft. Ihre Franchise und Ihr Selbstbehalt werden also aus dem Vorjahr angerechnet. Möchten Sie wissen, wie sich das auf Ihre Kostenbeteiligung auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.3,
+   "t": "2026-12-04T19:16:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ja. [Pause 4 s] Ich hatte vorher schon dreihundert bezahlt. Die Rechnung ist zweihundert.",
+   "stt": "ähm ja ich hatte vorher schon drei hundert bezahlt die rechnung ist zweihundert",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise von CHF 300 gilt pro Kalenderjahr. Da Sie bereits CHF 300 bezahlt haben, ist die Franchise für dieses Jahr bereits erreicht. Von den verbleibenden CHF 200 dieser Rechnung zahlen Sie also 10 Prozent Selbstbehalt.\n\nDas ergibt CHF 20 Selbstbehalt. Die Versicherung übernimmt den Rest der Rechnung nach Abzug von Franchise und Selbstbehalt.\n\nMöchten Sie wissen, wie hoch Ihr maximaler Selbstbehalt pro Jahr ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.13,
+   "t": "2026-12-04T19:16:37+00:00",
+   "heard_text": "Die Franchise von CHF 300 gilt pro Kalenderjahr. Da Sie bereits CHF",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, heisst das zwanzig zusätzlich zu den dreihundert, ja?",
+   "stt": "ähm heisst das zwanzig zusätzlich zu den drei hundert ja",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:43+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Wenn Sie bereits CHF 300 Franchise aus dem Vorjahr bezahlt haben, müssen Sie für diese Rechnung noch CHF 200 Franchise übernehmen. Der Rest wird von der Versicherung übernommen, sobald die Franchise erreicht ist. Möchten Sie wissen, wie sich das auf den Selbstbehalt auswirkt, sobald die Franchise überschritten ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.02,
+   "t": "2026-12-04T19:16:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Möchten Sie noch etwas zur Franchise, zum Selbstbehalt oder zum Prämienrechner wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.5,
+   "t": "2026-12-04T19:16:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Sie sagten doch zwanzig. Warum jetzt zweihundert?",
+   "stt": "ähm sie sagten doch zwanzig warum jetzt zweihundert",
+   "pause_before_s": 5.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war ein Fehler von mir. Wenn Sie bereits CHF 300 Franchise für das laufende Jahr bezahlt haben, zählt diese Rechnung nicht mehr dazu. Für diese Rechnung müssen Sie nichts selbst bezahlen, da die Franchise bereits erreicht ist. Die Versicherung übernimmt den Rest nach Abzug des Selbstbehalts, falls dieser noch nicht erreicht ist. Haben Sie noch Fragen dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.34,
+   "t": "2026-12-04T19:17:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber ähm, nichts oder Selbstbehalt? [Pause 3 s] Ich komme nicht mit.",
+   "stt": "aber ähm nichts oder selbst behalten ich komme nicht mit",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem. Wenn Ihre Franchise für das laufende Jahr bereits bei CHF 300 erreicht ist, zahlen Sie für diese Rechnung **keine Franchise** mehr.\n\nSie bezahlen nur noch den **Selbstbehalt** von 10 Prozent auf den Betrag, der über der Franchise liegt. Da die Franchise bereits erreicht ist, fällt der Selbstbehalt auf den gesamten Rechnungsbetrag von CHF 200 an.\n\nDas bedeutet konkret: Sie zahlen CHF 20 von den CHF 200 selbst, die Versicherung übernimmt den Rest.\n\nMöchten Sie wissen, wie hoch Ihr Selbstbehalt maximal pro Jahr sein kann, oder wie Sie die Prämien bei verschiedenen Franchisen vergleichen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.33,
+   "t": "2026-12-04T19:17:17+00:00",
+   "heard_text": "Kein Problem. Wenn Ihre Franchise für das laufende Jahr bereits bei CHF 300 erreicht",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm ja, wie viel höchstens im Jahr? Ich bin einundfünfzig.",
+   "stt": "ähm ja wie viel höchstens im jahr ich bin einundfünfzig",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:29+00:00",
+   "interrupted_cassie_after_words": 14
+  },
+  {
+   "role": "cassie",
+   "text": "Für Erwachsene liegt der maximale Selbstbehalt pro Kalenderjahr bei CHF 700. Sind Sie sich sicher, dass Ihre Franchise bereits erreicht ist? Falls nicht, würde ich den genauen Rechnungsbetrag und Ihre bisherige Franchise benötigen, um die Kostenbeteiligung zu berechnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.57,
+   "t": "2026-12-04T19:17:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich glaube schon. Ist das Maximum zusätzlich zu den dreihundert?",
+   "stt": "ähm ich glaube schon ist das maximum zusätzlich zu den dreihundert",
+   "pause_before_s": 5.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Ihre Franchise von CHF 300 bereits erreicht ist, zahlen Sie für jede weitere Rechnung im Jahr nur noch den Selbstbehalt von 10 Prozent. Das Maximum pro Jahr liegt bei CHF 700. Sind Sie sich sicher, dass Sie keine Franchise mehr offen haben? Falls Sie unsicher sind, können Sie im Kundenportal myCSS nachsehen, wie viel Franchise Sie bereits verbraucht haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.7,
+   "t": "2026-12-04T19:17:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und im Januar beginnt das alles wieder von vorne?",
+   "stt": "ähm und im januar beginnt das alles wieder von vorne",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Am 1. Januar beginnt das Kalenderjahr neu. Ihre Franchise von CHF 300 und Ihr Selbstbehalt von maximal CHF 700 werden auf null zurückgesetzt. Im neuen Jahr tragen Sie die Kosten wieder zuerst bis zur Franchise selbst. Möchten Sie wissen, wie Sie die Franchise wechseln können oder wie Sie die Prämien für das neue Jahr vergleichen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.84,
+   "t": "2026-12-04T19:18:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich schaue die Abrechnung lieber mit meiner Schwester an. Danke.",
+   "stt": "ähm ich schaue die abrechnung lieber mit meiner schwester an danke",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Das ist eine gute Idee. Wenn Sie Fragen zur Abrechnung haben, kann Ihre Schwester Ihnen helfen, die Beträge zu prüfen. Falls Sie später unsicher sind, wie etwas berechnet wurde, können Sie sich jederzeit an den Kundendienst der CSS wenden oder im Portal myCSS nachsehen. Haben Sie noch etwas anderes auf dem Herzen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.43,
+   "t": "2026-12-04T19:18:18+00:00"
   }
  ]
 }

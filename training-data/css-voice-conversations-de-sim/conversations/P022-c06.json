@@ -6,8 +6,24 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:15:50+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:17:46+00:00",
+ "labels": {
+  "szenario": "Arben fragt auf der Baustelle nach dem Spitalbeitrag und der Regel für seine Tochter.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "laerm",
+   "unterbrechung",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet zuerst korrekt, Kinder seien befreit, dann das Gegenteil; korrigiert sich auf Nachfrage. Nennt junge Erwachsene in Ausbildung zuletzt fälschlich beitragspflichtig."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -51,6 +67,76 @@
    "model": "apertus-v1-5-70b",
    "latency_s": 1.96,
    "t": "2026-12-04T19:16:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich war zwei Nächte. Zählen Nächte oder Tage?",
+   "stt": "äh ich war zwei nächte zählen nächte oder tage",
+   "pause_before_s": 0.0,
+   "noise": "Maschinenlärm",
+   "t": "2026-12-04T19:16:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei stationären Spitalaufenthalten zählen die Tage. Für jeden vollen Kalendertag im Spital zahlst du CHF 15 Spitalbeitrag. Kinder und junge Erwachsene bis 25 Jahre in Ausbildung sind davon befreit.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.65,
+   "t": "2026-12-04T19:16:33+00:00",
+   "heard_text": "Bei stationären Spitalaufenthalten zählen die Tage. Für",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, voller Tag? Ich kam abends und ging morgens. Ich zahle wie viel?",
+   "stt": "äh voller tag ich kam abends und ging morgens ich zahle wie viel",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:46+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Für jeden vollen Tag im Spital zahlst du CHF 15 Spitalbeitrag. Wenn du abends gekommen bist und am nächsten Morgen wieder gegangen bist, zählt das in der Regel als ein voller Tag. Genauere Details findest du auf deiner Leistungsabrechnung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.33,
+   "t": "2026-12-04T19:16:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und wenn meine Tochter im Spital ist, auch fünfzehn?",
+   "stt": "äh und wenn meine tochter im spital ist auch fünfzehn",
+   "pause_before_s": 0.0,
+   "noise": "Bohrmaschine",
+   "t": "2026-12-04T19:17:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, auch für Kinder bis 18 Jahre gilt der Spitalbeitrag von CHF 15 pro Tag. Er wird zusätzlich zur Franchise und zum Selbstbehalt fällig, wenn sie stationär im Spital behandelt wird.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.4,
+   "t": "2026-12-04T19:17:07+00:00",
+   "heard_text": "Ja, auch für Kinder bis 18",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, vorher Sie sagen Kinder zahlen nicht. Was jetzt?",
+   "stt": "moment äh vorher sie sagen kinder zahlen nicht was jetzt",
+   "pause_before_s": 0.0,
+   "noise": "Bohrmaschine",
+   "t": "2026-12-04T19:17:27+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Korrektur: Kinder bis 18 Jahre zahlen keinen Spitalbeitrag. Nur Erwachsene und junge Erwachsene bis 25 Jahre in Ausbildung zahlen die CHF 15 pro Tag. Für deine Tochter fällt also kein zusätzlicher Spitalbeitrag an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.69,
+   "t": "2026-12-04T19:17:29+00:00"
   }
  ]
 }

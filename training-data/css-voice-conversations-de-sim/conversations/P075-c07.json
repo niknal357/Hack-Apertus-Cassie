@@ -1,0 +1,173 @@
+{
+ "conv_id": "P075-c07",
+ "persona_id": "P075",
+ "scenario": "Verlorene Versichertenkarte und vorläufiger Nachweis",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:19:27+00:00",
+ "ended": "2026-12-04T19:20:44+00:00",
+ "labels": {
+  "szenario": "Nach Verlust der Versicherungskarte fragt Samira nach Ersatz und Unterstützung beim Telefonieren.",
+  "edge_cases": [
+   "stille",
+   "unterbrechung",
+   "pause",
+   "kind_im_hintergrund",
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Missversteht wiederholt Frage nach Vertretung und nennt unbelegt konkrete Telefonnummer und kategorische Aussagen zur Apotheke; verweist für Kartenersatz an CSS."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:19:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Karte von Krankenkasse verloren. Wie bekomme ich neue Karte?",
+   "stt": "äh karte von krankenkasse verloren wie bekomme ich neue karte",
+   "pause_before_s": 2.0,
+   "noise": "Kinder rufen im Hintergrund",
+   "t": "2026-12-04T19:19:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keinen Zugriff auf persönliche Daten oder Versicherungsnummern. Für eine neue Karte wenden Sie sich bitte direkt an Ihre CSS-Kundenberatung oder nutzen Sie das Kundenportal myCSS. Dort können Sie den Antrag stellen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.88,
+   "t": "2026-12-04T19:19:30+00:00",
+   "heard_text": "Grüezi. Ich habe keinen Zugriff auf persönliche Daten oder",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm [Pause 3 s] ich habe kein Login. Muss ich zum Büro gehen?",
+   "stt": "äh ich habe kein login muss ich zum büro gehen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:35+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann keine persönlichen Daten einsehen oder Anmeldedaten erstellen. Für ein neues Versicherungskärtchen wenden Sie sich bitte direkt an Ihre CSS-Agentur vor Ort oder rufen Sie die Kundenberatung der CSS an. Die Kontaktdaten finden Sie auf css.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.17,
+   "t": "2026-12-04T19:19:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, kann mein Sozialarbeiter für mich Telefon machen? Deutsch ist schwierig.",
+   "stt": "äh kann mein sozial arbeiter für mich telefon machen deutsch ist schwierig",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann Ihren Sozialarbeiter nicht anrufen. Sie können jedoch selbst die CSS-Kundenberatung anrufen. Die Nummer finden Sie auf css.ch. Die Beraterinnen und Berater sprechen Deutsch und helfen gerne weiter. Falls Sie jemanden haben, der für Sie dolmetscht, kann er oder sie beim Telefonat dabei sein.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.79,
+   "t": "2026-12-04T19:19:48+00:00",
+   "heard_text": "Grüezi. Ich kann Ihren Sozialarbeiter nicht anrufen. Sie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, er telefoniert für mich, mit meiner Erlaubnis. Darf er?",
+   "stt": "nein äh er telefoniert für mich mit meiner erlaubnis darf er",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:54+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann trotzdem keine Telefonate führen oder vermitteln. Für eine telefonische Anfrage bei Ihrer Versicherung rufen Sie bitte direkt die Kundenberatung der CSS unter der Nummer 058 800 80 80 an. Ich helfe Ihnen gerne mit allgemeinen Informationen zur Krankenversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.93,
+   "t": "2026-12-04T19:19:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt oder zu Ihrer Prämie?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.59,
+   "t": "2026-12-04T19:20:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, brauche ich Karte für Apotheke morgen? Nicht Notfall.",
+   "stt": "ja äh brauche ich karte für apotheke morgen nicht notfall",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für den Apothekenkauf benötigen Sie in der Regel kein physisches Versicherungskärtchen – oft reicht die Versichertennummer oder ein Ausweis mit Name und AHV‑Nummer. Ein Notfall ist das nicht. Möchten Sie wissen, wie die Kostenbeteiligung bei einer Apothekenrechnung funktioniert oder wie Sie Ihre Versichertennummer finden?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.98,
+   "t": "2026-12-04T19:20:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Nummer weiss ich nicht. Kann Apotheke mich finden mit Name?",
+   "stt": "äh nummer weiss ich nicht kann apotheke mich finden mit name",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Apotheke kann Sie nicht anhand Ihres Namens in der Versicherungsdatenbank finden. Für die Abrechnung braucht die Apotheke Ihre Versichertennummer (die Nummer auf Ihrer Versicherungskarte oder in der Police). Ohne diese Nummer kann die Apotheke die Kostenbeteiligung nicht korrekt ermitteln. Fragen Sie bitte bei der CSS nach Ihrer Versichertennummer, zum Beispiel über das Kundenportal myCSS oder telefonisch unter der Nummer 058 800 80 80.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.72,
+   "t": "2026-12-04T19:20:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, ich frage Apotheke und Sozialarbeiter. Danke.",
+   "stt": "okay äh ich frage apotheke und sozialarbeiter danke",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Fragen Sie in der Apotheke nach Ihrer Versichertennummer und teilen Sie diese mit. Ihr Sozialarbeiter kann Sie bei Bedarf beim Kontakt mit der CSS unterstützen. Wenn Sie später noch Fragen zu Franchise, Selbstbehalt oder Prämien haben, helfe ich Ihnen gerne weiter. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.07,
+   "t": "2026-12-04T19:20:38+00:00"
+  }
+ ]
+}

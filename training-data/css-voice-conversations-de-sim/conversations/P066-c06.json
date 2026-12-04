@@ -6,8 +6,25 @@
  "cassie_model": "apertus-v1-5-70b",
  "user_simulator": "DeepSeek",
  "started": "2026-12-04T19:15:56+00:00",
- "ended": null,
- "labels": null,
+ "ended": "2026-12-04T19:17:13+00:00",
+ "labels": {
+  "szenario": "Nora erkundigt sich bei schwankendem Einkommen nach Prämienverbilligung für ihre Familie.",
+  "edge_cases": [
+   "laerm",
+   "stille",
+   "unterbrechung",
+   "pause",
+   "stt_fachwort"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet pauschal separates Gesuch für jedes Familienmitglied und wiederholt fälschlich Auszahlung aufs Bankkonto statt an Versicherer; kantonale Einkommensgrundlage ungesichert und altes Beispiel."
+ },
  "turns": [
   {
    "role": "cassie",
@@ -50,7 +67,107 @@
    "tool_calls": [],
    "model": "apertus-v1-5-70b",
    "latency_s": 3.3,
-   "t": "2026-12-04T19:16:13+00:00"
+   "t": "2026-12-04T19:16:13+00:00",
+   "heard_text": "Die Prämienverbilligung basiert auf Ihrem steuerbaren Einkommen des vorletzten Jahres. Das heisst,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, gilt das wirklich in Solothurn? Mein Einkommen ist dieses Jahr tiefer.",
+   "stt": "moment äh gilt das wirklich in solothurn mein einkommen ist dieses jahr tiefer",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:18+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für die Prämienverbilligung in Solothurn zählt das steuerbare Einkommen des vorletzten Jahres. Wenn Ihr Einkommen dieses Jahr tiefer ist, erhalten Sie im nächsten Jahr unter Umständen mehr Unterstützung. Für eine genaue Berechnung und die aktuellen Voraussetzungen wenden Sie sich bitte an die Ausgleichskasse Ihres Kantons Solothurn.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.17,
+   "t": "2026-12-04T19:16:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": "Zug fährt ein",
+   "t": "2026-12-04T19:16:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Prämienverbilligung oder zu Ihrer Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.78,
+   "t": "2026-12-04T19:16:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, Zug kam rein. Muss ich das selber beantragen oder kommt das automatisch?",
+   "stt": "ja äh zug kam rein muss ich das selber beantragen oder kommt das automatisch",
+   "pause_before_s": 0.0,
+   "noise": "Zug fährt ein",
+   "t": "2026-12-04T19:16:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Prämienverbilligung müssen Sie in der Regel selbst ein Gesuch einreichen. Es kommt nicht automatisch. Wenden Sie sich für die Unterlagen und Fristen an die Ausgleichskasse Ihres Kantons Solothurn. Die CSS kann Ihnen keine Auskunft zu den kantonalen Fristen geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.91,
+   "t": "2026-12-04T19:16:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, für meine Tochter auch ein separates Gesuch oder zusammen?",
+   "stt": "und äh für meine tochter auch ein separates gesuch oder zusammen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für jedes Familienmitglied muss in der Regel ein eigenes Gesuch bei der Ausgleichskasse des jeweiligen Wohnkantons eingereicht werden. Auch für Ihre Tochter braucht es ein separates Dossier mit den entsprechenden Unterlagen. Die CSS kann Sie hier nicht vertreten; die Ausgleichskasse Ihres Kantons gibt Ihnen die genauen Formulare und Fristen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.87,
+   "t": "2026-12-04T19:16:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, das prüfe ich lieber dort. Äh, kommt das Geld dann auf mein Konto?",
+   "stt": "hm das prüfe ich lieber dort äh kommt das geld dann auf mein konto",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:16:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, wird es. Die Ausgleichskasse überweist den Betrag direkt auf Ihr Bankkonto. Sie erhalten keine Post von der CSS, sondern eine Mitteilung vom Kanton. Sollten Sie Fragen zur Zahlung haben, wenden Sie sich direkt an die Ausgleichskasse Ihres Kantons.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.46,
+   "t": "2026-12-04T19:16:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Echt? Ich dachte, das geht direkt an die Krankenkasse. Äh, ich kläre das selber, merci.",
+   "stt": "echt ich dachte das geht direkt an die krankenkasse äh ich kläre das selber merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist korrekt: Die Prämienverbilligung wird vom Kanton direkt auf Ihr Bankkonto überwiesen und nicht an die CSS. Sie müssen das Gesuch selbst beim Kanton einreichen. Danke fürs Nachfragen, ich wünsche Ihnen viel Erfolg bei der Klärung. Haben Sie sonst noch Fragen zur Grundversicherung oder zu Ihrer Police?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.8,
+   "t": "2026-12-04T19:17:05+00:00"
   }
  ]
 }
