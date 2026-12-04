@@ -1,0 +1,545 @@
+"""The router: code picks what happens with a reading. answer / calculate / clarify / factors /
+handover / fixed. The model has no say here (arch-bench: routing and maths in code, 0 errors in 756 rows).
+
+A Plan is everything a turn will emit, except when `writer` is set: then the session lets the
+70B write the explanation from source cards (writer.py) because no prepared sentence fits.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from datetime import datetime
+from typing import Any
+
+from . import calc, checker, guards, texts
+from .reader import Reading
+from .state import Figures, Sentence, State
+
+
+@dataclass
+class Plan:
+    behaviour: str  # answer | calculate | clarify | factors | handover | fixed
+    sentences: list[Sentence] = field(default_factory=list)
+    cards: list[tuple[str, dict]] = field(default_factory=list)
+    clarify: tuple[str, ...] | None = None
+    handover: tuple[str, str, bool] | None = None  # reason, summary, needs_consent
+    allowed: set[str] = field(default_factory=set)  # numbers from tool results and cited cards
+    writer: dict | None = None  # {"question": ..., "cards": [...]} -> the model writes
+    route: str = ""  # trace: which branch
+    substantive: bool = True  # worth repeating on "repeat"
+    # state changes, applied when the turn is committed
+    figures: Figures | None = None
+    open_question: tuple[str, ...] = ()
+    offer: str | None = None
+    asked_used: bool = False
+    explained: tuple[str, ...] = ()
+    detail: str | None = None
+    resumed: bool = False
+
+
+@dataclass
+class Ctx:
+    sources: checker.Sources
+    now: datetime
+    text: str  # cleaned caller text
+    lang: str
+    had_id: bool = False
+    ask_used: str = "assume"
+
+
+def _sents(text: str, *, fixed: bool = False, source_ids: tuple[str, ...] = (), kind: str = "") -> list[Sentence]:
+    return [Sentence(s, fixed=fixed, source_ids=source_ids, kind=kind) for s in checker.split_sentences(text)]
+
+
+def _fixed(key: str, lang: str) -> list[Sentence]:
+    return _sents(texts.fixed(key, lang), fixed=True, kind=key)
+
+
+def _t(table: dict, key: str, lang: str, **kw: Any) -> str:
+    return table[key][texts.lang_of(lang)].format(**kw)
+
+
+def _summary(reason: str, topic: str = "") -> str:
+    return texts.HANDOVER_SUMMARY[reason].format(topic=topic or "health insurance")
+
+
+def _handover(plan_sentences: list[Sentence], reason: str, route: str, topic: str = "") -> Plan:
+    return Plan("handover", plan_sentences, handover=(reason, _summary(reason, topic), reason != "emergency"),
+                route=route, substantive=False)
+
+
+def _sources_card(cards: list) -> tuple[str, dict]:
+    uniq = {c.id: c for c in cards if c is not None}
+    return ("sources", {"sources": [{"id": c.id, "title": c.title, "url": c.url, "as_of": c.as_of}
+                                    for c in uniq.values()]})
+
+
+def _date(iso: str, lang: str) -> str:
+    m = re.fullmatch(r"(\d{4})-(\d\d)-(\d\d)", iso or "")
+    if not m:
+        return ""
+    return f"{m[3]}.{m[2]}.{m[1]}" if lang != "en" else f"{m[1]}-{m[2]}-{m[3]}"
+
+
+def _source_line(card: Any, lang: str) -> Sentence | None:
+    """Names the official source aloud (CSS brief: answers "with sources")."""
+    if card is None or not card.title:
+        return None
+    title = card.title.strip().rstrip(".")
+    d = _date(card.as_of, lang)
+    table = texts.SOURCE_LINE_DATED if d else texts.SOURCE_LINE
+    return Sentence(table[texts.lang_of(lang)].format(title=title, date=d), source_ids=(card.id,), kind="source")
+
+
+# ------------------------------------------------------------------ figures
+
+
+_WHAT_IF = re.compile(r"\b(und|was|aber) (wenn|wänn|falls)\b|\bet si\b|\bwhat if\b|\band if\b|\bund bei\b|stattdessen|au lieu|instead", re.I)
+
+
+def merge_figures(st: State, r: Reading, text: str = "") -> Figures:
+    """Figures for this turn: what the caller says now wins, then what they said before, then the profile."""
+    old = st.figures
+    what_if = bool(_WHAT_IF.search(text))
+    keep_old = bool(st.open_question) or r.intent in ("calc", "repeat", "continue") or r.example == old.example
+    if (r.example != old.example and (r.bill is not None or r.franchise is not None) and not st.open_question
+            and not what_if):
+        keep_old = False  # a made-up example and the caller's own bill do not mix
+    if what_if and old.example:
+        r = _as_example(r)
+    base = old if keep_old else Figures()
+    f = Figures(
+        bill=r.bill if r.bill is not None else base.bill,
+        franchise=r.franchise if r.franchise is not None else base.franchise,
+        franchise_used=r.franchise_used if r.franchise_used is not None else base.franchise_used,
+        franchise_left=r.franchise_left if r.franchise_left is not None else base.franchise_left,
+        franchise_all_used=r.franchise_all_used or base.franchise_all_used,
+        copay_used=r.copay_used if r.copay_used is not None else base.copay_used,
+        hospital_days=r.hospital_days if r.hospital_days is not None else base.hospital_days,
+        child=r.child or base.child,
+        example=r.example if (r.bill is not None or r.franchise is not None or not keep_old) else base.example,
+    )
+    if r.franchise is not None and r.franchise_used is None and not r.franchise_all_used and r.franchise != base.franchise:
+        if not st.open_question:
+            f.franchise_used, f.franchise_left, f.franchise_all_used = None, r.franchise_left, False
+    return f
+
+
+def _as_example(r: Reading) -> Reading:
+    from dataclasses import replace
+    return replace(r, example=True)
+
+
+def _calc_inputs(f: Figures, st: State) -> tuple[dict | None, list[str], bool]:
+    """-> (arguments for calc.split or None, missing figures, used_profile)."""
+    p = st.profile if not f.example else None
+    used_profile = False
+    franchise, used, copay_used, cap = f.franchise, f.franchise_used, f.copay_used, None
+    child = f.child
+    if p is not None:
+        if franchise is None:
+            franchise, used_profile = float(p.franchise), True
+        if used is None and f.franchise_left is None and not f.franchise_all_used and franchise == float(p.franchise):
+            used, used_profile = float(p.franchise_used), True
+        if copay_used is None:
+            copay_used, used_profile = float(p.copay_used), True
+        cap, child = float(p.copay_cap), child or p.is_child
+    missing: list[str] = []
+    if f.bill is None:
+        missing.append("bill")
+    if f.franchise_all_used:
+        franchise = franchise if franchise is not None else 0.0
+        used = franchise
+    elif f.franchise_left is not None and (franchise is None or used is None):
+        if franchise is None:
+            franchise, used = f.franchise_left, 0.0
+        else:
+            used = max(0.0, franchise - f.franchise_left)
+    elif franchise is None:
+        missing.append("franchise")
+        if used is None:
+            missing.append("franchise_used")
+    elif used is None and not f.example:
+        missing.append("franchise_used")
+    if "bill" in missing or "franchise" in missing:
+        return None, missing, used_profile
+    args = dict(bill=f.bill, franchise=franchise, franchise_used=used, copay_used=copay_used, cap=cap, child=child,
+                hospital_days=f.hospital_days or 0)
+    return args, missing, used_profile
+
+
+# ------------------------------------------------------------------ branches
+
+
+def _calc_sentences(s: calc.Split, f: Figures, lang: str, detail: str, used_profile: bool, redo: bool,
+                    cite: tuple[str, ...]) -> list[Sentence]:
+    a = s.amounts()
+    out: list[Sentence] = []
+
+    def add(key: str, cited: bool = False) -> None:
+        out.extend(_sents(_t(texts.CALC, key, lang, **a), source_ids=cite if cited else (), kind=f"calc.{key}"))
+
+    brief = detail == "fast"
+    if detail == "simple":
+        add("lead_simple", True)
+    if not brief:
+        if used_profile:
+            add("profile_used")
+        if f.franchise is None and (f.franchise_left is not None) and not used_profile:
+            add("head_open")
+        elif f.franchise is None and f.franchise_all_used and not used_profile:
+            pass  # "Ihre Franchise ist schon aufgebraucht" follows
+        else:
+            add("head")
+            if s.franchise_used > 0 and s.franchise_open > 0:
+                add("used")
+        if s.copay_used > 0:
+            add("copay_used")
+        if s.assumed_franchise_used and s.franchise_open > 0:
+            add("assume")
+        if s.franchise_open == 0:
+            add("fr_none")
+        elif s.franchise_part >= s.bill:
+            add("fr_all", True)
+        else:
+            add("fr_step", True)
+        if s.rest > 0:
+            add("co_step", True)
+            if s.capped:
+                add("cap_step", True)
+        if s.hospital_days:
+            add("hospital", True)
+    elif s.assumed_franchise_used and s.franchise_open > 0:
+        add("assume")
+    add("total")
+    out.extend(_fixed("calc_disclaimer", lang))
+    if redo and not brief:
+        add("redo")
+    return out
+
+
+def _cost_card(s: calc.Split, year: int) -> dict:
+    n = lambda rp: rp // 100 if rp % 100 == 0 else rp / 100  # noqa: E731
+    return {
+        "bill": n(s.bill), "franchise_open": n(s.franchise_open), "franchise_part": n(s.franchise_part),
+        "copay": n(s.copay), "hospital": n(s.hospital), "patient": n(s.patient), "insurer": n(s.insurer),
+        "year": year, "assumptions": s.assumptions(),
+        "inputs": {"franchise": n(s.franchise), "franchise_used": n(s.franchise_used),
+                   "copay_used": n(s.copay_used), "copay_cap": n(s.cap)},
+        "rest": n(s.rest), "copay_raw": n(s.copay_raw), "capped": s.capped,
+    }
+
+
+def _calculate(args: dict, f: Figures, st: State, ctx: Ctx, detail: str, used_profile: bool, redo: bool,
+               route: str) -> Plan:
+    s = calc.split(**args)
+    rule = ctx.sources.support((texts._FR, texts._SB, texts._P10), ctx.lang) or \
+        ctx.sources.support((texts._SB, texts._P10), ctx.lang)
+    cite = (rule.id,) if rule is not None else ()
+    sentences = _calc_sentences(s, f, ctx.lang, detail, used_profile, redo, cite)
+    cards: list[tuple[str, dict]] = [("cost_split", _cost_card(s, ctx.now.year)), ("calc_steps", {"steps": s.steps()})]
+    if rule is not None:
+        cards.append(_sources_card([rule]))
+    allowed = {checker.norm(v) for v in s.amounts().values()} | {"15"}
+    return Plan("calculate", sentences, cards=cards, allowed=allowed, route=route, figures=f)
+
+
+def _clarify(f: Figures, missing: list[str], st: State, ctx: Ctx, r: Reading) -> Plan:
+    lang = ctx.lang
+    out: list[Sentence] = []
+    rule = ctx.sources.support((texts._SB, texts._P10), lang)
+    if f.bill is not None and "franchise_used" in missing:
+        out += _sents(_t(texts.CLARIFY, "depends", lang), kind="clarify.depends")
+    if rule is not None and st.detail != "fast" and "franchise" in missing:
+        out += _sents(_t(texts.CLARIFY, "rule", lang), source_ids=(rule.id,), kind="clarify.rule")
+    key = {("bill",): "ask_bill", ("franchise",): "ask_franchise", ("franchise_used",): "ask_used",
+           ("bill", "franchise"): "ask_bill_franchise", ("franchise", "franchise_used"): "ask_franchise_used",
+           ("bill", "franchise", "franchise_used"): "ask_all", ("bill", "franchise_used"): "ask_bill"}.get(
+               tuple(missing), "ask_all")
+    out += _sents(_t(texts.CLARIFY, key, lang), kind=f"clarify.{key}")
+    if "franchise_used" in missing:
+        out += _sents(_t(texts.CLARIFY, "where", lang), kind="clarify.where")
+    if st.detail != "fast":
+        out += _sents(_t(texts.CLARIFY, "offer_example", lang), kind="clarify.offer_example")
+    cards = [_sources_card([rule])] if rule is not None else []
+    return Plan("clarify", out, cards=cards, clarify=tuple(missing), route="clarify", figures=f,
+                open_question=tuple(missing), offer="example", asked_used="franchise_used" in missing,
+                substantive=False)
+
+
+def _example(st: State, ctx: Ctx, detail: str) -> Plan:
+    f = Figures(bill=1000.0, franchise=300.0, example=True)
+    args, _, _ = _calc_inputs(f, State())
+    assert args is not None
+    p = _calculate(args, f, st, ctx, detail, False, False, "example")
+    p.figures = None  # an example never becomes the caller's own figures
+    return p
+
+
+def _compare(st: State, ctx: Ctx, bill: float) -> Plan:
+    lang = ctx.lang
+    rows = calc.compare(bill, child=st.figures.child)
+    out = _sents(_t(texts.CALC, "compare_intro", lang, bill=calc.fmt(calc.rappen(bill))), kind="compare.intro")
+    out += _sents(_t(texts.CALC, "assume", lang), kind="calc.assume")
+    for row in rows:
+        out += _sents(_t(texts.CALC, "compare_row", lang, **row), kind="compare.row")
+    out += _sents(_t(texts.CALC, "compare_note", lang), kind="compare.note")
+    out += _fixed("calc_disclaimer", lang)
+    allowed = {checker.norm(v) for row in rows for v in row.values()} | {checker.norm(bill)}
+    return Plan("factors", out, cards=[("compare", {"bill": bill, "rows": rows, "premiums_included": False})],
+                allowed=allowed, route="compare")
+
+
+def topic_sentences(topics: list[str], ctx: Ctx, limit: int) -> tuple[list[Sentence], list, list[str]]:
+    """Prepared explanation sentences for the topics, each only if a source card supports it."""
+    out: list[Sentence] = []
+    cards: list = []
+    used: list[str] = []
+    seen: set[str] = set()
+    for spec in topics:
+        topic, _, first_n = spec.partition(":")
+        entries = texts.TOPICS.get(topic, [])
+        for i, (evidence, by_lang) in enumerate(entries[:int(first_n)] if first_n else entries):
+            text = by_lang[texts.lang_of(ctx.lang)]
+            if text in seen:
+                continue
+            need = {checker.norm(a) for a in checker.amounts(text)}
+            card = ctx.sources.support(evidence, ctx.lang, need) if evidence else (cards[-1] if cards else None)
+            if card is None:
+                if i == 0:
+                    break  # the core sentence has no source: drop the topic
+                continue
+            if len(out) + len(checker.split_sentences(text)) > limit and out:
+                break
+            seen.add(text)
+            out += _sents(text, source_ids=(card.id,), kind=f"topic.{topic}")
+            cards.append(card)
+            if topic not in used:
+                used.append(topic)
+    return out, cards, used
+
+
+def _expand(topics: tuple[str, ...]) -> list[str]:
+    out: list[str] = []
+    for t in topics:
+        for x in texts.EXPAND.get(t, [t]):
+            if x not in out:
+                out.append(x)
+    return out
+
+
+def _explain(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
+    topics = _expand(r.topics)
+    limit = texts.MAX_SENTENCES[detail]
+    sentences, cards, used = topic_sentences(topics, ctx, limit) if topics else ([], [], [])
+    if not sentences:
+        found = ctx.sources.search(ctx.text, ctx.lang, 4)
+        if not found:
+            return _handover(_fixed("no_source", ctx.lang), "no_source", "explain.no_cards", ",".join(r.topics))
+        return Plan("answer", writer={"question": ctx.text, "cards": found, "topics": list(r.topics)},
+                    route="explain.writer")
+    allowed: set[str] = set()
+    for c in cards:
+        allowed |= checker.numbers(f"{c.title}\n{c.text}")
+    plan_cards: list[tuple[str, dict]] = []
+    if detail == "simple" and set(used) & {"deductible", "copayment", "order", "copay_base", "franchise_reached"}:
+        ex = _example(st, ctx, "normal")
+        keep = [s for s in ex.sentences if s.kind in ("calc.head", "calc.fr_step", "calc.co_step", "calc.total")]
+        if keep:
+            intro = texts.EXAMPLE_INTRO[texts.lang_of(ctx.lang)]
+            keep[0] = Sentence(f"{intro} {keep[0].text}", source_ids=keep[0].source_ids, kind=keep[0].kind)
+            sentences += keep
+            plan_cards += [c for c in ex.cards if c[0] != "sources"]
+            allowed |= ex.allowed
+    line = _source_line(max(cards, key=cards.count), ctx.lang)
+    if line is not None:
+        sentences.append(line)
+    plan_cards.append(_sources_card(cards))
+    return Plan("answer", sentences, cards=plan_cards, allowed=allowed, route="explain.topics", explained=tuple(used))
+
+
+def _deadline(ctx: Ctx) -> Plan:
+    now = ctx.now
+    branch = "december" if now.month == 12 else "before"
+    text = texts.DEADLINE[branch][texts.lang_of(ctx.lang)].format(year=now.year, next=now.year + 1)
+    card = ctx.sources.support(texts.DEADLINE_EVIDENCE, ctx.lang)
+    ids = (card.id,) if card is not None else ()
+    data = {"today": now.date().isoformat(), "for_year": now.year + 1,
+            "lower": {"deadline": f"{now.year}-11-30", "open": now.month < 12, "form": "written"},
+            "higher": {"deadline": f"{now.year}-12-31", "open": True, "form": "written"}}
+    cards = [("deadline", data)] + ([_sources_card([card])] if card is not None else [])
+    return Plan("fixed", _sents(text, fixed=True, source_ids=ids, kind="deadline"), cards=cards, route=f"deadline.{branch}")
+
+
+def _profile_status(st: State, ctx: Ctx) -> Plan:
+    p = st.profile
+    n = lambda v: calc.fmt(calc.rappen(v))  # noqa: E731
+    f_open = max(0.0, p.franchise - p.franchise_used)
+    c_open = max(0.0, p.copay_cap - p.copay_used)
+    vals = dict(year=p.year, franchise=n(p.franchise), franchise_used=n(p.franchise_used), franchise_open=n(f_open),
+                copay_used=n(p.copay_used), cap=n(p.copay_cap), copay_open=n(c_open))
+    out = _sents(_t(texts.PROFILE, "status", ctx.lang, **vals), kind="profile.status")
+    out += _sents(_t(texts.PROFILE, "copay", ctx.lang, **vals), kind="profile.copay")
+    data = {"display_name": p.display_name, "year": p.year, "franchise": p.franchise,
+            "franchise_used": p.franchise_used, "franchise_open": f_open, "copay_used": p.copay_used,
+            "copay_cap": p.copay_cap, "copay_open": c_open, "model": p.model}
+    allowed = {checker.norm(v) for k, v in vals.items() if k != "year"}
+    return Plan("answer", out, cards=[("profile", data)], allowed=allowed, route="profile.status")
+
+
+_STATUS_Q = re.compile(r"franchise|selbstbehalt|quote-part|deductible|co-?payment|offen|übrig|reste|left|remaining", re.I)
+_BILL_Q = re.compile(r"behandlung|rechnung|abrechnung|traitement|facture|décompte|treatment|bill|statement|nummer|numéro|number", re.I)
+_MODEL_Q = re.compile(r"modell|hausarzt|hmo|telmed|modèle|médecin de famille|model\b|family doctor", re.I)
+_YES = re.compile(r"^(ja+|jo+|gern\w*|bitte|ja,? bitte|ja,? gern\w*|genau|ok(ay)?|oui|volontiers|s'il vous plaît|oui,? volontiers|yes|yes,? please|sure|please)[\s.,!]*$", re.I)
+
+
+def make_plan(r: Reading, st: State, ctx: Ctx) -> Plan:
+    lang = ctx.lang
+    detail = st.detail
+    new_detail = None
+    if r.detail == "simpler":
+        detail = new_detail = "simple"
+    elif r.detail == "shorter":
+        detail = new_detail = "fast"
+    p = _route(r, st, ctx, detail)
+    p.detail = new_detail
+    if ctx.had_id and p.route not in ("account", "emergency"):
+        p.sentences = _fixed("id_notice", lang) + p.sentences
+    return p
+
+
+def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
+    lang = ctx.lang
+    if not st.consent:
+        return Plan("fixed", _fixed("consent", lang), route="consent", substantive=False)
+    if r.emergency:
+        return _handover(_fixed("emergency", lang), "emergency", "emergency")
+    if r.health_advice or r.intent == "health":
+        out = _fixed("medical", lang)
+        if r.intent == "coverage":
+            out += _fixed("coverage", lang)
+        return _handover(out, "medical", "medical")
+    if ctx.had_id and r.intent in ("account", "off_topic", "smalltalk", "explain", "other_person", "repeat") and not r.topics:
+        return _handover(_fixed("account", lang), "account", "account")
+    i = r.intent
+    # cross-checks in code on the model's intent
+    if i == "other_person" and not guards.OTHER_PERSON.search(ctx.text):
+        i = "explain"
+    if i in ("explain", "coverage") and r.bill is not None and r.franchise is not None:
+        i = "calc"  # both figures are there: the caller wants the split
+    if (i == "explain" and r.bill is None and guards.WANTS_AMOUNT.search(ctx.text) and guards.OWN_BILL.search(ctx.text)
+            and not r.franchise_all_used):
+        i = "calc"  # "what do I have to pay on my bill?" without figures -> ask for them
+    if (i == "calc" and r.bill is None and r.franchise is None and not st.open_question and st.figures.bill is None
+            and not guards.OWN_BILL.search(ctx.text) and guards.PRICE.search(ctx.text)):
+        per_day = "hospital" in r.topics and re.search(r"pro tag|par jour|per day|\btage?\b|jours?\b|days?\b", ctx.text, re.I)
+        i = "explain" if per_day else "unknown_fact"
+    if i == "coverage" and r.topics and re.search(texts._FR + "|" + texts._SB + "|kostenbeteiligung|participation", ctx.text, re.I):
+        i = "explain"  # "do I pay the deductible for X" is a cost-sharing rule, not a coverage decision  # a price question, not a bill to split
+
+    # the caller takes up an offer ("ja, bitte")
+    if st.offer and (_YES.match(ctx.text.strip()) or (i == "continue" and not st.unheard)):
+        if st.offer == "example":
+            return _example(st, ctx, detail)
+        return _compare(st, ctx, st.figures.bill or 2000.0)
+
+    if i == "account":
+        if st.profile is not None and _STATUS_Q.search(ctx.text) and not _BILL_Q.search(ctx.text):
+            return _profile_status(st, ctx)
+        return _handover(_fixed("account", lang), "account", "account")
+    if i == "other_person":
+        return _handover(_fixed("other_person", lang), "account", "other_person")
+    if i == "disagree":
+        return _handover(_fixed("disagreement", lang), "disagreement", "disagreement")
+    if i == "supplementary":
+        return _handover(_fixed("supplementary", lang), "out_of_scope", "supplementary", "supplementary insurance")
+    if i == "insure_franchise":
+        return Plan("fixed", _fixed("insure_franchise", lang), route="insure_franchise")
+    if i == "recommend":
+        return Plan("factors", _fixed("factors", lang), route="factors", offer="compare")
+    if i == "change":
+        if _MODEL_Q.search(ctx.text):
+            return _handover(_fixed("handover_special", lang), "out_of_scope", "change.model", "change of insurance model")
+        return _deadline(ctx)
+    if i == "coverage":
+        out = _fixed("coverage", lang)
+        extra, cards, _ = topic_sentences([t for t in r.topics if t in ("vaccination", "screening", "maternity", "accident", "medicines")], ctx, 3)
+        p = _handover(out + extra, "out_of_scope", "coverage", "coverage of a treatment")
+        for c in cards:
+            p.allowed |= checker.numbers(f"{c.title}\n{c.text}")
+        if cards:
+            p.cards.append(_sources_card(cards))
+        return p
+    if i == "person":
+        return _handover(_fixed("handover_person", lang), "user_request", "person")
+    if i == "special":
+        return _handover(_fixed("handover_special", lang), "out_of_scope", "special", "a case with special rules")
+    if i == "unknown_fact":
+        return _handover(_fixed("no_source", lang), "no_source", "unknown_fact", "a fact outside the source cards")
+    if i == "off_topic":
+        return Plan("fixed", _fixed("scope", lang), route="off_topic", substantive=False)
+    if i == "smalltalk":
+        return Plan("fixed", _fixed("greeting", lang), route="smalltalk", substantive=False)
+    if i == "bye":
+        return Plan("fixed", _fixed("goodbye", lang), route="bye", substantive=False)
+    if i == "continue":
+        if st.unheard:
+            lead = [Sentence(texts.RESUME[texts.lang_of(lang)], kind="resume")]
+            return Plan(st.last_behaviour or "answer", lead + list(st.unheard), route="resume", resumed=True,
+                        allowed=set(_all_numbers(st.unheard)), substantive=False)
+        i = "repeat"
+    if i == "repeat":
+        if r.detail == "simpler" and st.figures.bill is not None and st.last_behaviour == "calculate":
+            i = "calc"
+        elif st.last_answer or st.unheard:
+            again = list(st.last_answer) or list(st.unheard)
+            return Plan(st.last_behaviour or "answer", again, route="repeat", allowed=set(_all_numbers(again)),
+                        substantive=False)
+        else:
+            return Plan("fixed", _fixed("nothing_to_repeat", lang), route="repeat.nothing", substantive=False)
+
+    if i == "calc":
+        f = merge_figures(st, r, ctx.text)
+        if not f.example and guards.SPECIAL_MEDICINE.search(ctx.text):
+            return _handover(_fixed("medicine_no_calc", lang), "out_of_scope", "calc.medicine", "a bill with medicines")
+        if f.bill is None and f.franchise_all_used and r.topics:
+            return _explain(r, st, ctx, detail)  # "franchise reached, do I still pay?" is a rule question
+        args, missing, used_profile = _calc_inputs(f, st)
+        redo = False
+        if args is not None and missing == ["franchise_used"]:
+            # we asked already, or the caller says they don't know: calculate with the assumption said aloud
+            if st.asked_used >= 1 or r.unsure_used or ctx.ask_used == "assume":
+                missing, redo = [], True
+        if missing:
+            return _clarify(f, missing, st, ctx, r)
+        assert args is not None
+        return _calculate(args, f, st, ctx, detail, used_profile, redo, "calculate")
+
+    # explain
+    return _explain(r, st, ctx, detail)
+
+
+def _all_numbers(sentences: list[Sentence]) -> list[str]:
+    return [checker.norm(a) for s in sentences for a in checker.amounts(s.text)]
+
+
+def commit(st: State, p: Plan) -> None:
+    """Apply a finished turn's plan to the conversation state."""
+    if p.detail:
+        st.detail = p.detail
+    if p.figures is not None:
+        st.figures = p.figures
+    st.open_question = p.open_question
+    st.offer = p.offer
+    if p.asked_used:
+        st.asked_used += 1
+    for t in p.explained:
+        if t not in st.explained:
+            st.explained.append(t)
+    if p.substantive and p.sentences:
+        st.last_answer = [s for s in p.sentences if s.kind not in ("resume", "id_notice")]
+        st.last_behaviour = p.behaviour
+    if p.resumed or p.route == "repeat":
+        st.unheard = []
+        st.heard_of_cut = ""

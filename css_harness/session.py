@@ -1,0 +1,640 @@
+"""Turn controller. Routes every input event, runs the listening track on stable partial
+transcripts, answers after `final`, and handles barge-in.
+
+- `feed` never waits for a model: it only updates state and starts or cancels tasks.
+- Nothing is spoken before `final` (contract rule 1).
+- Early work is tagged with the text it was based on. At `final` the same text reuses it.
+- A barge-in cancels the running turn, emits `Cancel` for what was not played, and keeps the
+  unheard sentences in the conversation state.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import re
+import time
+from collections.abc import AsyncIterator
+from dataclasses import dataclass, field
+from typing import Any
+
+from css_contract import (
+    Cancel, Card, Clarify, Deps, Handover, Playback, Say, SessionConfig, SessionEnd, SessionStart, Status, Trace,
+    Transcript, TurnDone, UiEvent,
+)
+
+from . import checker, guards, plan as planner, reader, sanitize, texts, writer
+from .state import Sentence, Spoken, State, TurnRecord
+
+_END = object()
+_FILLER = re.compile(r"(?:\s+(?:bitte|danke|merci|please|gell|oder|ja|hein|s'il vous plaît))+$", re.I)
+
+DEFAULTS: dict[str, Any] = {
+    "route_deep": "deep",      # 70B: reads the question, writes explanations
+    "speculate": True,         # read the question on stable partial transcripts
+    "speculate_min_words": 6,
+    "max_speculations": 2,     # model calls on partials per turn
+    "ack_ms": 700,             # say a fact-free "one moment" if nothing is ready by then (0 = never)
+    "reader_timeout_s": 8.0,
+    "writer_timeout_s": 12.0,
+    "turn_budget_s": 15.0,
+    "writer": True,            # let the 70B write explanations no prepared sentence covers
+    "gate": True,              # grounding check before a written answer
+    "reader": True,            # False = rules only, no model call
+    "guard_call": True,        # separate medical/emergency label from the 70B, parallel to the reader
+    "ask_used": "assume",      # own bill, amount already used unknown: "assume" nothing used and say so, or "ask"
+    "words_per_second": 2.6,   # playback estimate, only when the player sends no Playback events
+}
+
+
+@dataclass
+class Turn:
+    turn_id: int
+    record: TurnRecord
+    raw_seen: int = 0
+    clean: sanitize.Clean | None = None
+    final: bool = False
+    task: asyncio.Task | None = None
+    spec: asyncio.Task | None = None
+    spec_key: str = ""
+    spec_count: int = 0
+    next_seq: int = 0
+    t_final: float = 0.0
+    t_first_say: float | None = None
+    t_first_deep: float | None = None
+    llm_calls: int = 0
+    llm_errors: int = 0
+    behaviour: str = "answer"
+    checks: dict[str, bool] = field(default_factory=dict)
+    timings: dict[str, float] = field(default_factory=dict)
+    interrupts: int | None = None  # the turn this one may be barging into
+    barged: bool = False
+
+
+class HarnessSession:
+    def __init__(self, config: SessionConfig, deps: Deps):
+        self.config = config
+        self.deps = deps
+        self.opt = {**DEFAULTS, **(config.options or {})}
+        self.state = State(lang=texts.lang_of(config.lang), detail=config.detail_level or "normal")
+        self.sources = checker.Sources(deps.knowledge)
+        self._out: asyncio.Queue = asyncio.Queue()
+        self._turns: dict[int, Turn] = {}
+        self._last_turn_id = 0
+        self._tasks: set[asyncio.Task] = set()
+        self._profile_task: asyncio.Task | None = None
+        self._playback_seen = False
+        self._llm_down_until = 0.0
+        self._closed = False
+        self._session_id = ""
+
+    # ------------------------------------------------------------------ contract surface
+
+    async def feed(self, event: Any) -> None:
+        if self._closed:
+            return
+        if isinstance(event, Transcript):
+            self._on_transcript(event)
+        elif isinstance(event, Playback):
+            self._on_playback(event)
+        elif isinstance(event, UiEvent):
+            self._on_ui(event)
+        elif isinstance(event, SessionStart):
+            self._on_start(event)
+        elif isinstance(event, SessionEnd):
+            await self.close()
+
+    async def events(self) -> AsyncIterator[Any]:
+        while True:
+            ev = await self._out.get()
+            if ev is _END:
+                return
+            yield ev
+
+    async def close(self) -> None:
+        if self._closed:
+            return
+        self._closed = True
+        tasks = [t for t in self._tasks if not t.done()]
+        for t in tasks:
+            t.cancel()
+        if tasks:
+            await asyncio.gather(*tasks, return_exceptions=True)
+        for turn in self._turns.values():
+            if turn.final and not turn.record.done and not turn.record.cancelled:
+                self._turn_done(turn, completed=False)
+        self._out.put_nowait(_END)
+
+    # ------------------------------------------------------------------ small helpers
+
+    def _emit(self, ev: Any) -> None:
+        self._out.put_nowait(ev)
+
+    def _trace(self, turn_id: int, stage: str, **data: Any) -> None:
+        """Structured values only. Never the caller's words."""
+        self._emit(Trace(turn_id, stage, data))
+        try:
+            self.deps.trace.write({"session_id": self._session_id, "turn_id": turn_id, "stage": stage, **data})
+        except Exception:
+            pass
+
+    def _spawn(self, coro: Any) -> asyncio.Task:
+        task = asyncio.ensure_future(coro)
+        self._tasks.add(task)
+        task.add_done_callback(self._tasks.discard)
+        return task
+
+    def _now(self) -> Any:
+        try:
+            return self.deps.clock.now()
+        except Exception:
+            from datetime import datetime
+            return datetime.now()
+
+    # ------------------------------------------------------------------ session and UI events
+
+    def _on_start(self, ev: SessionStart) -> None:
+        self._session_id = ev.session_id
+        self.state.lang = texts.lang_of(ev.lang) if ev.lang in texts.LANGS else self.state.lang
+        self.state.consent = ev.consent
+        if ev.profile_token:
+            self._load_profile(ev.profile_token)
+
+    def _load_profile(self, token: str) -> None:
+        async def load() -> None:
+            try:
+                p = await asyncio.wait_for(self.deps.profiles.get(token), 3.0)
+            except Exception:
+                p = None
+            self.state.profile = p
+            if p is not None:
+                level = (p.preferences or {}).get("detail_level")
+                if level in ("simple", "normal", "fast"):
+                    self.state.detail = level
+            self._trace(self._last_turn_id, "profile", loaded=p is not None)
+        self._profile_task = self._spawn(load())
+
+    def _on_ui(self, ev: UiEvent) -> None:
+        p = ev.payload or {}
+        tid = self._last_turn_id
+        if ev.action == "detail_level":
+            if p.get("level") in ("simple", "normal", "fast"):
+                self.state.detail = p["level"]
+        elif ev.action == "consent":
+            self.state.consent = bool(p.get("granted", p.get("consent", True)))
+        elif ev.action == "login":
+            token = p.get("profile_token") or p.get("token")
+            if token:
+                self._load_profile(str(token))
+        elif ev.action == "logout":
+            self.state.profile = None
+        elif ev.action == "handover_request":
+            self._ui_plan(tid, planner._handover(planner._fixed("handover_person", self.state.lang), "user_request", "ui.person"))
+        elif ev.action == "repeat":
+            r = reader.Reading(lang=self.state.lang, intent="repeat", source="rules")
+            self._ui_plan(tid, planner.make_plan(r, self.state, self._ctx("", self.state.lang, False)))
+        elif ev.action == "card_tap":
+            topic = {"franchise_open": "deductible", "franchise_part": "deductible", "franchise": "deductible",
+                     "copay": "copayment", "copay_cap": "cap", "hospital": "hospital", "patient": "order",
+                     "insurer": "order", "year": "year"}.get(str(p.get("field")))
+            if p.get("card_kind") == "deadline":
+                self._ui_plan(tid, planner._deadline(self._ctx("", self.state.lang, False)))
+            elif topic:
+                r = reader.Reading(lang=self.state.lang, intent="explain", topics=(topic,), source="rules")
+                pl = planner.make_plan(r, self.state, self._ctx("", self.state.lang, False))
+                if pl.writer is None:
+                    self._ui_plan(tid, pl)
+
+    def _ui_plan(self, turn_id: int, pl: planner.Plan) -> None:
+        """Output caused by a tap, not by speech: it belongs to the latest turn and adds no TurnDone."""
+        turn = self._turns.get(turn_id)
+        if turn is None:
+            turn = Turn(turn_id, TurnRecord(turn_id, done=True))
+            self._turns[turn_id] = turn
+            self.state.turns.append(turn.record)
+        if turn.task is not None and not turn.task.done():
+            return  # the turn is still being answered; the tap is ignored
+        self._spawn(self._speak_plan(turn, pl, self.state.lang, finish=False))
+
+    # ------------------------------------------------------------------ playback ledger
+
+    def _on_playback(self, ev: Playback) -> None:
+        self._playback_seen = True
+        turn = self._turns.get(ev.turn_id)
+        if turn is None:
+            return
+        sp = next((s for s in turn.record.says if s.seq == ev.say_seq), None)
+        if sp is None:
+            return
+        if ev.kind in ("started", "progress"):
+            if sp.status == "queued":
+                sp.status = "started"
+            sp.heard = ev.heard_text or sp.heard
+        elif ev.kind == "finished":
+            sp.status, sp.heard = "finished", sp.sentence.text
+            last = self._turns.get(self._last_turn_id)
+            if (turn.record.done and not turn.record.unfinished() and last is not None
+                    and (last.task is None or last.task.done())):
+                self._emit(Status(ev.turn_id, "idle"))
+        elif ev.kind == "interrupted":
+            if sp.status != "cancelled":
+                sp.status = "interrupted"
+            sp.heard = ev.heard_text or sp.heard
+            self._barge_in(turn)  # also updates what was heard if the cut happened already
+
+    def _unfinished(self, turn: Turn) -> list[Spoken]:
+        """Sentences of a turn the caller has not fully heard yet."""
+        says = turn.record.unfinished()
+        if self._playback_seen or not says:
+            return says
+        # no player feedback in this session: estimate playback from the text length
+        t, now, out = 0.0, time.monotonic(), []
+        for s in turn.record.says:
+            t = max(t, s.emitted_at) + len(s.sentence.text.split()) / self.opt["words_per_second"] + 0.25
+            if s.status == "cancelled":
+                continue
+            if t <= now:
+                s.status, s.heard = "finished", s.sentence.text
+            else:
+                out.append(s)
+        return out
+
+    def _active(self, turn: Turn) -> bool:
+        return (turn.task is not None and not turn.task.done()) or bool(self._unfinished(turn))
+
+    def _barge_in(self, old: Turn) -> None:
+        """The caller took the turn while `old` was thinking or speaking."""
+        running = old.task is not None and not old.task.done()
+        pending = [s for s in old.record.says if s.status in ("queued", "started", "interrupted")]
+        if not old.barged:
+            if not running and not pending:
+                return
+            old.barged = True
+            if running:
+                assert old.task is not None
+                old.task.cancel()
+            if pending:
+                self._emit(Cancel(old.turn_id, pending[0].seq))
+            old.record.cancelled = True
+            if not old.record.done:
+                self._turn_done(old, completed=False)
+            self._trace(old.turn_id, "barge_in", cancelled_from=pending[0].seq if pending else None,
+                        unheard=len(pending), was_running=running)
+        # what the caller did not hear stays in the state (a late Playback(interrupted) refines it)
+        unheard = [s for s in old.record.says if s.status in ("queued", "started", "interrupted", "cancelled")
+                   and s.sentence.layer == "deep"]
+        cut = next((s for s in unheard if s.heard), None)
+        self.state.unheard = [s.sentence for s in unheard]
+        self.state.heard_of_cut = cut.heard if cut else ""
+        for s in old.record.says:
+            if s.status in ("queued", "started"):
+                s.status = "cancelled"
+
+    # ------------------------------------------------------------------ listening track
+
+    def _on_transcript(self, ev: Transcript) -> None:
+        turn = self._turns.get(ev.turn_id)
+        if turn is None:
+            turn = Turn(ev.turn_id, TurnRecord(ev.turn_id))
+            self._turns[ev.turn_id] = turn
+            self.state.turns.append(turn.record)
+            prev = self._turns.get(self._last_turn_id) if self._last_turn_id != ev.turn_id else None
+            if prev is not None and self._active(prev):
+                turn.interrupts = prev.turn_id
+            self._last_turn_id = ev.turn_id
+            self._emit(Status(ev.turn_id, "listening"))
+        if turn.final:
+            return
+        clean = sanitize.clean(ev.text, after_number=self.state.had_id)
+        turn.clean = clean
+        turn.record.user = clean.text
+        back = guards.backchannel(clean.text)
+
+        # barge-in: real words while the previous turn is still thinking or speaking
+        if turn.interrupts is not None and clean.text and not back:
+            old = self._turns.get(turn.interrupts)
+            if old is not None and self._active(old):
+                self._barge_in(old)
+            turn.interrupts = None
+
+        if ev.kind == "stable":
+            self._speculate(turn, clean)
+        elif ev.kind == "final":
+            turn.final = True
+            turn.t_final = time.monotonic()
+            if turn.interrupts is not None:
+                old = self._turns.get(turn.interrupts)
+                if old is not None and self._active(old) and (back or not clean.text):
+                    # "mhm", "ja": the caller is listening. No Cancel, no answer.
+                    turn.behaviour = "fixed"
+                    turn.checks = {"backchannel": True}
+                    self._cancel_spec(turn)
+                    self._turn_done(turn, completed=True)
+                    return
+            turn.task = self._spawn(self._answer(turn, ev))
+
+    def _key(self, text: str) -> str:
+        return sanitize.norm_key(_FILLER.sub("", text))
+
+    def _speculate(self, turn: Turn, clean: sanitize.Clean) -> None:
+        if not self.opt["speculate"] or not self.opt["reader"] or not self.state.consent:
+            return
+        text = clean.text
+        key = self._key(text)
+        if (len(text.split()) < self.opt["speculate_min_words"] or key == turn.spec_key
+                or turn.spec_count >= self.opt["max_speculations"] or time.monotonic() < self._llm_down_until
+                or guards.emergency(text) or guards.backchannel(text)):
+            return
+        self._cancel_spec(turn)
+        turn.spec_key = key
+        turn.spec_count += 1
+        self.sources.cards()  # warm the card list while the caller is still speaking
+        turn.spec = self._spawn(self._read(turn, text, self.state.context()))
+        self._trace(turn.turn_id, "speculate", words=len(text.split()), n=turn.spec_count)
+
+    def _cancel_spec(self, turn: Turn) -> None:
+        if turn.spec is not None and not turn.spec.done():
+            turn.spec.cancel()
+        turn.spec = None
+        turn.spec_key = ""
+
+    # ------------------------------------------------------------------ model calls
+
+    async def _chat(self, turn: Turn, messages: list[dict], **opts: Any) -> str:
+        turn.llm_calls += 1
+        try:
+            resp = await self.deps.llm.chat(self.opt["route_deep"], messages, **opts)
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            turn.llm_errors += 1
+            raise
+        return reader.content_of(resp)
+
+    async def _stream(self, turn: Turn, messages: list[dict], **opts: Any) -> AsyncIterator[str]:
+        turn.llm_calls += 1
+        try:
+            async for delta in self.deps.llm.stream(self.opt["route_deep"], messages, **opts):
+                if delta:
+                    yield delta
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            turn.llm_errors += 1
+            raise
+
+    async def _guard(self, turn: Turn, text: str) -> str | None:
+        """Separate medical/emergency label from the 70B, run next to the reader. None on any failure."""
+        if not self.opt["guard_call"]:
+            return None
+        try:
+            raw = await asyncio.wait_for(
+                self._chat(turn, [{"role": "user", "content": reader.GUARD_PROMPT.format(text=text)}],
+                           temperature=0, max_tokens=4), self.opt["reader_timeout_s"])
+            return reader.parse_label(raw)
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            return None
+
+    async def _read(self, turn: Turn, text: str, context: str) -> reader.Reading:
+        """Model reading with one retry, then rules only. The rule guards are always merged in."""
+        said = reader.numbers_in(text) | reader.numbers_in(context)
+        if self.opt["reader"] and time.monotonic() >= self._llm_down_until:
+            guard = asyncio.ensure_future(self._guard(turn, text))
+            try:
+                for _ in range(2):
+                    try:
+                        raw = await asyncio.wait_for(
+                            self._chat(turn, reader.build_prompt(text, context), temperature=0, max_tokens=160, stop=["}"]),
+                            self.opt["reader_timeout_s"])
+                        d = reader.first_json(raw + "}")  # the flat object ends at the first "}", which the stop removes
+                        if d is not None:
+                            return reader.merge_guards(reader.from_json(d, said), text, await guard)
+                    except asyncio.CancelledError:
+                        raise
+                    except Exception:
+                        pass
+                self._llm_down_until = time.monotonic() + 20.0  # no speculation for a while after a failure
+                return reader.merge_guards(reader.rules_reading(text, self.state.lang), text, await guard)
+            finally:
+                if not guard.done():
+                    guard.cancel()
+        return reader.rules_reading(text, self.state.lang)
+
+    # ------------------------------------------------------------------ answering track
+
+    def _ctx(self, text: str, lang: str, had_id: bool) -> planner.Ctx:
+        return planner.Ctx(sources=self.sources, now=self._now(), text=text, lang=lang, had_id=had_id,
+                           ask_used=self.opt["ask_used"])
+
+    def _language(self, ev: Transcript | None, text: str, r: reader.Reading | None) -> str:
+        """The caller's language for this turn. Words beat labels: a clear text wins over the STT tag."""
+        scores = guards.lang_scores(text)
+        best = max(scores, key=lambda k: scores[k])
+        second = sorted(scores.values(), reverse=True)[1]
+        if scores[best] >= 3 and scores[best] >= 2 * max(1, second):
+            lang = best
+        elif ev is not None and ev.lang_prob >= 0.7 and len(text.split()) >= 3:
+            lang = ev.lang
+        elif r is not None and r.source == "llm" and len(text.split()) >= 4:
+            lang = r.lang
+        else:
+            lang = self.state.lang
+        return texts.lang_of(lang)  # Italian is answered in German for now
+
+    async def _answer(self, turn: Turn, ev: Transcript) -> None:
+        tid = turn.turn_id
+        clean = turn.clean or sanitize.clean(ev.text)
+        text = clean.text
+        self._emit(Status(tid, "thinking"))
+        ack: asyncio.Task | None = None
+        try:
+            if self._profile_task is not None and not self._profile_task.done():
+                await asyncio.wait({self._profile_task}, timeout=1.0)
+            flags = guards.scan(text)
+            t0 = time.monotonic()
+            reused = False
+            if not text.strip(" .,!?") or text.strip() == sanitize.MARK:
+                r = reader.rules_reading(text, self.state.lang)
+                if clean.had_id:
+                    r = reader.Reading(lang=self.state.lang, intent="account", source="rules")
+                elif not text.strip(" .,!?"):
+                    self._cancel_spec(turn)
+                    await self._speak_plan(turn, planner.Plan("fixed", planner._fixed("not_understood", self.state.lang),
+                                                              route="empty", substantive=False), self.state.lang)
+                    return
+            elif "emergency" in flags or not self.state.consent:
+                self._cancel_spec(turn)
+                r = reader.rules_reading(text, self.state.lang)  # no model call needed
+            else:
+                if self.opt["ack_ms"] and not flags & {"medical", "emergency"}:
+                    ack = self._spawn(self._ack(turn))
+                if turn.spec is not None and turn.spec_key == self._key(text):
+                    try:
+                        r = await turn.spec
+                        reused = True
+                    except asyncio.CancelledError:
+                        if turn.spec is None or not turn.spec.cancelled():
+                            raise
+                        r = await self._read(turn, text, self.state.context())
+                    except Exception:
+                        r = await self._read(turn, text, self.state.context())
+                else:
+                    self._cancel_spec(turn)
+                    r = await self._read(turn, text, self.state.context())
+            turn.timings["reader_ms"] = round((time.monotonic() - t0) * 1000, 1)
+            turn.timings["speculation_reused"] = 1.0 if reused else 0.0
+            lang = self._language(ev, text, r)
+            self.state.lang = lang
+            pl = planner.make_plan(r, self.state, self._ctx(text, lang, clean.had_id))
+            self._trace(tid, "read", intent=r.intent, source=r.source, flags=list(r.flags), topics=list(r.topics),
+                        figures={k: v for k, v in (("bill", r.bill), ("franchise", r.franchise),
+                                                   ("franchise_used", r.franchise_used)) if v is not None},
+                        emergency=r.emergency, health_advice=r.health_advice, lang=lang, route=pl.route,
+                        removed=list(clean.removed), reused=reused)
+            self.state.had_id = clean.had_id
+            if pl.writer is not None:
+                pl = await self._write_plan(turn, pl, r, lang)
+            if ack is not None:
+                ack.cancel()
+            await self._speak_plan(turn, pl, lang)
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:  # never leave a turn without an end
+            turn.checks["internal_error"] = False
+            self._trace(tid, "error", kind=type(e).__name__)
+            pl = planner._handover(planner._fixed("no_source", self.state.lang), "no_source", "error")
+            await self._speak_plan(turn, pl, self.state.lang)
+        finally:
+            if ack is not None:
+                ack.cancel()
+
+    async def _ack(self, turn: Turn) -> None:
+        await asyncio.sleep(self.opt["ack_ms"] / 1000)
+        if turn.t_first_say is None and not turn.record.done and not turn.record.cancelled:
+            lang = self._language(None, turn.record.user, None)
+            self._say(turn, Sentence(texts.fixed("ack", lang), fixed=True, layer="fast", kind="ack"), lang, last=False)
+
+    async def _write_plan(self, turn: Turn, pl: planner.Plan, r: reader.Reading, lang: str) -> planner.Plan:
+        """Let the 70B write the explanation; return a normal plan of checked sentences (or a handover)."""
+        job = pl.writer or {}
+        cards = job["cards"]
+        topic = ",".join(job.get("topics") or []) or "general question"
+        no_source = planner._handover(planner._fixed("no_source", lang), "no_source", "explain.no_source", topic)
+        if not self.opt["writer"]:
+            return no_source
+        sentences: list[Sentence] = []
+        failed = 0
+        try:
+            async with asyncio.timeout(self.opt["writer_timeout_s"]):
+                async for sent, checks in writer.write(
+                        lambda m, **o: self._chat(turn, m, **o), lambda m, **o: self._stream(turn, m, **o),
+                        job["question"], cards, lang, self.state.detail, use_gate=self.opt["gate"]):
+                    if sent is None:
+                        failed += 1
+                        for k, v in checks.items():
+                            if not v:
+                                turn.checks[f"written.{k}"] = False
+                    else:
+                        sentences.append(sent)
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            turn.checks["writer"] = False
+        self._trace(turn.turn_id, "write", kept=len(sentences), dropped=failed, cards=[c.id for c in cards])
+        if not sentences:
+            return no_source
+        used = [c for c in cards if any(c.id in s.source_ids for s in sentences)]
+        allowed: set[str] = set()
+        for c in used:
+            allowed |= checker.numbers(f"{c.title}\n{c.text}")
+        line = planner._source_line(used[0], lang)
+        return planner.Plan("answer", sentences + ([line] if line else []), cards=[planner._sources_card(used)],
+                            allowed=allowed, route="explain.written", explained=tuple(job.get("topics") or ()))
+
+    def _say(self, turn: Turn, s: Sentence, lang: str, last: bool) -> None:
+        now = time.monotonic()
+        if turn.t_first_say is None:
+            turn.t_first_say = now
+            self._emit(Status(turn.turn_id, "speaking"))
+        if s.layer == "deep" and turn.t_first_deep is None:
+            turn.t_first_deep = now
+        seq = turn.next_seq
+        turn.next_seq += 1
+        turn.record.says.append(Spoken(seq, s, now))
+        self._emit(Say(turn.turn_id, seq, s.text, lang=lang, numbers=checker.amounts(s.text),  # type: ignore[arg-type]
+                       source_ids=s.source_ids, fixed=s.fixed, layer=s.layer, last=last))  # type: ignore[arg-type]
+
+    async def _speak_plan(self, turn: Turn, pl: planner.Plan, lang: str, finish: bool = True) -> None:
+        tid = turn.turn_id
+        # per-sentence checks in code; a sentence that fails is not spoken
+        allowed = set(pl.allowed)
+        ok: list[Sentence] = []
+        for s in pl.sentences:
+            if s.fixed:
+                ok.append(s)
+                continue
+            card_numbers: set[str] = set()
+            for cid in s.source_ids:
+                c = self.sources.by_id(cid)
+                if c is not None:
+                    card_numbers |= checker.numbers(f"{c.title}\n{c.text}")
+            res = checker.check_sentence(s.text, lang, allowed | card_numbers, wrong_language=guards.wrong_language)
+            for k, v in res.items():
+                turn.checks[k] = turn.checks.get(k, True) and v
+            if all(res.values()):
+                ok.append(s)
+            else:
+                self._trace(tid, "check_failed", kind=s.kind, failed=[k for k, v in res.items() if not v])
+        if pl.sentences and not any(not s.fixed or s.kind != "id_notice" for s in ok):
+            pl = planner._handover(planner._fixed("no_source", lang), "no_source", "checks_failed")
+            ok = pl.sentences
+        if finish:
+            turn.behaviour = pl.behaviour
+            planner.commit(self.state, pl)
+        for kind, data in pl.cards:
+            self._emit(Card(tid, kind, data))  # type: ignore[arg-type]
+        for i, s in enumerate(ok):
+            self._say(turn, s, lang, last=i == len(ok) - 1)
+        if pl.clarify is not None:
+            self._emit(Clarify(tid, pl.clarify))
+        if pl.handover is not None:
+            reason, summary, needs_consent = pl.handover
+            h = Handover(tid, reason, summary, needs_consent)  # type: ignore[arg-type]
+            self._emit(h)
+            try:
+                await asyncio.wait_for(self.deps.handover.submit(h), 3.0)
+                turn.checks["handover_submitted"] = True
+            except asyncio.CancelledError:
+                raise
+            except Exception:
+                turn.checks["handover_submitted"] = False
+        self._trace(tid, "plan", route=pl.route, behaviour=pl.behaviour, sentences=len(ok),
+                    dropped=len(pl.sentences) - len(ok) if pl.sentences else 0)
+        if finish:
+            self._turn_done(turn, completed=True)
+
+    def _turn_done(self, turn: Turn, completed: bool) -> None:
+        if turn.record.done:
+            return
+        turn.record.done = True
+        turn.record.behaviour = turn.behaviour
+        now = time.monotonic()
+        t = dict(turn.timings)
+        if turn.t_final:
+            if turn.t_first_say is not None:
+                t["first_say_after_final"] = round((turn.t_first_say - turn.t_final) * 1000, 1)
+            if turn.t_first_deep is not None:
+                t["first_deep_say_after_final"] = round((turn.t_first_deep - turn.t_final) * 1000, 1)
+            t["total_ms"] = round((now - turn.t_final) * 1000, 1)
+        t["llm_calls"] = float(turn.llm_calls)
+        if turn.llm_errors:
+            t["llm_errors"] = float(turn.llm_errors)
+        checks = dict(turn.checks)
+        if not completed:
+            checks["completed"] = False
+        self._emit(TurnDone(turn.turn_id, turn.behaviour, checks, t))  # type: ignore[arg-type]
+
+
+def create_session(config: SessionConfig, deps: Deps) -> HarnessSession:
+    return HarnessSession(config, deps)
