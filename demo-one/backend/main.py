@@ -1630,7 +1630,8 @@ class Connection:
         return await stt(audio, mime)
 
     async def audio_error(self, turn: int, code: str):
-        message = "Spracherkennung ausgelastet" if code == "busy" else "Spracherkennung fehlgeschlagen"
+        message = ("Ich bin gerade ausgelastet. Bitte versuchen Sie es gleich noch einmal." if code == "busy"
+                   else "Ich habe Sie nicht verstanden. Bitte wiederholen Sie Ihre Frage.")
         await self.send(type="error", turn=turn, code=code, message=message)
         await self.send(type="done", turn=turn)
 

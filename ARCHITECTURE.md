@@ -9,7 +9,7 @@ How Cassie, the CSS voicebot, turns a caller's Swiss German question into a spok
 | Layer | CSS stack | Here |
 |---|---|---|
 | Screen | Angular web portal, Ionic apps | `<css-voicebot>`, one Angular element for both (`src/mycss-mock/`) |
-| Backend the browser talks to | Java | `src/voicebot-api/` (Spring Boot): the site, `/api/health`, the WebSocket `/ws` |
+| Backend the browser talks to | Java | `src/voicebot-api/` (Spring Boot): the site, `/api/health`, `/api/live`, `/api/ready`, the WebSocket `/ws`; who may connect and how many calls |
 | Machine learning | Python | everything in the picture below (`demo-one/backend`, `css_harness/`, `translation/`, `css-tts/`), reachable from the Java backend only |
 
 The Java backend passes the conversation on unchanged; the boxes below are all in the Python pipeline. The cheat sheet line by line, the deployment behind Airlock and the decision: [`docs/arc42.md`](docs/arc42.md).
@@ -51,7 +51,7 @@ The dialect probabilities feed both the translator (which dialect to write) and 
 - **Checks never block the fast path without a reason.** The request check runs at the same time as the answer. The response check runs on each sentence while the next one is generated.
 - **One dialect per call.** It is decided early in the call and then kept, so the voice does not switch mid-call. The caller can correct it.
 - **Stream sentences, never whole answers.** Each stage hands on one sentence at a time, so the first sentence plays while the rest is still being written.
-- **Never leave silence.** An instant dialect acknowledgement plays when the turn is confirmed (skipped if the answer is already there); the screen shows that Cassie is thinking.
+- **Never leave silence.** An instant dialect "Mhm" (never "Okay" or "Jo", which sound like agreeing before any check) plays when the turn is confirmed (skipped if the answer is already there); the screen shows that Cassie is thinking.
 - **Prepared sentences are voiced in advance.** Fixed texts, topic explanations and handovers exist per dialect as reviewed WAVs; calculation sentences are dialect templates with code-filled amounts. The live translator is for what the 70B writes freely.
 
 ## Speed
