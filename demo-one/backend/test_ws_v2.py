@@ -1,0 +1,211 @@
+"""Protocol v2 over the real WebSocket endpoint, with a stub engine and a fake speech-to-text. No model, no network.
+
+Run: ./.venv/bin/python test_ws_v2.py   (or pytest test_ws_v2.py)
+Checks: config -> ready -> engine.start (fillers), snapshot -> on_transcript(final=False) + endpoint, commit after the
+snapshot's transcript, resume, final audio, superseded snapshots, text, interrupt, reset, fallback when the engine
+fails to load, and the legacy Session's snapshot/commit rules.
+"""
+import asyncio
+import base64
+import json
+import sys
+import time
+import types
+
+from fastapi.testclient import TestClient
+
+import main
+
+calls: list[tuple] = []
+
+
+class StubEngine:
+    """Records every call; implements the Engine interface the way bridge.HarnessEngine must."""
+
+    def __init__(self, send, *, dialect: str, mode: str):
+        self.send, self.dialect, self.mode = send, dialect, mode
+        calls.append(("init", dialect, mode))
+
+    async def start(self):
+        calls.append(("start", self.dialect))
+        await self.send(type="fillers", dialect=self.dialect, clips={"ack": [{"id": "ack1", "text": "mhm", "mime": "audio/wav", "audio": ""}]})
+
+    async def on_transcript(self, turn, text, lang, final):
+        calls.append(("transcript", turn, text, lang, final))
+
+    async def on_commit(self, turn):
+        calls.append(("commit", turn))
+        await self.send(type="say", turn=turn, layer="deep", seq=1, text="Grüessech.", text_de="Guten Tag.", mime="audio/wav", audio="", last=True)
+        await self.send(type="done", turn=turn)
+
+    async def on_resume(self, turn):
+        calls.append(("resume", turn))
+
+    async def on_text(self, turn, text):
+        calls.append(("text", turn, text))
+
+    async def on_interrupt(self, msg):
+        calls.append(("interrupt", msg.get("turn"), msg.get("heard")))
+
+    async def reset(self):
+        calls.append(("reset",))
+
+    async def close(self):
+        calls.append(("close",))
+
+
+async def fake_stt(audio: bytes, mime: str):
+    """The 'audio' is the transcript itself; 'slow:' takes 0.3 s, as a real model would."""
+    text = audio.decode()
+    if text.startswith("slow:"):
+        await asyncio.sleep(0.3)
+        text = text[5:]
+    return text, "de" if text else ""
+
+
+def b64(s: str) -> str:
+    return base64.b64encode(s.encode()).decode()
+
+
+def recv_until(ws, kind: str, limit: int = 20) -> list[dict]:
+    got = []
+    for _ in range(limit):
+        m = json.loads(ws.receive_text())
+        got.append(m)
+        if m["type"] == kind:
+            return got
+    raise AssertionError(f"no {kind} in {got}")
+
+
+def wait_for(pred, seconds: float = 2.0) -> None:
+    end = time.time() + seconds
+    while time.time() < end:
+        if pred():
+            return
+        time.sleep(0.01)
+    raise AssertionError(f"timed out; calls={calls}")
+
+
+def test_v2_flow_with_stub_engine():
+    calls.clear()
+    sys.modules["bridge"] = types.SimpleNamespace(HarnessEngine=StubEngine)
+    main.stt = fake_stt
+    client = TestClient(main.app)  # no `with`: the lifespan (model loading) does not run
+    with client.websocket_connect("/ws") as ws:
+        first = json.loads(ws.receive_text())
+        assert first["type"] == "ready" and first["engine"] == "legacy", first
+
+        ws.send_text(json.dumps({"type": "config", "mode": "apertus", "engine": "harness", "dialect": "zh"}))
+        got = recv_until(ws, "fillers")
+        ready = next(m for m in got if m["type"] == "ready")
+        assert ready["engine"] == "harness" and ready["dialect"] == "zh", ready
+        assert ("init", "zh", "apertus") in calls and ("start", "zh") in calls
+
+        # snapshot -> transcript(final=False) + endpoint; nothing is spoken
+        ws.send_text(json.dumps({"type": "audio", "turn": 1, "mime": "audio/wav", "data": b64("Was isch d Franchise?"), "final": False}))
+        ep = recv_until(ws, "endpoint")[-1]
+        assert ep == {"type": "endpoint", "turn": 1, "hold_ms": 400}, ep
+        wait_for(lambda: ("transcript", 1, "Was isch d Franchise?", "de", False) in calls)
+
+        # commit: the engine speaks
+        ws.send_text(json.dumps({"type": "commit", "turn": 1}))
+        got = recv_until(ws, "done")
+        say = next(m for m in got if m["type"] == "say")
+        assert say["mime"] == "audio/wav" and say["text_de"] == "Guten Tag.", say
+        assert ("commit", 1) in calls
+
+        # commit right after a slow snapshot: the engine gets the transcript before the commit
+        ws.send_text(json.dumps({"type": "audio", "turn": 2, "mime": "audio/wav", "data": b64("slow:Und d Rächnig isch 300 und"), "final": False}))
+        ws.send_text(json.dumps({"type": "commit", "turn": 2}))
+        got = recv_until(ws, "done")
+        assert next(m for m in got if m["type"] == "endpoint")["hold_ms"] == 900  # ends on "und"
+        i_t = calls.index(("transcript", 2, "Und d Rächnig isch 300 und", "de", False))
+        assert calls.index(("commit", 2)) > i_t, calls
+
+        # resume drops a running snapshot; the final audio of the same turn supersedes it
+        ws.send_text(json.dumps({"type": "audio", "turn": 3, "mime": "audio/wav", "data": b64("slow:Mini Franchise"), "final": False}))
+        ws.send_text(json.dumps({"type": "resume", "turn": 3}))
+        ws.send_text(json.dumps({"type": "audio", "turn": 3, "mime": "audio/wav", "data": b64("Mini Franchise isch 300."), "final": True}))
+        wait_for(lambda: ("transcript", 3, "Mini Franchise isch 300.", "de", True) in calls)
+        assert ("resume", 3) in calls
+        time.sleep(0.4)
+        assert not any(c[:2] == ("transcript", 3) and c[4] is False for c in calls), "superseded snapshot reached the engine"
+
+        # a commit whose snapshot was superseded by newer audio is dropped
+        ws.send_text(json.dumps({"type": "audio", "turn": 4, "mime": "audio/wav", "data": b64("slow:Was"), "final": False}))
+        ws.send_text(json.dumps({"type": "commit", "turn": 4}))
+        ws.send_text(json.dumps({"type": "audio", "turn": 4, "mime": "audio/wav", "data": b64("Was zahl i?"), "final": True}))
+        wait_for(lambda: ("transcript", 4, "Was zahl i?", "de", True) in calls)
+        time.sleep(0.4)
+        assert ("commit", 4) not in calls
+
+        ws.send_text(json.dumps({"type": "text", "turn": 5, "text": "Grüezi"}))
+        ws.send_text(json.dumps({"type": "interrupt", "turn": 5, "heard": "Grüessech", "spoken_ms": 400}))
+        ws.send_text(json.dumps({"type": "reset"}))
+        wait_for(lambda: ("reset",) in calls)
+        assert ("text", 5, "Grüezi") in calls and ("interrupt", 5, "Grüessech") in calls
+
+        # same engine, new dialect, no set_dialect(): a fresh engine with the new dialect
+        ws.send_text(json.dumps({"type": "config", "mode": "apertus", "engine": "harness", "dialect": "be"}))
+        recv_until(ws, "fillers")
+        assert ("close",) in calls and ("init", "be", "apertus") in calls
+    assert calls[-1] == ("close",)
+    print("v2 flow with stub engine: ok")
+
+
+def test_harness_missing_falls_back_to_legacy():
+    sys.modules["bridge"] = None  # import bridge -> ImportError
+    main.stt = fake_stt
+    with TestClient(main.app).websocket_connect("/ws") as ws:
+        json.loads(ws.receive_text())
+        ws.send_text(json.dumps({"type": "config", "mode": "apertus", "engine": "harness"}))
+        got = recv_until(ws, "ready")
+        assert got[-1]["engine"] == "legacy" and any(m["type"] == "error" for m in got), got
+    print("missing harness -> legacy fallback: ok")
+
+
+def test_legacy_session_snapshot_rules():
+    sent: list[dict] = []
+    ran: list[tuple] = []
+
+    async def send(**m):
+        sent.append(m)
+
+    async def run():
+        s = main.Session(send)
+
+        async def fake_run_turn(turn, text, lang):
+            ran.append((turn, text, lang))
+        s.run_turn = fake_run_turn
+        await s.on_transcript(1, "Was isch d Franchise?", "de", False)
+        assert ran == [] and s.snapshot == (1, "Was isch d Franchise?", "de")  # nothing runs before commit
+        await s.on_commit(1)
+        await asyncio.sleep(0)
+        assert ran == [(1, "Was isch d Franchise?", "de")]
+        await s.on_transcript(2, "Mini", "de", False)
+        await s.on_resume(2)
+        await s.on_commit(2)  # nothing left to commit
+        assert sent[-1] == {"type": "done", "turn": 2}
+        await s.on_transcript(3, "Mini Franchise isch 300.", "de", True)  # final runs at once
+        await asyncio.sleep(0)
+        assert ran[-1] == (3, "Mini Franchise isch 300.", "de")
+        await s.close()
+    asyncio.run(run())
+    print("legacy snapshot/commit rules: ok")
+
+
+def test_hold_ms():
+    assert main.hold_ms("Was isch d Franchise?") == 400
+    assert main.hold_ms("Mini Franchise isch 300") == 900
+    assert main.hold_ms("Mini Franchise isch dreihundert und") == 900
+    assert main.hold_ms("Aber äh") == 900
+    assert main.hold_ms("Franchise") == 550
+    assert main.hold_ms("") == 900
+    print("endpoint hold: ok")
+
+
+if __name__ == "__main__":
+    test_hold_ms()
+    test_legacy_session_snapshot_rules()
+    test_v2_flow_with_stub_engine()
+    test_harness_missing_falls_back_to_legacy()
