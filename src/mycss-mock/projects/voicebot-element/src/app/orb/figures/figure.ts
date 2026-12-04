@@ -139,6 +139,7 @@ function drawText(
   height: number,
   start: number,
   length: number,
+  spacing = 0.45,
 ) {
   const written = textLines(text);
   if (!written.lines.length) return;
@@ -153,22 +154,35 @@ function drawText(
       line.map((value, i) => (i % 2 ? top : left) + value * scale),
       // Strokes of an eighth of the height: sturdy enough to read at phone size.
       scale * 0.9,
+      spacing,
     );
   ink.sweep = sweep;
 }
 
-const markIcons: Record<FigureMark, IconName> = {
-  yes: 'yes', no: 'cancel', partly: 'partial', question: 'question',
-};
-
-/** The badge has its own fine grid so the cut-out sign survives beside a coarser silhouette. */
+/** A pale round drop behind a dark sign. Both are filled by the same fluid as the figure. */
 function drawMark(ink: Ink, mark: FigureMark, x: number, y: number, size: number, beat: number) {
-  const badge = new Ink(ink.step * Math.min(1, size / 0.75));
-  drawIcon(badge, markIcons[mark], x, y, size);
-  ink.tone = 1;
   ink.sweep = undefined;
-  ink.beat(beat, 0.2);
-  for (const dot of badge.finish()) ink.dot(dot.x, dot.y, dot.mass, dot.order, dot.spread);
+  ink.tone = 2;
+  ink.beat(beat, 0.08).stroke([x, y], size * 0.68);
+  ink.tone = 1;
+  ink.beat(beat + 0.08, 0.12);
+  const r = size * 0.22;
+  const weight = size * 0.11;
+  switch (mark) {
+    case 'yes':
+      ink.stroke([x - r, y, x - r * 0.28, y + r * 0.72, x + r, y - r * 0.8], weight);
+      break;
+    case 'no':
+      ink.stroke([x - r * 0.8, y - r * 0.8, x + r * 0.8, y + r * 0.8], weight);
+      ink.stroke([x - r * 0.8, y + r * 0.8, x + r * 0.8, y - r * 0.8], weight);
+      break;
+    case 'partly':
+      ink.stroke([x - r, y, x + r, y], weight);
+      break;
+    case 'question':
+      drawText(ink, '?', x, y, size * 0.55, size * 0.59, beat + 0.08, 0.12);
+      break;
+  }
 }
 
 function pictogram(spec: IconSpec | AmountSpec) {
@@ -208,10 +222,15 @@ function row(spec: RowSpec, labels: Labels) {
   const arrows = spec.arrows === true && count > 1;
   const slot = (2 * HALF + 0.2) / count;
   const size = Math.min(1.9, slot * (arrows ? 0.68 : 0.84));
-  const hasAmounts = spec.items.some(item => item.amount);
-  const hasMarks = spec.items.some(item => item.mark);
+  const hasAmounts = spec.items.some((item) => item.amount);
+  const hasMarks = spec.items.some((item) => item.mark);
   const centreY = hasAmounts ? -0.44 : -0.15;
-  const iconSize = hasMarks ? size * 0.78 : size;
+  const badgeAbove = hasMarks && count >= 3;
+  const sideBadge = hasMarks && !badgeAbove;
+  const iconSize = sideBadge ? size * 0.78 : size;
+  const badgeSize = badgeAbove ? 0.44 : Math.min(0.67, size * 0.48);
+  const badgeY = badgeAbove ? centreY - size / 2 - badgeSize / 2 - 0.05 : centreY - size * 0.36;
+  const arrowLabelY = badgeAbove ? badgeY - badgeSize / 2 - 0.04 : centreY - size / 2 - 0.1;
   const amountY = centreY + size / 2 + 0.22;
   const xOf = (i: number) => -HALF - 0.1 + slot * (i + 0.5);
   spec.items.forEach((item, i) => {
@@ -220,8 +239,10 @@ function row(spec: RowSpec, labels: Labels) {
       look: lookOf(emphasisOf(item.emphasis, i, spec.highlight)),
     });
     if (arrows && i < count - 1)
-      label(labels, spec.arrowLabels?.[i], xOf(i) + slot / 2, centreY - size / 2 - 0.1,
-        { edge: 'bottom', width: slot - 0.04 });
+      label(labels, spec.arrowLabels?.[i], xOf(i) + slot / 2, arrowLabelY, {
+        edge: 'bottom',
+        width: slot - 0.04,
+      });
   });
   return {
     // Small pictograms need fine dots to stay readable.
@@ -232,11 +253,16 @@ function row(spec: RowSpec, labels: Labels) {
         ink.tone = toneOf(emphasisOf(item.emphasis, i, spec.highlight));
         // One pictogram after the other, each from its middle.
         ink.sweep = (px, py) => i + (0.8 * Math.hypot(px - x, py - centreY)) / size;
-        drawIcon(ink, item.icon, x - (hasMarks ? size * 0.11 : 0), centreY, iconSize);
-        if (item.mark) drawMark(ink, item.mark, x + size * 0.35, centreY - size * 0.36, size * 0.44, i + 0.5);
+        drawIcon(ink, item.icon, x - (sideBadge ? size * 0.11 : 0), centreY, iconSize);
+        if (item.mark)
+          drawMark(ink, item.mark, x + (sideBadge ? size * 0.35 : 0), badgeY, badgeSize, i + 0.5);
         if (item.amount) {
-          ink.tone = toneOf(emphasisOf(item.emphasis ?? 'accent', i, spec.highlight));
-          drawText(ink, item.amount, x, amountY, slot - 0.13, 0.32, i + 0.55, 0.18);
+          ink.tone = toneOf(
+            item.emphasis ??
+              (spec.highlight === undefined ? 'accent' : emphasisOf(undefined, i, spec.highlight)),
+          );
+          // Compact amounts share the budget with several filled silhouettes.
+          drawText(ink, item.amount, x, amountY, slot * 0.84, 0.32, i + 0.55, 0.18, 0.85);
         }
         ink.sweep = undefined;
         if (arrows && i < count - 1) {
@@ -267,68 +293,90 @@ function row(spec: RowSpec, labels: Labels) {
 
 function timeline(spec: TimelineSpec, labels: Labels) {
   const last = spec.points.length - 1;
-  const x = (i: number) => -1.25 + 2.5 * i / last;
+  const x = (i: number) => -1.25 + (2.5 * i) / last;
   const from = spec.highlight ?? spec.span?.[0];
   const to = spec.highlight ?? spec.span?.[1];
-  const emphasis = (i: number): Emphasis => from === undefined || to === undefined ? 'normal'
-    : i >= from && i <= to ? 'accent' : 'faint';
-  const width = Math.min(1.38, 4.8 / last);
+  const emphasis = (i: number): Emphasis =>
+    from === undefined || to === undefined ? 'normal' : i >= from && i <= to ? 'accent' : 'faint';
+  const width = Math.min(1.38, 4 / last);
   spec.points.forEach((point, i) => {
     // Stagger neighbours so six dates still have space on a phone.
     const above = i % 2 === 1;
-    const labelX = Math.min(HALF - width / 2, Math.max(-HALF + width / 2, x(i)));
-    label(labels, point, labelX, above ? -0.28 : 0.28,
-      { edge: above ? 'bottom' : 'top', width, look: lookOf(emphasis(i)) });
+    label(labels, point, x(i), above ? -0.28 : 0.28, {
+      edge: above ? 'bottom' : 'top',
+      width: Math.min(width, 2 * (1.6 - Math.abs(x(i)))),
+      look: lookOf(emphasis(i)),
+    });
   });
-  return { step: 0.045, draw(ink: Ink) {
-    for (let i = 0; i <= last; i++) {
-      if (i < last) {
-        ink.tone = from === undefined ? 0 : spec.span && i >= from && i < to! ? 1 : 2;
-        ink.beat(2*i + 1).stroke([x(i) + 0.09, 0, x(i+1) - 0.09, 0], 0.06);
+  return {
+    step: 0.045,
+    draw(ink: Ink) {
+      for (let i = 0; i <= last; i++) {
+        if (i < last) {
+          ink.tone =
+            from === undefined ? 0 : spec.span && i >= spec.span[0] && i < spec.span[1] ? 1 : 2;
+          ink.beat(2 * i + 1).stroke([x(i) + 0.09, 0, x(i + 1) - 0.09, 0], 0.06);
+        }
+        ink.tone = toneOf(emphasis(i));
+        ink.beat(2 * i, 0.6).stroke([x(i), 0], 0.18);
       }
-      ink.tone = toneOf(emphasis(i));
-      ink.beat(2*i, 0.6).stroke([x(i), 0], 0.18);
-    }
-  }};
+    },
+  };
 }
 
 function checklist(spec: ChecklistSpec, labels: Labels) {
   const y = (i: number) => (i - (spec.items.length - 1) / 2) * 0.72;
-  spec.items.forEach((item, i) => label(labels, item.label, -0.78, y(i),
-    { align: 'left', edge: 'middle', width: 2.25 }));
-  return { step: 0.04, draw(ink: Ink) {
-    spec.items.forEach((item, i) => drawMark(ink, item.mark, -1.18, y(i), 0.53, i));
-  }};
+  spec.items.forEach((item, i) =>
+    label(labels, item.label, -0.78, y(i), { align: 'left', edge: 'middle', width: 2.25 }),
+  );
+  return {
+    step: 0.04,
+    draw(ink: Ink) {
+      spec.items.forEach((item, i) => drawMark(ink, item.mark, -1.18, y(i), 0.53, i));
+    },
+  };
 }
 
 function layers(spec: LayersSpec, labels: Labels) {
-  const y = (i: number) => ( (spec.layers.length - 1) / 2 - i) * 0.61;
-  spec.layers.forEach((name, i) => label(labels, name, -0.12, y(i),
-    { align: 'left', edge: 'middle', width: 1.67, look: lookOf(emphasisOf(undefined, i, spec.highlight)) }));
-  return { step: 0.058, draw(ink: Ink) {
-    spec.layers.forEach((_, i) => {
-      const width = 1.23 - i * 0.16;
-      ink.tone = toneOf(emphasisOf(undefined, i, spec.highlight));
-      ink.beat(i).rect(-0.87 - width / 2, y(i) - 0.22, width, 0.44);
-    });
-  }};
+  const y = (i: number) => ((spec.layers.length - 1) / 2 - i) * 0.61;
+  spec.layers.forEach((name, i) =>
+    label(labels, name, -0.12, y(i), {
+      align: 'left',
+      edge: 'middle',
+      width: 1.67,
+      look: lookOf(emphasisOf(undefined, i, spec.highlight)),
+    }),
+  );
+  return {
+    step: 0.058,
+    draw(ink: Ink) {
+      spec.layers.forEach((_, i) => {
+        const width = 1.23 - i * 0.16;
+        ink.tone = toneOf(emphasisOf(undefined, i, spec.highlight));
+        ink.beat(i).rect(-0.87 - width / 2, y(i) - 0.22, width, 0.44);
+      });
+    },
+  };
 }
 
 function units(spec: UnitsSpec) {
   const columns = Math.ceil(spec.total / (spec.total > 5 ? 2 : 1));
   const rows = Math.ceil(spec.total / columns);
   const slot = Math.min(1.36, 3.1 / columns);
-  return { step: 0.048, draw(ink: Ink) {
-    for (let i = 0; i < spec.total; i++) {
-      const row = Math.floor(i / columns);
-      const inRow = Math.min(columns, spec.total - row * columns);
-      const x = (i % columns - (inRow - 1) / 2) * slot;
-      const y = (row - (rows - 1) / 2) * slot;
-      ink.tone = i < spec.active ? 1 : 2;
-      ink.sweep = (px, py) => i + Math.hypot(px - x, py - y) / slot;
-      drawIcon(ink, spec.icon, x, y, slot * 0.85);
-    }
-  }};
+  return {
+    step: 0.048,
+    draw(ink: Ink) {
+      for (let i = 0; i < spec.total; i++) {
+        const row = Math.floor(i / columns);
+        const inRow = Math.min(columns, spec.total - row * columns);
+        const x = ((i % columns) - (inRow - 1) / 2) * slot;
+        const y = (row - (rows - 1) / 2) * slot;
+        ink.tone = i < spec.active ? 1 : 2;
+        ink.sweep = (px, py) => i + Math.hypot(px - x, py - y) / slot;
+        drawIcon(ink, spec.icon, x, y, slot * 0.85);
+      }
+    },
+  };
 }
 
 // Charts
@@ -554,23 +602,29 @@ function describe(spec: OrbFigureSpec): string {
   switch (spec.kind) {
     case 'icon':
       // With no words at all, the pictogram's name says at least what it is.
-      texts.push(spec.amount ?? (spec.caption && !spec.mark ? undefined : spec.name), spec.mark);
+      if (spec.mark) texts.push(spec.name, spec.mark, spec.amount);
+      else texts.push(spec.amount ?? (spec.caption ? undefined : spec.name));
       break;
     case 'amount':
       texts.push(spec.text);
       break;
     case 'row':
-      spec.items.forEach((item, i) => texts.push(item.label ?? item.icon, item.amount, item.mark, spec.arrowLabels?.[i]));
+      spec.items.forEach((item, i) =>
+        texts.push(item.label ?? item.icon, item.amount, item.mark, spec.arrowLabels?.[i]),
+      );
       break;
     case 'timeline':
-      texts.push(...spec.points, spec.highlight !== undefined ? spec.points[spec.highlight] : spec.span?.map(i => spec.points[i]).join(' – '));
+      texts.push(...spec.points);
+      if (spec.highlight !== undefined) texts.push('Highlighted: ' + spec.points[spec.highlight]);
+      else if (spec.span)
+        texts.push('Highlighted: ' + spec.span.map((i) => spec.points[i]).join(' – '));
       break;
     case 'checklist':
-      texts.push(...spec.items.map(item => item.label + ' (' + item.mark + ')'));
+      texts.push(...spec.items.map((item) => item.label + ' (' + item.mark + ')'));
       break;
     case 'layers':
       texts.push(...spec.layers);
-      if (spec.highlight !== undefined) texts.push(spec.layers[spec.highlight]);
+      if (spec.highlight !== undefined) texts.push('Highlighted: ' + spec.layers[spec.highlight]);
       break;
     case 'units':
       texts.push(spec.icon, spec.active + ' / ' + spec.total);
@@ -600,17 +654,28 @@ function describe(spec: OrbFigureSpec): string {
 function figurePlan(spec: OrbFigureSpec, labels: Labels) {
   switch (spec.kind) {
     case 'icon':
-    case 'amount': return pictogram(spec);
-    case 'row': return row(spec, labels);
-    case 'bars': return bars(spec, labels);
-    case 'line': return line(spec, labels);
-    case 'donut': return donut(spec, labels);
-    case 'split': return split(spec, labels);
-    case 'meter': return meter(spec, labels);
-    case 'timeline': return timeline(spec, labels);
-    case 'checklist': return checklist(spec, labels);
-    case 'layers': return layers(spec, labels);
-    case 'units': return units(spec);
+    case 'amount':
+      return pictogram(spec);
+    case 'row':
+      return row(spec, labels);
+    case 'bars':
+      return bars(spec, labels);
+    case 'line':
+      return line(spec, labels);
+    case 'donut':
+      return donut(spec, labels);
+    case 'split':
+      return split(spec, labels);
+    case 'meter':
+      return meter(spec, labels);
+    case 'timeline':
+      return timeline(spec, labels);
+    case 'checklist':
+      return checklist(spec, labels);
+    case 'layers':
+      return layers(spec, labels);
+    case 'units':
+      return units(spec);
   }
 }
 

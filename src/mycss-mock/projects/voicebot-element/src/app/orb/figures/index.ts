@@ -27,6 +27,7 @@ export { type FigureDot, type Tone, Ink, SPREAD } from './ink';
 export {
   type Emphasis,
   type FigureKind,
+  type FigureMark,
   type IconName,
   type OrbFigureSpec,
   ICON_NAMES,

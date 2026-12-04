@@ -119,6 +119,18 @@
         outline: 2px solid var(--blue);
         outline-offset: 2px;
       }
+      #questions {
+        margin: 10px 0;
+      }
+      #questions button {
+        text-align: start;
+      }
+      #playing h3 {
+        font-size: 16px;
+      }
+      summary {
+        cursor: pointer;
+      }
       .row {
         display: flex;
         flex-wrap: wrap;
@@ -192,6 +204,18 @@
             </select>
           </div>
 
+          <h2>100 questions</h2>
+          <select id="topic" aria-label="Question topic"></select>
+          <div class="buttons" id="questions"></div>
+          <div id="playing" hidden>
+            <h3 id="question"></h3>
+            <p class="hint" id="step"></p>
+          </div>
+          <details>
+            <summary>The cue being shown</summary>
+            <pre id="cue">null</pre>
+          </details>
+
           <h2>Single figures</h2>
           <div class="buttons" id="cues"></div>
 
@@ -205,8 +229,6 @@
           <h2>All pictograms</h2>
           <div class="buttons" id="icons"></div>
 
-          <h2>The cue being shown</h2>
-          <pre id="cue">null</pre>
           <p class="hint" style="margin-top: 10px">
             <button type="button" id="orb">Back to the orb</button>
           </p>
@@ -215,7 +237,9 @@
     </main>
 
     <script type="module" src="../element/css-voicebot.js"></script>
-    <script>
+    <script type="module">
+      import { FAQ_TOPICS, findFaq } from '../element/orb-faq.js';
+      await customElements.whenDefined('css-voicebot');
       const agent = document.querySelector('css-voicebot');
       const shownCue = document.getElementById('cue');
 
@@ -286,6 +310,50 @@
           highlight: 1,
           caption: 'A row shows choices, one pointed out',
         },
+        'Marked pictogram': {
+          kind: 'icon',
+          name: 'glasses',
+          mark: 'partly',
+          caption: 'Coverage depends on the conditions',
+        },
+        'Payment flow': {
+          kind: 'row',
+          arrows: true,
+          arrowLabels: ['Pays'],
+          items: [
+            { icon: 'person', label: 'Patient', amount: '370' },
+            { icon: 'doctor', label: 'Doctor' },
+          ],
+          caption: 'Example payment in francs',
+        },
+        Timeline: {
+          kind: 'timeline',
+          points: ['30 Nov', '1 Jan'],
+          span: [0, 1],
+          caption: 'From notice to new cover',
+        },
+        Checklist: {
+          kind: 'checklist',
+          items: [
+            { mark: 'yes', label: 'Bill received' },
+            { mark: 'no', label: 'Receipt missing' },
+            { mark: 'question', label: 'Check address' },
+          ],
+          caption: 'Example claim file',
+        },
+        Layers: {
+          kind: 'layers',
+          layers: ['Basic', 'Supplementary'],
+          highlight: 1,
+          caption: 'An optional layer of cover',
+        },
+        Units: {
+          kind: 'units',
+          icon: 'person',
+          total: 10,
+          active: 3,
+          caption: 'Three people out of ten',
+        },
         Sequence: {
           kind: 'row',
           arrows: true,
@@ -296,7 +364,7 @@
 
       // Every pictogram the orb knows. scripts/test-orb.mjs checks this list against the library.
       const ICONS =
-        'insurance protection health checkup pulse doctor medical treatment fever lab hospital clinic pharmacy home phone video app chat letter document bill calculator calendar time waiting money wallet card person family body accessibility sport fitness nutrition nature accident travel abroad glasses eye hearing education work place privacy yes question warning info extra up down change happy star bonus'.split(
+        'insurance protection health checkup pulse doctor medical treatment fever lab hospital clinic pharmacy home phone video app chat letter document bill calculator calendar time waiting money wallet card person family body accessibility sport fitness nutrition nature accident travel abroad glasses eye hearing education work place privacy yes question warning info extra up down change happy star bonus adult-man adult-woman id-card fingerprint key unlocked documents clipboard folder news mail-open send camera print download upload delete price discounts statistics shares cancel partial stop timer alarm stopwatch notice announcement bus boat footsteps flag map directions compass world language repair settings laptop desktop tablet cart bag basket ticket shield eyedrop water sun night flower ribbon approval enrol unenrol profile group'.split(
           ' ',
         );
 
@@ -307,7 +375,24 @@
         pressed?.setAttribute('aria-pressed', 'true');
       }
 
+      const locale = document.getElementById('locale');
+      const topic = document.getElementById('topic');
+      const playing = document.getElementById('playing');
+      const question = document.getElementById('question');
+      const step = document.getElementById('step');
+      let timer;
+      let activeFaq;
+
+      function stopFaq() {
+        clearTimeout(timer);
+        activeFaq = undefined;
+        playing.hidden = true;
+        if (location.hash.startsWith('#faq='))
+          history.replaceState(null, '', location.pathname + location.search);
+      }
+
       function showCue(cue, button) {
+        stopFaq();
         agent.removeAttribute('demo');
         agent.figure = cue;
         shownCue.textContent = JSON.stringify(cue, null, 2);
@@ -315,6 +400,7 @@
       }
 
       function playStory(name, button) {
+        stopFaq();
         agent.figure = null;
         agent.setAttribute('demo', name);
         shownCue.textContent = `(the element plays the example story "${name}")`;
@@ -328,6 +414,7 @@
         button.setAttribute('aria-pressed', 'false');
         button.addEventListener('click', () => action(button));
         document.getElementById(parent).append(button);
+        return button;
       }
 
       for (const [name, title] of Object.entries(STORIES))
@@ -347,9 +434,67 @@
         showCue(cue, undefined);
       });
 
-      document.getElementById('locale').addEventListener('change', (event) => {
-        agent.setAttribute('locale', event.target.value);
+      function renderQuestions() {
+        const selected = FAQ_TOPICS.find((t) => t.id === topic.value) ?? FAQ_TOPICS[0];
+        for (const element of [topic, playing, document.getElementById('questions')])
+          element.lang = locale.value;
+        topic.replaceChildren(...FAQ_TOPICS.map((t) => new Option(t.title[locale.value], t.id)));
+        topic.value = selected.id;
+        document.getElementById('questions').replaceChildren();
+        for (const entry of selected.entries) {
+          const button = addButton('questions', entry.question[locale.value], () => {
+            if (activeFaq !== entry) history.pushState(null, '', '#faq=' + entry.id);
+            playFaq(entry);
+            if (matchMedia('(max-width: 860px)').matches)
+              document.querySelector('.stage').scrollIntoView({ block: 'start' });
+          });
+          button.dataset.faq = entry.id;
+        }
+      }
+
+      function playFaq(entry) {
+        clearTimeout(timer);
+        agent.removeAttribute('demo');
+        activeFaq = entry;
+        const topicId = entry.id.split('-')[0];
+        if (topic.value !== topicId) {
+          topic.value = topicId;
+          renderQuestions();
+        }
+        press(document.querySelector('[data-faq="' + entry.id + '"]'));
+        question.textContent = entry.question[locale.value];
+        playing.hidden = false;
+        const steps = entry.steps(locale.value);
+        function play(i) {
+          const { cue, seconds } = steps[i];
+          agent.figure = cue;
+          step.textContent = i + 1 + ' / ' + steps.length + ' · ' + (cue?.caption ?? '');
+          shownCue.textContent = JSON.stringify(cue, null, 2);
+          timer = setTimeout(() => play((i + 1) % steps.length), seconds * 1000);
+        }
+        play(0);
+      }
+
+      function followHash() {
+        const entry = findFaq(new URLSearchParams(location.hash.slice(1)).get('faq'));
+        if (entry) playFaq(entry);
+        else if (activeFaq) showCue(null);
+      }
+      topic.addEventListener('change', () => {
+        if (activeFaq) showCue(null);
+        renderQuestions();
       });
+      locale.addEventListener('change', () => {
+        agent.setAttribute('locale', locale.value);
+        renderQuestions();
+        if (activeFaq) playFaq(activeFaq);
+      });
+      const lang = new URLSearchParams(location.search).get('lang');
+      if (['de', 'fr', 'it', 'en'].includes(lang)) locale.value = lang;
+      agent.setAttribute('locale', locale.value);
+      renderQuestions();
+      followHash();
+      window.addEventListener('hashchange', followHash);
       document.getElementById('orb').addEventListener('click', () => showCue(null, undefined));
       agent.addEventListener('voicebot-close', () => (location.href = '../'));
     </script>

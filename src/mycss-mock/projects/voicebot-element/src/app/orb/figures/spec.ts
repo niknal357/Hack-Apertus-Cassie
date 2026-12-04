@@ -134,8 +134,18 @@ export interface UnitsSpec extends Common {
   active: number;
 }
 export type OrbFigureSpec =
-  | TimelineSpec | ChecklistSpec | LayersSpec | UnitsSpec |
-  IconSpec | AmountSpec | RowSpec | BarsSpec | LineSpec | DonutSpec | SplitSpec | MeterSpec;
+  | TimelineSpec
+  | ChecklistSpec
+  | LayersSpec
+  | UnitsSpec
+  | IconSpec
+  | AmountSpec
+  | RowSpec
+  | BarsSpec
+  | LineSpec
+  | DonutSpec
+  | SplitSpec
+  | MeterSpec;
 
 export type FigureKind = OrbFigureSpec['kind'];
 
@@ -146,6 +156,8 @@ export const LIMITS = {
   alt: 400,
   amount: 12,
   items: 4,
+  /** Written signs per row amount, for one, two, three or four columns. */
+  rowAmount: [12, 8, 5, 4],
   arrowLabel: 10,
   timelinePoints: 6,
   pointLabel: 12,
@@ -222,7 +234,8 @@ function emphasis(value: unknown): Emphasis | undefined {
 
 function mark(value: unknown): FigureMark | undefined {
   return value === 'yes' || value === 'no' || value === 'partly' || value === 'question'
-    ? value : undefined;
+    ? value
+    : undefined;
 }
 
 function icon(value: unknown): IconName | undefined {
@@ -321,17 +334,23 @@ export function readFigureSpec(input: unknown): OrbFigureSpec | null {
         );
       }
       if (!items.length) return null;
+      const amountLimit = LIMITS.rowAmount[items.length - 1];
+      if (items.some((item) => item.amount && Array.from(item.amount).length > amountLimit))
+        return null;
       const arrows = cue['arrows'] === true;
       const rawLabels = list(cue['arrowLabels'], LIMITS.items - 1);
       // An arrow across a removed item must not inherit a different transaction's label.
-      const arrowLabels = kept.slice(0, -1).map((at, i) =>
-        kept[i + 1] === at + 1 ? text(rawLabels[at], LIMITS.arrowLabel) ?? '' : '');
-      while (arrowLabels.length && !arrowLabels.at(-1)) arrowLabels.pop();
+      const arrowLabels = kept
+        .slice(0, -1)
+        .filter((at) => at < rawLabels.length)
+        .map((at, i) =>
+          kept[i + 1] === at + 1 ? (text(rawLabels[at], LIMITS.arrowLabel) ?? '') : '',
+        );
       return tidy({
         kind: 'row',
         items,
         arrows: arrows || undefined,
-        arrowLabels: arrows && arrowLabels.length ? arrowLabels : undefined,
+        arrowLabels: arrows && arrowLabels.some(Boolean) ? arrowLabels : undefined,
         highlight: pointed(cue['highlight'], kept),
         ...common,
       });
@@ -341,10 +360,16 @@ export function readFigureSpec(input: unknown): OrbFigureSpec | null {
       const timeline = cue['kind'] === 'timeline';
       const entries: string[] = [];
       const kept: number[] = [];
-      const raw = list(timeline ? cue['points'] : cue['layers'], timeline ? LIMITS.timelinePoints : LIMITS.layers);
+      const raw = list(
+        timeline ? cue['points'] : cue['layers'],
+        timeline ? LIMITS.timelinePoints : LIMITS.layers,
+      );
       for (const [at, entry] of raw.entries()) {
         const label = text(entry, timeline ? LIMITS.pointLabel : LIMITS.label);
-        if (label) { entries.push(label); kept.push(at); }
+        if (label) {
+          entries.push(label);
+          kept.push(at);
+        }
       }
       if (entries.length < (timeline ? 2 : 1)) return null;
       const highlight = pointed(cue['highlight'], kept);
@@ -372,8 +397,16 @@ export function readFigureSpec(input: unknown): OrbFigureSpec | null {
       const name = icon(cue['icon']);
       const total = amount(cue['total']);
       const active = amount(cue['active']);
-      if (!name || !total || !Number.isInteger(total) || total > LIMITS.units ||
-          active === undefined || !Number.isInteger(active) || active > total) return null;
+      if (
+        !name ||
+        !total ||
+        !Number.isInteger(total) ||
+        total > LIMITS.units ||
+        active === undefined ||
+        !Number.isInteger(active) ||
+        active > total
+      )
+        return null;
       return { kind: 'units', icon: name, total, active, ...common };
     }
     case 'bars': {

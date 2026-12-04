@@ -103,7 +103,7 @@ export class Ink {
    * A stroke through the given points (x0, y0, x1, y1, ...) with round ends.
    * A single point gives a round dot of the stroke's thickness.
    */
-  stroke(points: readonly number[], thickness: number): void {
+  stroke(points: readonly number[], thickness: number, spacing = 0.45): void {
     const count = points.length / 2;
     let total = 0;
     for (let s = 0; s + 1 < count; s++)
@@ -117,7 +117,7 @@ export class Ink {
       this.next();
       return;
     }
-    const n = Math.max(1, Math.round(total / (spread * 0.45)));
+    const n = Math.max(1, Math.round(total / (spread * spacing)));
     const gap = total / n;
     // The first and last dot stand for half a gap of line plus the round end.
     const cap = (Math.PI * thickness * thickness) / 8;
