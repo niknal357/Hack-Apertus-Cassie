@@ -75,8 +75,8 @@ Environment knobs (all optional): `BRIDGE_TRANSLATOR` = auto | local | api (defa
 `BRIDGE_GATEWAY` = env | infomaniak (default env): which gateway answers first, for the harness and for the
 gateway translator alike. `env` is the endpoint named by `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_NAME` (the names
 of the hackathon template); the other one is the failover. `BRIDGE_ADAPTER`: folder of the local translator's
-LoRA weights (default `~/apertus-data/adapters/1.5b-mix`). `TTS=css-tts` (with `TTS_URL`): the team's css-tts
-service speaks instead of Piper, see `CssTTS`.
+LoRA weights (default `~/apertus-data/adapters/1.5b-mix`). The team's css-tts service on `TTS_URL` speaks,
+see `CssTTS`; `TTS=piper` makes it Piper alone.
 """
 from __future__ import annotations
 
@@ -108,7 +108,7 @@ from css_contract import (  # noqa: E402
     Transcript, TurnDone,
 )
 
-TTS = os.environ.get("TTS", "").strip().lower()  # "css-tts": the css-tts service speaks instead of Piper (see CssTTS)
+TTS = os.environ.get("TTS", "").strip().lower() or "css-tts"  # the css-tts service speaks (see CssTTS); anything else: Piper
 TTS_URL = os.environ.get("TTS_URL", "http://127.0.0.1:8020").rstrip("/")
 
 DIALECTS = ("ag", "be", "bs", "gr", "lu", "sg", "vs", "zh")
@@ -624,7 +624,7 @@ class PiperTTS:
 
 class CssTTS:
     """The team's css-tts service (`css-tts/`: Qwen3-TTS voice clone, needs an NVIDIA GPU) as the voice of the
-    harness engine. Chosen with `TTS=css-tts`, the same switch that gives it to the legacy engine; it runs on
+    harness engine. The default, as for the legacy engine (`TTS=piper` turns it off); it runs on
     `TTS_URL`, on this machine or a teammate's.
 
     It gets the dialect sentence the caller is shown (prepared or translated, numbers checked), with whole
@@ -712,7 +712,7 @@ def guard_wanted() -> bool:
 
 
 def default_tts() -> Any:
-    """The voice of the harness engine: Piper, or the css-tts service with `TTS=css-tts`."""
+    """The voice of the harness engine: the css-tts service, or Piper with `TTS=piper`."""
     return CssTTS() if TTS == "css-tts" else PiperTTS()
 
 

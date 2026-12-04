@@ -1,0 +1,60 @@
+{
+ "route": "deep",
+ "kind": "chat",
+ "latency_s": 0.631,
+ "response": {
+  "id": "chatcmpl-8cb59285-3ece-4485-a8b5-50230204429a",
+  "object": "chat.completion",
+  "created": 1796421610,
+  "model": "apertus-v1-5-70b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "no",
+     "refusal": null,
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "reasoning": null
+    },
+    "logprobs": null,
+    "finish_reason": "stop",
+    "stop_reason": 68,
+    "token_ids": null,
+    "routed_experts": null
+   }
+  ],
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.23.1rc1.dev1029+ga601a9d99-tp4-1381023c",
+  "usage": {
+   "prompt_tokens": 493,
+   "total_tokens": 495,
+   "completion_tokens": 2,
+   "prompt_tokens_details": {
+    "cached_tokens": 64,
+    "multimodal_tokens": null
+   }
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null,
+  "metrics": null,
+  "_gateway": "keera",
+  "_model": "apertus-v1-5-70b",
+  "_attempts": 1,
+  "_latency_s": 0.631
+ },
+ "messages": [
+  {
+   "role": "user",
+   "content": "<cards>\n[fact-F5-de] Behandlungsdatum zählt (as of 2026-12-04)\nFür das Jahr zählt das Behandlungsdatum, nicht das Rechnungsdatum. Eine Behandlung im Dezember zählt zum alten Jahr, auch wenn die Rechnung erst im Januar kommt.\n\n[kb-praemie-01] Prämie und Kostenbeteiligung sind nicht dasselbe (as of 2026-12-04)\nDie Prämie zahlst du jeden Monat, egal ob du medizinische Leistungen brauchst oder nicht. Die Kostenbeteiligung, also Franchise, Selbstbehalt und Spitalbeitrag, zahlst du nur, wenn du Leistungen beziehst. Eine höhere Franchise senkt die Prämie, erhöht aber deinen Anteil, wenn du krank wirst.\n\n[lr-accident] Unfall: Wann die Grundversicherung zahlt (as of 2026-12-04)\nBei einem Unfall zahlt die Grundversicherung nur, wenn keine Unfallversicherung zahlt (KVG Art. 1a).\n\n[kb-jahr-01] Welches Jahr zählt? Das Behandlungsdatum (as of 2026-12-04)\nFranchise und Selbstbehalt gelten pro Kalenderjahr und beginnen am 1. Januar wieder bei null. Für die Zuordnung zu einem Jahr zählt das Behandlungsdatum, nicht das Datum der Rechnung (Art. 103 Abs. 3 KVV). Eine Behandlung im Dezember zählt also zum alten Jahr, auch wenn die Rechnung erst im Januar kommt. Innerhalb eines Jahres wird die Kostenbeteiligung in der Reihenfolge berechnet, in der die Rechnungen bei der Versicherung eingehen.\n</cards>\n\n<question>\nWer zahlt meinen Lohn, wenn ich länger krank bin?\n</question>\n\nCan the question be answered from the information given in the cards, either because they state the answer or because the answer can be worked out from them? Reply with yes or no only."
+  }
+ ],
+ "opts": {
+  "temperature": 0,
+  "max_tokens": 4
+ }
+}

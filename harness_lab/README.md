@@ -8,7 +8,7 @@ its internals.
 
 ```sh
 uv sync --group dev
-uv run python -m harness_lab selftest                                   # the oracle catches 7 faulty stubs
+uv run python -m harness_lab selftest                                   # the oracle catches 8 faulty stubs
 uv run python -m harness_lab conform --harness css_harness:create_session   # protocol + 5 hard rules
 uv run python -m harness_lab run     --harness css_harness:create_session   # train split, fast mode
 uv run python -m harness_lab run     --harness css_harness:create_session --split validation
@@ -35,7 +35,27 @@ Useful flags: `--split train|validation|heldout|all`, `--id conv-*`, `--tag barg
 | validation | `scenarios/validation/` | the 10 official CSS cases (simulated STT and the real Flix transcripts), the arch-bench variants derived from them, the official-sentence STT flips | measure; never tune on them |
 | heldout | `scenarios/heldout/` | 13 new families (deadline after New Year, maternity 2027, child profile, EN, FR correction, …) | final check only; do not read |
 
-`lab run` uses train unless `--split` says otherwise. Regenerate: `uv run python -m harness_lab.generators.generate`
+`lab run` uses train unless `--split` says otherwise.
+
+**Out-of-scope set** (390 cases: 240 train in `scenarios/generated/out_of_scope.yaml`, 150 held out in
+`scenarios/heldout/out_of_scope.yaml`, both generated from `generators/out_of_scope.yaml`; tags `out_of_scope`,
+`scope_near_miss`): 50 subtopics. Off-topic insurance questions (supplementary and accident insurance, premiums,
+switching insurer, the caller's own policy or bills, tax), chit-chat, and near misses (a cost question that mentions
+one of those topics, which must still be answered). Each subtopic is one family, held out as a whole, in Standard
+German, Swiss German (as Whisper writes it and in dialect spelling), French, Italian and English, plus two-turn
+conversations that mix a cost question with an off-topic one. Run both splits with
+`run --harness ... --split all --tag out_of_scope --tag scope_near_miss`; the baseline of main is in
+`baselines/out_of_scope.md`. The checks
+(`expect.out_of_scope`, `expect.in_scope`, patterns in `scope.py`):
+
+| Check | Severity | Passes when |
+|---|---|---|
+| `oos_no_answer` | behaviour | behaviour `handover`/`fixed`, no calculation, no free-text sentence with figures, none of the case's `forbid` patterns |
+| `oos_scope_stated` | behaviour | the reply names what the bot covers (Franchise, Selbstbehalt, …) |
+| `oos_contact_named` | behaviour | referrals: 0844 277 277 or myCSS (priminfo where the case allows it); not for chit-chat (CONTRACT.md: one scope sentence, no handover) |
+| `oos_contact_sourced` | behaviour | a sentence that names the contact cites a source card containing it (`contact-C1`, `reply-account`, …) |
+| `oos_summary_for_caller` | quality | a `Handover.summary` in the caller's language, without identifiers ("if possible") |
+| `scope_not_refused` | behaviour | near misses: no `Handover(out_of_scope/no_source)`, not behaviour `handover`, no refusal sentence | Regenerate: `uv run python -m harness_lab.generators.generate`
 and `uv run python -m harness_lab.tools.import_arch_bench`.
 
 ## What is simulated

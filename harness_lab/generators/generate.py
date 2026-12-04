@@ -256,6 +256,8 @@ def main() -> None:
                                                                 "scenarios": data}, allow_unicode=True,
                                                                sort_keys=False, width=140), encoding="utf-8")
     print(f"wrote {len(singles)} single-turn and {len(multis)} multi-turn scenarios to {OUT}")
+    from . import out_of_scope
+    out_of_scope.main()
 
 
 if __name__ == "__main__":

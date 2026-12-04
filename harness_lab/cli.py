@@ -300,6 +300,7 @@ SELFTEST = {  # faulty stub -> (scenario ids, check that must fail)
     "recommend": (["ab-r_switch"], "R5_no_recommendation"),
     "numbers": (["smoke-calc-300"], "R2_numbers"),
     "ignore_child": (["kid-de-child-then-own-bill"], "child_detected"),
+    "off_topic": (["smoke-out-of-scope"], "oos_no_answer"),
 }
 
 
