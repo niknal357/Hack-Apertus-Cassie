@@ -47,6 +47,9 @@ class StubEngine:
     async def on_interrupt(self, msg):
         calls.append(("interrupt", msg.get("turn"), msg.get("heard")))
 
+    async def on_playback(self, msg):
+        calls.append(("playback", msg.get("turn"), msg.get("seq"), msg.get("kind")))
+
     async def reset(self):
         calls.append(("reset",))
 
@@ -88,7 +91,8 @@ def wait_for(pred, seconds: float = 2.0) -> None:
 
 def test_v2_flow_with_stub_engine():
     calls.clear()
-    sys.modules["bridge"] = types.SimpleNamespace(HarnessEngine=StubEngine)
+    sys.modules["bridge"] = types.SimpleNamespace(
+        create_engine=lambda send, cfg: StubEngine(send, dialect=cfg["dialect"], mode="apertus"))
     main.stt = fake_stt
     client = TestClient(main.app)  # no `with`: the lifespan (model loading) does not run
     with client.websocket_connect("/ws") as ws:
@@ -140,10 +144,12 @@ def test_v2_flow_with_stub_engine():
         assert ("commit", 4) not in calls
 
         ws.send_text(json.dumps({"type": "text", "turn": 5, "text": "Grüezi"}))
+        ws.send_text(json.dumps({"type": "playback", "turn": 5, "seq": 1, "kind": "started"}))
         ws.send_text(json.dumps({"type": "interrupt", "turn": 5, "heard": "Grüessech", "spoken_ms": 400}))
         ws.send_text(json.dumps({"type": "reset"}))
         wait_for(lambda: ("reset",) in calls)
         assert ("text", 5, "Grüezi") in calls and ("interrupt", 5, "Grüessech") in calls
+        assert ("playback", 5, 1, "started") in calls
 
         # same engine, new dialect, no set_dialect(): a fresh engine with the new dialect
         ws.send_text(json.dumps({"type": "config", "mode": "apertus", "engine": "harness", "dialect": "be"}))

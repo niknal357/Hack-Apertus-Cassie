@@ -1168,11 +1168,11 @@ def hold_ms(text: str) -> int:
     return 550
 
 
-def make_engine(name: str, send, mode: str, dialect: str):
+def make_engine(name: str, send, mode: str, dialect: str, profile_token: str | None = None):
     """`harness` is imported only when asked for: bridge.py pulls in css_harness and the dialect voice."""
     if name == "harness":
         import bridge  # worker C's module, next to this file
-        return bridge.HarnessEngine(send, dialect=dialect, mode=mode)
+        return bridge.create_engine(send, {"dialect": dialect, "profile_token": profile_token})
     s = Session(send)
     s.mode = mode
     return s
@@ -1187,6 +1187,7 @@ class Connection:
         self.mode = "claude" if claude else "apertus"
         self.engine_name = DEFAULT_ENGINE if DEFAULT_ENGINE in ENGINES else "legacy"
         self.dialect = DEFAULT_DIALECT if DEFAULT_DIALECT in DIALECTS else "be"
+        self.profile_token: str | None = None  # myCSS demo profile, passed to the harness engine
         self.engine: Engine | None = None
         self.stt_task: asyncio.Task | None = None  # the newest audio's transcription (snapshot or final)
         self.jobs: set[asyncio.Task] = set()
@@ -1212,7 +1213,7 @@ class Connection:
         if old:
             await old.close()
         try:
-            self.engine = make_engine(name, self.send, self.mode, dialect)
+            self.engine = make_engine(name, self.send, self.mode, dialect, self.profile_token)
             self.engine_name = name
         except Exception as e:  # e.g. css_harness missing: say so and keep the fallback
             print(f"engine {name} failed to load: {e!r:.300}; using legacy")
@@ -1278,6 +1279,8 @@ class Connection:
                 self.mode = msg["mode"]
                 if isinstance(self.engine, Session):
                     self.engine.mode = self.mode
+            if isinstance(msg.get("profile_token"), str):
+                self.profile_token = msg["profile_token"]
             name = msg.get("engine") if msg.get("engine") in ENGINES else self.engine_name
             dialect = msg.get("dialect") if msg.get("dialect") in DIALECTS else self.dialect
             if self.engine and name == self.engine_name and dialect == self.dialect:
@@ -1292,6 +1295,9 @@ class Connection:
             print(time.strftime("%H:%M:%S"), "client:", str(msg.get("message"))[:500])
         elif kind == "interrupt":  # about the answer that was playing; a running snapshot of the new turn stays
             await self.engine.on_interrupt(msg)
+        elif kind == "playback":  # the browser started/finished/cut a `say`; engines that track playback use it
+            if hasattr(self.engine, "on_playback"):
+                await self.engine.on_playback(msg)
         elif kind == "reset":
             await self.drop_stt()
             await self.engine.reset()
