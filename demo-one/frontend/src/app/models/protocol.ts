@@ -147,6 +147,31 @@ export interface SourcesCard {
   [key: string]: unknown;
 }
 
+export interface LineChartSeries {
+  label: string;
+  /** one value per entry of LineChartCard.x */
+  values: number[];
+}
+
+export interface LineChartMarker {
+  x: number;
+  label?: string;
+}
+
+/** Lines over a numeric x axis (x is ascending but not evenly spaced). All numbers come from the backend. */
+export interface LineChartCard {
+  type: 'line_chart';
+  title?: string;
+  x_label?: string;
+  y_label?: string;
+  unit?: string;
+  x: number[];
+  series: LineChartSeries[];
+  markers?: LineChartMarker[];
+  note?: string;
+  [key: string]: unknown;
+}
+
 export interface GenericCard {
   type: string;
   title?: string;
@@ -163,6 +188,7 @@ export type StageCard =
   | ComparisonCard
   | InfoCard
   | SourcesCard
+  | LineChartCard
   | GenericCard;
 
 export interface UiMessage {

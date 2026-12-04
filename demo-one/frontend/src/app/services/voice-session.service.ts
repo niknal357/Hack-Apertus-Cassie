@@ -23,9 +23,12 @@ const ECHO_PRE_ROLL_FRAMES = 6; // ~190 ms kept before that point
 // Talking over the assistant in 'speaker' mode (see EchoDetector and trackTalkOver).
 const TALK_OVER_MIN_BANDS = 8; // frequency bands that neither echo nor room noise explain
 const TALK_OVER_FRAMES = 3; // ~100 ms of that before the output is muted
+const DETECTOR_TICK_MS = 32;
 const VERIFY_MIN_BANDS = 6;
 const VERIFY_HITS = 4; // ~130 ms of voice in the silence after muting confirms the user
-const VERIFY_WINDOW_FRAMES = 19; // ~600 ms to confirm, otherwise the answer resumes
+const VERIFY_SETTLE_MS = 100; // extra wait on top of the echo margin before listening for the user
+const VERIFY_WINDOW_MS = 700; // time to confirm after that, otherwise the answer resumes
+const VERIFY_GIVE_UP_MS = 300; // no sign of a voice this long after settling: resume early
 const RESUME_BACKOFF_MS = 250; // repeated after a wrong suspicion so no syllable is lost
 const TALK_OVER_GAP_MS = 120; // pause between sentences once talking over works
 
@@ -48,6 +51,7 @@ const RENDERABLE_CARD_TYPES = new Set([
   'key_facts',
   'flow',
   'sources',
+  'line_chart',
 ]);
 
 @Injectable({ providedIn: 'root' })
@@ -122,7 +126,9 @@ export class VoiceSessionService implements OnDestroy {
   private detector: EchoDetector | null = null;
   private micNodes: AudioNode[] = [];
   private talkOverStreak = 0;
-  private verify: { frames: number; hits: number; skip: number; heard: HeardSnapshot } | null = null;
+  private verify: { startedAt: number; hits: number; heard: HeardSnapshot } | null = null;
+  private detectorTimer: ReturnType<typeof setInterval> | null = null;
+  private lastSpeechProb = 0;
   private gapReduced = false;
   private peakExcess = 0;
 
@@ -312,6 +318,10 @@ export class VoiceSessionService implements OnDestroy {
       void this.vad.destroy();
       this.vad = null;
     }
+    if (this.detectorTimer !== null) {
+      clearInterval(this.detectorTimer);
+      this.detectorTimer = null;
+    }
   }
 
   private async initVad(ctx: AudioContext): Promise<void> {
@@ -406,12 +416,11 @@ export class VoiceSessionService implements OnDestroy {
       getStream: getMicStream,
       resumeStream: getMicStream,
       onFrameProcessed: (probs, frame) => {
-        const excess = this.runDetector(probs.isSpeech);
+        this.lastSpeechProb = probs.isSpeech;
         if (this.muted() || this.isIntroActive()) {
           this.micLevelSmoothed = 0;
           return;
         }
-        this.trackTalkOver(probs.isSpeech, excess);
         this.trackEchoGuard(probs.isSpeech);
         let sumSq = 0;
         for (let i = 0; i < frame.length; i++) {
@@ -591,6 +600,10 @@ export class VoiceSessionService implements OnDestroy {
         } else {
           this.detector = new EchoDetector(ref, analyser, ctx.sampleRate);
         }
+        // Own clock: microphone frames arrive in bursts on a busy phone, the comparison must not.
+        if (this.detectorTimer === null) {
+          this.detectorTimer = setInterval(() => this.detectorTick(), DETECTOR_TICK_MS);
+        }
       }
     } catch (err) {
       console.warn('echo detector unavailable', err);
@@ -599,7 +612,16 @@ export class VoiceSessionService implements OnDestroy {
     return micStream;
   }
 
-  /** Feeds one microphone frame to the echo detector; returns the bands only a voice in the room explains. */
+  private detectorTick(): void {
+    const speechProb = this.muted() ? 0 : this.lastSpeechProb;
+    const excess = this.runDetector(speechProb);
+    if (this.muted() || this.isIntroActive()) {
+      return;
+    }
+    this.trackTalkOver(speechProb, excess);
+  }
+
+  /** Runs the echo detector once; returns the bands only a voice in the room explains. */
   private runDetector(speechProb: number): number {
     if (!this.detector) {
       return 0;
@@ -632,20 +654,25 @@ export class VoiceSessionService implements OnDestroy {
     }
     const v = this.verify;
     if (v) {
-      v.frames++;
-      if (v.frames > v.skip && excess >= VERIFY_MIN_BANDS && speechProb >= 0.5) {
+      // Listen only once the assistant's own voice has certainly died away, whatever the device delay is.
+      const waited = performance.now() - v.startedAt;
+      const settle = this.echoMarginMs() + VERIFY_SETTLE_MS;
+      if (waited < settle) {
+        return;
+      }
+      if (speechProb >= 0.6 && detector.aboveNoise() >= VERIFY_MIN_BANDS) {
         v.hits++;
       }
       if (v.hits >= VERIFY_HITS) {
         if (this.segmentSuspect) {
           // keep the user's part of the running speech segment, from the mute onwards
           this.segmentSuspect = false;
-          this.framesSinceClean = v.frames + TALK_OVER_FRAMES;
+          this.framesSinceClean = Math.round(waited / 32) + TALK_OVER_FRAMES;
         }
         this.cleanSpeechFrames = 0;
         this.debugLog(`talk-over: confirmed, answer cut after ${v.heard.spokenMs} ms`);
         this.triggerBargeIn(v.heard);
-      } else if (v.frames > v.skip + VERIFY_WINDOW_FRAMES) {
+      } else if (waited > settle + VERIFY_WINDOW_MS || (v.hits === 0 && waited > settle + VERIFY_GIVE_UP_MS)) {
         this.verify = null;
         detector.falseAlarm();
         this.isUserSpeaking.set(false);
@@ -681,7 +708,8 @@ export class VoiceSessionService implements OnDestroy {
     this.playback.pause();
     this.pauseKaraoke();
     this.isUserSpeaking.set(true);
-    this.verify = { frames: 0, hits: 0, skip: this.detector.delay() + 2, heard };
+    this.detector.markSuspicion();
+    this.verify = { startedAt: performance.now(), hits: 0, heard };
     this.debugLog(`talk-over: muted after ${heard.spokenMs} ms (${excess} bands), checking`);
   }
 

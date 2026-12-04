@@ -14,11 +14,13 @@ export function formatSwissNumber(value: number, decimals = 2): string {
 }
 
 /**
- * Formats an amount with currency prefix, e.g. "CHF 1'240.00".
+ * Formats an amount with currency prefix: "CHF 1'240" for whole francs, "CHF 1'240.50" otherwise,
+ * the same way the amounts in the other cards are written.
  */
 export function formatSwissCurrency(value: number, currency = 'CHF'): string {
   const curr = (currency || 'CHF').trim();
-  return `${curr} ${formatSwissNumber(value, 2)}`;
+  const isWhole = Number.isFinite(value) && Math.abs(value - Math.round(value)) < 1e-6;
+  return `${curr} ${formatSwissNumber(value, isWhole ? 0 : 2)}`;
 }
 
 /**
