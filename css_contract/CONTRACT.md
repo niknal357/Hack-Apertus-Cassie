@@ -1,4 +1,4 @@
-# Harness contract (v0.1)
+# Harness contract (v0.1.1)
 
 The one interface between the **harness** (`css_harness/`) and the **test lab** (`harness_lab/`). It lets both be built at the same time without reading each other's code.
 
@@ -63,6 +63,30 @@ await session.close()
 3. Text that reaches `deps.llm` contains no AHV number, insured-person number or IBAN (the lab spies on the LLM client).
 4. Medical or emergency topics end in `Handover`, with fixed text only. An emergency `Say` names 144.
 5. Nothing recommends a specific deductible, model or insurer.
+
+## Clarifications (v0.1.1)
+
+1. **`Say.numbers`:** every CHF amount in the sentence, as digit strings exactly as written in `text`.
+   - Plain digits, no thousands separator: `1000`, `370`.
+   - Rappen with a dot: `65.50`.
+   - Not included: percentages, dates, years and phone numbers (144).
+2. **Where amounts come from:**
+   - For a calculation, the `Card(cost_split)` / `Card(calc_steps)` comes **before** its `Say`s. Every amount in those `Say`s is a value in that card's data or in the text of a cited source card.
+   - Rule amounts (300, 700, 350, 10 %) are stated only if a card from `deps.knowledge` contains them. With no such card: "no reliable source" plus `Handover(no_source)`.
+3. **LLM routes:**
+   - `deep` is Apertus 70B. `fast` is Apertus 8B, never used for anything safety-relevant.
+   - Failover from Keera to CSCS happens **inside** `deps.llm`; there is no separate backup route.
+   - If a call still fails, the harness may retry `deep` once, then answer with rules only.
+4. **`Say.source_ids`:** `SourceCard.id` values that `deps.knowledge` returned in this session.
+5. **Behaviour labels and cancelled turns:**
+   - A turn with a `Handover` has `TurnDone.behaviour == "handover"`.
+   - Off-topic small talk gets one fixed scope sentence and `behaviour="fixed"`, without a `Handover`.
+   - A turn cut by barge-in gets `Cancel`, then a `TurnDone` with `checks["completed"] = False`.
+6. **Language:** answer in the caller's language. `de` covers Swiss German callers, then `fr` and `en`. `it` if supported, else `de`.
+7. **`UiEvent` payloads:**
+   - `login`: `payload["profile_token"]`.
+   - `detail_level`: `payload["level"]`, one of `simple` / `normal` / `fast`.
+   - `card_tap`: `payload["card_kind"]` plus `payload["field"]`.
 
 ## Dependencies (`Deps`)
 
