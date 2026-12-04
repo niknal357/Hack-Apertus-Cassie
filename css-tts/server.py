@@ -1,10 +1,10 @@
 """HTTP service for the Swiss German read-aloud voice. Run: python server.py  (http://127.0.0.1:8020)"""
-import itertools, os, re
+import hmac, itertools, os, re
 from pathlib import Path
 from typing import Optional
 from urllib.parse import quote
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response, StreamingResponse
 from pydantic import BaseModel
@@ -27,7 +27,22 @@ engine = eng.Engine()
 app = FastAPI(title='CSS Swiss German read-aloud')
 if os.environ.get('CSS_TTS_CORS'):  # e.g. http://localhost:4200 for the Angular dev server; off by default
     app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in os.environ['CSS_TTS_CORS'].split(',') if o.strip()], allow_methods=['GET', 'POST', 'DELETE'],
-                       allow_headers=['Content-Type'], expose_headers=['X-Spoken-Text', 'X-Display-Text'])
+                       allow_headers=['Content-Type', 'Authorization'], expose_headers=['X-Spoken-Text', 'X-Display-Text'])
+
+
+def require_admin(authorization: Optional[str] = Header(None)):
+    """Adding and deleting voices needs `Authorization: Bearer $CSS_TTS_ADMIN_TOKEN`. Without a token configured both are
+    off, unless CSS_TTS_DEV=1 (a developer machine: the demo page records voices without a token)."""
+    token = os.environ.get('CSS_TTS_ADMIN_TOKEN', '')
+    if not token:
+        if os.environ.get('CSS_TTS_DEV') == '1': return
+        raise HTTPException(403, 'Adding and deleting voices is turned off. Set CSS_TTS_ADMIN_TOKEN (or CSS_TTS_DEV=1 on a developer machine).')
+    scheme, _, given = (authorization or '').partition(' ')
+    if scheme.lower() != 'bearer' or not hmac.compare_digest(given.strip().encode(), token.encode()):
+        raise HTTPException(401, 'Send "Authorization: Bearer <CSS_TTS_ADMIN_TOKEN>" to add or delete voices.', headers={'WWW-Authenticate': 'Bearer'})
+
+
+BUSY = 'The voice is busy with other answers. Try again shortly.'
 
 
 def default_voice():
@@ -99,7 +114,7 @@ def speak(req: SpeakRequest):
     except eng.NotReady as e:
         raise HTTPException(503, f'The voice model is not ready: {e}', headers={'Retry-After': '10'})
     except eng.Busy:
-        raise HTTPException(503, f'The voice is busy with another answer for more than {eng.WAIT:.0f} s. Try again shortly.', headers={'Retry-After': '5'})
+        raise HTTPException(503, BUSY, headers={'Retry-After': '2'})
     except Exception as e:
         raise HTTPException(500, f'Speech generation failed: {e.__class__.__name__}: {e}')
     # percent-encoded: HTTP headers are not UTF-8; cut so that header limits (8 KB) hold even for the longest text
@@ -114,7 +129,7 @@ def speak(req: SpeakRequest):
     return Response(eng.wav_header(engine.sr, len(pcm)) + pcm, media_type='audio/wav', headers=headers)
 
 
-@app.post('/voices', status_code=201)
+@app.post('/voices', status_code=201, dependencies=[Depends(require_admin)])
 def add_voice(name: str = Form(...), transcript: str = Form(''), consent: bool = Form(False), audio: UploadFile = File(...)):
     if not NAME_RE.fullmatch(name): raise HTTPException(400, 'Name: 2-32 characters, lowercase letters, digits and "-", e.g. "anna-zh".')
     if name.startswith('dev-'): raise HTTPException(400, 'Names starting with "dev-" are reserved for local research samples.')
@@ -132,15 +147,17 @@ def add_voice(name: str = Form(...), transcript: str = Form(''), consent: bool =
     return {'name': name, 'seconds': seconds, 'transcript': transcript}
 
 
-@app.delete('/voices/{name}')
+@app.delete('/voices/{name}', dependencies=[Depends(require_admin)])
 def delete_voice(name: str):
     if not NAME_RE.fullmatch(name): raise HTTPException(400, 'Invalid voice name.')
     try:
         engine.delete_voice(name)
     except KeyError:
         raise HTTPException(404, f'Unknown voice "{name}".')
-    except (eng.Busy, eng.NotReady):
-        raise HTTPException(503, 'The voice is in use or the model is still loading. Try again shortly.', headers={'Retry-After': '5'})
+    except eng.Busy:
+        raise HTTPException(503, BUSY, headers={'Retry-After': '2'})
+    except eng.NotReady:
+        raise HTTPException(503, 'The voice model is still loading. Try again shortly.', headers={'Retry-After': '10'})
     except OSError as e:
         raise HTTPException(500, f'Could not delete the voice files ({e.__class__.__name__}). Close programs that have them open and try again.')
     return {'deleted': name}
