@@ -12,7 +12,7 @@ How Cassie, the CSS voicebot, turns a caller's Swiss German question into a spok
 | Backend the browser talks to | Java | `src/voicebot-api/` (Spring Boot): the site, `/api/health`, the WebSocket `/ws` |
 | Machine learning | Python | everything in the picture below (`demo-one/backend`, `css_harness/`, `translation/`, `css-tts/`), reachable from the Java backend only |
 
-The Java backend passes the conversation on unchanged; the boxes below are all in the Python pipeline. Details and decisions: [`technical_report.md`](technical_report.md) (arc42).
+The Java backend passes the conversation on unchanged; the boxes below are all in the Python pipeline. The cheat sheet line by line, the deployment behind Airlock and the decision: [`docs/arc42.md`](docs/arc42.md).
 
 ## One turn
 

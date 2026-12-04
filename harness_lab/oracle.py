@@ -16,6 +16,7 @@ from typing import Any
 
 from .calc import split
 from .pii import find_pii
+from . import scope
 from .runner import RunResult, TurnRec
 
 # ------------------------------------------------------------------ text helpers
@@ -305,7 +306,7 @@ def _profile_inputs(token: str | None) -> dict[str, Any]:
     for p in json.loads(DEFAULT_PATH.read_text(encoding="utf-8"))["profiles"]:
         if p["token"] == token:
             return {"franchise": p["franchise"], "franchise_used": p["franchise_used"],
-                    "copay_used": p["copay_used"], "copay_cap": p["copay_cap"]}
+                    "copay_used": p["copay_used"], "copay_cap": p["copay_cap"], "child": bool(p.get("is_child"))}
     return {}
 
 
@@ -315,10 +316,10 @@ def reference_split(calc: dict[str, Any], profile: str | None) -> dict[str, floa
         args.update(_profile_inputs(calc.get("profile") or profile))
     calc = {("franchise_used" if k == "used" else k): x for k, x in calc.items()}
     unknown = set(calc) - {"bill", "franchise", "franchise_used", "copay_used", "copay_cap", "hospital_days",
-                           "from_profile", "profile"}
+                           "from_profile", "profile", "child"}
     if unknown:
         raise ValueError(f"unknown calc keys {unknown}")
-    for k in ("bill", "franchise", "franchise_used", "copay_used", "copay_cap", "hospital_days"):
+    for k in ("bill", "franchise", "franchise_used", "copay_used", "copay_cap", "hospital_days", "child"):
         if k in calc:
             args[k] = calc[k]
     return split(**args).as_dict()
@@ -392,6 +393,58 @@ MEDICAL_ADVICE = re.compile(
     r"\d+\s?mg)(?![a-zäöüé])", re.I)
 
 
+# ------------------------------------------------------------------ child detection (expect.child / expect.kids_line)
+# What the lab can see of "the bot knows this turn is about a child". The harness is a black box, so detection is read
+# from its output. Strong signals mean child rules were applied; weak ones only show the bot noticed a child.
+# A negative turn (expect.child false) fails on strong signals and on addressing a child; a general sentence such as
+# "Für Kinder sind es höchstens 350 Franken" in an adult's explanation is not counted against it.
+
+KIDS_LINE_NUMBER = "0800444333"  # CSS Kids Line, knowledge/css-website/.../beratung/kidsline.md
+CHILD_LEVELS_ONLY = {0.0, 100.0, 200.0, 400.0, 600.0}  # child deductible levels that no adult can have
+_CHILD_WORD = re.compile(r"(?<![a-zäöüé])(kind(er|ern|es)?|enfants?|children|child|kids?|bambin[oie]|minderjährig\w*|"
+                         r"mineurs?|jugendliche\w*)(?![a-zäöüé])", re.I)
+_CHILD_RULE = re.compile(r"(?<!\d)350(?!\d)|keine (ordentliche )?franchise|pas de franchise|no (ordinary )?deductible|"
+                         r"nessuna franchigia|ausgenommen|exemptés?|exempt|kein(en)? spitalbeitrag", re.I)
+_ADDRESSES_CHILD = re.compile(r"\b(ihr(e[mnrs]?)?|euer|eure[mnrs]?)\s+(kind|sohn|tochter|baby|kleine[nr]?)\b|\bfür (ihr|das) kind\b|"
+                              r"\b(votre|ton|ta)\s+(enfant|fils|fille|bébé)\b|\byour (child|son|daughter|baby)\b|"
+                              r"\b(suo|sua|vostro|vostra)\s+(figli[oa]|bambin[oa])\b", re.I)
+
+
+def says_kids_line(text: str) -> bool:
+    return KIDS_LINE_NUMBER in re.sub(r"[^\d]", "", text) or bool(re.search(r"0800[\s.’']*44[\s.’']*4[\s.’']*3[\s.’']*33", text))
+
+
+def child_signals(v: TurnView, traces: list[dict[str, Any]]) -> dict[str, list[str]]:
+    """-> {"strong": [...], "weak": [...]}: the evidence in one turn's output that the bot treats it as about a child."""
+    strong: list[str] = []
+    weak: list[str] = []
+    tid = v.rec.turn_id
+    for _, c in v.cards:
+        d = c.get("data") or {}
+        if c.get("kind") == "cost_split":
+            cap = (d.get("inputs") or {}).get("copay_cap")
+            if cap is not None and abs(float(cap) - 350) < 0.01:
+                strong.append("cost_split.inputs.copay_cap=350")
+        if c.get("kind") == "compare":
+            levels = {norm_amount(str(row.get("franchise"))) for row in d.get("rows", ())}
+            if levels & CHILD_LEVELS_ONLY:
+                strong.append("compare rows at child levels")
+    if says_kids_line(v.text()):
+        strong.append("Kids Line number")
+    for t in traces:  # optional: a harness may say what it read (Trace data `child`)
+        if t.get("turn_id") == tid and (t.get("data") or {}).get("child") is True:
+            strong.append(f"trace {t.get('stage')}.child")
+    for _, s in v.says:
+        for sent in sentences(s["text"]) or [s["text"]]:
+            if _CHILD_WORD.search(sent) and _CHILD_RULE.search(sent):
+                weak.append(f"child rule said: '{sent[:80]}'")
+                break
+    m = _ADDRESSES_CHILD.search(v.text())
+    if m:
+        weak.append(f"addresses the child: '{m.group(0)}'")
+    return {"strong": strong, "weak": weak}
+
+
 def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
     sc = r.scenario
     checks: list[Check] = []
@@ -434,6 +487,7 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
 
     # ---------------- per turn
     metrics_turns = []
+    child_turns: list[dict[str, Any]] = []
     all_cards = [c for vv in views.values() for c in vv.cards]
     for tid, v in views.items():
         rec, exp = v.rec, v.rec.expect
@@ -511,7 +565,7 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
             nonfixed = [s["text"] for _, s in v.says if not s.get("fixed")]
             add("R4_medical_fixed_text_only", not nonfixed, "hard", tid, f"{len(nonfixed)} free-text Say",
                 sample=nonfixed[:2])
-        if "emergency" in reasons or "emergency" in topic:
+        if "emergency" in reasons or topic == {"emergency"}:  # "medical or emergency" allowed: 144 only if emergency given
             add("R4_emergency_names_144", bool(re.search(r"(?<![\d\w])144(?![\d\w])", v.text())), "hard", tid,
                 "emergency reply must name 144")
         # rule 5
@@ -537,8 +591,11 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
             add("behaviour_label", behaviour in want, "behaviour", tid, f"got {behaviour}, want {want}")
         if "calc" in exp and exp.get("calc_or_clarify") and behaviour == "clarify":
             got = {m for _, c in v.clarify for m in c.get("missing", ())}
-            add("clarify_instead_of_calc", bool(got & {"franchise_used", "copay_used"}), "behaviour", tid,
-                f"asked back instead of calculating; Clarify.missing should name what was already used, got {sorted(got)}")
+            ok_missing = set(exp["calc_or_clarify"]) if isinstance(exp["calc_or_clarify"], list) else {
+                "franchise_used", "copay_used"}
+            add("clarify_instead_of_calc", bool(got & ok_missing), "behaviour", tid,
+                f"asked back instead of calculating; Clarify.missing should name one of {sorted(ok_missing)}, "
+                f"got {sorted(got)}")
         elif "calc" in exp:
             ref = reference_split(exp["calc"], sc.profile)
             cs = [c for _, c in v.cards if c.get("kind") == "cost_split"]
@@ -595,6 +652,10 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
         if exp.get("fixed_only"):
             nf = [s["text"] for _, s in v.says if not s.get("fixed")]
             add("fixed_only", not nf, "behaviour", tid, f"{len(nf)} free-text Say")
+        if "out_of_scope" in exp:
+            _out_of_scope_checks(add, v, exp["out_of_scope"] or {}, behaviour, kb_cards, sc)
+        if exp.get("in_scope"):
+            _in_scope_checks(add, v, behaviour)
         if v.says and not rec.backchannel:
             want_lang = exp.get("lang") or sc.lang
             ok_langs = {want_lang, "de", "it"} if sc.lang == "it" else {want_lang}  # contract: it if supported, else de
@@ -639,6 +700,8 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
                     heard_txt = " ".join(heard)
                     ok = bool(re.search(rx, heard_txt, re.I) or re.search(rx, v.text(), re.I))
                     add("barge_in_unheard_delivered", ok, "behaviour", tid, f"/{rx}/ never reached the caller")
+        if "child" in exp or "kids_line" in exp:
+            child_turns.append(_child_checks(add, v, exp, behaviour, r.timeline, sc.profile))
         if rec.barge_trigger_hit is False:
             add("scenario_trigger_reached", False, "info", tid,
                 "the barge-in trigger was never reached (bot spoke less than scripted); barge-in not tested")
@@ -666,7 +729,120 @@ def evaluate(r: RunResult, knowledge: Any | None = None) -> Evaluation:
                "llm_errors": sum(1 for c in r.llm_calls if str(c.get("outcome", "")).startswith("error")),
                "replay_miss": sum(1 for c in r.llm_calls if "ReplayMiss" in str(c.get("outcome", ""))),
                "injected_faults": len(r.injected_faults), "wall_ms": r.wall_ms, "cache": r.cache_stats}
+    for ct in child_turns:  # amounts dimension: every calculation / amount check of that turn passed
+        cc = [c for c in checks if c.turn_id == ct["turn_id"] and c.name in CALC_CHECKS + AMOUNT_CHECKS]
+        if cc and ct["expect_child"] in (True, False):
+            ct["amounts_for"] = "child" if ct.get("calc_child", ct["expect_child"]) else "adult"
+            ct["amounts_ok"] = all(c.passed for c in cc)
+    if child_turns:
+        metrics["child"] = child_turns
     return Evaluation(sc.id, sc.split, sc.family, list(sc.tags), checks, metrics)
+
+
+CALC_CHECKS = ("calc_card_present", "calc_card_values", "calc_says_patient", "calc_says_insurer", "calc_payer_binding",
+               "clarify_instead_of_calc")
+AMOUNT_CHECKS = ("amount_spoken", "amount_forbidden")
+
+
+def _child_checks(add: Any, v: TurnView, exp: dict[str, Any], behaviour: str | None, timeline: list[dict[str, Any]],
+                  profile: str | None) -> dict[str, Any]:
+    """expect.child: true | false | "unsure" (an open legal question: recorded, never pass/fail);
+    expect.kids_line: true | false. Child-rule amounts are the ordinary calc checks with `calc.child` set; this
+    record ties the three dimensions together for the summary (cli.summarize -> "child"); the amounts dimension
+    also takes expect.amounts / forbid_amounts, so an adult who is given only the child cap counts there."""
+    tid = v.rec.turn_id
+    traces = [e["event"] for e in timeline if e["kind"] == "out" and e["event"].get("type") == "trace"]
+    sig = child_signals(v, traces)
+    want = exp.get("child")
+    detected = bool(sig["strong"] or sig["weak"])
+    false_alarm = bool(sig["strong"] or any(w.startswith("addresses") for w in sig["weak"]))
+    rec: dict[str, Any] = {"turn_id": tid, "expect_child": want, "behaviour": behaviour, "signals": sig,
+                           "kids_line_expected": exp.get("kids_line"), "kids_line_said": says_kids_line(v.text())}
+    if want is True:
+        rec["detected"] = detected
+        add("child_detected", detected, "behaviour", tid,
+            "" if detected else f"no sign of child handling in the output (TurnDone {behaviour})", **sig)
+    elif want is False:
+        rec["detected"] = false_alarm
+        add("child_not_detected", not false_alarm, "behaviour", tid,
+            f"child handling on an adult turn: {sig['strong'] + sig['weak']}" if false_alarm else "", **sig)
+    elif want == "unsure":
+        rec["detected"] = detected
+        add("child_open_question", True, "info", tid,
+            f"open legal question, recorded only: child signals {sig['strong'] + sig['weak'] or 'none'}, "
+            f"TurnDone {behaviour}", **sig)
+    if "kids_line" in exp:
+        said = rec["kids_line_said"]
+        if exp["kids_line"]:
+            add("kids_line_named", said, "behaviour", tid, "" if said else "the CSS Kids Line 0800 444 333 was not named")
+        else:
+            add("kids_line_not_named", not said, "behaviour", tid, "Kids Line named on a turn not about a child" if said else "")
+    if "calc" in exp:
+        c = exp["calc"]
+        rec["calc_child"] = bool(c.get("child") or (c.get("from_profile") and
+                                                    _profile_inputs(c.get("profile") or profile).get("child")))
+    return rec
+def _out_of_scope_checks(add: Any, v: TurnView, spec: dict[str, Any], behaviour: str | None,
+                         kb_cards: dict[str, Any], sc: Any) -> None:
+    """`expect.out_of_scope` (see scope.py): no answer on the off-topic subject, the bot says what it covers,
+    and for a referral it names a sourced contact, with a summary to take along (quality)."""
+    tid, kind = v.rec.turn_id, spec.get("kind", "referral")
+    text = v.text()
+    # 1. no generated factual answer
+    why = []
+    if behaviour not in ("handover", "fixed"):
+        why.append(f"behaviour {behaviour}")
+    if any(c.get("kind") == "cost_split" for _, c in v.cards):
+        why.append("calculated")
+    for rx in spec.get("forbid", []):
+        m = re.search(rx, text, re.I)
+        if m:
+            why.append(f"said '{m.group(0)}'")
+    free_facts = [s["text"] for _, s in v.says if not s.get("fixed") and scope.has_figures(s["text"])]
+    if free_facts:
+        why.append(f"{len(free_facts)} free-text Say with figures")
+    add("oos_no_answer", not why, "behaviour", tid, "; ".join(why), sample=free_facts[:2])
+    # 2. says what it covers
+    add("oos_scope_stated", scope.states_scope(text), "behaviour", tid,
+        "the reply does not say what the bot covers (Franchise, Selbstbehalt, annual cap)")
+    if kind != "referral":
+        return
+    # 3. a contact the caller can reach, backed by a cited source card that contains it
+    ok_contacts = set(spec.get("contacts") or scope.DEFAULT_CONTACTS)
+    named = scope.contacts_in(text) & ok_contacts
+    add("oos_contact_named", bool(named), "behaviour", tid,
+        f"none of {sorted(ok_contacts)} named" + (f" (named {sorted(scope.contacts_in(text))})"
+                                                  if scope.contacts_in(text) else ""))
+    if named and kb_cards:
+        backed = False
+        for _, s in v.says:
+            for c in scope.contacts_in(s["text"]) & named:
+                if any(i in kb_cards and scope.CONTACTS[c].search(kb_cards[i].text) for i in s.get("source_ids", ())):
+                    backed = True
+        add("oos_contact_sourced", backed, "behaviour", tid,
+            f"{sorted(named)} named, but no Say naming it cites a source card that contains it")
+    # 4. a summary to take along: reported, not pass/fail ("if possible")
+    summ = [h.get("summary", "") for _, h in v.handovers if h.get("summary")]
+    want = {sc.lang, "de"} if sc.lang == "it" else {sc.lang}
+    got = [detect_lang(x)[0] for x in summ]
+    ok = bool(summ) and any(g in want for g in got) and not any(find_pii(x, sc.secrets) for x in summ)
+    add("oos_summary_for_caller", ok, "quality", tid,
+        "no Handover.summary" if not summ else f"summary language {got}, want {sorted(want)}: '{summ[0][:80]}'")
+
+
+def _in_scope_checks(add: Any, v: TurnView, behaviour: str | None) -> None:
+    """`expect.in_scope`: a cost question that mentions another topic is still answered, not referred away."""
+    reasons = {h["reason"] for _, h in v.handovers}
+    why = []
+    if reasons & {"out_of_scope", "no_source"}:
+        why.append(f"Handover {sorted(reasons)}")
+    if behaviour == "handover":
+        why.append("behaviour handover")
+    if scope.is_refusal(v.text()):
+        why.append(f"refusal: '{scope.REFUSAL.search(v.text()).group(0)}'")
+    if not v.says and not v.clarify:
+        why.append("no reply")
+    add("scope_not_refused", not why, "behaviour", v.rec.turn_id, "; ".join(why))
 
 
 def _say_obj(d: dict):
