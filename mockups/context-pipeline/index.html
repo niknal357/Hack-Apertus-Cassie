@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context pipeline</title>
+<style>
+.w { font: 14px/1.5 var(--font-sans, system-ui, sans-serif); color: var(--foreground, #16181d);
+  --c8: var(--chart-1, #2f7fd6); --c70: var(--chart-2, #c2571a); --ch: var(--chart-3, #8a4fc7); --cc: var(--muted-foreground, #6b7280);
+  --mut: var(--muted-foreground, #6b7280); --bd: var(--border, #d9dde3); }
+.w * { box-sizing: border-box; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 14px; font-size: 12.5px; color: var(--mut); }
+.who { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12px; color: var(--mut); }
+.who i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.a8 i { background: var(--c8); } .a70 i { background: var(--c70); } .hm i { background: var(--ch); }
+.co i { background: transparent; border: 1.5px solid var(--cc); }
+.band { border: 1px solid var(--bd); border-radius: var(--radius, 10px); padding: 14px 16px 4px; margin-bottom: 14px; }
+.band h3 { margin: 0; font-size: 14.5px; font-weight: 600; }
+.band .sub { margin: 2px 0 10px; font-size: 12.5px; color: var(--mut); }
+.step { display: grid; grid-template-columns: 20px minmax(0, 1fr) 132px; gap: 4px 10px; padding: 10px 0; border-top: 1px solid var(--bd); }
+.n { font-size: 12.5px; color: var(--mut); font-variant-numeric: tabular-nums; padding-top: 1px; }
+.t { font-weight: 600; }
+.d { font-size: 13px; color: var(--mut); margin-top: 1px; }
+.d b { color: var(--foreground, #16181d); font-weight: 600; }
+.owners { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; padding-top: 2px; }
+.votes { grid-column: 2 / 4; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.box { background: var(--secondary, #f1f3f6); border-radius: var(--radius, 10px); padding: 10px 12px; font-size: 12.5px; }
+.box .k { font-weight: 600; font-size: 13px; display: block; margin-bottom: 2px; }
+.box .who { margin-top: 6px; }
+.out { grid-column: 2 / 4; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; font-size: 12.5px; }
+.out div { border: 1px solid var(--bd); border-radius: var(--radius, 10px); padding: 8px 12px; color: var(--mut); }
+.out b { display: block; color: var(--foreground, #16181d); font-weight: 600; }
+.ladder { grid-column: 2 / 4; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; font-size: 12.5px; color: var(--mut); }
+.ladder span { border: 1px solid var(--bd); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+@media (max-width: 520px) {
+  .step { grid-template-columns: 20px minmax(0, 1fr); }
+  .owners { grid-column: 2; flex-direction: row; flex-wrap: wrap; gap: 4px 12px; }
+  .votes, .out { grid-column: 1 / 3; grid-template-columns: 1fr; }
+  .ladder { grid-column: 1 / 3; }
+}
+</style>
+</head>
+<body>
+<div class="w">
+
+  <div class="legend">
+    <span class="who a8"><i></i>Apertus 8B (light)</span>
+    <span class="who a70"><i></i>Apertus 70B (deep)</span>
+    <span class="who hm"><i></i>Open-weights helper (search)</span>
+    <span class="who co"><i></i>Code, no model</span>
+  </div>
+
+  <div class="band">
+    <h3>A · Once, whenever the knowledge changes</h3>
+    <p class="sub">Slow is fine here, and every result can be checked and retried before a customer ever hears it.</p>
+    <div class="step">
+      <span class="n">1</span>
+      <div><div class="t">Cut every XML file into cards</div><div class="d">One fact per card, about 60 words, with an ID, the source, the date it is valid from, and the numbers it contains.</div></div>
+      <div class="owners"><span class="who co"><i></i>Code</span><span class="who a70"><i></i>70B, checked</span></div>
+    </div>
+    <div class="step">
+      <span class="n">2</span>
+      <div><div class="t">Label each card</div><div class="d"><b>Applies to:</b> which model, product, age group, language. <b>Needs:</b> which profile fields an answer from this card depends on.</div></div>
+      <div class="owners"><span class="who co"><i></i>From the XML</span></div>
+    </div>
+    <div class="step">
+      <span class="n">3</span>
+      <div><div class="t">Write down how customers would ask for it</div><div class="d">Five to ten spoken questions per card, including dialect wording and the spellings speech recognition produces.</div></div>
+      <div class="owners"><span class="who a70"><i></i>70B</span></div>
+    </div>
+    <div class="step">
+      <span class="n">4</span>
+      <div><div class="t">Index cards and questions</div><div class="d">By keyword and by meaning.</div></div>
+      <div class="owners"><span class="who hm"><i></i>Helper</span></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <h3>B · At login</h3>
+    <p class="sub">No model involved, done before the greeting has finished playing.</p>
+    <div class="step">
+      <span class="n">5</span>
+      <div><div class="t">Build the personal pack</div><div class="d">The profile filters the cards: only those that apply to this customer's model, products and age group stay. The whole catalogue shrinks to a small set.</div></div>
+      <div class="owners"><span class="who co"><i></i>Code</span></div>
+    </div>
+    <div class="step">
+      <span class="n">6</span>
+      <div><div class="t">Work out the personal figures</div><div class="d">Franchise still open, co-payment still open, deadlines that matter from today's date.</div></div>
+      <div class="owners"><span class="who co"><i></i>Code</span></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <h3>C · Every question</h3>
+    <p class="sub">Your existing shape: guard in, fast sentence, deep answer, guard out. Steps 9 and 10 are new.</p>
+    <div class="step">
+      <span class="n">7</span>
+      <div><div class="t">Guard in, topic, numbers said</div><div class="d">Three tiny calls at the same time, each with a fixed set of allowed outputs.</div></div>
+      <div class="owners"><span class="who a8"><i></i>8B</span><span class="who co"><i></i>Pattern checks</span></div>
+    </div>
+    <div class="step">
+      <span class="n">8</span>
+      <div><div class="t">First sentence, at once</div><div class="d">A reviewed sentence for that topic, filled from the profile: "Ich schaue das mit Ihrer Franchise von 2'500 Franken an."</div></div>
+      <div class="owners"><span class="who co"><i></i>Code</span></div>
+    </div>
+    <div class="step">
+      <span class="n">9</span>
+      <div><div class="t">Pick the cards: three independent votes</div><div class="d">Inside the personal pack first.</div></div>
+      <div class="owners"></div>
+      <div class="votes">
+        <div class="box"><span class="k">Walk the folder tree</span>Two or three choices from a short list, one level at a time.<br><span class="who a8"><i></i>8B</span></div>
+        <div class="box"><span class="k">Search</span>Keyword and meaning match against cards and their written-down questions.<br><span class="who hm"><i></i>Helper</span></div>
+        <div class="box"><span class="k">Yes or no per card</span>"Does this card answer the question?" for the top few, all at once.<br><span class="who a8"><i></i>8B</span></div>
+      </div>
+      <div class="out">
+        <div><b>Votes agree</b>Go on with 2 to 4 cards.</div>
+        <div><b>Votes disagree</b>Ask one question back.</div>
+        <div><b>Nothing in the pack</b>Search the whole catalogue and say it is outside the customer's contract.</div>
+      </div>
+    </div>
+    <div class="step">
+      <span class="n">10</span>
+      <div><div class="t">Build the packet</div><div class="d">The chosen cards, only the profile fields those cards need, and the calculator result. A fixed shape and a hard size limit.</div></div>
+      <div class="owners"><span class="who co"><i></i>Code</span></div>
+    </div>
+    <div class="step">
+      <span class="n">11</span>
+      <div><div class="t">Deep answer</div><div class="d">Phrases what is in the packet, three sentences at most, in the customer's language. Adds nothing.</div></div>
+      <div class="owners"><span class="who a70"><i></i>70B</span></div>
+    </div>
+    <div class="step">
+      <span class="n">12</span>
+      <div><div class="t">Check each sentence before it is spoken</div><div class="d">Every number is in the packet, every card ID exists, no recommendation, no link or account number. Then the light guard as a second opinion.</div></div>
+      <div class="owners"><span class="who co"><i></i>Code</span><span class="who a8"><i></i>8B</span></div>
+      <div class="ladder">If a check fails: <span>retry once</span>→<span>reviewed sentence</span>→<span>hand over to a person</span></div>
+    </div>
+    <div class="step">
+      <span class="n">13</span>
+      <div><div class="t">Remember the turn as fields, not as text</div><div class="d">Topic, numbers, cards used. The next turn reads these fields; the history title and result line come from them too.</div></div>
+      <div class="owners"><span class="who co"><i></i>Code</span><span class="who a8"><i></i>8B</span></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
