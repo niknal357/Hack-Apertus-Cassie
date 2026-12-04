@@ -107,8 +107,10 @@ def test_v2_flow_with_stub_engine():
 
         # snapshot -> transcript(final=False) + endpoint; nothing is spoken
         ws.send_text(json.dumps({"type": "audio", "turn": 1, "mime": "audio/wav", "data": b64("Was isch d Franchise?"), "final": False}))
-        ep = recv_until(ws, "endpoint")[-1]
-        assert ep == {"type": "endpoint", "turn": 1, "hold_ms": 400}, ep
+        got = recv_until(ws, "endpoint")
+        assert got[-1] == {"type": "endpoint", "turn": 1, "hold_ms": 400}, got
+        tr = next(m for m in got if m["type"] == "transcript")
+        assert tr == {"type": "transcript", "turn": 1, "text": "Was isch d Franchise?", "lang": "de", "final": False}, tr
         wait_for(lambda: ("transcript", 1, "Was isch d Franchise?", "de", False) in calls)
 
         # commit: the engine speaks

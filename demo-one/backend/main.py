@@ -709,6 +709,7 @@ class Engine(Protocol):
 class Session:
     """The legacy engine. Speculative snapshots (`final: false`) are only stored; nothing runs before commit."""
     name = "legacy"
+    sends_transcript = True  # run_turn sends the redacted transcript itself
 
     def __init__(self, send):
         """send: an async `send(**msg)`, or (older tests) a WebSocket-like object with `send_text`."""
@@ -1254,6 +1255,9 @@ class Connection:
         text = text.strip()
         if (lang or getattr(self.engine, "lang", "")) in ("de", ""):
             text = digits_de(text)  # number words -> digits, for every engine
+        if text and not getattr(self.engine, "sends_transcript", False):
+            # what the caller said, for the caption; personal numbers removed for the screen (privacy.py)
+            await self.send(type="transcript", turn=turn, text=redact(text, lang or "de", False)[0], lang=lang, final=final)
         if not final and not getattr(self.engine, "sends_endpoint", False):
             await self.send(type="endpoint", turn=turn, hold_ms=hold_ms(text))
         # shielded: a newer snapshot cancels the transcription, never the engine half-way through its bookkeeping

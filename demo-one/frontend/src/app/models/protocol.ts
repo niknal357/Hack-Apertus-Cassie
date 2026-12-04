@@ -101,6 +101,10 @@ export interface FillerMessage {
 export interface CancelMessage {
   type: 'cancel';
   turn: number;
+  /** with reason "late_guard": queued sentences with seq >= from_seq are dropped */
+  from_seq?: number;
+  /** "late_guard" = later sentences of the turn (the handover) still play; "" = drop the whole turn */
+  reason?: string;
 }
 
 export interface CostSplitPart {

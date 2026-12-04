@@ -48,7 +48,7 @@ const MAX_HOLD_MS = 1000;
 const RESUME_SPEECH_FRAMES = 3; // ~100 ms of speech after a snapshot: the caller goes on (`resume`)
 const MIN_SPEECH_FRAMES = 9; // ~280 ms, as the VAD's minSpeechMs: shorter is a misfire
 const PRE_ROLL_KEEP_FRAMES = 10; // ~300 ms kept before the first word (the VAD's preSpeechPadMs)
-const ACK_WAIT_MS = 600; // at commit: no `say` within this time -> one short dialect "mhm"
+const ACK_WAIT_MS = 200; // at commit: no `say` within this time -> one short dialect "mhm" (first sound ~0.45 s)
 const FILLER_NO_REPEAT = 3; // a filler clip id is not used again within this many fillers
 
 /** One utterance of the caller, from the first speech frame on (see trackTurnTaking). */
@@ -184,6 +184,7 @@ export class VoiceSessionService implements OnDestroy {
   private preRoll: Float32Array[] = [];
   private holdMs = new Map<number, number>(); // turn -> hold suggested by the server (`endpoint`)
   private sayTurns = new Set<number>(); // turns for which a `say` has arrived
+  private cancelledTurns = new Set<number>(); // `cancel` without reason: later `say`s of the turn are dropped
   private committedUtterance: { turn: number; frames: Float32Array[] } | null = null; // until its first `say`
   private fillers: Record<string, FillerClipBuffer[]> = {};
   private recentFillerIds: string[] = [];
@@ -787,12 +788,15 @@ export class VoiceSessionService implements OnDestroy {
    */
   private trackTalkOver(speechProb: number, excess: number): void {
     const detector = this.detector;
-    if (!detector || !detector.calibrated()) {
-      return;
-    }
     if (this.verify) {
       // The voice is still playing (ducked): count only bands that neither its echo nor the room explain.
-      this.updateVerify(speechProb >= 0.6 && excess >= VERIFY_MIN_BANDS);
+      // Before calibration (no coupling learned yet) the check was started by speech that began in a pause, so
+      // the speech detector alone decides.
+      const calibrated = !!detector && detector.calibrated();
+      this.updateVerify(speechProb >= 0.6 && (!calibrated || excess >= VERIFY_MIN_BANDS));
+      return;
+    }
+    if (!detector || !detector.calibrated()) {
       return;
     }
     const audible = this.playback.quietForMs() < this.echoMarginMs();
@@ -836,6 +840,12 @@ export class VoiceSessionService implements OnDestroy {
       return;
     }
     const now = performance.now();
+    if (!this.playback.isBusy()) {
+      // The answer ended during the check: nothing left to cut; the caller's speech is an ordinary utterance.
+      this.verify = null;
+      this.playback.duck(1);
+      return;
+    }
     if (voice) {
       v.voiceMs += DETECTOR_TICK_MS;
       v.lastVoiceAt = now;
@@ -1198,6 +1208,7 @@ export class VoiceSessionService implements OnDestroy {
       [...clips].sort((a, b) => this.recentFillerIds.indexOf(a.id) - this.recentFillerIds.indexOf(b.id))[0];
     this.recentFillerIds = [...this.recentFillerIds.filter((id) => id !== clip.id), clip.id].slice(-FILLER_NO_REPEAT);
     this.fillerTurn = turn;
+    this.debugLog(`filler: ${kind} ${clip.id} for turn ${turn}`);
     this.playback.enqueue({ text: clip.text, audioBase64: null, audioBuffer: clip.buffer, filler: true, onStart: () => undefined });
   }
 
@@ -1420,10 +1431,19 @@ export class VoiceSessionService implements OnDestroy {
       }
 
       case 'cancel': {
-        // The server withdrew the turn's audio (harness Cancel, late safety flag). Messages that follow still play.
+        // The server withdrew the turn's audio (harness Cancel).
+        //   reason "late_guard": a late safety flag. Stop now, drop queued sentences with seq >= from_seq; the
+        //                        handover sentences that follow still play.
+        //   no reason:           drop everything of the turn, also what arrives later.
         this.clearAckTimer();
         this.playingSay = null;
-        this.playback.stopAll();
+        if (msg.reason === 'late_guard') {
+          this.playback.cancelFrom(msg.turn, msg.from_seq ?? 0);
+          this.clearWordTimers(false);
+        } else {
+          this.cancelledTurns.add(msg.turn);
+          this.playback.stopAll();
+        }
         break;
       }
 
@@ -1434,7 +1454,7 @@ export class VoiceSessionService implements OnDestroy {
         const textDe = (msg.text_de || '').trim() || null;
         const layer = msg.layer;
         const seq = msg.seq ?? 0;
-        if (!text && !msg.audio) {
+        if ((!text && !msg.audio) || this.cancelledTurns.has(turnAtEnqueue)) {
           break;
         }
         this.sayTurns.add(turnAtEnqueue);
@@ -1446,6 +1466,7 @@ export class VoiceSessionService implements OnDestroy {
           text,
           layer,
           audioBase64: msg.audio ?? null, // WAV (dialect voice) or MP3; queued behind a playing filler
+          tag: { turn: turnAtEnqueue, seq },
           onStart: (durationSec) => {
             if (this.activeTurn !== turnAtEnqueue) {
               return;
@@ -1458,8 +1479,9 @@ export class VoiceSessionService implements OnDestroy {
             }
           },
           onEnd: () => {
-            if (this.activeTurn === turnAtEnqueue) {
-              this.playingSay = null;
+            const playing = this.playingSay;
+            if (this.activeTurn === turnAtEnqueue && playing?.turn === turnAtEnqueue && playing.seq === seq) {
+              this.playingSay = null; // (null after a cancel: a cut sentence is not reported as finished)
               this.sendJson({ type: 'playback', turn: turnAtEnqueue, seq, kind: 'finished' });
             }
             if (this.activeTurn === turnAtEnqueue && this.assistantCaptionTurn === turnAtEnqueue) {

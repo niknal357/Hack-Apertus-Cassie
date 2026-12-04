@@ -10,6 +10,8 @@ export interface QueuedSayItem {
   audioBuffer?: AudioBuffer;
   /** a filler: stopFiller() removes it without touching the answer queue */
   filler?: boolean;
+  /** turn and seq of a `say`, so a server `cancel` can drop exactly its sentences */
+  tag?: { turn: number; seq: number };
   noAudioDurationMs?: number;
   onStart: (durationSec: number | null) => void;
   onEnd?: () => void;
@@ -19,6 +21,7 @@ interface InternalQueueEntry {
   generation: number;
   text: string;
   filler: boolean;
+  tag?: { turn: number; seq: number };
   noAudioDurationMs?: number;
   onStart: (durationSec: number | null) => void;
   onEnd?: () => void;
@@ -38,6 +41,7 @@ export class AudioPlaybackService {
   private ducked = false;
   private fillerPlaying = false;
   private skipCurrent: (() => void) | null = null;
+  private currentTag: { turn: number; seq: number } | undefined;
   private timeDomainBuf: Uint8Array<ArrayBuffer> | null = null;
 
   private queue: InternalQueueEntry[] = [];
@@ -131,7 +135,7 @@ export class AudioPlaybackService {
   /** Milliseconds of speech actually played since resetSpoken(). */
   spokenMs(): number {
     let sec = this.spokenSec;
-    if (this.currentSource && this.audioContext) {
+    if (this.currentSource && this.audioContext && !this.fillerPlaying) {
       sec += Math.max(0, this.audioContext.currentTime - this.sourceStartedAt);
     }
     return Math.round(sec * 1000);
@@ -251,6 +255,21 @@ export class AudioPlaybackService {
     }
   }
 
+  /**
+   * Server `cancel` with reason "late_guard": stop what plays of `turn` (and any filler) now and drop its queued
+   * sentences with seq >= fromSeq. Sentences of the turn that arrive later (the handover) still play.
+   */
+  cancelFrom(turn: number, fromSeq: number): void {
+    this.queue = this.queue.filter((e) => !e.filler && !(e.tag && e.tag.turn === turn && e.tag.seq >= fromSeq));
+    if ((this.fillerPlaying || this.currentTag?.turn === turn) && this.skipCurrent) {
+      this.paused = false;
+      this.pausedPlayback = null;
+      this.duck(1);
+      this.skipCurrent();
+      this.releasePauseWaiters();
+    }
+  }
+
   hasActiveOrQueued(): boolean {
     return this.processing || this.queue.length > 0 || this.isSpeaking() || this.paused;
   }
@@ -272,6 +291,7 @@ export class AudioPlaybackService {
       generation: gen,
       text: item.text,
       filler: !!item.filler,
+      tag: item.tag,
       noAudioDurationMs: item.noAudioDurationMs,
       onStart: item.onStart,
       onEnd: item.onEnd,
@@ -296,7 +316,7 @@ export class AudioPlaybackService {
 
     if (this.currentSource) {
       const src = this.currentSource;
-      if (this.audioContext) {
+      if (this.audioContext && !this.fillerPlaying) {
         this.spokenSec += Math.max(0, this.audioContext.currentTime - this.sourceStartedAt);
       }
       this.currentSource = null;
@@ -414,6 +434,7 @@ export class AudioPlaybackService {
         const durationSec = audioBuffer && audioBuffer.duration > 0 ? audioBuffer.duration : null;
         entry.onStart(durationSec);
         this.fillerPlaying = entry.filler;
+        this.currentTag = entry.tag;
 
         if (audioBuffer && this.analyser && entry.filler) {
           await this.playBuffer(ctx, audioBuffer, entry.generation);
@@ -485,7 +506,9 @@ export class AudioPlaybackService {
 
     source.onended = () => {
       if (this.currentSource === source) {
-        this.spokenSec += Math.max(0, ctx.currentTime - this.sourceStartedAt);
+        if (!this.fillerPlaying) {
+          this.spokenSec += Math.max(0, ctx.currentTime - this.sourceStartedAt); // fillers are not the answer
+        }
         this.currentSource = null;
         this.lastOutputEndedAt = performance.now();
       }
