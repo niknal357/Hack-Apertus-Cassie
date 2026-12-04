@@ -35,6 +35,8 @@ export class AudioPlaybackService {
   private currentSource: AudioBufferSourceNode | null = null;
   private currentFinishResolve: (() => void) | null = null;
   private currentDelayTimer: ReturnType<typeof setTimeout> | null = null;
+  private chunkGapMs = 0;
+  private lastOutputEndedAt = Number.NEGATIVE_INFINITY;
   private idleCallbacks: (() => void)[] = [];
   private stopCallbacks: (() => void)[] = [];
 
@@ -67,6 +69,25 @@ export class AudioPlaybackService {
 
   onStop(cb: () => void): void {
     this.stopCallbacks.push(cb);
+  }
+
+  /** Pause inserted after every spoken chunk (ms). Used as a listening window when there is no echo cancellation. */
+  setChunkGapMs(ms: number): void {
+    this.chunkGapMs = Math.max(0, ms);
+  }
+
+  /** Milliseconds since the app last sent sound to the loudspeaker; 0 while a chunk is playing. */
+  quietForMs(): number {
+    if (this.currentSource) {
+      return 0;
+    }
+    return performance.now() - this.lastOutputEndedAt;
+  }
+
+  /** Output latency reported by the device, in seconds (0 if unknown). */
+  outputLatencySec(): number {
+    const ctx = this.audioContext as (AudioContext & { outputLatency?: number }) | null;
+    return (ctx?.outputLatency ?? 0) + (ctx?.baseLatency ?? 0);
   }
 
   hasActiveOrQueued(): boolean {
@@ -110,6 +131,7 @@ export class AudioPlaybackService {
     if (this.currentSource) {
       const src = this.currentSource;
       this.currentSource = null;
+      this.lastOutputEndedAt = performance.now();
       src.onended = null;
       try {
         src.stop(0);
@@ -206,6 +228,10 @@ export class AudioPlaybackService {
 
         if (audioBuffer && this.analyser) {
           await this.playBuffer(ctx, audioBuffer, entry.generation);
+          if (this.chunkGapMs > 0 && entry.generation === this.generation) {
+            // Listening window: a short silence in which the user can cut in by voice.
+            await this.waitReadingDelay(this.chunkGapMs, entry.generation);
+          }
         } else {
           const readingMs = entry.noAudioDurationMs ?? Math.max(400, entry.text.length * 60);
           await this.waitReadingDelay(readingMs, entry.generation);
@@ -241,6 +267,7 @@ export class AudioPlaybackService {
       source.onended = () => {
         if (this.currentSource === source) {
           this.currentSource = null;
+          this.lastOutputEndedAt = performance.now();
         }
         try {
           source.disconnect();

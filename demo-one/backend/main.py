@@ -624,6 +624,15 @@ async def ws_endpoint(ws: WebSocket) -> None:
         await s.cancel()
 
 
+@app.middleware("http")
+async def fresh_index(request, call_next):
+    """The page itself is never cached, so a phone always gets the current build after a rebuild."""
+    response = await call_next(request)
+    if request.url.path in ("/", "/index.html"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
 for cand in (HERE.parent / "frontend" / "dist" / "frontend" / "browser", HERE.parent / "frontend" / "www"):
     if (cand / "index.html").exists():
         app.mount("/", StaticFiles(directory=str(cand), html=True), name="frontend")

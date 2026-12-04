@@ -40,7 +40,7 @@
     </div>
 
     <!-- Main stage: takes all remaining height above the 2-line caption strip -->
-    <main class="stage" [class.has-cards]="session.hasCards()">
+    <main class="stage" [class.has-cards]="session.hasCards()" (click)="onStageTap()">
       @if (session.lastError(); as micError) {
         <button type="button" class="mic-error" (click)="onToggleMute()">{{ micError }}</button>
       }

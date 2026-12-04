@@ -3,8 +3,12 @@
 A quick demo (built 4 Dec 2026, during the event) of a hands-free voice assistant for Franchise and Selbstbehalt questions. Mobile only. **Not the submission**: it uses closed APIs for speed (see "Models").
 
 ## What it does
-- **Screen:** upper two-thirds = stage (an orb, or generated UI cards when they help); lower third = live captions.
+- **Screen:** one continuous screen. A soft orb in the middle; when a picture helps (cost split, payment order, key figures) it fills the stage and the orb shrinks into the top right. Two caption lines at the bottom with the current word highlighted. Text is never shown as a card.
+- **Start:** after "Get Started" the assistant says and shows that it is an AI assistant giving general information; the notice then stays at the bottom.
 - **Hands-free:** voice activity detection in the browser, no push-to-talk. You can interrupt the assistant at any time (barge-in); it stops talking and listens.
+- **Audio modes** (DEV button, "Audio"):
+  - `Lautsprecher` (default): normal media mode, sound from the regular loudspeaker at media volume. The microphone runs without the phone's echo filter, so the app ignores its own voice itself: it listens in a short pause after each sentence, and a tap on the screen interrupts at once.
+  - `Anrufmodus`: the phone's echo filter is on, so you can talk over the assistant mid-sentence, but Android switches to call mode (call volume, call audio routing).
 - **Two layers per turn:**
   1. *Fast layer* (small model): answers at once with one kind sentence, no facts.
   2. *Deep layer* (large model): reads the knowledge base (`backend/knowledge/passages.json`, 27 BAG/CSS passages), routes the request (answer, calculate, clarify, recommendation, handover), does the arithmetic **in code**, generates the UI cards and speaks the answer sentence by sentence.
@@ -38,6 +42,6 @@ Open http://127.0.0.1:8787 on the PC. On a phone the microphone needs HTTPS: `ta
 Test without a microphone: `./.venv/Scripts/python wstest.py apertus "Meine Franchise ist 300, die Rechnung 1000. Was zahle ich?"`
 
 ## WebSocket protocol (`/ws`, JSON)
-Client: `config {mode}`, `audio {turn, mime, data(base64 wav)}`, `text {turn, text}`, `interrupt`, `reset`.
-Server: `ready`, `transcript`, `status`, `say {layer: fast|deep, text, audio(base64 mp3)}`, `ui {replace, cards[]}`, `done`, `error`.
-Cards: `cost_split`, `progress`, `key_facts`, `steps`, `comparison`, `info`, `sources`.
+Client: `config {mode}`, `hello`, `audio {turn, mime, data(base64 wav)}`, `text {turn, text}`, `interrupt`, `reset`, `client_log {message}` (phone-side errors and audio notes, printed to `backend/server.log` as `client: ...`).
+Server: `ready`, `intro {text, audio}`, `transcript`, `status`, `say {layer: fast|deep, text, audio(base64 mp3)}`, `ui {replace, cards[]}`, `done`, `error`.
+Cards (pictures only): `cost_split`, `progress`, `key_facts`, `flow`, `sources`.

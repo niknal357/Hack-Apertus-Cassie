@@ -14,7 +14,14 @@ import { arrayBufferToBase64, encodeWav16kMono } from '../utils/audio-wav';
 import { AudioPlaybackService } from './audio-playback.service';
 
 const MODE_STORAGE_KEY = 'css_voice_demo_mode';
+const AUDIO_STORAGE_KEY = 'css_voice_demo_audio';
 const MIN_UTTERANCE_SAMPLES = 4800; // 300 ms at 16 kHz
+const VAD_FRAME_SAMPLES = 512; // one Silero v5 frame = 32 ms at 16 kHz
+const ECHO_CLEAN_FRAMES = 3; // ~100 ms of clear speech in a pause counts as the user
+const ECHO_PRE_ROLL_FRAMES = 6; // ~190 ms kept before that point
+
+/** 'speaker' = normal media playback on the loudspeaker; 'call' = phone call mode with echo cancellation. */
+export type AudioMode = 'speaker' | 'call';
 const FALLBACK_INTRO_TEXT =
   'Sie sprechen mit einem KI-Assistenten der CSS, nicht mit einem Menschen. Allgemeine Informationen, keine verbindliche Auskunft.';
 const INTRO_FALLBACK_TIMEOUT_MS = 3000;
@@ -38,6 +45,7 @@ export class VoiceSessionService implements OnDestroy {
   readonly micAvailable = signal(false);
 
   readonly mode = signal<AssistantMode>(this.loadSavedMode());
+  readonly audioMode = signal<AudioMode>(this.loadAudioMode());
   readonly readyInfo = signal<ReadyMessage | null>(null);
   readonly lastError = signal<string | null>(null);
 
@@ -88,6 +96,11 @@ export class VoiceSessionService implements OnDestroy {
   private introFallbackTimer: ReturnType<typeof setTimeout> | null = null;
   private pendingIntro: { text: string; audio: string | null } | null = null;
   private utteranceStartedDuringIntro = false;
+
+  // Echo guard state ('speaker' mode), see trackEchoGuard.
+  private segmentSuspect = false;
+  private cleanSpeechFrames = 0;
+  private framesSinceClean: number | null = null;
 
   private turnCounter = 0;
   private activeTurn: number | null = null;
@@ -272,20 +285,56 @@ export class VoiceSessionService implements OnDestroy {
   }
 
   private async initVad(ctx: AudioContext): Promise<void> {
+    const callMode = this.audioMode() === 'call';
     const requestMic = async (): Promise<MediaStream> => {
       if (!navigator.mediaDevices?.getUserMedia) {
         throw new Error(
           'Dieser Browser gibt kein Mikrofon frei. Bitte die Seite über https in Chrome oder Samsung Internet öffnen (nicht in einer In-App-Ansicht).'
         );
       }
-      return navigator.mediaDevices.getUserMedia({
+      // 'speaker' (default): ask for the raw microphone. With every voice-processing effect off,
+      // Android keeps the phone in normal media mode: playback on the regular loudspeaker at media
+      // volume. Asking for echo cancellation switches Android into call mode (earpiece, call volume).
+      // The price is that the phone no longer removes the assistant's own voice from the microphone;
+      // see the echo guard below.
+      // 'call': the phone's echo cancellation, for comparison (DEV sheet).
+      const stream = await navigator.mediaDevices.getUserMedia({
         audio: {
-          echoCancellation: true,
-          noiseSuppression: true,
-          autoGainControl: true,
+          echoCancellation: callMode,
+          noiseSuppression: callMode,
+          autoGainControl: callMode,
         },
       });
+      if (!callMode) {
+        return stream;
+      }
+      // In call mode Chrome on Android offers the loudspeaker as the input device "Speakerphone".
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const speakerphone = devices.find(
+          (d) => d.kind === 'audioinput' && /speakerphone|lautsprecher/i.test(d.label)
+        );
+        const current = stream.getAudioTracks()[0]?.getSettings().deviceId;
+        if (speakerphone && speakerphone.deviceId !== current) {
+          const routed = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              deviceId: { exact: speakerphone.deviceId },
+              echoCancellation: true,
+              noiseSuppression: true,
+              autoGainControl: true,
+            },
+          });
+          stream.getTracks().forEach((track) => track.stop());
+          return routed;
+        }
+      } catch {
+        // Keep the default call-mode stream.
+      }
+      return stream;
     };
+
+    // Pauses between spoken sentences are the listening windows of the echo guard.
+    this.playback.setChunkGapMs(callMode ? 0 : this.echoMarginMs() + 200);
 
     // Ask for the microphone first, right after the tap, so the permission prompt
     // appears immediately and a refusal is not mistaken for a model loading problem.
@@ -326,11 +375,12 @@ export class VoiceSessionService implements OnDestroy {
       },
       getStream: getMicStream,
       resumeStream: getMicStream,
-      onFrameProcessed: (_probs, frame) => {
+      onFrameProcessed: (probs, frame) => {
         if (this.muted() || this.isIntroActive()) {
           this.micLevelSmoothed = 0;
           return;
         }
+        this.trackEchoGuard(probs.isSpeech);
         let sumSq = 0;
         for (let i = 0; i < frame.length; i++) {
           sumSq += frame[i] * frame[i];
@@ -348,10 +398,16 @@ export class VoiceSessionService implements OnDestroy {
           return;
         }
         this.utteranceStartedDuringIntro = false;
+        // Echo guard: speech that starts while the assistant is audible is most likely the
+        // assistant itself coming back through the loudspeaker.
+        this.cleanSpeechFrames = 0;
+        this.framesSinceClean = null;
+        this.segmentSuspect =
+          this.audioMode() === 'speaker' && this.playback.quietForMs() < this.echoMarginMs();
         // Only show listening immediately when assistant isn't actively talking/working.
         // While assistant is speaking or running, wait for confirmed onSpeechRealStart
         // to avoid loudspeaker self-interruption.
-        if (!this.isTurnRunning()) {
+        if (!this.segmentSuspect && !this.isTurnRunning()) {
           this.isUserSpeaking.set(true);
         }
       },
@@ -363,6 +419,9 @@ export class VoiceSessionService implements OnDestroy {
           this.utteranceStartedDuringIntro = true;
           return;
         }
+        if (this.segmentSuspect) {
+          return; // decided frame by frame in trackEchoGuard
+        }
         this.isUserSpeaking.set(true);
         if (this.isTurnRunning()) {
           this.triggerBargeIn();
@@ -370,14 +429,31 @@ export class VoiceSessionService implements OnDestroy {
       },
       onVADMisfire: () => {
         this.utteranceStartedDuringIntro = false;
+        this.segmentSuspect = false;
+        this.framesSinceClean = null;
         this.isUserSpeaking.set(false);
       },
       onSpeechEnd: (audio: Float32Array) => {
         this.isUserSpeaking.set(false);
         const startedDuringIntro = this.utteranceStartedDuringIntro;
+        const suspect = this.segmentSuspect;
+        const cleanFrames = this.framesSinceClean;
         this.utteranceStartedDuringIntro = false;
+        this.segmentSuspect = false;
+        this.framesSinceClean = null;
+        this.cleanSpeechFrames = 0;
         if (this.muted() || this.isIntroActive() || startedDuringIntro) {
           return;
+        }
+        if (suspect) {
+          // only the assistant's own voice: never send it as a user turn
+          this.debugLog(`echo-guard: dropped own-voice segment (${Math.round(audio.length / 16)} ms)`);
+          return;
+        }
+        if (cleanFrames !== null) {
+          // The segment began as echo and the user took over in a pause: keep only the user's part.
+          const keep = Math.min(audio.length, (cleanFrames + ECHO_PRE_ROLL_FRAMES) * VAD_FRAME_SAMPLES);
+          audio = audio.subarray(audio.length - keep);
         }
         if (audio.length < MIN_UTTERANCE_SAMPLES) {
           return;
@@ -387,6 +463,87 @@ export class VoiceSessionService implements OnDestroy {
     });
 
     this.vad = vad;
+    this.debugLog(
+      `audio: mode=${this.audioMode()} echoMargin=${Math.round(this.echoMarginMs())}ms ` +
+        `outputLatency=${Math.round(this.playback.outputLatencySec() * 1000)}ms`
+    );
+  }
+
+  /**
+   * How long after the last sound left the app the microphone may still hear it:
+   * output latency of the device plus input latency, VAD framing and room tail.
+   */
+  private echoMarginMs(): number {
+    const latencySec = this.playback.outputLatencySec();
+    const latencyMs = latencySec > 0 ? latencySec * 1000 : 120;
+    return Math.min(400, Math.max(40, latencyMs)) + 300;
+  }
+
+  /**
+   * Echo guard for 'speaker' mode, called for every 32 ms microphone frame.
+   * A speech segment that began while the assistant was audible stays "suspect". It is accepted
+   * as the user's voice only when clear speech continues after the assistant has been silent for
+   * longer than the echo margin, i.e. in a pause between sentences or after the answer.
+   */
+  private trackEchoGuard(speechProb: number): void {
+    if (this.framesSinceClean !== null) {
+      this.framesSinceClean++;
+    }
+    if (!this.segmentSuspect) {
+      return;
+    }
+    if (speechProb >= 0.6 && this.playback.quietForMs() > this.echoMarginMs()) {
+      if (++this.cleanSpeechFrames >= ECHO_CLEAN_FRAMES) {
+        this.segmentSuspect = false;
+        this.cleanSpeechFrames = 0;
+        this.framesSinceClean = ECHO_CLEAN_FRAMES;
+        this.isUserSpeaking.set(true);
+        this.debugLog(
+          `echo-guard: user speech accepted ${Math.round(this.playback.quietForMs())} ms after output` +
+            (this.isTurnRunning() ? ' -> barge-in' : '')
+        );
+        if (this.isTurnRunning()) {
+          this.triggerBargeIn();
+        }
+      }
+    } else if (speechProb < 0.35 || this.playback.quietForMs() === 0) {
+      this.cleanSpeechFrames = 0;
+    }
+  }
+
+  /** Console plus server log, so behaviour on a phone can be read in backend/server.log. */
+  private debugLog(message: string): void {
+    console.log(message);
+    this.sendJson({ type: 'client_log', message });
+  }
+
+  /** Tapping the stage always interrupts the assistant (works in every audio mode). */
+  interruptByTap(): void {
+    if (this.isIntroActive() || !this.isTurnRunning()) {
+      return;
+    }
+    this.triggerBargeIn();
+  }
+
+  /** DEV: switch between normal loudspeaker and call mode. Needs a fresh microphone, so reload. */
+  setAudioMode(mode: AudioMode): void {
+    if (this.audioMode() === mode) {
+      return;
+    }
+    try {
+      localStorage.setItem(AUDIO_STORAGE_KEY, mode);
+    } catch {
+      // Ignore storage errors
+    }
+    location.reload();
+  }
+
+  private loadAudioMode(): AudioMode {
+    try {
+      return localStorage.getItem(AUDIO_STORAGE_KEY) === 'call' ? 'call' : 'speaker';
+    } catch {
+      return 'speaker';
+    }
   }
 
   private isTurnRunning(): boolean {
@@ -502,6 +659,18 @@ export class VoiceSessionService implements OnDestroy {
   private reportMicError(err: unknown): void {
     const name = err instanceof Error ? err.name : '';
     const detail = err instanceof Error ? err.message : String(err);
+    if (/dynamically imported module|module script failed/i.test(detail)) {
+      // The page is older than the server's build (a file it wants no longer exists): load the new build once.
+      try {
+        if (!sessionStorage.getItem('css_voice_demo_reloaded')) {
+          sessionStorage.setItem('css_voice_demo_reloaded', '1');
+          location.reload();
+          return;
+        }
+      } catch {
+        // Fall through to the visible error
+      }
+    }
     let hint = `Mikrofon nicht verfügbar: ${detail}`;
     if (name === 'NotAllowedError' || name === 'SecurityError') {
       hint =

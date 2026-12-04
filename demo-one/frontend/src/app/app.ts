@@ -39,7 +39,7 @@ export class App {
       case 'thinking':
         return 'Einen Moment…';
       case 'speaking':
-        return 'Spricht…';
+        return 'Spricht… Tippen oder in einer Pause sprechen unterbricht';
       default:
         return 'Bereit — einfach sprechen';
     }
@@ -53,6 +53,10 @@ export class App {
 
   onTapStart(): void {
     void this.session.startSession();
+  }
+
+  onStageTap(): void {
+    this.session.interruptByTap();
   }
 
   onToggleMute(): void {

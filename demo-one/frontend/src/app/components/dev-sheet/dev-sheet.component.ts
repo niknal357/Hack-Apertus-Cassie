@@ -64,6 +64,22 @@ import { VoiceSessionService } from '../../services/voice-session.service';
           </div>
 
           <div class="section">
+            <label class="section-label">Audio (lädt die Seite neu)</label>
+            <ion-segment
+              class="mode-segment"
+              [value]="session.audioMode()"
+              (ionChange)="onAudioModeChange($event)"
+            >
+              <ion-segment-button value="speaker">
+                <ion-label>Lautsprecher normal</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="call">
+                <ion-label>Anrufmodus (Echo-Filter)</ion-label>
+              </ion-segment-button>
+            </ion-segment>
+          </div>
+
+          <div class="section">
             <label class="section-label">Test ohne Mikrofon (Text senden)</label>
             <form class="text-form" (ngSubmit)="submitText()">
               <input
@@ -351,6 +367,13 @@ export class DevSheetComponent {
     const val = event.detail?.value;
     if (val === 'claude' || val === 'apertus') {
       this.session.setMode(val as AssistantMode);
+    }
+  }
+
+  onAudioModeChange(event: CustomEvent): void {
+    const val = event.detail?.value;
+    if (val === 'speaker' || val === 'call') {
+      this.session.setAudioMode(val);
     }
   }
 
