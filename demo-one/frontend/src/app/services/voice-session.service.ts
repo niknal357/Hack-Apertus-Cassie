@@ -29,11 +29,14 @@ const ECHO_PRE_ROLL_FRAMES = 6; // ~190 ms kept before that point
 const TALK_OVER_MIN_BANDS = 8; // frequency bands that neither echo nor room noise explain
 const TALK_OVER_FRAMES = 3; // ~100 ms of that before the output is muted
 const DETECTOR_TICK_MS = 32;
-const VERIFY_MIN_BANDS = 6;
-const VERIFY_HITS = 4; // ~130 ms of voice in the silence after muting confirms the user
-const VERIFY_SETTLE_MS = 100; // extra wait on top of the echo margin before listening for the user
-const VERIFY_WINDOW_MS = 700; // time to confirm after that, otherwise the answer resumes
-const VERIFY_GIVE_UP_MS = 300; // no sign of a voice this long after settling: resume early
+const VERIFY_MIN_BANDS = 6; // bands above echo and noise that count as the caller's voice during the check
+// Barge-in that feels human: on a suspicion the answer is turned down, not stopped. It is cut only after
+// CUT_VOICE_MS of the caller's voice (about two words), so a "mhm" or "ja" never cuts it.
+const DUCK_LEVEL = 0.3;
+const CUT_VOICE_MS = 600;
+const VERIFY_QUIET_MS = 400; // no voice this long during the check: echo or a backchannel, back to full volume
+const ECHO_ONLY_VOICE_MS = 100; // less voice than this during a check: it was our own echo (detector gets stricter)
+const REWIND_AFTER_DUCK_MS = 300; // ducked at least this long: repeat a little, the caller may have missed words
 const RESUME_BACKOFF_MS = 250; // repeated after a wrong suspicion so no syllable is lost
 const TALK_OVER_GAP_MS = 120; // pause between sentences once talking over works
 // Turn-taking (protocol v2): think at the first pause, talk only once the turn is confirmed.
@@ -169,7 +172,8 @@ export class VoiceSessionService implements OnDestroy {
   private detector: EchoDetector | null = null;
   private micNodes: AudioNode[] = [];
   private talkOverStreak = 0;
-  private verify: { startedAt: number; hits: number; heard: HeardSnapshot } | null = null;
+  /** A talk-over check in progress: the answer is ducked; `heard` = what was played at full volume. */
+  private verify: { startedAt: number; voiceMs: number; lastVoiceAt: number; heard: HeardSnapshot } | null = null;
   private detectorTimer: ReturnType<typeof setInterval> | null = null;
   private lastSpeechProb = 0;
   private gapReduced = false;
@@ -534,6 +538,9 @@ export class VoiceSessionService implements OnDestroy {
           return;
         }
         this.trackEchoGuard(probs.isSpeech);
+        if (this.verify && !this.detector) {
+          this.updateVerify(probs.isSpeech >= 0.6); // call mode: the browser removes the echo, speech is the caller
+        }
         this.trackTurnTaking(probs.isSpeech);
         const normalized = Math.min(1, rms * 5.2);
         this.micLevelSmoothed = this.micLevelSmoothed * 0.65 + normalized * 0.35;
@@ -603,9 +610,7 @@ export class VoiceSessionService implements OnDestroy {
     }
     this.isUserSpeaking.set(true);
     this.mergeCommitted();
-    if (this.isTurnRunning()) {
-      this.triggerBargeIn();
-    }
+    this.bargeInOrCheck();
   }
 
   /**
@@ -680,11 +685,9 @@ export class VoiceSessionService implements OnDestroy {
         this.isUserSpeaking.set(true);
         this.debugLog(
           `echo-guard: user speech accepted ${Math.round(this.playback.quietForMs())} ms after output` +
-            (this.isTurnRunning() ? ' -> barge-in' : '')
+            (this.isTurnRunning() ? ' -> barge-in check' : '')
         );
-        if (this.isTurnRunning()) {
-          this.triggerBargeIn();
-        }
+        this.bargeInOrCheck();
       }
     } else if (speechProb < 0.35 || this.playback.quietForMs() === 0) {
       this.cleanSpeechFrames = 0;
@@ -787,34 +790,9 @@ export class VoiceSessionService implements OnDestroy {
     if (!detector || !detector.calibrated()) {
       return;
     }
-    const v = this.verify;
-    if (v) {
-      // Listen only once the assistant's own voice has certainly died away, whatever the device delay is.
-      const waited = performance.now() - v.startedAt;
-      const settle = this.echoMarginMs() + VERIFY_SETTLE_MS;
-      if (waited < settle) {
-        return;
-      }
-      if (speechProb >= 0.6 && detector.aboveNoise() >= VERIFY_MIN_BANDS) {
-        v.hits++;
-      }
-      if (v.hits >= VERIFY_HITS) {
-        if (this.segmentSuspect) {
-          // keep the user's part of the running speech segment, from the mute onwards
-          this.segmentSuspect = false;
-          this.framesSinceClean = Math.round(waited / 32) + TALK_OVER_FRAMES;
-        }
-        this.cleanSpeechFrames = 0;
-        this.debugLog(`talk-over: confirmed, answer cut after ${v.heard.spokenMs} ms`);
-        this.triggerBargeIn(v.heard);
-      } else if (waited > settle + VERIFY_WINDOW_MS || (v.hits === 0 && waited > settle + VERIFY_GIVE_UP_MS)) {
-        this.verify = null;
-        detector.falseAlarm();
-        this.isUserSpeaking.set(false);
-        this.playback.resume(RESUME_BACKOFF_MS / 1000);
-        this.resumeKaraoke(RESUME_BACKOFF_MS);
-        this.debugLog(`talk-over: own voice, resumed (${detector.describe()})`);
-      }
+    if (this.verify) {
+      // The voice is still playing (ducked): count only bands that neither its echo nor the room explain.
+      this.updateVerify(speechProb >= 0.6 && excess >= VERIFY_MIN_BANDS);
       return;
     }
     const audible = this.playback.quietForMs() < this.echoMarginMs();
@@ -833,19 +811,86 @@ export class VoiceSessionService implements OnDestroy {
     }
   }
 
-  /** Step 1 of trackTalkOver: mute at once, remember what was heard, then wait for the verdict. */
+  /**
+   * Talk-over suspected: turn the answer down to DUCK_LEVEL (the caller still hears it), remember what was heard
+   * at full volume, then let updateVerify decide. Speaker mode: raised by trackTalkOver from the echo detector.
+   * Every mode: the caller's speech starts while the answer is playing (see bargeInOrCheck).
+   */
   private beginTalkOverCheck(excess: number): void {
-    if (!this.detector || this.verify) {
+    if (this.verify) {
       return;
     }
     this.talkOverStreak = 0;
     const heard = this.heardSnapshot();
-    this.playback.pause();
-    this.pauseKaraoke();
-    this.isUserSpeaking.set(true);
-    this.detector.markSuspicion();
-    this.verify = { startedAt: performance.now(), hits: 0, heard };
-    this.debugLog(`talk-over: muted after ${heard.spokenMs} ms (${excess} bands), checking`);
+    this.playback.duck(DUCK_LEVEL);
+    this.detector?.markSuspicion();
+    const now = performance.now();
+    this.verify = { startedAt: now, voiceMs: 0, lastVoiceAt: now, heard };
+    this.debugLog(`talk-over: ducked after ${heard.spokenMs} ms (${excess} bands), checking`);
+  }
+
+  /** One ~32 ms step of a talk-over check. `voice`: this frame holds the caller's voice. */
+  private updateVerify(voice: boolean): void {
+    const v = this.verify;
+    if (!v) {
+      return;
+    }
+    const now = performance.now();
+    if (voice) {
+      v.voiceMs += DETECTOR_TICK_MS;
+      v.lastVoiceAt = now;
+    }
+    if (v.voiceMs >= CUT_VOICE_MS) {
+      // Real speech (about two words): cut the answer; the server learns what had been heard before the duck.
+      if (this.segmentSuspect) {
+        // keep the caller's part of the running speech segment, from the suspicion onwards
+        this.segmentSuspect = false;
+        this.framesSinceClean = Math.round((now - v.startedAt) / 32) + TALK_OVER_FRAMES;
+      }
+      this.cleanSpeechFrames = 0;
+      this.isUserSpeaking.set(true);
+      this.debugLog(`talk-over: confirmed (${v.voiceMs} ms of voice), answer cut after ${v.heard.spokenMs} ms`);
+      this.triggerBargeIn(v.heard);
+      return;
+    }
+    if (now - v.lastVoiceAt < VERIFY_QUIET_MS) {
+      return;
+    }
+    // No more voice: our own echo (no voice at all) or a short "mhm" / "ja" (some voice). The answer goes on.
+    this.verify = null;
+    const echo = v.voiceMs < ECHO_ONLY_VOICE_MS;
+    if (echo) {
+      this.detector?.falseAlarm();
+    } else if (this.utterance) {
+      this.utterance.ignored = true; // a backchannel is not a turn
+    }
+    this.isUserSpeaking.set(false);
+    this.playback.duck(1);
+    if (now - v.startedAt >= REWIND_AFTER_DUCK_MS && this.playback.isSpeaking()) {
+      this.playback.pause();
+      this.pauseKaraoke();
+      this.playback.resume(RESUME_BACKOFF_MS / 1000); // repeat a little: words under the duck may be missed
+      this.resumeKaraoke(RESUME_BACKOFF_MS);
+    }
+    this.debugLog(
+      `talk-over: ${echo ? 'own voice' : `backchannel (${v.voiceMs} ms)`}, back to full volume` +
+        (this.detector ? ` (${this.detector.describe()})` : '')
+    );
+  }
+
+  /**
+   * The caller's speech counts (not echo). If the answer is playing, check first (duck, cut only on real speech);
+   * if the turn is running but nothing plays (the server is still working), the caller goes on: cut at once.
+   */
+  private bargeInOrCheck(): void {
+    if (!this.isTurnRunning() || this.verify) {
+      return;
+    }
+    if (this.playback.isSpeaking() && !this.playback.isFillerPlaying()) {
+      this.beginTalkOverCheck(0);
+    } else {
+      this.triggerBargeIn();
+    }
   }
 
   /** The assistant's words the user has heard in the running turn (the word being spoken does not count). */
@@ -956,7 +1001,7 @@ export class VoiceSessionService implements OnDestroy {
     }
     const speech = prob >= 0.52;
     const silence = prob < 0.35;
-    if (u.phase === 'committed') {
+    if (u.phase === 'committed' || u.ignored) {
       // Speech again inside the same VAD segment: a new utterance (merged if nothing was answered yet).
       u.speechSinceSnap = speech ? u.speechSinceSnap + 1 : silence ? 0 : u.speechSinceSnap;
       if (u.speechSinceSnap >= RESUME_SPEECH_FRAMES) {
