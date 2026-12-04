@@ -1371,6 +1371,47 @@ def test_one_callers_slow_translation_does_not_delay_another_callers_sentences(t
     run(main())
 
 
+
+def test_the_fixed_safety_texts_meet_no_translator_while_every_translator_hangs():
+    """The real prepared table (`dialect_voice.prepared`): every fixed text of the harness, the emergency, medical
+    and handover sentences among them, is prepared in all 8 dialects. So with a translator that hangs for every
+    caller, the 144 sentence is still out at once and the translator is never asked for it."""
+    from css_harness import texts
+    if isinstance(bridge.prepared_voice("bs"), bridge._NoPrepared):
+        print("  (skipped: no prepared table here)")
+        return
+    table = DialectVoice(translators=[], tts=FakeTTS())
+    missing = [(name, d) for name in texts.FIXED for d in bridge.DIALECTS
+               if not table._prepared_hit(texts.fixed(name, "de"), d)[0]]
+    assert not missing, missing
+    emergency = texts.fixed("emergency", "de")
+
+    async def main():
+        hanging = SlowFor(word="", seconds=5.0)
+        voice = DialectVoice(translators=[hanging], tts=FakeTTS())  # the real table
+        await asyncio.to_thread(voice.prepared, "bs")  # read at a call's start (`warm`), not in the first answer
+        busy = [engine_on(voice, answer_script(says=(SLOW,), cards=False)) for _ in range(3)]
+        e, _, b = engine_on(voice, answer_script(says=(emergency,), route="emergency", cards=False))
+        for eng, _, _ in busy:
+            await eng.start()
+            await eng.on_text(1, "Eine freie Frage?")
+        await e.start()
+        for _ in range(100):
+            if hanging.active == 3:
+                break
+            await asyncio.sleep(0.01)
+        assert hanging.active == 3
+        t0 = time.monotonic()
+        await e.on_text(1, "Mein Vater bekommt keine Luft")
+        say = await b.wait_for("say", seq=0)
+        assert say["_t"] - t0 < 0.2 and "144" in say["text"] and say["text"] != emergency and say["audio"], say["_t"] - t0
+        assert emergency not in hanging.calls
+        hanging.release.set()
+        for eng, _, _ in busy + [(e, None, None)]:
+            await eng.close()
+    run(main())
+
+
 def test_a_sentence_is_translated_within_its_time_or_the_screen_sentence_is_spoken():
     """A translator that hangs costs a sentence its budget, not 20 s per endpoint: then the prepared "see the
     screen" sentence is spoken. An endpoint behind the hanging one still gets its try within the same budget."""
@@ -1620,7 +1661,7 @@ def test_one_busy_answer_or_one_failure_does_not_take_css_tts_away_from_everyone
 
         broken = bridge.CssTTS(url="http://tts.test", fallback=piper, client=service, away_after=3)
         service.down, service.status = False, 500
-        for n in range(3):
+        for _ in range(3):
             assert not broken.away
             assert rate(broken(DE0, "bs")) == 16000  # the blocking way in counts the same way
         assert broken.away

@@ -21,7 +21,7 @@ Input mapping (browser/STT -> harness `css_contract` events)
 | Engine call                         | Harness event                                                    |
 |-------------------------------------|------------------------------------------------------------------|
 | `on_transcript(final=False)`        | nothing: the snapshot text is kept for the commit (an early read per pause would cost 2 model calls each and save no time) |
-| `on_commit(turn)`                   | `Transcript(kind="final")` with the last snapshot's text         |
+| `on_commit(turn)`                   | `Transcript(kind="final")` with the last snapshot's text. No transcript arrived for the turn (speech-to-text failed): nothing for the harness; the browser gets `error {turn, code: "stt_failed", message}` and `done` |
 | `on_transcript(final=True)`         | `Transcript(kind="final")`                                       |
 | `on_text(turn, text)`               | `Transcript(kind="final")` (typed question)                      |
 | `on_resume(turn)`                   | nothing: the contract has no "drop" event. The harness keys its early read on the text; at `final` it only reuses the read if the final text is the same, else it reads again. We only stop our filler timer. |
@@ -35,7 +35,7 @@ Output mapping (harness -> browser, see demo-one/docs/protocol.md)
 | `Status(state)`      | `status {turn, step, text}`: listening -> listen, thinking -> search (calc once the route is a calculation), speaking -> answer; idle is dropped |
 | `Trace(stage="read")`| no message; its `route` picks the filler kind (calculate -> `calc`, handover/medical/account -> `handover`, emergency -> none, else `think`) |
 | `Card`               | `ui {turn, replace, cards}`, mapped as in the card table below; `replace` is true for the turn's first `ui` |
-| `Say`                | `say {turn, layer, seq, text (dialect), text_de, mime: "audio/wav", audio, last}`, after prepared lookup or translation + number guard + Piper. Sent strictly in `seq` order; sentence N+1 is translated and synthesised while N is sent and played |
+| `Say`                | `say {turn, layer, seq, text (dialect), text_de, mime: "audio/wav", audio, last}`, after prepared lookup or translation + number guard + Piper. Sent strictly in `seq` order; sentence N+1 is translated and synthesised while N is sent and played. The audio is not kept after it was sent |
 | `Say(layer="fast", fixed)` | the harness's Standard German "one moment": never spoken; becomes `filler {turn, kind}` |
 | `Clarify`            | nothing extra: the question back is already in the `Say`s                    |
 | `Handover`           | `ui` with a `handover` card (not rendered by the stage yet); if the turn sent no `say`, a dialect "I'll connect you" clip |
@@ -61,8 +61,9 @@ Dialect voice per `Say` (`DialectVoice.render`)
    pre-rendered WAV. A stub returns None until D's module exists.
 2. Miss: local translator (Apertus 1.5B + LoRA `~/apertus-data/adapters/1.5b-mix`, mlx, Mac only), else the
    70B over the Infomaniak gateway with 3 few-shot pairs from the training data (same prompt as
-   `translation/eval/run_eval.py --api --fewshot 3`). Both run through `dialect_voice.guard.guarded_translate`
-   (number guard). A guard fallback (it returns the Standard German source) or an echo counts as a failure.
+   `translation/eval/run_eval.py --api --fewshot 3`; a missing pool file is said once, loudly, in the log).
+   Both run through `dialect_voice.guard.guarded_translate` (number guard). A guard fallback (it returns the
+   Standard German source), an echo, or no answer within the sentence's time counts as a failure.
 3. `tts_normalize` + Piper `DialectTTS` -> WAV.
 4. Every translator failed: a prepared dialect sentence ("das zeig ich Ihne uf em Bildschirm") is spoken once
    per turn; the Standard German sentence is still shown as caption (`text_de`). Standard German audio is
@@ -894,7 +895,7 @@ class DialectVoice:
         self._prepared: dict[str, Any] = {}
         self._own_fillers: dict[str, dict[str, list[tuple[str, str, bytes]]]] = {}  # per dialect, in the tts's own voice
         self._own_fillers_lock = threading.Lock()  # two callers at once: rendered once
-        self._own_fillers_wait: dict[str, asyncio.Lock] = {}  # ... and the others wait on the event loop, not in a thread
+        self._own_fillers_wait: asyncio.Lock | None = None  # ... and the others wait on the event loop, not in a thread
         self._warm_at: dict[str, float] = {}
         self._warm_lock = threading.Lock()
         self._keepalive_users = 0
@@ -1008,11 +1009,13 @@ class DialectVoice:
             return pack
 
     async def own_fillers(self, dialect: str) -> dict[str, list[tuple[str, str, bytes]]] | None:
-        """`own_filler_pack` for the engine: one thread of the voice pool renders a dialect's pack, the other
-        callers wait here for it instead of each blocking a thread."""
+        """`own_filler_pack` for the engine: one thread of the voice pool renders a pack, the other callers wait
+        here for it instead of each blocking a thread."""
         if dialect in self._own_fillers:
             return self._own_fillers[dialect]
-        async with self._own_fillers_wait.setdefault(dialect, asyncio.Lock()):
+        if self._own_fillers_wait is None:
+            self._own_fillers_wait = asyncio.Lock()
+        async with self._own_fillers_wait:
             return await _in(_VOICE_POOL, self.own_filler_pack, dialect)
 
     # -- one sentence ------------------------------------------------------------------------
