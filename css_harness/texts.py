@@ -258,6 +258,21 @@ CALC: dict[str, dict[str, str]] = {
 # ------------------------------------------------------------------ clarifying questions
 
 CLARIFY: dict[str, dict[str, str]] = {
+    "invalid_franchise": {
+        "de": "Die gesetzlichen Jahresfranchisen sind {levels} Franken. Welche Franchise steht auf Ihrer Police?",
+        "fr": "Les franchises annuelles prévues par la loi sont de {levels} francs. Laquelle figure sur votre police ?",
+        "en": "The legal annual deductible levels are {levels} francs. Which deductible is on your policy?",
+    },
+    "contradictory_used": {
+        "de": "Der bereits bezahlte Betrag liegt über der Jahresgrenze.",
+        "fr": "Le montant déjà payé dépasse le plafond annuel.",
+        "en": "The amount already paid exceeds the annual limit.",
+    },
+    "ask_copay_used": {
+        "de": "Wie viel Selbstbehalt haben Sie dieses Jahr schon bezahlt?",
+        "fr": "Quel montant de quote-part avez-vous déjà payé cette année ?",
+        "en": "How much co-payment have you already paid this year?",
+    },
     "depends": {
         "de": "Das hängt davon ab, wie viel Sie dieses Jahr schon an Ihre Franchise bezahlt haben.",
         "fr": "Cela dépend de ce que vous avez déjà payé de votre franchise cette année.",

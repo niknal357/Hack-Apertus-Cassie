@@ -137,7 +137,8 @@ def merge_figures(st: State, r: Reading, text: str = "") -> Figures:
         franchise=r.franchise if r.franchise is not None else base.franchise,
         franchise_used=r.franchise_used if r.franchise_used is not None else base.franchise_used,
         franchise_left=r.franchise_left if r.franchise_left is not None else base.franchise_left,
-        franchise_all_used=r.franchise_all_used or base.franchise_all_used,
+        franchise_all_used=r.franchise_all_used or (base.franchise_all_used and r.franchise_used is None
+                                                    and r.franchise_left is None),
         copay_used=r.copay_used if r.copay_used is not None else base.copay_used,
         hospital_days=r.hospital_days if r.hospital_days is not None else (base.hospital_days if same_bill else None),
         child=r.child or base.child,
@@ -153,6 +154,10 @@ def merge_figures(st: State, r: Reading, text: str = "") -> Figures:
             and (r.franchise is None or r.franchise == a["franchise"])):
         f.franchise, f.franchise_used, f.copay_used = a["franchise"], a["franchise_used"], a["copay_used"]
         f.franchise_left, f.franchise_all_used, f.example = None, False, old.example
+        if old.franchise is None and r.franchise is None:
+            # The previous split may have used only a remaining balance, not an annual level.
+            f.franchise_left = (calc.rappen(f.franchise) - calc.rappen(f.franchise_used)) / 100
+            f.franchise = f.franchise_used = None
     return f
 
 
@@ -160,8 +165,8 @@ def _as_example(r: Reading) -> Reading:
     return replace(r, example=True)
 
 
-def _calc_inputs(f: Figures, st: State) -> tuple[dict | None, list[str], bool]:
-    """-> (arguments for calc.split or None, missing figures, used_profile)."""
+def _calc_inputs(f: Figures, st: State) -> tuple[dict, list[str], bool]:
+    """Return the split arguments, missing figures and whether profile data was used."""
     p = st.profile if not f.example else None
     used_profile = False
     franchise, used, copay_used, cap = f.franchise, f.franchise_used, f.copay_used, None
@@ -192,8 +197,6 @@ def _calc_inputs(f: Figures, st: State) -> tuple[dict | None, list[str], bool]:
             missing.append("franchise_used")
     elif used is None and not f.example:
         missing.append("franchise_used")
-    if "bill" in missing or "franchise" in missing:
-        return None, missing, used_profile
     args = dict(bill=f.bill, franchise=franchise, franchise_used=used, copay_used=copay_used, cap=cap, child=child,
                 hospital_days=f.hospital_days or 0)
     return args, missing, used_profile
@@ -297,10 +300,29 @@ def _clarify(f: Figures, missing: list[str], st: State, ctx: Ctx, r: Reading) ->
                 substantive=False)
 
 
+def _correct_figure(f: Figures, ctx: Ctx, field: str, *, levels: tuple[int, ...] = ()) -> Plan:
+    key = "invalid_franchise" if levels else "contradictory_used"
+    citations = []
+    if levels:
+        # fact-F1, KVV Art. 93 and 103: the legal levels can differ from a particular insurer's offer.
+        level_text = ", ".join(map(str, levels))
+        sentence = _t(texts.CLARIFY, key, ctx.lang, levels=level_text)
+        card = ctx.sources.support((texts._FR,), ctx.lang, [str(n) for n in levels if n])
+        if card:
+            citations.append(card)
+        else:
+            sentence = _t(texts.CLARIFY, "ask_franchise", ctx.lang)
+    else:
+        question = "ask_used" if field == "franchise_used" else "ask_copay_used"
+        sentence = _t(texts.CLARIFY, key, ctx.lang) + " " + _t(texts.CLARIFY, question, ctx.lang)
+    return Plan("clarify", _sents(sentence, source_ids=tuple(c.id for c in citations), kind=f"clarify.{key}"),
+                cards=[_sources_card(citations)] if citations else [], allowed={str(n) for n in levels},
+                clarify=(field,), open_question=(field,), figures=f, route=f"clarify.{key}", substantive=False)
+
+
 def _example(st: State, ctx: Ctx, detail: str) -> Plan:
     f = Figures(bill=1000.0, franchise=300.0, example=True)
     args, _, _ = _calc_inputs(f, State())
-    assert args is not None
     p = _calculate(args, f, st, ctx, detail, False, False, "example")
     p.figures = None  # an example never becomes the caller's own figures
     return p
@@ -594,15 +616,20 @@ def _route(r: Reading, st: State, ctx: Ctx, detail: str) -> Plan:
         if f.bill is None and f.franchise_all_used and r.topics:
             return _explain(r, st, ctx, detail)  # "franchise reached, do I still pay?" is a rule question
         args, missing, used_profile = _calc_inputs(f, st)
+        levels = calc.CHILD_FRANCHISES if args["child"] else calc.ADULT_FRANCHISES
+        if f.franchise is not None and f.franchise not in levels:
+            return _correct_figure(f, ctx, "franchise", levels=levels)
         redo = False
-        if args is not None and missing == ["franchise_used"]:
+        if missing == ["franchise_used"]:
             # we asked already, or the caller says they don't know: calculate with the assumption said aloud
             if st.asked_used >= 1 or r.unsure_used or ctx.ask_used == "assume":
                 missing, redo = [], True
         if missing:
             return _clarify(f, missing, st, ctx, r)
-        assert args is not None
-        return _calculate(args, f, st, ctx, detail, used_profile, redo, "calculate")
+        try:
+            return _calculate(args, f, st, ctx, detail, used_profile, redo, "calculate")
+        except calc.UsedAmountError as e:
+            return _correct_figure(f, ctx, e.field)
 
     # explain
     return _explain(r, st, ctx, detail)
