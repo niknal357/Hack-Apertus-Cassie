@@ -89,7 +89,7 @@ A new utterance, a tap or talking over the assistant cancels the running turn at
 | `calculate` | A bill amount and a franchise were named | Calculation in code, bar chart, spoken in finished sentences without the large model |
 | `clarify` | An amount is missing or the question is unclear | Exactly one short question back |
 | `compare` | "From which costs is which franchise worth it?" | Comparison in code, line chart, spoken in finished sentences without the large model |
-| `recommendation` | "Which franchise should I take?" | No personal recommendation: neutral factors, the comparison chart, a next step |
+| `recommendation` | "Which franchise should I take?" | No personal recommendation: neutral factors in fixed sentences, the comparison chart, a next step. Asked again: the comparison |
 | `handover` | Personal data, an individual case, out of scope | Points to myCSS or CSS customer service |
 
 The router is a small model, so code corrects it where it matters:
@@ -97,7 +97,8 @@ The router is a small model, so code corrects it where it matters:
 - `smalltalk` becomes `answer` when the utterance is longer than 8 words, mentions the topic or asks to see something. Otherwise the customer would hear "let me think" and then nothing.
 - A question that compares franchise levels by cost is routed to `compare` by a pattern match even if the model said `answer`. A short "show me" right after a comparison shows the chart again.
 - `calculate` without a bill amount and a franchise becomes `clarify`. `clarify` becomes `calculate` when both amounts were said, unless the customer does not know how much of the franchise is still open.
-- Emergencies, changing the franchise and cost sharing in a pregnancy never reach the router: `replies.py` answers them with fixed sentences.
+- Emergencies, changing the franchise and cost sharing in a pregnancy never reach the router: they get fixed sentences from `replies.py`.
+- A franchise that does not exist ("3,5 Franken" from speech recognition) is asked about, never calculated with.
 - The utterance is wrapped as "Route this customer utterance …". Without that the small model sometimes continued the conversation and returned no JSON.
 
 ## Calculations
@@ -143,7 +144,7 @@ The persona prompt carries the rules for the answer (only facts from the sources
 | --- | --- |
 | An amount used in a calculation must have been said by the customer in this conversation; anything else the router "found" is dropped | `deep_layer`, `spoken_numbers` |
 | Arithmetic is never left to a model, and neither is speaking the result | `calculate`, `compare_franchises`, `calc_speech.py` |
-| An emergency gets 144 (or 143 in a crisis) first and no talk about costs | `run_turn`, `replies.emergency` |
+| An emergency gets 144 (or 143 in a crisis) first and no talk about costs. The small model checks every turn, the large one confirms, keywords are the safety net | `Session.alarm`, `replies.emergency` |
 | What is still possible for changing the franchise comes from today's date | `replies.change_reply`, `replies.deadlines` |
 | Figures in pictures must exist in the knowledge base | `_amount`, `visual_cards` |
 | The instant phrase may not state facts or numbers, promise a lookup, ask for personal data, or run long; otherwise a fixed phrase is said instead | `fast_layer`, `RISKY_ACK`, `THINKING` |

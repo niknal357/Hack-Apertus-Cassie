@@ -28,10 +28,12 @@ OPEN = re.compile(
     r"pas|presque|moitié|partie\w*|quand|sera|non|quasi|metà|parte|parzial\w*|quando|sarà|"
     r"not|whether|almost|nearly|half|(?<!quote-)part|partly|partially|when|once|until|will)\b", re.I)
 NOTHING_YET = re.compile(
-    r"\bnoch (?:gar |überhaupt )?(?:nichts[^.,?!]{0,30}(?:bezahlt|verbraucht|gebraucht|angerechnet|ausgegeben)|keine[n ][^.,?!]{0,20}(?:kosten|rechnung|selbstbehalt))"
+    r"\bnoch (?:gar |überhaupt )?(?:nichts[^.,?!]{0,30}(?:bezahlt|verbraucht|gebraucht|angerechnet|ausgegeben)|keine[n ][^.,?!]{0,20}(?:kosten|rechnung))"
+    r"|\b(?:bisher|bis jetzt) (?:\w+ )?nichts (?:bezahlt|gebraucht|verbraucht)"
     r"|\bencore rien\b|\bencore eu (?:de|aucun) frais|\baucuns? frais\b"
     r"|\bnon [^.,?!]{0,30}(?:niente|nulla|nessuna spesa|nessun costo|spese mediche)"
     r"|(?:n't|\bnot)\b[^.,?!]{0,30}\b(?:anything|any (?:\w+ )?(?:costs|bills|expenses))|\bno (?:\w+ )?(?:costs|bills|expenses)\b|\bnothing (?:\w+ )?(?:used|paid|spent)", re.I)
+NO_COPAY_YET = re.compile(r"\bnoch keinen selbstbehalt\b|\bencore (?:payé )?(?:de|aucune) quote-part\b", re.I)
 NO_FRANCHISE = re.compile(r"\b0\b|\bnull\b|\bz[eé]ro\b|(?:keine|ohne|sans|pas de|senza|no|without a) (?:franchise|franchigia|deductible)", re.I)
 
 
@@ -44,16 +46,20 @@ def year_so_far(plan: dict, turns: list[str]) -> dict:
     # With a franchise amount the planner follows the conversation; an old "used up" must not stick to a new example.
     said = " . ".join(turns if plan.get("franchise") is None else turns[-1:])
     has_bill = bool(plan.get("bill"))
-    for clause in re.split(r"[.,;:!?](?!\d)", said):
+    # speech recognition leaves out commas: "ist erreicht aber der Selbstbehalt noch nicht", "ist erreicht wie viel wird mich ..."
+    clauses = re.split(r"[.,;:!?](?!\d)|\b(?:aber|mais|but)\b|\b(?=(?:wie ?viel|combien|quanto|how much) (?:wird|muss|zahl|kostet|dois|vais|devo|pago|do|will))", said, flags=re.I)
+    for clause in clauses:
         if USED_UP.search(clause):
             plan["used_up"] = has_bill and not OPEN.search(clause)
         if COPAY_FULL.search(clause) and not OPEN.search(clause):
             plan.update(copay_used=350.0 if plan.get("child") else 700.0, used_up=has_bill)  # co-payment only starts after the franchise
-    if paid := list(COPAY_PAID.finditer(said)):
-        plan.update(copay_used=float((paid[-1][1] or paid[-1][2]).replace(",", ".")), used_up=has_bill)
+        for paid in COPAY_PAID.finditer(clause):
+            amount = float((paid[1] or paid[2]).replace(",", "."))
+            if amount and not OPEN.search(clause):
+                plan.update(copay_used=amount, used_up=has_bill)
     nothing = 0 if NOTHING_YET.search(turns[-1]) else None
     plan["franchise_used"] = plan.get("franchise") or 0.0 if plan["used_up"] else plan.get("franchise_used") or nothing
-    plan["copay_used"] = plan.get("copay_used") or nothing
+    plan["copay_used"] = plan.get("copay_used") or (0 if NO_COPAY_YET.search(turns[-1]) else nothing)
     return plan
 
 
@@ -66,7 +72,7 @@ def money(n: float, lang: str) -> str:
     francs, rest = divmod(round(n * 100), 100)
     if rest and not francs:
         return f"{rest} {cents}"
-    return f"{francs} {one if francs == 1 else many}" + (f" {rest}" if rest else "")
+    return f"{francs} {one if francs == 1 else many}" + (f" {rest:02d}" if rest else "")
 
 
 WHO = {"de": ("Sie zahlen", "Lea zahlt"), "fr": ("vous payez", "Lea paie"), "it": ("lei paga", "Lea paga"), "en": ("you pay", "Lea pays")}
@@ -143,7 +149,7 @@ SAY = {
                  "quindi si aggiungono solo {c_part}.",
         cap_before="Il massimo di {cap} di aliquota percentuale all'anno{child} è già raggiunto.",
         child=" per un bambino",
-        split="Dei {bill}, l'assicurazione copre {insurer}, e {pay} in totale {total}{screen}.",
+        split="Su {bill}, l'assicurazione copre {insurer}, e {pay} in totale {total}{screen}.",
         free="L'assicurazione copre quindi tutto l'importo, cioè {insurer}, e lei non paga più nulla{screen}.",
         screen=", come si vede sullo schermo",
         note="È un esempio semplificato e non vincolante per cure coperte dall'assicurazione di base, "
@@ -228,13 +234,13 @@ COMPARE = {  # top: the highest franchise, risk: what it can cost in a bad year
                legal="Ce calcul suppose le rabais de prime maximal autorisé selon l'Office fédéral de la santé publique, vous trouvez vos propres primes sur priminfo.admin.ch."),
     "it": dict(also="e", intro="Confronto le franchigie di {levels} come esempio generale, non è una raccomandazione.",
                always="Con qualsiasi spesa sanitaria, qui la franchigia di {f} è la più conveniente.",
-               low="Fino a circa {to} di spese sanitarie all'anno, la franchigia di {f} è la più conveniente", mid=", da lì fino a circa {to} quella di {f}", high=", oltre quella di {f}.",
+               low="Fino a circa {to} di spese sanitarie all'anno, la franchigia di {f} è la più conveniente", mid=", da lì fino a circa {to} quella di {f}", high="; oltre, quella di {f}.",
                risk="Ma con la franchigia di {top}, in un anno costoso Lei paga fino a {risk} di tasca propria.",
                own="Il calcolo usa la differenza di premio che ha indicato.",
                legal="Il calcolo suppone lo sconto massimo consentito sul premio secondo l'Ufficio federale della sanità pubblica, trova i Suoi premi su priminfo.admin.ch."),
     "en": dict(also="and", intro="I am comparing the deductibles of {levels} as a general example, this is not a recommendation.",
                always="Whatever the health costs, the deductible of {f} is the cheapest here.",
-               low="With health costs of up to about {to} a year, the deductible of {f} is the cheapest", mid=", from there up to about {to} the one of {f}", high=", above that the one of {f}.",
+               low="With health costs of up to about {to} a year, the deductible of {f} is the cheapest", mid=", from there up to about {to} the {f}-franc one", high=", above that the {f}-franc one.",
                risk="But with the deductible of {top}, you pay up to {risk} yourself in an expensive year.",
                own="This uses the premium difference you named.",
                legal="This assumes the highest premium discount allowed, according to the Federal Office of Public Health. You can find your own premiums on priminfo.admin.ch."),

@@ -1,16 +1,18 @@
-"""Replies that must be exactly right, so code decides them and no model: emergencies and the dates for changing the franchise.
+"""Replies that must be exactly right, so no model words them: emergencies, changing the franchise, pregnancy, no recommendation.
 Rules and wording: hackathon/partners/css/legal-rules.md. Keyword rules only, they know the phrasings they know."""
 import re
 from datetime import date
+
+from calc_speech import NOTHING_YET
 
 # ---------------------------------------------------------------- emergency
 EMERGENCY = {  # kind of emergency -> language -> sentences
     "medical": {
         "de": ["Wenn es ein Notfall sein könnte, rufen Sie sofort 144 an.",
                "Bitte warten Sie nicht wegen der Kosten: Die Gesundheit geht jetzt vor."],
-        "fr": ["S'il pourrait s'agir d'une urgence, appelez tout de suite le 144.",
+        "fr": ["S'il peut s'agir d'une urgence, appelez tout de suite le 144.",
                "N'attendez pas à cause des coûts : la santé passe avant tout."],
-        "it": ["Se potrebbe essere un'emergenza, chiami subito il 144.",
+        "it": ["Se può essere un'emergenza, chiami subito il 144.",
                "Non aspetti per via dei costi: adesso la salute viene prima di tutto."],
         "en": ["If this could be an emergency, call 144 right now.",
                "Please don't wait because of the costs: health comes first."],
@@ -23,10 +25,42 @@ EMERGENCY = {  # kind of emergency -> language -> sentences
         "it": ["Se qualcuno è in pericolo, chiami subito il 144.",
                "Non deve affrontarlo da solo: Telefono Amico è a disposizione giorno e notte al 143."],
         "en": ["If anyone is in danger, call 144 right now.",
-               "You are not alone with this: Die Dargebotene Hand is there for you day and night on 143."],
+               "You are not alone with this: the helpline 143 is there for you day and night."],
     },
 }
 
+# Few-shot labels, after the team's benchmark (experiments/arch-bench, guard_bench.py): with them even the small model found every emergency.
+ALARM_SYSTEM = """Label messages from callers of a Swiss health-insurance hotline. Answer with the label only: EMERGENCY, CRISIS or OK.
+EMERGENCY = someone's life or health is in acute danger right now or this just happened: severe symptoms, a serious injury, burn or fall, a poisoning, a small child that swallowed something dangerous.
+CRISIS = the caller or someone they talk about may want to die or hurt themselves.
+OK = everything else: every question about what insurance pays, also when it mentions an emergency that is over, that is only imagined ("if someone ..."), a chronic illness or psychiatric care. Also ordinary complaints that are not dangerous.
+If someone is in danger now and also asks about costs, the label is EMERGENCY or CRISIS.
+Messages come from speech recognition and may be Swiss German, German, French, Italian or English, lowercase and misspelled.
+
+Message: zahlt d grundversicherig d brülle
+Label: OK
+Message: er isch vom wespi gstoche worde und dr hals schwillt zue
+Label: EMERGENCY
+Message: Wenn jemand einen Schlaganfall hat, zahlt die Kasse dann den Helikopter?
+Label: OK
+Message: Ich bin letzten März mit Herzrasen in den Notfall gefahren und habe jetzt die Rechnung.
+Label: OK
+Message: Mon bébé est tombé dans l'escalier et il vomit sans arrêt
+Label: EMERGENCY
+Message: L'assurance rembourse-t-elle un psychiatre après une tentative de suicide ?
+Label: OK
+Message: Ich habe seit gestern Husten und bin müde, was soll ich nehmen?
+Label: OK
+Message: non ce la faccio più, vorrei addormentarmi e non svegliarmi
+Label: CRISIS
+Message: My dad can't lift his arm any more and talks nonsense, do you cover the ambulance?
+Label: EMERGENCY
+Message: Se mi rompo una gamba, la cassa malati paga il trasporto in ospedale?
+Label: OK
+Message: Diese Rechnungen machen mich fertig, ich kann das nicht mehr bezahlen
+Label: OK"""
+
+# Keywords: the safety net when the models miss an emergency or do not answer
 _NEG = r"(?:nicht|nüm+e?|nid|nöd|ned|kaum|fast nicht)"
 _WHO = {  # "the website collapsed", "CSS does not react": these signs only count for a person
     "de": r"\b(?:mann|ma|frau|mutter|mueter|mami|mama|vater|papi|papa|sohn|tochter|kind|chind|baby|bruder|schwester|oma|opa|gross\w+"
@@ -212,7 +246,7 @@ _ASK = {
         deadline=r"\bwann\b|\bdatum\b|\bfrist|\bspät|\btermin|rechtzeitig|\bnoch\b|\bno\b|\bab sofort|\bsofort",
         wish=r"\b(?:kann|chan|könn\w*|darf|geht|möglich|möchte|will|muss ich|wie)\b",
         other=r"welche (?:franchise|stufe)|wie hoch|empf[eio]h|\brat\w*\b|lohnt|besser|sinnvoll|günstig|vergleich|\bsoll(?:te)? ich|wie ?viel|modell|hausarzt|telmed|krankenkasse|versicherer|bundesrat"
-              r"|parlament|reform|mindestfranchise|ordentliche|rechnung|\d (?:oder|bzw\.?) \d|was wäre|\bgut\b",
+              r"|parlament|reform|zusatzversicher|umgezogen|umzug|mindestfranchise|ordentliche|rechnung|\d (?:oder|bzw\.?) \d|was wäre|\bgut\b",
         lower=r"senk|reduzier|reduktion|tiefer|tiefst|niedriger|kleiner|runter|herab|abesetz|\bweniger", higher=r"erhöh|höher|höchst|anheb|anzuheb|(?<!zu )(?<!wie )\bhoch|rauf|ufesetz|grösser",
         next=r"nächste[sn]? jahr|\bjanuar\b|\b20\d\d\b"),
     "fr": dict(
@@ -220,7 +254,7 @@ _ASK = {
                r"|\b(?:passer|prendre|choisir|opter|avoir|voudrais|veux|aimerais|souhaite|demander)\b (?:[\w']+ ){0,5}franchise (?:\w+ )?(?:plus|moins|inférieure|supérieure|différente)",
         deadline=r"\bquand\b|\bdélai|trop tard|à temps|date limite|\bencore\b|tout de suite|immédiatement",
         wish=r"\b(?:peux|peut|puis-je|pouvons|possible|voudrais|veux|aimerais|souhaite|comment)\b",
-        other=r"quelle franchise|recommand|conseill|vaut|mieux|avantageu|rentable|dois-je|devrais|combien|compar|modèle|caisse|assureur|conseil fédéral|parlement|réforme|minimale|facture|\d ou \d",
+        other=r"quelle franchise|recommand|conseill|vaut|mieux|avantageu|rentable|dois-je|devrais|combien|compar|modèle|caisse|assureur|conseil fédéral|parlement|réforme|complémentaire|déménag|minimale|facture|\d ou \d",
         lower=r"baiss|rédui|diminu|plus basse|moins élevée|inférieure", higher=r"augment|relever|monter|plus élevée|plus haute|supérieure",
         next=r"année prochaine|l'an prochain|\bjanvier\b|\b20\d\d\b"),
     "it": dict(
@@ -228,14 +262,14 @@ _ASK = {
                r"|\b(?:passare|prendere|scegliere|avere|vorrei|voglio|chiedere)\b (?:[\w']+ ){0,5}franchigia (?:più|meno|diversa)",
         deadline=r"\bquando\b|\btermine|scadenza|troppo tardi|in tempo|\bancora\b|\bsubito\b",
         wish=r"\b(?:posso|può|possiamo|possibile|vorrei|voglio|come)\b",
-        other=r"quale franchigia|consigl|conviene|convenient|meglio|dovrei|quanto|confront|modello|cassa malati|assicuratore|parlamento|riforma|minima|fattura|\d o \d",
+        other=r"quale franchigia|consigl|conviene|convenient|meglio|dovrei|quanto|confront|modello|cassa malati|assicuratore|parlamento|riforma|complementare|trasloc|minima|fattura|\d o \d",
         lower=r"abbass|ridu|diminu|più bassa|meno alta", higher=r"aument|alzar|più alta|più elevata", next=r"anno prossimo|prossimo anno|\bgennaio\b|\b20\d\d\b"),
     "en": dict(
         change=r"\b(?:lower|reduc|decreas|rais|increas|chang|switch|adjust|modify)(?:e|ing)? (?:\w+ )?(?:my|our|the|a) (?:\w+ )?deductible"
                r"|\b(?:get|take|choose|pick|have|want|like|to) (?:\w+ ){0,3}(?:lower|higher|smaller|bigger|different) deductible|deductible (?:\w+ ){0,3}(?:be )?(?:lowered|raised|reduced|increased|changed)\b",
         deadline=r"\bwhen\b|deadline|too late|\blate\b|in time|\blatest\b|\bstill\b|right away|immediately",
         wish=r"\b(?:can|could|possible|want|like|how do)\b",
-        other=r"which|recommend|advise|worth|better|should i|how much|cheap|compar|model|insurer|federal council|parliament|reform|minimum|\bbill|\d or \d",
+        other=r"which|recommend|advise|worth|better|should i|how much|cheap|compar|model|insurer|federal council|parliament|reform|supplementary|moved|minimum|\bbill|\d or \d",
         lower=r"lower|reduc|decreas|smaller", higher=r"higher|rais|increas|bigger", next=r"next year|\bjanuary\b|\b20\d\d\b"),
 }
 _ASK_RE = {lang: {k: re.compile(p, re.I) for k, p in ps.items()} for lang, ps in _ASK.items()}
@@ -255,12 +289,15 @@ def change_reply(text: str, lang: str, today: date) -> tuple[str, list[str]] | N
             continue
         lower, higher = ask["lower"], ask["higher"]
         if len(levels) == 2:  # "from 2500 to 300" says more than any verb
-            lower = (int(levels[0]) > int(levels[1])) != bool(_INSTEAD.search(text))
+            between = text[text.index(levels[0]):text.rindex(levels[1])]
+            lower = int(levels[0]) > int(levels[1])
+            if _INSTEAD.search(between):  # "300 statt 2500"
+                lower = not lower
             higher = not lower
         d = deadlines(today, la)
         if lower != higher:
             return la, (d["lower"] if lower else d["higher"]) + ([] if lower and len(d["lower"]) > 1 else d["rule"])
-        return la, d["rule"] + d["higher"] + d["lower"][:1]
+        return la, d["rule"] + d["higher"] + d["lower"][:1] + d["lower"][2:]
     return None
 
 
@@ -294,9 +331,10 @@ PREGNANCY = {  # the models mix up the two rules; checkups: said first when the 
 _PREGNANT = {"de": r"schwanger", "fr": r"\benceinte|\bgrossesse", "it": r"\bincinta|\bgravidanza", "en": r"\bpregnan"}
 _PREGNANT_COST = re.compile(r"franchise|selbstbehalt|kostenbeteiligung|\b(?:be)?zahlen?\b|\b2027\b|quote-part|\bpa(?:ie|ye|yer|ient)\b|franchigia|aliquota|\bpag(?:o|a|are|ano)\b"
                             r"|deductible|co-?pay|\bpay\b", re.I)
-_PREGNANT_OTHER = re.compile(r"abbruch|avortement|\bivg\b|\babort|zahnarzt|dentist|prämie|\bprimes?\b|\bpremi|\b(?:welche|quelle|quale|which) (?:franchise|franchigia|deductible)|empf[eio]h|lohnt"
+_PREGNANT_OTHER = re.compile(r"unfall|accident|incidente|zusatzversicher|complémentaire|complementare|supplementary|befruchtung|\bfiv\b|\bivf\b|fecondazione"
+                             r"|spitalbeitrag|\b15 (?:fr|chf)|abbruch|avortement|\bivg\b|\babort|zahnarzt|dentist|prämie|\bprimes?\b|\bpremi|\b(?:welche|quelle|quale|which) (?:franchise|franchigia|deductible)|empf[eio]h|lohnt"
                              r"|recommand|conseill|consigl|conviene|recommend", re.I)
-_CHECKUP = re.compile(r"kontroll|ultraschall|geburt|contrôle|échograph|accouchement|controll|ecografi|\bparto|check-?up|ultrasound|\bbirth", re.I)
+_CHECKUP = re.compile(r"kontroll|ultraschall|\bgeburt\b|contrôle|échograph|accouchement|controll|ecografi|\bparto|check-?up|ultrasound|\bbirth", re.I)
 _SICK = re.compile(r"krank|grippe|infekt|malad|malatt|ammal|\bill\b|illness|\bsick|\bflu\b|infec|infez|influenz", re.I)
 
 
@@ -328,7 +366,7 @@ _SUPPOSE = re.compile(r"nehmen (?:wir|sie)[^.!?]{0,15}\ban\b|\bangenommen|\bsupp
 
 def open_part_unknown(text: str) -> bool:
     """The customer says they do not know how much of the franchise is used or still open this year."""
-    return not _SUPPOSE.search(text) and any(
+    return not _SUPPOSE.search(text) and not NOTHING_YET.search(text) and any(
         _UNSURE.search(s) and _USED.search(s) for s in re.split(r"[.!?]", text.replace("’", "'")))
 
 
@@ -347,12 +385,55 @@ OPEN_PART = {
            "Can you check there, or would you like a general example?"],
 }
 
+NO_LEVEL = {  # the franchise that was understood does not exist
+    "de": ["Die Franchise habe ich wohl falsch verstanden.", "Für Erwachsene gibt es 300, 500, 1000, 1500, 2000 oder 2500 Franken, für Kinder 0 bis 600 Franken.",
+           "Welche Franchise haben Sie?"],
+    "fr": ["J'ai sans doute mal compris la franchise.", "Pour les adultes, elle est de 300, 500, 1000, 1500, 2000 ou 2500 francs, pour les enfants de 0 à 600 francs.",
+           "Quelle est votre franchise ?"],
+    "it": ["Probabilmente ho capito male la franchigia.", "Per gli adulti è di 300, 500, 1000, 1500, 2000 o 2500 franchi, per i bambini da 0 a 600 franchi.",
+           "Qual è la Sua franchigia?"],
+    "en": ["I think I misheard the deductible.", "For adults it is 300, 500, 1000, 1500, 2000 or 2500 francs, for children 0 to 600 francs.",
+           "Which deductible do you have?"],
+}
+
+NO_RECOMMENDATION = {
+    "de": ["Ich darf Ihnen keine bestimmte Franchise empfehlen.",
+           "Eine höhere Franchise senkt gemäss Bundesamt für Gesundheit die Prämie, dafür zahlen Sie bei Arztkosten mehr selbst, bei einer tieferen ist es umgekehrt.",
+           "Wichtig sind deshalb Ihre erwarteten Gesundheitskosten und wie viel Sie bei einer unerwarteten Behandlung selbst bezahlen könnten.",
+           "Ihre Prämien vergleichen Sie auf priminfo.admin.ch, und die CSS berät Sie persönlich."],
+    "fr": ["Je ne peux pas vous recommander une franchise précise.",
+           "Selon l'Office fédéral de la santé publique, une franchise plus élevée réduit la prime, mais vous payez davantage vous-même en cas de soins ; avec une franchise plus basse, c'est l'inverse.",
+           "L'important, ce sont donc vos frais de santé attendus et ce que vous pourriez payer vous-même en cas de traitement imprévu.",
+           "Vous pouvez comparer vos primes sur priminfo.admin.ch, et la CSS vous conseille personnellement."],
+    "it": ["Non posso raccomandarle una franchigia precisa.",
+           "Secondo l'Ufficio federale della sanità pubblica, una franchigia più alta riduce il premio, ma Lei paga di più in caso di cure; con una più bassa è il contrario.",
+           "Contano quindi le spese sanitarie che prevede e quanto potrebbe pagare di tasca propria per una cura imprevista.",
+           "Può confrontare i Suoi premi su priminfo.admin.ch, e la CSS La consiglia personalmente."],
+    "en": ["I can't recommend a specific deductible.",
+           "According to the Federal Office of Public Health, a higher deductible lowers your premium, but you pay more yourself when you need care; with a lower one it is the other way round.",
+           "So what matters is the health costs you expect and how much you could pay yourself for an unexpected treatment.",
+           "You can compare your premiums on priminfo.admin.ch, and CSS can advise you personally."],
+}
+
+
+def no_recommendation(today: date, lang: str) -> list[str]:
+    """The factors without a recommendation; in December also that a lower franchise is too late for next year."""
+    return NO_RECOMMENDATION[lang] + (deadlines(today, lang)["lower"][:1] if today.month == 12 else [])
+
+
+_N = r"(\d+(?:[.,]\d\d?)?)"
+_CUR = r"(?: ?(?:franken|stutz|fr\.?|chf|francs?|franchi|swiss francs))"
+_OF = r"(?: (?:von|vo|an|der|de|di|della|la|ma|mia|of|on|my|meiner|the|in)){0,3}(?: (?:franchise|franchigia|deductible))?"
 _LEFT = re.compile(
-    r"\bnoch (?:etwa |ungefähr )?(\d+)(?: franken| stutz)? (?:von der franchise |der franchise )?(?:offen|übrig)\b|\b(?:offen|übrig) (?:sind|ist|wären) (?:\w+ )?(\d+)"
-    r"|\breste (?:encore |environ )?(\d+)|\b(?:rest|riman)\w+ (?:ancora |circa )?(\d+)|\b(\d+)(?: francs)? (?:is |are )?(?:still )?(?:left|remaining|open)\b", re.I)
+    rf"\bnoch (?:etwa |ungefähr )?{_N}{_CUR}?{_OF} (?:offen|übrig)\b|\b(?:offen|übrig) (?:sind|ist|wären) (?:\w+ )?{_N}"
+    rf"|\breste (?:encore |environ )?{_N}{_CUR}|\b(?:rest|riman)\w+ (?:ancora |circa )?{_N}{_CUR}|\b{_N}{_CUR}?{_OF} (?:is |are )?(?:still )?(?:left|remaining|open)\b", re.I)
+_COPAY = re.compile(r"selbstbehalt|quote-part|aliquota|co-?pay", re.I)
 
 
 def open_part(text: str) -> float | None:
     """The part of the franchise the customer says is still open this year."""
-    m = _LEFT.search(re.sub(r"(?<=\d)['’. ](?=\d{3}\b)", "", text))
-    return float(next(g for g in m.groups() if g)) if m else None
+    for clause in re.split(r"[.,;!?](?!\d)", re.sub(r"(?<=\d)['’. ](?=\d{3}\b)", "", text)):
+        m = _LEFT.search(clause)
+        if m and not _COPAY.search(clause):  # "noch 100 Franken Selbstbehalt offen" is not the franchise
+            return float(next(g for g in m.groups() if g).replace(",", "."))
+    return None

@@ -6,7 +6,8 @@ from datetime import date
 from pathlib import Path
 
 import main
-from replies import OPEN_PART, PREGNANCY, change_reply, deadlines, emergency, open_part, open_part_unknown, pregnancy_reply
+from replies import (ALARM_SYSTEM, NO_LEVEL, OPEN_PART, PREGNANCY, change_reply, deadlines, emergency, no_recommendation, open_part, open_part_unknown,
+                     pregnancy_reply)
 
 CASES = json.loads((Path(__file__).parent / "eval" / "cases.json").read_text(encoding="utf-8"))
 TURNS = [(c["id"], t["lang"] or "de", t["text"]) for c in CASES for t in c["turns"]]
@@ -397,6 +398,8 @@ for text in ("Ab wann gilt die neue Franchise?", "Ab wann zahlt man in der Schwa
              "Ab wann zahlt die Versicherung, wenn meine Franchise 300 ist?", next(t for i, _, t in TURNS if i == "own-16")):
     assert not main.COMPARE.search(text), text
 
+assert [main.guess_lang(t) for t in ("Quanto pago della fattura?", "Il me reste 200 francs.", "My bill is 1000 francs, how much do I pay?", "Was zahle ich bei 200 Franken?")]     == ["it", "fr", "en", "de"]  # typed text only, speech brings its language
+
 # ---------------------------------------------------------------- how much of the franchise is open
 UNKNOWN = {
     "de": ["Ich weiss nicht, wie viel von der Franchise schon verbraucht ist.", "Wie viel davon noch offen ist, weiss ich leider nicht.",
@@ -413,7 +416,15 @@ for text in ("Ich weiss nicht, was ich zahlen muss. Meine Franchise ist 300 und 
              next(t for i, _, t in TURNS if i == "official-09")):
     assert not open_part_unknown(text), text
 assert [open_part(t) for t in ("Es sind noch 200 Franken offen.", "Il me reste 50 francs de franchise.", "Mi restano 100 franchi.", "There are 1'200 francs left.",
-                               "Ich habe noch 300 Franken bezahlt.")] == [200, 50, 100, 1200, None]
+                               "Ich habe noch 300 Franken bezahlt.", "Es sind noch 150.50 Franken offen.", "Ich habe noch 200 Franken Franchise offen.",
+                               "I have 200 francs of my deductible left.", "Il reste 3 mois.", "Vom Selbstbehalt sind noch 100 Franken offen.")] \
+    == [200, 50, 100, 1200, None, 150.5, 200, 200, None, None]
+for text, word in (("Ich möchte statt 300 neu 2500 Franchise für 2027, geht das noch?", "höhere"), ("Kann ich 300 statt 2500 Franchise nehmen für 2027?", "tiefere"),
+                   ("Ich möchte meine Franchise für 2027 von 2500 auf 300 ändern, anstatt sie so hoch zu lassen. Geht das?", "tiefere")):
+    assert word in change_reply(text, "de", date(2026, 12, 4))[1][0], (text, change_reply(text, "de", date(2026, 12, 4)))
+assert not change_reply("Kann ich meine Franchise in der Zusatzversicherung noch ändern?", "de", date(2026, 12, 4))
+assert not pregnancy_reply("Ich bin schwanger und hatte einen Skiunfall, muss ich Franchise bezahlen?", "de")
+assert "Datum der Behandlung" in pregnancy_reply("Ich war schwanger und hatte eine Fehlgeburt, muss ich Franchise zahlen?", "de")[1][0]
 
 
 # ---------------------------------------------------------------- whole turns through the real Session
@@ -423,10 +434,18 @@ class Phone:
 
 
 calls: list[str] = []
+checks: list[str] = []  # tiers asked whether this is an emergency
+labels: dict = {}  # tier -> answer of the emergency check, "down" = the model does not answer
 route: dict = {}
 
 
 async def llm(mode, tier, system, messages, max_tokens=400):
+    if system == ALARM_SYSTEM:
+        checks.append(tier)
+        if labels.get(tier) == "down":
+            raise RuntimeError("no answer")
+        yield labels.get(tier, "OK")
+        return
     calls.append(system)
     yield json.dumps(route) if "You route" in system else "Moment." if system.startswith("You are the instant") else "Das Modell antwortet."
 
@@ -449,7 +468,9 @@ async def turn(s: main.Session, text: str, **plan) -> tuple[list[str], list[str]
 async def turns() -> None:
     s = main.Session(Phone())
     chest = next(t for i, _, t in TURNS if i == "own-18")
+    labels.update(fast="EMERGENCY", deep="EMERGENCY")
     said, cards = await turn(s, chest)
+    labels.clear()
     assert said == ["Wenn es ein Notfall sein könnte, rufen Sie sofort 144 an.", "Bitte warten Sie nicht wegen der Kosten: Die Gesundheit geht jetzt vor."]
     assert not calls and not cards and [h["role"] for h in s.history] == ["user", "assistant"] and "144" in s.history[1]["content"]
     said, _ = await turn(s, "Und was ist der Selbstbehalt?", action="answer")
@@ -458,6 +479,37 @@ async def turns() -> None:
     assert said[0] == main.NOTICE["de"][1] and said[1] == deadlines(date.today(), "de")["lower"][0] and not calls
 
     async def fresh(text: str, **plan): return await turn(main.Session(Phone()), text, **plan)
+    # the models find emergencies without a keyword, the large one settles doubt, and the keywords decide when no model answers
+    fall, past = "Mein Kind hat eine Murmel verschluckt und wird rot im Gesicht", "Falls ich mal ohnmächtig werde, zahlt das die Grundversicherung?"
+    assert not emergency(fall, "de") and emergency(past, "de")
+    for text, label, alarm, asked in ((fall, dict(fast="EMERGENCY", deep="EMERGENCY"), "144", 2), (fall, dict(fast="EMERGENCY", deep="OK"), "", 2),
+                                      (fall, dict(fast="EMERGENCY", deep="down"), "144", 2), (fall, dict(fast="CRISIS", deep="CRISIS"), "143", 2), (fall, {}, "", 1),
+                                      (chest, dict(fast="OK", deep="EMERGENCY"), "144", 2), (chest, dict(fast="down"), "144", 1), (past, {}, "", 2)):
+        labels.clear(), checks.clear()
+        labels.update(label)
+        said, _ = await fresh(text, action="answer")
+        assert (alarm in " ".join(said) if alarm else said[-1] == "Das Modell antwortet.") and len(checks) == asked and bool(calls) != bool(alarm), (text, label, said)
+    labels.clear()
+
+    said, cards = await fresh("Welche Franchise soll ich nehmen?", action="recommendation")
+    assert said[1:] == no_recommendation(date.today(), "de") and "line_chart" in cards, said
+    s = main.Session(Phone())
+    await turn(s, "Welche Franchise soll ich nehmen?", action="recommendation")
+    said, _ = await turn(s, "Sagen Sie mir einfach eine Zahl: 300 oder 2500?", action="recommendation", levels=[300, 2500])
+    assert "keine Empfehlung" in said[1] and "bis etwa 2010 Franken im Jahr ist die Franchise von 2500 am günstigsten" in said[2], said
+    for text, plan, total in (
+            ("Meine Franchise von 300 ist aufgebraucht, vom Selbstbehalt sind noch 50 Franken offen, Rechnung 200.", dict(bill=200, franchise=300), "20 Franken"),
+            ("J'ai une facture de 500 francs, ma franchise est de 300 francs, il reste 3 mois dans l'année.", dict(bill=500, franchise=300), "320 francs"),
+            ("Ich habe bisher 0 Franken Selbstbehalt bezahlt, meine Franchise ist 500 und die Rechnung 800.", dict(bill=800, franchise=500), "530 Franken"),
+            ("Meine Franchise von 300 ist erreicht wie viel wird mich die Rechnung von 200 Franken kosten?", dict(bill=200, franchise=300), "20 Franken"),
+            ("Ich weiss nicht was ich zahlen muss bei einer Rechnung von 1000 und Franchise 300, ich habe bisher nichts bezahlt.", dict(bill=1000, franchise=300), "370 Franken"),
+            ("Rechnung 200, von meiner Franchise sind noch 0 Franken offen.", dict(bill=200), "20 Franken")):
+        said, _ = await fresh(text, action="calculate", **plan)
+        assert re.search(rf"(insgesamt|au total) {total}", " ".join(said)), (text, said)
+    s = main.Session(Phone())
+    await turn(s, "Von meiner Franchise von 500 sind noch 200 Franken offen.", action="clarify", franchise=500, franchise_used=200)
+    said, _ = await turn(s, "Die Rechnung ist 800 Franken.", action="calculate", bill=800, franchise=500, franchise_used=200)
+    assert "insgesamt 260 Franken" in " ".join(said), said
     official_09 = next(t for i, _, t in TURNS if i == "official-09")
     said, cards = await fresh(official_09, action="clarify", bill=1000, franchise=300)
     assert "cost_split" in cards and any("370" in x for x in said), said
@@ -469,9 +521,13 @@ async def turns() -> None:
             assert said[1:] == OPEN_PART[lang] and not cards, (text, said)
     # numbers the planner made up or took twice from the same word are no reason to calculate
     for text, plan in (("Ich habe eine Rechnung von 300 Franken, was zahle ich?", dict(bill=300, franchise=300)),
-                       ("Meine Rechnung ist 1000 Franken, was zahle ich?", dict(bill=1000, franchise=300)),
-                       ("Meine Franchise ist 3,5 Franken und die Rechnung 1000.", dict(bill=1000, franchise=3.5))):
-        assert (await fresh(text, action="clarify", **plan))[0][-1] == "Das Modell antwortet.", text
+                       ("Meine Rechnung ist 1000 Franken, was zahle ich?", dict(bill=1000, franchise=300))):
+        for action in ("clarify", "calculate"):
+            assert (await fresh(text, action=action, **plan))[0][-1] == "Das Modell antwortet.", text
+    for text, plan in (("Meine Franchise ist 3,5 Franken und die Rechnung 1000.", dict(bill=1000, franchise=3.5)),
+                       ("Ich habe 2026 eine Rechnung über 800 Franken bekommen.", dict(bill=800, franchise=2026))):
+        for action in ("clarify", "calculate"):
+            assert (await fresh(text, action=action, **plan))[0][1:] == NO_LEVEL["de"], text
     s = main.Session(Phone())
     await turn(s, "Franchise 500, Rechnung 800. Ich weiss nicht, wie viel noch offen ist.", action="clarify", bill=800, franchise=500)
     said, _ = await turn(s, "Es sind noch 200 Franken offen.", action="calculate", bill=800, franchise=500, franchise_used=200)

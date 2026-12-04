@@ -71,7 +71,9 @@ By default the backend runs the open Whisper model [`gcoli/whisper-large-v3-swis
 
 **Personal numbers:** `backend/privacy.py` removes AHV, insurance, phone and other long numbers and email addresses from the recognised text before any language model, the screen or the conversation history gets it. The assistant then says so in a fixed sentence and still answers the question. It works by rules, so names, birth dates and health details are **not** removed, and the audio itself still reaches the speech-to-text.
 
-**Fixed replies:** `backend/replies.py` recognises acute emergencies (144, or 143 in a crisis), questions about changing the franchise (what is still possible today, from the server's date) and about franchise and co-payment during a pregnancy. `backend/calc_speech.py` speaks the result of a calculation or a franchise comparison. These are finished sentences in German, French, Italian or English without the large model, because it got them wrong. The recognition works by keywords: wordings it does not know go to the model as before.
+**Emergencies:** before anything else, the small model checks every turn for an acute emergency and the large one confirms an alarm (`Session.alarm`). Then the assistant says 144 first, or 144 and 143 in a crisis, and nothing about costs. Keywords in `backend/replies.py` are the safety net when the models miss one or do not answer. This adds one short model call per turn.
+
+**Fixed replies:** `backend/replies.py` recognises questions about changing the franchise (what is still possible today, from the server's date) and about franchise and co-payment during a pregnancy, and it holds the reply to "Which franchise should I take?". `backend/calc_speech.py` speaks the result of a calculation or a franchise comparison. These are finished sentences in German, French, Italian or English without the large model, because it got them wrong. The recognition works by keywords: wordings it does not know go to the model as before.
 
 ## Configuration
 
