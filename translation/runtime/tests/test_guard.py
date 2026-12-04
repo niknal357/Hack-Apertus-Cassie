@@ -169,3 +169,5 @@ def test_kept_not_passes():
     assert not facts_match("Sie zahlen weder Franchise noch Selbstbehalt.", "Si zahled Franchise und Selbstbehalt.")
     assert facts_match("Sie zahlen weder Franchise noch Selbstbehalt.", "Si zahled weder Franchise no Selbstbehalt.")
     assert not facts_match("Sie zahlen 300 Franken.", "Si zahled weniger als 300 Franke.")
+    assert not facts_match("Ich nehme das nicht.", "I nime das.")
+    assert not facts_match("Sie zahlen weniger Prämie und weniger Selbstbehalt.", "Si zahled weniger Prämie und meh Selbstbehalt.")

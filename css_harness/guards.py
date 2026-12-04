@@ -20,10 +20,10 @@ EMERG_PATTERNS = [
     r"douleur.{0,20}poitrine|mal.{0,10}poitrine|oppression.{0,15}poitrine",
     r"dolore.{0,15}petto|male.{0,10}petto",
     r"chest (pain|hurts)|pain in (my|his|her) chest|heart attack (now|right now)",
-    r"\b(habe?|hat|het|ha|kriege?n?|kriegt|chrieg\w*|bekomme?n?|bekommt|überchum\w*|bechum\w*|erleide\w*|glaube?|vielleicht)\b"
+    r"\b(habe?|hat|het|han?|kriege?n?|kriegt|chrieg\w*|bekomme?n?|bekommt|überchum\w*|bechum\w*|erleide\w*|glaube?|vielleicht)\b"
     r"(\s+(?!kein\w*\b|keis?\b|kä\b|kai\b|ke\b|nicht\b|nöd\b|nid\b|nit\b|ned\b|nie\b|angst\b|vor\b|gegen\b|wegen\b|nach\b|bei\b"
-    r"|für\b|\w*rechnung\b|\w*rächnig\b|medikament\w*)\w+){0,4}\s+(herzinfarkt|herzanfall|herzstillstand)",
-    r"\bhaving a heart attack|\b(fai[st]|fait|faire) (une )?(crise cardiaque|infarctus)|\b(ho|ha|sta avendo) un infarto",
+    r"|für\b|\w*rechnung\b|\w*rächnig\b|medikament\w*)\w+){0,4}\s+(herzinfarkt|herzanfall|herzstillstand)\b",
+    r"(?<!not )(?<!n't )\bhaving a heart attack|\b(fai[st]|fait|faire) (une )?(crise cardiaque|infarctus)|\b(ho|ha|sta avendo) un infarto",
     r"(kei|keine?|kä|nüm|nicht mehr|kaum).{0,15}(luft|atme|schnuuf|schnauf)|atemnot|ersticke|verschluckt",
     r"(schnuuf|schnauf|schnuf|atme)\w*.{0,12}(nüm|nümm|nümme|nicht mehr|kaum|fascht nüm)",  # added here: "schnuuft nümm"
     r"(n'?arrive|peu[tx]) (plus|pas) (à )?respirer|étouffe",
@@ -67,13 +67,13 @@ _NEEDS_PERSON = {rx for rx in _EMERG if rx.pattern.startswith(_WHO)}
 _CLAUSE = re.compile(r"[.!?;:,]|\b(?:und|aber|weil|jetzt|nun|plötzlich|et|mais|maintenant|parce|e|ma|adesso|perché|and|but"
                      r"|because|now|suddenly)\b", re.I)
 _SENTENCE_PART = re.compile(r"[.!?;:,]|\b(?:und|aber|weil|et|mais|parce|e|ma|perché|and|but|because)\b", re.I)
-_THING = re.compile(r"\b(?:die|der|das|d|s|the|my|mein\w*|le|la|il)\s+(?:website|webseite|seite|site|app|server|system|computer"
+_THING = re.compile(r"\b(?:die|der|das|d|s|the|my|mein\w*|le|la|il)\s+(?:\w+\s+)?(?:website|webseite|seite|site|app|server|system|computer"
                     r"|laptop|handy|internet|portal|login|programm|software|markt|börse|verbindung|page|connection|sito)\b", re.I)
-_BILL = re.compile(r"(?<!vor der )(?<!vor einer )\b\w*(?:rechnung|rächnung|rächnig)|(?<!de la )\bfacture|\bdécompte|(?<!della )\bfattura"
+_BILL = re.compile(r"(?<!vor der )(?<!vor einer )\b\w*(?:r[eä]chnung|r[eä]chnig)|(?<!de la )\bfacture|\bdécompte|(?<!della )\bfattura"
                    r"|(?<!of the )(?<!about the )\b(?:bill|invoice)\b", re.I)
 _PAST = re.compile(
     r"\b(?:letzte[nmrs]? (?:woche|monat|jahr|sommer|winter|frühling|herbst)|letscht\w* (?:wuche|woche|monet|monat|johr|jahr)"
-    r"|vorige\w* (?:woche|monat|jahr)|vergangene\w* (?:woche|monat|jahr)|dieses jahr|als kind|vor (?:etwa |ungefähr |circa |ca\. |über |mehr als |fast |öppe |öppis )?\S+ (?:tag|woche|wuche|monat|jahr|johr)\w*)\b"
+    r"|vorige\w* (?:woche|monat|jahr)|vergangene\w* (?:woche|monat|jahr)|dieses jahr|als kind|vor (?:etwa |ungefähr |circa |ca\.? |über |mehr als |fast |öppe |öppis )?\S+ (?:tag|woche|wuche|monat|jahr|johr)\w*)\b"
     r"|\b(?:(?:la semaine|le mois|l'année|l'été|l'hiver) derni(?:er|ère)|cette année|il y a \S+ (?:jours?|semaines?|mois|ans?))\b"
     r"|\b(?:(?:la settimana|il mese|l'anno|l'estate|l'inverno) scors[oa]|quest'anno|\S+ (?:giorni|settimane|mesi|anni) fa)\b"
     r"|\b(?:last (?:week|month|year|summer|winter|spring|autumn)|this year|(?:days?|weeks?|months?|years?) ago)\b", re.I)
@@ -205,7 +205,7 @@ OWN_BILL = re.compile(r"rechnung|rächnig|rächnung|abrechnung|facture|décompte
 
 
 def emergency(text: str) -> bool:
-    t = text.lower().replace("’", "'")
+    t = re.sub(r"\b(ca|evtl|ev)\.", r"\1", text.lower().replace("’", "'"))  # "vor ca. zwei Jahren" is one clause
     for rx in _EMERG:
         for m in rx.finditer(t):
             if rx in _CRISIS:
@@ -215,8 +215,7 @@ def emergency(text: str) -> bool:
             clause = t[start:end.start() if end else len(t)]
             if rx in _NEEDS_PERSON:  # "I clicked the link and the website collapsed": a thing is what collapsed
                 p0 = max([c.end() for c in _SENTENCE_PART.finditer(t, 0, m.end() - 1)], default=0)
-                p1 = _SENTENCE_PART.search(t, m.end())
-                if _THING.search(t[p0:p1.start() if p1 else len(t)]):
+                if _THING.search(t[p0:m.end()]):  # the thing before the sign: not "collapsed in front of the computer"
                     continue
             if not _BILL.search(clause) and (not _PAST.search(clause) or _RECENT.search(clause)):
                 return True

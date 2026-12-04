@@ -62,10 +62,12 @@ _NEG = re.compile(
     r"\b(nicht|nichts|kei\w*|niemand\w*|ohne|weder|ned|nid|nit|nöd|nüd|nöt|net|nüt|nüüt|nyt|nünt|nint|nix|nüm\w*"
     r"|nöm\w*|nime|nimi|nimme|nimee|ke|kes|kene|kener|keni|kem|kä|käi\w*|käni\w*|kai|kain\w*|nie|nia|niemals|niemols"
     r"|niamols|niemer\w*|niamert\w*|ohni)\b", re.I)
-# Words that are also something else ("nime" = I take in BE, "weder" = again in AG): they may stand for a kept "not",
-# but never count as one that has to be kept or as an added one. "weder ... noch" is a sure one.
+# Words that are also something else ("nime", "nimme" = I take in BE, LU; "weder" = again in AG): such a word stands for a
+# kept "not" unless the source has the word it would otherwise translate ("nehme", "wieder"), and never counts as an
+# added one. "weder ... noch" is a sure one.
 _NEG_AMBIGUOUS = re.compile(r"\b(nime|nimi|nimme|nimee|weder)\b", re.I)
-_WEDER_NOCH = re.compile(r"\bweder\b[^.!?]*?\bno(?:ch)?\b", re.I)
+_OTHER_SENSE = re.compile(r"\b(n[ie]hm\w*|nimm\w*|wieder\w*)\b", re.I)
+_WEDER_NOCH = re.compile(r"\bweder\b[^.!?]*?\b(?:no(?:ch)?|nu)\b", re.I)
 _LESS = re.compile(r"\b(w[eäi]n[ie]ger\w*|minder)\b", re.I)  # the comparative: "weniger", "wäniger", "minder"
 
 
@@ -79,8 +81,9 @@ def facts_match(source: str, output: str) -> bool:
     """`numbers_match`, no "not" lost or added, no "less" lost or added."""
     src_all, src_sure = _nots(source)
     out_all, out_sure = _nots(output)
-    return (numbers_match(source, output) and out_all >= src_sure and out_sure <= src_all
-            and bool(_LESS.search(source)) == bool(_LESS.search(output)))
+    kept = out_sure if _OTHER_SENSE.search(source) else out_all
+    return (numbers_match(source, output) and kept >= src_sure and out_sure <= src_all
+            and len(_LESS.findall(source)) == len(_LESS.findall(output)))
 
 
 @dataclass
