@@ -122,6 +122,33 @@ def patched(bridge_module, engine: str = "legacy", profile: str | None = None):
         main.DEFAULT_ENGINE, main.DEFAULT_PROFILE = old_defaults
 
 
+def test_config_playback_turns_the_engines_playback_estimate_off():
+    """A browser that sends `config.playback: true` reports playback itself: the engine is told, also an engine made
+    by a later `config`. A browser that does not send it (an older page) keeps the estimate."""
+    class Reporting(StubEngine):
+        def browser_reports_playback(self):
+            calls.append(("reports_playback", self.dialect))
+
+    def connect(config):
+        calls.clear()
+        with patched(types.SimpleNamespace(
+                create_engine=lambda send, cfg: Reporting(send, dialect=cfg["dialect"], mode="apertus")), engine="harness"):
+            client = TestClient(main.app)
+            with client.websocket_connect("/ws") as ws:
+                recv_until(ws, "ready")
+                ws.send_text(json.dumps(config))
+                recv_until(ws, "ready")
+                ws.send_text(json.dumps({"type": "config", "dialect": "be"}))  # a later config without the field
+                recv_until(ws, "ready")
+        return [c for c in calls if c[0] == "reports_playback"]
+
+    assert connect({"type": "config", "mode": "apertus", "dialect": "zh"}) == []
+    told = connect({"type": "config", "mode": "apertus", "dialect": "zh", "playback": True})
+    assert told and told[0][0] == "reports_playback", told
+    assert connect({"type": "config", "mode": "apertus", "dialect": "zh", "playback": "yes"}) == []
+    print("config.playback: the engine is told once the browser says it reports playback: ok")
+
+
 def test_v2_flow_with_stub_engine():
     calls.clear()
     with patched(types.SimpleNamespace(
