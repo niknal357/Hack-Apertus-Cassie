@@ -155,6 +155,14 @@ Lines over a numeric x axis. Used for the franchise comparison. This is the card
 ### `flow`
 
 Two to four steps in an order, for example franchise, then co-payment, then the insurer. Proposed by the model and filtered in code; the example shows the format.
+A node may name its pictogram (`icon`, one of the orb's pictogram names); without it the `kind` picks one. `"arrows": false`
+on the card means the nodes stand side by side and are not steps.
+
+The harness engine also sends pictures for an answer that explains a rule and has no calculation to show: `topic_cards`
+in `bridge.py` picks them by the source cards the answer rests on (a `flow`, or `key_facts` with one fact and an `icon`).
+A picture goes out with the sentence that says its number or its words (a `ui` without `replace`, just before that
+`say`), so no amount is shown that was not said; for a caller who asks about a child the adults' amounts are left out.
+When a turn carries a `handover` card, the screen shows the telephone only.
 
 ```json
 {
@@ -170,6 +178,7 @@ Two to four steps in an order, for example franchise, then co-payment, then the 
 ### `key_facts`
 
 Two to four figures with a short label. Proposed by the model and filtered in code; the example shows the format.
+The card may name a pictogram (`icon`) that the myCSS voice agent draws above the first figure.
 
 ```json
 {

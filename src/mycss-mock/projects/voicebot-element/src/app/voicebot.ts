@@ -52,7 +52,16 @@ import {
 } from './speech/spoken-line';
 import { LIVE_CAPTION_WORDS, spokenCaption } from './live/captions';
 import { wordAt } from './live/word-times';
-import { type ShownSource, figureForCards, sourcesOf, sourcesWord } from './live/cards';
+import {
+  type FigureClock,
+  type ShownSource,
+  figureAfterwards,
+  figureSequence,
+  figuresForCards,
+  sourcesOf,
+  sourcesWord,
+  tickFigures,
+} from './live/cards';
 import { VoiceSessionService } from './live/voice-session.service';
 import { serviceAddress } from './live/service-address';
 import { WELCOME } from './speech/welcome';
@@ -99,6 +108,12 @@ const LIVE_PROBE_MS = 1200;
  * its last blobs fall into place during her first words.
  */
 const GREETS_AT_MS = 850;
+/** Live: how long each picture of an answer is shown before the next one. */
+const LIVE_FIGURE_MS = 5000;
+/** Live: how often the time a picture has been on is counted. */
+const LIVE_TICK_MS = 200;
+/** Live: this long after her last word the answer counts as said. */
+const LIVE_SETTLE_MS = 1200;
 /** Seconds the orb has to get to its upper place before the first word (see orb.ts). */
 const RISE_SECONDS = ORB_MOVE_SECONDS;
 /** A greeting that has not come by then is not waited for: the orb goes to its resting place. */
@@ -501,9 +516,30 @@ export class Voicebot implements OnInit {
       this.liveFigure() === null &&
       this.liveCaptions().length === 0,
   );
+  /**
+   * Live: the pictures of the answer, in the order they are shown while it is said. (The
+   * service sends an answer's cards more than once: the same pictures are the same list.)
+   */
+  private readonly liveFigures = computed<OrbFigureSpec[]>(
+    () => figureSequence(figuresForCards(this.session.visibleCards())),
+    { equal: (a, b) => JSON.stringify(a) === JSON.stringify(b) },
+  );
+  /** Live: which of the answer's pictures is on. */
+  private readonly liveStep = signal(0);
+  /** Live: how long the picture that is on has been on, in speaking time (see `tickFigures`). */
+  private liveClock: FigureClock = { step: 0, shown: 0, of: '' };
+  /** Live: the first of the pictures being shown; another first one is another answer. */
+  private liveFirst = '';
+  /** Live: Cassie has begun to say the answer these pictures belong to. */
+  private readonly liveSpoken = signal(false);
+  /** Live: the answer has been said. A picture that only went with the words is gone. */
+  private readonly liveSettled = signal(false);
   /** Live: the figure for the pictures of the answer, `null` for the orb. */
   private readonly liveFigure = computed<OrbFigure | null>(() => {
-    const spec = figureForCards(this.session.visibleCards());
+    const figures = this.liveFigures();
+    const spec = this.liveSettled()
+      ? figureAfterwards(figures)
+      : figures[Math.min(this.liveStep(), figures.length - 1)];
     return spec ? figureFromCue(spec) : null;
   });
   /** Live: which word of the service's greeting is being said; -1 before its first. */
@@ -614,6 +650,45 @@ export class Voicebot implements OnInit {
           this.liveCaptions().length > 0,
       );
       this.muted.set(this.session.muted());
+    });
+    // Live: an answer's pictures come one after the other while it is said. Another first
+    // picture is another answer and starts from the beginning; pictures that are added to an
+    // answer (they come with its sentences) are shown in their turn.
+    effect(() => {
+      const [first] = this.liveFigures();
+      const key = first ? JSON.stringify(first) : '';
+      if (key === this.liveFirst) return;
+      this.liveFirst = key;
+      this.liveClock = { step: 0, shown: 0, of: '' };
+      this.liveStep.set(0);
+      this.liveSpoken.set(false);
+      this.liveSettled.set(false);
+    });
+    effect((onCleanup) => {
+      if (!this.isLive() || !this.liveFigures().length) return;
+      const state = this.session.orbState();
+      if (state === 'speaking') {
+        this.liveSpoken.set(true);
+        this.liveSettled.set(false);
+      } else if (state !== 'thinking' && untracked(this.liveSpoken)) {
+        // Thinking after she spoke: the next sentence is on its way, the answer is not over.
+        // Else it is, once she has been silent for longer than a breath.
+        const timer = setTimeout(() => this.liveSettled.set(true), LIVE_SETTLE_MS);
+        onCleanup(() => clearTimeout(timer));
+      }
+    });
+    effect((onCleanup) => {
+      const figures = this.liveFigures();
+      if (!this.isLive() || figures.length < 2 || this.session.orbState() !== 'speaking') return;
+      // Only her speaking time counts: a breath, or an answer cut off, moves nothing on.
+      let before = performance.now();
+      const timer = setInterval(() => {
+        const now = performance.now();
+        this.liveClock = tickFigures(this.liveClock, figures, now - before, LIVE_FIGURE_MS);
+        before = now;
+        this.liveStep.set(this.liveClock.step);
+      }, LIVE_TICK_MS);
+      onCleanup(() => clearInterval(timer));
     });
     // Live: the greeting waits for the orb to be in its upper place. Formed up there, the orb
     // has no way to go; from the middle it moves up first. The service reads this the moment
