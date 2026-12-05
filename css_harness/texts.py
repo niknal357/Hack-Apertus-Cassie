@@ -5,6 +5,7 @@ FIXED    prepared replies. The German texts of `calc_disclaimer`, `factors`, `ac
 CALC     sentences filled with calculator results (the result sentence, and the steps as a fallback).
 PROFILE  what a logged-in caller's own amounts are, from the membership data.
 CLARIFY  questions back when a figure is missing.
+FOLLOW_UP  the question a turn ends with when a next step fits: an offer, each with an action behind it.
 
 Amounts are plain digits followed by the currency word ("1000 Franken"), one fact per sentence.
 """
@@ -108,6 +109,101 @@ FIXED: dict[str, dict[str, str]] = {
         "it": "Mi scusi, non ha funzionato. Può ripetere la domanda, per favore?",
         "en": "Sorry, that didn't work just now. Could you repeat your question, please?",
     },
+    # ---- the end of the call, and the replies to a follow-up question (see FOLLOW_UP)
+    "thanks": {
+        "de": "Gern geschehen. Wenn Sie noch eine Frage haben, bin ich für Sie da.",
+        "fr": "Avec plaisir. Si vous avez encore une question, je suis là.",
+        "it": "Prego. Se ha ancora una domanda, sono qui.",
+        "en": "You're welcome. If you have another question, I'm here.",
+    },
+    "goodbye": {
+        "de": "Gern geschehen. Auf Wiederhören.",
+        "fr": "Avec plaisir. Au revoir.",
+        "it": "Prego. Arrivederci.",
+        "en": "You're welcome. Goodbye.",
+    },
+    "offer_declined": {
+        "de": "Alles klar. Wenn Sie noch eine Frage haben, bin ich für Sie da.",
+        "fr": "Très bien. Si vous avez encore une question, je suis là.",
+        "it": "Va bene. Se ha ancora una domanda, sono qui.",
+        "en": "All right. If you have another question, I'm here.",
+    },
+    "gladly": {
+        "de": "Gern.",
+        "fr": "Volontiers.",
+        "it": "Volentieri.",
+        "en": "Gladly.",
+    },
+    "ask_what": {
+        "de": "Gern. Was möchten Sie wissen?",
+        "fr": "Volontiers. Que souhaitez-vous savoir ?",
+        "it": "Volentieri. Che cosa desidera sapere?",
+        "en": "Gladly. What would you like to know?",
+    },
+    "ask_topic": {  # Apertus wanted to ask back what is meant, and its question could not be spoken
+        "de": "Das habe ich noch nicht genau verstanden. Geht es um die Franchise, den Selbstbehalt oder um eine Rechnung?",
+        "fr": "Je n'ai pas encore bien compris. S'agit-il de la franchise, de la quote-part ou d'une facture ?",
+        "it": "Non ho ancora capito bene. Si tratta della franchigia, dell'aliquota percentuale o di una fattura?",
+        "en": "I haven't quite understood yet. Is it about the deductible, the co-payment or a bill?",
+    },
+}
+
+# The question Cassie ends a turn with, when one fits: the next useful step, in fixed words. Code picks it (session
+# `_offer`) and knows what a "yes" to each one means (session `_reply`); Apertus never writes one.
+FOLLOW_UP: dict[str, dict[str, str]] = {
+    "selbstbehalt": {
+        "de": "Möchten Sie wissen, wie es nach der Franchise mit dem Selbstbehalt weitergeht?",
+        "fr": "Souhaitez-vous savoir comment la quote-part s'applique après la franchise ?",
+        "it": "Desidera sapere come funziona l'aliquota percentuale dopo la franchigia?",
+        "en": "Would you like to know how the co-payment works once the deductible is used up?",
+    },
+    "calc": {
+        "de": "Soll ich für eine Rechnung von Ihnen ausrechnen, was Sie selbst zahlen?",
+        "fr": "Voulez-vous que je calcule, pour une de vos factures, ce que vous payez vous-même ?",
+        "it": "Vuole che calcoli, per una sua fattura, quanto paga lei?",
+        "en": "Shall I work out, for a bill of yours, what you pay yourself?",
+    },
+    "calc_status": {
+        "de": "Haben Sie eine Rechnung, die ich damit ausrechnen soll?",
+        "fr": "Avez-vous une facture que je dois calculer avec ces montants ?",
+        "it": "Ha una fattura che devo calcolare con questi importi?",
+        "en": "Do you have a bill you would like me to work out with these amounts?",
+    },
+    "compare": {
+        "de": "Soll ich dieselbe Rechnung für alle Franchise-Stufen zeigen?",
+        "fr": "Voulez-vous voir la même facture pour tous les niveaux de franchise ?",
+        "it": "Vuole vedere la stessa fattura per tutti i livelli di franchigia?",
+        "en": "Shall I show the same bill at every deductible level?",
+    },
+    "levels": {
+        "de": "Soll ich Ihnen die Franchise-Stufen an einer Beispielrechnung zeigen?",
+        "fr": "Voulez-vous voir les niveaux de franchise avec une facture d'exemple ?",
+        "it": "Vuole vedere i livelli di franchigia con una fattura d'esempio?",
+        "en": "Shall I show you the deductible levels with an example bill?",
+    },
+    "deadline": {
+        "de": "Möchten Sie wissen, bis wann Sie Ihre Franchise ändern können?",
+        "fr": "Souhaitez-vous savoir jusqu'à quand vous pouvez changer votre franchise ?",
+        "it": "Desidera sapere entro quando può cambiare la franchigia?",
+        "en": "Would you like to know until when you can change your deductible?",
+    },
+    "more": {
+        "de": "Haben Sie dazu noch eine Frage?",
+        "fr": "Avez-vous encore une question à ce sujet ?",
+        "it": "Ha ancora una domanda al riguardo?",
+        "en": "Do you have another question about this?",
+    },
+    "more_else": {
+        "de": "Kann ich Ihnen sonst noch etwas erklären?",
+        "fr": "Puis-je vous expliquer autre chose ?",
+        "it": "Posso spiegarle qualcos'altro?",
+        "en": "Is there anything else I can explain?",
+    },
+}
+# What the caller asked for with a "yes" to an offer that Apertus answers from the sources, in the caller's place.
+FOLLOW_UP_ASKS = {
+    "selbstbehalt": "Wie funktioniert der Selbstbehalt, wenn die Franchise erreicht ist?",
+    "deadline": "Bis wann kann ich meine Franchise ändern?",
 }
 
 CALC: dict[str, dict[str, str]] = {
@@ -341,6 +437,10 @@ def calc(key: str, lang: str, **values: str) -> str:
 
 def clarify(key: str, lang: str, **values: str) -> str:
     return CLARIFY[key][lang_of(lang)].format(**values)
+
+
+def follow_up(key: str, lang: str) -> str:
+    return FOLLOW_UP[key][lang_of(lang)]
 
 
 def levels(values: tuple[int, ...], lang: str) -> str:

@@ -3,7 +3,8 @@
 - `Sentences` cuts the token stream into sentences.
 - `tidy` removes the source marks ([1], [2]) and any markdown, and returns which sources were cited.
 - `problem` says why a sentence must not be spoken: a number that is in no source, in no calculation and was never
-  said by the caller; a personal recommendation; or a promise that something is final or surely covered.
+  said by the caller; a personal recommendation; a promise that something is final or surely covered; or a question to
+  the caller about their health or about who they are.
 - `has_label` finds a control line (`@RECHNEN …`) that slipped into the answer text.
 - `snap` replaces a near-copy of a fixed legal sentence by its exact wording.
 """
@@ -34,7 +35,7 @@ _NOT_AMOUNT = re.compile(
     r"anni|giorni|mesi|ore)\b", re.I)
 # CSS's own numbers (rule card `css-kontakt`): no amounts, and never said. The screen shows them (see session `_point_to_screen`).
 _PHONES = re.compile(r"(?:\+41\s?\(?0?\)?\s?|\b0)(?:844\s?277\s?277|58\s?277\s?77\s?77)\b")
-_LABEL = re.compile(r"@[\s*`_]{0,4}(?:RECHNEN|ANTWORT|KEINE_QUELLE|ANDERES_THEMA)|\b(?:rechnung|franchise|bezahlt|selbstbehalt)\s*=\s*\S", re.I)
+_LABEL = re.compile(r"@[\s*`_]{0,4}(?:RECHNEN|ANTWORT|KEINE_QUELLE|ANDERES_THEMA|R(?:UE|Ü)CKFRAGE)|\b(?:rechnung|franchise|bezahlt|selbstbehalt)\s*=\s*\S", re.I)
 
 _REC = re.compile(
     r"\b(ich w[üu]rde[^.?!]{0,60}(nehmen|w[äa]hlen|empfehlen|raten|bleiben|wechseln|vorschlagen)|ich (empfehle|rate)|"
@@ -96,7 +97,7 @@ class Sentences:
         parts = split_sentences(last)
         if len(parts) > 1:
             out += parts[:-1]
-            last = parts[-1]
+            last = parts[-1] + last[len(last.rstrip()):]  # the space a delta ended on still separates the next word
         self._buf = last
         return out
 
@@ -196,10 +197,38 @@ def css_phone(sentence: str) -> bool:
     return _PHONES.search(sentence) is not None or _CSS_DIGITS.search(re.sub(r"\D", "", sanitize.number_words(sentence))) is not None
 
 
+# What Cassie never asks a caller about: their health, and anything that identifies them.
+_PERSONAL = re.compile(
+    r"gesundheit|beschwerde|symptom|schmerz|diagnos|krankheit|erkrank|\bkrank\b|verletz|behandlung|behandelt|therapie|"
+    r"medikament|tablette|schwanger|operation|operiert|untersuch|arztbesuch|\bleiden\b|\bfehlt ihnen\b|wie geht es ihnen|"
+    r"\bname|vorname|heissen sie|geburts|geboren|wie alt|ihr alter\b|adresse|wohnen sie|wohnort|versichertennummer|"
+    r"versicherungsnummer|policennummer|kundennummer|\bahv|\biban\b|kontonummer|telefonnummer|handynummer|e-?mail|"
+    r"santé|symptôme|douleur|maladie|traitement|médicament|enceinte|\bnom\b|prénom|date de naissance|quel âge|numéro d'assuré|"
+    r"salute|sintom|dolor|malattia|terapia|farmac|incinta|\bnome\b|cognome|data di nascita|quanti anni|numero d'assicurato|"
+    r"health|symptom|\bpain\b|illness|disease|treatment|medication|pregnan|your name|date of birth|how old|insurance number|"
+    r"phone number|address", re.I)
+# words of the insurance itself that contain one of them: "health insurer", "assurance-maladie", "Behandlungsjahr"
+_NOT_PERSONAL = re.compile(r"health[- ](?:insur\w*|costs?|care)|treatment (?:year|costs?)|(?:assurance|caisse)s?[- ]maladie|"
+                           r"frais de (?:santé|traitement)|(?:assicurazione|cassa)\s+malatti[ae]|cassa malati|costi (?:della salute|sanitari)|"
+                           r"behandlungs(?:jahr|kosten|datum)\w*|gesundheitskosten|krankheitskosten|arztrechnung\w*", re.I)
+# asked for without a question mark: "Bitte nennen Sie mir Ihren Namen."
+_TELL_ME = re.compile(r"\b(?:nennen|verraten|buchstabieren) sie\b|\b(?:sagen|geben|teilen|schildern|beschreiben) sie mir\b|"
+                      r"\bich (?:brauche|benötige) (?:noch |zuerst |dafür )*ihr|\b(?:dites|donnez|indiquez)-moi\b|"
+                      r"\b(?:tell|give) me your\b|\bi need your\b|\bmi (?:dica|dia|indichi)\b", re.I)
+
+
+def asks_personal(sentence: str) -> bool:
+    """A question to the caller about their health or about who they are: never asked."""
+    s = _NOT_PERSONAL.sub(" ", sentence.replace("ß", "ss"))
+    return (s.rstrip(" »\"”").endswith("?") or bool(_TELL_ME.search(s))) and bool(_PERSONAL.search(s))
+
+
 def problem(sentence: str, allowed: Iterable[str]) -> str | None:
     """Why this sentence must not be spoken, or None. The reason never contains the sentence itself."""
     if not re.search(r"\w", sentence):
         return "empty"
+    if asks_personal(sentence):
+        return "personal_question"
     bad = unsupported(sentence, allowed)
     if bad:
         return "number:" + ",".join(bad)

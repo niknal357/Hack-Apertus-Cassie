@@ -1,6 +1,6 @@
 """Extract every speakable Standard German sentence and template from the harness.
 
-Reads ``css_harness/texts.py`` (FIXED, CALC, CLARIFY, PROFILE, and the older groups DEADLINE, TOPICS,
+Reads ``css_harness/texts.py`` (FIXED, CALC, CLARIFY, FOLLOW_UP, PROFILE, and the older groups DEADLINE, TOPICS,
 SOURCE_LINE, EXAMPLE_INTRO, BACK_TO_BILL, RESUME where a harness still has them) and splits each text into
 sentences with the harness's own
 ``checker.split_sentences``: the harness speaks one sentence per ``Say``, so one entry here is one
@@ -51,6 +51,8 @@ def _groups(texts) -> list[tuple[str, str, str, str]]:
         out.append((f"calc.{k}", "calc", f"texts.CALC[{k}]", v["de"]))
     for k, v in texts.CLARIFY.items():
         out.append((f"clarify.{k}", "clarify", f"texts.CLARIFY[{k}]", v["de"]))
+    for k, v in getattr(texts, "FOLLOW_UP", {}).items():
+        out.append((f"follow_up.{k}", "follow_up", f"texts.FOLLOW_UP[{k}]", v["de"]))
     for topic, entries in getattr(texts, "TOPICS", {}).items():
         for i, (_evidence, by_lang) in enumerate(entries):
             out.append((f"topic.{topic}.{i}", "topic", f"texts.TOPICS[{topic}][{i}]", by_lang["de"]))

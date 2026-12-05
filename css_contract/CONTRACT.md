@@ -50,7 +50,7 @@ await session.close()
 | `Say` | one sentence to speak and show, already checked | `turn_id`, `seq`, `text`, `lang`, `numbers` (amounts as written in the text, for the translator's number guard), `source_ids`, `fixed` (prepared legal text, keep verbatim), `layer` = `fast` / `deep`, `last` (last sentence of the turn) |
 | `Cancel` | drop sentences not yet spoken | `turn_id`, `from_seq` |
 | `Card` | structured UI data | `turn_id`, `kind` = `cost_split` / `calc_steps` / `sources` / `deadline` / `compare` / `profile` / `key_facts` (`title`, `facts` = label and value pairs) / `contact` (no data: the screen opens CSS's own contact options, because CSS's phone numbers are never said), `data` (JSON) |
-| `Clarify` | the turn ends with a question back | `turn_id`, `missing` (e.g. `["franchise", "bill", "franchise_used"]`) |
+| `Clarify` | the turn ends with a question back | `turn_id`, `missing` (e.g. `["franchise", "bill", "franchise_used"]`; `["topic"]` when the harness asks what the caller meant) |
 | `Handover` | to a person | `turn_id`, `reason` = `medical` / `emergency` / `account` / `out_of_scope` / `disagreement` / `no_source` / `user_request`, `summary` (neutral, no health details), `needs_consent` |
 | `TurnDone` | the turn is complete | `turn_id`, `behaviour` = `answer` / `calculate` / `clarify` / `factors` / `handover` / `fixed`, `checks` (name → passed), `timings` (ms: `first_say_after_final`, `llm_calls`, …) |
 | `Trace` | debug record, never contains personal data | `turn_id`, `stage`, `data` |

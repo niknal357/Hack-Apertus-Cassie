@@ -227,6 +227,64 @@ def meta(text: str) -> bool:
             and not health_cue(text))  # "ja oder nein, ist das gefährlich?" is a question, however short
 
 
+# ------------------------------------------------------------------ replies to Cassie's follow-up question, and the end
+# Each list matches the whole utterance only: "ja, aber wie ist das im Spital?" is a question, not a yes.
+
+_YES = (r"ja+|jo+|jä|jawohl|doch|gern\w*|g[äe]rn|sehr gern\w*|bitte|ok|okay|klar|sicher|natürlich|unbedingt|auf jeden fall|"
+        r"warum nicht|das wäre (?:gut|super|toll|nett|schön|hilfreich|praktisch)|mach(?:en)? (?:sie )?(?:das|mal)|machen wir(?: das)?|"
+        r"zeigen sie(?: mir)?(?: das)?|rechnen sie(?: mir)?(?: das)?(?: aus)?|"
+        r"oui|ouais|volontiers|avec plaisir|d'accord|s'il vous pla[îi]t|bien sûr|"
+        r"s[ìi]|volentieri|certo|va bene|per favore|yes|yeah|yep|sure|please(?: do)?|go ahead|of course")
+_YES_FILL = r"gut|guet|super|toll|genau|gerne doch|das (?:ja|schon)|mal|dann|bitte schön|danke|merci|thanks|thank you|grazie|bien|bene|good|great"
+_AFFIRM = re.compile(rf"^(?:(?:{_YES}|{_YES_FILL})[\s.,!]*)+$", re.I)
+_AFFIRM_CORE = re.compile(rf"\b(?:{_YES})\b", re.I)
+_NO = (r"nein|nei|nee|nö|ne|no|non|nope|nicht n[öo]tig|brauch\w* ich nicht|muss nicht sein|lieber nicht|im moment nicht|"
+       r"jetzt nicht|kein bedarf|das reicht(?: mir)?(?: schon)?|das genügt(?: mir)?|schon gut|passt(?: so| schon)?|"
+       r"pas besoin|ça va|c'est bon|non serve|va bene così|not now|no need|i'm good")
+_NO_FILL = r"danke|merci|vielen dank|thanks|thank you|grazie|ok|okay|gut|guet|das|so|schon|mal"
+_DECLINE = re.compile(rf"^(?:(?:{_NO}|{_NO_FILL})[\s.,!]*)+$", re.I)
+_DECLINE_CORE = re.compile(rf"\b(?:{_NO})(?!\w)", re.I)
+_BYE = (r"tsch[üu]ss\w*|ade|adieu|uf wiederluege|auf wieder(?:hören|sehen|luege)|wiederhören|wiedersehen|"
+        r"(?:einen )?schönen (?:tag|abend|nachmittag)(?: noch)?|bis bald|bye(?: bye)?|goodbye|au revoir|bonne journée|arrivederci|"
+        r"ciao|buona giornata|have a (?:nice|good) day")
+_THANK = (r"(?:vielen|besten|herzlichen) dank|danke(?: (?:schön|sehr|vielmals?|ihnen|dir))?|dankeschön|merci(?: (?:vielmals?|viel mal|"
+          r"beaucoup|bien))?|thank you(?: very much| so much)?|thanks(?: a lot)?|grazie(?: mille)?")
+_THATS_ALL = (r"das (?:war|wär)(?:'?s| es| alles| schon alles)(?: schon)?|das ist alles|mehr (?:brauche|will|möchte) ich nicht(?: wissen)?|"
+              r"(?:ich habe )?keine (?:weiteren? )?fragen(?: mehr)?|c'est tout|ce sera tout|è tutto|that'?s (?:all|it)|that is all|"
+              r"nothing else|no more questions")
+_END_FILL = (r"ok|okay|gut|guet|super|toll|perfekt|prima|alles klar|ja|jo|nein|nee|nö|no|non|so|dann|für (?:die|ihre) (?:hilfe|auskunft|"
+             r"erklärung|antwort)|für alles|bien|parfait|great|perfect|fine|va bene|bene|das hilft(?: mir)?(?: weiter)?|"
+             r"das hat (?:mir )?geholfen|jetzt (?:ist|isch) (?:es|alles) klar|verstanden|das reicht(?: mir)?(?: schon)?")
+_CLOSING = re.compile(rf"^(?:(?:{_BYE}|{_THANK}|{_THATS_ALL}|{_END_FILL})[\s.,!]*)+$", re.I)
+_CLOSING_END = re.compile(rf"\b(?:{_BYE}|{_THATS_ALL})(?!\w)", re.I)
+_CLOSING_THANK = re.compile(rf"\b(?:{_THANK})(?!\w)", re.I)
+
+
+def _whole(text: str) -> str:
+    return text.strip().lower().replace("’", "'").replace("`", "'")
+
+
+def affirms(text: str) -> bool:
+    """ "ja gern", "okay, machen Sie das": a yes to the question Cassie just asked, and nothing else."""
+    t = _whole(text)
+    return len(t.split()) <= 7 and bool(_AFFIRM.match(t)) and bool(_AFFIRM_CORE.search(t)) and not _DECLINE_CORE.search(t)
+
+
+def declines(text: str) -> bool:
+    """ "nein danke", "nicht nötig": a no to the question Cassie just asked, and nothing else."""
+    t = _whole(text)
+    return len(t.split()) <= 7 and bool(_DECLINE.match(t)) and bool(_DECLINE_CORE.search(t))
+
+
+def closing(text: str) -> str:
+    """The caller ends the call or only says thank you: "goodbye" ("danke, das wars", "tschüss"), "thanks"
+    ("vielen Dank") or "". "Danke, aber wie ist das im Spital?" is a question."""
+    t = _whole(text)
+    if len(t.split()) > 10 or not _CLOSING.match(t):
+        return ""
+    return "goodbye" if _CLOSING_END.search(t) else "thanks" if _CLOSING_THANK.search(t) else ""
+
+
 # "vor dem Computer", "in front of the computer": after a preposition the thing is a place, not the subject
 _PLACE = re.compile(r"\b(?:vor|an|auf|uf|bei|bi|neben|näbe|hinter|in|i|mit|von|vo|zu|at|on|by|near|of|beside|behind|with|devant|sur)\s+$", re.I)
 
