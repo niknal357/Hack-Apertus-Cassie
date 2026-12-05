@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import contextlib
 import io
 import os
 import sys
@@ -1168,6 +1169,20 @@ def test_css_tts_asks_for_the_bernese_voice_and_falls_back_without_it():
     service.bodies.clear()
     assert tts.ask("Für Ching.", "be")
     assert service.bodies == [{"text": "Für chind.", "dialect": True, "stream": False}], service.bodies
+
+
+def test_css_tts_logs_when_the_dialect_voice_is_missing():
+    """Bern falling back to the default (Lucerne) voice must show in the log, every time."""
+    service = FakeCssTts()
+    post = service.post
+    service.post = lambda url, json=None: _Reply(404) if json.get("voice") else post(url, json)
+    tts = bridge.CssTTS(url="http://tts.test", client=service)
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        assert tts.ask("Für Ching.", "be") and tts.ask("Für Ching.", "be")
+    assert service.bodies == [{"text": "Für chind.", "dialect": True, "stream": False}] * 2, service.bodies
+    lines = [l for l in out.getvalue().splitlines() if "is not installed on css-tts" in l]
+    assert len(lines) == 2 and "'css-be'" in lines[0] and "'be'" in lines[0], lines
 
 
 def test_english_is_spoken_by_css_tts_only_and_with_english_fillers():

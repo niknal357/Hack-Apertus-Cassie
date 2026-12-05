@@ -1,5 +1,5 @@
 """HTTP service for the Swiss German read-aloud voice. Run: python server.py  (http://127.0.0.1:8020)"""
-import hmac, itertools, os, re
+import hmac, itertools, os, re, sys
 from pathlib import Path
 from typing import Literal, Optional
 from urllib.parse import quote
@@ -49,13 +49,20 @@ LANG_VOICE = {'it': os.environ.get('CSS_TTS_VOICE_IT', 'it-synth')}  # an Italia
 BUSY = 'The voice is busy with other answers. Try again shortly.'
 
 
+def pinned_voice():
+    return os.environ.get('CSS_TTS_VOICE') or 'css-lu'
+
+
 def default_voice(lang='de'):
+    """The language voice, else the pinned default, else None. Never another installed voice: a new folder must not take over."""
     vs = engine.voices()
     if LANG_VOICE.get(lang) in vs: return LANG_VOICE[lang]
-    if os.environ.get('CSS_TTS_VOICE') in vs: return os.environ['CSS_TTS_VOICE']
-    # a recorded teammate beats the dev sample; language voices and css-be (Bernese) are spoken only when asked for
-    own = [v for v in vs if not v.startswith('dev-') and v not in LANG_VOICE.values() and v != 'css-be']
-    return (own or vs or [None])[0]
+    return pinned_voice() if pinned_voice() in vs else None
+
+
+if pinned_voice() not in engine.voices():
+    print(f'WARNING: default voice "{pinned_voice()}" is not installed, so /speak refuses requests without "voice". '
+          f'Add voices/{pinned_voice()}/ (ref.wav + ref.txt) or set CSS_TTS_VOICE.', file=sys.stderr, flush=True)
 
 
 @app.get('/', include_in_schema=False)
@@ -115,7 +122,7 @@ def speak(req: SpeakRequest):
             print(f'prepare failed, speaking raw text: {e.__class__.__name__}: {e}', flush=True)
             spoken = req.text.strip()
     voice = req.voice or default_voice(req.lang)
-    if voice is None: raise HTTPException(404, 'No voice installed. Record one on the page or add voices/<name>/ref.wav + ref.txt.')
+    if voice is None: raise HTTPException(404, f'The default voice "{pinned_voice()}" is not installed. Set CSS_TTS_VOICE to an installed voice or send "voice". See GET /voices.')
     if voice not in engine.voices(): raise HTTPException(404, f'Unknown voice "{voice}". See GET /voices.')
     # fixed sentences: same take every time, so it can be checked and cached; a sentence may name its checked take
     seed = req.seed if req.seed is not None or req.sentence is None else dialect_text.SENTENCES[req.sentence].get('seed', 0)

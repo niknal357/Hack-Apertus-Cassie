@@ -1111,6 +1111,7 @@ class CssTTS:
         try:
             r = self._http().post(self.url + "/speak", json={**body, "voice": voice} if voice else body)
             if r.status_code == 404 and voice:  # this css-tts does not have the voice: its default voice, as before
+                log(f"tts: voice {voice!r} for dialect {dialect!r} is not installed on css-tts; using its default voice")
                 r = self._http().post(self.url + "/speak", json=body)
         except httpx.ReadTimeout as exc:
             with self._lock:

@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 os.environ['CSS_TTS_FAKE'] = '1'  # before the imports: engine reads it once
-for k in ('CSS_TTS_WAIT', 'CSS_TTS_MAX_QUEUE', 'CSS_TTS_MAX_CACHE_FILES', 'CSS_TTS_ADMIN_TOKEN', 'CSS_TTS_DEV'):
+for k in ('CSS_TTS_VOICE', 'CSS_TTS_WAIT', 'CSS_TTS_MAX_QUEUE', 'CSS_TTS_MAX_CACHE_FILES', 'CSS_TTS_ADMIN_TOKEN', 'CSS_TTS_DEV'):
     os.environ.pop(k, None)
 sys.path.insert(0, str(Path(__file__).parent))
 sys.stdout.reconfigure(encoding='utf-8')
@@ -41,13 +41,37 @@ def status_of(fn, *a, **k):
 assert eng.WAIT == 8 and eng.MAX_QUEUE == 4 and eng.MAX_CACHE_FILES == 500, (eng.WAIT, eng.MAX_QUEUE, eng.MAX_CACHE_FILES)
 assert "os.environ.get('CSS_TTS_HOST', '127.0.0.1')" in Path(server.__file__).read_text(encoding='utf-8')  # local only by default
 
+def add_voice_dir(name):
+    (tmp / 'voices' / name).mkdir()
+    (tmp / 'voices' / name / 'ref.wav').write_bytes(b'not audio')
+    (tmp / 'voices' / name / 'ref.txt').write_text('Grüezi.', encoding='utf-8')
+    return tmp / 'voices' / name
+
+
+# ---- default voice: pinned css-lu (or CSS_TTS_VOICE), never whichever installed folder sorts first
+add_voice_dir('css-be')
+assert server.default_voice() is None and server.default_voice('it') is None  # css-lu missing: no guessing
+try:
+    server.speak(server.SpeakRequest(text='Grüezi.', stream=False))
+    raise AssertionError('spoke without the pinned default voice')
+except HTTPException as x:
+    assert x.status_code == 404 and '"css-lu"' in x.detail and 'CSS_TTS_VOICE' in x.detail, x.detail
+assert server.speak(server.SpeakRequest(text='Grüezi.', voice='css-be', stream=False)).status_code == 200
+add_voice_dir('anna-zh')
+add_voice_dir('css-lu')
+assert server.default_voice() == 'css-lu'  # anna-zh sorts first and still does not take over
+os.environ['CSS_TTS_VOICE'] = 'css-be'
+assert server.default_voice() == 'css-be'
+os.environ['CSS_TTS_VOICE'] = 'nope'  # a default that is not installed: none, not css-lu after all
+assert server.default_voice() is None
+os.environ['CSS_TTS_VOICE'] = ''  # empty counts as unset
+assert server.default_voice() == 'css-lu'
+os.environ.pop('CSS_TTS_VOICE')
+
 # ---- language switch: Italian text gets Italian number words and the Italian voice, German never gets that voice
-assert server.default_voice('it') == 'dev-x'  # no Italian voice installed: the default one
-it = tmp / 'voices' / 'it-synth'
-it.mkdir()
-(it / 'ref.wav').write_bytes(b'not audio')
-(it / 'ref.txt').write_text('Buongiorno.', encoding='utf-8')
-assert server.default_voice('it') == 'it-synth' and server.default_voice('de') == server.default_voice() == 'dev-x'
+assert server.default_voice('it') == 'css-lu'  # no Italian voice installed: the default one
+it = add_voice_dir('it-synth')
+assert server.default_voice('it') == 'it-synth' and server.default_voice('de') == server.default_voice() == 'css-lu'
 r = server.speak(server.SpeakRequest(text='Paga CHF 45.80.', lang='it', stream=False))
 assert r.headers['content-language'] == 'it' and r.headers['x-spoken-text'] == 'Paga%20quarantacinque%20franchi%20e%20ottanta%20centesimi.', r.headers
 import shutil  # noqa: E402

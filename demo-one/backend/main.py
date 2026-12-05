@@ -996,6 +996,7 @@ async def tts_css(text: str, lang: str, d: str) -> str | None:
         voice = dialect.VOICE.get(d) if lang == "de" else None
         r = await http.post(f"{TTS_URL}/speak", json={**body, "voice": voice} if voice else body)  # no seed: it then writes no answer to its disk cache
         if r.status_code == 404 and voice:  # this css-tts does not have the voice: its default voice, as before
+            print(f"TTS: voice {voice!r} for dialect {d!r} is not installed on css-tts; using its default voice")
             r = await http.post(f"{TTS_URL}/speak", json=body)
         r.raise_for_status()
         if lang != "de" and r.headers.get("content-language") != lang:

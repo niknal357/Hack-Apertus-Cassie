@@ -31,7 +31,7 @@ Environment variables:
 
 | Variable | Effect |
 |---|---|
-| `CSS_TTS_VOICE` | Default voice. Without it: the first recorded voice, then `dev-*`. |
+| `CSS_TTS_VOICE` | Default voice. Default `css-lu`. If it is not installed, the service warns at startup and refuses requests that name no voice (404). |
 | `CSS_TTS_VOICE_IT` | Voice for `lang: "it"` when the request names none. Default `it-synth`; if it is not installed, the default voice. |
 | `CSS_TTS_CORS` | Allowed browser origins, e.g. `http://localhost:4200`. Off by default. |
 | `CSS_TTS_HOST`, `CSS_TTS_PORT` | Address and port. Default `127.0.0.1:8020`. |
