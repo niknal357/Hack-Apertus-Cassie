@@ -263,6 +263,7 @@ def fetch(name: str | None = None, mirror: str | None = None, quiet: bool = Fals
             sources = [s for s in (mirror and mirror.rstrip("/") + "/" + spec.name, extra.get(spec.name), spec.url) if s]
             if not sources:
                 raise SystemExit(f"{spec.name} is not in {models_dir()} and the manifest has no url for it yet: "
+                                 f"for the base model run `bash src/translation/models/build_base.sh`; otherwise "
                                  f"run `models upload` or `models pin` on the computer that has it, or set "
                                  f"CSS_MODELS_MIRROR, or copy it into {models_dir()}")
             errors = []

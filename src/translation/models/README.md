@@ -1,13 +1,35 @@
 # Model weights outside git
 
-The fine-tuned dialect translator is too large for the repository (8B base 8.6 GB, LoRA 0.3 GB). The repository
-holds only [`manifest.json`](manifest.json): for each translator model, its files, where they are hosted, their
-size and sha256, the prompt format the adapter was trained with, and the `llama-server` settings. Every computer
-fetches the files once into `CSS_MODELS_DIR` (default `~/.cache/css-voicebot/models`) and checks them.
+The fine-tuned dialect translator is too large for git (8B base 8.6 GB, LoRA 0.3 GB). The repository holds
+[`manifest.json`](manifest.json): for each translator model, its files, where they are hosted, their size and
+sha256, the prompt format the adapter was trained with, and the `llama-server` settings.
+
+- **The LoRA v2** is in the GitHub release [`translator-lora-v2`](https://github.com/niknal357/Hack-Apertus-Cassie/releases/tag/translator-lora-v2): `v2-lora-f16.gguf` (what
+  llama.cpp serves, in the manifest) and the same adapter in PEFT format (`adapter_model.safetensors`,
+  `adapter_config.json`). `models fetch` downloads the GGUF and checks its sha256.
+- **The base model** is a text-only Q8_0 GGUF of the public `swiss-ai/Apertus-v1.5-8B`, not hosted: build it once
+  per computer with [`build_base.sh`](build_base.sh) (see below).
+
+Both end up in `CSS_MODELS_DIR` (default `~/.cache/css-voicebot/models`).
 
 ```
-manifest.json (git) ──▶ models fetch ──▶ ~/.cache/css-voicebot/models/*.gguf ──▶ llama-server ──▶ TRANSLATOR_URL ──▶ bridge.py
+build_base.sh ──▶ base .gguf ─┐
+                              ├─▶ ~/.cache/css-voicebot/models/ ──▶ llama-server ──▶ TRANSLATOR_URL ──▶ bridge.py
+manifest.json ──▶ models fetch ──▶ LoRA .gguf (GitHub release) ─┘
 ```
+
+## Build the base model (once per computer, no GPU needed)
+
+```bash
+hf auth login                                   # a Hugging Face account that accepted the terms of swiss-ai/Apertus-v1.5-8B
+bash src/translation/models/build_base.sh       # -> $CSS_MODELS_DIR/apertus-v1.5-8b-text-q8_0.gguf
+```
+
+It downloads the model at revision `1519de0` (16 GB), keeps only the text decoder
+([`repack_text.py`](repack_text.py), the script the adapter was trained with) and converts it to GGUF Q8_0 with
+llama.cpp `b12845`, as for training. It needs about 45 GB of free disk while it runs. The original build had sha256
+`5080780d…3e739d147`; a build with another llama.cpp version may differ byte for byte and still works, so the
+manifest does not pin it.
 
 The tool is [`dialect_voice/models.py`](../runtime/dialect_voice/models.py); run it in `translation/runtime/`.
 
@@ -76,7 +98,7 @@ Pick a host. The sha256 in the manifest is what makes any host safe to use: a ch
 
   Teammates then need read access and `HF_TOKEN` (or `hf auth login`) to fetch from a private repo.
 
-- **A bucket or any HTTPS link** (the Google Cloud bucket the weights are in already): upload them there yourself,
+- **A GitHub release, a bucket or any HTTPS link** (LoRA v2 is in the GitHub release `translator-lora-v2`): upload them there yourself,
   then write sizes, sha256s and urls:
 
   ```bash

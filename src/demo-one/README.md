@@ -155,7 +155,7 @@ Keys and settings go into `demo-one/.env` (git-ignored, never commit it). The ba
 | `CSS_LEARNING_PATH` | no | `~/apertus-data/runs/learning.json` | The file with what is kept per logged-in customer who agreed (detail level and explanation preferences) |
 | `BRIDGE_GATEWAY` | no | `env` | `infomaniak` lets the Infomaniak endpoint answer before the `LLM_*` one. Harness engine |
 | `TRANSLATOR_URL` | no | — | The fine-tuned translator's llama-server (for example `http://127.0.0.1:8091`), asked before the other translators. Harness engine |
-| `TRANSLATOR_SERVE` | no | — | `1`: `./start.sh` fetches the translator's weights and starts its llama-server (needs llama.cpp and an NVIDIA GPU, about 9 GB) |
+| `TRANSLATOR_SERVE` | no | — | `1`: `./start.sh` fetches the translator's LoRA (from the GitHub release; build its base model once first with `src/translation/models/build_base.sh`) and starts its llama-server (needs llama.cpp and an NVIDIA GPU, about 9 GB) |
 | `TRANSLATOR_MODEL` | no | manifest default | Entry of `translation/models/manifest.json` whose prompt format the server's model was trained with |
 | `BRIDGE_ADAPTER` | no | `~/apertus-data/adapters/1.5b-mix` | Folder with the local translator's LoRA weights. Harness engine |
 | `ELEVENLABS_API_KEY` | legacy engine: for the voice | | Text-to-speech, and speech-to-text with `STT=elevenlabs`. Without it the legacy engine has captions but no voice |
