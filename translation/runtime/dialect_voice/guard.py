@@ -13,7 +13,8 @@ those. An output identical to the source is accepted but flagged (``identical``)
 usually means the model echoed the Standard German.
 
 ``strip_markdown`` removes LLM markdown (``**``, ``#``, backticks, bullets) before translating;
-``tts_normalize`` rewrites text only for the Piper voice (never for the screen).
+``tts_normalize`` rewrites text only for a read-aloud voice (never for the screen); ``pipeline.py`` uses it.
+The voicebot's css-tts gets its own spelling from demo-one/backend/dialect.py instead.
 """
 
 from __future__ import annotations
@@ -305,7 +306,7 @@ COMMON_TTS: list[tuple[str, str]] = [
 ]
 
 # Per dialect, applied after COMMON_TTS. Mark entries as verified when a round trip
-# (Piper -> Whisper) or a native listener confirmed them.
+# (voice -> Whisper) or a native listener confirmed them.
 DIALECT_TTS: dict[str, list[tuple[str, str]]] = {
     "be": [(r"\bFranchise\b", "Franschiise")],          # pronunciation mapping (rules-and-voice-stack.md)
     "bs": [(r"\bFranchise\b", "Franschiise")],          # Basel voice said "Fondschisse"; unverified
@@ -340,7 +341,7 @@ def _speak_amount(m: re.Match) -> str:
 
 
 def _plain_numbers(s: str) -> str:
-    """Drop thousands separators so Piper reads one number: 1'200 / 1 200 / 1.200 -> 1200."""
+    """Drop thousands separators so the voice reads one number: 1'200 / 1 200 / 1.200 -> 1200."""
     out, last = [], 0
     for t in numparse.tokens(s):
         rep = t.raw

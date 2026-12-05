@@ -1,26 +1,20 @@
-"""Pre-rendered filler / backchannel clips per dialect.
+"""Filler / backchannel phrases per dialect.
 
 Played the moment the caller stops speaking, so the line is never silent while Whisper,
-the 70B answer and the translator run. Rendered once with Piper to
-``~/apertus-data/fillers/<dialect>/<id>.wav``.
+the 70B answer and the translator run. The texts only: the voicebot has css-tts voice them
+(``prepared.PreparedVoice.filler_texts()``, bridge.py ``own_filler_pack``).
 
 Protocol v2 groups the clips into kinds (``FILLER_KINDS``: ack / think / calc / handover; ack has one
-neutral clip, the others 3-4 ids); ``prepared.PreparedVoice.filler_pack()`` serves them, rendered by
-``translation/scripts/render_prepared.py`` to ``~/apertus-data/prepared_wav/<d>/filler.<id>.wav``.
-The five original ids and functions below keep working unchanged.
+neutral clip, the others 3-4 ids). The five original ids and functions below keep working unchanged.
 
 NEEDS NATIVE REVIEW: every phrase below is a hand-written approximation of the dialect
-(written in the SwissDial/Dieth-like spelling the voices were trained on). Have a native speaker
-per dialect check spelling and listen to the rendered clip before the demo.
+(written in a SwissDial/Dieth-like spelling). Have a native speaker per dialect check spelling and
+listen to the voiced clip before the demo.
 """
 
 from __future__ import annotations
 
-import os
 import re
-from pathlib import Path
-
-FILLER_DIR = Path(os.environ.get("DIALECT_FILLER_DIR", os.path.expanduser("~/apertus-data/fillers")))
 
 FILLER_IDS = ("mhm", "luege", "guetfrog", "rechne", "verbinde")
 
@@ -74,8 +68,7 @@ _D = ("ag", "be", "bs", "gr", "lu", "sg", "vs", "zh")
 
 # Filler kinds for protocol v2 (docs/fast-voice-plan.md): the browser plays an `ack` right after
 # commit, `think` / `calc` / `handover` when the server sends `filler {kind}`. 3-4 variants each, so
-# the browser can avoid repeating one id in a row; `ack` has one neutral clip (the browser then plays it every time). `ack` clips must stay <= 0.6 s (they are
-# rendered with leading/trailing silence trimmed, see `trim_silence`).
+# the browser can avoid repeating one id in a row; `ack` has one neutral clip (the browser then plays it every time).
 FILLERS.update({
     # ---- ack: very short backchannel. Only "Mhm.": the ack plays at commit, before any check has read the
     # question, and "Okay." / "Jo." / "Genau." sound like agreeing ("my card was stolen" - "Okay.").
@@ -152,7 +145,6 @@ FILLER_KINDS: dict[str, tuple[str, ...]] = {
     "calc": ("rechne", "calc_moment", "calc_grad"),
     "handover": ("verbinde", "handover_moment", "handover_draa"),
 }
-ACK_MAX_S = 0.6
 
 _RULES: list[tuple[str, re.Pattern]] = [
     # personal data / handover first: these must not be answered by the bot
@@ -188,54 +180,3 @@ def kind_of(fid: str) -> str:
 def pick_kind(transcript_de: str) -> str:
     """Filler kind for a Standard German transcript: handover / calc / think (same rules as pick_filler)."""
     return kind_of(pick_filler(transcript_de))
-
-
-def trim_silence(pcm: bytes, sample_rate: int, threshold: int = 400, pad_ms: int = 30) -> bytes:
-    """Cut leading/trailing near-silence from int16 mono PCM (Piper adds ~0.1-0.2 s each side),
-    keeping `pad_ms` so the clip does not start with a click."""
-    import array
-
-    a = array.array("h")
-    a.frombytes(pcm[: len(pcm) - len(pcm) % 2])
-    loud = [i for i in range(len(a)) if abs(a[i]) > threshold]
-    if not loud:
-        return pcm
-    pad = int(sample_rate * pad_ms / 1000)
-    lo, hi = max(0, loud[0] - pad), min(len(a), loud[-1] + pad + 1)
-    return a[lo:hi].tobytes()
-
-
-def filler_path(dialect: str, fid: str) -> Path:
-    return FILLER_DIR / dialect / f"{fid}.wav"
-
-
-def render_all(tts=None, dialects=None, force: bool = False) -> list[Path]:
-    from .tts import DialectTTS
-
-    tts = tts or DialectTTS()
-    out = []
-    for fid, per in FILLERS.items():
-        for d, text in per.items():
-            if dialects and d not in dialects:
-                continue
-            p = filler_path(d, fid)
-            if force or not p.exists():
-                tts.to_wav(text, d, p)
-            out.append(p)
-    return out
-
-
-def load_filler(dialect: str, fid: str) -> bytes:
-    """WAV bytes of a pre-rendered clip (renders it on the fly if missing)."""
-    p = filler_path(dialect, fid)
-    if not p.exists():
-        render_all(dialects=[dialect])
-    return p.read_bytes()
-
-
-if __name__ == "__main__":
-    import sys
-
-    ds = sys.argv[1:] or None
-    paths = render_all(dialects=ds, force=True)
-    print(f"rendered {len(paths)} clips to {FILLER_DIR}")

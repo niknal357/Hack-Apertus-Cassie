@@ -1,6 +1,6 @@
 # css-tts: Swiss German read-aloud service
 
-Reads the voicebot's answers aloud in Zurich German, and English answers in English with the same voice. The voice service of the prototype uses it by default (set `TTS_URL` if it runs on another machine), for both of its engines: see [`demo-one/README.md`](../demo-one/README.md#engines). The open model [Qwen3-TTS-12Hz-1.7B-Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) copies voice and accent from an 8-second recording plus its exact transcript. `dialect_text.py` turns text into something safe to speak (numbers to words) and holds the fixed bot sentences.
+Reads the voicebot's answers aloud in Zurich German, and English answers in English with the same voice. The prototype speaks through it (set `TTS_URL` if it runs on another machine): it is the only voice of the harness engine and the default of the legacy engine, see [`demo-one/README.md`](../demo-one/README.md#engines). The voicebot sends each call's sentences one at a time, in order; a sentence this service cannot voice (down, busy or too slow) is shown as a caption only. The open model [Qwen3-TTS-12Hz-1.7B-Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) copies voice and accent from an 8-second recording plus its exact transcript. `dialect_text.py` turns text into something safe to speak (numbers to words) and holds the fixed bot sentences.
 
 **Licence:** the model is Apache 2.0. The voice is a teammate's own recording, made with consent on the demo page (`voices/<name>/consent.txt` holds the date and wording).
 **`voices/dev-*` is an ETH research sample for local testing only. Never publish it or audio made with it.** `.gitignore` excludes everything in `voices/` (recorded teammates too), `.venv/` and `cache/`.
@@ -98,7 +98,7 @@ Use Jackson to build the JSON when the values come from the user.
 - `engine.py` loads the model once and runs all GPU work on one thread. Each voice's clone prompt is computed once.
 - Long text is split into sentences, with 0.3 s of silence between them. Each sentence has a length cap (at most 33 s), so a runaway generation stops.
 - Only one answer is generated at a time. Up to `CSS_TTS_MAX_QUEUE` further requests wait up to `CSS_TTS_WAIT` seconds; then, or when the queue is full, they get a 503 with `Retry-After: 2`.
-- If the client hangs up, generation stops within about a second.
+- If the client hangs up during a streamed answer, generation stops within about a second. A whole-file request (`stream: false`, which the voicebot sends) is generated to the end even when the client has gone.
 - Complete answers are cached in `cache/`, keyed by model, voice recording, text, seed and settings, so fixed sentences play instantly the second time. Requests without a seed are not cached. Deleting a voice deletes its cached clips. At most `CSS_TTS_MAX_CACHE_FILES` clips are kept.
 
 ## Measured (RTX 5070 Ti, 1.7B model, dev voice)

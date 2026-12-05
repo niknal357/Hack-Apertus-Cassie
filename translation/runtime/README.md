@@ -1,17 +1,17 @@
-# dialect_voice: Standard German LLM stream → Swiss German dialect audio
+# dialect_voice: Standard German LLM stream → Swiss German dialect text
 
 Runtime for the voicebot's spoken reply. Apertus v1.5 70B writes the answer in Standard German
 (streamed); this package cuts the stream into sentences, translates each one into the caller's
-dialect with the local Apertus v1.1 + LoRA translator, checks the numbers, and speaks it with the
-Piper SwissDial voice for that dialect. Sentence N+1 is translated while sentence N is synthesised
-and played. Architecture: [`hackathon/ideation/translation/synthesis.md`](../../hackathon/ideation/translation/synthesis.md).
+dialect with the local Apertus v1.1 + LoRA translator and checks the numbers. The team's css-tts
+service ([`css-tts/`](../../css-tts/README.md)) speaks the result; this package has no voice of its own.
+Sentence N+1 is translated while sentence N is spoken. Architecture: [`hackathon/ideation/translation/synthesis.md`](../../hackathon/ideation/translation/synthesis.md).
 
 ```
-LLM tokens ─▶ chunker ─▶ translator (1.5B + LoRA) ─▶ number guard ─▶ tts_normalize ─▶ Piper ─▶ on_audio
-            (reader thread)        (translator thread)                       (tts thread)
+LLM tokens ─▶ chunker ─▶ translator (1.5B + LoRA) ─▶ number guard ─▶ dialect text ─▶ css-tts (outside this package)
+            (reader thread)        (translator thread)
 ```
 
-Environment: `~/apertus-data/.venv` (mlx-lm 0.32, piper-tts 1.9, torch + transformers for the
+Environment: `~/apertus-data/.venv` (mlx-lm 0.32, torch + transformers for the
 Whisper bench). Run everything from `translation/runtime/` (or put it on `PYTHONPATH`).
 
 ## Modules
@@ -22,8 +22,7 @@ Whisper bench). Run everything from `translation/runtime/` (or put it on `PYTHON
 | `numparse.py` | Shared number parser (also used by `eval/` and `scripts/prep_mix.py`): digit boundaries (`11i`, `3a`, `50mg`), 1'200 = 1’200 = 1 200 (NBSP/thin space) = 1.200 = 1200, 1'200.50 = 1.200,50, 3,5 = 3.5, 1,250 = 1.25 (comma is always decimal), dates split into parts with leading zeros kept (31.10.2026 → 31, 10, 2026; 0844 stays 0844), sign kept (-300). |
 | `translator.py` | `Translator(model, adapter_path=None)`: `None` = `~/apertus-data/adapters/1.5b-mix` if it has `adapters.safetensors`, else the base model with a warning; `''` = base model on purpose; `~` is expanded. `translate(text, dialect, direction='de2gsw') -> str`, `translate_ex(...) -> TranslationResult` (with `finish_reason`: `stop` / `length`). Prompt = training format (system `Übersetze ins Berndeutsch.` etc., or `Übersetze ins Hochdeutsche.` for `gsw2de`), greedy, `max_tokens = max(24, 2.5 × source tokens)`, stops at end of turn. KV cache of the fixed prompt prefix per dialect (measured: median 0.59 → 0.49 s/sentence). One model, calls serialised by a lock. |
 | `guard.py` | `guarded_translate(fn, source)`: number multiset check (`numparse`), missing *and* inserted numbers count; on mismatch one retry with `⟦1⟧` placeholders restored afterwards; else returns the Standard German source with `fallback=True`. Negations are counted the same way (`negations_match`: nicht/kein/nie/ohne against nid/nöd/net/ke/kei/nüm/nüme/ohni …), per clause for a negated multi-clause source, requiring matching clause counts (split at `,` `;` and aber/mais/but), else in total: a dropped, added or moved negation retries once, then falls back with `reason="negation"`. `facts_match` adds the dialect files' word lists and "less" (a "weniger" turned into "meh" is refused); "weder" after a comparative is "than" when the source compares too ("mehr als 300 Franken" → "meh weder 300 Franke" passes, like "meh wie" / "meh als"). Empty output, output > max(3 × source, 30 chars) or cut off by `max_tokens` fall back directly (`reason`); output identical to the source is kept but flagged (`identical`). `strip_markdown(text)` runs before translation. `tts_normalize(text, dialect)`: TTS-only rewrite (markdown stripped; whole amounts first: `CHF 1 200` → `1200 Franke`, `CHF 1'200.50` → `1200 Franke 50`, `CHF 0.05` → `5 Rappe`; 1'200 → 1200, % / Prozent → Prozänt, KVG → K V G, z. B. → zum Bischpiil, Franchise → Franschiise …). Extend `DIALECT_TTS[d]` per voice; only `be` Franschiise is round-trip verified. |
-| `tts.py` | `DialectTTS().synthesize(text, d) -> Audio(pcm, sample_rate, seconds)`; voices from HF `d41k4n/piper-swissdial` downloaded to `~/apertus-data/voices/hf/`, loaded lazily per dialect, one load lock per dialect (22.05 kHz, int16 mono); `VOICE_OFFLINE=1` never downloads. `Audio.wav_bytes()`, `to_wav(text, d, path)`. **CC-BY-NC-4.0** – flag in the report. |
-| `fillers.py` | 5 clips × 8 dialects pre-rendered to `~/apertus-data/fillers/<d>/<id>.wav` (`mhm`, `luege`, `guetfrog`, `rechne`, `verbinde`). `pick_filler(transcript_de)`: handover/personal data → `verbinde`, amounts/bill → `rechne`, else `luege`. `load_filler(d, id) -> wav bytes`. **All phrases need native review.** Re-render: `python -m dialect_voice.fillers [be bs …]`. |
+| `fillers.py` | 5 filler phrases × 8 dialects (`mhm`, `luege`, `guetfrog`, `rechne`, `verbinde`); css-tts voices them for the voicebot. `pick_filler(transcript_de)`: handover/personal data → `verbinde`, amounts/bill → `rechne`, else `luege`. **All phrases need native review.** |
 | `pipeline.py` | `speak_stream(...)` (blocking), `SpeakJob` (background + `cancel()` for barge-in), `speak_stream_async(...)`, `PlaybackClock` (simulated real-time playback for gap measurement). Workers poll with a timeout, so barge-in works even when the LLM stream hangs; the caller's cancel event is only read. A translator error on one sentence → that sentence in Standard German (`error`, `guard_fallback`); a TTS error → sentence skipped (`skipped`); an upstream stream error → `result.error`, the truncated last fragment is not spoken; an `on_audio` exception → `result.error`, pipeline stops. |
 | `server_translator.py` | `LlamaServerTranslator(url, prompt="apertus-8b-gsw")`: the team's fine-tuned translator (Apertus 8B + LoRA) behind llama.cpp's `llama-server`, over HTTP (standard library only). `translate_ex(text, d, timeout=None) -> TranslationResult` (`finish_reason` `length` when the output limit cut it), `health() -> ok / loading / down`, `adapters()` (the LoRA the server loaded). `PROMPTS` holds each adapter's training prompt by name; the manifest says which one a model uses. Greedy, prompt cache on. Raises `ServerUnavailable` while the server loads or does not answer. |
 | `models.py` | Weights outside git ([`../models/README.md`](../models/README.md)): `python -m dialect_voice.models status / fetch / serve / pin / upload`. Reads [`../models/manifest.json`](../models/manifest.json), downloads into `CSS_MODELS_DIR` (resumes a broken download), checks every sha256, builds the `llama-server` command. |
@@ -36,54 +35,29 @@ Dialect codes: `ag` Aargau, `be` Bern, `bs` Basel, `gr` Graubünden, `lu` Luzern
 
 ## Using it from the voicebot
 
-```python
-from dialect_voice.translator import Translator
-from dialect_voice.tts import DialectTTS
-from dialect_voice.fillers import load_filler, pick_filler
-from dialect_voice.pipeline import SpeakJob
+The voicebot (`demo-one/backend/bridge.py`) takes the parts it needs, sentence by sentence:
 
-# once at startup (keep resident next to Whisper)
-tr = Translator("swiss-ai/Apertus-v1.1-1.5B-Instruct-MLX-INT4",
-                adapter_path="~/apertus-data/adapters/1.5b-mix")   # ~ is expanded; None = this default if present
-tts = DialectTTS()
-tr.warmup(["be"]); tts.synthesize("Grüessech.", "be")
+1. `prepared.PreparedVoice(d).lookup(text_de)`: the reviewed dialect text of a prepared sentence ([`prepared_data/`](dialect_voice/prepared_data/README.md)).
+2. On a miss, a translator (`server_translator.LlamaServerTranslator`, the local `Translator`, or the 70B) through `guard.guarded_translate`; `guard.untranslated` on the server translator's output. A refused translation comes back as the Standard German source with `fallback=True` and a `reason`, and the bridge asks the next translator.
+3. The dialect text goes to css-tts, one sentence of a call at a time and in order. A sentence css-tts cannot voice (down, busy or too slow) goes out as a caption only; no other voice stands in.
 
-# end of caller speech
-player.play_wav(load_filler(d, "mhm"))                 # ~0 ms, from disk
-text_de = whisper(audio)                                # gcoli fine-tune, outputs Standard German
-player.play_wav(load_filler(d, pick_filler(text_de)))  # covers the 70B + first translation
-
-def on_audio(pcm: bytes, sample_rate: int, info):       # called in sentence order, from a worker thread
-    player.enqueue_pcm(pcm, sample_rate)                # must not block for the clip's duration
-    screen.append(info.source_de)                       # Standard German stays the authoritative text
-
-tokens = (c.choices[0].delta.content or "" for c in apertus_70b_stream)   # any iterator of str
-job = SpeakJob(tokens, d, on_audio, translator=tr, tts=tts)
-# barge-in (VAD detects caller speech):  job.cancel(); player.stop()
-result = job.wait()             # SpeakResult: .sentences[i] timings, guard flags, .cancelled, .error
-```
-
-- Async (FastAPI/websocket): `await speak_stream_async(async_token_iter, d, on_audio, translator=tr, tts=tts, cancel=event)`; `cancel` may be a `threading.Event` or `asyncio.Event`; `on_audio` may be a coroutine: it is awaited in sentence order on your loop, its exceptions end the job and land in `.error`, and the call returns only after the last clip was delivered.
-- Reviewed dialect templates (calculation sentences): `speak_stream(iter([template]), d, on_audio, translator=tr, tts=tts, translate=False)`.
-- `info.guard_fallback == True` means the sentence was spoken in Standard German (`info.guard_reason`: `numbers`, `empty`, `too_long`, `max_tokens` or `error`). `info.identical` flags an echoed translation; `info.skipped` a sentence without audio.
+The Standard German text stays the authoritative on-screen answer.
 
 ## Benchmark
 
 ```bash
 cd translation/runtime
 PY=~/apertus-data/.venv/bin/python
-$PY -m pytest -q tests                                    # 224 tests: numparse, chunker, guard, pipeline, translator
-$PY -m dialect_voice.bench mock    --dialect be --runs 3 [--adapter DIR | --base]   # default: 1.5b-mix adapter if present
-$PY -m dialect_voice.bench apertus --dialect be --runs 2  # Apertus v1.5 70B via Infomaniak (env vars or repo-root .env)
-$PY -m dialect_voice.bench whisper [--clip q2_bern.wav]   # gcoli Swiss German Whisper on MPS
-$PY -m dialect_voice.bench all --json ~/apertus-data/bench/all.json
+$PY -m pytest -q tests                                    # numparse, chunker, guard, pipeline, prepared, translator
+$PY -m dialect_voice.bench whisper --clip q2_bern.wav     # gcoli Swiss German Whisper on MPS
 ```
 
-`mock` streams a fixed 4-sentence CSS answer at 30 tok/s; `apertus` asks the 70B the Q2-style
-franchise question. Timings are seconds from the start of the LLM request. `gaps` are silences
-between sentences under simulated real-time playback.
+The `mock`, `apertus` and `all` modes measured translation plus the former Piper voice and are gone with it;
+the voice is measured in `css-tts/eval/`. The table below is kept as the record of that run.
 
 ## Measured latency budget (2026-12-04, M4 16 GB, Bern voice, base 1.5B without adapter)
+
+Measured with the former Piper voice, which the voicebot no longer uses: the TTS figures below are not css-tts figures, and the end-to-end latency with css-tts is not measured yet.
 
 **Conditions:** a LoRA training run was using the GPU, and memory was under pressure (11–20 % free,
 8 GB swap in use). Translation numbers are therefore 3–8× the idle figure. Idle reference from
@@ -112,8 +86,7 @@ after STT (`luege` 2.3 s from t ≈ 2.3 s → covers until ≈ 4.6 s). On an idl
 sentence is ready before the filler ends.
 
 Knobs if it is still too slow: ask the 70B for a short first sentence (system prompt), use the
-1.5B instead of the 4B, keep `tts_s` low with `DialectTTS(length_scale=…)` (speaking rate only),
-or speak a reviewed dialect template for the first sentence (`translate=False`).
+1.5B instead of the 4B, or speak a reviewed dialect template for the first sentence (`translate=False`).
 
 ## Caveats
 
@@ -121,4 +94,3 @@ or speak a reviewed dialect template for the first sentence (`translate=False`).
   representative because output length is similar. The bench and `Translator` pick up
   `~/apertus-data/adapters/1.5b-mix` automatically once `adapters.safetensors` exists there.
 - Filler phrases and the per-dialect TTS map are hand-written approximations: native review needed.
-- Piper SwissDial voices are CC-BY-NC-4.0 (non-commercial): disclose in the technical report.
