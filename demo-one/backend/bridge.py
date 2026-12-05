@@ -783,7 +783,7 @@ class ServerTranslator:
             from dialect_voice.models import translator_entry
             _, entry = translator_entry(os.environ.get("TRANSLATOR_MODEL", "").strip() or None)
             return entry.get("prompt") or "apertus-8b-gsw"
-        except BaseException as e:  # a missing or broken manifest (SystemExit included) must not stop the voice
+        except (Exception, SystemExit) as e:  # a missing or broken manifest must not stop the voice
             log("translator manifest unreadable:", type(e).__name__, "- using the 8B prompt")
             return "apertus-8b-gsw"
 
