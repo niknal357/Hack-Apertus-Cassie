@@ -80,9 +80,6 @@ export function keepTogether(text: string): string {
   );
 }
 
-/** Top edge of the caption. */
-export const CAPTION_Y = 1.66;
-
 const TAU = Math.PI * 2;
 /** Half the width figures are laid out in. */
 const HALF = 1.5;

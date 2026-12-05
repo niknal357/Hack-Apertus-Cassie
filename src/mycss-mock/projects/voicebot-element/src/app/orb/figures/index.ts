@@ -18,7 +18,6 @@ export {
 export {
   type FigureLabel,
   type OrbFigure,
-  CAPTION_Y,
   FIGURE_BUDGET,
   FIGURE_REACH,
   buildFigure,
