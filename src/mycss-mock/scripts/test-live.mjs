@@ -782,7 +782,10 @@ test('the echo canceller finds the delay and removes most of her voice from the 
   for (const delayMs of [30, 60, 120, 250]) {
     const mic = room(ref, fs, { delayMs });
     const ec = new EchoCanceller(fs);
+    assert.equal(ec.calibrated(), false);
     const out = run(ec, mic, ref);
+    // the page re-learns the talk-over detector on this signal (echoCancellerCalibrated)
+    assert.equal(ec.calibrated(), true, `${delayMs} ms: suppressor not calibrated`);
     const late = [Math.round(8 * fs), ref.length - ec.blockSize];
     const reduction = dB(power(mic, ...late)) - dB(power(out, ...late));
     assert.ok(reduction > 20, `${delayMs} ms: echo only ${reduction.toFixed(1)} dB down`);
