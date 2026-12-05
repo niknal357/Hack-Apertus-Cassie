@@ -1028,6 +1028,15 @@ async def test_the_service_number_is_never_said_the_screen_shows_it():
     assert not any(checker.css_phone(x) for x in said(ev))
 
 
+async def test_two_numbers_in_one_answer_point_to_the_screen_once():
+    reply = ("@ANTWORT\nDie Franchise zahlen Sie zuerst selbst. [1] Die CSS erreichen Sie unter 0844 277 277. "
+             "Medizinischen Rat gibt es unter 058 277 77 77.")
+    s, _ = make(FakeLLM(reply))
+    ev = await turn(s, 1, "was ist die franchise")
+    assert said(ev) == ["Die Franchise zahlen Sie zuerst selbst.", CONTACT]
+    assert len([e for e in ev if isinstance(e, Card) and e.kind == "contact"]) == 1
+
+
 async def test_consent_withdrawn_while_the_profile_loads_still_deletes_and_loads_nothing():
     s, profiles = make(FakeLLM())
     profiles.lea = Profile("lea", "Lea", 2026, 2500, 1200, 0, preferences={"simple": True})

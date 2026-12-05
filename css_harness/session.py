@@ -1097,17 +1097,16 @@ class HarnessSession:
         if line not in (x.text for t in self.order[-3:] for x in t.says):
             self._say(turn, line, fixed=True, kind="handover", last=True)
 
-    def _point_to_screen(self, turn: Turn) -> bool:
+    def _point_to_screen(self, turn: Turn, said: list[str]) -> bool:
         """Apertus wrote one of CSS's phone numbers. It is not said: in its place the sentence that points to the
-        screen, where a `contact` card opens CSS's own contact options. False when the caller heard that sentence
-        in this turn, or in the last turns without asking how to reach CSS."""
+        screen (`_say` adds the `contact` card that opens CSS's own contact options). False when that sentence was
+        said or held in this turn already, or heard in the last turns without the caller asking how to reach CSS."""
         line = texts.fixed("contact", turn.lang)
-        if any(x.text == line for x in turn.says):
+        if line in said or any(x.text == line for x in turn.says):
             return False
         asked = re.search(r"nummer|number|numéro|numero|telefon|phone|erreich|anruf|appel|chiam|\bcall|kontakt|contact", turn.user, re.I)
         if not asked and any(x.text == line for t in self.order[-4:] if t is not turn for x in t.says):
             return False
-        self._emit(Card(turn.id, "contact", {}))  # type: ignore[arg-type]
         return True
 
     def _messages(self, turn: Turn, src: Sources, task: str = "", facts: bool = True) -> list[dict[str, str]]:
@@ -1311,7 +1310,7 @@ class HarnessSession:
                     out.flagged = "sentence"
                     return out
                 if checker.css_phone(text):  # CSS's number is never said: the screen shows how to reach CSS
-                    if not self._point_to_screen(turn):
+                    if not self._point_to_screen(turn, out.said):
                         continue  # the caller was pointed there a moment ago
                     text, is_fixed = texts.fixed("contact", turn.lang), True
                 ids = tuple(s.id for n in cites if (s := src.get(n)) is not None)
@@ -1336,6 +1335,8 @@ class HarnessSession:
         if not turn.says:
             turn.t_first = time.monotonic()
             self._emit(Status(turn.id, "speaking"))
+        if text == texts.fixed("contact", turn.lang):  # pointed to the screen: it shows CSS's contact options
+            self._emit(Card(turn.id, "contact", {}))  # type: ignore[arg-type]
         sp = Spoken(len(turn.says), text, fixed, kind, sources, time.monotonic())
         turn.says.append(sp)
         self._spoken_numbers |= checker.amounts(text)  # not the digits of a phone number or a date

@@ -717,6 +717,11 @@ export class Voicebot implements OnInit {
       }, CONTACT_AFTER_MS);
       onCleanup(() => clearTimeout(timer));
     });
+    // Live: the caller speaks again, or the next answer is on its way: the sheet makes room for it.
+    effect(() => {
+      const state = this.session.orbState();
+      if (state === 'listening' || state === 'thinking') untracked(() => this.contactOpen.set(false));
+    });
     // Live: the greeting waits for the orb to be in its upper place. Formed up there, the orb
     // has no way to go; from the middle it moves up first. The service reads this the moment
     // it announces the greeting, so it is right however late the greeting comes.
