@@ -246,6 +246,9 @@ def build_deps() -> Any:
     trace = JsonlTrace(os.environ.get("BRIDGE_TRACE", str(Path.home() / "apertus-data" / "runs" / "harness-trace.jsonl")))
     _DEPS = Deps(llm=GatewayLLM(gateways=gws), profiles=JsonProfileStore(), knowledge=JsonKnowledgeBase(),
                  clock=SystemClock(), handover=LogHandoverSink(trace), trace=trace)
+    if os.environ.get("BRIDGE_LEARNING", "1") != "0":  # what a customer picked or asked for is kept for their next call
+        from css_deps.learning import JsonLearningStore
+        _DEPS.profiles.learning = JsonLearningStore()
     return _DEPS
 
 
@@ -995,8 +998,7 @@ _VOICE: DialectVoice | None = None
 
 # The AI disclosure spoken at the first start (main.py `hello`), in the caller's dialect. The caption stays the
 # Standard German text from main.py. Rendered once per dialect and process (a few translator calls), then cached.
-INTRO_DE = ("Ich bin ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche "
-            "Auskunft. Wie kann ich Ihnen helfen?")
+INTRO_DE = "Hey, ich bin Cassie, der KI-Assistent der CSS. Wie kann ich dir helfen?"
 _INTRO: dict[tuple[str, str], str | None] = {}
 _INTRO_LOCKS: dict[tuple[str, str], asyncio.Lock] = {}
 _INTRO_SAID: dict[tuple[str, str], str] = {}  # the dialect words of that sound, for the captions
@@ -1098,10 +1100,10 @@ class _Turn:
 
 
 def fixed_intro(sentences: list[str], dialect: str) -> list[str] | None:
-    """The disclosure ("I am an AI assistant of CSS, not a human ...") as it is written out per dialect in
+    """The greeting ("Hey, I am Cassie, the AI assistant of CSS ...") as it is written out per dialect in
     `dialects/<code>.json` (`phrases`), one dialect sentence per Standard German sentence, or None when that
     file has no such text. The legal notice then depends on no model: it is spoken even while the gateway is
-    away. The file's text starts with a greeting ("Grüezi."), which is left out when `sentences` has none."""
+    away. A file's text may start with a sentence of its own ("Grüezi."), which is left out when `sentences` has none."""
     try:
         import dialect as dialect_files  # demo-one/backend/dialect.py
         phrases = dialect_files.spec(dialect)["phrases"]
@@ -1147,6 +1149,7 @@ class HarnessEngine:
         # anyway; set here so the shared gateway budget never pays for one
         self.harness_options = {"ack_ms": 0, "speculate": False, **(harness_options or {})}
         self.session: Any = None
+        self.personal: Any = None  # personal.Personal (user customization), made with the first session
         self._pump_task: asyncio.Task | None = None
         self._tasks: set[asyncio.Task] = set()
         self._turns: dict[int, _Turn] = {}
@@ -1209,6 +1212,7 @@ class HarnessEngine:
             self._new_session()
             await self._feed(SessionStart(session_id=uuid.uuid4().hex[:12], lang=self.lang,  # type: ignore[arg-type]
                                           dialect=self.dialect, profile_token=self.profile_token))
+            await self.personal_start()
         await self.send_fillers()
         self._spawn(asyncio.to_thread(self.voice.warm, self.dialect))
         self._spawn(self._warm_gateway())
@@ -1350,6 +1354,48 @@ class HarnessEngine:
         if self.session is not None:
             await self.reset()
 
+    # ------------------------------------------------------------------ user customization (personal.py)
+    async def personal_start(self) -> None:
+        """A new harness session (a call, a login, a reset): read what is known about the caller."""
+        if getattr(self._deps, "profiles", None) is None:
+            return  # nobody to know anything about
+        if self.personal is None:
+            from personal import Personal  # demo-one/backend/personal.py
+            self.personal = Personal(self._deps.profiles, DIALECTS, home=self.dialect,
+                                     adapt=os.environ.get("BRIDGE_ADAPT", "1") != "0")
+        await self.personal.login(self.profile_token)
+        log("personal:", self.personal.state())
+
+    async def personal_dialect(self, page_dialect: str | None = None) -> str | None:
+        """main.py, for every `config`: the dialect to speak from now on (the one the page names, else the
+        logged-in customer's own, else the server's), or None to stay. main.py owns the switch (`use_engine`)."""
+        if self.personal is None:
+            return None
+        dialect = self.personal.dialect(page_dialect)
+        return dialect if dialect != self.dialect else None
+
+    async def personal_heard(self, t: _Turn) -> None:
+        """After a turn. "Einfacher bitte" changed the harness's level: it is kept for the customer. A second
+        request to hear an answer again: simple answers from now on."""
+        if self.personal is None:
+            return
+        if self.personal.heard(getattr(getattr(self.session, "state", None), "detail", None)):
+            log("personal: the caller asked for it:", self.personal.state())
+        if t.route == "repeat":
+            await self._personal_adapt("repeats", t)
+
+    async def personal_cut(self, t: _Turn) -> None:
+        """The caller talked over an answer and cut it short. The second time: brief answers from now on."""
+        if self.personal is not None and t.any_say and any(o.played == "interrupted" for o in t.outs):
+            await self._personal_adapt("interrupts", t)
+
+    async def _personal_adapt(self, sign: str, t: _Turn) -> None:
+        level = self.personal.noticed(sign, t.turn)
+        if level:
+            from css_contract import UiEvent  # the host's way to set the level (CONTRACT.md); nobody pressed anything
+            await self._feed(UiEvent("detail_level", {"level": level}))
+            log(f"personal: {sign}:", self.personal.state())
+
     async def _warm_gateway(self) -> None:
         llm = getattr(self._deps, "llm", None)
         if llm is None:
@@ -1468,6 +1514,7 @@ class HarnessEngine:
                     o.task.cancel()
         t.wake.set()
         self._playhead = time.monotonic()
+        await self.personal_cut(t)
 
     async def on_playback(self, msg: dict) -> None:
         """Optional (worker B): real per-sentence playback events {turn, seq, kind, heard}. Once called, the
@@ -1499,6 +1546,7 @@ class HarnessEngine:
                                       dialect=self.dialect, profile_token=self.profile_token))
         if self.voice is not None:
             await self._follow_language("de")  # the new conversation starts in German again
+        await self.personal_start()
 
     async def close(self) -> None:
         if self._closed:
@@ -1667,6 +1715,7 @@ class HarnessEngine:
             if ev.checks.get("completed") is False:
                 t.cancelled = True
             t.wake.set()
+            await self.personal_heard(t)
 
     async def _status(self, t: _Turn, step: str) -> None:
         texts = _STEP_TEXT.get(t.lang, _STEP_TEXT["de"])

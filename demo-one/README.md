@@ -119,6 +119,7 @@ What the harness engine uses, and its switches:
 - **Dialect text:** a sentence prepared in advance (137 per dialect, `translation/runtime`), else the translator: the local Apertus 1.5B with the team's LoRA when its weights are on the machine (`~/apertus-data/adapters/1.5b-mix`, or the folder named by `BRIDGE_ADAPTER`; Apple Silicon), else Apertus 70B over the `LLM_*` endpoint and Infomaniak, in the order above. A number guard checks every translation.
 - **Voice:** the team's css-tts service (`css-tts/`, Qwen3-TTS voice clone on an NVIDIA GPU, `TTS_URL`) speaks the answers, the prepared sentences and the fillers. Start it separately, see [`css-tts/README.md`](../css-tts/README.md#run). Piper dialect voices step in while it does not answer; `TTS=piper` uses them alone.
 - **Customer:** callers are anonymous. `PROFILE=lea` (or `?profile=lea` in the address) logs every caller in as a synthetic myCSS customer from `css_deps/profiles.json`; then "Wie viel von meiner Franchise habe ich schon bezahlt?" is answered from that profile.
+- **User customization** (`backend/personal.py`): Cassie adapts to the caller; there is nothing a caller can set. The dialect is the logged-in customer's own (`preferences.dialect` in `css_deps/profiles.json`: Lea Basel, Anna Bern, Noah St. Gallen, Marco Zurich, Rosa Lucerne) unless the address names one with `?dialect=`. The detail level (simple, normal, brief) comes, strongest first, from what the caller asks for in words ("einfacher bitte", "kürzer"), from what the same customer asked for in an earlier call, from the profile (Rosa: simple), and otherwise from how they talk in this call: two requests to hear an answer again make the answers simple, two answers cut short by talking over them make them brief (`BRIDGE_ADAPT=0` turns these two off). Only what a logged-in customer asked for in words is kept for the next call, in `~/apertus-data/runs/learning.json` (`css_deps/learning.py`; never words from a call). Before a demo, `python -m css_deps forget` from the repository root empties it. Nothing is kept for anonymous callers.
 
 **Dialect voice for the legacy engine.** The legacy engine speaks through the same css-tts service, without a fallback voice. German answers are still shown in Standard German. For the voice, Apertus translates each sentence into the dialect chosen for the connection (ag be bs gr lu sg vs zh: `backend/dialect.py`, one file per dialect in `backend/dialects/`). A guard falls back to the Standard German sentence when the translation changes a number or a negation, fails or takes longer than 4 s. `dialect.for_voice` respells "ch" for the voice only ("Chind" as "chind", "ich" with a Cyrillic "х"), because the voice reads dialect spelling by Standard German and English rules. Nobody sees that spelling. English answers are spoken as they are. French and Italian answers have captions but no voice in this mode. `TTS=elevenlabs` gives it the ElevenLabs voice instead, in all four languages.
 
@@ -139,6 +140,9 @@ Keys and settings go into `demo-one/.env` (git-ignored, never commit it). The ba
 | `ENGINE` | no | `harness` | `legacy` picks the first demo's own engine |
 | `DIALECT` | no | `be` | The dialect Cassie speaks: `ag be bs gr lu sg vs zh` |
 | `PROFILE` | no | | A synthetic myCSS customer every caller is logged in as (`lea`, `anna`, … in `css_deps/profiles.json`). Harness engine |
+| `BRIDGE_LEARNING` | no | on | `0`: nothing a customer asked for is kept between calls. Harness engine |
+| `BRIDGE_ADAPT` | no | on | `0`: the detail level no longer follows how the caller talks (asking again, cutting answers short). Harness engine |
+| `CSS_LEARNING_PATH` | no | `~/apertus-data/runs/learning.json` | The file with what is kept per logged-in customer (the detail level they asked for) |
 | `BRIDGE_GATEWAY` | no | `env` | `infomaniak` lets the Infomaniak endpoint answer before the `LLM_*` one. Harness engine |
 | `BRIDGE_GUARD` | no | off | `1` turns on the medical-advice guard (`css_guard`) for the sentences the model writes. Harness engine |
 | `BRIDGE_ADAPTER` | no | `~/apertus-data/adapters/1.5b-mix` | Folder with the local translator's LoRA weights. Harness engine |
@@ -202,6 +206,7 @@ demo-one/
     knowledge/passages.json 28 short passages from public sources (BAG, CSS, ch.ch, FMH, Fedlex) with links
     wstest.py               sends one question over the WebSocket and prints the replies
     privacy.py              removes insurance, phone and other personal numbers before any model sees them
+    personal.py             user customization: how Cassie adapts detail level and dialect to the caller, and what is kept for a customer's next call
     replies.py              fixed replies: emergencies, changing the franchise, pregnancy
     calc_speech.py          the spoken sentences for a calculation or a franchise comparison
     test_stt.py             self-check of the speech-to-text

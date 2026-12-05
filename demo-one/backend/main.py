@@ -195,8 +195,10 @@ ACTION_GUIDE = {
                        "not even as a general example or for low or high health costs: the chart on the screen shows that."),
 }
 
-INTRO_TEXT ="Ich bin ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft."
-INTRO_SPOKEN = "Grüezi. " + INTRO_TEXT + " Wie kann ich Ihnen helfen?"
+# The greeting: who is speaking (Cassie, an AI assistant) and the question that opens the conversation. Written out
+# per dialect in dialects/<code>.json (`phrases`), so it needs no model.
+INTRO_TEXT = "Hey, ich bin Cassie, der KI-Assistent der CSS."
+INTRO_SPOKEN = INTRO_TEXT + " Wie kann ich dir helfen?"
 _intro_audio: dict[str, str | None] = {}
 CALC_SOURCES = ("kb-reihenfolge-01", "kb-selbstbehalt-01", "kb-franchise-01")
 
@@ -1572,12 +1574,17 @@ class Connection:
                 await self.send(**self.ready())
             else:
                 await self.use_engine(name, dialect)
+            if hasattr(self.engine, "personal_dialect"):
+                # User customization (personal.py): where the page names no dialect, the logged-in customer's own.
+                want = await self.engine.personal_dialect(msg["dialect"] if msg.get("dialect") in DIALECTS else None)
+                if want in DIALECTS:
+                    await self.use_engine(self.engine_name, want)
         elif kind == "hello":  # first start: say and show that this is an AI (legal notice)
             # `text` is the notice alone; `spoken` is the very words the sound says (in dialect, where the voice
             # speaks dialect), for captions that show what is heard.
             if hasattr(self.engine, "intro_audio"):
                 # dialect engine: the disclosure in the caller's dialect, or the text alone; never Standard German audio
-                said = INTRO_TEXT + " Wie kann ich Ihnen helfen?"
+                said = INTRO_SPOKEN
                 audio = await self.engine.intro_audio(said)
                 said = (self.engine.intro_said(said) if hasattr(self.engine, "intro_said") else None) or said
             else:
