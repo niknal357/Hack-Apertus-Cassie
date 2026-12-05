@@ -389,6 +389,14 @@ _TOPIC_OF = {
     "fact-F8": ("maternity",), "lr-maternity-2027": ("maternity",), "kb-mutterschaft-01": ("maternity",),
     "fact-F15": ("models",),
     "contact-C1": ("contact",),
+    # the rule cards of css_harness (knowledge/cards/cards.json)
+    "core-franchise": ("deductible",), "core-selbstbehalt": ("copay",), "core-reihenfolge": ("order",),
+    "core-kalenderjahr": ("year",), "core-spitalbeitrag": ("hospital",),
+    "rule-maximum-pro-jahr": ("cap",), "rule-kinder-familie": ("cap",), "rule-impfungen": ("copay",),
+    "rule-medikamente-40": ("medicines",), "rule-mutterschaft": ("maternity",),
+    "rule-modelle": ("models",), "css-modell-regeln": ("models",), "css-hausarzt": ("models",),
+    "css-hmo": ("models",), "css-telmed": ("models",), "css-standardmodell": ("models",),
+    "css-kontakt": ("contact",),
 }
 _PICT = {
     "de": dict(order="Erst Franchise, dann Selbstbehalt", ded="Ordentliche Franchise, Erwachsene", co="Selbstbehalt nach der Franchise",
@@ -420,6 +428,16 @@ def _n(number: str) -> str:
     return rf"(?<![\d'’.,]){number}(?![\d'’]|[.,]\d)"
 
 
+def _topics_of(source_id: Any) -> tuple:
+    return _TOPIC_OF.get(re.sub(r"-(de|fr|it|en)$", "", str(source_id)), ())
+
+
+def _is_emergency(data: Any) -> bool:
+    """The harness's emergency card (css_harness.visuals.emergency_card): the numbers 144 and 143."""
+    facts = (data or {}).get("facts") or []
+    return any(isinstance(f, dict) and str(f.get("value")) in ("144", "143") for f in facts)
+
+
 def topic_cards(source_ids: list, lang: str = "de", said: str = "", child: bool = False) -> list[dict]:
     """Pictures for an answer that explains a rule: zero to three stage cards (protocol.md 'Pictures'), in the order
     of the source cards the answer rests on. `said` is what Cassie has said of the answer so far (harness text): a
@@ -428,7 +446,7 @@ def topic_cards(source_ids: list, lang: str = "de", said: str = "", child: bool 
     t, p = _T.get(lang, _T["de"]), _PICT.get(lang, _PICT["de"])
     topics: list[str] = []
     for s in source_ids:
-        for topic in _TOPIC_OF.get(re.sub(r"-(de|fr|it|en)$", "", str(s)), ()):
+        for topic in _topics_of(s):
             if topic not in topics:
                 topics.append(topic)
     has = lambda *patterns: all(re.search(x, said, re.I) for x in patterns)  # noqa: E731
@@ -487,6 +505,9 @@ def _date_ch(iso: str) -> str:
 def short_source(title: str) -> str:
     """'Krankenversicherungsgesetz (KVG) Art. 64, Kostenbeteiligung' -> 'KVG Art. 64'."""
     t = (title or "").strip()
+    cited = re.match(r"([A-Z][A-Za-z]{1,6}) (?:Art\.|art\.)\s?(\d+[a-z]?)", t)
+    if cited:  # 'KVG Art. 64 Abs. 2 Bst. b' -> 'KVG Art. 64': the article is the page the link opens
+        return f"{cited[1]} Art. {cited[2]}"
     abbr = re.search(r"\(([A-Z][A-Za-z]{1,6})\)", t)
     art = re.search(r"\b(?:Art\.|art\.)\s?\d+[a-z]?", t)
     if abbr:
@@ -1679,6 +1700,7 @@ class _Turn:
     cancelled: bool = False
     ui_sent: bool = False
     pictured: bool = False     # the harness sent a picture card for this turn (a calculation, a deadline)
+    rule_cards: list = field(default_factory=list)  # the harness's own picture of a rule, held back (see _on_event)
     topic_ids: list = field(default_factory=list)   # the source cards the answer rests on so far (see topic_cards)
     said: str = ""             # the answer's sentences sent so far, harness text
     pictures: list = field(default_factory=list)    # the topic pictures sent for this turn
@@ -2358,12 +2380,24 @@ class HarnessEngine:
                 await self._status(t, step)
         elif isinstance(ev, Card):
             cards = map_card(ev.kind, ev.data, t.lang)
+            if ev.kind == "key_facts" and not _is_emergency(ev.data):
+                # The harness's picture of a rule (css_harness.visuals.card_visual): a list of facts made for a
+                # card with room for it. The orb shows one thing at a time, so the pictures of the topic take its
+                # place (see _topic_pictures); it is shown only where the topic has none.
+                t.rule_cards.extend(cards)
+                return
             if ev.kind == "sources":
                 # what the answer rests on: its pictures follow with the sentences (see _topic_pictures)
-                t.topic_ids = [s.get("id") for s in (ev.data or {}).get("sources") or [] if isinstance(s, dict)]
+                self._rests_on(t, [s.get("id") for s in (ev.data or {}).get("sources") or [] if isinstance(s, dict)])
+                held, t.rule_cards = t.rule_cards, []
+                if held and not t.pictured and not any(_topics_of(i) for i in t.topic_ids):
+                    t.pictured = True
+                    await self._ui(t, held)
             if any(c.get("type") not in ("sources", "handover") for c in cards):
                 t.pictured = True
             await self._ui(t, cards)
+            if ev.kind == "sources":
+                await self._topic_pictures(t)  # for the sentences that were spoken before the sources were known
             if ev.kind in ("cost_split", "calc_steps", "compare") and t.filler_kind == "think":
                 t.filler_kind = "calc"
         elif isinstance(ev, Say):
@@ -2381,6 +2415,7 @@ class HarnessEngine:
                 return
             if not t.t_first_harness_say:
                 t.t_first_harness_say = time.monotonic()
+            self._rests_on(t, getattr(ev, "source_ids", ()))  # the cards this sentence cites
             # An Italian caller the harness answered in German: that answer is shown, not spoken. The dialect
             # voice is for callers who speak German.
             voice_lang = "it" if t.heard_lang == "it" and ev.lang == "de" else ev.lang
@@ -2407,6 +2442,13 @@ class HarnessEngine:
     async def _status(self, t: _Turn, step: str) -> None:
         texts = _STEP_TEXT.get(t.lang, _STEP_TEXT["de"])
         await self._send(type="status", turn=t.turn, step=step, text=texts.get(step, ""))
+
+    @staticmethod
+    def _rests_on(t: _Turn, ids: Any) -> None:
+        """More source cards the answer rests on: those a sentence cites, then those of the `sources` card."""
+        for i in ids or ():
+            if i and i not in t.topic_ids:
+                t.topic_ids.append(i)
 
     async def _topic_pictures(self, t: _Turn) -> None:
         """An answer that explains a rule has no calculation to show: the pictures of its topic, each one once Cassie
