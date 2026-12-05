@@ -35,13 +35,20 @@ for text, want in {
         "uno virgola cinque milioni di franchi, ventitré persone, ottantuno anni, circa duecento franchi all'anno eccetera",
     "+41 58 277 77 77, su priminfo.ch o in myCSS": 'più quattro uno, cinque otto, due sette sette, sette sette, sette sette, su priminfo punto ci acca o in my ci esse esse',
     'Un attimo, ci penso.': 'Un attimo, ci penso.',
+    # elision, "1" before a noun, bare 300.–, millions of francs, ordinals
+    'CHF 380, 108 franchi, CHF 288.80': 'trecentottanta franchi, centotto franchi, duecentottantotto franchi e ottanta centesimi',
+    "1 franchigia, 1 anno, 1 ora, 1 sconto, 1 problema, 1 assicurazione, 1 franco e 1 centesimo, 1 per cento, 1 a 3":
+        "una franchigia, un anno, un'ora, uno sconto, un problema, un'assicurazione, un franco e un centesimo, uno per cento, uno a tre",
+    'costa 300.–, sono 1\'000\'000 franchi': 'costa trecento franchi, sono un milione di franchi',
+    '2° pilastro, 3ª fattura, 3a fattura, 21° anno, 23º, 11a volta, nel pilastro 3a':
+        'secondo pilastro, terza fattura, terza fattura, ventunesimo anno, ventitreesimo, undicesima volta, nel pilastro tre a',
 }.items():
     got = prepare(text)
     assert got == want, f'\n got: {got!r}\nwant: {want!r}'
     assert prepare(got) == got  # nothing left to change
 
 assert [words(n) for n in (1, 21, 23, 28, 100, 108, 1000, 1998, 2026, 10**6, 2_500_000)] == [
-    'uno', 'ventuno', 'ventitré', 'ventotto', 'cento', 'centootto', 'mille', 'millenovecentonovantotto', 'duemilaventisei',
+    'uno', 'ventuno', 'ventitré', 'ventotto', 'cento', 'centotto', 'mille', 'millenovecentonovantotto', 'duemilaventisei',
     'un milione', 'due milioni cinquecentomila']
 assert len({words(n) for n in range(20000)}) == 20000  # no two numbers sound the same
 for n in range(2, 12000, 7):  # an amount is never read as a date, a time or a decimal

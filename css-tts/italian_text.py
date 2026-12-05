@@ -27,7 +27,9 @@ def words(n: int) -> str:
     if n < 100:
         t, u = _TENS[n // 10 - 2], n % 10
         return (t[:-1] if u in (1, 8) else t) + ('tré' if u == 3 else _ONES[u] if u else '')  # ventuno, ventotto, ventitré
-    if n < 1000: return ('' if n < 200 else _ONES[n // 100]) + 'cento' + (words(n % 100) if n % 100 else '')
+    if n < 1000:
+        r = words(n % 100) if n % 100 else ''
+        return ('' if n < 200 else _ONES[n // 100]) + ('cent' if r[:1] == 'o' else 'cento') + r  # centotto, trecentottanta
     if n < 10**6: return ('mille' if n < 2000 else words(n // 1000) + 'mila') + (words(n % 1000) if n % 1000 else '')
     for size, one, many in ((10**9, 'un miliardo', 'miliardi'), (10**6, 'un milione', 'milioni')):
         if n >= size:
@@ -49,8 +51,34 @@ def _number(num: str) -> str:
 def _money(num: str, cents: str | None) -> str:
     c = int((cents or '0').ljust(2, '0'))
     n = _number(num)
-    out = 'un franco' if n == 'uno' else f'{n} franchi'
+    out = 'un franco' if n == 'uno' else f"{n}{' di' if n.endswith(('milione', 'milioni', 'miliardo', 'miliardi')) else ''} franchi"
     return out + (f" e {'un centesimo' if c == 1 else words(c) + ' centesimi'}" if c else '')
+
+
+def _ordinal(n: int, fem: bool) -> str:
+    """2 -> 'secondo', 21 -> 'ventunesimo', 23 -> 'ventitreesimo'; fem: 'seconda'"""
+    if 1 <= n <= 10:
+        w = 'primo secondo terzo quarto quinto sesto settimo ottavo nono decimo'.split()[n - 1]
+    else:
+        c = words(n)
+        w = (c if c.endswith('sei') else c[:-1] + 'e' if c.endswith('tré') else c[:-1]) + 'esimo'
+    return w[:-1] + 'a' if fem else w
+
+
+_MASC_A = {'problema', 'sistema', 'programma', 'tema', 'schema', 'clima', 'diploma', 'cinema', 'dramma'}
+_NOT_NOUN = {'per', 'con', 'tra', 'fra', 'del', 'dal', 'nel', 'sul', 'dei', 'dai', 'nei', 'sui', 'che', 'non', 'più', 'meno',
+             'alla', 'alle', 'allo', 'agli', 'dalla', 'dalle', 'dallo', 'dagli', 'della', 'delle', 'dello', 'degli',
+             'nella', 'nelle', 'nello', 'negli', 'sulla', 'sulle', 'sullo', 'sugli', 'oppure', 'circa', 'anche', 'virgola'}
+
+
+def _one(noun: str) -> str:
+    """'1' before a noun: 'una ', "un'", 'uno ' or 'un '.
+    shortcut: gender guessed from the ending (-a, -ione, -tà, -tù = feminine), wrong for 'notte', 'parte'; add exceptions as they show up."""
+    w = noun.lower()
+    if w in _NOT_NOUN: return 'uno '
+    if w.endswith(('a', 'ione', 'tà', 'tù')) and w not in _MASC_A:
+        return "un'" if w[0] in 'aeiouàèéìòù' else 'una '
+    return 'uno ' if re.match(r's[^aeiouàèéìòù]|z|gn|ps|pn|x|y', w) else 'un '
 
 
 def _date(day: str, month: str, yr: str | None) -> str:
@@ -76,6 +104,9 @@ def prepare(text: str) -> str:
     text = re.sub(r'\b(\d{4})-(\d\d)-(\d\d)\b', lambda m: _numeric_date(m[3], m[2], m[1], m[0]), text)
     text = re.sub(r'\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b', lambda m: _numeric_date(m[1], m[2], m[3], m[0]), text)
     text = re.sub(rf'\b([12]?\d|3[01])(?:°|º)? ({_MONTH})\b(?: (\d{{4}})\b)?', lambda m: _date(m[1], m[2], m[3]) if int(m[1]) else m[0], text)
+    # ordinals: 2° pilastro, 3ª fattura, 3a fattura (but "pilastro 3a" is the pillar's name, read as written)
+    text = re.sub(r"(?<![\w.,'’])(?<!pilastro )([1-9]\d{0,3})(?:([°º])|(ª)|([oa])(?= [^\W\d_]))(?!\w)",
+                  lambda m: _ordinal(int(m[1]), bool(m[3]) or m[4] == 'a'), text)
 
     text = re.sub(r"(?<=\d)\s+[-–]\s+(?=[\d'’.,]+\s*=)", ' meno ', text)  # 1000 - 300 = 700
     text = re.sub(r'(?<=\d)(\s?%)?\s*[-–]\s*(?=\d)', r'\1 a ', text)  # 300-2500, 10%-40%
@@ -88,9 +119,12 @@ def prepare(text: str) -> str:
     text = re.sub(rf'\b(?:CHF|Fr\.)\s*({_NUM}{_DEC}) (milioni|miliardi)\b', lambda m: f'{_number(m[1])} {m[2]} di franchi', text)
     text = re.sub(rf'\b(?:CHF|SFr\.|Fr\.)\s*({_NUM}){cents}', lambda m: _money(m[1], m[2]), text)
     text = re.sub(rf"(?<![\d.,'’])({_NUM}){cents}\s*(?:CHF|franchi\b|franco\b)", lambda m: _money(m[1], m[2]), text)
+    text = re.sub(rf"(?<![\d.,'’])({_NUM})\.[-–]{{1,2}}", lambda m: _money(m[1], None), text)  # 300.– is always francs
     text = re.sub(r'\bCHF\b', 'franchi', text)
 
     text = re.sub(r'(?<=\d)\s*%', ' per cento', text)
+    text = re.sub(r'(?<=\d)(?=[^\W\d_])', ' ', text)  # pilastro 3a -> tre a, not "trea"
+    text = re.sub(r"(?<![\w.,'’])1 (?=([^\W\d_]{3,}))", lambda m: _one(m[1]), text)  # una franchigia, un anno, un'ora
     text = re.sub(rf'{_NUM}{_DEC}', lambda m: _number(m[0]), text)
     for sym, word in (('&', 'e'), ('+', 'più'), ('=', 'uguale a'), ('§', 'paragrafo')):
         text = text.replace(sym, f' {word} ')
