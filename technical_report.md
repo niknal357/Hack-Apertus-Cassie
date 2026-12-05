@@ -112,7 +112,7 @@ No real customer data and no confidential CSS data are used.
 ## 5. Limitations
 
 - **No end-to-end score on the 10 CSS voice clips.** Speech-to-text alone gets 95 % of key facts on the Swiss German clips ([`stt-scores.md`](hackathon/partners/css/speech-benchmark/stt-scores.md)). It misses "erreicht" in clip 5, which changes the meaning; 6 of the 7 models tested miss it (only a non-commercial Cohere fine-tune gets it). The clips cover Basel, Bern, Valais and Central Swiss German; Aargau, Graubünden, St Gallen and Zurich German were not measured. The harness results come from text and simulated speech.
-- **Development scores only.** The 112/119 was tuned on the cases it measures. The harness lab's scores and the latency figures in ARCHITECTURE.md have no committed result file.
+- **Development scores only.** The 111/119 was tuned on the cases it measures. The harness lab's scores and the latency figures in ARCHITECTURE.md have no committed result file.
 - **Dialect and languages.** The dialect is a setting, not detected. No native speaker has reviewed the dialect texts. English answers have a voice only with css-tts, French answers have none. Italian is answered in German.
 - **Translator.** The LoRA adapter is not in the repository, and no fine-tuned result exists. Off macOS every sentence that is not prepared is translated by the 70B over the gateway.
 - **Licences.** The default dialect voices (Piper SwissDial) are CC BY-NC 4.0, so they cannot be used commercially as they are.
