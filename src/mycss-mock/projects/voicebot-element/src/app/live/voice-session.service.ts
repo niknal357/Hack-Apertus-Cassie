@@ -23,6 +23,8 @@ import {
 import { arrayBufferToBase64, encodeWav16kMono } from './audio-wav';
 import { AudioPlaybackService } from './audio-playback.service';
 import { EchoDetector } from './echo-detector';
+import { looksLikeEcho } from './echo-text';
+import { ECHO_PROCESSOR, loadEchoWorklet } from './echo-worklet';
 import { serviceAddress } from './service-address';
 import { findSpeech, wordTimes } from './word-times';
 
@@ -50,6 +52,10 @@ const ECHO_ONLY_VOICE_MS = 100; // less voice than this during a check: it was o
 const REWIND_AFTER_DUCK_MS = 300; // ducked at least this long: repeat a little, the caller may have missed words
 const RESUME_BACKOFF_MS = 250; // repeated after a wrong suspicion so no syllable is lost
 const TALK_OVER_GAP_MS = 120; // pause between sentences once talking over works
+// The answer is cut for good only when the caller's words are understood (see holdForCaller).
+const HOLD_MAX_MS = 12000; // no verdict from speech recognition this long: the caller is talking, cut
+const RECENT_SPOKEN_MS = 20000; // her words of the last 20 s are compared with the caller's (echo-text.ts)
+const ECHO_STATS_MS = 10000;
 // Turn-taking (protocol v2): think at the first pause, talk only once the turn is confirmed.
 const VAD_REDEMPTION_MS = 1100; // the VAD's own end of speech; always after our commit (max 1000 ms)
 const SNAPSHOT_SILENCE_MS = 300; // silence after which the utterance so far is sent as a snapshot (final: false)
@@ -231,6 +237,7 @@ export class VoiceSessionService implements OnDestroy {
   // Talk-over state ('speaker' mode), see trackTalkOver.
   private detector: EchoDetector | null = null;
   private micNodes: AudioNode[] = [];
+  private rawMic: MediaStream | null = null; // the microphone itself, in front of the echo canceller
   private talkOverStreak = 0;
   /** A talk-over check in progress: the answer is ducked; `heard` = what was played at full volume. */
   private verify: {
@@ -240,6 +247,29 @@ export class VoiceSessionService implements OnDestroy {
     heard: HeardSnapshot;
   } | null = null;
   private detectorTimer: ReturnType<typeof setInterval> | null = null;
+  /**
+   * The caller spoke over the answer (or over the pause before it): the answer is paused, not cut, until speech
+   * recognition shows real words of the caller (`newTurn` is the caller's turn once its first snapshot is sent).
+   * No words, or her own words (her echo), and the answer goes on. See holdForCaller.
+   */
+  private held: {
+    heard: HeardSnapshot;
+    newTurn: number | null;
+    since: number;
+    timer: ReturnType<typeof setTimeout>;
+  } | null = null;
+  /** What she said lately (dialect text, the Standard German behind it, fillers), for looksLikeEcho. */
+  private recentSpoken: { text: string; at: number }[] = [];
+  /** Turns with a non-empty transcript: their "mhm" may play (see scheduleAck). */
+  private heardTurns = new Set<number>();
+  private ackWaiting: number | null = null;
+  // Echo canceller (echo-canceller.ts) between the microphone and everything that listens to it.
+  private echoNode: AudioWorkletNode | null = null;
+  private echoDest: MediaStreamAudioDestinationNode | null = null;
+  private echoStatsTimer: ReturnType<typeof setInterval> | null = null;
+  private echoStatLines = 0;
+  private echoLogNext = false;
+  private echoDelayMs = 0;
   private lastSpeechProb = 0;
   private gapReduced = false;
   private peakExcess = 0;
@@ -480,11 +510,12 @@ export class VoiceSessionService implements OnDestroy {
       this.started.set(true);
     }
 
+    this.clearHeld();
     if (this.isIntroActive()) {
       this.playback.stopAll();
       this.finishIntro();
     } else if (this.isTurnRunning()) {
-      this.triggerBargeIn();
+      this.triggerBargeIn(undefined, 'text');
     }
 
     const turn = ++this.turnCounter;
@@ -505,6 +536,7 @@ export class VoiceSessionService implements OnDestroy {
 
   resetConversation(): void {
     this.playback.stopAll();
+    this.forgetHold();
     if (this.isIntroActive()) {
       this.finishIntro();
     }
@@ -580,6 +612,12 @@ export class VoiceSessionService implements OnDestroy {
       }
     }
     this.micNodes = [];
+    this.detachEchoCanceller();
+    this.stopRawMic();
+    this.clearHeld();
+    this.heardTurns.clear();
+    this.ackWaiting = null;
+    this.recentSpoken = [];
     this.detector = null;
     this.gapReduced = false;
     this.muted.set(false);
@@ -638,12 +676,15 @@ export class VoiceSessionService implements OnDestroy {
           'Dieser Browser gibt kein Mikrofon frei. Bitte die Seite über https in Chrome oder Samsung Internet öffnen (nicht in einer In-App-Ansicht).',
         );
       }
-      // 'speaker' (default): ask for the raw microphone. With every voice-processing effect off,
+      // 'speaker' (default on Android): ask for the raw microphone. With every voice-processing effect off,
       // Android keeps the phone in normal media mode: playback on the regular loudspeaker at media
-      // volume. Asking for echo cancellation switches Android into call mode (earpiece, call volume).
-      // The price is that the phone no longer removes the assistant's own voice from the microphone;
-      // see the echo guard below.
-      // 'call': the phone's echo cancellation, for comparison (DEV sheet).
+      // volume. Asking for echo cancellation switches Android into call mode (call volume; Chrome then
+      // routes to "Speakerphone"). The phone no longer removes the assistant's own voice from the
+      // microphone; our own echo canceller does (attachAudioFront).
+      // 'call' (default elsewhere): the browser's echo cancellation. Chrome on Windows, macOS and Linux
+      // cancels everything the browser plays, Web Audio included ("Chrome-wide echo cancellation").
+      // On an iPhone (WebKit bug 326286) a raw microphone moves the sound to the earpiece, so it is used there.
+      // Our own canceller runs behind it in both modes and removes what is left.
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: {
           echoCancellation: callMode,
@@ -697,7 +738,8 @@ export class VoiceSessionService implements OnDestroy {
     const getMicStream = async (): Promise<MediaStream> => {
       const stream = pendingStream ?? (await requestMic());
       pendingStream = null;
-      return callMode ? stream : this.attachEchoDetector(ctx, stream);
+      this.rawMic = stream;
+      return this.attachAudioFront(ctx, stream, !callMode);
     };
 
     // vad-web is a CommonJS package: depending on the bundler the class sits on the
@@ -764,6 +806,8 @@ export class VoiceSessionService implements OnDestroy {
       },
       getStream: getMicStream,
       resumeStream: getMicStream,
+      // The stream it gets is the echo canceller's output, kept across mutes: stop the real microphone instead.
+      pauseStream: async (stream: MediaStream) => this.stopRawMic(stream),
       onFrameProcessed: (probs, frame) => {
         this.lastSpeechProb = probs.isSpeech;
         let sumSq = 0;
@@ -833,6 +877,7 @@ export class VoiceSessionService implements OnDestroy {
 
   /** The VAD found its speech segment too short to count (under ~280 ms). */
   private vadMisfire(): void {
+    this.releaseUnsentHold('too short for speech');
     if (this.utterance?.phase === 'held') {
       // a snapshot of it was sent already: the server holds the turn open until a commit
       this.endUtterance();
@@ -920,7 +965,7 @@ export class VoiceSessionService implements OnDestroy {
       this.markCapped(u);
     }
     this.debugLog(`turn: caller went on after the commit of turn ${pending.turn}, one utterance`);
-    this.triggerBargeIn({ turn: pending.turn, text: '', spokenMs: 0 });
+    this.triggerBargeIn({ turn: pending.turn, text: '', spokenMs: 0 }, 'merge');
     return true;
   }
 
@@ -951,12 +996,14 @@ export class VoiceSessionService implements OnDestroy {
 
   /**
    * How long after the last sound left the app the microphone may still hear it:
-   * output latency of the device plus input latency, VAD framing and room tail.
+   * output latency of the device (or the echo delay the canceller measured) plus input latency, VAD framing
+   * and room tail.
    */
   private echoMarginMs(): number {
     const latencySec = this.playback.outputLatencySec();
-    const latencyMs = latencySec > 0 ? latencySec * 1000 : 120;
-    return Math.min(400, Math.max(40, latencyMs)) + 300;
+    // the delay the echo canceller measured is the real one (phones under-report outputLatency, Bluetooth more)
+    const latencyMs = Math.max(latencySec > 0 ? latencySec * 1000 : 120, this.echoDelayMs);
+    return Math.min(600, Math.max(40, latencyMs)) + 300;
   }
 
   /**
@@ -996,10 +1043,14 @@ export class VoiceSessionService implements OnDestroy {
   }
 
   /**
-   * Hooks the echo detector to the microphone. With ?echosim=<gain> in the address the assistant's
-   * own output is mixed into the microphone (150 ms late), to test without a real loudspeaker.
+   * The microphone as everything else hears it: through the echo canceller (echo-canceller.ts, an AudioWorklet
+   * fed with the microphone and with what the playback service sends to the loudspeaker), then to the speech
+   * detector. In 'speaker' mode the echo detector (talk-over) listens to the canceller's output too.
+   * The canceller is made once and kept when the microphone is opened again (unmute): what it learned stays.
+   * With ?echosim=<gain> in the address the assistant's own output is mixed into the microphone (150 ms late),
+   * to test without a real loudspeaker. Without AudioWorklet support the raw microphone is used, as before.
    */
-  private attachEchoDetector(ctx: AudioContext, stream: MediaStream): MediaStream {
+  private async attachAudioFront(ctx: AudioContext, stream: MediaStream, detect: boolean): Promise<MediaStream> {
     for (const node of this.micNodes) {
       try {
         node.disconnect();
@@ -1008,32 +1059,87 @@ export class VoiceSessionService implements OnDestroy {
       }
     }
     this.micNodes = [];
-    let micStream = stream;
+    const tap = this.playback.getOutputTap();
+    let source: AudioNode;
     try {
+      source = ctx.createMediaStreamSource(stream);
+      this.micNodes.push(source);
       const simGain = Number(new URLSearchParams(location.search).get('echosim') ?? 0);
-      const tap = this.playback.getOutputTap();
       if (simGain > 0 && tap) {
-        const mix = ctx.createMediaStreamDestination();
-        const rawMic = ctx.createMediaStreamSource(stream);
+        const mix = ctx.createGain();
         const delay = ctx.createDelay(1);
         delay.delayTime.value = 0.15;
         const gain = ctx.createGain();
         gain.gain.value = simGain;
-        rawMic.connect(mix);
+        source.connect(mix);
         tap.connect(delay);
         delay.connect(gain);
         gain.connect(mix);
-        this.micNodes.push(mix, rawMic, delay, gain);
-        micStream = mix.stream;
+        this.micNodes.push(mix, delay, gain);
+        source = mix;
       }
+    } catch (err) {
+      console.warn('microphone graph unavailable', err);
+      return stream;
+    }
+
+    let cleaned: AudioNode | null = null;
+    let out: MediaStream | null = null;
+    try {
+      if (!this.echoNode && tap) {
+        await loadEchoWorklet(ctx);
+        const node = new AudioWorkletNode(ctx, ECHO_PROCESSOR, {
+          numberOfInputs: 2,
+          numberOfOutputs: 1,
+          outputChannelCount: [1],
+          channelCount: 1,
+          channelCountMode: 'explicit',
+          channelInterpretation: 'speakers',
+        });
+        tap.connect(node, 0, 1);
+        const dest = ctx.createMediaStreamDestination();
+        node.connect(dest);
+        node.port.onmessage = (e: MessageEvent) =>
+          (e.data as { calibrated?: boolean })?.calibrated ? this.echoCancellerCalibrated() : this.noteEchoStats(e.data);
+        this.echoNode = node;
+        this.echoDest = dest;
+        this.echoStatLines = 0;
+        this.echoStatsTimer = setInterval(() => this.echoNode?.port.postMessage('stats'), ECHO_STATS_MS);
+        this.debugLog(`echo-canceller: on (${ctx.sampleRate} Hz)`);
+      }
+      if (this.echoNode && this.echoDest) {
+        source.connect(this.echoNode, 0, 0);
+        cleaned = this.echoNode;
+        out = this.echoDest.stream;
+      }
+    } catch (err) {
+      this.debugLog(`echo-canceller: unavailable (${err instanceof Error ? err.message : String(err)}), raw microphone`);
+      this.detachEchoCanceller();
+    }
+    if (!cleaned || !out) {
+      // no canceller: the raw microphone (through the echo simulation, if any)
+      if (source instanceof MediaStreamAudioSourceNode) {
+        out = stream;
+      } else {
+        const dest = ctx.createMediaStreamDestination();
+        source.connect(dest);
+        this.micNodes.push(dest);
+        out = dest.stream;
+      }
+      cleaned = source;
+    }
+
+    if (!detect) {
+      return out;
+    }
+    try {
       const ref = this.playback.getReferenceAnalyser();
       if (ref) {
-        const source = ctx.createMediaStreamSource(micStream);
         const analyser = ctx.createAnalyser();
         analyser.fftSize = ref.fftSize;
         analyser.smoothingTimeConstant = 0;
-        source.connect(analyser);
-        this.micNodes.push(source, analyser);
+        cleaned.connect(analyser);
+        this.micNodes.push(analyser);
         if (this.detector) {
           this.detector.setMicAnalyser(analyser);
         } else {
@@ -1048,7 +1154,78 @@ export class VoiceSessionService implements OnDestroy {
       console.warn('echo detector unavailable', err);
       this.detector = null;
     }
-    return micStream;
+    return out;
+  }
+
+  /**
+   * The canceller has learned her echo: from now on far less of it reaches the talk-over detector. What the detector
+   * learned before (on the raw echo, during the greeting) would leave it deaf to a caller for minutes, as its
+   * coupling comes down only slowly; it learns again on her next ~2 s of speech.
+   */
+  private echoCancellerCalibrated(): void {
+    if (this.detector) {
+      this.detector.restartCalibration();
+      this.gapReduced = false;
+      this.debugLog('talk-over: echo canceller calibrated, learning her echo again');
+    }
+  }
+
+  /** The canceller's numbers: the first minute every 10 s, later with each answer (see openTurn). */
+  private noteEchoStats(data: unknown): void {
+    const s = data as {
+      delayMs: number;
+      corr: number;
+      reductionDb: number;
+      trained: boolean;
+      nearEnd: boolean;
+      busyMs: number;
+    };
+    if (!s || typeof s.delayMs !== 'number') {
+      return;
+    }
+    this.echoDelayMs = s.trained ? s.delayMs : 0;
+    if (this.echoStatLines < 6 || this.echoLogNext) {
+      this.echoStatLines++;
+      this.echoLogNext = false;
+      this.debugLog(
+        `echo-canceller: delay=${s.delayMs}ms (corr ${s.corr}) echo -${s.reductionDb}dB while she spoke, ` +
+          `${s.trained ? 'trained' : 'learning'}, worklet ${s.busyMs} ms per ${ECHO_STATS_MS / 1000} s`,
+      );
+    }
+  }
+
+  /** Mute or teardown: the microphone itself stops; the canceller's own output stream stays usable. */
+  private stopRawMic(processed?: MediaStream): void {
+    this.rawMic?.getTracks().forEach((track) => track.stop());
+    this.rawMic = null;
+    if (processed && processed !== this.echoDest?.stream) {
+      processed.getTracks().forEach((track) => track.stop());
+    }
+  }
+
+  private detachEchoCanceller(): void {
+    if (this.echoStatsTimer !== null) {
+      clearInterval(this.echoStatsTimer);
+      this.echoStatsTimer = null;
+    }
+    for (const node of [this.echoNode, this.echoDest]) {
+      try {
+        node?.disconnect();
+      } catch {
+        // Ignore
+      }
+    }
+    if (this.echoNode) {
+      this.echoNode.port.onmessage = null;
+      try {
+        this.playback.getOutputTap()?.disconnect(this.echoNode);
+      } catch {
+        // Ignore
+      }
+    }
+    this.echoNode = null;
+    this.echoDest = null;
+    this.echoDelayMs = 0;
   }
 
   private detectorTick(): void {
@@ -1069,7 +1246,7 @@ export class VoiceSessionService implements OnDestroy {
     const learn =
       quiet < 500 && !this.playback.isPaused() && this.verify === null && !this.isUserSpeaking();
     const roomQuiet = quiet > 800 && speechProb < 0.2 && !this.isUserSpeaking();
-    const excess = this.detector.process(learn, roomQuiet);
+    const excess = this.detector.process(learn, roomQuiet, speechProb >= 0.35);
     if (!this.gapReduced && this.detector.calibrated()) {
       this.gapReduced = true;
       this.playback.setChunkGapMs(TALK_OVER_GAP_MS);
@@ -1100,7 +1277,9 @@ export class VoiceSessionService implements OnDestroy {
       return;
     }
     const audible = this.playback.quietForMs() < this.echoMarginMs();
-    if (!audible || this.playback.isPaused() || !this.isTurnRunning()) {
+    // A filler ("mhm", "einen Moment") is never talked over: the caller's speech in it is an ordinary utterance
+    // (bargeInOrCheck stops the filler once the speech is accepted).
+    if (!audible || this.playback.isPaused() || !this.isTurnRunning() || this.playback.isFillerPlaying() || this.held) {
       this.talkOverStreak = 0;
       return;
     }
@@ -1153,7 +1332,8 @@ export class VoiceSessionService implements OnDestroy {
     // Over a filler, before any answer (see mergePending): there is nothing to cut until the caller's new utterance
     // counts. Until then the check runs on and ends like any other when the voice stops.
     if (v.voiceMs >= CUT_VOICE_MS && (!this.mergePending() || this.continuationCounts())) {
-      // Real speech (about two words): cut the answer; the server learns what had been heard before the duck.
+      // Real speech (about two words): pause the answer; it is cut once the caller's words are understood
+      // (holdForCaller). The server then learns what had been heard before the duck.
       if (this.segmentSuspect) {
         // keep the caller's part of the running speech segment, from the suspicion onwards
         this.segmentSuspect = false;
@@ -1161,12 +1341,11 @@ export class VoiceSessionService implements OnDestroy {
       }
       this.cleanSpeechFrames = 0;
       this.isUserSpeaking.set(true);
+      this.verify = null;
+      this.playback.duck(1);
       // merged: the caller went on over a filler before any answer, the turn is sent again as one utterance
       if (!this.mergeCommitted()) {
-        this.debugLog(
-          `talk-over: confirmed (${v.voiceMs} ms of voice), answer cut after ${v.heard.spokenMs} ms`,
-        );
-        this.triggerBargeIn(v.heard);
+        this.holdForCaller(v.heard, `${v.voiceMs} ms of voice`);
       }
       return;
     }
@@ -1199,17 +1378,158 @@ export class VoiceSessionService implements OnDestroy {
   }
 
   /**
-   * The caller's speech counts (not echo). If the answer is playing, check first (duck, cut only on real speech);
-   * if the turn is running but nothing plays (the server is still working), the caller goes on: cut at once.
+   * The caller's speech counts (not echo). If the answer is playing, check first (duck; pause on real speech).
+   * If the turn is running but no answer plays (a filler, or the server is still working), pause at once.
+   * Either way the answer is cut only once the caller's words are understood (holdForCaller).
    */
   private bargeInOrCheck(): void {
-    if (!this.isTurnRunning() || this.verify) {
+    if (!this.isTurnRunning() || this.verify || this.held) {
       return;
     }
     if (this.answerUnderway()) {
       this.beginTalkOverCheck(0);
     } else {
-      this.triggerBargeIn();
+      this.holdForCaller(this.heardSnapshot(), 'speech while she was silent or said a filler');
+    }
+  }
+
+  /**
+   * The caller seems to talk over the answer: pause it at once (and any filler), but cut it only when speech
+   * recognition shows that they said real words, and words that are not her own coming back from the
+   * loudspeaker (looksLikeEcho). A cough, a clap, music or her own echo never cut an answer: the server's
+   * transcript of the caller's turn is empty, or her own, and the answer goes on (resumeHeld).
+   * The verdict comes with the caller's turn (see heldMessage): its transcript, its answer, or its empty end.
+   */
+  private holdForCaller(heard: HeardSnapshot, why: string): void {
+    if (this.held) {
+      return;
+    }
+    this.clearAckTimer();
+    this.playback.stopFiller();
+    if (!this.playback.isPaused()) {
+      this.playback.pause();
+      this.pauseKaraoke();
+    }
+    this.isUserSpeaking.set(true);
+    const timer = setTimeout(() => {
+      if (this.held?.timer === timer) {
+        if (this.held.newTurn === null) {
+          this.resumeHeld('no turn from the caller'); // nothing was sent: no words to wait for
+        } else {
+          this.debugLog('talk-over: no verdict from speech recognition, the caller goes on: answer cut');
+          this.confirmHeld('voice');
+        }
+      }
+    }, HOLD_MAX_MS);
+    this.held = { heard, newTurn: null, since: performance.now(), timer };
+    this.debugLog(
+      `talk-over: ${why}, answer paused after ${heard.spokenMs} ms of it` +
+        `${this.playback.isFillerPlaying() ? ' (filler)' : ''}, waiting for the words`,
+    );
+  }
+
+  /** The caller's words are understood (or tapped): cut the paused answer for good and start their turn. */
+  private confirmHeld(reason: 'voice' | 'tap'): void {
+    const h = this.held;
+    if (!h) {
+      return;
+    }
+    this.clearHeld();
+    this.debugLog(
+      `talk-over: confirmed (${reason === 'tap' ? 'tap' : 'words'}), answer cut after ${h.heard.spokenMs} ms`,
+    );
+    const ack = this.ackWaiting; // the caller's turn may wait for its "mhm" already (committed before this)
+    this.triggerBargeIn(h.heard, reason);
+    if (h.newTurn !== null) {
+      this.startTurn(h.newTurn);
+      if (ack === h.newTurn) {
+        this.ackWaiting = ack;
+      }
+    }
+  }
+
+  /** No words of the caller after all (noise, a cough, her own echo): the answer goes on where it paused. */
+  private resumeHeld(why: string): void {
+    const h = this.held;
+    if (!h) {
+      return;
+    }
+    this.clearHeld();
+    this.isUserSpeaking.set(false);
+    if (this.playback.isPaused()) {
+      this.playback.resume(RESUME_BACKOFF_MS / 1000); // repeat a little: the last words were under the caller
+      this.resumeKaraoke(RESUME_BACKOFF_MS);
+    }
+    this.debugLog(`talk-over: ${why}, answer goes on (paused ${Math.round(performance.now() - h.since)} ms)`);
+  }
+
+  /** The conversation is gone (reset, lost link): a paused answer and the caller's pending turn go with it. */
+  private forgetHold(): void {
+    this.clearHeld();
+    this.ackWaiting = null;
+    this.heardTurns.clear();
+  }
+
+  private clearHeld(): void {
+    if (this.held) {
+      clearTimeout(this.held.timer);
+      this.held = null;
+    }
+  }
+
+  /**
+   * A message of the caller's turn while the answer before it is paused (see holdForCaller). Returns true when
+   * the message was dealt with here; otherwise it is handled as usual (after the cut, the turn is the active one).
+   */
+  private heldMessage(msg: ServerMessage): boolean {
+    switch (msg.type) {
+      case 'transcript': {
+        const text = (msg.text || '').trim();
+        if (!text) {
+          return true;
+        }
+        if (looksLikeEcho(text, this.recentSpokenTexts())) {
+          // Her own words came back: drop the caller's turn (the server forgets its snapshot) and go on.
+          this.debugLog(`talk-over: the words were her own (${text.split(/\s+/).length} words), not a turn`);
+          this.sendJson({ type: 'resume', turn: msg.turn });
+          if (this.utterance?.turn === msg.turn) {
+            this.utterance.ignored = true;
+          }
+          this.resumeHeld('own echo');
+          return true;
+        }
+        this.confirmHeld('voice');
+        return false;
+      }
+      case 'endpoint':
+        this.holdMs.set(msg.turn, Number(msg.hold_ms) || DEFAULT_HOLD_MS);
+        return true;
+      case 'status':
+        return true; // "listening" comes before speech recognition: no verdict yet
+      case 'done':
+        // the caller's turn ended without an answer: speech recognition found no words
+        this.resumeHeld('no words');
+        return true;
+      default:
+        // an answer to the caller's turn: they did say something
+        this.confirmHeld('voice');
+        return false;
+    }
+  }
+
+  /** Her words of the last RECENT_SPOKEN_MS. */
+  private recentSpokenTexts(): string[] {
+    const since = performance.now() - RECENT_SPOKEN_MS;
+    this.recentSpoken = this.recentSpoken.filter((r) => r.at >= since);
+    return this.recentSpoken.map((r) => r.text);
+  }
+
+  private noteSpoken(...texts: (string | null | undefined)[]): void {
+    const at = performance.now();
+    for (const text of texts) {
+      if (text && text.trim()) {
+        this.recentSpoken.push({ text, at });
+      }
     }
   }
 
@@ -1245,7 +1565,11 @@ export class VoiceSessionService implements OnDestroy {
     if (this.isIntroActive() || !this.isTurnRunning()) {
       return;
     }
-    this.triggerBargeIn();
+    if (this.held) {
+      this.confirmHeld('tap');
+    } else {
+      this.triggerBargeIn(undefined, 'tap');
+    }
   }
 
   /** DEV: switch between normal loudspeaker and call mode. Needs a fresh microphone, so reload. */
@@ -1262,12 +1586,16 @@ export class VoiceSessionService implements OnDestroy {
   }
 
   private loadAudioMode(): AudioMode {
-    // The raw microphone ('speaker') exists only because phones switch to call routing when the
-    // browser's echo filter is on. A laptop or PC has no call routing, and its far-field microphone
-    // needs the browser's echo filter, noise suppression and gain control, so it starts in 'call'.
-    const fallback: AudioMode = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
-      ? 'speaker'
-      : 'call';
+    // The raw microphone ('speaker') exists only because Android switches to call routing (call volume) when
+    // the browser's echo filter is on; our own echo canceller replaces it there. A laptop or PC has no call
+    // routing, its far-field microphone needs the browser's echo filter, noise suppression and gain control,
+    // and Chrome's filter cancels the page's own sound; an iPhone moves the sound to the earpiece without the
+    // filter (WebKit bug 326286). Both start in 'call'. ?audio=speaker or ?audio=call in the address wins (tests).
+    const fromUrl = new URLSearchParams(location.search).get('audio');
+    if (fromUrl === 'speaker' || fromUrl === 'call') {
+      return fromUrl;
+    }
+    const fallback: AudioMode = /Android/i.test(navigator.userAgent) ? 'speaker' : 'call';
     try {
       const saved = localStorage.getItem(AUDIO_STORAGE_KEY);
       return saved === 'call' || saved === 'speaker' ? saved : fallback;
@@ -1284,9 +1612,12 @@ export class VoiceSessionService implements OnDestroy {
 
   /**
    * Stops the answer. The server gets the words heard so far and the time of the cut,
-   * so the assistant knows that everything after that point was never heard.
+   * so the assistant knows that everything after that point was never heard. `reason`: what cut it, the
+   * caller's understood words ('voice'), a tap, a typed question ('text'), or the caller going on with the
+   * question before any answer ('merge'); the server counts only some of them as a sign that the caller wants
+   * shorter answers (demo-one/backend/bridge.py, personal_cut).
    */
-  private triggerBargeIn(heard?: HeardSnapshot): void {
+  private triggerBargeIn(heard?: HeardSnapshot, reason: 'voice' | 'tap' | 'text' | 'merge' = 'voice'): void {
     const snap = heard ?? this.heardSnapshot(); // before stopAll, which clears the captions' timers
     this.debugLog(`barge-in: turn ${snap.turn} cut after ${snap.spokenMs} ms of speech`);
     this.clearAckTimer();
@@ -1311,6 +1642,7 @@ export class VoiceSessionService implements OnDestroy {
       turn: snap.turn,
       heard: snap.text,
       spoken_ms: snap.spokenMs,
+      reason,
     });
   }
 
@@ -1507,8 +1839,20 @@ export class VoiceSessionService implements OnDestroy {
     this.scheduleAck(turn);
   }
 
+  /** The answer is paused for a caller whose utterance ends before anything was sent: it goes on. */
+  private releaseUnsentHold(why: string): void {
+    if (this.held && this.held.newTurn === null) {
+      this.resumeHeld(why);
+    }
+  }
+
   /** The VAD ended the segment (silence for VAD_REDEMPTION_MS). */
   private endUtterance(): void {
+    this.endUtteranceInner();
+    this.releaseUnsentHold('no utterance sent');
+  }
+
+  private endUtteranceInner(): void {
     const u = this.utterance;
     this.utterance = null;
     this.isUserSpeaking.set(false);
@@ -1560,16 +1904,33 @@ export class VoiceSessionService implements OnDestroy {
 
   /** A new turn number for the caller's utterance; an answer still running is cut first. */
   private openTurn(): number {
+    if (this.held) {
+      // The answer before is paused, not cut: the caller's turn becomes the active one only once their words
+      // are understood (heldMessage).
+      const turn = ++this.turnCounter;
+      this.held.newTurn = turn;
+      return turn;
+    }
     if (this.isTurnRunning()) {
       this.triggerBargeIn();
     }
     const turn = ++this.turnCounter;
+    this.startTurn(turn);
+    return turn;
+  }
+
+  /** `turn` is now the caller's active turn: what was on the screen for the answer before goes. */
+  private startTurn(turn: number): void {
     this.playback.resetSpoken();
     if (this.detector && this.audioMode() === 'speaker') {
       this.debugLog(
         `talk-over: last answer peak ${this.peakExcess} bands (${this.detector.describe()})`,
       );
       this.peakExcess = 0;
+    }
+    if (this.echoNode) {
+      this.echoLogNext = true;
+      this.echoNode.port.postMessage('stats');
     }
     this.activeTurn = turn;
     this.serverDoneForTurn = false;
@@ -1580,13 +1941,20 @@ export class VoiceSessionService implements OnDestroy {
     this.cardsTurn = null;
     this.statusText.set(null);
     this.notice.set(null);
-    return turn;
   }
 
   // ------------------------------------------------------------------ fillers
-  /** At commit: if no `say` arrives within ACK_WAIT_MS, one short dialect acknowledgement ("mhm", "jo"). */
+  /**
+   * At commit: if no `say` arrives within ACK_WAIT_MS, one short dialect acknowledgement ("mhm", "jo"), but only
+   * once the server has understood words of the turn (its `transcript`; usually there already, from the
+   * snapshot). A turn of noise ends without an "mhm", so the caller is never acknowledged and then left waiting.
+   */
   private scheduleAck(turn: number, waitMs = ACK_WAIT_MS, tries = 0): void {
     this.clearAckTimer();
+    if (!this.heardTurns.has(turn)) {
+      this.ackWaiting = turn;
+      return;
+    }
     this.ackTimer = setTimeout(() => {
       this.ackTimer = null;
       // Speech again in the committed utterance, not yet the ~100 ms that make it a new one: no "mhm" yet. A
@@ -1662,6 +2030,7 @@ export class VoiceSessionService implements OnDestroy {
   }
 
   private clearAckTimer(): void {
+    this.ackWaiting = null;
     if (this.ackTimer !== null) {
       clearTimeout(this.ackTimer);
       this.ackTimer = null;
@@ -1692,6 +2061,7 @@ export class VoiceSessionService implements OnDestroy {
     }
     this.recentFillerIds = [...this.recentFillerIds.filter((id) => id !== clip.id), clip.id].slice(-FILLER_NO_REPEAT);
     this.fillerTurn = turn;
+    this.noteSpoken(clip.text);
     this.debugLog(`filler: ${kind} ${clip.id} for turn ${turn}`);
     this.playback.enqueue({
       text: clip.text,
@@ -1826,6 +2196,7 @@ export class VoiceSessionService implements OnDestroy {
     if (!this.isIntroActive()) {
       this.playback.stopAll(); // the greeting, already here, may finish
     }
+    this.forgetHold();
     this.activeTurn = null;
     this.serverDoneForTurn = true;
     this.committedUtterance = null;
@@ -1955,6 +2326,17 @@ export class VoiceSessionService implements OnDestroy {
       return;
     }
 
+    // The caller's turn while the answer before it is paused: its first messages decide whether it cuts.
+    if (this.held && this.held.newTurn !== null && 'turn' in msg && msg.turn === this.held.newTurn) {
+      if (msg.type === 'error') {
+        this.resumeHeld(`no words (${typeof msg.code === 'string' ? msg.code : 'error'})`);
+        return;
+      }
+      if (this.heldMessage(msg)) {
+        return;
+      }
+    }
+
     if (msg.type === 'error') {
       const turn = typeof msg.turn === 'number' ? msg.turn : null;
       if (turn !== null && turn !== this.activeTurn) {
@@ -2020,6 +2402,13 @@ export class VoiceSessionService implements OnDestroy {
         const text = (msg.text || '').trim();
         if (!text) {
           break;
+        }
+        this.heardTurns.add(msg.turn);
+        if (this.ackWaiting === msg.turn) {
+          // the caller's words are there: now the "mhm", with the same short wait and check that the caller is not
+          // going on (see scheduleAck)
+          this.ackWaiting = null;
+          this.scheduleAck(msg.turn);
         }
         // What the customer said is not shown: the captions are the assistant's words only.
         // The words of the answer before go, unless this turn's answer is being said already.
@@ -2099,6 +2488,7 @@ export class VoiceSessionService implements OnDestroy {
               return;
             }
             this.playingSay = { turn: turnAtEnqueue, seq };
+            this.noteSpoken(text, textDe);
             this.sendJson({ type: 'playback', turn: turnAtEnqueue, seq, kind: 'started' });
             this.captionTextDe.set(textDe);
             // Without a dialect text (its translation failed) the Standard German is shown.
@@ -2139,9 +2529,14 @@ export class VoiceSessionService implements OnDestroy {
       case 'done': {
         this.statusText.set(null);
         this.serverDoneForTurn = true;
-        // A turn that ends without a sentence (nothing was understood): no "mhm" for it, and what the caller says
-        // next is a question of its own, not the rest of this one.
+        // A turn that ends without a sentence (nothing was understood): no "mhm" for it (also not one that waited
+        // for words), and what the caller says next is a question of its own, not the rest of this one.
         this.clearAckTimer();
+        if (this.fillerTurn === msg.turn && !this.sayTurns.has(msg.turn)) {
+          // A filler was said, then nothing was understood: say so instead of leaving the caller waiting.
+          this.debugLog(`turn ${msg.turn}: ended without an answer after a filler, asking to repeat`);
+          this.notice.set({ code: 'stt_failed', text: null });
+        }
         if (this.committedUtterance?.turn === msg.turn) {
           this.committedUtterance = null;
         }
@@ -2220,6 +2615,7 @@ export class VoiceSessionService implements OnDestroy {
             this.timesOf(text.split(/\s+/).filter(Boolean), ms / 1000, sound),
           );
           this.introAudioMs.set(ms);
+          this.noteSpoken(text);
         },
         onEnd: () => {
           this.finishIntro();

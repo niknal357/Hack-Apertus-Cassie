@@ -182,6 +182,8 @@ function firstHalf(s) {
   while (s.of('commit').length === 0 && guard++ < 40) s.run(FRAME_MS, SILENCE);
   assert.equal(s.of('commit').length, 1, 'the pause committed turn 1');
   assert.equal(s.of('commit')[0].turn, 1);
+  // the server has understood words of it (from the snapshot): the "Mhm" may come (see scheduleAck)
+  s.server({ type: 'transcript', turn: 1, text: 'Mini Franchise isch 300' });
 }
 
 async function timers(ms) {
@@ -200,7 +202,7 @@ test('phone: the caller goes on while the "Mhm" plays: one utterance with both h
   const resumedAt = s.frameCount();
   s.run(1800, SPEECH);
   // the committed turn is taken back with nothing heard: the server then expects it again inside the next turn
-  assert.deepEqual(s.of('interrupt'), [{ type: 'interrupt', turn: 1, heard: '', spoken_ms: 0 }]);
+  assert.deepEqual(s.of('interrupt'), [{ type: 'interrupt', turn: 1, heard: '', spoken_ms: 0, reason: 'merge' }]);
   s.run(400, SILENCE); // the next pause: snapshot of the merged utterance
   const merged = s.of('audio').at(-1);
   assert.equal(merged.turn, 2);
@@ -221,7 +223,7 @@ test('phone: the caller goes on right after the commit: no "Mhm" into the senten
   await timers(300);
   assert.equal(s.playback.enqueued.length, 0, 'no acknowledgement while the caller speaks');
   s.run(1000, SPEECH);
-  assert.deepEqual(s.of('interrupt'), [{ type: 'interrupt', turn: 1, heard: '', spoken_ms: 0 }]);
+  assert.deepEqual(s.of('interrupt'), [{ type: 'interrupt', turn: 1, heard: '', spoken_ms: 0, reason: 'merge' }]);
   s.run(400, SILENCE);
   const merged = s.of('audio').at(-1);
   assert.equal(merged.turn, 2);
@@ -242,7 +244,7 @@ test('phone: a new speech segment that starts during the "Mhm" is merged as well
   s.svc.segmentSuspect = s.playback.quietForMs() < s.svc.echoMarginMs();
   assert.equal(s.svc.segmentSuspect, true);
   s.run(1800, SPEECH);
-  assert.deepEqual(s.of('interrupt'), [{ type: 'interrupt', turn: 1, heard: '', spoken_ms: 0 }]);
+  assert.deepEqual(s.of('interrupt'), [{ type: 'interrupt', turn: 1, heard: '', spoken_ms: 0, reason: 'merge' }]);
   s.run(400, SILENCE);
   const merged = s.of('audio').at(-1);
   assert.equal(merged.turn, 2);
@@ -304,7 +306,7 @@ test('desktop (call mode): the caller goes on after the commit, as before: one u
   assert.ok(s.playback.isFillerPlaying());
   s.run(200, SILENCE);
   s.run(1200, SPEECH);
-  assert.deepEqual(s.of('interrupt'), [{ type: 'interrupt', turn: 1, heard: '', spoken_ms: 0 }]);
+  assert.deepEqual(s.of('interrupt'), [{ type: 'interrupt', turn: 1, heard: '', spoken_ms: 0, reason: 'merge' }]);
   assert.equal(s.playback.isFillerPlaying(), false, 'the filler stopped');
   s.run(400, SILENCE);
   const merged = s.of('audio').at(-1);
@@ -349,7 +351,7 @@ test('phone: the same sound, going on to ~280 ms and more, is merged then', asyn
   s.run(7 * FRAME_MS, SPEECH);
   assert.deepEqual(s.of('interrupt'), []);
   s.run(3 * FRAME_MS, SPEECH);
-  assert.deepEqual(s.of('interrupt'), [{ type: 'interrupt', turn: 1, heard: '', spoken_ms: 0 }]);
+  assert.deepEqual(s.of('interrupt'), [{ type: 'interrupt', turn: 1, heard: '', spoken_ms: 0, reason: 'merge' }]);
   // the VAD may still call it a misfire: what was merged goes out all the same
   s.svc.vadMisfire();
   s.run(400, SILENCE);
@@ -372,7 +374,7 @@ test('phone: an answer that arrives while the caller goes on under the "Mhm" wai
   s.server({ type: 'done', turn: 1 });
   assert.equal(s.playback.enqueued.length, queued, 'the answer does not start');
   s.run(1500, SPEECH);
-  assert.deepEqual(s.of('interrupt'), [{ type: 'interrupt', turn: 1, heard: '', spoken_ms: 0 }]);
+  assert.deepEqual(s.of('interrupt'), [{ type: 'interrupt', turn: 1, heard: '', spoken_ms: 0, reason: 'merge' }]);
   assert.equal(s.playback.enqueued.length, queued, 'the answer to half the question is never played');
   s.run(400, SILENCE);
   const merged = s.of('audio').at(-1);
@@ -410,7 +412,7 @@ test('phone: two frames of speech at the moment the "Mhm" is due: no "Mhm", and 
   s.run(480 - 2 * FRAME_MS, SPEECH); // "… und d Rächnig"
   await timers(150);
   assert.equal(s.playback.enqueued.length, 0);
-  assert.deepEqual(s.of('interrupt'), [{ type: 'interrupt', turn: 1, heard: '', spoken_ms: 0 }]);
+  assert.deepEqual(s.of('interrupt'), [{ type: 'interrupt', turn: 1, heard: '', spoken_ms: 0, reason: 'merge' }]);
   s.run(400, SILENCE);
   const merged = s.of('audio').at(-1);
   assert.equal(merged.turn, 2);
@@ -444,7 +446,7 @@ test("phone: a merge does not bring back the echo of the answer before, which th
   const committedAt = s.frameCount();
   s.run(160, SPEECH); // the caller goes on right after the commit
   s.run(1000, SPEECH);
-  assert.deepEqual(s.of('interrupt').at(-1), { type: 'interrupt', turn, heard: '', spoken_ms: 0 });
+  assert.deepEqual(s.of('interrupt').at(-1), { type: 'interrupt', turn, heard: '', spoken_ms: 0, reason: 'merge' });
   s.run(400, SILENCE);
   const merged = s.of('audio').at(-1);
   assert.equal(merged.turn, turn + 1);
@@ -466,7 +468,7 @@ for (const n of [1, 2]) {
     s.server({ type: 'say', turn: 1, seq: 0, text: 'Bi 300 Franke Franchise', audio: null });
     assert.equal(s.playback.enqueued.length, 0, 'the answer does not start');
     s.run(1500, SPEECH);
-    assert.deepEqual(s.of('interrupt'), [{ type: 'interrupt', turn: 1, heard: '', spoken_ms: 0 }]);
+    assert.deepEqual(s.of('interrupt'), [{ type: 'interrupt', turn: 1, heard: '', spoken_ms: 0, reason: 'merge' }]);
     s.run(400, SILENCE);
     const merged = s.of('audio').at(-1);
     assert.equal(merged.turn, 2);
@@ -626,7 +628,7 @@ test('phone: a sound taken for a backchannel does not swallow the committed turn
   assert.equal(s.svc.utterance.ignored, true);
   s.run(1300, SILENCE); // the filler and its echo margin pass
   s.run(1500, SPEECH); // the caller goes on
-  assert.deepEqual(s.of('interrupt'), [{ type: 'interrupt', turn: 1, heard: '', spoken_ms: 0 }]);
+  assert.deepEqual(s.of('interrupt'), [{ type: 'interrupt', turn: 1, heard: '', spoken_ms: 0, reason: 'merge' }]);
   s.run(400, SILENCE);
   const merged = s.of('audio').at(-1);
   assert.equal(merged.turn, 2);

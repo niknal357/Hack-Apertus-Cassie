@@ -13,6 +13,12 @@
  * the frames do not arrive evenly, so a prediction that depends on it drifts. Taking the loudest
  * recent output instead is coarser but stays correct whatever the delay is.
  *
+ * In front of it the echo canceller (echo-canceller.ts) has already removed most of the echo; this detector
+ * judges what is left. Two rules keep it from taking her voice for the caller's from the first sentence on:
+ * after the calibration (the greeting), a band her voice did not reach yet counts as loud as the loudest learned
+ * one, not as silent; and it keeps learning while the speech detector hears no voice, however many bands are
+ * unexplained (otherwise a coupling learned too low could only be corrected by false alarms).
+ *
  * It only raises a suspicion. The caller mutes the output and checks whether the voice goes on
  * (see VoiceSessionService); a wrong suspicion costs a short pause and makes the detector stricter.
  */
@@ -115,9 +121,10 @@ export class EchoDetector {
    * Call once per microphone frame.
    * @param learn the assistant is audible and nobody else is believed to be talking
    * @param roomQuiet nothing is being played and no speech is detected (room noise can be measured)
+   * @param speechLikely the speech detector hears a voice now (if not, unexplained bands are echo: learn them)
    * @returns number of frequency bands in which the microphone is louder than echo and noise explain
    */
-  process(learn: boolean, roomQuiet: boolean): number {
+  process(learn: boolean, roomQuiet: boolean, speechLikely = true): number {
     const now = performance.now();
     if (this.lastProcessAt > 0 && now - this.lastProcessAt > STALL_MS) {
       // The page was busy: output played meanwhile is missing from the history, so its echo
@@ -178,7 +185,12 @@ export class EchoDetector {
     }
 
     const initial = this.learnFrames < INIT_FRAMES;
-    if (learn && !blind && anyActive && (initial || this.excessBands.length <= LEARN_MAX_EXCESS)) {
+    if (
+      learn &&
+      !blind &&
+      anyActive &&
+      (initial || this.excessBands.length <= LEARN_MAX_EXCESS || !speechLikely)
+    ) {
       for (let k = 0; k < this.bands; k++) {
         if (this.envelope[k] <= REF_ACTIVE_DB) {
           continue;
@@ -191,11 +203,35 @@ export class EchoDetector {
         }
       }
       this.learnFrames++;
+      if (this.learnFrames === INIT_FRAMES) {
+        this.fillUnlearned();
+      }
     }
     if (this.penaltyDb > 0) {
       this.penaltyDb = Math.max(0, this.penaltyDb - 0.002);
     }
     return blind ? 0 : this.excessBands.length;
+  }
+
+  /** After the calibration: a band her voice has not reached yet counts as loud as the loudest learned one. */
+  private fillUnlearned(): void {
+    let max = FLOOR_DB;
+    for (let k = 0; k < this.bands; k++) {
+      max = Math.max(max, this.coupling[k]);
+    }
+    for (let k = 0; k < this.bands; k++) {
+      if (this.coupling[k] <= FLOOR_DB) {
+        this.coupling[k] = max;
+      }
+    }
+  }
+
+  /** Forget the coupling and calibrate again (the echo in front of it has changed, see echoCancellerCalibrated). */
+  restartCalibration(): void {
+    this.learnFrames = 0;
+    this.coupling.fill(FLOOR_DB);
+    this.suspicion = [];
+    this.penaltyDb = 0; // false alarms on the echo before the canceller settled say nothing about the echo now
   }
 
   /** Remember what the microphone showed at the moment of a suspicion (see falseAlarm). */

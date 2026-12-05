@@ -304,6 +304,39 @@ def test_a_level_heard_for_one_customer_is_kept_for_that_customer():
         run(go())
 
 
+def test_cuts_that_are_not_the_callers_wish_do_not_make_answers_brief():
+    """A cut in the first second of an answer, one by a typed question or by the caller's own question going on,
+    and a cut whose next turn has no words (a noise, or Cassie's echo) never count."""
+    with tempfile.TemporaryDirectory() as tmp:
+        async def go():
+            eng, sessions, b = engine(profiles_in(tmp), token=None, script=answer_script())
+            await eng.start()
+            cuts = [
+                {"spoken_ms": 600, "reason": "voice"},   # the first second
+                {"spoken_ms": 3000, "reason": "text"},   # a typed question
+                {"spoken_ms": 3000, "reason": "merge"},  # their question went on
+                {"spoken_ms": 3000, "reason": "voice"},  # ... followed by an empty turn
+                {"spoken_ms": 3000, "reason": "voice"},  # ... and by one that speech-to-text could not read
+            ]
+            turn = 0
+            for i, cut in enumerate(cuts):
+                turn += 1
+                await eng.on_text(turn, "Und bei 2000 Franken?")
+                first = await b.wait_for("say", turn=turn)
+                await eng.on_interrupt({"turn": turn, "heard": first["text"].split()[0], **cut})
+                turn += 1
+                if i == 3:
+                    await eng.on_transcript(turn, "", "de", True)  # no speech in it
+                elif i == 4:
+                    await eng.on_commit(turn)  # nothing reached speech-to-text
+                else:
+                    await eng.on_text(turn, "Und der Selbstbehalt?")
+                    await b.wait_for("done", turn=turn)
+            assert levels(sessions[0]) == [] and not eng.personal.seen.get("interrupts"), eng.personal.seen
+            await eng.close()
+        run(go())
+
+
 def test_signs_keep_no_turns_once_nothing_is_left_to_decide():
     p = Personal(None, DIALECTS)
     for turn in range(50):
@@ -356,14 +389,16 @@ def test_a_caller_who_cuts_two_answers_short_gets_brief_answers():
             await eng.on_interrupt({"turn": 1, "heard": " ".join(s["text"] for s in b.of("say") if s["turn"] == 1)})
             assert not eng.personal.seen  # nothing was cut short
             for turn in (2, 3):
-                await eng.on_text(turn, "Und bei 2000 Franken?")
+                await eng.on_text(turn, "Und bei 2000 Franken?")  # (turn 3: the words that confirm the cut of 2)
                 first = await b.wait_for("say", turn=turn)
-                await eng.on_interrupt({"turn": turn, "heard": " ".join(first["text"].split()[:2])})
-                await eng.on_interrupt({"turn": turn, "heard": ""})  # told twice about the same answer
-                assert levels(sessions[0]) == ([] if turn == 2 else ["fast"]), (turn, levels(sessions[0]))
+                cut = {"turn": turn, "heard": " ".join(first["text"].split()[:2]), "spoken_ms": 2000, "reason": "voice"}
+                await eng.on_interrupt(cut)
+                await eng.on_interrupt({**cut, "heard": ""})  # told twice about the same answer
+                assert levels(sessions[0]) == ([] if turn == 2 else []), (turn, levels(sessions[0]))
+            await eng.on_text(4, "Danke.")  # the caller's next turn has words: the second cut counts
+            assert levels(sessions[0]) == ["fast"], levels(sessions[0])
             assert sessions[0].detail == "fast" and eng.personal.state()["detail_from"] == "interrupts"
-            await eng.on_text(4, "Danke.")
-            await eng.on_interrupt({"turn": 4, "heard": ""})  # before anything was said: not an answer cut short
+            await eng.on_interrupt({"turn": 4, "heard": "", "spoken_ms": 0})  # before anything was said
             assert eng.personal.seen["interrupts"] == {2, 3}
             await eng.close()
 

@@ -145,6 +145,9 @@ DEFAULT_DIALECT = "bs"
 INFOMANIAK_BASE = "https://api.infomaniak.com/2/ai/{pid}/openai/v1"
 INFOMANIAK_MODEL = "swiss-ai/Apertus-v1.5-70B"
 FILLER_AFTER_S = float(os.environ.get("BRIDGE_FILLER_AFTER_S", "1.0"))
+# An answer cut short counts as a sign that the caller wants brief answers (personal.py) only after this much of it
+# was heard: a cut in the first second is the caller starting a little early, or the loudspeaker's echo.
+CUT_COUNTS_MS = 1000
 SEND = Callable[..., Awaitable[None]]
 
 
@@ -1763,6 +1766,7 @@ class HarnessEngine:
         self._tasks: set[asyncio.Task] = set()
         self._turns: dict[int, _Turn] = {}
         self._last_spoken_turn: int | None = None
+        self._pending_cut: _Turn | None = None  # an answer cut short, counted once the caller's next turn has words
         self._playhead = 0.0      # estimated monotonic time when the browser's audio queue runs dry
         self._real_playback = False  # set when the browser reports playback itself (on_playback)
         self._closed = False
@@ -2094,10 +2098,39 @@ class HarnessEngine:
         if t.route == "repeat":
             await self._personal_adapt("repeats", t)
 
-    async def personal_cut(self, t: _Turn) -> None:
-        """The caller talked over an answer and cut it short. The second time: brief answers from now on."""
-        if self.personal is not None and t.any_say and any(o.played == "interrupted" for o in t.outs):
+    async def personal_cut(self, t: _Turn, msg: dict) -> None:
+        """The caller cut an answer short. The second time: brief answers from now on. It counts only when it is
+        clearly the caller's wish: their voice (or a tap) cut it, not a typed question or their own question going
+        on; it cut at least CUT_COUNTS_MS of the answer (a cut in its first second is the caller starting to talk
+        a little early, or the loudspeaker's echo); and the caller's next turn has words (an empty one means it was
+        not them: a noise, or Cassie's own voice). That last check waits for the next turn (`_final`)."""
+        if self.personal is None or not t.any_say or not any(o.played == "interrupted" for o in t.outs):
+            return
+        reason = msg.get("reason") or "voice"  # a browser without `reason` cut by voice or tap
+        try:
+            spoken = float(msg.get("spoken_ms") or 0)
+        except (TypeError, ValueError):
+            spoken = 0.0
+        if reason not in ("voice", "tap") or spoken < CUT_COUNTS_MS:
+            log(f"personal: cut of turn {t.turn} not counted ({reason}, {spoken:.0f} ms of the answer)")
+            return
+        if any(x.turn > t.turn and x.final and x.text for x in self._turns.values()):
             await self._personal_adapt("interrupts", t)
+        else:
+            self._pending_cut = t  # counted once the caller's next turn has words
+
+    async def _confirm_cut(self, t: _Turn) -> None:
+        """The caller's turn `t` ended: with words, a cut before it counts (personal_cut); without, it does not."""
+        cut = self._pending_cut
+        if cut is None or t.turn <= cut.turn:
+            return
+        self._pending_cut = None
+        if t.turn != cut.turn + 1:
+            log(f"personal: cut of turn {cut.turn} not counted (turn {t.turn} is not the caller's next one)")
+        elif t.text:
+            await self._personal_adapt("interrupts", cut)
+        else:
+            log(f"personal: cut of turn {cut.turn} not counted (the next turn had no words)")
 
     async def _personal_adapt(self, sign: str, t: _Turn) -> None:
         level = self.personal.noticed(sign, t.turn)
@@ -2238,7 +2271,7 @@ class HarnessEngine:
                     o.task.cancel()
         t.wake.set()
         self._playhead = time.monotonic()
-        await self.personal_cut(t)
+        await self.personal_cut(t, msg)
 
     def browser_reports_playback(self) -> None:
         """The browser said at session setup (`config.playback`) that it reports playback itself: no estimate from
@@ -2272,6 +2305,7 @@ class HarnessEngine:
                 pass
         self._turns.clear()
         self._last_spoken_turn = None
+        self._pending_cut = None
         self._new_session()
         await self._feed(SessionStart(session_id=uuid.uuid4().hex[:12], lang=self.lang,  # type: ignore[arg-type]
                                       dialect=self.dialect, profile_token=self.profile_token, consent=self.consent))
@@ -2314,6 +2348,7 @@ class HarnessEngine:
     async def _final(self, t: _Turn) -> None:
         t.final = True
         t.t_final = time.monotonic()
+        await self._confirm_cut(t)
         try:
             from css_harness import guards
             flags = guards.scan(t.text)
@@ -2350,6 +2385,7 @@ class HarnessEngine:
     async def _finish_empty(self, t: _Turn) -> None:
         t.final = True
         t.done_sent = True
+        await self._confirm_cut(t)
         await self._send(type="done", turn=t.turn)
         self._prune_turns()
 
@@ -2358,6 +2394,7 @@ class HarnessEngine:
         text in the session's language for the screen), then `done`."""
         t.final = True
         t.done_sent = True
+        await self._confirm_cut(t)
         await self._send(type="error", turn=t.turn, code="stt_failed",
                          message=_STT_FAILED.get(self.lang, _STT_FAILED["de"]))
         await self._send(type="done", turn=t.turn)
