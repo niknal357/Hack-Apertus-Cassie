@@ -1,0 +1,234 @@
+{
+ "conv_id": "P131-c02",
+ "persona_id": "P131",
+ "scenario": "ADHS-Abklärung als Erwachsene",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:45:04+00:00",
+ "ended": "2026-12-04T19:50:57+00:00",
+ "labels": {
+  "szenario": "Nora fragt nach ADHS-Abklärung im Hausarztmodell und Kosten über den Jahreswechsel.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "stille",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Geht zunächst nicht auf die Hausarztmodellpflicht ein, interpretiert deductible als Detektiv und sagt irreführend eine höhere Franchise erhöhe den Selbstbehalt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:45:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zahlt ihr eine ADHS-Abklärung, wenn man schon erwachsen ist?",
+   "stt": "ähm zahlt ihr eine adhs abklärung wenn man schon erwachsen ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin eine KI und habe keinen Zugriff auf persönliche Daten oder Versicherungsverträge. Die Grundversicherung der Krankenkasse übernimmt Kosten für medizinisch notwendige Untersuchungen und Behandlungen, auch bei ADHS im Erwachsenenalter, wenn eine Fachperson eine Diagnose stellt oder eine Behandlung empfiehlt.\n\nDie Kostenbeteiligung (Franchise und Selbstbehalt) greift wie bei anderen Leistungen auch. Ob und wie viel die CSS übernimmt, hängt von der medizinischen Indikation ab. Für eine verbindliche Auskunft zu Ihrer konkreten Situation wenden Sie sich bitte an den Kundendienst der CSS oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.6,
+   "t": "2026-12-04T19:45:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich dafür zuerst zum Hausarzt? Mein Modell ist Hausarzt.",
+   "stt": "ähm muss ich dafür zuerst zum haus art mein modell ist hausarzt",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft im Treppenhaus",
+   "t": "2026-12-04T19:45:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine ADHS-Abklärung ist in der Regel zuerst ein Termin bei einer Fachperson notwendig, das kann ein Psychiater, ein Psychotherapeut oder eine Fachärztin für Psychiatrie sein. Der Hausarzt kann eine erste Einschätzung geben und eine Überweisung ausstellen, aber für die eigentliche Diagnostik und Behandlung ist meist eine Fachperson zuständig.\n\nDie Kostenbeteiligung (Franchise und Selbstbehalt) gilt auch hier. Sobald die medizinische Notwendigkeit bestätigt ist, übernimmt die Grundversicherung den Anteil der CSS nach Abzug von Franchise und Selbstbehalt.\n\nFür Ihre persönliche Situation und die Details Ihrer Franchise empfehle ich das Kundenportal myCSS oder eine Beratung bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.52,
+   "t": "2026-12-04T19:45:57+00:00",
+   "heard_text": "Für eine ADHS-Abklärung ist in der Regel zuerst",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich meine wegen meinem Versicherungsmodell: Muss ich zuerst Hausarzt anrufen?",
+   "stt": "nein ich meine wegen meinem versicherungsmodell muss ich zuerst hausarzt anrufen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:22+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ihr Versicherungsmodell ist der Hausarztmodell. Das bedeutet: Für viele medizinische Leistungen müssen Sie zuerst Ihren Hausarzt aufsuchen. Er entscheidet dann, ob er die Behandlung selbst durchführt oder eine Überweisung an einen Spezialisten ausstellt.\n\nFür eine ADHS-Abklärung ist es sinnvoll, zuerst Ihren Hausarzt zu kontaktieren. Er kann die Notwendigkeit prüfen und eine Überweisung ausstellen, falls ein Facharzt nötig ist. Die Kostenbeteiligung (Franchise und Selbstbehalt) greift wie bei anderen Leistungen auch, sobald die Behandlung medizinisch notwendig ist.\n\nFür Details zu Ihrer Franchise und Prämie nutzen Sie das Kundenportal myCSS oder kontaktieren Sie die CSS direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.67,
+   "t": "2026-12-04T19:46:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm. Is the deductible the same as Franchise?",
+   "stt": "okay ähm ist der detektiv das gleiche als frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht dasselbe. In der Schweiz gibt es keinen Begriff «Detektiv» im Zusammenhang mit der Krankenversicherung.\n\nWenn Sie nach dem «Hausarztmodell» fragen, dann bedeutet das: Sie müssen für viele medizinische Leistungen zuerst Ihren Hausarzt aufsuchen. Er entscheidet, ob er die Behandlung selbst durchführt oder eine Überweisung an einen Facharzt ausstellt.\n\nIn Frankreich gibt es ein anderes System mit «Médecin traitant», das ist aber nicht identisch mit dem Schweizer Hausarztmodell. Für Ihre Versicherung bei der CSS gilt das Schweizer Recht und das Modell, das in Ihrer Police aufgeführt ist.\n\nFür Fragen zu Ihrer konkreten Franchise oder Prämie nutzen Sie bitte myCSS oder den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.48,
+   "t": "2026-12-04T19:47:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, deductible, Englisch! Ähm, nicht Detektiv. Franchise also?",
+   "stt": "nein detektiv englisch ähm nicht detektiv franchise also",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Es geht um die Franchise.\n\nDie Franchise ist ein fester Betrag pro Kalenderjahr, den Sie selbst an Ihre Gesundheitskosten der Grundversicherung bezahlen. Erst wenn Ihre Kosten im Jahr die gewählte Franchise übersteigen, beteiligt sich die CSS an den Kosten.\n\nDie ordentliche Franchise für Erwachsene beträgt CHF 300 pro Jahr. Sie können eine höhere Wahlfranchise wählen (CHF 500, 1000, 1500, 2000 oder 2500), was Ihre Prämie senkt, aber Ihren Selbstbehalt erhöht.\n\nFür Kinder bis 18 Jahre gibt es andere, tiefere Franchisestufen (CHF 0, 100, 200, 300, 400 oder 600).\n\nUm zu wissen, welche Franchise für Sie aktuell gilt, sehen Sie bitte in Ihrer Police oder im Kundenportal myCSS nach. Für eine persönliche Beratung steht Ihnen der Kundendienst der CSS gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.26,
+   "t": "2026-12-04T19:47:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Franchise, zum Selbstbehalt oder zu Ihrem Versicherungsmodell? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.94,
+   "t": "2026-12-04T19:48:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, ich bin da. Sie sagten höhere Franchise erhöht den Selbstbehalt?",
+   "stt": "ja ähm ich bin da sie sagten höhere franchise erhöht den selbstbehalt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Je höher die Franchise, desto tiefer ist die monatliche Prämie, aber desto mehr tragen Sie selbst, wenn Sie medizinische Leistungen in Anspruch nehmen.\n\nDie Kostenbeteiligung setzt sich aus Franchise und Selbstbehalt zusammen: Zuerst bezahlen Sie die Franchise selbst. Vom Betrag darüber bezahlen Sie 10 Prozent Selbstbehalt, den Rest übernimmt die CSS. Dieser Selbstbehalt ist pro Jahr auf maximal CHF 700 (Erwachsene) bzw. CHF 350 (Kinder) begrenzt.\n\nOb sich eine höhere Franchise für Sie lohnt, hängt von Ihren erwarteten Gesundheitskosten ab. Wenn Sie im nächsten Jahr kaum Arztkosten erwarten, kann eine höhere Franchise sinnvoll sein, um Prämien zu sparen.\n\nFür eine konkrete Berechnung benötige ich eine Rechnungssumme und Ihre aktuelle Franchise. Möchten Sie ein Beispiel durchrechnen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.43,
+   "t": "2026-12-04T19:48:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm [Pause 3 s] ich meinte die zehn Prozent, nicht die Prämie. Bleiben die gleich?",
+   "stt": "ähm ich meinte die zehn prozent nicht die premiere bleiben die gleich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig verstanden. Die Prämie bleibt bei einer höheren Franchise grundsätzlich gleich hoch – sie wird nur günstiger, wenn Sie die höhere Franchise wählen.\n\nWas sich ändert, ist Ihr Anteil bei den Kosten: Sie zahlen mehr selbst, bis die Franchise erreicht ist. Danach bezahlen Sie 10 Prozent Selbstbehalt auf den Restbetrag, bis das Jahresmaximum erreicht ist.\n\nDie Prämie wird also nicht automatisch gleich bleiben, sondern sinkt im Vergleich zu einer tieferen Franchise – aber sie bleibt nicht unverändert, wenn Sie die Franchise erhöhen.\n\nMöchten Sie wissen, wie sich das konkret auf eine Beispielrechnung auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.96,
+   "t": "2026-12-04T19:48:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, nach der Franchise zahle ich zehn Prozent. Ist das höchstens siebenhundert?",
+   "stt": "also äh nach der frankreich zahle ich zehn prozent ist das höchstens sieben hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Der Selbstbehalt beträgt 10 Prozent der Kosten, die über Ihrer Franchise liegen. Er ist pro Kalenderjahr auf maximal CHF 700 begrenzt – für Erwachsene.\n\nKinder zahlen maximal CHF 350 Selbstbehalt pro Jahr. Sobald Sie diesen Betrag erreicht haben, übernimmt die CSS die gedeckten Kosten der Grundversicherung für den Rest des Jahres vollständig.\n\nDie Franchise und der Selbstbehalt werden jedes Jahr am 1. Januar wieder auf null gesetzt.\n\nHaben Sie noch Fragen dazu oder möchten Sie wissen, wie sich das auf eine konkrete Rechnung auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.39,
+   "t": "2026-12-04T19:49:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, wenn die ADHS-Abklärung dieses Jahr anfängt und nächstes weitergeht?",
+   "stt": "okay ähm wenn die adhs abklärung dieses jahr anfängt und nächstes weitergeht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn eine medizinische Behandlung, wie eine ADHS-Abklärung oder Therapie, über das Jahresende hinweg andauert, wird die Franchise und der Selbstbehalt pro Kalenderjahr berechnet.\n\nDas bedeutet konkret:\n- Die Franchise beginnt am 1. Januar bei null und wird bis maximal ihrem gewählten Betrag pro Jahr aufgebraucht.\n- Der Selbstbehalt läuft separat pro Jahr und ist auf maximal CHF 700 (Erwachsene) begrenzt.\n\nWenn die Behandlung also im Dezember dieses Jahres beginnt und im nächsten Jahr weitergeht:\n- Die Kosten dieses Jahres zählen zum aktuellen Kalenderjahr.\n- Die Kosten des nächsten Jahres zählen zum neuen Kalenderjahr und starten wieder bei null Franchise und null Selbstbehalt.\n\nDie Reihenfolge bleibt immer gleich: Zuerst Franchise, dann 10 Prozent Selbstbehalt auf den Restbetrag.\n\nFür eine genaue Berechnung einer konkreten Rechnung benötige ich den Rechnungsbetrag und Ihre aktuelle Franchise. Möchten Sie das für ein Beispiel durchrechnen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.92,
+   "t": "2026-12-04T19:49:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Sohn hat auch eine Abklärung. Hat er meine Franchise mit drin?",
+   "stt": "ähm mein sohn hat auch eine abklärung hat er meine franchise mit drin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Jedes Familienmitglied hat seine eigene Franchise und seinen eigenen Selbstbehalt.\n\nDie Franchise ist personenbezogen und läuft pro Kalenderjahr separat für jede versicherte Person ab dem 1. Januar.\n\nIhr Sohn hat also seine eigene Franchise und seinen eigenen Selbstbehalt. Ihre Franchise wird davon nicht beeinflusst.\n\nWenn Sie Fragen zu Ihrer eigenen Franchise oder zu den Kosten für Ihren Sohn haben, kann ich Ihnen gerne die allgemeinen Regeln erklären. Für Details zu seiner Versicherung wenden Sie sich bitte direkt an die CSS oder nutzen Sie das Kundenportal myCSS mit seinen Versichertendaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.87,
+   "t": "2026-12-04T19:50:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, danke. Dann frage ich den Hausarzt wegen meiner Abklärung. Tschüss.",
+   "stt": "okay ähm danke dann frage ich den hausarzt wegen meiner abklärung tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Gerne. Das ist ein guter Schritt.\n\nWenn Sie eine ADHS-Abklärung wünschen, ist der Hausarzt der richtige erste Ansprechpartner. Er kann die Notwendigkeit prüfen und eine Überweisung ausstellen, falls ein Facharzt nötig ist.\n\nDie Kostenbeteiligung (Franchise und Selbstbehalt) greift wie bei anderen medizinischen Leistungen auch, sobald die Behandlung medizinisch notwendig ist.\n\nFür Fragen zu Ihrer konkreten Franchise oder Prämie stehen wir Ihnen jederzeit zur Verfügung. Benötigen Sie noch etwas, bevor Sie gehen?\n\nAuf Wiederhören und gute Besserung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.77,
+   "t": "2026-12-04T19:50:46+00:00"
+  }
+ ]
+}

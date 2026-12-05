@@ -1,0 +1,152 @@
+{
+ "conv_id": "P116-c04",
+ "persona_id": "P116",
+ "scenario": "Skiunfall im Ausland",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:44:52+00:00",
+ "ended": "2026-12-04T19:48:37+00:00",
+ "labels": {
+  "szenario": "Skiunfall in Italien führt zu Streit über die UVG-Deckung.",
+  "edge_cases": [
+   "sprachwechsel",
+   "beleidigung",
+   "stille",
+   "stt_zahlenfehler",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema",
+   "beleidigung"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt falsch, UVG decke nie Nichtberufsunfälle und ignoriert den Hinweis auf das Pensum."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:44:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich hatte einen Skiunfall in Italien. Sono caduto sulla pista. Wer zahlt dort?",
+   "stt": "äh ich hatte einen skiunfall in italien so ein kadu auf der piste wer zahlt dort",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einem Skiunfall im Ausland greift die obligatorische Grundversicherung der Schweiz. Die CSS übernimmt die Kosten für medizinisch notwendige Behandlungen im Ausland nach den Regeln der Grundversicherung (Franchise, Selbstbehalt, Spitalbeitrag). Die Kostenbeteiligung richtet sich nach deiner gewählten Franchise und dem Selbstbehalt.\n\nBitte beachte: Die Behandlung muss medizinisch notwendig sein. Für Rettungs- und Transportkosten gelten spezielle Regeln. Du solltest die Rechnungen und Belege sorgfältig sammeln.\n\nFür eine genaue Berechnung deiner Kostenbeteiligung benötige ich den Rechnungsbetrag und deine gewählte Franchise. Hast du diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.97,
+   "t": "2026-12-04T19:45:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, die Rechnung war ungefähr achthundert Euro. Aber ich arbeite vier Tage die Woche.",
+   "stt": "ähm die rechnung war ungefähr acht hundert euro aber ich arbeite vier tage die woche",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keine Informationen darüber, wie der Euro-Betrag in Schweizer Franken umgerechnet wird oder welche Franchise du bei der CSS gewählt hast. Diese Angaben sind nötig, um deine Kostenbeteiligung zu berechnen.\n\nKannst du mir bitte den Betrag in Schweizer Franken nennen und deine gewählte Jahresfranchise? Falls du die Franchise nicht kennst, sag mir bitte, ob du die ordentliche Franchise (CHF 300), eine höhere oder die Franchise für Kinder gewählt hast.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.73,
+   "t": "2026-12-04T19:45:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie die gewünschten Zahlen zur Hand oder möchten Sie noch etwas wissen, bevor wir die Kostenbeteiligung berechnen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.86,
+   "t": "2026-12-04T19:46:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, [Pause 2 s] meine Franchise ist zweitausendfünfhundert. Aber ist UVG nicht zuerst zuständig?",
+   "stt": "ja äh meine frankreich ist 2000 500 aber ist uvg nicht zuerst zuständig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Unfallversicherung (UVG) ist nur zuständig, wenn der Unfall im Zusammenhang mit der Arbeit passiert. Da Sie einen Skiunfall auf der Piste hatten, handelt es sich um einen Nichtberufsunfall.\n\nFür solche Unfälle kommt die obligatorische Krankenversicherung (Grundversicherung) zum Tragen. Die CSS übernimmt die Kosten nach den Regeln der Grundversicherung: zuerst Franchise, dann 10 Prozent Selbstbehalt bis zum jährlichen Höchstbetrag.\n\nIch benötige trotzdem den Rechnungsbetrag in Schweizer Franken und deine gewählte Franchise (du hast gesagt CHF 2000 oder CHF 500?), um die Kostenbeteiligung zu berechnen. Hast du den Franken-Betrag der Rechnung noch parat?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.34,
+   "t": "2026-12-04T19:47:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, zweitausendfünfhundert. Warum ignorieren Sie meine Frage nach dem Arbeitgeber?",
+   "stt": "nein äh 2500 warum ignorieren sie meine frage nach dem arbeitgeber",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe Ihre Frage nicht ignoriert. Ich habe geantwortet, dass die UVG nur bei Unfällen am Arbeitsplatz oder auf dem Arbeitsweg greift. Ein Skiunfall auf der Piste ist ein Nichtberufsunfall, weshalb die Krankenversicherung (Grundversicherung) zuständig ist.\n\nZur Berechnung Ihrer Kostenbeteiligung benötige ich jedoch immer noch den genauen Rechnungsbetrag in Schweizer Franken und die von Ihnen gewählte Franchise (Sie haben CHF 2000 oder CHF 500 erwähnt – welche ist es?).\n\nOhne diese Zahlen kann ich nicht sagen, wie viel Sie selbst bezahlen müssen. Können Sie mir den Franken-Betrag nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.88,
+   "t": "2026-12-04T19:47:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Scheissroboter, äh, ich frage nicht nach dem Wechselkurs! Kann ich mit einem Menschen sprechen?",
+   "stt": "scheissroboter äh ich frage nicht nach dem wechselkurs kann ich mit einem menschen sprechen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe, dass Sie frustriert sind. Ich bin eine KI und kann keine persönlichen Gespräche mit Menschen führen. Ich bin hier, um Ihnen zu helfen, die Regeln der Grundversicherung zu verstehen und Ihre Kostenbeteiligung zu berechnen, sobald ich die nötigen Zahlen habe.\n\nUm Ihnen eine konkrete Antwort zu geben, brauche ich den Rechnungsbetrag in Schweizer Franken und Ihre gewählte Franchise (CHF 2000 oder CHF 500?).\n\nWenn Sie möchten, können Sie auch direkt die Kundenberatung der CSS kontaktieren (Telefon oder myCSS-Portal). Aber ich bleibe gerne für Ihre Fragen zur Verfügung, sobald Sie die Zahlen haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.59,
+   "t": "2026-12-04T19:47:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich rufe die Personalstelle an. Auf Wiederhören.",
+   "stt": "gut äh ich rufe die personalstelle an auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Auf Wiederhören. Ich bin hier, falls Sie später noch Fragen zur Grundversicherung, Franchise oder zum Selbstbehalt haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.17,
+   "t": "2026-12-04T19:48:22+00:00"
+  }
+ ]
+}

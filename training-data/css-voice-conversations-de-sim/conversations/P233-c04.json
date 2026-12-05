@@ -1,0 +1,264 @@
+{
+ "conv_id": "P233-c04",
+ "persona_id": "P233",
+ "scenario": "Hausarztmodell und Arztbesuch während Ferien im Ausland",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:27:29+00:00",
+ "ended": "2026-12-04T20:29:33+00:00",
+ "labels": {
+  "szenario": "Giulia fragt zum Hausarztmodell und zur medizinischen Versorgung auf einer Italienreise und erhält widersprüchliche Aussagen.",
+  "edge_cases": [
+   "unterbrechung",
+   "sprachwechsel",
+   "stt_fehler",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet mehrfach fälschlich, die Grundversicherung decke in Italien keine Notfälle, widerspricht sich zur EKVK und beantwortet die Frage zum Hausarztmodell nicht; unzuverlässige Angaben zur Kostenbeteiligung und privaten Praxen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:27:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wir fahren nach Italien, gilt mein Hausarztmodell dort auch?",
+   "stt": "ähm wir fahren nach italien gilt mein haus art modell dort auch",
+   "pause_before_s": 0.0,
+   "noise": "laute Gespräche und Geschirr",
+   "t": "2026-12-04T20:27:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung nach KVG gilt in der Schweiz und im EU/EWR-Raum für Notfälle und notwendige medizinische Behandlungen. Franchise und Selbstbehalt gelten auch im Ausland, wenn Sie Leistungen der obligatorischen Grundversicherung beanspruchen. Prüfen Sie vor der Reise die Versicherungsdeckung und die Notfallnummern (in Italien 112). Für Details zu Ihrer Police wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.32,
+   "t": "2026-12-04T20:27:34+00:00",
+   "heard_text": "Grüezi. Die Grundversicherung nach KVG gilt in der Schweiz und",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, warten Sie, äh, muss ich zuerst meinen Hausarzt in Winterthur anrufen?",
+   "stt": "nein warten sie äh muss ich zuerst meinen haus art in winterthur anrufen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:39+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung nach KVG gilt für medizinische Leistungen in der Schweiz. In Italien gilt sie nicht. Für Leistungen dort benötigen Sie eine private Auslandskrankenversicherung oder die Europäische Krankenversicherungskarte. Fragen Sie Ihre CSS-Agentur nach den Möglichkeiten für Auslandsreisen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.91,
+   "t": "2026-12-04T20:27:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ma dai! Gerade sagten Sie doch, im Notfall gilt sie in Italien!",
+   "stt": "mal drei gerade sagten sie doch im notfall gilt sie in italien",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine häufige Frage. Richtig ist: Die Grundversicherung nach KVG gilt ausschliesslich in der Schweiz und im Fürstentum Liechtenstein. Im Notfall in Italien übernimmt sie keine Kosten. Für medizinische Notfälle im Ausland empfiehlt die CSS eine ergänzende Auslandskrankenversicherung. Rufen Sie Ihre CSS-Agentur an, um die passenden Optionen für Ihre Reise zu besprechen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.72,
+   "t": "2026-12-04T20:27:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber die europäische Karte ist doch auf der Rückseite meiner Karte, äh?",
+   "stt": "aber die europäische karte ist doch auf der rückseite meiner karte äh",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Europäische Krankenversicherungskarte (EKVK) auf der Rückseite Ihrer Schweizer Krankenversicherungskarte deckt in vielen EU-/EWR-Staaten Notfälle und notwendige medizinische Leistungen. Sie gilt jedoch nicht in der Schweiz als Ersatz für die Grundversicherung. Für eine Reise nach Italien hilft sie bei Notfällen und notwendigen Behandlungen, aber es können Selbstbehalte und Spitalbeiträge anfallen. Für umfassenden Schutz empfiehlt die CSS eine zusätzliche Reiseversicherung. Fragen Sie Ihre CSS-Agentur nach den Details.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.22,
+   "t": "2026-12-04T20:28:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Jetzt gilt sie doch? Äh, ist das nicht meine Grundversicherung?",
+   "stt": "jetzt gilt sie doch äh ist das nicht meine grundversicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Europäische Krankenversicherungskarte ist ein Zusatz zu Ihrer Grundversicherung – sie ist nicht die Grundversicherung selbst. Sie ermöglicht in EU-/EWR-Staaten den Zugang zu medizinischer Versorgung nach dem dort geltenden Recht. In Italien gilt sie für Notfälle und notwendige Behandlungen, aber Sie tragen oft einen Selbstbehalt und Spitalbeiträge selbst. Für vollständige Kostenübernahme und Planung empfiehlt die CSS eine zusätzliche Reiseversicherung. Ihre Grundversicherung (KVG) gilt weiterhin nur in der Schweiz und in Liechtenstein.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.57,
+   "t": "2026-12-04T20:28:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und wenn mein Sohn krank wird, braucht er seine eigene Karte?",
+   "stt": "äh und wenn mein sohn krank wird braucht er seine eigene karte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, Ihr Sohn benötigt eine eigene Versicherungskarte. Kinder unter 18 Jahren sind in der Regel über die Eltern versichert, haben aber eine eigene Karte. Damit kann er medizinische Leistungen in Anspruch nehmen und die EKVK für Auslandsreisen nutzen. Für eine Reise nach Italien gilt auch für ihn: Die EKVK hilft im Notfall, aber nicht für alles. Für umfassenden Schutz empfiehlt die CSS eine zusätzliche Reiseversicherung für die ganze Familie. Fragen Sie Ihre CSS-Agentur nach den genauen Details für Ihr Kind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.34,
+   "t": "2026-12-04T20:28:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wir bezahlen doch für ihn eine eigene Prämie. Über uns versichert?",
+   "stt": "äh wir bezahlen doch für ihn eine eigene premiere über uns versichert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Ihr Sohn über Sie versichert ist und eine eigene Karte hat, gilt die Grundversicherung nach KVG für ihn auch nur in der Schweiz und in Liechtenstein. Für Italien benötigen Sie eine zusätzliche Auslandskrankenversicherung. Die EKVK hilft im Notfall, aber es können Kosten entstehen. Prüfen Sie Ihre Police oder rufen Sie die CSS-Agentur an, um eine passende Reiseversicherung für Ihren Sohn abzuschliessen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.65,
+   "t": "2026-12-04T20:28:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber Sie sagen dauernd etwas anderes! Ähm, muss ich bei Fieber dort ins öffentliche Spital?",
+   "stt": "aber sie sagen dauernd etwas anderes ähm muss ich bei fieber dort ins öffentliche spital",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für Notfälle in Italien haben Sie mit der EKVK Zugang zu medizinischer Versorgung, oft über öffentliche Spitäler oder Notaufnahmen. Die Kostenbeteiligung richtet sich nach dem italienischen System, die EKVK ermöglicht die Behandlung nach dem dort geltenden Recht. Für eine einfache Grippe oder Fieber ist das öffentliche Spital eine Option, aber eine Reiseversicherung übernimmt oft die Kosten einfacher Konsultationen und Spitalaufenthalte ohne lange Wartezeiten. Fragen Sie Ihre CSS-Agentur nach einer passenden Police für Ihre Reise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.94,
+   "t": "2026-12-04T20:28:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und wenn die Ärztin Bargeld will, äh, was mache ich mit der Rechnung?",
+   "stt": "und wenn die ärztin bargeld will äh was mache ich mit der rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. In Italien und vielen anderen Ländern wird oft bar bezahlt, weil die EKVK nicht immer sofort anerkannt wird. Bezahlen Sie die Rechnung vor Ort und bewahren Sie alle Quittungen auf. Nach Ihrer Rückkehr reichen Sie die Originalbelege und eine detaillierte Leistungsabrechnung bei Ihrer CSS ein. Die Versicherung erstattet Ihnen den Anteil gemäss KVG abzüglich Franchise und Selbstbehalt. Für eine reibungslose Abwicklung empfiehlt die CSS, eine Reiseversicherung mit Rückerstattung vor Ort abzuschliessen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.03,
+   "t": "2026-12-04T20:28:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, jetzt wieder gemäss KVG! Ähm, also Rechnung aufheben?",
+   "stt": "aha jetzt wieder gemäss kvg ähm also rechnung aufheben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig. Heben Sie alle Originalrechnungen, Quittungen und Leistungsbelege gut auf. Nach der Rückkehr reichen Sie diese bei Ihrer CSS ein. Die Kostenbeteiligung wird dann gemäss KVG berechnet: zuerst Franchise, dann 10 Prozent Selbstbehalt bis zum Jahresmaximum. Die CSS erstattet Ihnen den Rest. Ohne Originalbelege kann keine Rückerstattung erfolgen. Für eine stressfreie Reise empfiehlt die CSS zudem eine Reiseversicherung, die vor Ort bezahlt oder die Kosten direkt übernimmt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.67,
+   "t": "2026-12-04T20:28:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm und gilt das auch bei einer privaten Praxis, oder ist da etwas anders?",
+   "stt": "ähm und gilt das auch bei einer privaten praxis oder ist da etwas anders",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Regeln für Franchise, Selbstbehalt und Spitalbeitrag gelten grundsätzlich für alle medizinischen Leistungen der Grundversicherung, egal ob in einer öffentlichen Einrichtung oder einer privaten Praxis. Die EKVK ermöglicht den Zugang zur Behandlung, die Kostenbeteiligung wird aber nach Schweizer KVG berechnet. Bei privaten Praxen in Italien kann es sein, dass die Rechnung höher ist oder andere Leistungen angeboten werden, aber die Kostenbeteiligung bleibt gleich. Heben Sie auch hier alle Belege auf für die Rückerstattung durch die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.98,
+   "t": "2026-12-04T20:29:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Mamma mia, ich bin jetzt ganz durcheinander. Äh, wen frage ich vor der Abreise?",
+   "stt": "mama mia ich bin jetzt ganz durcheinander äh wen frage ich vor der abreise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:29:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Rufen Sie Ihre CSS-Agentur in Ihrer Nähe an oder nutzen Sie das Kundenportal myCSS. Die Beraterinnen und Berater dort kennen Ihre Police genau und können Ihnen sagen, welche Leistungen in Italien abgedeckt sind, wie hoch Ihr Selbstbehalt ist und ob Sie eine Reiseversicherung benötigen. Sie können auch gleich einen Termin vereinbaren, um die Auslandskarte und die Rückerstattung vor der Abreise zu klären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.09,
+   "t": "2026-12-04T20:29:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Aber meine Frage zum Hausarzt, äh, die ist noch offen.",
+   "stt": "gut aber meine frage zum haus art äh die ist noch offen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:29:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Dieser Assistent hat keinen Zugriff auf persönliche Versicherungsdaten oder Policen. Ich kann Ihre Franchise, Ihr Modell oder Ihre Selbstbehalte nicht einsehen. Für Fragen zu Ihrer konkreten Police wenden Sie sich bitte direkt an Ihre CSS-Agentur oder das Kundenportal myCSS. Dort erhalten Sie verbindliche Auskünfte zu Ihrem Vertrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.63,
+   "t": "2026-12-04T20:29:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Va bene, äh ich rufe dort an. Ciao.",
+   "stt": "war ben äh ich rufe dort an ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:29:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi und ciao! Das ist eine gute Idee. Rufen Sie Ihre CSS-Agentur an oder nutzen Sie myCSS. Dort erhalten Sie sofort klare Antworten zu Ihrer Police. Ich wünsche Ihnen eine gute Vorbereitung und eine gesunde Reise. Haben Sie noch weitere Fragen zur Grundversicherung oder zu den Auslandskosten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.33,
+   "t": "2026-12-04T20:29:26+00:00"
+  }
+ ]
+}

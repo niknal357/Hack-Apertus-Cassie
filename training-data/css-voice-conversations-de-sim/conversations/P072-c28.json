@@ -1,0 +1,84 @@
+{
+ "conv_id": "P072-c28",
+ "persona_id": "P072",
+ "scenario": "Anrufer sucht Beleg für die Steuererklärung und wird am Bahnhof unterbrochen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:58:50+00:00",
+ "ended": "2026-12-04T22:59:19+00:00",
+ "labels": {
+  "szenario": "Anrufer sucht eine Prämienbescheinigung für die Steuererklärung und wird am Bahnhof abgelenkt.",
+  "edge_cases": [
+   "stille",
+   "bahnhofslärm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Nennt mögliche Bezugswege, bietet aber nach dem Hinweis auf den Zug noch weitere Fragen an."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:58:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wo finde ich die Prämienbescheinigung für meine Steuererklärung?",
+   "stt": "äh wo finde ich die prämienbescheinigung für meine steuererklärung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:58:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämienbescheinigung für die Steuererklärung erhalten Sie direkt von Ihrer Krankenversicherung. Loggen Sie sich dafür in Ihr Kundenportal myCSS ein oder kontaktieren Sie die Kundenberatung der CSS per Telefon oder E-Mail. Die Versicherung stellt Ihnen das Dokument meist per Post oder als Download zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.85,
+   "t": "2026-12-04T22:58:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": "Bahnhofsdurchsage",
+   "t": "2026-12-04T22:59:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Möchten Sie noch etwas zur Prämienbescheinigung, zu Franchise oder Prämien wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.99,
+   "t": "2026-12-04T22:59:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, mein Zug kommt. Ich suche im Portal, danke.",
+   "stt": "ja äh mein zug kommt ich suche im portal danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:59:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, das ist gut so. Falls Sie im Portal etwas nicht finden oder eine Frage zur Anmeldung haben, helfe ich gerne weiter. Ich habe keinen Zugriff auf Ihr Konto, aber ich kann erklären, wie Sie die Prämienbescheinigung typischerweise herunterladen oder wo Sie die Versicherungsnummer finden. Was genau fehlt Ihnen gerade?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.93,
+   "t": "2026-12-04T22:59:13+00:00"
+  }
+ ]
+}

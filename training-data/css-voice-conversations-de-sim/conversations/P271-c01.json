@@ -1,0 +1,83 @@
+{
+ "conv_id": "P271-c01",
+ "persona_id": "P271",
+ "scenario": "Erste Rechnung und Franchise verstehen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:46:36+00:00",
+ "ended": "2026-12-04T20:46:57+00:00",
+ "labels": {
+  "szenario": "Mara fragt nach ihrer ersten Rechnung und der Franchise.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verwechselte Rechnung und Franchise und berechnete CHF 870; widersprach später verwirrend der Frage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:46:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe eine Rechnung, fünfzehnhundert Franchise. Was zahle ich?",
+   "stt": "ähm ich habe eine rechnung fünfzehn hundert frankreich was zahle ich",
+   "pause_before_s": 2.0,
+   "noise": "Lautsprecher hallt",
+   "t": "2026-12-04T20:46:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann die Kostenbeteiligung nur berechnen, wenn ich deine gewählte Franchise kenne. Wie hoch ist deine Franchise pro Jahr?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.72,
+   "t": "2026-12-04T20:46:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, fünfzehnhundert. Rechnung ist achthundert, zum ersten Mal dieses Jahr.",
+   "stt": "äh fünfzehn hundert rechnung ist acht hundert zum ersten mal dieses jahr",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn deine Franchise CHF 800 beträgt und du sie dieses Jahr noch nicht erreicht hast, zahlst du zuerst die CHF 800 Franchise selbst. Vom Rest von CHF 700 zahlst du 10 Prozent Selbstbehalt, also CHF 70. Dein Anteil an dieser Rechnung beträgt also CHF 870. Die CSS übernimmt den Rest. Für eine genaue Berechnung benötige ich deine Franchise und den bereits bezahlten Betrag dieses Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.91,
+   "t": "2026-12-04T20:46:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, [Pause 3 s] alles selber? Auch wenn Arzt das geschickt hat?",
+   "stt": "also alles selber auch wenn arzt das geschickt hat",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Das stimmt nicht. Im System Tiers garant, das in der Grundversicherung Standard ist, bezahlst du die Rechnung selbst an die Arztpraxis und reichst sie bei deiner Versicherung ein. Die Versicherung erstattet dir dann ihren Anteil zurück, abzüglich Franchise und Selbstbehalt. Du trägst die Kostenbeteiligung also selbst, bevor du die Rückerstattung erhältst. Die Franchise und der Selbstbehalt werden von deiner Versicherung berechnet und von deiner Kostenbeteiligung abgezogen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.52,
+   "t": "2026-12-04T20:46:50+00:00"
+  }
+ ]
+}

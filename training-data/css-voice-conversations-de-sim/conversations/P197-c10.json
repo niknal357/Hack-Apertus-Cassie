@@ -1,0 +1,132 @@
+{
+ "conv_id": "P197-c10",
+ "persona_id": "P197",
+ "scenario": "Prämienrechnung im Zug",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:13:36+00:00",
+ "ended": "2026-12-04T20:15:19+00:00",
+ "labels": {
+  "szenario": "Fälligkeit und Zahlung der Prämie",
+  "edge_cases": [
+   "stt_fachwort",
+   "pause",
+   "lärm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Verwechselt Prämie und Franchise und sagt am Ende erst Nein zur richtigen Aussage, bestätigt diese dann."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:13:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hallo, ähm, ich stehe am Bahnhof. Wann muss ich meine Prämie eigentlich bezahlen?",
+   "stt": "hallo ähm ich stehe am bahn hof wann muss ich meine premiere eigentlich bezahlen",
+   "pause_before_s": 0.0,
+   "noise": "Verkehr und Stimmen im Hintergrund",
+   "t": "2026-12-04T20:13:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise bezahlst du nicht monatlich, sondern nur dann, wenn du medizinische Leistungen in Anspruch nimmst. Sobald die Kosten für diese Leistungen deine gewählte Franchise im laufenden Kalenderjahr übersteigen, musst du den Teil bis zur Höhe der Franchise selbst bezahlen. Für die Details und deine persönliche Situation wende dich am besten an deine CSS-Versicherung oder schau in deinem Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.99,
+   "t": "2026-12-04T20:13:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, die Prämie, äh, nicht die Franchise. Ich meine die monatliche Rechnung.",
+   "stt": "nein die premiere äh nicht die frankreich ich meine die monatliche rechnung",
+   "pause_before_s": 0.0,
+   "noise": "Verkehr und Stimmen im Hintergrund",
+   "t": "2026-12-04T20:14:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die monatliche Rechnung ist deine Krankenkassenprämie. Diese bezahlst du in der Regel monatlich im Voraus – die Fristen und Zahlungsarten findest du auf deinem Prämienkonto oder in deinem Kundenportal myCSS. Die Franchise hingegen ist ein Jahresbetrag, den du selbst trägst, sobald deine Gesundheitskosten im Jahr die Franchise übersteigen. Für Fragen zu deiner Prämie oder Zahlungsmodalitäten ist deine Versicherung oder das Portal myCSS die beste Anlaufstelle.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.44,
+   "t": "2026-12-04T20:14:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, voraus. Ähm, kann ich die Rechnung auch für ein ganzes Jahr zahlen?",
+   "stt": "ah voraus ähm kann ich die rechnung auch für ein ganzes jahr bezahlen",
+   "pause_before_s": 0.0,
+   "noise": "Radio und Stimmen",
+   "t": "2026-12-04T20:14:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist in der Regel möglich. Viele Versicherer bieten die Option an, die Prämie für ein ganzes Jahr im Voraus zu bezahlen. Das kann manchmal einen kleinen Rabatt bringen. Die genauen Modalitäten, Fristen und mögliche Ersparnisse hängen jedoch von deiner Versicherung und deinem Vertrag ab. Schau bitte in deinem Kundenportal myCSS oder kontaktiere deine CSS-Agentur, um die für dich geltenden Bedingungen zu erfahren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.41,
+   "t": "2026-12-04T20:14:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, [Pause 3 s] ich frage bei der CSS nach. Ähm, sehe ich die Fälligkeit auf der Rechnung?",
+   "stt": "gut ich frage bei der css nach äh sehe ich die fälligkeit auf der rechnung",
+   "pause_before_s": 0.0,
+   "noise": "Radio und Stimmen",
+   "t": "2026-12-04T20:14:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, auf der Prämienrechnung deiner CSS findest du in der Regel das Fälligkeitsdatum. Oft steht dort auch, bis wann du bezahlen musst, damit keine Mahngebühren anfallen. Wenn das Datum nicht klar ersichtlich ist oder du Fragen zur Zahlung hast, wende dich direkt an die Kundenberatung der CSS oder nutze dein Kundenportal myCSS. Dort sind deine offenen Rechnungen und die genauen Zahlungsdetails jederzeit einsehbar.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.21,
+   "t": "2026-12-04T20:14:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Merci, dann schaue ich zu Hause. Ähm, ist Prämie das Gleiche wie Selbstbehalt?",
+   "stt": "merci dann schaue ich zu hause äh ist premiere das gleiche wie selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": "Radio und Stimmen",
+   "t": "2026-12-04T20:14:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das sind zwei verschiedene Dinge. Die Franchise ist ein fester Betrag pro Jahr (beispielsweise CHF 300), den du selbst bezahlst, bevor die Versicherung übernimmt. Der Selbstbehalt beträgt 10 Prozent der Kosten, die über der Franchise liegen, und ist pro Jahr auf maximal CHF 700 (Erwachsene) begrenzt.\n\nZuerst zahlst du die Franchise, dann kommt der Selbstbehalt dazu. Beispiel: Bei einer Rechnung von CHF 1'000 und einer Franchise von CHF 300 zahlst du CHF 300 Franchise plus CHF 70 (10 Prozent von CHF 700, da die Franchise bereits erreicht ist) Selbstbehalt, also CHF 370.\n\nFür deine persönliche Situation und deine Police sind die genauen Beträge entscheidend. Diese findest du in deinem Kundenportal myCSS oder bei deiner Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.9,
+   "t": "2026-12-04T20:14:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, die Prämie ist die monatliche Zahlung, richtig? Danke, auf Wiederhören.",
+   "stt": "ah die premiere ist die monatliche zahlung richtig danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das ist leider nicht richtig. Die Franchise ist kein monatlicher Betrag, sondern ein fester Jahresbetrag, den du selbst trägst, sobald deine Gesundheitskosten im Kalenderjahr deine Franchise übersteigen. Die monatliche Zahlung ist deine Krankenkassenprämie.\n\nFalls Sie noch Fragen zu Franchise, Selbstbehalt oder der Prämie haben, helfe ich gerne weiter. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.23,
+   "t": "2026-12-04T20:15:06+00:00"
+  }
+ ]
+}

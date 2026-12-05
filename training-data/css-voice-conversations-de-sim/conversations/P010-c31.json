@@ -1,0 +1,213 @@
+{
+ "conv_id": "P010-c31",
+ "persona_id": "P010",
+ "scenario": "Kochlehrling fragt nach Beiträgen an Ernährungsberatung und Überweisung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:14:53+00:00",
+ "ended": "2026-12-04T23:16:36+00:00",
+ "labels": {
+  "szenario": "Jonas fragt nach verordneter Ernährungsberatung und versteht die Kostenbeteiligung erst nach Rückfragen.",
+  "edge_cases": [
+   "stt_fehler",
+   "stille",
+   "nachfragen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Cassie behauptet zunächst fälschlich, die Versicherung zahle erst nach Erreichen des maximalen Selbstbehalts; später korrigiert sie die 90-Prozent-Aufteilung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:14:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zahlt die Grundversicherung eine Ernährungsberatung, wenn ein Arzt mich schickt?",
+   "stt": "ähm zahlt die grund versicherung eine ernährungs beratung wenn ein arzt mich schickt",
+   "pause_before_s": 0.0,
+   "noise": "Geschirr klappert",
+   "t": "2026-12-04T23:14:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung übernimmt eine Ernährungsberatung nur, wenn sie medizinisch notwendig ist und von einer Ärztin oder einem Arzt verordnet wird. Ob und wie viel die Versicherung zahlt, hängt von der Verordnung und dem Leistungserbringer ab. Fragen Sie bitte direkt bei Ihrer CSS oder im Kundenportal myCSS nach, ob die geplante Beratung bei Ihnen versichert ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.81,
+   "t": "2026-12-04T23:15:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ist eine Verordnung das gleiche wie ein Rezept? Ich kenne den Unterschied nicht.",
+   "stt": "ähm ist eine ver ordnung das gleiche wie ein rezept ich kenne den unter schied nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:15:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht dasselbe. Ein Rezept ist eine Anordnung für ein Medikament oder ein Heilmittel. Eine Verordnung ist ein ärztliches Dokument, das eine bestimmte medizinische Leistung – wie eine Ernährungsberatung, Physiotherapie oder eine Laboruntersuchung – für notwendig erklärt und an einen Leistungserbringer (z. B. eine Ernährungsberaterin) richtet. Für viele Leistungen braucht es eine Verordnung, damit die Krankenkasse zahlt. Fragen Sie bei Ihrer CSS oder im Portal myCSS nach, welche Form für Ihre geplante Beratung genau nötig ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.11,
+   "t": "2026-12-04T23:15:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, muss ich die Franchise dann trotzdem bezahlen, auch wenn es verordnet ist?",
+   "stt": "okay äh muss ich die fran schiese dann trotzdem bezahlen auch wenn es ver ordnet ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:15:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Auch bei einer ärztlichen Verordnung gilt die Franchise und der Selbstbehalt. Die Versicherung übernimmt erst nach Erreichen der Franchise und des Selbstbehalts ihren Anteil. Die Verordnung ist nötig, damit die Leistung überhaupt von der Grundversicherung gedeckt wird, aber sie hebt die Kostenbeteiligung nicht auf. Für die genaue Berechnung Ihrer Rechnung benötige ich den Rechnungsbetrag und Ihre gewählte Franchise. Haben Sie diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.82,
+   "t": "2026-12-04T23:15:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nein, ich weiss die Franchise nicht. Mein Vater hat die Police irgendwo.",
+   "stt": "ähm nein ich weiss die fran schiese nicht mein vater hat die polize irgendwo",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:15:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ohne die genaue Franchise kann ich keine konkrete Rechnungsaufteilung berechnen. Sie finden Ihre Franchise in Ihrer Versicherungspolice, im Kundenportal myCSS oder auf Ihrer letzten Prämienabrechnung. Falls Sie diese Unterlagen nicht finden, rufen Sie Ihre CSS unter der Nummer auf Ihrer Versicherungskarte an oder besuchen eine Agentur in Ihrer Nähe. Ich kann keine persönlichen Daten abrufen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.88,
+   "t": "2026-12-04T23:15:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:15:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Benötigen Sie noch etwas zu Franchise, Selbstbehalt oder der Kostenbeteiligung? Ich helfe gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.63,
+   "t": "2026-12-04T23:15:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, Entschuldigung, ähm, ich habe nachgedacht. Ist Selbstbehalt nochmal etwas anderes?",
+   "stt": "ja entschuldigung ähm ich habe nach gedacht ist selbst behalten nochmal etwas anderes",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:15:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Die Franchise ist ein fester Betrag pro Jahr, den Sie selbst bezahlen, bevor die Versicherung überhaupt etwas übernimmt. Der Selbstbehalt ist ein Prozentsatz von den Kosten, die über der Franchise liegen. Sie zahlen also zuerst die Franchise, und erst danach kommen auf den Rest 10 Prozent als Selbstbehalt dazu. Erst wenn diese beiden Beträge erreicht sind, übernimmt die CSS die restlichen Kosten vollständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.81,
+   "t": "2026-12-04T23:15:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zahlt die Kasse denn gar nichts, bevor der Selbstbehalt voll ist?",
+   "stt": "ähm zahlt die tasse denn gar nichts bevor der selbst behalten voll ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:15:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht ganz richtig. Es gilt eine Reihenfolge:\n\n1. Zuerst zahlen Sie die Franchise (Ihr fester Jahresbetrag) ganz selbst.\n2. Erst wenn die Franchise erreicht ist, zahlen Sie auf die darüberliegenden Kosten 10 Prozent als Selbstbehalt.\n3. Erst nach Erreichen des maximalen Selbstbehalts (CHF 700 für Erwachsene pro Jahr) übernimmt die CSS die restlichen Kosten vollständig.\n\nDie Versicherung zahlt also nichts, solange Sie Ihre Franchise noch nicht erreicht haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.55,
+   "t": "2026-12-04T23:15:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber, ähm, wer zahlt die anderen neunzig Prozent, wenn ich erst zehn Prozent bezahle?",
+   "stt": "aber ähm wer zahlt die anderen neun zig prozent wenn ich erst zehn prozent bezahle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:15:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die restlichen Kosten übernimmt die Krankenversicherung, also Ihre CSS. Die Kostenbeteiligung ist genau so aufgebaut, dass Sie einen Teil tragen und die Versicherung den anderen Teil.\n\nNach Erreichen Ihrer Franchise zahlen Sie 10 Prozent (Selbstbehalt) auf die darüberliegenden Kosten. Die verbleibenden 90 Prozent der Kosten übernimmt Ihre CSS, bis Sie den jährlichen Höchstbetrag des Selbstbehalts erreicht haben. Danach bezahlen Sie für die restlichen Leistungen des Jahres nichts mehr, ausser dem Spitalbeitrag von CHF 15 pro Tag bei stationären Aufenthalten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.23,
+   "t": "2026-12-04T23:16:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, ähm, dann habe ich das vorher falsch verstanden. Gilt das auch bei jeder Ernährungsberaterin?",
+   "stt": "ah ähm dann habe ich das vorher falsch verstanden gilt das auch bei jeder ernährungs beraterin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:16:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, grundsätzlich gilt diese Reihenfolge für alle medizinisch notwendigen Leistungen der Grundversicherung, zu denen auch eine ärztlich verordnete Ernährungsberatung gehört.\n\nSie zahlen zuerst Ihre Franchise, dann 10 Prozent Selbstbehalt auf die darüberliegenden Kosten, und die CSS übernimmt den Rest. Ob die Ernährungsberatung tatsächlich versichert ist und wie viel die CSS zahlt, hängt aber von der ärztlichen Verordnung und den Tarifvereinbarungen ab. Fragen Sie für Ihre konkrete Situation am besten direkt bei Ihrer CSS oder im Portal myCSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.37,
+   "t": "2026-12-04T23:16:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn ich einfach selber zu einer Beraterin gehe, ohne Arzt, zahle ich alles?",
+   "stt": "ähm wenn ich einfach selber zu einer beraterin gehe ohne arzt zahle ich alles",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:16:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie ohne ärztliche Verordnung eine Ernährungsberaterin aufsuchen, handelt es sich um eine private Gesundheitsleistung. Diese wird von der obligatorischen Grundversicherung der CSS nicht übernommen. Sie müssten die Kosten dann selbst tragen – Franchise und Selbstbehalt würden in diesem Fall nicht angerechnet, da keine versicherte Leistung vorliegt.\n\nFür eine Kostenbeteiligung der Grundversicherung ist eine medizinische Notwendigkeit und eine Verordnung durch eine Ärztin oder einen Arzt zwingend erforderlich. Möchten Sie wissen, wie Sie die Franchise und den Selbstbehalt im Krankheitsfall konkret berechnen können, wenn Sie eine Leistung in Anspruch nehmen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.17,
+   "t": "2026-12-04T23:16:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, ähm, ich frage erst meinen Arzt und schaue meine Police an. Merci.",
+   "stt": "nein danke ähm ich frage erst meinen arzt und schaue meine polize an merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:16:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gut so. Das ist der richtige Weg. Ihr Arzt kann beurteilen, ob eine Ernährungsberatung medizinisch notwendig ist und eine Verordnung ausstellen. In Ihrer Police oder im Portal myCSS finden Sie Ihre aktuelle Franchise und die Details zu Ihrem Modell.\n\nFalls Sie später eine Leistungsabrechnung haben und wissen möchten, wie sich Franchise und Selbstbehalt darauf auswirken, helfe ich gerne weiter. Alles Gute und gute Besserung!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.41,
+   "t": "2026-12-04T23:16:29+00:00"
+  }
+ ]
+}

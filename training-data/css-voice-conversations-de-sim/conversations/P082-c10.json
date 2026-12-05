@@ -1,0 +1,170 @@
+{
+ "conv_id": "P082-c10",
+ "persona_id": "P082",
+ "scenario": "Klient beginnt neue Stelle, Beistand fragt zum Unfalleinschluss",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:30:54+00:00",
+ "ended": "2026-12-04T19:32:33+00:00",
+ "labels": {
+  "szenario": "Reto fragt nach dem Unfalleinschluss seines Klienten beim Beginn einer Stelle.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "pause",
+   "widerspruch",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet widersprüchlich, Unfalldeckung sei nicht ausschliessbar; verwechselt Arbeitgeber- und Krankenkassendeckung und erklärt Freizeitunfälle sowie Achtstundengrenze falsch. Verweist erst nach Nachfrage an Beratung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:30:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, mein Klient beginnt eine Stelle. Wann kann er die Unfalldeckung bei der Krankenkasse ausschliessen?",
+   "stt": "äh mein klient beginnt eine stelle wann kann er die unfall deckung bei der krankenkasse ausschliessen",
+   "pause_before_s": 0.0,
+   "noise": "Bürotelefon auf Lautsprecher",
+   "t": "2026-12-04T19:31:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Unfallversicherung ist in der Schweiz gesetzlich bei der obligatorischen Krankenversicherung inbegriffen. Sie können diese Leistung nicht ausschliessen. Falls Ihr Klient eine Stelle beginnt, die bereits über eine private oder eine obligatorische Unfallversicherung des Arbeitgebers verfügt, kann die Versicherung bei der Krankenkasse unter Umständen gekürzt oder aufgehoben werden. Das muss er direkt mit seiner aktuellen Krankenkasse prüfen. Für Details verweise ich auf priminfo.admin.ch oder die persönliche Beratung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.43,
+   "t": "2026-12-04T19:31:08+00:00",
+   "heard_text": "Grüezi. Die Unfallversicherung ist in der Schweiz gesetzlich bei der obligatorischen Krankenversicherung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment äh, erst nicht ausschliessen, dann aufheben? Was gilt denn?",
+   "stt": "moment äh erst nicht ausschliessen dann aufheben was gilt denn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:13+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sobald Sie eine Stelle antreten, sind Sie gesetzlich über die obligatorische Krankenversicherung unfallversichert. Diese Deckung können Sie nicht ausschliessen. Sie können sie erst aufheben, wenn Sie eine private Unfallversicherung bei einem anderen Versicherer abschliessen und diese Sie für Unfälle am Arbeitsplatz und auf dem Arbeitsweg voll deckt. Prüfen Sie in Ihrer neuen Police, ob das der Fall ist, und melden Sie die private Versicherung Ihrer Krankenkasse.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.43,
+   "t": "2026-12-04T19:31:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, er arbeitet acht Stunden pro Woche beim selben Arbeitgeber. Ist er nicht dort unfallversichert?",
+   "stt": "äh er arbeitet acht stunden pro woche beim selben arbeitgeber ist er nicht dort unfallversichert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, er ist unfallversichert. Die obligatorische Krankenversicherung deckt Unfälle am Arbeitsplatz und auf dem Arbeitsweg unabhängig von der Stundenzahl. Auch bei einem kleinen Pensum besteht dieser Schutz. Eine separate Unfallversicherung ist nicht nötig, um diesen gesetzlichen Schutz zu erhalten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.38,
+   "t": "2026-12-04T19:31:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, meine Frage ist Arbeitgeberversicherung, nicht Krankenkasse. Gilt bei acht Stunden auch Freizeit?",
+   "stt": "äh meine frage ist arbeitgeber versicherung nicht krankenkasse gilt bei acht stunden auch freizeit",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die obligatorische Krankenversicherung (Krankenkasse) deckt Unfälle am Arbeitsplatz und auf dem Arbeitsweg. Für Unfälle in der Freizeit gilt dieser Schutz nicht. Dafür benötigen Sie eine private Unfallversicherung (z. B. über die Krankenkasse oder einen anderen Versicherer). Bei acht Stunden pro Woche besteht der gesetzliche Unfallschutz nur während der Arbeit und auf dem Arbeitsweg, nicht in der Freizeit.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.76,
+   "t": "2026-12-04T19:31:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, das klingt falsch. [Pause 3 s] Wo kann er die Deckung zuverlässig prüfen?",
+   "stt": "nein äh das klingt falsch wo kann er die deckung zuverlässig prüfen",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die zuverlässigsten Informationen finden Sie direkt bei Ihrer Krankenversicherung oder in Ihrer Versicherungspolice. Dort ist genau aufgeführt, welche Leistungen in der Grundversicherung enthalten sind. Zusätzlich können Sie auf der offiziellen Website priminfo.admin.ch die Prämien und Leistungen aller Versicherer vergleichen. Für eine persönliche Beratung und die Prüfung Ihrer konkreten Situation wenden Sie sich am besten an den Kundendienst Ihrer CSS oder eine CSS-Agentur in Ihrer Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.14,
+   "t": "2026-12-04T19:31:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie noch eine Frage zu Franchise, Prämien oder Leistungen? Ich helfe gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.9,
+   "t": "2026-12-04T19:32:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, wir klären den Arbeitgeberschutz und fragen die CSS bevor etwas geändert wird.",
+   "stt": "ja äh wir klären den arbeitgeberschutz und fragen die ces es bevor etwas geändert wird",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein guter Schritt. Die CSS kann Ihnen die genauen Bedingungen Ihrer Police erklären und prüfen, ob bei Ihrem Pensum oder Ihrem Arbeitsvertrag zusätzliche private Versicherungen sinnvoll sind. Wenden Sie sich direkt an den Kundendienst der CSS, zum Beispiel per Telefon oder über das Kundenportal myCSS. Dort erhalten Sie eine verbindliche Auskunft zu Ihrem konkreten Fall und den Möglichkeiten, die Deckung anzupassen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.56,
+   "t": "2026-12-04T19:32:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, danke. Auf Wiederhören.",
+   "stt": "gut äh danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Wiederhören und viel Erfolg beim Klären der Versicherungsdetails. Wenn Sie später noch Fragen haben, sind wir für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.06,
+   "t": "2026-12-04T19:32:22+00:00"
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "conv_id": "P087-c29",
+ "persona_id": "P087",
+ "scenario": "Rettungswagenkosten nach einem Sturz und Anteil der Grundversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:58:51+00:00",
+ "ended": "2026-12-04T22:59:40+00:00",
+ "labels": {
+  "szenario": "Lieferfahrer fragt nach Kostenbeteiligung und Limiten für einen Rettungswagentransport.",
+  "edge_cases": [
+   "stt_fehler",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "hintergrundlärm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verneint wiederholt Höchstbeträge für Transporte und ignoriert die Frage nach begrenzter Deckung; wiederholt Nachfrage zur bereits genannten Franchise."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:58:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Rechnung vom Rettungswagen, achthundert Franken. Zahlt die Grundversicherung etwas?",
+   "stt": "äh rechnung vom rettungs wagen acht hundertfünfzig franken zahlt die grund sicherung etwas",
+   "pause_before_s": 0.0,
+   "noise": "Motor und Verkehr",
+   "t": "2026-12-04T22:58:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Grundversicherung übernimmt einen Teil der Kosten. Zuerst zahlst du deine Franchise. Der Selbstbehalt von 10 Prozent kommt erst nach der Franchise dazu. Wie viel die Grundversicherung genau zahlt, hängt von deiner gewählten Franchise ab. Hast du eine bestimmte Franchise gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.5,
+   "t": "2026-12-04T22:58:57+00:00",
+   "heard_text": "Ja, die Grundversicherung übernimmt einen Teil der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Dreihundert, äh, und ich dachte nur die Hälfte vom Transport ist gedeckt?",
+   "stt": "drei hundert äh und ich dachte nur die helfe vom transport ist entdeckt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:59:02+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Die Kostenbeteiligung richtet sich nach Franchise und Selbstbehalt. Die Transportkosten sind Teil der Behandlung. Ohne deine gewählte Franchise kann ich nicht berechnen, wie viel du selbst bezahlst. Welche Franchise hast du gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.46,
+   "t": "2026-12-04T22:59:04+00:00",
+   "heard_text": "Die Kostenbeteiligung richtet sich nach Franchise",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Dreihundert sagte ich! Äh, gibt es einen Höchstbetrag für Transporte?",
+   "stt": "drei hundert sagte ich äh gibt es einen höchst betrag für transporte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:59:09+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Für Transporte durch Rettungswagen gilt kein zusätzlicher Höchstbetrag. Die Kostenbeteiligung richtet sich nach Franchise und Selbstbehalt. Die Franchise wird zuerst abgezogen, dann zahlst du 10 Prozent Selbstbehalt auf den Restbetrag. Der jährliche Selbstbehalt ist auf CHF 700 für Erwachsene begrenzt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.96,
+   "t": "2026-12-04T22:59:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wirklich kein Limit? Die Rechnung unterscheidet Rettung und Krankentransport.",
+   "stt": "äh wirklich kein lied die rechnung unterscheidet rettung und kranken transport",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:59:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig, es gibt keinen separaten Höchstbetrag oder eine Befreiung speziell für Rettungswagen-Transporte. Die Kostenbeteiligung wird immer nach derselben Reihenfolge berechnet: zuerst Franchise, dann 10 Prozent Selbstbehalt bis zum Jahresmaximum. Ob es sich um einen Arztbesuch, einen Transport oder einen Spitalaufenthalt handelt, spielt für die Franchise und den Selbstbehalt keine Rolle.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.42,
+   "t": "2026-12-04T22:59:19+00:00",
+   "heard_text": "Richtig, es gibt keinen separaten Höchstbetrag",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, wenn Unfallversicherung vom Arbeitgeber zuständig ist, schicke ich ihr die Rechnung?",
+   "stt": "äh wenn unfall versicherung vom arbeitgeber zuständig ist schicke ich ihr die rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:59:23+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Ihre Arbeitgeber-Unfallversicherung für den Rettungswagen zuständig ist, dann ist die Grundversicherung (KVG) nicht leistungspflichtig. In diesem Fall sollten Sie die Rechnung direkt an Ihre Arbeitgeber-Unfallversicherung weiterleiten. Die CSS Grundversicherung übernimmt dann keine Kostenbeteiligung. Prüfen Sie bitte die Details in Ihrer Police oder fragen Sie bei Ihrer Arbeitgeberin nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.37,
+   "t": "2026-12-04T22:59:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich kläre das beim Chef, muss ausliefern. Ciao.",
+   "stt": "okay äh ich kläre das beim chef muss ausliefern tschau",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:59:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, ich wünsche Ihnen viel Erfolg beim Klären mit Ihrem Chef. Tschau! Falls Sie später noch Fragen zur Grundversicherung haben, bin ich gerne für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.41,
+   "t": "2026-12-04T22:59:33+00:00"
+  }
+ ]
+}

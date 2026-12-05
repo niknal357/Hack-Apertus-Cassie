@@ -1,0 +1,135 @@
+{
+ "conv_id": "P177-c09",
+ "persona_id": "P177",
+ "scenario": "Alberne Frage zum Psychotherapietermin",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:05:43+00:00",
+ "ended": "2026-12-04T20:08:35+00:00",
+ "labels": {
+  "szenario": "Mila scherzt über ihren Hamster und fragt nach Selbstbehalt bei Therapie.",
+  "edge_cases": [
+   "absurd",
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Falsch verstandener Scherz; korrigiert Kinderhöchstbetrag, behauptet aber pauschal null Franchise."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:05:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn mein Hamster mich therapiert, zahlt die Versicherung ihm Käse? [lacht]",
+   "stt": "äh wenn mein hamster repariert zahlt die sicherung käse",
+   "pause_before_s": 0.0,
+   "noise": "Freunde reden laut und lachen",
+   "t": "2026-12-04T20:05:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Krankenversicherung der CSS übernimmt keine Kosten für Haustiere wie Hamster – weder für Behandlungen noch für Käse. Das gilt auch für Kleintiere. Für Informationen zu Ihrer eigenen Grundversicherung stehe ich gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.12,
+   "t": "2026-12-04T20:05:55+00:00",
+   "heard_text": "Grüezi. Die Krankenversicherung der CSS übernimmt keine Kosten für Haustiere wie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh [lacht], mein Hamster ist der Therapeut! Aber ernsthaft: Was zahlt man selber?",
+   "stt": "nein äh hamster der kaputt aber was selber",
+   "pause_before_s": 0.0,
+   "noise": "Lachen und Stimmen überdecken das Mikrofon",
+   "t": "2026-12-04T20:06:16+00:00",
+   "interrupted_cassie_after_words": 11
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung der CSS deckt ausschliesslich die medizinische Versorgung von Menschen ab. Kosten für die Behandlung von Haustieren wie einem Hamster werden nicht übernommen. Für solche Ausgaben gibt es spezielle Tierversicherungen. Haben Sie noch Fragen zur Krankenversicherung für Menschen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 24.67,
+   "t": "2026-12-04T20:06:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ohne Hamster: Wie funktioniert der Selbstbehalt bei einer Psychotherapie?",
+   "stt": "okay äh ohne hamster wie funktioniert selbst behalten bei einer therapie",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:06:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Therapie gilt die übliche Reihenfolge: Zuerst bezahlst du deine Franchise pro Jahr selbst. Erst wenn diese erreicht ist, zahlst du 10 Prozent Selbstbehalt auf die darüberliegenden Kosten, bis maximal CHF 700 pro Jahr erreicht sind. Danach übernimmt die CSS den Rest der gedeckten Leistungen. Die genauen Werte hängen von Ihrer gewählten Franchise ab. Details finden Sie in Ihrer Police oder auf priminfo.admin.ch. Haben Sie noch eine konkrete Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.97,
+   "t": "2026-12-04T20:07:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber ich bin sechzehn. Äh, gilt siebenhundert für mich auch?",
+   "stt": "aber ich bin sechzehn äh gilt siebenhundert für mich auch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für Erwachsene gilt der Höchstbetrag von CHF 700 Selbstbehalt pro Jahr. Da Sie sechzehn Jahre alt sind, gilt für Sie der reduzierte Höchstbetrag von CHF 350 Selbstbehalt pro Jahr. Erst wenn Sie diesen Betrag erreicht haben, übernimmt die CSS die gedeckten Kosten für den Rest des Jahres vollständig. Ihre Franchise beträgt als Minderjährige CHF 0. Haben Sie noch Fragen zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 22.51,
+   "t": "2026-12-04T20:07:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, muss ich dann für jede Sitzung zehn Prozent bezahlen?",
+   "stt": "und äh muss ich dann für jede sitzung zehn prozent bezahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, nicht für jede Sitzung einzeln. Der Selbstbehalt von 10 Prozent wird erst fällig, nachdem Ihre Franchise pro Kalenderjahr erreicht ist. Dann bezahlen Sie diesen Prozentsatz auf die Kosten, die über der Franchise liegen, bis Sie den jährlichen Höchstbetrag von CHF 350 erreicht haben. Die Reihenfolge ist immer gleich: zuerst Franchise, dann Selbstbehalt. Haben Sie noch eine Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.65,
+   "t": "2026-12-04T20:08:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ich frage die Praxis nach den genauen Kosten. Tschüss.",
+   "stt": "okay ich frage die praxis nach den genauen kosten tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Fragen Sie die Praxis nach dem Gesamtkostenbetrag pro Sitzung und nach dem Anteil, der an Ihre Franchise und den Selbstbehalt angerechnet wird. So können Sie besser einschätzen, wie viel Sie selbst bezahlen müssen. Wenn Sie später eine konkrete Rechnung haben und wissen möchten, wie sich die Kostenbeteiligung genau aufteilt, helfe ich gerne weiter. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.11,
+   "t": "2026-12-04T20:08:24+00:00"
+  }
+ ]
+}

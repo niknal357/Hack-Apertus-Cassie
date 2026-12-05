@@ -1,0 +1,183 @@
+{
+ "conv_id": "P215-c04",
+ "persona_id": "P215",
+ "scenario": "Prämienrechnung und Zahlung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:12:48+00:00",
+ "ended": "2026-12-04T20:21:23+00:00",
+ "labels": {
+  "szenario": "Prämienanstieg und Rabatt bei höherer Franchise",
+  "edge_cases": [
+   "unterbrechung",
+   "inline_pause",
+   "absurd"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Erklärt unzutreffend, dass Versicherer erst nach Erreichen des Selbstbehaltmaximums Leistungen übernehmen; behauptet Änderung im Januar möglich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:12:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, die Prämie ist höher, wie kann ich herausfinden weshalb?",
+   "stt": "grüezi äh die premiere ist höher wie kann ich herausfinden weshalb",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T20:12:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Prämie hängt von vielen Faktoren ab: Franchise, Wohnort, Alter, gewähltes Modell und die Prämienstruktur deiner Versicherung. Eine höhere Franchise senkt die Prämie, aber du trägst mehr Kosten selbst, wenn du medizinische Leistungen brauchst. Um herauszufinden, weshalb deine Prämie höher ist als erwartet, vergleiche deine Angaben mit deiner Police oder im Kundenportal myCSS. Für einen genauen Vergleich der Prämien aller Versicherer in deiner Region nutze priminfo.admin.ch. Möchten Sie, dass ich Ihnen den Link dazu sende oder haben Sie eine konkrete Franchise im Kopf?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.43,
+   "t": "2026-12-04T20:12:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ja, ich habe tausend Franchise. Vorher war es monatlich dreihundertzwanzig, jetzt dreihundertvierzig.",
+   "stt": "äh ja ich habe tausend frankreich vorher war es monatlich 320 jetzt 340",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ein Anstieg von CHF 320 auf CHF 340 pro Monat ist spürbar. Das kann verschiedene Gründe haben, zum Beispiel eine Anpassung der Franchise, eine Änderung deines Wohnorts, eine neue Prämienstruktur oder eine Anpassung der Spitalbeiträge. Als KI-Assistentin habe ich keinen Zugriff auf deine persönlichen Versicherungsdaten. Prüfe deine Police oder das Portal myCSS auf Änderungen. Für einen offiziellen Vergleich der Prämien aller Versicherer in deiner Region gehe auf priminfo.admin.ch. Möchten Sie den Link dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.17,
+   "t": "2026-12-04T20:13:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke. Ähm, zahlt die Prämie eigentlich schon meine Arztrechnung?",
+   "stt": "nein danke ähm zahlt die premiere eigentlich schon meine arztrechnung",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, die Prämie ist nicht für einzelne Arztrechnungen gedacht. Die Prämie ist deine monatliche oder quartalsweise Zahlung an die Krankenversicherung für die Deckung der Grundversicherung. Wenn du eine Arztrechnung bekommst, zahlst du die Kostenbeteiligung selbst: zuerst deine Franchise, dann 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Erst wenn diese Beträge erreicht sind, übernimmt die Versicherung die restlichen Kosten der gedeckten Leistungen. Die Prämie bleibt unabhängig davon fällig. Haben Sie eine konkrete Rechnung vorliegen, bei der Sie unsicher sind, wer wie viel zahlt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.58,
+   "t": "2026-12-04T20:13:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, keine Rechnung. Ähm, das heisst die Prämie bleibt auch wenn ich nie krank bin?",
+   "stt": "nein keine rechnung ähm das heisst die premiere bleibt auch wenn ich nie krank bin",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Genau. Die Prämie zahlst du immer – egal, ob du im Jahr krank bist oder nicht. Sie deckt die Grundversicherung ab, die dir im Notfall zur Seite steht. Wenn du keine medizinischen Leistungen brauchst, profitierst du zwar nicht von der Kostendeckung, musst aber die Prämie nicht zurückerhalten. Um die Prämie zu senken, kannst du eine höhere Franchise wählen – dann trägst du aber mehr Kosten selbst, wenn du doch einmal zum Arzt musst. Möchten Sie wissen, wie sich eine höhere Franchise konkret auf Ihre Prämie auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.54,
+   "t": "2026-12-04T20:14:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, und wenn ich die Franchise erhöhe, wie viel spare ich?",
+   "stt": "ja äh und wenn ich die frankreich erhöhe wie viel spare ich",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Als KI-Assistentin habe ich keinen Zugriff auf Ihre persönliche Versicherungspolice, um eine konkrete Zahl zu nennen. Der genaue Prämienunterschied hängt von Ihrer Versicherung, Ihrem Wohnort, Ihrem Alter und dem gewählten Modell ab. Der Rabatt bei einer höheren Franchise darf höchstens 70 Prozent der Differenz zwischen der gewählten und der ordentlichen Franchise betragen. Eine Erhöhung von CHF 300 auf CHF 500 Franchise kann zum Beispiel einige Dutzend Franken Prämienrabatt bringen, aber bei einer Franchise von CHF 2500 ist der Rabatt deutlich höher. Nutzen Sie priminfo.admin.ch, um die Prämien aller Versicherer in Ihrer Region mit verschiedenen Franchisen zu vergleichen. Möchten Sie den Link dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.53,
+   "t": "2026-12-04T20:14:49+00:00",
+   "heard_text": "Grüezi. Als KI-Assistentin habe ich keinen Zugriff auf",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein danke. Ähm, was bedeutet eigentlich der Rabatt von siebzig Prozent?",
+   "stt": "nein danke ähm was bedeutet eigentlich der rabatt von 70 prozent",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:14+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Der Rabatt von bis zu 70 Prozent bezieht sich auf die Differenz zwischen der gewählten Franchise und der ordentlichen Franchise von CHF 300. Wenn Sie beispielsweise eine Franchise von CHF 2500 wählen, beträgt die Differenz CHF 2200. Davon dürfen Versicherer höchstens 70 Prozent, also CHF 1540, als Rabatt auf die Prämie gewähren. Der genaue Rabatt hängt von Ihrer Versicherung, Ihrem Kanton und dem Modell ab. Für Ihre persönliche Situation vergleichen Sie die Prämien auf priminfo.admin.ch. Haben Sie noch eine Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.16,
+   "t": "2026-12-04T20:15:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha. Äh, und dieser Rabatt ist pro Jahr, nicht pro Monat?",
+   "stt": "aha äh und dieser rabatt ist pro jahr nicht pro monat",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig. Der Prämienrabatt bei einer höheren Franchise wird immer pro Kalenderjahr gewährt. Er basiert auf der Differenz zwischen der gewählten Franchise und der ordentlichen Franchise von CHF 300 und wird maximal 70 Prozent dieser Differenz betragen. Das bedeutet, der Rabatt gilt für ein ganzes Jahr, nicht monatlich. Wenn Sie im Januar die Franchise erhöhen, profitieren Sie bis Ende Dezember von der tieferen Prämie. Möchten Sie wissen, wie Sie die Franchise wechseln können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.01,
+   "t": "2026-12-04T20:15:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, [Pause 2 s] kriege ich den Rabatt auch, wenn ich mein Velo versichere? [lacht]",
+   "stt": "äh kriege ich den rabatt auch wenn ich mein velo versichere",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:16:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein. Der Rabatt bei einer höheren Franchise gilt ausschliesslich für die Grundversicherung der Krankenkasse. Er bezieht sich auf Franchise, Selbstbehalt und Spitalbeitrag. Für die Veloversicherung oder andere Zusatzversicherungen gibt es diesen Rabattmechanismus nicht. Zusatzversicherungen haben eigene Prämien und Bedingungen, die unabhängig von der Grundversicherung sind. Möchten Sie wissen, welche Zusatzversicherungen die CSS anbietet oder wie Sie die Prämien der Grundversicherung vergleichen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.84,
+   "t": "2026-12-04T20:16:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh nein, merci, ich vergleiche das selber. Ade.",
+   "stt": "äh nein merci ich vergleiche das selber ade",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:18:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Vergleichen Sie in Ruhe auf priminfo.admin.ch. Wenn Sie später noch Fragen haben, sind wir für Sie da. Ade.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.55,
+   "t": "2026-12-04T20:18:57+00:00"
+  }
+ ]
+}

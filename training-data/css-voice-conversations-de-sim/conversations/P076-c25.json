@@ -1,0 +1,151 @@
+{
+ "conv_id": "P076-c25",
+ "persona_id": "P076",
+ "scenario": "Physiotherapie und Anzahl verordneter Sitzungen auf Baustelle",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:55:52+00:00",
+ "ended": "2026-12-04T22:57:02+00:00",
+ "labels": {
+  "szenario": "Lukas fragt bei Baulärm nach Physiotherapie und Kostenbeteiligung und bemerkt falsche Beispiele.",
+  "edge_cases": [
+   "stt_fehler",
+   "baustellenlärm",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Falsche Angaben zu Verordnungen und wiederholt widersprüchliche Franchise- und Selbstbehaltsberechnung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:55:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Arzt hat Physiotherapie verordnet. Wie viele Sitzungen zahlt die Grundversicherung?",
+   "stt": "äh arzt hat physio theorie verordnet wie viele sitzungen zahlt die grund versicherung",
+   "pause_before_s": 0.0,
+   "noise": "Bohrmaschine und Wind",
+   "t": "2026-12-04T22:55:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung übernimmt die Kosten für ärztlich verordnete Physiotherapie, aber die Anzahl Sitzungen hängt von deinem medizinischen Bedarf ab. Es gibt keinen festen Satz wie «X Sitzungen pro Jahr». Dein Arzt entscheidet anhand deiner Diagnose, wie viele Sitzungen nötig sind. Die Kostenbeteiligung (Franchise und 10 Prozent Selbstbehalt) kommen trotzdem zur Anwendung. Bei Fragen zu deiner konkreten Situation wende dich an deinen Arzt oder die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.65,
+   "t": "2026-12-04T22:55:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, auf der Verordnung steht neun. Muss ich nachher neue Verordnung holen?",
+   "stt": "äh auf der verordnung steht nein muss ich nachher neue verordnung holen",
+   "pause_before_s": 0.0,
+   "noise": "Bohrmaschine",
+   "t": "2026-12-04T22:56:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn auf der Physiotherapieverordnung «keine weiteren Sitzungen» oder ähnliches steht, ist damit meist gemeint, dass für diese Diagnose keine weiteren Sitzungen vorgesehen sind. Du brauchst dann keine neue Verordnung, solange sich dein Zustand nicht ändert und dein Arzt keine Fortsetzung verordnet. Sobald du weitere Behandlungen brauchst, muss der Arzt eine neue Verordnung ausstellen, damit die Grundversicherung die Kosten übernimmt. Für deine konkrete Situation und die Kostenbeteiligung empfehle ich, deine Leistungsabrechnung zu prüfen oder die CSS-Kundenberatung zu kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.68,
+   "t": "2026-12-04T22:56:03+00:00",
+   "heard_text": "Wenn auf der Physiotherapieverordnung «keine weiteren Sitzungen» oder",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Neun, die Zahl! Äh, nicht nein. Dieser Bohrer ist höllisch laut.",
+   "stt": "neun die zahl äh nicht nein dieser bohrer ist höllisch laut",
+   "pause_before_s": 0.0,
+   "noise": "Bohrer",
+   "t": "2026-12-04T22:56:07+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ich höre Sie nicht richtig. Was möchten Sie zur Krankenversicherung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.4,
+   "t": "2026-12-04T22:56:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, neun Sitzungen Physio. Danach neue Verordnung, ja oder nein?",
+   "stt": "äh neun sitzungen visio danach neue verordnung ja oder nein",
+   "pause_before_s": 0.0,
+   "noise": "Baugeräusche",
+   "t": "2026-12-04T22:56:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt keine gesetzliche Regel, die vorschreibt, dass nach neun Sitzungen automatisch eine neue Verordnung nötig ist. Das entscheidet der behandelnde Arzt oder die Ärztin nach medizinischer Notwendigkeit. Die Grundversicherung übernimmt die Kosten, solange die Physiotherapie ärztlich verordnet und medizinisch begründet ist. Die Kostenbeteiligung (Franchise und 10 Prozent Selbstbehalt) kommen trotzdem zur Anwendung. Für Ihre konkrete Situation wenden Sie sich direkt an Ihren Arzt oder die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.86,
+   "t": "2026-12-04T22:56:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, okay, und zahle ich den Selbstbehalt auch wenn ich Franchise noch nicht erreicht habe?",
+   "stt": "äh okay und zahle ich den selbst behalten auch wenn ich frankreich noch nicht erreicht habe",
+   "pause_before_s": 0.0,
+   "noise": "Hämmern",
+   "t": "2026-12-04T22:56:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Solange du deine Jahresfranchise noch nicht erreicht hast, zahlst du für jede medizinische Leistung zuerst den Anteil bis zur Höhe deiner gewählten Franchise selbst – das ist deine Franchise. Sobald du die Franchise erreicht hast, zahlst du zusätzlich den Selbstbehalt von 10 Prozent auf die Kosten, die über der Franchise liegen. Der Selbstbehalt wird pro Kalenderjahr separat bis maximal CHF 700 (Erwachsene) bzw. CHF 350 (Kinder) berechnet. Wenn du uns den Rechnungsbetrag und deine Franchise nennst, kann ich dir gerne zeigen, wie sich die Kostenbeteiligung in deinem Fall zusammensetzt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.58,
+   "t": "2026-12-04T22:56:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, also nicht gleichzeitig auf denselben Betrag? Das Ja verwirrt mich.",
+   "stt": "äh also nicht gleichzeitig auf denselben betrag das jahr verwirrt mich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:56:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Es wird nicht «Franchise + Selbstbehalt» auf derselben Rechnung addiert. Die Reihenfolge ist immer:\n\n1. **Zuerst Franchise:** Du bezahlst die Kosten bis zur Höhe deiner Jahresfranchise selbst – egal, wie oft du in einem Jahr zum Arzt gehst.  \n2. **Danach Selbstbehalt:** Erst wenn deine Kosten die Franchise übersteigen, zahlst du zusätzlich 10 % Selbstbehalt auf diesen darüber liegenden Betrag. Dieser Selbstbehalt wird pro Kalenderjahr separat bis zu einem Höchstbetrag (CHF 700 für Erwachsene, CHF 350 für Kinder) berechnet.\n\nBeispiel (nur zur Veranschaulichung, keine konkrete Berechnung):  \n- Franchise: CHF 300  \n- Rechnung im Januar: CHF 450 → du zahlst CHF 300 Franchise.  \n- Rechnung im Mai: CHF 500 → du hast die Franchise bereits erreicht → du zahlst CHF 15 Selbstbehalt (10 % von CHF 50 über CHF 300) und die Versicherung übernimmt den Rest.\n\nWillst du wissen, wie sich eine konkrete Rechnung aufteilt, gib mir bitte den Rechnungsbetrag und",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.06,
+   "t": "2026-12-04T22:56:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, Rechnung Mai ist fünfhundert. Warum fünfzehn?",
+   "stt": "moment äh rechnung mai ist fünf hundert warum fünfzig",
+   "pause_before_s": 0.0,
+   "noise": "Wind",
+   "t": "2026-12-04T22:56:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Rechnung im Mai CHF 500 beträgt und deine Franchise bereits erreicht ist, zahlst du den Selbstbehalt auf den Teil der Rechnung, der über der Franchise liegt.\n\nAngenommen deine Franchise beträgt CHF 300:\n- Franchise: CHF 300 (die trägst du selbst)\n- Betrag über Franchise: CHF 500 − CHF 300 = CHF 200\n- Selbstbehalt (10 %): CHF 20\n\nDu bezahlst also CHF 320 (CHF 300 Franchise + CHF 20 Selbstbehalt), die Versicherung übernimmt den Rest.\n\nHast du eine andere Franchise gewählt, teile sie mir bitte mit, dann kann ich dir den genauen Betrag nennen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.64,
+   "t": "2026-12-04T22:56:56+00:00"
+  }
+ ]
+}

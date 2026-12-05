@@ -86,7 +86,7 @@ The first sound is a prepared dialect "mhm" the browser plays at the commit. All
 | 9 | Human barge-in: duck, don't cut on "mhm", resume, report what was heard | Sy101 | done |
 | 10 | Streaming STT with partials | Sy101 | open: would take the first word to ~1.1 s |
 
-Limits: the Infomaniak key allows about 50 model calls per window for the whole team (a turn uses ~2); French and English answers are caption-only (no voice yet); dialect texts are not native-reviewed.
+Limits: the Infomaniak key allows about 50 model calls per window for the whole team (a turn uses ~2); French answers are caption-only (no voice yet), English ones too while css-tts does not answer; dialect texts are not native-reviewed.
 
 **Decisions for the team:**
 1. The dialect is a session setting: profile canton + UI chip, kept for the call; audio detection only later and only between turns.

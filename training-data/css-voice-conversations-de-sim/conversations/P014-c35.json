@@ -1,0 +1,132 @@
+{
+ "conv_id": "P014-c35",
+ "persona_id": "P014",
+ "scenario": "Einreichen von Belegen in myCSS ohne Drucker",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:21:48+00:00",
+ "ended": "2026-12-04T23:22:28+00:00",
+ "labels": {
+  "szenario": "Noé wechselt kurz ins Französische und fragt nach dem mobilen Einreichen eines Belegs.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Versteht zunächst Empfänger falsch und behauptet widersprüchlich, das Handy könne nicht direkt senden; Angaben zu Bestätigungen sind zu sicher."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:21:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe keinen Drucker. [Pause 3 s] Kann ich einen Beleg mit dem Natel schicken?",
+   "stt": "ähm ich habe keinen drucker kann ich einen beleg mit dem natel schicken",
+   "pause_before_s": 0.0,
+   "noise": "Baby weint",
+   "t": "2026-12-04T23:21:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das hängt vom Leistungserbringer ab. Viele Arztpraxen und Spitäler erlauben es, den Beleg per E-Mail oder über eine App zu senden. Fragen Sie direkt bei der Praxis oder dem Spital nach, wie das bei ihnen funktioniert. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Rechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.52,
+   "t": "2026-12-04T23:21:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Non, à la CSS, äh, ich meine an die Versicherung senden, nicht an den Arzt.",
+   "stt": "non a la ces es äh ich meine an die versicherung senden nicht an den arzt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:21:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Versicherung kann den Beleg meist nicht direkt vom Handy empfangen. Senden Sie ihn per E-Mail an Ihre Versicherung oder laden Sie ihn in Ihr Kundenportal myCSS hoch. Fragen Sie bei Ihrer CSS-Agentur oder im Kundendienst nach der genauen E-Mail-Adresse oder dem Upload-Verfahren. Ich habe keinen Zugriff auf Ihre Versicherungsdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.87,
+   "t": "2026-12-04T23:21:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, aber hochladen im myCSS geht doch mit dem Handy, oder?",
+   "stt": "hm aber hochladen im mycss geht doch mit dem handy oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:22:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das Kundenportal myCSS ist mobil nutzbar. Sie können Fotos von Belegen hochladen, um sie einzureichen. Falls Sie sich unsicher sind, wie das genau funktioniert, finden Sie im myCSS-Portal eine Anleitung oder wenden Sie sich an die Kundenberatung der CSS. Ich habe keinen Zugriff auf Ihr Konto und kann das Hochladen nicht für Sie vornehmen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.27,
+   "t": "2026-12-04T23:22:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss das Foto beide Seiten zeigen, auch wenn hinten nichts steht?",
+   "stt": "ähm muss das foto beide seiten zeigen auch wenn hinten nichts steht",
+   "pause_before_s": 0.0,
+   "noise": "Baby schreit",
+   "t": "2026-12-04T23:22:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das ist nicht zwingend nötig. Es reicht, wenn die Seite mit den relevanten Angaben wie Rechnungssteller, Datum, Betrag und Leistungen sichtbar ist. Wenn hinten nichts Wichtiges steht, sparen Sie Speicherplatz und Zeit. Wichtig ist, dass die Informationen auf der Vorderseite lesbar sind. Bei Unklarheiten fragen Sie bei Ihrer CSS-Agentur nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.75,
+   "t": "2026-12-04T23:22:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, sehe ich später, ob es angekommen ist?",
+   "stt": "und äh sehe ich später ob es angekommen ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:22:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, im myCSS-Portal sehen Sie den Status Ihrer eingereichten Unterlagen. Sobald die Versicherung den Beleg erhalten und verarbeitet hat, wird der Status aktualisiert. Sie erhalten zudem eine Bestätigung per E-Mail oder eine Nachricht im Portal, falls es Fragen gibt. Falls Sie nach einiger Zeit keinen Status sehen, kontaktieren Sie die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.03,
+   "t": "2026-12-04T23:22:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ich versuche es, ähm, sobald die Kinder schlafen. Merci.",
+   "stt": "gut ich versuche es ähm sobald die kinder schlafen merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:22:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Sobald die Kinder schlafen, haben Sie Ruhe für das Hochladen. Wenn Sie dann Schwierigkeiten haben oder Fragen zum Portal haben, sind wir für Sie da. Einen schönen Abend und gute Nachtruhe wünsche ich Ihnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.38,
+   "t": "2026-12-04T23:22:22+00:00"
+  }
+ ]
+}

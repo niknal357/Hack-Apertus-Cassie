@@ -1,0 +1,205 @@
+{
+ "conv_id": "P007-c07",
+ "persona_id": "P007",
+ "scenario": "Arben fragt nach einer Physiotherapie-Verordnung und Kostenbeteiligung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:22:23+00:00",
+ "ended": "2026-12-04T19:24:04+00:00",
+ "labels": {
+  "szenario": "Arben fragt in der Werkstatt nach Verordnung und Abrechnung einer Physiotherapie.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "stille",
+   "pause",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Geht auf die Frage zur Verordnung erst nach Wiederholung ein und nennt untypische zehn oder zwölf Sitzungen; stellt Tiers payant pauschal als Standard dar und wechselt Anrede."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:22:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Ärztin hat Physiotherapie aufgeschrieben. Zählt das zu Franchise?",
+   "stt": "ähm meine ärztin hat physio therapie aufgeschrieben zählt das zu frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Maschine läuft",
+   "t": "2026-12-04T19:22:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Physiotherapie gehört zu den Leistungen der Grundversicherung und wird über Franchise und Selbstbehalt abgerechnet. Die Franchise ist der Betrag, den du pro Jahr selbst bezahlst, bevor die Versicherung sich beteiligt. Der Selbstbehalt ist 10 Prozent der Kosten über der Franchise, maximal CHF 700 pro Jahr für Erwachsene. Details zu den Franchisestufen bei der CSS findest du auf der Website der CSS oder im offiziellen Prämienrechner priminfo.admin.ch. Für deine persönliche Situation lohnt sich ein Blick auf deine Police oder ein Anruf bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.85,
+   "t": "2026-12-04T19:22:33+00:00",
+   "heard_text": "Ja, Physiotherapie gehört zu den Leistungen der Grundversicherung und wird über Franchise",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm ja, aber muss ich diese Verordnung zuerst einschicken?",
+   "stt": "ähm ja aber muss ich diese verordnung zuerst schicken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:40+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Kostenbeteiligung ist nicht entscheidend, ob du die Verordnung zuerst schickst. Wichtig ist das Behandlungsdatum und dass die Rechnung bei deiner Versicherung eintrifft. Franchise und Selbstbehalt werden nach dem Datum der Behandlung berechnet. Schicke die Verordnung trotzdem an deine CSS, damit die Leistung abgerechnet werden kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.56,
+   "t": "2026-12-04T19:22:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, vor dem ersten Termin oder nachher? Ich verstehe nicht.",
+   "stt": "also äh vor dem ersten termin oder nachher ich verstehe nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Franchise zählt das Datum der Behandlung, nicht wann du die Verordnung einreichst. Wenn du im Januar zur Physiotherapie gehst, zählt diese Behandlung zum neuen Jahr – egal ob du die Verordnung davor oder danach abgibst. Die Franchise wird pro Kalenderjahr verbraucht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.83,
+   "t": "2026-12-04T19:22:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, ich frage wegen Papier. Muss Physio das Papier haben?",
+   "stt": "nein ähm ich frage wegen papier muss physio das papier haben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Physiotherapiepraxis benötigt die ärztliche Verordnung, um die Kosten bei deiner Krankenversicherung einreichen zu dürfen. Ohne Verordnung kann die Behandlung nicht über die Grundversicherung abgerechnet werden. Deshalb solltest du die Verordnung vor dem ersten Termin bei der Praxis abgeben oder mitnehmen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.72,
+   "t": "2026-12-04T19:23:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Franchise, zur Physiotherapie oder zur Abrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.66,
+   "t": "2026-12-04T19:23:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja ähm [Pause 3 s] Chef hat gerufen. Wie viele Termine sind auf einem Papier?",
+   "stt": "ja ähm chef hat gerufen wie viele termine sind auf einem papier",
+   "pause_before_s": 0.0,
+   "noise": "Werkstattlärm",
+   "t": "2026-12-04T19:23:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine ärztliche Verordnung für Physiotherapie enthält meist eine bestimmte Anzahl Sitzungen, zum Beispiel zehn oder zwölf. Genau wie viele Termine auf Ihrem Papier stehen, kann ich nicht sehen. Schauen Sie bitte auf der Verordnung nach oder fragen Sie direkt bei Ihrer Ärztin oder der Physiotherapiepraxis nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.7,
+   "t": "2026-12-04T19:23:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm da steht neun. Und danach, brauche ich neue Verordnung?",
+   "stt": "ähm da steht neun und danach brauche ich neue verordnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn auf der Verordnung neun Sitzungen stehen, benötigen Sie für weitere Behandlungen eine neue Verordnung von Ihrer Ärztin. Ohne eine erneute ärztliche Anordnung kann die Krankenversicherung die Kosten für zusätzliche Physiotherapietermine nicht übernehmen. Fragen Sie rechtzeitig nach einer Verlängerung oder einer neuen Verordnung, damit die Behandlung lückenlos fortgesetzt werden kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.76,
+   "t": "2026-12-04T19:23:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay ähm, zahle ich an Praxis oder kommt Rechnung zur Kasse?",
+   "stt": "okay ähm zahle ich an praxis oder kommt rechnung zur kasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Beim System **Tiers payant** (das ist der Standard in der Grundversicherung) schickt die Praxis die Rechnung direkt an deine Krankenversicherung. Du bekommst dann eine Leistungsabrechnung von der CSS, auf der deine Kostenbeteiligung (Franchise, Selbstbehalt) aufgeführt ist. Du musst also nicht zuerst an die Praxis zahlen.\n\nBeim System **Tiers garant** schickt die Praxis dir die Rechnung, du bezahlst sie und reichst sie bei deiner Versicherung ein. Ob du Tiers garant oder Tiers payant hast, steht in deiner Police oder erfährst du bei deiner CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.7,
+   "t": "2026-12-04T19:23:40+00:00",
+   "heard_text": "Beim System **Tiers payant** (das ist der Standard in der Grundversicherung) schickt die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich frage die Praxis, ja? Ich weiss nicht welches System.",
+   "stt": "äh ich frage die praxis ja ich weiss nicht welches system",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:45+00:00",
+   "interrupted_cassie_after_words": 13
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist gut, dass Sie nachfragen. Für die Grundversicherung gilt in der Regel das System **Tiers payant**: Die Praxis schickt die Rechnung direkt an Ihre Krankenversicherung. Sie bezahlen nichts an die Praxis, sondern erhalten eine Leistungsabrechnung von Ihrer CSS. Falls Sie unsicher sind, ob bei Ihnen etwas anderes gilt, prüfen Sie Ihre Police oder fragen Sie direkt bei der CSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.83,
+   "t": "2026-12-04T19:23:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut ähm, danke, ich muss wieder arbeiten. Auf Wiederhören.",
+   "stt": "gut ähm danke ich muss wieder arbeiten auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören! Wenn Sie später noch Fragen zur Franchise, zu Prämien oder zur Abrechnung haben, sind Sie jederzeit willkommen. Alles Gute und gute Besserung mit der Physiotherapie!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.25,
+   "t": "2026-12-04T19:23:56+00:00"
+  }
+ ]
+}

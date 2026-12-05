@@ -1,0 +1,151 @@
+{
+ "conv_id": "P021-c25",
+ "persona_id": "P021",
+ "scenario": "Grundversicherung bei dauerhaftem Umzug in einen anderen Kanton",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:04:22+00:00",
+ "ended": "2026-12-04T22:05:24+00:00",
+ "labels": {
+  "szenario": "Inês fragt beim Umzug von Luzern nach Zug nach Prämie und Hausarztmodell und wechselt kurz ins Portugiesische.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet Luzern und Zug seien im selben Kanton, Prämie bleibe voraussichtlich gleich und im Hausarztmodell sei ein Praxiswechsel ohne Meldung möglich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:04:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wir ziehen von Luzern nach Zug. Muss ich neue Krankenkasse machen?",
+   "stt": "ähm wir ziehen von luzern nach zug muss ich neue krankenkasse machen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:04:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie bleiben bei Ihrer aktuellen Krankenversicherung. Die CSS ist eine schweizerische Krankenkasse und deckt Sie in der ganzen Schweiz ab. Ihr Versicherungsschutz ändert sich nicht durch einen Umzug. Für Ihre neue Adresse aktualisieren Sie bitte Ihre Daten im Kundenportal myCSS oder melden Sie den Umzug Ihrer CSS-Agentur. Haben Sie noch Fragen zu Franchise, Prämien oder Leistungen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.21,
+   "t": "2026-12-04T22:04:28+00:00",
+   "heard_text": "Sie bleiben bei Ihrer aktuellen Krankenversicherung. Die CSS",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ah, ähm, e o prémio? Muss ich mehr zahlen in Zug?",
+   "stt": "ah ähm e o premio muss ich mehr zahlen in zug",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:04:33+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämie hängt von Versicherer, Kanton, Modell und Franchise ab. Luzern und Zug liegen im gleichen Kanton Zug. Prämien ändern sich nicht automatisch durch einen Umzug innerhalb des Kantons. Prüfen Sie Ihre Prämie auf dem nächsten Versicherungsausweis oder im Kundenportal myCSS. Für einen genauen Vergleich nutzen Sie priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.83,
+   "t": "2026-12-04T22:04:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm Luzern ist doch andere Kanton? Ich meine Stadt Luzern nach Stadt Zug.",
+   "stt": "ähm luzern ist doch andere kanton ich meine stadt luzern nach stadt zug",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:04:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auch dann ändert sich die Prämie nicht automatisch durch einen Umzug innerhalb der Schweiz. Sie bleiben bei Ihrer aktuellen Versicherung und behalten Ihre Franchise und Ihr Modell bei. Die Prämie richtet sich nach Kanton, Versicherer und Ihren gewählten Leistungen. Prüfen Sie Ihre Prämie auf dem Versicherungsausweis oder im myCSS-Portal. Für einen offiziellen Vergleich der Prämien nutzen Sie priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.06,
+   "t": "2026-12-04T22:04:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, Kanton macht Prämie anders aber du sagst nicht ändern? Langsam bitte.",
+   "stt": "also äh kanton macht prämie anders aber du sagst nicht ändern langsam bitte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:04:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Korrekt: Der Kanton ist ein Faktor für die Prämie, aber ein Umzug von Luzern nach Zug ändert Ihre Prämie nicht automatisch. Sie bleiben bei Ihrer aktuellen Versicherung, Franchise und Modell. Die Prämie bleibt voraussichtlich gleich. Prüfen Sie Ihren Versicherungsausweis oder das myCSS-Portal für Ihre persönliche Prämie. Für einen offiziellen Vergleich nutzen Sie priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.3,
+   "t": "2026-12-04T22:04:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich neue Hausarzt suchen weil ich wohne weiter weg?",
+   "stt": "ähm muss ich neue hausarzt suchen weil ich wohne weiter weg",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:04:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das müssen Sie nicht. Die Grundversicherung gilt in der ganzen Schweiz. Sie können Ihren bisherigen Hausarzt oder eine andere Praxis in Zug weiter besuchen. Ein Wechsel ist freiwillig. Wenn Sie einen neuen Arzt suchen möchten, finden Sie Adressen und Fachrichtungen auf der Website der Ärztegesellschaft des Kantons Zug oder über das myCSS-Portal unter «Leistungserbringer».",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.26,
+   "t": "2026-12-04T22:04:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber ähm ich habe Hausarztmodell. Einfach neue Praxis gehen ohne melden?",
+   "stt": "aber ähm ich habe hausarztmodell einfach neue praxis gehen ohne melden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:05:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist möglich. Im Hausarztmodell müssen Sie keinen neuen Hausarzt melden, wenn Sie eine andere Praxis aufsuchen. Sie können frei wählen, welche Ärztin oder welcher Arzt Sie behandelt. Es ist nicht nötig, der CSS eine neue Praxis zu melden. Sie gehen einfach in die gewünschte Praxis und legen Ihre Versicherungskarte vor.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.23,
+   "t": "2026-12-04T22:05:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh, ich prüfe das lieber mit CSS. Obrigada, tschüss.",
+   "stt": "ah äh ich prüfe das lieber mit css obrigada tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:05:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen und alles Gute für Ihren Umzug nach Zug. Wenn Sie Fragen zu Franchise, Prämien oder Leistungen haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.8,
+   "t": "2026-12-04T22:05:17+00:00"
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "conv_id": "P012-c35",
+ "persona_id": "P012",
+ "scenario": "Rechnung für kinderärztlichen Hausbesuch und Nachtzuschlag",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:22:52+00:00",
+ "ended": "2026-12-04T23:24:02+00:00",
+ "labels": {
+  "szenario": "Adrian hinterfragt die Abrechnung eines nächtlichen Hausbesuchs bei null Kinderfranchise.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause",
+   "kinderlaerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Berechnet bei null Franchise fälschlich gesamten Betrag zulasten des Kindes und beharrt darauf; verspricht pauschal Zahlungsaufschub."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:22:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, auf der Rechnung vom Hausbesuch steht ein Nachtzuschlag. Gilt dafür auch die Kinderfranchise?",
+   "stt": "äh auf der rechnung vom hausbesuch steht ein nachtzuschlag gilt dafür auch die kinderfranchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:22:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für einen Hausbesuch gilt die gewählte Franchise deines Kindes, wenn das Kind versichert ist. Ein Nachtschlag ist Teil der ärztlichen Leistung und wird erst nach Abzug der Franchise und anschliessend des Selbstbehalts berechnet. Die Kinderfranchise von 0 bis 600 Franken wird also zuerst abgezogen. Die genaue Höhe deines Anteils hängt vom Rechnungsbetrag und deiner Franchise ab. Möchtest du wissen, wie sich das konkret auf deine Kosten auswirkt, wenn du mir den Rechnungsbetrag und die gewählte Franchise deines Kindes nennst?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.94,
+   "t": "2026-12-04T23:22:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, null Franchise. [Pause 3 s] Die Rechnung ist zweihundert Franken, ungefähr.",
+   "stt": "ähm null franchise die rechnung ist zweihundert franken ungefähr",
+   "pause_before_s": 0.0,
+   "noise": "Baby weint",
+   "t": "2026-12-04T23:23:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 0 zahlst du den ganzen Betrag bis zur Franchise selbst. Da deine Franchise CHF 0 beträgt, trägst du die gesamten CHF 200 als Kostenbeteiligung. Es fällt kein Selbstbehalt an, da die Franchise noch nicht erreicht ist. Die Versicherung übernimmt nichts davon. Möchtest du wissen, wie sich eine höhere Franchise auf deine Prämie auswirkt, oder hast du eine andere Frage zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.53,
+   "t": "2026-12-04T23:23:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Wait, zero deductible, äh, das kann doch nicht stimmen? Zehn Prozent wären zwanzig Franken.",
+   "stt": "weit sie ro dedaktibel äh das kann doch nicht stimmen zehn prozent wären zwanzig franken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist korrekt. Bei einer Franchise von CHF 0 zahlst du den gesamten Rechnungsbetrag selbst. Der Selbstbehalt von 10 Prozent kommt erst zum Tragen, wenn die Franchise bereits erreicht ist. Da hier CHF 0 Franchise gilt, zahlst du die vollen CHF 200. Der Selbstbehalt würde erst bei Rechnungen greifen, die nach Erreichen der Franchise kommen. Möchtest du wissen, wie sich das ändert, wenn du eine höhere Franchise wählst, oder wie die Franchise funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.49,
+   "t": "2026-12-04T23:23:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber null ist doch bereits erreicht, äh, oder? Das widerspricht allem, was ich bisher wusste.",
+   "stt": "aber null ist doch bereits erreicht äh oder das widerspricht allem was ich bisher wusste",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Da ist ein Missverständnis entstanden. CHF 0 bedeutet: Du zahlst keine Franchise. Sie ist bereits erreicht, bevor du etwas bezahlst. Deshalb trägst du die Kosten der Leistungen direkt selbst. Der Selbstbehalt von 10 Prozent kommt erst zum Tragen, wenn du die Franchise im laufenden Jahr bereits überschritten hast. Bei CHF 0 Franchise zahlst du jede Rechnung komplett selbst, bis du den Betrag von CHF 300 (für Erwachsene) oder CHF 600 (für Kinder) erreicht hast. Danach greift der Selbstbehalt.\n\nBei CHF 200 zahlst du also die vollen CHF 200 selbst, da keine Franchise abgezogen wird. Der Selbstbehalt wäre erst relevant, wenn deine Kosten im Jahr bereits CHF 300 (Erwachsene) oder CHF 600 (Kinder) überschritten hätten.\n\nMöchtest du wissen, wie sich eine höhere Franchise auf deine Prämie auswirkt, oder wie du deine Franchise ändern kannst?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.23,
+   "t": "2026-12-04T23:23:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sechshundert? Äh, die Franchise ist null und nicht sechshundert. Wo steht das?",
+   "stt": "sechshundert äh die franchise ist null und nicht sechshundert wo steht das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn auf der Rechnung CHF 200 stehen und deine Franchise CHF 0 beträgt, ist die Franchise korrekt berücksichtigt. CHF 0 bedeutet, dass du keine Franchise bezahlst. Die CHF 200 sind deine Kostenbeteiligung für diese Leistung. Der Selbstbehalt von 10 Prozent kommt erst zum Tragen, wenn deine Franchise im laufenden Jahr bereits erreicht ist (bei Erwachsenen CHF 300, bei Kindern CHF 600). Da deine Franchise CHF 0 ist, hast du noch nichts davon verbraucht.\n\nWenn auf der Rechnung oder in der Abrechnung eine Franchise von CHF 600 abgezogen wurde, obwohl du CHF 0 gewählt hast, ist das ein Fehler. Lass das bitte überprüfen. Möchtest du wissen, wie du eine Rechnung bei der CSS zur Kontrolle einreichen kannst?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.81,
+   "t": "2026-12-04T23:23:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, wie kann ich die Abrechnung kontrollieren lassen, ohne hier Nummern zu sagen?",
+   "stt": "ja äh wie kann ich die abrechnung kontrollieren lassen ohne hier nummern zu sagen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Du kannst die Abrechnung ohne Angabe von Versichertennummern oder persönlichen Daten kontrollieren lassen. Melde dich im Kundenportal myCSS an und prüfe dort deine Leistungsabrechnungen. Falls du unsicher bist, rufe die Kundenberatung der CSS unter der Nummer 058 860 86 86 an oder besuche eine CSS-Agentur in deiner Nähe. Dort kannst du die Rechnung vorlegen und die Kostenbeteiligung prüfen lassen. Ich habe keinen Zugriff auf deine persönlichen Daten oder Abrechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.88,
+   "t": "2026-12-04T23:23:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, wird dort auch der Zuschlag geprüft oder nur die Franchise?",
+   "stt": "okay äh wird dort auch der zuschlag geprüft oder nur die franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die CSS prüft bei einer Anfrage die gesamte Kostenbeteiligung. Das heisst, sie schauen auf die Franchise, den Selbstbehalt und auch auf allfällige Spitalbeiträge oder besondere Regelungen. Wenn du eine Rechnung vorlegst, wird genau berechnet, wie viel du selbst trägst und wie viel die Versicherung übernimmt. Der Nachtschlag ist Teil der Rechnungssumme und wird in diesem Gesamtprozess berücksichtigt. Für eine genaue Prüfung solltest du die Originalrechnung mitnehmen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.32,
+   "t": "2026-12-04T23:23:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich frage dort direkt. Die Rechnung bezahle ich erst nach Klärung. Danke.",
+   "stt": "äh ich frage dort direkt die rechnung bezahle ich erst nach klärung danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:23:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist der beste Weg. Geh mit der Originalrechnung zur CSS-Agentur oder rufe die Kundenberatung an. Die Mitarbeitenden prüfen die Abrechnung genau – Franchise, Selbstbehalt und Spitalbeitrag werden korrekt berücksichtigt. Du musst nichts bezahlen, bevor die Abrechnung geklärt ist. Falls ein Fehler gefunden wird, wird er korrigiert. Hast du noch eine Frage zur Vorbereitung, zum Beispiel welche Unterlagen du mitnehmen solltest?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.69,
+   "t": "2026-12-04T23:23:56+00:00"
+  }
+ ]
+}

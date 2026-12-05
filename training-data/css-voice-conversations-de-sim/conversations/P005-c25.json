@@ -1,0 +1,149 @@
+{
+ "conv_id": "P005-c25",
+ "persona_id": "P005",
+ "scenario": "Impfung für Reise und Kostenübernahme",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:51:11+00:00",
+ "ended": "2026-12-04T21:52:02+00:00",
+ "labels": {
+  "szenario": "Reiseimpfungen und Anrechnung nicht gedeckter Kosten an die Franchise.",
+  "edge_cases": [
+   "stt_fehler",
+   "stille",
+   "laerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet falsch, nicht gedeckte Rechnungen zählten zur Franchise; pauschale Aussagen zu empfohlenen Impfungen irreführend."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:51:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich reise nach Thailand, zahlt die Grundversicherung meine Reiseimpfungen?",
+   "stt": "äh ich reise nach teil land zahlt die grund versicherung meine reise impfungen",
+   "pause_before_s": 0.0,
+   "noise": "Strassenverkehr",
+   "t": "2026-12-04T21:51:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung der Krankenversicherung in der Schweiz deckt keine Reiseimpfungen ab. Impfungen für Reisen sind keine Pflichtleistungen der obligatorischen Krankenpflegeversicherung. Für Reiseimpfungen müssen Sie selbst bezahlen oder eine zusätzliche Reiseversicherung abschliessen. Für eine persönliche Beratung wenden Sie sich an Ihre CSS-Agentur oder besuchen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.71,
+   "t": "2026-12-04T21:51:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, auch wenn dieselbe Impfung hier empfohlen ist? Zum Beispiel gegen Tetanus?",
+   "stt": "ähm auch wenn dieselbe impfung hier empfohlen ist zum beispiel gegen titanus",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:51:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auch wenn eine Impfung in der Schweiz empfohlen wird – zum Beispiel gegen Tetanus (Wundstarrkrampf) – zahlt die obligatorische Grundversicherung die Impfung nicht. Die Grundversicherung deckt nur Impfungen, die aus medizinischer Sicht notwendig sind, um eine Krankheit zu verhindern, die in der Schweiz verbreitet ist oder eine Epidemie droht. Empfohlene Reiseimpfungen gehören nicht dazu. Für Details prüfen Sie Ihre Police oder lassen Sie sich von der CSS beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.63,
+   "t": "2026-12-04T21:51:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä, äh, aber Tetanus ist doch im normalen Impfplan? Nicht nur für Ferien.",
+   "stt": "hä äh aber titanus ist doch im normalen impfplan nicht nur für ferien",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:51:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht: Die Tetanus-Impfung ist Teil des schweizerischen Impfplans und wird für Kinder und Erwachsene empfohlen, um vor einer schweren Infektion zu schützen. Trotzdem zahlt die obligatorische Grundversicherung die Impfung nicht, wenn sie ausschliesslich für eine Reise erfolgt. Die Grundversicherung übernimmt die Kosten nur, wenn die Impfung aus medizinischer Sicht notwendig ist, um eine Krankheit zu verhindern, die in der Schweiz verbreitet ist oder eine Epidemie droht. Für Reiseimpfungen müssen Sie selbst aufkommen oder eine Zusatzversicherung abschliessen. Lassen Sie sich bei Unsicherheiten von Ihrer CSS-Agentur beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.64,
+   "t": "2026-12-04T21:51:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:51:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zur Grundversicherung oder benötigen Sie Hilfe zu einem anderen Thema der CSS?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.96,
+   "t": "2026-12-04T21:51:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, mein Bus. Und wenn die Impfung hundertzwanzig kostet, geht das an die Franchise?",
+   "stt": "ja äh mein bus und wenn die impfung hundert zwanzig kostet geht das an die frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:51:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die obligatorische Grundversicherung der Krankenkasse in der Schweiz übernimmt keine Kosten für Reiseimpfungen, egal ob sie CHF 120 oder CHF 1'200 kosten. Auch wenn die Impfung im Schweizer Impfplan enthalten ist, gilt das nur für die medizinische Notwendigkeit im Inland. Für Reiseimpfungen müssen Sie selbst bezahlen oder eine private Zusatzversicherung haben, die solche Leistungen abdeckt. Prüfen Sie Ihre Police oder lassen Sie sich von der CSS-Agentur in Ihrer Nähe beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.63,
+   "t": "2026-12-04T21:51:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, zählt eine nicht gedeckte Rechnung überhaupt an meine Franchise?",
+   "stt": "also äh zählt eine nicht gedeckte rechnung überhaupt an meine frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:51:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, jede Rechnung zählt an deine Franchise – auch wenn die Grundversicherung sie nicht übernimmt. Die Kostenbeteiligung (Franchise, Selbstbehalt, Spitalbeitrag) wird immer zuerst von den tatsächlich bezahlten Kosten abgezogen, bevor die Versicherung ihren Anteil übernimmt. Wenn die Versicherung eine Leistung nicht deckt (zum Beispiel eine Reiseimpfung), musst du den vollen Betrag dieser Rechnung selbst bezahlen, und dieser Betrag wird an deine Franchise angerechnet. Sobald deine Franchise erreicht ist, zahlst du nur noch den 10-Prozent-Selbstbehalt, bis du das jährliche Maximum erreicht hast.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.03,
+   "t": "2026-12-04T21:51:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Echt? Äh, das klingt komisch, ich frag bei CSS nach. Tschüss.",
+   "stt": "echt äh das klingt komisch ich frage bei ces es nach tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:51:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss! Wenn Sie noch Fragen haben – zum Beispiel zu Ihrer Franchise, Prämie oder einer konkreten Leistungsabrechnung – können Sie jederzeit auf myCSS einloggen oder Ihre CSS-Agentur in Ihrer Nähe kontaktieren. Ich helfe Ihnen gerne weiter, wenn Sie wieder anrufen. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.91,
+   "t": "2026-12-04T21:51:56+00:00"
+  }
+ ]
+}

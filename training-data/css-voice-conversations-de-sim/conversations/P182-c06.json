@@ -1,0 +1,208 @@
+{
+ "conv_id": "P182-c06",
+ "persona_id": "P182",
+ "scenario": "Arztrechnung und Sprachwechsel Englisch",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:14:51+00:00",
+ "ended": "2026-12-04T20:15:48+00:00",
+ "labels": {
+  "szenario": "Dawit fragt teils auf Englisch nach Selbstbehalt und einer zweiten Arztrechnung.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "pause",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet zunächst eine erneut fällige Franchise und dann, bei bereits ausgeschöpfter Franchise werde der Selbstbehalt nur auf den 300 Franken übersteigenden Teil jeder neuen Rechnung berechnet."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:14:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm doctor bill, I do not understand. Selbstbehalt was ist das?",
+   "stt": "äh doktor bill ei du not anderstand selbst behalten was ist das",
+   "pause_before_s": 2.0,
+   "noise": "Bus fährt vorbei",
+   "t": "2026-12-04T20:14:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Selbstbehalt ist der Teil, den Sie nach der Franchise selbst bezahlen. Es sind 10 Prozent der Kosten, die über Ihrer Franchise liegen. Pro Jahr sind maximal CHF 700 für Erwachsene und CHF 350 für Kinder vorgesehen. Sobald Sie diesen Betrag erreicht haben, übernimmt die Versicherung den Rest bis Ende Jahr. Quelle: Bundesamt für Gesundheit (BAG).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.19,
+   "t": "2026-12-04T20:14:54+00:00",
+   "heard_text": "Selbstbehalt ist der Teil, den Sie nach der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh Franchise zuerst, dann zehn Prozent? Langsam bitte.",
+   "stt": "äh frankreich zuerst dann zehn prozent langsam bitte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:59+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Selbstbehalt ist der Anteil, den Sie nach der Franchise selbst bezahlen: 10 Prozent der Kosten über der Franchise, maximal CHF 700 pro Jahr für Erwachsene. Beispiel: Bei einer Rechnung von CHF 1'200 und einer Franchise von CHF 300 zahlen Sie CHF 300 Franchise plus CHF 90 Selbstbehalt (10 % von CHF 900).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.27,
+   "t": "2026-12-04T20:15:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm Rechnung fünfhundert, Franchise dreihundert, wie rechnen?",
+   "stt": "äh rechnung 500 franchise 300 wie rechnen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Zuerst bezahlen Sie die Franchise von CHF 300 selbst. Vom Rest von CHF 200 zahlen Sie 10 % Selbstbehalt, also CHF 20. Insgesamt tragen Sie CHF 320 selbst; die Versicherung übernimmt den Rest.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.97,
+   "t": "2026-12-04T20:15:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Dreihundert zwanzig, ja. [Pause 3 s] Nächste Rechnung auch dreihundert?",
+   "stt": "drei hundert zwanzig ja nächste rechnung auch drei hundert",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie bei der nächsten Rechnung wieder CHF 320 zahlen müssen, ist Ihre Franchise noch nicht erreicht. Sie zahlen dann erneut CHF 300 Franchise plus 10 % Selbstbehalt auf den Rest. Sobald die Franchise im Jahr CHF 300 erreicht ist, fällt der Selbstbehalt nur noch auf die Kosten über der Franchise an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.7,
+   "t": "2026-12-04T20:15:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise oder Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.06,
+   "t": "2026-12-04T20:15:16+00:00",
+   "heard_text": "Sind Sie noch da? Haben Sie weitere",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja. Aber äh erste Rechnung schon dreihundert bezahlt. Nochmal?",
+   "stt": "ja aber äh erste rechnung schon drei hundert bezahlt nochmal",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:22+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie die Franchise von CHF 300 bereits einmal bezahlt haben, gilt sie für dieses Jahr bereits als erreicht. Bei einer neuen Rechnung zahlen Sie dann nur noch den 10 %‑Selbstbehalt auf den Betrag, der über der Franchise liegt – die Franchise selbst fällt nicht nochmals an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.76,
+   "t": "2026-12-04T20:15:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah. Jedes Jahr beginnt neu, richtig?",
+   "stt": "ah jedes jahr beginnt neu richtig",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist richtig. Die Franchise und der Selbstbehalt werden jedes Kalenderjahr wieder auf null zurückgesetzt. Am 1. Januar beginnt ein neues Jahr, und Sie müssen die Franchise dann wieder von vorne bezahlen, bis sie erreicht ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.0,
+   "t": "2026-12-04T20:15:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm zehn Prozent von neuer Rechnung, oder nur über dreihundert?",
+   "stt": "äh zehn prozent von neuer rechnung oder nur über drei hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nur auf dem Betrag, der über der bereits bezahlten Franchise liegt. Wenn Sie die CHF 300 Franchise bereits erreicht haben, zahlen Sie bei einer neuen Rechnung 10 % Selbstbehalt nur noch auf den Teil, der über CHF 300 hinausgeht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.7,
+   "t": "2026-12-04T20:15:36+00:00",
+   "heard_text": "Nur auf dem Betrag, der über der bereits",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ich schreibe, äh. Wo sehe ich was schon bezahlt?",
+   "stt": "ich schreibe äh wo sehe ich was schon bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:36+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Sie finden den aktuellen Stand Ihrer Franchise und des Selbstbehalts in Ihrem Kundenportal myCSS oder in den Leistungsabrechnungen der CSS. Dort wird für jede Rechnung angezeigt, wie viel Franchise und wie viel Selbstbehalt bereits angerechnet wurden. Alternativ können Sie Ihre Versicherung telefonisch oder in einer Agentur kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.43,
+   "t": "2026-12-04T20:15:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh ich frage Person wegen Zahl, danke.",
+   "stt": "gut äh ich frage person wegen zahl danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen! Wenn Sie weitere Fragen haben oder etwas nicht klar ist, melden Sie sich einfach. Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.28,
+   "t": "2026-12-04T20:15:48+00:00"
+  }
+ ]
+}

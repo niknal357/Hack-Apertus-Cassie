@@ -1,0 +1,220 @@
+{
+ "conv_id": "P306-c04",
+ "persona_id": "P306",
+ "scenario": "Horoskop und Gesundheitskosten",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:10:37+00:00",
+ "ended": "2026-12-04T21:13:49+00:00",
+ "labels": {
+  "szenario": "Kundin fragt scherzhaft nach einem Horoskop und dann nach dem massgeblichen Behandlungsdatum.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "stille",
+   "absurd"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Die Auskunft zum Datum war im Wesentlichen hilfreich; die Brillenauskunft war ungenau und Cassie nannte ein Jahr ohne Grundlage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:10:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, kann ich mein Horoskop von der Franchise abziehen? [lacht]",
+   "stt": "ähm kann ich mein horoskop von der franchise abziehen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:10:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das geht leider nicht. Franchise und Selbstbehalt sind Kostenbeteiligungen für medizinische Leistungen aus der Grundversicherung. Sie hängen von deinen Gesundheitskosten ab, nicht von deinem Horoskop. Für eine persönliche Beratung zu Franchise und Prämienkontrolle wende dich bitte an deine Versicherung oder nutze priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.14,
+   "t": "2026-12-04T21:10:40+00:00",
+   "heard_text": "Grüezi. Nein, das geht leider nicht. Franchise und Selbstbehalt sind Kostenbeteiligungen für",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Schade um die Sterne. [lacht] Ähm, was zählt denn zu den Gesundheitskosten?",
+   "stt": "schade um die sterne ähm was zählt denn zu den gesundheitskosten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:06+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Zu den Gesundheitskosten zählen medizinische Leistungen der Grundversicherung, die du in Anspruch nimmst: Arztbesuche, Spitalaufenthalte, Medikamente, Laboruntersuchungen, Therapien und Hilfsmittel. Die Franchise und der Selbstbehalt werden erst fällig, wenn du solche Leistungen beziehst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.42,
+   "t": "2026-12-04T21:11:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zählt auch eine Brille dazu oder eher nicht?",
+   "stt": "ähm zählt auch eine brille dazu oder eher nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Brille zählt nur dann zu den Gesundheitskosten, wenn sie medizinisch notwendig ist und von einer Ärztin oder einem Arzt verschrieben wird. Für eine normale Sehkorrektur übernimmt die Grundversicherung nichts. Die Franchise und der Selbstbehalt kommen nur für Leistungen der obligatorischen Krankenversicherung zur Anwendung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.09,
+   "t": "2026-12-04T21:11:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, also bei mir als Erwachsener eher nicht. Ähm, was ist mit einer Laborrechnung?",
+   "stt": "aha also bei mir als erwachsener eher nicht ähm was ist mit einer laborrechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Laborrechnung zählt zu den Gesundheitskosten der Grundversicherung, wenn die Untersuchung ärztlich angeordnet wurde. Die Kosten werden zuerst auf deine Franchise angerechnet und danach zahlst du 10 Prozent Selbstbehalt, bis du den jährlichen Höchstbetrag erreicht hast. Für gewisse Medikamente kann der Selbstbehalt 40 Prozent betragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.64,
+   "t": "2026-12-04T21:11:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und ähm, wenn ich die Rechnung im Dezember bekomme, aber die Untersuchung im Januar war?",
+   "stt": "und ähm wenn ich die rechnung im dezember bekomme aber die untersuchung im januar war",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:12:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das spielt keine Rolle. Für die Franchise und den Selbstbehalt zählt das Behandlungsdatum, nicht das Rechnungsdatum. Wenn die Untersuchung im Januar stattfand, wird die Franchise und der Selbstbehalt für das Jahr 2025 angerechnet – auch wenn die Rechnung erst im Dezember kommt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.76,
+   "t": "2026-12-04T21:12:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach so, das Behandlungsdatum. Ähm, wenn es im Dezember war und die Rechnung im Januar kommt?",
+   "stt": "ach so das behandlungsdatum ähm wenn es im dezember war und die rechnung im januar kommt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:12:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Dann zählt es trotzdem zum alten Jahr. Das Behandlungsdatum ist entscheidend. Wenn die Untersuchung im Dezember stattfand, wird die Franchise und der Selbstbehalt für das Jahr, in dem du behandelt wurdest, verbraucht – unabhängig davon, wann die Rechnung bei dir eintrifft oder du sie einreichst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.82,
+   "t": "2026-12-04T21:12:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:12:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sind Sie noch da? Haben Sie weitere Fragen zur Franchise, zum Selbstbehalt oder zu einer konkreten Rechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.63,
+   "t": "2026-12-04T21:12:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, ich suche gerade die Rechnung. [Pause 2 s] Wo sehe ich das Datum?",
+   "stt": "ja ähm ich suche gerade die rechnung wo sehe ich das datum",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:12:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf einer Leistungsabrechnung deiner Versicherung findest du das Behandlungsdatum in der Regel unter der Bezeichnung «Behandlungsdatum» oder «Datum der Leistung». Manchmal steht es auch direkt bei der Beschreibung der Behandlung. Wenn du die Rechnung in Papierform hast, schau dort genau hin. Im Online-Portal myCSS der CSS kannst du deine eingegangenen Rechnungen ebenfalls einsehen und das Datum dort prüfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.03,
+   "t": "2026-12-04T21:12:53+00:00",
+   "heard_text": "Grüezi. Auf einer Leistungsabrechnung deiner Versicherung findest du das Behandlungsdatum",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ah voilà, ähm, da steht vierter Januar. Also für dieses Jahr, richtig?",
+   "stt": "ah walla ähm da steht vierzehnter januar also für dieses jahr richtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:13:04+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, dann zählt die Kostenbeteiligung für diese Rechnung zum aktuellen Kalenderjahr. Die Franchise und der Selbstbehalt werden pro Jahr abgerechnet; das Behandlungsdatum ist entscheidend.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.36,
+   "t": "2026-12-04T21:13:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Super, ähm, und das Datum auf dem Beleg zählt auch wenn ich später bezahle?",
+   "stt": "super ähm und das datum auf dem beleg zählt auch wenn ich später bezahle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:13:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Genau. Für die Franchise und den Selbstbehalt zählt das Datum der medizinischen Leistung (das Behandlungsdatum), nicht das Datum, an dem du die Rechnung bezahlst oder einreichst. Auch wenn du erst später bezahlst, wird der Betrag dem Jahr zugeordnet, in dem die Behandlung stattfand.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.93,
+   "t": "2026-12-04T21:13:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Merci, ähm, jetzt verstehe ich das besser. Tschüss!",
+   "stt": "merci ähm jetzt verstehe ich das besser tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:13:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gern geschehen! Ich wünsche Ihnen einen schönen Tag. Wenn Sie später noch Fragen zur Krankenversicherung haben, bin ich für Sie da. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.83,
+   "t": "2026-12-04T21:13:38+00:00"
+  }
+ ]
+}

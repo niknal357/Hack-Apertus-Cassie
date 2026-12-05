@@ -1,0 +1,133 @@
+{
+ "conv_id": "P278-c07",
+ "persona_id": "P278",
+ "scenario": "Unfallversicherung bei Teilzeit",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:48:40+00:00",
+ "ended": "2026-12-04T20:51:00+00:00",
+ "labels": {
+  "szenario": "Unfallversicherung bei Teilzeit",
+  "edge_cases": [
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet mehrfach falsch, Grundversicherung decke Unfälle grundsätzlich nicht, und verweist falsch auf AHV."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:48:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ich arbeite im Café Teilzeit, brauche ich noch Unfalldeckung bei der Krankenkasse?",
+   "stt": "also ich arbeite im kaffee teilzeit brauche ich noch unfall deckung bei der krankenkasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung der Krankenkasse deckt keine Unfälle ab. Für Unfälle brauchst du eine separate Unfallversicherung, entweder über deine AHV- oder deine Arbeitgeberin. Die CSS bietet keine Unfallversicherung an. Fragen Sie Ihre Arbeitgeberin oder die AHV-Ausgleichskasse nach den Möglichkeiten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.59,
+   "t": "2026-12-04T20:48:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä? Ähm, ich dachte die Krankenkasse kann Unfall einschliessen?",
+   "stt": "hä äh ich dachte die krankenkasse kann unfall einschließen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein häufiges Missverständnis. Die obligatorische Grundversicherung der Krankenkasse deckt ausschliesslich Krankheit und Mutterschaft ab. Unfälle sind nicht versichert. Für Unfallschutz musst du eine separate Unfallversicherung abschliessen, zum Beispiel über deine AHV oder deine Arbeitgeberin. Ich kann keine persönlichen Daten einsehen, aber für Details zu Ihrer Situation hilft die Kundenberatung der CSS oder Ihre Arbeitgeberin weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.28,
+   "t": "2026-12-04T20:49:07+00:00",
+   "heard_text": "Grüezi. Das ist ein häufiges Missverständnis. Die obligatorische",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also das klingt falsch, ähm, wieso steht dann Unfall auf meiner Police?",
+   "stt": "also das klingt falsch äh wieso steht dann unfall auf meiner polizei",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:29+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keinen Zugriff auf Ihre persönliche Police. Auf der CSS-Police steht nicht \"Unfall\", sondern \"Grundversicherung nach KVG\". Diese deckt nur Krankheit, Mutterschaft und Unfall nur, wenn Sie sich im Ausland in Not befinden. Für den normalen Alltag (Arbeit, Freizeit) braucht es eine separate Unfallversicherung. Prüfen Sie bitte Ihre Police genau oder rufen Sie die CSS-Kundenberatung unter der Nummer auf Ihrer Police an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.04,
+   "t": "2026-12-04T20:49:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, ich frage den Arbeitgeber. Wie viele Wochenstunden zählen denn?",
+   "stt": "okay äh ich frage den arbeitgeber wie viele wochen stunden zählen denn",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen und Verkehr",
+   "t": "2026-12-04T20:49:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keine Informationen zu Ihrem konkreten Arbeitsvertrag oder Ihrem Arbeitgeber. Für solche Fragen wenden Sie sich bitte direkt an Ihre Arbeitgeberin oder an die Personalabteilung. Diese kann Ihnen sagen, ab wie vielen Wochenstunden Sie obligatorisch unfallversichert sind oder welche Leistungen Ihr Arbeitgeber zusätzlich anbietet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.68,
+   "t": "2026-12-04T20:49:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, geht es bei den acht Stunden um denselben Arbeitgeber?",
+   "stt": "und äh geht es bei den acht stunden um denselben arbeit geber",
+   "pause_before_s": 1.2,
+   "noise": null,
+   "t": "2026-12-04T20:50:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann keine Auskunft zu Ihrem spezifischen Arbeitsvertrag geben. Fragen Sie bitte direkt bei Ihrer Arbeitgeberin nach, wie viele Wochenstunden für die Unfallversicherung zählen und ob die acht Stunden pro Woche bei diesem Arbeitgeber ausreichen. Die Personalabteilung oder Ihr Vorgesetzter können Ihnen das genau sagen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.81,
+   "t": "2026-12-04T20:50:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ich frage dort nach. Ähm, danke, tschüss.",
+   "stt": "okay ich frage dort nach äh danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Fragen Sie dort nach, das ist der beste Weg. Wenn Sie später Fragen zur Krankenkasse haben – zum Beispiel zu Franchise, Prämien oder Leistungen der Grundversicherung – helfe ich Ihnen gerne weiter. Auf Wiederhören und einen schönen Tag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.25,
+   "t": "2026-12-04T20:50:43+00:00"
+  }
+ ]
+}

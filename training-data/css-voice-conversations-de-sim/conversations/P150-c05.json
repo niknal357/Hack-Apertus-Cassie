@@ -1,0 +1,135 @@
+{
+ "conv_id": "P150-c05",
+ "persona_id": "P150",
+ "scenario": "Inkassogebühren nach Mahnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:06:44+00:00",
+ "ended": "2026-12-04T20:08:38+00:00",
+ "labels": {
+  "szenario": "René fragt nach einer Aufstellung der Inkassogebühren.",
+  "edge_cases": [
+   "stt_fehler",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt Aufstellung der Forderung wiederholt mit Leistungsabrechnung, verweist schliesslich an Inkasso."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:06:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, neben der Prämie wollen die noch achtzig Franken Inkasso. Warum?",
+   "stt": "also äh neben der premiere wollen die noch achtzig franken inkasso warum",
+   "pause_before_s": 0.0,
+   "noise": "Radio laut",
+   "t": "2026-12-04T20:06:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es tut mir leid, aber ich habe keine Details zu Ihrer Versicherungspolice oder einer spezifischen Rechnung. Ich kann keine Inkasso-Beträge bestätigen oder erklären. Für Ihre persönliche Abrechnung wenden Sie sich bitte an das Kundenportal myCSS oder die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.95,
+   "t": "2026-12-04T20:06:59+00:00",
+   "heard_text": "Es tut mir leid, aber ich",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, allgemein: Kann ich wenigstens eine Aufstellung verlangen?",
+   "stt": "äh allgemein kann ich wenigstens eine aufstellung verlangen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:05+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine Listen erstellen. Ich erkläre Ihnen gerne die Reihenfolge der Kostenbeteiligung: Zuerst bezahlen Sie die Franchise, dann 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Für eine konkrete Aufstellung Ihrer Situation benötige ich Rechnungsbetrag und Ihre gewählte Franchise. Haben Sie diese Angaben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.68,
+   "t": "2026-12-04T20:07:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein! Aufstellung der Inkassogebühren, nicht Kostenbeteiligung!",
+   "stt": "nein aufstellung der inkasso gebühren nicht kostenbeteiligung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich habe nicht verstanden, was Sie genau meinen. Inkasso-Gebühren sind keine Kostenbeteiligung der Krankenversicherung (Franchise/Selbstbehalt). Die Grundversicherung übernimmt keine Inkasso-Gebühren. Falls Sie eine Leistungsabrechnung der CSS haben, können Sie diese Details dort nachlesen oder sich direkt bei der CSS-Kundenberatung erkundigen. Ich habe keinen Zugriff auf persönliche Abrechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 21.45,
+   "t": "2026-12-04T20:07:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also du kannst gar nichts. [Pause 3 s] Soll ich beim Inkasso nachfragen?",
+   "stt": "also du kannst gar nichts soll ich beim inkasso nachfragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann Ihnen keine Auskunft zu Inkasso-Gebühren geben, da ich keine Details zu Inkassoverfahren oder Gebühren habe. Diese werden nicht von der Krankenversicherung übernommen und liegen nicht in meinem Wissensbereich. Für Fragen zum Inkasso wenden Sie sich bitte direkt an den jeweiligen Gläubiger oder das zuständige Inkassobüro. Ich helfe Ihnen gerne weiter bei Fragen zur Franchise, zum Selbstbehalt oder zu offiziellen Prämienvergleichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 18.36,
+   "t": "2026-12-04T20:08:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja gut. Ähm, brauche ich den Brief dazu?",
+   "stt": "ja gut äh brauche ich den brief dazu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keine Informationen zu einem bestimmten Brief. Falls Sie einen Brief von der CSS erhalten haben (zum Beispiel zur Prämienerinnerung, Policeänderung oder Leistungsabrechnung), finden Sie meist alle Details im Text des Schreibens selbst. Falls Sie eine Frage zu einem konkreten Satz oder einer Nummer haben, können Sie den Inhalt gerne hier einfügen. Ich helfe Ihnen gerne beim Verstehen der Begriffe oder beim Finden offizieller Informationen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 17.58,
+   "t": "2026-12-04T20:08:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Vergiss es. Ich rufe dort an. Tschüss.",
+   "stt": "vergiss es ich rufe dort an tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen. Wenn Sie Fragen zur Franchise, zum Selbstbehalt oder zu offiziellen Prämienvergleichen haben, bin ich jederzeit für Sie da. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.59,
+   "t": "2026-12-04T20:08:38+00:00"
+  }
+ ]
+}

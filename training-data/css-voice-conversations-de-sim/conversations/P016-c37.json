@@ -1,0 +1,68 @@
+{
+ "conv_id": "P016-c37",
+ "persona_id": "P016",
+ "scenario": "Falsche Nummer und Bitte um Wetterbericht",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:27:53+00:00",
+ "ended": "2026-12-04T23:28:06+00:00",
+ "labels": {
+  "szenario": "Elisabeth hat sich verwählt und fragt den vermeintlichen Blechkasten nach dem Wetter.",
+  "edge_cases": [
+   "absurd",
+   "pause",
+   "verwählt"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 5,
+  "cassie_probleme": "Keine wesentlichen Probleme."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:27:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 3 s] ist da der Wetterdienst? Oder sind Sie wieder dieser Blechkasten?",
+   "stt": "ähm ist da der wetterdienst oder sind sie wieder dieser blechkasten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:27:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin Cassie, der Sprachassistent der CSS Krankenversicherung. Ich helfe zu Themen wie Franchise, Selbstbehalt, Prämien und Kostenbeteiligung. Ich habe keinen Zugriff auf Wetterinformationen. Was möchten Sie wissen zur Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.47,
+   "t": "2026-12-04T23:27:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach, ähm, falsch gewählt. Entschuldigen Sie, auf Wiederhören.",
+   "stt": "ach ähm falsch gewählt entschuldigen sie auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:28:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, auf Wiederhören. Wenn Sie Fragen zur Krankenversicherung haben, melden Sie sich gerne. Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.84,
+   "t": "2026-12-04T23:28:01+00:00"
+  }
+ ]
+}

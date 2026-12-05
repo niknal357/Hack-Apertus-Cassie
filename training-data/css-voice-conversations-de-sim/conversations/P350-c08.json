@@ -1,0 +1,101 @@
+{
+ "conv_id": "P350-c08",
+ "persona_id": "P350",
+ "scenario": "Krankenkasse wechseln und Kündigungsfrist",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:55:35+00:00",
+ "ended": "2026-12-04T21:56:12+00:00",
+ "labels": {
+  "szenario": "Kündigungsfristen für Wechsel der Grund- und Spitalzusatzversicherung unterscheiden.",
+  "edge_cases": [
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Beantwortete zuerst eine andere Frage zur Franchise; danach allgemeine Frist für Jahreswechsel und Hinweis auf Zusatzvertrag."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:55:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn ich die Krankenkasse wechseln will, wann muss meine Kündigung ankommen?",
+   "stt": "ähm wenn ich die krankenkasse wechseln will wann muss meine kündigung ankommen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:55:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Senkung der Franchise muss die Mitteilung bis spätestens 30. November bei Ihrer aktuellen Versicherung eingehen. Eine Erhöhung ist bis zum 31. Dezember möglich. Prüfen Sie die genauen Fristen und Bedingungen in Ihrer Police oder auf myCSS. Für eine persönliche Beratung kontaktieren Sie die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.7,
+   "t": "2026-12-04T21:55:43+00:00",
+   "heard_text": "Für eine Senkung der Franchise muss die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ganz kündigen, nicht die Franchise senken!",
+   "stt": "nein äh ganz kündigen nicht die franchise senken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:55:47+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Kündigung deines Krankenversicherers muss die Mitteilung bis spätestens 30. November bei der CSS eingehen, damit sie per 1. Januar des nächsten Jahres wirksam wird. Für eine Erhöhung der Franchise ist die Frist bis zum 31. Dezember. Prüfe die genauen Bedingungen in deiner Police oder auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.41,
+   "t": "2026-12-04T21:55:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, gilt das auch für meine Spitalzusatzversicherung?",
+   "stt": "gut ähm gilt das auch für meine spitalzusatzversicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:55:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Spitalzusatzversicherung gelten andere Fristen und Bedingungen als für die Grundversicherung. Diese hängt meist von deinem konkreten Vertrag ab. Die Kündigungsfristen können kürzer sein oder andere Termine haben. Bitte schaue in deiner Police nach oder kontaktiere direkt den Kundendienst der CSS unter der Nummer auf deiner Versicherungskarte. Ich habe keinen Zugriff auf deine persönlichen Vertragsdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.62,
+   "t": "2026-12-04T21:56:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, verstanden. Ich lese erst den Vertrag. Danke, tschüss.",
+   "stt": "äh verstanden ich lese erst den vertrag danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:56:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag, danke für die Rückmeldung. Wenn Sie noch Fragen haben oder Unterstützung benötigen, bin ich gerne für Sie da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.22,
+   "t": "2026-12-04T21:56:06+00:00"
+  }
+ ]
+}

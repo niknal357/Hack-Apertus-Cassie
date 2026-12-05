@@ -1,0 +1,134 @@
+{
+ "conv_id": "P006-c34",
+ "persona_id": "P006",
+ "scenario": "Lena fragt nach Kosten einer ärztlichen Zweitmeinung vor einer geplanten Behandlung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:19:36+00:00",
+ "ended": "2026-12-04T23:20:24+00:00",
+ "labels": {
+  "szenario": "Lena fragt zur Zweitmeinung im Hausarztmodell und wechselt kurz ins Englische.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verspricht pauschal direkten Zugang zur Fachärztin trotz Hausarztmodell, ohne konkrete Modellbedingungen zu kennen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:19:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich möchte eine zweite Meinung von einer Ärztin. Muss ich die selber zahlen?",
+   "stt": "äh ich möchte eine zweite meinung von einer ärztin muss ich die selber zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Zweitmeinung ist eine medizinische Beratung. Die Kosten dafür werden von der Grundversicherung nicht automatisch übernommen. Ob und wie viel du bezahlen musst, hängt vom gewählten Versicherungsmodell und der konkreten Situation ab.\n\nFür eine verbindliche Auskunft wende dich bitte direkt an deine CSS-Kundenberatung oder schau in deiner Police nach den Bedingungen. Ich habe keinen Zugriff auf deine persönlichen Vertragsdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.02,
+   "t": "2026-12-04T23:19:42+00:00",
+   "heard_text": "Eine Zweitmeinung ist eine medizinische Beratung. Die Kosten",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Warte äh, I mean a second opinion, vor einer geplanten Behandlung. Ich habe das Hausarztmodell.",
+   "stt": "warte äh ei mien a second opinion vor einer geplanten behandlung ich habe das hausarztmodell",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:46+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Zweitmeinung bei einer geplanten Behandlung im Hausarztmodell: Die Kostenübernahme hängt vom konkreten Fall ab. Die Grundversicherung deckt die Kosten für eine Zweitmeinung in der Regel, wenn sie medizinisch notwendig ist und von einem Facharzt oder einer Fachärztin erbracht wird. Prüfen Sie die Details und die Kostenbeteiligung (Franchise/ Selbstbehalt) mit Ihrer Versicherung oder im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.27,
+   "t": "2026-12-04T23:19:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, muss ich zuerst mit meiner Hausärztin reden oder kann ich einfach woanders einen Termin buchen?",
+   "stt": "äh muss ich zuerst mit meiner hausärztin reden oder kann ich einfach woanders einen termin buchen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie können direkt einen Termin bei einer anderen Fachärztin oder einem anderen Facharzt vereinbaren. In der Schweiz haben Sie das Recht auf freie Arztwahl. Es ist jedoch ratsam, Ihre aktuelle Hausärztin oder Ihren Hausarzt zu informieren, damit die medizinische Dokumentation korrekt weitergegeben werden kann. Die Kostenbeteiligung (Franchise und Selbstbehalt) richtet sich nach Ihrer gewählten Franchise und wird wie bei jeder anderen Behandlung berechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.62,
+   "t": "2026-12-04T23:19:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä, aber äh, beim Hausarztmodell ist doch die Arztwahl eingeschränkt?",
+   "stt": "hä aber äh beim hausarztmodell ist doch die arztwahl eingeschränkt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:20:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Im Hausarztmodell müssen Sie sich für eine Erstkonsultation in der Regel an Ihre gewählte Hausärztin oder Ihren gewählten Hausarzt wenden. Für eine Zweitmeinung bei einer geplanten Behandlung können Sie jedoch trotzdem einen Facharzt oder eine Fachärztin direkt aufsuchen. Die Kostenbeteiligung bleibt gleich. Für Details zu Ihrer Police und den konkreten Bedingungen wenden Sie sich bitte an Ihre CSS-Versicherung oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.39,
+   "t": "2026-12-04T23:20:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich vorher eine Kostengutsprache holen, wenn ich mir das nicht leisten kann?",
+   "stt": "ähm muss ich vorher eine kostengutsprache holen wenn ich mir das nicht leisten kann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:20:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Zweitmeinung müssen Sie in der Regel keine separate Kostengutsprache einholen, solange die Behandlung medizinisch notwendig ist und von einem Facharzt oder einer Fachärztin durchgeführt wird. Die Kostenbeteiligung richtet sich nach Ihrer gewählten Franchise und dem Selbstbehalt. Wenn Sie sich unsicher sind, ob die Kosten gedeckt sind, kontaktieren Sie bitte Ihre CSS-Versicherung direkt oder nutzen Sie das Kundenportal myCSS für eine Prüfung Ihrer Situation.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.2,
+   "t": "2026-12-04T23:20:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich kläre die Überweisung lieber bei der CSS und meiner Hausärztin. Merci.",
+   "stt": "okay äh ich kläre die überweisung lieber bei der css und meiner hausärztin merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:20:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Plan. Wenn Sie die Überweisung und die Kostenfrage klären möchten, wenden Sie sich direkt an Ihre CSS-Versicherung oder nutzen Sie das Kundenportal myCSS. Ihre Hausärztin oder Ihr Hausarzt kann die medizinische Dokumentation für die Zweitmeinung vorbereiten. Ich wünsche Ihnen eine gute Abklärung und alles Gute für Ihre Behandlung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.87,
+   "t": "2026-12-04T23:20:18+00:00"
+  }
+ ]
+}

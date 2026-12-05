@@ -1,0 +1,102 @@
+{
+ "conv_id": "P226-c01",
+ "persona_id": "P226",
+ "scenario": "Telmed vor Arztbesuch",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:14:08+00:00",
+ "ended": "2026-12-04T20:14:49+00:00",
+ "labels": {
+  "szenario": "Deniz fragt nach der Anrufpflicht im Telmed-Modell und erhält widersprüchliche Auskünfte.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Fälschlich direkter Arztbesuch pauschal erlaubt und Nachfrage nach Telmed-Ausnahmen nicht beantwortet."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:14:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hallo, äh, ich habe Telmed. Muss ich vor jedem Arztbesuch anrufen?",
+   "stt": "hallo äh ich habe tell met muss ich vor jedem arztbesuch anrufen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, Sie müssen vor jedem Arztbesuch nicht anrufen. Sie können direkt zum Arzt gehen. Die Kostenbeteiligung (Franchise und Selbstbehalt) hängt vom Rechnungsbetrag ab und wird automatisch bei der Abrechnung berücksichtigt. Bei Fragen zu Ihrer aktuellen Franchise oder Prämie helfen wir gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.36,
+   "t": "2026-12-04T20:14:11+00:00",
+   "heard_text": "Grüezi. Nein, Sie müssen vor jedem Arztbesuch nicht",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, also wirklich direkt? Ich dachte Telmed heisst vorher anrufen.",
+   "stt": "moment also wirklich direkt ich dachte telmed heisst vorher anrufen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:20+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht richtig. Telmed ist eine besondere Versicherungsform, bei der Sie sich für gewisse Leistungen vorgängig anmelden müssen – aber nicht für jeden einzelnen Arztbesuch. Für die normale Grundversicherung müssen Sie nicht anrufen, bevor Sie zum Arzt gehen. Details zu Telmed und was genau vorgängig nötig ist, finden Sie in Ihrer Police oder auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.08,
+   "t": "2026-12-04T20:14:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, aber ich habe doch Telmed, nicht das normale Modell. Welche Ausnahmen gibt es?",
+   "stt": "äh aber ich habe doch tell met nicht das normale modell welche ausnahmen gibt es",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt keine Ausnahmen bei der normalen Grundversicherung: Für die übliche Behandlung beim Arzt, Zahnarzt oder in der Apotheke müssen Sie nicht vorher anrufen. Nur bei bestimmten Versicherungsmodellen wie Telmed ist eine vorgängige Anmeldung für bestimmte Leistungen erforderlich. Ihre Police oder das Kundenportal myCSS zeigt genau, welches Modell Sie haben und welche Regeln gelten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.23,
+   "t": "2026-12-04T20:14:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ich prüfe die Police. Das war jetzt aber verwirrend, danke.",
+   "stt": "okay ich prüfe die police das war jetzt aber verwirrend danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, das ist verständlich. Gerne geschehen. Wenn Sie Ihre Police geprüft haben und noch offene Fragen zu Franchise, Selbstbehalt oder Ihrem Modell haben, helfe ich Ihnen weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.17,
+   "t": "2026-12-04T20:14:39+00:00"
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "conv_id": "P342-c05",
+ "persona_id": "P342",
+ "scenario": "Falsche Nummer für Autoversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:44:41+00:00",
+ "ended": "2026-12-04T21:44:58+00:00",
+ "labels": {
+  "szenario": "Dario fragt zunächst nach einer Veloversicherung und danach nach medizinischen Folgen eines Sturzes.",
+  "edge_cases": [
+   "off_topic"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet fälschlich pauschal, Unfälle seien in der Grundversicherung nicht gedeckt; die Unfallversicherung kann dort eingeschlossen sein."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:44:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, ich brauche eine Versicherung für mein neues Velo. Geht das hier?",
+   "stt": "grüezi äh ich brauche eine versicherung für mein neues velo geht das hier",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:44:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, ich bin der Sprachassistent der CSS Krankenversicherung. Ich helfe zu Themen wie Franchise, Prämien, Kostenbeteiligung und Spitalbeitrag der Grundversicherung. Für eine Veloversicherung müssen Sie sich an eine private Versicherung wenden. Möchten Sie etwas zur Krankenversicherung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.45,
+   "t": "2026-12-04T21:44:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh, und wenn ich vom Velo falle, ist das dann bei euch?",
+   "stt": "ah äh und wenn ich vom velo falle ist das dann bei euch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:44:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, Unfälle mit dem Velo sind in der obligatorischen Grundversicherung nicht abgedeckt. Diese übernimmt nur medizinische Kosten bei Krankheit und Mutterschaft. Für Unfälle gibt es eine freiwillige Zusatzversicherung, die Sie bei einer privaten Versicherung abschliessen können. Für Fragen zur Krankenversicherung stehe ich gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.36,
+   "t": "2026-12-04T21:44:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was? Ähm, das prüfe ich lieber bei der CSS. Ciao.",
+   "stt": "was äh das prüfe ich lieber bei der css ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:44:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine gute Idee. Die CSS bietet verschiedene Zusatzversicherungen an, unter anderem für Unfälle. Prüfen Sie die Angebote im Kundenportal myCSS oder lassen Sie sich von einer CSS-Agentur beraten. Für Fragen zu Franchise, Prämien oder Kostenbeteiligung der Grundversicherung bin ich hier gerne für Sie da. Haben Sie dazu noch etwas?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.89,
+   "t": "2026-12-04T21:44:58+00:00"
+  }
+ ]
+}

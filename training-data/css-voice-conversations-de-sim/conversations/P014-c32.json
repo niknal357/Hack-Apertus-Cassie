@@ -1,0 +1,215 @@
+{
+ "conv_id": "P014-c32",
+ "persona_id": "P014",
+ "scenario": "Prämienverbilligung für die Zwillinge nach Einkommensänderung im Wallis",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:18:03+00:00",
+ "ended": "2026-12-04T23:19:40+00:00",
+ "labels": {
+  "szenario": "Noé erkundigt sich nach Prämienverbilligung im Wallis bei geringerem Familieneinkommen.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt fälschlich, die Prämienverbilligung werde nicht an den Versicherer ausbezahlt oder auf der Prämienrechnung abgezogen; nennt kantonale Details zu sicher."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:18:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, seit den Zwillingen verdiene ich weniger. Gibt es Hilfe für die Kinderprämien im Wallis?",
+   "stt": "ähm seit den zwillingen verdiene ich weniger gibt es hilfe für die kinder premieren im wallis",
+   "pause_before_s": 0.0,
+   "noise": "Baby weint",
+   "t": "2026-12-04T23:18:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Als Sprachassistentin kann ich keine persönliche Beratung zu Ihrer finanziellen Situation geben. Die Prämien für Kinder sind kantonal geregelt und werden vom Kanton Wallis festgelegt. Für eine genaue Auskunft und mögliche Unterstützung wenden Sie sich bitte direkt an die Sozialhilfe des Kantons Wallis oder die CSS-Kundenberatung unter der Nummer auf Ihrer Police. Diese können Ihre konkrete Situation prüfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.27,
+   "t": "2026-12-04T23:18:12+00:00",
+   "heard_text": "Grüezi. Als Sprachassistentin kann ich keine persönliche Beratung zu Ihrer finanziellen Situation",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, Prämienverbilligung meine ich, nicht Sozialhilfe. Muss ich einen Antrag stellen?",
+   "stt": "nein äh premien verbilligung meine ich nicht sozial hilfe muss ich einen antrag stellen",
+   "pause_before_s": 0.0,
+   "noise": "Baby schreit",
+   "t": "2026-12-04T23:18:19+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für Prämienverbilligung im Wallis ist nicht die CSS zuständig, sondern die Sozialversicherungsanstalt des Kantons Wallis. Dort können Sie einen Antrag stellen; die Voraussetzungen hängen von Ihrem Einkommen und Ihrer Familie ab. Weitere Infos finden Sie auf der Website des Kantons Wallis oder bei der SVA Wallis.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.66,
+   "t": "2026-12-04T23:18:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, ähm, gilt das auch für zwei Babys oder nur für Erwachsene?",
+   "stt": "ah ähm gilt das auch für zwei baby oder nur für er wachsene",
+   "pause_before_s": 0.0,
+   "noise": "Kind schreit",
+   "t": "2026-12-04T23:18:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, die Prämienverbilligung bezieht sich auf die gesamte Familie. Auch Ihre Zwillinge werden bei der Berechnung berücksichtigt. Die SVA Wallis prüft das gesamte Haushaltseinkommen und die Anzahl Kinder. Es lohnt sich, den Antrag zu stellen – je nach Situation können auch für die Kinder reduzierte Prämien resultieren. Für Details und den Antrag wenden Sie sich direkt an die SVA Wallis.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.92,
+   "t": "2026-12-04T23:18:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich hatte letztes Jahr mehr Lohn. Schauen sie den alten Steuerbescheid an?",
+   "stt": "hm ich hatte letztes jahr mehr lohn schauen sie den alten steuer bescheid an",
+   "pause_before_s": 0.0,
+   "noise": "Baby weint",
+   "t": "2026-12-04T23:18:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Prämienverbilligung wird in der Regel nach dem aktuellen Einkommen und der aktuellen Familiensituation berechnet; die SVA Wallis berücksichtigt oft das Einkommen des Vorjahres (z. B. die letzte Steuerveranlagung). Es ist möglich, dass sich Ihr Anspruch ändert, wenn Ihr Lohn gesunken ist. Für eine genaue Auskunft und den Antrag sollten Sie die SVA Wallis kontaktieren – sie prüfen Ihre Unterlagen und sagen Ihnen, ob und wie viel Sie erhalten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.66,
+   "t": "2026-12-04T23:18:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Partner arbeitet auch weniger. Muss ich beide Lohnabrechnungen schicken?",
+   "stt": "ähm mein partner arbeitet auch weniger muss ich beide lohn ab rechnungen schicken",
+   "pause_before_s": 0.0,
+   "noise": "Baby schreit",
+   "t": "2026-12-04T23:18:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Prämienverbilligung im Wallis wird das gemeinsame Einkommen des Haushalts berücksichtigt. Sie müssen in der Regel die Einkommensnachweise beider Partner einreichen – also Lohnabrechnungen, Steuerbescheide oder andere Belege für das erzielte Einkommen. Die SVA Wallis gibt Ihnen im Antragsformular an, welche Unterlagen genau benötigt werden. Wenn Sie unsicher sind, rufen Sie die SVA Wallis direkt an oder schauen auf deren Website nach dem Merkblatt «Prämienverbilligung».",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.62,
+   "t": "2026-12-04T23:18:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, geht die Verbilligung direkt an CSS oder kommt Geld zu mir?",
+   "stt": "und äh geht die verbilligung direkt an ces es oder kommt geld zu mir",
+   "pause_before_s": 0.0,
+   "noise": "Baby weint",
+   "t": "2026-12-04T23:18:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Prämienverbilligung wird nicht direkt an Ihre Krankenversicherung CSS überwiesen. Das Geld wird von der SVA Wallis an Sie selbst ausbezahlt – meist als einmalige Zahlung oder in Raten auf Ihr Bankkonto. Sie erhalten einen Bescheid, wie hoch der Betrag ist und wann er überwiesen wird. Danach können Sie die erhaltenen Mittel nutzen, um Ihre Krankenkassenprämien zu bezahlen. Für Details zur Auszahlung wenden Sie sich bitte an die SVA Wallis.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.33,
+   "t": "2026-12-04T23:18:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Wirklich? Ähm, bei meiner Freundin wird das von der Prämienrechnung abgezogen.",
+   "stt": "wirklich ähm bei meiner freundin wird das von der premier rechnung ab gezogen",
+   "pause_before_s": 0.0,
+   "noise": "Kinder weinen",
+   "t": "2026-12-04T23:18:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist nicht korrekt. Die Prämienverbilligung wird nicht von Ihrer Krankenkassenprämie abgezogen. Sie erhalten den verbilligten Betrag von der SVA Wallis separat überwiesen und bezahlen Ihre reguläre Prämie weiterhin an die CSS. Erst wenn Sie den verbilligten Betrag erhalten haben, können Sie damit die Prämienrechnung begleichen. Die CSS hat keinen Einfluss auf die Auszahlung der Prämienverbilligung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.19,
+   "t": "2026-12-04T23:19:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, da bin ich unsicher. Ähm, wie sehe ich dann, ob schon etwas berücksichtigt wurde?",
+   "stt": "hm da bin ich unsicher ähm wie sehe ich dann ob schon etwas berück sichtigt wurde",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Prämienverbilligung wird nicht auf Ihrer CSS-Prämienrechnung vermerkt. Sie erhalten einen separaten Bescheid von der SVA Wallis mit dem Betrag, den Sie erhalten. Sobald Sie das Geld erhalten haben, können Sie damit Ihre CSS-Prämienrechnung begleichen. Wenn Sie unsicher sind, ob Sie bereits einen Bescheid erhalten haben oder wie hoch der Betrag ist, schauen Sie im Postfach nach oder kontaktieren Sie die SVA Wallis direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.94,
+   "t": "2026-12-04T23:19:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und wie lange dauert das ungefähr? Ich muss nächste Woche die Prämie zahlen.",
+   "stt": "äh und wie lange dauert das ungefähr ich muss nächste woche die premiere zahlen",
+   "pause_before_s": 0.0,
+   "noise": "Baby weint",
+   "t": "2026-12-04T23:19:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Bearbeitungszeit variiert, liegt aber typischerweise zwischen einigen Wochen und wenigen Monaten. Da Sie nächste Woche die Prämie zahlen müssen, empfehle ich Ihnen, die Prämienrechnung der CSS wie vereinbart fristgerecht zu begleichen. Sobald der Bescheid der SVA Wallis eintrifft, können Sie den erhaltenen Betrag für zukünftige Prämien verwenden oder eine Rückerstattung beantragen. Für eine genaue Frist und den aktuellen Stand Ihres Antrags wenden Sie sich bitte direkt an die SVA Wallis.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.82,
+   "t": "2026-12-04T23:19:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich kann den Betrag gerade nicht ganz zahlen. Wen rufe ich wegen Frist an?",
+   "stt": "ähm ich kann den be trag gerade nicht ganz zahlen wen rufe ich wegen frisst an",
+   "pause_before_s": 0.0,
+   "noise": "Kind schreit",
+   "t": "2026-12-04T23:19:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Sie die Prämienrechnung der CSS nicht vollständig bezahlen können, wenden Sie sich bitte direkt an den Kundendienst der CSS. Sie erreichen die CSS unter der Telefonnummer 058 860 00 00 (Mo–Fr, 08:00–18:00 Uhr). Dort können Sie eine Ratenzahlung vereinbaren oder andere Lösungen besprechen. Die SVA Wallis ist für die Prämienverbilligung zuständig, nicht für die Zahlungsmodalitäten der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.43,
+   "t": "2026-12-04T23:19:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich prüfe beides direkt, ich muss jetzt die Babys nehmen. Merci.",
+   "stt": "gut ähm ich prüfe beides direkt ich muss jetzt die baby nehmen merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Prüfen Sie die Prämienverbilligung bei der SVA Wallis und kontaktieren Sie die CSS für eine mögliche Ratenzahlung. Wenn Sie weitere Fragen zu Franchise, Selbstbehalt oder Spitalbeitrag haben, helfe ich Ihnen gerne weiter. Ich wünsche Ihnen alles Gute mit den Zwillingen und einen guten Tag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.24,
+   "t": "2026-12-04T23:19:33+00:00"
+  }
+ ]
+}

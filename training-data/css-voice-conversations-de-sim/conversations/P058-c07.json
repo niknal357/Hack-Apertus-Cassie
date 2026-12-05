@@ -1,0 +1,200 @@
+{
+ "conv_id": "P058-c07",
+ "persona_id": "P058",
+ "scenario": "Arztrechnung und Apotheke bei angebrochenem Selbstbehalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:23:31+00:00",
+ "ended": "2026-12-04T19:27:37+00:00",
+ "labels": {
+  "szenario": "Elisabeth prüft Arzt- und Apothekenrechnung bei schon bezahlter Franchise.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "pause",
+   "stille",
+   "unterbrechung",
+   "arithmetik_pruefen"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet zuerst 400 liege über 700 und berechnet null statt 20; korrigiert nach Hinweis. Apothekenrechnung unter Annahme regulären Selbstbehalts korrekt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:23:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich habe eine Arztrechnung über zweihundert. [Pause 3 s] Meine Franchise ist schon bezahlt.",
+   "stt": "hm ich habe eine arztrechnung über 200 meine frankreich ist schon bezahlt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe Sie nicht ganz. Haben Sie die Franchise für dieses Jahr bereits vollständig bezahlt? Falls ja, dann fällt für diese Rechnung nur der Selbstbehalt von 10 Prozent an, abzüglich allfälliger Spitalbeiträge. Bitte nennen Sie den Betrag, der bereits als Franchise im Jahr bezahlt wurde, damit ich das genau berechnen kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.03,
+   "t": "2026-12-04T19:23:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, hm, dreihundert Franchise, alle dreihundert bezahlt. Selbstbehalt schon vierhundert.",
+   "stt": "ja hm dreihundert franchise alle dreihundert bezahlt selbst behalten schon 400",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise von CHF 300 ist bereits erreicht. Für diese Rechnung von CHF 200 müssen Sie keinen weiteren Anteil an der Franchise bezahlen. Sie zahlen jedoch 10 Prozent Selbstbehalt auf den Betrag, der über der Franchise liegt. Das wären CHF 200 minus CHF 300 = CHF 0. Somit fällt für diese Rechnung aktuell kein Selbstbehalt an.\n\nIhr bereits bezahlter Selbstbehalt von CHF 400 liegt über dem jährlichen Höchstbetrag von CHF 700 für Erwachsene. Das bedeutet: Für alle weiteren Leistungen dieses Jahres übernehmen wir die gedeckten Kosten vollständig.\n\nMöchten Sie wissen, wie sich das genau auf Ihre aktuelle Rechnung auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.5,
+   "t": "2026-12-04T19:24:12+00:00",
+   "heard_text": "Die Franchise von CHF 300 ist bereits erreicht. Für",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber vierhundert ist doch weniger als siebenhundert. Und ich zahle zehn Prozent von zweihundert?",
+   "stt": "aber 400 ist doch weniger als 700 und ich zahle zehn prozent von 200",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:23+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben Recht. Da die Franchise bereits erreicht ist, zahlen Sie ab dem Betrag über der Franchise nur noch den Selbstbehalt von 10 Prozent. Für diese Rechnung von CHF 200 fallen also CHF 20 Selbstbehalt an. Der bisher bezahlte Selbstbehalt von CHF 400 bleibt bestehen, solange er den Jahreshöchstbetrag von CHF 700 (Erwachsene) noch nicht erreicht hat.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 17.57,
+   "t": "2026-12-04T19:24:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha. [Pause 3 s] Also sind es nachher vierhundertzwanzig insgesamt?",
+   "stt": "aha also sind es nachher 420 insgesamt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Ihr bisheriger Selbstbehalt von CHF 400 erhöht sich um CHF 20 auf CHF 420. Der Jahreshöchstbetrag für Erwachsene liegt bei CHF 700. Sie zahlen also noch CHF 280 Selbstbehalt bis zum Jahresende, falls weitere Kosten anfallen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.03,
+   "t": "2026-12-04T19:25:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder einer anderen Versicherungsfrage? Ich bin gerne für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.77,
+   "t": "2026-12-04T19:25:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, hm, ich schaue auf die Apothekenrechnung. [Pause 3 s] Die beträgt achtzig Franken.",
+   "stt": "ja hm ich schaue auf die apothekenrechnung die beträgt achtzig franken",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Apothekenrechnung gilt dasselbe Prinzip: Zuerst wird geprüft, ob Ihre Jahresfranchise bereits erreicht ist.\n\nSie haben eine Franchise von CHF 300 und bereits CHF 420 Selbstbehalt bezahlt. Da die Franchise bereits erreicht ist, zahlen Sie für diese Rechnung von CHF 80 nur den Selbstbehalt von 10 Prozent.\n\nDas wären CHF 8 (10 % von CHF 80) an Selbstbehalt zusätzlich. Ihr aktueller Selbstbehalt steigt damit auf CHF 428 von CHF 420.\n\nDer Jahreshöchstbetrag von CHF 700 ist noch nicht erreicht. Haben Sie noch eine Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.53,
+   "t": "2026-12-04T19:25:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, und vierhundertachtundzwanzig ist der ganze Selbstbehalt bis jetzt, nicht nur die Apotheke?",
+   "stt": "hm und 428 ist der ganze selbstbehalt bis jetzt nicht nur die apotheke",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. CHF 428 ist Ihr gesamter Selbstbehalt, den Sie im laufenden Kalenderjahr bereits bezahlt haben.\n\nFür die Apothekenrechnung von CHF 80 zahlen Sie zusätzlich CHF 8 Selbstbehalt (10 % von CHF 80). Der Rest der Rechnung übernimmt die Grundversicherung, abzüglich allfälliger Spitalbeiträge.\n\nSie haben noch CHF 272 Selbstbehalt bis zum Jahreshöchstbetrag von CHF 700 übrig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.52,
+   "t": "2026-12-04T19:25:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, acht Franken für die Apotheke sind in den vierhundertachtundzwanzig schon drin, ja?",
+   "stt": "ähm acht franken für die apotheke sind in den 428 schon drin ja",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Die CHF 8 für die Apothekenrechnung sind bereits im bisherigen Betrag von CHF 428 enthalten.\n\nIhr aktueller Selbstbehalt für das Jahr beträgt also CHF 428. Bis zum Jahreshöchstbetrag von CHF 700 haben Sie noch CHF 272 Selbstbehalt übrig, falls weitere medizinische Kosten anfallen.\n\nMöchten Sie wissen, wie sich das bei einer grösseren Rechnung verhält, oder haben Sie noch eine andere Frage?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.78,
+   "t": "2026-12-04T19:26:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, hm. Und die Prämie zahle ich zusätzlich jeden Monat, auch wenn ich nichts brauche?",
+   "stt": "gut hm und die premiere zahle ich zusätzlich jeden monat auch wenn ich nichts brauche",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Die Prämie ist ein monatlicher Beitrag, den Sie unabhängig von Konsultationen oder Rechnungen zahlen. Sie deckt die Grundversorgung und die Leistungen der Krankenversicherung ab.\n\nDie Franchise und der Selbstbehalt hingegen sind Kostenbeteiligungen, die nur anfallen, wenn Sie medizinische Leistungen in Anspruch nehmen. Die Prämie bleibt also gleich, ob Sie im Jahr viel oder wenig krank sind.\n\nHaben Sie noch eine Frage zu Prämien, Franchise oder einer anderen Versicherungsfrage?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.47,
+   "t": "2026-12-04T19:26:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke, hm, dann lege ich die beiden Belege ab. Auf Wiederhören.",
+   "stt": "danke hm dann lege ich die beiden belege ab auf wiederhören",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:27:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören! Wenn Sie später noch Fragen zu Ihrer Police, zu Prämien oder zu Leistungen haben, sind Sie bei der CSS jederzeit willkommen – per Telefon, im Kundenportal myCSS oder in einer Agentur in Ihrer Nähe.\n\nGute Gesundheit!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.47,
+   "t": "2026-12-04T19:27:16+00:00"
+  }
+ ]
+}

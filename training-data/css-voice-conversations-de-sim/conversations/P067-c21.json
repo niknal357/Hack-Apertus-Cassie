@@ -1,0 +1,82 @@
+{
+ "conv_id": "P067-c21",
+ "persona_id": "P067",
+ "scenario": "Prämienbrief mit Jahresbetrag und Monatsbetrag vergleichen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:32:14+00:00",
+ "ended": "2026-12-04T22:32:39+00:00",
+ "labels": {
+  "szenario": "Martin rechnet eine Prämienerhöhung auf das Jahr hoch und bemerkt Rechenfehler.",
+  "edge_cases": [
+   "rechenfehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Jahreserhöhung zuerst mit 200 statt 240 beziffert, danach Monats- und Jahresbetrag vermischt und 720 statt 6000 angegeben."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:32:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein neuer Prämienbrief sagt 480 im Monat. Wie viel ist das im Jahr?",
+   "stt": "ähm mein neuer prämienbrief sagt 480 im monat wie viel ist das im jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:32:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Monatsprämie von 480 Franken ergibt im Jahr 480 × 12 = 5 760 Franken. Das ist der Betrag, den Sie pro Jahr für Ihre Grundversicherung bezahlen, unabhängig davon, ob Sie Leistungen in Anspruch nehmen oder nicht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.17,
+   "t": "2026-12-04T22:32:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und wenn es zwanzig Franken mehr sind jeden Monat?",
+   "stt": "ähm und wenn es zwanzig franken mehr sind jeden monat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:32:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Dann wären es pro Jahr 480 + 20 × 12 = 5 960 Franken. Das entspricht einer Erhöhung von 200 Franken pro Jahr gegenüber der ursprünglichen Prämie.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.88,
+   "t": "2026-12-04T22:32:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, ähm, zwanzig mal zwölf ist doch zweihundertvierzig?",
+   "stt": "moment ähm zwanzig mal zwölf ist doch zweihundertvierzig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:32:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht – 20 Franken pro Monat sind 20 × 12 = 240 Franken mehr im Jahr. Also wären es insgesamt 480 + 240 = 720 Franken pro Jahr. Danke für die Korrektur!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.26,
+   "t": "2026-12-04T22:32:32+00:00"
+  }
+ ]
+}

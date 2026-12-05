@@ -1,0 +1,271 @@
+{
+ "conv_id": "P302-c09",
+ "persona_id": "P302",
+ "scenario": "Rechnung für eine ambulante Psychotherapie und Kostenübernahme",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:17:01+00:00",
+ "ended": "2026-12-04T21:18:44+00:00",
+ "labels": {
+  "szenario": "Nadine erkundigt sich zu Anordnung und Abrechnung ambulanter Psychotherapie sowie Telmed.",
+  "edge_cases": [
+   "beleidigung",
+   "sprachwechsel",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "beleidigung",
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verneint zunächst die Anordnungsbefugnis einer Hausärztin und die Sitzungsgrenze; widersprüchliche und pauschale Aussagen zu Telmed und Kostengutsprache."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:17:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh du blöde Maschine, zahlt die Grundversicherung Psychotherapie oder nicht?",
+   "stt": "äh du blöde maschine zahlt die grundversicherung psychotherapie oder nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung übernimmt Psychotherapie, wenn sie ärztlich verordnet ist und von einer zugelassenen Psychotherapeutin oder einem Psychotherapeuten durchgeführt wird. Die Kostenbeteiligung (Franchise und Selbstbehalt) gilt jedoch auch hier. Ob die Kostenbeteiligung anfällt, hängt von deiner gewählten Franchise und davon ab, ob du sie im laufenden Jahr bereits erreicht hast.\n\nFür eine genaue Aussage zu deiner persönlichen Situation benötige ich deine gewählte Franchise und, falls bekannt, den Rechnungsbetrag der Psychotherapie. Hast du diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.92,
+   "t": "2026-12-04T21:17:08+00:00",
+   "heard_text": "Die Grundversicherung übernimmt Psychotherapie, wenn sie ärztlich verordnet",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also äh wer darf denn so eine Anordnung überhaupt ausstellen?",
+   "stt": "also äh wer darf denn so eine anordnung überhaupt ausstellen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:12+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Eine ärztliche Anordnung darf von einer Ärztin oder einem Arzt mit entsprechender Fachausbildung ausgestellt werden. In der Regel sind das Fachärztinnen und Fachärzte für Psychiatrie und Psychotherapie oder Ärztinnen und Ärzte mit einer entsprechenden Weiterbildung. Fragen Sie dafür direkt bei Ihrer behandelnden Ärztin oder Ihrem behandelnden Arzt nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.12,
+   "t": "2026-12-04T21:17:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm kann meine Hausärztin das auch, oder schickst du mich im Kreis?",
+   "stt": "ähm kann meine hausärztin das auch oder schickst du mich im kreis",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Hausärztin oder ein Hausarzt kann eine Überweisung geben, aber die eigentliche Therapie muss von einer Fachperson durchgeführt werden, die eine entsprechende Zulassung besitzt. Für die Kostenübernahme durch die Grundversicherung ist die fachliche Qualifikation entscheidend. Fragen Sie Ihre Hausärztin oder Ihren Hausarzt direkt, ob sie oder er eine Überweisung ausstellt oder eine Fachperson empfiehlt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.21,
+   "t": "2026-12-04T21:17:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich frage nach der Anordnung, äh nicht wer die Therapie macht!",
+   "stt": "ich frage nach der anordnung äh nicht wer die therapie macht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Anordnung für eine Psychotherapie muss von einer Ärztin oder einem Arzt mit entsprechender Fachausbildung ausgestellt werden, zum Beispiel einer Fachärztin oder einem Facharzt für Psychiatrie und Psychotherapie. Eine Hausärztin oder ein Hausarzt kann eine Überweisung geben, aber die eigentliche Verordnung für die Grundversicherung braucht die fachliche Qualifikation. Fragen Sie Ihre Ärztin oder Ihren Arzt direkt danach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.24,
+   "t": "2026-12-04T21:17:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Mais enfin! Also meine Hausärztin ist Fachärztin für allgemeine innere Medizin.",
+   "stt": "mais auf ein also meine hausärztin ist fachärztin für allgemeine innere medizin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Fachärztin für Allgemeine Innere Medizin darf eine ärztliche Anordnung für Psychotherapie ausstellen, wenn sie die Indikation dazu stellt. Für die Durchführung der Therapie muss die Fachperson jedoch über die spezifische Zulassung für Psychotherapie verfügen. Fragen Sie Ihre Ärztin konkret, ob sie die Verordnung ausstellt oder Sie an eine geeignete Fachperson überweist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.99,
+   "t": "2026-12-04T21:17:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Na endlich! Äh wie viele Sitzungen gelten denn zuerst?",
+   "stt": "na endlich äh wie viele sitzungen gelten denn zuerst",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt keine festgelegte Anzahl Sitzungen, die zuerst übernommen werden. Die Kostenbeteiligung (Franchise und Selbstbehalt) wird pro Behandlung berechnet und richtet sich nach der medizinischen Notwendigkeit. Jede ärztlich verordnete Sitzung zählt einzeln für die Franchise und den Selbstbehalt, bis diese im Kalenderjahr erreicht sind. Wie viele Sitzungen sinnvoll sind, entscheidet die behandelnde Fachperson.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.22,
+   "t": "2026-12-04T21:17:42+00:00",
+   "heard_text": "Es gibt keine festgelegte Anzahl Sitzungen, die zuerst",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh ich dachte fünfzehn pro Anordnung, gibt es da nicht eine Grenze?",
+   "stt": "äh ich dachte fünfzehn pro anordnung gibt es da nicht eine grenze",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:46+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, es gibt keine gesetzliche Obergrenze für die Anzahl Sitzungen pro ärztlicher Anordnung. Die Therapie wird nach medizinischer Indikation und Bedarf festgelegt. Die Kostenbeteiligung (Franchise und Selbstbehalt) gilt pro Kalenderjahr, unabhängig von der Sitzungszahl. Fragen Sie Ihre Ärztin oder Ihren Arzt nach dem geplanten Verlauf für Ihren Fall.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.13,
+   "t": "2026-12-04T21:17:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das klingt falsch, äh ich frage die Praxis. Muss ich bei Telmed vorher anrufen?",
+   "stt": "das klingt falsch äh ich frage die praxis muss ich bei telmed vorher anrufen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Psychotherapie über die Grundversicherung ist kein vorheriger Anruf bei Telmed nötig. Sie gehen zur Fachperson, die die Therapie durchführt, und benötigen eine ärztliche Anordnung (von einer Ärztin oder einem Arzt). Diese Anordnung reichen Sie dann bei Ihrer CSS ein. Sollten Sie unsicher sein, kontaktieren Sie Ihre CSS direkt über myCSS oder den Kundendienst – ich habe keinen Zugriff auf Ihre persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.92,
+   "t": "2026-12-04T21:17:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich habe aber das Telmed-Modell, äh mein Vertrag verlangt zuerst telefonieren.",
+   "stt": "ich habe aber das telmed modell äh mein vertrag verlangt zuerst telefonieren",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Ihr Vertrag das Telmed-Modell vorsieht, müssen Sie vor dem ersten Termin bei der Leistungserbringung anrufen und den Termin vereinbaren. Das ist eine Regelung Ihres Versicherungsmodells und nicht der Grundversicherung. Fragen Sie direkt bei Ihrer Psychotherapie-Praxis nach der genauen Telefonnummer und den Öffnungszeiten für die Terminvereinbarung. Ich habe keinen Zugriff auf Ihre Police, um das Modell zu bestätigen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.63,
+   "t": "2026-12-04T21:18:02+00:00",
+   "heard_text": "Wenn Ihr Vertrag das Telmed-Modell vorsieht, müssen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein! Beim medizinischen Beratungsdienst anrufen, äh nicht bei der Praxis!",
+   "stt": "nein beim medizinischen beratungsdienst anrufen äh nicht bei der praxis",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:06+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Für das Telmed-Modell der CSS müssen Sie vor dem ersten Termin bei der medizinischen Beratung der CSS anrufen, um die Notwendigkeit der Behandlung zu besprechen und eine Kostengutsprache einzuholen. Danach vereinbaren Sie den Termin direkt mit der Fachperson. Fragen Sie bei Ihrer CSS nach der genauen Telefonnummer für den medizinischen Beratungsdienst. Ich habe keinen Zugriff auf Ihre Vertragsdetails oder persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.89,
+   "t": "2026-12-04T21:18:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh Kostengutsprache auch bei der ersten Sitzung? Du erfindest doch was.",
+   "stt": "äh kostengutsprache auch bei der ersten sitzung du erfindest doch was",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, ich erfinden nichts. Bei einem Telmed-Vertrag der CSS ist ein Anruf bei der medizinischen Beratung vor dem ersten Termin tatsächlich vorgeschrieben, um die medizinische Indikation zu prüfen und eine Kostengutsprache zu erhalten. Ohne diese Vorabklärung wird die Leistung in der Regel nicht über die Grundversicherung abgerechnet. Fragen Sie bei Ihrer CSS nach der genauen Vorgehensweise oder rufen Sie den medizinischen Beratungsdienst direkt an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.17,
+   "t": "2026-12-04T21:18:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also [Pause 3 s] ich frage dort direkt, diese Antworten sind ein verdammtes Durcheinander.",
+   "stt": "also ich frage dort direkt diese antworten sind ein verdammtes durcheinander",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe, dass das verwirrend sein kann. Bei einem Telmed-Vertrag der CSS ist es korrekt: Sie müssen vor dem ersten Termin bei der medizinischen Beratung der CSS anrufen. Dort wird geprüft, ob die Behandlung medizinisch notwendig ist und eine Kostengutsprache erteilt wird. Erst danach vereinbaren Sie den Termin mit der Fachperson. Für Ihre konkrete Situation und die Nummer rufen Sie bitte direkt bei Ihrer CSS an oder nutzen Sie myCSS. Ich habe keinen Zugriff auf Ihre persönlichen Vertragsdetails.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.36,
+   "t": "2026-12-04T21:18:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Noch was, äh gilt die Franchise auch für die ersten Sitzungen?",
+   "stt": "noch was äh gilt die franchise auch für die ersten sitzungen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Franchise und der Selbstbehalt gelten auch für die Psychotherapiesitzungen. Sobald die Franchise im laufenden Kalenderjahr erreicht ist, trägst du pro weitere Sitzung den Selbstbehalt von 10 Prozent der Kosten (bis maximal CHF 700 pro Jahr für Erwachsene). Der Spitalbeitrag von CHF 15 pro Tag fällt bei ambulanter Psychotherapie nicht an. Die Reihenfolge bleibt: zuerst Franchise, dann Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.23,
+   "t": "2026-12-04T21:18:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh jetzt frage ich die Beratung selbst. Tschüss, Roboter.",
+   "stt": "gut äh jetzt frage ich die beratung selbst tschüss roboter",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss! Wenn Sie Fragen haben, melden Sie sich jederzeit. Viel Erfolg beim Telefonat mit der medizinischen Beratung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.19,
+   "t": "2026-12-04T21:18:37+00:00"
+  }
+ ]
+}

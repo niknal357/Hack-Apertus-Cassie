@@ -8,6 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "runtime"))
+from dialect_voice import guard  # noqa: E402
 from dialect_voice.numparse import diff, numbers  # noqa: E402
 
 
@@ -16,7 +17,8 @@ def extract_numbers(text: str) -> Counter:
 
 
 def numbers_match(src: str, out: str) -> bool:
-    return numbers(src) == numbers(out)
+    """The runtime guard's check: same numbers in the same order, no amount added in words."""
+    return guard.numbers_match(src, out)
 
 
 def number_diff(src: str, out: str) -> tuple[Counter, Counter]:

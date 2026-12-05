@@ -1,0 +1,171 @@
+{
+ "conv_id": "P008-c23",
+ "persona_id": "P008",
+ "scenario": "Zusatzversicherung kündigen und trotzdem Grundversicherung behalten",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:56:09+00:00",
+ "ended": "2026-12-04T21:57:22+00:00",
+ "labels": {
+  "szenario": "Noémie prüft die Kündigung einer Zusatzversicherung und Risiken eines späteren Neuabschlusses.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "pause",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet zuerst Kündigung sei jederzeit möglich und später zunächst eine Aufnahmepflicht für Zusatzversicherung; macht widersprüchliche Angaben zu Frist und Poststempel."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:56:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich will Zusatzversicherung kündigen, kann ich Grundversicherung bei CSS behalten?",
+   "stt": "ähm ich will zusatz sicherung kündigen kann ich grund sicherung bei ces es behalten",
+   "pause_before_s": 0.0,
+   "noise": "Geschirrklappern",
+   "t": "2026-12-04T21:56:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Zusatzversicherung zu kündigen, ist in der Regel jederzeit möglich. Die Grundversicherung (ob bei CSS oder einem anderen Anbieter) bleibt davon unberührt. Sie können die Grundversicherung behalten, auch wenn Sie die Zusatzversicherung kündigen. Für die Kündigung der Zusatzversicherung schauen Sie bitte in Ihren Vertrag oder kontaktieren Sie die CSS direkt. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Verträge.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.49,
+   "t": "2026-12-04T21:56:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Jederzeit? Ähm, ich habe eine Frist auf Police gesehen, drei Monate glaube ich.",
+   "stt": "jeder zeit ähm ich habe eine frist auf polizei gesehen drei monate glaube ich",
+   "pause_before_s": 0.0,
+   "noise": "Tassen klappern",
+   "t": "2026-12-04T21:56:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Kündigungsfrist von drei Monaten ist in der Schweiz für Zusatzversicherungen üblich. Prüfen Sie bitte trotzdem genau in Ihrer Police oder Ihren Vertragsunterlagen, welche Frist dort konkret vereinbart ist. Diese Frist muss spätestens per Poststempel oder per E-Mail vor Fristablauf bei der CSS eingehen. Ich habe keinen Zugriff auf Ihre Police. Möchten Sie wissen, wie Sie die CSS für eine persönliche Beratung erreichen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.73,
+   "t": "2026-12-04T21:56:26+00:00",
+   "heard_text": "Grüezi. Eine Kündigungsfrist von drei Monaten ist in",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, per Poststempel oder Eingang? Ich bin verwirrt.",
+   "stt": "äh per post stempel oder eingang ich bin verwirrt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:56:30+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Zusatzversicherung gilt oft eine Kündigungsfrist von drei Monaten auf das Ende eines Versicherungsjahres. Entscheidend ist meist das Datum des Eingangs bei der CSS oder das Datum des Poststempels. Falls Sie sich unsicher sind, wenden Sie sich direkt an den Kundendienst der CSS, damit Sie die Frist für Ihre konkrete Police prüfen lassen können. Ich habe keinen Zugriff auf Ihre Vertragsdetails.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.5,
+   "t": "2026-12-04T21:56:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich frage CSS. Ähm [Pause 3 s] muss ich Grundversicherung im Brief erwähnen?",
+   "stt": "hm ich frage ces es ähm muss ich grund sicherung im brief erwähnen",
+   "pause_before_s": 0.0,
+   "noise": "Espressomaschine",
+   "t": "2026-12-04T21:56:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, Sie müssen die Grundversicherung nicht erwähnen. Wenn Sie nur die Zusatzversicherung kündigen, bleibt die obligatorische Grundversicherung bei der CSS oder einem anderen anerkannten Versicherer bestehen. In einem Kündigungsschreiben für Zusatzversicherungen reicht es in der Regel aus, Ihre Versichertennummer, die Police-Nummer der Zusatzversicherung und das gewünschte Beendigungsdatum anzugeben. Wichtig ist, dass Sie die Grundversicherung nicht kündigen, wenn Sie das nicht wollen. Für Ihre persönliche Police empfehle ich den Kontakt zur CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.44,
+   "t": "2026-12-04T21:56:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn ich später wieder will, müssen die mich wieder nehmen?",
+   "stt": "ähm wenn ich später wieder will müssen die mich wieder nehmen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:56:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, die CSS muss Sie für die Grundversicherung wieder aufnehmen, wenn Sie die Versicherung wieder abschliessen möchten. Das Obligatorium der Grundversicherung gilt lebenslang in der Schweiz. Sie können jederzeit wieder in die Grundversicherung wechseln, unabhängig davon, ob Sie zuvor ausgetreten sind oder die Zusatzversicherung gekündigt haben. Ein Wechsel ist immer zum Jahresende möglich, wobei die Kündigungsfrist eingehalten werden muss. Für Details zu Ihrer konkreten Situation wenden Sie sich bitte direkt an die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.14,
+   "t": "2026-12-04T21:56:50+00:00",
+   "heard_text": "Grüezi. Ja, die CSS muss Sie für die Grundversicherung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich meine die Zusatzversicherung später wieder. Gesundheitsfragen nochmals?",
+   "stt": "nein äh ich meine die zusatz sicherung später wieder gesundheits fragen nochmals",
+   "pause_before_s": 0.0,
+   "noise": "Geschirr",
+   "t": "2026-12-04T21:56:55+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für eine Zusatzversicherung gilt: Wenn Sie sie einmal gekündigt haben, können Sie sie später wieder abschliessen. Die CSS muss Sie jedoch erneut aufnehmen und Ihre aktuelle Gesundheit prüfen. Das kann zu einem Vorbehalt oder zu höheren Prämien führen, je nach Ihrem Alter und Gesundheitszustand im Zeitpunkt der Wiederaufnahme. Es gibt kein automatisches Recht auf Wiederaufnahme zu denselben Bedingungen. Fragen Sie direkt bei der CSS nach den aktuellen Modalitäten für eine spätere Wiederaufnahme. Ich habe keinen Zugriff auf Ihre persönlichen Gesundheitsdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.18,
+   "t": "2026-12-04T21:56:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Muss sie mich nehmen oder kann sie ablehnen? Ähm, das ist wichtig.",
+   "stt": "muss sie mich nehmen oder kann sie ablehnen ähm das ist wichtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:57:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Grundversicherung muss Sie jede anerkannte Krankenkasse in der Schweiz aufnehmen – das ist gesetzlich garantiert. Bei Zusatzversicherungen hingegen entscheidet die CSS nach ihren Geschäftsbedingungen. Sie kann die Aufnahme ablehnen oder Vorbehalte machen, zum Beispiel aufgrund von Vorerkrankungen oder Ihrem Alter. Es gibt kein gesetzliches Recht auf Wiederaufnahme zu denselben Prämien. Für eine verbindliche Auskunft kontaktieren Sie bitte direkt die CSS. Ich habe keinen Zugriff auf Ihre persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.92,
+   "t": "2026-12-04T21:57:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, merci. Ich prüfe erst Vertrag bevor ich kündige. Auf Wiederhören.",
+   "stt": "ah merci ich prüfe erst vertrag bevor ich kündige auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:57:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein sehr vernünftiger Schritt. Prüfen Sie bitte genau, welche Versicherung Sie tatsächlich kündigen möchten, die Zusatzversicherung oder die Grundversicherung. Die Grundversicherung können Sie nicht einfach kündigen; sie bleibt bestehen, bis Sie einen neuen Anbieter haben. Bei der Zusatzversicherung schauen Sie auf die Kündigungsfrist und das Beendigungsdatum. Wenn Sie Fragen zu den Formulierungen im Vertrag haben, helfen Ihnen die CSS-Agenturen oder der Kundendienst gerne weiter. Ich wünsche Ihnen viel Erfolg beim Prüfen und auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.12,
+   "t": "2026-12-04T21:57:16+00:00"
+  }
+ ]
+}

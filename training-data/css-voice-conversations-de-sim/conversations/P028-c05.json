@@ -1,0 +1,66 @@
+{
+ "conv_id": "P028-c05",
+ "persona_id": "P028",
+ "scenario": "Falsche Abrechnung und Sarkasmus",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:34+00:00",
+ "ended": "2026-12-04T19:12:08+00:00",
+ "labels": {
+  "szenario": "Selina verwechselt Selbstbehalt und Monatsprämie.",
+  "edge_cases": [
+   "begriffe_verwechselt"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Ungefragtes Duzen, später Wechsel zurück zu Sie; erste Antwort zu lang."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, auf meiner Abrechnung steht Selbstbehalt. Ist das einfach meine monatliche Prämie?",
+   "stt": "äh auf meiner abrechnung steht selbstbehalt ist das einfach meine monatliche prämie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht dasselbe. Die monatliche Prämie zahlst du jeden Monat, egal ob du krank bist oder nicht. Der Selbstbehalt zahlst du nur, wenn du medizinische Leistungen beziehst und deine Franchise bereits erreicht ist. Er beträgt 10 Prozent der Kosten, die über der Franchise liegen, und ist pro Jahr auf maximal CHF 700 begrenzt. Schau auf deiner Abrechnung genau hin: Dort siehst du, wie viel Franchise und wie viel Selbstbehalt angerechnet wurden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.26,
+   "t": "2026-12-04T19:08:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, also nur nach der Franchise. Ähm, danke.",
+   "stt": "aha also nur nach der franchise ähm danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Erst wenn deine Gesundheitskosten im Jahr die Franchise übersteigen, kommt der Selbstbehalt zum Tragen. Er gilt pro Kalenderjahr und ist auf CHF 700 begrenzt. Danke für die Rückfrage. Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.0,
+   "t": "2026-12-04T19:09:34+00:00"
+  }
+ ]
+}

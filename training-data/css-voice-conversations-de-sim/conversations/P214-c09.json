@@ -1,0 +1,222 @@
+{
+ "conv_id": "P214-c09",
+ "persona_id": "P214",
+ "scenario": "Rechnung für Rettungswagen nach Unfall im Wallis",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:24:46+00:00",
+ "ended": "2026-12-04T20:26:55+00:00",
+ "labels": {
+  "szenario": "Remo fragt nach Rettungswagenkosten und der Zuständigkeit nach einem privaten Velounfall.",
+  "edge_cases": [
+   "sprachwechsel",
+   "absurd",
+   "stille",
+   "pause",
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet falsche vollständige Übernahme von Rettungskosten ohne Beteiligung und widerspricht sich bei Freizeitunfällen; verneint UVG-Freizeitdeckung trotz Vollzeit und behauptet pauschal keine KVG-Unfalldeckung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:24:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi äh, nach meinem Velosturz kam der Rettungswagen. Wer zahlt die Fahrt?",
+   "stt": "grüezi äh nach meinem velosturz kam der rettungswagen wer zahlt die fahrt",
+   "pause_before_s": 0.0,
+   "noise": "Motor im Servicewagen",
+   "t": "2026-12-04T20:24:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Kosten eines Rettungswagens gilt in der Schweiz: Die Rettungsfahrt selbst wird von der obligatorischen Grundversicherung übernommen. Du bezahlst dafür keine Franchise und keinen Selbstbehalt. Der Spitalaufenthalt oder die Behandlung wird aber nach den üblichen Regeln mit Franchise und Selbstbehalt abgerechnet. Für deine persönliche Abrechnung und Details wende dich bitte an deine CSS-Versicherung oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.17,
+   "t": "2026-12-04T20:24:54+00:00",
+   "heard_text": "Grüezi. Für die Kosten eines Rettungswagens gilt in der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, ganz ohne Kostenbeteiligung? Ich dachte da gibt es einen Höchstbetrag.",
+   "stt": "äh ganz ohne kostenbeteiligung ich dachte da gibt es einen höchstbetrag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:00+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für den Rettungswagen gilt in der Schweiz keine Franchise und kein Selbstbehalt. Die Kosten werden direkt von der obligatorischen Krankenversicherung übernommen, sobald ein medizinischer Notfall vorliegt. Es gibt dafür keinen Höchstbetrag, den Sie selbst tragen müssten. Details finden Sie in Ihrer Police oder auf priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.09,
+   "t": "2026-12-04T20:25:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das ist ein Gschiss, äh, ich bin angestellt und gegen Unfall versichert. Ist das dann überhaupt die Krankenkasse?",
+   "stt": "das ist ein geschoss äh ich bin angestellt und gegen unfall versichert ist das dann überhaupt die krankenkasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig erkannt: Bei einem Unfall ist primär Ihre Unfallversicherung zuständig – egal, ob Sie angestellt sind und über die Suva oder eine andere UVG-Versicherung versichert sind. Die Krankenkasse übernimmt Kosten nur, wenn es sich nicht um einen Unfall handelt (zum Beispiel bei einer Krankheit). Für den Rettungswagen gilt daher: Die Unfallversicherung zahlt, nicht die Krankenkasse. Für Ihre Krankenkasse zahlen Sie nur bei Krankheiten, Geburten oder Mutterschaft.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.95,
+   "t": "2026-12-04T20:25:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm [Pause 3 s] wo finde ich heraus, welcher Unfallversicherer das ist?",
+   "stt": "ähm wo finde ich heraus welcher unfallversicherer das ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das hängt von Ihrem Arbeitsverhältnis ab. Bei Angestellten ist meistens die Suva (Schweizerische Unfallversicherungsanstalt) zuständig. Bei kleineren Betrieben oder bestimmten Berufen kann auch eine andere Versicherungseinrichtung zuständig sein. Schauen Sie auf Ihrem Lohnausweis unter «Unfallversicherung» nach dem Namen des Versicherers oder fragen Sie direkt bei Ihrer Arbeitgeberin oder Ihrem Arbeitgeber nach. Die Unfallversicherung ist nicht bei der CSS, sondern bei einer separaten Stelle.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.41,
+   "t": "2026-12-04T20:25:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ist noch jemand da? Ich bin bereit für Ihre nächste Frage.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.3,
+   "t": "2026-12-04T20:25:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, der Chef ruft. Muss ich ihm den Unfall melden auch wenn das am Sonntag war?",
+   "stt": "ja äh der chef ruft muss ich ihm den unfall melden auch wenn das am sonntag war",
+   "pause_before_s": 0.0,
+   "noise": "Telefonklingeln und Motor",
+   "t": "2026-12-04T20:25:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das sollten Sie tun. Gemäss Obligationenrecht und den meisten Arbeitsverträgen müssen Sie Unfälle am Arbeitsplatz oder auf dem Arbeitsweg unverzüglich melden – auch am Sonntag oder an Feiertagen. Melden Sie den Velosturz sofort Ihrem Vorgesetzten oder der Personalabteilung. Zudem sollten Sie den Unfall auch Ihrer Unfallversicherung (z. B. Suva) melden, damit die Abwicklung der Kosten reibungslos funktioniert.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.98,
+   "t": "2026-12-04T20:25:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, das war privat am Sonntag. Gilt die Unfallversicherung auch in der Freizeit?",
+   "stt": "nein äh das war privat am sonntag gilt die unfallversicherung auch in der freizeit",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, die obligatorische Krankenversicherung deckt Unfälle in der Freizeit nicht ab. Für private Unfälle ist die Krankenkasse nicht zuständig. In der Freizeit sind Sie über Ihre private Haftpflichtversicherung (falls vorhanden) oder über eine freiwillige private Unfallversicherung abgesichert. Die obligatorische Grundversicherung der Krankenkasse greift nur bei Krankheiten, Geburten und Mutterschaft. Für Unfälle in der Freizeit wenden Sie sich an Ihre private Versicherungen oder die Suva, wenn Sie als Arbeitslose oder Nichterwerbstätige versichert sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.54,
+   "t": "2026-12-04T20:26:02+00:00",
+   "heard_text": "Grüezi. Nein, die obligatorische Krankenversicherung deckt Unfälle in der Freizeit",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hä? Äh, ich arbeite vierzig Stunden pro Woche, auch dann keine Deckung über den Arbeitgeber?",
+   "stt": "hä äh ich arbeite 40 stunden pro woche auch dann keine deckung über den arbeitgeber",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:08+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig. Die Unfallversicherung über den Arbeitgeber (UVG) gilt nur für Unfälle am Arbeitsplatz und auf dem Arbeitsweg. Für die Freizeit sind Sie über die obligatorische Krankenversicherung versichert. Bei einem privaten Velosturz am Sonntag übernimmt die Krankenkasse die medizinischen Kosten nach Franchise und Selbstbehalt, sofern keine Unfallversicherung greift. Für die Unfallversicherung in der Freizeit müssten Sie eine separate private Unfallversicherung abschliessen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.23,
+   "t": "2026-12-04T20:26:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Sie erzählen ja einen Seich. Hat Ihr Computer einen Velohelm auf dem Kopf?",
+   "stt": "äh sie erzählen ja einen seich hat ihr computer einen velohelm auf dem kopf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, ich bin eine KI und habe keinen Körper, keinen Helm und keinen Computer auf dem Kopf. Ich helfe Ihnen gerne weiter mit Informationen zur Krankenversicherung. Möchten Sie noch etwas zu Franchise, Selbstbehalt oder Prämien wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.37,
+   "t": "2026-12-04T20:26:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, ich frage den Arbeitgeber nach der Unfallmeldung. Soll ich ihm auch die Rechnung schicken?",
+   "stt": "also äh ich frage den arbeitgeber nach der unfallmeldung soll ich ihm auch die rechnung schicken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Unfallversicherung ist primär die Unfallversicherung (z. B. Suva) zuständig, nicht die Krankenkasse. Melden Sie den Unfall zuerst Ihrem Arbeitgeber, damit er die Unfallversicherung informiert. Die Rechnung sollten Sie nicht dem Arbeitgeber schicken, sondern direkt bei Ihrer Krankenkasse einreichen, falls Sie Leistungen aus der Grundversicherung beanspruchen (z. B. Arzt, Spital). Bei der Unfallversicherung reicht oft eine Meldung des Unfalls; die Rechnungen werden meist direkt zwischen Leistungserbringer und Unfallversicherung abgerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.24,
+   "t": "2026-12-04T20:26:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh ich kläre die Zuständigkeit direkt mit ihm. Das war jetzt ziemlich widersprüchlich. Tschüss.",
+   "stt": "gut äh ich kläre die zuständigkeit direkt mit ihm das war jetzt ziemlich widersprüchlich tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich danke Ihnen für das Gespräch. Wenn Sie später noch Fragen zur Krankenversicherung haben – zum Beispiel zu Franchise, Selbstbehalt oder Prämien – sind Sie jederzeit willkommen. Auf Wiederhören und gute Besserung!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.86,
+   "t": "2026-12-04T20:26:48+00:00"
+  }
+ ]
+}

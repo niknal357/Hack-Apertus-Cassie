@@ -1,0 +1,137 @@
+{
+ "conv_id": "P266-c03",
+ "persona_id": "P266",
+ "scenario": "Telmed vor Facharzt und italienischer Anruf",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:47:21+00:00",
+ "ended": "2026-12-04T20:48:16+00:00",
+ "labels": {
+  "szenario": "Martin fragt auf Deutsch und kurz Italienisch nach dem Vorgehen im Telmed-Modell.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "unterbrechung",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Ignoriert das genannte Telmed-Modell mehrfach und behauptet pauschal, vor dem Facharzt sei kein Anruf nötig; verweist erst auf Nachfrage zur CSS."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:47:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Servus, äh, ich glaub ich hab Telmed. Muss ich da vor dem Facharzt jedes Mal anrufen?",
+   "stt": "servus äh ich glaube ich habe tell met muss ich da vor dem facharzt jedes mal anrufen",
+   "pause_before_s": 0.0,
+   "noise": "Werkstattgeräusche",
+   "t": "2026-12-04T20:47:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, Sie müssen nicht vor jedem Facharztbesuch anrufen. Für die Grundversicherung gilt: Sie gehen zum Arzt, lassen sich behandeln und erhalten eine Rechnung. Diese reichen Sie bei Ihrer Krankenversicherung ein. Die Versicherung prüft dann Franchise und Selbstbehalt. Möchten Sie wissen, wie genau die Kostenbeteiligung funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.34,
+   "t": "2026-12-04T20:47:23+00:00",
+   "heard_text": "Grüezi. Nein, Sie müssen nicht vor jedem Facharztbesuch",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, ich meinte das Telefonmodell, in Österreich geh ich direkt mit der E-Card. Sicher?",
+   "stt": "aber äh ich meinte das telefon modell in österreich gehe ich direkt mit der e card sicher",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:29+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. In der Schweiz ist das anders: Hier benötigen Sie für die Grundversicherung meist keine Karte oder vorherige Anmeldung. Sie gehen zum Arzt, erstellt die Rechnung und Sie erhalten eine Leistungsabrechnung von Ihrer Krankenkasse. Bei Fragen zu Ihrer Versicherung wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.55,
+   "t": "2026-12-04T20:47:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Na geh, das kommt mir komisch vor. Ähm, pronto, devo telefonare prima? Was heisst das für mein Modell?",
+   "stt": "na geh das kommt mir komisch vor ähm pronto der telefonare prima was heisst das für mein modell",
+   "pause_before_s": 0.0,
+   "noise": "Werkzeug klappert",
+   "t": "2026-12-04T20:47:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein österreichisches System. In der Schweiz läuft es so: Sie gehen zum Arzt, erstellt die Rechnung und Ihre Krankenkasse bezahlt nach Prüfung den Anteil direkt. Sie erhalten eine Abrechnung mit Ihrer Kostenbeteiligung (Franchise und Selbstbehalt). Für Details zu Ihrem CSS-Modell und Prämien nutzen Sie bitte myCSS oder fragen Sie direkt bei Ihrer CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.02,
+   "t": "2026-12-04T20:47:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Sie beantworten mein Telmed gar nicht. Soll ich bei der CSS nach den Regeln fragen?",
+   "stt": "ähm sie beantworten mein tell met gar nicht soll ich bei der css nach den regeln fragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist der beste Weg. Ich kann nur allgemeine Regeln wiedergeben. Für Ihre persönliche Situation, Ihre Police und aktuelle Bedingungen wenden Sie sich bitte direkt an die CSS-Kundenberatung oder schauen Sie im Portal myCSS. Dort finden Sie verbindliche Informationen zu Ihrem Modell, Franchise und Prämie.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.05,
+   "t": "2026-12-04T20:47:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Brauchen Sie noch etwas zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.05,
+   "t": "2026-12-04T20:48:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich hab die Police grad gesucht. Da steht tatsächlich Telmed. Ich ruf dort an, servus.",
+   "stt": "ja äh ich habe die police gerade gesucht da steht tatsächlich tell met ich rufe dort an servus",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sehr gut, dass Sie Ihre Police geprüft haben. Wenn dort \"Tiers payant\" oder eine andere Regelung steht, ist das Ihr Vertrag. Für eine verbindliche Auskunft zu Ihrer konkreten Situation rufen Sie bitte direkt bei Ihrer CSS-Agentur an oder nutzen Sie das Kundenportal myCSS. Ich kann hier nur allgemeine Fakten wiedergeben. Alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.01,
+   "t": "2026-12-04T20:48:16+00:00"
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "conv_id": "P093-c03",
+ "persona_id": "P093",
+ "scenario": "Psychotherapie und Kosten",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:44+00:00",
+ "ended": "2026-12-04T19:12:53+00:00",
+ "labels": {
+  "szenario": "Frage zu ärztlicher Anordnung und Kostenbeteiligung bei Psychotherapie.",
+  "edge_cases": [
+   "psychotherapie",
+   "scham"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Behauptet zu allgemein, Grundversicherungsleistungen benötigten ärztliche Verordnung und jede Franchiseänderung sei bis Ende Jahr möglich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich möchte vielleicht mit jemandem sprechen. Wie funktioniert die Bezahlung für Psychotherapie?",
+   "stt": "ähm ich möchte vielleicht mit jemandem sprechen wie funktioniert die bezahlung für psychotherapie",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Kostenübernahme für Psychotherapie hängt von verschiedenen Faktoren ab. Grundsätzlich übernimmt die obligatorische Grundversicherung Leistungen der Psychotherapie, wenn sie ärztlich verordnet ist und von einer zugelassenen Fachperson durchgeführt wird.\n\nHier die wichtigsten Punkte:\n- Ärztliche Verordnung: Eine Behandlung muss von einem Arzt oder einer Ärztin verschrieben werden.\n- Leistungserbringer: Die Psychotherapie muss von einer Person mit einer anerkannten Fachausbildung (Psychotherapeut/in FMPP oder Psycholog/in mit Zulassung) durchgeführt werden.\n- Franchise und Selbstbehalt: Bei der Abrechnung werden zuerst deine Franchise und dann der Selbstbehalt (10 Prozent der Kosten über der Franchise, max. CHF 700 pro Jahr für Erwachsene) abgezogen. Du zahlst also einen Teil selbst.\n- Keine Kostenbeteiligung bei Mutterschaft: Für Leistungen im Zusammenhang mit Schwangerschaft, Geburt und Stillzeit zahlst du keine Franchise und keinen Selbstbehalt.\n\nFür eine genaue Einschätzung Ihrer Situation und die konkrete Kostenbeteiligung empfehle ich Ihnen, Ihre Versicherungspolice zu prüfen oder die Kundenberatung der CSS zu kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 33.38,
+   "t": "2026-12-04T19:09:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, also brauche ich zuerst eine Anordnung vom Arzt?",
+   "stt": "ähm also brauche ich zuerst eine anordnung vom arzt",
+   "pause_before_s": 5.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für Leistungen der obligatorischen Grundversicherung braucht es in der Regel eine ärztliche Verordnung oder ein ärztliches Zeugnis.\n\nBei Psychotherapie ist das besonders wichtig: Ohne eine solche Verordnung wird die Krankenversicherung die Kosten meist nicht übernehmen.\n\nDie Verordnung muss besagen, dass eine Psychotherapie medizinisch indiziert ist und von einer zugelassenen Fachperson durchgeführt wird.\n\nFür Details zu Ihrer konkreten Situation und den nächsten Schritten wenden Sie sich am besten an Ihren Arzt oder Ihre Ärztin oder direkt an die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.53,
+   "t": "2026-12-04T19:10:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Entschuldigung, zahle ich zuerst meine Franchise selber?",
+   "stt": "ähm entschuldigung zahle ich zuerst meine franchise selber",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Bei der obligatorischen Krankenversicherung trägst du zunächst die Kosten selbst, bis deine Franchise erreicht ist.\n\nDas heisst: Du bezahlst die Gesundheitskosten bis zur Höhe deiner gewählten Franchise im Jahr selbst. Erst wenn du diesen Betrag überschritten hast, übernimmt die CSS die Kosten für die gedeckten Leistungen, abzüglich des Selbstbehalts von 10 Prozent.\n\nBeispiel: Bei einer Franchise von CHF 300 zahlst du die ersten CHF 300 deiner Arztrechnungen selbst. Erst ab dem Betrag darüber zahlst du zusätzlich noch 10 Prozent Selbstbehalt, bis du maximal CHF 700 pro Jahr erreicht hast.\n\nDie Höhe deiner Franchise kannst du dir jährlich aussuchen und bis Ende Jahr ändern. Je höher die Franchise, desto tiefer die Prämie – aber desto mehr trägst du im Krankheitsfall selbst.\n\nHaben Sie noch Fragen zur Franchise oder möchten Sie wissen, welche Franchise für Sie passen könnte?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 26.18,
+   "t": "2026-12-04T19:11:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich frage meine Ärztin wegen der Anordnung. Merci.",
+   "stt": "ähm ich frage meine ärztin wegen der anordnung merci",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein sehr guter und wichtiger Schritt. Eine ärztliche Verordnung ist die Voraussetzung dafür, dass die Kosten für die Psychotherapie von der Grundversicherung übernommen werden.\n\nWenn Sie die Verordnung haben, können Sie die Behandlung beginnen und die Rechnungen bei Ihrer Krankenversicherung einreichen. Die Kostenbeteiligung (Franchise und Selbstbehalt) wird dann wie gewohnt berechnet.\n\nFalls Sie Fragen zur Franchise haben oder wissen möchten, wie sich eine höhere Franchise auf Ihre Prämie auswirkt, helfe ich Ihnen gerne weiter oder verweise auf den offiziellen Prämienrechner unter priminfo.admin.ch.\n\nHaben Sie noch etwas anderes, das ich für Sie klären kann?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.96,
+   "t": "2026-12-04T19:11:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nein danke. Auf Wiederhören.",
+   "stt": "ähm nein danke auf wiederhören",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag und auf Wiederhören. Ich wünsche Ihnen alles Gute für das Gespräch mit Ihrer Ärztin und für Ihre Gesundheit. Wenn Sie später noch Fragen zur Krankenversicherung haben, sind Sie hier in guten Händen. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.79,
+   "t": "2026-12-04T19:12:08+00:00"
+  }
+ ]
+}

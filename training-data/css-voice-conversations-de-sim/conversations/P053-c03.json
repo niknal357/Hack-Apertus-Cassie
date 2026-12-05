@@ -1,0 +1,68 @@
+{
+ "conv_id": "P053-c03",
+ "persona_id": "P053",
+ "scenario": "Kind verwechselt die Nummer",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:09:21+00:00",
+ "ended": "2026-12-04T19:12:53+00:00",
+ "labels": {
+  "szenario": "Kind ruft versehentlich statt der Pizzeria an",
+  "edge_cases": [
+   "kind",
+   "falsche_nummer",
+   "nebengespraech"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Sagt widersprüchlich, sie sei nicht die falsche Nummer; unnötig ausführlich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:09:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ist da die Pizzeria am Bahnhof?",
+   "stt": "ähm ist da die pizzeria am bahnhof",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, aber ich bin ein Sprachassistent der Schweizer Krankenversicherung CSS. Ich habe keine Informationen zu Restaurants, Adressen oder der Pizzeria am Bahnhof. Ich helfe gerne bei Fragen zu Franchise, Selbstbehalt, Prämien oder offiziellen Quellen wie priminfo.admin.ch. Möchten Sie mehr über die Grundversicherung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.37,
+   "t": "2026-12-04T19:09:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Oh, äh, Entschuldigung! [zum Bruder:] Du hast mir die falsche Nummer gegeben!",
+   "stt": "oh äh entschuldigung du hast mir die falsche nummer gegeben",
+   "pause_before_s": 1.2,
+   "noise": null,
+   "t": "2026-12-04T19:09:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, das passiert. Ich bin Cassie, die Sprachassistentin der CSS Krankenversicherung. Ich habe keinen Zugriff auf Telefonnummern und bin nicht die falsche Nummer. Ich helfe Ihnen gerne mit Fragen zur Krankenversicherung. Was möchten Sie wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.71,
+   "t": "2026-12-04T19:10:06+00:00"
+  }
+ ]
+}

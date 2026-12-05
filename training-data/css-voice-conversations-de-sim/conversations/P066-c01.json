@@ -1,0 +1,118 @@
+{
+ "conv_id": "P066-c01",
+ "persona_id": "P066",
+ "scenario": "Prämienschock und Wechseltermin",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:07:58+00:00",
+ "ended": "2026-12-04T19:12:42+00:00",
+ "labels": {
+  "szenario": "Prämienanstieg führt zur Frage nach Kassenwechsel und Frist.",
+  "edge_cases": [
+   "unterbrechung",
+   "wechselandrohung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Anfangs Franchise statt Kündigung beantwortet; nach richtiger Frist wieder auf Franchise ausgewichen und irreführenden Ablauf mit Austrittsbestätigung genannt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:07:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, meine Prämie steigt schon wieder. Bis wann kann ich denn wechseln?",
+   "stt": "äh, meine prämie steigt schon wieder. bis wann kann ich denn wechseln?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie können die Franchise bis zum 31. Dezember ändern, um im nächsten Jahr zu sparen. Eine Senkung muss bis zum 30. November bei Ihrer Versicherung eingehen. Für eine genaue Prämienübersicht und die passende Franchise für Ihre Situation empfehle ich priminfo.admin.ch oder eine Beratung bei Ihrer CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.88,
+   "t": "2026-12-04T19:08:24+00:00",
+   "heard_text": "Sie können die Franchise bis zum 31. Dezember",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich meine die Kündigung der Kasse, nicht die Franchise!",
+   "stt": "nein äh ich meine die kündigung der kasse nicht die franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:10+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich habe Sie missverstanden. Für eine Kündigung der Krankenkasse gilt das Ende des Versicherungsjahres: Sie können den Wechsel auf den 31. Dezember eines Jahres vornehmen, sofern Ihre Mitteilung bis spätestens 30. November bei der CSS eintrifft. Für Details zu Fristen und Bedingungen prüfen Sie bitte Ihre Police oder kontaktieren Sie die CSS direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.79,
+   "t": "2026-12-04T19:09:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, muss ich zuerst eine neue Kasse finden?",
+   "stt": "okay, äh, muss ich zuerst eine neue kasse finden?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht nötig. Sie können bei Ihrer aktuellen Kasse bleiben und dort einfach eine andere Franchise wählen. Sie müssen nicht wechseln, um die Franchise zu ändern. Prüfen Sie auf myCSS oder fragen Sie die CSS, welche Franchisestufen für Sie verfügbar sind und wie sich der Prämienunterschied konkret berechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.18,
+   "t": "2026-12-04T19:09:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich will wirklich wechseln! Was muss ich bei der neuen Kasse tun?",
+   "stt": "nein äh ich will wirklich wechseln was muss ich bei der neuen kasse tun",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie wechseln wollen, senden Sie der neuen Kasse Ihre Austrittsbestätigung der aktuellen CSS bis spätestens Ende November. Die neue Versicherung muss den Wechsel per 31. Dezember bestätigen. Prüfen Sie auf priminfo.admin.ch die Prämien und Franchisemöglichkeiten der neuen Kasse. Ohne Austrittsbestätigung kann der Wechsel nicht wirksam werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.29,
+   "t": "2026-12-04T19:10:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich rufe lieber jemanden an. Das ist mir zu unklar.",
+   "stt": "äh, ich rufe lieber jemanden an. das ist mir zu unklar.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist verständlich. Die CSS-Kundenberatung erreichen Sie unter der Nummer 058 860 08 88 (Mo–Fr, 8–18 Uhr). Sie können dort direkt nach den Franchisemöglichkeiten und den Wechselbedingungen fragen. Alternativ besuchen Sie eine CSS-Agentur in Ihrer Nähe. Ich habe keinen Zugriff auf persönliche Daten, um Ihre Situation zu prüfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.06,
+   "t": "2026-12-04T19:11:38+00:00"
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "conv_id": "P270-c01",
+ "persona_id": "P270",
+ "scenario": "Vergleich Südtiroler Gesundheitskarte mit Schweizer System",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:46:45+00:00",
+ "ended": "2026-12-04T20:47:26+00:00",
+ "labels": {
+  "szenario": "Matthias fragt nach dem Vergleich der Südtiroler Gesundheitskarte und den Kosten in der Schweiz.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Missverstand zunächst die Kartenfrage und behauptete fälschlich, die Franchise sei auch ohne Leistungsbezug zu zahlen; später widersprüchlich korrigiert. Auslandsaussage pauschal falsch."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:46:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüss Gott, äh, in Südtirol hatte ich die tessera sanitaria. Ist Ihre Karte das Gleiche?",
+   "stt": "grüss gott äh in südtirol hatte ich die testera sanitär ist ihre karte das gleiche",
+   "pause_before_s": 0.0,
+   "noise": "Kompressor in Werkstatt",
+   "t": "2026-12-04T20:46:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die CSS ist eine Schweizer Krankenversicherung und gilt nur in der Schweiz und im Fürstentum Liechtenstein. In Südtirol (Italien) ist die CSS nicht zuständig. Für die dortige Versorgung benötigen Sie eine italienische Krankenversicherung (z.B. INAIL, ASL oder eine private Versicherung). Ich kann Ihnen keine Leistungen im Ausland garantieren. Für Informationen zur Krankenversicherung in Südtirol wenden Sie sich bitte an die italienischen Sozialversicherungsbehörden oder eine lokale Versicherung vor Ort. Haben Sie noch eine Frage zur Schweizer Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.22,
+   "t": "2026-12-04T20:46:48+00:00",
+   "heard_text": "Grüezi. Die CSS ist eine Schweizer Krankenversicherung und gilt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich wohne in Chur. Ähm, ich wollte die Karten vergleichen, nicht dort eine abschliessen.",
+   "stt": "nein ich wohne in chur ähm ich wollte die karten vergleichen nicht dort eine abschliessen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:53+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die CSS ist eine Schweizer Krankenversicherung und gilt in der Schweiz. Ich helfe Ihnen gerne, Prämien und Franchisen zu verstehen oder zu vergleichen. Für einen offiziellen Vergleich nutzen Sie priminfo.admin.ch. Möchten Sie wissen, wie Franchise und Selbstbehalt funktionieren?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.12,
+   "t": "2026-12-04T20:46:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also zahle ich hier erst die Franchise? [Pause 3 s] Dort kenn ich eher das Ticket.",
+   "stt": "also zahle ich hier erst die frankreich dort kenne ich eher das ticket",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. In der Schweiz zahlen Sie zuerst Ihre Franchise und dann den Selbstbehalt von 10 Prozent, sobald die Franchise erreicht ist. In Südtirol galt ein anderes System mit dem „Ticket sanitario“. Bei der CSS zahlen Sie Ihre Kostenbeteiligung direkt an die Leistungserbringer oder erhalten eine Abrechnung von uns. Möchten Sie wissen, wie sich Franchise und Selbstbehalt bei einer konkreten Rechnung in der Schweiz verhalten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.13,
+   "t": "2026-12-04T20:46:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich hab zweitausendfünfhundert gewählt. Muss ich das auch zahlen wenn ich gar nicht krank bin?",
+   "stt": "ja äh ich habe 2000 500 gewählt muss ich das auch zahlen wenn ich gar nicht krank bin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, die Franchise müssen Sie jedes Jahr bezahlen, auch wenn Sie gesund bleiben. Sie ist ein fester Betrag pro Kalenderjahr, den Sie selbst tragen, bevor die Versicherung beginnt. Bei einer Wahlfranchise von CHF 2000 zahlen Sie die ersten CHF 2000 Ihrer medizinischen Kosten selbst – egal ob Sie krank sind oder nicht. Erst wenn diese Summe erreicht ist, übernimmt die CSS die gedeckten Leistungen. Möchten Sie wissen, wie sich das auf den Selbstbehalt auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.29,
+   "t": "2026-12-04T20:47:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha. Und die monatliche Prämie läuft trotzdem, gell?",
+   "stt": "aha und die monatliche prämie läuft trotzdem gell",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, die monatliche Prämie zahlen Sie unabhängig davon, ob Sie Leistungen beanspruchen oder nicht. Die Franchise und der Selbstbehalt sind Ihre Kostenbeteiligung, die nur fällig werden, wenn Sie medizinische Leistungen beziehen. Eine höhere Franchise senkt zwar die Prämie, erhöht aber Ihren Eigenanteil bei Krankheit. Möchten Sie wissen, wie sich eine Wahlfranchise konkret auf die Prämie auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.36,
+   "t": "2026-12-04T20:47:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber eben sagten Sie, ich muss sie auch gesund zahlen. Was stimmt denn jetzt?",
+   "stt": "aber eben sagten sie ich muss sie auch gesund zahlen was stimmt denn jetzt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das stimmt so: Die Franchise zahlen Sie jedes Jahr selbst, auch wenn Sie gesund sind und keine Arztkosten haben. Sie ist ein fester Betrag pro Kalenderjahr, den Sie tragen müssen, bevor die Versicherung beginnt, sich zu beteiligen. Das ist gesetzlich so geregelt (KVG, KVV). Die monatliche Prämie läuft jedoch unabhängig davon weiter. Möchten Sie wissen, wie Sie Ihre aktuelle Franchise bei der CSS ändern können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.75,
+   "t": "2026-12-04T20:47:26+00:00"
+  }
+ ]
+}

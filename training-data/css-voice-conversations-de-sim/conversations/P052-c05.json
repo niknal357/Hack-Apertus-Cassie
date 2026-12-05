@@ -1,0 +1,114 @@
+{
+ "conv_id": "P052-c05",
+ "persona_id": "P052",
+ "scenario": "Verwechslung von Franchise und Prämie",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:09:21+00:00",
+ "ended": "2026-12-04T19:12:53+00:00",
+ "labels": {
+  "szenario": "Franchise mit Prämie verwechselt und Jahreshöchstbetrag geklärt",
+  "edge_cases": [
+   "begriffsverwechslung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Nennt 1000 zunächst irreführend maximalen Selbstbehalt statt gesamte Kostenbeteiligung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:09:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, meine Prämie ist dreihundert. Nein, äh, Franchise. Was heisst das?",
+   "stt": "also meine prämie ist dreihundert nein äh franchise was heisst das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise ist der Betrag, den Sie pro Kalenderjahr selbst für Ihre Gesundheitskosten bezahlen, bevor die Versicherung einspringt. Erst wenn Ihre Kosten im Jahr die Franchise übersteigen, übernimmt die CSS den Restanteil. Die ordentliche Franchise beträgt für Erwachsene CHF 300 pro Jahr. Je höher die Franchise, desto tiefer die Prämie, aber desto mehr tragen Sie selbst bei einer Behandlung. Haben Sie eine konkrete Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.52,
+   "t": "2026-12-04T19:09:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, also äh jedes Mal beim Arzt 300?",
+   "stt": "ah also äh jedes mal beim arzt 300",
+   "pause_before_s": 1.2,
+   "noise": null,
+   "t": "2026-12-04T19:09:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, nicht jedes Mal. Die Franchise gilt pro Kalenderjahr. Sie zahlen den Betrag nur einmal im Jahr selbst, bis er erreicht ist. Beispiel: Wenn Sie im Januar CHF 300 Arztkosten haben, haben Sie die Franchise für das ganze Jahr bereits bezahlt und die CSS übernimmt ab dann den Rest. Bei einer weiteren Behandlung im Dezember desselben Jahres zahlen Sie dann nur noch den 10 Prozent Selbstbehalt, bis dieser sein Jahresmaximum erreicht hat.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.53,
+   "t": "2026-12-04T19:10:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh, aber zehn Prozent kommt noch dazu?",
+   "stt": "ah äh aber zehn prozent kommt noch dazu",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Nach Erreichen der Franchise zahlen Sie zusätzlich einen Selbstbehalt von 10 Prozent auf die Kosten, die über der Franchise liegen. Dieser Selbstbehalt ist pro Jahr auf maximal CHF 700 begrenzt (für Erwachsene). Zusammen mit der Franchise ergibt das Ihre maximale Kostenbeteiligung pro Jahr. Erst wenn diese Summe erreicht ist, übernimmt die CSS die gedeckten Kosten der Grundversicherung für den Rest des Jahres vollständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.77,
+   "t": "2026-12-04T19:10:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, 700 maximal, plus die 300?",
+   "stt": "also äh 700 maximal plus die 300",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Zusammen ergibt das CHF 1'000. Das ist Ihr maximaler Selbstbehalt pro Kalenderjahr bei der ordentlichen Franchise von CHF 300 (Erwachsene). Sobald Sie Franchise (CHF 300) und den maximalen Selbstbehalt (CHF 700) erreicht haben, übernimmt die CSS für den Rest des Jahres alle Kosten für Leistungen der Grundversicherung. Die Franchise beginnt jedes Jahr am 1. Januar wieder bei null.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.68,
+   "t": "2026-12-04T19:11:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Sie sagen tausend Selbstbehalt, aber ist 300 nicht Franchise?",
+   "stt": "ähm sie sagen tausend selbstbehalt aber ist 300 nicht franchise",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig, die CHF 300 sind die Franchise. Die CHF 700 sind der Selbstbehalt. Zusammen sind es CHF 1'000, die Sie maximal pro Kalenderjahr selbst tragen müssen, bevor die CSS alles übernimmt. Die Franchise wird zuerst fällig, erst danach kommt der Selbstbehalt zur Anwendung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.39,
+   "t": "2026-12-04T19:12:05+00:00"
+  }
+ ]
+}

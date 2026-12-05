@@ -1,0 +1,173 @@
+{
+ "conv_id": "P095-c12",
+ "persona_id": "P095",
+ "scenario": "Unsicherheit über Unfallversicherung bei Teilzeitlehre und Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:25:41+00:00",
+ "ended": "2026-12-04T19:27:31+00:00",
+ "labels": {
+  "szenario": "Samira fragt nach der Versicherung von Arztkosten nach einem hypothetischen Freizeitunfall während der Lehre.",
+  "edge_cases": [
+   "stille",
+   "unterbrechung",
+   "pause",
+   "stt_zahlenfehler",
+   "nebengeraeusche"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Cassie gibt widersprüchliche und falsche Aussagen zur Unfalldeckung: pauschal Suva für Lernende, keine Deckung von Freizeitunfällen über Arbeitgeber oder Grundversicherung und Verweis auf Haftpflicht. STT machte aus vierzig Stunden vierzehn."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:25:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn ich beim Velofahren stürze, zählt das zu meiner Franchise?",
+   "stt": "äh wenn ich beim velofahren stürze zählt das zu meiner frankreich",
+   "pause_before_s": 4.0,
+   "noise": "Strassenverkehr bei offenem WG-Fenster",
+   "t": "2026-12-04T19:25:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Franchise und der Selbstbehalt gelten nur für medizinische Leistungen der obligatorischen Grundversicherung. Ein Velosturz ist ein Unfall, der in der Regel über die Unfallversicherung (UVG) läuft, falls du eine hast, oder über die private Haftpflicht. Die Krankenkasse beteiligt sich nicht an den Kosten für Unfallfolgen, es sei denn, es entstehen medizinische Behandlungen, die unter die Grundversicherung fallen (z. B. Arztbesuch nach dem Sturz). Für die obligatorische Krankenversicherung zählen Unfälle nicht zur Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.14,
+   "t": "2026-12-04T19:25:56+00:00",
+   "heard_text": "Nein. Die Franchise und der Selbstbehalt gelten nur für medizinische Leistungen der obligatorischen Grundversicherung. Ein Velosturz ist ein Unfall, der in der Regel über",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich meine schon die Arztkosten danach. [Pause 3 s] Nicht das kaputte Velo.",
+   "stt": "äh ich meine schon die art kosten danach nicht das kaputte velo",
+   "pause_before_s": 5.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:05+00:00",
+   "interrupted_cassie_after_words": 24
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Die Kosten für die Reparatur des Velos oder den Ersatz des Velos werden von der Grundversicherung nicht übernommen. Dafür musst du selbst aufkommen. Die Franchise und der Selbstbehalt kommen nur zum Tragen, wenn du wegen des Sturzes medizinische Leistungen der Grundversicherung in Anspruch nimmst, zum Beispiel für eine Behandlung beim Arzt oder im Spital.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.59,
+   "t": "2026-12-04T19:26:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber ähm, ich bin ja in der Lehre. Zahlt nicht vielleicht mein Arbeitgeber die Unfallversicherung?",
+   "stt": "aber äh ich bin ja in der lehre zahlt nicht mein arbeitgeber die unfall versicherung",
+   "pause_before_s": 4.0,
+   "noise": "Geschirr und Stimmen im Hintergrund",
+   "t": "2026-12-04T19:26:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du in der Lehre bist, bist du obligatorisch bei der Suva unfallversichert. Die Suva übernimmt die Kosten für Unfallbehandlungen, Heilbehandlungen und allenfalls eine Unfalltaggeldentschädigung, wenn der Unfall während der Arbeit oder auf dem Arbeitsweg passiert ist. Die Franchise und der Selbstbehalt der Krankenversicherung (Grundversicherung) spielen hier keine Rolle. Für die Suva gelten andere Regeln und Fristen. Hast du nach dem Sturz medizinische Hilfe benötigt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.82,
+   "t": "2026-12-04T19:26:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, es ist nichts passiert. Ich wollte nur wissen, was bei einem Sturz am Sonntag wäre.",
+   "stt": "nein äh es ist nichts passiert ich wollte nur wissen was bei einem sturz am sonntag wäre",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn nichts passiert ist, fällt auch keine Kostenbeteiligung der Krankenversicherung an. Franchise und Selbstbehalt kommen nur zum Tragen, wenn du wegen des Sturzes tatsächlich medizinische Leistungen der Grundversicherung in Anspruch nimmst (zum Beispiel Arzt, Spital, Medikamente). Für die Suva als Unfallversicherung gilt: Wenn du auf dem Arbeitsweg oder während der Arbeit stürzt, ist die Suva zuständig. Ansonsten übernimmt die Grundversicherung die Kosten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.56,
+   "t": "2026-12-04T19:26:41+00:00",
+   "heard_text": "Wenn nichts passiert ist, fällt auch keine Kostenbeteiligung der Krankenversicherung an. Franchise und Selbstbehalt kommen nur zum Tragen, wenn du wegen des",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, auch wenn ich vierzig Stunden arbeite? Ich dachte, Freizeitunfälle seien dann versichert.",
+   "stt": "äh auch wenn ich 14 stunden arbeite ich dachte freizeit unfälle seien dann versichert",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:46+00:00",
+   "interrupted_cassie_after_words": 22
+  },
+  {
+   "role": "cassie",
+   "text": "Freizeitunfälle sind bei der obligatorischen Grundversicherung nicht versichert. Die Grundversicherung deckt nur Krankheit und Unfall, der sich während der Arbeit oder auf dem Arbeitsweg ereignet. Für Unfälle in der Freizeit musst du eine private Unfallversicherung abschliessen oder auf die Unfallversicherung deines Arbeitgebers achten. Falls du in der Lehre bist, bist du bei der Suva versichert – aber nur für Unfälle, die im Zusammenhang mit der Arbeit oder dem Arbeitsweg stehen. Für alles andere in der Freizeit gilt die private Lösung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.25,
+   "t": "2026-12-04T19:26:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Unfallversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.88,
+   "t": "2026-12-04T19:26:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja ähm. Ich frage lieber bei meinem Lehrbetrieb nach, welche Deckung ich habe.",
+   "stt": "ja äh ich frage lieber bei meinem lehr betrieb nach welche decke ich habe",
+   "pause_before_s": 5.0,
+   "noise": null,
+   "t": "2026-12-04T19:27:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein sehr guter Schritt. Dein Lehrbetrieb weiss genau, welche Versicherungen für dich als Lernende oder Lernender gelten, ob du bei der Suva unfallversichert bist und welche Leistungen im Schadenfall abgedeckt sind. Ich habe keinen Zugriff auf persönliche Daten oder Verträge. Frag am besten direkt bei deiner Ausbildungsleitung oder in der Personalabteilung nach. Sie können dir deine Police zeigen oder erklären, was bei einem Unfall in der Freizeit gilt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.85,
+   "t": "2026-12-04T19:27:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gut. Danke, auf Wiederhören.",
+   "stt": "äh gut danke auf wiederhören",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:27:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag! Ich wünsche Ihnen alles Gute und einen sicheren Arbeitsweg. Wenn Sie später noch Fragen zur Krankenversicherung, Prämien oder Franchise haben, bin ich gerne für Sie da. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.72,
+   "t": "2026-12-04T19:27:24+00:00"
+  }
+ ]
+}

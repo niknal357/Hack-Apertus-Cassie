@@ -1,0 +1,215 @@
+{
+ "conv_id": "P089-c22",
+ "persona_id": "P089",
+ "scenario": "Patrick fragt aus dem lauten Büro zur Kostenübernahme einer ärztlich verordneten Psychotherapie.",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:57:55+00:00",
+ "ended": "2026-12-04T22:59:23+00:00",
+ "labels": {
+  "szenario": "Patrick fragt unter Zeitdruck nach psychologischer Psychotherapie und deren Kostenübernahme.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "wiederholung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Ignoriert wiederholt die Frage nach der Sitzungszahl; behauptet irreführend eine Spitallistenpflicht und widerspricht sich bei nicht gedeckten Leistungen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:57:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Psychotherapie auf Anordnung, zählt das zur Franchise? Schnell, das Meeting läuft.",
+   "stt": "äh psychot herapie auf anordnung zählt das zur fran schiese schnell das meeting läuft",
+   "pause_before_s": 0.0,
+   "noise": "Videokonferenz im Büro",
+   "t": "2026-12-04T22:57:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Psychotherapie auf ärztliche Anordnung handelt es sich um eine medizinische Leistung der Grundversicherung. Diese unterliegt der Franchise und dem Selbstbehalt, sofern die Franchise im laufenden Jahr noch nicht erreicht ist. Der Spitalbeitrag fällt hier nicht an.\n\nFalls Sie wissen möchten, wie sich die Kostenbeteiligung genau berechnet, nennen Sie mir bitte den Betrag der Rechnung und Ihre gewählte Franchise. Ich kann Ihnen dann die Aufteilung zeigen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.29,
+   "t": "2026-12-04T22:58:03+00:00",
+   "heard_text": "Bei einer Psychotherapie auf ärztliche Anordnung handelt es sich um",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, Selbstbehalt auch nach der Franchise, oder? Und wie viele Sitzungen?",
+   "stt": "moment äh selbst behalten auch nach der fran schiese oder und wie viele setzungen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:58:07+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Nach der Franchise zahlst du 10 Prozent Selbstbehalt, bis du maximal CHF 700 pro Jahr erreicht hast. Für Kinder sind es maximal CHF 350 pro Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.76,
+   "t": "2026-12-04T22:58:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, aber äh Anzahl Sitzungen? Braucht jede eine neue Anordnung?",
+   "stt": "ja aber äh anzahl setzungen braucht jede eine neue an ordnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:58:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der Selbstbehalt ist ein Betrag pro Kalenderjahr, nicht pro Behandlung. Sobald du die Jahreslimite erreicht hast, zahlst du für den Rest des Jahres keinen Selbstbehalt mehr – egal wie viele weitere Behandlungen du hast.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.39,
+   "t": "2026-12-04T22:58:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein! Äh ich rede von der Anordnung, wie lange gilt die?",
+   "stt": "nein äh ich rede von der an ordnung wie lange gilt die",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:58:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die ärztliche Anordnung gilt für die gesamte Dauer der Behandlung, wie von der Fachperson festgelegt. Der Selbstbehalt hingegen wird pro Kalenderjahr berechnet: Sobald du die Jahreslimite von CHF 700 (Erwachsene) bzw. CHF 350 (Kinder) erreicht hast, zahlst du für den Rest des Jahres keinen Selbstbehalt mehr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.72,
+   "t": "2026-12-04T22:58:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, also einfach unbegrenzt? Das klingt äh komisch.",
+   "stt": "hm also einfach umbegrenzt das klingt äh komisch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:58:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist kein Fehler, sondern ein bewusster Schutz: Du trägst die Kosten nur bis zu einem bestimmten Betrag selbst, danach übernimmt die Grundversicherung alles. So wird verhindert, dass jemand bei schweren oder langwierigen Erkrankungen finanziell ruiniert wird. Die Obergrenze gilt pro Kalenderjahr und beginnt am 1. Januar wieder bei null.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.12,
+   "t": "2026-12-04T22:58:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Kürzer! Ich meine die Anzahl Therapiesitzungen, nicht den Selbstbehalt.",
+   "stt": "kürzer ich meine die anzahl therapie setzungen nicht den selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:58:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der Selbstbehalt ist ein Jahresbetrag, nicht pro Sitzung. Sobald du im Kalenderjahr CHF 700 (Erwachsene) bzw. CHF 350 (Kinder) erreicht hast, zahlst du für den Rest des Jahres keinen Selbstbehalt mehr – egal wie viele weitere Sitzungen stattfinden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.87,
+   "t": "2026-12-04T22:58:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach egal. Äh, muss die Therapeutin anerkannt sein für die Grundversicherung?",
+   "stt": "ach egal äh muss die therapeutin an erkannt sein für die grund versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:58:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Damit die Kosten von einer Psychotherapie von der Grundversicherung übernommen werden, muss die Therapeutin oder der Therapeut über eine kantonale Bewilligung zur selbstständigen Berufsausübung verfügen und auf der Spitalliste des Kantons stehen oder eine entsprechende Zulassung haben. Ohne diese Anerkennung werden die Kosten nicht von der Grundversicherung gedeckt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.03,
+   "t": "2026-12-04T22:58:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Spitalliste? Äh, sie arbeitet doch in einer Praxis.",
+   "stt": "spital liste äh sie arbeitet doch in einer praxis",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:58:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Therapeutin in einer privaten Praxis arbeitet, aber nicht auf der Spitalliste des Kantons steht und keine kantonale Bewilligung zur selbstständigen Berufsausübung hat, werden die Kosten für die Psychotherapie in der Regel nicht von der obligatorischen Grundversicherung übernommen. Die Kostenbeteiligung (Franchise und Selbstbehalt) würde dann trotzdem gelten, wenn die Behandlung medizinisch notwendig ist, aber die Versicherung muss nicht zahlen.\n\nPrüfe bitte in deiner Police, ob Psychotherapie explizit gedeckt ist, oder frage direkt bei deiner CSS-Agentur oder im Kundenportal myCSS nach, um Missverständnisse zu vermeiden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.06,
+   "t": "2026-12-04T22:58:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh wenn die Kasse nicht zahlt, wieso dann Franchise?",
+   "stt": "moment äh wenn die kasse nicht zahlt wieso dann fran schiese",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:58:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Krankenkasse eine Leistung nicht übernimmt, weil die Therapeutin nicht anerkannt ist, dann entfällt die Kostenbeteiligung (Franchise und Selbstbehalt) für diese Behandlung nicht automatisch. Du musst die Rechnung trotzdem selbst bezahlen – die Franchise und der Selbstbehalt werden aber nur dann fällig, wenn die Versicherung die Kosten grundsätzlich übernehmen müsste, dies aber ablehnt.\n\nKurz gesagt: Die Franchise und der Selbstbehalt gelten nur für Leistungen, die von der Grundversicherung gedeckt sind. Wenn die Kasse nicht zahlt, weil die Therapeutin nicht anerkannt ist, musst du die gesamte Rechnung selbst tragen – Franchise und Selbstbehalt werden nicht angerechnet, da die Versicherung gar nichts übernimmt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.55,
+   "t": "2026-12-04T22:59:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, widersprüchlich. Wo prüfe ich die Zulassung, bevor ich buche?",
+   "stt": "äh wider sprüchlich wo prüfe ich die zu lassung bevor ich buche",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:59:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Prüfe die Zulassung direkt bei der Therapeutin oder dem Leistungserbringer und bei deiner Krankenkasse. Du kannst:\n\n• die Therapeutin fragen, ob sie über eine kantonale Bewilligung zur selbstständigen Berufsausübung verfügt und auf der Spitalliste des Kantons steht;\n• deine CSS-Police oder das Kundenportal myCSS konsultieren (Leistungen → Psychotherapie);\n• bei deiner CSS-Agentur oder dem Kundendienst anrufen und den Namen der Therapeutin nennen – sie können dir bestätigen, ob die Kosten übernommen werden.\n\nNur wenn die Therapeutin anerkannt ist, gilt die Franchise und der Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.29,
+   "t": "2026-12-04T22:59:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich frage direkt nach. Meeting beginnt, tschüss.",
+   "stt": "gut äh ich frage direkt nach meeting beginnt tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:59:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss, gute Vorbereitung für das Meeting!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.57,
+   "t": "2026-12-04T22:59:17+00:00"
+  }
+ ]
+}

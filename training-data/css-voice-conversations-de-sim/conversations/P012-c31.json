@@ -1,0 +1,229 @@
+{
+ "conv_id": "P012-c31",
+ "persona_id": "P012",
+ "scenario": "Spitex für krankes Kind und Abrechnung nach Verordnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:17:26+00:00",
+ "ended": "2026-12-04T23:19:27+00:00",
+ "labels": {
+  "szenario": "Adrian fragt nach Kinder-Spitex, Haushaltshilfe und Abrechnung zu Hause.",
+  "edge_cases": [
+   "stt_fehler",
+   "kinderlaerm",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt zunächst Kinder-Spitex mit Arztbesuch; behauptet pauschal keine Kostengutsprache nötig und stellt Aussagen zu Pflegebedarf und Zusatzversicherungsabschluss zu sicher dar; fragt wiederholt nach nicht vorhandener Rechnung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:17:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, die Kinderärztin erwähnt Kinder-Spitex zu Hause, zahlt das die Grundversicherung?",
+   "stt": "äh die kinder ärztin erwähnt kinder spitze zu hause zahlt das die grund versicherung",
+   "pause_before_s": 0.0,
+   "noise": "Baby weint",
+   "t": "2026-12-04T23:17:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Leistungen bei der Kinderärztin zu Hause gilt in der Grundversicherung: Wenn es sich um eine ärztliche Behandlung handelt, die medizinisch notwendig ist, übernimmt die Grundversicherung die Kosten nach Abzug von Franchise und Selbstbehalt. Es spielt keine Rolle, ob die Behandlung in der Praxis oder zu Hause stattfindet.\n\nDie Franchise und der Selbstbehalt werden wie gewohnt berechnet. Ein Spitalbeitrag fällt bei Hausbesuchen nicht an. Für Mutterschaftsleistungen ab der 13. Schwangerschaftswoche bis acht Wochen nach der Geburt zahlst du für die medizinischen Leistungen zudem keine Franchise und keinen Selbstbehalt.\n\nHaben Sie eine konkrete Rechnung, bei der Sie unsicher sind, wie viel Sie selbst bezahlen müssen? Dann nennen Sie mir bitte den Rechnungsbetrag und Ihre gewählte Franchise, dann rechne ich es für Sie durch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.42,
+   "t": "2026-12-04T23:17:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, nicht die Ärztin kommt, sondern eine Pflegefachperson. Braucht die eine Verordnung?",
+   "stt": "nein äh nicht die ärztin kommt sondern eine pflege fach person braucht die eine verordnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:17:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Leistungen einer Pflegefachperson zu Hause gilt: Die Grundversicherung übernimmt die Kosten für medizinisch notwendige Pflege, die ärztlich verordnet ist und von einer Pflegefachperson durchgeführt wird. Dies umfasst zum Beispiel Wundversorgung, Injektionen oder die Überwachung von Geräten.\n\nDie Kostenbeteiligung (Franchise und Selbstbehalt) wird wie bei Arztbesuchen berechnet: Zuerst wird die Franchise abgezogen, dann zahlst du 10 Prozent Selbstbehalt auf den Restbetrag. Ein Spitalbeitrag fällt bei Hausbesuchen nicht an.\n\nMutterschaftsleistungen sind davon ausgenommen und sind ab der 13. Schwangerschaftswoche bis acht Wochen nach der Geburt frei von Franchise und Selbstbehalt.\n\nHaben Sie eine Rechnung oder eine Verordnung, bei der Sie wissen möchten, wie viel Sie selbst bezahlen müssen? Dann nennen Sie mir bitte den Rechnungsbetrag und Ihre gewählte Franchise, dann berechne ich es für Sie.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.97,
+   "t": "2026-12-04T23:17:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Tochter hat vermutlich null Franchise, gilt dann der Selbstbehalt sofort?",
+   "stt": "ähm meine tochter hat vermutlich null fran schiese gilt dann der selbst behalten sofort",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft",
+   "t": "2026-12-04T23:17:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, wenn Ihre Tochter unter 18 Jahre alt ist, beträgt die ordentliche Franchise CHF 0. Das bedeutet: Es wird nichts an die Franchise angerechnet.\n\nDer Selbstbehalt von 10 Prozent gilt aber trotzdem, sobald die Franchise erreicht ist – oder sofort, wenn keine Franchise anfällt. Da die Franchise bei CHF 0 liegt, zahlst du bei jeder medizinischen Leistung direkt den Selbstbehalt von 10 Prozent auf die Kosten, die über der Franchise liegen.\n\nDer maximale Selbstbehalt pro Jahr beträgt für Kinder CHF 350. Sobald dieser Betrag erreicht ist, übernimmt die Versicherung die restlichen Kosten der Grundversicherung für den Rest des Jahres vollständig.\n\nHaben Sie eine konkrete Rechnung oder einen Betrag, bei dem ich die Kostenbeteiligung für Ihre Tochter berechnen soll?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.69,
+   "t": "2026-12-04T23:17:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, es gibt noch keine Rechnung. Wer stellt fest, wie viele Stunden Pflege nötig sind?",
+   "stt": "äh es gibt noch keine richtung wer stellt fest wie viele stunden pflege nötig sind",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:18:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die ärztliche Verordnung legt fest, welche Pflegeleistungen medizinisch notwendig sind und wie oft oder wie lange diese erbracht werden müssen. Ohne eine gültige ärztliche Anordnung übernimmt die Grundversicherung keine Kosten für Pflegeleistungen durch eine Pflegefachperson.\n\nDie genaue Stundenzahl und die Art der Leistungen werden also durch die behandelnde Ärztin oder den behandelnden Arzt festgelegt und in der Verordnung dokumentiert. Die Krankenversicherung prüft in der Regel nur, ob die Verordnung vorhanden ist und ob die Leistung medizinisch indiziert war, nicht aber die Stundenzahl selbst.\n\nHaben Sie eine Verordnung oder eine Leistungsabrechnung, bei der Sie unsicher sind, ob die Kostenbeteiligung korrekt berechnet wurde? Dann nennen Sie mir bitte den Rechnungsbetrag und die gewählte Franchise, dann rechne ich es für Sie durch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.89,
+   "t": "2026-12-04T23:18:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:18:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da und höre zu. Haben Sie noch Fragen zur Kostenbeteiligung, zu Franchise oder Selbstbehalt, oder möchten Sie eine Rechnung durchrechnen lassen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.0,
+   "t": "2026-12-04T23:18:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, der Kleine hat Wasser verschüttet. Zahlt die Kasse auch Hilfe beim Putzen?",
+   "stt": "ja äh der kleine hat wasser verschüttet zahlt die kasse auch hilfe beim putzen",
+   "pause_before_s": 0.0,
+   "noise": "Geschirr klappert",
+   "t": "2026-12-04T23:18:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Grundversicherung übernimmt nur medizinisch notwendige Leistungen. Hilfe beim Putzen nach einem Missgeschick gehört nicht dazu.\n\nDie Versicherung zahlt nur für Leistungen, die zur Behandlung einer Krankheit, zur Verhütung von Krankheiten oder zur Rehabilitation dienen und von einer medizinisch ausgebildeten Fachperson erbracht werden. Reinigungskosten sind keine medizinische Leistung.\n\nFür solche Situationen benötigen Sie keine ärztliche Verordnung und keine Kostenbeteiligung der Grundversicherung.\n\nHaben Sie Fragen zu einer medizinischen Leistung oder zur Franchise bei einer echten Behandlung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.64,
+   "t": "2026-12-04T23:18:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich meinte Haushaltshilfe, äh, während die Kleine gepflegt wird. Geht das über eine Zusatzversicherung?",
+   "stt": "ich meinte haushalts hilfe äh während die kleine gepflegt wird geht das über eine zusatz versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:18:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist richtig. Die Grundversicherung zahlt keine Hilfe im Haushalt.\n\nWenn Sie Unterstützung beim Putzen oder bei anderen Haushaltsaufgaben wünschen, während Sie Ihre Tochter pflegen, benötigen Sie eine Zusatzversicherung. Diese wird privat abgeschlossen und ist nicht Teil der obligatorischen Krankenversicherung.\n\nDie CSS bietet verschiedene Zusatzversicherungen an, zum Beispiel für Haushaltshilfe oder Pflege zu Hause. Die Leistungen, Prämien und Bedingungen unterscheiden sich je nach Produkt.\n\nMöchten Sie wissen, welche Zusatzversicherungen die CSS konkret anbietet, oder möchten Sie eine Beratung für Ihr persönliches Risiko? Ich kann Ihnen die allgemeinen Infos geben oder Sie an die persönliche Beratung der CSS verweisen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.63,
+   "t": "2026-12-04T23:18:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss die Zusatzversicherung schon bestehen, bevor das Kind krank wird?",
+   "stt": "äh muss die zusatz versicherung schon bestehen bevor das kind krank wird",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:18:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Für eine Zusatzversicherung bei der CSS gilt in der Regel: Sie können sie jederzeit abschliessen.\n\nEs gibt keine Vorschrift, dass Sie die Zusatzversicherung bereits vor einer Krankheit oder einem Ereignis abgeschlossen haben müssen. Sie können sie auch während einer bestehenden Situation abschliessen, um Leistungen für die Zukunft zu erhalten.\n\nAllerdings sind Krankheiten, die bereits vor Vertragsabschluss bestanden oder deren Symptome bereits sichtbar waren (Vorerkrankungen), oft ausgeschlossen oder es gelten Wartefristen. Das heisst: Wenn Sie eine Zusatzversicherung für Haushaltshilfe abschliessen, nachdem Sie bereits Hilfe benötigen, wird diese Hilfe für die aktuelle Situation möglicherweise nicht übernommen.\n\nFür eine aktuelle Situation benötigen Sie in jedem Fall eine private Lösung oder Unterstützung durch die Spitex (falls medizinisch indiziert und verordnet).\n\nMöchten Sie wissen, welche Zusatzversicherungen der CSS aktuell angeboten werden, oder möchten Sie eine Beratung für eine konkrete Situation?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.3,
+   "t": "2026-12-04T23:18:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also vielleicht ausgeschlossen, verstanden. Äh, wie erkenne ich auf der Police, ob wir sowas haben?",
+   "stt": "also vielleicht ausgeschlossen verstanden äh wie erkenne ich auf der polizei ob wir sowas haben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:18:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Ihrer Versicherungspolice erkennen Sie Zusatzversicherungen meistens an separaten Spalten oder Abschnitten. Suchen Sie nach folgenden Begriffen:\n\n- Zusatzversicherung\n- Haushaltshilfe\n- Spitex zu Hause\n- Pflegeversicherung\n- Assistance\n\nDie CSS listet in der Police genau auf, welche Zusatzversicherungen Sie abgeschlossen haben, mit dem jeweiligen Versicherungsbeginn und den Leistungen. Wenn Sie unsicher sind, lohnt sich ein Blick ins Kundenportal myCSS oder ein Anruf bei der CSS-Kundenberatung.\n\nIch habe keinen Zugriff auf Ihre persönlichen Daten oder die Police. Möchten Sie wissen, welche Zusatzversicherungen die CSS generell anbietet, oder möchten Sie eine Beratung für den Abschluss einer neuen Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.1,
+   "t": "2026-12-04T23:18:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich suche erst. Muss ich bei der Kinder-Spitex vorher eine Kostengutsprache verlangen?",
+   "stt": "nein äh ich suche erst muss ich bei der kinder spitze vorher eine kosten gut sprache verlangen",
+   "pause_before_s": 0.0,
+   "noise": "Baby schreit",
+   "t": "2026-12-04T23:18:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Grundversicherung der Krankenkasse ist das nicht nötig.\n\nWenn Sie Leistungen der Grundversicherung beanspruchen (zum Beispiel bei der Kinderärztin oder bei einer Pflegefachperson), müssen Sie keine vorgängige „Kostengutsprache\" einholen. Sie gehen zur Leistungserbringung, die Fachperson stellt die Rechnung aus (oder die Versicherung erhält sie direkt), und Sie bezahlen zunächst Franchise und Selbstbehalt, wie es vereinbart ist.\n\nEine Kostengutsprache ist nur bei sehr teuren, komplexen oder aussergewöhnlichen Eingriffen nötig und wird dann vom Arzt oder der Klinik bei der Versicherung beantragt, nicht von Ihnen als Patientin oder Patient.\n\nHaben Sie eine konkrete Rechnung oder eine Situation, bei der Sie wissen möchten, wie viel Sie selbst bezahlen müssen? Dann nennen Sie mir den Rechnungsbetrag und Ihre Franchise, dann rechne ich es für Sie durch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.3,
+   "t": "2026-12-04T23:18:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, auch wenn die Pflege nachts kommt? Ich möchte keine Überraschung auf der Abrechnung.",
+   "stt": "äh auch wenn die pflege nachts kommt ich möchte keine überraschung auf der ab rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Nachts erbrachte Pflegeleistungen werden auf der Leistungsabrechnung genau aufgeführt.\n\nDie Rechnung zeigt Ihnen den Gesamtbetrag der Leistung, den Anteil, der an Ihre Franchise angerechnet wird, den Selbstbehalt von 10 Prozent auf den Restbetrag und allfällige Spitalbeiträge.\n\nDa Sie keine Überraschungen wollen: Sobald Sie die Leistungsabrechnung erhalten, können Sie genau nachrechnen oder uns eine Kopie zeigen. Wir prüfen dann gerne, ob Franchise und Selbstbehalt korrekt abgezogen wurden.\n\nHaben Sie bereits eine Rechnung im Sinn, bei der Sie unsicher sind? Dann nennen Sie mir bitte den Rechnungsbetrag und Ihre gewählte Franchise, dann rechne ich es für Sie durch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.36,
+   "t": "2026-12-04T23:19:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Noch keine Rechnung, wie gesagt. Äh, ich frage lieber die CSS und die Pflegeorganisation vorab. Danke.",
+   "stt": "noch keine richtung wie gesagt äh ich frage lieber die ces es und die pflege organisation vorab danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gut so. Das ist der sicherste Weg.\n\nWenn Sie sich zuerst bei der CSS und der Pflegeorganisation erkundigen, erhalten Sie eine verbindliche Auskunft zu Kosten, Leistungen und Abrechnungsmodalitäten – und keine Überraschungen auf der Rechnung.\n\nIch bin hier, falls Sie später eine konkrete Rechnung haben und wissen möchten, wie viel Franchise, Selbstbehalt oder Spitalbeitrag anfallen. Dann nennen Sie mir bitte den Rechnungsbetrag und Ihre gewählte Franchise, dann rechne ich es für Sie durch.\n\nHaben Sie noch andere Fragen zur Grundversicherung, zum Beispiel zu Franchise, Selbstbehalt oder Mutterschaft?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.39,
+   "t": "2026-12-04T23:19:20+00:00"
+  }
+ ]
+}

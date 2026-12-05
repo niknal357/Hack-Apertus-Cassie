@@ -1,0 +1,152 @@
+{
+ "conv_id": "P103-c03",
+ "persona_id": "P103",
+ "scenario": "Prämie bei unregelmässigem Einkommen bezahlen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:48:33+00:00",
+ "ended": "2026-12-04T19:49:48+00:00",
+ "labels": {
+  "szenario": "Anna fragt wegen schwankender Einkünfte nach Raten und Prämienverbilligung.",
+  "edge_cases": [
+   "absurd",
+   "stt_fehler",
+   "unterbrechung",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Schliesst Raten zunächst pauschal aus, verweist dann auf individuelle Zahlungsmodalitäten; nennt für Prämienverbilligung möglicherweise die falsche zuständige Stelle."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:48:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, der Käseverkauf kommt erst später. Kann ich die Prämie in Raten zahlen?",
+   "stt": "grüezi äh der käseverkauf kommt erst später kann ich die premiere in raten zahlen",
+   "pause_before_s": 0.0,
+   "noise": "Traktor",
+   "t": "2026-12-04T19:48:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Prämien der Krankenversicherung sind monatlich fällig und können nicht in Raten aufgeteilt werden. Sie müssen jeweils bis zum Fälligkeitstermin bezahlt sein. Bei Zahlungsschwierigkeiten wenden Sie sich bitte frühzeitig an den Kundendienst der CSS oder prüfen Sie auf myCSS Ihre Zahlungsoptionen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.66,
+   "t": "2026-12-04T19:48:35+00:00",
+   "heard_text": "Grüezi. Die Prämien der Krankenversicherung sind monatlich fällig",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, kann der Kundendienst eine Ausnahme abmachen? [Pause 3 s] Ich will ja bezahlen.",
+   "stt": "aber äh kann der kundendienst eine ausnahme abmachen ich will ja bezahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:44+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann keine Ausnahmen vereinbaren. Der Kundendienst der CSS entscheidet über Zahlungsmodalitäten. Bitte wenden Sie sich direkt an die CSS unter der Nummer 058 800 00 00 oder im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.29,
+   "t": "2026-12-04T19:48:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also zuerst unmöglich, jetzt entscheidet der Kundendienst? Ähm, das ist ja wie eine Kuh auf dem Telefon.",
+   "stt": "also zuerst unmöglich jetzt entscheidet der kundendienst ähm das ist ja wie eine kuh auf dem telefon",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich verstehe, dass das frustriert. Ich kann keine Ausnahmen anbieten. Für eine individuelle Lösung wenden Sie sich bitte direkt an den Kundendienst der CSS unter 058 800 00 00 oder via myCSS. Ich helfe Ihnen gerne mit allgemeinen Infos zur Versicherung weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.86,
+   "t": "2026-12-04T19:49:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Lassen Sie mich wissen, wie ich Ihnen weiterhelfen kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.44,
+   "t": "2026-12-04T19:49:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, die Verbindung war weg. Ähm, was passiert, wenn ich erst nach Fälligkeit zahle?",
+   "stt": "ja die verbindung war weg ähm was passiert wenn ich erst nach fälligkeit zahle",
+   "pause_before_s": 0.0,
+   "noise": "Traktor",
+   "t": "2026-12-04T19:49:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei verspäteter Zahlung können Mahngebühren und Verzugszinsen anfallen. Zudem riskieren Sie eine Betreibung und im Extremfall eine Leistungssperre durch die Versicherung. Bitte zahlen Sie Ihre Prämien fristgerecht. Für eine persönliche Lösung wenden Sie sich direkt an den Kundendienst der CSS unter 058 800 00 00 oder via myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.03,
+   "t": "2026-12-04T19:49:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm. Gibt es eine Prämienverbilligung für uns im Kanton Graubünden?",
+   "stt": "hm gibt es eine prämienverbilligung für uns im kanton graubünden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, im Kanton Graubünden gibt es eine Prämienverbilligung für Personen mit niedrigem Einkommen. Die Höhe hängt von Ihrem steuerbaren Einkommen, Ihrem Vermögen und Ihrer Haushaltsgrösse ab. Die Anmeldung erfolgt über die Steuerverwaltung Ihres Wohnsitzes. Für Details und den Antrag wenden Sie sich bitte direkt an die Steuerverwaltung Graubünden oder informieren Sie sich auf der Website des Kantons. Ich habe keinen Zugriff auf Ihre persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.94,
+   "t": "2026-12-04T19:49:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke, äh, ich werde dort und bei der CSS anrufen. Adieu.",
+   "stt": "danke äh ich werde dort und bei der css anrufen adieu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich wünsche Ihnen viel Erfolg beim Anruf und eine gute Lösung. Falls Sie später noch Fragen zur Krankenversicherung haben, bin ich gerne für allgemeine Auskünfte da. Adieu.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.6,
+   "t": "2026-12-04T19:49:40+00:00"
+  }
+ ]
+}

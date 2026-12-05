@@ -1,0 +1,212 @@
+{
+ "conv_id": "P061-c26",
+ "persona_id": "P061",
+ "scenario": "Zweitmeinung vor Krebsoperation und Kostenübernahme",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:36:25+00:00",
+ "ended": "2026-12-04T22:37:54+00:00",
+ "labels": {
+  "szenario": "Marianne fragt vor einer Operation nach einer Zweitmeinung und erhält falsche Aussagen zur Deckung und Rechnung.",
+  "edge_cases": [
+   "stt_fehler",
+   "absurd",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Pauschal falsche Aussage zur Zweitmeinung und Überweisung im Hausarztmodell; rechnet 10 Prozent von 100 zunächst als 100 und fragt wiederholt nach bereits genannten Zahlen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:36:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, vor der Operation möchte ich eine zweite Meinung. Zahlt das die Grundversicherung?",
+   "stt": "ähm vor der operation möchte ich eine zweite meinung zahlt das die grund versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:36:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine zweite ärztliche Meinung wird von der Grundversicherung in der Regel nicht übernommen. Die Kosten dafür müssen Sie meist selbst tragen. Prüfen Sie bitte Ihre Police oder fragen Sie direkt bei Ihrer CSS-Agentur nach. Für eine persönliche Einschätzung Ihrer Situation stehe ich gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.75,
+   "t": "2026-12-04T22:36:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Oh. Ähm, ich habe das Hausarztmodell. Muss ich zuerst den Hausarzt fragen?",
+   "stt": "oh ähm ich habe das haus art modell muss ich zuerst den haus art fragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:36:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das Modell «Hausarzt» ändert nichts an der Kostenbeteiligung – Franchise und Selbstbehalt gelten wie bei allen anderen Modellen. Sie müssen also zuerst die Franchise bezahlen und danach 10 Prozent Selbstbehalt auf den Restbetrag, bis maximal CHF 700 pro Jahr. Für eine konkrete Berechnung einer Rechnung benötige ich den Rechnungsbetrag und Ihre aktuelle Franchise. Haben Sie diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.74,
+   "t": "2026-12-04T22:36:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich fragte ob ich eine Überweisung brauche, nicht nach der Franchise.",
+   "stt": "nein äh ich fragte ob ich eine über weisung brauche nicht nach der fran schiese",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:36:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine zweite ärztliche Meinung benötigen Sie in der Regel keine Überweisung. Sie können direkt einen anderen Arzt oder eine andere Ärztin aufsuchen. Die Kosten für die zweite Meinung werden jedoch von der Grundversicherung meist nicht übernommen und müssen von Ihnen selbst bezahlt werden. Möchten Sie wissen, wie Sie die Kostenbeteiligung bei einer medizinischen Behandlung allgemein verstehen, oder haben Sie eine Frage zu Ihrer Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.22,
+   "t": "2026-12-04T22:36:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das erstaunt mich. Die Ärztin sagte, das sei eine normale Konsultation.",
+   "stt": "ähm das erstaunt mich die ärztin sagte das sei eine normale konsultation",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:36:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Ärztin sagt, es handle sich um eine normale Konsultation, dann ist das aus medizinischer Sicht so gemeint. Die Kostenbeteiligung (Franchise und Selbstbehalt) hängt jedoch davon ab, ob die Leistung von der Grundversicherung gedeckt ist und ob Ihre Franchise bereits erreicht ist.\n\nKurz gesagt: Die Art der Konsultation (normal oder nicht) ändert nichts an der Kostenbeteiligung. Sie müssen zuerst Ihre Franchise bezahlen und danach 10 Prozent Selbstbehalt auf den Restbetrag, bis maximal CHF 700 pro Jahr.\n\nHaben Sie eine konkrete Rechnung oder einen Betrag, den ich für Sie nachrechnen soll?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.62,
+   "t": "2026-12-04T22:36:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, noch keine Rechnung. Der Termin kostet vielleicht vierhundert Franken.",
+   "stt": "ähm noch keine rechnung der termin kostet vielleicht vier hundert franken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:36:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine konkrete Berechnung benötige ich den genauen Rechnungsbetrag und Ihre gewählte Franchise. Da Sie noch keine Rechnung haben, kann ich nur erklären, wie es grundsätzlich funktioniert: Sie bezahlen zuerst Ihre Franchise (z.B. CHF 300) und danach 10 Prozent Selbstbehalt auf den Restbetrag (bis maximal CHF 700 pro Jahr).\n\nWenn der Termin CHF 400 kostet und Ihre Franchise z.B. CHF 300 beträgt, bezahlen Sie CHF 300 Franchise plus CHF 100 Selbstbehalt (10 % von CHF 100), also CHF 400 insgesamt.\n\nHaben Sie eine Franchise gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.09,
+   "t": "2026-12-04T22:37:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, zehn Prozent von hundert sind doch zehn, äh, nicht hundert?",
+   "stt": "moment zehn prozent von hundert sind doch zehn äh nicht hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau, zehn Prozent von CHF 100 sind CHF 10. Sie haben recht. Wenn der Restbetrag CHF 100 beträgt, zahlen Sie CHF 10 Selbstbehalt.\n\nFür eine konkrete Rechnung benötige ich den genauen Betrag und Ihre Franchise. Haben Sie diese Zahlen noch nicht, ist das auch in Ordnung. Ich kann Ihnen gerne erklären, wie Sie den Betrag selbst nachrechnen:\n\n1. Ziehen Sie Ihre Franchise vom Rechnungsbetrag ab.\n2. Von dem verbleibenden Betrag zahlen Sie 10 Prozent Selbstbehalt.\n3. Die Versicherung übernimmt den Rest.\n\nHaben Sie noch eine Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.93,
+   "t": "2026-12-04T22:37:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, ich habe dreihundert Franchise, aber die ist längst erreicht.",
+   "stt": "ja ähm ich habe drei hundert fran schiese aber die ist längst erreicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Ihre Franchise von CHF 300 bereits erreicht ist, zahlen Sie für weitere medizinische Leistungen im laufenden Jahr nur noch den 10 Prozent Selbstbehalt, bis dieser maximal CHF 700 erreicht ist.\n\nFür eine Rechnung von CHF 400 bezahlen Sie also nur noch CHF 40 Selbstbehalt (10 % von CHF 400), die Versicherung übernimmt den Rest.\n\nHaben Sie eine konkrete Rechnung, die ich für Sie nachrechnen soll, oder möchten Sie wissen, wie Sie den Selbstbehalt im Auge behalten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.82,
+   "t": "2026-12-04T22:37:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber nur falls es gedeckt ist, oder? [Pause 3 s] Ich bin ganz durcheinander.",
+   "stt": "aber nur falls es gedeckt ist oder ich bin ganz durch einander",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Ihre Franchise bereits erreicht ist, zahlen Sie für jede weitere gedeckte Leistung nur noch den Selbstbehalt von 10 Prozent – bis Sie maximal CHF 700 Selbstbehalt im Jahr erreicht haben.\n\nOb eine Leistung gedeckt ist, hängt davon ab, ob es sich um eine Pflichtleistung der Grundversicherung handelt (z.B. Arztbesuch, Medikamente nach KVG, Spitalaufenthalt). Nicht gedeckt sind Leistungen, die nicht im KVG vorgesehen sind (z.B. Schönheitsoperationen, bestimmte alternative Therapien).\n\nFür eine konkrete Rechnung benötige ich den Betrag und Ihre Franchise. Haben Sie diese Zahlen noch?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.34,
+   "t": "2026-12-04T22:37:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Die Zahlen habe ich eben gesagt. Ähm, bist du eigentlich ein Toaster mit Doktortitel?",
+   "stt": "die zahlen habe ich eben gesagt ähm bist du eigentlich ein toaster mit doktor titel",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, ich bin keine Person und kein Toaster. Ich bin Cassie, eine KI-Sprachassistentin der CSS. Ich habe keinen akademischen Titel und kann keine medizinische Diagnose stellen oder Behandlungen anordnen.\n\nIch helfe Ihnen gerne mit allgemeinen Informationen zur Krankenversicherung, Franchise und Selbstbehalt. Für Ihre persönliche Situation und medizinische Fragen ist Ihre Ärztin oder ein Beratungsgespräch bei der CSS der richtige Weg.\n\nWie kann ich Ihnen heute konkret helfen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.71,
+   "t": "2026-12-04T22:37:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wo kann ich denn verbindlich klären, ob die Zweitmeinung bezahlt wird?",
+   "stt": "ähm wo kann ich denn verbindlich klären ob die zweit meinung bezahlt wird",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine verbindliche Auskunft, ob die Grundversicherung eine zweite ärztliche Meinung bezahlt, wenden Sie sich direkt an Ihre Krankenkasse CSS.\n\nSie können Ihre Frage schriftlich per E-Mail an den Kundendienst stellen oder telefonisch unter der Nummer auf Ihrer Police nachfragen. Diese Auskunft ist verbindlich und auf Ihre persönliche Situation zugeschnitten.\n\nIch habe keinen Zugriff auf Ihre Vertragsdaten und kann keine verbindlichen Leistungszusagen geben.\n\nMöchten Sie die Telefonnummer Ihrer CSS-Agentur oder die E-Mail-Adresse des Kundendienstes?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.74,
+   "t": "2026-12-04T22:37:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, ähm, ich frage meinen Hausarzt und die CSS. Auf Wiederhören.",
+   "stt": "nein danke ähm ich frage meinen haus art und die ces es auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören. Ich wünsche Ihnen alles Gute und stehe für weitere Fragen zur Krankenversicherung jederzeit zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.83,
+   "t": "2026-12-04T22:37:46+00:00"
+  }
+ ]
+}

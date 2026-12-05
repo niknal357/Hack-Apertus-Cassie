@@ -1,0 +1,168 @@
+{
+ "conv_id": "P144-c04",
+ "persona_id": "P144",
+ "scenario": "Reiseversicherung und Rücktransport",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:49:17+00:00",
+ "ended": "2026-12-04T19:50:45+00:00",
+ "labels": {
+  "szenario": "Reisender fragt hypothetisch nach Rücktransport und der Rolle seiner Assistance.",
+  "edge_cases": [
+   "absurd",
+   "unterbrechung",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Widersprüchliche Aussagen zu Ausnahmen für Rücktransport und pauschale Behauptung zu Bedingungen privater Assistance."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:49:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, zahlt die Grundversicherung einen Rückflug aus Thailand, wenn ich krank bin?",
+   "stt": "äh zahlt die grundversicherung einen rückflug aus thailand wenn ich krank bin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung nach KVG übernimmt nur Leistungen, die medizinisch notwendig und wirksam sind. Ein Rückflug aus Thailand ist keine medizinische Behandlung, sondern eine Transportleistung. Die Grundversicherung zahlt dafür nichts. Die Kosten für einen medizinisch notwendigen Rücktransport aus dem Ausland werden nur in Ausnahmefällen übernommen – wenn eine Rückkehr in die Schweiz medizinisch zwingend erforderlich ist und der Transport nicht anders möglich ist. Das muss von einem Arzt oder einer Ärztin eindeutig bestätigt werden. Für eine konkrete Einschätzung Ihrer Situation wenden Sie sich bitte an Ihre CSS-Agentur oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.65,
+   "t": "2026-12-04T19:49:22+00:00",
+   "heard_text": "Die Grundversicherung nach KVG übernimmt nur Leistungen, die medizinisch notwendig und wirksam sind. Ein Rückflug",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, erst sagen Sie nichts und dann Ausnahme? Was gilt denn jetzt?",
+   "stt": "ähm erst sagen sie nichts und dann ausnahme was gilt denn jetzt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:30+00:00",
+   "interrupted_cassie_after_words": 15
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keine vollständige Frage erhalten. Bitte nennen Sie den Rechnungsbetrag und Ihre gewählte Franchise, damit ich die Kostenbeteiligung berechnen kann. Oder beschreiben Sie genau, um welche medizinische Leistung es geht und warum ein Rückflug nötig sein soll. Ohne diese Angaben kann ich keine Aussage treffen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.46,
+   "t": "2026-12-04T19:49:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Es ist nur hypothetisch, ähm. Ich habe eine Reiseversicherung, aber weiss nicht welche.",
+   "stt": "es ist nur hypothetisch ähm ich habe eine reiseversicherung aber weiss nicht welche",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Reiseversicherung ist kein Teil der obligatorischen Grundversicherung nach KVG. Diese deckt nur medizinisch notwendige Leistungen in der Schweiz und in Notfällen im Ausland. Für Rückreisen bei Krankheit ist meist eine private Reiseversicherung zuständig. Ich habe keinen Zugriff auf Ihre persönlichen Policen. Prüfen Sie bitte in Ihrer Reiseversicherungspolice, welche Leistungen für Rücktransporte bei Krankheit versichert sind. Für Fragen zu Ihrer Grundversicherung der CSS stehe ich gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.09,
+   "t": "2026-12-04T19:49:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, Assistance, ist das einfach ein Taxi mit Flügeln? [lacht]",
+   "stt": "okay ähm assistance ist das einfach ein taxi mit flügeln",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, Assistance ist kein Taxi mit Flügeln. Assistance bedeutet im Versicherungswesen Unterstützung im Notfall. Das kann zum Beispiel die Organisation eines Rücktransports bei Krankheit, Hilfe bei Pannen oder die Vermittlung von medizinischer Versorgung sein. Ob und wie genau eine Assistance-Leistung bei Ihrer Versicherung abgedeckt ist, hängt von Ihrer Police ab. Ich habe keinen Zugriff auf Ihre persönlichen Verträge. Schauen Sie in Ihrer Versicherungspolice nach oder fragen Sie direkt bei Ihrer CSS-Agentur oder im myCSS-Portal nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.91,
+   "t": "2026-12-04T19:49:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Prämien oder Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.32,
+   "t": "2026-12-04T19:50:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich suche die Nummer. Muss ich die vor einem Rücktransport anrufen?",
+   "stt": "ja äh ich suche die nummer muss ich die vor einem rücktransport anrufen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für einen Rücktransport bei Krankheit aus dem Ausland rufen Sie in der Regel nicht eine allgemeine Nummer der CSS an. Die Assistance-Leistung wird meist über Ihre Reiseversicherung oder eine spezialisierte Assistance-Gesellschaft abgewickelt. Diese haben eine eigene Notfallnummer, die in Ihrer Reiseversicherungspolice oder den Unterlagen steht.\n\nIch habe keinen Zugriff auf Ihre persönlichen Policen. Prüfen Sie bitte dort oder kontaktieren Sie direkt Ihre Reiseversicherung. Für Fragen zur obligatorischen Grundversicherung (KVG) der CSS stehe ich Ihnen gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.39,
+   "t": "2026-12-04T19:50:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und wenn ich den Flug selbst buche, zahlen die hinterher sicher?",
+   "stt": "ähm und wenn ich den flug selbst buche zahlen die hinterher sicher",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie den Flug selbst buchen, übernimmt die Grundversicherung (KVG) oder die CSS keine Kosten dafür. Die obligatorische Krankenversicherung deckt nur medizinisch notwendige Behandlungen und Transporte, die von einem Arzt angeordnet werden, und oft nur im Notfall im Ausland. Für einen organisierten Rücktransport auf eigene Faust gibt es keine Kostenübernahme durch die Grundversicherung.\n\nDie Assistance-Leistung Ihrer Reiseversicherung oder die CSS übernimmt nur dann Kosten, wenn der Transport medizinisch indiziert ist und über die Assistance-Organisation gebucht wird. Wenn Sie selbst buchen, müssen Sie die Kosten meist selbst tragen.\n\nPrüfen Sie bitte genau in Ihrer Reiseversicherungspolice, welche Rücktransportleistungen abgedeckt sind. Für Fragen zur Grundversicherung der CSS helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.99,
+   "t": "2026-12-04T19:50:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also vorher anrufen und Bedingungen nachlesen. Äh, gut, danke.",
+   "stt": "also vorher anrufen und bedingungen nachlesen äh gut danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Plan. Rufen Sie zuerst bei Ihrer Assistance-Leistung oder Ihrer Reiseversicherung an, bevor Sie einen Rückflug buchen. So erfahren Sie genau, welche Bedingungen gelten, ob ein Transport medizinisch notwendig ist und welche Kosten übernommen werden.\n\nFür Fragen zu Franchise, Selbstbehalt oder Prämien der obligatorischen Grundversicherung der CSS bin ich weiterhin für Sie da. Haben Sie noch etwas anderes zur Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.85,
+   "t": "2026-12-04T19:50:45+00:00"
+  }
+ ]
+}

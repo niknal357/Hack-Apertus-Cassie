@@ -1,0 +1,67 @@
+{
+ "conv_id": "P120-c07",
+ "persona_id": "P120",
+ "scenario": "Wandern bei sechs Wochenstunden",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:49:50+00:00",
+ "ended": "2026-12-04T19:50:25+00:00",
+ "labels": {
+  "szenario": "Wanderunfall bei geringer Arbeitszeit",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "laerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Erkennt Relevanz der Arbeitsstunden für die UVG-Freizeitdeckung nicht."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:49:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, meine Frau arbeitet sechs Stunden wöchentlich. Wer zahlt wenn sie beim Wandern stürzt?",
+   "stt": "äh meine frau arbeitet sechzehn stunden wöchentlich wer zahlt wenn sie beim wandern stürzt",
+   "pause_before_s": 0.0,
+   "noise": "Starker Wind und Stimmen am Natel",
+   "t": "2026-12-04T19:49:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie von der CSS. Ich kann keine individuelle, verbindliche Auskunft zu Ihrem konkreten Versicherungsvertrag geben, da ich keinen Zugriff auf Ihre persönlichen Daten habe.\n\nBei einem Unfall beim Wandern kommt die Grundversicherung der Krankenkasse zum Tragen, wenn medizinische Leistungen nötig werden (Arzt, Spital, Medikamente).\n\nDie Kostenbeteiligung richtet sich nach Ihrer gewählten Franchise und dem Selbstbehalt (10 Prozent). Zuerst bezahlen Sie Ihre Franchise selbst, dann 10 Prozent der darüber liegenden Kosten bis maximal CHF 700 pro Jahr (Erwachsene).\n\nOb und wie viel die Versicherung zahlt, hängt von Ihrer Police ab. Für eine genaue Berechnung einer konkreten Rechnung benötige ich den Rechnungsbetrag und Ihre Franchise.\n\nBitte prüfen Sie Ihre Police oder nutzen Sie das Kundenportal myCSS für Ihre persönlichen Daten. Für eine individuelle Beratung kontaktieren Sie bitte die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.97,
+   "t": "2026-12-04T19:49:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, es waren sechs Stunden, nicht sechzehn. Ich prüfe die Police, merci.",
+   "stt": "ähm es waren sechs stunden nicht 16 ich prüfe die polizei merci",
+   "pause_before_s": 0.0,
+   "noise": "Wind im Mikrofon",
+   "t": "2026-12-04T19:50:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das spielt für die Versicherungsleistung bei einem Unfall keine Rolle. Die Grundversicherung übernimmt medizinisch notwendige Kosten nach Franchise und Selbstbehalt, unabhängig von der Arbeitszeit.\n\nFür eine konkrete Berechnung einer Rechnung benötige ich jedoch den Rechnungsbetrag und Ihre gewählte Franchise. Können Sie diese beiden Zahlen nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.66,
+   "t": "2026-12-04T19:50:11+00:00"
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "conv_id": "P071-c08",
+ "persona_id": "P071",
+ "scenario": "Franchise bei Behandlung um den Jahreswechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:18:49+00:00",
+ "ended": "2026-12-04T19:19:58+00:00",
+ "labels": {
+  "szenario": "Nora klärt, welchem Jahr Behandlungen und Kostenbeteiligung über den Jahreswechsel zugeordnet werden.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "stille",
+   "pause",
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Bei zwei Behandlungen auf einer Rechnung erst fälschlich Gesamtbetrag einem Jahr zugeordnet; auf Klarstellung nachgebessert."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:18:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Termin war im Dezember, Rechnung kommt im Januar. Welche Jahresfranchise zählt?",
+   "stt": "ähm termin war im dezember rechnung kommt im januar welche jahres frankreich zählt",
+   "pause_before_s": 2.0,
+   "noise": "Baulärm",
+   "t": "2026-12-04T19:18:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Franchise zählt das Datum der Behandlung, nicht das Datum der Rechnung. Eine Behandlung im Dezember gehört zum alten Kalenderjahr. Die Franchise beginnt jedes Jahr am 1. Januar wieder bei null. Für Details zu Ihrer persönlichen Situation wenden Sie sich bitte an Ihre CSS-Versicherung oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.57,
+   "t": "2026-12-04T19:18:57+00:00",
+   "heard_text": "Für die Franchise zählt das Datum der Behandlung, nicht das Datum der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Okay ähm, und wenn ich erst im Februar bezahle, bleibt es Dezember?",
+   "stt": "okay ähm und wenn ich erst im februar bezahle bleibt es dezember",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:02+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das bleibt im Dezember. Die Franchise wird pro Kalenderjahr abgerechnet, unabhängig davon, wann du die Rechnung tatsächlich bezahlst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.68,
+   "t": "2026-12-04T19:19:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, dann noch ein Termin im Januar. [Pause 3 s] Wird der separat gerechnet?",
+   "stt": "ähm dann noch ein termin im januar wird der separat gerechnet",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, jede Behandlung wird für sich im Jahr des Behandlungstermins berücksichtigt. Ein Termin im Januar zählt zum neuen Kalenderjahr und wird separat von den Kosten im Dezember abgerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.03,
+   "t": "2026-12-04T19:19:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, wenn beides auf derselben Rechnung steht?",
+   "stt": "und äh wenn beides auf derselben rechnung steht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Dann wird der Gesamtbetrag der Rechnung dem Kalenderjahr der Behandlung zugeordnet. Wenn die Behandlung im Dezember war, zählt der gesamte Betrag zum alten Jahr. Wenn die Behandlung im Januar war, zählt er zum neuen Jahr. Es wird nicht gemischt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.96,
+   "t": "2026-12-04T19:19:18+00:00",
+   "heard_text": "Dann wird der Gesamtbetrag der Rechnung dem Kalenderjahr",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein ähm, zwei Termine auf einer Rechnung, einer Dezember und einer Januar.",
+   "stt": "nein ähm zwei termine auf einer rechnung einer dezember und einer januar",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:22+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Dann wird der Gesamtbetrag der Rechnung dem Kalenderjahr des jeweiligen Behandlungstermins zugeordnet. Der Dezember-Teil zählt zum alten Jahr, der Januar-Teil zum neuen Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.39,
+   "t": "2026-12-04T19:19:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.43,
+   "t": "2026-12-04T19:19:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, ich schaue gerade nach. Also mein Selbstbehalt fängt auch neu an?",
+   "stt": "ja ähm ich schaue gerade nach also mein selbst behalten fängt auch neu an",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, der Selbstbehalt beginnt ebenfalls jedes Jahr am 1. Januar bei null. Er wird pro Kalenderjahr separat berechnet und ist auf maximal CHF 700 pro Jahr begrenzt (Erwachsene).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.88,
+   "t": "2026-12-04T19:19:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah ähm, den alten Rest kann ich also nicht ins neue Jahr mitnehmen?",
+   "stt": "ah ähm den alten rest kann ich also nicht ins neue jahr mitnehmen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, der Selbstbehalt wird jedes Jahr neu gestartet. Ein Rest aus dem Vorjahr wird nicht ins neue Jahr übertragen. Er verfällt, sobald das Kalenderjahr endet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.32,
+   "t": "2026-12-04T19:19:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, danke, jetzt muss ich weiterarbeiten.",
+   "stt": "okay äh danke jetzt muss ich weiterarbeiten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Wenn Sie später noch Fragen zur Franchise, zu Prämien oder zu einer konkreten Abrechnung haben, helfe ich Ihnen gerne weiter. Machen Sie es gut!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.48,
+   "t": "2026-12-04T19:19:52+00:00"
+  }
+ ]
+}

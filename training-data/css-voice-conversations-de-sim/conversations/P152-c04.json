@@ -1,0 +1,102 @@
+{
+ "conv_id": "P152-c04",
+ "persona_id": "P152",
+ "scenario": "Verlorene Versicherungskarte",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:47:28+00:00",
+ "ended": "2026-12-04T19:48:31+00:00",
+ "labels": {
+  "szenario": "Walter sucht eine Ersatzkarte und schimpft nach wiederholtem Missverständnis.",
+  "edge_cases": [
+   "beleidigung",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt Krankenversicherungskarte wiederholt mit Bankkarte."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:47:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also meine Karte ist irgendwo in Portugal geblieben. Wie bekomme ich eine neue?",
+   "stt": "also meine karte ist irgendwo in portugal geblieben wie bekomme ich eine neue",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das gehört nicht zur Krankenversicherung. Ich kann keine Auskunft zu verlorenen Karten oder Ersatz geben. Wenden Sie sich bitte direkt an Ihre Bank oder den Kartenherausgeber. Für Fragen zu Ihrer CSS-Versicherung stehe ich gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.07,
+   "t": "2026-12-04T19:47:30+00:00",
+   "heard_text": "Das gehört nicht zur Krankenversicherung. Ich kann keine Auskunft zu verlorenen Karten",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, die CSS-Karte, nicht die Bankkarte. Also können Sie mir zuhören?",
+   "stt": "nein die css karte nicht die bankkarte also können sie mir zuhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:44+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Das gehört nicht zur Krankenversicherung. Ich kann keine Auskunft zu verlorenen Bankkarten geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.77,
+   "t": "2026-12-04T19:47:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Meine KRANKENKASSENKARTE. Ach du blöde Maschine, wie bestelle ich die?",
+   "stt": "meine krankenkassenkarte ach du blöde maschine wie bestelle ich die",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine Karten bestellen oder verwalten. Für eine neue CSS-Krankenkassenkarte wenden Sie sich direkt an den Kundendienst der CSS. Die Kontaktdaten finden Sie auf Ihrer letzten Prämienrechnung oder auf der Website der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.38,
+   "t": "2026-12-04T19:48:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich suche die Nummer selber. Auf Wiederhören.",
+   "stt": "gut äh ich suche die nummer selber auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören. Wenn Sie Fragen zur Krankenversicherung haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.65,
+   "t": "2026-12-04T19:48:16+00:00"
+  }
+ ]
+}

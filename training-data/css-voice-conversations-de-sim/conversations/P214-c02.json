@@ -1,0 +1,102 @@
+{
+ "conv_id": "P214-c02",
+ "persona_id": "P214",
+ "scenario": "Apothekenrechnung und Selbstbehalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:11:45+00:00",
+ "ended": "2026-12-04T20:12:49+00:00",
+ "labels": {
+  "szenario": "Remo fragt nach einer Medikamentenrechnung vor Erreichen der Franchise.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Nach falsch erkannter Franchise behauptet sie zunächst, er zahle nichts; später fälschlich, die Rechnung werde nicht auf die Franchise angerechnet."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:11:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hallo, ich habe Medikamente für dreihundert Franken geholt, äh, kommt da noch Selbstbehalt obendrauf?",
+   "stt": "hallo ich habe medikamente für 300 franken geholt äh kommt da noch selbst behalten obendrauf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Hallo. Für Arzneimittel gilt normalerweise ein Selbstbehalt von 10 Prozent auf den Betrag, der über deiner Franchise liegt. Zusätzlich fällt kein Spitalbeitrag an, ausser du bist im Spital. Ob und wie viel du zusätzlich bezahlst, hängt von deiner gewählten Franchise ab. Hast du eine Franchise angegeben oder weisst du, wie hoch deine Franchise ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.89,
+   "t": "2026-12-04T20:11:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, zweitausendfünfhundert, und ich hatte dieses Jahr noch keine Rechnung.",
+   "stt": "ja 2000 500 und ich hatte dieses jahr noch keine rechnung",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2'000 zahlst du zuerst diese Summe selbst. Erst wenn deine Gesundheitskosten im Jahr CHF 2'000 übersteigen, fängt die Kostenbeteiligung an. Dann zahlst du auf den Betrag über CHF 2'000 zusätzlich 10 Prozent Selbstbehalt – bis maximal CHF 700 pro Jahr. Bei deinen CHF 300 Medikamenten zahlst du also noch nichts, da die Franchise noch nicht erreicht ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.42,
+   "t": "2026-12-04T20:12:06+00:00",
+   "heard_text": "Bei einer Franchise von CHF 2'000 zahlst du zuerst diese",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Wie bitte? Ich habe zweitausendfünfhundert gesagt, und zahlen muss ich die Apotheke doch trotzdem?",
+   "stt": "wie bitte ich habe 2500 gesagt und zahlen muss ich die apotheke doch trotzdem",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:14+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Bei einer Franchise von CHF 2'500 zahlst du die ersten CHF 2'500 deiner Gesundheitskosten dieses Jahr selbst. Erst wenn deine Kosten die Franchise übersteigen, kommt der 10‑Prozent‑Selbstbehalt dazu. Die Apotheke stellt die Rechnung aus, du bezahlst sie und reichst sie bei deiner Versicherung ein. Die CSS erstattet dir ihren Anteil zurück, abzüglich Franchise und Selbstbehalt. Hast du den Rechnungsbetrag der Medikamente genannt? Dann kann ich dir zeigen, wie sich das konkret aufteilt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.96,
+   "t": "2026-12-04T20:12:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Dreihundert, ja. Also der Selbstbehalt kommt erst später, verstanden. Merci.",
+   "stt": "300 ja also der selbst behalten kommt erst später verstanden merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Bei einer Franchise von CHF 2'500 zahlst du die ersten CHF 2'500 deiner Kosten dieses Jahr selbst. Für diese Apothekenrechnung von CHF 300 wird also erstmal nichts von deiner Franchise abgezogen – die Franchise ist noch nicht erreicht. Erst wenn deine kumulierten Kosten im laufenden Jahr die CHF 2'500 überschreiten, greift der 10‑Prozent‑Selbstbehalt auf den Betrag darüber. Die Rechnung von CHF 300 bezahlst du also jetzt vollständig selbst. Möchtest du wissen, wie sich das in einer späteren Rechnung aufteilt, wenn die Franchise bereits verbraucht ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.28,
+   "t": "2026-12-04T20:12:33+00:00"
+  }
+ ]
+}

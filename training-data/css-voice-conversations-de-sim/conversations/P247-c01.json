@@ -1,0 +1,85 @@
+{
+ "conv_id": "P247-c01",
+ "persona_id": "P247",
+ "scenario": "Erste Rechnung und Kostenbeteiligung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:31:57+00:00",
+ "ended": "2026-12-04T20:32:37+00:00",
+ "labels": {
+  "szenario": "Elena fragt nach einer ersten Rechnung und widerspricht einer falschen Auskunft zur Franchise.",
+  "edge_cases": [
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Cassie behauptet wiederholt falsch, die Versicherte zahle unterhalb der Franchise nichts."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:31:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, ähm, ich habe eine Rechnung über zwölfhundert Franken. Was zahle ich bei Franchise zweitausendfünfhundert?",
+   "stt": "grüezi ähm ich habe eine rechnung über 1200 franken was zahle ich bei franchise 2500",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:32:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2500 zahlst du nichts von dieser Rechnung selbst, da der Betrag unter deiner Franchise liegt. Die Krankenversicherung übernimmt die Kosten nach Abzug der Franchise, falls du im Jahr bereits andere Kosten hattest. Hast du die Franchise dieses Jahr bereits erreicht? Falls nicht, zahlst du für diese Rechnung nichts. Falls ja, bezahlst du 10 Prozent Selbstbehalt auf den Betrag über CHF 2500, maximal CHF 700 pro Jahr. Prüfe deine bisherige Kostenbeteiligung auf myCSS oder frage deine CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.61,
+   "t": "2026-12-04T20:32:10+00:00",
+   "heard_text": "Bei einer Franchise von CHF 2500 zahlst du nichts von dieser Rechnung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, das klingt widersprüchlich. Zahle ich nicht gerade bis zur Franchise selbst?",
+   "stt": "moment äh das klingt widersprüchlich zahle ich nicht gerade bis zur franchise selbst",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:32:15+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Bei einer Franchise von CHF 2500 zahlst du erst dann etwas, wenn die Kosten pro Jahr CHF 2500 überschreiten. Bei einer Rechnung von CHF 1200, die unter deiner Franchise liegt, zahlst du nichts.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.38,
+   "t": "2026-12-04T20:32:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, das ergibt für mich keinen Sinn. Ich frage die CSS direkt. Auf Wiederhören.",
+   "stt": "nein das ergibt für mich keinen sinn ich frage die css direkt auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:32:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe. Dann wenden Sie sich direkt an die CSS. Sie erreichen die Kundenberatung telefonisch unter 058 860 10 10 oder im Kundenportal myCSS. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Abrechnungen. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.33,
+   "t": "2026-12-04T20:32:32+00:00"
+  }
+ ]
+}

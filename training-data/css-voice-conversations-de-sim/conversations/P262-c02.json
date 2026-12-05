@@ -1,0 +1,135 @@
+{
+ "conv_id": "P262-c02",
+ "persona_id": "P262",
+ "scenario": "Rechnung aus Deutschland und Notfall",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:43:50+00:00",
+ "ended": "2026-12-04T20:44:38+00:00",
+ "labels": {
+  "szenario": "Tobias klärt eine Notarztbehandlung nach Unfall in Deutschland und die Meldung beim Arbeitgeber.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "inline_pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Zunächst Auslands- und Unfallkontext übergangen; Einordnung der Freizeitunfalldeckung unklar."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:43:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich war in Freiburg zu Besuch und musste zum Notarzt. Bezahlt die Schweizer Kasse das?",
+   "stt": "ähm ich war in freiburg zu besuch und musste zum notar bezahlt die schweizer kasse das",
+   "pause_before_s": 0.0,
+   "noise": "Werkzeug klappert",
+   "t": "2026-12-04T20:43:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe nicht ganz, was Sie meinen. Die Schweizer Krankenversicherung (KVG) zahlt keine Notarkosten. Diese fallen unter Zivilstandsangelegenheiten und werden nicht von der CSS oder der Grundversicherung gedeckt.\n\nFalls Sie eine Arztrechnung aus Freiburg oder eine andere medizinische Leistung meinen, helfe ich gerne bei der Kostenbeteiligung (Franchise, Selbstbehalt). Nennen Sie mir bitte den Rechnungsbetrag und Ihre gewählte Franchise, dann kann ich Ihnen zeigen, wie sich die Kosten aufteilen.\n\nOder möchten Sie wissen, wie Sie eine Rechnung bei der CSS einreichen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.04,
+   "t": "2026-12-04T20:43:54+00:00",
+   "heard_text": "Ich verstehe nicht ganz, was Sie meinen. Die Schweizer Krankenversicherung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Notarzt, nicht Notar! Ähm, ein Arzt wegen einer Verletzung, kein Testament.",
+   "stt": "notarzt nicht notar ähm ein arzt wegen einer verletzung kein testament",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:58+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ah, Sie waren in Freiburg und mussten wegen einer Verletzung einen Arzt aufsuchen. Für medizinische Leistungen in der Grundversicherung gilt: Sie bezahlen zuerst Ihre Franchise, dann 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Danach übernimmt die Versicherung den Rest der Kosten. Der Spitalbeitrag von CHF 15 pro Tag kommt zusätzlich hinzu, wenn Sie stationär waren.\n\nFür Ihre konkrete Rechnung kann ich keine Berechnung machen, ohne den Betrag und Ihre Franchise zu kennen. Haben Sie den Rechnungsbetrag und Ihre gewählte Franchise zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.94,
+   "t": "2026-12-04T20:44:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber das war in Deutschland. [Pause 3 s] Ich bin angestellt, ist das nicht ein Fall für die Unfallversicherung?",
+   "stt": "ähm aber das war in deutschland ich bin angestellt ist das nicht ein fall für die unfallversicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:44:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Wenn Sie als Angestellte in der Schweiz arbeiten, ist Ihr Arbeitgeber verpflichtet, Sie gegen Berufsunfälle und Berufskrankheiten bei der obligatorischen Unfallversicherung (Suva oder andere anerkannte Versicherung) zu versichern. Für Unfälle in der Freizeit oder im Ausland gilt die obligatorische Krankenversicherung (Grundversicherung) nur eingeschränkt.\n\nFür einen Unfall in Deutschland gilt:\n\n- Die Grundversicherung der Krankenkasse übernimmt in der Regel **keine** Kosten für Behandlungen im Ausland, es sei denn, es liegt ein Notfall vor oder die Behandlung ist in der Schweiz nicht möglich.\n- Für Unfälle in der Freizeit ist primär die Unfallversicherung zuständig (falls Sie über eine private Unfallversicherung verfügen, sonst die obligatorische Unfallversicherung über den Arbeitgeber).\n- Wenn Sie sich in Deutschland bei einem Notfall behandeln lassen mussten, wenden Sie sich für die Kostenübernahme an Ihre Unfallversicherung oder an Ihre Krankenkasse mit den Originalunterlagen.\n\nIch habe keinen Zugriff auf Ihre persönlichen Versicherungsdaten. Prüfen Sie bitte Ihre Police oder kontaktieren Sie Ihre CSS-Agentur oder den Kundendienst, um zu klären, was in Ihrem speziellen Fall übernommen wird.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.38,
+   "t": "2026-12-04T20:44:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich arbeite Vollzeit. Wen muss ich zuerst informieren, meinen Arbeitgeber?",
+   "stt": "gut äh ich arbeite vollzeit wen muss ich zuerst informieren meinen arbeitgeber",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:44:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für einen Unfall in Deutschland informieren Sie zuerst **Ihren Arbeitgeber**. Er ist verpflichtet, den Unfall bei seiner Unfallversicherung zu melden, damit die Kosten für die Behandlung geprüft und übernommen werden können.\n\nInformieren Sie danach Ihre **Krankenkasse** (CSS), wenn es um Leistungen der Grundversicherung geht (zum Beispiel wenn Sie später in der Schweiz nachbehandelt werden müssen oder wenn es sich um einen Notfall handelte, der in der Schweiz nicht behandelbar gewesen wäre).\n\nIch habe keinen Zugriff auf Ihre persönlichen Daten. Für eine verbindliche Auskunft wenden Sie sich bitte direkt an Ihre CSS-Agentur oder den Kundendienst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.31,
+   "t": "2026-12-04T20:44:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, die Quittung ist auf Euro, soll ich die aufbewahren?",
+   "stt": "okay äh die quittung ist auf euro soll ich die aufbewahren",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:44:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, bewahren Sie die Quittung unbedingt auf. Sie ist ein wichtiges Dokument, um die Kosten später bei der Versicherung geltend zu machen.\n\nSpeichern Sie sie gut lesbar – am besten als Foto oder Scan. Wenn Sie eine Übersetzung brauchen, kann das hilfreich sein, ist aber nicht zwingend nötig, solange alle Zahlen und das Datum klar sind.\n\nFür eine konkrete Prüfung, was von der CSS oder der Unfallversicherung übernommen wird, reichen Sie die Originalunterlagen zusammen mit einer kurzen Schilderung des Vorfalls bei Ihrer Versicherung ein. Ich habe keinen Zugriff auf Ihre Police, um zu sagen, wie viel übernommen wird.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.0,
+   "t": "2026-12-04T20:44:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Alles klar, ähm, dann frage ich morgen im Betrieb. Danke.",
+   "stt": "alles klar ähm dann frage ich morgen im betrieb danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:44:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Das ist der richtige Weg: Ihr Arbeitgeber und Ihre Versicherung können Ihnen verbindlich sagen, was übernommen wird und welche Unterlagen genau nötig sind.\n\nFalls Sie morgen noch Fragen haben – zum Beispiel zur Reihenfolge der Kostenbeteiligung (Franchise zuerst, dann Selbstbehalt) oder zum Spitalbeitrag – helfe ich Ihnen gerne weiter. Bis dahin: Alles Gute und gute Besserung!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.59,
+   "t": "2026-12-04T20:44:33+00:00"
+  }
+ ]
+}

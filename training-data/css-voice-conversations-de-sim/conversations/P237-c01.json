@@ -1,0 +1,83 @@
+{
+ "conv_id": "P237-c01",
+ "persona_id": "P237",
+ "scenario": "Erste Arztrechnung und Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:15:34+00:00",
+ "ended": "2026-12-04T20:16:05+00:00",
+ "labels": {
+  "szenario": "Er fragt nach seiner ersten Arztrechnung und Franchise.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_zahlenfehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Nimmt erst Franchise 300 an und versteht danach 2000 statt 2500; berücksichtigt frühere Kosten nicht."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:15:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, ich habe eine Rechnung vom Arzt, 350 Franken. Was macht da die Franchise?",
+   "stt": "grüezi äh ich habe eine rechnung vom arzt 350 franken was macht da die frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Werkstattlärm",
+   "t": "2026-12-04T20:15:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise ist der Betrag, den Sie pro Jahr selbst bezahlen, bevor die Versicherung etwas übernimmt. Für Erwachsene beträgt die ordentliche Franchise CHF 300 pro Jahr. Bei CHF 350 Rechnung und CHF 300 Franchise zahlen Sie die ersten CHF 300 selbst. Den Rest von CHF 50 übernehmen Sie als 10 Prozent Selbstbehalt, also CHF 5 Franken. Die Versicherung zahlt dann den Rest. Prüfen Sie Ihre Franchisehöhe in Ihrer Police oder fragen Sie Ihre CSS-Agentur nach den genauen Zahlen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.02,
+   "t": "2026-12-04T20:15:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, aber äh meine Franchise ist zweitausendfünfhundert, nicht dreihundert.",
+   "stt": "ah aber äh meine franchise ist 2000 500 nicht 300",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer gewählten Franchise von CHF 2000 zahlt die Versicherung erst etwas, wenn Ihre Kosten im Jahr CHF 2000 übersteigen. Bei CHF 350 Rechnung erreichen Sie diese Franchise nicht. Sie zahlen also die gesamten CHF 350 selbst. Es fällt kein Selbstbehalt an, weil die Franchise noch nicht erreicht ist. Prüfen Sie Ihre Police auf die korrekte Franchisehöhe und die Reihenfolge Franchise vor Selbstbehalt. Für eine Prüfung Ihrer konkreten Abrechnung kontaktieren Sie bitte die CSS-Kundenberatung oder Ihr myCSS-Portal.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.92,
+   "t": "2026-12-04T20:15:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also die ganze Rechnung ich bezahle selber? Gut, grazia, auf Wiederhören.",
+   "stt": "also die ganze rechnung ich bezahle selber gut grase auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Franchise von CHF 2000 und einer Rechnung von CHF 350 zahlen Sie die gesamten CHF 350 selbst. Die Versicherung übernimmt nichts davon. Das liegt daran, dass die Franchise noch nicht erreicht ist. Prüfen Sie Ihre Police auf die korrekte Franchise. Für Fragen zu Ihrer persönlichen Abrechnung nutzen Sie bitte das Kundenportal myCSS oder Ihre CSS-Agentur. Gute Besserung und auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.75,
+   "t": "2026-12-04T20:16:00+00:00"
+  }
+ ]
+}

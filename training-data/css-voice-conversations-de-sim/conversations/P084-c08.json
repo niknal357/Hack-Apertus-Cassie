@@ -1,0 +1,208 @@
+{
+ "conv_id": "P084-c08",
+ "persona_id": "P084",
+ "scenario": "Daniel versucht für seinen Sohn die Regeln eines Modells mit telefonischem Erstkontakt zu klären.",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:25:21+00:00",
+ "ended": "2026-12-04T19:27:27+00:00",
+ "labels": {
+  "szenario": "Daniel versucht für seinen Sohn die Regeln eines Modells mit telefonischem Erstkontakt zu klären.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "pause",
+   "stille",
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verwechselt Telmed wiederholt mit Abrechnungsarten und behauptet fälschlich, es gebe kein solches Modell oder keinen telefonischen Erstkontakt. Rät pauschal zu direktem Arztbesuch und ignoriert den Kontext; verweist erst spät an Beratung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:25:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, mein Sohn hat Telmed. Muss er immer erst anrufen vor Arzt?",
+   "stt": "äh mein sohn hat tell met muss er immer erst anrufen vor arzt",
+   "pause_before_s": 0.0,
+   "noise": "Werkstattlärm",
+   "t": "2026-12-04T19:25:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Grundversicherung musst du in der Regel nicht vorher anrufen, um einen Arzttermin zu vereinbaren. Du gehst direkt zum Arzt oder rufst die Praxis an. Die Kostenbeteiligung (Franchise und Selbstbehalt) hängt davon ab, ob du im laufenden Jahr bereits die Franchise erreicht hast und wie hoch deine gewählte Franchise ist. Die Franchise musst du pro Kalenderjahr selbst bezahlen, bevor die Versicherung einspringt. Möchten Sie wissen, wie sich die Kostenbeteiligung bei einer bestimmten Franchise berechnet?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.63,
+   "t": "2026-12-04T19:25:32+00:00",
+   "heard_text": "Für die Grundversicherung musst du in der Regel nicht vorher anrufen,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein äh, ich meine dieses Modell, Telmed. Muss er zuerst die Telefonberatung nehmen?",
+   "stt": "nein äh ich meine dieses modell tell met muss er zuerst die telefon beratung nehmen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:36+00:00",
+   "interrupted_cassie_after_words": 11
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht nötig. Beim Modell Tiers garant bezahlst du die Rechnung zuerst selbst und reichst sie bei deiner Versicherung ein. Eine vorgängige telefonische Beratung ist für die Leistungspflicht aus der Grundversicherung nicht erforderlich.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.37,
+   "t": "2026-12-04T19:25:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh nein, nicht Tiers garant. Tel-med, das Versicherungsmodell, verstehen Sie?",
+   "stt": "äh nein nicht tiers garant tel med das versicherungsmodell verstehen sie",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie meinen das Modell «Tiers payant»? Dabei schickt die Arztpraxis die Rechnung direkt an die CSS. Die CSS bezahlt den Leistungserbringer und stellt dir deine Kostenbeteiligung (Franchise und Selbstbehalt) in Rechnung. Ein vorgängiges Telefonat ist dafür nicht zwingend nötig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.18,
+   "t": "2026-12-04T19:25:50+00:00",
+   "heard_text": "Sie meinen das Modell «Tiers payant»? Dabei schickt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein! Äh, das Modell mit telefonischem Erstkontakt, nicht die Rechnung.",
+   "stt": "nein äh das modell mit telefonischem erstkontakt nicht die rechnung",
+   "pause_before_s": 0.0,
+   "noise": "Metall klappert",
+   "t": "2026-12-04T19:25:55+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt kein offizielles Versicherungsmodell in der obligatorischen Krankenpflegeversicherung mit einem verpflichtenden telefonischen Erstkontakt vor jeder Arztkonsultation. Die Grundversicherung deckt medizinisch notwendige Leistungen ab, sobald du dich bei einem zugelassenen Leistungserbringer behandeln lässt. Für Fragen zur Kostenbeteiligung oder zu Leistungen kannst du dich gerne bei der CSS-Beratung melden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.67,
+   "t": "2026-12-04T19:26:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, auf seiner Police steht doch Telmed! [Pause 3 s] Sie sind sicher?",
+   "stt": "aber äh auf seiner polizei steht doch tell met sie sind sicher",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein Missverständnis. Auf Ihrer Versicherungspolice steht höchstens das gewählte Versicherungsmodell (zum Beispiel Tiers garant oder Tiers payant) und die gewählte Franchise. Ein Modell «Tell met» mit einem verpflichtenden telefonischen Erstkontakt vor jeder Behandlung ist in der obligatorischen Krankenpflegeversicherung nicht vorgesehen. Falls Sie sich unsicher sind, was genau auf Ihrer Police steht, können Sie diese gerne bei der CSS einsehen oder uns die Versichertennummer nicht nennen, sondern die Police selbst prüfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.83,
+   "t": "2026-12-04T19:26:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da und warte auf Ihre nächste Frage. Haben Sie noch etwas zur Franchise, zum Selbstbehalt oder zu Ihrer Versicherungspolice?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.3,
+   "t": "2026-12-04T19:26:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, mein Sohn sagt am Telefon, es heisst medizinische Hotline. Was bei Notfall?",
+   "stt": "äh mein sohn sagt am telefon es heisst medizinische hot line was bei notfall",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:26:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt keine offizielle «medizinische Hotline» der obligatorischen Krankenversicherung, die vor jedem Arztbesuch angerufen werden muss. Bei einem medizinischen Notfall wählen Sie sofort die Notrufnummer 144. Für Fragen zu Leistungen, Abrechnungen oder Ihrer Police hilft Ihnen die CSS-Kundenberatung weiter. Falls Ihr Sohn verwirrt ist, klären Sie bitte mit ihm oder der behandelnden Stelle, dass ein Notfall direkt über die Rettung (144) abgewickelt wird.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.97,
+   "t": "2026-12-04T19:26:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, kein Notfall jetzt. Und für normalen Termin, wo prüft er die genaue Regel?",
+   "stt": "gut äh kein notfall jetzt und für normalen termin wo prüft er die genaue regel",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für einen normalen Arzttermin muss Ihr Sohn nicht vorher telefonisch eine Regel prüfen lassen. Er kann direkt zum Arzt gehen. Die Versicherung prüft die Kostenbeteiligung (Franchise, Selbstbehalt) erst im Nachhinein anhand der eingereichten Rechnung. Wenn Sie wissen möchten, wie sich die Kosten bei einer bestimmten Franchise zusammensetzen, nennen Sie mir bitte den Rechnungsbetrag und die gewählte Franchise. Ich kann Ihnen dann die Aufteilung berechnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.65,
+   "t": "2026-12-04T19:26:54+00:00",
+   "heard_text": "Für einen normalen Arzttermin muss Ihr Sohn nicht vorher telefonisch",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh nein, ich möchte nicht rechnen. Kann Kundenberatung die Police mit ihm anschauen?",
+   "stt": "äh nein ich möchte nicht rechnen kann kunden beratung die polizei mit ihm anschauen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:27:00+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Prüfung Ihrer Police und eine persönliche Beratung ist die Kundenberatung der CSS der richtige Weg. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder die Police. Rufen Sie die CSS unter der Nummer 058 860 86 86 an oder nutzen Sie das Kundenportal myCSS. Dort können Sie gemeinsam mit einem Berater alle Details prüfen und Fragen klären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.54,
+   "t": "2026-12-04T19:27:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut äh, wir fragen dort. Sie haben mich sehr verwirrt. Auf Wiederhören.",
+   "stt": "gut äh wir fragen dort sie haben mich sehr verwirrt auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:27:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören. Ich hoffe, Sie finden bei der CSS-Beratung die klare Auskunft, die Sie suchen. Wenn Sie später noch Fragen zur Franchise, zum Selbstbehalt oder zu allgemeinen Themen der Grundversicherung haben, bin ich gerne für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.81,
+   "t": "2026-12-04T19:27:21+00:00"
+  }
+ ]
+}

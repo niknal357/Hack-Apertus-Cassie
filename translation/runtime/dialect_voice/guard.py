@@ -1,7 +1,8 @@
 """Number guard for translations and the TTS-only pronunciation normaliser.
 
-Number guard: the multiset of numbers in the translation must equal the source's (parser:
-``numparse.py``, shared with the eval and the synthetic-data filter). On mismatch: retry once with
+Number guard: the translation must keep the source's numbers in the same order (parser:
+``numparse.py``, shared with the eval and the synthetic-data filter), and its "not" and "less" (a dropped
+"nicht" keeps every number but says the opposite). On mismatch: retry once with
 numbers masked as placeholders (⟦1⟧, ⟦2⟧ ...) and restore them; if still wrong: return the Standard
 German source, flagged. Negation guard: the translation must keep the source's number of negations ("nicht",
 "kein" -> "nöd", "kei"), per clause when both have the same clauses; a lost, added or moved "not" flips the
@@ -110,6 +111,39 @@ def negations_match(source: str, output: str) -> bool:
     return len(src) <= 1 or not any(src) or src == out
 
 
+# "Not" in Standard German and in the eight dialects (the `neg` lists of demo-one/backend/dialects/*.json), and
+# "less": a translation that drops a "nicht" or turns "weniger" into "meh" keeps every number but says the opposite.
+# The same lists serve both directions (Standard German -> dialect for the voice, dialect -> Standard German in eval).
+_NEG = re.compile(
+    r"\b(nicht|nichts|kei\w*|niemand\w*|ohne|weder|ned|nid|nit|nöd|nüd|nöt|net|nüt|nüüt|nyt|nünt|nint|nix|nüm\w*"
+    r"|nöm\w*|nime|nimi|nimme|nimee|ke|kes|kene|kener|keni|kem|kä|käi\w*|käni\w*|kai|kain\w*|nie|nia|niemals|niemols"
+    r"|niamols|niemer\w*|niamert\w*|ohni)\b", re.I)
+# Words that are also something else ("nime", "nimme" = I take in BE, LU; "weder" = again in AG): such a word stands for a
+# "not", kept or added, unless the source has the word it would otherwise translate ("nehme", "wieder").
+# "weder ... noch" is a sure one.
+_NEG_AMBIGUOUS = re.compile(r"\b(nime|nimi|nimme|nimee|weder)\b", re.I)
+_TAKE, _TAKE_SRC = re.compile(r"\b(nime|nimi|nimme|nimee)\b", re.I), re.compile(r"\b(n[ie]hm\w*|nimm\w*)\b", re.I)
+_AGAIN, _AGAIN_SRC = re.compile(r"\bweder\b", re.I), re.compile(r"\bwieder\w*\b", re.I)
+_WEDER_NOCH = re.compile(r"\bweder\b[^.!?]*?\b(?:no(?:ch)?|nu)\b", re.I)
+_LESS = re.compile(r"\b(w[eäi]n[ie]ger\w*|minder)\b", re.I)  # the comparative: "weniger", "wäniger", "minder"
+
+
+def _nots(text: str) -> tuple[int, int]:
+    """(every word for "not", the unambiguous ones)."""
+    every = len(_NEG.findall(text))
+    return every, every - len(_NEG_AMBIGUOUS.findall(text)) + len(_WEDER_NOCH.findall(text))
+
+
+def facts_match(source: str, output: str) -> bool:
+    """`numbers_match`, no "not" lost or added, no "less" lost or added."""
+    src_all, src_sure = _nots(source)
+    out_all, out_sure = _nots(output)
+    kept = (out_sure + (0 if _TAKE_SRC.search(source) else len(_TAKE.findall(output)))
+            + (0 if _AGAIN_SRC.search(source) else len(_AGAIN.findall(output)) - len(_WEDER_NOCH.findall(output))))
+    return (numbers_match(source, output) and kept >= src_sure and kept <= src_all
+            and len(_LESS.findall(source)) == len(_LESS.findall(output)))
+
+
 @dataclass
 class GuardResult:
     text: str
@@ -210,10 +244,11 @@ def guarded_translate(translate: Callable[[str], Any], source: str) -> GuardResu
 
 
 def _facts_reason(source: str, output: str) -> str:
-    """'' if numbers and negations survived, else "numbers" or "negation"."""
+    """'' if numbers and negations survived, else "numbers" or "negation". Both negation checks must pass: the
+    count per clause (`negations_match`) and the word lists of the dialect files with "less" (`facts_match`)."""
     if not numbers_match(source, output):
         return "numbers"
-    if not negations_match(source, output):
+    if not negations_match(source, output) or not facts_match(source, output):
         return "negation"
     return ""
 

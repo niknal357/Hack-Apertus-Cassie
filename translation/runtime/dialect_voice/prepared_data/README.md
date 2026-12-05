@@ -8,7 +8,7 @@ Every sentence the CSS harness speaks from `css_harness/texts.py`, in the 8 dial
 
 | File | What |
 |---|---|
-| `sources_de.json` | 143 Standard German sentences (24 of them templates) `{id, de, slots, kind, source}`, made by `extract.py` |
+| `sources_de.json` | 163 Standard German sentences (24 of them templates; 20 added on 2026-12-05 have no entry in the `<d>.json` files yet) `{id, de, slots, kind, source}`, made by `extract.py` |
 | `<d>.json` | `{dialect, needs_native_review, made_by, entries: [{id, de, dialect, slots, kind, source, confidence, needs_native_review}]}`. `dialect` in an entry is the dialect sentence |
 | `extract.py` | reads `css_harness/texts.py` and splits each German text with the harness's own `checker.split_sentences`. The harness speaks one sentence per `Say`, so one entry is one spoken sentence |
 | `assemble.py` | merges translator output (`<d>.jsonl`, `{id, gsw, confidence}`) into `<d>.json` and checks slots and numbers again |

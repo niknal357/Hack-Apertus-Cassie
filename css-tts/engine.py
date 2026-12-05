@@ -21,7 +21,8 @@ PAUSE = 0.3          # seconds of silence between sentences
 CHUNK = 12           # codec steps per streamed chunk (12 = 1 s of audio)
 MAX_TOKENS = 400     # hard cap per sentence: 12 steps per second, so 33 s; stops a runaway generation
 MAX_REF_S, MIN_REF_S = 15.0, 3.0
-SETTINGS = dict(language='German', temperature=0.9, top_k=50, repetition_penalty=1.05)
+LANGUAGE = {'de': 'German', 'en': 'English'}  # Swiss German is 'German' too: the accent comes from the recording
+SETTINGS = dict(temperature=0.9, top_k=50, repetition_penalty=1.05)
 
 
 class Busy(Exception): pass
@@ -203,7 +204,7 @@ class Engine:
             self.prompts[(name, fp)] = self.tts.model.create_voice_clone_prompt(ref_audio=(a, sr), ref_text=txt)
         return self.prompts[(name, fp)], txt
 
-    def _generate(self, sentence, voice, seed, cancel):
+    def _generate(self, sentence, voice, seed, cancel, lang='de'):
         if FAKE:  # a tone as long as slow speech would be, delivered in 1 s chunks at ~3x real time
             n = int(SR * 0.07 * len(sentence)); t = np.arange(n) / SR
             x = 0.2 * np.sin(2 * np.pi * 440 * t)
@@ -214,12 +215,13 @@ class Engine:
         prompt, txt = self._prompt(voice)
         if seed is not None: self.torch.manual_seed(seed)
         for chunk, _, _ in self.tts.generate_voice_clone_streaming(
-                text=sentence, ref_text=txt, voice_clone_prompt=prompt, max_new_tokens=token_cap(sentence), chunk_size=CHUNK, **SETTINGS):
+                text=sentence, ref_text=txt, voice_clone_prompt=prompt, max_new_tokens=token_cap(sentence), chunk_size=CHUNK,
+                language=LANGUAGE[lang], **SETTINGS):
             if cancel.is_set(): return
             yield chunk
 
     # ---- public ----
-    def speak(self, text, voice, seed=None):
+    def speak(self, text, voice, seed=None, lang='de'):
         """-> (iterator of PCM16 bytes at self.sr, total byte count or None if not known yet). Raises KeyError, NotReady, Busy."""
         sentences = split_sentences(text)
         if not sentences: raise ValueError('Nothing to say.')
@@ -227,7 +229,7 @@ class Engine:
 
         def cached():
             _, _, fp = self._voice(voice)
-            key = hashlib.sha256(json.dumps([MODEL, FAKE, fp, sentences, seed, PAUSE, SETTINGS, LEVEL], ensure_ascii=False).encode()).hexdigest()
+            key = hashlib.sha256(json.dumps([MODEL, FAKE, fp, sentences, seed, PAUSE, {'language': LANGUAGE[lang], **SETTINGS}, LEVEL], ensure_ascii=False).encode()).hexdigest()
             hit = self.cache_dir / voice / f'{key}.pcm'
             if not (use_cache and hit.is_file()): return hit, None
             try: os.utime(hit)  # recently used: the cache cap removes it last
@@ -254,7 +256,7 @@ class Engine:
                 gain = None
                 for i, s in enumerate(sentences):
                     if i: out.put(pcm16(np.zeros(int(PAUSE * self.sr))))
-                    for chunk in self._generate(s, voice, None if seed is None else seed + i, cancel):
+                    for chunk in self._generate(s, voice, None if seed is None else seed + i, cancel, lang):
                         chunk, gain = level(chunk, gain) if gain else level(chunk, level(chunk, 1.0)[1])  # first chunk: no glide in
                         out.put(pcm16(chunk))
                     if cancel.is_set(): break

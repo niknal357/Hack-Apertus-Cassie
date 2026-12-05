@@ -1,0 +1,236 @@
+{
+ "conv_id": "P253-c06",
+ "persona_id": "P253",
+ "scenario": "Maria besorgt wegen einer Rechnung zum Jahreswechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:41:41+00:00",
+ "ended": "2026-12-04T20:43:16+00:00",
+ "labels": {
+  "szenario": "Maria fragt, welchem Jahr Behandlungen und Kosten beim Jahreswechsel zugerechnet werden.",
+  "edge_cases": [
+   "stt_fehler",
+   "pause",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet zunächst, ein ganzer Aufenthalt über den Jahreswechsel gehöre zum alten Jahr und widerspricht sich bei erneut zu zahlender Franchise; korrigiert nach Rückfragen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:41:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Arzt war Dezember, Rechnung kommt Januar. Welche Jahr für Franchise?",
+   "stt": "ähm arzt war dezember rechnung kommt januar welche jahr für frankreich",
+   "pause_before_s": 4.0,
+   "noise": "Radio",
+   "t": "2026-12-04T20:41:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise gilt pro Kalenderjahr und wird nach dem Behandlungsdatum zugeordnet. Eine Behandlung im Dezember zählt also zum alten Jahr, auch wenn die Rechnung erst im Januar eintrifft. Das Jahr beginnt jeweils am 1. Januar wieder bei null.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.28,
+   "t": "2026-12-04T20:41:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, Dezember. Äh, und wenn Spital geht über Neujahr?",
+   "stt": "ah dezember äh und wenn spital geht über neujahr",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:41:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ein Spitalaufenthalt, der über den Jahreswechsel von Dezember auf Januar geht, wird nach dem Behandlungsbeginn zugeordnet. Wenn die Behandlung im Dezember beginnt, zählt der Aufenthalt zum alten Kalenderjahr. Der Spitalbeitrag von CHF 15 pro Tag wird ebenfalls nach dem Behandlungsdatum abgerechnet und ist nicht an die Franchise oder den Selbstbehalt gekoppelt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.43,
+   "t": "2026-12-04T20:41:57+00:00",
+   "heard_text": "Ein Spitalaufenthalt, der über den Jahreswechsel von Dezember",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, alles altes Jahr? Auch Tage im Januar? [Pause 3 s] Sicher?",
+   "stt": "äh alles altes jahr auch tage im januar sicher",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:03+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Das Behandlungsdatum entscheidet. Wenn du im Dezember im Spital warst, zählen die Kosten für dieses Jahr zur Franchise und zum Selbstbehalt des alten Jahres. Tage im Januar gehören zum neuen Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.29,
+   "t": "2026-12-04T20:42:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah! Erst sagst alles altes Jahr. Äh, Januar neu? Ich schreibe.",
+   "stt": "ah erst sagst alles altes jahr äh januar neu ich schreibe",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung für die Verwirrung. Richtig ist: Das Behandlungsdatum ist entscheidend. Eine Behandlung im Dezember zählt zum alten Kalenderjahr, auch wenn die Rechnung erst im Januar kommt. Leistungen im Januar gehören zum neuen Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.31,
+   "t": "2026-12-04T20:42:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.7,
+   "t": "2026-12-04T20:42:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, Januar neue Franchise, auch wenn ich im Dezember alles bezahlt?",
+   "stt": "ja äh januar neue frankreich auch wenn ich im dezember alles bezahlt",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Das Behandlungsdatum ist entscheidend. Was im Dezember behandelt wurde, zählt zum alten Jahr. Leistungen im Januar gehören zum neuen Kalenderjahr. Franchise und Selbstbehalt werden pro Jahr getrennt berechnet und beginnen jeweils am 1. Januar wieder bei null.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.51,
+   "t": "2026-12-04T20:42:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, also wieder dreihundert bezahlen, wenn neue Rechnung im Januar für Januar?",
+   "stt": "äh also wieder drei hundert bezahlen wenn neue rechnung im januar für januar",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Wenn die Behandlung im Januar stattgefunden hat, gilt die Franchise des neuen Jahres. Sie beginnt am 1. Januar wieder bei null, unabhängig davon, was im Dezember passiert ist. Sie müssen also nicht erneut CHF 300 bezahlen, wenn die Behandlung im Januar war.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.44,
+   "t": "2026-12-04T20:42:30+00:00",
+   "heard_text": "Nein. Wenn die Behandlung im Januar stattgefunden",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein? Äh, aber sie beginnt bei null. Ich zahle oder nicht?",
+   "stt": "nein äh aber sie beginnt bei null ich zahle oder nicht",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:36+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise beginnt jedes Jahr am 1. Januar wieder bei null. Das heisst: Wenn die Behandlung im Januar war, zahlst du die Kosten bis zur Höhe der gewählten Franchise selbst – erst wenn diese erreicht ist, beteiligt sich die Versicherung. Für eine bestehende Rechnung aus dem Dezember gilt die Franchise des alten Jahres bereits.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.05,
+   "t": "2026-12-04T20:42:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gut, bis dreihundert. Und Selbstbehalt ist auch neu?",
+   "stt": "ähm gut bis drei hundert und selbst behalten ist auch neu",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Pro Kalenderjahr beginnt die Franchise am 1. Januar wieder bei null (z. B. CHF 300). Der Selbstbehalt von 10 % startet ebenfalls am Jahresbeginn bei null und ist pro Jahr auf maximal CHF 700 (Erwachsene) bzw. CHF 350 (Kinder) begrenzt. Leistungen im Januar werden also mit der neuen Franchise und dem neuen Selbstbehalt abgerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.69,
+   "t": "2026-12-04T20:42:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach, auch neu. [seufzt] Äh, Sofia, jedes Jahr fangen wir wieder an!",
+   "stt": "ach auch neu äh sofia jedes jahr fangen wir wieder an",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Jedes Kalenderjahr beginnt am 1. Januar neu. Franchise, Selbstbehalt und Spitalbeitrag werden jedes Jahr zurückgesetzt – egal, wie viel du im Vorjahr bereits bezahlt hast. Für Leistungen im Januar gelten also die aktuellen Werte deiner gewählten Franchise und die noch nicht ausgeschöpften Beträge des neuen Jahres.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.68,
+   "t": "2026-12-04T20:42:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Spitalbeitrag auch? Der ist doch pro Tag, nicht Jahresmaximum?",
+   "stt": "äh spital beitrag auch der ist doch pro tag nicht jahres maximum",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag ist pro Tag und hat keine Jahresobergrenze. Du zahlst CHF 15 pro Tag stationären Spitalaufenthalts. Er wird nicht an die Franchise oder den jährlichen Selbstbehalt angerechnet. Kinder bis 18 Jahre, junge Erwachsene bis 25 Jahre in Ausbildung und Frauen für Mutterschaftsleistungen zahlen keinen Spitalbeitrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.9,
+   "t": "2026-12-04T20:43:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, danke. Ich lasse Sofia die Rechnung prüfen. Auf Wiederhören.",
+   "stt": "äh danke ich lasse sofia die rechnung prüfen auf wiederhören",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören! Falls Sie später noch Fragen zur Franchise, zum Selbstbehalt oder zu Ihrer Leistungsabrechnung haben, sind wir für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.41,
+   "t": "2026-12-04T20:43:10+00:00"
+  }
+ ]
+}

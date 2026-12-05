@@ -140,6 +140,81 @@ FIXED: dict[str, dict[str, str]] = {
     },
 }
 
+# Referrals, checks of the caller's figures and the Kids Line (our own sentences, not in legal-rules.md).
+# Contact sentences are spoken with the source card that holds the contact (plan._contact).
+FIXED.update({
+    "scope_offer": {
+        "de": "Ich erkläre Ihnen gerne Franchise, Selbstbehalt und wie eine Arztrechnung aufgeteilt wird.",
+        "fr": "Je vous explique volontiers la franchise, la quote-part et la répartition d'une facture médicale.",
+        "en": "I'm happy to explain the deductible, the co-payment and how a medical bill is split.",
+    },
+    "contact_css": {
+        "de": "Das Kundenservice-Center der CSS erreichen Sie unter 0844 277 277.",
+        "fr": "Vous pouvez joindre le service clientèle de la CSS au 0844 277 277.",
+        "en": "You can reach the CSS customer service centre on 0844 277 277.",
+    },
+    "contact_priminfo": {
+        "de": "Prämien vergleichen Sie auf priminfo.admin.ch.",
+        "fr": "Vous pouvez comparer les primes sur priminfo.admin.ch.",
+        "en": "You can compare premiums on priminfo.admin.ch.",
+    },
+    "premium": {
+        "de": "Zu Ihrer Prämie, zu Prämienerhöhungen und zur Prämienverbilligung kann ich keine Auskunft geben.",
+        "fr": "Je ne peux pas vous renseigner sur votre prime, les hausses de primes ou la réduction des primes.",
+        "en": "I can't give information about your premium, premium increases or premium reductions.",
+    },
+    "switch_insurer": {
+        "de": "Zur Kündigung und zum Wechsel der Krankenkasse kann ich keine Auskunft geben.",
+        "fr": "Je ne peux pas vous renseigner sur la résiliation ou le changement de caisse-maladie.",
+        "en": "I can't give information about cancelling or switching your health insurer.",
+    },
+    "accident_insurance": {
+        "de": "Fragen zur Unfallversicherung kann ich nicht beantworten.",
+        "fr": "Je ne peux pas répondre aux questions sur l'assurance-accidents.",
+        "en": "I can't answer questions about accident insurance.",
+    },
+    "admin": {
+        "de": "Ihre Police, Ihre Adresse oder Ihr Kundenkonto kann ich nicht bearbeiten.",
+        "fr": "Je ne peux pas traiter votre police, votre adresse ou votre compte client.",
+        "en": "I can't handle your policy, your address or your customer account.",
+    },
+    "confirm": {
+        "de": "Verbindlich bestätigen oder entscheiden kann ich das nicht. Massgebend ist der Entscheid oder die Abrechnung der CSS.",
+        "fr": "Je ne peux ni confirmer ni décider cela de manière contraignante. C'est la décision ou le décompte de la CSS qui fait foi.",
+        "en": "I can't confirm or decide that in a binding way. What counts is the decision or the statement from CSS.",
+    },
+    "kids_line": {
+        "de": "Für Kinder berät Sie die Kids Line der CSS rund um die Uhr unter 0800 444 333.",
+        "fr": "Pour les enfants, la Kids Line de la CSS vous conseille jour et nuit au 0800 444 333.",
+        "en": "For children, the CSS Kids Line gives advice around the clock on 0800 444 333.",
+    },
+    "child_what": {
+        "de": "Gerne. Was möchten Sie zu den Kosten für Ihr Kind wissen?",
+        "fr": "Volontiers. Que souhaitez-vous savoir sur les frais de votre enfant ?",
+        "en": "Of course. What would you like to know about your child's costs?",
+    },
+    "check_level": {
+        "de": "Diese Franchise gibt es in der Grundversicherung nicht, deshalb rechne ich damit nicht.",
+        "fr": "Cette franchise n'existe pas dans l'assurance de base, je ne calcule donc pas avec elle.",
+        "en": "That deductible does not exist in basic insurance, so I won't calculate with it.",
+    },
+    "check_used": {
+        "de": "An die Franchise kann nicht mehr bezahlt sein als die Franchise selbst, deshalb rechne ich so nicht.",
+        "fr": "On ne peut pas avoir payé plus que la franchise elle-même, je ne calcule donc pas ainsi.",
+        "en": "No more can be paid toward the deductible than the deductible itself, so I won't calculate like this.",
+    },
+    "check_copay": {
+        "de": "So viel Selbstbehalt in einem Jahr ist nur in besonderen Fällen möglich, zum Beispiel bei Medikamenten mit höherem Selbstbehalt. Das kann ich nicht verlässlich rechnen.",
+        "fr": "Une quote-part aussi élevée en une année n'est possible que dans des cas particuliers, par exemple pour des médicaments avec une quote-part plus élevée. Je ne peux pas le calculer de manière fiable.",
+        "en": "That much co-payment in one year is only possible in special cases, for example medicines with a higher co-payment. I can't calculate that reliably.",
+    },
+    "unclear": {
+        "de": "Ich bin nicht sicher, welchen Betrag Sie meinen, und möchte nicht mit dem falschen rechnen.",
+        "fr": "Je ne suis pas sûr du montant que vous voulez dire, et je ne veux pas calculer avec le mauvais.",
+        "en": "I'm not sure which amount you mean, and I don't want to calculate with the wrong one.",
+    },
+})
+
 # Change of deductible. Code picks the branch from today's date (legal-rules.md, KVV 94).
 DEADLINE = {
     "december": {  # 1 to 31 December: the prepared reply, years filled in
@@ -298,6 +373,16 @@ CLARIFY: dict[str, dict[str, str]] = {
         "fr": "Quelle est votre franchise ?",
         "en": "What is your deductible?",
     },
+    "ask_copay": {
+        "de": "Wie viel Selbstbehalt haben Sie dieses Jahr schon bezahlt?",
+        "fr": "Combien de quote-part avez-vous déjà payé cette année ?",
+        "en": "How much co-payment have you already paid this year?",
+    },
+    "ask_level": {
+        "de": "Welche Franchise haben Sie genau?",
+        "fr": "Quelle est exactement votre franchise ?",
+        "en": "Which deductible do you have exactly?",
+    },
     "ask_used": {
         "de": "Wie viel haben Sie dieses Jahr schon an die Franchise bezahlt?",
         "fr": "Combien avez-vous déjà payé de votre franchise cette année ?",
@@ -410,6 +495,12 @@ TOPICS: dict[str, list[tuple[tuple[str, ...], dict[str, str]]]] = {
             "de": "Erwachsene können eine Franchise von 300, 500, 1000, 1500, 2000 oder 2500 Franken wählen.",
             "fr": "Les adultes peuvent choisir une franchise de 300, 500, 1000, 1500, 2000 ou 2500 francs.",
             "en": "Adults can choose a deductible of 300, 500, 1000, 1500, 2000 or 2500 francs."}),
+    ],
+    "child_levels": [
+        ((_FR, r"kind|enfant|child", r"\b600\b"), {
+            "de": "Für Kinder bietet die CSS Franchisen von 0, 100, 200, 300, 400 und 600 Franken an.",
+            "fr": "Pour les enfants, la CSS propose des franchises de 0, 100, 200, 300, 400 et 600 francs.",
+            "en": "For children, CSS offers deductibles of 0, 100, 200, 300, 400 and 600 francs."}),
     ],
     "children": [
         ((_FR, r"kind|enfant|child"), {
@@ -545,6 +636,32 @@ HANDOVER_SUMMARY = {
     "disagreement": "Caller disagrees with a statement or decision and was told about the formal decision and objection.",
     "no_source": "No reliable source for the caller's question about: {topic}.",
     "user_request": "Caller asked to speak to a person.",
+}
+
+
+# the same notes in the caller's language, to take along to CSS (neutral, no health details, no identifiers)
+HANDOVER_SUMMARY_CALLER = {
+    "medical": {"de": "Ihre Frage braucht eine medizinische Fachperson. Es wurden keine Angaben gespeichert.",
+                "fr": "Votre question nécessite un professionnel de la santé. Aucune donnée n'a été enregistrée.",
+                "en": "Your question needs a medical professional. No details were recorded."},
+    "emergency": {"de": "Möglicher Notfall: Bitte rufen Sie die 144 an.",
+                  "fr": "Urgence possible : veuillez appeler le 144.",
+                  "en": "Possible emergency: please call 144."},
+    "account": {"de": "Ihre Frage betrifft Ihre eigenen Unterlagen bei der CSS. Diese sieht der Assistent nicht.",
+                "fr": "Votre question concerne vos propres documents à la CSS. L'assistant ne les voit pas.",
+                "en": "Your question is about your own documents at CSS. The assistant cannot see them."},
+    "out_of_scope": {"de": "Ihre Frage geht über Franchise und Selbstbehalt hinaus. Die CSS beantwortet sie gerne.",
+                     "fr": "Votre question dépasse la franchise et la quote-part. La CSS vous répondra volontiers.",
+                     "en": "Your question goes beyond the deductible and co-payment. CSS will be happy to answer it."},
+    "disagreement": {"de": "Sie sind mit einer Aussage oder einem Entscheid nicht einverstanden. Massgebend ist der Entscheid der CSS.",
+                     "fr": "Vous n'êtes pas d'accord avec une affirmation ou une décision. La décision de la CSS fait foi.",
+                     "en": "You disagree with a statement or a decision. The decision of CSS is what counts."},
+    "no_source": {"de": "Zu Ihrer Frage hat der Assistent keine verlässliche Quelle. Die CSS beantwortet sie gerne.",
+                  "fr": "L'assistant n'a pas de source fiable pour votre question. La CSS vous répondra volontiers.",
+                  "en": "The assistant has no reliable source for your question. CSS will be happy to answer it."},
+    "user_request": {"de": "Sie möchten mit einer Person sprechen.",
+                     "fr": "Vous souhaitez parler à une personne.",
+                     "en": "You would like to talk to a person."},
 }
 
 

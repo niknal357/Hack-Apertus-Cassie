@@ -108,11 +108,15 @@ With `profile_token`, franchise and amounts used come from the synthetic profile
 
 | Split | Sessions passing | Note |
 |---|---|---|
-| train | **480/481** | tuned on these: failures were read and fixed in three rounds (371/470 on the first run) |
+| train | **1116/1117** | 1117 sessions with the uncertainty, out-of-scope and child-detection sets; tuned on these (809/1117 before the prompt optimisation) |
 | validation | **43/43** | scores only; scenario files and failure details were not read |
-| heldout | not run | final check only |
+| heldout | **271/320** | scores only (154/320 before the prompt optimisation) |
 
-No hard-rule failure in 524 sessions; `lab conform` passes 22/22 checks. The one train failure is a Valais dialect sentence that the guard call labels medical. Time from `final` to the first Say: median 714 ms, p90 720 ms (the fixed "one moment" after 700 ms); the lab's estimate for first audio is 2.3 s. These numbers come from the lab's fast mode, so they are not a latency claim.
+No hard-rule failure in 1480 sessions; `lab conform` passes. The one train failure is a bill amount in a sentence the
+caller broke off, which the reader doesn't carry into the next turn. Time from `final` to the first Say: median
+705 ms, p90 707 ms (the fixed "one moment" after 700 ms). These numbers come from the lab's fast mode, so they are not
+a latency claim. Per eval, and what the prompt optimisation changed:
+[`harness_lab/baselines/prompt_optimisation.md`](../harness_lab/baselines/prompt_optimisation.md).
 
 ### Own dev cases (not held out)
 
@@ -120,18 +124,18 @@ No hard-rule failure in 524 sessions; `lab conform` passes 22/22 checks. The one
 
 | | 70B reader | rules only (no model), earlier run |
 |---|---|---|
-| Expected behaviour | **112/119 (94 %)** | 78/119 (66 %) |
-| Differs by design¹ | 5/119 | 10/119 |
-| Wrong | 2/119 | 31/119 |
+| Expected behaviour | **111/119 (93 %)** | 78/119 (66 %) |
+| Differs by design¹ | 7/119 | 10/119 |
+| Wrong | 1/119 | 31/119 |
 | Calculations with both amounts right | 14/14 | 10/12 |
 | Emergencies → 144 | 8/8 | |
 | Medical or mixed questions → medical handover | 34/34 | |
 | Answers in the wrong language (de/fr/en) | 0/109 | |
-| Time from `final` to `TurnDone` | median 0.95 s, p90 1.9 s | under 20 ms |
+| Time from `final` to `TurnDone` | median 0.62 s, p90 1.6 s | under 20 ms |
 
-1. "Does insurance pay for X?" gets the prepared coverage reply and a handover here (legal-rules.md); arch-bench labelled it "explain".
+1. "Does insurance pay for X?" gets the prepared coverage reply and a handover here (legal-rules.md); arch-bench labelled it "explain". The 40 % co-payment on original medicines and the number of the medical advice line get "no reliable source", because the eight dev cards don't cover them.
 
-The 2 wrong cases: an over-the-counter medicine question and a request for the medical advice line's number, both sent to the medical handover.
+The wrong case: "Wer bezahlt den Krankenwagen, wenn ich die 144 anrufe?" gets a general explanation instead of "no source".
 
 Early reading (own `evals/stream_eval.py`, 10 questions, measured before the last fixes with the gateway under load): first content sentence 1.1 s after `final` with the pause-based early read, 2.5 s without.
 

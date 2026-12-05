@@ -1,0 +1,137 @@
+{
+ "conv_id": "P037-c06",
+ "persona_id": "P037",
+ "scenario": "Fahrer fragt nach einem Unfall auf dem Arbeitsweg und Unfalldeckung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:16:26+00:00",
+ "ended": "2026-12-04T19:18:31+00:00",
+ "labels": {
+  "szenario": "Fahrer fragt nach Unfallversicherung auf dem Arbeitsweg und beim privaten Velofahren.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "stille",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "timeout_stille",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Erst fälschlich Krankenkasse zuständig und ohne Kostenbeteiligung; später pauschal Ausschluss privater Unfälle und unzutreffende Angaben zur Nichtberufsunfallversicherung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:16:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, ich bin auf dem Arbeitsweg gestürzt. Läuft das über die Krankenkasse?",
+   "stt": "also ich bin auf dem arbeitsweg gestürzt läuft das über die krankenkasse",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ein Sturz auf dem Arbeitsweg ist ein Unfall. Die obligatorische Grundversicherung der Krankenkasse übernimmt die Kosten für die Behandlung von Unfällen, also Arzt, Spital, Medikamente. Die Franchise und der Selbstbehalt fallen dabei nicht an. Melden Sie den Unfall aber bitte umgehend Ihrer Arbeitgeberin oder der Unfallversicherung (Suva oder Privatversicherung), da dies für die Abwicklung wichtig ist. Für Fragen zu Ihrer konkreten Abrechnung wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.57,
+   "t": "2026-12-04T19:16:39+00:00",
+   "heard_text": "Ein Sturz auf dem Arbeitsweg ist ein Unfall. Die obligatorische",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, ich arbeite Vollzeit. Muss nicht die Unfallversicherung vom Betrieb zahlen?",
+   "stt": "moment äh ich arbeite vollzeit muss nicht die unfallversicherung vom betrieb zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:49+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Für Unfälle am Arbeitsplatz oder auf dem Arbeitsweg ist die obligatorische Unfallversicherung (Suva oder die Versicherung deines Arbeitgebers) zuständig, nicht die Krankenkasse. Die Grundversicherung der Krankenkasse übernimmt Kosten für Heilbehandlungen nur, wenn kein Unfall vorliegt oder wenn es sich um Krankheiten handelt. Für Unfälle wendest du dich an deine Unfallversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.56,
+   "t": "2026-12-04T19:16:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also vorhin sagten Sie Krankenkasse. [Pause 2 s] Was denn jetzt?",
+   "stt": "also vorhin sagten sie krankenkasse was denn jetzt",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung für die Verwirrung. Sie haben recht: Bei einem Arbeitsunfall oder auf dem Arbeitsweg ist die Unfallversicherung (Suva oder die Versicherung deines Arbeitgebers) zuständig. Die Krankenkasse übernimmt hier keine Kosten. Ich habe mich im ersten Satz vergriffen. Danke für den Hinweis.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.87,
+   "t": "2026-12-04T19:17:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, gilt das auch, wenn ich am Sonntag privat vom Velo falle?",
+   "stt": "und äh gilt das auch wenn ich am sonntag privat vom velo falle",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das gilt. Ein Sturz vom Velo am Sonntag ist ein privater Unfall und wird von der obligatorischen Krankenpflegeversicherung nicht übernommen. Für solche Unfälle bist du über die Unfallversicherung deines Arbeitgebers versichert (wenn du arbeitest) oder über die obligatorische Nichtberufsunfallversicherung, falls du arbeitslos bist oder nicht obligatorisch versichert bist. Für Heilbehandlungen nach einem privaten Velounfall musst du dich an deine Unfallversicherung wenden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.15,
+   "t": "2026-12-04T19:17:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich frage meinen Arbeitgeber. Wo melde ich den Sturz?",
+   "stt": "äh ich frage meinen arbeitgeber wo melde ich den sturz",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist der richtige Schritt. Melde den Sturz sofort oder so bald wie möglich deiner Arbeitgeberin oder deinem Arbeitgeber. Sie geben dir die nötigen Formulare und sagen dir, bei welcher Unfallversicherung du bist (meist Suva oder eine andere Versicherung deines Betriebs). Die Unfallversicherung übernimmt dann die Kosten für die Heilbehandlung und bei Arbeitsunfähigkeit auch den Lohnersatz.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.49,
+   "t": "2026-12-04T19:18:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Unfallmeldung oder zur Unfallversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.2,
+   "t": "2026-12-04T19:18:14+00:00"
+  }
+ ]
+}

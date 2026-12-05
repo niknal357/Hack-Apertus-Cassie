@@ -1,0 +1,137 @@
+{
+ "conv_id": "P253-c03",
+ "persona_id": "P253",
+ "scenario": "Maria fragt nach Selbstbehalt und Brille",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:37:30+00:00",
+ "ended": "2026-12-04T20:38:35+00:00",
+ "labels": {
+  "szenario": "Maria fragt, wie Selbstbehalt bei einer Brille funktioniert.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet fälschlich, Brillen für Erwachsene seien allgemein alle fünf Jahre grundversichert; zuerst auch falsche Aussage zu nicht gedeckten Kosten."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:37:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Selbstbehalt, heisst das ich behalte Geld für meine Brille?",
+   "stt": "ähm selbst behalten heisst das ich behalte geld für meine brille",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:37:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Selbstbehalt heisst, dass Sie 10 Prozent der Kosten übernehmen, sobald Ihre Franchise erreicht ist. Bei einer Brille gilt das nur für die Kosten der Brille, die nicht von der Grundversicherung übernommen werden. Die Franchise und der Selbstbehalt werden pro Kalenderjahr berechnet und fangen jeweils am 1. Januar wieder bei null an. Für eine konkrete Berechnung benötige ich den Rechnungsbetrag und Ihre gewählte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.13,
+   "t": "2026-12-04T20:37:41+00:00",
+   "heard_text": "Selbstbehalt heisst, dass Sie 10 Prozent der Kosten",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, Moment, nicht übernommen, dann trotzdem zehn Prozent? Ich verstehe nicht.",
+   "stt": "äh moment nicht übernommen dann trotzdem zehn prozent ich verstehe nicht",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T20:37:47+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Sie bezahlen erst die Franchise ganz selbst. Alles, was darüber liegt, teilen Sie sich mit der Versicherung: Sie zahlen 10 Prozent Selbstbehalt, die Versicherung übernimmt den Rest. Beispiel: Bei CHF 1'200 Rechnung und CHF 300 Franchise bezahlen Sie CHF 300 Franchise plus CHF 90 Selbstbehalt – also CHF 390 von CHF 1'200. Für Ihre Brille gilt das genau so, wenn sie in der Grundversicherung enthalten ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.89,
+   "t": "2026-12-04T20:37:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, wenn enthalten. Ähm, Brille für alte Augen, ist immer enthalten?",
+   "stt": "ah wenn enthalten ähm brille für alte augen ist immer enthalten",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:37:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Kosten für eine Brille zur Korrektur von Fehlsichtigkeiten sind in der obligatorischen Grundversicherung enthalten. Das gilt für Erwachsene alle fünf Jahre und für Kinder alle zwei Jahre. Die Kostenbeteiligung (Franchise und Selbstbehalt) wird genau wie bei anderen Leistungen berechnet: Zuerst die Franchise, dann 10 Prozent Selbstbehalt bis zum Jahresmaximum.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.82,
+   "t": "2026-12-04T20:38:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Oh, äh, alle fünf Jahre? Sofia sagt nein. [Pause 3 s] Wo kann sie prüfen?",
+   "stt": "oh äh alle fünf jahre sofia sagt nein wo kann sie prüfen",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:38:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sofia kann auf priminfo.admin.ch prüfen, welche Leistungen in der Grundversicherung abgedeckt sind und welche Franchise/Selbstbehalt-Regeln gelten. Dort sind die Leistungen des Bundesamts für Gesundheit (BAG) übersichtlich aufgelistet. Für ihre persönliche Situation und die genaue Franchise-Berechnung empfiehlt sich zudem ein Blick in ihre Police oder ein kurzer Anruf bei der CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.27,
+   "t": "2026-12-04T20:38:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:38:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ist noch etwas offen? Ich bin da und höre zu.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.91,
+   "t": "2026-12-04T20:38:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, danke, ich frage Sofia. Sie schaut Internet für mich.",
+   "stt": "ähm danke ich frage sofia sie schaut internet für mich",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:38:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist sehr nett von Sofia. Wenn sie Fragen hat, kann sie sich jederzeit wieder melden. Ich helfe gerne weiter, sobald sie wieder da ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.68,
+   "t": "2026-12-04T20:38:25+00:00"
+  }
+ ]
+}

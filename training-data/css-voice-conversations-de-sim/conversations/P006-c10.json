@@ -1,0 +1,152 @@
+{
+ "conv_id": "P006-c10",
+ "persona_id": "P006",
+ "scenario": "Auslandaufenthalt und Unfallversicherung während der Lehre",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:34:41+00:00",
+ "ended": "2026-12-04T19:36:30+00:00",
+ "labels": {
+  "szenario": "Lena fragt nach Unfalldeckung in Italien und bei ihrer Lehrstelle und zweifelt an Cassies Antwort.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "hintergrundlaerm",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Schwer falsche Aussagen zur Unfalldeckung: Grundversicherung kann Unfall decken und UVG deckt bei mindestens acht Wochenstunden auch Nichtberufsunfälle; verneint dies wiederholt und empfiehlt unnötig private Deckung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:34:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ich gehe im Sommer zwei Wochen nach Italien, bin ich da bei einem Unfall versichert?",
+   "stt": "äh ich gehe im sommer zwölf wochen nach italien bin ich bei einem anfall versichert",
+   "pause_before_s": 0.0,
+   "noise": "Bahnhofsdurchsage",
+   "t": "2026-12-04T19:34:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, mit der obligatorischen Krankenversicherung der Schweiz sind Sie weltweit für medizinisch notwendige Behandlungen versichert. Das gilt auch in Italien. Die Kostenbeteiligung (Franchise und Selbstbehalt) gilt jedoch für alle Leistungen, die in diesem Jahr in der Schweiz oder im Ausland erbracht werden. Für Notfälle rufen Sie bitte die europäische Notrufnummer 112 an. Für Fragen zu Ihrer konkreten Police oder Kostenbeteiligung wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.66,
+   "t": "2026-12-04T19:34:54+00:00",
+   "heard_text": "Grüezi. Ja, mit der obligatorischen Krankenversicherung der Schweiz sind Sie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein äh zwei Wochen, nicht zwölf. Und ich meine Unfall, nicht einfach krank.",
+   "stt": "nein zwei wochen nicht zwölf und ich meine unfall nicht einfach krank",
+   "pause_before_s": 0.0,
+   "noise": "Zug fährt ein",
+   "t": "2026-12-04T19:34:58+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, Ihre Grundversicherung der Schweiz gilt auch im Ausland, solange Sie in der Schweiz wohnen und die Prämien bezahlen. Für Notfälle und akute Krankheiten sind Sie in vielen Ländern der EU/EFTA sowie in der Schweiz und Liechtenstein versichert. Für einen Unfall gilt das nur, wenn Sie sich auf dem Weg zu oder von der Arbeit befinden oder wenn es ein Berufsunfall ist. Für einen medizinischen Notfall im Ausland wählen Sie bitte die Notrufnummer des jeweiligen Landes (in Italien 112 oder 118) und informieren Sie danach Ihre CSS. Für Details prüfen Sie bitte Ihre Police oder fragen Sie die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.77,
+   "t": "2026-12-04T19:35:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä? Ähm ich arbeite vier Tage im Laden und einen in der Schule. Wer deckt Freizeitunfälle?",
+   "stt": "hä ich arbeite vier tage im laden und einen in der schule wer deckt freizeit unfälle",
+   "pause_before_s": 0.0,
+   "noise": "Bahnhofslärm",
+   "t": "2026-12-04T19:35:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für Unfälle in der Freizeit gilt die obligatorische Grundversicherung der Schweiz nur, wenn Sie auf dem Weg zu oder von der Arbeit sind oder wenn es sich um einen Berufsunfall handelt. Ihre Arbeit im Laden ist versichert, wenn der Unfall auf dem direkten Weg dorthin oder zurück passiert. Der Schultag ist über die Schule versichert, sofern es sich um einen Schulunfall handelt. In der Freizeit zwischen Arbeit und Schule sind Sie über die Grundversicherung nicht unfallversichert. Für Freizeitunfälle empfiehlt sich eine private Unfallversicherung. Prüfen Sie Ihre Police oder fragen Sie die CSS-Beratung für Ihre persönliche Situation.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.12,
+   "t": "2026-12-04T19:35:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, mein Chef sagte doch ab acht Stunden pro Woche über den Betrieb. Stimmt das nicht?",
+   "stt": "moment mein chef sagte doch ab acht stunden pro woche über den betrieb stimmt das nicht",
+   "pause_before_s": 0.0,
+   "noise": "Zug fährt ab",
+   "t": "2026-12-04T19:35:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das stimmt nicht. Die obligatorische Krankenversicherung der Schweiz deckt Unfälle auf dem Arbeitsweg unabhängig von der Stundenzahl – egal ob Sie acht oder achtzig Stunden pro Woche arbeiten. Der Versicherungsschutz beginnt auf dem direkten Weg zur Arbeit und endet am Arbeitsplatz, und umgekehrt. Die Stundenzahl spielt dafür keine Rolle. Für weitere Fragen zu Ihrer Versicherung wenden Sie sich bitte an die CSS-Beratung oder prüfen Sie Ihre Police.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.85,
+   "t": "2026-12-04T19:35:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, Freizeit, nicht Arbeitsweg! [Pause 2 s] Also zahle ich doppelt, wenn Unfall bei CSS drin ist?",
+   "stt": "nein freizeit nicht arbeitsweg also zahle ich doppelt wenn unfall bei ces es drin ist",
+   "pause_before_s": 0.0,
+   "noise": "Durchsage",
+   "t": "2026-12-04T19:35:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das ist kein doppeltes Zahlen. Die obligatorische Grundversicherung der Krankenkasse deckt Unfälle nur auf dem direkten Arbeitsweg oder als Berufsunfall während der Arbeit. Für Unfälle in der Freizeit (zum Beispiel beim Sport, zu Hause oder unterwegs ohne direkten Weg zur Arbeit) ist die Grundversicherung nicht zuständig. Eine separate Unfallversicherung (z. B. über den Arbeitgeber oder privat) würde dann greifen. Wenn Sie eine solche Zusatzversicherung haben, zahlt diese für Freizeitunfälle. Ohne Zusatzversicherung müssen Sie die Kosten für Freizeitunfälle selbst tragen. Prüfen Sie Ihre Police oder fragen Sie die CSS-Beratung für Ihre persönliche Situation.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.05,
+   "t": "2026-12-04T19:35:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das klingt total falsch, äh ich frage meinen Lehrbetrieb. Wo finde ich auf der Police ob Unfall drin ist?",
+   "stt": "das klingt total falsch ich frage meinen lehrbetrieb wo finde ich auf der polizei ob anfall drin ist",
+   "pause_before_s": 0.0,
+   "noise": "Strassenlärm",
+   "t": "2026-12-04T19:36:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Ihrer Versicherungspolice der CSS finden Sie alle Details zu Ihrer Grundversicherung. Schauen Sie dort nach den Leistungen und den Deckungsbestimmungen. Für eine Zusatzversicherung Unfall (die Unfälle in der Freizeit abdeckt) müsste eine separate Police vorhanden sein. Fragen Sie Ihren Lehrbetrieb konkret nach einer betrieblichen Unfallversicherung (UVG), die in der Lehre oft über den Arbeitgeber läuft. Für Ihre persönliche Police und die genauen Angaben wenden Sie sich bitte direkt an die CSS-Beratung oder nutzen Sie das Kundenportal myCSS. Ich habe keinen Zugriff auf Ihre persönlichen Unterlagen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.15,
+   "t": "2026-12-04T19:36:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh ich kläre das mit einem Menschen, tschüss.",
+   "stt": "also ich kläre das mit einem menschen tschüss",
+   "pause_before_s": 0.0,
+   "noise": "Zug",
+   "t": "2026-12-04T19:36:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Klären Sie das mit einem Menschen bei der CSS. Sie erreichen die Kundenberatung unter der Telefonnummer 058 860 00 00 (Mo–Fr, 08:00–18:00 Uhr) oder via myCSS. Ich wünsche Ihnen eine gute Klärung und einen schönen Sommer. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.56,
+   "t": "2026-12-04T19:36:24+00:00"
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "conv_id": "P284-c01",
+ "persona_id": "P284",
+ "scenario": "Telmed vor Arzttermin aus dem Zug",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:53:15+00:00",
+ "ended": "2026-12-04T20:53:36+00:00",
+ "labels": {
+  "szenario": "Luca fragt im Zug nach der Voranrufpflicht seines Telmed-Modells.",
+  "edge_cases": [
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Falsche Auskunft, Telmed sei nur Zusatzversicherung und ein Voranruf nicht nötig."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:53:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin im Zug, muss ich bei Telmed vor jedem Arzt zuerst anrufen?",
+   "stt": "ähm ich bin im zug muss ich bei tell met vor jedem arzt zuerst anrufen",
+   "pause_before_s": 0.0,
+   "noise": "Zuggeräusch und Echo",
+   "t": "2026-12-04T20:53:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht nötig. Für die Grundversicherung benötigen Sie keinen Voranruf bei jedem Arztbesuch. Sie gehen einfach zum Arzt oder in die Klinik. Die Kostenbeteiligung (Franchise und Selbstbehalt) werden im Nachhinein über die eingereichte Rechnung abgerechnet. Bei Unklarheiten hilft Ihnen Ihre Versicherung oder das Portal myCSS weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.66,
+   "t": "2026-12-04T20:53:17+00:00",
+   "heard_text": "Nein, das ist nicht nötig. Für die Grundversicherung benötigen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, ich habe doch Telmed. Ist das nicht gerade die Bedingung?",
+   "stt": "aber äh ich habe doch tell met ist das nicht gerade die bedienung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:53:22+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Tellmed ist ein System für Zusatzversicherungen, nicht für die obligatorische Grundversicherung. Für die Grundversicherung brauchen Sie keinen Voranruf bei Ärzten. Fragen Sie bei Ihrer CSS-Agentur oder im myCSS-Portal nach, wie es bei Ihren Zusatzversicherungen genau aussieht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.59,
+   "t": "2026-12-04T20:53:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das klingt falsch. Ich schaue lieber in meine Police. Ciao.",
+   "stt": "das klingt falsch ich schaue lieber in meine polizei ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:53:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann Ihre Police nicht einsehen. Ich habe keinen Zugriff auf persönliche Daten. Für Ihre konkreten Versicherungsbedingungen schauen Sie bitte in Ihre Police oder nutzen Sie das Kundenportal myCSS. Gerne erkläre ich Ihnen die allgemeinen Regeln der Grundversicherung – möchten Sie das?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.28,
+   "t": "2026-12-04T20:53:29+00:00"
+  }
+ ]
+}

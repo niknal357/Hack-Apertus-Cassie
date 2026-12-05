@@ -1,0 +1,157 @@
+{
+ "conv_id": "P091-c11",
+ "persona_id": "P091",
+ "scenario": "Lea fragt flüsternd nach Kosten eines Rettungswagens nach einem alten Vorfall",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:24:05+00:00",
+ "ended": "2026-12-04T19:25:29+00:00",
+ "labels": {
+  "szenario": "Lea fragt nach der Deckungsgrenze einer Rettungswagenfahrt und erhält wiederholt keine Antwort auf diese Frage.",
+  "edge_cases": [
+   "stille",
+   "flüstern",
+   "stt_wortfehler",
+   "unterbrechung",
+   "lange_pausen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Cassie ignoriert wiederholt die Frage nach der begrenzten Transportdeckung und behauptet pauschal volle Übernahme nach Franchise und Selbstbehalt; Unfallversicherung und Unterscheidung Rettung/Transport bleiben unerwähnt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:24:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[flüstert] Ähm, nach meinem Sturz letztes Jahr kam ein Rettungswagen. Wer zahlt das eigentlich?",
+   "stt": "ähm nach meinem sturz letztes jahr kam ein rettungswagen wer zahlt eigentlich",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nach einem Einsatz des Rettungswagens wird die Rechnung direkt an deine Krankenversicherung geschickt (Tiers payant). Du bezahlst nur deine Kostenbeteiligung: zuerst die Franchise (CHF 300, 500, 1000, 1500, 2000 oder 2500 pro Jahr, je nach Wahl) und danach 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr für Erwachsene. Spitalbeiträge von CHF 15 pro Tag werden separat berechnet und angerechnet. Für Details zu deiner konkreten Rechnung und Franchise wende dich an den Kundendienst der CSS oder schau im myCSS-Portal nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.12,
+   "t": "2026-12-04T19:24:15+00:00",
+   "heard_text": "Nach einem Einsatz des Rettungswagens wird die Rechnung direkt an",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "[leise] Ähm, übernimmt die Grundversicherung den ganzen Transportpreis?",
+   "stt": "ähm übernimmt die grundversicherung den ganzen sportpreis",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:22+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung übernimmt die Kosten für medizinisch notwendige Rettungswagenfahrten. Der Betrag hängt von der Rechnung ab und wird nach Franchise und Selbstbehalt abgerechnet. Um zu berechnen, wie viel Sie selbst bezahlen, benötige ich den Rechnungsbetrag und Ihre gewählte Franchise. Haben Sie diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.17,
+   "t": "2026-12-04T19:24:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[flüstert] Ähm nein, ich dachte, sie zahlt nur einen Teil. [Pause 3 s] Stimmt das nicht?",
+   "stt": "ähm nein ich dachte sie zahlt nur teil stimmt das nicht",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht. Die Grundversicherung übernimmt nicht den ganzen Preis. Sie bezahlen zuerst Ihre Franchise pro Jahr selbst. Vom Rest übernehmen Sie 10 Prozent (Selbstbehalt), bis maximal CHF 700 pro Jahr erreicht sind. Erst dann übernimmt die Versicherung alles. Ohne Franchise und Selbstbehalt zu kennen, kann ich den genauen Anteil nicht berechnen. Was ist Ihre gewählte Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.19,
+   "t": "2026-12-04T19:24:43+00:00",
+   "heard_text": "Sie haben recht. Die Grundversicherung übernimmt nicht den ganzen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "[leise] Ähm, ich meinte die Höchstgrenze für Transporte, nicht meine Franchise.",
+   "stt": "ähm ich meinte die grenze für transporte nicht meine frankreich",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:48+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Die Kostenbeteiligung für Rettungswagenfahrten gilt wie für alle medizinisch notwendigen Leistungen der Grundversicherung: Zuerst wird Ihre Franchise abgezogen, dann zahlen Sie 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Die Grundversicherung übernimmt den Rest der gedeckten Kosten. Ob ein Transport medizinisch notwendig war, entscheidet die Versicherung anhand der ärztlichen Indikation. Für eine konkrete Berechnung benötige ich den Rechnungsbetrag und Ihre Franchise. Haben Sie diese Zahlen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.69,
+   "t": "2026-12-04T19:24:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Möchten Sie noch etwas zur Kostenbeteiligung bei Rettungswagenfahrten wissen oder haben Sie bereits die Zahlen für eine Berechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.32,
+   "t": "2026-12-04T19:25:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[flüstert] Ähm, ja. Ich frage lieber direkt nach, ich bin jetzt verwirrt.",
+   "stt": "ähm ja ich frage lieber direkt ich bin jetzt verwirrt",
+   "pause_before_s": 5.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, ich erkläre es Schritt für Schritt. Zuerst zahlen Sie Ihre Franchise pro Jahr – bei Erwachsenen sind das CHF 300 (kinderfrei), Sie können aber auch eine höhere Franchise wählen und sparen dann an der Prämie. Erst wenn Ihre Kosten im Jahr die Franchise übersteigen, kommt der Selbstbehalt von 10 % dazu, maximal CHF 700 pro Jahr. Der Rettungswagen wird also nur nach dieser Reihenfolge abgerechnet. Haben Sie eine Franchise gewählt oder möchten Sie wissen, wie sich das konkret auf eine Rechnung auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.06,
+   "t": "2026-12-04T19:25:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[leise] Ähm, nein danke. Ich frage die CSS. Auf Wiederhören.",
+   "stt": "ähm nein danke ich frage css auf wiederhören",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören. Wenn Sie Fragen zu Ihrer Versicherung haben, können Sie jederzeit die CSS-Kundenberatung kontaktieren oder das Portal myCSS nutzen. Gute Besserung!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.3,
+   "t": "2026-12-04T19:25:20+00:00"
+  }
+ ]
+}

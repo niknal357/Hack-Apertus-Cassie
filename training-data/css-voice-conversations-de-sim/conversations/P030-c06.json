@@ -1,0 +1,134 @@
+{
+ "conv_id": "P030-c06",
+ "persona_id": "P030",
+ "scenario": "Prämienverbilligung und Antrag",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:16:43+00:00",
+ "ended": "2026-12-04T19:18:25+00:00",
+ "labels": {
+  "szenario": "Aïcha erkundigt sich nach Prämienverbilligung im Kanton Waadt und einem Antrag für ihren Sohn.",
+  "edge_cases": [
+   "unterbrechung",
+   "finanzsorgen"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet pauschal, in allen Kantonen müsse jedes Jahr ein Antrag gestellt werden; verweist aber auf zuständige Stelle."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:16:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, mein Geld reicht nicht für Prämie. Was ist Prämienverbilligung?",
+   "stt": "äh mein Geld reicht nicht für Prämie was ist Prämienverbilligung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämienverbilligung ist eine finanzielle Unterstützung vom Kanton für Personen mit niedrigem Einkommen, um die Krankenkassenprämie zu senken. Ob Sie Anspruch haben und wie hoch die Unterstützung ist, hängt von Ihrem Einkommen, Ihrem Vermögen und Ihrem Wohnkanton ab.\n\nFür Details und die Anmeldung wenden Sie sich bitte direkt an Ihren Kanton oder nutzen Sie den offiziellen Prämienrechner auf priminfo.admin.ch. Ich habe keinen Zugriff auf Ihre persönlichen Daten und kann keine Berechnung für Sie machen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.68,
+   "t": "2026-12-04T19:16:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah äh, ich wohne in Waadt. Muss ich selber einen Antrag machen?",
+   "stt": "ah äh ich wohne in Waadt muss ich selber einen Antrag machen",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, in der Waadt und in allen anderen Kantonen müssen Sie den Antrag auf Prämienverbilligung selbst stellen. Die Krankenversicherung selbst kann das nicht für Sie übernehmen.\n\nDer Antrag erfolgt in der Regel online über das Portal Ihres Kantons oder postalisch mit dem offiziellen Formular. Die Fristen und Unterlagen finden Sie auf der Website des Kantons Waadt. Falls Sie Unterstützung beim Ausfüllen brauchen, können Sie sich an eine Sozialberatungsstelle in Ihrer Nähe wenden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.8,
+   "t": "2026-12-04T19:17:03+00:00",
+   "heard_text": "Ja, in der Waadt und in allen anderen Kantonen müssen Sie den",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Alle Kantone? Äh, ich dachte manchmal passiert das automatisch. Sind Sie sicher?",
+   "stt": "alle Kantone äh ich dachte manchmal passiert das automatisch sind sie sicher",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:12+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, die Prämienverbilligung geschieht nicht automatisch. Sie müssen jedes Jahr einen Antrag bei Ihrer Wohngemeinde oder direkt beim Kanton Waadt einreichen. Die Unterstützung wird nur gewährt, wenn Sie den Antrag stellen und die Voraussetzungen erfüllen. Prüfen Sie die Fristen und benötigten Unterlagen auf der Website des Kantons Waadt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.76,
+   "t": "2026-12-04T19:17:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, jedes Jahr? Das ist sehr sicher gesagt. Wo genau soll ich das nachsehen?",
+   "stt": "äh jedes Jahr das ist sehr sicher gesagt wo genau soll ich das nachsehen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Schauen Sie auf der offiziellen Website Ihres Kantons Waadt nach. Suchen Sie nach «Prämienverbilligung Kanton Waadt» oder «Reduction des primes d’assurance-maladie Vaud». Dort finden Sie das Antragsformular, die aktuellen Einkommensgrenzen und die Fristen. Alternativ können Sie sich direkt an Ihr Gemeindesekretariat wenden – die Mitarbeitenden dort helfen Ihnen gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.66,
+   "t": "2026-12-04T19:17:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut äh, und mein Sohn, muss er einen eigenen Antrag machen?",
+   "stt": "gut äh und mein Sohn muss er einen eigenen Antrag machen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, Ihr Sohn kann nicht einen eigenen Antrag stellen. Kinder unter 18 Jahren werden im Antrag der Eltern eingeschlossen. Die Prämienverbilligung wird für die gesamte Familie berechnet, wenn ein Elternteil anspruchsberechtigt ist. Sie reichen also einen gemeinsamen Antrag für die ganze Familie ein, in dem auch Ihr Sohn berücksichtigt wird. Für genauere Details wenden Sie sich bitte an Ihre Wohngemeinde oder den Kanton Waadt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.29,
+   "t": "2026-12-04T19:17:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, gut, ich frage bei Gemeinde nach. Merci.",
+   "stt": "äh gut ich frage bei Gemeinde nach merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Wenn Sie Fragen zur Berechnung der Kostenbeteiligung (Franchise, Selbstbehalt etc.) haben, bin ich für Sie da. Ansonsten wünsche ich Ihnen viel Erfolg bei der Gemeinde und einen schönen Tag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.86,
+   "t": "2026-12-04T19:18:09+00:00"
+  }
+ ]
+}

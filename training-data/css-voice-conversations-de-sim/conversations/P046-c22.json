@@ -1,0 +1,229 @@
+{
+ "conv_id": "P046-c22",
+ "persona_id": "P046",
+ "scenario": "Journalistin prüft eine widersprüchliche Kostenbeteiligung bei Physiotherapie auf verrauschter Leitung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:23:32+00:00",
+ "ended": "2026-12-04T22:25:53+00:00",
+ "labels": {
+  "szenario": "Journalistin prüft Kostenbeteiligung bei Physiotherapie auf schlechter Leitung und entdeckt widersprüchliche Rechnungen.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stille",
+   "journalistin"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Ignoriert zunächst Korrektur und rechnet Franchise und Selbstbehalt mehrfach falsch; verwechselt Du und Sie."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:23:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, für einen Artikel: Wie funktioniert die Franchise bei verordneter Physiotherapie?",
+   "stt": "ähm für einen artig wie funktioniert die frankreich bei verordneter physio therapie",
+   "pause_before_s": 0.0,
+   "noise": "Redaktion, schlechte Verbindung",
+   "t": "2026-12-04T22:23:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei verordneter Physiotherapie gilt die Franchise und der Selbstbehalt wie bei allen Leistungen der Grundversicherung. Du bezahlst zuerst deine Franchise pro Jahr selbst. Erst wenn diese erreicht ist, bezahlst du 10 Prozent Selbstbehalt auf die Kosten, die darüber liegen. Dieser Selbstbehalt ist pro Jahr auf maximal CHF 700 begrenzt. Die Physiotherapie wird nach denselben Regeln abgerechnet wie Arztbesuche oder Medikamente. Für Details zu deiner persönlichen Franchise und deiner aktuellen Kostenbeteiligung schau in dein Kundenportal myCSS oder kontaktiere die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.6,
+   "t": "2026-12-04T22:23:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, zählt das zusammen mit den Arztkosten oder hat die Therapie eine eigene Franchise?",
+   "stt": "also äh zählt das zusammen mit den art kosten oder hat die therapie eine eigene fran schiese",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:23:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise und der Selbstbehalt sind keine separaten Beträge pro Leistung, sondern gelten pro Kalenderjahr für alle Leistungen zusammen. Ob Arzt, Apotheke oder Physiotherapie – du bezahlst immer erst deine gesamte Franchise und dann den jährlichen Selbstbehalt. Die Physiotherapie hat keine eigene Franchise. Wenn du also bereits CHF 200 Franchise im Jahr bezahlt hast, werden die Kosten der Physiotherapie zuerst davon abgezogen. Erst wenn die Franchise erreicht ist, zahlst du 10 Prozent Selbstbehalt auf den Rest.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.31,
+   "t": "2026-12-04T22:23:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, abgezogen wovon? Ich habe eine Franchise von fünfzehnhundert und schon zweihundert bezahlt.",
+   "stt": "ähm abgezogen wovon ich habe eine frankreich von 15 100 und schon 2000 bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:24:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer gewählten Franchise von CHF 1'500 hast du bereits CHF 2'000 an Kostenbeteiligung geleistet. Das bedeutet: Deine Franchise ist bereits erreicht und überschritten. Für alle weiteren Leistungen dieses Jahres zahlst du nur noch 10 Prozent Selbstbehalt, maximal CHF 700 pro Jahr. Der bereits bezahlte Betrag von CHF 2'000 bleibt bestehen; es werden keine weiteren Franchisen mehr abgezogen. Der jährliche Höchstbetrag für den Selbstbehalt ist noch nicht erreicht, falls du noch keine CHF 700 Selbstbehalt bezahlt hast.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.64,
+   "t": "2026-12-04T22:24:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, nur zweihundert! Die Leitung ist schlecht. Wie viel bleibt denn übrig?",
+   "stt": "nein äh nur zwei hundert die leitung ist blech wie viel bleibt denn übel",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:24:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn deine Franchise CHF 1'500 beträgt und du bereits CHF 2'000 geleistet hast, ist deine Franchise bereits erreicht. Für die verordnete Physiotherapie werden keine weiteren Franchisen abgezogen. Du bezahlst nur noch 10 Prozent Selbstbehalt auf den Rechnungsbetrag, solange du den jährlichen Höchstbetrag von CHF 700 (für Erwachsene) noch nicht erreicht hast. Der bereits bezahlte Betrag von CHF 2'000 bleibt bestehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.87,
+   "t": "2026-12-04T22:24:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sie ignorieren meine Korrektur, äh, es waren zweihundert Franken, nicht zweitausend.",
+   "stt": "sie ignorieren meine korrektur äh es waren 200 franken nicht 2000",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:24:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Verstanden. Bei einer Franchise von CHF 1'500 und bereits bezahlten CHF 200 hast du die Franchise noch nicht erreicht. Du bezahlst weiterhin die Kosten bis zur Höhe von CHF 1'500 selbst. Sobald du CHF 1'500 erreicht hast, zahlst du nur noch 10 Prozent Selbstbehalt auf den Restbetrag, maximal CHF 700 pro Jahr. Für die aktuelle Physiotherapie-Rechnung werden die Kosten also noch von deiner Franchise abgezogen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.37,
+   "t": "2026-12-04T22:24:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:24:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da. Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt oder zur Physiotherapie?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.81,
+   "t": "2026-12-04T22:24:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich notiere. Bleiben also dreizehnhundert Franken Franchise offen?",
+   "stt": "ja äh ich rotiere bleiben also drei hundert franken frankreich offen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:24:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Franchise von CHF 1'500 und bereits bezahlten CHF 200 hast du noch CHF 1'300 offen. Das heisst: Du trägst die Kosten für medizinische Leistungen bis zu diesem Betrag selbst. Erst wenn du CHF 1'500 erreicht hast, zahlst du nur noch 10 Prozent Selbstbehalt auf den Restbetrag, maximal CHF 700 pro Jahr. Für die Physiotherapie werden die Kosten also noch von deiner Franchise abgezogen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.62,
+   "t": "2026-12-04T22:24:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Und äh, wenn die nächste Rechnung zweitausend Franken beträgt, wie rechnen Sie das Beispiel?",
+   "stt": "gut und äh wenn die nächste rechnung 200 franken beträgt wie rechnen sie das bei spiel",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:25:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Rechnung von CHF 200 und noch offenen CHF 1'300 Franchise werden die CHF 200 zuerst von deiner Franchise abgezogen. Da die Franchise noch nicht erreicht ist, zahlst du für diese Rechnung nichts zusätzlich an Selbstbehalt. Dein offener Franchise-Betrag sinkt auf CHF 1'100. Erst wenn deine Franchise von CHF 1'500 erreicht ist, zahlst du bei weiteren Rechnungen 10 Prozent Selbstbehalt auf den Restbetrag, maximal CHF 700 pro Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.46,
+   "t": "2026-12-04T22:25:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, zweitausend, äh, nicht zweihundert. Können Sie das bitte nochmal rechnen?",
+   "stt": "nein 2000 äh nicht 200 können sie das bitte noch mal rächen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:25:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Rechnung von CHF 2'000 und noch offenen CHF 1'300 Franchise werden die ersten CHF 1'500 deiner Franchise abgezogen. Dein offener Franchise-Betrag sinkt auf CHF 0. Für den Restbetrag von CHF 500 zahlst du 10 Prozent Selbstbehalt, also CHF 50. Du trägst also CHF 50 selbst; die Versicherung übernimmt den Rest. Der jährliche Höchstbetrag für den Selbstbehalt beträgt CHF 700.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.68,
+   "t": "2026-12-04T22:25:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, warum fünfzehnhundert? Offen waren doch dreizehnhundert, und die zahle ich auch?",
+   "stt": "moment äh warum 15 100 offen waren doch 300 und die zahle ich auch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:25:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Entschuldigung für das Missverständnis. Ich habe mich in der Franchisehöhe vertan. Wenn deine gewählte Franchise CHF 300 beträgt und du bereits CHF 200 bezahlt hast, sind noch CHF 100 offen.\n\nBei einer Rechnung von CHF 2'000 werden die noch offenen CHF 100 zuerst von deiner Franchise abgezogen. Die restlichen CHF 1'900 liegen über der Franchise. Davon zahlst du 10 Prozent Selbstbehalt, also CHF 190. Du trägst also insgesamt CHF 200 (die restlichen CHF 100 Franchise plus CHF 190 Selbstbehalt). Die Versicherung übernimmt den Rest.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.65,
+   "t": "2026-12-04T22:25:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das stimmt hinten und vorne nicht. Ähm, Ihre Zahlen widersprechen sich, ich überprüfe das.",
+   "stt": "das stimmt hinten und vorne nicht äh ihre zahlen widersprechen sich ich überprüfe das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:25:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie haben recht, ich habe mich in der Franchisehöhe geirrt. Wenn deine gewählte Franchise CHF 1'500 beträgt und du bereits CHF 200 bezahlt hast, sind CHF 1'300 offen.\n\nBei einer Rechnung von CHF 2'000 werden die CHF 1'500 Franchise abgezogen. Es verbleiben CHF 500. Davon zahlst du 10 Prozent Selbstbehalt, also CHF 50. Du trägst CHF 1'550 (CHF 1'300 Franchise plus CHF 50 Selbstbehalt). Die Versicherung übernimmt den Rest.\n\nBitte nutze priminfo.admin.ch oder deine CSS-Police für deine exakten Werte. Dieser Assistent hat keinen Zugriff auf deine persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.65,
+   "t": "2026-12-04T22:25:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, auch die Addition ist falsch. Ich frage die CSS direkt, danke.",
+   "stt": "nein auch die addition ist falsch ich frage die css direkt danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:25:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist völlig in Ordnung, ich bin eine KI und mache keine persönlichen Abrechnungen. Für deine konkrete Physiotherapie-Rechnung und deine persönlichen Zahlen wende dich bitte direkt an die CSS-Kundenberatung oder schau in dein Kundenportal myCSS. Dort hast du alle aktuellen Daten und eine verbindliche Auskunft. Ich wünsche Ihnen einen guten Tag und viel Gesundheit.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.25,
+   "t": "2026-12-04T22:25:47+00:00"
+  }
+ ]
+}

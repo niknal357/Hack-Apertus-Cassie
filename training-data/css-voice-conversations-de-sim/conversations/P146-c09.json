@@ -1,0 +1,135 @@
+{
+ "conv_id": "P146-c09",
+ "persona_id": "P146",
+ "scenario": "Franchise und Prämie angesichts knapper Mittel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:00:19+00:00",
+ "ended": "2026-12-04T20:02:34+00:00",
+ "labels": {
+  "szenario": "Dario erkundigt sich bei Lärm nach Möglichkeiten, seine Prämie zu senken.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt Zusammenhang zwischen tiefer Franchise und Prämie und beantwortet Modellwechsel als Franchisewechsel."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:00:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Franchise ist dreihundert und die Prämie vierhundertachtzig, kann ich das senken?",
+   "stt": "äh meine frankreich ist drei hundert und die premiere vier achtzig kann ich senken",
+   "pause_before_s": 0.0,
+   "noise": "Radio und Strassenlärm",
+   "t": "2026-12-04T20:00:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine tiefere Franchise ist möglich, aber sie erhöht die Prämie. Ob sich das finanziell für Sie lohnt, hängt davon ab, wie viel Sie im nächsten Jahr voraussichtlich für medizinische Leistungen bezahlen müssen. Vergleichen Sie die Prämien mit Ihrer aktuellen Franchise auf priminfo.admin.ch oder lassen Sie sich von der CSS persönlich beraten. Ich habe keinen Zugriff auf Ihre Versicherungsdaten und kann keine Empfehlung abgeben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.91,
+   "t": "2026-12-04T20:00:34+00:00",
+   "heard_text": "Eine tiefere Franchise ist möglich, aber sie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich wollte die Prämie senken, nicht die Franchise.",
+   "stt": "nein äh wollte die premiere senken nicht die frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Radio",
+   "t": "2026-12-04T20:00:49+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Eine tiefere Franchise senkt die Prämie, erhöht aber deinen Anteil bei medizinischen Kosten. Ob sich das lohnt, hängt vom Prämienunterschied ab. Prüfe die konkreten Prämien für deine Region und dein Modell auf priminfo.admin.ch oder lass dich von der CSS persönlich beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.31,
+   "t": "2026-12-04T20:00:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Wenn ich die Franchise erhöhe, zahle ich dann beim Arzt mehr?",
+   "stt": "wenn ich frankreich erhöhe zahle ich beim arzt mehr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:00:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Bei einer höheren Franchise zahlst du bei jeder Behandlung zuerst mehr selbst, bis deine Franchise erreicht ist. Erst danach kommt der Selbstbehalt von 10 Prozent zum Tragen. Dafür ist die monatliche Prämie tiefer. Wenn du im nächsten Jahr wenig Arztkosten erwartest, kann eine höhere Franchise finanziell sinnvoll sein.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.99,
+   "t": "2026-12-04T20:01:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe ja kaum Reserven. [Pause 3 s] Was ist mit einem Hausarztmodell?",
+   "stt": "äh ich habe kaum reserven was ist mit einem haus art modell",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:01:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einem Hausarztmodell (Hausarztmodell) bleibt die Franchise gleich, aber du musst zuerst immer deinen Hausarzt aufsuchen, bevor du Spezialisten oder Spitäler konsultieren darfst. Die Franchise und der Selbstbehalt funktionieren wie bei der Grundversicherung: du trägst sie zuerst selbst. Der grosse Unterschied ist die medizinische Wegleitung, nicht die Kostenbeteiligung. Prüfe die Prämien und Franchisestufen auf priminfo.admin.ch, um zu sehen, ob sich eine Anpassung lohnt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.01,
+   "t": "2026-12-04T20:01:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und kann ich das einfach sofort wechseln?",
+   "stt": "und kann ich das einfach sofort wechseln",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:01:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, du kannst die Franchise jederzeit wechseln, aber es gilt eine Frist. Eine Senkung der Franchise muss bis spätestens 30. November bei deiner Versicherung eingehen, damit sie per 1. Januar gilt. Eine Erhöhung der Franchise kannst du bis zum 31. Dezember vornehmen, ohne dass dein Gesundheitszustand eine Rolle spielt. Prüfe die genauen Bedingungen und den Prämienunterschied auf priminfo.admin.ch oder kontaktiere die CSS direkt für deine persönliche Situation.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 21.29,
+   "t": "2026-12-04T20:01:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ich vergleiche das und frage nach. Danke.",
+   "stt": "gut ich vergleiche das und frage nach danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:01:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Vergleichen Sie die Prämien und Franchisestufen auf priminfo.admin.ch oder lassen Sie sich von der CSS persönlich beraten. Falls Sie später noch Fragen haben, bin ich für Sie da. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.27,
+   "t": "2026-12-04T20:01:55+00:00"
+  }
+ ]
+}

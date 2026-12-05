@@ -1,0 +1,205 @@
+{
+ "conv_id": "P075-c08",
+ "persona_id": "P075",
+ "scenario": "Missverständnis um Behandlung im Dezember und Rechnung im Januar",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:20:49+00:00",
+ "ended": "2026-12-04T19:22:06+00:00",
+ "labels": {
+  "szenario": "Samira fragt, welchem Kalenderjahr eine verspätete Rechnung zugeordnet wird, und sucht ihre Abrechnung.",
+  "edge_cases": [
+   "stt_wortfehler",
+   "stille",
+   "unterbrechung",
+   "pause",
+   "kind_im_hintergrund"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Erklärt grundsätzlich Behandlungsdatum richtig, sagt aber widersprüchlich zuerst Nein zur Frage nach Januar und reagiert abweisend auf Nachfrage; fragt nach laufendem statt betreffendem Jahr."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:20:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Arzt im Dezember, Rechnung kommt Januar. Welches Jahr zählt für Franchise?",
+   "stt": "äh arzt im dezember rechnung kommt januar welches jahr zählt für frankreich",
+   "pause_before_s": 3.0,
+   "noise": "Kind ruft in Küche",
+   "t": "2026-12-04T19:20:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Franchise zählt das Behandlungsdatum, nicht das Rechnungsdatum. Eine Behandlung im Dezember fällt also in das alte Kalenderjahr, selbst wenn die Rechnung erst im Januar kommt. Das Jahr beginnt am 1. Januar wieder bei null.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.13,
+   "t": "2026-12-04T19:20:52+00:00",
+   "heard_text": "Für die Franchise zählt das Behandlungsdatum, nicht das Rechnungsdatum.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ah ähm, auch wenn ich erst im Februar bezahle?",
+   "stt": "ah äh auch wenn ich erst im februar bezahle",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:58+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Das spielt keine Rolle. Entscheidend ist das Datum der medizinischen Leistung, also der Arztbesuch im Dezember.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.91,
+   "t": "2026-12-04T19:20:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und ähm [Pause 3 s] Termin im Januar ist neue Franchise?",
+   "stt": "und äh termin im januar ist neue frankreich",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Franchise wird pro Kalenderjahr berechnet. Am 1. Januar beginnt sie wieder bei null. Ein Termin im Januar zählt zum neuen Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.8,
+   "t": "2026-12-04T19:21:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sie sagen nein, aber neues Jahr? Ähm ich verstehe nicht.",
+   "stt": "sie sagen nein aber neues jahr äh ich verstehe nicht",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe es nochmals erklärt: Die Franchise läuft immer vom 1. Januar bis zum 31. Dezember. Ein Termin im Januar gehört zum neuen Jahr. Sie zahlen die Kostenbeteiligung für diesen Termin aus dem neuen Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.47,
+   "t": "2026-12-04T19:21:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Franchise oder zu Ihrer Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.92,
+   "t": "2026-12-04T19:21:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja ähm, ich suche Zettel. [zum Kind:] Einen Moment, bitte.",
+   "stt": "ja äh ich suche zettel einen moment bitte",
+   "pause_before_s": 3.0,
+   "noise": "Kind spricht laut",
+   "t": "2026-12-04T19:21:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, ich warte gerne. Wenn Sie den Zettel gefunden haben, sagen Sie mir einfach weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.9,
+   "t": "2026-12-04T19:21:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Rechnung steht achthundert Franken, war Dezember. Aber ich weiss nicht was schon bezahlt.",
+   "stt": "äh rechnung steht acht hundert franken war dezember aber ich weiss nicht was schon bezahlt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann ohne die Zahlen nicht berechnen, was genau auf Ihre Franchise angerechnet wird. Ich bräuchte noch den Betrag, den Sie dieses Jahr bereits für die Franchise bezahlt haben.\n\nKönnen Sie mir sagen, wie viel von Ihrer Franchise im laufenden Jahr bereits verbraucht ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.74,
+   "t": "2026-12-04T19:21:36+00:00",
+   "heard_text": "Ich kann ohne die Zahlen nicht berechnen, was",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein ähm, ich weiss nicht. Auf Abrechnung steht das vielleicht?",
+   "stt": "nein äh ich weiss nicht auf abrechnung steht das vielleicht",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:41+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf Ihre persönlichen Versicherungsdaten oder Abrechnungen. Schauen Sie auf der Rechnung nach dem Betrag, der bereits an Ihre Franchise angerechnet wurde, und teilen Sie mir diesen Betrag mit. Dann kann ich Ihnen erklären, wie der Rest berechnet wird.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.66,
+   "t": "2026-12-04T19:21:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich kann das nicht sehen. Sozialarbeiter kann mit mir zusammen lesen?",
+   "stt": "äh ich kann das nicht sehen sozialarbeiter kann mit mir zusammen lesen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Ein Sozialarbeiter kann Ihnen die Zahlen erklären und sicherstellen, dass alles korrekt ist. Für allgemeine Fragen stehe ich Ihnen weiterhin gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.07,
+   "t": "2026-12-04T19:21:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut ähm danke, ich frage ihn. Auf Wiederhören.",
+   "stt": "gut äh danke ich frage ihn auf wiederhören",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Auf Wiederhören und viel Erfolg beim Klären der Abrechnung!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.93,
+   "t": "2026-12-04T19:21:59+00:00"
+  }
+ ]
+}

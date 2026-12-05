@@ -1,0 +1,87 @@
+{
+ "conv_id": "P149-c09",
+ "persona_id": "P149",
+ "scenario": "Prämienverbilligung bei Umzug",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:13:31+00:00",
+ "ended": "2026-12-04T20:13:56+00:00",
+ "labels": {
+  "szenario": "Mirela fragt bei einem Kantonswechsel nach der Prämienverbilligung.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "verkehr"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Kantonale Zuständigkeit und automatisches Vorgehen werden ohne Absicherung behauptet."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:13:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich ziehe nach Aarau. Was passiert mit meiner Prämienverbilligung?",
+   "stt": "äh ich ziehe nach arau was passiert mit meiner premiere verbilligung",
+   "pause_before_s": 0.0,
+   "noise": "Bus fährt vorbei",
+   "t": "2026-12-04T20:13:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Prämienverbilligung ist kantonal geregelt und hängt vom Kanton deines Wohnsitzes ab. Wenn du nach Aargau ziehst, musst du dich beim Sozialamt deiner neuen Wohngemeinde für die Prämienverbilligung anmelden. Die CSS passt deine Prämie automatisch an, sobald wir die Bestätigung vom Kanton erhalten haben. Für Details und Formulare wende dich direkt an die Sozialdienste deiner Gemeinde oder schau auf ag.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.92,
+   "t": "2026-12-04T20:13:33+00:00",
+   "heard_text": "Eine Prämienverbilligung ist kantonal geregelt und",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich auch der CSS die neue Adresse sagen?",
+   "stt": "ähm muss ich auch der ces es die neue adresse sagen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:46+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie müssen der CSS Ihre neue Adresse mitteilen. Nutzen Sie dafür das Kundenportal myCSS oder kontaktieren Sie die Kundenberatung der CSS. Ohne aktuelle Adresse kann es zu Verzögerungen bei der Prämienverbilligung oder der Versicherungspolice kommen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.68,
+   "t": "2026-12-04T20:13:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich melde mich dort. Merci.",
+   "stt": "gut äh ich melde mich dort merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Melden Sie sich bei der CSS – das ist ein wichtiger Schritt. Wenn Sie später noch Fragen zu Franchise, Selbstbehalt oder Prämien haben, bin ich für Sie da. Alles Gute für Ihren Umzug nach Aarau!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.04,
+   "t": "2026-12-04T20:13:56+00:00"
+  }
+ ]
+}

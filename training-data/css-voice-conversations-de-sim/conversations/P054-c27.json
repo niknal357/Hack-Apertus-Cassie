@@ -1,0 +1,270 @@
+{
+ "conv_id": "P054-c27",
+ "persona_id": "P054",
+ "scenario": "Samira vraagt in der lauten Backstube nach einem Rezept und ob Cassie ihren Teig versichern kann",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:36:53+00:00",
+ "ended": "2026-12-04T22:39:10+00:00",
+ "labels": {
+  "szenario": "Samira scherzt über die Versicherung ihres Teigs und fragt nach der Anrechnung von Medikamenten.",
+  "edge_cases": [
+   "absurd",
+   "stt_fehler",
+   "pause",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "off_topic",
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Widerspricht sich zur Anrechnung nicht gedeckter Medikamente und verallgemeinert die Deckung von Arzneimitteln ausserhalb der Spezialitätenliste; korrigiert sich erst auf Nachfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:36:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, kannst du mir ein Rezept für einen Zitronenkuchen geben?",
+   "stt": "also äh kannst du mir ein rezept für einen zitronen kuchen geben",
+   "pause_before_s": 0.0,
+   "noise": "Knetmaschine und Ofenlüfter",
+   "t": "2026-12-04T22:36:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, aber ich bin ein Sprachassistent der Schweizer Krankenversicherung CSS. Ich helfe zu Themen wie Franchise, Prämien, Selbstbehalt und offizielle Informationen. Ich kann keine Rezepte erstellen. Möchten Sie etwas zu Ihrer Krankenversicherung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.36,
+   "t": "2026-12-04T22:36:58+00:00",
+   "heard_text": "Entschuldigung, aber ich bin ein Sprachassistent der Schweizer Krankenversicherung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Schade. Ähm, versicherst du wenigstens meinen Teig gegen schlechte Laune?",
+   "stt": "schade äh versicherst du wenigstens meinen teich gegen schlechte laune",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:02+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, aber ich bin ein Sprachassistent der Schweizer Krankenversicherung",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.47,
+   "t": "2026-12-04T22:37:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Haha, äh, ich mache nur Spass. Ich bin Bäckerin und der Ofen lärmt.",
+   "stt": "haha äh ich mache nur spass ich bin bäckerin und der ofen lernt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ah, das ist ein schöner Witz! Leider bin ich kein Backrezept-Assistent, sondern helfe bei Fragen zur Krankenversicherung. Möchten Sie wissen, wie Franchise, Selbstbehalt oder Prämien funktionieren?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.7,
+   "t": "2026-12-04T22:37:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ja. Ich habe eine Frage: Zählt die Apotheke zur Franchise?",
+   "stt": "äh ja ich habe eine frage zählt die apotheke zur frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Apotheke zählt nicht zur Franchise.\n\nDie Franchise ist ein fester Betrag pro Kalenderjahr, den du selbst an deine medizinischen Kosten der Grundversicherung bezahlst. Sie wird pro Person und Jahr berechnet.\n\nApothekenrechnungen werden wie Arzt- oder Spitalrechnungen behandelt: Zuerst wird deine Franchise abgezogen, dann zahlst du den Selbstbehalt (10 Prozent) auf den Restbetrag, bis du das Jahresmaximum erreicht hast.\n\nQuelle: BAG (Bundesamt für Gesundheit) – Regelung der Kostenbeteiligung in der Grundversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.83,
+   "t": "2026-12-04T22:37:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä? Zuerst nein, dann ja? Äh, ein verschriebenes Medikament meine ich.",
+   "stt": "hä zuerst nein dann ja äh ein verschriebenes medikament meine ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ah, das ist ein wichtiger Unterschied!\n\nBei einem verschriebenen Medikament aus der Apotheke wird die Franchise und der Selbstbehalt **ja** berücksichtigt – genau wie bei Arzt- oder Spitalrechnungen.\n\nDie Reihenfolge bleibt gleich: Zuerst trägst du deine Franchise selbst, dann zahlst du den Selbstbehalt (10 Prozent) auf den Restbetrag, bis du das Jahresmaximum erreicht hast.\n\nQuelle: BAG (Bundesamt für Gesundheit) – Verordnung über die Krankenversicherung (KVV) zur Kostenbeteiligung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.72,
+   "t": "2026-12-04T22:37:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh [Pause 3 s] auch wenn das Medikament gar nicht auf dieser Liste steht?",
+   "stt": "äh auch wenn das medikament gar nicht auf dieser kiste steht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auch dann gilt die Franchise und der Selbstbehalt.\n\nDie Franchise und der Selbstbehalt gelten für **alle Leistungen der obligatorischen Grundversicherung**, sobald sie medizinisch notwendig sind und von einem zugelassenen Leistungserbringer erbracht werden.\n\nOb das Medikament auf einer speziellen Liste steht (z. B. Spezialitätenliste), ändert nichts an der Kostenbeteiligung. Die Franchise und der Selbstbehalt werden abgezogen, bevor die Versicherung ihren Anteil übernimmt.\n\nQuelle: BAG (Bundesamt für Gesundheit) – Verordnung über die Krankenversicherung (KVV), Artikel 64 KVG.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.87,
+   "t": "2026-12-04T22:37:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, wird ein nicht gedecktes Medikament überhaupt angerechnet?",
+   "stt": "aber äh wird ein nicht gedecktes medikament überhaupt angerechnet",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, ein Medikament, das nicht von der Grundversicherung gedeckt ist, wird **gar nicht** an die Franchise und den Selbstbehalt angerechnet.\n\nDie Franchise und der Selbstbehalt gelten ausschliesslich für Leistungen, die im Leistungskatalog der obligatorischen Krankenpflegeversicherung (OKP) enthalten sind. Wenn ein Medikament nicht auf der Spezialitätenliste steht oder nicht medizinisch notwendig ist (z. B. reines Wellness-Produkt), bezahlst du den vollen Betrag selbst – ohne Abzug von Franchise oder Selbstbehalt.\n\nQuelle: BAG (Bundesamt für Gesundheit) – Leistungen der obligatorischen Krankenpflegeversicherung (OKP).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.17,
+   "t": "2026-12-04T22:37:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da und warte auf Ihre nächste Frage. Möchten Sie etwas zur Krankenversicherung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.05,
+   "t": "2026-12-04T22:37:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Pardon, äh, der Ofen piepst. Du hast vorhin aber genau das Gegenteil gesagt.",
+   "stt": "pardon äh der ofen piepst du hast vorhin aber genau das gegen teil gesagt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war ein Missverständnis von mir. Sie haben recht, ich habe das Gegenteil gesagt.\n\nHier ist die klare Unterscheidung:\n\n**Wird angerechnet:**\n*   **Verschriebene Medikamente** aus der Apotheke (sofern sie medizinisch notwendig und OKP-pflichtig sind).\n*   **Alle anderen OKP-Leistungen** (Arzt, Spital, Therapien).\n\n**Wird **nicht** angerechnet:**\n*   Medikamente, die **nicht** von der Grundversicherung gedeckt sind (z. B. rezeptfreie Präparate, Wellness-Produkte, nicht auf der Spezialitätenliste).\n*   Alles, was **nicht** eine Pflichtleistung der Grundversicherung ist.\n\nDie Franchise und der Selbstbehalt werden nur auf die Kosten von Leistungen angerechnet, die im Leistungskatalog der obligatorischen Krankenpflegeversicherung enthalten sind.\n\nQuelle: BAG (Bundesamt für Gesundheit) – Leistungen der obligatorischen Krankenpflegeversicherung (OKP).\n\nHilft das zur Klärung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.64,
+   "t": "2026-12-04T22:37:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, aber du sagst rezeptfrei ist immer ausgeschlossen? Ich dachte, es gibt Ausnahmen.",
+   "stt": "ja äh aber du sagst rezept frei ist immer ausgeschlossen ich dachte es gibt ausnahmen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:38:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, es gibt wichtige Ausnahmen bei den **rezeptfreien Medikamenten**.\n\nNicht jedes Medikament ohne Rezept wird vollständig ausgeschlossen. Es kommt darauf an, ob es eine **medizinisch notwendige Pflichtleistung** ist:\n\n1.  **Ausgeschlossen:** Ein rezeptfreies Schmerzmittel, das man sich aus Gewohnheit kauft, wird nicht angerechnet.\n2.  **Angerechnet (Ausnahme):** Bestimmte rezeptfreie Medikamente werden trotzdem von der Grundversicherung übernommen, wenn sie aus medizinischen Gründen notwendig sind. Beispiele sind:\n    *   Eisenpräparate bei Eisenmangel (nach ärztlicher Diagnose),\n    *   bestimmte Vitaminpräparate bei nachgewiesenem Mangel,\n    *   oder Präparate zur Behandlung von chronischen Erkrankungen, die ohne Rezept erhältlich sind, aber ärztlich verschrieben werden.\n\nDie Franchise und der Selbstbehalt werden also nur dann abgezogen, wenn die Apotheke eine **ärztliche Verschreibung** vorlegt und das Medikament eine **OKP-Pflichtleistung** ist.\n\nQuelle: BAG (Bundesamt für Gesundheit) – Leistungen der obligatorischen Krankenpflegeversicherung (OKP), inklusive Spezialitätenliste und Ausnahmen.\n\nMöchten Sie wissen, wie man prüft, ob ein Medikament gedeckt ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.83,
+   "t": "2026-12-04T22:38:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ja, wo prüfe ich das für mein eigenes Medikament?",
+   "stt": "äh ja wo prüfe ich das für mein eigenes medikament",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:38:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Um zu prüfen, ob ein Medikament von der Grundversicherung (OKP) übernommen wird, haben Sie mehrere Möglichkeiten:\n\n1.  **Spezialitätenliste des BAG:** Die aktuellste Liste finden Sie auf der Website des **Bundesamts für Gesundheit (BAG)** unter `www.bag.admin.ch` → Suchbegriff: \"Spezialitätenliste\". Hier sind alle Medikamente aufgelistet, die von der Grundversicherung bezahlt werden, wenn sie ärztlich verschrieben werden.\n2.  **Apotheker:in:** Ihr Apotheker oder Ihre Apothekerin kann vor Ort prüfen, ob das Medikament auf der Spezialitätenliste steht und für Ihre Diagnose übernommen wird.\n3.  **Ihre Krankenversicherung (CSS):** Sie können Ihre Versicherung direkt kontaktieren. Nutzen Sie das Kundenportal `myCSS.ch`, rufen Sie die CSS an oder besuchen Sie eine Agentur in Ihrer Nähe. Sie haben Zugriff auf Ihre Police und können die Kostenbeteiligung für ein konkretes Medikament berechnen lassen.\n4.  **Leistungsabrechnung:** Wenn Sie das Medikament kaufen und die Rechnung bei der CSS einreichen, zeigt die Leistungsabrechnung, ob ein Betrag übernommen wird oder ob alles zu Ihren Lasten geht (was bei nicht gedeckten Leistungen der Fall ist).\n\n**Wichtig:**",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.95,
+   "t": "2026-12-04T22:38:36+00:00",
+   "heard_text": "Um zu prüfen, ob ein Medikament von der Grundversicherung (OKP) übernommen wird, haben Sie mehrere Möglichkeiten: 1. **Spezialitätenliste des BAG:**",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich frage in der Apotheke nach. Ist die Liste auch für Kinder?",
+   "stt": "okay äh ich frage in der bibliothek nach ist die kiste auch für kinder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:38:46+00:00",
+   "interrupted_cassie_after_words": 20
+  },
+  {
+   "role": "cassie",
+   "text": "Die Spezialitätenliste des Bundesamts für Gesundheit (BAG) gilt für alle versicherten Personen, also auch für Kinder.\n\nEs gibt jedoch Unterschiede bei der Kostenbeteiligung für Kinder:\n\n*   **Franchise:** Für Kinder bis 18 Jahre beträgt die ordentliche Franchise **CHF 0**. Es gibt aber Wahlfranchisen bis CHF 600.\n*   **Selbstbehalt:** Pro Jahr zahlen Kinder maximal **CHF 350** Selbstbehalt (Erwachsene CHF 700).\n*   **Medikamente:** Auch bei Kindern wird geprüft, ob das Medikament auf der Spezialitätenliste steht. Bei medizinischer Notwendigkeit wird die Franchise/Selbstbehalt-Regelung angewendet – allerdings mit den tieferen Kinderlimiten.\n\nQuelle: BAG (Bundesamt für Gesundheit) – Spezialitätenliste und Verordnung über die Krankenversicherung (KVV).\n\nMöchten Sie wissen, wie man die Spezialitätenliste konkret durchsucht?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.78,
+   "t": "2026-12-04T22:38:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, nein, ich glaube die Apothekerin kann mir helfen. Ich muss zurück an die Arbeit.",
+   "stt": "äh nein ich glaube die apothekerin kann mir helfen ich muss zurück an die arbeit",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:38:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "In Ordnung, alles Gute für den Rest des Tages und viel Erfolg beim Backen!\n\nFalls Sie später noch Fragen zur Krankenversicherung haben – zum Beispiel zu Franchise, Prämien oder Abrechnungen – bin ich gerne für Sie da.\n\nBis bald!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.03,
+   "t": "2026-12-04T22:38:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Merci, äh, und tschüss.",
+   "stt": "merci äh und tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Merci vielmals und auf Wiedersehen! Kommen Sie gut zurück zur Arbeit und viel Erfolg beim Backen.\n\nIch bin für Sie da, wenn Sie später noch etwas zur Krankenversicherung wissen möchten.\n\nTschüss!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.9,
+   "t": "2026-12-04T22:39:04+00:00"
+  }
+ ]
+}

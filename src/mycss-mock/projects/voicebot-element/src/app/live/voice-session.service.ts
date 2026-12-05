@@ -23,13 +23,14 @@ import { arrayBufferToBase64, encodeWav16kMono } from './audio-wav';
 import { AudioPlaybackService } from './audio-playback.service';
 import { EchoDetector } from './echo-detector';
 import { serviceAddress } from './service-address';
+import { findSpeech, wordTimes } from './word-times';
 
-const MODE_STORAGE_KEY = 'css_voice_demo_mode';
-// Not the keys of demo-one/frontend, which can be served from the same address: an engine or dialect picked in
-// that screen's DEV sheet must not follow the visitor into this one, which has no control to change it back.
+// Not the keys of demo-one/frontend, which can be served from the same address: a mode, engine, dialect or audio
+// mode picked in that screen's DEV sheet must not follow the visitor into this one, which has no control to change it back.
+const MODE_STORAGE_KEY = 'mycss_voice_mode';
 const ENGINE_STORAGE_KEY = 'mycss_voice_engine';
 const DIALECT_STORAGE_KEY = 'mycss_voice_dialect';
-const AUDIO_STORAGE_KEY = 'css_voice_demo_audio';
+const AUDIO_STORAGE_KEY = 'mycss_voice_audio';
 const MIN_UTTERANCE_SAMPLES = 4800; // 300 ms at 16 kHz
 const VAD_FRAME_SAMPLES = 512; // one Silero v5 frame = 32 ms at 16 kHz
 const ECHO_CLEAN_FRAMES = 3; // ~100 ms of clear speech in a pause counts as the user
@@ -136,13 +137,12 @@ export class VoiceSessionService implements OnDestroy {
 
   readonly cards = signal<StageCard[]>([]);
   readonly visibleCards = computed(() =>
-    this.cards().filter((c) => RENDERABLE_CARD_TYPES.has(c.type))
+    this.cards().filter((c) => RENDERABLE_CARD_TYPES.has(c.type)),
   );
   readonly statusText = signal<string | null>(null);
   readonly captionState = signal<CaptionStripState>({
     resetKey: 0,
     role: 'empty',
-    userText: '',
     words: [],
     activeWordId: null,
   });
@@ -151,6 +151,8 @@ export class VoiceSessionService implements OnDestroy {
   readonly introText = signal<string>('');
   /** Length of the spoken intro, set when it starts playing (null before that). */
   readonly introAudioMs = signal<number | null>(null);
+  /** When each word of the greeting is said, in milliseconds from the start of its sound. */
+  readonly introWordTimes = signal<number[]>([]);
   readonly isIntroActive = signal(false);
 
   readonly isUserSpeaking = signal(false);
@@ -193,6 +195,14 @@ export class VoiceSessionService implements OnDestroy {
 
   private helloSent = false;
   private introStarted = false;
+  /**
+   * The greeting's timing, set by the screen. `introNotBefore`: the earliest moment it may be
+   * announced (a `performance.now()` time). `introLeadMs`: how long after that its sound starts.
+   * In between the screen makes room for the words (the orb moves up).
+   */
+  introNotBefore = 0;
+  introLeadMs = 0;
+  private introTimer: ReturnType<typeof setTimeout> | null = null;
   private introFallbackTimer: ReturnType<typeof setTimeout> | null = null;
   private pendingIntro: { text: string; audio: string | null } | null = null;
   private utteranceStartedDuringIntro = false;
@@ -210,7 +220,12 @@ export class VoiceSessionService implements OnDestroy {
   private micNodes: AudioNode[] = [];
   private talkOverStreak = 0;
   /** A talk-over check in progress: the answer is ducked; `heard` = what was played at full volume. */
-  private verify: { startedAt: number; voiceMs: number; lastVoiceAt: number; heard: HeardSnapshot } | null = null;
+  private verify: {
+    startedAt: number;
+    voiceMs: number;
+    lastVoiceAt: number;
+    heard: HeardSnapshot;
+  } | null = null;
   private detectorTimer: ReturnType<typeof setInterval> | null = null;
   private lastSpeechProb = 0;
   private gapReduced = false;
@@ -468,7 +483,8 @@ export class VoiceSessionService implements OnDestroy {
     this.notice.set(null);
     this.isThinking.set(true);
 
-    this.setUserCaption(text);
+    // What the customer wrote is not shown: the captions are the assistant's words only.
+    this.clearCaptions();
     this.sendJson({ type: 'text', turn, text });
   }
 
@@ -540,6 +556,7 @@ export class VoiceSessionService implements OnDestroy {
     this.detector = null;
     this.gapReduced = false;
     this.muted.set(false);
+    this.introWordTimes.set([]);
     this.introAudioMs.set(null);
     this.micAvailable.set(false);
     this.isUserSpeaking.set(false);
@@ -551,6 +568,7 @@ export class VoiceSessionService implements OnDestroy {
     this.introPhase.set('idle');
     this.isIntroActive.set(false);
     this.helloSent = false;
+    this.clearIntroTimer();
     this.introStarted = false;
     this.pendingIntro = null;
     this.micLevelSmoothed = 0;
@@ -561,6 +579,7 @@ export class VoiceSessionService implements OnDestroy {
   ngOnDestroy(): void {
     this.shouldReconnect = false;
     this.clearIntroFallbackTimer();
+    this.clearIntroTimer();
     this.clearWordTimers(false);
     if (this.reconnectTimer !== null) {
       clearTimeout(this.reconnectTimer);
@@ -587,7 +606,7 @@ export class VoiceSessionService implements OnDestroy {
     const requestMic = async (): Promise<MediaStream> => {
       if (!navigator.mediaDevices?.getUserMedia) {
         throw new Error(
-          'Dieser Browser gibt kein Mikrofon frei. Bitte die Seite über https in Chrome oder Samsung Internet öffnen (nicht in einer In-App-Ansicht).'
+          'Dieser Browser gibt kein Mikrofon frei. Bitte die Seite über https in Chrome oder Samsung Internet öffnen (nicht in einer In-App-Ansicht).',
         );
       }
       // 'speaker' (default): ask for the raw microphone. With every voice-processing effect off,
@@ -610,7 +629,7 @@ export class VoiceSessionService implements OnDestroy {
       try {
         const devices = await navigator.mediaDevices.enumerateDevices();
         const speakerphone = devices.find(
-          (d) => d.kind === 'audioinput' && /speakerphone|lautsprecher/i.test(d.label)
+          (d) => d.kind === 'audioinput' && /speakerphone|lautsprecher/i.test(d.label),
         );
         const current = stream.getAudioTracks()[0]?.getSettings().deviceId;
         if (speakerphone && speakerphone.deviceId !== current) {
@@ -685,7 +704,7 @@ export class VoiceSessionService implements OnDestroy {
     }
     this.debugLog(
       `audio: mode=${this.audioMode()} echoMargin=${Math.round(this.echoMarginMs())}ms ` +
-        `outputLatency=${Math.round(this.playback.outputLatencySec() * 1000)}ms mic="${this.micDescription}"`
+        `outputLatency=${Math.round(this.playback.outputLatencySec() * 1000)}ms mic="${this.micDescription}"`,
     );
   }
 
@@ -693,7 +712,7 @@ export class VoiceSessionService implements OnDestroy {
   private newVad(
     MicVADClass: typeof MicVAD,
     ctx: AudioContext,
-    getMicStream: () => Promise<MediaStream>
+    getMicStream: () => Promise<MediaStream>,
   ): Promise<MicVAD> {
     const files = serviceAddress(this.serviceUrl, location);
     return MicVADClass.new({
@@ -851,7 +870,7 @@ export class VoiceSessionService implements OnDestroy {
       this.debugLog(
         `mic: 10 s peak level=${(20 * Math.log10(s.maxRms + 1e-9)).toFixed(0)}dBFS ` +
           `max speech=${s.maxProb.toFixed(2)} speech frames=${s.speechFrames}/${s.frames}` +
-          `${stuck ? ' (speech never pauses)' : ''}${this.muted() ? ' muted' : ''}`
+          `${stuck ? ' (speech never pauses)' : ''}${this.muted() ? ' muted' : ''}`,
       );
     }
     this.micStat = { frames: 0, maxProb: 0, maxRms: 0, speechFrames: 0 };
@@ -888,7 +907,7 @@ export class VoiceSessionService implements OnDestroy {
         this.isUserSpeaking.set(true);
         this.debugLog(
           `echo-guard: user speech accepted ${Math.round(this.playback.quietForMs())} ms after output` +
-            (this.isTurnRunning() ? ' -> barge-in check' : '')
+            (this.isTurnRunning() ? ' -> barge-in check' : ''),
         );
         this.bargeInOrCheck();
       }
@@ -1061,7 +1080,9 @@ export class VoiceSessionService implements OnDestroy {
       }
       this.cleanSpeechFrames = 0;
       this.isUserSpeaking.set(true);
-      this.debugLog(`talk-over: confirmed (${v.voiceMs} ms of voice), answer cut after ${v.heard.spokenMs} ms`);
+      this.debugLog(
+        `talk-over: confirmed (${v.voiceMs} ms of voice), answer cut after ${v.heard.spokenMs} ms`,
+      );
       this.triggerBargeIn(v.heard);
       return;
     }
@@ -1086,7 +1107,7 @@ export class VoiceSessionService implements OnDestroy {
     }
     this.debugLog(
       `talk-over: ${echo ? 'own voice' : `backchannel (${v.voiceMs} ms)`}, back to full volume` +
-        (this.detector ? ` (${this.detector.describe()})` : '')
+        (this.detector ? ` (${this.detector.describe()})` : ''),
     );
   }
 
@@ -1147,7 +1168,9 @@ export class VoiceSessionService implements OnDestroy {
     // The raw microphone ('speaker') exists only because phones switch to call routing when the
     // browser's echo filter is on. A laptop or PC has no call routing, and its far-field microphone
     // needs the browser's echo filter, noise suppression and gain control, so it starts in 'call'.
-    const fallback: AudioMode = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'speaker' : 'call';
+    const fallback: AudioMode = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+      ? 'speaker'
+      : 'call';
     try {
       const saved = localStorage.getItem(AUDIO_STORAGE_KEY);
       return saved === 'call' || saved === 'speaker' ? saved : fallback;
@@ -1158,8 +1181,7 @@ export class VoiceSessionService implements OnDestroy {
 
   private isTurnRunning(): boolean {
     return (
-      this.playback.hasActiveOrQueued() ||
-      (this.activeTurn !== null && !this.serverDoneForTurn)
+      this.playback.hasActiveOrQueued() || (this.activeTurn !== null && !this.serverDoneForTurn)
     );
   }
 
@@ -1171,7 +1193,13 @@ export class VoiceSessionService implements OnDestroy {
     const snap = heard ?? this.heardSnapshot(); // before stopAll, which clears the captions' timers
     this.clearAckTimer();
     if (this.playingSay && this.playingSay.turn === snap.turn) {
-      this.sendJson({ type: 'playback', turn: snap.turn, seq: this.playingSay.seq, kind: 'interrupted', heard: snap.text });
+      this.sendJson({
+        type: 'playback',
+        turn: snap.turn,
+        seq: this.playingSay.seq,
+        kind: 'interrupted',
+        heard: snap.text,
+      });
     }
     this.playingSay = null;
     this.playback.stopAll();
@@ -1179,7 +1207,12 @@ export class VoiceSessionService implements OnDestroy {
     this.serverDoneForTurn = true;
     this.statusText.set(null);
     this.isThinking.set(false);
-    this.sendJson({ type: 'interrupt', turn: snap.turn, heard: snap.text, spoken_ms: snap.spokenMs });
+    this.sendJson({
+      type: 'interrupt',
+      turn: snap.turn,
+      heard: snap.text,
+      spoken_ms: snap.spokenMs,
+    });
   }
 
   // ------------------------------------------------------------------ turn-taking (protocol v2)
@@ -1246,7 +1279,8 @@ export class VoiceSessionService implements OnDestroy {
         this.beginUtterance();
         this.cleanSpeechFrames = 0;
         this.framesSinceClean = null;
-        this.segmentSuspect = this.audioMode() === 'speaker' && this.playback.quietForMs() < this.echoMarginMs();
+        this.segmentSuspect =
+          this.audioMode() === 'speaker' && this.playback.quietForMs() < this.echoMarginMs();
         this.utterance!.speechFrames = n;
       }
       return;
@@ -1322,7 +1356,13 @@ export class VoiceSessionService implements OnDestroy {
     }
     u.phase = 'held';
     u.speechSinceSnap = 0;
-    this.sendJson({ type: 'audio', turn: u.turn, mime: 'audio/wav', data: arrayBufferToBase64(encodeWav16kMono(audio, 16000)), final: false });
+    this.sendJson({
+      type: 'audio',
+      turn: u.turn,
+      mime: 'audio/wav',
+      data: arrayBufferToBase64(encodeWav16kMono(audio, 16000)),
+      final: false,
+    });
   }
 
   private commitUtterance(u: Utterance): void {
@@ -1334,7 +1374,9 @@ export class VoiceSessionService implements OnDestroy {
     this.isUserSpeaking.set(false);
     this.isThinking.set(true); // the orb thinks the moment the turn is confirmed
     this.committedUtterance = { turn, frames: [...u.frames] };
-    this.debugLog(`vad: ${Math.round(this.utteranceAudio(u).length / 16)} ms turn ${turn} committed after ${this.commitHoldMs(turn)} ms`);
+    this.debugLog(
+      `vad: ${Math.round(this.utteranceAudio(u).length / 16)} ms turn ${turn} committed after ${this.commitHoldMs(turn)} ms`,
+    );
     if (spokeAfterSnapshot) {
       const data = arrayBufferToBase64(encodeWav16kMono(this.utteranceAudio(u), 16000));
       this.sendJson({ type: 'audio', turn, mime: 'audio/wav', data, final: true });
@@ -1367,7 +1409,7 @@ export class VoiceSessionService implements OnDestroy {
         return;
       }
       this.debugLog(
-        `vad: ${ms} ms segment ignored (${this.muted() ? 'muted' : this.isIntroActive() ? 'intro still playing' : 'began during the intro'})`
+        `vad: ${ms} ms segment ignored (${this.muted() ? 'muted' : this.isIntroActive() ? 'intro still playing' : 'began during the intro'})`,
       );
       return;
     }
@@ -1403,12 +1445,16 @@ export class VoiceSessionService implements OnDestroy {
     const turn = ++this.turnCounter;
     this.playback.resetSpoken();
     if (this.detector && this.audioMode() === 'speaker') {
-      this.debugLog(`talk-over: last answer peak ${this.peakExcess} bands (${this.detector.describe()})`);
+      this.debugLog(
+        `talk-over: last answer peak ${this.peakExcess} bands (${this.detector.describe()})`,
+      );
       this.peakExcess = 0;
     }
     this.activeTurn = turn;
     this.serverDoneForTurn = false;
     this.typedCaptionTurn = null;
+    // The words of the answer before go now: a short "mhm" said first must not bring them back.
+    this.clearCaptions();
     this.cards.set([]);
     this.cardsTurn = null;
     this.statusText.set(null);
@@ -1447,11 +1493,19 @@ export class VoiceSessionService implements OnDestroy {
     this.recentFillerIds = [...this.recentFillerIds.filter((id) => id !== clip.id), clip.id].slice(-FILLER_NO_REPEAT);
     this.fillerTurn = turn;
     this.debugLog(`filler: ${kind} ${clip.id} for turn ${turn}`);
-    this.playback.enqueue({ text: clip.text, audioBase64: null, audioBuffer: clip.buffer, filler: true, onStart: () => undefined });
+    this.playback.enqueue({
+      text: clip.text,
+      audioBase64: null,
+      audioBuffer: clip.buffer,
+      filler: true,
+      onStart: () => undefined,
+    });
   }
 
   /** The server's filler pack: decoded once, kept until the next pack (dialect change). */
-  private async loadFillers(clips: Record<string, { id: string; text: string; audio: string }[]>): Promise<void> {
+  private async loadFillers(
+    clips: Record<string, { id: string; text: string; audio: string }[]>,
+  ): Promise<void> {
     const seq = ++this.fillerPackSeq;
     const decoded: Record<string, FillerClipBuffer[]> = {};
     for (const [kind, list] of Object.entries(clips ?? {})) {
@@ -1466,7 +1520,13 @@ export class VoiceSessionService implements OnDestroy {
       return; // a newer pack (another dialect) arrived while this one was decoding
     }
     this.fillers = decoded;
-    this.debugLog(`fillers: ${Object.entries(decoded).map(([k, v]) => `${k}=${v.length}`).join(' ') || 'none'}`);
+    this.debugLog(
+      `fillers: ${
+        Object.entries(decoded)
+          .map(([k, v]) => `${k}=${v.length}`)
+          .join(' ') || 'none'
+      }`,
+    );
   }
 
   /** One whole utterance as a final `audio` (no snapshot was taken). */
@@ -1593,8 +1653,8 @@ export class VoiceSessionService implements OnDestroy {
     if (/dynamically imported module|module script failed/i.test(detail)) {
       // The page is older than the server's build (a file it wants no longer exists): load the new build once.
       try {
-        if (!sessionStorage.getItem('css_voice_demo_reloaded')) {
-          sessionStorage.setItem('css_voice_demo_reloaded', '1');
+        if (!sessionStorage.getItem('mycss_voice_reloaded')) {
+          sessionStorage.setItem('mycss_voice_reloaded', '1');
           location.reload();
           return;
         }
@@ -1656,11 +1716,18 @@ export class VoiceSessionService implements OnDestroy {
       }
       this.readyInfo.set(msg);
       // nothing chosen here: show what the server runs
-      if (!this.chosen('engine', ENGINE_STORAGE_KEY) && (msg.engine === 'harness' || msg.engine === 'legacy')) {
+      if (
+        !this.chosen('engine', ENGINE_STORAGE_KEY) &&
+        (msg.engine === 'harness' || msg.engine === 'legacy')
+      ) {
         this.engine.set(msg.engine);
       }
       const serverDialect = msg.dialect;
-      if (!this.chosen('dialect', DIALECT_STORAGE_KEY) && serverDialect && DIALECTS.includes(serverDialect)) {
+      if (
+        !this.chosen('dialect', DIALECT_STORAGE_KEY) &&
+        serverDialect &&
+        DIALECTS.includes(serverDialect)
+      ) {
         this.dialect.set(serverDialect);
       }
       return;
@@ -1672,7 +1739,9 @@ export class VoiceSessionService implements OnDestroy {
     }
 
     if (msg.type === 'intro') {
-      this.handleIntroMessage(msg.text, msg.audio ?? null);
+      // The captions follow the voice: every sentence it says, where the service sends them.
+      const said = typeof msg.spoken === 'string' && msg.spoken.trim() ? msg.spoken : msg.text;
+      this.handleIntroMessage(said, msg.audio ?? null);
       return;
     }
 
@@ -1726,11 +1795,12 @@ export class VoiceSessionService implements OnDestroy {
         if (!text) {
           break;
         }
+        // What the customer said is not shown: the captions are the assistant's words only.
+        // The words of the answer before go, unless this turn's answer is being said already.
         if (this.typedCaptionTurn === msg.turn) {
-          // Already displayed when user submitted typed text; avoid duplicate
-          this.typedCaptionTurn = null;
-        } else {
-          this.setUserCaption(text);
+          this.typedCaptionTurn = null; // cleared when the text was sent
+        } else if (this.assistantCaptionTurn !== msg.turn) {
+          this.clearCaptions();
         }
         break;
       }
@@ -1791,9 +1861,11 @@ export class VoiceSessionService implements OnDestroy {
           layer,
           audioBase64: msg.audio ?? null, // WAV (dialect voice) or MP3; queued behind a playing filler
           // no audio: keep the caption up for a reading time of the text shown
-          noAudioDurationMs: msg.audio ? undefined : Math.max(1500, (text || textDe || '').length * 60),
+          noAudioDurationMs: msg.audio
+            ? undefined
+            : Math.max(1500, (text || textDe || '').length * 60),
           tag: { turn: turnAtEnqueue, seq },
-          onStart: (durationSec) => {
+          onStart: (durationSec, sound) => {
             if (this.activeTurn !== turnAtEnqueue) {
               return;
             }
@@ -1803,12 +1875,16 @@ export class VoiceSessionService implements OnDestroy {
             // Without a dialect text (its translation failed) the Standard German is shown.
             const shown = text || textDe;
             if (shown) {
-              this.startAssistantChunkKaraoke(turnAtEnqueue, shown, layer, durationSec);
+              this.startAssistantChunkKaraoke(turnAtEnqueue, shown, layer, durationSec, sound);
             }
           },
           onEnd: () => {
             const playing = this.playingSay;
-            if (this.activeTurn === turnAtEnqueue && playing?.turn === turnAtEnqueue && playing.seq === seq) {
+            if (
+              this.activeTurn === turnAtEnqueue &&
+              playing?.turn === turnAtEnqueue &&
+              playing.seq === seq
+            ) {
               this.playingSay = null; // (null after a cancel: a cut sentence is not reported as finished)
               this.sendJson({ type: 'playback', turn: turnAtEnqueue, seq, kind: 'finished' });
             }
@@ -1887,30 +1963,60 @@ export class VoiceSessionService implements OnDestroy {
     }
     this.introStarted = true;
     this.clearIntroFallbackTimer();
+    this.introWordTimes.set([]);
     this.introAudioMs.set(null); // set again when its sound starts, which anchors the captions
     this.introText.set(text);
-    this.introPhase.set('centered');
     this.isIntroActive.set(true);
     if (this.isUserSpeaking()) {
       this.utteranceStartedDuringIntro = true;
       this.isUserSpeaking.set(false);
     }
 
-    this.playback.enqueue({
-      text,
-      audioBase64,
-      noAudioDurationMs: INTRO_NO_AUDIO_DURATION_MS,
-      onStart: (durationSec) => {
-        // Caption strip stays empty during the intro; the UI times the intro text with this
-        this.introAudioMs.set(durationSec ? durationSec * 1000 : INTRO_NO_AUDIO_DURATION_MS);
-      },
-      onEnd: () => {
-        this.finishIntro();
-      },
-    });
+    const play = () => {
+      this.introTimer = null;
+      this.playback.enqueue({
+        text,
+        audioBase64,
+        noAudioDurationMs: INTRO_NO_AUDIO_DURATION_MS,
+        onStart: (durationSec, sound) => {
+          // Caption strip stays empty during the intro; the UI times the intro text with this
+          const ms = durationSec ? durationSec * 1000 : INTRO_NO_AUDIO_DURATION_MS;
+          this.introWordTimes.set(
+            this.timesOf(text.split(/\s+/).filter(Boolean), ms / 1000, sound),
+          );
+          this.introAudioMs.set(ms);
+        },
+        onEnd: () => {
+          this.finishIntro();
+        },
+      });
+    };
+    // Announced first, said a moment later: the screen has that moment to make room for the words.
+    const announce = () => {
+      this.introPhase.set('centered');
+      if (this.introLeadMs > 0) {
+        this.introTimer = setTimeout(play, this.introLeadMs);
+      } else {
+        play();
+      }
+    };
+    const wait = this.introNotBefore - performance.now();
+    if (wait > 0) {
+      this.introTimer = setTimeout(announce, wait);
+    } else {
+      announce();
+    }
+  }
+
+  private clearIntroTimer(): void {
+    if (this.introTimer !== null) {
+      clearTimeout(this.introTimer);
+      this.introTimer = null;
+    }
   }
 
   private finishIntro(): void {
+    this.clearIntroTimer(); // a greeting that was cut off before its sound started is not said later
     this.isIntroActive.set(false);
     if (this.utteranceStartedDuringIntro) {
       // A speech segment is running: usually the intro's own echo, but the user may be answering
@@ -1926,25 +2032,12 @@ export class VoiceSessionService implements OnDestroy {
     }
   }
 
-  private setUserCaption(text: string): void {
-    this.clearWordTimers(false);
-    this.assistantCaptionTurn = null;
-    this.captionState.set({
-      resetKey: ++this.captionResetSeq,
-      role: 'user',
-      userText: text,
-      words: [],
-      activeWordId: null,
-    });
-  }
-
   private clearCaptions(): void {
     this.clearWordTimers(false);
     this.assistantCaptionTurn = null;
     this.captionState.set({
       resetKey: ++this.captionResetSeq,
       role: 'empty',
-      userText: '',
       words: [],
       activeWordId: null,
     });
@@ -1954,7 +2047,8 @@ export class VoiceSessionService implements OnDestroy {
     turn: number,
     text: string,
     layer: string | undefined,
-    durationSec: number | null
+    durationSec: number | null,
+    sound?: AudioBuffer | null,
   ): void {
     // Flush any remaining words from an earlier chunk of the same turn
     this.clearWordTimers(this.assistantCaptionTurn === turn);
@@ -1969,7 +2063,6 @@ export class VoiceSessionService implements OnDestroy {
       this.captionState.set({
         resetKey: ++this.captionResetSeq,
         role: 'assistant',
-        userText: '',
         words: [],
         activeWordId: null,
       });
@@ -1986,28 +2079,36 @@ export class VoiceSessionService implements OnDestroy {
         ? durationSec * 1000
         : Math.max(400, text.length * 60);
 
-    const weights = wordObjs.map((w) => w.text.length + 1);
-    const totalWeight = weights.reduce((acc, v) => acc + v, 0) || 1;
-
-    // Show first word immediately
-    this.revealAssistantWord(wordObjs[0]);
+    // Each word appears when it is said: by where the voice is in the clip, not by the clip's length.
+    const times = this.timesOf(rawWords, totalMs / 1000, sound);
     this.chunkStartedAt = performance.now();
     this.karaokePausedElapsed = null;
-
-    let cumWeight = weights[0];
-    for (let i = 1; i < wordObjs.length; i++) {
-      const pending = {
-        word: wordObjs[i],
-        turn,
-        atMs: Math.round((cumWeight / totalWeight) * totalMs),
-      };
-      cumWeight += weights[i];
+    wordObjs.forEach((word, i) => {
+      if (i === 0 && times[0] <= 80) {
+        this.revealAssistantWord(word); // said at once
+        return;
+      }
+      const pending = { word, turn, atMs: times[i] };
       this.pendingChunkWords.push(pending);
       this.scheduleWord(pending, pending.atMs);
-    }
+    });
   }
 
-  private scheduleWord(pending: { word: CaptionWord; turn: number; atMs: number }, delayMs: number): void {
+  /** When each word of a clip is said (see word-times.ts). Without the sound: shared over its length. */
+  private timesOf(words: string[], seconds: number, sound?: AudioBuffer | null): number[] {
+    let speech = null;
+    try {
+      speech = sound ? findSpeech(sound.getChannelData(0), sound.sampleRate) : null;
+    } catch {
+      speech = null; // a clip that cannot be read is timed by its length
+    }
+    return wordTimes(words, seconds, speech);
+  }
+
+  private scheduleWord(
+    pending: { word: CaptionWord; turn: number; atMs: number },
+    delayMs: number,
+  ): void {
     const { word, turn } = pending;
     const timer = setTimeout(() => {
       this.wordTimers = this.wordTimers.filter((t) => t !== timer);
@@ -2058,7 +2159,7 @@ export class VoiceSessionService implements OnDestroy {
 
     if (flushRemaining && this.pendingChunkWords.length > 0) {
       const toFlush = this.pendingChunkWords.filter(
-        (p) => p.turn === this.activeTurn && p.turn === this.assistantCaptionTurn
+        (p) => p.turn === this.activeTurn && p.turn === this.assistantCaptionTurn,
       );
       if (toFlush.length > 0) {
         this.captionState.update((state) => ({

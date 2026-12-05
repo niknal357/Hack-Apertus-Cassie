@@ -1,0 +1,232 @@
+{
+ "conv_id": "P300-c06",
+ "persona_id": "P300",
+ "scenario": "Nadia fragt nach Kind und Notfall im Urlaub",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:13:47+00:00",
+ "ended": "2026-12-04T21:16:33+00:00",
+ "labels": {
+  "szenario": "Nadia fragt mit französischem Einschub nach der Notfallversorgung ihres Sohnes in Frankreich.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "pause",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Wendet zunächst Erwachsenengrenzen und Spitalbeitrag auf ein Kind an und beschreibt die EHIC-Kostenbeteiligung widersprüchlich; korrigiert Rechenfehler und Kinderspitalbeitrag erst auf Nachfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:13:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 3 s] mein Sohn fährt nach Frankreich, was gilt bei einem Notfall dort?",
+   "stt": "äh mein sohn fährt nach frankreich was gilt bei einem unfall dort",
+   "pause_before_s": 0.0,
+   "noise": "Durchsage am Bahnhof",
+   "t": "2026-12-04T21:13:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die medizinische Versorgung im Ausland gelten die Regeln der Schweizer Grundversicherung, aber es kommt auf den Schaden und den Versicherungsschutz an.\n\nWenn Ihr Sohn in Frankreich einen Unfall hat und medizinische Hilfe braucht, übernimmt die CSS die Kosten für Notfallbehandlungen nach den Regeln der Grundversicherung: zuerst Franchise, dann 10 % Selbstbehalt bis maximal CHF 700 pro Jahr, plus allfällige Spitalbeiträge von CHF 15 pro Tag. Die Franchise und der Selbstbehalt werden pro Kalenderjahr berechnet – das Datum der Behandlung zählt, nicht das Datum der Rechnung.\n\nWichtig:\n- Die Notfallbehandlung ist abgedeckt, aber für nicht‑notfallmässige Behandlungen kann es Einschränkungen geben.\n- Die Kostenbeteiligung (Franchise, Selbstbehalt) gilt auch im Ausland, wenn die Behandlung medizinisch notwendig ist.\n- Für Rücktransporte und spezielle Leistungen kann ein Zusatzversicherungsschutz sinnvoll sein; die Grundversicherung deckt nur das Notwendige.\n\nFür eine genaue Einschätzung der Kostenbeteiligung bei einer konkreten Rechnung benötige ich den Rechnungsbetrag und die bereits bezahlte Franchise. Haben Sie diese Zahlen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.79,
+   "t": "2026-12-04T21:13:55+00:00",
+   "heard_text": "Für die medizinische Versorgung im Ausland gelten die Regeln der Schweizer Grundversicherung,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, er ist neun. Sind es bei Kindern wirklich siebenhundert und fünfzehn am Tag?",
+   "stt": "äh er ist neun sind es bei kindern wirklich 700 und 15 am tag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:14:04+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, bei Kindern bis 18 Jahre sind die Selbstbehalte pro Jahr auf CHF 350 begrenzt und der Spitalbeitrag beträgt CHF 15 pro Tag. Die Franchise ist bei Kindern bis 18 Jahre CHF 0, es sei denn, Sie wählen eine höhere Wahlfranchise. Für eine genaue Berechnung einer konkreten Rechnung benötige ich den Rechnungsbetrag und die gewählte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.98,
+   "t": "2026-12-04T21:14:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber eben, Kinder sind doch vom Spitalbeitrag befreit, non?",
+   "stt": "aber eben kinder sind doch vom spital beitrag befreit non",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:14:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht. Kinder bis 18 Jahre bezahlen keinen Spitalbeitrag von CHF 15 pro Tag. Der Spitalbeitrag entfällt für sie. Der Selbstbehalt von maximal CHF 350 pro Jahr sowie die Franchise (bei gewählter Wahlfranchise) gelten jedoch weiterhin. Für eine konkrete Rechnung Ihres Sohnes benötige ich den Rechnungsbetrag und die gewählte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.47,
+   "t": "2026-12-04T21:14:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, und in Frankreich rechnet man doch häufig nach deren Regeln mit der Karte ab?",
+   "stt": "okay äh und in frankreich rechnet man doch häufig nach deren regeln mit der karte ab",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:14:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "In Frankreich gilt das System Tiers payant. Das bedeutet: Die Ärztin oder das Spital rechnet direkt mit Ihrer Krankenversicherung ab und sendet Ihnen eine Kopie der Rechnung. Ihre Kostenbeteiligung (Franchise und Selbstbehalt) wird dann in der Leistungsabrechnung der CSS ausgewiesen. Die Franchise und der Selbstbehalt richten sich nach Ihrer Schweizer Police, nicht nach französischen Regeln.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.51,
+   "t": "2026-12-04T21:14:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich dachte die europäische Karte gilt wie für französisch Versicherte. Ähm, ist das nicht so?",
+   "stt": "hm ich dachte die europäische karte gilt wie für französisch versicherte äh ist das nicht so",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:14:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Europäische Krankenversicherungskarte (EKVK) gewährt Ihnen als Schweizer Versicherte(r) das Recht auf Notfallbehandlungen und notwendige medizinische Versorgung nach französischen Regeln und Tarifen. Das bedeutet: Sie zahlen vor Ort nichts oder nur einen kleinen Betrag, der Ihnen später von der CSS rückerstattet wird. Die Kostenbeteiligung nach Schweizer KVG (Franchise und Selbstbehalt) bleibt jedoch bestehen. Sie müssen also später Ihre Franchise und den Selbstbehalt aus Ihrer Schweiz-Police nachzahlen, falls die Kosten diese im Jahr überschreiten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.06,
+   "t": "2026-12-04T21:14:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das klingt doppelt. Ähm, wird er wie ein Einheimischer behandelt oder nach Schweizer Selbstbehalt?",
+   "stt": "das klingt doppelt äh wird er wie ein einheimischer behandelt oder nach schweizer selbstbehalt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:14:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nach Schweizer Recht gilt für Sie die eigene Police. Die EKVK erleichtert die Abwicklung vor Ort, aber die Kostenbeteiligung richtet sich nach Ihrer Franchise und Ihrem Selbstbehalt in der Schweiz. Sie werden nicht wie ein französisch Versicherter behandelt. Wenn Sie also eine Franchise von CHF 300 haben und CHF 1'500 an Behandlungskosten entstehen, zahlen Sie CHF 300 Franchise plus CHF 150 Selbstbehalt (10 % von CHF 1'200), also insgesamt CHF 450. Die EKVK verhindert nur, dass Sie vor Ort den vollen Betrag bar bezahlen müssen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.92,
+   "t": "2026-12-04T21:14:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und zehn Prozent von zwölfhundert sind hundertzwanzig, nicht hundertfünfzig.",
+   "stt": "äh und zehn prozent von 1200 sind 120 nicht 150",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:15:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht. 10 Prozent von CHF 1'200 sind CHF 120. In meinem Beispiel habe ich fälschlicherweise CHF 150 genannt. Vielen Dank für den Hinweis.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.54,
+   "t": "2026-12-04T21:15:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich prüfe das mit der Karte direkt. Muss er seine eigene dabeihaben?",
+   "stt": "gut ähm ich prüfe das mit der karte direkt muss er seine eigene dabeihaben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:15:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, er muss seine Europäische Krankenversicherungskarte (EKVK) dabeihaben. Zusätzlich empfiehlt es sich, die Versicherungskarte der CSS sowie eine Kopie der Police mitzuführen. Die EKVK allein ersetzt die Schweizer Karte nicht. Ohne diese Dokumente könnte die Abwicklung vor Ort komplizierter werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.91,
+   "t": "2026-12-04T21:15:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ist die europäische nicht auf der Rückseite seiner Schweizer Karte?",
+   "stt": "äh ist die europäische nicht auf der rückseite seiner schweizer karte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:15:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist meistens so. Auf der Rückseite der Schweizer Krankenversicherungskarte befindet sich oft die Europäische Krankenversicherungskarte (EKVK). Es lohnt sich, das vor der Reise kurz zu prüfen, ob beide Seiten vorhanden sind und lesbar sind. So hat er alles auf einem Dokument.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.78,
+   "t": "2026-12-04T21:15:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Äh, soll ich noch eine Kopie der Police einpacken oder reicht die Karte im Notfall?",
+   "stt": "gut äh soll ich noch eine kopie der police einpacken oder reicht die karte im notfall",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:15:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Karte allein reicht für die Abwicklung aus. Eine Kopie der Police ist nicht zwingend vorgeschrieben. Wichtig ist, dass die Karte gültig ist und er sie vor Ort vorweist. Für den Notfall reicht die Karte in Kombination mit einem Ausweis (Pass oder ID). Eine Kopie kann aber zusätzliche Sicherheit geben, falls die Karte verloren geht oder Probleme bei der Lesbarkeit entstehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.87,
+   "t": "2026-12-04T21:15:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, falls er die Karte verliert, wo bekomme ich Ersatz?",
+   "stt": "äh falls er die karte verliert wo bekomme ich ersatz",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:16:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei Verlust der Europäischen Krankenversicherungskarte können Sie einen Ersatz bei Ihrer Krankenversicherung beantragen. Wenden Sie sich dafür an die CSS – entweder telefonisch über die Kundenberatung oder über das Kundenportal myCSS. Sie erhalten dann eine neue Karte. Bis dahin ist es ratsam, eine Kopie der Police mitzuführen, um die Versicherungsdeckung nachweisen zu können.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.84,
+   "t": "2026-12-04T21:16:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich prüfe das vor der Abreise. Merci, au revoir.",
+   "stt": "okay äh ich prüfe das vor der abreise merci au revoir",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:16:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gern geschehen! Ich wünsche Ihnen und Ihrem Sohn eine sichere und gesunde Reise nach Frankreich. Wenn Sie vor der Abreise noch Fragen zur Versicherung oder zu Leistungsabrechnungen haben, melden Sie sich gerne. Auf Wiedersehen!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.64,
+   "t": "2026-12-04T21:16:19+00:00"
+  }
+ ]
+}

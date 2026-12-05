@@ -1,0 +1,234 @@
+{
+ "conv_id": "P309-c07",
+ "persona_id": "P309",
+ "scenario": "Lauter Anruf über Franchisewahl und Rechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:17:35+00:00",
+ "ended": "2026-12-04T21:19:15+00:00",
+ "labels": {
+  "szenario": "Nora fragt nach Franchisewahl und korrigiert wiederholte falsche Selbstbehaltberechnungen.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "empfehlung_verlangt"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Berechnet Selbstbehalt über der Obergrenze, korrigiert und wiederholt denselben Fehler; widerspricht sich zu Prämien."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:17:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich überlege die Franchise zu senken. Welche soll ich nehmen?",
+   "stt": "äh ich überlege die frankreich zu senden welche soll ich nehmen",
+   "pause_before_s": 0.0,
+   "noise": "Werkzeug und Radio",
+   "t": "2026-12-04T21:17:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine höhere Franchise senkt die Prämie, erhöht aber deinen Anteil, wenn du medizinische Leistungen brauchst. Für die Wahl passend sind deine erwarteten Gesundheitskosten im nächsten Jahr, deine Ersparnisse für den Notfall und der konkrete Prämienunterschied bei deiner Versicherung. Ich kann keine Empfehlung geben, aber du kannst die Prämien für verschiedene Franchisen offiziell auf priminfo.admin.ch vergleichen oder dich bei deiner CSS-Agentur beraten lassen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.59,
+   "t": "2026-12-04T21:17:38+00:00",
+   "heard_text": "Eine höhere Franchise senkt die Prämie, erhöht aber deinen Anteil, wenn du",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, aber ich habe etwa achthundert Kosten gehabt. Sagen Sie doch einfach dreihundert?",
+   "stt": "äh aber ich habe etwa acht hundert kasten gehabt sagen sie doch einfach drei hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:44+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Die ordentliche Franchise beträgt CHF 300 pro Jahr. Höhere Stufen sind CHF 500, 1000, 1500, 2000 oder 2500. Welche Franchise passt, hängt von deinen Gesundheitskosten und Ersparnissen ab. Prüfe die Prämienunterschiede auf priminfo.admin.ch oder lass dich von deiner CSS-Agentur beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.51,
+   "t": "2026-12-04T21:17:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, aber was ist mein Risiko bei zweitausendfünfhundert? [Pause 3 s] Pro Jahr?",
+   "stt": "ja äh aber was ist mein risiko bei 2000 500 pro jahr",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:17:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2000 zahlst du die ersten CHF 2000 deiner Gesundheitskosten pro Jahr selbst. Erst danach übernimmt die CSS die Leistungen abzüglich 10 Prozent Selbstbehalt, maximal CHF 700 pro Jahr. Das bedeutet: Wenn du im Jahr CHF 15'000 an medizinischen Kosten hast, zahlst du CHF 2000 Franchise plus CHF 1'300 Selbstbehalt (10 % von CHF 13'000), also CHF 3'300 selbst. Bei CHF 500 Franchise wären es CHF 500 Franchise plus CHF 1'250 Selbstbehalt (10 % von CHF 12'500), also CHF 1'750 selbst. Das höhere Risiko bei CHF 2000 liegt also darin, dass du im Krankheitsfall deutlich mehr selbst bezahlst, dafür sparst du jeden Monat an der Prämie.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.36,
+   "t": "2026-12-04T21:17:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, 2500! Und vorhin sagten Sie maximal 700, nicht 1300?",
+   "stt": "nein äh 2500 und vorhin sagten sie maximal 700 nicht 1300",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war ein Fehler. Der maximale Selbstbehalt pro Jahr beträgt CHF 700 für Erwachsene. Bei CHF 2500 Franchise zahlst du die ersten CHF 2500 selbst. Alles darüber bis zum Jahresende zahlst du 10 Prozent Selbstbehalt, also maximal CHF 700. Bei CHF 15'000 Kosten wären das CHF 2500 Franchise plus CHF 700 Selbstbehalt, also CHF 3'200 selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.34,
+   "t": "2026-12-04T21:18:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, kommen die monatlichen Prämien noch auf diese 3200 drauf?",
+   "stt": "okay äh kommen die monatlichen premieren noch auf diese 3200 drauf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die monatliche Prämie ist eine separate Zahlung für den Versicherungsschutz an sich. Sie wird unabhängig von deiner Franchise und deiner Kostenbeteiligung fällig. Die Franchise und der Selbstbehalt sind Kosten, die du erst dann trägst, wenn du tatsächlich medizinische Leistungen in Anspruch nimmst. Die Prämie zahlst du jeden Monat, egal ob du krank bist oder nicht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.74,
+   "t": "2026-12-04T21:18:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also insgesamt muss ich beides zahlen, ja? Äh, das meinte ich.",
+   "stt": "also insgesamt muss ich beides zahlen ja äh das meinte ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Wenn du eine Franchise von CHF 2500 wählst und im Jahr CHF 15'000 an medizinischen Kosten hast:\n\n1.  **Franchise:** Du zahlst die ersten CHF 2500 selbst.\n2.  **Selbstbehalt:** Von den verbleibenden CHF 12'500 zahlst du 10 Prozent, also CHF 1'250.\n3.  **Versicherung:** Die CSS übernimmt den Rest, also CHF 1'250.\n\nDu musst also insgesamt CHF 3'750 selbst bezahlen (CHF 2'500 + CHF 1'250). Die monatliche Prämie kommt zusätzlich dazu, das ist die Gebühr für den Versicherungsschutz.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.09,
+   "t": "2026-12-04T21:18:26+00:00",
+   "heard_text": "Genau. Wenn du eine Franchise von CHF 2500 wählst und im Jahr CHF 15'000 an",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, schon wieder 1250? Ähm, ich dachte der Selbstbehalt ist bei 700 gedeckelt!",
+   "stt": "nein schon wieder 1250 äh ich dachte der selbst behalten ist bei 700 gedeckelt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:32+00:00",
+   "interrupted_cassie_after_words": 15
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig, der Selbstbehalt ist bei CHF 700 pro Jahr gedeckelt. Bei CHF 2500 Franchise und CHF 15'000 Kosten zahlst du CHF 2500 Franchise plus CHF 700 Selbstbehalt, also CHF 3'200 selbst. Alles darüber bis zum Jahresende wird von der Versicherung übernommen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.58,
+   "t": "2026-12-04T21:18:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich traue der Rechnung jetzt nicht. Wo kann ich das kontrollieren?",
+   "stt": "äh ich traue der rechnung jetzt nicht wo kann ich das kontrollieren",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Prüfe deine Leistungsabrechnung genau: Sie muss den Rechnungsbetrag, die angerechnete Franchise, den Selbstbehalt und den Anteil der CSS ausweisen. Vergleiche diese Zahlen mit deiner Versicherungspolice und den gesetzlichen Regeln (Franchise zuerst, dann 10 % Selbstbehalt bis max. CHF 700 pro Jahr). Wenn du unsicher bist, nutze das Kundenportal myCSS oder kontaktiere die CSS-Kundenberatung direkt per Telefon oder in einer Agentur in deiner Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.41,
+   "t": "2026-12-04T21:18:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das war ein Beispiel, keine echte Rechnung. Äh, kann ich trotzdem mit jemandem sprechen?",
+   "stt": "das war ein beispiel keine echte rechnung äh kann ich trotzdem mit jemandem sprechen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, natürlich. Für eine Prüfung deiner persönlichen Abrechnungen oder eine Beratung zu deiner Situation ist dieser KI-Assistent nicht der richtige Ansprechpartner. Du kannst dich direkt an die Kundenberatung der CSS wenden – per Telefon, E-Mail oder in einer Agentur in deiner Nähe. Dort haben die Mitarbeitenden Zugriff auf deine Daten und können dir verbindlich Auskunft geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.03,
+   "t": "2026-12-04T21:18:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich will nicht, dass Sie jetzt etwas ändern. Ich rufe selber an.",
+   "stt": "gut äh ich will nicht dass sie jetzt etwas ändern ich rufe selber an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "In Ordnung, das ist eine gute Entscheidung. Du hast jederzeit die Möglichkeit, die CSS direkt zu kontaktieren. Nutze dafür das Kundenportal myCSS, die Telefonnummer auf deiner Versicherungspolice oder eine CSS-Agentur in deiner Nähe. Dort helfen dir die Mitarbeitenden gerne bei deinen Fragen zur Franchise, Prämie oder deiner Leistungsabrechnung. Ich bin hier nur als KI-Assistent für allgemeine Informationen da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.48,
+   "t": "2026-12-04T21:18:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wann muss ich denn eine Senkung melden?",
+   "stt": "äh wann muss ich denn eine senkung melden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:19:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Senkung der Franchise kannst du jederzeit vornehmen. Sie gilt jedoch immer erst ab dem 1. Januar des nächsten Kalenderjahres. Deine Mitteilung muss dafür spätestens bis zum 30. November bei deiner Versicherung eingehen. Eine Erhöhung der Franchise ist bis zum 31. Dezember möglich, unabhängig von deinem Gesundheitszustand. Prüfe die genauen Fristen und Bedingungen in deiner Police oder bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.34,
+   "t": "2026-12-04T21:19:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, November. Äh danke, ich prüfe das. Tschüss.",
+   "stt": "okay november äh danke ich prüfe das tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:19:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag, tschüss! Prüfen Sie die Fristen in Ihrer Police oder bei der CSS. Für weitere Fragen stehe ich gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.23,
+   "t": "2026-12-04T21:19:15+00:00"
+  }
+ ]
+}

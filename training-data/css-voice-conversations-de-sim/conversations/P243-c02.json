@@ -1,0 +1,135 @@
+{
+ "conv_id": "P243-c02",
+ "persona_id": "P243",
+ "scenario": "Franchisewechsel zum Jahresende",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:28:01+00:00",
+ "ended": "2026-12-04T20:28:52+00:00",
+ "labels": {
+  "szenario": "Mirela klärt Frist und Vorgehen beim Franchisewechsel und verlangt eine Empfehlung.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [
+   "empfehlung_verlangt"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Sie nimmt zunächst ohne Grundlage an, es sei Dezember; die Empfehlung lehnt sie ab."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:28:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wann muss ich die Franchise für nächstes Jahr ändern?",
+   "stt": "ähm wann muss ich die frankreich für nächstes jahr ändern",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine neue Franchise gilt immer ab dem 1. Januar. Wenn Sie die Franchise senken möchten, muss Ihre Mitteilung bis zum 30. November bei der CSS eingehen. Erhöhen können Sie die Franchise bis zum 31. Dezember. Prüfen Sie die genauen Fristen und Bedingungen in Ihrer Police oder auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.68,
+   "t": "2026-12-04T20:28:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, senken bis Ende November? Meine Tochter sagt Dezember.",
+   "stt": "also äh senken bis ende november meine tochter sagt dezember",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Ihre Tochter sagt, es sei Dezember, dann ist die Frist für eine Senkung der Franchise bereits verpasst. Änderungen gelten immer erst ab dem 1. Januar des neuen Jahres. Für nächstes Jahr bleibt es bei der aktuellen Franchise. Sie können frühestens wieder ab heute bis zum 30. November für das übernächste Jahr eine Senkung beantragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.34,
+   "t": "2026-12-04T20:28:10+00:00",
+   "heard_text": "Wenn Ihre Tochter sagt, es sei Dezember, dann",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, sie meint die Frist ist Dezember, nicht dass jetzt Dezember ist.",
+   "stt": "nein sie meint die frist ist dezember nicht dass jetzt dezember ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:14+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Die Frist zum Senken der Franchise ist der 30. November. Im Dezember ist es für eine Senkung bereits zu spät. Für eine Erhöhung können Sie bis zum 31. Dezember handeln. Möchten Sie wissen, welche Franchise für Sie sinnvoll sein könnte, oder haben Sie eine andere Frage zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.43,
+   "t": "2026-12-04T20:28:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, welche soll ich nehmen? Sagen Sie einfach die beste.",
+   "stt": "ähm welche soll ich nehmen sagen sie einfach die beste",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich darf keine Empfehlung geben, da die \"beste\" Franchise von Ihrer persönlichen Situation abhängt. Eine höhere Franchise senkt die Prämie, erhöht aber Ihren Anteil bei Krankheitskosten. Eine tiefere Franchise kostet mehr pro Monat, aber weniger bei Behandlungskosten. Wichtige Faktoren sind: erwartete Arzt- oder Medikamentenkosten, Ihre Ersparnisse für den Notfall und der konkrete Prämienunterschied bei Ihrer Versicherung.\n\nVergleichen Sie die Prämien und Kostenbeteiligung offiziell auf priminfo.admin.ch oder lassen Sie sich persönlich beraten. So finden Sie die Lösung, die zu Ihnen passt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.05,
+   "t": "2026-12-04T20:28:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Pause 3 s] Und äh, muss ich dafür einen Brief schicken?",
+   "stt": "und äh muss ich dafür einen brief schicken",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, in der Regel reicht eine Mitteilung per E-Mail, über das Kundenportal myCSS oder telefonisch aus. Prüfen Sie jedoch die genauen Modalitäten in Ihrer Police oder auf der Website der CSS, da das je nach Versicherer leicht variieren kann. Für eine persönliche Beratung erreichen Sie die CSS-Kundenberatung auch direkt unter der Nummer auf Ihrer Versicherungskarte.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.45,
+   "t": "2026-12-04T20:28:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich schaue im myCSS. Merci.",
+   "stt": "gut äh ich schaue im my css merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sehr gut, das ist der richtige Weg. Im Kundenportal myCSS finden Sie Ihre aktuelle Franchise, den bereits verbrauchten Anteil und können Änderungen prüfen und einreichen. Wenn Sie sich unsicher sind, können Sie die CSS-Kundenberatung jederzeit anrufen. Alles Gute für Ihre Entscheidung!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.06,
+   "t": "2026-12-04T20:28:45+00:00"
+  }
+ ]
+}

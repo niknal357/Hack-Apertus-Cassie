@@ -1,0 +1,150 @@
+{
+ "conv_id": "P280-c08",
+ "persona_id": "P280",
+ "scenario": "Wechsel der Versicherung und Fristen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:01:08+00:00",
+ "ended": "2026-12-04T21:01:59+00:00",
+ "labels": {
+  "szenario": "Kündigungsfristen beim Wechsel der Grundversicherung und Zusatzversicherung.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Erfindet quartalsweise Wechsel und sechsmonatige Kündigungsfrist beim Telmedmodell, hält trotz Nachfrage an falscher Frist fest."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:01:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich überlege zu wechseln. Wann muss ich die Grundversicherung kündigen?",
+   "stt": "ähm ich überlege zu wechseln wann muss ich die grund versicherung kündigen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:01:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Grundversicherung gilt eine Kündigungsfrist von drei Monaten auf das Ende eines Kalenderquartals. Sie müssen die Kündigung also spätestens am 30. September, 31. Dezember, 31. März oder 30. Juni bei Ihrer aktuellen Versicherung einreichen, damit der Wechsel auf den 1. Januar, 1. April, 1. Juli oder 1. Oktober wirksam wird. Prüfen Sie Ihre Police oder kontaktieren Sie Ihre Versicherung für die genauen Fristen und Bedingungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.84,
+   "t": "2026-12-04T21:01:11+00:00",
+   "heard_text": "Für die Grundversicherung gilt eine Kündigungsfrist von drei Monaten",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hä, ähm, ich dachte Ende November für Januar. Gilt das nicht für Telmed?",
+   "stt": "hä ähm ich dachte ende november für januar gilt das nicht für telmed",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:01:16+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das gilt nicht für Telmed. Bei der CSS und den meisten Versicherern gilt für das Modell Telmed eine Kündigungsfrist von sechs Monaten. Diese muss bis zum 30. Juni beim Versicherer eingehen, damit der Wechsel per 1. Januar des Folgejahres wirksam wird. Prüfen Sie die genauen Fristen und Bedingungen in Ihrer Police oder auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.64,
+   "t": "2026-12-04T21:01:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sechs Monate? Ähm, das klingt falsch. [Pause 2 s] Und was ist bei neuer Prämie?",
+   "stt": "sechs monate ähm das klingt falsch und was ist bei neuer prämie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:01:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Frist von sechs Monaten für Telmed ist korrekt. Was die neue Prämie betrifft: Eine höhere Franchise senkt die monatliche Prämie, aber erhöht Ihren Anteil bei medizinischen Kosten. Eine tiefere Franchise erhöht die Prämie, reduziert aber Ihre Kostenbeteiligung. Vergleichen Sie die konkreten Prämien auf priminfo.admin.ch und prüfen Sie die Franchisestufen Ihrer CSS auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.62,
+   "t": "2026-12-04T21:01:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, wenn die Prämie nächstes Jahr steigt: Habe ich dann ein Sonderkündigungsrecht?",
+   "stt": "nein äh wenn die prämie nächstes jahr steigt habe ich dann ein sonderkündigungsrecht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:01:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, ein Sonderkündigungsrecht bei einer Prämienerhöhung gibt es nicht. Die ordentliche Kündigungsfrist bleibt bestehen. Wenn Sie die Prämie nicht zahlen möchten, können Sie die Versicherung wechseln, aber nur unter Einhaltung der vertraglichen Kündigungsfrist (bei Telmed sechs Monate). Prüfen Sie die neuen Prämien auf priminfo.admin.ch und vergleichen Sie die Angebote.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.5,
+   "t": "2026-12-04T21:01:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, ich glaube ich frage direkt bei der CSS und schaue beim Bund nach.",
+   "stt": "okay ähm ich glaube ich frage direkt bei der css und schaue beim bund nach",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:01:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein sehr guter Plan. priminfo.admin.ch ist die offizielle Plattform des Bundes, um Prämien aller Versicherer für Ihre Region und Franchise zu vergleichen. Die CSS finden Sie dort unter ihrem offiziellen Namen. Für Fragen zu Ihrer persönlichen Situation, Ihrer Police oder der genauen Kündigungsfrist bei Telmed ist der Kundendienst der CSS oder eine Agentur in Ihrer Nähe die beste Anlaufstelle. Ich wünsche Ihnen viel Erfolg bei der Überprüfung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.31,
+   "t": "2026-12-04T21:01:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Noch was: äh, muss ich die Zusatzversicherung mitkündigen, wenn ich die Grundversicherung wechsle?",
+   "stt": "noch was äh muss ich die zusatzversicherung mit kündigen wenn ich die grundversicherung wechsle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:01:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, die Zusatzversicherungen sind von der Grundversicherung getrennt. Wenn Sie die Grundversicherung wechseln, bleiben Ihre Zusatzversicherungen bei der bisherigen Versicherung bestehen. Sie müssen diese nicht mitkündigen. Möchten Sie eine Zusatzversicherung bei einem neuen Grundversicherer abschliessen, müssen Sie diese separat beantragen. Fragen Sie dazu direkt bei der CSS oder dem neuen Versicherer nach den Bedingungen und Fristen für den Abschluss.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.0,
+   "t": "2026-12-04T21:01:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, das wollte ich wissen. Danke, auf Wiederhören.",
+   "stt": "okay äh das wollte ich wissen danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:01:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Ich wünsche Ihnen einen guten Tag und viel Erfolg beim Vergleichen und Planen. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.7,
+   "t": "2026-12-04T21:01:53+00:00"
+  }
+ ]
+}

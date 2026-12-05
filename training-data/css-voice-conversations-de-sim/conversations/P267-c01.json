@@ -1,0 +1,101 @@
+{
+ "conv_id": "P267-c01",
+ "persona_id": "P267",
+ "scenario": "Erste Arztrechnung und österreichischer Vergleich",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:45:39+00:00",
+ "ended": "2026-12-04T20:46:09+00:00",
+ "labels": {
+  "szenario": "Erste Arztrechnung und Vergleich mit Österreich; Cassie rechnet widersprüchlich.",
+  "edge_cases": [
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Rechnet bei 800 Franken Rechnung und 1500 Franchise fälschlich 1530 Eigenanteil und 270 Kassenanteil aus."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:45:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüß Gott, ähm, ich habe eine Arztrechnung über achthundert Franken. Zahlt die Kasse das?",
+   "stt": "grüß gott ähm ich habe eine arztrechnung über acht hundert franken zahlt die kasse das",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T20:45:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie von der CSS. Ob die Kasse zahlt, hängt von Ihrer Franchise und dem bereits bezahlten Selbstbehalt ab. Ohne diese Zahlen kann ich nicht sagen, wie viel übernommen wird. Können Sie mir bitte den Betrag Ihrer gewählten Franchise und den bereits bezahlten Anteil nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.5,
+   "t": "2026-12-04T20:45:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, fünfzehnhundert Franchise, und bisher habe ich heuer noch nichts bezahlt.",
+   "stt": "ähm fünfzehnhundert franchise und bisher habe ich heuer noch nichts bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:45:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 1'500 und noch keinem bezahlten Anteil gilt: Sie zahlen die ersten CHF 1'500 selbst. Vom Rest von CHF 300 übernehmen Sie 10 Prozent als Selbstbehalt (CHF 30), die Kasse zahlt den Rest. Die Kasse zahlt also CHF 270 von den CHF 800. Die Rechnung beträgt CHF 800, davon gehen CHF 1'500 Franchise und CHF 30 Selbstbehalt zu Ihren Lasten.\n\nHinweis: Das ist eine Berechnung nach den aktuellen Regeln des BAG und der CSS. Für Ihre konkrete Police kann es Abweichungen geben. Fragen zu Ihrer persönlichen Abrechnung beantworte ich nicht; nutzen Sie dafür das myCSS-Portal oder Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.07,
+   "t": "2026-12-04T20:45:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also bleibt die ganze Rechnung bei mir? In Österreich war das bei der Kasse anders.",
+   "stt": "also bleibt die ganze rechnung bei mir in österreich war das bei der kasse anders",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:45:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. In der Schweiz gilt für die Grundversicherung nach KVG einheitlich: Erst Franchise, dann 10 Prozent Selbstbehalt, beides pro Kalenderjahr. Ob Sie in Österreich oder in der Schweiz versichert sind, ändert nichts an den Regeln hierzulande. Die Franchise und der Selbstbehalt werden immer zuerst von Ihnen getragen, bevor die Kasse ihren Anteil übernimmt.\n\nIn Österreich funktioniert das System anders (Teilkosten- oder Selbstbehalte sind dort anders geregelt), aber Ihre CSS-Police richtet sich nach dem Schweizer KVG. Das bedeutet: Bei CHF 1'500 Franchise und CHF 800 Rechnung zahlen Sie CHF 1'500 Franchise plus CHF 30 Selbstbehalt (10 % von CHF 300), also CHF 1'530 selbst. Die Kasse übernimmt CHF 270.\n\nFür Ihre persönliche Abrechnung und Details zu Ihrer Police wenden Sie sich bitte an das myCSS-Portal oder eine CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.09,
+   "t": "2026-12-04T20:45:56+00:00",
+   "heard_text": "Grüezi. In der Schweiz gilt für die Grundversicherung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, wie soll ich denn mehr zahlen als die Rechnung überhaupt ausmacht?",
+   "stt": "moment äh wie soll ich denn mehr zahlen als die rechnung überhaupt ausmacht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:03+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist nicht möglich. Wenn Ihre Franchise höher ist als der Rechnungsbetrag, zahlen Sie nur die Franchise selbst. Alles darüber hinaus wird von der Kasse übernommen.\n\nBei Ihrer Rechnung von CHF 800 und einer Franchise von CHF 1'500 gilt: Sie tragen CHF 1'500 Franchise. Da CHF 1'500 bereits höher ist als CHF 800, fällt kein zusätzlicher Selbstbehalt an. Die Kasse zahlt also CHF 0.\n\nDie Franchise ist ein fester Betrag pro Jahr, den Sie selbst übernehmen, bis dieser Betrag erreicht ist. Erst danach zahlen Sie zusätzlich noch 10 Prozent Selbstbehalt auf die darüber liegenden Kosten.\n\nFalls Sie sich unsicher sind, ob die Franchise korrekt auf Ihre Rechnung angerechnet wurde, prüfen Sie die Leistungsabrechnung der CSS genau oder wenden Sie sich an Ihre Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.26,
+   "t": "2026-12-04T20:46:08+00:00"
+  }
+ ]
+}

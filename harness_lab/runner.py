@@ -26,7 +26,6 @@ from .stt_sim import SttProfile, simulate
 
 VAD_MIN_WORDS = 2  # contract clarification 8: real speech = 2+ words or >= 700 ms
 VAD_MIN_MS = 700
-VAD_DETECT_MS = 250  # frontend needs this long to detect speech
 
 
 def load_factory(spec: str):

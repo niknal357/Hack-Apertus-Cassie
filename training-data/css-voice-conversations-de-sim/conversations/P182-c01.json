@@ -1,0 +1,103 @@
+{
+ "conv_id": "P182-c01",
+ "persona_id": "P182",
+ "scenario": "Police suchen und Franchise finden",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:56:08+00:00",
+ "ended": "2026-12-04T19:56:44+00:00",
+ "labels": {
+  "szenario": "Dawit sucht seine Franchise auf der Police und verwechselt Jahres- und Monatsbetrag.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Beantwortet die einfache Frage, was eine Police ist, nicht direkt; deutet den erkannten Betrag zweideutig."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:56:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh hallo, ich habe Brief, wo finde ich die Franchise?",
+   "stt": "äh hallo ich habe brief wo finde ich die frankreich",
+   "pause_before_s": 2.0,
+   "noise": "Verkehr",
+   "t": "2026-12-04T19:56:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Franchise ist kein Brief, sondern ein Betrag, den du pro Jahr selbst für deine Arztkosten bezahlst. Die Höhe deiner Franchise steht in deiner Versicherungspolice oder im Kundenportal myCSS. Falls du einen Brief von deiner Versicherung erhalten hast, lies ihn genau durch; dort steht meist der Betrag. Für offizielle Infos siehe priminfo.admin.ch oder kontaktiere deine CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.74,
+   "t": "2026-12-04T19:56:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm Police, das ist Papier? [Pause 3 s] Ich habe viele Papier.",
+   "stt": "äh polizei das ist papier ich habe viele papier",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin ein Sprachassistent für die Krankenversicherung und habe keinen Zugriff auf deine persönlichen Unterlagen. Ich kann dir nicht sagen, was auf deinem Papier steht. Lies den Brief genau durch oder kontaktiere deine CSS-Agentur oder das Kundenportal myCSS für Fragen zu deiner Police. Ich helfe gerne bei allgemeinen Fragen zu Franchise, Selbstbehalt und Prämien.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.19,
+   "t": "2026-12-04T19:56:21+00:00",
+   "heard_text": "Grüezi. Ich bin ein Sprachassistent für die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hier steht zweitausendfünfhundert. Äh das ist für Monat?",
+   "stt": "hier steht 2000 500 äh das ist für monat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:21+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. 2000 oder 500 Franken sind keine Monatsbeträge für eine Franchise. Die Franchise ist ein Jahresbetrag für die Grundversicherung. Sie beträgt meist CHF 300 (oder eine höhere Wahlfranchise bis CHF 2500). Ein Monatsbetrag von CHF 2000 wäre sehr hoch. Lies bitte den Brief nochmals genau durch oder kontaktiere deine CSS-Agentur für Klarheit zu deiner Police.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.23,
+   "t": "2026-12-04T19:56:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah Jahr, danke. Ich frage im Kurs nochmal.",
+   "stt": "ah jahr danke ich frage im kurs nochmal",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Das ist ein Jahresbetrag. Im Kurs kannst du nochmals fragen. Falls du später konkrete Fragen zu einer Rechnung oder deiner Police hast, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.02,
+   "t": "2026-12-04T19:56:44+00:00"
+  }
+ ]
+}

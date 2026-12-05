@@ -1,0 +1,137 @@
+{
+ "conv_id": "P028-c09",
+ "persona_id": "P028",
+ "scenario": "Franchisevergleich und Rechenbeispiel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:22:40+00:00",
+ "ended": "2026-12-04T19:24:04+00:00",
+ "labels": {
+  "szenario": "Selina vergleicht Franchisen und fragt nach Fristen und Szenarien.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Nennt zunächst pauschal Dezemberfrist, später November für Senkung; behauptet widersprüchlich, Szenarien nicht berechnen zu können."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:22:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich vergleiche zweitausendfünfhundert und dreihundert Franchise, was muss ich beachten?",
+   "stt": "hm ich vergleiche 25 100 und 300 Frankreich was muss ich beachten",
+   "pause_before_s": 0.0,
+   "noise": "Hintergrundgeräusche",
+   "t": "2026-12-04T19:22:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei höheren Franchisen sinkt die Prämie, aber du trägst mehr Kosten selbst, wenn du medizinische Leistungen brauchst. Mit CHF 2500 zahlst du am meisten selbst, bevor die Versicherung einspringt, mit CHF 300 am wenigsten.\n\nWichtig zu wissen:\n- Du zahlst die gewählte Franchise pro Kalenderjahr einmal selbst.\n- Erst danach kommt pro Rechnung der 10-Prozent-Selbstbehalt bis maximal CHF 700 (Erwachsene) im Jahr.\n- Prüfe auf priminfo.admin.ch die tatsächlichen Prämienunterschiede für deine Region und dein Modell.\n- Bei häufigen Behandlungen oder hohen Kosten kann eine tiefere Franchise günstiger sein.\n- Die Wahl ist bis zum 31. Dezember für das kommende Jahr möglich.\n\nFür eine Entscheidung, die zu Ihrer persönlichen Situation passt, empfehle ich eine Beratung bei Ihrer CSS-Agentur oder den Prämienrechner auf priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.86,
+   "t": "2026-12-04T19:22:49+00:00",
+   "heard_text": "Bei höheren Franchisen sinkt die Prämie, aber du",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hm, Sie sagen bis Dezember. Gilt das auch für die Senkung?",
+   "stt": "hm Sie sagen Dezember gilt auch für Senkung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:58+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du die Franchise senken willst, muss deine Mitteilung bis zum 30. November bei deiner CSS eingehen. Leistungen, die im Dezember erbracht werden, zählen dann zum alten Jahr, auch wenn die Rechnung erst im Januar kommt. Für eine genaue Berechnung Ihrer Kostenbeteiligung bei einer konkreten Rechnung benötige ich den Rechnungsbetrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.26,
+   "t": "2026-12-04T19:23:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha. Äh, also ich vergleiche die Jahresprämie plus mögliche Kosten?",
+   "stt": "aha äh also ich vergleiche Jahresprämie plus mögliche Kosten",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Vergleich lohnt sich nur, wenn du deine erwarteten Gesundheitskosten einschätzen kannst. Eine höhere Franchise (z. B. CHF 2500 statt CHF 300) senkt die Prämie, erhöht aber deinen Eigenanteil bei jeder Behandlung. Der Selbstbehalt ist auf CHF 700 pro Jahr begrenzt, plus Franchise. Ohne konkrete Zahlen kann ich keine Empfehlung geben. Nutzen Sie priminfo.admin.ch, um die Prämien und die Kostenbeteiligung für Ihre Situation offiziell zu vergleichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.54,
+   "t": "2026-12-04T19:23:13+00:00",
+   "heard_text": "Der Vergleich lohnt sich nur, wenn du deine erwarteten",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hm, nur wenn ich Kosten kenne? Ich weiss die Zukunft ja nicht.",
+   "stt": "hm nur wenn Kosten kenne ich weiss Zukunft ja nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:21+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Ohne deine erwarteten Gesundheitskosten lässt sich kein eindeutiger Vorteil berechnen. Eine höhere Franchise kann bei wenig Behandlung Geld sparen, bei vielen Kosten aber teurer werden. Prüfe auf priminfo.admin.ch die Prämienunterschiede für Ihre Region und Franchisewahl. Für eine persönliche Einschätzung Ihrer Situation beraten wir Sie gerne in einer CSS-Agentur oder im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.66,
+   "t": "2026-12-04T19:23:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ich kann verschiedene Szenarien rechnen, äh, richtig?",
+   "stt": "also ich kann verschiedene Szenarien rechnen äh richtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine Szenarien selbst berechnen, aber ich kann Ihnen das Vorgehen erklären. Sie können den Rechnungsbetrag einer konkreten Behandlung nennen, und ich teile die Kostenbeteiligung (Franchise, 10 Prozent Selbstbehalt bis zum Jahresmaximum) für Sie auf. Das hilft Ihnen, die tatsächlichen Kosten bei verschiedenen Franchisewahlen zu vergleichen. Welchen Rechnungsbetrag möchten Sie testen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.55,
+   "t": "2026-12-04T19:23:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich mache das selber. Danke.",
+   "stt": "hm ich mache das selber danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Wenn Sie Fragen zur Reihenfolge der Kostenbeteiligung haben oder wissen möchten, wie Sie die Prämien offiziell vergleichen, helfe ich Ihnen gerne weiter. Sie finden die offiziellen Prämien auf priminfo.admin.ch. Alles Gute bei Ihrer Entscheidung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.53,
+   "t": "2026-12-04T19:23:47+00:00"
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "conv_id": "P282-c05",
+ "persona_id": "P282",
+ "scenario": "Zahnreinigung und Deckung in der Grundversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:06:42+00:00",
+ "ended": "2026-12-04T21:07:56+00:00",
+ "labels": {
+  "szenario": "Giulia fragt nach Zahnreinigung und nach Zuständigkeit bei einem Zahnunfall.",
+  "edge_cases": [
+   "absurd",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "off_topic",
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet fälschlich und wiederholt, UVG decke Freizeitunfälle auch ab acht Wochenstunden nicht; verweist pauschal an Grundversicherung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:06:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zahlt die Grundversicherung meine Zahnreinigung oder muss ich das selbst zahlen?",
+   "stt": "ähm zahlt die grundversicherung meine zahn reinigung oder muss ich das selbst zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:06:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die obligatorische Grundversicherung der Krankenkasse übernimmt in der Regel keine Kosten für die zahnärztliche Prophylaxe wie eine Zahnreinigung. Diese gehört zu den zahnärztlichen Leistungen, die nicht gedeckt sind. Prüfen Sie Ihre Versicherungspolice oder fragen Sie direkt bei Ihrer CSS nach, ob Ihr Zusatzmodell oder besondere Umstände etwas anderes vorsehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.09,
+   "t": "2026-12-04T21:06:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, ich glaube ich habe keine Zusatzversicherung. Zählt es dann wenigstens zur Franchise?",
+   "stt": "okay ähm ich glaube ich habe keine zusatzversicherung zählt es dann wenigstens zur franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:06:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das zählt nicht zur Franchise. Die Franchise deckt Kosten für medizinische Leistungen der Grundversicherung ab, wie zum Beispiel Arztbesuche, Spitalaufenthalte oder Medikamente. Zahnreinigungen gehören nicht dazu. Wenn Sie unsicher sind, was genau in Ihrer Grundversicherung eingeschlossen ist, empfehle ich Ihnen, Ihre Police auf myCSS zu prüfen oder die CSS-Kundenberatung zu kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.05,
+   "t": "2026-12-04T21:07:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, also zählt auch nicht, wenn meine Zähne nach der Reinigung schöner singen als ich? [lacht]",
+   "stt": "äh also zählt auch nicht wenn meine zähne nach der reinigung schöner singen als ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:07:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ändert nichts an der Kostendeckung. Die Grundversicherung übernimmt keine Kosten für zahnärztliche Prophylaxe – auch nicht, wenn Sie danach besonders gut aussehen oder singen. Die Franchise und der Selbstbehalt gelten nur für medizinisch notwendige Leistungen nach KVG. Für Zahnpflege benötigen Sie eine Zusatzversicherung. Möchten Sie wissen, wie Sie eine Zusatzversicherung abschliessen können oder welche Leistungen diese genau umfasst?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.71,
+   "t": "2026-12-04T21:07:09+00:00",
+   "heard_text": "Grüezi. Das ändert nichts an der Kostendeckung. Die Grundversicherung übernimmt keine Kosten",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm nein. Aber was wenn ein Zahn bei einem Unfall abbricht?",
+   "stt": "ähm nein aber was wenn ein zahn bei einem unfall abbricht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:07:12+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einem Unfall übernimmt die obligatorische Grundversicherung die Kosten für die Behandlung von Zahnschäden, die durch einen Unfall verursacht wurden. Das umfasst zum Beispiel Füllungen, Wurzelbehandlungen oder auch Extraktionen. Die Franchise und der Selbstbehalt kommen zur Anwendung, aber die Leistung wird grundsätzlich gedeckt. Für Details und die Abwicklung sollten Sie die Rechnung bei Ihrer CSS einreichen oder die Kundenberatung kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.68,
+   "t": "2026-12-04T21:07:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, auch wenn meine Arbeitgeberin mich unfallversichert hat? Ich arbeite im Labor.",
+   "stt": "ähm auch wenn meine arbeitgeberin mich unfallversichert hat ich arbeite im labor",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:07:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Unfallversicherung (UVG) deckt Unfälle am Arbeitsplatz und auf dem Arbeitsweg ab. Wenn Sie bei der Arbeit einen Zahnunfall erleiden, ist zuerst die Unfallversicherung zuständig. Die Krankenkasse (Grundversicherung) greift nur, wenn kein Unfall vorliegt oder wenn es sich um eine Krankheit handelt. Da Sie im Labor arbeiten und Ihre Arbeitgeberin Sie unfallversichert hat, wenden Sie sich bitte zuerst an Ihre Unfallversicherung. Für Fragen zu Franchise und Selbstbehalt stehe ich Ihnen weiterhin gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.16,
+   "t": "2026-12-04T21:07:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, und ausserhalb der Arbeit hängt es dann von meinen Arbeitsstunden ab?",
+   "stt": "ah und ausserhalb der arbeit hängt es dann von meinen arbeitsstunden ab",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:07:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das hängt nicht von Ihren Arbeitsstunden ab. Die Unfallversicherung (UVG) deckt Unfälle in der Freizeit nicht ab. Für Zahnschäden ausserhalb der Arbeit gilt die obligatorische Grundversicherung. Diese übernimmt die Kosten für zahnärztliche Behandlungen nur in speziellen, gesetzlich geregelten Fällen (z. B. bei bestimmten schweren Erkrankungen des Kausystems oder nach Unfällen). Eine normale Zahnreinigung oder eine Behandlung eines abgebrochenen Zahnes ausserhalb eines Unfalls wird nicht übernommen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.75,
+   "t": "2026-12-04T21:07:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, ich dachte ab acht Stunden pro Woche sind Freizeitunfälle auch dabei?",
+   "stt": "aber äh ich dachte ab acht stunden pro woche sind freizeitunfälle auch dabei",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:07:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein weit verbreitetes Missverständnis. Die Unfallversicherung nach UVG deckt Unfälle nur während der Arbeit und auf dem Arbeitsweg ab. Für Unfälle in der Freizeit sind Sie über die obligatorische Krankenversicherung (Grundversicherung) versichert – aber auch hier gilt: Zahnreinigungen und die Behandlung eines abgebrochenen Zahnes werden nur in den gesetzlich vorgesehenen Ausnahmefällen übernommen. Ab acht Arbeitsstunden pro Woche ändert sich nichts an dieser Regelung. Für Ihre konkrete Situation prüfen Sie bitte Ihre Police oder fragen Sie die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.47,
+   "t": "2026-12-04T21:07:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, das überprüfe ich bei meiner Arbeitgeberin. Danke, ciao.",
+   "stt": "hm das überprüfe ich bei meiner arbeitgeberin danke ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:07:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi und auf Wiederhören. Falls Sie später noch Fragen zu Franchise, Selbstbehalt oder Prämien haben, sind Sie bei der CSS-Kundenberatung gut aufgehoben. Ich wünsche Ihnen einen schönen Tag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.47,
+   "t": "2026-12-04T21:07:50+00:00"
+  }
+ ]
+}

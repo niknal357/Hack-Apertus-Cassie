@@ -1,0 +1,218 @@
+{
+ "conv_id": "P128-c01",
+ "persona_id": "P128",
+ "scenario": "Kosten Schwangerschaftsabbruch",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:47:26+00:00",
+ "ended": "2026-12-04T19:51:37+00:00",
+ "labels": {
+  "szenario": "Fragen zu Kosten eines frühen Schwangerschaftsabbruchs und beispielhafter Abrechnung.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stille",
+   "unterbrechung",
+   "pause",
+   "stt_zahlenfehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Rechnet zunächst korrekt, vertauscht danach den Versicherungsanteil und die Kostenbeteiligung vollständig."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:47:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin schwanger und überlege einen Abbruch. Was zahle ich selber?",
+   "stt": "ähm ich bin schwanger und überlege einen abbruch was zahle ich selber",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einem Schwangerschaftsabbruch gelten besondere Regeln: Für die Leistungen bei Mutterschaft zahlst du keine Franchise und keinen Selbstbehalt (Art. 64 Abs. 7 KVG). Das gilt ab der 13. Schwangerschaftswoche bis 8 Wochen nach der Geburt für alle medizinisch notwendigen Leistungen. Vor der 13. Woche werden Krankheiten oder Komplikationen normal mit Franchise und Selbstbehalt abgerechnet. Für eine genaue Berechnung deiner Kostenbeteiligung benötige ich das Behandlungsdatum und deine Franchise. Möchtest du wissen, wie die Kostenbeteiligung allgemein funktioniert, oder hast du eine konkrete Rechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.61,
+   "t": "2026-12-04T19:47:31+00:00",
+   "heard_text": "Grüezi. Bei einem Schwangerschaftsabbruch gelten besondere Regeln: Für die Leistungen bei",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin in Woche neun. [Pause 3 s] Was gilt für einen Abbruch dann?",
+   "stt": "ähm ich bin in woche neun was gilt für einen abbruch dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:49+00:00",
+   "interrupted_cassie_after_words": 11
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ab der 13. Schwangerschaftswoche bist du für die medizinischen Leistungen von der Kostenbeteiligung befreit: Du zahlst keine Franchise und keinen Selbstbehalt. Vor der 13. Woche gelten die normalen Regeln. Für eine genaue Berechnung Ihrer individuellen Situation und um die Franchise Ihres Vertrags zu erfahren, wenden Sie sich bitte an Ihre CSS-Versicherung oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.75,
+   "t": "2026-12-04T19:47:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, also zahle ich die Franchise auf den Abbruch? Non capisco.",
+   "stt": "ähm also zahle ich die frankreich auf den abbruch nun kapisko",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist richtig. Ab der 13. Schwangerschaftswoche zahlst du für die Leistungen bei einem Abbruch keine Franchise und keinen Selbstbehalt. Bis zur 12. Woche gelten die normalen Regeln deines Vertrags. Da du in der neunten Woche bist, würdest du aktuell noch die Franchise und den Selbstbehalt deiner gewählten Franchise tragen müssen. Da dies eine sensible und individuelle Situation ist, empfehle ich Ihnen dringend, sich direkt bei Ihrer CSS-Versicherung oder im Kundenportal myCSS zu erkundigen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.04,
+   "t": "2026-12-04T19:48:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu den Kosten oder zur Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.8,
+   "t": "2026-12-04T19:48:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. Ähm, kann ich vorher erfahren wie viel das insgesamt kostet?",
+   "stt": "ja ähm kann ich vorher erfahren wie viel das insgesamt kostet",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann keine konkrete Summe berechnen, da ich keine persönlichen Versicherungsdaten habe und die Rechnung noch nicht vorliegt. Zudem hängt der Betrag von Ihrer gewählten Franchise und dem genauen Rechnungsbetrag ab.\n\nIch kann Ihnen jedoch erklären, wie es funktioniert: Zuerst bezahlst du deine Franchise pro Jahr. Erst danach kommt der Selbstbehalt von 10 Prozent auf den Restbetrag, bis maximal CHF 700 pro Jahr erreicht sind.\n\nUm eine ungefähre Vorstellung zu bekommen, prüfen Sie Ihre aktuelle Franchise in der Police oder im Kundenportal myCSS. Für eine genaue Berechnung einer konkreten Rechnung nutzen Sie bitte das offizielle Tool auf priminfo.admin.ch oder fragen Sie direkt bei Ihrer CSS-Versicherung nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.11,
+   "t": "2026-12-04T19:48:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zweitausendfünfhundert Franchise, aber noch keine Rechnung bezahlt dieses Jahr.",
+   "stt": "ähm 2000 500 frankreich aber noch keine rechnung bezahlt dieses jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer gewählten Franchise von CHF 2000 hast du im laufenden Jahr bereits CHF 2000 an Kostenbeteiligung zu tragen, bevor die Versicherung einsetzt.\n\nDa du noch nichts bezahlt hast, gilt: Alles, was du für medizinische Leistungen dieses Jahr bezahlst, wird von der Franchise abgezogen – bis diese CHF 2000 erreicht sind. Erst danach zahlst du 10 Prozent Selbstbehalt auf den Restbetrag, maximal CHF 700 pro Jahr.\n\nDa du noch keine Rechnung bezahlt hast, bist du noch ganz am Anfang. Sobald du eine Rechnung hast, wird der Betrag zuerst von deiner Franchise abgezogen. Für eine genaue Aufteilung einer konkreten Rechnung brauche ich den Rechnungsbetrag und das Behandlungsdatum.\n\nHast du bereits eine Rechnung oder möchtest du wissen, wie sich ein bestimmter Betrag (z.B. CHF X) verteilt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.09,
+   "t": "2026-12-04T19:49:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, zweitausendfünfhundert! Können Sie mir ein Beispiel mit dreitausend rechnen?",
+   "stt": "nein ähm 2500 können sie mir ein beispiel mit 3000 rechnen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann keine Berechnung starten, da ich den Rechnungsbetrag nicht kenne. Bitte nenne mir den genauen Betrag der Rechnung in Franken (z.B. CHF 3000).\n\nSobald du den Betrag angibst, kann ich dir mit dem Tool zeigen, wie sich Franchise, Selbstbehalt und dein Anteil verteilen. Ohne diesen Betrag kann ich keine Zahlen nennen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.01,
+   "t": "2026-12-04T19:49:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, dreitausend Franken als Beispiel. Keine echte Rechnung.",
+   "stt": "ähm 3000 franken als beispiel keine echte rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Beispielrechnung von CHF 3000 und einer gewählten Franchise von CHF 2500 gilt:\n\n1. Du bezahlst zuerst deine Franchise von CHF 2500 selbst.\n2. Der Restbetrag beträgt CHF 500 (3000 – 2500).\n3. Davon zahlst du 10 Prozent Selbstbehalt: CHF 50.\n\nDein Anteil an dieser Beispielrechnung beträgt also CHF 2550 (Franchise CHF 2500 + Selbstbehalt CHF 50).\n\nHinweis: Dies ist ein reines Beispiel. Dein tatsächlicher Betrag hängt von deiner Police, dem Behandlungsdatum und dem genauen Rechnungsbetrag ab. Für deine persönliche Situation wende dich bitte an die CSS oder nutze priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.39,
+   "t": "2026-12-04T19:50:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also 2550 im Beispiel. Ähm, bezahlt die Kasse den Rest dann direkt?",
+   "stt": "also 2550 im beispiel ähm bezahlt die kasse den rest dann direkt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, genau. In diesem Beispiel übernimmt die CSS den Restbetrag nach Abzug von Franchise und Selbstbehalt.\n\nVon den CHF 3000 zahlst du CHF 2550 selbst (Franchise CHF 2500 + Selbstbehalt CHF 50). Die CSS erstattet dir nichts für diesen Betrag, da es sich um deine Kostenbeteiligung handelt.\n\nHinweis: Dies gilt nur für die Grundversicherung und nur, wenn die Franchise noch nicht erreicht war. Falls du Fragen zu deiner persönlichen Police hast, kontaktiere bitte deine CSS-Versicherung oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.0,
+   "t": "2026-12-04T19:50:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, die 450 gehen also ans Spital oder an mich, je nach Rechnungssystem?",
+   "stt": "ähm die 450 gehen also ans spital oder an mich je nach rechnungssystem",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die CHF 450 aus meinem Beispiel gehen nicht an das Spital, sondern an dich als Versicherte oder Versicherter.\n\nDie CHF 450 sind deine Kostenbeteiligung (Franchise CHF 2500 war bereits erreicht, also CHF 0 Franchise, plus CHF 50 Selbstbehalt). Das Spital erhält die vollen CHF 3000 von der CSS, abzüglich deiner Kostenbeteiligung.\n\nDeine Kostenbeteiligung (Franchise und Selbstbehalt) zahlst du selbst, direkt an das Spital oder an deine Versicherung, je nach Rechnungssystem (Tiers garant oder Tiers payant).\n\nFür deine konkrete Situation und deine Police wende dich bitte an die CSS oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.04,
+   "t": "2026-12-04T19:50:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, scusi, ich verstehe nicht. Die vierhundertfünfzig bezahlt die Versicherung?",
+   "stt": "ähm schuss sie ich verstehe nicht die 450 bezahlt die versicherung",
+   "pause_before_s": 0.0,
+   "noise": "Verkehr im Hintergrund",
+   "t": "2026-12-04T19:51:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das ist ein Missverständnis. Die CSS bezahlt die CHF 450 nicht.\n\nIn meinem Beispiel zahlst du die CHF 450 selbst. Die CSS übernimmt den Rest der Rechnung (CHF 2550).\n\nDeine Kostenbeteiligung (Franchise und Selbstbehalt) musst du immer selbst tragen, egal ob Tiers garant oder Tiers payant.\n\nDie CSS bezahlt nur den Anteil, der nach Abzug von Franchise und Selbstbehalt verbleibt.\n\nWenn du eine konkrete Rechnung hast, kann ich dir gerne zeigen, wie sich der Betrag aufteilt. Hast du eine echte Rechnung oder einen anderen Betrag?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.0,
+   "t": "2026-12-04T19:51:15+00:00"
+  }
+ ]
+}

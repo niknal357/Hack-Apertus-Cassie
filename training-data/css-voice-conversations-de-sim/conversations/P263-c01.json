@@ -1,0 +1,86 @@
+{
+ "conv_id": "P263-c01",
+ "persona_id": "P263",
+ "scenario": "Erste Arztrechnung und deutsche Zuzahlung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:44:22+00:00",
+ "ended": "2026-12-04T20:44:41+00:00",
+ "labels": {
+  "szenario": "Kathrin klärt eine erste Arztrechnung und korrigiert die angenommene Franchise.",
+  "edge_cases": [
+   "unterbrechung",
+   "deutschlandvergleich"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Unterstellt zunächst ohne Nachfrage die ordentliche Franchise und nennt später Franchise einen Selbstbehalt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:44:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, hallo, ich habe eine Arztrechnung über dreihundert Franken. Wieso zahlt meine Krankenkasse das nicht gleich?",
+   "stt": "ähm hallo ich habe eine arztrechnung über dreihundert franken wieso zahlt meine krankenkasse das nicht gleich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:44:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Arztrechnung von CHF 300 liegt unter der ordentlichen Franchise von CHF 300, die für Erwachsene gilt. Deshalb musst du diesen Betrag selbst tragen. Erst wenn deine Gesundheitskosten im laufenden Jahr die Franchise übersteigen, übernimmt die Krankenkasse ihren Anteil. Die Franchise gilt pro Kalenderjahr und beginnt am 1. Januar wieder bei null. Möchten Sie wissen, wie die Kostenbeteiligung bei höheren Rechnungen berechnet wird, oder haben Sie eine spezifische Frage zu Franchise und Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.89,
+   "t": "2026-12-04T20:44:25+00:00",
+   "heard_text": "Grüezi. Eine Arztrechnung von CHF 300 liegt unter der ordentlichen Franchise von",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, ich habe aber zweitausendfünfhundert gewählt, nicht dreihundert. Ähm, gilt das dann auch?",
+   "stt": "moment ich habe aber zweitausendfünfhundert gewählt nicht dreihundert ähm gilt das dann auch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:44:30+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer gewählten Franchise von CHF 2'500 musst du die ersten CHF 2'500 deiner Gesundheitskosten pro Jahr selbst tragen. CHF 300 sind deutlich darunter, daher übernimmt die CSS nichts davon. Prüfe deine Franchise in deiner Police oder im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.59,
+   "t": "2026-12-04T20:44:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, das ist ja ganz anders als meine Zuzahlung in Deutschland. Danke, tschüss.",
+   "stt": "okay das ist ja ganz anders als meine zuzahlung in deutschland danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:44:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. In der Schweiz ist die Franchise ein fester Selbstbehalt pro Jahr, das ist ein Unterschied zu Deutschland. Wenn Sie Fragen zu Ihrer Police oder zu den Prämien haben, helfen wir Ihnen gerne weiter. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.47,
+   "t": "2026-12-04T20:44:34+00:00"
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "conv_id": "P257-c01",
+ "persona_id": "P257",
+ "scenario": "Versicherungspflicht bei kurzem Wintersaisonvertrag",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:38:40+00:00",
+ "ended": "2026-12-04T20:39:06+00:00",
+ "labels": {
+  "szenario": "Rita fragt nach der Versicherungspflicht während ihrer Hotelsaison und nach dem Wegzug.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "laerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Pauschale Aussagen zu Wohnsitz, Sanktionen und Quartalsende bei Wegzug sind für internationale Saisonarbeit möglicherweise unzutreffend; keine Abklärung der grenzüberschreitenden Situation."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:38:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich arbeite nur vier Monate hier im Hotel. Muss ich wirklich eine Krankenkasse haben?",
+   "stt": "ähm ich arbeite nur vier monate hier im hotel muss ich wirklich eine kranken kasse haben",
+   "pause_before_s": 0.0,
+   "noise": "Geschirr klappert",
+   "t": "2026-12-04T20:38:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, in der Schweiz besteht eine Versicherungspflicht für die Grundversicherung nach Krankenversicherungsgesetz. Das gilt für alle Personen mit Wohnsitz in der Schweiz, unabhängig von der Dauer der Erwerbstätigkeit. Wenn Sie hier wohnen, müssen Sie sich innerhalb von drei Monaten nach dem Zuzug versichern lassen. Ohne gültige Versicherung drohen Nachzahlungen und Bussen. Lassen Sie sich bei Ihrer Gemeinde oder direkt bei der CSS beraten, welche Franchise und Prämie zu Ihrer Situation passen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.08,
+   "t": "2026-12-04T20:38:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Wohnsitz, ich habe nur das Personalzimmer. [Pause 3 s] Zählt das auch?",
+   "stt": "ähm wohnsitz ich habe nur das personal zimmer zählt das auch",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:38:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, auch ein Personalzimmer im Hotel gilt als Wohnsitz, wenn Sie sich dort dauerhaft aufhalten und Ihre Lebensmittelpunkte in der Schweiz liegen. Die Versicherungspflicht hängt vom Wohnsitz ab, nicht von der Art der Unterkunft. Sie müssen sich also innerhalb von drei Monaten nach dem Zuzug in die Schweiz bei einer anerkannten Krankenkasse versichern lassen. Lassen Sie sich bei der CSS oder im Kundenportal myCSS beraten, welche Franchise und Prämie für Sie passen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.57,
+   "t": "2026-12-04T20:38:53+00:00",
+   "heard_text": "Grüezi. Ja, auch ein Personalzimmer im Hotel gilt als Wohnsitz, wenn Sie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Und wenn ich im April wieder nach Portugal gehe, äh, endet das automatisch?",
+   "stt": "und wenn ich im april wieder nach portugal gehe endet das automatisch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:38:53+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, die Versicherung endet nicht automatisch. Sie müssen die CSS schriftlich über Ihren Wegzug informieren. Das Versicherungsverhältnis endet erst mit dem Austritt, frühestens auf das Ende eines Kalenderquartals. Bis dahin bleiben Sie versichert und müssen die Prämien bezahlen. Melden Sie den Austritt rechtzeitig, um unnötige Prämien zu vermeiden. Für Details und das Formular wenden Sie sich an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.21,
+   "t": "2026-12-04T20:38:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach so, ähm, dann frage ich beim Kundendienst. Danke, auf Wiederhören.",
+   "stt": "ach so ähm dann frage ich beim kunden dienst danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:39:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Wenn Sie Fragen zum Austritt haben, hilft Ihnen der Kundendienst der CSS gerne weiter. Sie erreichen ihn telefonisch oder im myCSS-Portal. Auf Wiederhören und einen guten Weg nach Portugal!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.58,
+   "t": "2026-12-04T20:39:06+00:00"
+  }
+ ]
+}

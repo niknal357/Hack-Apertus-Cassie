@@ -1,0 +1,171 @@
+{
+ "conv_id": "P018-c09",
+ "persona_id": "P018",
+ "scenario": "Rosa fragt nach der Deckung einer Brille in der Grundversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:39:01+00:00",
+ "ended": "2026-12-04T19:40:14+00:00",
+ "labels": {
+  "szenario": "Rosa fragt zur Deckung einer Brille und sucht mit Hilfe ihrer Schwester die Versicherungspolice.",
+  "edge_cases": [
+   "stt_fachwortfehler",
+   "unterbrechung",
+   "stille",
+   "lange_pausen",
+   "radio",
+   "humor"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Erkennt den naheliegenden STT-Fehler Police/Polizei trotz Kontext nicht und behauptet später pauschal keine Brillenkostenübernahme, obwohl sie zuvor Ausnahmen erwähnt hatte."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:39:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, mein Optiker hat eine neue Brille gemacht. [Pause 3 s] Zahlt das die Grundversicherung?",
+   "stt": "äh mein optiker hat eine neue brille gemacht zahlt das die grund versicherung",
+   "pause_before_s": 3.0,
+   "noise": "Küchenradio",
+   "t": "2026-12-04T19:39:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung übernimmt keine Kosten für Brillen, Kontaktlinsen oder Sehtests. Nur in speziellen Ausnahmefällen, zum Beispiel nach einer Augenoperation oder bei bestimmten Geburtsfehlern, kann eine Leistung gewährt werden. Für die normale Brille müssen Sie selbst bezahlen. Fragen Sie bei Ihrer CSS nach, ob Ihr Fall eine Ausnahme sein könnte oder schauen Sie in Ihrer Police nach den Details.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.26,
+   "t": "2026-12-04T19:39:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Eben, äh, dann zählt die Rechnung auch nicht zu meiner Franchise?",
+   "stt": "eben äh dann zählt die rechnung auch nicht zu meiner frankreich",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Die Kosten für eine neue Brille werden nicht an Ihre Franchise angerechnet. Die Franchise gilt ausschliesslich für medizinisch notwendige Leistungen der Grundversicherung, wie Arztbesuche, Spitalaufenthalte oder verschriebene Medikamente. Für die Brille zahlen Sie den vollen Betrag selbst. Haben Sie noch weitere Fragen zur Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.73,
+   "t": "2026-12-04T19:39:20+00:00",
+   "heard_text": "Richtig. Die Kosten für eine neue Brille werden nicht an Ihre Franchise",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich weiss nicht, ob ich eine Zusatzversicherung für Brillen habe. Können Sie nachsehen?",
+   "stt": "äh ich weiss nicht ob ich eine zusatz versicherung für brillen habe können sie nachsehen",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:24+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keinen Zugriff auf persönliche Versicherungsdaten, Policen oder Verträge. Ich kann keine Nachforschungen zu Ihrer Zusatzversicherung machen. Schauen Sie bitte in Ihrer Police oder im Kundenportal myCSS nach. Für eine Auskunft zu Ihrer konkreten Situation wenden Sie sich direkt an den Kundendienst der CSS oder eine Agentur in Ihrer Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.71,
+   "t": "2026-12-04T19:39:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich höre nichts mehr. Sind Sie noch da? Haben Sie noch eine Frage zur Grundversicherung, zu Franchise oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.28,
+   "t": "2026-12-04T19:39:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich suche die Brille, [lacht] sonst kann ich die Police gar nicht lesen.",
+   "stt": "ja äh ich suche die brille sonst kann ich die polizei gar nicht lesen",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung übernimmt keine Kosten für Brillen, egal wie stark sie sein muss. Auch die Franchise zählt hier nicht. Wenn Sie Schwierigkeiten beim Lesen haben, sprechen Sie mit Ihrem Augenarzt oder Optiker über die medizinische Notwendigkeit einer Brille. Für eine finanzielle Unterstützung bei der Anschaffung einer Brille hilft die Grundversicherung nicht. Möchten Sie wissen, wie Sie die Prämienrechnung der CSS besser verstehen oder wie Sie eine persönliche Beratung vereinbaren?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.93,
+   "t": "2026-12-04T19:39:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich meinte die Versicherungspolice lesen. Meine Schwester kann mir helfen.",
+   "stt": "äh ich meinte die versicherung polizei lesen meine schwester kann mir helfen",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe den Zusammenhang nicht verstanden. Es gibt keine «Versicherung Polizei» und die CSS ist eine Krankenversicherung, keine Polizeibehörde. Wenn Sie Hilfe beim Lesen von Texten benötigen, fragen Sie Ihre Schwester. Für Fragen zur Krankenversicherung bin ich gerne für Sie da. Was möchten Sie wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.49,
+   "t": "2026-12-04T19:39:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, eben, das Papier mit meinem Vertrag. Äh, schon gut, ich frage sie.",
+   "stt": "nein eben das papier mit meinem vertrag äh schon gut ich frage sie",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:39:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie brauchen nichts mehr zu sagen. Wenn Sie Fragen zu Franchise, Prämien oder Leistungen der Grundversicherung haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.51,
+   "t": "2026-12-04T19:39:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, danke, auf Wiederhören.",
+   "stt": "äh danke auf wiederhören",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:40:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören. Grüezi. Wenn Sie Fragen zur Krankenversicherung haben, rufen Sie uns an oder besuchen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.13,
+   "t": "2026-12-04T19:40:08+00:00"
+  }
+ ]
+}

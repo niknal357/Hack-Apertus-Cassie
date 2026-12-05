@@ -1,0 +1,114 @@
+{
+ "conv_id": "P063-c01",
+ "persona_id": "P063",
+ "scenario": "MS und Jahresmaximum",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:21+00:00",
+ "ended": "2026-12-04T19:12:16+00:00",
+ "labels": {
+  "szenario": "MS-Behandlung, Jahresmaximum und Spitalbeitrag",
+  "edge_cases": [
+   "lange_behandlung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Allgemeine Erklärung trifft Kern; ungefragtes Duzen und stellenweise pauschal."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gilt das Maximum beim Selbstbehalt auch, wenn meine MS-Behandlung das ganze Jahr dauert?",
+   "stt": "ähm gilt das maximum beim selbstbehalt auch wenn meine ms-behandlung das ganze jahr dauert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das jährliche Maximum beim Selbstbehalt gilt pro Kalenderjahr und nach Erreichen der Franchise. Wenn deine MS-Behandlung das ganze Jahr läuft, wird der Selbstbehalt pro Rechnung berechnet. Sobald du die Franchise erreicht hast, zahlst du 10 Prozent Selbstbehalt pro weitere Rechnung, bis das Jahresmaximum erreicht ist. Danach übernimmt die Versicherung den Rest des Jahres. Für eine genaue Berechnung deiner aktuellen Situation brauche ich den Betrag deiner Franchise und den Rechnungsbetrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.68,
+   "t": "2026-12-04T19:08:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, die siebenhundert gelten also unabhängig von der Zahl der Sitzungen?",
+   "stt": "ähm, die siebenhundert gelten also unabhängig von der zahl der sitzungen?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Das jährliche Höchstlimit beim Selbstbehalt beträgt CHF 700 für Erwachsene – unabhängig davon, wie viele Arztbesuche, Therapien oder Medikamente du im Jahr brauchst. Sobald du deine Franchise erreicht hast, zahlst du 10 Prozent Selbstbehalt pro Rechnung, bis du zusammen CHF 700 erreicht hast. Danach übernimmt die Versicherung die gedeckten Kosten der Grundversicherung für den Rest des Jahres vollständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.58,
+   "t": "2026-12-04T19:09:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, zählt der Spitalbeitrag auch zu diesen siebenhundert?",
+   "stt": "gut, ähm, zählt der spitalbeitrag auch zu diesen siebenhundert?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, der Spitalbeitrag zählt nicht dazu. Der jährliche Selbstbehalt von maximal CHF 700 (für Erwachsene) bezieht sich nur auf die Kostenbeteiligung nach Franchise. Der Spitalbeitrag von CHF 15 pro Tag wird separat erhoben und hat keine Obergrenze. Er wird nicht an die CHF 700 angerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.24,
+   "t": "2026-12-04T19:09:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gut zu wissen. Gilt das auch bei einem langen stationären Aufenthalt?",
+   "stt": "ähm, gut zu wissen. gilt das auch bei einem langen stationären aufenthalt?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das gilt auch bei einem langen stationären Aufenthalt. Der Spitalbeitrag von CHF 15 pro Tag wird für jeden Tag separat berechnet und nicht an die CHF 700 Selbstbehalt-Obergrenze angerechnet. Du zahlst also pro Tag CHF 15 zusätzlich, egal wie lange du im Spital bist. Die Franchise und der Selbstbehalt berechnen sich separat nach den Regeln.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.11,
+   "t": "2026-12-04T19:10:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Merci, ähm, das beantwortet meine Frage.",
+   "stt": "merci, ähm, das beantwortet meine frage.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Wenn Sie in Zukunft noch Fragen zur Franchise, zum Selbstbehalt oder zu anderen Themen der Grundversicherung haben, helfe ich Ihnen gerne weiter. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.42,
+   "t": "2026-12-04T19:11:14+00:00"
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "conv_id": "P064-c22",
+ "persona_id": "P064",
+ "scenario": "Pflege zu Hause nach Dialyse und hauswirtschaftliche Hilfe",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:40:53+00:00",
+ "ended": "2026-12-04T22:42:50+00:00",
+ "labels": {
+  "szenario": "Peter fragt nach Pflege zu Hause, Kostenbeteiligung und Haushaltshilfe und wird durch die Spracherkennung missverstanden.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stille",
+   "laerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verneint trotz Nachfrage pauschal eine zusätzliche kantonale Patientenbeteiligung für Pflege und versteht Spitex nicht."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:40:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, nach der Dialyse bin ich fertig. Zahlt die Kasse die Spitex zu Hause?",
+   "stt": "hm nach der analyse bin ich fertig zahlt die kasse die spitze ex zu hause",
+   "pause_before_s": 0.0,
+   "noise": "Geräte piepen und Stimmen",
+   "t": "2026-12-04T22:40:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich habe Ihre Frage nicht verstanden. Könnten Sie bitte wiederholen, was Sie meinen? Zum Beispiel: Was genau soll die Kasse übernehmen? Oder geht es um eine Rechnung, die Sie zu Hause erhalten haben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.25,
+   "t": "2026-12-04T22:41:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, Pflege zu Hause. Eine Schwester, die mir beim Waschen hilft, nach der Dialyse.",
+   "stt": "hm pflege zu hause eine schwester die mir beim waschen hilft nach der analyse",
+   "pause_before_s": 0.0,
+   "noise": "Geräte piepen",
+   "t": "2026-12-04T22:41:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung übernimmt die Kosten für Pflege zu Hause nur unter bestimmten Bedingungen. Das ist die Spitex-Leistung. Voraussetzung ist in der Regel eine ärztliche Anordnung und ein ausgewiesener Pflegebedarf. Die Franchise und der Selbstbehalt werden dabei wie bei anderen Leistungen der Grundversicherung angerechnet. Der Spitalbeitrag von CHF 15 pro Tag gilt hier nicht. Für Details zu Ihrer konkreten Situation und zur Kostenbeteiligung wenden Sie sich bitte an Ihre CSS-Versicherung oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.62,
+   "t": "2026-12-04T22:41:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, die Franchise ist dreihundert und die habe ich schon bezahlt. Wie viel dann?",
+   "stt": "hm die fran schiese ist 3000 und die habe ich schon bezahlt wie viel dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:41:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann den genauen Betrag nicht berechnen, da mir der Rechnungsbetrag fehlt. Bitte nennen Sie den Betrag der Arztrechnung. Dann kann ich mit dem Tool die Kostenbeteiligung (Franchise, Selbstbehalt) für Sie berechnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.53,
+   "t": "2026-12-04T22:41:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, hm, es gibt noch keine Rechnung. Ich wollte nur wissen, was grundsätzlich gilt.",
+   "stt": "nein hm es gibt noch keine rechnung ich wollte nur wissen was grundsätzlich gilt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:41:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer gewählten Franchise von CHF 3000 trägst du die ersten CHF 3000 deiner medizinischen Kosten pro Jahr selbst. Erst wenn deine Kosten diese Summe übersteigen, zahlt die Kasse ihren Anteil. Der Selbstbehalt von 10 Prozent wird erst fällig, sobald die Franchise erreicht ist. Zudem gilt der jährliche Höchstbetrag des Selbstbehalts von CHF 700 für Erwachsene (CHF 350 für Kinder). Für eine genaue Berechnung einer konkreten Rechnung benötige ich den Betrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.57,
+   "t": "2026-12-04T22:41:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, nein, dreihundert, nicht dreitausend. Und die sind bezahlt.",
+   "stt": "hm nein 300 nicht 3000 und die sind bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:41:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer bezahlten Franchise von CHF 300 sind Sie für das Jahr bereits im Kostenteiler. Für alle weiteren medizinischen Leistungen dieses Jahres zahlen Sie 10 Prozent Selbstbehalt, bis maximal CHF 700 erreicht sind. Alles darüber übernimmt die Grundversicherung. Der Spitalbeitrag von CHF 15 pro Tag wird zusätzlich fällig, falls Sie stationär behandelt werden. Für eine konkrete Rechnung nutzen Sie bitte das Tool mit dem Betrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.54,
+   "t": "2026-12-04T22:41:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:41:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.8,
+   "t": "2026-12-04T22:41:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja hm, ich schreibe. Was ist, wenn die siebenhundert Selbstbehalt auch voll sind?",
+   "stt": "ja hm ich schreibe was ist wenn die 7000 selbst behalten auch voll sind",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:41:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Ihr jährlicher Selbstbehalt von CHF 700 (für Erwachsene) bereits voll ausgeschöpft ist, übernimmt die Grundversicherung die gedeckten Kosten für den Rest des Jahres vollständig. Sie zahlen also für weitere medizinische Leistungen bis Ende Jahr keinen Selbstbehalt mehr. Die Franchise bleibt jedoch bestehen; sie wird pro Jahr nur einmal fällig und ist unabhängig vom Selbstbehalt. Der Spitalbeitrag von CHF 15 pro Tag wird weiterhin separat fällig, falls Sie stationär behandelt werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.1,
+   "t": "2026-12-04T22:41:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm. Und die Spitex, verlangt die noch etwas zusätzlich, eine Patientenbeteiligung?",
+   "stt": "hm und die spitze ex verlangt die noch etwas zusätzlich eine patienten beteiligung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:42:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die gesetzliche Grundversicherung kennt keine «Spitze ex» als zusätzliche Patientenbeteiligung. Franchise und Selbstbehalt sind die einzigen gesetzlichen Kostenbeteiligungen. Leistungen, die über diese hinausgehen, werden von der Kasse übernommen. Zusätzliche Beträge können nur bei speziellen Leistungen wie Spitalbeitrag (CHF 15 pro Tag) oder bei gewissen Medikamenten (40 Prozent Selbstbehalt) anfallen. Wenn eine Rechnung einen zusätzlichen Betrag verlangt, der nicht auf Franchise oder Selbstbehalt passt, prüfen Sie bitte die Leistungsabrechnung genau oder fragen Sie Ihre CSS direkt nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.9,
+   "t": "2026-12-04T22:42:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, Spitex heisst die Pflege zu Hause! Hm, kann der Kanton da etwas verlangen?",
+   "stt": "nein spitze ex heisst die pflege zu hause hm kann der kanton da etwas verlangen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:42:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Kanton kann keine zusätzlichen Kostenbeteiligungen wie eine «Spitze ex» erheben. Die Kostenbeteiligung für die Grundversicherung ist im Krankenversicherungsgesetz (KVG) und der Verordnung über die Krankenversicherung (KVV) des Bundes festgelegt: Franchise, 10 Prozent Selbstbehalt bis maximal CHF 700 (Erwachsene) bzw. CHF 350 (Kinder) und CHF 15 Spitalbeitrag pro Tag. Kantonale oder kommunale Beiträge können höchstens die Organisation der Spitex-Leistungen betreffen, nicht aber die individuelle Kostenbeteiligung des Versicherten erhöhen. Lassen Sie sich die Rechnung genau erklären, falls ein zusätzlicher Betrag aufgeführt ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.31,
+   "t": "2026-12-04T22:42:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, meine Frau hat von einem Pflegebeitrag gehört. Ich frage die Spitex selber.",
+   "stt": "hm meine frau hat von einem pflege beitrag gehört ich frage die spitze ex selber",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:42:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt keinen gesetzlichen Begriff «Spitze ex» bei der Krankenversicherung. Wenn Ihre Frau von einem «Pflegebeitrag» spricht, könnte sie den Spitalbeitrag von CHF 15 pro Tag meinen, der bei stationären Aufenthalten zusätzlich zur Franchise und zum Selbstbehalt anfällt. Oder es handelt sich um eine kantonale oder kommunale Abgabe für die Organisation der Pflege zu Hause – diese betrifft jedoch nicht die individuelle Kostenbeteiligung an der Behandlung. Lassen Sie sich die Rechnung genau erklären oder wenden Sie sich für Ihre konkrete Situation an die CSS-Kundenberatung. Ich habe keinen Zugriff auf persönliche Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.25,
+   "t": "2026-12-04T22:42:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Noch etwas, hm: bezahlt die Grundversicherung auch Putzen und Einkaufen?",
+   "stt": "noch etwas hm bezahlt die grund versicherung auch putzen und ein kaufen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:42:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Grundversicherung übernimmt nur Kosten für Leistungen, die der medizinischen Versorgung und Pflege dienen. Dazu gehören zum Beispiel Hilfe beim Waschen, Anziehen oder bei der Körperpflege, wenn dies aus medizinischen Gründen nötig ist und ärztlich angeordnet wurde (Spitex-Leistungen). Reinigen der Wohnung, Einkaufen oder allgemeine Haushaltsführung gehören nicht dazu. Diese Aufgaben werden nicht von der Krankenkasse bezahlt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.83,
+   "t": "2026-12-04T22:42:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, gut. Ich frage nach der Zusatzversicherung und dem Pflegebeitrag. Wiederhören.",
+   "stt": "hm gut ich frage nach der zusatz versicherung und dem pflege beitrag wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:42:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin für die Grundversicherung zuständig. Zusatzversicherungen und kantonale Pflegebeiträge gehören nicht zu meinem Fachgebiet. Für Fragen zu Zusatzversicherungen wenden Sie sich bitte direkt an Ihre CSS-Agentur oder nutzen Sie das Kundenportal myCSS. Für kantonale Pflegebeiträge informieren Sie sich auf der Website Ihres Kantons oder bei der kantonalen Sozialhilfe. Ich helfe Ihnen gerne weiter bei Themen der obligatorischen Krankenversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.11,
+   "t": "2026-12-04T22:42:44+00:00"
+  }
+ ]
+}

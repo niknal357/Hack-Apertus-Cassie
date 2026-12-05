@@ -1,0 +1,150 @@
+{
+ "conv_id": "P238-c03",
+ "persona_id": "P238",
+ "scenario": "Zahnarztrechnung nach Unfall",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:30:23+00:00",
+ "ended": "2026-12-04T20:33:20+00:00",
+ "labels": {
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "szenario": "Zahnschaden nach Freizeitunfall und Zuständigkeit des Arbeitgebers.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verwechselt Unfallversicherung mit Haftpflicht und behauptet falsch, Freizeitunfälle seien grundsätzlich nicht gedeckt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:30:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh nach einem Sturz habe ich eine Zahnarztrechnung. Wer bezahlt?",
+   "stt": "grüezi äh nach einem sturz habe ich eine zahnarzt rechnung wer bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:30:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nach einem Sturz übernimmt die obligatorische Krankenversicherung Kosten für zahnärztliche Behandlungen nur in speziellen Fällen, zum Beispiel bei Unfällen mit Verletzungen im Kieferbereich. Ein einfacher Sturz ohne Zahnschaden wird normalerweise nicht von der Grundversicherung bezahlt. Prüfen Sie Ihre Versicherungspolice oder lassen Sie den Zahnschaden von der CSS medizinisch beurteilen. Für eine definitive Antwort auf Ihre persönliche Situation empfehle ich den Kundendienst der CSS oder eine Beratung vor Ort.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.41,
+   "t": "2026-12-04T20:30:44+00:00",
+   "heard_text": "Grüezi. Nach einem Sturz übernimmt die obligatorische Krankenversicherung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh doch, mein Zahn ist kaputt, vom Sturz auf Eis.",
+   "stt": "äh doch mein zaun ist kaputt vom sturz auf eis",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:31:02+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die obligatorische Grundversicherung zahlt keine Kosten für Schäden an Zäunen, Haustüren oder anderen Sachen. Das ist Sache der Haftpflichtversicherung (Hausrat oder Privathaftpflicht). Ich kann keine Versicherungsberatung zu Haftpflicht machen. Für Ihre Zahnarztrechnung gilt: Die Grundversicherung übernimmt keine zahnärztlichen Behandlungen, ausser bei Unfällen mit Verletzungen im Kieferbereich. Falls der Sturz zu einer Zahnverletzung geführt hat, prüfen Sie Ihre Police und melden Sie den Schaden direkt bei Ihrer CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.9,
+   "t": "2026-12-04T20:31:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, Zahn! Äh nicht Zaun. Muss ich den Unfall melden?",
+   "stt": "nein zahn äh nicht zaun muss ich den unfall melden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:31:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Zahnarztrechnung gilt: Die Grundversicherung übernimmt zahnärztliche Behandlungen nur bei Unfällen, die zu einer Verletzung im Kieferbereich führen. Für Sachschäden wie den kaputten Zaun ist die obligatorische Krankenversicherung nicht zuständig. Melden Sie den Unfall direkt bei Ihrer CSS, damit sie die Zahnarztrechnung prüfen kann. Nutzen Sie für allgemeine Fragen das Kundenportal myCSS oder rufen Sie die CSS unter der Nummer auf Ihrer Police an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.35,
+   "t": "2026-12-04T20:31:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh mein Arbeitgeber versichert Unfälle, wenn ich genug arbeite. Muss ich ihm melden?",
+   "stt": "äh mein arbeitgeber versichert unfälle wenn ich genug arbeite muss ich ihm melden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:31:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist richtig: Wenn Sie bei einem Arbeitgeber angestellt sind und die Arbeitgeberhaftpflichtversicherung greift, muss der Unfall dort gemeldet werden. Das gilt besonders für Unfälle auf dem Arbeitsweg oder während der Arbeit. Die obligatorische Krankenversicherung bleibt trotzdem Ihre erste Anlaufstelle für medizinische Leistungen. Melden Sie den Unfall zuerst Ihrem Arbeitgeber oder der dortigen Unfallversicherung, damit die Kostenverteilung korrekt erfolgt. Für Fragen zu Ihrer CSS-Versicherung stehe ich Ihnen gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.9,
+   "t": "2026-12-04T20:32:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh das war Freizeit, nicht Arbeitsweg. Zählt das trotzdem?",
+   "stt": "äh das war freizeit nicht arbeitsweg zählt das trotzdem",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:32:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für Unfälle in der Freizeit greift die obligatorische Krankenversicherung (Grundversicherung) für die medizinische Behandlung. Die Arbeitgeberhaftpflichtversicherung kommt nur bei Unfällen auf dem Arbeitsweg oder während der Arbeit zum Tragen. Melden Sie den Sturz daher direkt bei Ihrer CSS, damit sie die Zahnarztrechnung prüfen kann. Falls Sie eine private Unfallversicherung haben, ist diese für Freizeitunfälle zuständig – das ist aber nicht Teil der obligatorischen Grundversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.29,
+   "t": "2026-12-04T20:32:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh ich arbeite zwölf Stunden pro Woche. Bin ich nicht gegen Freizeitunfall versichert?",
+   "stt": "aber äh ich arbeite zwölf stunden pro woche bin ich nicht gegen freizeitunfall versichert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:32:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die obligatorische Grundversicherung nach KVG deckt Unfälle in der Freizeit nicht ab. Sie gilt für medizinische Leistungen, die durch Krankheit oder Unfall entstehen, aber nur dann für den Unfall, wenn er während der Arbeit oder auf dem Arbeitsweg passiert. Für Unfälle in der Freizeit benötigen Sie eine private Unfallversicherung oder eine Zusatzversicherung. Diese ist nicht Teil der obligatorischen Grundversicherung. Prüfen Sie Ihren Versicherungsausweis oder fragen Sie Ihre CSS persönlich, welche Leistungen Ihre Police abdeckt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.99,
+   "t": "2026-12-04T20:32:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh das scheint mir falsch. Ich frage meine Arbeitgeberin. Danke.",
+   "stt": "äh das scheint mir falsch ich frage meine arbeitgeberin danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:33:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ihre Arbeitgeberin kann Ihnen Auskunft über die Arbeitgeberhaftpflichtversicherung geben, die bei Unfällen während der Arbeit oder auf dem Arbeitsweg greift. Für Unfälle in der Freizeit ist diese Versicherung jedoch nicht zuständig. Die obligatorische Grundversicherung nach KVG übernimmt medizinische Kosten nach Unfall nur dann, wenn er auf dem Arbeitsweg oder während der Arbeit passiert. Für Freizeitunfälle benötigen Sie eine private Unfallversicherung. Ihre Arbeitgeberin kann Ihnen nicht bestätigen, dass die Grundversicherung Freizeitunfälle deckt. Fragen Sie bei Ihrer CSS nach Ihrer Police oder nutzen Sie myCSS, um Ihre Deckung zu prüfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.24,
+   "t": "2026-12-04T20:33:08+00:00"
+  }
+ ]
+}

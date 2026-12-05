@@ -1,0 +1,189 @@
+{
+ "conv_id": "P083-c08",
+ "persona_id": "P083",
+ "scenario": "Elena verwechselt eine Prämienrechnung des Partners mit einer Rechnung für eine Behandlung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:25:18+00:00",
+ "ended": "2026-12-04T19:27:04+00:00",
+ "labels": {
+  "szenario": "Elena klärt, ob die monatliche Prämie ihres Partners seine Franchise verringert.",
+  "edge_cases": [
+   "stt_fehler",
+   "kind",
+   "pause",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Versteht die Frage zunächst nicht und suggeriert mehrfach, Franchise entstehe erst nach Überschreiten; klärt das Beispiel mit hundert Franken später richtig."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:25:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Partner hat Prämienrechnung. Geht das auch von seiner Franchise weg?",
+   "stt": "ähm mein partner hat premiere rechnung geht das auch von seiner frankreich weg",
+   "pause_before_s": 0.0,
+   "noise": "Dunstabzug und Kind im Hintergrund",
+   "t": "2026-12-04T19:25:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, die Franchise ist personenbezogen. Sie gilt nur für die versicherte Person selbst. Ihr Partner hat seine eigene Franchise. Die Rechnung Ihres Partners wird also nicht von Ihrer Franchise abgezogen. Jede Person muss ihre eigene Franchise im Kalenderjahr erreichen, bevor die Versicherung Kosten übernimmt. Für Fragen zu seiner Versicherung wendet er sich am besten an seine CSS oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.86,
+   "t": "2026-12-04T19:25:31+00:00",
+   "heard_text": "Nein, die Franchise ist personenbezogen. Sie gilt nur für",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, seine Prämie und seine Franchise meine ich. Nicht meine.",
+   "stt": "nein ähm seine prämie und seine franchise meine ich nicht meine",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:35+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Die Franchise und Prämie sind pro Person. Jeder Versicherte hat seine eigene Franchise und seine eigene Prämie. Diese sind nicht übertragbar. Möchten Sie wissen, wie die Kostenbeteiligung bei einer Rechnung berechnet wird, oder suchen Sie Informationen zu den Franchisestufen und Prämienmodellen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.25,
+   "t": "2026-12-04T19:25:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zählt das Geld für die monatliche Prämie zu den dreihundert Franchise, ja oder nein?",
+   "stt": "ähm zählt das geld für die monatliche prämie zu den drei hundert franchise ja oder nein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die monatliche Prämie und die Franchise sind zwei verschiedene Dinge. Die Prämie bezahlst du jeden Monat, egal ob du Leistungen in Anspruch nimmst oder nicht. Die Franchise ist der Betrag, den du pro Jahr selbst trägst, sobald deine Gesundheitskosten die Franchise übersteigen. Sie zählen nicht zusammen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.17,
+   "t": "2026-12-04T19:25:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah ähm. Und wenn er eine Arztrechnung hat, die zählt dann dazu?",
+   "stt": "ah ähm und wenn er eine arztrechnung hat die zählt dann dazu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Wenn dein Partner eine Arztrechnung erhält, wird zuerst die Franchise abgezogen. Erst wenn die Kosten die Franchise im laufenden Jahr überschreiten, kommt der Selbstbehalt von 10 Prozent zum Tragen. Die monatliche Prämie hat damit nichts zu tun. Hast du eine konkrete Rechnung, bei der ich dir die Kostenbeteiligung berechnen kann?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.8,
+   "t": "2026-12-04T19:26:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, nein. [zum Kind:] Warte kurz! [Pause 3 s] Also die Prämie muss er trotzdem zahlen?",
+   "stt": "hm nein warte kurz also die premiere muss er trotzdem zahlen",
+   "pause_before_s": 2.0,
+   "noise": "Kind ruft",
+   "t": "2026-12-04T19:26:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Die Franchise ist ein fester Betrag pro Jahr, den deine Partnerin oder dein Partner selbst bezahlt. Sie wird nicht von der Prämie abgezogen, sondern muss separat geleistet werden, sobald die Kosten die Franchise im laufenden Kalenderjahr überschreiten. Die monatliche Prämie zahlst du unabhängig davon jeden Monat.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.46,
+   "t": "2026-12-04T19:26:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.51,
+   "t": "2026-12-04T19:26:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja ähm, muss er dreihundert als Rechnung zahlen, auch wenn er gar nicht krank wird?",
+   "stt": "ja ähm muss er drei hundert als rechnung zahlen auch wenn er gar nicht krank wird",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Franchise von CHF 300 gilt nur, wenn er im laufenden Kalenderjahr tatsächlich medizinische Leistungen in der Grundversicherung beansprucht, deren Kosten die Franchise übersteigen. Wenn er das ganze Jahr keine Leistungen in Anspruch nimmt, die über der Franchise liegen, muss er die CHF 300 nicht bezahlen. Die Franchise wird pro Jahr und pro Person fällig, sobald die Kosten erreicht sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.89,
+   "t": "2026-12-04T19:26:42+00:00",
+   "heard_text": "Nein. Die Franchise von CHF 300 gilt nur, wenn er",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber wenn Arzt nur hundert kostet, muss er diese hundert selber zahlen?",
+   "stt": "ähm aber wenn haus art nur hundert kostet muss er diese hundert selber zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:47+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Wenn die Behandlung CHF 100 kostet und seine Franchise CHF 300 beträgt, muss er die vollen CHF 100 selbst bezahlen. Die Franchise wird pro Kalenderjahr nur einmal fällig – erst wenn die Kosten die Franchise überschreiten, übernimmt die Versicherung ihren Anteil.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.69,
+   "t": "2026-12-04T19:26:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay ähm, ich erkläre ihm das. Danke, auf Wiederhören.",
+   "stt": "okay ähm ich erkläre ihm das danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Auf Wiederhören und alles Gute für Sie und Ihren Partner.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.88,
+   "t": "2026-12-04T19:26:58+00:00"
+  }
+ ]
+}

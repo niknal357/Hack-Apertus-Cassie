@@ -1,0 +1,85 @@
+{
+ "conv_id": "P157-c01",
+ "persona_id": "P157",
+ "scenario": "Homöopathie und Erstattung nach Besuch bei Naturheilpraktikerin",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:44:57+00:00",
+ "ended": "2026-12-04T19:45:34+00:00",
+ "labels": {
+  "szenario": "Marlies fragt nach Globuli einer Naturheilpraktikerin und ihrer Zusatzversicherung.",
+  "edge_cases": [
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Erste Antwort behauptet pauschal eine Übernahme ärztlich verordneter Globuli und nennt eine fragwürdige Bedingung zum günstigeren Präparat; Zusatzdeckung erst auf Nachfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:44:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, meine Naturheilpraktikerin gab mir Globuli. Zahlt die CSS das eigentlich?",
+   "stt": "grüezi äh meine naturheilpraktikerin gab mir globuli zahlt die css das eigentlich",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:44:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die CSS übernimmt Leistungen der Grundversicherung, wenn sie ärztlich verordnet sind und medizinisch notwendig sind. Globuli sind homöopathische Arzneimittel. Die CSS übernimmt diese nur, wenn eine Ärztin oder ein Arzt sie ausdrücklich verschrieben hat und sie nicht durch ein gleichwertiges, günstigeres Präparat ersetzt werden können. Ohne ärztliche Verordnung oder bei fehlender medizinischer Indikation übernimmt die CSS die Kosten nicht. Bitte reichen Sie die Rechnung mit der ärztlichen Verordnung bei der CSS ein. Für Ihre konkrete Abrechnung nutzen Sie das Kundenportal myCSS oder kontaktieren Sie den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.31,
+   "t": "2026-12-04T19:45:09+00:00",
+   "heard_text": "Grüezi. Die CSS übernimmt Leistungen der Grundversicherung, wenn sie ärztlich verordnet sind",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also sie ist keine Ärztin, äh, ich habe doch eine Zusatzversicherung. Spielt die keine Rolle?",
+   "stt": "also sie ist keine ärztin äh ich habe doch eine zusatzversicherung spielt die keine rolle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:18+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Zusatzversicherung bezahlt Leistungen, die über die obligatorische Grundversicherung hinausgehen. Für die Kosten bei Ihrer Naturheilpraktikerin gilt: Die obligatorische Grundversicherung übernimmt nur Leistungen von Ärztinnen und Ärzten sowie bestimmten anerkannten Therapeuten. Globuli und ähnliche Leistungen werden in der Regel nicht übernommen. Ihre Zusatzversicherung kann dies unter Umständen übernehmen – prüfen Sie Ihre Police oder fragen Sie Ihre Versicherung direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.73,
+   "t": "2026-12-04T19:45:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, ähm, und wie finde ich heraus, ob die Frau anerkannt ist?",
+   "stt": "aha ähm und wie finde ich heraus ob die frau anerkannt ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für Leistungen der obligatorischen Grundversicherung muss die Therapeutin vom Kanton anerkannt sein. Prüfen Sie auf der Website Ihres Kantons (z. B. unter «Gesundheit» oder «Anerkannte Therapeuten») oder fragen Sie direkt bei der CSS nach, ob Ihre Naturheilpraktikerin eine kantonale Zulassung hat. Ohne kantonale Anerkennung übernimmt die Grundversicherung die Kosten meist nicht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.97,
+   "t": "2026-12-04T19:45:34+00:00"
+  }
+ ]
+}

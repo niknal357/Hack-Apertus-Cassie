@@ -1,0 +1,280 @@
+{
+ "conv_id": "P326-c05",
+ "persona_id": "P326",
+ "scenario": "Singt beim Wickeln, fragt dann zur Franchise seines Kindes und Zahnarztkosten",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:30:52+00:00",
+ "ended": "2026-12-04T21:32:56+00:00",
+ "labels": {
+  "szenario": "Elian singt beim Wickeln und fragt nach Kinderfranchise, Selbstbehalt und Zahnarztkontrolle.",
+  "edge_cases": [
+   "gesang",
+   "sprachwechsel",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Berechnet trotz Nullfranchise wiederholt fälschlich 100 statt 10 Franken Selbstbehalt und korrigiert sich nicht; Zahnleistungsbeispiele und Familienhöchstgrenze ungenau."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:30:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[singt] La la la, kleiner Mond, äh, wo ist denn die Windel?",
+   "stt": "la la la kleiner mond äh wo ist denn die windel",
+   "pause_before_s": 0.0,
+   "noise": "Kind plappert",
+   "t": "2026-12-04T21:30:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe nicht ganz, was Sie meinen. Möchten Sie Informationen zur Krankenversicherung, zum Beispiel zu Franchise, Selbstbehalt oder Prämien? Oder suchen Sie etwas anderes? Ich helfe gerne mit Fakten aus den Quellen weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.44,
+   "t": "2026-12-04T21:31:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Oh, äh, du bist noch an. Wie ist das mit der Franchise beim Kind?",
+   "stt": "oh äh du bist noch an wie ist das mit der franchise beim kind",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:31:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Kinder bis 18 Jahre beträgt die ordentliche Franchise CHF 0. Sie können jedoch eine Wahlfranchise wählen, zum Beispiel CHF 100, CHF 200, CHF 300, CHF 400 oder CHF 600 pro Jahr. Je höher die Franchise, desto tiefer ist die Prämie, aber desto mehr Kosten trägst du selbst, wenn das Kind medizinische Leistungen braucht. Welche Franchise für Ihr Kind passt, hängt von den erwarteten Gesundheitskosten und Ihren Ersparnissen ab. Prüfen Sie die Prämien auf priminfo.admin.ch oder lassen Sie sich von Ihrer Versicherung beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.71,
+   "t": "2026-12-04T21:31:10+00:00",
+   "heard_text": "Für Kinder bis 18 Jahre beträgt die ordentliche Franchise",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Warte, ähm, null bedeutet also keine Rechnung für uns?",
+   "stt": "warte ähm null bedeutet also keine rechnung für uns",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:31:14+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Genau, die ordentliche Franchise für Kinder bis 18 Jahre beträgt CHF 0. Das bedeutet, dass die Krankenversicherung die Kosten für medizinische Leistungen für Ihr Kind übernimmt, sobald die Rechnung bei der CSS eingeht, ohne dass Sie zuerst einen Betrag selbst bezahlen müssen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.97,
+   "t": "2026-12-04T21:31:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm und der Selbstbehalt, kommt der nicht trotzdem dazu?",
+   "stt": "ähm und der selbstbehalt kommt der nicht trotzdem dazu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:31:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Selbstbehalt von 10 Prozent kommt trotzdem dazu, sobald die Franchise erreicht ist. Das gilt auch für Kinder. Sobald die Kosten über der Franchise liegen, zahlen Sie 10 Prozent selbst, bis maximal CHF 350 pro Jahr erreicht sind. Danach übernimmt die Versicherung den Rest der gedeckten Kosten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.68,
+   "t": "2026-12-04T21:31:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, äh, für hundert Franken Arztkosten wären das zehn?",
+   "stt": "aha äh für hundert franken arztkosten wären das zehn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:31:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Arztrechnung von CHF 100 würden Sie bei einer Franchise von CHF 0 zunächst CHF 100 selbst bezahlen, da die Franchise nicht erreicht ist. Es fällt kein Selbstbehalt an. Erst wenn die Kosten über der Franchise liegen, kommt der 10-Prozent-Anteil zum Tragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.92,
+   "t": "2026-12-04T21:31:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was? Null ist doch schon erreicht, äh, warum hundert?",
+   "stt": "was null ist doch schon erreicht äh warum hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:31:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise von CHF 0 ist bereits erreicht, sobald die erste medizinische Leistung anfällt. Das ist der Sinn der Franchise: Sie muss erst „aufgebraucht\" werden, bevor die Versicherung beginnt, sich zu beteiligen.\n\nBei CHF 100 Arztrechnung zahlen Sie den gesamten Betrag selbst, weil die Franchise bereits erreicht ist. Es gibt keinen Selbstbehalt zusätzlich, da die Kosten unter dem jährlichen Maximalbetrag für den Selbstbehalt liegen und die Franchise bereits „abgearbeitet\" ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.65,
+   "t": "2026-12-04T21:31:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Não faz sentido! Äh, du hast gerade zehn Prozent gesagt.",
+   "stt": "nao fas sentido äh du hast gerade zehn prozent gesagt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:31:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war ein Missverständnis. Bei CHF 100 Arztrechnung und einer Franchise von CHF 0 zahlen Sie den gesamten Betrag von CHF 100 selbst.\n\nDer Selbstbehalt von 10 Prozent kommt erst dann zum Tragen, wenn die Franchise bereits erreicht ist und die Kosten darüber liegen. In diesem Fall sind CHF 100 noch unter der Franchise, also zahlen Sie die vollen CHF 100. Es werden keine 10 Prozent Selbstbehalt berechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.17,
+   "t": "2026-12-04T21:31:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber null ist kleiner als hundert. Äh, kannst du das nochmal rechnen?",
+   "stt": "aber null ist kleiner als hundert äh kannst du das nochmal rechnen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:31:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine eigenen Berechnungen durchführen, aber ich erkläre es noch einmal einfach:\n\nFranchise: CHF 0\n\nArztrechnung: CHF 100\n\nDa die Franchise bei CHF 0 liegt, müssen Sie die Kosten von CHF 100 vollständig selbst bezahlen.\n\nDer Selbstbehalt von 10 Prozent wird erst berechnet, wenn die Kosten **über** der Franchise liegen. Bei CHF 100 liegt die Rechnung **unter** der Franchise, also fallen keine zusätzlichen 10 Prozent an.\n\nSie zahlen also CHF 100 selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.86,
+   "t": "2026-12-04T21:31:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das ergibt doch keinen Sinn. [Pause 3 s] Ähm, ich schaue die Abrechnung an.",
+   "stt": "das ergibt doch keinen sinn ähm ich schaue die abrechnung an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:31:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf Ihre persönliche Abrechnung oder Versicherungsdaten. Als KI-Assistent kann ich keine konkreten Rechnungen einsehen oder prüfen.\n\nWenn Sie unsicher sind, was auf Ihrer Leistungsabrechnung steht, schauen Sie bitte genau auf die Positionen:\n\n- **Rechnungsbetrag**: Der gesamte Betrag der Leistung\n- **Franchise**: Wie viel davon wird angerechnet (bis zur Höhe Ihrer gewählten Franchise)\n- **Selbstbehalt**: 10 % des Betrags, der über der Franchise liegt (bis maximal CHF 700 pro Jahr für Erwachsene)\n- **Spitalbeitrag**: CHF 15 pro Tag, falls stationär\n- **Ihre Kosten**: Franchise + Selbstbehalt + Spitalbeitrag\n\nWenn Sie unsicher sind, wie etwas berechnet wurde, kontaktieren Sie bitte die Kundenberatung der CSS oder schauen Sie auf myCSS. Dort können Sie Ihre Police und die Abrechnung einsehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.19,
+   "t": "2026-12-04T21:32:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und die dreihundertfünfzig Grenze gilt pro Kind oder für alle zusammen?",
+   "stt": "äh und die dreihundertfünfzig grenze gilt pro kind oder für alle zusammen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:32:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der jährliche Höchstbetrag des Selbstbehalts gilt pro versicherte Person und pro Kalenderjahr.\n\nFür Kinder bis 18 Jahre beträgt dieser Maximalbetrag CHF 350 pro Jahr.\n\nDas bedeutet: Ihr Kind hat ein eigenes Limit von CHF 350. Wenn Ihr Kind im Jahr CHF 350 an Selbstbehalt bezahlt hat, übernimmt die Versicherung für das restliche Jahr alle gedeckten Kosten vollständig – unabhängig davon, was andere Familienmitglieder bezahlen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.15,
+   "t": "2026-12-04T21:32:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, und Zahnarztkontrolle, läuft die überhaupt über die Grundversicherung?",
+   "stt": "okay ähm und zahnarztkontrolle läuft die überhaupt über die grundversicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:32:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, eine normale Zahnarztkontrolle wird in der Regel nicht von der obligatorischen Grundversicherung übernommen.\n\nDie Grundversicherung deckt nur:\n- Behandlungen wegen einer schweren, nicht vermeidbaren Erkrankung des Kausystems (z. B. schwere Karies, Parodontitis, Kiefergelenksstörungen)\n- Behandlungskosten nach Unfällen im Kieferbereich\n- Behandlungskosten bei schweren Erkrankungen, die das Kausystem betreffen (z. B. bestimmte Tumore)\n\nRoutineuntersuchungen, Prophylaxe, Füllungen bei leichter Karies oder Zahnreinigungen werden meist nicht vergütet.\n\nFür umfassende Zahnpflege empfiehlt sich eine separate Zusatzversicherung für Zahnbehandlungen. Fragen Sie bei Ihrer CSS oder schauen Sie auf myCSS, welche Zusatzversicherungen passen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.56,
+   "t": "2026-12-04T21:32:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, auch nicht einfach weil er noch klein ist?",
+   "stt": "hm auch nicht einfach weil er noch klein ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:32:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, auch nicht wegen des Alters. Die Grundversicherung deckt Zahnbehandlungen nur bei medizinischer Notwendigkeit ab – unabhängig davon, ob die versicherte Person ein Kind oder ein Erwachsener ist.\n\nEine normale Kontrolle, eine Prophylaxe oder eine Füllung wegen leichter Karies gelten in der Regel nicht als schwere, nicht vermeidbare Erkrankung des Kausystems.\n\nFür Kinder ist eine gute Vorsorge wichtig, aber die Kosten dafür übernimmt die Grundversicherung nicht. Eine separate Zahnzusatzversicherung kann diese Kosten abdecken.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.67,
+   "t": "2026-12-04T21:32:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wir haben keine Zahnzusatz, kann man da die Police prüfen lassen?",
+   "stt": "äh wir haben keine zahnzusatz kann man da die police prüfen lassen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:32:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf Ihre persönlichen Versicherungsdaten oder Police. Als KI-Assistent kann ich keine Dokumente einsehen oder Ihre individuelle Police prüfen.\n\nSie können Ihre Police jederzeit selbst einsehen und prüfen:\n\n- **myCSS**: Melden Sie sich im Kundenportal myCSS an – dort finden Sie Ihre aktuelle Police, Franchise, Selbstbehalt und alle Details zu Ihrem Vertrag.\n- **CSS-Agentur**: Besuchen Sie eine CSS-Agentur in Ihrer Nähe oder rufen Sie die Kundenberatung an.\n- **Schriftlich**: Sie können jederzeit eine Kopie Ihrer Police anfordern (z. B. per E-Mail oder Post).\n\nDort sehen Sie genau, welche Leistungen in Ihrer Grundversicherung enthalten sind und wo Lücken bestehen. Für eine persönliche Beratung zu Zusatzversicherungen ist die CSS vor Ort oder am Telefon der beste Ansprechpartner.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.35,
+   "t": "2026-12-04T21:32:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich rufe dort an, deine Rechnung vorhin war echt komisch.",
+   "stt": "ja äh ich rufe dort an deine rechnung vorhin war echt komisch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:32:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keine Rechnung gesehen und keine Zahlungen verarbeitet – ich bin eine KI und habe keinen Zugriff auf Ihre persönlichen Daten, Abrechnungen oder Zahlungen.\n\nWenn Sie unsicher sind, wie eine Abrechnung berechnet wurde oder etwas nicht stimmt, ist es sehr gut, dass Sie bei der CSS anrufen. Die Kundenberatung kann Ihre Police und die konkrete Rechnung prüfen und Ihnen genau erklären, warum ein Betrag so und nicht anders abgerechnet wurde.\n\nSie haben Recht, wenn etwas komisch erscheint – lassen Sie es klären. Ich bin hier, falls Sie später noch allgemeine Fragen zur Krankenversicherung haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.59,
+   "t": "2026-12-04T21:32:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich meine deine Beispielrechnung. Ähm, egal, der Kleine braucht mich. Tschüss.",
+   "stt": "ich meine deine beispielrechnung ähm egal der kleine braucht mich tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:32:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss! Falls Sie später noch Fragen zur Krankenversicherung, Franchise, Selbstbehalt oder Prämien haben, melden Sie sich gerne wieder. Ich helfe gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.8,
+   "t": "2026-12-04T21:32:50+00:00"
+  }
+ ]
+}

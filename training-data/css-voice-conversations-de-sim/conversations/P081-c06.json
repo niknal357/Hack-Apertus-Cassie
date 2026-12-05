@@ -1,0 +1,135 @@
+{
+ "conv_id": "P081-c06",
+ "persona_id": "P081",
+ "scenario": "Miriam fragt für ihre Frau nach Kostenbeteiligung beim Jahreswechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:15:56+00:00",
+ "ended": "2026-12-04T19:16:51+00:00",
+ "labels": {
+  "szenario": "Miriam klärt für ihre Frau, welchem Jahr eine Behandlung und die Kostenbeteiligung zugeordnet werden.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Das anfängliche Nein zur neuen Franchise im Januar war verwirrend; erst auf Nachfrage wurde der jährliche Neustart klar."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:15:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Frau war im Dezember beim Arzt, die Rechnung kam erst im Januar. Für welches Jahr zählt das?",
+   "stt": "ähm meine frau war im dezember beim arzt die rechnung kam erst im januar für welches jahr zählt das",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das Behandlungsjahr zählt, nicht das Rechnungsdatum. Eine Behandlung im Dezember gehört zum alten Kalenderjahr, auch wenn die Rechnung erst im Januar kommt. Die Franchise wird pro Kalenderjahr abgerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.93,
+   "t": "2026-12-04T19:16:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, ähm, und wenn sie im Januar nochmals hinmusste, ist das dann eine neue Franchise?",
+   "stt": "ah ähm und wenn sie im januar nochmals hin musste ist das dann eine neue franchise",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:16:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Franchise gilt für ein Kalenderjahr und wird nicht pro Behandlung zurückgesetzt. Wenn im Januar bereits eine Behandlung im Dezember des Vorjahres war, zählt diese zum alten Jahr. Eine neue Behandlung im Januar wird dann vom neuen Jahr angerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.62,
+   "t": "2026-12-04T19:16:11+00:00",
+   "heard_text": "Nein. Die Franchise gilt für ein Kalenderjahr und wird nicht pro Behandlung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Sie sagen nein, aber im Januar beginnt doch ein neues Jahr?",
+   "stt": "ähm sie sagen nein aber im januar beginnt doch ein neues jahr",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:18+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Das Kalenderjahr beginnt am 1. Januar, aber die Franchise wird pro Kalenderjahr abgerechnet und ist nicht an einzelne Arztbesuche gebunden. Eine Behandlung im Januar gehört zum neuen Jahr, aber die Franchise ist dieselbe für das gesamte Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.33,
+   "t": "2026-12-04T19:16:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ähm, [Pause 3 s] der Betrag muss im neuen Jahr nochmals erreicht werden, richtig?",
+   "stt": "also ähm der betrag muss im neuen jahr nochmals erreicht werden richtig",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Die Franchise gilt für das gesamte Kalenderjahr und wird nicht pro Behandlung zurückgesetzt. Im neuen Jahr beginnt sie wieder bei null. Wenn Ihre Frau im Januar erneut zum Arzt geht, wird der Betrag für die neue Franchise des laufenden Jahres angerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.2,
+   "t": "2026-12-04T19:16:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Ähm, und der Selbstbehalt, beginnt der auch wieder bei null?",
+   "stt": "gut ähm und der selbstbehalt beginnt der auch wieder bei null",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, der Selbstbehalt beginnt ebenfalls am 1. Januar eines jeden Kalenderjahres wieder bei null. Er ist pro Jahr auf maximal CHF 700 begrenzt (Erwachsene) und wird erst wieder aufgebraucht, wenn Sie im neuen Jahr Kosten über der Franchise haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.75,
+   "t": "2026-12-04T19:16:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gut. Ich erkläre ihr das so. Merci und auf Wiederhören.",
+   "stt": "ähm gut ich erkläre ihr das so merci und auf wiederhören",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.94,
+   "t": "2026-12-04T19:16:44+00:00"
+  }
+ ]
+}

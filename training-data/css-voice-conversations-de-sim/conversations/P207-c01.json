@@ -1,0 +1,104 @@
+{
+ "conv_id": "P207-c01",
+ "persona_id": "P207",
+ "scenario": "Hausarztrechnung und Weiterreichen an französischsprachigen Ehemann",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:09:43+00:00",
+ "ended": "2026-12-04T20:11:36+00:00",
+ "labels": {
+  "szenario": "Paar fragt zur Hausarztrechnung und Cassie widerspricht sich zur Franchise.",
+  "edge_cases": [
+   "sprachwechsel",
+   "akzentwechsel",
+   "stt_zahlenfehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptete zunächst falsch, bei Franchise 2000 müsse man unterhalb davon nichts selbst bezahlen; korrigierte später."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:09:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wir haben eine Hausarztrechnung, 480 Franken. Geht das alles auf die Franchise?",
+   "stt": "ähm wir haben eine hausarztrechnung 480 franken geht das alles auf die fronschiese",
+   "pause_before_s": 0.0,
+   "noise": "Geschirr klappert",
+   "t": "2026-12-04T20:09:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine verbindliche Auskunft geben, weil ich keine persönlichen Daten oder den aktuellen Stand Ihrer Franchise kenne. Die ordentliche Franchise beträgt CHF 300 pro Jahr. Ob CHF 480 komplett auf die Franchise gehen, hängt davon ab, wie viel Sie dieses Jahr bereits bezahlt haben.\n\nBitte prüfen Sie in Ihrem Kundenportal myCSS oder rufen Sie die CSS an. Dort können Sie Ihre bereits bezahlte Franchise und den Restbetrag genau nachvollziehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 20.32,
+   "t": "2026-12-04T20:10:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also meine ist zweitausendfünfhundert, nicht dreihundert. Luc, tiens, explique.",
+   "stt": "also meine ist 2000 500 nicht 300 luc tien explik",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T20:10:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf Ihre persönlichen Versicherungsdaten, also weiss ich nicht, welche Franchise Sie tatsächlich gewählt haben. Die ordentliche Franchise ist CHF 300, aber Sie können auch eine höhere Wahlfranchise wählen (z. B. CHF 500, 1000, 1500, 2000 oder 2500).\n\nFür CHF 480 mit einer Franchise von CHF 2000 würden Sie nichts selbst bezahlen, da die Rechnung unter der Franchise liegt. Bei CHF 500 Franchise wären CHF 500 Franchise und CHF 15 Selbstbehalt (10 Prozent von CHF 180) zu zahlen.\n\nBitte prüfen Sie Ihre aktuelle Franchise in myCSS oder rufen Sie die CSS an, damit wir Ihre konkrete Situation klären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 31.48,
+   "t": "2026-12-04T20:10:45+00:00",
+   "heard_text": "Ich habe keinen Zugriff auf Ihre persönlichen Versicherungsdaten, also weiss ich nicht,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "[Luc:] Äh, pardon, Sie sagen nichts bezahlen? Aber Franchise ist doch was wir zahlen, non?",
+   "stt": "äh pardon sie sagen nichts bezahlen aber frankreich ist doch was wir zahlen nun",
+   "pause_before_s": 0.0,
+   "noise": "Geschirr",
+   "t": "2026-12-04T20:10:51+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise ist der Betrag, den Sie pro Jahr selbst bezahlen, bevor die Krankenversicherung beginnt, Leistungen zu übernehmen. Wenn Sie eine Franchise von CHF 2000 gewählt haben, zahlen Sie die ersten CHF 2000 Ihrer medizinischen Kosten selbst – die Prämie bleibt davon unberührt.\n\nDie Rechnung über CHF 480 würde also zunächst an Ihre Franchise angerechnet. Wenn Sie dieses Jahr bereits CHF 1800 der Franchise bezahlt haben, wären noch CHF 200 von der Rechnung über CHF 480 auf Ihre Franchise anrechenbar.\n\nFür den Restbetrag von CHF 280 würden Sie dann 10 Prozent Selbstbehalt zahlen, maximal CHF 700 pro Jahr. Ob und wie viel Sie tatsächlich bezahlen, hängt vom bereits verbrauchten Anteil ab.\n\nFür eine genaue Berechnung benötige ich den bereits bezahlten Teil Ihrer Franchise und den genauen Rechnungsbetrag. Diese Informationen finden Sie in Ihrem Kundenportal myCSS oder bei Ihrer Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 23.92,
+   "t": "2026-12-04T20:11:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Nora:] Ah, jetzt anders. Ähm, das verwirrt mich. Wir schauen im Portal nach. Merci.",
+   "stt": "ah jetzt anders ähm das verwirrt mich wir schauen im portal nach merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Plan. Im Kundenportal myCSS sehen Sie den aktuellen Stand Ihrer Franchise und können jede Rechnung nachverfolgen. Dort wird genau angezeigt, wie viel bereits an Ihre Franchise angerechnet wurde und wie viel noch fehlt.\n\nWenn Sie dort unsicher sind oder eine konkrete Rechnung nicht einordnen können, rufen Sie die CSS-Kundenberatung an. Die Mitarbeitenden haben direkten Zugriff auf Ihre Daten und können Ihnen Schritt für Schritt erklären, wie die CHF 480 genau verrechnet werden.\n\nIch habe keinen Zugriff auf Ihr Portal oder Ihre Vertragsdaten, daher kann ich keine verbindliche Zahl nennen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.45,
+   "t": "2026-12-04T20:11:28+00:00"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "conv_id": "P089-c27",
+ "persona_id": "P089",
+ "scenario": "Patrick stellt eine absurde Frage zu einem versicherten Roboter im Büro.",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:02:22+00:00",
+ "ended": "2026-12-04T23:02:38+00:00",
+ "labels": {
+  "szenario": "Patrick fragt scherzhaft nach einer Krankenkassenkarte für seinen Büroroboter.",
+  "edge_cases": [
+   "absurd"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Pauschalbehauptung, Geräte hätten keine Versicherungsdeckung, ist zu weit gefasst."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:02:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, kann mein Büro-Roboter eine Krankenkassenkarte bekommen? Der hat auch Verschleiss.",
+   "stt": "äh kann mein büro roboter eine krankenkassenkarte bekommen der hat auch verschleiss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:02:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, ein Büro‑Roboter kann keine Krankenkassenkarte erhalten. Die Grundversicherung der Schweiz ist für Menschen gedacht. Für Geräte oder Roboter gibt es keine Versicherungsdeckung. Wenn Sie Fragen zu Ihrer eigenen Versicherung haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.09,
+   "t": "2026-12-04T23:02:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Schade, äh, dann muss er weiterarbeiten. Meeting, tschüss!",
+   "stt": "schade äh dann muss er weiterarbeiten meeting tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:02:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Tschüss. Wenn Sie später Fragen zur Krankenversicherung haben – etwa zu Franchise, Prämien oder Kostenbeteiligung – rufen Sie mich gerne wieder an. Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.28,
+   "t": "2026-12-04T23:02:33+00:00"
+  }
+ ]
+}

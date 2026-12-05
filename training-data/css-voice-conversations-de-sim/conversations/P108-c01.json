@@ -1,0 +1,102 @@
+{
+ "conv_id": "P108-c01",
+ "persona_id": "P108",
+ "scenario": "Erste Rechnung und Kostenbeteiligung verstehen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:43:29+00:00",
+ "ended": "2026-12-04T19:44:28+00:00",
+ "labels": {
+  "szenario": "Luca fragt nach einer Rechnung unter seiner Franchise.",
+  "edge_cases": [
+   "unterbrechung",
+   "stt_zahlenfehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselte zwischendurch Rechnungsbetrag und Franchise und fragte bereits genannte Angaben erneut."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:43:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, meine Rechnung ist vierhundert Franken. Ich zahle alles wegen Franchise?",
+   "stt": "äh meine rechnung ist vier hundert franken ich zahle alles wegen franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:43:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine persönlichen Daten oder Abrechnungen einsehen. Franchise, Selbstbehalt und Spitalbeitrag hängen von Ihrer gewählten Franchise ab. Erst wenn die Franchise erreicht ist, beteiligt sich die Versicherung. Wie hoch ist Ihre Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.35,
+   "t": "2026-12-04T19:43:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm zweitausendfünfhundert. Und dann, wie viel zahle ich noch?",
+   "stt": "ähm 2000 500 und dann wie viel zahle ich noch",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:43:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Um Ihren Anteil zu berechnen, benötige ich den Rechnungsbetrag und wissen, ob Ihre Franchise von CHF 2500 im laufenden Jahr bereits erreicht ist. Wie viel beträgt die Rechnung genau?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.17,
+   "t": "2026-12-04T19:43:50+00:00",
+   "heard_text": "Um Ihren Anteil zu berechnen, benötige ich den Rechnungsbetrag und wissen, ob",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Vierhundert, sagte ich. Äh, noch nichts bezahlt dieses Jahr.",
+   "stt": "400 sagte ich äh noch nichts bezahlt dieses jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:43:57+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Um Ihren Anteil zu berechnen, benötige ich den Rechnungsbetrag und wissen, ob Sie dieses Jahr bereits Franchise oder Selbstbehalt bezahlt haben. Die Franchise beträgt CHF 400. Wie hoch ist der Rechnungsbetrag und haben Sie bereits etwas bezahlt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.31,
+   "t": "2026-12-04T19:44:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein! Die Rechnung ist vierhundert, Franchise zweitausendfünfhundert. Vergessen Sie es.",
+   "stt": "nein die rechnung ist 400 franchise 2500 vergessen sie es",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Ihre Franchise CHF 2500 beträgt und Sie dieses Jahr noch nichts bezahlt haben, müssen Sie die gesamte Rechnung von CHF 400 selbst übernehmen. Die Versicherung beteiligt sich erst, wenn die Franchise erreicht ist. Prüfen Sie auf Ihrer Police, ob die Franchise korrekt eingetragen ist. Für eine persönliche Prüfung Ihrer Abrechnung wenden Sie sich an den Kundendienst der CSS oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.16,
+   "t": "2026-12-04T19:44:20+00:00"
+  }
+ ]
+}
