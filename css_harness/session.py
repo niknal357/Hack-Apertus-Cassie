@@ -382,13 +382,23 @@ _ID_NOTE = ("Hinweis des Systems: Die Person hat eine persönliche Nummer genann
             "Beantworte nur, was sie sonst noch gefragt hat.")
 _ACCOUNT = re.compile(r"zugriff|versichertennummer|\bnummern?\b|abrechnung|mycss|accès|numéro|décompte|access|number|statement|"
                       r"accesso|numero|conteggi", re.I)
-# The follow-up question that fits after an answer that rests on a rule card (keys of texts.FOLLOW_UP, in order).
-_NEXT = {
-    "core-franchise": ("selbstbehalt", "calc", "deadline"), "core-selbstbehalt": ("calc",), "core-reihenfolge": ("calc",),
-    "core-kalenderjahr": ("calc",), "core-spitalbeitrag": ("calc",), "rule-maximum-pro-jahr": ("calc",),
-    "css-rechnungen": ("calc",), "css-leistungsabrechnung": ("calc",), "beispiel-anna": ("calc",), "beispiel-lea": ("calc",),
-    "rule-franchise-wechseln": ("deadline", "levels"), "reply-change-deadline": ("levels",),
-    "rule-mindestfranchise-400": ("levels",),
+# The follow-up questions that fit after an answer that rests on a rule card (keys of texts.FOLLOW_UP, in order), and
+# the words by which the caller's own question names that card's topic. The card behind an answer is often a best
+# guess (session `_cited`), so a card counts only when Apertus named it first or the caller asked about its topic.
+_BILL_TOPIC = r"rechnung|rächnig|abrechnung|kosten|zahl|facture|décompte|payer|fattura|conteggio|pagare|\bbill|statement|\bpay"
+_CHANGE = r"wechs|änder|erhöh|senk|anpass|\bfrist|bis wann|chang|modifi|délai|cambi|termine|deadline"
+_NEXT: dict[str, tuple[str, tuple[str, ...]]] = {
+    "core-franchise": (r"franchise|franchigia|deductible", ("selbstbehalt", "calc", "deadline")),
+    "core-selbstbehalt": (r"selbstbehalt|quote-?part|aliquota|co-?pay", ("calc",)),
+    "core-reihenfolge": (r"reihenfolge|zuerst|selbstbehalt|" + _BILL_TOPIC, ("calc",)),
+    "core-kalenderjahr": (r"jahr|année|\banno\b|year", ("calc",)),
+    "core-spitalbeitrag": (r"spital|krankenhaus|klinik|hôpital|ospedale|hospital", ("calc",)),
+    "rule-maximum-pro-jahr": (r"maxim|höchst|obergrenze|plafond|massimo|\bcap\b|at most", ("calc",)),
+    "css-rechnungen": (_BILL_TOPIC, ("calc",)), "css-leistungsabrechnung": (_BILL_TOPIC, ("calc",)),
+    "beispiel-anna": (r"beispiel|exemple|esempio|example", ("calc",)),
+    "beispiel-lea": (r"beispiel|exemple|esempio|example", ("calc",)),
+    "rule-franchise-wechseln": (_CHANGE, ("deadline", "levels")), "reply-change-deadline": (_CHANGE, ("levels",)),
+    "rule-mindestfranchise-400": (r"400|mindestfranchise|minimalfranchise", ("levels",)),
 }
 _ANY_TOPIC = ("more", "more_else")  # when no card names a next step: is anything still open?
 _NO_OFFER_AFTER = ("boundary", "scope", "contact")  # cards that send the caller elsewhere: nothing is offered after them
@@ -1035,7 +1045,7 @@ class HarnessSession:
         self._doctor_too(turn)
         kinds = {(self.kb.by_id.get(c) or {}).get("kind") for c in turn.cited}
         if label.kind == prompt.ANSWER and not kinds.intersection(_NO_OFFER_AFTER) and not out.flagged:
-            self._offer(turn, (*(k for c in turn.cited for k in _NEXT.get(c, ())), *_ANY_TOPIC))
+            self._offer(turn, (*self._next_steps(turn, marked=bool(out.cites)), *_ANY_TOPIC))
 
     # ------------------------------------------------------------------ follow-up questions
 
@@ -1104,6 +1114,12 @@ class HarnessSession:
         self._say(turn, texts.clarify("ask_bill" if known else "ask_bill_franchise", turn.lang), fixed=True, kind="clarify",
                   last=True)
         self._emit(Clarify(turn.id, missing))
+
+    def _next_steps(self, turn: Turn, marked: bool) -> list[str]:
+        """The offers that fit the cards behind this answer. `marked`: Apertus named its sources itself."""
+        q = (turn.ask or turn.user).lower()
+        return [k for i, c in enumerate(turn.cited) if c in _NEXT
+                and ((marked and i == 0) or re.search(_NEXT[c][0], q)) for k in _NEXT[c][1]]
 
     def _fits(self, key: str) -> bool:
         """An offer is made only while it is news: not what the call already covered."""

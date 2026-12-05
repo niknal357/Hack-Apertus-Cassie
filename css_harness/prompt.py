@@ -14,9 +14,9 @@ The first line Apertus writes is a label:
     @ANDERES_THEMA                             not about health insurance: one friendly sentence, no handover
     @RUECKFRAGE                                it cannot tell what the caller wants to know: one short question back
 
-Apertus never ends an answer with an offer of its own. The follow-up question a turn ends with ("Soll ich das für eine
-Rechnung von Ihnen ausrechnen?") is picked and worded by code (session `_offer`, texts.FOLLOW_UP), which also knows
-what a "yes" to it means.
+Apertus never ends an answer with an offer of its own. The follow-up question a turn ends with ("Möchten Sie wissen,
+bis wann Sie Ihre Franchise ändern können?") is picked and worded by code (session `_offer`, texts.FOLLOW_UP), which
+also knows what a "yes" to it means.
 """
 
 from __future__ import annotations

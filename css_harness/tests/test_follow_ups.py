@@ -125,6 +125,15 @@ async def test_more_than_a_yes_is_a_question_and_is_searched_with_what_cassie_as
     assert s.turns[2].context == Q["selbstbehalt"] and "Selbstbehalt" in s._search_text(s.turns[2])
 
 
+async def test_a_card_that_is_only_a_guess_brings_no_offer_about_another_topic():
+    # no source marks: the Franchise card is named only because the answer says "300 Franken"
+    s = on(FakeLLM("@ANTWORT\nMit einer Franchise von 300 Franken können Sie die Krankenkasse auch auf Ende Juni wechseln."))
+    ev = await ask(s, 1, "wann kann ich die krankenkasse wechseln")
+    assert "core-franchise" in s.turns[1].cited and said(ev)[-1] == Q["more"]
+    s = on(FakeLLM("@ANTWORT\nDie Franchise beträgt für Erwachsene mindestens 300 Franken."))
+    assert said(await ask(s, 1, "wie hoch ist die franchise"))[-1] == Q["selbstbehalt"]  # the caller asked about it
+
+
 @pytest.mark.parametrize("question, answer", [
     ("was ist die franchise kurz bitte", FRANCHISE),                                # the caller wants it short
     ("ich habe kopfschmerzen, was kostet der arzt", FRANCHISE),                    # touched on health: the doctor sentences

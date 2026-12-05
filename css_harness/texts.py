@@ -158,10 +158,10 @@ FOLLOW_UP: dict[str, dict[str, str]] = {
         "en": "Would you like to know how the co-payment works once the deductible is used up?",
     },
     "calc": {
-        "de": "Soll ich das für eine Rechnung von Ihnen ausrechnen?",
-        "fr": "Voulez-vous que je le calcule pour une de vos factures ?",
-        "it": "Vuole che lo calcoli per una sua fattura?",
-        "en": "Shall I work that out for a bill of yours?",
+        "de": "Soll ich für eine Rechnung von Ihnen ausrechnen, was Sie selbst zahlen?",
+        "fr": "Voulez-vous que je calcule, pour une de vos factures, ce que vous payez vous-même ?",
+        "it": "Vuole che calcoli, per una sua fattura, quanto paga lei?",
+        "en": "Shall I work out, for a bill of yours, what you pay yourself?",
     },
     "calc_status": {
         "de": "Haben Sie eine Rechnung, die ich damit ausrechnen soll?",
