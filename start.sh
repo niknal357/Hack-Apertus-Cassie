@@ -37,7 +37,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SRC="$SRC/src"  # all the code, as the HackApertus/basel-css template lays it out
+SRC="$ROOT/src"  # all the code, as the HackApertus/basel-css template lays it out
 BACKEND="$SRC/demo-one/backend"
 SITE="$SRC/mycss-mock"
 API="$SRC/voicebot-api"
