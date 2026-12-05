@@ -1,0 +1,147 @@
+{
+ "conv_id": "P065-c21",
+ "persona_id": "P065",
+ "scenario": "Kostenbeteiligung bei langer stationärer Rehabilitation über den Jahreswechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:31:08+00:00",
+ "ended": "2026-12-04T22:32:04+00:00",
+ "labels": {
+  "szenario": "Nadine fragt nach Reha über den Jahreswechsel und den Folgen für die Kostenbeteiligung.",
+  "edge_cases": [
+   "pause",
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Die erste Antwort zum Spitalbeitrag begann irreführend mit Nein; die Nachfrage klärte die Januartage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:31:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin über Neujahr in der Reha. [Pause 3 s] Fängt die Franchise dann wirklich neu an?",
+   "stt": "ähm ich bin über neujahr in der reha fängt die franchise dann wirklich neu an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:31:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Die Franchise beginnt jedes Jahr am 1. Januar von vorne. Auch wenn Sie erst im Januar in der Reha sind, zählt das Behandlungsdatum für die Franchise. Eine Behandlung im Januar zählt somit zum neuen Jahr und verbraucht Ihre Franchise für dieses Jahr. Für eine persönliche Einschätzung Ihrer Situation wenden Sie sich gerne an Ihre CSS-Agentur oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.78,
+   "t": "2026-12-04T22:31:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, wenn die Rechnung erst im Februar kommt, zählt trotzdem der Dezemberteil zum alten Jahr?",
+   "stt": "und äh wenn die rechnung erst im februar kommt zählt trotzdem der dezemberteil zum alten jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:31:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Das Behandlungsdatum ist entscheidend, nicht das Rechnungsdatum. Wenn die Behandlung im Dezember stattgefunden hat, zählt der Kostenanteil für Franchise und Selbstbehalt zum alten Kalenderjahr. Erst ab dem 1. Januar beginnt die Franchise wieder bei null für das neue Jahr. Für Details zu Ihrer konkreten Abrechnung nutzen Sie bitte das Kundenportal myCSS oder kontaktieren Sie Ihre Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.03,
+   "t": "2026-12-04T22:31:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, zählt das auch für den Selbstbehalt? Der ist dieses Jahr schon ausgeschöpft.",
+   "stt": "hm zählt das auch für den selbstbehalt der ist dieses jahr schon ausgeschöpft",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:31:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das gilt auch für den Selbstbehalt. Er ist ebenfalls pro Kalenderjahr begrenzt und beginnt am 1. Januar wieder bei null. Wenn der Höchstbetrag von CHF 700 (Erwachsene) oder CHF 350 (Kinder) im alten Jahr bereits erreicht wurde, zahlen Sie im neuen Jahr erst wieder 10 Prozent Selbstbehalt ab Überschreitung der Franchise. Eine Rechnung aus dem Dezember wird also nicht mehr auf den neuen Selbstbehalts-Höchstbetrag angerechnet. Für Ihre persönliche Abrechnung hilft das Kundenportal myCSS oder ein Anruf bei Ihrer CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.45,
+   "t": "2026-12-04T22:31:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh okay, also im Januar zuerst wieder meine fünfzehnhundert, bevor die zehn Prozent anfangen?",
+   "stt": "äh okay also im januar zuerst wieder meine fünfzehnhundert bevor die zehn prozent anfangen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:31:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Bei einer Franchise von CHF 1'500 müssen Sie im neuen Kalenderjahr zuerst diese CHF 1'500 an Gesundheitskosten selbst tragen, bevor die 10 Prozent Selbstbehalt anfallen. Erst wenn Ihre Kosten die Franchise überschreiten, bezahlen Sie zusätzlich 10 Prozent vom Restbetrag. Das Jahr beginnt also wirklich mit null. Für eine konkrete Berechnung einer Rechnung nutzen Sie bitte das offizielle Tool auf priminfo.admin.ch oder fragen Sie Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.97,
+   "t": "2026-12-04T22:31:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und dieser Spitalbeitrag, äh, läuft der auch über den Jahreswechsel weiter?",
+   "stt": "und dieser spitalbeitrag äh läuft der auch über den jahreswechsel weiter",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:31:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, der Spitalbeitrag läuft nicht über den Jahreswechsel weiter. Er wird pro Spitalaufenthalt separat berechnet und hat keine Jahresobergrenze, die sich über das Jahr hinweg ansammelt. Es gibt keinen „Rest\" aus dem alten Jahr, den Sie im neuen Jahr weiterzahlen. Für jeden stationären Aufenthalt zahlen Sie CHF 15 pro Tag, es sei denn, Sie gehören zu einer befreiten Gruppe (Kinder bis 18, junge Erwachsene in Ausbildung bis 25, oder Leistungen bei Mutterschaft). Für Details zu Ihrer Situation wenden Sie sich an Ihre CSS-Agentur oder schauen Sie in Ihre Police.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.65,
+   "t": "2026-12-04T22:31:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, ich meine denselben Aufenthalt, muss ich auch für die Januartage zahlen?",
+   "stt": "aber äh ich meine denselben aufenthalt muss ich auch für die januartage zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:31:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Der Spitalbeitrag wird pro Kalendertag des stationären Aufenthalts berechnet. Wenn Ihr Aufenthalt über den Jahreswechsel hinweggeht, zahlen Sie für jeden Tag im Januar den Beitrag von CHF 15. Es gibt keine Ausnahme für den Jahreswechsel; jeder Tag zählt einzeln. Kinder bis 18 Jahre, junge Erwachsene in Ausbildung bis 25 Jahre und Leistungen bei Mutterschaft sind jedoch von diesem Beitrag befreit. Für eine genaue Abrechnung Ihrer Situation nutzen Sie bitte das Kundenportal myCSS oder kontaktieren Sie Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.82,
+   "t": "2026-12-04T22:31:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, das war vorher etwas verwirrend. Merci.",
+   "stt": "okay das war vorher etwas verwirrend merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:31:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gern geschehen! Es ist verständlich, dass die Regeln rund um Franchise, Selbstbehalt und Spitalbeitrag auf den ersten Blick verwirrend sein können, da sie sich nach Behandlungsdatum und Kalenderjahr richten. Wenn Sie noch Fragen zu Ihrer persönlichen Abrechnung haben, nutzen Sie am besten das Kundenportal myCSS oder rufen Sie Ihre CSS-Agentur an. Ich bin hier, wenn Sie weitere allgemeine Informationen benötigen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.91,
+   "t": "2026-12-04T22:31:58+00:00"
+  }
+ ]
+}

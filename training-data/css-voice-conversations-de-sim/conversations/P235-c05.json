@@ -1,0 +1,151 @@
+{
+ "conv_id": "P235-c05",
+ "persona_id": "P235",
+ "scenario": "Versicherungskarte vergessen und Apotheke",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:25:58+00:00",
+ "ended": "2026-12-04T20:29:46+00:00",
+ "labels": {
+  "szenario": "Giulia hat die Versicherungskarte in der Apotheke vergessen und fragt nach digitaler Karte und Rechnung.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "inline_pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Cassie behauptet wiederholt pauschal, ohne Karte sei eine Abrechnung oder spätere Einreichung kaum möglich; rät sogar, notwendige Medikamente später abzuholen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:25:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hallo, äh, ich habe meine Karte vergessen. Kann ich in der Apotheke trotzdem Medikamente holen?",
+   "stt": "hallo äh ich habe meine karte vergessen kann ich in der apotheke trotzdem medikamente holen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Hallo. Ohne die Versicherungskarte kann die Apotheke in der Regel keine Abrechnung mit Ihrer Krankenversicherung tätigen. Sie müssen die Rechnung vorstrecken und die Kostenbeteiligung (Franchise und Selbstbehalt) selbst tragen. Fragen Sie die Apotheke direkt oder holen Sie die Karte nach, wenn möglich. Für eine persönliche Beratung zur Abrechnung wenden Sie sich an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.94,
+   "t": "2026-12-04T20:26:27+00:00",
+   "heard_text": "Hallo. Ohne die Versicherungskarte kann die Apotheke in",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aspetta, äh, ich habe ein Rezept auf dem Handy. Reicht das vielleicht?",
+   "stt": "aspekte äh ich habe ein rezept auf dem handy reicht das vielleicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:50+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ein Rezept auf dem Handy reicht in der Regel nicht aus. Die Apotheke muss die Versicherungskarte sehen, um zu prüfen, ob die Leistungen gedeckt sind und welche Kostenbeteiligung (Franchise, Selbstbehalt) für Sie gilt. Ohne Karte kann sie das nicht sicher bestätigen. Lassen Sie die Karte bitte nachholen oder holen Sie die Medikamente zu einem späteren Zeitpunkt ab.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.41,
+   "t": "2026-12-04T20:26:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ma dai! Ähm, die Medikamente brauche ich heute. Kann ich nachträglich die Rechnung einreichen?",
+   "stt": "mal drei äh die medikamente brauche ich heute kann ich nachträglich die rechnung einreichen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine verbindliche Auskunft geben, aber nachträglich ist meist schwierig. Die Apotheke benötigt Ihre Karte zum Zeitpunkt der Abgabe, um die Abrechnung korrekt zu erstellen und die Kostenbeteiligung zu prüfen. Ohne Karte kann sie die Leistungen nicht eindeutig Ihrer Versicherung zuordnen. Holen Sie die Karte bitte so schnell wie möglich nach oder lassen Sie sich von jemand anderem helfen, der die Karte hat.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.24,
+   "t": "2026-12-04T20:27:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, wenn ich selber bezahle, kann ich doch die Quittung einreichen, oder?",
+   "stt": "aber äh wenn ich selber bezahle kann ich doch die quittung einreichen oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Selbst bezahlen ändert nichts an der Notwendigkeit der Karte. Die Apotheke muss Ihre Versicherungsdaten prüfen, um festzustellen, wie viel Franchise und Selbstbehalt anfallen und ob es sich um ein Medikament mit einem erhöhten Selbstbehalt von 40 Prozent handelt. Ohne Karte und Versichertennummer kann die Apotheke die Rechnung nicht korrekt an Ihre Versicherung weiterleiten. Holen Sie die Karte bitte nach oder lassen Sie sich von einer anderen versicherten Person helfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.62,
+   "t": "2026-12-04T20:27:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Uff, äh [Pause 3 s] ich frage jetzt direkt die Apotheke. Können die meine Daten anders finden?",
+   "stt": "uff äh ich frage jetzt direkt die apotheke können die meine daten anders finden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Apotheke kann Ihre Versicherungsdaten nicht ausfindig machen, wenn Sie keine Karte vorlegen. Sie benötigt die Versichertennummer und die Angaben auf der Karte, um die Abrechnung korrekt zu erstellen und zu prüfen, wie viel Franchise und Selbstbehalt Sie bereits bezahlt haben. Ohne diese Informationen kann sie die Kostenbeteiligung nicht richtig berechnen und die Rechnung nicht eindeutig Ihrer Versicherung zuordnen. Holen Sie die Karte bitte nach oder lassen Sie sich von jemand anderem helfen, der die Karte besitzt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.6,
+   "t": "2026-12-04T20:28:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, kann ich die digitale Karte in myCSS zeigen statt Plastik?",
+   "stt": "okay äh kann ich die digitale karte in my css zeigen statt plastik",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist möglich. Wenn Sie die CSS-App oder das Kundenportal myCSS nutzen, können Sie Ihre digitale Versicherungskarte dort einsehen oder herunterladen. Viele Apotheken akzeptieren diese digitale Karte mittlerweile als Nachweis. Prüfen Sie aber bitte vorher bei Ihrer Apotheke, ob sie die digitale Karte akzeptiert, und laden Sie sie vor dem Besuch auf Ihr Handy. Falls die Apotheke sie nicht akzeptiert, bleibt die Plastikkarte der sichere Weg.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.64,
+   "t": "2026-12-04T20:28:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, das probiere ich. Ähm, muss ich da erst eingeloggt sein?",
+   "stt": "ah das probiere ich äh muss ich da erst eingeloggt sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:29:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie müssen sich in myCSS einloggen, um die digitale Karte zu sehen oder herunterzuladen. Dazu benötigen Sie Ihre Versichertennummer und Ihr Passwort für das Kundenportal. Sobald Sie eingeloggt sind, finden Sie die Karte meist unter «Meine Versicherung» oder «Meine Dokumente». Laden Sie sie vor dem Besuch in der Apotheke auf Ihr Handy, damit sie bereitsteht. Falls Sie Probleme beim Einloggen haben, wenden Sie sich bitte an die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.02,
+   "t": "2026-12-04T20:29:05+00:00"
+  }
+ ]
+}

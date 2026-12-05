@@ -1,0 +1,103 @@
+{
+ "conv_id": "P283-c02",
+ "persona_id": "P283",
+ "scenario": "Medikamente und Selbstbehalt mit Sprachwechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:52:35+00:00",
+ "ended": "2026-12-04T20:53:10+00:00",
+ "labels": {
+  "szenario": "Camille fragt mit französischen Einsprengseln nach Selbstbehalt bei Medikamenten.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet zweimal fälschlich, medizinische Gründe für Originalpräparat führten zum erhöhten Selbstbehalt; nennt Spitalbeitrag pauschal zusätzlich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:52:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, médicaments, also Medikamente, wie funktioniert da der Selbstbehalt?",
+   "stt": "ähm medikamente also medikamente wie funktioniert da selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": "Strassenlärm und Echo",
+   "t": "2026-12-04T20:52:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei Medikamenten gilt normalerweise ein Selbstbehalt von 10 Prozent auf die Kosten, die über deiner Franchise liegen. Für bestimmte Arzneimittel, die deutlich teurer sind als gleichwertige Präparate mit demselben Wirkstoff (Original statt Generikum), beträgt der Selbstbehalt 40 Prozent – aber nur, wenn die Ärztin aus medizinischen Gründen das teurere Mittel verschreibt. Franchise und Spitalbeitrag werden zusätzlich wie gewohnt berechnet. Für eine genaue Berechnung einer konkreten Rechnung benötige ich den Rechnungsbetrag und deine gewählte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.48,
+   "t": "2026-12-04T20:52:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Pardon, vierzig Prozent gerade wenn meine Ärztin das ausdrücklich braucht? C’est bizarre.",
+   "stt": "pardon vierzig prozent gerade wenn meine ärztin das ausdrücklich braucht sie ist bizarr",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T20:52:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist korrekt: Wenn deine Ärztin aus medizinischen Gründen ausdrücklich ein teureres Originalpräparat verschreibt, zahlst du für dieses Medikament 40 Prozent Selbstbehalt statt 10 Prozent auf den Teil, der über der Franchise liegt. Franchise und Spitalbeitrag werden zusätzlich wie gewohnt berechnet. Für eine konkrete Rechnung benötige ich den Rechnungsbetrag und deine gewählte Jahresfranchise, um die Kostenbeteiligung genau zu berechnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.27,
+   "t": "2026-12-04T20:52:52+00:00",
+   "heard_text": "Das ist korrekt: Wenn deine Ärztin aus medizinischen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also äh, gibt es einen Höchstbetrag für diesen Selbstbehalt?",
+   "stt": "also äh gibt es einen hochbetrag für diesen selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:52:55+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für den Selbstbehalt gibt es eine Obergrenze pro Kalenderjahr: Erwachsene zahlen höchstens CHF 700 Selbstbehalt, Kinder höchstens CHF 350. Ist dieser Betrag erreicht, übernimmt die Grundversicherung die gedeckten Kosten für den Rest des Jahres vollständig. Danach zahlst du für die Leistungen der Grundversicherung keinen Selbstbehalt mehr, bis das neue Jahr beginnt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.84,
+   "t": "2026-12-04T20:52:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich frage meine Apotheke nochmal. Au revoir.",
+   "stt": "gut ähm ich frage meine apotheke noch mal auf wieder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:53:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Schritt. Wenn du unsicher bist, wie die Kostenbeteiligung auf einer konkreten Rechnung berechnet wird, sag mir einfach den Rechnungsbetrag und deine gewählte Franchise. Ich kann dir dann zeigen, wie sich Franchise, Selbstbehalt und der Anteil der Versicherung zusammensetzen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.98,
+   "t": "2026-12-04T20:53:04+00:00"
+  }
+ ]
+}

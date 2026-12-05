@@ -1,0 +1,134 @@
+{
+ "conv_id": "P023-c33",
+ "persona_id": "P023",
+ "scenario": "Kostenübernahme einer ärztlich verordneten Ernährungsberatung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:26:50+00:00",
+ "ended": "2026-12-04T23:27:48+00:00",
+ "labels": {
+  "szenario": "Tharshini erkundigt sich nach Bedingungen für Ernährungsberatung und Kostenbeteiligung.",
+  "edge_cases": [
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Formuliert Kostenübernahme und Selbstbehalt missverständlich und stellt eine Verordnung allein zu sicher als ausreichende Deckung dar."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:26:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm meine Ärztin empfiehlt Ernährungsberatung, zahlt Grundversicherung das?",
+   "stt": "ähm meine ärztin empfiehlt ernährungs beratung zahlt grund versicherung das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:26:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung übernimmt keine Kosten für eine reine Ernährungsberatung ohne medizinische Indikation. Wenn die Beratung jedoch ärztlich verordnet wird, zum Beispiel bei Diabetes, Adipositas oder anderen Krankheiten, kann sie unter bestimmten Bedingungen als medizinische Leistung gelten. Prüfen Sie das direkt mit Ihrer Ärztin oder der CSS unter Angabe Ihrer Versichertennummer. Für eine verbindliche Auskunft wenden Sie sich an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.96,
+   "t": "2026-12-04T23:26:59+00:00",
+   "heard_text": "Die Grundversicherung übernimmt keine Kosten für eine reine",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment äh bedeutet empfehlen ist nicht gleiche wie Verordnung auf Papier?",
+   "stt": "moment äh bedeutet empfehlen ist nicht gleiche wie verordnung auf papier",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:27:03+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Eine ärztliche Empfehlung ist kein Rezept. Die Grundversicherung übernimmt die Kosten für eine Ernährungsberatung nur, wenn die Beratung durch eine Ärztin oder einen Arzt verordnet wurde und medizinisch notwendig ist, zum Beispiel bei bestimmten Krankheiten. Ohne ärztliche Verordnung gilt sie als private Leistung. Prüfen Sie die Details in Ihrer Police oder fragen Sie direkt bei Ihrer CSS-Kundenberatung nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.23,
+   "t": "2026-12-04T23:27:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah äh und wenn ist verordnet, kommt trotzdem Franchise und Selbstbehalt?",
+   "stt": "ah äh und wenn ist verordnet kommt trotzdem fran schiese und selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:27:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Ernährungsberatung ärztlich verordnet ist, übernimmt die Grundversicherung die Kosten nach KVG. Trotzdem kommen Franchise und Selbstbehalt zur Anwendung, genau wie bei jeder anderen medizinischen Leistung. Das heisst: Zuerst bezahlen Sie Ihre Franchise, dann 10 Prozent Selbstbehalt bis zum jährlichen Höchstbetrag. Erst wenn diese Beträge erreicht sind, übernehmen wir den Rest der Kosten für die Beratung. Für eine genaue Berechnung benötige ich den Rechnungsbetrag und Ihre gewählte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.72,
+   "t": "2026-12-04T23:27:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm Sie sagen erst wenn Selbstbehalt voll, aber Kasse zahlt nicht schon neunzig Prozent?",
+   "stt": "äh sie sagen erst wenn selbst behalten voll aber kasse zahlt nicht schon neun zig prozent",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:27:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Die Grundversicherung übernimmt erst nach Abzug der Franchise und des Selbstbehalts. Das heisst: Sie zahlen zuerst Ihre Franchise und dann 10 Prozent Selbstbehalt auf den Restbetrag. Erst der Rest wird von der Versicherung übernommen. Die Krankenkasse zahlt nicht 90 Prozent direkt, sondern erst nach dieser Kostenbeteiligung. Für eine konkrete Zahl benötige ich den Rechnungsbetrag und Ihre gewählte Franchise. Haben Sie diese beiden Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.0,
+   "t": "2026-12-04T23:27:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein äh noch kein Preis. Muss Beraterin auch anerkannt sein von Kasse?",
+   "stt": "nein äh noch kein preis muss beraterin auch anerkannt sein von kasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:27:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist ein wichtiger Punkt. Damit die Kostenbeteiligung greift, muss die Ernährungsberatung von einer Person durchgeführt werden, die von der Krankenversicherung anerkannt ist (z. B. eine diplomierte Ernährungsberaterin HF oder eine Ärztin mit entsprechender Weiterbildung). Zudem muss die Beratung aus medizinischen Gründen verordnet sein (zum Beispiel bei Diabetes, Adipositas oder anderen Krankheiten).\n\nOhne ärztliche Verordnung und eine anerkannte Fachperson übernimmt die Grundversicherung die Kosten nicht. Prüfen Sie das bei der Beratung oder fragen Sie Ihre Ärztin nach einer entsprechenden Verordnung. Für Details zu Ihrer konkreten Situation wenden Sie sich am besten direkt an Ihre CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.09,
+   "t": "2026-12-04T23:27:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich frage Ärztin und CSS vor Termin. Danke, langsam war besser.",
+   "stt": "äh ich frage ärztin und ces es vor termin danke langsam war besser",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:27:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Plan. Wenn Sie die Ernährungsberatung von Ihrer Ärztin verordnen lassen, bevor Sie den Termin vereinbaren, wissen Sie genau, was die Grundversicherung übernimmt und was Sie selbst tragen müssen. So vermeiden Sie Überraschungen bei der Abrechnung.\n\nWenn Sie Fragen zur Kostenbeteiligung haben, nachdem Sie die Rechnung erhalten haben, helfe ich gerne weiter. Für Details zu Ihrer persönlichen Situation ist die CSS-Kundenberatung immer die beste Anlaufstelle. Haben Sie sonst noch etwas zur Krankenversicherung, das ich klären darf?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.67,
+   "t": "2026-12-04T23:27:42+00:00"
+  }
+ ]
+}

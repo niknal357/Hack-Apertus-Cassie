@@ -1,0 +1,136 @@
+{
+ "conv_id": "P135-c07",
+ "persona_id": "P135",
+ "scenario": "Therapie und missverständliche Abrechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:51:13+00:00",
+ "ended": "2026-12-04T19:53:15+00:00",
+ "labels": {
+  "szenario": "Nora hinterfragt eine falsche Berechnung ihrer Therapierechnung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "pause",
+   "unterbrechung",
+   "absurd"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Wiederholt behauptet sie falsch, die CSS zahle die 240 Franken trotz noch offener Franchise vollständig; ihr weiteres Zahlenbeispiel ist ebenfalls falsch."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:51:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, auf der Therapierechnung steht Selbstbehalt. Ist das die Prämie?",
+   "stt": "ähm auf der therapie rechnung steht selbst behalten ist das die premiere",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht dasselbe. Der Selbstbehalt ist ein Anteil, den du nach Erreichen deiner Franchise selbst zahlst (10 Prozent der Kosten über der Franchise). Die Prämie ist der monatliche Betrag, den du unabhängig von Rechnungen zahlst. Auf der Rechnung steht der Betrag, der nach Abzug von Franchise und Selbstbehalt noch zu deinen Lasten geht. Möchten Sie wissen, wie sich Franchise und Selbstbehalt konkret auf eine Rechnung auswirken?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.4,
+   "t": "2026-12-04T19:51:26+00:00",
+   "heard_text": "Nein, das ist nicht dasselbe. Der Selbstbehalt ist",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, die Rechnung ist 240 Franken und meine Franchise noch offen.",
+   "stt": "ja ähm die rechnung ist 240 franken und meine franchise noch offen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:39+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Um die Kostenbeteiligung zu berechnen, brauche ich noch deine gewählte Jahresfranchise. Welche Franchise hast du gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.17,
+   "t": "2026-12-04T19:51:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, fünfzehnhundert. [Pause 3 s] Dieses Jahr erst vierhundert bezahlt.",
+   "stt": "äh 15 100 dieses jahr erst 400 bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Deine Franchise beträgt CHF 1'500. Du hast bereits CHF 400 davon bezahlt. Bei einer Rechnung von CHF 240 gilt: Zuerst wird die Franchise abgezogen. Da CHF 240 unter CHF 1'500 liegen, zahlst du nichts aus der Franchise. Der Selbstbehalt von 10 Prozent kommt erst zum Tragen, wenn die Franchise im Jahr bereits erreicht ist. Da das noch nicht der Fall ist, zahlst du für diese Rechnung nichts zusätzlich. Die CSS übernimmt den vollen Rechnungsbetrag von CHF 240 nach Abzug deiner Franchise.\n\nHinweis: Dies ist eine Berechnung nach den allgemeinen Regeln. Prüfe deine Leistungsabrechnung auf allfällige Spitalbeiträge oder besondere Arzneimittel.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.56,
+   "t": "2026-12-04T19:52:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das kann doch nicht sein? Äh, ich dachte ich zahle bis 1500 selber.",
+   "stt": "das kann doch nicht sein äh ich dachte ich zahle bis 1500 selber",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist richtig verstanden: Bei einer Franchise von CHF 1'500 trägst du die Kosten selbst, bis du insgesamt CHF 1'500 erreicht hast. Bei einer einzelnen Rechnung von CHF 240 bist du noch weit davon entfernt. Du zahlst erst dann aus der Franchise, wenn die kumulierten Kosten im Kalenderjahr CHF 1'500 überschreiten.\n\nWenn du beispielsweise eine Behandlung von CHF 1'600 hättest, würdest du CHF 1'500 aus der Franchise bezahlen und CHF 100 (10 Prozent von CHF 100) als Selbstbehalt. Bei CHF 240 bleibt es bei CHF 0 Franchise und CHF 0 Selbstbehalt.\n\nWillst du wissen, wie es aussieht, wenn du die Franchise erreicht hast, oder brauchst du Hilfe beim Prämienvergleich?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.04,
+   "t": "2026-12-04T19:52:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zahlen Sie mir jetzt auch mein Mittagessen? Das ist doch Quatsch.",
+   "stt": "äh zahlen sie mir jetzt auch mein mittagessen das ist doch quatsch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin eine KI und habe keinen Einfluss auf deine Rechnungen. Ich kann nur erklären, wie die Regeln sind. Bei der Krankenversicherung gilt: Die Franchise ist ein Selbstbehalt für medizinische Leistungen. Ein Mittagessen ist keine medizinische Leistung und wird nicht über die Franchise oder den Selbstbehalt abgerechnet. Die CSS übernimmt das Mittagessen nicht.\n\nWenn du eine Leistungsabrechnung hast und unsicher bist, welche Kosten die Versicherung übernimmt, helfe ich gerne beim Lesen der Abrechnung. Hast du eine konkrete Rechnung einer Ärztin, Apotheke oder eines Spitals, die du prüfen möchtest?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.3,
+   "t": "2026-12-04T19:52:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich frage die CSS direkt. Ähm, auf Wiederhören.",
+   "stt": "nein ich frage die css direkt ähm auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören. Ich bin jederzeit für Sie da, wenn Sie Fragen zu Franchise, Selbstbehalt, Prämien oder offiziellen Quellen haben. Ein schönes Wochenende!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.29,
+   "t": "2026-12-04T19:52:56+00:00"
+  }
+ ]
+}

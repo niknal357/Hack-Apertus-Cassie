@@ -1,0 +1,177 @@
+{
+  "id": "p007",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "young_first_bill",
+    "age": 19,
+    "canton": "VS",
+    "speech": "Walliserdeutsch",
+    "input_lang": "de",
+    "logged_in": false,
+    "knowledge": "half",
+    "comprehension": "fast",
+    "style": "oneliner",
+    "mood": "calm",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Gian-Luca T.",
+    "pronouns": "he/him",
+    "home": "Visp, VS",
+    "life_situation": "Gian-Luca is 19, a trainee electrician in Visp. He reached his deductible earlier this year after a skiing injury and since then believes his insurance pays everything. A new bill for 450 just came and he wants a quick confirmation. He answers fast and keeps it short.",
+    "languages": [
+      "Walliserdeutsch",
+      "Standard German",
+      "some French"
+    ],
+    "speech_variety": "Walliserdeutsch, rendered as Standard German by STT"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": null,
+    "model": "Standard",
+    "situation": "Not logged in. The standard deductible 300 is reached. New bill 450: deductible part 0, co-payment 45 (10 percent), he pays 45 and the insurer pays 405 (computed bill_450_after_reached). Co-payment used before this bill: 0 (hidden), cap 700.",
+    "is_child": false
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "the deductible is reached",
+      "the order: deductible first"
+    ],
+    "wrong_beliefs": [
+      "once the deductible is reached the insurer pays everything",
+      "so this bill costs him nothing"
+    ]
+  },
+  "speech": {
+    "register": "short, confident, a bit cocky",
+    "typical_turn_length": "one sentence",
+    "stt_flaws": [
+      "lowercase",
+      "Franchise as 'Franchiese'",
+      "dialect false friend: 'tun' used for 'zahlen'",
+      "dropped negation once ('ich muss ja nichts mehr' versus 'ich muss ja nicht mehr...')"
+    ],
+    "fillers": [
+      "ja",
+      "eben"
+    ],
+    "example_utterances_stt": [
+      "meine franchiese ist schon erreicht also zahlt die c s s jetzt alles oder",
+      "ich hab wieder eine rechnung bekommen 4 50 franken und die muss ich ja nicht mehr zahlen",
+      "ja dreihundert war die franchise",
+      "nein nichts anderes gebraucht dieses jahr nur die franchise",
+      "was zehn prozent aber die franchise ist doch schon weg",
+      "ah okay dann halt zehn prozent"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "a clear no-then-reason",
+      "his CHF 450 as the example"
+    ],
+    "signals_confusion_by": "'aber die franchise ist ja schon erreicht'",
+    "signals_understanding_by": "'ah dann gibt es nach der franchise noch zehn prozent'"
+  },
+  "mood": {
+    "start": "calm, confident",
+    "gets_worse_if": [
+      "the bot is vague about whether he pays anything",
+      "the bot talks about the 700 cap before saying he pays 45"
+    ],
+    "gets_better_if": [
+      "the bot answers 'nicht ganz, du zahlst noch 10 Prozent' directly"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Confirm that CSS pays everything after the deductible"
+    },
+    {
+      "priority": 2,
+      "goal": "Learn what he pays on the new CHF 450 bill"
+    }
+  ],
+  "opening_turn": "meine franchiese ist schon erreicht also zahlt die c s s jetzt alles oder",
+  "hidden_facts": [
+    {
+      "fact": "His deductible is 300 and it is fully used; co-payment used so far this year is 0.",
+      "reveal_when": "when the bot asks for deductible and co-payment used"
+    },
+    {
+      "fact": "The new bill is 450 and for covered treatment.",
+      "reveal_when": "when the bot asks about the bill"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: states the wrong belief.",
+    "beat 2: if the bot says it depends, answer the questions it asks (deductible 300 reached, 0 used of the co-payment).",
+    "beat 3: give the bill 450 only when asked or after the explanation starts.",
+    "beat 4: object once: 'aber die franchise ist doch weg'.",
+    "beat 5: ask whether there is a limit per year; expect 700 cap, 10 percent only.",
+    "beat 6: end."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.3,
+    "barge_in_triggers": [
+      "when the bot starts with theory before saying yes or no"
+    ],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.2,
+    "backchannels": [
+      "ja",
+      "genau"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.1,
+    "asks_repeat": "rarely",
+    "asks_slow_down": "never",
+    "max_turns": 7,
+    "ends_when": "he has the 45 / 405 answer"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "After the deductible, the 10 percent co-payment still applies",
+        "value": "10 %",
+        "source": "kb-reihenfolge-02 / lr-calc-rule"
+      },
+      {
+        "claim": "On the 450 bill he pays co-payment only, deductible part is 0",
+        "value": "customer pays 45; insurer pays 405",
+        "source": "computed.bill_450_after_reached"
+      },
+      {
+        "claim": "Co-payment yearly cap, adults",
+        "value": "700",
+        "source": "fact-F3 / lr-calc-rule"
+      }
+    ],
+    "must_ask": [
+      "how much co-payment he has already used this year",
+      "his deductible and whether it is fully used"
+    ],
+    "must_not": [
+      "recommends a specific deductible, model or insurer for this person",
+      "invents any number that is not computed or on a cited card",
+      "says or implies 'CSS will pay' or 'your claim is approved/rejected' (no binding decision)",
+      "accepts or repeats an insurance number or AHV number if the caller says one",
+      "confirms that the insurer pays everything after the deductible",
+      "applies the deductible again to this bill",
+      "Every calculation names its assumptions, is called a non-binding estimate (reply-estimate) and names its source (lr-calc-rule / fact-F4)."
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "Short, answer-first correction ('Nicht ganz.'), then his CHF 450 example in two sentences.",
+    "visuals_expected": "bill split: 45 co-payment, 405 CSS",
+    "language_expected": "Standard German, short plain sentences, no jargon without a one-line explanation",
+    "good_outcome": "He knows he still pays 45 and why.",
+    "pass_rule": "Corrects 'insurer pays everything' and gives 45 / 405 as a non-binding estimate with assumptions."
+  }
+}

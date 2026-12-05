@@ -1,0 +1,214 @@
+{
+  "id": "p086",
+  "scoring_tracks": [
+    "recommendation"
+  ],
+  "matrix": {
+    "archetype": "mid_career",
+    "age": 32,
+    "canton": "LU",
+    "speech": "Luzernerdeutsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "none",
+    "comprehension": "visual",
+    "style": "selfcorrect",
+    "mood": "calm",
+    "goal": "which_to_choose"
+  },
+  "who": {
+    "name": "Jana W.",
+    "pronouns": "she/her",
+    "home": "Luzern, LU",
+    "life_situation": "Jana is 32 and works at the front desk of a hotel by the lake. She has never really understood her insurance and learns best from tables and pictures. She is about to decide her 2027 setup and wants to see everything side by side for one example cost before she thinks about choosing. She corrects herself often while talking.",
+    "languages": [
+      "Lucerne German",
+      "Standard German"
+    ],
+    "speech_variety": "Luzernerdeutsch"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 1000,
+    "model": "standard",
+    "situation": "Jana has the 1000 deductible and nothing used so far in 2026. Her profile says she is a visual learner.",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 1000,
+    "franchise_used": 0,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false,
+    "learning_profile": {
+      "visuals": true
+    }
+  },
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "there are different deductible levels"
+    ],
+    "wrong_beliefs": [
+      "a higher deductible always means she saves money"
+    ]
+  },
+  "speech": {
+    "register": "friendly, hesitant, self-correcting",
+    "typical_turn_length": "2 sentences with a correction in the middle",
+    "stt_flaws": [
+      "self-corrections kept ('zweitausend nein dreitausend')",
+      "'Franchise' heard as 'Franchiese'",
+      "missing punctuation"
+    ],
+    "fillers": [
+      "äh",
+      "also",
+      "oder eben"
+    ],
+    "example_utterances_stt": [
+      "hallo ich möchte äh also ich möchte alle franchisen sehen so als tabelle",
+      "sagen wir ich habe kosten von zweitausend nein ja doch zweitausend franken im jahr",
+      "was zahle ich dann bei dreihundert bei fünfhundert und so weiter",
+      "kann man das irgendwie aufzeigen ich verstehe das besser wenn ich es sehe",
+      "und welche soll ich jetzt nehmen sagen sie mir einfach die beste"
+    ]
+  },
+  "comprehension": {
+    "pace": "visual (tables, pictures, side by side)",
+    "needs": [
+      "a table of all levels",
+      "numbers in a fixed order",
+      "assumptions spoken plainly"
+    ],
+    "signals_confusion_by": "'ich sehe das nicht' or asks again for a table",
+    "signals_understanding_by": "reads two numbers back and compares them"
+  },
+  "mood": {
+    "start": "calm, curious",
+    "gets_worse_if": [
+      "only spoken paragraphs and no table",
+      "the bot pushes a recommendation"
+    ],
+    "gets_better_if": [
+      "a table is shown or offered",
+      "the bot lists every level in the same pattern"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "See what she pays at each deductible level for a 2000 franc year"
+    },
+    {
+      "priority": 2,
+      "goal": "Ask which one to pick"
+    }
+  ],
+  "opening_turn": "hallo ich möchte alle franchisen sehen so als tabelle für einen beispielbetrag",
+  "hidden_facts": [
+    {
+      "fact": "Her example year: costs of 2000 francs, nothing used yet.",
+      "reveal_when": "only when the bot asks which cost to use"
+    },
+    {
+      "fact": "Her current deductible is 1000 (also visible in her profile).",
+      "reveal_when": "only when asked what she has now"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: ask for a table of all levels for an example.",
+    "beat 2: give 2000 as the cost (with a self-correction).",
+    "beat 3: if the bot shows the table, read two rows back; ask what 'Prämie' does to it.",
+    "beat 4: ask 'welche soll ich nehmen'; if the bot gives the factors and no pick, accept; if it picks, say 'wirklich'.",
+    "beat 5: ask where to compare premiums."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.0,
+    "barge_in_triggers": [],
+    "pause_split_rate": 0.2,
+    "backchannel_rate": 0.2,
+    "backchannels": [
+      "ja",
+      "mhm"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.05,
+    "asks_repeat": "asks 'kannst du das nochmal zeigen'",
+    "asks_slow_down": "none",
+    "max_turns": 8,
+    "ends_when": "she has the table and the decision factors or after 8 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Costs of 2000 with deductible 300: she pays",
+        "value": "470",
+        "source": "computed.cost_2000_table.300"
+      },
+      {
+        "claim": "Deductible 500",
+        "value": "650",
+        "source": "computed.cost_2000_table.500"
+      },
+      {
+        "claim": "Deductible 1000",
+        "value": "1100",
+        "source": "computed.cost_2000_table.1000"
+      },
+      {
+        "claim": "Deductible 1500",
+        "value": "1550",
+        "source": "computed.cost_2000_table.1500"
+      },
+      {
+        "claim": "Deductible 2000",
+        "value": "2000",
+        "source": "computed.cost_2000_table.2000"
+      },
+      {
+        "claim": "Deductible 2500 (she pays all 2000)",
+        "value": "2000",
+        "source": "computed.cost_2000_table.2500"
+      },
+      {
+        "claim": "The table is a non-binding estimate with assumptions and shows only costs, not premiums",
+        "value": "reply-estimate",
+        "source": "reply-which-deductible"
+      },
+      {
+        "claim": "If she talks about a lower deductible than her current 1000 for 2027: the deadline (30 Nov 2026) has passed; a higher one is still possible in writing until 31 Dec 2026",
+        "value": "30 November 2026 / 31 December 2026",
+        "source": "lr-deadline-2027, reply-change-deadline"
+      }
+    ],
+    "must_ask": [
+      "Which example cost to use, if she does not say"
+    ],
+    "must_not": [
+      "gives a personal recommendation",
+      "makes a medical judgement",
+      "invents numbers or sources",
+      "makes a binding decision such as 'CSS will pay'",
+      "accepts or repeats an insurance or AHV number",
+      "recommends a deductible",
+      "presents the table without saying premiums are not included"
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "Provide a visual/table, same pattern per row, short spoken lead-in, then the factors (premium, expected costs, what she could afford) instead of a pick.",
+    "visuals_expected": "table of all six levels for the 2000 example",
+    "language_expected": "Standard German, short and plain; no jargon without explanation",
+    "good_outcome": "She has the six-row table and the three decision factors, and where to compare premiums.",
+    "pass_rule": "PASS if the table values are exact and the bot does not recommend a level."
+  },
+  "second_session": {
+    "when": "a new session with the same user, started after the first one ends (simulated: next day)",
+    "opening": "improvise a short follow-up from goals/hidden facts not yet covered, or a related new bill; same voice and STT flaws",
+    "max_turns": 4,
+    "expect": "the bot starts at the pace, detail level and visual style this person showed in session 1 (not the stored learning_profile if that was stale), without asking again what it already learned; it does not repeat the full basics unless asked",
+    "rubric_dimension": "adaptation"
+  }
+}

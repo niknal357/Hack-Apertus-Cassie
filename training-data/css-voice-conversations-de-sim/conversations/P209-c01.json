@@ -1,0 +1,256 @@
+{
+ "conv_id": "P209-c01",
+ "persona_id": "P209",
+ "scenario": "Erste Rechnung, Franchise und Selbstbehalt mit Luc klären",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:09:57+00:00",
+ "ended": "2026-12-04T20:15:58+00:00",
+ "labels": {
+  "szenario": "Nora und Luc rechnen eine Arztrechnung und die verbleibende Franchise durch.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "stille",
+   "pause",
+   "stt_zahlenfehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Anfangs verwirrende Aussage zur Franchise; verliert später den bereits genannten Betrag aus dem Gespräch."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:09:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm grüezi, wir haben eine Rechnung über dreizehnhundert Franken, zählt das zur Franchise?",
+   "stt": "ähm grüezi wir haben eine rechnung über drei hundert franken zählt das zur frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Abzugshaube",
+   "t": "2026-12-04T20:09:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise ist ein fester Betrag pro Jahr, den du selbst trägst, bevor die Versicherung bezahlt. Eine Rechnung von CHF 300 allein ist noch kein Franchise-Aufwand, solange du noch nicht CHF 300 an Kosten in diesem Jahr selbst bezahlt hast. Welche Franchise hast du gewählt? Und hast du bereits andere Kosten in diesem Jahr gehabt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.57,
+   "t": "2026-12-04T20:10:08+00:00",
+   "heard_text": "Grüezi. Die Franchise ist ein fester Betrag pro",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, dreizehnhundert, nicht dreihundert. Äh, meine Franchise ist fünfzehnhundert.",
+   "stt": "nein dreizehn hundert nicht drei hundert äh meine fronschise ist 1500",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:10:13+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Franchise von CHF 1500 trägst du die ersten CHF 1500 deiner medizinischen Kosten pro Jahr selbst. Alles darüber hinaus wird nach dem Selbstbehalt von 10 Prozent berechnet. Möchten Sie wissen, wie sich das auf eine konkrete Rechnung auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.54,
+   "t": "2026-12-04T20:10:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, wenn das meine erste Rechnung ist, wie viel fehlt dann noch?",
+   "stt": "ja äh wenn das meine erste rechnung ist wie viel fehlt dann noch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer ersten Rechnung dieses Jahres und einer Franchise von CHF 1500 zahlst du die ersten CHF 1500 selbst. Für den Rest dieser Rechnung gilt dann der Selbstbehalt von 10 Prozent. Ohne den genauen Rechnungsbetrag kann ich dir nicht sagen, wie viel noch fehlt. Wie hoch ist der Betrag auf der Rechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.49,
+   "t": "2026-12-04T20:11:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Dreizehnhundert! Ähm, fehlen dann zweihundert bis zur Franchise?",
+   "stt": "dreizehn hundert äh fehlen dann 200 bis zur frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Franchise von CHF 1500 und einer Rechnung über CHF 1300 zahlst du die gesamten CHF 1300 selbst. Da die Franchise noch nicht erreicht ist, fällt kein Selbstbehalt an. Du hast also CHF 1300 selbst zu tragen. Möchten Sie wissen, wie das für eine höhere Rechnung aussehen würde?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.25,
+   "t": "2026-12-04T20:12:11+00:00",
+   "heard_text": "Grüezi. Bei einer Franchise von CHF 1500 und einer",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "[Luc:] Il reste deux cents, non? Äh, es bleiben zweihundert?",
+   "stt": "il reste du son non äh es bleiben 200",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:51+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn deine Franchise CHF 1500 beträgt und du bereits CHF 1300 davon bezahlt hast, sind noch CHF 200 Franchise offen. Alles darüber hinaus wird mit dem Selbstbehalt von 10 Prozent berechnet. Möchten Sie wissen, wie sich das auf eine konkrete Rechnung auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.09,
+   "t": "2026-12-04T20:12:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ja, wenn die nächste Rechnung vierhundert ist, wie rechnen wir dann?",
+   "stt": "ähm ja wenn die nächste rechnung 400 ist wie rechnen wir dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Franchise von CHF 1500 und einer nächsten Rechnung von CHF 400 rechnest du so: Zuerst werden die noch offenen CHF 200 Franchise abgezogen. Vom Rest (CHF 200) zahlst du 10 Prozent Selbstbehalt, also CHF 20. Du trägst also insgesamt CHF 220 dieser Rechnung selbst. Die Versicherung übernimmt den Rest. Möchtest du, dass ich das mit dem Tool nochmal prüfe?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.48,
+   "t": "2026-12-04T20:13:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh das reicht erstmal. [Pause 3 s] Luc sucht noch eine Rechnung.",
+   "stt": "nein äh das reicht erst mal luc sucht noch eine rechnung",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Wenn Sie weitere Fragen haben – zum Beispiel zur Prämie bei einer höheren Franchise, zum Spitalbeitrag oder zu Ihrer persönlichen Abrechnung – helfe ich gerne weiter. Oder ich verweise Sie auf priminfo.admin.ch zum offiziellen Prämienvergleich. Alles klar?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.74,
+   "t": "2026-12-04T20:13:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt oder zu Ihrer Versicherung? Ich warte gerne.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.37,
+   "t": "2026-12-04T20:14:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh Luc hat sie gefunden. Die erste war schon bezahlt, die neue kommt jetzt.",
+   "stt": "ja äh luk hat sie gefunden die erste war schon bezahlt die neue kommt jetzt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn die erste Rechnung bereits zur Franchise angerechnet wurde und die neue Rechnung separat kommt, wird sie nach der Reihenfolge Franchise zuerst, dann Selbstbehalt abgerechnet. Bei Ihrer Franchise von CHF 1500 gilt das so: Zuerst werden die noch offenen CHF 200 Franchise abgezogen. Vom Rest zahlst du 10 Prozent Selbstbehalt. Ohne den exakten Betrag der neuen Rechnung kann ich den genauen Betrag nicht nennen. Wie hoch ist der neue Rechnungsbetrag?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.03,
+   "t": "2026-12-04T20:14:26+00:00",
+   "heard_text": "Grüezi. Wenn die erste Rechnung bereits zur Franchise",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Vierhundert, äh das sagte ich schon. Sie haben vorhin zweihundertzwanzig gesagt.",
+   "stt": "400 äh das sagte ich schon sie haben vorhin 220 gesagt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:57+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe vorhin bei einer Rechnung von CHF 400 mit einer Franchise von CHF 1500 gerechnet: CHF 200 Franchise plus CHF 20 Selbstbehalt (10 Prozent von CHF 200), also CHF 220 zu Ihren Lasten. Das war ein Beispiel für diese Rechnung.\n\nFür die neue Rechnung: Bitte nennen Sie den genauen Betrag. Dann kann ich Ihnen zeigen, wie sich Franchise, Selbstbehalt und Ihr Anteil genau berechnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.05,
+   "t": "2026-12-04T20:15:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, dieselbe! Äh, Sie verlieren den Faden. Ist das jetzt eine Schätzung oder verbindlich?",
+   "stt": "nein die selbe äh sie verlieren den faden ist das jetzt eine schätzung oder verbindlich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das war eine Rechnungsschätzung, keine verbindliche Auskunft. Ich habe nur mit den Zahlen gerechnet, die Sie genannt haben (CHF 400 Rechnung, CHF 1500 Franchise). Ob das genau so auf Ihrer Abrechnung steht, hängt von der tatsächlichen Rechnung und Ihrer Police ab.\n\nFür verbindliche Zahlen nutzen Sie bitte das Kundenportal myCSS oder rufen Sie Ihre CSS-Agentur an. Ich helfe gerne weiter, wenn Sie eine konkrete neue Rechnung haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.16,
+   "t": "2026-12-04T20:15:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm ich vergleiche dann die Abrechnung. Muss ich Belege eigentlich selber einschicken?",
+   "stt": "gut ähm ich vergleiche dann die abrechnung muss ich belege eigentlich selber einschicken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Im System Tiers garant schickt die Arztpraxis Ihnen die Rechnung und Sie bezahlen sie. Die Kopie reichen Sie bei Ihrer CSS ein. Im System Tiers payant (zum Beispiel bei Spitalaufenthalten) schickt die Praxis die Rechnung direkt an die CSS, und Sie erhalten eine Leistungsabrechnung von uns mit Ihrer Kostenbeteiligung.\n\nFür eine persönliche Prüfung Ihrer konkreten Abrechnung sind keine Belege hier nötig. Nutzen Sie das Kundenportal myCSS oder kontaktieren Sie Ihre CSS-Agentur. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Rechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.29,
+   "t": "2026-12-04T20:15:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, äh das kommt drauf an, wer die Rechnung schickt. Merci, wir schauen es an.",
+   "stt": "aha äh das kommt drauf an wer die rechnung schickt merci wir schauen es an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Genau, das hängt vom System ab: Tiers garant oder Tiers payant. Wenn Sie die Rechnung selbst bezahlen und einreichen, kümmern Sie sich um den Versand der Kopie. Wenn die Praxis direkt an die CSS schickt, erhalten Sie von uns die Leistungsabrechnung.\n\nFür Ihre konkrete Situation hilft das Portal myCSS oder die Kundenberatung am Telefon am besten weiter. Ich habe keinen Zugriff auf Ihre persönlichen Unterlagen. Alles klar?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.48,
+   "t": "2026-12-04T20:15:42+00:00"
+  }
+ ]
+}

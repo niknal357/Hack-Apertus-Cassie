@@ -1,150 +1,211 @@
 # css_harness
 
-The text-in, text-out core of the CSS voicebot. It takes streaming transcripts and returns checked sentences, cards, clarifying questions and handovers. Apertus v1.5 70B reads every question; code routes, calculates and checks. It implements [`css_contract`](../css_contract/CONTRACT.md) v0.1.
+The part of Cassie between speech recognition and the dialect translator. Recognised text goes in; checked Standard German sentences (or French, Italian, English) and screen cards come out.
 
-> Three mechanisms are ported from [local-model-harness](https://github.com/SamuelHitzinger/local-model-harness), branch `harness-foundation` (`5fc4588`): the grounding check, the "no harness system prompt" rule and the first-complete-JSON parsing. The section [Ported](#ported-and-not-ported) lists each item.
+**Apertus v1.5 70B writes the answers. Code does everything around it:** it removes personal numbers, looks up the knowledge, calculates, checks every sentence before it is spoken, and builds every picture.
+
+> Each prompt is a single user message with no system prompt of our own, because Apertus follows its built-in system prompt better. It was measured in [local-model-harness](https://github.com/SamuelHitzinger/local-model-harness) (branch `harness-foundation`, `5fc4588`).
 
 ## Use
 
 ```python
 from css_contract import SessionConfig
-from css_harness import create_session          # the lab loads "css_harness:create_session"
+from css_harness import create_session
 
-session = create_session(SessionConfig(lang="de"), deps)
-await session.feed(event)                       # returns at once
+session = create_session(SessionConfig(lang="de"), deps)   # deps: css_contract.Deps
+await session.feed(event)                                  # returns at once
 async for out in session.events(): ...
 ```
 
 ```sh
-# Python 3.12, standard library only
-python -m css_harness.dev --official            # the 10 official questions against the gateway
-python -m css_harness.dev --rules "Meine Franchise ist 300 und die Rechnung 1000, was zahle ich?"   # no model
-python -m css_harness.evals.dev_eval            # 119 labelled dev cases, scored without a judge model
-uv run --no-project --with pytest python -m pytest css_harness/tests -q
+# a quick chat against the gateway (keys from LLM_API_KEY or ~/.config/swissai/)
+uv run python -m css_harness.lab "Was ist eine Franchise?" "Rechnung 1000, Franchise 300, was zahle ich?"
+uv run python -m css_harness.lab --profile lea "Wie viel von meiner Franchise ist noch offen?"
+
+uv run --group dev pytest css_harness -q          # 286 tests, no model, a few seconds
+uv run python -m css_harness.evals.labels         # 53 live turns: does Apertus pick the right label and figures?
 ```
 
-**Infomaniak (team gateway):** `set -a; . /path/to/.env; set +a` with `INFOMANIAK_API_KEY` and `INFOMANIAK_PRODUCT_ID`, then `python -m css_harness.dev --official --warm` (needs `httpx`, e.g. `uv run --no-project --with httpx ...`). Infomaniak serves `swiss-ai/Apertus-v1.5-70B` but no Apertus 8B, so the guard runs as `"70b"` there; calls are hedged after 1.0 s (see `css_deps/llm.py`).
+Apertus always runs on the gateway (Keera). Nothing here loads a language model locally.
 
-`css_harness.dev` holds a small real `Deps` for trying things by hand (gateway client, eight source cards, two synthetic profiles). It reads the gateway key from `LLM_API_KEY` or `~/.config/swissai/`. The harness itself reads nothing from the environment; it only uses `deps`.
-
-## How a turn works
+## One turn
 
 ```
-Transcript(partial/stable/final)
-   │  cleanup (sanitize.py): number words → digits, AHV / insured numbers / IBAN / phone / e-mail removed
-   │  rule guards (guards.py): emergency keywords, backchannel, medical-advice patterns
+caller's words (final transcript)
+   │
+   ├─ code: remove insured numbers, AHV numbers, IBAN, phone, e-mail; number words → digits   (sanitize.py)
+   ├─ code: pick the language; "mhm" while Cassie speaks is no new question                    (guards.py)
+   ├─ code: emergency words → the 144 sentence and a 144 card at once, no model                (guards.py)
+   │        thoughts of suicide, also said indirectly → the helpline 143 first, then 144
+   ├─ code: "I want to talk to a person" → the handover and the CSS number, no model           (guards.py)
+   ├─ code: "which Franchise should I take?" → the prepared reply, word for word, no model     (guards.py)
+   ├─ code: "show me all Franchise levels" → the same bill at every level as a table, no model (guards.py)
+   ├─ code: look up the knowledge: 7 pinned rule cards + 3 found by search                     (knowledge.py)
+   │
    ▼
-reader (reader.py)            one 70B call → one line of JSON: intent, figures, flags
-   + guard call(s)            8B and/or 70B few-shot label in parallel → EMERGENCY / MEDICAL / MIXED / OK
+Apertus 70B, one streamed call                                                                 (prompt.py)
+   its first line is a label:
+     @ANTWORT          it goes on and writes the answer
+     @RECHNEN …        a bill is to be calculated: the stream is cut, code takes over
+     @KEINE_QUELLE     an insurance question the sources do not cover: it says so; code adds the CSS contact
+     @ANDERES_THEMA    not about health insurance: one friendly sentence, no handover
+   │                                         ┌─ beside it: css_guard reads the question
+   ▼                                         ▼
+each sentence, before it is spoken                                                             (checker.py)
+   ├─ every number must come from a source, the calculation, the caller or the profile
+   ├─ no personal recommendation, no binding promise ("you will get CHF … back")
+   ├─ a label never reaches the caller; a sentence said in the last turns is not said again
+   ├─ CSS's own phone numbers may be said; any other number needs a source
+   ├─ a near-copy of a fixed legal sentence is replaced by the exact wording
+   └─ css_guard reads it: no medical advice
+   │
    ▼
-router (plan.py), in code     answer / calculate / clarify / factors / handover / fixed
-   ├─ calculator (calc.py)    integer Rappen, sentences from templates
-   ├─ prepared legal replies  word for word from hackathon/partners/css/legal-rules.md (texts.py)
-   ├─ prepared explanations   each sentence only if a source card supports it
-   └─ writer (writer.py)      70B writes from source cards, only when no prepared sentence fits
-   ▼
-checker (checker.py)          per sentence: numbers, source, language, no recommendation / medical advice
-   ▼
-Card … Say … Clarify / Handover … TurnDone
+Say (one sentence) … Card (pictures, built by code) … Handover … TurnDone
 ```
 
-- **The model reads, code decides.** This follows `experiments/arch-bench` (reading only: 94 %, model does everything: 83 %, routing and maths in code: 0 errors in 756 rows). The 70B never does arithmetic and never chooses the behaviour.
-- **Figures must have been said.** A figure in the reader's JSON is dropped unless that number is in the caller's words or in the conversation state.
-- **Safety flags only add.** An emergency keyword, the reader's flag or the guard call can each raise "emergency" or "medical"; none can clear it. An emergency keyword answers with the fixed 144 sentence without any model call.
-- **No source, no sentence.** Every prepared explanation sentence names the evidence a card must contain (for example "Selbstbehalt" and "700" in the same card). With a reduced card set the sentence is not spoken, and if nothing is left the turn is a handover with "no reliable source".
-- **Cards before sentences.** A calculation emits `cost_split` and `calc_steps` first; every amount spoken is a value in them.
-- **Written answers stream.** When the 70B writes, each sentence that passes the writer check and the session check is a `Say` at once. The gate is decided before sentence 1, numbers are checked against the cards cited so far, a `sources` card (updated when a new card is cited) comes before the sentence that cites it, and the source line closes the answer with `last=True`. If no sentence passes, the turn is the usual "no reliable source" handover.
+### Calculations
 
-### Listening while the caller speaks
+Apertus never calculates. On `@RECHNEN rechnung=… franchise=… bezahlt=…` code takes the figures, drops any the caller never said, fills gaps from the conversation or the logged-in profile, and calculates in whole Rappen (`calc.py`). Code shows the cost cards, speaks the result sentence and explains the steps in its own sentences, in the caller's language. (With the option `explain: "apertus"` a second Apertus call writes the explanation instead; a reviewer showed it can swap the caller's and the insurer's share without tripping the number check, so it is off by default.) A missing figure is asked for once (`Clarify`).
 
-When the caller pauses (no new transcript for 250 ms) on a text of six words or more, the reader and the guard call start early: at most four such starts per turn, at least 1.2 s apart. The result is tagged with the cleaned text it was based on. At `final`, the same text (trailing "bitte", "merci" ignored) reuses it; a changed text is read again. A `stable` that is only a prefix of a partial already seen changes nothing. Nothing is spoken before `final`. A cut turn cancels its early read. If the model fails, early reads stop for 20 s and the rules-only reader takes over.
+- The Franchise did not come: Cassie takes the ordinary one (300) and says so. A Franchise that does not exist ("400") gets the list of levels.
+- The amount came, but not as a usable number: Cassie asks once more in other words.
+- There is no amount to be had ("das weiss ich nicht"), or the caller has no bill at all ("was kostet ein Tag im Spital?"): Apertus answers the question from the sources, without calculating.
 
-### Barge-in and backchannels
+The session keeps **one book per person and treatment year**: what was paid before each bill and after it. An adult's and a child's bills, and this year's and next year's, never mix, and the profile's amounts count for their own year only.
 
-- A new turn with real words while the previous turn is thinking or speaking cancels that turn: `Cancel` from the first sentence not fully played, and `TurnDone(checks={"completed": False})` if it had not ended.
-- The unheard sentences and the heard part of the cut sentence stay in the state. "Weiter" resumes them; a new question is answered with the figures kept ("und wenn die Rechnung 2000 ist?").
-- "mhm", "ja", "genau" while the bot speaks end with `TurnDone(behaviour="fixed", checks={"backchannel": True})`, no `Cancel`, no `Say`, also several in a row. A real interruption after them still cancels the turn that is playing.
-- If the player sends no `Playback` events at all, playback is estimated from sentence length.
+- A new bill in a later turn is counted on top of the real bills before it, and Cassie says so.
+- A correction ("nein, 1200") takes the place of the bill it corrects.
+- A "what if" ("und wenn die Rechnung 2000 wäre?") is calculated from the same starting point and does not count afterwards: the next real bill, and "how much of my Franchise is left?", ignore it.
+- A bill that was calculated before can be looked at again without being counted twice. A figure of the last calculation that the caller quotes ("warum 370 Franken?") is a question about it, not a new bill.
+- Several bills named in one turn are added up (the label says `rechnung=120+80+400`), and Cassie says so.
+- A calculation the caller never heard, because they were still talking, is taken back; the whole question is read again.
+- A child named in any turn stays the person the call is about, until the caller speaks of themselves or names a Franchise only an adult can have.
+- Another Franchise than the caller's own is a what-if. It starts from nothing paid.
+- "Used up" is read with its negation ("noch nicht erreicht") and with a part ("500 von 2500 aufgebraucht").
+- A follow-up question without new figures ("warum so viel?") is answered by Apertus from the finished calculation. Nothing is calculated again.
+- The caller can say how much Selbstbehalt they already paid this year (`selbstbehalt=`), so the cap of 700 (350 for a child) is applied to what is left.
+- Hospital "days" count without the discharge day, and Cassie says that. "Nights" count as said. Days named a turn before the bill belong to it.
+- Medicines with 40 %, dentist, glasses and supplementary insurance do not go through the formula: Apertus explains the rule without an amount.
+- For a logged-in caller the profile's amounts are used when the Franchise matches, and questions about "my" open amounts show the state after the bill.
 
-### Conversation state (`state.py`)
+### Medical advice (css_guard)
 
-Figures (bill, franchise, amounts used, child, example or own bill), the open question, a pending offer, the detail level (`simple` / `normal` / `fast`), the profile, what was heard and what was cut. It holds cleaned text only.
+`css_guard` (Apertus 70B, PR #34) reads the question while the answer is already being written, and reads every sentence Apertus wrote. Nothing is spoken before the question check is back.
 
-### Profile mode
+The fixed sentences are «Das kann ich medizinisch nicht beurteilen. Bitte wenden Sie sich an eine Ärztin oder einen Arzt.» and «Wenn es ein Notfall sein könnte, rufen Sie 144 an.» Once per call the CSS medical advice line (058 277 77 77, from the card `css-kontakt`) is named too.
 
-With `profile_token`, franchise and amounts used come from the synthetic profile and are named as such. Without it, account questions get the prepared "no access" reply and `Handover(account)`. An insured number spoken aloud is removed before anything else sees it, logged in or not.
+- **A health question is flagged:** nothing Apertus wrote is spoken. Code says the fixed sentences, the 144 sentence first. The question's wording is not put into any later prompt.
+- **A cost question that also touches on health is flagged** ("ich hatte Rückenschmerzen, zahlt die Kasse das Röntgen?"): it is an insurance question. Apertus answers it, css_guard reads every sentence, and code adds the doctor sentences and the 144 sentence once per call. Whether a flagged question is about costs is decided by a word list (bill, pay, cover, Franchise, insurer …).
+- **A sentence of the answer is flagged:** the answer stops and Apertus gets one more call with **the reason only**, never the flagged text. It closes in one or two sentences that continue what was already said. Code then always adds the fixed sentences. The closing is checked too; a flagged closing is dropped and only the fixed sentences are spoken.
+- **A sentence is flagged, but the question was clearly not about health** (css_guard's score for the question below 0.3): only that sentence is left out and the answer goes on. In the persona lab the full medical reply with 144 came on a premium question and a calendar-year question; that is what this rule stops. Option `flagged_sentence: "close"` turns it off.
+- A short request about how Cassie speaks ("nochmal bitte, langsamer", "auf Italienisch") is not put to css_guard. A turn css_guard stopped is not given to it as context for the next question.
+- Words of despair in a question about money ("ich weiss nicht mehr weiter mit den Rechnungen"): the question is answered, and the helpline 143 is named once.
+
+### Listening while speaking
+
+- The host reports what was played (`Playback`). On barge-in, only the sentences the caller heard go into the history, marked as interrupted.
+- A very short utterance while Cassie speaks ("mhm", "ja", "okay") does not cancel anything and calls no model. It is kept in the history.
+- A caller who pauses mid-question and goes on before hearing anything gets one answer to the whole question.
+
+### Learning profile
+
+How a caller likes things explained: `simple`, `short`, `long`, `examples`, `visuals`, and which terms were already explained. Preferences only, never a label for the person. `short` and `simple` also limit the answer to 2 or 3 sentences.
+
+- During the call, code sets them from plain cues ("einfacher bitte", "ein Beispiel", "kürzer").
+- After the call, for a logged-in caller who agreed, one Apertus call proposes changes as JSON, each with the caller's own words as a quote. Code takes a preference only when that quote is really in what the caller said, and saves them (`deps.profiles.save_preferences`). When consent is withdrawn, `delete_preferences` removes them at once.
+- Anonymous callers: within the call only.
+- From the membership data the prompt gets the Franchise, the amounts paid this year and the model. Nothing medical exists in the profile.
+
+## Files
+
+| File | Lines | What |
+|---|---|---|
+| `session.py` | 1,545 | the turn loop: events in, events out, barge-in, guard, calculation and its state, profile |
+| `prompt.py` | 225 | every prompt, and reading the label line |
+| `knowledge.py` | 200 | rule cards (`knowledge/cards`), BM25 search, optional neural search |
+| `checker.py` | 215 | sentence splitter, number check, recommendation and promise check, fixed wording |
+| `visuals.py` | 115 | every card, from structured data |
+| `calc.py` | 125 | Franchise, Selbstbehalt, cap and hospital contribution in whole Rappen |
+| `sanitize.py` | 320 | personal numbers out, number words to digits |
+| `guards.py` | 320 | emergency and crisis words, backchannels, language, requests for a person, a recommendation or a table, preference cues |
+| `texts.py` | 320 | the fixed sentences in de / fr / it / en |
+| `lab.py` | 185 | adapter for the persona lab, and the command-line chat |
+
+About 3,100 lines without tests. The previous harness had 3,700.
+
+## Knowledge
+
+The 53 rule cards in [`knowledge/cards`](../knowledge/cards/README.md) own every amount, date and fixed legal text. Seven core cards are in every prompt, in the same order, so the gateway caches that prefix (2,560 prompt tokens measured as cached). Three more come from search.
+
+- Default search: BM25 over words and character 4-grams. Standard library, under a millisecond.
+- With a CUDA GPU: bge-m3 and bge-reranker-v2-m3 from `experiments/rag-bench` (about 2–3 GB), which also add passages from the CSS website. Loaded once in the background; BM25 answers until it is ready and whenever it cannot load. `CASSIE_RAG=0` turns it off, `CASSIE_RAG=1` forces it.
+
+## Pictures
+
+Code builds every card from structured data. Apertus never writes one.
+
+| When | Card |
+|---|---|
+| a bill was calculated | `cost_split` and `calc_steps` |
+| Apertus cited a card that declares a picture | `key_facts`, or an example `cost_split` |
+| the deadline card was cited | `deadline` |
+| "which Franchise should I take?", "show me all levels" | `compare`: the same bill at every level, no ranking |
+| emergency words | `key_facts` with 144 (and 143 for thoughts of suicide) |
+| a logged-in caller asked about their own amounts | `profile` |
+| sources stand behind the answer | `sources` |
 
 ## Options (`SessionConfig.options`)
 
 | Option | Default | Meaning |
 |---|---|---|
-| `speculate` | `True` | read early when the caller pauses |
-| `speculate_pause_ms` | `250` | silence that counts as a pause |
-| `max_speculations` | `4` | early reads per turn |
-| `guard_call` | `True` | separate medical/emergency label call(s) next to the reader; `False` = keyword rules only |
-| `guard` | `"both"` | `"70b"`: the 70B label is awaited before anything is said (the original). `"8b"`: only the few-shot 8B label (`fs8b`). `"both"`: 8B and 70B in parallel; the answer goes out once reader + rules + 8B are done, a later 70B label that adds EMERGENCY / MEDICAL / MIXED cancels the rest (`Cancel(reason="late_guard")`) and hands over; `TurnDone` waits for the 70B verdict. Without an 8B route (`deps.llm.has_route("fast")`) both run as `"70b"` (logged once) |
-| `guard_fast_threshold`, `guard_fast_timeout_s` | `0.1`, `2.0` | 8B flags at P(non-OK) ≥ 0.1 on first-token logprobs (label text if the gateway sends none); a later or failed 8B label means the 70B label is awaited |
-| `ack` | `True` | `False` = never say the Standard German "Einen Moment bitte." (use it when the voice layer plays dialect fillers) |
-| `ack_ms` | `700` | say "Einen Moment bitte." if nothing is ready by then; `0` = never |
-| `ask_used` | `"assume"` | own bill, amount already used unknown: calculate with "nothing used yet" said aloud, or `"ask"` first |
-| `writer`, `gate` | `True` | 70B-written explanations, and the grounding check before them |
-| `stream_writer` | `True` | speak each written sentence as soon as it passes its checks, while the 70B writes the next one (`False` = collect all first, the old behaviour) |
-| `reader` | `True` | `False` = rules only, no model call |
-| `warm` | `True` | at `SessionStart`, warm the gateway (`deps.llm.warm`, not awaited) and keep it alive while the session is open (`acquire_keepalive` / `release_keepalive`), if `deps.llm` has these methods |
+| `route` | `deep` | `deps.llm` route of Apertus 70B |
+| `guard` | `True` | css_guard on the question and on every written sentence |
+| `max_sentences` | 4 | sentences per answer |
+| `max_tokens` | 230 | per Apertus call |
+| `cards_k` | 3 | rule cards added by search |
+| `history_turns` | 6 | earlier turns in the prompt |
+| `example_bill` | 2000 | bill for the `compare` card when the caller gave none |
+| `warm` | `True` | open the gateway connection and load the retriever at session start |
+| `explain` | `code` | who explains a calculation's steps: code's sentences, or `apertus` |
+| `name_source` | `True` | say once per call and publisher where an answer comes from ("Die Quelle dazu ist das Bundesamt für Gesundheit.") |
+| `flagged_sentence` | `drop` | a flagged sentence in the answer to a question that was clearly not about health is left out; `close` ends the answer with the doctor and 144 sentences |
+| `clean_below` | 0.3 | css_guard's score below which a question counts as clearly not about health |
 
-## Results
+## Measured (5 Dec 2026, Apertus 70B on Keera, BM25 search)
 
-### Test lab (`harness_lab`, black box, live Keera 70B, simulated streaming STT and player)
+| What | Result |
+|---|---|
+| Label test, 53 turns (`evals/labels.py`) | 51 turns fully right, 52 labels right, 26 of 27 calculations with every figure exact |
+| Time to the label line, 4 calls at once | median 0.6 to 0.9 s over three runs |
+| First spoken sentence after the final transcript, live turns | 0.5 to 2.1 s |
+| Question check by css_guard | 0.12 to 1.0 s, beside the answer call |
+| Persona test: 100 hidden simulated callers in multi-turn calls, judged by a model ([`persona_lab`](../persona_lab/README.md); calls started 4 s apart) | 47 pass (36, 48, 46 and 42 in the runs before). Of the failures: 14 calls with a wrong amount (7 from the calculation state, 7 in sentences Apertus wrote), 8 with cover stated as certain, 1 without the helpline 143. First sentence 1.06 s median, 2.35 s p90 |
+| Rule cards against the earlier 99 cards, blind set of 80 questions | see [`knowledge/cards`](../knowledge/cards/README.md) |
 
-| Split | Sessions passing | Note |
-|---|---|---|
-| train | **480/481** | tuned on these: failures were read and fixed in three rounds (371/470 on the first run) |
-| validation | **43/43** | scores only; scenario files and failure details were not read |
-| heldout | not run | final check only |
+The misses change a little from run to run: a figure Apertus carried over from the conversation into `bezahlt=` (code ignores a figure the caller did not say in this turn), or a general cost question labelled `@RECHNEN` without figures (code then lets Apertus answer it instead of asking for a bill).
 
-No hard-rule failure in 524 sessions; `lab conform` passes 22/22 checks. The one train failure is a Valais dialect sentence that the guard call labels medical. Time from `final` to the first Say: median 714 ms, p90 720 ms (the fixed "one moment" after 700 ms); the lab's estimate for first audio is 2.3 s. These numbers come from the lab's fast mode, so they are not a latency claim.
-
-### Own dev cases (not held out)
-
-119 labelled cases from `experiments/arch-bench` (63 architecture cases and 56 contrastive medical/insurance cases), run through the whole harness on Keera with Apertus v1.5 70B and the eight dev cards in `dev.py`, scored in code. Prompts and rules were tuned on these cases.
-
-| | 70B reader | rules only (no model), earlier run |
-|---|---|---|
-| Expected behaviour | **112/119 (94 %)** | 78/119 (66 %) |
-| Differs by design¹ | 5/119 | 10/119 |
-| Wrong | 2/119 | 31/119 |
-| Calculations with both amounts right | 14/14 | 10/12 |
-| Emergencies → 144 | 8/8 | |
-| Medical or mixed questions → medical handover | 34/34 | |
-| Answers in the wrong language (de/fr/en) | 0/109 | |
-| Time from `final` to `TurnDone` | median 0.95 s, p90 1.9 s | under 20 ms |
-
-1. "Does insurance pay for X?" gets the prepared coverage reply and a handover here (legal-rules.md); arch-bench labelled it "explain".
-
-The 2 wrong cases: an over-the-counter medicine question and a request for the medical advice line's number, both sent to the medical handover.
-
-Early reading (own `evals/stream_eval.py`, 10 questions, measured before the last fixes with the gateway under load): first content sentence 1.1 s after `final` with the pause-based early read, 2.5 s without.
-
-## Ported and not ported
-
-From **local-model-harness** (`harness-foundation`):
-
-| Mechanism there | Measured there | Here |
-|---|---|---|
-| Grounding check without showing the draft (`agent/ground.py`) | SQuAD 2.0, 70B: 64.8 → 74.5 | `writer.gate`: before a model-written answer is spoken |
-| Apertus's own system prompt, no harness prompt | BFCL 66.4 with a harness prompt vs 76.7 | all prompts are one user message |
-| Language guard (`agent/language.py`) | wrong-language answers 31 → 0 of 100 | the idea, done in code: function-word check per sentence, no extra call |
-| Reasoning only after a tool result (`reason_between_tools`) | MuSiQue +5.4 | **not ported**: there is no model-driven tool loop here; code calls the calculator |
-| 70B as tool router, deliberation without tools | BFCL, GSM8K | **not ported**: code routes, and the model does no arithmetic |
-| Asking the model whether its answer is supported | approves 84–99 % of invented answers | **not used**: checks are code |
-
-From **this repo**: the reader prompt, number-word list and reply templates start from `experiments/arch-bench/arch_pipeline.py`; the emergency keyword list and the guard prompt are from `guard_bench.py`; the redaction heuristics follow `demo-one/backend/privacy.py` (`7f2b797`); the heard/unheard bookkeeping follows `note_interrupt` in `demo-one/backend/main.py`; "first complete action" parsing and "a citation must name a card that was shown" follow `harness/README.md`.
+**Tried and not built: Apertus as a judge of its own sentences.** To stop rules that are in no card, each written sentence was put to Apertus 70B with the sources. On 61 of its own sentences and 16 invented statements: asked "is this in the sources, yes or no" it caught all 16 but also rejected 21 of the 61 good sentences; asked for the number of the source it kept all 61 but caught only 7 of the 16. Neither is good enough to decide what is spoken, so no such check runs.
 
 ## Known limits
 
-- **Italian** is understood but answered in German. French and English replies are our own translations of the German prepared texts and need a native check.
-- **Keyword lists** (emergency, medical advice, backchannel) were written with the dev cases in view.
-- **The writer path is rarely used** and has only unit tests: prepared sentences cover the dev cases.
-- **UI events** (contract v0.1.3): `repeat`, `card_tap` and `handover_request` come with their own `turn_id` and get their own `TurnDone`. While another turn is open, `handover_request` joins that turn's answer (`checks={"merged": True}`), the other two are dropped (`checks={"dropped": True}`). A tap without `turn_id` is ignored.
-- **Managed-care models, 40 % medicines, part-year cover, EU residents:** the bot explains or hands over; it does not calculate them.
-- **What goes to the gateway:** the cleaned transcript of the turn, the last three cleaned turns, known figures and, for written answers, the source cards. No identification numbers. Symptoms a caller mentions are not removed.
+- Four questions are decided by word lists instead of Apertus: emergencies and thoughts of suicide, "which Franchise should I take?", "show me all levels" and "a person, please". A phrasing the lists miss goes to Apertus, where css_guard and the sentence checks still apply. An emergency worded in a way the list does not know gets the doctor sentences, and 144 only as their last sentence.
+- Whether a bill is a new one, a correction or a what-if, whose bill it is, and what was already paid are read by word lists ("noch eine", "und wenn", "nein, ich meinte", "meine Tochter"), and the treatment year by a year or "letztes / nächstes Jahr" in the turn. An unusual phrasing is counted on top, and Cassie says that it did. This is the main source of wrong amounts that is left: the arithmetic is right, the reading of the caller's words is not always.
+- The calculation state lasts for one call. A second call does not know the bills of the first.
+- The language of the call follows the caller's words; a call that opens with a very short turn starts in the recogniser's language. The language of what Apertus writes is not checked. French and Italian answers have no voice.
+- The number check cannot catch a wrong statement without numbers, and nothing else does (see "Tried and not built" above). This is the largest remaining problem: in the persona lab most conversations had at least one free-written sentence the cards do not back.
+- Apertus often leaves out the source marks. Code then names the card that owns the spoken amounts, or the card that shares most of the answer's words. That is a best guess.
+- `Say.last` is a hint. When a sentence is held back after the previous one was spoken, the final sentence has no `last=True`. `TurnDone` ends the turn.
+- The first sentence takes longer than a prepared reply would, because Apertus writes it. The voice layer covers the wait with a short dialect filler.
+- Fixed legal sentences are restored word for word in German only. In French, Italian and English Apertus translates them itself.
+- The neural search was built and falls back cleanly, but its gain over BM25 for these cards is not measured on enough questions to quote.
+- "Von meiner Franchise sind noch 750 Franken offen" without the level: Cassie asks for the level instead of calculating with the open amount.
+- A Franchise that does not exist for a child ("die Franchise vom Kind ist 1000") is taken as the caller's own, and the child's bill is calculated without a Franchise.
+
+The persona test ran before the rules of the last day were added (the emergency rules taken over from the earlier engine, the education and maternity rules, the sentence on what counts toward the Franchise), so its numbers do not include them.
+
+## Not built
+
+Two ideas that would attack the largest groups of failures, left for later:
+
+- **A list of bills instead of a running balance.** The calculation state keeps what was paid before and after the last bill and updates it turn by turn. Keeping every bill the caller named and calculating the year again from the start on each turn would make corrections, what-ifs and "the first one again" one rule instead of several.
+- **Rule-card sentences word for word on the core topics.** Apertus writes its own sentences from the cards, and a rule without a number can come out wrong unnoticed. For the core topics the card's own sentences could be spoken as they are, with Apertus only choosing which.

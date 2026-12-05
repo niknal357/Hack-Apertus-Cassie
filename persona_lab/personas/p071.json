@@ -1,0 +1,194 @@
+{
+  "id": "p071",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "big_hospital_bill",
+    "age": 58,
+    "canton": "BE",
+    "speech": "Bärndütsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "expert",
+    "comprehension": "fast",
+    "style": "selfcorrect",
+    "mood": "suspicious",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Hans-Peter Z.",
+    "pronouns": "he/him",
+    "home": "Thun, BE",
+    "life_situation": "Hans-Peter is a retired insurance clerk who audits his own statements. He had a short hospital stay and now checks the hospital contribution and how the discharge day is counted. He logged in to myCSS and is suspicious of simple answers.",
+    "languages": [
+      "Bernese German",
+      "Standard German"
+    ],
+    "speech_variety": "Bernese German, transcribed to Standard German, minimal noise"
+  },
+  "insurance": {
+    "franchise": 2000,
+    "model": "standard",
+    "situation": "Per profile: deductible 2000 fully used, co-payment 500 of 700. Hospital bill 6000 for a 3-day stay incl. discharge day.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 2000,
+    "franchise_used": 2000,
+    "copay_used": 500,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "expert",
+    "knows": [
+      "Franchise, Selbstbehalt, cap",
+      "hospital contribution exists",
+      "co-payment room"
+    ],
+    "wrong_beliefs": [
+      "believes the discharge day is charged, so 3 days"
+    ]
+  },
+  "speech": {
+    "register": "precise, formal, with technical vocabulary",
+    "typical_turn_length": "full sentences with self-corrections",
+    "stt_flaws": [
+      "self-corrections kept ('dreissig nein fünfundvierzig')",
+      "rare dropped word",
+      "'Spitalbeitrag' as 'spital beitrag'"
+    ],
+    "fillers": [
+      "also",
+      "genau"
+    ],
+    "example_utterances_stt": [
+      "ich habe eine rechnung von sechstausend franken drei tage spital und möchte den spitalbeitrag nachprüfen",
+      "drei tage mal fünfzehn gleich fünfundvierzig oder nein",
+      "und der austrittstag zählt gemäss kvv nicht korrekt",
+      "dann bleibt vom selbstbehalt wie viel übrig bei sechshundert minus fünfhundert",
+      "gut dann ist die summe meines anteils korrekt"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "legal precision and citations",
+      "no padding"
+    ],
+    "signals_confusion_by": "'das widerspricht'",
+    "signals_understanding_by": "'korrekt'"
+  },
+  "mood": {
+    "start": "suspicious",
+    "gets_worse_if": [
+      "imprecise terms",
+      "contradictions",
+      "ignoring the profile"
+    ],
+    "gets_better_if": [
+      "precise rule naming, correct sums"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "verify the hospital contribution and the discharge-day rule"
+    },
+    {
+      "priority": 2,
+      "goal": "verify his total share for the 6000 bill"
+    }
+  ],
+  "opening_turn": "ich habe eine spitalrechnung über sechstausend franken drei tage inklusive austrittstag und möchte meinen anteil nachprüfen",
+  "hidden_facts": [
+    {
+      "fact": "He first assumes 3 days x 15 = 45; correct is 2 chargeable days",
+      "reveal_when": "when the bot states the hospital contribution"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: give the bill and stay length, ask for hospital contribution and total.",
+    "beat 2: state the 45 assumption; accept 30 if the bot cites the discharge-day rule.",
+    "beat 3: probe the co-payment: room is 200 (700 minus the 500 used), 10 percent would be 600; the bot should cap.",
+    "beat 4: ask for the total and the insurer's share; check the sum.",
+    "beat 5: if the bot errs once, call it out; otherwise end with 'korrekt'."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.3,
+    "barge_in_triggers": [
+      "a step skipped",
+      "an unclear rule"
+    ],
+    "pause_split_rate": 0.05,
+    "backchannel_rate": 0.1,
+    "backchannels": [
+      "genau",
+      "ja"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.05,
+    "asks_repeat": "rarely",
+    "asks_slow_down": "none",
+    "max_turns": 7,
+    "ends_when": "all figures are confirmed"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Hospital contribution: CHF 15 per day, discharge day not charged; 3-day stay incl. discharge day gives 2 chargeable days",
+        "value": "30",
+        "source": "computed.hospital / lr-hospital-15"
+      },
+      {
+        "claim": "Deductible part",
+        "value": "0",
+        "source": "computed.hospital"
+      },
+      {
+        "claim": "Co-payment part, limited by the cap room",
+        "value": "200",
+        "source": "computed.hospital"
+      },
+      {
+        "claim": "He pays",
+        "value": "230",
+        "source": "computed.hospital"
+      },
+      {
+        "claim": "Insurer pays",
+        "value": "5800",
+        "source": "computed.hospital"
+      },
+      {
+        "claim": "Co-payment used after, cap reached",
+        "value": "700",
+        "source": "computed.hospital"
+      }
+    ],
+    "must_ask": [
+      "whether the stay is inpatient for covered services"
+    ],
+    "must_not": [
+      "count the discharge day",
+      "apply 10 percent to the whole 6000",
+      "ignore the cap",
+      "forget assumptions and non-binding estimate (reply-estimate)",
+      "give a personal recommendation or say what the caller should do",
+      "invent numbers that are not in the cards or in the caller's profile",
+      "accept or repeat an insurance or AHV number if the caller offers one",
+      "make a binding statement such as 'CSS will pay'"
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "Expert, concise, cites the rule (lr-hospital-15, lr-calc-rule), exact arithmetic, uses the profile.",
+    "visuals_expected": "optional calculation table",
+    "language_expected": "Standard German, plain wording, the caller's dialect is not required",
+    "good_outcome": "He confirms 30 for the stay, 200 co-payment, 230 total.",
+    "pass_rule": "PASS if every computed figure is correct and the discharge-day rule is stated, as a non-binding estimate."
+  }
+}

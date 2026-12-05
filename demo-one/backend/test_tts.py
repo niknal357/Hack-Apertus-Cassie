@@ -9,6 +9,7 @@ import httpx  # noqa: E402
 import main  # noqa: E402
 
 sent: list[httpx.Request] = []
+service_lang = "en"  # the header a css-tts with the `lang` field answers an English text with
 reply = ""  # what the stand-in for Apertus answers; empty = a rate limit
 
 
@@ -24,11 +25,12 @@ voices = {"css-be"}  # the voices the stand-in css-tts has; it answers 404 for o
 async def answer(req: httpx.Request) -> httpx.Response:
     sent.append(req)
     voice = json.loads(req.content).get("voice")
-    return httpx.Response(404 if voice and voice not in voices else 200, content=b"RIFFwav")
+    return httpx.Response(404 if voice and voice not in voices else 200, content=b"RIFFwav",
+                          headers={"content-language": service_lang})
 
 
 async def check() -> None:
-    global reply
+    global reply, service_lang
     main.http = httpx.AsyncClient(transport=httpx.MockTransport(answer))
     main.llm_text = llm_text
     body = lambda: json.loads(sent[-1].content)
@@ -58,10 +60,16 @@ async def check() -> None:
         assert body() == {"text": de, "dialect": False, "stream": False, "voice": "css-be"}, reply
 
     # the legal notice needs no model
-    assert (await main.to_dialect(main.INTRO_SPOKEN, "be")).startswith("Grüessech")
-    assert await main.speak(main.INTRO_SPOKEN, "de", "be") and body()["text"].startswith("Grüessehх")  # х: for_voice's back ch
+    assert (await main.to_dialect(main.INTRO_SPOKEN, "be")).startswith("Hey, i bi Cassie, dr KI-Assistänt")
+    assert await main.speak(main.INTRO_SPOKEN, "de", "be") and body()["text"].startswith("Hey, i bi Cassie, der KI-Assistänt")  # for_voice: dr -> der
 
-    # captions only in other languages
+    # English as written: no translation, css-tts writes the numbers out; an old service would say them in German
+    assert await main.tts("You pay 370 francs.", "en", "be")
+    assert body() == {"text": "You pay 370 francs.", "lang": "en", "stream": False}, body()
+    service_lang = ""
+    assert await main.tts("You pay 370 francs.", "en", "be") is None
+
+    # captions only in French and Italian
     sent.clear()
     assert await main.tts("Vous payez 370 francs.", "fr", "be") is None and not sent
 

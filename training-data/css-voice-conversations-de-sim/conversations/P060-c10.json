@@ -1,0 +1,130 @@
+{
+ "conv_id": "P060-c10",
+ "persona_id": "P060",
+ "scenario": "Jahresbetrag und Rechnungsprüfung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:32:14+00:00",
+ "ended": "2026-12-04T19:35:22+00:00",
+ "labels": {
+  "szenario": "Noah prüft den eigenen Anteil an zwei Rechnungen bei teilweise verbrauchter Franchise.",
+  "edge_cases": [
+   "stille",
+   "arithmetik_pruefen"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 5,
+  "cassie_probleme": "Unter den vereinfachten Annahmen stimmen 130 plus 50 gleich 180; Nachfrage zum Rechnungsbetrag trotz Nennung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:32:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Franchise zweitausend, davon eintausendneunhundert verbraucht. Rechnung vierhundert. Wie viel davon trage ich?",
+   "stt": "ähm franchise zweitausend davon eintausendneunhundert verbraucht rechnung vierhundert wie viel davon trage ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich benötige den Rechnungsbetrag noch einmal genau. Ist die Rechnung CHF 400?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.18,
+   "t": "2026-12-04T19:32:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, vierhundert. Ähm, noch hundert Franchise offen bei zweitausend gewählt und neunzehnhundert bezahlt.",
+   "stt": "ja vierhundert ähm noch hundert franchise offen bei zweitausend gewählt und neunzehnhundert bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer gewählten Franchise von CHF 2000 und bereits CHF 1900 bezahlt, verbleibt noch CHF 100 Franchise. Von den CHF 400 Rechnung zahlst du die restlichen CHF 100 Franchise selbst. Da die Franchise damit erreicht ist, fällt zusätzlich noch ein Selbstbehalt von 10 Prozent auf den Betrag über der Franchise an. Das wären CHF 300 * 10% = CHF 30. Du trägst also total CHF 100 (Franchise) + CHF 30 (Selbstbehalt) = CHF 130. Die Versicherung übernimmt CHF 270. Prüfe deine Leistungsabrechnung auf Details wie Spitalbeiträge.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 17.99,
+   "t": "2026-12-04T19:33:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Ähm, danach kommt noch ein Beleg über fünfhundert im selben Jahr.",
+   "stt": "gut ähm danach kommt noch ein beleg über fünfhundert im selben jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Franchise von CHF 2000 bereits erreicht ist, zahlst du ab jetzt nur noch den Selbstbehalt von 10 Prozent auf jede weitere Rechnung. Bei CHF 500 wären das CHF 50 Selbstbehalt. Die Franchise wird nicht mehr angerechnet. Du trägst also CHF 50, die Versicherung übernimmt den Rest der gedeckten Kosten. Der jährliche Höchstbetrag für den Selbstbehalt liegt bei CHF 700 für Erwachsene. Prüfe deine Leistungsabrechnung auf Spitalbeiträge oder besondere Medikamente.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.5,
+   "t": "2026-12-04T19:33:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt oder zur Leistungsabrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.49,
+   "t": "2026-12-04T19:33:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, zusammen also hundertdreissig plus fünfzig, hundertachtzig für beide Belege?",
+   "stt": "ja ähm zusammen also hundertdreissig plus fünfzig hundertachtzig für beide belege",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du bei einer Franchise von CHF 2000 bereits CHF 1900 bezahlt hast, zahlst du für die erste Rechnung CHF 100 Franchise plus CHF 30 Selbstbehalt (10 % von CHF 300 über Franchise) – also total CHF 130. Für die zweite Rechnung von CHF 500 zahlst du nur den Selbstbehalt von 10 %, also CHF 50. Zusammen trägst du CHF 130 + CHF 50 = CHF 180 für beide Belege. Die Versicherung übernimmt den Rest der gedeckten Kosten. Der jährliche Selbstbehalt-Höchstbetrag liegt bei CHF 700 für Erwachsene. Prüfe deine Leistungsabrechnungen auf Spitalbeiträge oder besondere Medikamente.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.69,
+   "t": "2026-12-04T19:34:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, hundertachtzig. Ich prüfe die Abrechnung, danke.",
+   "stt": "gut ähm hundertachtzig ich prüfe die abrechnung danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Prüfe bitte, ob Spitalbeiträge oder Medikamente mit einem höheren Selbstbehalt von 40 % enthalten sind. Wenn etwas nicht stimmt oder du Fragen zur Abrechnung hast, kontaktiere die CSS Kundenberatung oder nutze das Kundenportal myCSS. Alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.91,
+   "t": "2026-12-04T19:34:50+00:00"
+  }
+ ]
+}

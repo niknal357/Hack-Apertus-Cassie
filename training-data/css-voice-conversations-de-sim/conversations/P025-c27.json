@@ -1,0 +1,136 @@
+{
+ "conv_id": "P025-c27",
+ "persona_id": "P025",
+ "scenario": "Franchise für Psychotherapie und ärztliche Anordnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:15:38+00:00",
+ "ended": "2026-12-04T22:16:28+00:00",
+ "labels": {
+  "szenario": "James fragt nach Kostenbeteiligung und Anordnung psychologischer Psychotherapie.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "inline_pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verwechselt Genehmigung der Therapie mit Franchise und verneint fälschlich eine feste Sitzungszahl pro Anordnung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:15:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Ärztin hat Psychotherapie angeordnet. Zählt das zu meine Franchise?",
+   "stt": "äh meine ärztin hat psycho therapie angeordnet zählt das zu meine frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:15:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, psychotherapeutische Leistungen sind Teil der Grundversicherung und zählen zur Franchise. Sobald du im Jahr die Franchise erreicht hast, beteiligt sich die CSS an den Kosten, abzüglich dem 10 Prozent Selbstbehalt bis zum Jahresmaximum. Quelle: BAG Krankenversicherung (Grundversicherung deckt Psychotherapie).\n\nHast du eine aktuelle Franchise gewählt? Falls du wissen willst, wie viel du bei einer bestimmten Rechnungssumme selbst bezahlst, sag mir den Rechnungsbetrag und deine gewählte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.5,
+   "t": "2026-12-04T22:15:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zweitausend Franchise. Muss ich vorher Genehmigung von CSS haben?",
+   "stt": "äh 2000 frankreich muss ich vorher genehmigung von ces es haben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:15:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Franchise von CHF 2000 ist eine sogenannte Wahlfranchise. Für Erwachsene ist diese Stufe bei der CSS möglich. Eine Genehmigung der CSS ist dafür nicht nötig; du wählst sie frei, sofern du die Fristen einhältst.\n\nDie Franchise gilt ab dem 1. Januar. Um sie zu wählen, musst du deine Versicherung bis zum 31. Dezember informieren. Quelle: CSS Franchisestufen.\n\nSie senkt deine monatliche Prämie, erhöht aber deine Kostenbeteiligung, wenn du Leistungen brauchst (bis maximal CHF 700 Selbstbehalt pro Jahr).\n\nMöchtest du wissen, wie sich das konkret auf eine geplante Therapie auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.21,
+   "t": "2026-12-04T22:15:51+00:00",
+   "heard_text": "Eine Franchise von CHF 2000 ist eine sogenannte Wahlfranchise.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, Genehmigung für Therapie, not Franchise! [Pause 3 s] Wie viele Sitzungen?",
+   "stt": "nein genehmigung für therapie noch frankreich wie viele sitzungen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:15:55+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Genehmigung einer Psychotherapie brauchst du keine spezielle Genehmigung der CSS für die Franchise. Die Franchise gilt automatisch für alle Leistungen der Grundversicherung, sobald du die Therapie beginnst.\n\nDie Anzahl Sitzungen hängt von deinem individuellen Therapieplan ab und wird von deiner Ärztin festgelegt. Die Franchise wird pro Kalenderjahr verbraucht, unabhängig von der Anzahl Sitzungen. Hast du eine Frage zu den Kosten oder deiner Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.61,
+   "t": "2026-12-04T22:15:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gibt es Limit wie fünfzehn Sitzungen pro Anordnung? Ich verstehe nicht diese Antwort.",
+   "stt": "äh gibt es lied mit wie 15 sitzungen pro anordnung ich verstehe nicht diese antwort",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:16:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt keine feste Vorschrift, dass eine ärztliche Anordnung genau 15 Sitzungen umfasst. Die Dauer und Anzahl der Psychotherapie-Sitzungen wird von deiner Ärztin oder deinem Therapeuten nach deinen persönlichen Bedürfnissen festgelegt.\n\nDie Franchise von CHF 2000 wird pro Kalenderjahr verbraucht. Sobald deine Gesundheitskosten im Jahr die Franchise übersteigen, zahlst du 10 Prozent Selbstbehalt, bis maximal CHF 700 erreicht sind. Danach übernimmt die CSS die Kosten der gedeckten Leistungen vollständig.\n\nHast du eine Frage zur Berechnung der Kostenbeteiligung bei einer konkreten Rechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.73,
+   "t": "2026-12-04T22:16:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh okay, ich frage meine Therapeutin, weil das klingt anders als ihre Erklärung.",
+   "stt": "äh okay ich frage meine therapeutin weil das klingt anders als ihre erklärung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:16:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist gut, dass du das direkt mit deiner Therapeutin klärst. Sie kennt deine individuelle Situation am besten und kann dir genau sagen, wie viele Sitzungen vorgesehen sind und welche Kosten anfallen.\n\nIch als KI-Assistentin gebe nur allgemeine Informationen aus den gesetzlichen Grundlagen (BAG, KVG, CSS). Wenn deine Therapeutin etwas anderes sagt, ist ihre Einschätzung für deine Behandlung massgebend.\n\nHast du noch eine Frage zu den allgemeinen Regeln der Franchise oder des Selbstbehalts?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.21,
+   "t": "2026-12-04T22:16:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, äh, ich frage auch CSS Beratung. Tschüss.",
+   "stt": "nein danke äh ich frage auch ces es beratung tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:16:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen! Wenn Sie Fragen zur Krankenversicherung haben, stehen wir Ihnen jederzeit gerne zur Verfügung. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.7,
+   "t": "2026-12-04T22:16:22+00:00"
+  }
+ ]
+}

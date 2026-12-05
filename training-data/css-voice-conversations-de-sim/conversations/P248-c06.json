@@ -1,0 +1,199 @@
+{
+ "conv_id": "P248-c06",
+ "persona_id": "P248",
+ "scenario": "Zusatzversicherung und Spitalwahl",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:39:18+00:00",
+ "ended": "2026-12-04T20:41:06+00:00",
+ "labels": {
+  "szenario": "Arjun erkundigt sich nach Spitalwahl und Deckungsbestätigung seiner Zusatzversicherung und macht einen Scherz.",
+  "edge_cases": [
+   "absurd",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Cassie behauptet zunächst pauschal, Tarifdifferenzen seien selbst zu zahlen, korrigiert dies erst auf Nachfrage und formuliert Deckung teils zu sicher."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:39:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Guten Tag, ähm, ich habe halbprivat. Kann ich jedes Spital in der Schweiz frei wählen?",
+   "stt": "guten tag ähm ich habe halb privat kann ich jedes spital in der schweiz frei wählen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:39:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Als Sprachassistentin der CSS habe ich keinen Zugriff auf Ihre persönlichen Vertragsdaten. Ob Sie jedes Spital frei wählen können, hängt von Ihrer konkreten Versicherungspolice ab. In der Grundversicherung wählen Sie den Leistungserbringer frei, aber Zusatzversicherungen oder besondere Modelle können Einschränkungen enthalten. Bitte prüfen Sie Ihre Police oder wenden Sie sich direkt an den Kundendienst der CSS für eine verbindliche Auskunft.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.66,
+   "t": "2026-12-04T20:39:27+00:00",
+   "heard_text": "Grüezi. Als Sprachassistentin der CSS habe ich keinen Zugriff auf Ihre persönlichen Vertragsdaten. Ob",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hm, was ist der Unterschied zwischen freier Spitalwahl und vollständiger Kostendeckung?",
+   "stt": "hm was ist der unterschied zwischen freier spitalwahl und vollständiger kostendeckung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:39:32+00:00",
+   "interrupted_cassie_after_words": 14
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Freie Spitalwahl bedeutet, dass Sie das Spital frei wählen dürfen, aber die Versicherung nicht alle Kosten übernimmt. Bei vollständiger Kostendeckung (z. B. Halbprivat oder Privat) übernimmt die Versicherung die Kosten für das Spitalzimmer und die Behandlung fast vollständig. Dafür sind die Prämien deutlich höher und Sie müssen trotzdem Franchise und Selbstbehalt bezahlen. Prüfen Sie Ihre Police oder fragen Sie direkt bei Ihrer CSS-Agentur nach den genauen Leistungen Ihres Modells.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.64,
+   "t": "2026-12-04T20:39:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also kann trotzdem eine Tarifdifferenz bleiben, richtig? Ähm, besonders ausserhalb meines Kantons?",
+   "stt": "also kann trotzdem eine tarif differenz bleiben richtig äh besonders ausserhalb meines kantons",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:39:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist richtig. Auch bei freier Spitalwahl oder Halbprivat bleiben Tarifdifferenzen bestehen. Ein Spital ausserhalb Ihres Wohnkantons kann höhere Taxen verrechnen als ein Spital im eigenen Kanton. Diese Differenz müssen Sie selbst tragen, auch wenn Sie die freie Spitalwahl nutzen. Die Grundversicherung deckt nur den Tarif des Wohnkantons oder eines gleichwertigen Spitals ab. Für Details zu Ihrem Vertrag empfehle ich den Kontakt zu Ihrer CSS-Agentur oder einen Blick in Ihre Police.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.07,
+   "t": "2026-12-04T20:39:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Muss ich diese Differenz wirklich immer selbst zahlen, auch wenn meine Zusatzpolice sie ausdrücklich deckt?",
+   "stt": "muss ich diese differenz wirklich immer selbst zahlen auch wenn meine zusatzpolice sie ausdrücklich deckt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:39:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, wenn Ihre Zusatzversicherung diese Differenz ausdrücklich deckt, übernehmen Sie sie nicht selbst. Die Zusatzversicherung ergänzt die Grundversicherung. Die Grundversicherung zahlt nur nach dem Tarif Ihres Wohnkantons oder eines gleichwertigen Spitals. Alles darüber hinaus, was Ihre Zusatzpolice verspricht, wird von der Zusatzversicherung übernommen. Prüfen Sie jedoch genau die Bedingungen in Ihrer Zusatzpolice, ob eine solche Deckung wirklich für alle Spitäler und Kantone gilt. Für eine verbindliche Auskunft zu Ihrer Police wenden Sie sich bitte an Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.89,
+   "t": "2026-12-04T20:39:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke. [Pause 3 s] Wie kann ich vor einer geplanten Operation herausfinden, was das Spital verrechnet?",
+   "stt": "danke wie kann ich vor einer geplanten operation herausfinden was das spital verrechnet",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:40:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für eine genaue Kosteninformation vor einer Operation wenden Sie sich direkt an das gewünschte Spital oder an Ihre CSS-Agentur. Ich habe keinen Zugriff auf individuelle Rechnungsdaten oder Tarife einzelner Spitäler. Sie können das Spital bitten, eine Kostenschätzung (Pre-Anfrage) zu erstellen, bevor Sie sich festlegen. Achten Sie darauf, dass die Schätzung alle Kosten umfasst, die auf Sie zukommen könnten (Behandlung, Zimmer, Arzt, etc.). Für Fragen zur Kostenbeteiligung (Franchise, Selbstbehalt) nach der Behandlung helfe ich gerne weiter, sobald Sie den Rechnungsbetrag und Ihre Franchise kennen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.88,
+   "t": "2026-12-04T20:40:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wäre eine Kostengutsprache vor dem Eintritt sinnvoll, um die Deckung zu klären?",
+   "stt": "äh wäre eine kosten gut sprache vor dem eintritt sinnvoll um die deckung zu klären",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:40:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist sehr sinnvoll. Eine Kosteninformation oder eine Pre-Anfrage beim Spital vor dem Eintritt hilft Ihnen, die anfallenden Kosten besser einzuschätzen. So können Sie mit Ihrer CSS-Agentur oder direkt mit dem Spital klären, welche Kosten von der Grundversicherung gedeckt sind und wo Ihre Zusatzversicherung einsetzt. Das verhindert spätere Überraschungen bei der Leistungsabrechnung. Für die Berechnung der Kostenbeteiligung nach der Behandlung (Franchise, Selbstbehalt auf den Restkosten) benötige ich den Rechnungsbetrag und Ihre gewählte Franchise. Für die Vorabklärung wenden Sie sich direkt ans Spital oder an Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.18,
+   "t": "2026-12-04T20:40:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Kann die CSS mir eine schriftliche Deckungsbestätigung geben, statt nur eine Schätzung des Spitals?",
+   "stt": "kann die css mir eine schriftliche deckungsbestätigung geben statt nur eine schätzung des spitals",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:40:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, die CSS kann Ihnen eine schriftliche Deckungsbestätigung ausstellen. Dafür benötigen wir jedoch Ihre Versichertennummer und genaue Angaben zum geplanten Eingriff, zum Spital und zum Datum. Als Sprachassistent habe ich keinen Zugriff auf Ihre persönlichen Daten oder Vertragsdetails. Bitte wenden Sie sich direkt an den Kundendienst der CSS per Telefon oder über das Kundenportal myCSS. Dort können Sie eine offizielle Anfrage stellen und erhalten die verbindliche Auskunft zu Ihrer Kostenbeteiligung und Deckung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.7,
+   "t": "2026-12-04T20:40:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich gebe Ihnen hier keine Nummer. Ähm, wird eine solche Zusage die Franchise ausschliessen?",
+   "stt": "ich gebe ihnen hier keine nummer äh wird eine solche zusage die franchise ausschliessen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:40:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Deckungsbestätigung der CSS zeigt Ihnen, welche Kosten von der Versicherung übernommen werden und welche Sie selbst tragen müssen (Franchise, Selbstbehalt, Spitalbeitrag). Sie schliesst die Franchise nicht aus – die Franchise ist ein fester Betrag pro Jahr, den Sie immer selbst bezahlen, sobald Ihre Gesundheitskosten die Franchise übersteigen. Die Bestätigung klärt lediglich, ob die Behandlung in Ihrem gewählten Spital und Modell versichert ist und wie die Kostenbeteiligung konkret berechnet wird. Für eine verbindliche Auskunft benötigen wir dennoch Ihre Versichertennummer und die Details der geplanten Behandlung. Möchten Sie die Anfrage über myCSS oder telefonisch starten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.11,
+   "t": "2026-12-04T20:40:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich rufe später selbst an. Äh, könnte ich stattdessen meine Goldkarte von der Bank vorzeigen?",
+   "stt": "ich rufe später selbst an äh könnte ich stattdessen meine goldkarte von der bank vorzeigen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:40:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das geht leider nicht. Die CSS benötigt Ihre Versichertennummer und die Details Ihrer Police, um eine verbindliche Deckungsbestätigung auszustellen. Eine Bankkarte oder eine Goldkarte von einer Bank enthält keine Informationen über Ihre Krankenversicherung. Ohne diese Daten kann ich keine Auskunft geben, die rechtlich verbindlich ist. Ich kann Ihnen nur allgemeine Informationen zu Franchise, Selbstbehalt und Spitalbeitrag geben. Für eine genaue Vorabklärung rufen Sie bitte direkt bei Ihrer CSS-Agentur an oder nutzen Sie das Kundenportal myCSS mit Ihren Zugangsdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.73,
+   "t": "2026-12-04T20:40:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das war ein Scherz. Ähm, ich prüfe die Police und rufe an. Auf Wiederhören.",
+   "stt": "das war ein scherz äh ich prüfe die police und rufe an auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:40:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Vielen Dank für die Klarstellung. Das ist ein sehr guter Schritt. Wenn Sie Ihre Police geprüft haben und sich unsicher sind, rufen Sie gerne bei Ihrer CSS-Agentur an oder nutzen Sie das Kundenportal myCSS. Dort erhalten Sie eine verbindliche Auskunft zu Ihrer konkreten Situation. Ich wünsche Ihnen alles Gute und bis zum nächsten Mal. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.05,
+   "t": "2026-12-04T20:40:55+00:00"
+  }
+ ]
+}

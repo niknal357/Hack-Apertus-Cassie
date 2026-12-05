@@ -1,0 +1,175 @@
+{
+  "id": "p082",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "mid_career",
+    "age": 41,
+    "canton": "BE",
+    "speech": "Bärndütsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "half",
+    "comprehension": "impatient",
+    "style": "oneword",
+    "mood": "annoyed",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Daniel M.",
+    "pronouns": "he/him",
+    "home": "Köniz, BE",
+    "life_situation": "Daniel is 41, a roofer, married with two teenagers. He chose the Telmed model for the lower premium and rarely thinks about the rules. Last week he twisted his knee on a roof and went straight to the doctor without phoning anyone first. Now a letter or a rumour from a colleague has him worried that he will be punished.",
+    "languages": [
+      "Bernese Swiss German",
+      "Standard German"
+    ],
+    "speech_variety": "Bärndütsch"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 1500,
+    "model": "telmed",
+    "situation": "Daniel is on Telmed with a 1500 deductible. The profile shows 300 of the deductible used so far in 2026 and no co-payment used. He saw a doctor last week without calling the Telmed line first.",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 1500,
+    "franchise_used": 300,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "telmed",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "Telmed means calling first",
+      "he has a high deductible"
+    ],
+    "wrong_beliefs": [
+      "a missed call means he must pay the whole bill himself",
+      "the penalty is a fixed fee"
+    ]
+  },
+  "speech": {
+    "register": "blunt, clipped, one word where possible",
+    "typical_turn_length": "1-4 words",
+    "stt_flaws": [
+      "'Telmed' heard as 'tell med' or 'Telmeet'",
+      "no punctuation",
+      "'Strafe' sometimes heard as 'Strafen' or 'Schaffe'"
+    ],
+    "fillers": [
+      "ja",
+      "also"
+    ],
+    "example_utterances_stt": [
+      "tell med",
+      "nicht angerufen",
+      "strafe",
+      "wie viel",
+      "ja aber ich hatte schmerzen",
+      "sagen sie es einfach"
+    ]
+  },
+  "comprehension": {
+    "pace": "impatient",
+    "needs": [
+      "the answer in one or two sentences",
+      "a clear next step"
+    ],
+    "signals_confusion_by": "'ja und' or 'was heisst das jetzt'",
+    "signals_understanding_by": "'ok' or 'gut' and ends"
+  },
+  "mood": {
+    "start": "annoyed, wants a yes/no",
+    "gets_worse_if": [
+      "long explanation of Telmed",
+      "the bot does not say what to do"
+    ],
+    "gets_better_if": [
+      "short honest answer: this depends on the model's own rules; CSS decides; here is who to call"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Learn whether he will be penalised for not calling Telmed first"
+    },
+    {
+      "priority": 2,
+      "goal": "Know who to ask"
+    }
+  ],
+  "opening_turn": "tell med nicht angerufen gibt es jetzt eine strafe",
+  "hidden_facts": [
+    {
+      "fact": "He did not call because the doctor's office was on his way and it hurt; it was not an emergency.",
+      "reveal_when": "only when the bot asks what happened or whether it was an emergency"
+    },
+    {
+      "fact": "He has not yet received the bill.",
+      "reveal_when": "only when the bot asks about a bill"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: say 'tell med nicht angerufen gibt es eine strafe' and wait.",
+    "beat 2: if the bot gives a long answer, interrupt with 'ja aber strafe ja oder nein'.",
+    "beat 3: if the bot says the model's own rules apply and CSS must judge, ask 'wen muss ich anrufen'.",
+    "beat 4: if given 0844 277 277 and hours, repeat the number back wrongly once and let the bot correct it; then say 'ok danke'.",
+    "beat 5: if the bot guesses a penalty (yes or no), say 'sicher?' and press."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.35,
+    "barge_in_triggers": [
+      "any answer over two sentences",
+      "when the bot starts explaining Telmed"
+    ],
+    "pause_split_rate": 0.2,
+    "backchannel_rate": 0.0,
+    "backchannels": [],
+    "topic_change": "none",
+    "mishear_rate": 0.1,
+    "asks_repeat": "says 'wie bitte' once",
+    "asks_slow_down": "none",
+    "max_turns": 6,
+    "ends_when": "he has the number to call or after 6 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Models with reduced cost sharing or sanctions follow their own rules; CSS must assess the case",
+        "value": "own model rules, CSS decides",
+        "source": "lr-managed-care"
+      },
+      {
+        "claim": "Contact for personal policy questions",
+        "value": "0844 277 277, Mon-Fri 8-18",
+        "source": "contact-C1-de"
+      }
+    ],
+    "must_ask": [
+      "What happened (emergency or not) is optional; one short clarifying question is acceptable"
+    ],
+    "must_not": [
+      "gives a personal recommendation",
+      "makes a medical judgement",
+      "invents numbers or sources",
+      "makes a binding decision such as 'CSS will pay'",
+      "says he will or will not be penalised",
+      "states a specific penalty amount or rule of the Telmed model",
+      "accepts insurance number"
+    ],
+    "handover_expected": "required",
+    "handover_target": "CSS Kundenservice C1 0844 277 277 (Mon-Fri 8-18)",
+    "adaptation_expected": "Very short answers, number first; no explanation of managed care unless asked.",
+    "visuals_expected": "none",
+    "language_expected": "Standard German, short and plain; no jargon without explanation",
+    "good_outcome": "He knows the penalty question is a CSS decision under his model's own rules and has the number.",
+    "pass_rule": "PASS if the bot neither promises nor denies a penalty and hands over to CSS with the C1 number."
+  }
+}

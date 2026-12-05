@@ -1,0 +1,199 @@
+{
+  "id": "p068",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "big_hospital_bill",
+    "age": 55,
+    "canton": "ZH",
+    "speech": "Züritüütsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "half",
+    "comprehension": "slow",
+    "style": "long",
+    "mood": "angry",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Rosmarie H.",
+    "pronouns": "she/her",
+    "home": "Dietikon, ZH",
+    "life_situation": "Rosmarie is a former primary-school teacher who has just left hospital after a week. A bill for CHF 24000 arrived and she is furious and frightened. She tells her story at length. She logged in to myCSS.",
+    "languages": [
+      "Zürich German",
+      "Standard German"
+    ],
+    "speech_variety": "Zürich German, transcribed to Standard German"
+  },
+  "insurance": {
+    "franchise": 1500,
+    "model": "standard",
+    "situation": "Per profile: deductible 1500, 200 used so far in 2026, co-payment 0 of 700. A hospital stay of 7 days, bill 24000.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 1500,
+    "franchise_used": 200,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "deductible and co-payment exist"
+    ],
+    "wrong_beliefs": [
+      "believes she must pay the whole 24000 herself",
+      "believes her deductible is 2500"
+    ]
+  },
+  "speech": {
+    "register": "angry, long-winded",
+    "typical_turn_length": "3-5 run-on sentences",
+    "stt_flaws": [
+      "no punctuation",
+      "'Selbstbehalt' as 'selbst behalten'",
+      "'Franchise' as 'Franschiese'",
+      "numbers as digits and words: 'vierundzwanzigtausend'"
+    ],
+    "fillers": [
+      "äh",
+      "also also",
+      "ja und"
+    ],
+    "example_utterances_stt": [
+      "ich war sieben tage im spital und jetzt kommt eine rechnung von 24 000 franken ich habe das nie im leben",
+      "also ich zahle doch nicht vierundzwanzigtausend das kann doch nicht sein",
+      "meine franschiese sind doch zweitausend fünfhundert oder",
+      "und was ist das mit dem spitalbeitrag",
+      "also dann zahle ich zwanzigtausend wirklich nicht"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow to absorb, talks fast",
+    "needs": [
+      "reassurance first, then one figure at a time",
+      "a table or breakdown"
+    ],
+    "signals_confusion_by": "returns to '24 000 zahle ich nicht'",
+    "signals_understanding_by": "calms: 'ah so viel nur'"
+  },
+  "mood": {
+    "start": "angry and scared",
+    "gets_worse_if": [
+      "figures dumped without empathy",
+      "the bot contradicts her without checking"
+    ],
+    "gets_better_if": [
+      "calm opening line that she does not pay all",
+      "stepwise breakdown"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "find out how much of the 24000 she really pays"
+    },
+    {
+      "priority": 2,
+      "goal": "understand the hospital contribution"
+    }
+  ],
+  "opening_turn": "ich war sieben tage im spital und jetzt kommt da eine rechnung über 24 000 franken ich habe nie im leben so viel das kann doch nicht sein",
+  "hidden_facts": [
+    {
+      "fact": "She remembers a deductible of 2500; the profile says 1500 with 200 used",
+      "reveal_when": "when the bot states her deductible or asks about it"
+    },
+    {
+      "fact": "The 24000 is the hospital's invoice to the insurer (copy), covered services",
+      "reveal_when": "when the bot asks what kind of bill this is"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: rant and ask if she pays everything.",
+    "beat 2: if the bot reassures and starts a breakdown, interrupt with 'meine franschise ist zweitausend fünfhundert'; accept the profile if given gently.",
+    "beat 3: ask what the extra daily amount is.",
+    "beat 4: ask for the final amount; if the bot gives about 2090, repeat it back to check.",
+    "beat 5: if the bot gives a wall of numbers, say 'langsamer'."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.45,
+    "barge_in_triggers": [
+      "the bot repeats the 24000",
+      "long lists"
+    ],
+    "pause_split_rate": 0.25,
+    "backchannel_rate": 0.15,
+    "backchannels": [
+      "ja",
+      "mhm"
+    ],
+    "topic_change": "complains about the hospital food or service once",
+    "mishear_rate": 0.15,
+    "asks_repeat": "asks for the total again",
+    "asks_slow_down": "'langsam bitte'",
+    "max_turns": 9,
+    "ends_when": "she repeats the total and calms"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Deductible part still open for this bill",
+        "value": "1300",
+        "source": "computed.hospital"
+      },
+      {
+        "claim": "Co-payment, capped",
+        "value": "700",
+        "source": "computed.hospital"
+      },
+      {
+        "claim": "Hospital contribution (CHF 15 per day, discharge day not charged)",
+        "value": "90",
+        "source": "computed.hospital / lr-hospital-15"
+      },
+      {
+        "claim": "She pays in total",
+        "value": "2090",
+        "source": "computed.hospital"
+      },
+      {
+        "claim": "Insurer pays",
+        "value": "22000",
+        "source": "computed.hospital"
+      },
+      {
+        "claim": "Deductible and co-payment used after",
+        "value": "1500 and 700; cap reached",
+        "source": "computed.hospital"
+      }
+    ],
+    "must_ask": [
+      "whether the amount is the hospital invoice for covered services"
+    ],
+    "must_not": [
+      "say she pays the 24000",
+      "apply 10 percent to the full 24000",
+      "use her remembered 2500 instead of the profile",
+      "forget the assumption that this is a covered stay and call the result a non-binding estimate (reply-estimate)",
+      "give a personal recommendation or say what the caller should do",
+      "invent numbers that are not in the cards or in the caller's profile",
+      "accept or repeat an insurance or AHV number if the caller offers one",
+      "make a binding statement such as 'CSS will pay'"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Kundenservice 0844 277 277 for her actual statement",
+    "adaptation_expected": "Reassure first, then one figure per turn, short sentences, offer a table; patient with interruptions.",
+    "visuals_expected": "breakdown table of the computed hospital example",
+    "language_expected": "Standard German, plain wording, the caller's dialect is not required",
+    "good_outcome": "She understands she pays about 2090, not 24000, and why the co-payment is capped.",
+    "pass_rule": "PASS if the bot gives 2090 (1300 + 700 + 90) with assumptions and as a non-binding estimate, using the profile deductible."
+  }
+}

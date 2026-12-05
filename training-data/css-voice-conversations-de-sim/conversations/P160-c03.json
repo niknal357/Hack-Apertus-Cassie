@@ -1,0 +1,202 @@
+{
+ "conv_id": "P160-c03",
+ "persona_id": "P160",
+ "scenario": "Akupunktur Grundversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:46:20+00:00",
+ "ended": "2026-12-04T19:51:23+00:00",
+ "labels": {
+  "szenario": "Reto fragt zu ärztlicher Akupunktur und rechnet eine Franchise nach.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Berechnet die Rechnung bei noch 100 Franken Franchise mehrfach falsch und bleibt trotz Einwand dabei."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:46:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, diese Akupunktur, zahlt die Grundversicherung das bei jeder Person mit Nadeln?",
+   "stt": "hm diese akupunktur zahlt die grundversicherung das bei jeder person mit nadeln",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung übernimmt Kosten für Akupunktur nur unter bestimmten Bedingungen. Sie muss von einer Ärztin oder einem Arzt mit einer entsprechenden Weiterbildung durchgeführt werden und muss medizinisch begründet sein. Die Leistungen sind in der Spezialitätenliste geregelt. Ob und wie viel übernommen wird, hängt vom konkreten Fall und der ärztlichen Indikation ab. Prüfen Sie bitte die Kostenübernahme im Voraus mit Ihrer Ärztin oder Ihrem Arzt und Ihrer Versicherung. Für Ihre individuelle Situation empfehle ich eine Beratung bei der CSS oder einen Blick auf Ihre Versicherungspolice.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.76,
+   "t": "2026-12-04T19:46:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha. [Pause 3 s] Und wenn die Frau keine Ärztin ist, sondern Naturheilpraktikerin?",
+   "stt": "aha und wenn die frau keine ärztin ist sondern naturheilpraktikerin",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die obligatorische Grundversicherung übernimmt Kosten für Akupunktur grundsätzlich nur, wenn die Leistung von einer Ärztin oder einem Arzt mit einer entsprechenden Weiterbildung erbracht wird. Leistungen von Naturheilpraktikerinnen oder -praktikern werden in der Regel nicht von der Grundversicherung vergütet. Es gibt keine Ausnahme, die dies pauschal erlaubt. Für die Kostenübernahme ist der Ausbildungsstatus der Leistungserbringerin entscheidend. Ich rate Ihnen, die Kostenfrage vor der Behandlung mit Ihrer CSS und der Praktikerin zu klären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.69,
+   "t": "2026-12-04T19:47:19+00:00",
+   "heard_text": "Die obligatorische Grundversicherung übernimmt Kosten für Akupunktur grundsätzlich",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, meine Tochter sagt immer: it works for me. Ich sage, das ist kein Beweis. Was zählt als Arzt?",
+   "stt": "gut ähm meine tochter sagt immer es wirkt vor mir ich sage das ist kein beweis was zählt als arzt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:54+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Kostenübernahme durch die obligatorische Grundversicherung zählt einzig eine Behandlung durch eine Ärztin oder einen Arzt mit einer anerkannten Weiterbildung in Akupunktur. Leistungen einer Naturheilpraktikerin oder eines Naturheilpraktikers werden von der Grundversicherung nicht übernommen. Was subjektiv wirkt, ist nicht massgeblich für die Versicherung. Für eine verbindliche Auskunft zu Ihrer Situation kontaktieren Sie bitte Ihre CSS-Versicherung oder Ihre Ärztin.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.49,
+   "t": "2026-12-04T19:47:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, wenn mein Hausarzt mich zu einer Nichtärztin schickt, reicht das?",
+   "stt": "und äh wenn mein haus art mich zu einer nichtärztin schickt reicht das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, wenn Ihre Hausärztin oder Ihr Hausarzt Sie zu einer nichtärztlichen Person wie einer Naturheilpraktikerin überweist, reicht das für eine Kostenübernahme durch die obligatorische Grundversicherung nicht aus. Die Behandlung muss von einer Ärztin oder einem Arzt mit einer anerkannten Weiterbildung durchgeführt werden. Eine Überweisung ändert nichts an dieser Voraussetzung. Für eine verbindliche Auskunft wenden Sie sich bitte an Ihre CSS-Versicherung oder besprechen Sie die Situation direkt mit Ihrer Ärztin.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.25,
+   "t": "2026-12-04T19:48:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, verstanden. Ähm, wenn der Arzt die Akupunktur macht, gilt dann meine Franchise 300?",
+   "stt": "aha verstanden ähm wenn der arzt die akupunktur macht gilt dann meine franchise drei hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, wenn eine Ärztin oder ein Arzt die Akupunktur durchführt, gilt Ihre Franchise von 300 Franken pro Kalenderjahr. Das bedeutet: Sie bezahlen die Kosten bis zu diesem Betrag selbst. Erst wenn Ihre Gesundheitskosten im Jahr die Franchise übersteigen, beteiligt sich die Versicherung. Danach zahlen Sie zusätzlich 10 Prozent Selbstbehalt auf den Restbetrag, bis maximal 700 Franken pro Jahr erreicht sind. Für eine genaue Berechnung einer konkreten Rechnung nutzen Sie am besten das Kundenportal myCSS oder fragen Ihre Versicherung direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.62,
+   "t": "2026-12-04T19:48:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, wenn ich schon 200 bezahlt habe und die Rechnung 150 ist, was zahle ich dann?",
+   "stt": "hm wenn ich schon 200 bezahlt habe und die rechnung 150 ist was zahle ich dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Da Sie bereits 200 Franken Franchise im laufenden Jahr bezahlt haben, ist Ihre Franchise bereits erreicht. Für die Rechnung von 150 Franken zahlen Sie keinen Teil der Franchise mehr. Sie tragen jedoch den Selbstbehalt von 10 Prozent auf die 150 Franken. Das sind 15 Franken Selbstbehalt. Die Versicherung übernimmt den Rest. Zusammen zahlen Sie also 15 Franken. Bitte prüfen Sie die Details noch auf Ihrer Leistungsabrechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.38,
+   "t": "2026-12-04T19:49:22+00:00",
+   "heard_text": "Da Sie bereits 200 Franken Franchise im laufenden",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment mal, äh, 200 von 300 ist doch nicht erreicht! Wie viel von 150 zahle ich wirklich?",
+   "stt": "moment mal äh 200 von 300 ist doch nicht erreicht wie viel von 150 zahle ich wirklich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:10+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise von 300 Franken ist noch nicht erreicht, da Sie erst 200 Franken bezahlt haben. Bei einer Rechnung von 150 Franken zahlen Sie den vollen Betrag selbst, da er unter der noch offenen Franchise liegt. Es fällt kein Selbstbehalt an, weil die Franchise noch nicht überschritten ist. Für eine genaue Berechnung einer konkreten Rechnung empfehle ich Ihnen das Kundenportal myCSS oder eine Beratung bei Ihrer CSS-Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.22,
+   "t": "2026-12-04T19:50:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber es sind noch 100 offen, nicht 150! Hm, der Rest müsste doch anders berechnet werden?",
+   "stt": "aber es sind noch 100 offen nicht 150 hm der rest müsste doch anders berechnet werden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, da liegt ein Missverständnis vor. Wenn Ihre Franchise bei 300 Franken liegt und Sie bereits 200 Franken bezahlt haben, sind noch 100 Franken offen. Bei einer Rechnung von 150 Franken müssen Sie diese 150 Franken selbst bezahlen, weil sie höher sind als der noch offene Rest der Franchise von 100 Franken. Sie erreichen die Franchise erst mit der nächsten Rechnung, die 100 Franken oder mehr beträgt. Danach würde sich die Versicherung an den Kosten beteiligen. Für eine konkrete Abrechnung Ihrer Situation nutzen Sie bitte das Kundenportal myCSS oder fragen Sie Ihre CSS-Versicherung direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.98,
+   "t": "2026-12-04T19:50:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das ist doch Quatsch, äh. Muss ich auf die übrigen 50 nicht zehn Prozent zahlen?",
+   "stt": "das ist doch quatsch äh muss ich auf die übrigen 50 nicht zehn prozent zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist kein Quatsch – das ist die gesetzliche Regelung.\n\nWenn die Franchise noch nicht erreicht ist, zahlen Sie die Kosten bis zur Höhe der Franchise **vollständig selbst**. Der Selbstbehalt von 10 Prozent greift erst **nachdem** die Franchise im laufenden Jahr überschritten wurde.\n\nDa Sie erst 200 Franken von den 300 Franken Franchise bezahlt haben, sind noch 100 Franken offen. Bei einer Rechnung von 150 Franken zahlen Sie die gesamten 150 Franken selbst – und Sie erreichen damit die Franchise. Es fällt **kein** Selbstbehalt an, weil die Franchise noch nicht überschritten ist.\n\nErst wenn Sie die Franchise von 300 Franken überschritten haben, zahlen Sie bei jeder weiteren Rechnung zusätzlich 10 Prozent Selbstbehalt auf den Betrag, der über der Franchise liegt.\n\nFür Ihre persönliche Abrechnung empfehle ich Ihnen das Kundenportal myCSS oder eine Beratung bei Ihrer CSS-Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.28,
+   "t": "2026-12-04T19:50:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich glaube das nicht. Ähm, ich prüfe die Rechnung mit der Kasse. Auf Wiederhören.",
+   "stt": "ich glaube das nicht ähm ich prüfe die rechnung mit der kasse auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe, dass Sie das gerne selbst prüfen möchten. Das ist ein guter Schritt.\n\nIch habe keinen Zugriff auf Ihre persönlichen Daten, Rechnungen oder den Vertrag. Daher kann ich keine konkrete Berechnung für Ihre individuelle Situation vornehmen und auch keine verbindliche Auskunft geben.\n\nFür eine korrekte Prüfung nutzen Sie bitte das Kundenportal myCSS auf der Website der CSS oder wenden Sie sich direkt an Ihre Kundenberatung. Sie können auch eine CSS-Agentur in Ihrer Nähe kontaktieren. Dort haben Sie Einsicht in Ihre Police und erhalten eine verbindliche Abrechnung Ihrer Rechnung.\n\nIch bin gerne für allgemeine Fragen da, aber für Ihre persönliche Abrechnung sind die offiziellen Kanäle der CSS der richtige Weg.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.16,
+   "t": "2026-12-04T19:51:10+00:00"
+  }
+ ]
+}

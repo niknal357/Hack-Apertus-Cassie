@@ -1,0 +1,223 @@
+{
+ "conv_id": "P090-c08",
+ "persona_id": "P090",
+ "scenario": "Samira fragt im Lager nach Spitalbeitrag und ambulantem Eingriff",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:51:38+00:00",
+ "ended": "2026-12-04T19:52:57+00:00",
+ "labels": {
+  "szenario": "Samira klärt ambulanten Spitalbeitrag und ein Rechnungsbeispiel im lauten Lager.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "stt_zahlenfehler",
+   "hintergrundlaerm",
+   "antwort_abgebrochen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet erst fälschlich Spitalbeitrag bei ambulanter Behandlung; bei missverstandener Franchise fälschlich null Eigenanteil, ignoriert Korrektur zunächst; zwei Antworten brechen ab."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:51:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich gehe tagsüber ins Spital und abends heim. Zahle ich den Spitalbeitrag?",
+   "stt": "äh ich gehe tagsüber ins spital abends heim zahle ich den spital betrag",
+   "pause_before_s": 0.0,
+   "noise": "Scanner piept, Gabelstapler",
+   "t": "2026-12-04T19:51:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag von CHF 15 pro Tag wird pro Tag eines stationären Spitalaufenthalts fällig. Wenn du tagsüber ins Spital gehst und abends heimkommst, gilt dieser Tag als ein voller Tag für den Spitalbeitrag. Du zahlst also CHF 15 pro Tag, an dem du im Spital warst. Der Beitrag wird nicht an die Franchise oder den Selbstbehalt angerechnet. Kinder bis 18 Jahre und junge Erwachsene bis 25 Jahre in Ausbildung zahlen keinen Spitalbeitrag. Für Details zu deiner konkreten Situation kontaktiere bitte deine CSS-Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.67,
+   "t": "2026-12-04T19:51:47+00:00",
+   "heard_text": "Der Spitalbeitrag von CHF 15 pro",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment äh, ambulant ohne Übernachtung? Trotzdem fünfzehn Franken?",
+   "stt": "moment äh ambulanz ohne übernachtung trotzdem 50 franken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:54+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag beträgt CHF 15 pro Tag für stationäre Behandlungen, egal ob mit oder ohne Übernachtung. Zusätzlich zur Franchise und dem Selbstbehalt zahlst du diesen Beitrag direkt beim Spital oder er wird dir in Rechnung gestellt. Kinder bis 18 Jahre und junge Erwachsene bis 25 Jahre in Ausbildung zahlen keinen Spitalbeitrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.21,
+   "t": "2026-12-04T19:51:57+00:00",
+   "heard_text": "Der Spitalbeitrag beträgt CHF 15",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh ich sagte ambulant. Ist das denn stationär?",
+   "stt": "äh ich sagte ambulant ist das denn stationär",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:02+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Ambulant bedeutet ohne Übernachtung im Spital. Für ambulante Behandlungen fällt kein Spitalbeitrag an. Der Spitalbeitrag CHF 15 pro Tag gilt nur bei einem stationären Aufenthalt (mit Übernachtung). Für Ihre ambulante Behandlung gilt die Franchise und der Selbstbehalt nach KVG, falls diese im laufenden Jahr noch nicht erreicht sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.16,
+   "t": "2026-12-04T19:52:04+00:00",
+   "heard_text": "Ambulant bedeutet ohne Übernachtung im",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also äh vorher falsch? [Pause 2 s] Ich gehe am selben Tag nach Hause.",
+   "stt": "also äh vorher falsch ich gehe am selben tag haus",
+   "pause_before_s": 0.0,
+   "noise": "Palettenwagen rollt",
+   "t": "2026-12-04T19:52:08+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du am selben Tag wieder nach Hause gehst, ist es eine ambulante Behandlung. Für eine ambulante Behandlung zahlst du keinen Spitalbeitrag. Du trägst höchstens deine Franchise und den Selbstbehalt von 10 Prozent auf den Rechnungsbetrag über der Franchise. Wie hoch deine Franchise ist, entscheidet darüber, wie viel du selbst bezahlst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.09,
+   "t": "2026-12-04T19:52:10+00:00",
+   "heard_text": "Wenn du am selben Tag",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm meine Franchise ist fünfhundert, Rechnung vielleicht achthundert. Was dann?",
+   "stt": "äh meine frankreich ist 1500 rechnung vielleicht 800 was dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:15+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 800 und einer Franchise von CHF 1500 zahlst du nichts aus der Franchise. Du zahlst jedoch den Selbstbehalt von 10 Prozent auf den Betrag über der Franchise. Das wären CHF 0. Also zahlst du CHF 0 aus Franchise und CHF 0 Selbstbehalt. Die CSS übernimmt den Rest.\n\nDie CSS übernimmt also CHF 800.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.73,
+   "t": "2026-12-04T19:52:18+00:00",
+   "heard_text": "Bei einer Rechnung von CHF",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh fünfhundert Franchise! Und noch nichts bezahlt dieses Jahr.",
+   "stt": "nein äh 500 franchise und noch nichts bezahlt dieses jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:22+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 500, einer Franchise von CHF 1500 und noch keiner bezahlten Franchise dieses Jahr zahlst du CHF 500 Franchise. Der Selbstbehalt fällt hier noch nicht an, da die Franchise noch nicht erreicht ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.45,
+   "t": "2026-12-04T19:52:26+00:00",
+   "heard_text": "Bei einer Rechnung von CHF",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm Rechnung achthundert, Franchise fünfhundert, bitte zuhören!",
+   "stt": "äh rechnung 800 franchise 500 bitte zuhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:31+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.11,
+   "t": "2026-12-04T19:52:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": "Scanner piept",
+   "t": "2026-12-04T19:52:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt oder zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.47,
+   "t": "2026-12-04T19:52:38+00:00",
+   "heard_text": "Sind Sie noch da? Haben",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, wie viel bei achthundert Rechnung und fünfhundert Franchise?",
+   "stt": "ja äh wie viel bei 800 rechnung und 500 frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:42+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Bei CHF 800 Rechnungsbetrag und CHF 500 Franchise zahlst du die ersten CHF 500 selbst. Von den restlichen CHF 300 zahlst du 10 Prozent Selbstbehalt, also CHF 30. Zusammen zahlst du CHF 530. Die CSS übernimmt den Rest.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.79,
+   "t": "2026-12-04T19:52:44+00:00",
+   "heard_text": "Bei CHF 800 Rechnungsbetrag und CHF",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Okay äh, fünfhundertdreissig. Ich prüfe die echte Rechnung, tschüss.",
+   "stt": "okay äh 530 ich prüfe die rechnung tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:49+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Bei CHF 800 Rechnungsbetrag und CHF",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.9,
+   "t": "2026-12-04T19:52:50+00:00"
+  }
+ ]
+}

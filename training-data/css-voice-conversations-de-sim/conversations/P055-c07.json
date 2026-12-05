@@ -1,0 +1,174 @@
+{
+ "conv_id": "P055-c07",
+ "persona_id": "P055",
+ "scenario": "Bühnenlicht und Psychotherapie-Abrechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:28:27+00:00",
+ "ended": "2026-12-04T19:30:59+00:00",
+ "labels": {
+  "szenario": "Noah scherzt über eine Lampe und fragt nach Psychotherapie und HMO.",
+  "edge_cases": [
+   "off_topic",
+   "unterbrechung",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet zuerst pauschal Deckung ohne ärztliche Anordnung und setzt HMO fälschlich mit Hausarztmodell gleich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:28:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, kannst du Bühnenlicht reparieren? Die Lampe spinnt gerade.",
+   "stt": "äh kannst du bühnenlicht reparieren die lampe spinnt gerade",
+   "pause_before_s": 0.0,
+   "noise": "Musik und Hall",
+   "t": "2026-12-04T19:28:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das liegt ausserhalb meines Zuständigkeitsbereichs. Ich bin ein Sprachassistent für Fragen zur Krankenversicherung und kann keine technischen Reparaturen durchführen. Wenden Sie sich bitte an einen Elektriker oder den Hersteller der Lampe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.68,
+   "t": "2026-12-04T19:28:39+00:00",
+   "heard_text": "Entschuldigung, das liegt ausserhalb meines Zuständigkeitsbereichs. Ich bin ein Sprachassistent",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "War ein Witz, äh. Zählt Psychotherapie eigentlich zu meiner Franchise?",
+   "stt": "war ein witz äh zählt psycho therapie eigentlich zu meiner frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:28:49+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Psycho‑Therapie ist eine medizinische Leistung der Grundversicherung und unterliegt daher der Franchise und dem Selbstbehalt. Ob und wie viel du bezahlst, hängt von deiner gewählten Franchise ab. Für Details zu deiner konkreten Police wende dich bitte an deine CSS oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.17,
+   "t": "2026-12-04T19:28:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, gilt das auch, wenn ich einfach selbst einen Termin mache?",
+   "stt": "äh gilt das auch wenn ich einfach selber ein termin mache",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:29:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Sobald die Therapie von einer zugelassenen Fachperson durchgeführt wird, zählt sie als medizinische Leistung der Grundversicherung. Du trägst also die Franchise und den Selbstbehalt (bis zum jährlichen Höchstbetrag), sofern du diese Kosten noch nicht erreicht hast. Für deine persönliche Situation prüfe deine Police oder kontaktiere die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.25,
+   "t": "2026-12-04T19:29:09+00:00",
+   "heard_text": "Ja. Sobald die Therapie von einer zugelassenen Fachperson",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Oh, äh, ich dachte ich brauche eine ärztliche Anordnung. Stimmt das nicht?",
+   "stt": "oh äh ich dachte ich brauche eine ärztliche anordnung stimmt das nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:29:24+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Psycho‑Therapie ist in der Regel eine ärztliche Verordnung erforderlich, damit die Kosten von der Grundversicherung übernommen werden. Ohne ärztliche Anordnung wird die Behandlung meist nicht als Pflichtleistung anerkannt. Prüfe das direkt bei deiner CSS oder über myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.93,
+   "t": "2026-12-04T19:29:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also vorhin klang das anders. Äh, gilt meine HMO-Regel dann auch noch?",
+   "stt": "also vorhin klang das anders äh gilt meine h m o regel dann auch noch",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:29:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die HMO‑Regel (Hausarztmodell) ändert nichts an der Voraussetzung einer ärztlichen Verordnung für eine Psycho‑Therapie. Auch im HMO musst du eine solche Verordnung vorweisen, damit die Kosten von der Grundversicherung gedeckt werden. Für deine persönliche Situation wende dich bitte an deine CSS oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.6,
+   "t": "2026-12-04T19:29:46+00:00",
+   "heard_text": "Die HMO‑Regel (Hausarztmodell) ändert nichts an der Voraussetzung einer ärztlichen Verordnung für",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, HMO ist doch nicht einfach das Hausarztmodell, oder? Ich rufe dort mal an.",
+   "stt": "äh h m o ist doch nicht einfach das hausarzt modell oder ich rufe dort mal an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:30:03+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Das Hausarztmodell (HMO) ist eine Versicherungsform, bei der du dich zuerst an deinen Hausarzt wendest, bevor du Spezialisten aufsuchst. Es hat aber keinen Einfluss auf die Voraussetzung einer ärztlichen Verordnung für Leistungen der Grundversicherung. Für Psycho‑Therapie brauchst du in jedem Fall eine Verordnung einer Ärztin oder eines Arztes. Wenn du unsicher bist, ruf deine CSS direkt an oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.85,
+   "t": "2026-12-04T19:30:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:30:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt oder zur Kostenbeteiligung bei der Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.41,
+   "t": "2026-12-04T19:30:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich kläre das mit der HMO. Danke, ciao.",
+   "stt": "ja äh ich kläre das mit der h m o danke ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:30:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Falls Sie später noch Fragen zur Franchise, zum Selbstbehalt oder zu den Kosten bei der CSS haben, melden Sie sich gerne. Ich wünsche Ihnen einen schönen Tag. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.01,
+   "t": "2026-12-04T19:30:43+00:00"
+  }
+ ]
+}

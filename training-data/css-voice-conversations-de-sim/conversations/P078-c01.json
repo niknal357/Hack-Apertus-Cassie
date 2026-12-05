@@ -1,0 +1,81 @@
+{
+ "conv_id": "P078-c01",
+ "persona_id": "P078",
+ "scenario": "Franchise in der Baupause",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:09:24+00:00",
+ "ended": "2026-12-04T19:10:37+00:00",
+ "labels": {
+  "szenario": "Franchise während Baupause erklärt",
+  "edge_cases": [
+   "wind",
+   "begriffe_verwechselt"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Erst falsche Aussage, Franchise falle nur an wenn Kosten sie übersteigen; später korrigiert. Lange Antworten und erneute Begrüssung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:09:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, Franchise ist das jeden Monat?",
+   "stt": "grüezi äh franchise ist das jeden monat",
+   "pause_before_s": 0.0,
+   "noise": "Wind und Baumaschinen",
+   "t": "2026-12-04T19:09:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, die Franchise ist kein monatlicher Betrag. Es ist ein fester Betrag pro Kalenderjahr, den Sie selbst tragen, bevor Ihre Krankenversicherung beginnt, sich zu beteiligen. Sie zahlen ihn nur, wenn Sie medizinische Leistungen in Anspruch nehmen und die Kosten die Franchise übersteigen. Die ordentliche Franchise beträgt für Erwachsene CHF 300 pro Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.53,
+   "t": "2026-12-04T19:09:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, auch bei kleiner Rechnung zahle ich doch selber, oder?",
+   "stt": "hm auch bei kleiner rechnung zahle ich doch selber oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Sie zahlen die Franchise immer selbst, bis der Betrag pro Jahr erreicht ist. Bei einer kleinen Rechnung von CHF 50 zahlen Sie also die ersten CHF 50 selbst, selbst wenn die Franchise höher ist (z.B. CHF 300). Erst wenn Ihre Kosten im Jahr zusammen die Franchise überschreiten, beteiligt sich die Versicherung. Danach zahlen Sie zudem noch 10 Prozent Selbstbehalt auf den Restbetrag, bis das Jahresmaximum erreicht ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.43,
+   "t": "2026-12-04T19:09:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, jetzt verstehe ich. Äh, danke, Pause ist vorbei.",
+   "stt": "ah jetzt verstehe ich äh danke pause ist vorbei",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, gerne geschehen. Ich bin noch da. Haben Sie noch Fragen zur Franchise, zum Selbstbehalt oder zu Ihrer Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.39,
+   "t": "2026-12-04T19:10:16+00:00"
+  }
+ ]
+}

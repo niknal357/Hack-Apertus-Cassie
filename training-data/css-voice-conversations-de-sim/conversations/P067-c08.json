@@ -1,0 +1,189 @@
+{
+ "conv_id": "P067-c08",
+ "persona_id": "P067",
+ "scenario": "Missverständnis zu Prämienzahlung und Selbstbehalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:28:00+00:00",
+ "ended": "2026-12-04T19:29:57+00:00",
+ "labels": {
+  "szenario": "Martin verwechselt die regelmässige Prämie mit der erst bei Leistungen anfallenden Franchise.",
+  "edge_cases": [
+   "begriffe_verwechseln",
+   "pause",
+   "stille",
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Erklärt mehrfach widersprüchlich, die Franchise falle erst bei Überschreiten an, obwohl Kosten bereits darunter selbst zu tragen sind."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:28:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich zahle jeden Monat die Prämie. Warum muss ich dann beim Arzt noch zahlen?",
+   "stt": "ähm ich zahle jeden monat die premiere warum muss ich dann beim arzt noch zahlen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:28:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die monatliche Prämie ist der Beitrag, den Sie regelmässig für den Versicherungsschutz bezahlen – egal, ob Sie im Jahr krank sind oder nicht. Die Franchise und der Selbstbehalt hingegen sind Ihre persönliche Kostenbeteiligung, die nur dann fällig wird, wenn Sie medizinische Leistungen in Anspruch nehmen. So teilen sich die Kosten zwischen Ihnen und der Versicherung auf. Möchten Sie wissen, wie sich das konkret bei einer Rechnung berechnet?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.54,
+   "t": "2026-12-04T19:28:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja ähm, wenn ich nie krank bin, bekomme ich dann die Franchise zurück?",
+   "stt": "ja ähm wenn ich nie krank bin bekomme ich dann die frankreich zurück",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:28:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das ist leider nicht möglich. Die Franchise ist ein fester Betrag pro Kalenderjahr, den Sie selbst tragen, wenn Sie Leistungen beziehen. Wird die Franchise im Jahr nicht ausgeschöpft – weil Sie keine medizinischen Kosten hatten –, verfällt der Restbetrag und wird nicht zurückerstattet. Sie zahlen also nur für den Teil, den Sie tatsächlich in Anspruch nehmen. Haben Sie noch Fragen dazu oder möchten Sie wissen, wie Sie die Franchisestufen bei der CSS vergleichen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.69,
+   "t": "2026-12-04T19:28:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm [Pause 3 s] verfällt? Habe ich denn die dreihundert schon bezahlt?",
+   "stt": "ähm verfällt habe ich denn die 300 schon bezahlt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:28:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Als KI-Assistent habe ich keinen Zugriff auf Ihre persönlichen Versicherungsdaten, Policen oder Abrechnungen. Ich kann daher nicht sagen, ob Sie Ihre Franchise von CHF 300 bereits bezahlt haben oder wie viel davon noch offen ist. Diese Information finden Sie in Ihrer Versicherungspolice oder im Kundenportal myCSS. Möchten Sie wissen, wie Sie den aktuellen Stand Ihrer Franchise selbst nachvollziehen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.12,
+   "t": "2026-12-04T19:28:42+00:00",
+   "heard_text": "Grüezi. Als KI-Assistent habe ich keinen Zugriff auf Ihre persönlichen Versicherungsdaten, Policen oder Abrechnungen. Ich",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, ich meine zahlt man die jedes Jahr im Voraus, auch ohne Rechnung?",
+   "stt": "nein ähm ich meine zahlt man die jedes jahr im voraus auch ohne rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:28:47+00:00",
+   "interrupted_cassie_after_words": 15
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, die Franchise wird nicht im Voraus bezahlt. Sie zahlen die Franchise erst dann, wenn Sie im laufenden Kalenderjahr medizinische Leistungen in Anspruch nehmen und die Kosten die Höhe Ihrer gewählten Franchise überschreiten. Das Geld ist nicht im Voraus fällig, sondern wird bei Bedarf von Ihrer persönlichen Kostenbeteiligung abgezogen. Möchten Sie wissen, wie sich das konkret bei einer Beispielrechnung verhält, sobald Sie einen Betrag und Ihre Franchise nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.01,
+   "t": "2026-12-04T19:28:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und wenn die Rechnung nur hundert ist, also unter dreihundert?",
+   "stt": "ähm und wenn die rechnung nur hundert ist also unter dreihundert",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:28:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Ihre Rechnung unter der gewählten Franchise liegt – zum Beispiel CHF 100 bei einer ordentlichen Franchise von CHF 300 – dann zahlen Sie diese Rechnung selbst. Die Franchise wird erst dann „aufgebraucht“, wenn Ihre Kosten im Jahr zusammen die Höhe Ihrer Franchise erreichen. Erst dann beteiligt sich die Versicherung an den Kosten. Möchten Sie wissen, wie sich das bei einer Rechnung von CHF 450 mit einer Franchise von CHF 300 genau aufteilt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.63,
+   "t": "2026-12-04T19:29:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:29:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da. Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.67,
+   "t": "2026-12-04T19:29:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja ähm, also die Prämie ist weg, die Franchise nur bei Kosten, richtig?",
+   "stt": "ja ähm also die prämie ist weg die franchise nur bei kosten richtig",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:29:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Genau richtig verstanden. Die monatliche Prämie zahlen Sie jeden Monat, unabhängig davon, ob Sie im Jahr medizinische Leistungen in Anspruch nehmen oder nicht – sie finanziert den Versicherungsschutz. Die Franchise zahlen Sie nur dann, wenn die Kosten für Ihre medizinischen Leistungen im laufenden Kalenderjahr die Höhe Ihrer gewählten Franchise überschreiten. Erst ab diesem Punkt beteiligen Sie sich an den Kosten, vorher nicht. Haben Sie noch eine Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.51,
+   "t": "2026-12-04T19:29:25+00:00",
+   "heard_text": "Grüezi. Genau richtig verstanden. Die monatliche Prämie zahlen Sie jeden Monat, unabhängig davon, ob Sie im Jahr medizinische Leistungen in Anspruch nehmen oder nicht – sie finanziert den Versicherungsschutz.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber eben, ähm, die hundert zahle ich doch vorher. Sie widersprechen sich.",
+   "stt": "aber eben ähm die hundert zahle ich doch vorher sie widersprechen sich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:29:30+00:00",
+   "interrupted_cassie_after_words": 29
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das widerspricht sich nicht. Die Prämie wird im Voraus monatlich bezahlt, damit Sie versichert sind. Die Franchise hingegen ist ein Betrag, den Sie erst dann selbst übernehmen, wenn Sie im laufenden Kalenderjahr medizinische Kosten haben, die die Höhe Ihrer gewählten Franchise überschreiten. Bei einer Rechnung von CHF 100 und einer Franchise von CHF 300 zahlen Sie die CHF 100 selbst, weil die Franchise noch nicht erreicht ist. Erst wenn die Kosten im Jahr zusammen CHF 300 überschreiten, beginnt die Versicherung zu bezahlen. Möchten Sie ein konkretes Beispiel mit einer Rechnung von CHF 450 und einer Franchise von CHF 300 sehen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.87,
+   "t": "2026-12-04T19:29:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich frage meine Tochter. Danke trotzdem.",
+   "stt": "ähm ich frage meine tochter danke trotzdem",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:29:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sehr gerne. Wenn Sie möchten, kann ich Ihre Tochter später gerne ebenfalls informieren oder Sie ihr erklären, wie Franchise und Prämie funktionieren. Haben Sie noch eine Frage, bevor wir das Gespräch beenden?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.57,
+   "t": "2026-12-04T19:29:49+00:00"
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+{
+ "conv_id": "P068-c07",
+ "persona_id": "P068",
+ "scenario": "Prämienvergleich für verschiedene Modelle innerhalb der Familie",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:35:30+00:00",
+ "ended": "2026-12-04T19:37:45+00:00",
+ "labels": {
+  "szenario": "Samira fragt nach verschiedenen Versicherungsmodellen und der Kinderarztwahl in ihrer Familie.",
+  "edge_cases": [
+   "kind",
+   "laerm",
+   "stt_fehler",
+   "pause",
+   "stille",
+   "unterbrechung",
+   "frustration"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Widerspricht sich über freie Arztwahl und behauptet pauschal volle Kosten bei Regelverstoss sowie Abhängigkeit der Arztliste von der Franchise."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:35:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, müssen meine Kinder und ich alle das gleiche Hausarztmodell haben?",
+   "stt": "äh müssen meine kinder und ich alle das gleiche haus art modell haben",
+   "pause_before_s": 0.0,
+   "noise": "Radio und Kinder",
+   "t": "2026-12-04T19:35:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht nötig. Jede Person kann eine andere Franchise wählen, auch wenn sie in der gleichen Familie versichert sind. Kinder haben zudem andere Franchisestufen als Erwachsene. Ob sich unterschiedliche Franchisen für Sie und Ihre Kinder lohnen, hängt von Ihren Gesundheitskosten und den Prämienunterschieden ab. Vergleichen Sie die Prämien mit dem offiziellen Rechner unter priminfo.admin.ch oder lassen Sie sich von Ihrer CSS-Agentur beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.17,
+   "t": "2026-12-04T19:35:41+00:00",
+   "heard_text": "Nein, das ist nicht nötig. Jede Person kann eine andere Franchise wählen,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, nicht Franchise, Modell! Also Hausarzt oder Telemedizin.",
+   "stt": "nein äh nicht frankreich modell also haus art oder tele med",
+   "pause_before_s": 0.0,
+   "noise": "Kinder rufen",
+   "t": "2026-12-04T19:35:47+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Für die Krankenversicherung gibt es verschiedene Versicherungsmodelle wie Hausarztmodell, HMO oder Telmed. Sie müssen nicht alle dasselbe Modell wählen. Jede Person kann unabhängig davon ein eigenes Modell und eine eigene Franchise wählen. Möchten Sie wissen, was die Unterschiede sind oder wie Sie die Prämien vergleichen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.77,
+   "t": "2026-12-04T19:35:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wenn Kind Hausarzt und ich Telmed habe, rufe ich dann für Kind zuerst Kinderarzt?",
+   "stt": "äh wenn kind haus art und ich tell met habe rufe ich dann zuerst kinder arzt",
+   "pause_before_s": 0.0,
+   "noise": "Radio",
+   "t": "2026-12-04T19:36:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Das Versicherungsmodell ändert nicht, welche Ärztin oder welcher Arzt behandelt wird. Ob Sie Hausarztmodell oder Telmed wählen, Sie können jede Ärztin oder jeden Arzt aufsuchen, die oder der in der Grundversicherung tätig ist. Im Telmed-Modell rufen Sie zuerst die medizinische Hotline an, bevor Sie einen Arzttermin vereinbaren. Für Ihre Kinder gilt dasselbe Modell, das Sie für sie gewählt haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.37,
+   "t": "2026-12-04T19:36:11+00:00",
+   "heard_text": "Nein. Das Versicherungsmodell ändert nicht, welche Ärztin oder welcher Arzt behandelt wird. Ob Sie Hausarztmodell",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, Hausarztmodell hat doch Liste? Kann ich jeden Arzt nehmen?",
+   "stt": "aber äh haus art modell hat doch liste kann ich jeden arzt nehmen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:36:17+00:00",
+   "interrupted_cassie_after_words": 15
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Das Versicherungsmodell regelt die Kostenbeteiligung und die Organisation, aber nicht die Wahl der Ärztin oder des Arztes. Im Hausarztmodell gehen Sie zuerst zum Hausarzt oder zur Hausärztin; im Telmed gehen Sie zuerst telefonisch zur medizinischen Beratung. In allen Modellen können Sie jede Ärztin oder jeden Arzt aufsuchen, wenn es medizinisch sinnvoll ist. Bei Notfällen oder dringenden Fällen wählen Sie sofort den Notruf 144 oder gehen ins Spital. Möchten Sie wissen, wie die Kostenbeteiligung bei einer Rechnung konkret aussieht?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.06,
+   "t": "2026-12-04T19:36:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Kinderärztin ist nicht auf Liste. Was passiert wenn ich trotzdem gehe?",
+   "stt": "äh meine kinder ärztin ist nicht auf liste was passiert wenn ich trotzdem gehe",
+   "pause_before_s": 0.0,
+   "noise": "Kinder reden",
+   "t": "2026-12-04T19:36:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Ihre Kinderärztin nicht auf der Liste Ihres Versicherungsmodells steht, müssen Sie in der Regel die Kosten selbst tragen, als wäre es eine Wahlbehandlung. Das heisst: Sie bezahlen die Rechnung voll, und Ihre Franchise sowie der Selbstbehalt werden trotzdem abgezogen – es gibt keinen Versicherungsschutz. Bei Notfällen oder dringenden Fällen gilt das nicht; dort dürfen Sie jede Ärztin oder jeden Arzt aufsuchen. Möchten Sie wissen, wie Sie eine passende Kinderärztin finden, die auf der Liste Ihres Modells steht?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.56,
+   "t": "2026-12-04T19:36:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was? Äh, erst sagen Sie jeder Arzt, jetzt alles selber? Das ist doch Mist.",
+   "stt": "was äh erst sagen sie jeder arzt jetzt alles selber das ist doch mist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:36:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann Ihre Frustration verstehen, aber das ist die aktuelle Regelung der Grundversicherung. Die Versicherung übernimmt nur Leistungen von Ärztinnen und Ärzten, die im gewählten Modell zugelassen sind. Wenn Sie trotzdem eine nicht zugelassene Fachperson aufsuchen, müssen Sie die Kosten meist selbst tragen. Das dient dazu, die Prämien niedrig zu halten. Wenn Sie eine passende Kinderärztin suchen, die auf der Liste Ihres Modells steht, helfe ich gerne dabei. Möchten Sie, dass ich Ihnen erkläre, wie Sie eine geeignete Ärztin finden?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.57,
+   "t": "2026-12-04T19:36:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:36:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt, zu den Versicherungsmodellen oder zum Prämienvergleich? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.97,
+   "t": "2026-12-04T19:36:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh [Pause 3 s] mein Sohn wollte Saft. Wie finde ich diese Liste?",
+   "stt": "ja äh mein sohn wollte saft wie finde ich diese liste",
+   "pause_before_s": 0.0,
+   "noise": "Kind schreit",
+   "t": "2026-12-04T19:36:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Liste der zugelassenen Ärztinnen und Ärzte hängt von Ihrem Versicherungsmodell und Ihrer gewählten Franchise ab. Diese Liste finden Sie nicht zentral im Internet, sondern direkt bei Ihrer Krankenversicherung.\n\nWie Sie vorgehen können:\n1. Gehen Sie auf myCSS (das Kundenportal der CSS) und loggen Sie sich ein.\n2. Suchen Sie dort nach dem Tool «Arzt- oder Spitalliste» oder «Leistungserbringer suchen».\n3. Alternativ rufen Sie die Kundenberatung der CSS an (die Nummer finden Sie auf Ihrer Versicherungspolice oder auf der Website css.ch) oder besuchen Sie eine CSS-Agentur in Ihrer Nähe.\n\nMöchten Sie wissen, wie Sie im Portal suchen oder welche Franchise für Sie aktuell gilt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.5,
+   "t": "2026-12-04T19:37:08+00:00",
+   "heard_text": "Die Liste der zugelassenen Ärztinnen und Ärzte hängt von Ihrem Versicherungsmodell und Ihrer gewählten Franchise ab. Diese Liste finden",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, hängt die Liste wirklich von Franchise ab? Ich habe fünfhundert, Kinder null.",
+   "stt": "äh hängt die liste wirklich von frankreich ab ich habe 500 kinder null",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:37:13+00:00",
+   "interrupted_cassie_after_words": 19
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Liste der zugelassenen Leistungserbringer hängt tatsächlich von Ihrem gewählten Versicherungsmodell und Ihrer Franchise ab. Bei einer Franchise von CHF 0 (Kinder) und einem Modell wie Hausarzt oder HMO müssen die Ärztinnen und Ärzte vertraglich mit Ihrer Versicherung zusammenarbeiten. Im Telmed-Modell gibt es oft eine spezifische Telefonberatung und eine eingeschränktere Arztauswahl. Um die passende Kinderärztin zu finden, nutzen Sie am besten das Kundenportal myCSS oder rufen Sie die Kundenberatung der CSS an. Dort erhalten Sie eine aktuelle, auf Ihre Police zugeschnittene Liste.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.16,
+   "t": "2026-12-04T19:37:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich will mit Mensch reden. Wie erreiche ich Beratung?",
+   "stt": "äh ich will mit mensch reden wie erreiche ich beratung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:37:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Rufen Sie die CSS-Kundenberatung unter der Telefonnummer 058 860 86 86 an. Sie erreichen uns Montag bis Freitag von 08:00 bis 18:00 Uhr. Alternativ besuchen Sie eine CSS-Agentur in Ihrer Nähe oder nutzen Sie das Kundenportal myCSS auf css.ch. Dort können Sie auch einen Beratungstermin vereinbaren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.34,
+   "t": "2026-12-04T19:37:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich suche die Nummer selber. Danke.",
+   "stt": "okay äh ich suche nummer selber danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:37:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Die Telefonnummer für die persönliche Beratung der CSS lautet: 058 860 86 86. Sie erreichen uns Montag bis Freitag von 08:00 bis 18:00 Uhr. Alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.35,
+   "t": "2026-12-04T19:37:38+00:00"
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "conv_id": "P237-c09",
+ "persona_id": "P237",
+ "scenario": "Spitalrechnung und halbprivate Zusatzversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:35:08+00:00",
+ "ended": "2026-12-04T20:36:20+00:00",
+ "labels": {
+  "szenario": "Spitalrechnung und mögliche halbprivate Zusatzversicherung prüfen.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Pauschal zu Zusatzversicherungen; gab keinen konkreten Menüpfad."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:35:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh ich habe eine Spitalrechnung, ist die halbprivate Zusatzversicherung dafür?",
+   "stt": "grüezi äh ich habe eine spital rechnung ist die halb private zusatz versicherung dafür",
+   "pause_before_s": 0.0,
+   "noise": "Wind im Mikrofon",
+   "t": "2026-12-04T20:35:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Zusatzversicherungen der CSS decken Leistungen ab, die über die obligatorische Grundversicherung hinausgehen. Für eine Spitalrechnung gilt: Die Grundversicherung übernimmt die Kosten für ein Spitalzimmer auf der allgemeinen Abteilung. Leistungen auf der halb privaten oder privaten Abteilung werden von der Grundversicherung nicht übernommen.\n\nFür die Zusatzversicherungen der CSS prüfen wir, ob die Behandlung in einem Spital ist, das im Vertrag aufgeführt ist, und ob die Bedingungen erfüllt sind. Da ich keinen Zugriff auf Ihre Police habe, kann ich nicht sagen, ob diese spezifische Rechnung gedeckt ist.\n\nBitte loggen Sie sich auf myCSS ein oder rufen Sie die Kundenberatung der CSS unter der Nummer auf Ihrer Police an. Dort prüfen wir die Details Ihrer Zusatzversicherung direkt anhand Ihrer Versichertennummer.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.87,
+   "t": "2026-12-04T20:35:23+00:00",
+   "heard_text": "Grüezi. Die Zusatzversicherungen der CSS decken Leistungen ab,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh auf der Rechnung steht Selbstbehalt und Franchise, ist das für beide Versicherungen?",
+   "stt": "äh auf der rechnung steht selbst behalten und fran schiese ist das für beide versicherungen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:35:30+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein. Franchise und Selbstbehalt gelten nur für die obligatorische Grundversicherung. Zusatzversicherungen übernehmen Leistungen nach den jeweiligen Vertragsbedingungen – oft ohne Franchise oder Selbstbehalt, aber das hängt vom konkreten Zusatzmodell ab. Für eine genaue Aussage benötige ich Details zu Ihrer Police oder der Rechnung. Möchten Sie die Rechnung prüfen oder haben Sie Fragen zu Ihrer Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.45,
+   "t": "2026-12-04T20:35:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ich weiss nicht, ob ich halbprivat habe. Steht das auf der Police?",
+   "stt": "äh ich weiss nicht ob ich halb privat habe steht das auf der polizei",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:35:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keinen Zugriff auf Ihre persönlichen Versicherungsunterlagen oder Police. Ob Sie eine Halbprivat-Versicherung haben, entnehmen Sie bitte Ihrer Versicherungspolice oder dem Kundenportal myCSS. Ich kann Ihnen gerne erklären, wie Franchise und Selbstbehalt bei der Grundversicherung funktionieren, oder Sie auf priminfo.admin.ch verweisen, um die Prämien zu vergleichen. Möchten Sie das?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.34,
+   "t": "2026-12-04T20:35:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, äh ich hatte ein Zweibettzimmer. Heisst das automatisch halbprivat?",
+   "stt": "nein danke äh ich hatte ein zwei bett zimmer heisst das automatisch halb privat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:35:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, ein Zweibettzimmer bedeutet nicht automatisch Halbprivat. Das hängt von Ihrer Zusatzversicherung ab. Ob Sie Halbprivat, Privat oder Allgemeinabteilung haben, steht in Ihrer Police oder im Kundenportal myCSS. Das Zimmerangebot des Spitals ist nicht direkt mit der Zusatzversicherung verknüpft. Möchten Sie wissen, wie Sie Ihre Police einsehen oder die CSS-Kundenberatung kontaktieren?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.01,
+   "t": "2026-12-04T20:35:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ja, [Pause 3 s] wo im myCSS finde ich die Zusatzversicherung?",
+   "stt": "äh ja wo im mai ces es finde ich die zusatz versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:36:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie finden Ihre Zusatzversicherungen im Kundenportal myCSS oder in Ihrer Versicherungspolice, die Sie per Post erhalten haben. Alternativ können Sie die CSS-Kundenberatung unter der Telefonnummer 058 860 60 60 kontaktieren. Ich habe keinen Zugriff auf persönliche Daten und kann keine Police einsehen. Möchten Sie, dass ich Ihnen den Link zum Kundenportal oder die Telefonnummer nochmals sage?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.27,
+   "t": "2026-12-04T20:36:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh ich rufe die Nummer auf meiner Police an. Auf Wiederhören.",
+   "stt": "gut äh ich rufe die nummer auf meiner polizei an auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:36:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine gute Idee. Die Nummer auf Ihrer Police ist der direkte Weg zu Ihrer Versicherung. Ich wünsche Ihnen einen guten Gesprächserfolg und ein Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.28,
+   "t": "2026-12-04T20:36:11+00:00"
+  }
+ ]
+}

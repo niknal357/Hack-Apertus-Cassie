@@ -1,0 +1,168 @@
+{
+ "conv_id": "P046-c07",
+ "persona_id": "P046",
+ "scenario": "Journalistin prüft die Quellenangabe bei einer Frage zu Spitalbeiträgen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:18:49+00:00",
+ "ended": "2026-12-04T19:20:02+00:00",
+ "labels": {
+  "szenario": "Eine Journalistin prüft Spitalbeitrag, Ausnahmen und Quelle.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Antworten teils lang; Quelle zur Altersgrenze sollte überprüft werden."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:18:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich prüfe gerade eine Zahl: Was ist der tägliche Spitalbeitrag für Erwachsene?",
+   "stt": "ähm ich prüfe gerade eine zahl was ist der tägliche spitalbeitrag für erwachsene",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Erwachsene beträgt der tägliche Spitalbeitrag CHF 15. Er wird pro Tag eines stationären Spitalsaufenthalts fällig und ist nicht an die Franchise oder den Selbstbehalt gekoppelt. Er hat keine Obergrenze pro Jahr. Kinder bis 18 Jahre sowie junge Erwachsene in Ausbildung und Frauen bei Mutterschaft zahlen keinen Spitalbeitrag. Quelle: Bundesamt für Gesundheit (BAG).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.92,
+   "t": "2026-12-04T19:18:59+00:00",
+   "heard_text": "Für Erwachsene beträgt der tägliche Spitalbeitrag CHF 15. Er wird pro Tag",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, bis zu welchem Alter gilt die Ausnahme für Leute in Ausbildung?",
+   "stt": "äh bis zu welchem alter gilt die ausnahme für leute in ausbildung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:04+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Für junge Erwachsene in Ausbildung gilt die Ausnahme bis zum vollendeten 25. Lebensjahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.16,
+   "t": "2026-12-04T19:19:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, wo genau beim BAG kann ich das nachlesen?",
+   "stt": "und äh wo genau beim bag kann ich das nachlesen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das steht in der Verordnung über die Krankenversicherung (KVV), konkret in Artikel 104. Offizielle Details finden Sie auf der Website des Bundesamts für Gesundheit (bag.admin.ch) oder direkt in der KVV, die auf der Seite des Bundesrechts (fedlex.admin.ch) einsehbar ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.48,
+   "t": "2026-12-04T19:19:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, zählt der Beitrag denn zu den siebenhundert Franken Selbstbehalt?",
+   "stt": "hm zählt der beitrag denn zu den siebenhundert franken selbstbehalt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der Spitalbeitrag wird nicht an die Franchise oder den Selbstbehalt angerechnet. Er ist ein zusätzlicher Beitrag pro Tag und hat keine Obergrenze, die mit dem Selbstbehalt verrechnet wird.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.92,
+   "t": "2026-12-04T19:19:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also [Pause 3 s] auch wenn ich den Selbstbehalt schon ausgeschöpft habe?",
+   "stt": "also auch wenn ich den selbstbehalt schon ausgeschöpft habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Auch wenn Sie den jährlichen Höchstbetrag des Selbstbehalts bereits erreicht haben, müssen Sie den täglichen Spitalbeitrag von CHF 15 pro Tag weiterhin selbst bezahlen. Er wird nicht vom Selbstbehalt abgezogen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.33,
+   "t": "2026-12-04T19:19:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu den Kostenbeteiligungen oder benötigen Sie Hilfe bei etwas anderem?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.89,
+   "t": "2026-12-04T19:19:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich notiere. Gilt das auch bei einer ambulanten Behandlung?",
+   "stt": "ja äh ich notiere gilt das auch bei einer ambulanten behandlung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der tägliche Spitalbeitrag von CHF 15 gilt nur bei einem stationären Spitalaufenthalt. Bei ambulanten Behandlungen, Arztbesuchen oder in der Apotheke fällt dieser Beitrag nicht an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.98,
+   "t": "2026-12-04T19:19:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke, ähm, ich überprüfe den Artikel vor dem Zitieren. Auf Wiederhören.",
+   "stt": "danke ähm ich überprüfe den artikel vor dem zitieren auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Wiederhören. Wenn Sie später noch Fragen zur Franchise, zum Selbstbehalt oder zu Prämien haben, melden Sie sich einfach. Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.34,
+   "t": "2026-12-04T19:19:55+00:00"
+  }
+ ]
+}

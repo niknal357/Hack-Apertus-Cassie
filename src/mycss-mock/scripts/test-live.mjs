@@ -17,6 +17,17 @@ await build({
   stdin: {
     contents: `
       export * from './live/cards';
+      export * from './live/captions';
+      export * from './live/word-times';
+      export * from './live/service-address';
+      export {
+        appendFrame,
+        configMessage,
+        MAX_UTTERANCE_FRAMES,
+        mergeFrames,
+        pickFiller,
+        reconnectDelayMs,
+      } from './live/protocol';
       export { readFigureSpec } from './orb/figures/index';
     `,
     resolveDir: app,
@@ -27,9 +38,25 @@ await build({
   outfile: bundle,
   logLevel: 'warning',
 });
-const { figureForCard, figureForCards, sourcesOf, money, readFigureSpec } = await import(
-  pathToFileURL(bundle).href
-);
+const lib = await import(pathToFileURL(bundle).href);
+const {
+  LIVE_CAPTION_WORDS,
+  figureForCard,
+  figureForCards,
+  money,
+  readFigureSpec,
+  serviceAddress,
+  sourcesOf,
+  sourcesWord,
+  spokenCaption,
+  webLink,
+  appendFrame,
+  configMessage,
+  MAX_UTTERANCE_FRAMES,
+  mergeFrames,
+  pickFiller,
+  reconnectDelayMs,
+} = lib;
 
 // The examples of demo-one/docs/protocol.md.
 const COST_SPLIT = {
@@ -118,17 +145,251 @@ test('a franchise comparison shows where it tips; without that point, no figure'
   assert.equal(figureForCard({ ...LINE_CHART, markers: [] }), null);
 });
 
+test('the pictures of an explanation: the pictogram a card names, a row without arrows, a handover alone', () => {
+  const { figuresForCards, figureSequence, staysAfterwards } = lib;
+  const fact = {
+    type: 'key_facts',
+    icon: 'wallet',
+    facts: [{ label: 'Ordinary deductible per year', value: 'CHF 300' }],
+  };
+  assert.deepEqual(figureForCard(fact), {
+    kind: 'amount',
+    text: 'CHF 300',
+    icon: 'wallet',
+    caption: 'Ordinary deductible per year',
+  });
+  // A pictogram the orb does not have is left out, not guessed.
+  assert.equal(figureForCard({ ...fact, icon: 'no-such-picture' }).icon, undefined);
+  const models = {
+    type: 'flow',
+    title: 'First point of contact by model',
+    arrows: false,
+    nodes: [
+      { label: 'Family doctor', value: '', kind: 'other', icon: 'doctor' },
+      { label: 'HMO', value: '', kind: 'other', icon: 'clinic' },
+      { label: 'Telmed', value: '', kind: 'other', icon: 'phone' },
+    ],
+  };
+  const row = figureForCard(models);
+  assert.equal(row.arrows, false);
+  assert.deepEqual(
+    row.items.map((item) => item.icon),
+    ['doctor', 'clinic', 'phone'],
+  );
+  assert.ok(readFigureSpec(row));
+
+  // All pictures of an answer, in their order; text and sources are none.
+  const all = figuresForCards([fact, models, SOURCES]);
+  assert.deepEqual(
+    all.map((figure) => figure.kind),
+    ['amount', 'row'],
+  );
+  // While the answer is said they come one after the other, and the main picture once more
+  // at the end if it is one that stays.
+  assert.deepEqual(
+    figureSequence(all).map((figure) => figure.kind),
+    ['amount', 'row', 'amount'],
+  );
+  assert.deepEqual(
+    figureSequence([all[1], all[0]]).map((figure) => figure.kind),
+    ['row', 'amount'],
+  );
+  assert.deepEqual(figureSequence([all[0]]).length, 1);
+  assert.deepEqual(figureSequence([]), []);
+  // Afterwards a graph or an amount stays; a pictogram or a row of them gives way to the orb.
+  assert.equal(staysAfterwards(all[0]), true);
+  assert.equal(staysAfterwards(all[1]), false);
+  assert.equal(staysAfterwards({ kind: 'icon', name: 'person' }), false);
+  assert.equal(staysAfterwards(figureForCard(COST_SPLIT)), true);
+  // Handed on: only who takes over, whatever the answer had shown before; an emergency first.
+  const withdrawn = [fact, models, SOURCES, { type: 'handover', reason: 'medical' }];
+  assert.deepEqual(
+    figuresForCards(withdrawn).map((figure) => [figure.kind, figure.name ?? figure.text]),
+    [['icon', 'doctor']],
+  );
+  assert.deepEqual(
+    figuresForCards([...withdrawn, { type: 'handover', reason: 'emergency' }]).map(
+      (figure) => figure.text,
+    ),
+    ['144'],
+  );
+});
+
+test('the pictures of an answer: each is on for five seconds of speaking, and the main one stays afterwards', () => {
+  const { figuresForCards, figureSequence, figureAfterwards, tickFigures } = lib;
+  const flow = {
+    type: 'flow',
+    nodes: [
+      { label: 'Franchise', value: '', kind: 'franchise' },
+      { label: 'CSS', value: '', kind: 'insurer' },
+    ],
+  };
+  const shown = figureSequence(figuresForCards([COST_SPLIT, PROGRESS, flow]));
+  assert.deepEqual(
+    shown.map((figure) => figure.kind),
+    ['split', 'meter', 'row', 'split'],
+  );
+  // Speaking time moves it on; the last one stays however long she speaks.
+  let clock = { step: 0, shown: 0, of: '' };
+  const steps = [];
+  for (let at = 0; at < 24000; at += 200) {
+    clock = tickFigures(clock, shown, 200, 5000);
+    if (steps.at(-1) !== clock.step) steps.push(clock.step);
+  }
+  assert.deepEqual(steps, [0, 1, 2, 3]);
+  assert.equal(clock.step, 3);
+  // Just short of five seconds it has not moved; no time passing (she is silent) moves nothing.
+  clock = tickFigures({ step: 0, shown: 0, of: '' }, shown, 4900, 5000);
+  assert.equal(clock.step, 0);
+  assert.equal(tickFigures(clock, shown, 0, 5000).step, 0);
+  assert.equal(tickFigures(clock, shown, 200, 5000).step, 1);
+  // Wherever the showing had got to, afterwards the main picture is on: the bill's split stays.
+  assert.equal(figureAfterwards(shown).kind, 'split');
+  // A row or a pictogram as the main picture: the orb comes back.
+  assert.equal(figureAfterwards(figuresForCards([flow, PROGRESS])), null);
+  assert.equal(figureAfterwards([]), null);
+
+  // Pictures that come later (with their sentences) are shown in their turn, none is left out.
+  const [amount, row, cap] = [
+    { kind: 'amount', text: '10 %' },
+    figuresForCards([flow])[0],
+    { kind: 'amount', text: 'CHF 700' },
+  ];
+  clock = tickFigures({ step: 0, shown: 0, of: '' }, [amount], 12000, 5000);
+  assert.equal(clock.step, 0);
+  clock = tickFigures(clock, figureSequence([amount, row]), 200, 5000);
+  assert.equal(clock.step, 1); // the first one has had its time: the new one now
+  clock = tickFigures(clock, figureSequence([amount, row]), 6000, 5000);
+  assert.equal(clock.step, 2); // the main picture again
+  clock = tickFigures(clock, figureSequence([amount, row, cap]), 200, 5000);
+  assert.deepEqual([clock.step, clock.shown], [2, 200]); // the new third one, from the beginning
+  assert.equal(tickFigures(clock, figureSequence([amount, row, cap]), 4800, 5000).step, 3);
+  assert.deepEqual(tickFigures(clock, [], 200, 5000), { step: 0, shown: 0, of: '' });
+});
+
 test('text and sources are no figure; the first card with one wins', () => {
   assert.equal(figureForCard(SOURCES), null);
   assert.equal(figureForCard({ type: 'info', body: 'Text' }), null);
   assert.equal(figureForCards([SOURCES, PROGRESS]).kind, 'meter');
   assert.equal(figureForCards([SOURCES]), null);
-  assert.deepEqual(sourcesOf([PROGRESS, SOURCES]), ['CSS', 'BAG']);
+  assert.deepEqual(sourcesOf([PROGRESS, SOURCES]), [{ name: 'CSS' }, { name: 'BAG' }]);
+});
+
+test('an answer that sends its sources again shows the newest list', () => {
+  const later = {
+    type: 'sources',
+    title: 'Quellen',
+    items: [
+      { title: 'CSS' },
+      { title: 'BAG' },
+      { title: 'KVG', url: 'https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de' },
+    ],
+  };
+  assert.deepEqual(
+    sourcesOf([SOURCES, PROGRESS, later]).map((source) => source.name),
+    ['CSS', 'BAG', 'KVG'],
+  );
+  assert.equal(sourcesWord([{ type: 'sources', title: 'Sources', items: [] }, later]), 'Quellen');
+  // Named twice, first without a page: the page of the second mention is its link.
+  const twice = {
+    type: 'sources',
+    items: [{ title: 'BAG' }, { title: 'BAG', url: 'https://www.bag.admin.ch/de' }],
+  };
+  assert.deepEqual(sourcesOf([twice]), [{ name: 'BAG', url: 'https://www.bag.admin.ch/de' }]);
+});
+
+test('a source is a link to its page where the card gives a web address, else only its name', () => {
+  const card = {
+    type: 'sources',
+    items: [
+      { title: 'KVG Art. 64', url: 'https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de' },
+      { title: ' BAG ', url: ' https://www.bag.admin.ch/de/krankenversicherung-wahlfranchisen ' },
+      { title: 'BAG', url: 'https://www.bag.admin.ch/other' },
+      { title: 'Rechnung', url: 'hackathon/partners/css/synthetic_leistungsabrechnung.pdf' },
+      { title: 'Skript', url: 'javascript:alert(1)' },
+      { title: '', url: 'https://www.css.ch' },
+      { url: 'https://www.css.ch' },
+      null,
+    ],
+  };
+  assert.deepEqual(sourcesOf([card]), [
+    { name: 'KVG Art. 64', url: 'https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de' },
+    { name: 'BAG', url: 'https://www.bag.admin.ch/de/krankenversicherung-wahlfranchisen' },
+    { name: 'Rechnung' },
+    { name: 'Skript' },
+  ]);
+  assert.deepEqual(sourcesOf([]), []);
+  // The word before the sources is the card's own, in the language of the conversation.
+  assert.equal(sourcesWord([PROGRESS, SOURCES]), 'Quellen');
+  assert.equal(sourcesWord([card]), '');
+  assert.equal(sourcesWord([{ type: 'sources', title: 'x'.repeat(40), items: [] }]), '');
+  assert.equal(sourcesWord([{ type: 'sources', title: 7, items: [] }]), '');
+  assert.deepEqual(sourcesOf([{ type: 'sources' }]), []);
+  assert.deepEqual(sourcesOf([{ type: 'sources', items: 'BAG' }]), []);
+  // Only a web page is a link: no script, no file, no other scheme, nothing that is no address.
+  assert.equal(webLink('http://example.ch/a b'), 'http://example.ch/a%20b');
+  for (const bad of [
+    undefined,
+    null,
+    7,
+    '',
+    'www.css.ch',
+    '//css.ch',
+    '/de/kontakt.html',
+    'javascript:alert(1)',
+    ' JavaScript:alert(1)',
+    'data:text/html,x',
+    'file:///etc/hosts',
+    'mailto:info@css.ch',
+    'https://',
+  ]) {
+    assert.equal(webLink(bad), undefined, String(bad));
+  }
+});
+
+test("captions carry the assistant's words only, never what the customer said", () => {
+  const words = ['Von', 'Ihrer', 'Rechnung', 'zahlen', 'Sie', 'CHF', '355.'].map((text, at) => ({
+    id: at + 1,
+    text,
+  }));
+  const speakingOf = (activeWordId) => ({ resetKey: 4, role: 'assistant', words, activeWordId });
+  assert.equal(LIVE_CAPTION_WORDS, 3);
+  // Three words at a time, in step with the word being said.
+  assert.deepEqual(spokenCaption(speakingOf(1), true), { at: 4000, text: 'Von Ihrer Rechnung' });
+  assert.deepEqual(spokenCaption(speakingOf(3), true), { at: 4000, text: 'Von Ihrer Rechnung' });
+  assert.deepEqual(spokenCaption(speakingOf(4), true), { at: 4001, text: 'zahlen Sie CHF' });
+  assert.deepEqual(spokenCaption(speakingOf(7), true), { at: 4002, text: '355.' });
+  // Nothing while the assistant is not speaking, or before its first word.
+  assert.equal(spokenCaption(speakingOf(4), false), null);
+  assert.equal(spokenCaption(speakingOf(null), true), null);
+  assert.equal(
+    spokenCaption({ resetKey: 5, role: 'empty', words: [], activeWordId: null }, true),
+    null,
+  );
+  // A state that names the customer, as the service once sent it, shows nothing, whatever it holds.
+  for (const speaking of [true, false]) {
+    assert.equal(
+      spokenCaption(
+        {
+          resetKey: 6,
+          role: 'user',
+          userText: 'Meine AHV-Nummer ist 756.9217.0769.85',
+          words,
+          activeWordId: 2,
+        },
+        speaking,
+      ),
+      null,
+    );
+  }
 });
 
 test('broken cards are left out instead of failing', () => {
   assert.equal(figureForCard({ type: 'cost_split', parts: [] }), null);
-  assert.equal(figureForCard({ type: 'progress', items: [{ label: 'x', value: 1, max: 0 }] }), null);
+  assert.equal(
+    figureForCard({ type: 'progress', items: [{ label: 'x', value: 1, max: 0 }] }),
+    null,
+  );
   assert.equal(figureForCard({ type: 'flow', nodes: [{ label: 'one', value: '' }] }), null);
   assert.equal(figureForCard({ type: 'line_chart', x: [], series: [] }), null);
 });
@@ -144,4 +405,261 @@ test('amounts are written the Swiss way', () => {
   assert.equal(money(1000), "CHF 1'000");
   assert.equal(money(70), 'CHF 70');
   assert.equal(money(12.5), 'CHF 12.50');
+});
+
+// Where the voice service is: the page's own site, or what the host names with `service-url`.
+test("the voice service is on the page's own site unless the host names one", () => {
+  const web = { protocol: 'https:', host: 'my.css.example', href: 'https://my.css.example/web/' };
+  assert.deepEqual(serviceAddress('', web), {
+    health: '/api/health',
+    socket: 'wss://my.css.example/ws',
+    vad: '/assets/vad/',
+    onnx: '/assets/onnx/',
+  });
+  const local = {
+    protocol: 'http:',
+    host: '127.0.0.1:8787',
+    href: 'http://127.0.0.1:8787/element/',
+  };
+  assert.deepEqual(serviceAddress('  ', local), {
+    health: '/api/health',
+    socket: 'ws://127.0.0.1:8787/ws',
+    vad: '/assets/vad/',
+    onnx: '/assets/onnx/',
+  });
+});
+
+test("inside the app the page is the app's own, so the backend is named", () => {
+  const app = {
+    protocol: 'capacitor:',
+    host: 'localhost',
+    href: 'capacitor://localhost/index.html',
+  };
+  assert.deepEqual(serviceAddress('https://voicebot.css.example', app), {
+    health: 'https://voicebot.css.example/api/health',
+    socket: 'wss://voicebot.css.example/ws',
+    vad: 'https://voicebot.css.example/assets/vad/',
+    onnx: 'https://voicebot.css.example/assets/onnx/',
+  });
+  // behind a path of the gateway, with or without the closing slash
+  for (const named of ['https://my.css.example/voicebot/', 'https://my.css.example/voicebot']) {
+    assert.deepEqual(serviceAddress(named, app), {
+      health: 'https://my.css.example/voicebot/api/health',
+      socket: 'wss://my.css.example/voicebot/ws',
+      vad: 'https://my.css.example/voicebot/assets/vad/',
+      onnx: 'https://my.css.example/voicebot/assets/onnx/',
+    });
+  }
+  assert.equal(serviceAddress('http://10.0.2.2:8787', app).socket, 'ws://10.0.2.2:8787/ws');
+});
+
+test("an address that is none falls back to the page's own site", () => {
+  const web = { protocol: 'https:', host: 'my.css.example', href: 'https://my.css.example/web/' };
+  for (const named of ['javascript:alert(1)', 'ftp://x.example', 'http://']) {
+    assert.equal(serviceAddress(named, web).socket, 'wss://my.css.example/ws', named);
+  }
+  // a path on the page's own site is fine
+  assert.deepEqual(serviceAddress('/voicebot', web), {
+    health: 'https://my.css.example/voicebot/api/health',
+    socket: 'wss://my.css.example/voicebot/ws',
+    vad: 'https://my.css.example/voicebot/assets/vad/',
+    onnx: 'https://my.css.example/voicebot/assets/onnx/',
+  });
+});
+
+// A handover (demo-one/backend/bridge.py map_card "handover"): who takes over, as a figure.
+const HANDOVER = (reason) => ({ type: 'handover', title: 'Weiter zu einer Person', reason });
+
+test('an emergency shows 144 large, with a phone', () => {
+  const spec = figureForCard(HANDOVER('emergency'));
+  assert.deepEqual(spec, { kind: 'amount', text: '144', icon: 'phone' });
+  assert.ok(readFigureSpec(spec), 'the orb accepts the 144 figure');
+});
+
+test("a medical handover shows a doctor, any other a person, with the card's title", () => {
+  for (const [reason, icon] of [
+    ['medical', 'doctor'],
+    ['no_source', 'person'],
+    ['account', 'person'],
+    ['', 'person'],
+    [undefined, 'person'],
+  ]) {
+    const spec = figureForCard(HANDOVER(reason));
+    assert.equal(spec.kind, 'icon', String(reason));
+    assert.equal(spec.name, icon, String(reason));
+    assert.equal(spec.caption, 'Weiter zu einer Person');
+    assert.ok(readFigureSpec(spec), `the orb accepts the ${reason} handover`);
+  }
+  assert.equal(figureForCard({ type: 'handover', reason: 'medical' }).caption, undefined);
+});
+
+test('a handover wins over the picture of the answer it replaces; an emergency over the rest', () => {
+  assert.equal(figureForCards([COST_SPLIT, HANDOVER('medical')]).name, 'doctor');
+  assert.equal(figureForCards([HANDOVER('medical'), HANDOVER('emergency')]).text, '144');
+  assert.equal(figureForCards([PROGRESS, SOURCES]).kind, 'meter');
+});
+
+// Reconnecting: 1 s, doubled each try, at most 15 s, spread by 30 % either way.
+test('reconnect waits 1 s, 2 s, 4 s, 8 s, then 15 s at most', () => {
+  const middle = () => 0.5;
+  assert.deepEqual(
+    [0, 1, 2, 3, 4, 5, 20].map((n) => reconnectDelayMs(n, middle)),
+    [1000, 2000, 4000, 8000, 15000, 15000, 15000],
+  );
+  assert.equal(
+    reconnectDelayMs(0, () => 0),
+    700,
+  );
+  assert.equal(
+    reconnectDelayMs(0, () => 1),
+    1300,
+  );
+  assert.equal(
+    reconnectDelayMs(3, () => 0),
+    5600,
+  );
+  assert.equal(
+    reconnectDelayMs(10, () => 0),
+    10500,
+  );
+  for (let n = 0; n < 50; n++) {
+    const ms = reconnectDelayMs(n);
+    assert.ok(ms >= 700 && ms <= 15000, `${n}: ${ms}`);
+  }
+});
+
+test("an utterance stops growing at the server's 60 s of audio", () => {
+  assert.ok(MAX_UTTERANCE_FRAMES * 512 <= 60 * 16000, 'the cap fits into 60 s at 16 kHz');
+  assert.ok(MAX_UTTERANCE_FRAMES * 512 > 59 * 16000, 'and is close to it');
+  const frames = [];
+  const frame = new Float32Array(512);
+  let added = 0;
+  for (let i = 0; i < MAX_UTTERANCE_FRAMES + 50; i++) added += appendFrame(frames, frame) ? 1 : 0;
+  assert.equal(frames.length, MAX_UTTERANCE_FRAMES);
+  assert.equal(added, MAX_UTTERANCE_FRAMES);
+  assert.equal(appendFrame([1, 2, 3], frame, 3), false);
+});
+
+test('two utterances merged keep the first 60 s, not the last', () => {
+  const merged = mergeFrames(['a1', 'a2', 'a3'], ['b1', 'b2'], 4);
+  assert.deepEqual(merged, { frames: ['a1', 'a2', 'a3', 'b1'], full: true });
+  assert.deepEqual(mergeFrames(['a1'], ['b1'], 4), { frames: ['a1', 'b1'], full: false });
+  assert.deepEqual(mergeFrames(['a1', 'a2'], ['b1', 'b2'], 4), {
+    frames: ['a1', 'a2', 'b1', 'b2'],
+    full: false,
+  });
+  const long = Array.from({ length: MAX_UTTERANCE_FRAMES }, (_, i) => i);
+  const all = mergeFrames(long, ['later']);
+  assert.equal(all.frames.length, MAX_UTTERANCE_FRAMES);
+  assert.equal(all.frames[0], 0, 'the beginning of the question stays');
+  assert.ok(all.full);
+});
+
+test('config sends the model only when chosen here', () => {
+  assert.deepEqual(configMessage({}), { type: 'config' });
+  assert.deepEqual(configMessage({ engine: 'harness', dialect: 'zh' }), {
+    type: 'config',
+    engine: 'harness',
+    dialect: 'zh',
+  });
+  assert.deepEqual(configMessage({ mode: 'apertus', profile: 'lea' }), {
+    type: 'config',
+    mode: 'apertus',
+    profile_token: 'lea',
+  });
+});
+
+test('a filler kind with one clip ("Mhm") gives that clip every time', () => {
+  const mhm = { id: 'ack_mhm' };
+  let recent = [];
+  for (let i = 0; i < 5; i++) {
+    const clip = pickFiller([mhm], recent);
+    assert.equal(clip, mhm);
+    recent = [...recent.filter((id) => id !== clip.id), clip.id].slice(-3);
+  }
+  assert.equal(pickFiller([], []), null);
+  const two = [{ id: 'a' }, { id: 'b' }];
+  assert.equal(pickFiller(two, ['a']).id, 'b');
+  assert.equal(pickFiller(two, ['b', 'a']).id, 'b', 'all used: the one used longest ago');
+});
+
+// A clip at 16 kHz: silence, then a tone for each [from, to] in seconds.
+function clip(seconds, voiced) {
+  const rate = 16000;
+  const samples = new Float32Array(Math.round(seconds * rate));
+  for (const [from, to] of voiced) {
+    for (let i = Math.round(from * rate); i < Math.round(to * rate); i++) {
+      samples[i] = 0.4 * Math.sin((2 * Math.PI * 180 * i) / rate);
+    }
+  }
+  return { samples, rate };
+}
+
+test('the voice is found in a clip: where it starts and stops, and where it pauses', () => {
+  const { findSpeech } = lib;
+  const { samples, rate } = clip(3, [
+    [0.3, 1.2],
+    [1.6, 2.5],
+  ]);
+  const speech = findSpeech(samples, rate);
+  assert.ok(Math.abs(speech.from - 0.3) < 0.03 && Math.abs(speech.to - 2.5) < 0.03);
+  assert.equal(speech.pauses.length, 1);
+  assert.ok(
+    Math.abs(speech.pauses[0].from - 1.2) < 0.03 && Math.abs(speech.pauses[0].to - 1.6) < 0.03,
+  );
+  // A short gap is part of speaking, not a pause; a clip without sound has no voice.
+  assert.equal(
+    findSpeech(
+      clip(2, [
+        [0.1, 0.9],
+        [1.0, 1.8],
+      ]).samples,
+      rate,
+    ).pauses.length,
+    0,
+  );
+  assert.equal(findSpeech(new Float32Array(16000), rate), null);
+});
+
+test('captions keep step with the voice: no word during the silence, phrases at the pauses', () => {
+  const { findSpeech, wordTimes, wordAt } = lib;
+  const words = 'Der Selbstbehalt ist 10 Prozent, höchstens 700 Franken pro Jahr.'.split(' ');
+  // The voice starts after 0.4 s, pauses at the comma from 1.6 to 2.1 s and ends at 3.6 s of 4 s.
+  const { samples, rate } = clip(4, [
+    [0.4, 1.6],
+    [2.1, 3.6],
+  ]);
+  const times = wordTimes(words, 4, findSpeech(samples, rate));
+  assert.equal(times.length, words.length);
+  // The first word waits for the voice (shown a touch early), and the times only go forward.
+  assert.ok(times[0] >= 300 && times[0] <= 420);
+  for (let i = 1; i < times.length; i++) assert.ok(times[i] > times[i - 1]);
+  // "höchstens" comes after the pause, the word before it before the pause.
+  const after = words.indexOf('höchstens');
+  assert.ok(times[after] >= 2000 && times[after] <= 2110);
+  assert.ok(times[after - 1] < 1600);
+  // The last word starts before the voice ends, not at the end of the clip.
+  assert.ok(times.at(-1) < 3600);
+  // A number takes longer to say than its two or three digits are wide.
+  assert.ok(times[4] - times[3] > times[1] - times[0]);
+  // Which word is being said at a moment.
+  assert.equal(wordAt(times, 0), -1);
+  assert.equal(wordAt(times, times[2] + 1), 2);
+  assert.equal(wordAt(times, 99999), words.length - 1);
+});
+
+test('captions without a readable sound, or with pauses that do not fit the text, share the time', () => {
+  const { wordTimes, spokenLength } = lib;
+  const words = ['Guten', 'Tag,', 'wie', 'geht', 'es?'];
+  const plain = wordTimes(words, 2);
+  assert.equal(plain[0], 0);
+  assert.ok(plain.at(-1) < 2000);
+  // One long pause in the middle of the first phrase is not the comma's: the words share the voice's time.
+  const odd = wordTimes(words, 3, { from: 0, to: 3, pauses: [{ from: 0.05, to: 0.4 }] });
+  for (let i = 1; i < odd.length; i++) assert.ok(odd[i] > odd[i - 1]);
+  assert.ok(odd[2] > 600);
+  assert.deepEqual(wordTimes([], 2), []);
+  // Letters count, digits and spelled-out capitals count for more.
+  assert.ok(spokenLength('700') > spokenLength('Jahr'));
+  assert.ok(spokenLength('CSS') > spokenLength('Css'));
 });

@@ -1,0 +1,220 @@
+{
+ "conv_id": "P121-c04",
+ "persona_id": "P121",
+ "scenario": "Ambulanzrechnung nach Sturz",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:45:08+00:00",
+ "ended": "2026-12-04T19:49:48+00:00",
+ "labels": {
+  "szenario": "Kundin hinterfragt die Ambulanzrechnung und widerspricht falschen Berechnungen.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "pause",
+   "stt_zahlenfehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Mehrere widersprüchliche und unmögliche Berechnungen; ignoriert wiederholt spezielle Transportlimiten."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:45:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, nach meinem Sturz kam eine Ambulanzrechnung über 1800 Franken. Muss ich alles zahlen?",
+   "stt": "äh nach meinem sturz kam eine ambulanzrechnung über 1800 franken muss ich alles zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keine Details zu Ihrer Versicherung oder Ihrer Franchise. Zuerst prüfen wir die Reihenfolge: Sie bezahlen zuerst die Franchise, dann 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Ohne Ihre Franchise kann ich nicht berechnen, wie viel Sie tatsächlich selber tragen müssen.\n\nBitte nennen Sie mir Ihre gewählte Franchise. Falls Sie sie nicht wissen, finden Sie sie auf Ihrer Police oder im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.06,
+   "t": "2026-12-04T19:45:13+00:00",
+   "heard_text": "Ich habe keine Details zu Ihrer Versicherung oder",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Franchise ist zweitausendfünfhundert. Aber gibt es nicht eine Grenze bei Transporten?",
+   "stt": "äh meine frankreich ist 2000 500 aber gibt es nicht eine grenze bei transporten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:34+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise von CHF 2000 gilt für alle Leistungen der Grundversicherung, auch für den Rettungsdienst. Es gibt keine Ausnahme für Transportkosten. Zuerst zahlst du deine Franchise von CHF 2000 selbst. Übersteigt die Rechnung diesen Betrag, zahlst du 10 Prozent Selbstbehalt, bis maximal CHF 700 pro Jahr erreicht sind. Für eine genaue Aufteilung Ihrer Rechnung benötige ich den Rechnungsbetrag von CHF 1800 und den bereits bezahlten Teil Ihrer Franchise im laufenden Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.71,
+   "t": "2026-12-04T19:45:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein! Ich sagte zweitausendfünfhundert, äh, nicht zweitausend. Und was zahlt die Kasse für den Transport?",
+   "stt": "nein ich sagte 2500 äh nicht 2000 und was zahlt die kasse für den transport",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich habe die Franchise falsch verstanden. Bei einer Franchise von CHF 2500 zahlst du zuerst CHF 2500 selbst. Ist die Rechnung höher als CHF 2500, zahlt die Kasse den Rest der gedeckten Kosten, abzüglich 10 Prozent Selbstbehalt, bis maximal CHF 700 pro Jahr erreicht sind. Für den Anteil der Kasse bei CHF 1800 benötige ich den bereits bezahlten Teil Ihrer Franchise im laufenden Jahr. Können Sie mir sagen, wie viel Franchise Sie dieses Jahr bereits verbraucht haben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.77,
+   "t": "2026-12-04T19:46:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, ähm, bisher vielleicht dreihundert. [Pause 3 s] Aber die Ambulanz ist doch nur teilweise gedeckt?",
+   "stt": "also äh bisher vielleicht 300 aber die ambulanz ist doch nur teilweise gedeckt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bitte geben Sie die Zahlen präzise an. Welcher Betrag ist auf der Rechnung genau? Und haben Sie bereits CHF 300 Franchise dieses Jahr bezahlt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.32,
+   "t": "2026-12-04T19:46:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Möchten Sie die Zahlen noch nennen oder haben Sie eine andere Frage zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.29,
+   "t": "2026-12-04T19:47:00+00:00",
+   "heard_text": "Sie sind noch da? Möchten Sie die Zahlen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, 1800 auf der Rechnung und 300 bezahlt. Aber beantworten Sie meine Frage zur Limite!",
+   "stt": "ja äh 1800 auf der rechnung und 300 bezahlt aber beantworten sie meine frage zur limite",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:24+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Mit einer Franchise von CHF 2500 und bereits bezahlten CHF 300 Franchise im Jahr gilt: Du trägst die ersten CHF 2500 selbst. Da du bereits CHF 300 bezahlt hast, fehlen noch CHF 2200 Franchise.\n\nFür den Rest der Rechnung über die Franchise hinaus zahlst du 10 Prozent Selbstbehalt, bis maximal CHF 700 pro Jahr erreicht sind. Bei CHF 1800 Rechnung und CHF 300 Franchise sind das noch CHF 1500 über der Franchise. Davon sind CHF 150 Selbstbehalt (10 Prozent), den du zusätzlich zahlst.\n\nInsgesamt zahlst du also CHF 2350 (CHF 2200 Franchise + CHF 150 Selbstbehalt). Die Versicherung übernimmt den Rest von CHF 450.\n\nHinweis: Für Rettungsdienste gelten keine speziellen Ausnahmen. Prüfen Sie Ihre Police bei Unklarheiten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.15,
+   "t": "2026-12-04T19:47:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das ist ja mehr als die Rechnung! Ähm, rechnen Sie bitte nochmal nach.",
+   "stt": "das ist ja mehr als die rechnung äh rechnen sie bitte nochmal nach",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe bereits genau nach Ihren Angaben gerechnet:\n\nRechnungsbetrag: CHF 1800\nGewählte Franchise: CHF 2500\nBisher bezahlte Franchise: CHF 300\n\nBerechnung:\n1. Franchise: Du trägst CHF 2500 selbst.\n2. Bereits bezahlt: CHF 300 → noch offen: CHF 2200 Franchise\n3. Rechnung über Franchise: CHF 1800 − CHF 2200 Franchise = CHF -400 → kein Betrag über Franchise vorhanden.\n\nDa die Rechnung unter der Franchise liegt, zahlst du nur die bereits bezahlten CHF 300 Franchise. Die Versicherung übernimmt nichts, weil die Franchise noch nicht erreicht ist.\n\nFalls die Rechnung tatsächlich CHF 1800 übersteigt, korrigieren Sie bitte den Betrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.75,
+   "t": "2026-12-04T19:47:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, Sie sagen ich zahle 300, aber die 300 habe ich schon bezahlt!",
+   "stt": "nein äh sie sagen ich zahle 300 aber die 300 habe ich schon bezahlt",
+   "pause_before_s": 0.0,
+   "noise": "Treppenhaus und Stimmen",
+   "t": "2026-12-04T19:48:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Sie haben die CHF 300 Franchise dieses Jahr bereits bezahlt.\n\nBei einer Rechnung von CHF 1800 und einer Franchise von CHF 2500 gilt:\n- Du zahlst die Franchise von CHF 2500 selbst.\n- Da du bereits CHF 300 bezahlt hast, fehlen noch CHF 2200 Franchise.\n- Die Rechnung von CHF 1800 ist kleiner als CHF 2500, also wird sie vollständig von dir getragen.\n- Du zahlst also CHF 2200 Franchise (den Rest deiner Franchise) und die Versicherung beteiligt sich nicht.\n\nDer Selbstbehalt kommt erst zum Tragen, wenn die Franchise im Jahr erreicht ist. Für diese Rechnung zahlst du CHF 2200 selbst.\n\nMöchten Sie wissen, wann die Franchise erreicht wäre, wenn die Rechnung höher wäre?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.33,
+   "t": "2026-12-04T19:48:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Zweitausendzweihundert für eine Rechnung von achtzehnhundert? Äh, das ergibt doch keinen Sinn!",
+   "stt": "2200 für eine rechnung von 1800 äh das ergibt doch keinen sinn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, das ergibt keinen Sinn. Eine Franchise funktioniert so: Du bezahlst die Kosten bis zu einem festen Betrag selbst. Ist die Rechnung niedriger als dieser Betrag, zahlst du nur die Rechnung. Ist sie höher, zahlst du den festen Betrag zuerst und den Rest nach 10 Prozent Selbstbehalt.\n\nBei CHF 1800 Rechnung und CHF 2500 Franchise gilt:\n- Die Rechnung ist kleiner als die Franchise.\n- Du zahlst also nur die CHF 1800 Rechnung selbst.\n- Franchise und Selbstbehalt werden erst fällig, wenn die Rechnung höher ist als CHF 2500.\n\nEs scheint, als wäre die Franchise in Ihrer Police vielleicht CHF 300 (ordentlich) und nicht CHF 2500. Oder die Rechnung wurde falsch erfasst? Prüfen Sie bitte Ihre Police oder die Leistungsabrechnung genau. Für eine korrekte Berechnung benötige ich die tatsächliche Franchise aus Ihrer Police und den korrekten Rechnungsbetrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.48,
+   "t": "2026-12-04T19:49:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Doch, äh, ich habe die Police vor mir. Zweitausendfünfhundert! [seufzt] Und die Transportlimite?",
+   "stt": "doch äh ich habe die police vor mir 2500 und die transport limite",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer ordentlichen Franchise von CHF 2500 gilt das Gesetz eindeutig: Du trägst die Kosten bis zu CHF 2500 pro Kalenderjahr selbst. Für eine Rechnung von CHF 1800 zahlst du CHF 1800 selbst. Die Franchise ist noch nicht erreicht, der Selbstbehalt wird nicht fällig.\n\nEs gibt keine gesetzliche Ausnahme für Transportkosten. Falls Sie eine tiefere Franchise wünschen, können Sie diese per 1. Januar wechseln (bei der CSS bis 31. Dezember melden). Für diese Rechnung gilt jedoch: CHF 1800 sind vollumfänglich von Ihnen zu tragen, die Versicherung zahlt nichts dazu.\n\nMöchten Sie wissen, wie viel Franchise Sie dieses Jahr bereits verbraucht haben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.06,
+   "t": "2026-12-04T19:49:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke. Ähm, ich frage lieber einen Menschen, das überzeugt mich nicht. Tschüss.",
+   "stt": "nein danke äh ich frage lieber einen menschen das überzeugt mich nicht tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss. Falls Sie Fragen zu Ihrer Police oder einer konkreten Leistungsabrechnung haben, erreichen Sie die CSS persönlich unter der Telefonnummer 058 860 86 86 oder über myCSS. Ich bin hier, falls Sie später wieder Hilfe benötigen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.77,
+   "t": "2026-12-04T19:49:34+00:00"
+  }
+ ]
+}

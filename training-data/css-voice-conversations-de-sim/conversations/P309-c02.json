@@ -1,0 +1,103 @@
+{
+ "conv_id": "P309-c02",
+ "persona_id": "P309",
+ "scenario": "Hund unter eigener Franchise versichern",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:11:59+00:00",
+ "ended": "2026-12-04T21:12:30+00:00",
+ "labels": {
+  "szenario": "Nora fragt, ob ihr Hund über ihre eigene Franchise versichert ist.",
+  "edge_cases": [
+   "absurd",
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Verweist für Tierversicherung unpassend auf priminfo."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:11:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, mein Hund musste zum Tierarzt. Geht das auf meine Franchise?",
+   "stt": "äh mein hund musste zum tierarzt geht das auf meine frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Werkstattlärm",
+   "t": "2026-12-04T21:11:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, die Franchise und der Selbstbehalt der Grundversicherung gelten nur für medizinische Leistungen von Menschen. Kosten für den Hund werden nicht von deiner Krankenversicherung übernommen. Für tierärztliche Behandlungen brauchst du eine separate Tierversicherung. Hast du Fragen zu deiner Franchise oder zu den Prämien für dich?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.86,
+   "t": "2026-12-04T21:12:01+00:00",
+   "heard_text": "Nein, die Franchise und der Selbstbehalt der Grundversicherung gelten nur für medizinische",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ah, separat. Äh, auch wenn er bei mir im Haushalt lebt?",
+   "stt": "ah separat äh auch wenn er bei mir im haushalt lebt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:12:09+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, die Franchise und der Selbstbehalt der Grundversicherung gelten nur für medizinische Leistungen von Menschen. Kosten für Haustiere sind nicht versichert und werden nicht über die Franchise abgerechnet. Für den Hund gibt es eine separate Tierversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.28,
+   "t": "2026-12-04T21:12:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, muss ich die Versicherung für ihn bei CSS machen?",
+   "stt": "und äh muss ich die versicherung für ihn bei css machen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:12:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die CSS bietet keine Versicherung für Haustiere an. Für Ihren Hund müssen Sie eine separate Tierversicherung bei einem spezialisierten Anbieter abschliessen. Ich kann Ihnen nicht sagen, welche Versicherung die beste ist. Vergleichen Sie die Angebote auf priminfo.admin.ch oder lassen Sie sich von einem Versicherungsberater beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.01,
+   "t": "2026-12-04T21:12:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Priminfo ist doch für Menschen, oder? Äh, egal. Merci, tschüss.",
+   "stt": "priminfo ist doch für menschen oder äh egal merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:12:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Priminfo.admin.ch ist in der Tat nur für die Krankenversicherung von Menschen. Für eine Tierversicherung müssen Sie sich bei einem anderen Anbieter erkundigen. Möchten Sie noch etwas zu Ihrer eigenen Krankenversicherung wissen, zum Beispiel zu Franchise oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.65,
+   "t": "2026-12-04T21:12:30+00:00"
+  }
+ ]
+}

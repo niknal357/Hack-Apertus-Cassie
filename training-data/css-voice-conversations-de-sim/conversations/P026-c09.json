@@ -1,0 +1,138 @@
+{
+ "conv_id": "P026-c09",
+ "persona_id": "P026",
+ "scenario": "Modellwechsel und Hausarzt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:22:40+00:00",
+ "ended": "2026-12-04T19:24:03+00:00",
+ "labels": {
+  "szenario": "Nadine fragt nach Modellwechsel bei Umzug und widersprüchlichen Fristen.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Beantwortet zunächst Franchise statt Modellwechsel, behauptet später jederzeitigen Wechsel und widerspricht sich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:22:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, kann ich mitten im Jahr vom Hausarztmodell zum Standard wechseln?",
+   "stt": "äh kann ich mitten im Jahr vom Haus Art zum Standard wechseln",
+   "pause_before_s": 0.0,
+   "noise": "Hintergrundgeräusche",
+   "t": "2026-12-04T19:22:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist möglich. Eine Änderung der Franchise gilt jeweils per 1. Januar. Möchten Sie die Franchise erhöhen oder senken? Beachten Sie, dass eine Erhöhung jederzeit bis Ende Jahr möglich ist, eine Senkung jedoch bis spätestens 30. November bei der CSS eingereicht sein muss. Prüfen Sie auf priminfo.admin.ch die konkreten Prämienunterschiede für Ihr Modell und Ihre Region.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.87,
+   "t": "2026-12-04T19:22:45+00:00",
+   "heard_text": "Ja, das ist möglich. Eine Änderung der Franchise",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, Modell wechseln, nicht Franchise! Hören Sie?",
+   "stt": "nein äh Modell wechseln nicht Frankreich hören sie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:58+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Sie möchten das Versicherungsmodell wechseln, nicht die Franchise. Das ist grundsätzlich möglich, aber die genauen Bedingungen und Fristen hängen von Ihrer aktuellen Police und der CSS ab. Für eine verbindliche Auskunft wenden Sie sich bitte direkt an den Kundendienst der CSS oder schauen in myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.17,
+   "t": "2026-12-04T19:23:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, was ist bei einem Umzug? Gibt es Ausnahmen?",
+   "stt": "also äh bei Umzug gibt es Ausnahmen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einem Umzug ändert sich Ihr Wohnort, nicht automatisch das Versicherungsmodell oder die Franchise. Die CSS muss die Änderung nicht automatisch übernehmen. Für den Wechsel des Versicherungsmodells gelten die gleichen Fristen wie sonst: Eine neue Franchise gilt ab dem 1. Januar, eine Senkung muss bis zum 30. November bei der CSS eingehen. Ein Modellwechsel ist jederzeit möglich, aber die Prämie ändert sich sofort. Für Details zu Ihrem speziellen Fall kontaktieren Sie bitte die CSS direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.95,
+   "t": "2026-12-04T19:23:12+00:00",
+   "heard_text": "Bei einem Umzug ändert sich Ihr Wohnort, nicht automatisch",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Sie sagten Bedingungen hängen vom Vertrag ab, jetzt jederzeit? Äh, sicher?",
+   "stt": "sie sagten Bedingungen Vertrag jetzt jederzeit äh sicher",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:21+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, ein Wechsel des Versicherungsmodells ist nicht jederzeit möglich. Die Fristen richten sich nach Ihrer aktuellen Police und den Allgemeinen Versicherungsbedingungen der CSS. Oft gelten feste Kündigungsfristen, zum Beispiel auf den 31. Dezember. Prüfen Sie bitte Ihre Police oder kontaktieren Sie die CSS direkt für die genauen Bedingungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.26,
+   "t": "2026-12-04T19:23:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Super, äh, genau gegenteilig. Ich frage direkt nach.",
+   "stt": "super äh genau gegenteilig ich frage direkt nach",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe Ihnen gerade erklärt, dass ein Wechsel nicht jederzeit möglich ist. Es gibt feste Fristen, die von Ihrer Police abhängen. Für eine verbindliche Antwort auf Ihre konkrete Situation kontaktieren Sie bitte direkt den Kundendienst der CSS oder schauen in myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.3,
+   "t": "2026-12-04T19:23:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut äh, tschüss.",
+   "stt": "gut äh tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen. Wenn Sie Fragen zur Krankenversicherung haben, helfe ich gerne weiter. Grüezi.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.73,
+   "t": "2026-12-04T19:23:46+00:00"
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "conv_id": "P304-c03",
+ "persona_id": "P304",
+ "scenario": "Wütende Fragen zu Rechnungen bei einem Unfall und Unfallversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:20:03+00:00",
+ "ended": "2026-12-04T21:21:13+00:00",
+ "labels": {
+  "szenario": "Nach einem Arbeitsunfall fragt Elena verärgert nach Zuständigkeit und Freizeitdeckung.",
+  "edge_cases": [
+   "beleidigung",
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "beleidigung"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet zunächst fälschlich KVG-Franchise beim gedeckten Arbeitsunfall und verneint trotz 20 Wochenstunden die Nichtberufsunfallversicherung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:20:03+00:00",
+   "heard_text": "Grüezi. Ich bin Cassie, ein",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Halt die Klappe, dummer Roboter! Äh, wer zahlt nach meinem Unfall bei der Arbeit?",
+   "stt": "halt die klappe dummer robert äh wer zahlt nach meinem anfall bei der arbeit",
+   "pause_before_s": 0.0,
+   "noise": "Küchenlärm",
+   "t": "2026-12-04T21:20:08+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, die Sprachassistentin der CSS. Nach einem Unfall bei der Arbeit übernimmt die Unfallversicherung (Suva oder Ihre Branchenversicherung) die Kosten. Für die medizinische Behandlung greift die Grundversicherung: Zuerst bezahlst du deine Franchise, dann 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Deine Prämie zahlst du unabhängig davon jeden Monat. Für deine konkrete Abrechnung und Ansprüche wende dich bitte an deine Unfallversicherung und deine CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.93,
+   "t": "2026-12-04T21:20:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh was jetzt, Unfallversicherung oder Grundversicherung? Ich arbeite zwanzig Stunden.",
+   "stt": "äh was jetzt unfall versicherung oder grund versicherung ich arbeite zwanzig stunden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:20:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einem Unfall während der Arbeit ist zuerst die Unfallversicherung zuständig – das ist Ihre Suva oder die Branchenversicherung Ihres Arbeitgebers. Die Grundversicherung (KVG) kommt für die medizinische Heilbehandlung auf, aber die Kostenbeteiligung (Franchise und Selbstbehalt) bleibt bestehen. Da Sie zwanzig Stunden arbeiten, sind Sie wahrscheinlich obligatorisch unfallversichert. Für die Details zu Ihrer Abrechnung und den Leistungen kontaktieren Sie bitte Ihre Unfallversicherung und Ihre CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.08,
+   "t": "2026-12-04T21:20:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm der Chef sagt, ich soll den Unfall melden. Wo finde ich seine Unfallversicherung?",
+   "stt": "ähm der chef sagt ich soll den anfall melden wo finde ich seine unfall versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:20:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Adresse und Kontaktdaten Ihrer Unfallversicherung finden Sie auf der Versicherungspolice Ihres Arbeitgebers oder auf der Lohnabrechnung. Fragen Sie Ihren Chef oder die Personalabteilung. Für allgemeine Informationen zur Unfallversicherung in der Schweiz hilft auch die Suva-Website (suva.ch) weiter. Die CSS kann Ihnen keine spezifischen Kontaktdaten Ihres Arbeitgebers geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.49,
+   "t": "2026-12-04T21:20:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, muss ich die Arztrechnung selber zuerst zahlen, du blöde Maschine?",
+   "stt": "also äh muss ich die art rechnung selber zuerst zahlen du blöde maschine",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:20:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das ist nicht zwingend so. Wenn Sie bei einem Arbeitsunfall verletzt sind, übernimmt die Unfallversicherung (Suva oder Ihre Branchenversicherung) die Kosten der Heilbehandlung. Sie müssen nicht zuerst die Rechnung selbst bezahlen, um sie dann einzureichen. Melden Sie den Vorfall sofort Ihrem Chef und der Unfallversicherung. Für Ihre Grundversicherung (Franchise und Selbstbehalt) gilt die normale Regelung. Für die Abrechnung wenden Sie sich bitte an Ihre Unfallversicherung und Ihre CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.86,
+   "t": "2026-12-04T21:20:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh aber wenn die Unfallversicherung zahlt, warum redest du über meine Franchise?",
+   "stt": "äh aber wenn die unfall versicherung zahlt warum redest du über meine fran schiese",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:20:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Entschuldigung für die Verwirrung. Sie haben recht: Bei einem Arbeitsunfall übernimmt die Unfallversicherung die Kosten für die medizinische Behandlung. Die Franchise und der Selbstbehalt der Grundversicherung spielen hier keine Rolle – diese Kostenbeteiligung gilt nur für Krankheiten und Behandlungen, die nicht als Unfall gelten. Melden Sie den Vorfall sofort Ihrem Arbeitgeber und der Unfallversicherung (Suva oder Ihre Branchenversicherung). Die CSS kümmert sich nur um die Grundversicherung, nicht um die Unfallversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.08,
+   "t": "2026-12-04T21:20:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Na endlich! Äh, und wenn das am Sonntag zuhause passiert wäre, auch über den Arbeitgeber?",
+   "stt": "na endlich äh und wenn das am son tag zuhause passiert wäre auch über den arbeit geber",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:20:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn der Vorfall am Sonntag zu Hause passiert wäre, wäre er nicht als Arbeitsunfall versichert. In diesem Fall greift die Grundversicherung (KVG) Ihrer Krankenkasse. Dann müssten Sie zuerst Ihre Franchise bezahlen, danach 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Der Arbeitgeber wäre hier nicht zuständig. Für Ihre konkrete Situation und Abrechnung wenden Sie sich bitte an Ihre CSS und melden Sie den Vorfall dort.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.31,
+   "t": "2026-12-04T21:20:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ich dachte bei zwanzig Stunden sind Freizeitunfälle auch versichert. Ich frage meinen Chef. Tschüss!",
+   "stt": "äh ich dachte bei zwanzig stunden sind freizeit unfälle auch versichert ich frage meinen chef tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:21:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein Missverständnis. Die obligatorische Unfallversicherung (UVG) deckt nur Unfälle während der Arbeit und auf dem Arbeitsweg. Für Unfälle in der Freizeit sind Sie über Ihre Krankenkasse (KVG) versichert. Da Sie zwanzig Stunden arbeiten, sind Sie wahrscheinlich bei der Suva oder einer Branchenversicherung unfallversichert, aber nur für die Arbeit. Für einen Unfall zu Hause gilt die Grundversicherung mit Franchise und Selbstbehalt. Fragen Sie Ihren Chef bitte nur zum Arbeitsunfall. Für Ihre Gesundheit und Abrechnungen kontaktieren Sie Ihre CSS und Ihre Krankenkasse. Tschüss.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.15,
+   "t": "2026-12-04T21:21:07+00:00"
+  }
+ ]
+}

@@ -1,0 +1,237 @@
+{
+ "conv_id": "P256-c06",
+ "persona_id": "P256",
+ "scenario": "Tiago fragt nach Prämienende und Rückkehr nach Portugal",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:45:33+00:00",
+ "ended": "2026-12-04T20:46:50+00:00",
+ "labels": {
+  "szenario": "Tiago klärt die Krankenversicherung bei Rückkehr nach Portugal und erhält widersprüchliche Aussagen.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_zahlenfehler",
+   "pause",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt erst Arbeits- und Versicherungsvertrag, behauptet später widersprüchlich und zu bestimmt ein Deckungsende bei Jahresende beziehungsweise Wegzug."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:45:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Vertrag endet März, danach zurück Porto. Wann stoppt meine Prämie?",
+   "stt": "äh vertrag endet märz danach zurück porto wann stoppt meine premiere",
+   "pause_before_s": 0.0,
+   "noise": "Wind im Mikrofon",
+   "t": "2026-12-04T20:45:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämie läuft so lange, wie der Vertrag gültig ist. Sobald der Vertrag endet, endet auch die Prämienzahlungspflicht. Das Datum finden Sie in Ihrer Versicherungspolice oder im Kundenportal myCSS. Für eine genaue Auskunft zu Ihrem Vertrag wenden Sie sich bitte direkt an die CSS-Kundenberatung oder eine Agentur in Ihrer Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.04,
+   "t": "2026-12-04T20:45:39+00:00",
+   "heard_text": "Die Prämie läuft so lange, wie der Vertrag gültig ist. Sobald der Vertrag endet,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Arbeitsvertrag, äh, nicht Versicherung! Muss ich selber abmelden?",
+   "stt": "arbeitsvertrag äh nicht versicherung muss ich selber abmelden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:45:43+00:00",
+   "interrupted_cassie_after_words": 14
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Bei der Krankenversicherung endet der Vertrag nicht automatisch mit dem Arbeitsvertrag. Sie müssen die Kündigung bei Ihrer Versicherung einreichen. Ohne Kündigung läuft die Versicherung weiter, und Sie zahlen weiterhin die Prämie. Die Kündigungsfristen und Formvorschriften finden Sie in Ihrer Police oder auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.33,
+   "t": "2026-12-04T20:45:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, auch wenn ich aus Schweiz wegziehe? Was wollen die als Beweis?",
+   "stt": "äh auch wenn ich aus schweiz wegziehe was wollen die als beweis",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:45:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie die Schweiz verlassen, müssen Sie die CSS über Ihren Wegzug informieren. Als Nachweis für die Beendigung der Versicherungspflicht in der Schweiz verlangen wir in der Regel einen Ausländerausweis mit der entsprechenden Ausreisebestätigung oder eine amtliche Meldebestätigung des Wegzugs aus der Schweiz. Zudem brauchen wir eine Bestätigung der neuen Krankenversicherung im Ausland oder eine offizielle Bestätigung des Wegzugs aus der Schweiz. Bitte kontaktieren Sie uns frühzeitig, damit wir den Wechsel korrekt abwickeln können.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.77,
+   "t": "2026-12-04T20:45:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, onde está? [Pause 3 s] Meldebestätigung bekomme ich bei Gemeinde?",
+   "stt": "äh onde es da melde bestätigung bekomme ich bei gemeinde",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:45:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Bestätigung des Wegzugs aus der Schweiz erhalten Sie bei Ihrer Wohngemeinde. Gehen Sie zum Einwohneramt oder zur Einwohnerkontrolle Ihrer Gemeindeverwaltung und melden Sie den Wegzug ab. Dort erhalten Sie eine amtliche Bestätigung über das Datum Ihrer Abmeldung. Diese legen Sie zusammen mit den anderen Unterlagen bei der CSS ein.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.51,
+   "t": "2026-12-04T20:45:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich fahre fünfzehn März. Zahl ich ganzen März oder bis fünfzehn?",
+   "stt": "äh ich fahre fünfzig märz zahl ich ganzen märz oder bis fünfzehn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämie wird pro Kalendermonat berechnet. Wenn Sie im März aus der Schweiz ausreisen, zahlen Sie die Prämie bis zum Ende des Monats März. Das Datum der Ausreise oder die Abmeldung bei der Gemeinde ändert nichts daran, dass die Prämie für den ganzen Monat fällig bleibt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.77,
+   "t": "2026-12-04T20:46:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, sicher? Und Deckung geht dann auch bis Ende März?",
+   "stt": "äh sicher und deckung geht dann auch bis ende märz",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Ihre Versicherungsdeckung endet mit der Beendigung des Vertrags. Da die Prämie bis Ende März bezahlt wird, übernimmt die CSS im März noch die Kosten für Leistungen, die bis zum letzten Tag des Monats erbracht werden. Sobald der Vertrag per 31. März endet, besteht kein Versicherungsschutz mehr in der Schweiz. Für die Zeit danach benötigen Sie eine neue Versicherung im Ausland.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.72,
+   "t": "2026-12-04T20:46:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Kündigung oder zu Ihrer Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.5,
+   "t": "2026-12-04T20:46:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, Kollege sagt Deckung endet am Wegzug. Ich soll nicht raten, oder?",
+   "stt": "ja äh kollege sagt deckung endet am wegzug ich soll nicht raten oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein verbreitetes Missverständnis. Die Versicherungsdeckung endet nicht automatisch mit der Ausreise, sondern erst mit der ordentlichen Vertragskündigung oder dem Ende des Versicherungsjahres. Ohne Kündigung bleibt die Versicherung bestehen und die Prämie wird weiterhin fällig. Ihre Aussage, dass die Deckung am Wegzug endet, ist nicht korrekt. Sie müssen die Kündigung bei der CSS einreichen, damit der Schutz aufhört.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.01,
+   "t": "2026-12-04T20:46:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, selbst wenn keine Wohnsitz hier? Sie sind sicher?",
+   "stt": "äh selbst wenn keine wohnsitz hier sie sind sicher",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht korrekt. Die Krankenversicherungspflicht in der Schweiz gilt für alle Personen mit Wohnsitz oder Erwerbstätigkeit in der Schweiz. Verlassen Sie die Schweiz und melden sich ab, endet auch die Versicherungspflicht und damit die Deckung. Ohne gültige Versicherung in der Schweiz oder einem neuen Land sind Sie nicht mehr versichert. Sie müssen den Vertrag kündigen und eine neue Versicherung im Ausland abschliessen, sonst besteht kein Schutz mehr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.27,
+   "t": "2026-12-04T20:46:26+00:00",
+   "heard_text": "Nein, das ist nicht korrekt. Die Krankenversicherungspflicht in",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Jetzt sagen Sie umgekehrt! Äh, wo kann ich verbindlich fragen?",
+   "stt": "jetzt sagen sie umgekehrt äh wo kann ich verbindlich fragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:30+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Für verbindliche Auskünfte zu Ihrem persönlichen Vertrag und Ihrer Situation wenden Sie sich direkt an die CSS. Nutzen Sie dafür das Kundenportal myCSS, rufen Sie die Kundenberatung der CSS unter der Nummer 058 800 00 00 an oder besuchen Sie eine CSS-Agentur in Ihrer Nähe. Ich als Sprachassistentin habe keinen Zugriff auf Ihre persönlichen Daten und kann keine verbindlichen Antworten geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.76,
+   "t": "2026-12-04T20:46:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh gut, ich nehme Papier zur Agentur. Und meinen Pass auch?",
+   "stt": "äh gut ich nehme papier zur agentur und meinen pass auch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Nehmen Sie Ihren Pass und alle relevanten Unterlagen (z. B. die aktuelle Versicherungspolice, eine Bestätigung der Gemeinde über den Wegzug) mit zur CSS-Agentur. Dort erhalten Sie eine verbindliche Auskunft zu Ihrer Kündigung, den Fristen und den nächsten Schritten. Wenn Sie möchten, kann ich Ihnen noch den genauen Weg zu einer Agentur in Ihrer Nähe auf der CSS‑Website zeigen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.63,
+   "t": "2026-12-04T20:46:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich kenne Ort. Obrigado, tschüss.",
+   "stt": "nein äh ich kenne ort obrigado tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen, und viel Erfolg bei Ihrem Termin bei der CSS-Agentur. Wenn Sie später noch Fragen haben, sind wir für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.8,
+   "t": "2026-12-04T20:46:44+00:00"
+  }
+ ]
+}

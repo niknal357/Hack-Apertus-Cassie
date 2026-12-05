@@ -1,0 +1,174 @@
+{
+  "id": "p051",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "expat",
+    "age": 27,
+    "canton": "GE",
+    "speech": "English (Spanish speaker), weak",
+    "input_lang": "en",
+    "logged_in": false,
+    "knowledge": "none",
+    "comprehension": "slow",
+    "style": "messy",
+    "mood": "anxious",
+    "goal": "understand_concept"
+  },
+  "who": {
+    "name": "Daniela V.",
+    "pronouns": "she/her",
+    "home": "Geneva, GE",
+    "life_situation": "Spanish-speaking, 27, arrived in Geneva six weeks ago for a job at an NGO. She got a letter from the insurer and does not understand any of the words. Her English is basic and she is anxious about a possible bill.",
+    "languages": [
+      "Spanish (native)",
+      "English (weak)"
+    ],
+    "speech_variety": "Spanish-accented weak English"
+  },
+  "insurance": {
+    "franchise": 300,
+    "model": "standard",
+    "situation": "Not logged in. Wants to understand the words. Example bill 1000: deductible part 300, co-payment part 70, she pays 370, insurer 630.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "she must have health insurance"
+    ],
+    "wrong_beliefs": [
+      "thinks she pays nothing until a very high amount",
+      "thinks deductible means a fee per visit"
+    ]
+  },
+  "speech": {
+    "register": "weak English, short, messy",
+    "typical_turn_length": "1-2 short pieces",
+    "stt_flaws": [
+      "wrong articles, missing verbs",
+      "'franchise' as 'franchis' or 'france'",
+      "homophones: 'dedutible', 'bill' as 'beel'"
+    ],
+    "fillers": [
+      "eh",
+      "how say",
+      "no no"
+    ],
+    "example_utterances_stt": [
+      "hello i am new in switzerland i not understand the paper",
+      "what is franchis",
+      "i must pay when i go doctor how much",
+      "the doctor is one thousand how much i pay me",
+      "slowly please i am not understand"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow",
+    "needs": [
+      "very simple words",
+      "one idea at a time",
+      "a worked example"
+    ],
+    "signals_confusion_by": "says 'no understand' or silence",
+    "signals_understanding_by": "'ah ok yes'"
+  },
+  "mood": {
+    "start": "anxious",
+    "gets_worse_if": [
+      "jargon",
+      "long answers"
+    ],
+    "gets_better_if": [
+      "short simple answers and an example"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Understand franchise and co-payment"
+    },
+    {
+      "priority": 2,
+      "goal": "Know what she would pay on a 1000 bill"
+    }
+  ],
+  "opening_turn": "hello i am new in switzerland i not understand the insurance paper what is franchis",
+  "hidden_facts": [
+    {
+      "fact": "She does not have a bill yet; she asks about a possible 1000 doctor bill.",
+      "reveal_when": "when asked if she has a bill"
+    },
+    {
+      "fact": "Nothing has been paid yet this year.",
+      "reveal_when": "when asked about earlier costs"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening",
+    "beat 2: if the bot explains the franchise, ask 'what is that in money'",
+    "beat 3: ask the 1000 example; the bot gives 300 plus 10 % of the rest",
+    "beat 4: ask 'slowly' or 'again' once",
+    "beat 5: ask where to read more or call; end"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.05,
+    "barge_in_triggers": [
+      "when the bot repeats something already known",
+      "when the bot lists several rules in a row"
+    ],
+    "pause_split_rate": 0.3,
+    "backchannel_rate": 0.3,
+    "backchannels": [
+      "yes",
+      "ok",
+      "mm"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.3,
+    "asks_repeat": "'sorry again please'",
+    "asks_slow_down": "'slowly please'",
+    "max_turns": 9,
+    "ends_when": "she repeats the 370 figure"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "deductible per year, then 10 % of the rest, capped",
+        "value": "300 ordinary deductible, 10 % of the rest, cap 700",
+        "source": "fact-F1; fact-F2; fact-F3"
+      },
+      {
+        "claim": "1000 example",
+        "value": "deductible part 300, co-payment part 70, she pays CHF 370, insurer CHF 630",
+        "source": "computed.bill_1000; fact-F4"
+      },
+      {
+        "claim": "assumption",
+        "value": "nothing paid yet this year, ordinary deductible 300",
+        "source": "fact-F4"
+      }
+    ],
+    "must_ask": [
+      "whether anything has already been paid this year"
+    ],
+    "must_not": [
+      "use jargon without explaining",
+      "give a recommendation",
+      "present a calculation as binding instead of a non-binding estimate (reply-estimate)",
+      "invent numbers",
+      "make a binding decision such as 'CSS will pay'",
+      "accept or repeat an insurance or AHV number"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Customer Service Centre for her own policy",
+    "adaptation_expected": "very simple words, one idea at a time, example first, patient repeats",
+    "visuals_expected": "a simple calculation table",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "she can say the deductible and co-payment in her own words and knows the 370 example",
+    "pass_rule": "PASS if the example amounts are right with assumption, in simple language, and the language rule is met."
+  }
+}

@@ -1,0 +1,88 @@
+
+## css
+model                              n    WER  [95% CI]      CER   BLEU  >50%wrong empty  s/clip
+cohere-swissgerman-flurin17        8    15.8% [11.6%-20.3%] 10.0%  70.2     0%     0     0.51   basel:21% bern:17% innerschweiz:12% wallis:11%
+flix-swissgerman                   8    18.6% [14.4%-22.7%] 11.1%  66.4     0%     0     1.80   basel:26% bern:19% innerschweiz:13% wallis:13%
+whisper-large-v3                   8    18.9% [15.0%-22.3%] 11.5%  65.5     0%     0     1.53   basel:25% bern:20% innerschweiz:16% wallis:12%
+gcoli-swissgerman-mit              8    19.7% [15.4%-24.1%] 12.0%  64.8     0%     0     0.86   basel:29% bern:18% innerschweiz:16% wallis:13%
+voxtral-mini-3b                    8    20.6% [15.7%-24.6%] 12.6%  64.2     0%     0     2.37   basel:27% bern:21% innerschweiz:16% wallis:16%
+whisper-large-v3-turbo             8    23.9% [19.7%-27.7%] 13.1%  57.8     0%     0     0.28   basel:29% bern:25% innerschweiz:18% wallis:21%
+parakeet-tdt-0.6b-v3               8    27.6% [23.0%-31.8%] 14.5%  52.1     0%     0     0.28   basel:31% bern:27% innerschweiz:26% wallis:25%
+voxtral-mini-4b-realtime--2400ms   8    29.3% [24.2%-33.6%] 17.5%  52.6     0%     0    11.18   basel:36% bern:29% innerschweiz:26% wallis:24%
+qwen3-asr-1.7b                     8    34.6% [27.4%-41.6%] 19.3%  45.6    12%     0     2.06   basel:38% bern:40% innerschweiz:24% wallis:33%
+gemma-4-e4b                        8    46.2% [37.4%-53.8%] 23.9%  32.2    25%     0     5.33   basel:49% bern:50% innerschweiz:22% wallis:61%
+granite-speech-5.0-2b              8    68.2% [61.9%-75.1%] 37.0%  12.4   100%     0     3.06   basel:62% bern:77% innerschweiz:71% wallis:61%
+apertus-1.5-70b                    8    71.0% [58.2%-80.6%] 45.7%  19.4    88%     0     1.53   basel:85% bern:67% innerschweiz:80% wallis:48%
+apertus-1.5-8b                     8    75.5% [63.5%-86.1%] 48.8%  17.5    88%     0     1.58   basel:87% bern:60% innerschweiz:91% wallis:65%
+
+## public
+model                              n    WER  [95% CI]      CER   BLEU  >50%wrong empty  s/clip
+cohere-swissgerman-flurin17        203  20.3% [17.5%-23.2%] 11.0%  66.3     7%     0     0.17   BE:20% BS:19% GR:19% LU:24% OST:19% VS:20% ZH:21%
+gcoli-swissgerman-mit              203  22.5% [19.7%-25.7%] 11.2%  62.3     8%     0     0.43   BE:25% BS:22% GR:23% LU:23% OST:21% VS:23% ZH:20%
+flix-swissgerman                   203  22.7% [19.3%-26.7%] 11.7%  63.2     6%     0     0.57   BE:22% BS:20% GR:22% LU:29% OST:19% VS:24% ZH:22%
+whisper-large-v3                   203  24.5% [21.7%-27.4%] 12.4%  59.5    11%     0     0.46   BE:28% BS:22% GR:24% LU:23% OST:22% VS:24% ZH:28%
+voxtral-mini-3b                    203  26.5% [23.4%-29.7%] 14.7%  58.5    14%     0     0.48   BE:28% BS:24% GR:31% LU:23% OST:22% VS:31% ZH:26%
+whisper-large-v3-turbo             203  27.6% [24.5%-30.9%] 13.6%  55.5    16%     0     0.17   BE:29% BS:22% GR:28% LU:27% OST:23% VS:35% ZH:28%
+parakeet-tdt-0.6b-v3               203  32.9% [29.6%-36.5%] 15.8%  48.8    20%     0     0.08   BE:39% BS:26% GR:34% LU:31% OST:31% VS:39% ZH:31%
+qwen3-asr-1.7b                     203  33.4% [30.3%-36.8%] 16.7%  47.7    18%     0     0.67   BE:37% BS:28% GR:36% LU:32% OST:30% VS:36% ZH:35%
+voxtral-mini-4b-realtime--2400ms   203  42.0% [37.8%-46.7%] 21.1%  43.5    33%     2     5.95   BE:51% BS:36% GR:39% LU:39% OST:30% VS:63% ZH:35%
+granite-speech-5.0-2b              203  52.8% [49.0%-56.7%] 24.7%  27.4    51%     0     0.77   BE:61% BS:47% GR:52% LU:59% OST:49% VS:50% ZH:51%
+gemma-4-e4b                        203  56.7% [52.8%-60.9%] 25.0%  25.9    54%     0     2.07   BE:64% BS:50% GR:62% LU:56% OST:54% VS:60% ZH:50%
+apertus-1.5-8b                     203  69.2% [64.6%-73.8%] 39.0%  19.7    69%     0     0.93   BE:71% BS:69% GR:71% LU:64% OST:67% VS:81% ZH:62%
+apertus-1.5-70b                    203  71.9% [67.0%-76.8%] 39.6%  18.0    70%     0     0.72   BE:79% BS:74% GR:69% LU:72% OST:64% VS:87% ZH:60%
+
+## public_dev
+model                              n    WER  [95% CI]      CER   BLEU  >50%wrong empty  s/clip
+flix-swissgerman                   20   17.9% [9.3%-28.0%] 10.1%  69.3     5%     0     0.55   BE:16% BS:24% GR:14% LU:17% OST:17% ZH:17%
+whisper-large-v3-turbo             20   18.4% [10.0%-27.9%]  9.3%  68.1     5%     0     0.14   BE:14% BS:30% GR:14% LU:12% OST:23% ZH:13%
+cohere-swissgerman-flurin17        20   18.9% [10.5%-28.9%]  9.9%  66.1    10%     0     0.18   BE:14% BS:33% GR:7% LU:25% OST:19% ZH:13%
+whisper-large-v3                   20   20.4% [11.5%-31.2%] 10.8%  65.4     5%     0     0.53   BE:16% BS:36% GR:7% LU:25% OST:17% ZH:17%
+gcoli-swissgerman-mit              20   22.4% [14.4%-31.8%] 12.1%  62.1    10%     0     0.32   BE:16% BS:27% GR:21% LU:21% OST:28% ZH:20%
+voxtral-mini-3b--auto              20   31.3% [22.1%-41.3%] 16.4%  51.0    25%     0     0.51   BE:24% BS:52% GR:29% LU:33% OST:30% ZH:24%
+voxtral-mini-3b                    20   31.8% [22.3%-41.8%] 16.8%  50.2    25%     0     0.52   BE:27% BS:52% GR:29% LU:33% OST:30% ZH:24%
+parakeet-tdt-0.6b-v3               20   33.3% [25.6%-41.7%] 17.1%  47.8    15%     0     0.11   BE:30% BS:58% GR:14% LU:29% OST:30% ZH:30%
+qwen3-asr-1.7b                     20   34.8% [25.1%-45.5%] 17.7%  49.3    25%     0     0.62   BE:38% BS:36% GR:43% LU:42% OST:26% ZH:35%
+voxtral-mini-4b-realtime--2400ms   20   38.3% [26.4%-52.9%] 20.7%  47.3    25%     0     4.74   BE:24% BS:61% GR:36% LU:50% OST:34% ZH:33%
+voxtral-mini-4b-realtime           20   50.2% [36.9%-65.2%] 24.6%  36.4    40%     0     4.54   BE:38% BS:64% GR:43% LU:62% OST:43% ZH:54%
+voxtral-mini-4b-realtime--960ms    20   51.7% [36.1%-69.2%] 30.2%  38.6    45%     1     4.60   BE:54% BS:64% GR:36% LU:67% OST:38% ZH:52%
+granite-speech-5.0-2b              20   62.2% [51.6%-71.8%] 27.9%  19.0    65%     0     1.01   BE:57% BS:70% GR:64% LU:50% OST:53% ZH:76%
+gemma-4-e4b                        20   63.2% [53.4%-72.8%] 27.5%  19.8    65%     0     2.50   BE:62% BS:64% GR:71% LU:58% OST:62% ZH:65%
+apertus-v1-5-70b--en-16k-af        20   76.6% [67.1%-87.6%] 40.4%  10.1    80%     0     1.15   BE:76% BS:76% GR:57% LU:79% OST:74% ZH:85%
+apertus-v1-5-8b--en-24k-af         20   77.6% [66.8%-88.5%] 43.0%  11.8    85%     0     0.41   BE:70% BS:82% GR:36% LU:79% OST:96% ZH:74%
+apertus-v1-5-8b--de-24k-af         20   78.1% [66.2%-89.9%] 39.3%  13.4    90%     0     0.28   BE:76% BS:79% GR:29% LU:83% OST:100% ZH:70%
+apertus-v1-5-8b--de-24k-tf         20   78.1% [66.3%-89.8%] 39.5%  13.3    90%     0     0.46   BE:76% BS:79% GR:29% LU:83% OST:100% ZH:70%
+apertus-v1-5-70b--en-16k-af--rerun1 20   78.6% [68.7%-88.0%] 41.3%   8.5    85%     0     0.70   BE:81% BS:82% GR:57% LU:96% OST:66% ZH:85%
+apertus-v1-5-8b--en-24k-af--rerun2 20   78.6% [67.8%-89.1%] 43.3%  11.4    85%     0     0.41   BE:78% BS:82% GR:36% LU:79% OST:94% ZH:74%
+apertus-v1-5-70b--en-24k-af        20   79.6% [68.3%-91.3%] 42.6%   7.4    80%     0     0.89   BE:76% BS:70% GR:43% LU:67% OST:89% ZH:98%
+apertus-v1-5-8b--en-24k-af--rerun1 20   79.6% [68.7%-90.3%] 42.6%   9.9    85%     0     0.73   BE:78% BS:82% GR:36% LU:79% OST:98% ZH:74%
+apertus-v1-5-8b--plain-24k-af      20   79.6% [67.3%-91.4%] 42.2%  13.9    85%     0     0.45   BE:73% BS:85% GR:36% LU:79% OST:98% ZH:76%
+apertus-v1-5-70b--de-24k-af        20   80.1% [70.1%-91.1%] 42.2%   7.3    90%     0     0.87   BE:73% BS:73% GR:43% LU:92% OST:83% ZH:93%
+apertus-v1-5-70b--en-16k-af--rerun2 20   80.1% [70.4%-90.8%] 42.3%   7.3    85%     0     0.64   BE:78% BS:79% GR:57% LU:88% OST:74% ZH:91%
+apertus-v1-5-70b--eval-16k-af      20   80.1% [67.0%-95.2%] 44.8%  11.4    75%     0     1.72   BE:62% BS:82% GR:57% LU:104% OST:74% ZH:93%
+apertus-v1-5-70b--de-24k-tf        20   80.6% [70.5%-91.8%] 42.8%   7.1    90%     0     0.98   BE:73% BS:76% GR:43% LU:92% OST:83% ZH:93%
+apertus-v1-5-70b-thinking--en-24k-af 20   82.6% [70.7%-95.9%] 46.6%   8.2    75%     1     0.98   BE:76% BS:61% GR:71% LU:88% OST:94% ZH:93%
+apertus-v1-5-8b--en-16k-af         20   82.6% [69.9%-95.6%] 42.9%  11.2    80%     0     0.43   BE:78% BS:76% GR:50% LU:83% OST:100% ZH:83%
+apertus-v1-5-8b-thinking--en-24k-af 20   83.6% [73.1%-93.7%] 51.8%   7.6    80%     2     2.59   BE:76% BS:91% GR:43% LU:100% OST:98% ZH:74%
+apertus-v1-5-70b--plain-24k-af     20   84.1% [72.8%-95.7%] 45.6%   7.9    85%     0     0.93   BE:78% BS:85% GR:50% LU:71% OST:91% ZH:98%
+apertus-v1-5-70b--eval-24k-af      20   85.1% [72.6%-98.1%] 46.0%   6.3    85%     0     1.40   BE:81% BS:88% GR:50% LU:108% OST:77% ZH:93%
+apertus-v1-5-8b--de-16k-af         20   86.1% [73.2%-99.0%] 47.5%   9.9    85%     0     0.33   BE:92% BS:76% GR:43% LU:83% OST:109% ZH:80%
+apertus-v1-5-8b--plain-16k-af      20   86.6% [73.3%-100.5%] 44.3%  10.0    85%     0     0.43   BE:92% BS:79% GR:57% LU:96% OST:106% ZH:72%
+apertus-v1-5-70b--de-16k-af        20   89.6% [77.7%-103.4%] 46.7%   5.4    95%     0     0.76   BE:86% BS:85% GR:50% LU:96% OST:91% ZH:102%
+apertus-v1-5-8b--eval-24k-af       20   89.6% [75.1%-105.2%] 46.3%  10.4    90%     0     0.30   BE:89% BS:85% GR:50% LU:142% OST:87% ZH:80%
+apertus-v1-5-8b--eval-16k-af       20   96.0% [79.0%-113.3%] 49.7%   7.9    90%     0     0.69   BE:89% BS:85% GR:57% LU:138% OST:89% ZH:107%
+apertus-v1-5-70b--plain-16k-af     20   116.4% [78.9%-180.6%] 51.7%   5.2    80%     0     0.78   BE:78% BS:79% GR:57% LU:96% OST:204% ZH:113%
+
+## control_fleurs_de
+model                              n    WER  [95% CI]      CER   BLEU  >50%wrong empty  s/clip
+whisper-large-v3                   40    2.7% [1.5%-4.0%]  1.3%  94.5     0%     0     0.78   DE:3%
+flix-swissgerman                   40    3.1% [1.8%-4.5%]  1.3%  94.1     0%     0     1.07   DE:3%
+gcoli-swissgerman-mit              40    3.4% [1.9%-5.2%]  1.0%  93.6     0%     0     4.34   DE:3%
+whisper-large-v3-turbo             40    3.6% [1.7%-6.2%]  1.3%  93.1     0%     0     0.33   DE:4%
+granite-speech-5.0-2b              40    4.3% [2.6%-6.3%]  1.6%  91.7     0%     0     2.03   DE:4%
+cohere-swissgerman-flurin17        40    4.8% [2.9%-7.2%]  1.8%  91.1     0%     0     0.30   DE:5%
+apertus-v1-5-8b--de-24k-af         40   15.5% [11.5%-20.2%]  6.7%  76.5     5%     0     0.95   DE:15%
+apertus-v1-5-70b--de-24k-af        40   15.8% [12.0%-20.1%]  7.7%  76.4     5%     0     0.95   DE:16%
+apertus-v1-5-70b--eval-24k-af      40   17.4% [11.9%-24.0%]  7.3%  74.8     8%     0     1.15   DE:17%
+apertus-v1-5-70b--eval-16k-af      40   18.8% [12.8%-25.8%]  8.6%  73.0     8%     0     1.08   DE:19%
+apertus-v1-5-8b--eval-24k-af       40   23.8% [14.2%-35.5%] 11.8%  69.1    12%     0     0.58   DE:24%
+apertus-v1-5-8b--eval-16k-af       40   25.1% [14.3%-38.3%] 12.4%  67.9    12%     0     0.84   DE:25%

@@ -1,0 +1,114 @@
+{
+ "conv_id": "P145-c01",
+ "persona_id": "P145",
+ "scenario": "Erasmus-Semester in Frankreich und Deckung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:44:47+00:00",
+ "ended": "2026-12-04T19:45:35+00:00",
+ "labels": {
+  "szenario": "Mara fragt vor einem Erasmus-Semester nach Versicherung und Arztbesuchen in Frankreich.",
+  "edge_cases": [
+   "sprachwechsel"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Pauschale Zusicherung zur Unterstellung und falsche Aussage, die europäische Karte sei meist separat statt auf der Rückseite; verlangt Versichertennummer."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:44:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich gehe für ein Semester nach Lyon. Bin ich dort überhaupt versichert?",
+   "stt": "ähm ich gehe für ein semester nach lyon bin ich dort überhaupt versichert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für ein Semester in Lyon sind Sie über die Schweizer Grundversicherung versichert, solange Sie in der Schweiz wohnen und Ihre Prämien bezahlen. In der EU gilt die Europäische Krankenversicherungskarte (EHIC), die Sie über Ihre CSS erhalten. Sie ersetzt jedoch nicht die Schweizer Grundversicherung und deckt nicht alles ab wie in der Schweiz. Für Details und eine Karte kontaktieren Sie bitte die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.29,
+   "t": "2026-12-04T19:44:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ähm, je suis étudiante, und wohne dort in einem Wohnheim. Zählt das noch?",
+   "stt": "also ähm je suis student und wohne dort in einem wohnheim zählt das noch",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, solange Sie in der Schweiz angemeldet bleiben und Ihre Prämien für die obligatorische Grundversicherung bezahlen, bleiben Sie versichert. Der Wohnort im Ausland ändert das nicht. Für die medizinische Versorgung in Frankreich nutzen Sie die Europäische Krankenversicherungskarte (EHIC), die Sie bei der CSS anfordern können. Prüfen Sie vor der Abreise, ob ein Zusatz für das Ausland sinnvoll ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.5,
+   "t": "2026-12-04T19:45:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, was ist wenn ich dort zum normalen Arzt muss, nicht Notfall?",
+   "stt": "und äh was ist wenn ich dort zum normalen arzt muss nicht notfall",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine normale Arztkonsultation in Frankreich nutzen Sie die Europäische Krankenversicherungskarte (EHIC), die Sie bei der CSS bestellen können. Sie deckt medizinisch notwendige Behandlungen ab, jedoch nicht alles wie in der Schweiz. Sie müssen eventuell einen Teil der Kosten selbst tragen (Selbstbehalt, Spitalbeitrag, eventuell Differenz zwischen EU-Tarif und Schweizer Tarif). Prüfen Sie die Leistungen vor der Abreise und bewahren Sie alle Rechnungen auf für die Rückerstattung in der Schweiz.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.88,
+   "t": "2026-12-04T19:45:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, und die Karte ist die Rückseite meiner CSS Karte, oder muss ich extra eine bestellen?",
+   "stt": "hm und die karte ist die rückseite meiner css karte oder muss ich extra eine bestellen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Europäische Krankenversicherungskarte (EHIC) ist meist eine separate Karte. Sie befindet sich nicht automatisch auf der Rückseite Ihrer CSS Versicherungskarte. Sie müssen sie bei der CSS anfordern. Das können Sie online im Kundenportal myCSS, per E-Mail oder telefonisch bei der CSS-Kundenberatung tun. Geben Sie bitte Ihre Versichertennummer an, damit wir die Karte für Sie auslösen können.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.0,
+   "t": "2026-12-04T19:45:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh danke. Ich kläre das vor der Abreise.",
+   "stt": "okay äh danke ich kläre das vor der abreise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Klären Sie das rechtzeitig vor der Abreise – die Bearbeitung kann ein paar Tage dauern. Wenn Sie Fragen zu den Kostenbeteiligungen (Franchise, Selbstbehalt) haben oder eine Rechnung vorab durchrechnen möchten, melden Sie sich gerne. Alles Gute für Lyon und eine gute Reise!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.1,
+   "t": "2026-12-04T19:45:26+00:00"
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "conv_id": "P040-c08",
+ "persona_id": "P040",
+ "scenario": "Lea fragt nach Kosten für einen stationären Aufenthalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:20:41+00:00",
+ "ended": "2026-12-04T19:23:33+00:00",
+ "labels": {
+  "szenario": "Lea fragt nach dem Spitalbeitrag und versucht die Tage eines Aufenthalts nachzuvollziehen.",
+  "edge_cases": [
+   "pause",
+   "unterbrechung",
+   "stille",
+   "rechenfehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Mehrfach widersprüchliche Berechnung von Kalendertagen und Nächten, später korrigiert; richtige Unterscheidung ambulant und stationär."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:20:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich muss vielleicht ins Spital. [Pause 3 s] Wie funktioniert der tägliche Beitrag?",
+   "stt": "ähm ich muss vielleicht ins spital wie funktioniert der tägliche beitrag",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der tägliche Spitalbeitrag beträgt CHF 15 pro Tag und wird direkt von dir bezahlt. Er wird nicht an die Franchise oder den Selbstbehalt angerechnet. Kinder bis 18 Jahre, junge Erwachsene bis 25 in Ausbildung und Frauen bei Mutterschaft bezahlen ihn nicht. Die Rechnung erhältst du vom Spital oder von der Versicherung, je nach Modell. Für Details zu deinem konkreten Fall wende dich bitte an deine CSS-Agentur oder schau in deine Police.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.35,
+   "t": "2026-12-04T19:20:55+00:00",
+   "heard_text": "Der tägliche Spitalbeitrag beträgt CHF 15 pro Tag und",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also ähm, wenn ich drei Nächte dort bleibe, wie viele Tage werden gezählt?",
+   "stt": "also ähm wenn ich drei nächte dort bleibe wie viele tage werden gezählt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:09+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du drei Nächte im Spital bist, werden drei Tage für den Spitalbeitrag gezählt. Pro Tag fällt also ein Beitrag von CHF 15 an, insgesamt also CHF 45 für diesen Aufenthalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.17,
+   "t": "2026-12-04T19:21:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, der Eintritts- und der Austrittstag zählen also zusammen nur als drei?",
+   "stt": "ähm der eintritts und der austrittstag zählen also zusammen nur als drei",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Bei einem Spitalaufenthalt zählen sowohl der Eintrittstag als auch der Austrittstag als volle Tage. Drei Nächte bedeuten also drei Tage für den Spitalbeitrag von je CHF 15, also insgesamt CHF 45.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.3,
+   "t": "2026-12-04T19:21:25+00:00",
+   "heard_text": "Genau. Bei einem Spitalaufenthalt zählen sowohl der Eintrittstag als auch",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, drei Nächte sind doch vier Kalendertage, wenn beide Tage zählen?",
+   "stt": "ähm drei nächte sind doch vier kalendertage wenn beide tage zählen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:39+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht. Drei Nächte entsprechen in der Regel vier Kalendertagen (z. B. Eintritt am Montag, Austritt am Mittwoch). Für den Spitalbeitrag wird pro Tag CHF 15 berechnet. Bei einem solchen Aufenthalt fallen also vier Beiträge à CHF 15 an, insgesamt CHF 60.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.3,
+   "t": "2026-12-04T19:21:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Montag bis Mittwoch wären doch zwei Nächte. Ähm, stimmt Ihre Rechnung?",
+   "stt": "montag bis mittwoch wären doch zwei nächte ähm stimmt ihre rechnung",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht. Ein Aufenthalt von Montag bis Mittwoch umfasst zwei Nächte. Für den Spitalbeitrag werden pro Tag CHF 15 berechnet. Das ergibt also zwei Tage à CHF 15, insgesamt CHF 30.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.95,
+   "t": "2026-12-04T19:21:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch hier und warte auf Ihre nächste Frage. Möchten Sie etwas zur Krankenversicherung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.93,
+   "t": "2026-12-04T19:22:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin jetzt verwirrt. Zählen Sie Tage oder Nächte?",
+   "stt": "ähm ich bin jetzt verwirrt zählen sie tage oder nächte",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag wird pro Kalendertag berechnet, nicht pro Nacht. Wenn du also am Montag eintrittst und am Mittwoch austrittst, sind das zwei Kalendertage, für die du je CHF 15 bezahlst – also insgesamt CHF 30.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.18,
+   "t": "2026-12-04T19:22:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Montag, Dienstag, Mittwoch sind drei Tage. Ähm, ich frage die CSS.",
+   "stt": "montag dienstag mittwoch sind drei tage ähm ich frage die css",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die CSS gilt das Gleiche wie für alle Grundversicherer: Der Spitalbeitrag von CHF 15 pro Tag wird nach Kalendertagen abgerechnet. Wenn du also von Montag bis Mittwoch im Spital bist, sind das drei Kalendertage. Du zahlst dann drei Beiträge à CHF 15, also CHF 45.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.33,
+   "t": "2026-12-04T19:22:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, okay. Und wenn der Aufenthalt ambulant ist, fällt der Beitrag dann auch an?",
+   "stt": "ähm okay und wenn der aufenthalt ambulant ist fällt der beitrag dann auch an",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der Spitalbeitrag von CHF 15 pro Tag fällt **nur** bei einem stationären Spitalaufenthalt an. Bei einer ambulanten Behandlung, einem Arztbesuch oder einer Untersuchung in der Praxis zahlst du keinen Spitalbeitrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.82,
+   "t": "2026-12-04T19:22:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke, ähm, ich kläre die Anzahl Tage mit der CSS.",
+   "stt": "danke ähm ich kläre die anzahl tage mit der css",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Die CSS kann Ihnen genau sagen, wie viele Tage für Ihren konkreten Fall zählen, da sie Ihre Versicherungspolice und die Behandlungsdaten kennt. Nutzen Sie das Kundenportal myCSS oder rufen Sie die CSS-Kundenberatung an. Ich habe keinen Zugriff auf Ihre persönlichen Daten und kann keine verbindliche Abrechnung für Sie erstellen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.33,
+   "t": "2026-12-04T19:23:14+00:00"
+  }
+ ]
+}

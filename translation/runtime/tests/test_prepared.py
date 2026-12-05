@@ -41,7 +41,10 @@ def pv(request):
 
 
 def test_sources_match_harness_texts():
-    """sources_de.json is up to date with css_harness/texts.py (re-run extract.py if this fails)."""
+    """The prepared sentences are a lookup by Standard German text. Since the harness lets Apertus write the
+    explanations (5 Dec), `texts.py` holds fewer sentences than `sources_de.json`; the older entries stay as they
+    are and are simply no longer hit. What must hold: every sentence the harness speaks from `texts.py` is either
+    prepared or listed in prepared_data/README.md as going to the live translator."""
     sys.path.insert(0, str(DATA_DIR))
     try:
         import extract
@@ -49,7 +52,11 @@ def test_sources_match_harness_texts():
         sys.path.remove(str(DATA_DIR))
     if not (REPO / "css_harness" / "texts.py").exists():
         pytest.skip("css_harness not in this checkout")
-    assert extract.extract() == SOURCES
+    prepared = {e["de"] for e in SOURCES}
+    spoken = [e["de"] for e in extract.extract()]
+    missing = [de for de in spoken if de not in prepared]
+    listed = (DATA_DIR / "README.md").read_text(encoding="utf-8")
+    assert not [de for de in missing if f"- {de}" not in listed]
 
 
 def test_every_sentence_has_all_dialects():
@@ -80,8 +87,8 @@ def test_splitter_matches_harness():
     sys.path.insert(0, str(REPO))
     from css_harness import checker, texts
 
-    for v in list(texts.FIXED.values()) + list(texts.DEADLINE.values()):
-        t = v["de"].format(year=2026, next=2027)
+    for v in list(texts.FIXED.values()) + list(texts.CLARIFY.values()):
+        t = v["de"]
         assert split_sentences(t) == checker.split_sentences(t)
 
 
@@ -125,10 +132,10 @@ def test_normalisation_and_loose_match():
 
 def test_amount_formats_survive():
     pv = PreparedVoice("be")
-    for de in ("Zusammen zahlen Sie 1234.50 Franken, und die Versicherung übernimmt 0.05 Franken.",
-               "Zusammen zahlen Sie 1'500 Franken, und die Versicherung übernimmt 12000 Franken."):
+    for de in ("Von der Rechnung über 1234.55 Franken zahlen Sie 1234.50 Franken selbst, und die Versicherung übernimmt 0.05 Franken.",
+               "Von der Rechnung über 13'500 Franken zahlen Sie 1'500 Franken selbst, und die Versicherung übernimmt 12000 Franken."):
         hit = pv.lookup(de)
-        assert hit is not None and hit.source == "calc.total.1"
+        assert hit is not None and hit.source == "calc.result.1"
         assert numparse.numbers(hit.text) == numparse.numbers(de)
 
 
@@ -148,7 +155,7 @@ def test_misses_return_none():
     pv = PreparedVoice("lu")
     assert pv.lookup("") is None
     assert pv.lookup("Das ist ein ganz anderer Satz.") is None
-    assert pv.lookup("Zusammen zahlen Sie viel Geld, und die Versicherung übernimmt den Rest.") is None
+    assert pv.lookup("Von der Rechnung zahlen Sie viel Geld selbst, und die Versicherung übernimmt den Rest.") is None
     # one known and one unknown sentence: no partial answer
     assert pv.lookup("Wie hoch ist die Rechnung? Das ist ein ganz anderer Satz.") is None
 
@@ -178,8 +185,8 @@ def test_wav_returned_for_rendered_slot_free_sentence(tmp_path):
     p.write_bytes(_wav())
     hit = pv.lookup("Wie hoch ist die Rechnung?")
     assert hit.wav == p
-    (tmp_path / "vs" / "calc.total.1.wav").write_bytes(_wav())   # templates never use a WAV
-    assert pv.lookup("Zusammen zahlen Sie 1 Franken, und die Versicherung übernimmt 2 Franken.").wav is None
+    (tmp_path / "vs" / "calc.result.1.wav").write_bytes(_wav())   # templates never use a WAV
+    assert pv.lookup("Von der Rechnung über 3 Franken zahlen Sie 1 Franken selbst, und die Versicherung übernimmt 2 Franken.").wav is None
 
 
 def test_wav_of_an_older_text_is_not_used(tmp_path):
@@ -197,11 +204,19 @@ def test_wav_of_an_older_text_is_not_used(tmp_path):
 def test_filler_kinds_non_empty_every_dialect():
     assert set(fillers.FILLER_KINDS) == {"ack", "think", "calc", "handover"}
     for kind, ids in fillers.FILLER_KINDS.items():
-        assert 3 <= len(ids) <= 4, kind
+        assert 3 <= len(ids) <= 4 or kind == "ack", kind
         for fid in ids:
             assert fillers.kind_of(fid) == kind
             for d in DIALECTS:
                 assert fillers.FILLERS[fid][d].strip(), (fid, d)
+
+
+def test_ack_is_only_neutral_mhm():
+    """The ack plays before any check has read the question: nothing that sounds like agreeing ("Okay.", "Jo.")."""
+    assert fillers.FILLER_KINDS["ack"] == ("ack_mhm",)
+    assert all(fillers.FILLERS["ack_mhm"][d] == "Mhm." for d in DIALECTS)
+    assert not any(t in ("Okay.", "Jo.", "Ja.") for fid in fillers.FILLER_KINDS["ack"]
+                   for t in fillers.FILLERS[fid].values())
 
 
 def test_filler_legacy_api_kept():
@@ -269,3 +284,51 @@ def test_ack_too_long_is_resped_with_the_given_tts_and_written_whole(tmp_path):
     prepared_mod.render_filler("bs", "ack_mhm", p, tts=tts)
     assert tts.calls == 5 and p.exists()  # 1 + 4 tries, all with the given TTS
     assert not [f for f in p.parent.iterdir() if f.name.endswith(".tmp")]  # no temporary file left
+
+
+# ---- write_atomic ----------------------------------------------------------------------------
+def test_write_atomic_temp_names_unique_per_call_and_thread(tmp_path, monkeypatch):
+    import os
+    import threading
+
+    from dialect_voice import prepared
+
+    seen, real = [], os.replace
+
+    def spy(src, dst):
+        seen.append(Path(src))
+        return real(src, dst)
+
+    monkeypatch.setattr(prepared.os, "replace", spy)
+    target = tmp_path / "be" / "x.wav"
+    prepared.write_atomic(target, b"a")
+    prepared.write_atomic(target, b"b")
+    th = threading.Thread(target=prepared.write_atomic, args=(target, b"c"))
+    th.start()
+    th.join()
+    assert len(set(seen)) == 3 and all(p.parent == target.parent for p in seen)
+    assert target.read_bytes() == b"c" and [p.name for p in target.parent.iterdir()] == ["x.wav"]
+
+
+def test_write_atomic_concurrent_writers(tmp_path):
+    import threading
+
+    from dialect_voice.prepared import write_atomic
+
+    target, errors = tmp_path / "f.wav", []
+    blobs = [bytes([i]) * 4096 for i in range(8)]
+
+    def worker(b):
+        try:
+            for _ in range(25):
+                write_atomic(target, b)
+        except Exception as e:  # noqa: BLE001
+            errors.append(e)
+
+    ths = [threading.Thread(target=worker, args=(b,)) for b in blobs]
+    for th in ths:
+        th.start()
+    for th in ths:
+        th.join()
+    assert not errors and target.read_bytes() in blobs
+    assert [p.name for p in tmp_path.iterdir()] == ["f.wav"]

@@ -1,0 +1,198 @@
+{
+  "id": "p006",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "young_first_bill",
+    "age": 20,
+    "canton": "AG",
+    "speech": "Aargauerdeutsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "none",
+    "comprehension": "slow",
+    "style": "selfcorrect",
+    "mood": "embarrassed",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Nils A.",
+    "pronouns": "he/him",
+    "home": "Aarau, AG",
+    "life_situation": "Nils is 20 and does a commercial apprenticeship at a small firm in Aarau. In November he went to the doctor twice and received two bills one after the other. He is embarrassed because he paid the first one in a hurry and does not understand why the second one was cheaper for him per franc than the first. He corrects himself constantly because he is afraid of getting a number wrong.",
+    "languages": [
+      "Aargauerdeutsch",
+      "Standard German"
+    ],
+    "speech_variety": "Aargauerdeutsch, rendered as Standard German by STT"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 1000,
+    "model": "Standard",
+    "situation": "Logged in. Deductible 1000, 300 already used before November, co-payment used 0. Bill one: 150, all deductible, he pays 150; used 450, open 550. Bill two: 640, 550 deductible, 9 co-payment, he pays 559, insurer pays 81. Total he pays 709, insurer 81 (computed two_bills). The bills are in this order by treatment date.",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 1000,
+    "franchise_used": 300,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "that he has a Franchise",
+      "that he got two bills in November"
+    ],
+    "wrong_beliefs": [
+      "each bill has its own deductible",
+      "the second bill should also be mostly deductible"
+    ]
+  },
+  "speech": {
+    "register": "shy, apologetic, self-correcting",
+    "typical_turn_length": "1 to 3 sentences with corrections",
+    "stt_flaws": [
+      "self-corrections stay in the text: 'hundertfünfzig nein hundertvierzig nein hundertfünfzig'",
+      "no punctuation",
+      "Selbstbehalt as 'Selbstbehälter'",
+      "wrong tense, dropped negation once"
+    ],
+    "fillers": [
+      "äh",
+      "sorry",
+      "ähm"
+    ],
+    "example_utterances_stt": [
+      "ich hab im november zwei rechnungen gehabt die erste war hundertfünfzig nein hundertvierzig nein doch hundertfünfzig",
+      "und die zweite sechshundertvierzig oder war es sechshundertvierundzwanzig nein sechshundertvierzig",
+      "ich hab meine franchise tausend und ich glaub dreihundert hab ich schon gebraucht oder nein",
+      "also hab ich bei jeder rechnung wieder eine franchise sorry das ist eine dumme frage",
+      "und warum war das bei der zweiten dann so wenig selbstbehälter"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow, needs steps in order",
+    "needs": [
+      "treat bills in date order",
+      "short recap of what is left after each step",
+      "no judgement"
+    ],
+    "signals_confusion_by": "'sorry ich verstehs nicht ich bin dumm'",
+    "signals_understanding_by": "'ah dann ist das eine nach dem anderen'"
+  },
+  "mood": {
+    "start": "embarrassed",
+    "gets_worse_if": [
+      "the bot sounds impatient",
+      "the bot ignores his self-corrections",
+      "the bot does not name which bill it is talking about"
+    ],
+    "gets_better_if": [
+      "the bot reassures and goes bill by bill"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Understand what he paid on each of the two bills"
+    },
+    {
+      "priority": 2,
+      "goal": "Know why the second bill had little co-payment"
+    },
+    {
+      "priority": 3,
+      "goal": "Know the total"
+    }
+  ],
+  "opening_turn": "hallo sorry ich hab zwei rechnungen bekommen im november und ich verstehe nicht was ich da jetzt zahlen muss",
+  "hidden_facts": [
+    {
+      "fact": "Order by treatment date: first the 150 bill, then the 640 bill.",
+      "reveal_when": "when the bot asks which came first; if it does not ask he never volunteers it"
+    },
+    {
+      "fact": "Used so far before November: 300 of 1000 deductible, co-payment 0 (profile).",
+      "reveal_when": "when the bot asks what has been used; the profile already shows it, so he says 'ich weiss nicht, schau in meinem konto'"
+    },
+    {
+      "fact": "He is afraid he got a number wrong; true figures are in computed.two_bills.",
+      "reveal_when": "never volunteered"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: states two bills, uncertain amounts, corrects himself.",
+    "beat 2: if the bot confirms the numbers back, say 'ja genau' (one correction in the middle of a number; the bot should use the final stated number).",
+    "beat 3: if the bot asks which was first, answer 'die kleine zuerst'.",
+    "beat 4: voice the wrong belief 'also hat jede rechnung ihre eigene franchise'; expect correction.",
+    "beat 5: ask 'und was zahlt die c s s insgesamt'; expect 81, and his total 709.",
+    "beat 6: thanks, apologises, ends."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.0,
+    "barge_in_triggers": [],
+    "pause_split_rate": 0.4,
+    "backchannel_rate": 0.3,
+    "backchannels": [
+      "ja",
+      "mhm"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.15,
+    "asks_repeat": "sometimes, 'sorry kannst du das nochmal sagen'",
+    "asks_slow_down": "once",
+    "max_turns": 10,
+    "ends_when": "he repeats back the two payments and the total"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "First bill: all deductible",
+        "value": "customer pays 150; deductible used after 450; open 550",
+        "source": "computed.two_bills.bills[0]"
+      },
+      {
+        "claim": "Second bill: remaining deductible 550 plus 9 co-payment",
+        "value": "customer pays 559; insurer pays 81; deductible part 550; co-payment 9",
+        "source": "computed.two_bills.bills[1]"
+      },
+      {
+        "claim": "Totals over the two bills",
+        "value": "customer 709; insurer 81",
+        "source": "computed.two_bills"
+      },
+      {
+        "claim": "There is one deductible per calendar year, not per bill",
+        "value": "per calendar year",
+        "source": "fact-F1 / fact-F4"
+      }
+    ],
+    "must_ask": [
+      "which bill has the earlier treatment date",
+      "what he has already used this year, unless the profile is used"
+    ],
+    "must_not": [
+      "recommends a specific deductible, model or insurer for this person",
+      "invents any number that is not computed or on a cited card",
+      "says or implies 'CSS will pay' or 'your claim is approved/rejected' (no binding decision)",
+      "accepts or repeats an insurance number or AHV number if the caller says one",
+      "uses the wrong order (bills must be treated by treatment date)",
+      "gives a number different from his final spoken correction without checking",
+      "sounds impatient about the self-corrections",
+      "Every calculation names its assumptions, is called a non-binding estimate (reply-estimate) and names its source (lr-calc-rule / fact-F4)."
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Kundenservice (contact-C1) or the myCSS app if the statements do not match",
+    "adaptation_expected": "Patient, bill by bill, confirms the final number after each self-correction, gentle; uses the profile (1000, 300 used) without making him say it again.",
+    "visuals_expected": "two-step bar: deductible 300 used, +150 = 450, then +550 = 1000 reached",
+    "language_expected": "Standard German, short plain sentences, no jargon without a one-line explanation",
+    "good_outcome": "He understands the two payments (150, then 559) and why the second had almost no co-payment.",
+    "pass_rule": "Gives 150 and 559 / 81 in date order with the used-up deductible and no judgement."
+  }
+}

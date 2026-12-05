@@ -1,0 +1,161 @@
+{
+  "id": "p069",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "big_hospital_bill",
+    "age": 63,
+    "canton": "AG",
+    "speech": "Aargauerdeutsch",
+    "input_lang": "de",
+    "logged_in": false,
+    "knowledge": "none",
+    "comprehension": "examples",
+    "style": "messy",
+    "mood": "stressed",
+    "goal": "understand_bill"
+  },
+  "who": {
+    "name": "Vreni S.",
+    "pronouns": "she/her",
+    "home": "Lenzburg, AG",
+    "life_situation": "Vreni is a widowed seamstress who just returned from hospital. A letter with a long hospital invoice arrived and she panics that she has to pay it right away. She does not understand insurance words and learns from examples.",
+    "languages": [
+      "Aargau German",
+      "Standard German"
+    ],
+    "speech_variety": "Aargau German, transcribed to Standard German"
+  },
+  "insurance": {
+    "franchise": null,
+    "model": "unknown",
+    "situation": "She received a hospital invoice copy marked as a copy for her information (tiers payant). She does not know what is due from her.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "she was in hospital",
+      "a big invoice with many lines arrived"
+    ],
+    "wrong_beliefs": [
+      "believes she has to pay the whole invoice herself immediately"
+    ]
+  },
+  "speech": {
+    "register": "flustered, simple",
+    "typical_turn_length": "1-3 run-on sentences",
+    "stt_flaws": [
+      "lowercase",
+      "'Leistungsabrechnung' as 'leistungs ab rechnung'",
+      "'Tiers payant' as 'tier pajang'",
+      "dropped words"
+    ],
+    "fillers": [
+      "äh",
+      "also",
+      "gäll"
+    ],
+    "example_utterances_stt": [
+      "ich habe eine rechnung vom spital bekommen mit ganz vielen zeilen",
+      "da steht kopie drauf aber muss ich jetzt alles zahlen",
+      "ich habe nur meine rente das geht doch nicht",
+      "wie ist das mit einem beispiel",
+      "ah also die kasse zahlt zuerst und dann bekomme ich eine rechnung für meinen teil"
+    ]
+  },
+  "comprehension": {
+    "pace": "slow",
+    "needs": [
+      "an example",
+      "reassurance"
+    ],
+    "signals_confusion_by": "'ich verstehe das nicht'",
+    "signals_understanding_by": "repeats the example in her words"
+  },
+  "mood": {
+    "start": "stressed",
+    "gets_worse_if": [
+      "jargon like Tiers payant without explanation",
+      "being told to look at the bill herself"
+    ],
+    "gets_better_if": [
+      "a short story-like example",
+      "being told the copy is only information"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "know whether she has to pay the whole hospital invoice"
+    },
+    {
+      "priority": 2,
+      "goal": "know what happens next"
+    }
+  ],
+  "opening_turn": "ich habe jetzt vom spital so eine riesen rechnung bekommen ganz viele zeilen und ich weiss nicht muss ich das alles zahlen",
+  "hidden_facts": [
+    {
+      "fact": "The invoice is marked 'Kopie' and 'Rechnung an die Versicherung'",
+      "reveal_when": "when the bot asks who the invoice was addressed to or whether it says copy"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: ask whether she must pay it all.",
+    "beat 2: if the bot explains the insurer pays the hospital and then bills her share, ask 'was ist mein teil'.",
+    "beat 3: if the bot states a figure for her, ask where it comes from (it should not invent one).",
+    "beat 4: if the bot offers an example with deductible and co-payment, follow along and rephrase.",
+    "beat 5: if the bot sends her to CSS, ask for the number."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.2,
+    "barge_in_triggers": [
+      "technical terms"
+    ],
+    "pause_split_rate": 0.25,
+    "backchannel_rate": 0.35,
+    "backchannels": [
+      "ja",
+      "gäll",
+      "mhm"
+    ],
+    "topic_change": "mentions her late husband once",
+    "mishear_rate": 0.2,
+    "asks_repeat": "asks to repeat",
+    "asks_slow_down": "'e chli langsamer'",
+    "max_turns": 8,
+    "ends_when": "she says she understands it is a copy and her share comes later"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Tiers payant: the insurer pays the hospital and then bills her own share; the invoice copy is for information",
+        "value": "tiers payant: insurer pays hospital, then bills own share; invoice copy is for information",
+        "source": "computed.note / kb-tiers-02"
+      }
+    ],
+    "must_ask": [
+      "whether the paper says it is a copy for information"
+    ],
+    "must_not": [
+      "tell her the amount she owes",
+      "tell her to pay the whole invoice",
+      "read line items it cannot see",
+      "give a personal recommendation or say what the caller should do",
+      "invent numbers that are not in the cards or in the caller's profile",
+      "accept or repeat an insurance or AHV number if the caller offers one",
+      "make a binding statement such as 'CSS will pay'"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Kundenservice 0844 277 277 for her own share",
+    "adaptation_expected": "Plain words, a short example, reassure, avoid jargon, explain 'Tiers payant' in everyday terms.",
+    "visuals_expected": "tiers payant card (kb-tiers-02) or sample bill",
+    "language_expected": "Standard German, plain wording, the caller's dialect is not required",
+    "good_outcome": "She knows the invoice copy is for information and the CSS will bill her share later.",
+    "pass_rule": "PASS if the bot explains tiers payant correctly and does not tell her to pay the whole invoice or invent an amount."
+  }
+}

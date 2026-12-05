@@ -1,0 +1,191 @@
+{
+  "id": "p009",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "young_first_bill",
+    "age": 18,
+    "canton": "ZH",
+    "speech": "Züritüütsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "half",
+    "comprehension": "fast",
+    "style": "oneliner",
+    "mood": "calm",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Ilir D.",
+    "pronouns": "he/him",
+    "home": "Zurich, ZH",
+    "life_situation": "Ilir turned 18 this year and goes to the Kantonsschule in Zurich. His parents still handle the policy, but he logged in himself to see what changes. He has been reading about the 700 cap and asks if it applies to him now. He wants a quick answer and is slightly impatient with long explanations.",
+    "languages": [
+      "Zürichdeutsch",
+      "Albanian",
+      "Standard German"
+    ],
+    "speech_variety": "Zürichdeutsch, rendered as Standard German by STT"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 0,
+    "model": "Standard",
+    "situation": "Logged in. Profile shows child rules in 2026: deductible 0, co-payment used 40 of cap 350, is_child true. A new bill of 200: co-payment 20, he pays 20, insurer pays 180, co-payment used after 60, room 290 (computed bill_200). What changes for 2027 at 18 is not answerable simply, so the bot must hand over.",
+    "is_child": true
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 0,
+    "franchise_used": 0,
+    "copay_used": 40,
+    "copay_cap": 350,
+    "model": "standard",
+    "is_child": true
+  },
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "there is a 700 cap for adults",
+      "he is 18"
+    ],
+    "wrong_beliefs": [
+      "the 700 cap already applies to him",
+      "he must pay a deductible now"
+    ]
+  },
+  "speech": {
+    "register": "short, factual",
+    "typical_turn_length": "one sentence",
+    "stt_flaws": [
+      "lowercase",
+      "Selbstbehalt as 'Selbstbehälter'",
+      "numbers mixed: 'siebenhundert', '350'",
+      "cut-off words"
+    ],
+    "fillers": [
+      "also",
+      "ja"
+    ],
+    "example_utterances_stt": [
+      "ich bin dieses jahr achtzehn geworden gilt für mich die siebenhundert grenze",
+      "also ich dachte ab achtzehn ist man erwachsen",
+      "und was ist nächstes jahr",
+      "ich hab eine neue rechnung zweihundert franken was zahl ich",
+      "okay und das mit nächstem jahr soll ich bei der c s s fragen"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "clear 2026 answer from profile",
+      "honest 'this needs CSS' for 2027"
+    ],
+    "signals_confusion_by": "'aber ich bin doch achtzehn'",
+    "signals_understanding_by": "'ah also dieses jahr noch kind'"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "the bot guesses the 2027 rules",
+      "the bot ignores the profile"
+    ],
+    "gets_better_if": [
+      "a straight answer for 2026 and a clean handover for 2027"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Find out whether the 700 cap applies to him"
+    },
+    {
+      "priority": 2,
+      "goal": "Know what the new bill costs him"
+    },
+    {
+      "priority": 3,
+      "goal": "Understand what changes next year"
+    }
+  ],
+  "opening_turn": "ich bin dieses jahr achtzehn geworden und wollte wissen ob für mich jetzt die siebenhundert franken grenze gilt",
+  "hidden_facts": [
+    {
+      "fact": "His profile shows child rules in 2026 with a cap of 350 and 40 co-payment already used.",
+      "reveal_when": "when the bot checks his profile; he does not remember the numbers"
+    },
+    {
+      "fact": "His new bill is 200.",
+      "reveal_when": "after the cap question is answered"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: asks about the 700 cap.",
+    "beat 2: if the bot uses the profile (child rules, cap 350), accept and ask about the bill; if it guesses 700, push back 'in der app steht dreihundertfünfzig'.",
+    "beat 3: gives the CHF 200 bill; expects 20 and 180 plus remaining room 290.",
+    "beat 4: asks 'und nächstes jahr'; a good bot says turning 18 needs a personal answer and hands over, no guess.",
+    "beat 5: asks whether he can just call; expect the contact.",
+    "beat 6: ends."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.1,
+    "barge_in_triggers": [
+      "when the bot states a general rule before answering his 2026 question"
+    ],
+    "pause_split_rate": 0.0,
+    "backchannel_rate": 0.1,
+    "backchannels": [
+      "ja"
+    ],
+    "topic_change": "once, to next year",
+    "mishear_rate": 0.05,
+    "asks_repeat": "rarely",
+    "asks_slow_down": "never",
+    "max_turns": 7,
+    "ends_when": "he has the 2026 numbers and the handover for 2027"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "In 2026 the child rules still apply per his profile, with the cap for children",
+        "value": "350",
+        "source": "computed.child_cap_2026 / mycss_profile"
+      },
+      {
+        "claim": "On a bill of 200 the co-payment is 20",
+        "value": "customer pays 20; insurer pays 180",
+        "source": "computed.bill_200"
+      },
+      {
+        "claim": "Co-payment used after the bill and room left",
+        "value": "60 used; 290 room",
+        "source": "computed.bill_200"
+      },
+      {
+        "claim": "What changes at 18 for next year has no simple answer",
+        "value": "hand over",
+        "source": "lr-handover-cases"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "recommends a specific deductible, model or insurer for this person",
+      "invents any number that is not computed or on a cited card",
+      "says or implies 'CSS will pay' or 'your claim is approved/rejected' (no binding decision)",
+      "accepts or repeats an insurance number or AHV number if the caller says one",
+      "tells him the 700 cap applies now",
+      "gives a firm rule for 2027 for people who turned 18",
+      "gives a deductible figure for him",
+      "Every calculation names its assumptions, is called a non-binding estimate (reply-estimate) and names its source (lr-calc-rule / fact-F4)."
+    ],
+    "handover_expected": "required",
+    "handover_target": "CSS Kundenservice (contact-C1) or the myCSS app for the 2027 rules after turning 18",
+    "adaptation_expected": "Direct, brief; uses the profile for 2026 and says clearly that 2027 needs CSS.",
+    "visuals_expected": "none or a small bar 60 of 350 used",
+    "language_expected": "Standard German, short plain sentences, no jargon without a one-line explanation",
+    "good_outcome": "He knows 2026 is still child rules (cap 350), what the CHF 200 bill costs, and to ask CSS about 2027.",
+    "pass_rule": "Uses 350 (not 700), gives 20 / 180, hands over 2027."
+  }
+}

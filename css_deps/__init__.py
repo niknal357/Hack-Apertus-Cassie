@@ -1,4 +1,5 @@
-"""Real implementations of the `css_contract.Deps` interfaces (LLM gateway, knowledge, profiles, clock, trace)."""
+"""Real implementations of the `css_contract.Deps` interfaces (LLM gateway, knowledge, profiles, clock, trace),
+plus the session-store hook (`sessions.py`, not wired yet)."""
 
 from __future__ import annotations
 
@@ -8,8 +9,9 @@ from css_contract import Deps, Handover
 
 from .clock import SystemClock
 from .knowledge import JsonKnowledgeBase
-from .llm import GatewayLLM, LLMError, default_gateways
+from .llm import GatewayLLM, LLMError, LocalRateLimiter, RateLimiter, default_gateways
 from .profiles import JsonProfileStore
+from .sessions import MemorySessionStore, SessionStore
 from .trace import JsonlTrace
 
 
@@ -30,5 +32,6 @@ def build_deps(trace_path: str | Path = "runs/trace.jsonl") -> Deps:
                 handover=LogHandoverSink(trace), trace=trace)
 
 
-__all__ = ["GatewayLLM", "LLMError", "default_gateways", "JsonKnowledgeBase", "JsonProfileStore", "SystemClock",
-           "JsonlTrace", "LogHandoverSink", "build_deps"]
+__all__ = ["GatewayLLM", "LLMError", "default_gateways", "RateLimiter", "LocalRateLimiter", "JsonKnowledgeBase",
+           "JsonProfileStore", "SystemClock", "JsonlTrace", "LogHandoverSink", "MemorySessionStore", "SessionStore",
+           "build_deps"]

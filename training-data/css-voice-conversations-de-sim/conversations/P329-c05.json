@@ -1,0 +1,186 @@
+{
+ "conv_id": "P329-c05",
+ "persona_id": "P329",
+ "scenario": "Kind und französischer Sprachwechsel während Frage zum Hausarztmodell",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:28:30+00:00",
+ "ended": "2026-12-04T21:29:37+00:00",
+ "labels": {
+  "szenario": "Zwischen Zurufen ans Kind fragt Nora nach Vertretung und Hausarztmodell.",
+  "edge_cases": [
+   "sprachwechsel",
+   "kind",
+   "stille",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Pauschale und teils irreführende Aussagen zur freien Facharztwahl und Vertretung im Hausarztmodell."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:28:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[zum Kind:] Non, pas ça! Ähm, ich habe Hausarztmodell. Was wenn die Praxis Ferien hat?",
+   "stt": "non pass sa äh ich habe haus art modell was wenn die praxis ferien hat",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft, Verkehr",
+   "t": "2026-12-04T21:28:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Praxis in den Ferien ist, können Sie sich an eine andere Praxis in Ihrer Nähe wenden oder die Notfallnummer Ihres Kantons (144) anrufen, falls medizinische Hilfe dringend nötig ist. Für Termine und Abrechnungen wenden Sie sich bitte nach den Ferien direkt an Ihre gewohnte Praxis oder nutzen Sie das Kundenportal myCSS. Ich habe keinen Zugriff auf persönliche Daten oder Termine.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.28,
+   "t": "2026-12-04T21:28:41+00:00",
+   "heard_text": "Wenn die Praxis in den Ferien ist, können Sie sich an",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, einfach irgendeine Praxis? Verliere ich dann meinen Rabatt?",
+   "stt": "äh einfach irgend eine praxis verliere ich dann meinen rabat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:28:45+00:00",
+   "interrupted_cassie_after_words": 11
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, den Prämienrabatt für die Franchise verlieren Sie nicht. Er hängt von der gewählten Franchise ab, nicht vom Zeitpunkt einer Behandlung. Falls Sie eine Rechnung haben, die während der Ferien entstanden ist, wird sie nach Wiederaufnahme der Praxis wie üblich abgerechnet. Für Details zu Ihrer konkreten Situation wenden Sie sich an den Kundendienst der CSS oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.23,
+   "t": "2026-12-04T21:28:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, wegen dem Modell! [Pause 3 s] Äh, die Stellvertretung meine ich.",
+   "stt": "nein wegen dem modell äh die stellvertretung meine ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:28:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Stellvertretung während der Ferien hat keinen Einfluss auf Ihren Versicherungsschutz oder den Prämienrabatt. Die Franchise und der Selbstbehalt werden nach den gleichen Regeln wie sonst berechnet. Wenn Sie eine Behandlung brauchen, gehen Sie einfach zu einer anderen Praxis oder Klinik, die in der Grundversicherung anerkannt ist. Für Fragen zu Ihrer Police oder den Konditionen kontaktieren Sie die CSS direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.4,
+   "t": "2026-12-04T21:28:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, soll ich erst bei der Praxis nachfragen, wer sie vertritt?",
+   "stt": "aber äh soll ich erst bei der praxis nachfragen wer sie vertritt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:28:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist der erste und beste Schritt. Fragen Sie die Praxis direkt nach einer Stellvertretung, einem Notfalldienst oder einer benachbarten Praxis, die Sie in dieser Zeit aufnehmen kann. So finden Sie am schnellsten eine Lösung. Ich habe keinen Zugriff auf Informationen zu konkreten Praxen oder deren Vertretungen. Für allgemeine Fragen zur Grundversicherung stehe ich weiterhin zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.34,
+   "t": "2026-12-04T21:29:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft im Hintergrund",
+   "t": "2026-12-04T21:29:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie eine weitere Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.59,
+   "t": "2026-12-04T21:29:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, Entschuldigung. Und Augenarzt, darf ich da direkt hin?",
+   "stt": "ja äh entschuldigung und augen arzt darf ich da direkt hin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:29:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für eine Augenuntersuchung dürfen Sie direkt zu einem Augenarzt oder einer Augenärztin gehen. Solche Fachärztinnen und Fachärzte sind Leistungserbringer der Grundversicherung. Die Kostenbeteiligung (Franchise und Selbstbehalt) gilt auch hier, sofern keine speziellen Ausnahmen vorliegen. Für Details zu Ihrer persönlichen Franchise und zur Kostenbeteiligung wenden Sie sich an die CSS oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.92,
+   "t": "2026-12-04T21:29:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Auch äh im Hausarztmodell, ohne Überweisung?",
+   "stt": "auch äh im haus art modell ohne überweisung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:29:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Im Hausarztmodell können Sie grundsätzlich ohne Überweisung direkt zu einem Facharzt wie einem Augenarzt gehen. Das ist in der Grundversicherung erlaubt. Die Kostenbeteiligung (Franchise und Selbstbehalt) wird trotzdem wie gewohnt berechnet. Für Ihre konkreten Franchisenwerte und die aktuelle Situation empfehle ich den Kontakt mit der CSS oder den Blick in myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.41,
+   "t": "2026-12-04T21:29:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich dachte da gäbe es Einschränkungen. Äh, ich schau in die Police.",
+   "stt": "hm ich dachte da gäbe es einschränkungen äh ich schau in die polizei",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:29:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es tut mir leid, wenn das missverständlich war. Ich habe keine Einsicht in Ihre Police. Einschränkungen im Hausarztmodell gibt es nicht generell für Fachärzte wie Augenärzte. Die Franchise und der Selbstbehalt gelten jedoch immer, sobald eine Leistung abgerechnet wird. Für die exakten Werte Ihrer Versicherung schauen Sie bitte in Ihre Police oder kontaktieren Sie die CSS persönlich.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.17,
+   "t": "2026-12-04T21:29:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Na gut, äh, merci, ich muss los. Au revoir.",
+   "stt": "na gut äh merci ich muss los au revoir",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:29:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Au revoir und auf Wiedersehen! Wenn Sie später noch Fragen zur Krankenversicherung haben, sind Sie bei Cassie, der CSS-Assistentin, herzlich willkommen. Gute Besserung und einen schönen Tag!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.17,
+   "t": "2026-12-04T21:29:32+00:00"
+  }
+ ]
+}

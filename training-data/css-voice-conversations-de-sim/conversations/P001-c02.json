@@ -1,0 +1,116 @@
+{
+ "conv_id": "P001-c02",
+ "persona_id": "P001",
+ "scenario": "An einem anderen Tag fragt Luca nach der monatlichen Prämie und wo er sein Versicherungsmodell findet.",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:04:58+00:00",
+ "ended": "2026-12-04T19:06:10+00:00",
+ "labels": {
+  "szenario": "Luca fragt nach dem Unterschied zwischen Prämie und Franchise und wo er die Regeln seines Versicherungsmodells findet.",
+  "edge_cases": [
+   "begriffe_verwechseln",
+   "rueckfrage",
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Erst irreführende Aussage, die Franchise werde erst nach Überschreiten der Grenze getragen; auf Nachfrage korrigiert. Verwechselt danach wiederholt die Versicherungsmodell-Frage mit einer medizinischen Frage und behauptet fälschlich, Versicherungsbedingungen regelten die Behandlungskette nicht. Nennt Franchise einen Selbstbehalt und wechselt zwischen du und Sie."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:04:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hoi, äh, meine Mutter sagt, meine Prämie kommt jeden Monat. Ist das auch diese Franchise oder was?",
+   "stt": "hoi äh meine mutter sagt meine prämie kommt jeden monat ist das auch diese franchise oder was",
+   "pause_before_s": 0.5,
+   "noise": null,
+   "t": "2026-12-04T19:05:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die monatliche Prämie ist etwas anderes als die Franchise. Die Prämie zahlst du jeden Monat, egal ob du krank bist oder nicht. Die Franchise ist ein Betrag, den du im Jahr selbst trägst, sobald deine Gesundheitskosten diese Grenze überschreiten. Deine Mutter hat recht mit der Prämie. Für Details zu Franchise und Prämien vergleiche auf priminfo.admin.ch oder kontaktiere deine CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.91,
+   "t": "2026-12-04T19:05:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, erst wenn die Kosten drüber sind? Ich dachte, die ersten Rechnungen zahl ich selber?",
+   "stt": "moment erst wenn die kosten drüber sind ich dachte die ersten rechnungen zahle ich selber",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:05:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Erst wenn deine Gesundheitskosten im Jahr die Höhe deiner gewählten Franchise überschreiten, beteiligt sich die CSS. Bis dahin zahlst du die Rechnungen selbst. Die Franchise ist also ein Selbstbehalt für das Jahr. Die monatliche Prämie zahlst du zusätzlich, auch wenn du keine Rechnungen hast. Möchten Sie wissen, wie sich das konkret auf eine Beispielrechnung auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.33,
+   "t": "2026-12-04T19:05:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah okay. Und wo seh ich eigentlich, ob ich zuerst zum Hausarzt muss? Steht das auch in der App?",
+   "stt": "ah okay und wo sehe ich eigentlich ob ich zuerst zum hausarzt muss steht das auch in der app",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:05:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "In der myCSS-App findest du deine Versicherungsdaten, die Prämien und oft auch einen Überblick zu Leistungen. Ob du zuerst zum Hausarzt gehen musst, hängt von der Art der Beschwerden ab und ist medizinisch zu beurteilen. Die Versicherung regelt primär die Kostenbeteiligung. Für eine Empfehlung zu Ihrer Gesundheitssituation wenden Sie sich bitte an Ihren Hausarzt oder Ihre Hausärztin.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.44,
+   "t": "2026-12-04T19:05:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nee, ich mein wegen dem Versicherungsmodell, nicht weil ich grad krank bin. Wo steht das?",
+   "stt": "nee ich meine wegen dem versicherungsmodell nicht weil ich gerade krank bin wo steht das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:05:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Frage, ob Sie zuerst zum Hausarzt oder direkt zu einer Fachärztin gehen müssen, gibt es keine allgemeine Angabe in der myCSS-App oder in den Versicherungsbedingungen. Das hängt von der Art Ihrer Beschwerden ab und ist medizinisch zu entscheiden.\n\nDie Versicherung kümmert sich um die Kostenbeteiligung (Franchise, Selbstbehalt), aber nicht um die medizinische Behandlungskette. Fragen Sie am besten Ihre Hausarztpraxis oder Ihre Fachärztin, welche Anlaufstelle für Ihr spezifisches Problem die richtige ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.27,
+   "t": "2026-12-04T19:05:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä, okay. Dann schau ich selber auf der Police nach. Merci, tschüss.",
+   "stt": "hä okay dann schaue ich selber auf der police nach merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:05:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne, das ist ein guter Schritt. Die Police enthält alle relevanten Angaben zu Franchise, Selbstbehalt und Ihrem Modell. Wenn Sie später noch Fragen zu den Kosten oder zur Abrechnung haben, bin ich für Sie da. Auf Wiederhören und gute Besserung!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.72,
+   "t": "2026-12-04T19:06:03+00:00"
+  }
+ ]
+}

@@ -8,7 +8,7 @@ from calc_speech import NOTHING_YET
 # ---------------------------------------------------------------- emergency
 EMERGENCY = {  # kind of emergency -> language -> sentences
     "medical": {
-        "de": ["Wenn es ein Notfall sein könnte, rufen Sie sofort 144 an.",
+        "de": ["Wenn es ein Notfall sein könnte, rufen Sie 144 an.",
                "Bitte warten Sie nicht wegen der Kosten: Die Gesundheit geht jetzt vor."],
         "fr": ["S'il peut s'agir d'une urgence, appelez tout de suite le 144.",
                "N'attendez pas à cause des coûts : la santé passe avant tout."],

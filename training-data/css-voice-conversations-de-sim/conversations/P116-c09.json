@@ -1,0 +1,135 @@
+{
+ "conv_id": "P116-c09",
+ "persona_id": "P116",
+ "scenario": "Unfallmeldung nach Velosturz",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:50:45+00:00",
+ "ended": "2026-12-04T19:52:21+00:00",
+ "labels": {
+  "szenario": "Luca fragt nach der Meldung eines Velounfalls.",
+  "edge_cases": [
+   "stt_fehler",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Übersieht wiederholt mögliche UVG-Deckung bei genügend Arbeitsstunden und verweist zuerst auf CSS."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:50:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, [Pause 3 s] beim Velosturz habe ich den Arm gebrochen. Wo melde ich den Unfall?",
+   "stt": "äh beim velo sturz habe ich den arm gebrochen wo melde ich den unfall",
+   "pause_before_s": 0.0,
+   "noise": "Wind und Verkehr",
+   "t": "2026-12-04T19:50:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie melden den Unfall direkt bei Ihrer Krankenversicherung, der CSS. Nutzen Sie das Kundenportal myCSS oder rufen Sie die Kundenberatung unter der Nummer an, die auf Ihrer Versicherungspolice steht. Die Versicherung braucht für die Abwicklung die Unfallmeldung und die Rechnungen der Behandlung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.5,
+   "t": "2026-12-04T19:51:00+00:00",
+   "heard_text": "Sie melden den Unfall direkt bei Ihrer Krankenversicherung, der CSS.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich arbeite vier Tage. Muss ich das nicht beim Arbeitgeber melden?",
+   "stt": "äh ich arbeite vier tage muss ich das nicht beim arbeit geber melden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:10+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Unfallmeldung an die CSS ist Ihr Arbeitgeber nicht zwingend erforderlich. Melden Sie den Unfall direkt bei der CSS, am besten über das Kundenportal myCSS oder telefonisch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.99,
+   "t": "2026-12-04T19:51:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, die Unfallversicherung vom Chef ist doch zuständig bei meinem Pensum?",
+   "stt": "aber äh die unfall versicherung vom chef ist zuständig bei meinem pensum",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Grundversicherung nach KVG (Krankenversicherung) ist immer Ihre Krankenkasse, hier die CSS, zuständig. Die Unfallversicherung des Arbeitgebers (UVG) deckt Unfälle während der Arbeit. Da Sie einen Velounfall hatten, ist zuerst die CSS für die medizinische Behandlung und die Kostenbeteiligung zuständig. Prüfen Sie bitte in Ihrer Police, ob Sie eine Zusatzversicherung haben, die ebenfalls relevant sein könnte.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.43,
+   "t": "2026-12-04T19:51:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das klingt komisch. Soll ich wenigstens die Personalstelle informieren?",
+   "stt": "äh das klingt komisch soll ich die personal stelle informieren",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Abwicklung der Kostenbeteiligung nach KVG ist die CSS Ihre Ansprechperson. Die Personalstelle ist für arbeitsrechtliche oder UVG-Fragen zuständig. Melden Sie den Unfall daher zuerst bei der CSS (online oder telefonisch), damit Ihre medizinische Behandlung und die Kostenbeteiligung korrekt geregelt werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.44,
+   "t": "2026-12-04T19:51:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, ähm, ich rufe trotzdem meinen Chef an und kläre die Deckung.",
+   "stt": "also äh ich rufe meinen chef an und kläre deckung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Schritt für die Unfallversicherung nach UVG. Für die Grundversicherung (medizinische Behandlung und Kostenbeteiligung wie Franchise/Selbstbehalt) bleibt die CSS Ihre Ansprechperson. Klären Sie bitte beide Seiten: den Arbeitgeber für UVG und die CSS für KVG.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.57,
+   "t": "2026-12-04T19:51:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke, äh, ich melde es jetzt und frage dort nach. Tschüss.",
+   "stt": "danke äh ich melde es und frage dort nach tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen. Melden Sie den Unfall bei der CSS und klären Sie mit Ihrem Chef die UVG-Deckung. Bei Fragen zur Kostenbeteiligung (Franchise, Selbstbehalt) sind wir jederzeit für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.39,
+   "t": "2026-12-04T19:52:08+00:00"
+  }
+ ]
+}

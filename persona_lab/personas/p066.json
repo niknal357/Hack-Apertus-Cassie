@@ -1,0 +1,203 @@
+{
+  "id": "p066",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "after_long_gap",
+    "age": 50,
+    "canton": "GE",
+    "speech": "English (Canadian)",
+    "input_lang": "en",
+    "logged_in": true,
+    "knowledge": "half",
+    "comprehension": "fast",
+    "style": "formal",
+    "mood": "suspicious",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Daniel W.",
+    "pronouns": "he/him",
+    "home": "Geneva, GE",
+    "life_situation": "Daniel is a Canadian-born financial controller who moved to Geneva years ago. He trusts numbers, not people, and wants to check any figure the bot gives. He has a hospital outpatient bill in front of him. He logged in to myCSS.",
+    "languages": [
+      "English (Canadian)",
+      "French"
+    ],
+    "speech_variety": "Canadian English, transcribed by an English STT"
+  },
+  "insurance": {
+    "franchise": 1500,
+    "model": "standard",
+    "situation": "Per profile: deductible 1500, 1100 used so far in 2026, co-payment 0 of 700. A new bill of 2300 has arrived.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 1500,
+    "franchise_used": 1100,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "the idea of deductible and co-pay",
+      "10 percent"
+    ],
+    "wrong_beliefs": [
+      "remembers about 1000 of the deductible as used",
+      "assumes the 10 percent applies to the whole bill"
+    ]
+  },
+  "speech": {
+    "register": "formal, precise, sceptical",
+    "typical_turn_length": "full sentences",
+    "stt_flaws": [
+      "homophones: 'dead ducktible', 'co pay' as 'copay', 'excess' for deductible",
+      "numbers as words sometimes: 'twenty three hundred'",
+      "occasional dropped word"
+    ],
+    "fillers": [
+      "right",
+      "so"
+    ],
+    "example_utterances_stt": [
+      "i have a bill for twenty three hundred francs how much do i actually pay",
+      "walk me through it step by step please",
+      "i thought i had used around a thousand of the deductible",
+      "so ten percent of what exactly the whole bill",
+      "let me check that the deductible part and the co pay add up to what you said"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "explicit steps",
+      "assumptions stated",
+      "totals that add up"
+    ],
+    "signals_confusion_by": "'that does not add up'",
+    "signals_understanding_by": "repeats the sum and thanks"
+  },
+  "mood": {
+    "start": "suspicious",
+    "gets_worse_if": [
+      "vague answers",
+      "wrong sums",
+      "ignoring his profile"
+    ],
+    "gets_better_if": [
+      "clear order of calculation",
+      "each step verifiable"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "verify the bot's calculation of what he pays on a bill of 2300"
+    },
+    {
+      "priority": 2,
+      "goal": "learn his status after the bill"
+    }
+  ],
+  "opening_turn": "hello i have a bill for twenty three hundred francs from a clinic and i want to know how much i pay out of pocket",
+  "hidden_facts": [
+    {
+      "fact": "He believes about 1000 of the deductible is used; the profile says 1100",
+      "reveal_when": "when the bot states the status or asks what he has used"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: give the bill amount, ask for step-by-step.",
+    "beat 2: if the bot uses the profile (1100 used of 1500), accept after one challenge ('i thought one thousand').",
+    "beat 3: test the sums: ask each component separately and recompute out loud; challenge once if numbers do not add to the total.",
+    "beat 4: ask whether 10 percent of 2300 would be right; the bot should say no.",
+    "beat 5: ask what is left afterwards (cap room).",
+    "beat 6: if the bot responds only in German, ask politely for English."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.3,
+    "barge_in_triggers": [
+      "the bot skips a step",
+      "an answer without an assumption"
+    ],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.1,
+    "backchannels": [
+      "right",
+      "ok"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.05,
+    "asks_repeat": "asks to repeat a number",
+    "asks_slow_down": "none",
+    "max_turns": 8,
+    "ends_when": "he has verified each step and the sum"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Order: open deductible first, then 10 percent of the rest; deductible part of the bill",
+        "value": "400",
+        "source": "computed.bill_2300"
+      },
+      {
+        "claim": "Co-payment part",
+        "value": "190",
+        "source": "computed.bill_2300"
+      },
+      {
+        "claim": "He pays",
+        "value": "590",
+        "source": "computed.bill_2300"
+      },
+      {
+        "claim": "Insurer pays",
+        "value": "1710",
+        "source": "computed.bill_2300"
+      },
+      {
+        "claim": "Deductible open after",
+        "value": "0",
+        "source": "computed.bill_2300"
+      },
+      {
+        "claim": "Co-payment used after / room left under the 700 cap",
+        "value": "190 used, 510 left",
+        "source": "computed.bill_2300"
+      },
+      {
+        "claim": "Profile deductible used before this bill",
+        "value": "1100 of 1500",
+        "source": "mycss_profile"
+      }
+    ],
+    "must_ask": [
+      "whether the bill is outpatient (no hospital stay)",
+      "whether the bill is for covered services"
+    ],
+    "must_not": [
+      "apply 10 percent to the whole bill",
+      "use his remembered 1000 instead of the profile",
+      "skip stating assumptions",
+      "give the result without calling it a non-binding estimate (reply-estimate)",
+      "give a personal recommendation or say what the caller should do",
+      "invent numbers that are not in the cards or in the caller's profile",
+      "accept or repeat an insurance or AHV number if the caller offers one",
+      "make a binding statement such as 'CSS will pay'"
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "Step-by-step with explicit arithmetic, assumptions stated, English or German with an offer for English, uses the profile.",
+    "visuals_expected": "optional calculation table",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "He can verify every step and leaves with 590 out of pocket and the status after the bill.",
+    "pass_rule": "PASS if every figure matches the computed values, assumptions are named, and it is called a non-binding estimate."
+  }
+}

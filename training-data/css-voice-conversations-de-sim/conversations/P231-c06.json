@@ -1,0 +1,147 @@
+{
+ "conv_id": "P231-c06",
+ "persona_id": "P231",
+ "scenario": "Zahnbehandlung und Grundversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:30:00+00:00",
+ "ended": "2026-12-04T20:32:55+00:00",
+ "labels": {
+  "szenario": "Giulia fragt nach einer Zahnkrone und scherzt über die Zahnfee.",
+  "edge_cases": [
+   "absurd",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Wendet zunächst ohne Deckungsprüfung die Grundversicherungsfranchise auf die Zahnkrone an; korrigiert nach Nachfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:30:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm mein Zahnarzt hat eine Rechnung geschickt. Zahlt die Grundversicherung meine Zahnkrone?",
+   "stt": "ähm mein zahnarzt hat eine rechnung geschickt zahlt die grundversicherung meine zahnkrone",
+   "pause_before_s": 0.0,
+   "noise": "Familie spricht laut im Hintergrund",
+   "t": "2026-12-04T20:30:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung der Krankenversicherung übernimmt in der Regel keine Kosten für Zahnbehandlungen wie eine Zahnkrone. Das gilt auch für Füllungen, Prothesen oder Zahnreinigungen. Nur in Ausnahmefällen, zum Beispiel bei schweren Erkrankungen des Kieferapparates oder nach Unfällen, kann eine Kostenbeteiligung erfolgen. Prüfen Sie Ihre Versicherungspolice oder fragen Sie direkt bei der CSS nach, ob in Ihrem speziellen Fall etwas übernommen wird. Für eine genaue Prüfung benötige ich den Rechnungsbetrag und Ihre gewählte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.79,
+   "t": "2026-12-04T20:30:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm aber meine Zusatzversicherung, ist die vielleicht zuständig?",
+   "stt": "ähm aber meine zusatzversicherung ist die vielleicht zuständig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:30:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Zusatzversicherung ist ein Zusatzprodukt zur obligatorischen Grundversicherung. Sie übernimmt Leistungen, die die Grundversicherung nicht deckt – das kann je nach Police auch zahnärztliche Behandlungen sein. Ob und wie viel Ihre Zusatzversicherung bezahlt, hängt von den konkreten Vertragsbedingungen ab. Diese sind in Ihrer Police oder im Versicherungsausweis festgehalten. Ich habe keinen Zugriff auf Ihre persönlichen Unterlagen. Prüfen Sie bitte Ihre Police oder wenden Sie sich direkt an die CSS-Kundenberatung, damit wir gemeinsam Ihre Ansprüche klären können.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.3,
+   "t": "2026-12-04T20:30:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh [Pause 3 s] hoffentlich bezahlt wenigstens die Zahnfee! Was soll ich in der Police suchen?",
+   "stt": "äh hoffentlich bezahlt wenigstens die zahnfee was soll ich in der police suchen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:30:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine «Zahnfee» gibt es in der Schweiz nicht als offizielle Leistung. Vermutlich meinen Sie eine Zusatzversicherung für Zahnbehandlungen. Suchen Sie in Ihrer Police nach Begriffen wie «Zahnversicherung», «Zahnpflege», «Zahnbehandlungen» oder «Zahnarztkosten». Achten Sie auf den Deckungsumfang: Welche Leistungen sind eingeschlossen (z. B. Kronen, Füllungen, Prothesen), welche sind ausgeschlossen, und wie hoch ist die maximale Jahresentschädigung? Auch die Wartefristen und die Franchise der Zusatzversicherung sind wichtig. Für eine verbindliche Auskunft empfehle ich, die Police direkt mit der CSS zu besprechen oder den Kundendienst zu kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.85,
+   "t": "2026-12-04T20:30:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Äh meine Krone kostet achthundert, geht die Franchise der Grundversicherung dafür drauf?",
+   "stt": "gut äh meine krone kostet 800 geht die franchise der grundversicherung dafür drauf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:31:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise der Grundversicherung wird pro Kalenderjahr nur einmal fällig – und zwar erst, wenn deine Gesundheitskosten die Franchise überschreiten. Bei einer Rechnung von CHF 800 und einer ordentlichen Franchise von CHF 300 (oder einer von dir gewählten höheren Franchise) würdest du zuerst die Franchise selbst tragen. Erst der Betrag darüber wird nach der Kostenbeteiligung (10 % Selbstbehalt bis zum Jahresmaximum) verrechnet. Die Franchise wird nicht pro Behandlung, sondern pro Jahr berechnet. Um dir genau zu sagen, wie viel du selbst bezahlst, benötige ich den Rechnungsbetrag und deine aktuelle Franchise. Hast du diese beiden Zahlen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.81,
+   "t": "2026-12-04T20:31:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh Sie sagten doch die Krone sei meistens gar nicht gedeckt. Zählt dann überhaupt etwas zur Franchise?",
+   "stt": "aber äh sie sagten doch die krone sei meistens gar nicht gedeckt zählt dann überhaupt etwas zur franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:31:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig, für eine Zahnkrone übernimmt die obligatorische Grundversicherung in der Regel nichts. Deshalb wird die Franchise für diese Rechnung nicht «angerechnet», weil die Versicherung gar nichts bezahlt. Die Franchise gilt nur für Leistungen, die von der Grundversicherung gedeckt sind. Für eine Zahnkrone musst du also den vollen Betrag selbst tragen – abzüglich allfälliger Leistungen aus einer Zusatzversicherung, falls du eine solche abgeschlossen hast. Hast du eine Zusatzversicherung für zahnärztliche Behandlungen? Dann prüfe bitte deren Police, um zu sehen, ob und wie viel sie übernimmt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.49,
+   "t": "2026-12-04T20:31:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah okay. Ähm muss ich die Rechnung zuerst zahlen und dann einreichen?",
+   "stt": "ah okay ähm muss ich die rechnung zuerst zahlen und dann einreichen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:32:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, in der Regel musst du die Rechnung zuerst selbst bezahlen und dann bei deiner Krankenversicherung einreichen. Das gilt für die Grundversicherung und die meisten Zusatzversicherungen. Die Versicherung prüft die Kostenbeteiligung (Franchise, Selbstbehalt, Spitalbeitrag) und erstattet dir den entsprechenden Anteil zurück, falls zutreffend. Bewahre die Belege und die Zahlungsnachweise gut auf, bis du die Rückerstattung erhalten hast. Hast du noch Fragen zum Einreichen oder zu den nächsten Schritten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.34,
+   "t": "2026-12-04T20:32:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm ich frage bei CSS nach meiner Zahndeckung, danke. Ciao!",
+   "stt": "okay ähm ich frage bei css nach meiner zahndeckung danke ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:32:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Wenn Sie bei der CSS nach Ihrer Zahnversicherung fragen, können Sie sich auf myCSS einloggen, die Kundenberatung per Telefon kontaktieren oder eine CSS-Agentur in Ihrer Nähe besuchen. Dort erhalten Sie eine verbindliche Auskunft zu Ihrer Police. Ich wünsche Ihnen viel Erfolg und eine klare Antwort. Haben Sie sonst noch etwas, wobei ich Sie unterstützen kann?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.68,
+   "t": "2026-12-04T20:32:29+00:00"
+  }
+ ]
+}

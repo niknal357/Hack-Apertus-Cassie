@@ -1,0 +1,67 @@
+{
+ "conv_id": "P087-c05",
+ "persona_id": "P087",
+ "scenario": "Ruhige Frage zum Selbstbehalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:10:38+00:00",
+ "ended": "2026-12-04T19:11:33+00:00",
+ "labels": {
+  "szenario": "Marco fragt ruhig nach der Höhe des Selbstbehalts.",
+  "edge_cases": [
+   "unterbrechung",
+   "zeitdruck"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 5,
+  "cassie_probleme": "Klare allgemeine Erklärung; Ausnahmen nicht vertieft."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:10:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, wie hoch ist der Selbstbehalt in der Grundversicherung?",
+   "stt": "grüezi, äh, wie hoch ist der selbstbehalt in der grundversicherung?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Selbstbehalt beträgt pro Kalenderjahr 10 Prozent der Kosten, die über deiner gewählten Franchise liegen. Er ist auf maximal CHF 700 für Erwachsene und CHF 350 für Kinder begrenzt. Quelle: Bundesamt für Gesundheit (BAG). Für Ihre persönliche Situation wenden Sie sich bitte an Ihre CSS-Police oder die Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.39,
+   "t": "2026-12-04T19:10:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh maximal 700 im Jahr, zusätzlich zur Franchise?",
+   "stt": "also äh maximal 700 im jahr, zusätzlich zur franchise?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Du zahlst zuerst deine Franchise (z.B. CHF 300), dann noch 10 Prozent auf den Restbetrag, bis du maximal CHF 700 Selbstbehalt erreicht hast. Danach übernimmt die Versicherung die Kosten der Grundversicherung für den Rest des Jahres vollständig. Quelle: BAG. Für Ihre konkrete Franchise und Prämienfrage nutzen Sie priminfo.admin.ch oder die Beratung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.51,
+   "t": "2026-12-04T19:11:14+00:00"
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "conv_id": "P078-c27",
+ "persona_id": "P078",
+ "scenario": "Baustelle: Hilfsmittel und Kostenübernahme für Hörgerät",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:01:19+00:00",
+ "ended": "2026-12-04T23:02:15+00:00",
+ "labels": {
+  "szenario": "Arben fragt auf der Baustelle nach einem Hörgerät für seinen pensionierten Vater.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verneint fälschlich eine AHV-Pauschale für Hörgeräte und behauptet pauschal Zuständigkeit der Grundversicherung; ignoriert mögliche Besitzstandsgarantie."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:01:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Vater braucht vielleicht Hörgerät. Zahlt Krankenkasse etwas dazu?",
+   "stt": "ähm mein vater braucht vielleicht hörgerät zahlt krankenkasse etwas dazu",
+   "pause_before_s": 0.0,
+   "noise": "Wind und Säge",
+   "t": "2026-12-04T23:01:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung der Krankenkasse übernimmt die Kosten für ein Hörgerät nur unter bestimmten Voraussetzungen: Es muss eine medizinische Indikation vorliegen und das Hörgerät muss einfach, zweckmässig und wirtschaftlich sein. Die Kostenbeteiligung bleibt bestehen: Du zahlst die Franchise und den Selbstbehalt. Ein Spitalbeitrag fällt nicht an. Ob und wie viel die CSS bezahlt, hängt von der medizinischen Notwendigkeit ab.\n\nFür eine konkrete Einschätzung und die Höhe einer möglichen Kostenbeteiligung muss Ihre CSS-Police geprüft werden. Prüfen Sie die Details im Kundenportal myCSS oder kontaktieren Sie die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.49,
+   "t": "2026-12-04T23:01:28+00:00",
+   "heard_text": "Die Grundversicherung der Krankenkasse übernimmt die Kosten für",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, ist nicht die AHV zuständig wenn er Rentner ist?",
+   "stt": "moment äh ist nicht die ahv zuständig wenn er rentner ist",
+   "pause_before_s": 0.0,
+   "noise": "Baumaschine",
+   "t": "2026-12-04T23:01:32+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, die AHV ist für die Altersrente zuständig. Für medizinische Leistungen wie Hörgeräte ist die Krankenversicherung (KVG) verantwortlich. Die Grundversicherung übernimmt einen Beitrag an die Kosten, aber nicht den gesamten Betrag. Der Rest ist Selbstbehalt oder muss selbst bezahlt werden. Für die genauen Kosten und den Zuschuss Ihrer Versicherung empfehle ich das Kundenportal myCSS oder eine Beratung bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.81,
+   "t": "2026-12-04T23:01:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Po, aber äh, mein Vater sagt AHV zahlt Pauschale. Wo kann er das nachfragen?",
+   "stt": "po aber äh mein vater sagt ahv zahlt pauschale wo kann er das nachfragen",
+   "pause_before_s": 0.0,
+   "noise": "Wind",
+   "t": "2026-12-04T23:01:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die AHV zahlt keine Pauschale für Hörgeräte. Das ist nicht ihre Aufgabe. Er kann sich vertrauensvoll an die CSS wenden – per Telefon, im Kundenportal myCSS oder in einer Agentur. Dort prüfen sie die Kostenbeteiligung der Grundversicherung für Hörgeräte und erklären, wie viel die Kasse übernimmt und was er selbst zahlen muss.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.59,
+   "t": "2026-12-04T23:01:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, braucht er zuerst ein Attest vom Ohrenarzt?",
+   "stt": "hm braucht er zuerst ein attest vom ohrenarzt",
+   "pause_before_s": 0.0,
+   "noise": "Hämmern",
+   "t": "2026-12-04T23:01:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für die Kostenbeteiligung der Grundversicherung an ein Hörgerät benötigt die CSS in der Regel ein ärztliches Attest oder eine Verordnung vom Ohrenarzt. Ohne dieses Dokument kann die Versicherung den Anspruch nicht prüfen. Er sollte einen Termin bei einem HNO-Arzt vereinbaren. Die CSS berät ihn gerne auch vorab, welche Unterlagen genau benötigt werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.78,
+   "t": "2026-12-04T23:01:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und wenn er schon vor Pensionierung ein Gerät über IV hatte?",
+   "stt": "ähm und wenn er schon vor pensionierung ein gerät über iv hatte",
+   "pause_before_s": 0.0,
+   "noise": "Wind",
+   "t": "2026-12-04T23:01:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn er bereits ein Hörgerät über die Invalidenversicherung (IV) erhalten hat, ist das für die Grundversicherung (KVG) separat zu betrachten. Die IV übernimmt andere Kriterien und Leistungen. Die CSS prüft den Anspruch für die Grundversicherung unabhängig davon. Es kann sein, dass die Grundversicherung einen Beitrag leistet, aber der Selbstbehalt und die Franchise gelten trotzdem. Er sollte die aktuelle Situation mit der CSS besprechen, damit sie die Kostenbeteiligung korrekt berechnen können.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.72,
+   "t": "2026-12-04T23:01:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich bin unsicher. Kann er auch bei der Ausgleichskasse direkt nachfragen?",
+   "stt": "hm ich bin unsicher kann er auch bei der ausgleichskasse direkt nachfragen",
+   "pause_before_s": 0.0,
+   "noise": "Presslufthammer",
+   "t": "2026-12-04T23:02:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist möglich. Die Ausgleichskasse ist für die IV zuständig. Er kann dort nachfragen, ob und in welchem Umfang die IV weiterhin Leistungen für ein Hörgerät erbringt, zum Beispiel bei einer Verschlechterung des Gehörs. Die CSS ist aber für die Grundversicherung (KVG) zuständig. Für eine klare Übersicht empfiehlt es sich, beide Stellen zu kontaktieren oder sich bei der CSS persönlich beraten zu lassen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.73,
+   "t": "2026-12-04T23:02:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich sage ihm, er fragt dort. Muss zurück auf Baustelle.",
+   "stt": "gut ähm ich sage ihm er fragt dort muss zurück auf baustelle",
+   "pause_before_s": 0.0,
+   "noise": "Kollege ruft",
+   "t": "2026-12-04T23:02:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gut, das ist verständlich. Wenn er wieder auf die Baustelle muss, dann ist jetzt der richtige Zeitpunkt, um die Kontaktdaten der CSS zu notieren oder die Nummer zu speichern. Er kann die CSS jederzeit unter der Telefonnummer 058 860 90 90 erreichen – auch ausserhalb der Bürozeiten gibt es eine Ansage mit den wichtigsten Informationen. Ich wünsche ihm einen guten Tag und viel Erfolg beim Nachfragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.27,
+   "t": "2026-12-04T23:02:09+00:00"
+  }
+ ]
+}

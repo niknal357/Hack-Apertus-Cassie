@@ -1,0 +1,151 @@
+{
+ "conv_id": "P327-c03",
+ "persona_id": "P327",
+ "scenario": "Singt im Laden, fragt dann nach Prämien und verwechselt sie mit Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:20:33+00:00",
+ "ended": "2026-12-04T21:21:29+00:00",
+ "labels": {
+  "szenario": "Nach Gesang klärt eine Floristin den Unterschied zwischen Prämie, Franchise und Selbstbehalt.",
+  "edge_cases": [
+   "gesang",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Erste Erklärung zur Franchise missverständlich: eigene Kosten fallen bereits unterhalb der Grenze an; später klargestellt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:20:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[singt] La la la, die Blumen blühen, la la! Äh, ist da schon jemand?",
+   "stt": "la la la die blumen glühen la la äh ist da schon jemand",
+   "pause_before_s": 0.0,
+   "noise": "Radio und Ladenbetrieb",
+   "t": "2026-12-04T21:20:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, die Sprachassistentin der CSS. Ich bin eine KI und habe keinen Bildschirm. Ich höre Sie und helfe gerne weiter. Was möchten Sie zur Krankenversicherung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.26,
+   "t": "2026-12-04T21:20:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, ähm, ich zahl jeden Monat die Prämie. Zählt die zur Franchise?",
+   "stt": "ah ähm ich zahl jeden monat die premiere zählt die zur frankreich",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T21:20:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die monatliche Prämie ist nicht Teil der Franchise. Die Franchise ist ein Betrag, den Sie pro Jahr selbst tragen, sobald Ihre Gesundheitskosten diesen Betrag übersteigen. Die Prämie bezahlen Sie unabhängig davon jeden Monat. Möchten Sie wissen, wie Franchise und Prämie sich unterscheiden, oder haben Sie eine konkrete Frage zu einer Rechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.57,
+   "t": "2026-12-04T21:20:47+00:00",
+   "heard_text": "Nein. Die monatliche Prämie ist nicht Teil der Franchise. Die Franchise ist ein Betrag, den Sie pro Jahr selbst tragen,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, erst sobald sie drüber sind? Vorher zahle ich nichts?",
+   "stt": "moment äh erst sobald sie drüber sind vorher zahle ich nichts",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:20:52+00:00",
+   "interrupted_cassie_after_words": 20
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Erst wenn Ihre Gesundheitskosten im Kalenderjahr die gewählte Franchise übersteigen, zahlt die Krankenversicherung. Bis dahin tragen Sie die Kosten selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.28,
+   "t": "2026-12-04T21:20:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay also ich zahle vorher selber. Ähm, und danach noch etwas?",
+   "stt": "okay also ich zahle vorher selber ähm und danach noch etwas",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:20:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Zuerst zahlen Sie die Franchise selbst. Danach kommt noch der Selbstbehalt von 10 Prozent auf den Betrag, der über der Franchise liegt, bis maximal CHF 700 pro Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.94,
+   "t": "2026-12-04T21:21:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und die siebenhundert, äh, zusätzlich zu meiner Franchise, ja?",
+   "stt": "und die sieben hundert äh zusätzlich zu meiner franchise ja",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:21:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Der jährliche Selbstbehalt ist auf CHF 700 begrenzt und kommt zusätzlich zur Franchise. Er wird erst fällig, wenn die Franchise im laufenden Kalenderjahr bereits erreicht ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.64,
+   "t": "2026-12-04T21:21:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, [Pause 3 s] gut, das hatte ich vermischt. Und fürs Kind anders?",
+   "stt": "ah gut das hatte ich vermischt und fürs kind anders",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:21:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Kinder bis 18 Jahre gilt ein maximaler Selbstbehalt von CHF 350 pro Jahr statt CHF 700. Die Franchise beträgt für Kinder CHF 0 (oder eine gewählte Wahlfranchise bis CHF 600). Die Reihenfolge bleibt gleich: zuerst Franchise, dann Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.2,
+   "t": "2026-12-04T21:21:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, merci, ähm jetzt kommt Kundschaft. Tschüss!",
+   "stt": "gut merci ähm jetzt kommt kundschaft tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:21:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören. Wenn Sie später noch Fragen zur Franchise, zum Selbstbehalt oder zu den Prämien haben, bin ich gerne für Sie da. Tschüss.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.01,
+   "t": "2026-12-04T21:21:23+00:00"
+  }
+ ]
+}

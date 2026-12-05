@@ -1,0 +1,156 @@
+{
+ "conv_id": "P093-c07",
+ "persona_id": "P093",
+ "scenario": "Spitalaufenthalt und täglicher Beitrag",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:18:22+00:00",
+ "ended": "2026-12-04T19:19:40+00:00",
+ "labels": {
+  "szenario": "Anruferin fragt nach dem täglichen Spitalbeitrag und ist über den Status ihres Aufenthalts unsicher.",
+  "edge_cases": [
+   "stille",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Die Aussage zu Tagesbehandlung und stationärem Status ist missverständlich; die tatsächliche Einordnung bleibt offen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:18:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich war drei Tage im Spital. Was ist dieser Beitrag pro Tag auf der Abrechnung?",
+   "stt": "ähm ich war drei tage im spital was ist dieser beitrag pro tag auf der abrechnung",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag beträgt CHF 15 pro Tag bei einem stationären Aufenthalt. Er wird zusätzlich zur Franchise und zum Selbstbehalt fällig und ist nicht an die Obergrenze des Selbstbehalts anrechenbar. Kinder bis 18 Jahre und junge Erwachsene in Ausbildung zahlen ihn nicht. Fragen Sie für Ihre konkrete Rechnung gerne die CSS-Kundenberatung oder schauen Sie im Kundenportal myCSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.23,
+   "t": "2026-12-04T19:18:34+00:00",
+   "heard_text": "Der Spitalbeitrag beträgt CHF 15 pro Tag bei einem stationären",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, fünfzehn jeden Tag, auch wenn ich die Franchise schon erreicht habe?",
+   "stt": "ähm fünfzig jeden tag auch wenn ich die frankreich schon erreicht habe",
+   "pause_before_s": 4.0,
+   "noise": "Radio leise",
+   "t": "2026-12-04T19:18:40+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, der Spitalbeitrag CHF 15 pro Tag wird zusätzlich zur Franchise und zum Selbstbehalt fällig. Er wird nicht an die Franchise angerechnet und hat keine Obergrenze pro Jahr. Kinder bis 18 Jahre und junge Erwachsene bis 25 Jahre in Ausbildung sowie Frauen für Leistungen bei Mutterschaft bezahlen ihn nicht. Für Details zu Ihrer konkreten Situation schauen Sie bitte in Ihre Leistungsabrechnung oder kontaktieren Sie den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.88,
+   "t": "2026-12-04T19:18:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie noch eine Frage zur Spitalrechnung oder zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.36,
+   "t": "2026-12-04T19:18:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, ich rechne gerade. Drei mal fünfzehn, das sind fünfundvierzig, oder?",
+   "stt": "ja ähm ich rechne gerade drei mal fünfzehn das sind fünfundvierzig oder",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau, drei Tage mal CHF 15 pro Tag ergibt CHF 45 Spitalbeitrag. Dieser Betrag wird zusätzlich zur Franchise und zum Selbstbehalt fällig und ist nicht an die Franchise angerechnet. Er zählt separat. Haben Sie noch eine Frage dazu oder zu Ihrer Leistungsabrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.35,
+   "t": "2026-12-04T19:19:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm und wenn ich nur am Morgen dort war und nicht übernachtet habe? [Pause 3 s] Gilt es dann auch?",
+   "stt": "ähm und wenn ich nur am morgen dort war und nicht übernachtet habe gilt es dann auch",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag CHF 15 pro Tag gilt für jeden stationären Aufenthaltstag. Es spielt keine Rolle, ob Sie übernachtet haben oder nur tagsüber behandelt wurden. Sobald Sie stationär im Spital waren, wird pro Tag dieser Beitrag fällig. Kinder bis 18 Jahre sowie junge Erwachsene bis 25 Jahre in Ausbildung und Frauen für Leistungen bei Mutterschaft sind davon befreit. Für Ihre konkrete Abrechnung schauen Sie bitte in die Details auf Ihrer Leistungsabrechnung oder wenden Sie sich an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.91,
+   "t": "2026-12-04T19:19:14+00:00",
+   "heard_text": "Der Spitalbeitrag CHF 15 pro Tag gilt für jeden stationären Aufenthaltstag. Es",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich weiss nicht, ob das stationär war. Wo sehe ich das?",
+   "stt": "ähm ich weiss nicht ob das stationär war wo sehe ich das",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:21+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Auf der Leistungsabrechnung Ihrer Krankenversicherung steht unter der Rechnung meist der Aufenthaltsstatus. Suchen Sie nach Begriffen wie «stationär», «Spitalaufenthalt» oder «stationäre Behandlung». Wenn Sie unsicher sind, können Sie die Rechnung mit Ihrer Versichertennummer in myCSS einsehen oder den Kundendienst der CSS anrufen. Ich habe keinen Zugriff auf Ihre persönlichen Unterlagen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.04,
+   "t": "2026-12-04T19:19:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, merci, ich frage dort nach. Auf Wiederhören.",
+   "stt": "ähm merci ich frage dort nach auf wiederhören",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Auf wiederhören und viel Erfolg beim Nachfragen bei der CSS. Ich bin hier, wenn Sie etwas anderes zur Grundversicherung wissen möchten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.79,
+   "t": "2026-12-04T19:19:33+00:00"
+  }
+ ]
+}

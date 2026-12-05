@@ -1,0 +1,203 @@
+{
+ "conv_id": "P022-c08",
+ "persona_id": "P022",
+ "scenario": "Franchise bei Medikamenten und Apothekenbezug",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:19:49+00:00",
+ "ended": "2026-12-04T19:23:03+00:00",
+ "labels": {
+  "szenario": "Arben fragt welche Medikamente auf die Franchise angerechnet werden und wie er die Deckung prüfen kann.",
+  "edge_cases": [
+   "stt_fehler",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Setzt alle verschriebenen Medikamente mit gedeckten gleich, nennt irreführend 40 Prozent und behauptet falsch, priminfo zeige Medikamentendeckung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:19:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Apotheke gibt Medikament mit Rezept. Zählt das zu Franchise?",
+   "stt": "äh apotheke gibt medikament mit rezept zählt das zu frankreich",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, wenn du ein Medikament mit Rezept in der Apotheke holst, zählt der Betrag zu deiner Franchise. Sobald deine Franchise erreicht ist, trägst du erst noch 10 Prozent Selbstbehalt pro Rechnung, bis du den jährlichen Höchstbetrag von CHF 700 (Erwachsene) erreicht hast. Spitalbeiträge werden zusätzlich fällig, aber nicht auf die Franchise angerechnet. Für deine persönliche Situation und die Prämienhöhe bei einer höheren Franchise lohnt sich ein Vergleich auf priminfo.admin.ch oder ein Anruf bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.26,
+   "t": "2026-12-04T19:20:11+00:00",
+   "heard_text": "Ja, wenn du ein Medikament mit Rezept in der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, jedes Medikament? Auch Vitamine ohne Rezept?",
+   "stt": "äh jedes medikament auch vitamine ohne rezept",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:21+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Nur verschriebene Medikamente zählen zur Franchise und zum Selbstbehalt. Vitamine, Nahrungsergänzungsmittel und andere nicht verschriebene Produkte werden von der Grundversicherung nicht übernommen und fallen nicht unter die Kostenbeteiligung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.73,
+   "t": "2026-12-04T19:20:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und Medikament auf Rezept, immer gedeckt?",
+   "stt": "äh und medikament auf rezept immer gedeckt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nicht immer. Nach der Franchise und dem Selbstbehalt bezahlst du für jedes Medikament 10 Prozent des Preises selbst. Ausnahmen: Für bestimmte Arzneimittel mit einem deutlich höheren Preis als gleichwertige Präparate gilt ein Selbstbehalt von 40 Prozent statt 10 Prozent. Zudem werden Leistungen bei Mutterschaft (ab der 13. Schwangerschaftswoche bis 8 Wochen nach Geburt) von der Kostenbeteiligung befreit. Prüfe deine Leistungsabrechnung oder frage deine Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.27,
+   "t": "2026-12-04T19:20:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.5,
+   "t": "2026-12-04T19:20:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich meine wenn Arzt schreibt Rezept, zahlt CSS immer Medikament?",
+   "stt": "ja äh ich meine wenn arzt schreibt rezept zahlt css immer medikament",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, die CSS bezahlt nicht den gesamten Betrag. Nach der Franchise und dem Selbstbehalt musst du für jedes Medikament 10 Prozent des Preises selbst bezahlen. Bei bestimmten Medikamenten mit einem deutlich höheren Preis als gleichwertige Präparate beträgt der Selbstbehalt 40 Prozent. Leistungen bei Mutterschaft sind jedoch ganz von der Kostenbeteiligung befreit. Prüfe deine Leistungsabrechnung oder frage deine Versicherung für Details zu deiner Police.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.48,
+   "t": "2026-12-04T19:21:10+00:00",
+   "heard_text": "Nein, die CSS bezahlt nicht den gesamten Betrag. Nach der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, meine Frage: nicht alle Medikamente sind bezahlt, auch mit Rezept?",
+   "stt": "nein äh meine frage nicht alle medikamente sind bezahlt auch mit rezept",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:25+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Nicht jedes verschriebene Medikament wird vollständig von der CSS übernommen. Du bezahlst die Franchise und den Selbstbehalt. Ausserdem gilt für manche Arzneimittel ein erhöhter Selbstbehalt von 40 Prozent. Leistungen bei Mutterschaft sind jedoch von der Kostenbeteiligung befreit. Für Details zu deiner persönlichen Situation schaue auf deine Leistungsabrechnung oder kontaktiere den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.78,
+   "t": "2026-12-04T19:21:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wie weiss ich vor Apotheke ob dieses Medikament gedeckt?",
+   "stt": "äh wie weiss ich vor apotheke ob dieses medikament gedeckt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:21:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Vor der Apotheke weiss du das nicht exakt, da die CSS erst nach Erhalt der Rechnung prüft. Du kannst aber auf priminfo.admin.ch die offizielle Versicherungsdeckung für dein Medikament und deine Franchise prüfen. Alternativ fragst du deine CSS direkt oder nutzt das Kundenportal myCSS. Die Apotheke kann dir meist nur sagen, ob das Medikament auf der Spezialitätenliste steht, nicht aber deinen konkreten Anteil.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.25,
+   "t": "2026-12-04T19:21:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, priminfo ist für Medikamente? Nicht nur Prämien?",
+   "stt": "äh priminfo ist für medikamente nicht nur prämien",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig, priminfo.admin.ch ist nicht nur für Prämien. Du kannst dort deine Franchise und deine Versicherung eingeben und dann nachsehen, welche Leistungen in der Grundversicherung gedeckt sind und wie die Kostenbeteiligung (Franchise und Selbstbehalt) bei bestimmten Medikamenten oder Behandlungen berechnet wird. Es ist ein offizielles Tool des Bundesamts für Gesundheit.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.67,
+   "t": "2026-12-04T19:22:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, komisch. Ich frage Apotheke direkt, die haben Liste, ja?",
+   "stt": "äh komisch ich frage apotheke direkt die haben liste ja",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Weg. Apotheken haben Zugang zu Listen und können dir meist bestätigen, ob ein Medikament grundsätzlich in der Grundversicherung enthalten ist oder ob es eine Alternative mit besserer Deckung gibt. Sie können dir jedoch nicht immer den genauen Betrag nennen, den du selbst bezahlen musst (Franchise und Selbstbehalt). Für deine persönliche Kostenbeteiligung musst du deine aktuelle Franchise kennen und deine Leistungsabrechnung prüfen oder bei deiner Versicherung nachfragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.92,
+   "t": "2026-12-04T19:22:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, gut, ich gehe Apotheke. Danke, tschüss.",
+   "stt": "äh gut ich gehe apotheke danke tschüss",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag, danke für das Gespräch. Ich wünsche Ihnen alles Gute und einen schönen Tag. Falls Sie später noch Fragen zur Krankenversicherung haben, sind wir für Sie da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.73,
+   "t": "2026-12-04T19:22:43+00:00"
+  }
+ ]
+}

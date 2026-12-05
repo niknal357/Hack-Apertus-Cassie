@@ -1,0 +1,137 @@
+{
+ "conv_id": "P021-c09",
+ "persona_id": "P021",
+ "scenario": "Zahnbehandlung und Grundversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:23:19+00:00",
+ "ended": "2026-12-04T19:25:13+00:00",
+ "labels": {
+  "szenario": "Inês fragt nach Meldung eines Zahnschadens ihres Sohnes nach einem Sturz.",
+  "edge_cases": [
+   "stt_fehler",
+   "pause",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Erklärt mögliche Deckung und Meldung, ohne den konkreten Fall verbindlich zuzusagen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:23:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Zahn von mein Sohn ist kaputt. [Pause 3 s] Zahlt Grundversicherung Zahnarzt?",
+   "stt": "äh zahn von mein sohn ist kaputt zahlt grund versicherung der arzt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung übernimmt die Kosten für zahnärztliche Behandlungen nur in bestimmten Fällen, zum Beispiel bei Unfällen, bei schweren Erkrankungen des Kausystems oder bei angeborenen Missbildungen. Für eine einfache Zahnbehandlung bei einem kaputten Zahn gilt das in der Regel nicht. Prüfen Sie bitte Ihre Police oder fragen Sie direkt bei Ihrer CSS-Agentur nach, was in Ihrem spezifischen Fall übernommen wird.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.43,
+   "t": "2026-12-04T19:23:35+00:00",
+   "heard_text": "Grüezi. Die Grundversicherung übernimmt die Kosten für zahnärztliche Behandlungen nur",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, er ist gestürzt auf Spielplatz, Zahn gebrochen. Das ist Unfall?",
+   "stt": "äh er ist gestürzt auf spiel platz zahn gebrochen das ist umfall",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:50+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einem Unfall mit Zahnschaden übernimmt die Grundversicherung die Kosten für die zahnärztliche Behandlung nur, wenn der Unfall eindeutig die Ursache ist. Ob und wie viel bezahlt wird, hängt von der konkreten Situation ab. Für eine verbindliche Auskunft wenden Sie sich bitte an Ihre CSS-Versicherung oder eine CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.4,
+   "t": "2026-12-04T19:23:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, soll ich Unfall melden bei CSS oder Zahnarzt macht?",
+   "stt": "äh soll ich umfall melden bei ces es oder zahnarzt macht",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Melden Sie den Unfall umgehend Ihrer Krankenversicherung CSS, damit der Fall korrekt aufgenommen wird. Der Zahnarzt behandelt die medizinische Versorgung, die CSS entscheidet über die Kostenübernahme aus der Grundversicherung. Nutzen Sie für die Meldung das Kundenportal myCSS oder die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.47,
+   "t": "2026-12-04T19:24:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Meldung oder zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.64,
+   "t": "2026-12-04T19:24:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, Kind weint. Muss ich sofort Formular ausfüllen?",
+   "stt": "ja kind weint muss ich sofort form uhr ausfüllen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bleiben Sie ruhig. Für die Kostenübernahme durch die Grundversicherung ist die Meldung an die CSS wichtig, aber keine sofortige Formularausfüllung zwingend nötig. Melden Sie den Unfall so bald wie möglich der CSS (myCSS oder Telefon), damit der Fall korrekt erfasst wird. Der Zahnarzt kümmert sich um die medizinische Behandlung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.72,
+   "t": "2026-12-04T19:24:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gut, ich rufe Zahnarzt jetzt. Danke, tschüss.",
+   "stt": "äh gut ich rufe zahn arzt jetzt danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Rufen Sie den Zahnarzt, das ist der richtige Schritt für die Behandlung. Bei Fragen zu Franchise, Selbstbehalt oder der Abrechnung mit der CSS stehe ich Ihnen jederzeit zur Verfügung. Einen schönen Tag und gute Besserung Ihrem Sohn. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.11,
+   "t": "2026-12-04T19:24:52+00:00"
+  }
+ ]
+}

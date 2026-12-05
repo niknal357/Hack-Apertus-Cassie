@@ -1,0 +1,212 @@
+{
+ "conv_id": "P231-c03",
+ "persona_id": "P231",
+ "scenario": "Hausarztmodell und Ferien in der Schweiz",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:23:47+00:00",
+ "ended": "2026-12-04T20:27:05+00:00",
+ "labels": {
+  "szenario": "Giulia klärt das Hausarztmodell und die Abrechnung während Ferien im Tessin.",
+  "edge_cases": [
+   "stille",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Zuerst falsche freie Arztwahl und falsche Standardfranchise behauptet, danach falsche Selbstbehaltsrechnung, erst nach Hinweis korrigiert; pauschale Aussagen zur Abrechnung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:23:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm wir fahren ins Tessin, und ich habe das Hausarztmodell. Muss ich dort zuerst meinen Arzt anrufen?",
+   "stt": "ähm wir fahren ins tessin und ich habe das haus art modell muss ich dort zuerst meinen arzt anrufen",
+   "pause_before_s": 0.0,
+   "noise": "Familie redet laut in der Küche",
+   "t": "2026-12-04T20:23:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für medizinische Versorgung im Tessin gilt das gleiche System wie in der ganzen Schweiz: Du brauchst keinen Voranruf bei deinem Hausarzt aus einem anderen Kanton. Du kannst direkt jede zugelassene Arztpraxis, Apotheke oder jedes Spital aufsuchen.\n\nIm Tessin gelten dieselben Franchise- und Selbstbehaltsregeln wie überall sonst in der Schweiz (CHF 300 Franchise für Erwachsene, 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr, Spitalbeitrag CHF 15 pro Tag).\n\nWenn du eine Behandlung brauchst, gehst du einfach in die Praxis oder ins Spital, zeigst deine Versicherungskarte vor und bezahlst deine Kostenbeteiligung direkt vor Ort oder per Rechnung, je nach System (Tiers garant oder Tiers payant).\n\nFür deine persönliche Situation (aktuelle Franchise, bereits bezahlte Beträge) kann ich keine Auskunft geben, da ich keinen Zugriff auf deine Daten habe. Für deine konkrete Abrechnung wende dich an myCSS oder deine CSS-Agentur.\n\nMöchten Sie noch etwas zu Franchise, Prämien oder den Unterschied zwischen Tiers garant und Tiers payant wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.91,
+   "t": "2026-12-04T20:24:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh ich habe extra Hausarztmodell, nicht freie Arztwahl. Ist das wirklich egal?",
+   "stt": "aber äh ich habe extra haus art modell nicht freie arztwahl ist das wirklich egal",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:24:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht egal. Wenn Sie das Modell «Hausarzt» (auch «Hausarztmodell» oder «Hausarztversicherung») haben, gilt in der Regel eine eingeschränkte Arztwahl.\n\nIm Hausarztmodell müssen Sie sich für die Grundversorgung zuerst an Ihren gewählten Hausarzt wenden. Dieser koordiniert die weitere Behandlung und überweist Sie bei Bedarf an Spezialisten oder ins Spital. Sie können nicht direkt einen Spezialisten oder ein Spital aufsuchen, ohne vorher den Hausarzt kontaktiert zu haben – sonst müssen Sie die Kosten selber tragen.\n\nFür die Kostenbeteiligung (Franchise, Selbstbehalt) ändert sich nichts. Diese richtet sich nach Ihrer gewählten Franchise, aber die Einschränkung der Arztwahl bleibt bestehen.\n\nWenn Sie im Tessin sind und das Hausarztmodell haben, sollten Sie also zuerst Ihren Hausarzt kontaktieren (telefonisch oder über die Praxis), damit er Sie richtig einordnet und eine Überweisung ausstellt, falls nötig. Für Notfälle (akute Schmerzen, Unfälle) können Sie jedoch direkt ins Spital gehen – das ist immer möglich.\n\nMöchten Sie wissen, wie Sie Ihren Hausarzt erreichen können, oder benötigen Sie Informationen zu den Notfallnummern im Tessin?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.12,
+   "t": "2026-12-04T20:24:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, vorher sagten Sie direkt! Äh und wenn die Praxis am Samstag geschlossen ist?",
+   "stt": "ah vorher sagten sie direkt äh und wenn die praxis am samstag geschlossen ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:24:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Ihre Hausarztpraxis am Samstag geschlossen ist und Sie medizinische Hilfe benötigen, gibt es mehrere Möglichkeiten:\n\n1.  **Notfall:** Bei einer akuten Gefahr für Leben oder Gesundheit rufen Sie sofort die Notrufnummer **144** (Sanität). Das ist rund um die Uhr verfügbar, auch am Wochenende.\n2.  **Wochenenddienste:** Viele Regionen haben einen ärztlichen Wochenend- oder Notfalldienst. Im Tessin können Sie die Nummer **091 800 14 14** wählen, um den aktuellen Notfalldienst zu erfahren. Alternativ fragen Sie bei Ihrer Gemeinde nach dem lokalen Wochenenddienst.\n3.  **Apotheke:** Für dringende Fragen zu Medikamenten oder kleinere Beschwerden können Sie eine Apotheke aufsuchen. Apotheken haben oft auch am Wochenende geöffnet oder haben einen Notfalldienst.\n4.  **Spital:** Bei starken Schmerzen, hohem Fieber oder Unsicherheit ist die Notfallstation eines Spitals die richtige Adresse. Auch hier gilt: Bei akuter Gefahr immer zuerst **144**.\n\nIch habe keinen Zugriff auf Ihre persönlichen Daten oder den Namen Ihres Hausarztes, um eine direkte Weiterleitung zu machen. Für Ihre konkrete Situation im Tessin ist der regionale Notfalldienst die beste Anlaufstelle.\n\nMö",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 22.05,
+   "t": "2026-12-04T20:24:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": "Kinder rufen laut",
+   "t": "2026-12-04T20:24:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt, Arztwahl oder den Notfalldiensten im Tessin? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.28,
+   "t": "2026-12-04T20:24:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, scusa, die Kinder! Ähm also meine Franchise ist fünfzehnhundert, nicht dreihundert.",
+   "stt": "ja schusser die kinder ähm also meine frankreich ist fünfzehn hundert nicht drei hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:24:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie eine Franchise von CHF 1'500 haben, tragen Sie selbst CHF 1'500 pro Kalenderjahr an Ihre Gesundheitskosten, bevor die Krankenversicherung beginnt, sich zu beteiligen.\n\nDer Selbstbehalt von 10 Prozent kommt erst zum Tragen, sobald Ihre Kosten die Franchise überschreiten. Er ist pro Jahr auf maximal CHF 700 begrenzt (bei Erwachsenen). Das bedeutet: Wenn Sie im Jahr CHF 1'600 an medizinischen Kosten haben, zahlen Sie CHF 1'500 Franchise plus CHF 100 (10 % von CHF 100 über der Franchise), also insgesamt CHF 1'600 selbst. Danach übernimmt die Versicherung die restlichen gedeckten Kosten für das Jahr.\n\nMöchten Sie wissen, wie sich das auf eine konkrete Rechnung auswirkt, oder haben Sie Fragen zu den Notfalldiensten im Tessin?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.37,
+   "t": "2026-12-04T20:25:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, zehn Prozent von hundert sind doch zehn? Ähm wieso zahlen Sie hundert?",
+   "stt": "moment zehn prozent von hundert sind doch zehn ähm wieso zahlen sie hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht: 10 Prozent von CHF 100 sind CHF 10.\n\nWenn ich in der vorherigen Antwort gesagt habe, dass Sie bei CHF 1'600 Kosten CHF 100 Selbstbehalt zahlen, dann war das ein Fehler von mir. Richtig ist:\n\n- Franchise: CHF 1'500 (die zahlen Sie zuerst immer selbst)\n- Selbstbehalt: 10 % von dem Betrag, der über der Franchise liegt\n\nBei CHF 1'600 Kosten:\n- Zuerst CHF 1'500 Franchise\n- Übrig CHF 100\n- Selbstbehalt: 10 % von CHF 100 = CHF 10\n- Total Ihrer Kostenbeteiligung: CHF 1'500 + CHF 10 = CHF 1'510\n\nDie Versicherung übernimmt den Rest (CHF 90).\n\nDanke für die Korrektur. Ich habe keinen Zugriff auf Ihre persönlichen Zahlen, aber die Rechenlogik ist korrekt: Franchise zuerst, dann erst 10 % auf den Rest.\n\nHaben Sie noch Fragen zur Reihenfolge der Kostenbeteiligung oder zu Ihrem Versicherungsmodell?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.99,
+   "t": "2026-12-04T20:25:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Ähm gilt die gleiche Franchise dann für eine Rechnung aus dem Tessin?",
+   "stt": "gut ähm gilt die gleiche fran schiese dann für eine rechnung aus dem tessin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das gilt überall gleich. Die Franchise und der Selbstbehalt sind schweizweit einheitlich geregelt und hängen nicht vom Kanton ab, in dem die Behandlung stattfindet.\n\nOb Sie im Tessin, Zürich oder Genf behandelt werden: Ihre persönliche Jahresfranchise (in Ihrem Fall CHF 1'500) wird pro Kalenderjahr verbraucht. Der Selbstbehalt von 10 Prozent wird ebenfalls schweizweit einheitlich berechnet, sobald die Franchise erreicht ist.\n\nDer Spitalbeitrag von CHF 15 pro Tag gilt ebenfalls für alle Spitäler in der Schweiz, also auch im Tessin.\n\nFür Ihre persönliche Abrechnung und die genauen Beträge wenden Sie sich bitte an myCSS oder Ihre CSS-Agentur. Ich habe keinen Zugriff auf Ihre Daten.\n\nMöchten Sie noch etwas zu den Notfalldiensten im Tessin wissen, falls Sie am Wochenende medizinische Hilfe benötigen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.67,
+   "t": "2026-12-04T20:25:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh muss ich die Rechnung aus der Ferienpraxis selber schicken oder macht die Praxis das?",
+   "stt": "äh muss ich die rechnung aus der ferienpraxis selber schicken oder macht die praxis das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Im System **Tiers payant** (das ist in der Schweiz der Standard, insbesondere bei Spitalaufenthalten und oft auch bei Praxen) schickt die Arztpraxis die Rechnung direkt an Ihre Krankenversicherung. Sie müssen die Rechnung nicht selbst einreichen.\n\nSie erhalten dann eine Leistungsabrechnung von Ihrer Versicherung, auf der Ihre Kostenbeteiligung (Franchise, Selbstbehalt, Spitalbeitrag) ausgewiesen ist. Sie bezahlen nur den Betrag, der Ihnen in Rechnung gestellt wird, nachdem Franchise und Selbstbehalt abgezogen sind.\n\nIm System **Tiers garant** müssten Sie die Rechnung selbst bezahlen und dann bei der Versicherung einreichen. Das ist jedoch eher selten bei Praxen und eher bei Apotheken oder Spitalaufenthalten der Fall.\n\nDa Sie das «Hausarztmodell» haben, ist die Kommunikation meist über den koordinierenden Arzt geregelt. Die Abrechnung läuft aber im Hintergrund über das übliche System.\n\nMöchten Sie wissen, wie Sie Ihre Leistungsabrechnung bei der CSS einsehen können, oder haben Sie Fragen zu den Kostenbeteiligungssätzen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.06,
+   "t": "2026-12-04T20:26:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, ähm wie sehe ich denn die Abrechnung in myCSS?",
+   "stt": "aha ähm wie sehe ich denn die abrechnung in mai css",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie können Ihre Leistungsabrechnungen jederzeit im Kundenportal **myCSS** einsehen und herunterladen. Das ist der einfachste Weg, um zu sehen, wie die Kostenbeteiligung (Franchise, Selbstbehalt, Spitalbeitrag) auf Ihre Rechnungen angerechnet wurde.\n\nSo gelangen Sie dorthin:\n1.  Gehen Sie auf die Website **css.ch**.\n2.  Klicken Sie oben rechts auf **Login** und melden Sie sich mit Ihren Zugangsdaten an.\n3.  Im myCSS-Portal sehen Sie unter «Meine Versicherungen» Ihre Policen und unter «Meine Leistungen» die detaillierten Abrechnungen.\n\nDort ist genau aufgelistet:\n*   Der Rechnungsbetrag des Leistungserbringers.\n*   Wie viel davon auf die Franchise angerechnet wurde.\n*   Ihr Anteil (Selbstbehalt oder Spitalbeitrag).\n*   Was die CSS übernimmt.\n\nFalls Sie keinen Zugang zu myCSS haben oder sich nicht einloggen können, wenden Sie sich an die **CSS-Kundenberatung** (Telefonnummer finden Sie auf css.ch) oder besuchen Sie eine **CSS-Agentur** in Ihrer Nähe. Diese können Ihnen auch eine Kopie der Abrechnung per Post oder E-Mail zukommen lassen.\n\nHaben Sie noch Fragen dazu, wie die einzelnen Beträge berechnet werden, oder",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 20.71,
+   "t": "2026-12-04T20:26:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm und kommt die Abrechnung sofort, oder erst nachdem die Praxis geschickt hat?",
+   "stt": "ähm und kommt die abrechnung sofort oder erst nachdem die praxis geschickt hat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Leistungsabrechnung kommt in der Regel nicht sofort nach der Behandlung, sondern erst einige Tage oder Wochen später.\n\nDie Praxis muss die Rechnung zuerst erstellen und an Ihre Krankenversicherung (die CSS) übermitteln. Sobald die CSS die Rechnung erhalten und geprüft hat, erhalten Sie die Leistungsabrechnung per Post oder im myCSS-Portal.\n\nDie Dauer hängt davon ab:\n*   **Postweg:** Oft dauert es zwei bis vier Wochen.\n*   **Elektronisch:** Im myCSS-Portal erscheinen Rechnungen manchmal schneller, sobald sie verarbeitet sind.\n\nDa ich keinen Zugriff auf Ihr persönliches Konto habe, kann ich Ihnen nicht sagen, wann genau Ihre aktuelle Rechnung eintrifft. Sie können den Status auch im myCSS-Portal unter «Meine Leistungen» prüfen, sobald Sie eingeloggt sind.\n\nMöchten Sie noch wissen, wie Sie eine Rechnung einreichen, falls die Praxis sie Ihnen ausnahmsweise zustellt (System Tiers garant)?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.12,
+   "t": "2026-12-04T20:26:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ich frage dann die Praxis. Äh grazie, auf Wiederhören.",
+   "stt": "okay ich frage dann die praxis äh grazien auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag, danke für das Gespräch und auf Wiederhören! Falls Sie später noch Fragen zur Franchise, zum Selbstbehalt oder zu Ihrer Versicherung haben, sind Sie bei der CSS jederzeit willkommen. Einen schönen Tag noch!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.81,
+   "t": "2026-12-04T20:26:56+00:00"
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "conv_id": "P027-c06",
+ "persona_id": "P027",
+ "scenario": "Spitalaufenthalt und täglicher Beitrag",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:16:43+00:00",
+ "ended": "2026-12-04T19:18:25+00:00",
+ "labels": {
+  "szenario": "Matteo fragt nach dem Spitalbeitrag und der Befreiung seiner studierenden Tochter.",
+  "edge_cases": [
+   "unterbrechung",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Ignoriert zunächst das Studium, widerspricht sich zur Altersgrenze und korrigiert sich erst nach wiederholter Nachfrage; pauschal Übernachtung als Voraussetzung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:16:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich war im Spital, warum steht da ein Beitrag pro Tag?",
+   "stt": "äh ich war im Spital warum steht da ein Beitrag pro Tag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Der Spitalbeitrag von CHF 15 pro Tag ist eine gesetzliche Regelung in der Grundversicherung. Er wird fällig, wenn du stationär im Spital bist. Er wird nicht an die Franchise oder den Selbstbehalt angerechnet. Kinder bis 18 Jahre und junge Erwachsene bis 25 Jahre in Ausbildung zahlen ihn nicht. Für deine konkrete Rechnung schau bitte auf die Leistungsabrechnung deiner CSS oder kontaktiere den Kundendienst mit deiner Versichertennummer.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.84,
+   "t": "2026-12-04T19:16:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und meine Tochter studiert, zählt das auch wenn sie schon 23 ist?",
+   "stt": "äh und meine Tochter studiert zählt das auch wenn sie schon 23 ist",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, für den Spitalbeitrag gilt die Altersgrenze bis 25 Jahre explizit nur für junge Erwachsene in Ausbildung. Wenn deine Tochter 23 Jahre alt ist, aber nicht mehr in Ausbildung steht, gilt die Regelung für Erwachsene. Erwachsene zahlen den Spitalbeitrag von CHF 15 pro Tag. Kinder bis 18 Jahre sind generell befreit. Für deine Tochter also: Wenn sie 23 ist und nicht mehr in Ausbildung, muss sie den Beitrag bezahlen. Für Details zu deiner konkreten Rechnung wende dich bitte an die CSS mit deiner Versichertennummer.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.83,
+   "t": "2026-12-04T19:17:04+00:00",
+   "heard_text": "Nein, für den Spitalbeitrag gilt die Altersgrenze bis 25 Jahre explizit nur",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, sie studiert doch! Hören Sie mir zu?",
+   "stt": "nein äh sie studiert doch hören sie mir zu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:12+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Selbst wenn sie studiert, gilt für den Spitalbeitrag die klare gesetzliche Grenze: Er entfällt erst ab dem vollendeten 19. Lebensjahr. Ab 25 Jahren muss sie den Beitrag von CHF 15 pro Tag bezahlen. Das hängt nicht vom Studium ab. Für Details zu ihrer Rechnung empfehle ich die Leistungsabrechnung der CSS zu prüfen oder den Kundendienst unter der Nummer auf der Police zu kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.66,
+   "t": "2026-12-04T19:17:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber Sie sagten doch Ausbildung! Äh, 23 und sie studiert, muss sie zahlen oder nicht?",
+   "stt": "aber sie sagten doch Ausbildung äh 23 und sie studiert muss sie zahlen oder nicht",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Der Gesetzestext ist eindeutig: Der Spitalbeitrag entfällt nur bis zum vollendeten 25. Lebensjahr, wenn eine Ausbildung absolviert wird. Mit 23 Jahren gilt die Ausnahmeregelung noch, sie muss den Beitrag von CHF 15 pro Tag also nicht bezahlen. Ab 25 Jahren fällt diese Befreiung weg. Für die konkrete Abrechnung ihrer Tochter verweise ich auf die Leistungsabrechnung der CSS oder den persönlichen Kundendienst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.73,
+   "t": "2026-12-04T19:17:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Endlich. Äh, gilt der Beitrag auch bei einem ambulanten Termin?",
+   "stt": "endlich äh gilt der Beitrag auch bei einem ambulanten Termin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, der Spitalbeitrag von CHF 15 pro Tag gilt ausschliesslich für stationäre Aufenthalte im Spital. Bei ambulanten Behandlungen, Arztbesuchen oder Therapien fällt dieser Beitrag nicht an. Er wird nur fällig, wenn du tatsächlich im Spital übernachtet hast. Für die Kostenbeteiligung bei ambulanten Leistungen gelten Franchise und Selbstbehalt gemäss deiner Police. Bei Fragen zur konkreten Rechnung deiner Tochter empfehle ich die Leistungsabrechnung der CSS zu prüfen oder den Kundendienst zu kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.8,
+   "t": "2026-12-04T19:17:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, das war schwierig. Ich frage für ihre Rechnung direkt nach. Tschüss.",
+   "stt": "gut äh das war schwierig ich frage für ihre Rechnung direkt nach tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich verstehe. Für Ihre persönliche Leistungsabrechnung habe ich keinen Zugriff auf Ihre Daten. Bitte nutzen Sie das Kundenportal myCSS oder kontaktieren Sie den Kundendienst der CSS unter der Nummer auf Ihrer Police. Ich bin hier nur für allgemeine Fragen da. Tschüss und gute Besserung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.13,
+   "t": "2026-12-04T19:18:10+00:00"
+  }
+ ]
+}

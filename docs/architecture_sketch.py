@@ -55,8 +55,8 @@ box(C, 72, BW, 44, "Caller speaks", "", [])
 text(C + 12, 108, "Swiss German, one of 8 dialects", 12.5, 400, SUB)
 
 # row B
-box(L, 160, BW, 88, "Dialect", "Samuel", ["profile canton + UI chip, set per call", "audio classifier later (between turns)",
-                                          "Apertus on audio: 0/30, not usable"], dashed=True)
+box(L, 160, BW, 88, "Dialect", "Samuel", ["profile canton or setting, kept per call", "opt-in voice classifier suggests BE/VS/SG",
+                                          "caller confirms · 21-32 ms GPU per turn"], dashed=True)
 box(C, 160, BW, 88, "STT", "Sy101", ["Swiss German Whisper → Standard German", "browser VAD ends the turn",
                                      "1.2 s GPU today · ~0.3-0.9 s target"])
 # row C
@@ -112,7 +112,7 @@ text(L - 20, 724, "dialect code", 11.5, 600, ACCENT)
 text(L - 20, 830, "dialect code (voice)", 11.5, 600, ACCENT)
 
 text(40, 990, "The caller hears only dialect: the Standard German TTS on the whiteboard was dropped. "
-     "Dashed box = in progress.", 12, 400, SUB)
+     "Dashed box = optional or in progress.", 12, 400, SUB)
 
 defs = (f'<defs>'
         f'<marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'

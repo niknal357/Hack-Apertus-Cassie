@@ -1,0 +1,286 @@
+{
+ "conv_id": "P088-c22",
+ "persona_id": "P088",
+ "scenario": "Krankenkassenprämien bei Wechsel von Selbstständigkeit zur Anstellung und Unfallabdeckung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:01:43+00:00",
+ "ended": "2026-12-04T23:03:48+00:00",
+ "labels": {
+  "szenario": "Restaurantbesitzerin fragt nach Ausschluss der Unfalldeckung bei zusätzlicher Anstellung und UVG-Nachdeckung.",
+  "edge_cases": [
+   "stt_fehler",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "hintergrundlärm",
+   "wiederholung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Wiederholt falsch, Unfalldeckung könne nicht aus der Grundversicherung ausgeschlossen werden; verneint UVG-Nachdeckung und behauptet Grundversicherung ende mit dem Arbeitsverhältnis."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:01:43+00:00",
+   "heard_text": "Grüezi. Ich bin Cassie, ein",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich arbeite neu neben dem Restaurant zwanzig Stunden angestellt. Unfall aus der Grundversicherung raus?",
+   "stt": "ähm ich arbeite neu neben dem restaurant zehn stunden angestellt unfall aus der grund sicherung raus",
+   "pause_before_s": 0.0,
+   "noise": "Küchenlärm",
+   "t": "2026-12-04T23:01:48+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung (obligatorische Krankenpflegeversicherung) deckt Unfälle nur eingeschränkt ab. Für Unfälle am Arbeitsplatz ist in der Regel die Unfallversicherung (Suva oder andere UVG-Versicherer) zuständig. Ich habe keinen Zugriff auf deine Versicherungspolice, aber generell gilt: Wenn du durch deinen Arbeitgeber obligatorisch unfallversichert bist, übernimmt diese die Kosten. Für Fragen zu deiner konkreten Situation wende dich bitte an deine Arbeitgeberin, die Suva oder deine Krankenversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.46,
+   "t": "2026-12-04T23:01:53+00:00",
+   "heard_text": "Grüezi. Die Grundversicherung (obligatorische Krankenpflegeversicherung) deckt Unfälle",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zwanzig Stunden, nicht zehn. Auch Freizeitunfälle über Arbeitgeber?",
+   "stt": "ähm zwanzig stunden nicht zehn auch freizeit unfälle über arbeits geber",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:01:57+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung deckt Unfälle in der Freizeit und auf dem Arbeitsweg. Für Unfälle während der Arbeit ist der Arbeitgeber über die obligatorische Unfallversicherung (Suva oder Privatversicherer) zuständig. Deine Krankenversicherung greift dann nur für nicht versicherte Leistungen oder bei Krankheiten. Möchtest du wissen, wie die Kostenbeteiligung bei einer Behandlung aussieht, falls du doch Leistungen der Grundversicherung brauchst?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.93,
+   "t": "2026-12-04T23:02:01+00:00",
+   "heard_text": "Grüezi. Die Grundversicherung deckt Unfälle in",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, ab acht Stunden pro Woche sind doch Nichtberufsunfälle gedeckt?",
+   "stt": "nein ähm ab acht stunden pro woche sind doch nicht berufsunfälle entdeckt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:02:05+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein häufiges Missverständnis. Die obligatorische Grundversicherung deckt Unfälle auch bei weniger als acht Stunden pro Woche. Ob ein Unfall als Berufsunfall gilt, entscheidet die Unfallversicherung (Suva oder private UVG-Versicherer), nicht die Krankenversicherung. Die Krankenversicherung übernimmt medizinische Leistungen nach Franchise und Selbstbehalt – unabhängig von der Stundenzahl. Für Details zu deiner Versicherungsdeckung wende dich am besten direkt an deine CSS-Agentur oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.2,
+   "t": "2026-12-04T23:02:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nicht meine Frage. Ich bin über acht Stunden angestellt, kann ich Unfall ausschliessen?",
+   "stt": "ähm nicht meine frage ich bin über acht stunden angestellt kann ich unfall ausschliessen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:02:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das geht nicht. Wenn du über acht Stunden pro Woche bei einem Arbeitgeber arbeitest, bist du obligatorisch bei der Unfallversicherung (UVG) versichert. Diese deckt Unfälle am Arbeitsplatz und auf dem Arbeitsweg. Die Grundversicherung der Krankenkasse deckt andere Unfälle in der Freizeit oder bei weniger als acht Stunden pro Woche. Du kannst die Unfallversicherung nicht ausschliessen, wenn du die Voraussetzungen dafür erfüllst. Für deine konkrete Situation und deine Police wende dich bitte an deine CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.91,
+   "t": "2026-12-04T23:02:18+00:00",
+   "heard_text": "Grüezi. Nein, das geht nicht. Wenn du",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aus der Krankenkasse ausschliessen, nicht aus dem UVG! Ähm, geht das?",
+   "stt": "aus der kranken kasse ausschliessen nicht aus dem ufg ähm geht das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:02:23+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das geht nicht. Die obligatorische Krankenpflegeversicherung (KVG) ist in der Schweiz für alle obligatorisch. Du kannst dich nicht aus der Grundversicherung ausschliessen. Die Unfallversicherung (UVG) ist für Arbeitgeber bei Unfällen am Arbeitsplatz zuständig, aber die medizinische Behandlung wird nach KVG abgerechnet. Für Fragen zu deiner Versicherungsdeckung wende dich bitte direkt an deine CSS-Agentur oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.24,
+   "t": "2026-12-04T23:02:26+00:00",
+   "heard_text": "Grüezi. Nein, das geht nicht. Die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Kürzer! Nur die Unfallbaustein-Deckung bei CSS, kann die weg?",
+   "stt": "kürzer nur die unfall baustein deckung bei ces es kann die weg",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:02:30+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist möglich. Bei der CSS kannst du die zusätzliche Unfallversicherung (Unfallzusatzversicherung) kündigen oder wechseln. Sie ist ein freiwilliger Baustein. Eine Kündigung ist meist per Ende eines Versicherungsjahres möglich (je nach Police). Prüfe deine Vertragsbedingungen oder kontaktiere die CSS-Kundenberatung, um die Fristen und den genauen Ablauf zu erfahren. Ich habe keinen Zugriff auf deine persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.98,
+   "t": "2026-12-04T23:02:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nein, nicht Zusatz. Unfall in der Grundversicherung sistieren, ich bin doppelt versichert.",
+   "stt": "ähm nein nicht zusatz unfall in der grund sicherung assistieren ich bin doppelt versichert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:02:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die obligatorische Grundversicherung nach KVG deckt Unfälle unabhängig von der Stundenzahl – auch bei Teilzeit unter acht Stunden pro Woche. Es ist also nicht möglich, sich aus der Grundversicherung für Unfälle auszuschliessen. Falls du eine zusätzliche private Unfallversicherung hast, kannst du diese kündigen. Für die Grundversicherung bleibt die Unfalldeckung bestehen. Möchtest du wissen, wie die Kostenbeteiligung bei einer Behandlung nach KVG funktioniert (Franchise, Selbstbehalt)?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.83,
+   "t": "2026-12-04T23:02:42+00:00",
+   "heard_text": "Grüezi. Die obligatorische Grundversicherung nach KVG deckt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, die Personalstelle sagt, ich kann die Unfalldeckung bei CSS ausschliessen. Wer hat recht?",
+   "stt": "ähm die personal stelle sagt ich kann die unfall deckung bei ces es ausschliessen wer hat recht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:02:47+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die obligatorische Grundversicherung nach KVG deckt Unfälle unabhängig von der Stundenzahl. Eine zusätzliche Unfallversicherung ist ein freiwilliger Baustein, den du kündigen kannst – aber nicht den obligatorischen Teil der Grundversicherung ausschliessen. Wenn deine Personalstelle sagt, du könntest die Unfalldeckung ausschliessen, bezieht sie sich vermutlich auf eine freiwillige Zusatzversicherung. Wer recht hat, hängt davon ab: Die CSS ist für die obligatorische Grundversicherung zuständig und muss Unfälle nach KVG übernehmen. Für freiwillige Zusatzbausteine gilt das, was in deiner Police steht. Prüfe deine Police oder kontaktiere die CSS-Kundenberatung für deine persönliche Situation.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.51,
+   "t": "2026-12-04T23:02:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Sie hören nicht zu. Brauche ich eine Bestätigung vom Arbeitgeber für CSS?",
+   "stt": "ähm sie hören nicht zu brauche ich eine bestätigung vom arbeits geber für ces es",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:02:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, für die obligatorische Grundversicherung brauchst du keine Bestätigung vom Arbeitgeber. Die Krankenversicherungspflicht und die Unfalldeckung nach KVG gelten für jede Person mit Wohnsitz in der Schweiz, unabhängig vom Arbeitgeber. Falls es um eine freiwillige Zusatzversicherung geht, prüfe deine Police oder kontaktiere die CSS-Kundenberatung. Ich habe keinen Zugriff auf deine persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.73,
+   "t": "2026-12-04T23:03:01+00:00",
+   "heard_text": "Grüezi. Nein, für die obligatorische Grundversicherung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn die Anstellung aufhört, wie lange läuft die Unfallversicherung nach?",
+   "stt": "ähm wenn die anstellung aufhört wie lange läuft die unfall sicherung nach",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:03:06+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die obligatorische Grundversicherung nach KVG endet mit dem letzten Arbeitstag und der letzten Lohnzahlung. Der Unfallschutz aus der Grundversicherung bleibt bis zum Ende des Kalenderjahres bestehen, in dem das Arbeitsverhältnis endet. Danach bist du nur noch über die Grundversicherung versichert, ohne zusätzliche Unfallbausteine. Für eine private Unfallversicherung musst du diese selbst abschliessen oder kündigen. Details findest du in deiner Police oder bei der CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.72,
+   "t": "2026-12-04T23:03:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was? Ähm, Grundversicherung endet doch nicht mit Job. Ich meine UVG-Nachdeckung.",
+   "stt": "was ähm grund sicherung endet doch nicht mit job ich meine ufg nach deckung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:03:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie haben recht. Die Unfallversicherung nach UVG endet in der Regel mit dem letzten Arbeitstag. Die obligatorische Grundversicherung nach KVG läuft weiter, bis du eine neue Versicherung abgeschlossen hast. Wenn du früher aus dem UVG ausgeschieden bist, bist du für Unfälle in der Freizeit nur noch über die Grundversicherung nach KVG versichert, sofern du keine private Unfallversicherung abgeschlossen hast. Prüfe deine UVG-Police und deine KVG-Police oder kontaktiere die CSS-Kundenberatung für deine persönliche Situation.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.83,
+   "t": "2026-12-04T23:03:15+00:00",
+   "heard_text": "Grüezi. Sie haben recht. Die Unfallversicherung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, keine Nachdeckung? Ich dachte einunddreissig Tage nach letztem Lohnanspruch.",
+   "stt": "ähm keine nach deckung ich dachte einunddreissig tage nach letztem lohn anspruch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:03:20+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das ist nicht korrekt. Die Unfallversicherung (UVG) endet mit dem letzten Tag des Arbeitsverhältnisses und der letzten Lohnzahlung. Ein Anspruch auf Nachdeckung von beispielsweise 31 Tagen existiert nicht. Sobald du nicht mehr versichert bist, endet der Schutz. Für eine private Unfallversicherung musst du diese selbst abschliessen. Prüfe deine Police oder kontaktiere die CSS für deine persönliche Situation.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.73,
+   "t": "2026-12-04T23:03:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das ist völlig anders als meine Unterlagen. Was ist eine Abredeversicherung?",
+   "stt": "ähm das ist völlig anders als meine unterlagen was ist eine ab rede versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:03:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Abredeversicherung ist eine private Versicherung, die du selbst abschliessen kannst, wenn du aus der obligatorischen Unfallversicherung ausscheidest – zum Beispiel nach dem Ende eines Arbeitsverhältnisses. Sie deckt Unfälle und Berufskrankheiten ab und muss innert 30 Tagen nach dem Ausscheiden aus der obligatorischen Versicherung abgeschlossen werden. Die Kosten trägst du selbst. Die obligatorische Grundversicherung (KVG) endet mit dem letzten Arbeitstag, aber eine private Abredeversicherung kann den Schutz fortsetzen. Für die Details deiner Situation wende dich direkt an deine Versicherung oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.07,
+   "t": "2026-12-04T23:03:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Schon wieder Grundversicherung endet? Ähm, ich rufe die Unfallversicherung selber an, Schluss jetzt.",
+   "stt": "schon wieder grund sicherung endet ähm ich rufe die unfall versicherung selber an schluss jetzt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:03:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein wichtiger Punkt. Die obligatorische Grundversicherung nach KVG endet nicht automatisch nach einem Jobwechsel. Sie bleibt bestehen, solange du in der Schweiz wohnst und die Prämien bezahlst. Die Unfallversicherung (UVG) ist nur für Unfälle am Arbeitsplatz oder auf dem Arbeitsweg zuständig. Für Unfälle in der Freizeit deckt dich die Grundversicherung ab. Wenn du dich unsicher fühlst, kontaktiere deine CSS-Agentur oder nutze myCSS für deine persönlichen Vertragsdetails. Ich habe keinen Zugriff auf deine Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.76,
+   "t": "2026-12-04T23:03:39+00:00"
+  }
+ ]
+}

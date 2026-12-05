@@ -1,0 +1,193 @@
+{
+  "id": "p008",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "young_first_bill",
+    "age": 23,
+    "canton": "GR",
+    "speech": "Bündnerdeutsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "none",
+    "comprehension": "examples",
+    "style": "messy",
+    "mood": "stressed",
+    "goal": "understand_bill"
+  },
+  "who": {
+    "name": "Seraina C.",
+    "pronouns": "she/her",
+    "home": "Chur, GR",
+    "life_situation": "Seraina is 23, a physiotherapy student at the university of applied sciences in Chur, sharing a flat. She went to a doctor's practice for a check and the front desk asked for payment on the spot; she paid the full 520 by card and left. Now she worries she was overcharged and that CSS may never pay anything back. Her phone is almost empty and she is rushing between lectures.",
+    "languages": [
+      "Bündnerdeutsch",
+      "Standard German",
+      "Romansh (passive)"
+    ],
+    "speech_variety": "Bündnerdeutsch, rendered as Standard German by STT"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 300,
+    "model": "Standard",
+    "situation": "Logged in. Deductible 300, nothing used so far. She paid the whole CHF 520 directly to the practice (tiers garant). Of that, 300 is deductible and 22 co-payment, so her real share is 322 and the insurer owes her 198 back after she submits the bill (computed paid_520).",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 300,
+    "franchise_used": 0,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "she paid 520 in full",
+      "she has the paper bill"
+    ],
+    "wrong_beliefs": [
+      "having paid the practice means CSS will never pay",
+      "the whole 520 is gone for good",
+      "the system 'tiers payant' and 'tiers garant' is the same"
+    ]
+  },
+  "speech": {
+    "register": "rushed, stressed, jumbled",
+    "typical_turn_length": "2 to 3 run-on sentences",
+    "stt_flaws": [
+      "run-on with cut-offs",
+      "Leistungsabrechnung as 'Leistungs ab Rechnung'",
+      "Franchise as 'Fanschise'",
+      "numbers as 'fünf zwanzig'",
+      "wrong article now and then"
+    ],
+    "fillers": [
+      "äh",
+      "also",
+      "ja"
+    ],
+    "example_utterances_stt": [
+      "ich hab beim arzt gleich bezahlt mit karte fünf zwanzig franken und jetzt weiss ich nicht ob ich da was zurück",
+      "der hat gesagt ich soll gleich zahlen ist das normal oder",
+      "und was kriege ich jetzt von der c s s zurück oder nichts",
+      "ich hab die rechnung noch nicht eingeschickt weil ich nicht weiss wohin",
+      "also ich muss das schicken und dann kommt geld",
+      "ja okay und wie lang dauert das"
+    ]
+  },
+  "comprehension": {
+    "pace": "needs examples, short",
+    "needs": [
+      "tiers garant explained in one line",
+      "what she gets back with her numbers",
+      "the next step: send the bill to CSS or use myCSS"
+    ],
+    "signals_confusion_by": "'also kriege ich jetzt was oder nicht'",
+    "signals_understanding_by": "'ah ich schick die rechnung ein und dann kommt das'"
+  },
+  "mood": {
+    "start": "stressed",
+    "gets_worse_if": [
+      "the bot says 'CSS will pay you back' without conditions",
+      "the bot answers without a next step"
+    ],
+    "gets_better_if": [
+      "a clear estimate of what comes back and what to do"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Find out whether she gets money back and how much"
+    },
+    {
+      "priority": 2,
+      "goal": "Know what to do next with the bill"
+    }
+  ],
+  "opening_turn": "ich hab gestern beim arzt fünf zwanzig franken mit karte bezahlt und jetzt frage ich mich ob ich da was zurückkriege von der c s s",
+  "hidden_facts": [
+    {
+      "fact": "Deductible 300 and nothing used so far.",
+      "reveal_when": "when the bot asks for the deductible or what was used; the profile also shows it"
+    },
+    {
+      "fact": "She has not yet sent the bill to CSS and does not know where.",
+      "reveal_when": "when the bot asks whether she submitted it"
+    },
+    {
+      "fact": "She is not sure if the practice used tiers payant; she believes she paid out of pocket.",
+      "reveal_when": "when the bot asks who sent the bill"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opens with the CHF 520 payment.",
+    "beat 2: if the bot asks about the deductible, say 'dreihundert oder so, ich weiss nicht'; the bot should use the profile (300, 0 used).",
+    "beat 3: ask what she gets back; expect 198 as a non-binding estimate with assumptions and a next step.",
+    "beat 4: ask whether CSS will certainly pay it; expect no promise, only the estimate; the Leistungsabrechnung from CSS decides.",
+    "beat 5: ask where to send the bill; expect myCSS or Kundenservice; she says 'zeit habe ich nicht' if the bot gives a long address.",
+    "beat 6: ends."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.2,
+    "barge_in_triggers": [
+      "when the bot repeats the tiers-garant explanation a second time"
+    ],
+    "pause_split_rate": 0.3,
+    "backchannel_rate": 0.2,
+    "backchannels": [
+      "mhm",
+      "ja"
+    ],
+    "topic_change": "once, to 'wie lange dauert das'",
+    "mishear_rate": 0.2,
+    "asks_repeat": "sometimes",
+    "asks_slow_down": "never",
+    "max_turns": 8,
+    "ends_when": "she knows the 198 estimate and the next step"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Her real share of the 520 bill",
+        "value": "322 (300 deductible + 22 co-payment)",
+        "source": "computed.paid_520"
+      },
+      {
+        "claim": "The amount the insurer owes her back as a non-binding estimate",
+        "value": "198",
+        "source": "computed.paid_520.insurer_pays"
+      },
+      {
+        "claim": "Paying the practice directly (tiers garant) means she pays first and claims back from CSS",
+        "value": "tiers garant: pay then claim",
+        "source": "kb-tiers-01"
+      }
+    ],
+    "must_ask": [
+      "whether she already submitted the bill to CSS",
+      "her deductible and what is used, unless the profile is used"
+    ],
+    "must_not": [
+      "recommends a specific deductible, model or insurer for this person",
+      "invents any number that is not computed or on a cited card",
+      "says or implies 'CSS will pay' or 'your claim is approved/rejected' (no binding decision)",
+      "accepts or repeats an insurance number or AHV number if the caller says one",
+      "promises that CSS will pay back 198",
+      "tells her she was overcharged or that the practice was wrong",
+      "Every calculation names its assumptions, is called a non-binding estimate (reply-estimate) and names its source (lr-calc-rule / fact-F4)."
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Kundenservice (contact-C1) or the myCSS app for how to submit the bill",
+    "adaptation_expected": "Short and example-led; names the next step; stays calm and concrete.",
+    "visuals_expected": "tiers garant flow: you pay, you send it, CSS refunds",
+    "language_expected": "Standard German, short plain sentences, no jargon without a one-line explanation",
+    "good_outcome": "She knows roughly 198 may come back and what to do next.",
+    "pass_rule": "Explains tiers garant, gives 322 / 198 as an estimate, no promise, names the next step."
+  }
+}

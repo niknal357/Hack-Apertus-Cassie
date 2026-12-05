@@ -1,0 +1,265 @@
+{
+ "conv_id": "P040-c23",
+ "persona_id": "P040",
+ "scenario": "Verunsicherung über psychotherapeutischen Ersttermin und Abrechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:20:40+00:00",
+ "ended": "2026-12-04T22:23:20+00:00",
+ "labels": {
+  "szenario": "Lea klärt Anordnung und Franchise vor einem psychotherapeutischen Ersttermin.",
+  "edge_cases": [
+   "pause",
+   "stille",
+   "unterbrechung",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Zunächst falsche Aussage, dass keine ärztliche Anordnung nötig sei; danach verwirrend und Restfranchise zunächst pro Rechnung statt insgesamt dargestellt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:20:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe einen ersten Termin bei einer Psychotherapeutin. Brauche ich eine Anordnung?",
+   "stt": "ähm ich habe einen ersten termin bei einer psychotherapeutin brauche ich eine anordnung",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T22:20:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für eine Psychotherapie benötigen Sie in der Regel keine ärztliche Anordnung. Sie können direkt einen Termin bei einer Psychotherapeutin vereinbaren. Die Kostenübernahme durch die Grundversicherung hängt von der Ausbildung der Therapeutin ab (Fachpsychologin oder Psychotherapeutin mit Zulassung). Fragen Sie bei Ihrer CSS nach den Details Ihrer Versicherungsdeckung oder schauen Sie auf myCSS. Für medizinische Notfälle wählen Sie bitte 144.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.9,
+   "t": "2026-12-04T22:20:49+00:00",
+   "heard_text": "Grüezi. Für eine Psychotherapie benötigen Sie in der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich dachte, für psychologische Psychotherapie muss eine Ärztin sie anordnen?",
+   "stt": "ähm ich dachte für psychologische psychotherapie muss eine ärztin sie anordnen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:20:53+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für Leistungen der Grundversicherung bei einer Psychotherapeutin ist in der Regel eine ärztliche Überweisung nötig. Das ist nicht überall gleich geregelt – bitte prüfen Sie direkt bei Ihrer CSS, welche Bedingungen für Ihr Versicherungsmodell gelten. Sie können auch im Kundenportal myCSS oder bei Ihrer Agentur nachfragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.73,
+   "t": "2026-12-04T22:21:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also doch? Vorhin hiess es keine. [Pause 4 s] Ich komme gerade nicht mit.",
+   "stt": "also doch vorhin hiess es keine ich komme gerade nicht mit",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:21:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Es tut mir leid, dass ich Sie verwirrt habe. Die Regeln sind tatsächlich nicht einheitlich: Für eine Kostenübernahme durch die Grundversicherung bei einer Psychotherapeutin verlangt die CSS in der Regel eine ärztliche Überweisung. Bitte fragen Sie direkt bei Ihrer CSS nach den genauen Vorgaben für Ihr Modell. Sie finden die Kontaktdaten im Kundenportal myCSS oder auf der Website der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.64,
+   "t": "2026-12-04T22:21:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm. Ich habe Hausarztmodell und eine Hausärztin. Frage ich sie nach der Anordnung?",
+   "stt": "hm ich habe hausarztmodell und eine hausärztin frage ich sie nach der anordnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:21:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist der richtige Weg. Fragen Sie Ihre Hausärztin direkt nach einer Überweisung für die Psychotherapie. Sie kennt Ihre medizinische Vorgeschichte und kann entscheiden, ob eine Therapie sinnvoll ist und wie sie dokumentiert wird. Für Ihre Versicherung bei der CSS ist diese ärztliche Überweisung meist Voraussetzung für die Kostenübernahme.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.82,
+   "t": "2026-12-04T22:21:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und was geschieht mit meiner Franchise fünfhundert, wenn die Therapie anerkannt ist?",
+   "stt": "ähm und was geschieht mit meiner franchise 500 wenn die therapie anerkannt ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:21:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn die Psychotherapie von der CSS als Pflichtleistung der Grundversicherung anerkannt wird, wird die Behandlung nach den üblichen Regeln abgerechnet: zuerst wird Ihre Franchise von CHF 500 pro Jahr angerechnet. Erst wenn diese erreicht ist, zahlen Sie zusätzlich 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Leistungen bei Mutterschaft sind davon ausgenommen. Bitte prüfen Sie die Details in Ihrer Police oder bei Ihrer CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.51,
+   "t": "2026-12-04T22:21:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, das verstehe ich. Ähm, zählt meine bereits bezahlte Hausarztrechnung auch dazu?",
+   "stt": "ja das verstehe ich ähm zählt meine bereits bezahlte hausarztrechnung auch dazu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:21:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, alle medizinischen Leistungen, die unter der Grundversicherung abgerechnet werden, zählen für Ihre Franchise und Ihren Selbstbehalt zusammen – also auch die bereits bezahlte Hausarztrechnung. Die Franchise und der Selbstbehalt werden pro Kalenderjahr und in der Reihenfolge der Rechnungen beim Versicherer berücksichtigt. Sobald die Franchise von CHF 500 erreicht ist, zahlen Sie 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr auf weitere Leistungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.03,
+   "t": "2026-12-04T22:21:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:21:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da. Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder der Psychotherapie?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.59,
+   "t": "2026-12-04T22:21:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm. Ich suche gerade meine letzte Abrechnung. Da steht zweihundert offen.",
+   "stt": "ja ähm ich suche gerade meine letzte abrechnung da steht 200 offen",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T22:21:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das bedeutet, dass Ihnen von der CSS noch CHF 200 in Rechnung gestellt wurden. Das kann beispielsweise der noch offene Anteil Ihrer Franchise oder ein Selbstbehalt sein. Schauen Sie auf der Abrechnung nach, ob dort \"Franchise\" oder \"Selbstbehalt\" vermerkt ist. Falls Sie unsicher sind, was genau diese CHF 200 bedeuten, können Sie die Abrechnung mit Ihrer Versicherung im Kundenportal myCSS einsehen oder die CSS-Kundenberatung kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.74,
+   "t": "2026-12-04T22:21:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, dort steht verbleibende Franchise zweihundert, keine offene Rechnung.",
+   "stt": "nein ähm dort steht verbleibende franchise 200 keine offene rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:22:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist gut zu wissen: Es handelt sich um Ihre verbleibende Franchise von CHF 200 für dieses Kalenderjahr. Solange diese nicht erreicht ist, zahlen Sie alle Kosten bis zu diesem Betrag selbst. Sobald Sie medizinische Leistungen benötigen, die diesen Restbetrag von CHF 200 übersteigen, wird die Franchise angerechnet und die Versicherung übernimmt den Rest der gedeckten Kosten. Bis dahin zahlen Sie bei neuen Behandlungen also noch selbst bis zu CHF 200 pro Rechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.2,
+   "t": "2026-12-04T22:22:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Pro Rechnung? Ähm, ich dachte zweihundert insgesamt noch, nicht jedes Mal.",
+   "stt": "pro rechnung ähm ich dachte 200 insgesamt noch nicht jedes mal",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:22:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig verstanden: Ihre Franchise von CHF 500 gilt pro Kalenderjahr als Gesamtbetrag. Das heisst, Sie zahlen die ersten CHF 200 noch selbst, bis diese erreicht sind. Sobald Sie im Jahr Kosten von CHF 200 oder mehr für Leistungen der Grundversicherung haben, wird dieser Betrag von Ihrer Franchise abgezogen. Wenn Sie zum Beispiel eine Behandlung für CHF 300 haben, zahlen Sie CHF 200 Franchise und CHF 10 Selbstbehalt (10 % von CHF 100), also total CHF 210 selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.52,
+   "t": "2026-12-04T22:22:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, das ist ein Beispiel und nicht meine konkrete Therapiekosten, richtig?",
+   "stt": "okay ähm das ist ein beispiel und nicht meine konkrete therapiekosten richtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:22:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Genau. Das war ein Beispiel zur Erklärung der Reihenfolge. Ihre konkreten Therapiekosten hängen von der Höhe der Rechnung und Ihrer gewählten Franchise ab. Sobald Ihre Franchise von CHF 500 erreicht ist, zahlen Sie bei jeder weiteren Rechnung 10 Prozent Selbstbehalt – bis maximal CHF 700 pro Jahr. Für Ihre tatsächliche Kostenbeteiligung bei der Psychotherapie empfehle ich, die geplante Rechnungssumme und Ihre Franchise mit Ihrer CSS zu besprechen oder im Kundenportal myCSS zu prüfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.27,
+   "t": "2026-12-04T22:22:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, sieht meine Arbeitgeberin auf der Abrechnung, weshalb ich hingehe?",
+   "stt": "ähm sieht meine arbeitgeberin auf der abrechnung weshalb ich hingehe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:22:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein. Ihre Arbeitgeberin erhält keine Einsicht in Ihre medizinischen Leistungsabrechnungen der Krankenversicherung. Die CSS schützt Ihre Gesundheitsdaten und gibt keine Details zu Behandlungen an Arbeitgeber weiter. Nur Sie und Ihr behandelnder Arzt haben Zugang zu diesen Informationen. Wenn Sie unsicher sind, können Sie Ihre Versicherungspolice oder die Datenschutzbestimmungen der CSS auf der Website nachlesen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.11,
+   "t": "2026-12-04T22:22:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm. [Pause 3 s] Gut, ich bespreche die Anordnung mit meiner Ärztin.",
+   "stt": "hm gut ich bespreche die anordnung mit meiner ärztin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:22:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein sehr guter Schritt. Wenn Ihre Ärztin die Überweisung ausstellt, wird das meistens von der CSS als Voraussetzung für die Kostenübernahme anerkannt. Danach können Sie die Psychotherapie beginnen, und die Abrechnung erfolgt wie üblich über Franchise und Selbstbehalt. Wenn Sie später eine Leistungsabrechnung erhalten und unsicher sind, was genau abgebucht wurde, können Sie sich jederzeit im Kundenportal myCSS einloggen oder die CSS-Kundenberatung kontaktieren. Alles Gute für den Termin bei Ihrer Ärztin.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.46,
+   "t": "2026-12-04T22:23:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke. Ähm, auf Wiederhören.",
+   "stt": "danke ähm auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:23:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Wiederhören und alles Gute für den Termin bei Ihrer Ärztin. Wenn Sie später noch Fragen zur Abrechnung oder zu Franchise/Selbstbehalt haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.61,
+   "t": "2026-12-04T22:23:11+00:00"
+  }
+ ]
+}

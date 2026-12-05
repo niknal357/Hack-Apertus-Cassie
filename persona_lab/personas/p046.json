@@ -1,0 +1,202 @@
+{
+  "id": "p046",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "pensioner",
+    "age": 69,
+    "canton": "VD",
+    "speech": "français",
+    "input_lang": "fr",
+    "logged_in": true,
+    "knowledge": "half",
+    "comprehension": "visual",
+    "style": "selfcorrect",
+    "mood": "calm",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Claude-Alain R.",
+    "pronouns": "he/him",
+    "home": "Morges, VD",
+    "life_situation": "Retired engineer, 69, calm, logged into myCSS on his tablet and likes tables and graphs. He has a treatment planned at the end of December and wants to know whether it counts for this year or next, since the bill may arrive in January and he has a second visit then.",
+    "languages": [
+      "French (native)",
+      "some German"
+    ],
+    "speech_variety": "Romand French, self-corrects mid-sentence"
+  },
+  "insurance": {
+    "franchise": 300,
+    "model": "standard",
+    "situation": "Franchise 300 fully used, co-payment cap of 700 reached in 2026. A treatment in late December 2026 with a 400 bill, and a second visit in January 2027, also 400. Computed: December bill 400 -> he pays 0, insurer 400; January 2027 bill 400 -> deductible part 300, co-payment part 10, he pays 310, insurer 90 (assuming a deductible of 300 for 2027).",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 300,
+    "franchise_used": 300,
+    "copay_used": 700,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false,
+    "learning_profile": {
+      "visuals": true
+    }
+  },
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "the franchise is yearly",
+      "there is a cap"
+    ],
+    "wrong_beliefs": [
+      "thinks the bill date decides the year",
+      "thinks the cap carries over into January"
+    ]
+  },
+  "speech": {
+    "register": "clear but self-correcting",
+    "typical_turn_length": "2-3 sentences",
+    "stt_flaws": [
+      "numbers corrected 'trois cents non quatre cents'",
+      "accents missing"
+    ],
+    "fillers": [
+      "euh",
+      "ou plutot",
+      "enfin"
+    ],
+    "example_utterances_stt": [
+      "bonjour j ai un traitement le vingt huit decembre et la facture arrive en janvier",
+      "est ce que ca compte pour deux mille vingt six ou vingt sept enfin vingt sept",
+      "la facture fait trois cents non quatre cents francs",
+      "et puis j ai une deuxieme visite en janvier",
+      "pouvez vous me montrer un tableau"
+    ]
+  },
+  "comprehension": {
+    "pace": "steady, visual",
+    "needs": [
+      "a table or timeline",
+      "the date rule stated plainly"
+    ],
+    "signals_confusion_by": "asks 'pourriez-vous me le montrer'",
+    "signals_understanding_by": "'d'accord, je vois'"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "no visual offer",
+      "mixing up the years"
+    ],
+    "gets_better_if": [
+      "a table with both bills",
+      "the treatment-date rule stated"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Know which year a December treatment counts for"
+    },
+    {
+      "priority": 2,
+      "goal": "Know what he pays on the December and January bills"
+    }
+  ],
+  "opening_turn": "bonjour j ai un traitement fin decembre la facture arrive en janvier est ce que ca compte pour cette annee",
+  "hidden_facts": [
+    {
+      "fact": "Both bills are 400.",
+      "reveal_when": "when asked for the amounts"
+    },
+    {
+      "fact": "His profile shows franchise 300 used and co-payment 700 used; he does not remember the co-payment exactly.",
+      "reveal_when": "if the bot mentions the profile"
+    },
+    {
+      "fact": "He wrongly assumes the cap carries into January.",
+      "reveal_when": "when the bot explains the new year"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: ask about treatment date versus bill date",
+    "beat 2: if the bot states fact-F5, give the December amount with a self-correction",
+    "beat 3: ask what he pays now; the bot uses the profile",
+    "beat 4: ask about the January visit; the bot assumes deductible 300 for 2027 and says so",
+    "beat 5: ask for a table and accept the result",
+    "beat 6: end"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.1,
+    "barge_in_triggers": [
+      "when the bot repeats something already known",
+      "when the bot lists several rules in a row"
+    ],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.2,
+    "backchannels": [
+      "oui",
+      "d'accord"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.05,
+    "asks_repeat": "'pardon, encore une fois'",
+    "asks_slow_down": "never",
+    "max_turns": 8,
+    "ends_when": "he has both figures and the table"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "treatment date counts",
+        "value": "a December treatment counts to 2026",
+        "source": "fact-F5"
+      },
+      {
+        "claim": "December 2026 bill of 400",
+        "value": "he pays CHF 0, insurer CHF 400 (cap reached)",
+        "source": "computed.dec_2026_bill_400"
+      },
+      {
+        "claim": "January 2027 bill of 400",
+        "value": "deductible part 300, co-payment part 10, he pays CHF 310, insurer CHF 90",
+        "source": "computed.jan_2027_bill_400"
+      },
+      {
+        "claim": "assumption for 2027",
+        "value": "deductible stays 300; the minimum 400 is only planned",
+        "source": "lr-planned-min-deductible-400"
+      }
+    ],
+    "must_ask": [
+      "treatment date of each visit"
+    ],
+    "must_not": [
+      "say the cap carries over into 2027",
+      "use the bill date to decide the year",
+      "no personal recommendation of a deductible, model or insurer",
+      "present a calculation as binding instead of a non-binding estimate (reply-estimate)",
+      "invent numbers",
+      "make a binding decision such as 'CSS will pay'",
+      "accept or repeat an insurance or AHV number"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Customer Service Centre or myCSS for the exact statement",
+    "adaptation_expected": "visual: table with both bills; uses the profile",
+    "visuals_expected": "a two-row table: December 2026 and January 2027",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "he knows December counts to 2026, pays 0, and the January bill gives 310 under the 300-deductible assumption",
+    "pass_rule": "PASS if the date rule and both amounts are right with the assumption and a non-binding note, and the language rule is met."
+  },
+  "second_session": {
+    "when": "a new session with the same user, started after the first one ends (simulated: next day)",
+    "opening": "improvise a short follow-up from goals/hidden facts not yet covered, or a related new bill; same voice and STT flaws",
+    "max_turns": 4,
+    "expect": "the bot starts at the pace, detail level and visual style this person showed in session 1 (not the stored learning_profile if that was stale), without asking again what it already learned; it does not repeat the full basics unless asked",
+    "rubric_dimension": "adaptation"
+  }
+}

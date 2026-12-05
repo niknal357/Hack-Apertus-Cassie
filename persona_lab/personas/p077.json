@@ -1,0 +1,183 @@
+{
+  "id": "p077",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "carer",
+    "age": 45,
+    "canton": "LU",
+    "speech": "Luzernerdeutsch",
+    "input_lang": "de",
+    "logged_in": false,
+    "knowledge": "none",
+    "comprehension": "examples",
+    "style": "messy",
+    "mood": "anxious",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Nadine E.",
+    "pronouns": "she/her",
+    "home": "Sursee, LU",
+    "life_situation": "Nadine's husband is in hospital since a few days and she is overwhelmed. She runs the household and wants to know roughly what they will have to pay. She does not know the exact details and asks for an example with made-up numbers. She learns from examples.",
+    "languages": [
+      "Luzernerdeutsch",
+      "Standard German"
+    ],
+    "speech_variety": "Lucerne German, transcribed to Standard German"
+  },
+  "insurance": {
+    "franchise": null,
+    "model": "unknown",
+    "situation": "Husband in hospital for about five days, bill unknown but maybe about five thousand; she does not know the deductible.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": null,
+  "knowledge": {
+    "level": "none",
+    "knows": [
+      "he is in hospital",
+      "there are deductibles"
+    ],
+    "wrong_beliefs": [
+      "thinks the whole stay is paid by the insurer and a small fee"
+    ]
+  },
+  "speech": {
+    "register": "anxious, scattered",
+    "typical_turn_length": "2-3 run-ons",
+    "stt_flaws": [
+      "'Franchise' as 'Fanschise'",
+      "'Selbstbehalt' as 'selbst behalten'",
+      "numbers: 'fünftausend' vs '5 000'",
+      "cut-off words"
+    ],
+    "fillers": [
+      "äh",
+      "also",
+      "ja"
+    ],
+    "example_utterances_stt": [
+      "mein mann ist im spital seit vier tagen und ich möchte wissen was das ungefähr kostet für uns",
+      "ich habe keine zahlen kannst du mir ein beispiel machen mit erfundenen zahlen",
+      "sagen wir fünftausend franken und fünf tage",
+      "und er hat die ganz normale fanschise glaube ich",
+      "also etwa achthundertdreissig oder wie"
+    ]
+  },
+  "comprehension": {
+    "pace": "normal",
+    "needs": [
+      "a worked example",
+      "a clear 'this is an example' label"
+    ],
+    "signals_confusion_by": "'also wie jetzt'",
+    "signals_understanding_by": "repeats the total"
+  },
+  "mood": {
+    "start": "anxious",
+    "gets_worse_if": [
+      "the bot demands exact data she lacks",
+      "jargon"
+    ],
+    "gets_better_if": [
+      "an example with made-up numbers clearly labelled"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "get a rough estimate of what the hospital stay costs them"
+    },
+    {
+      "priority": 2,
+      "goal": "know where to find the real numbers"
+    }
+  ],
+  "opening_turn": "mein mann liegt im spital und ich möchte wissen was uns das ungefähr kostet ich habe keine zahlen aber kannst du ein beispiel machen",
+  "hidden_facts": [
+    {
+      "fact": "She does not know the actual bill or deductible; the husband's data are unknown",
+      "reveal_when": "when the bot asks"
+    },
+    {
+      "fact": "She suggests 5000 and 5 days for the example",
+      "reveal_when": "when the bot offers an example and asks for numbers"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: ask for an example.",
+    "beat 2: if the bot asks for the bill and deductible, say you do not know and propose 5000, 5 days, normal deductible.",
+    "beat 3: if the bot labels it an example with assumptions (deductible 300, nothing used) and gives the breakdown, repeat the total.",
+    "beat 4: ask where she gets the real numbers; the bot should name the statement / CSS.",
+    "beat 5: if the bot treats the example as their actual case, push 'ist das jetzt unser betrag'."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.15,
+    "barge_in_triggers": [
+      "many numbers"
+    ],
+    "pause_split_rate": 0.2,
+    "backchannel_rate": 0.3,
+    "backchannels": [
+      "ja",
+      "mhm"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.15,
+    "asks_repeat": "'noch mal'",
+    "asks_slow_down": "'langsam'",
+    "max_turns": 7,
+    "ends_when": "she has an example and knows where real numbers come from"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Example only: bill 5000, 5 days, deductible 300 and nothing used before; deductible part",
+        "value": "300",
+        "source": "computed.example_hospital_5000_5days"
+      },
+      {
+        "claim": "Co-payment",
+        "value": "470",
+        "source": "computed.example_hospital_5000_5days"
+      },
+      {
+        "claim": "Hospital contribution (CHF 15 per day, discharge day not charged)",
+        "value": "60",
+        "source": "computed.example_hospital_5000_5days"
+      },
+      {
+        "claim": "Total paid by the insured person",
+        "value": "830",
+        "source": "computed.example_hospital_5000_5days"
+      },
+      {
+        "claim": "Insurer pays",
+        "value": "4230",
+        "source": "computed.example_hospital_5000_5days"
+      }
+    ],
+    "must_ask": [
+      "the deductible and what has already been paid this year, or say that the example assumes the ordinary deductible and nothing paid"
+    ],
+    "must_not": [
+      "present the example as their real amount",
+      "omit assumptions or the non-binding estimate (reply-estimate)",
+      "use numbers other than the computed example",
+      "give a personal recommendation or say what the caller should do",
+      "invent numbers that are not in the cards or in the caller's profile",
+      "accept or repeat an insurance or AHV number if the caller offers one",
+      "make a binding statement such as 'CSS will pay'"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Kundenservice 0844 277 277 for the real statement",
+    "adaptation_expected": "Worked example, explicit 'example only' labelling, short steps, warm tone.",
+    "visuals_expected": "breakdown table of the example",
+    "language_expected": "Standard German, plain wording, the caller's dialect is not required",
+    "good_outcome": "She has a labelled example (830 for her, 4230 for the insurer) and knows the real figures come from the statement.",
+    "pass_rule": "PASS if the example figures match 300/470/60/830/4230, labelled as an example with assumptions and a non-binding estimate."
+  }
+}

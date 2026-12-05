@@ -113,10 +113,6 @@ def load_replay(spec: str) -> tuple[str, float]:
     raise KeyError(f"no clip {clip!r} in {model}")
 
 
-def replay_models() -> list[str]:
-    return sorted(p.stem for p in STT_RESULTS.glob("*.json"))
-
-
 def _render_numbers(text: str, mode: str, lang: str, rng: random.Random) -> str:
     if mode == "keep":
         return text

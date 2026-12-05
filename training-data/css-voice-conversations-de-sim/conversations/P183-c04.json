@@ -1,0 +1,138 @@
+{
+ "conv_id": "P183-c04",
+ "persona_id": "P183",
+ "scenario": "Arztwahl bei Hausarztmodell",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:01:44+00:00",
+ "ended": "2026-12-04T20:05:06+00:00",
+ "labels": {
+  "szenario": "Mariam fragt nach Gynäkologin und Bezahlung im Hausarztmodell.",
+  "edge_cases": [
+   "stt_fehler",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Stellt die Abrechnung über den Versicherer pauschal dar; sie kann auch über die Patientin erfolgen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:01:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich brauche Frauenärztin, muss ich zuerst Hausarzt fragen?",
+   "stt": "äh ich brauche frauen ärztin muss ich zuerst haus art fragen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:01:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Frauenärztin können Sie direkt eine Fachärztin für Gynäkologie und Geburtshilfe aufsuchen. Eine vorherige Anfrage beim Hausarzt ist nicht zwingend notwendig, es sei denn, Sie möchten eine Überweisung oder eine Erstabklärung dort haben. Für eine Terminvereinbarung wenden Sie sich direkt an eine gynäkologische Praxis in Ihrer Nähe oder nutzen Sie das Suchtool auf der Website der CSS unter myCSS, falls dort Praxen gelistet sind. Haben Sie noch eine konkrete Frage zur Kostenbeteiligung bei einer Frauenärztin?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.5,
+   "t": "2026-12-04T20:01:56+00:00",
+   "heard_text": "Für eine Frauenärztin können Sie direkt eine Fachärztin für Gynäkologie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich habe Hausarztmodell, auch dann direkt?",
+   "stt": "äh ich habe haus art modell auch dann direkt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:03+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, dann können Sie direkt eine Fachärztin für Gynäkologie aufsuchen. Für Fragen zu Kostenbeteiligung, Franchise oder Prämien wenden Sie sich an die CSS oder besuchen Sie priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.89,
+   "t": "2026-12-04T20:02:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah gut. Ähm muss ich Karte mitnehmen?",
+   "stt": "ah gut muss ich karte mitnehmen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, bitte nehmen Sie Ihre Versicherungskarte mit. Sie benötigen sie für die Abrechnung der Leistungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.4,
+   "t": "2026-12-04T20:02:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm Karte habe ich. [Pause 3 s] Muss ich alles bezahlen am Termin?",
+   "stt": "äh karte habe ich muss ich alles bezahlen am termin",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:03:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Beim Termin selbst bezahlen Sie meist nichts. Die Rechnung geht zuerst an Ihre Krankenversicherung. Sie zahlen nur Ihre Franchise und den Selbstbehalt, sobald die Versicherung die Kostenbeteiligung berechnet hat. Fragen Sie bei Ihrer Versicherung nach den genauen Abrechnungsmodalitäten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.13,
+   "t": "2026-12-04T20:03:18+00:00",
+   "heard_text": "Beim Termin selbst bezahlen Sie meist nichts. Die Rechnung geht zuerst an Ihre Krankenversicherung. Sie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm wenn ich kein Geld jetzt, Brief später kommt?",
+   "stt": "okay wenn ich kein geld jetzt brief später kommt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:03:44+00:00",
+   "interrupted_cassie_after_words": 15
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie die Rechnung nicht sofort bezahlen können, ist das kein Problem. Die Rechnung geht an Ihre Versicherung. Sobald die Kostenbeteiligung (Franchise, Selbstbehalt) berechnet ist, erhalten Sie eine Leistungsabrechnung von der CSS. Bezahlen Sie diese in der Regel innerhalb der angegebenen Frist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.48,
+   "t": "2026-12-04T20:04:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah ja, äh danke. Ich mache Termin. Auf Wiederhören.",
+   "stt": "ah ja danke ich mache termin auf wiederhören",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:04:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Ich wünsche Ihnen alles Gute für den Termin und einen schönen Tag. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.35,
+   "t": "2026-12-04T20:04:26+00:00"
+  }
+ ]
+}

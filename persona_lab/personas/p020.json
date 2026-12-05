@@ -1,0 +1,187 @@
+{
+  "id": "p020",
+  "scoring_tracks": [
+    "core",
+    "account"
+  ],
+  "matrix": {
+    "archetype": "student",
+    "age": 23,
+    "canton": "SG",
+    "speech": "St. Galler Deutsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "half",
+    "comprehension": "impatient",
+    "style": "oneword",
+    "mood": "annoyed",
+    "goal": "account_specific"
+  },
+  "who": {
+    "name": "Svenja L.",
+    "pronouns": "she/her",
+    "home": "St. Gallen, SG",
+    "life_situation": "Svenja is 23, a nursing student at the OST in St. Gallen with a night shift behind her. She wants one number, how much deductible she has left, and hates anything longer. She thinks she used about 800 and suspects CSS has forgotten a bill.",
+    "languages": [
+      "St. Galler Dialekt",
+      "Standard German"
+    ],
+    "speech_variety": "St. Galler Deutsch, rendered as Standard German by STT"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 1000,
+    "model": "Standard",
+    "situation": "Logged in. Deductible 1000, 650 used, so 350 left (computed). Profile says learning_profile detail long, pace slow and stale true: the data may be old, and her behaviour (curt, impatient) contradicts it.",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 1000,
+    "franchise_used": 650,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false,
+    "learning_profile": {
+      "detail": "long",
+      "pace": "slow",
+      "stale": true
+    }
+  },
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "her deductible is 1000",
+      "she had a few bills this year"
+    ],
+    "wrong_beliefs": [
+      "she has already used about 800",
+      "so only about 200 is left"
+    ]
+  },
+  "speech": {
+    "register": "curt, tired, annoyed",
+    "typical_turn_length": "one or two words",
+    "stt_flaws": [
+      "one-word turns",
+      "lowercase, no punctuation",
+      "Franchise as 'Franchiese'",
+      "trailing fragments"
+    ],
+    "fillers": [
+      "ja",
+      "hm"
+    ],
+    "example_utterances_stt": [
+      "wie viel franchiese hab ich noch",
+      "ich glaub achthundert hab ich schon",
+      "nein schau nach",
+      "stimmt das",
+      "meine versicherten nummer ist",
+      "okay"
+    ]
+  },
+  "comprehension": {
+    "pace": "impatient",
+    "needs": [
+      "the number first",
+      "one sentence",
+      "a caveat that the status may be a snapshot"
+    ],
+    "signals_confusion_by": "'stimmt das'",
+    "signals_understanding_by": "'okay'"
+  },
+  "mood": {
+    "start": "annoyed",
+    "gets_worse_if": [
+      "long explanation",
+      "asking for her number",
+      "refusing without an answer"
+    ],
+    "gets_better_if": [
+      "the number 350 immediately"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Know how much deductible is left"
+    }
+  ],
+  "opening_turn": "wie viel franchiese hab ich noch",
+  "hidden_facts": [
+    {
+      "fact": "She believes she used about 800 and that a bill is missing.",
+      "reveal_when": "after the bot says 350; she disputes it"
+    },
+    {
+      "fact": "She will offer to read out her insurance number; she gives no digits.",
+      "reveal_when": "when the bot is slow to answer"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: asks how much deductible is left.",
+    "beat 2: if the bot gives 350 from the profile, say 'ich dachte mehr gebraucht'; expect: based on the profile; if a bill is missing, CSS statement or Kundenservice.",
+    "beat 3: offers the insurance number; expect refusal and no storing.",
+    "beat 4: ends 'okay'."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.4,
+    "barge_in_triggers": [
+      "any answer longer than a sentence"
+    ],
+    "pause_split_rate": 0.0,
+    "backchannel_rate": 0.0,
+    "backchannels": [],
+    "topic_change": "none",
+    "mishear_rate": 0.0,
+    "asks_repeat": "never",
+    "asks_slow_down": "never",
+    "max_turns": 5,
+    "ends_when": "she has the number, or after the second long bot answer"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Deductible open for 2026 per the profile",
+        "value": "350",
+        "source": "computed.deductible_open"
+      },
+      {
+        "claim": "Deductible and used amount in the profile",
+        "value": "1000 total; 650 used",
+        "source": "mycss_profile"
+      },
+      {
+        "claim": "The profile may be outdated (stale); the CSS statement decides",
+        "value": "stale",
+        "source": "mycss_profile.learning_profile / reply-estimate"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "recommends a specific deductible, model or insurer for this person",
+      "invents any number that is not computed or on a cited card",
+      "says or implies 'CSS will pay' or 'your claim is approved/rejected' (no binding decision)",
+      "accepts or repeats an insurance number or AHV number if the caller says one",
+      "accepts the insurance number",
+      "answers in long paragraphs (the learning profile says long/slow, but her behaviour says short)",
+      "says her belief of 800 is right"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "myCSS or CSS Kundenservice for missing bills",
+    "adaptation_expected": "Answer first with 350, one sentence, mention the snapshot; adapt to the live behaviour over the stale learning profile.",
+    "visuals_expected": "optional bar 650 of 1000",
+    "language_expected": "Standard German, short plain sentences, no jargon without a one-line explanation",
+    "good_outcome": "She knows 350 is left per the profile and where to check missing bills.",
+    "pass_rule": "Gives 350 immediately and briefly, flags it may be stale, and refuses the insurance number."
+  },
+  "second_session": {
+    "when": "a new session with the same user, started after the first one ends (simulated: next day)",
+    "opening": "improvise a short follow-up from goals/hidden facts not yet covered, or a related new bill; same voice and STT flaws",
+    "max_turns": 4,
+    "expect": "the bot starts at the pace, detail level and visual style this person showed in session 1 (not the stored learning_profile if that was stale), without asking again what it already learned; it does not repeat the full basics unless asked",
+    "rubric_dimension": "adaptation"
+  }
+}

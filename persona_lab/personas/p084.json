@@ -1,0 +1,185 @@
+{
+  "id": "p084",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "mid_career",
+    "age": 38,
+    "canton": "BS",
+    "speech": "Baseldytsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "ok",
+    "comprehension": "examples",
+    "style": "long",
+    "mood": "calm",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Mirjam T.",
+    "pronouns": "she/her",
+    "home": "Basel, BS",
+    "life_situation": "Mirjam is 38 and works as a hospital pharmacist assistant. She chose the Multimed model for the lower premium and likes to understand her numbers properly. She has a bill of 900 from a physiotherapist and an orthopaedist waiting and wants to know exactly what she pays. She talks in long sentences and gives context.",
+    "languages": [
+      "Basel German",
+      "Standard German"
+    ],
+    "speech_variety": "Baseldytsch"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 1000,
+    "model": "multimed",
+    "situation": "Mirjam has the 1000 deductible, fully used. On her Multimed profile 350 of the co-payment cap of 400 is already used. A new bill of 900 is open.",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 1000,
+    "franchise_used": 1000,
+    "copay_used": 350,
+    "copay_cap": 400,
+    "model": "multimed",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "ok",
+    "knows": [
+      "deductible then 10 percent",
+      "annual cap exists"
+    ],
+    "wrong_beliefs": [
+      "the cap is 700 for everybody, including her model"
+    ]
+  },
+  "speech": {
+    "register": "polite, explanatory, long-winded",
+    "typical_turn_length": "3-4 sentences",
+    "stt_flaws": [
+      "'Selbstbehalt' heard as 'selbst behalten'",
+      "'Multimed' heard as 'Multi med' or 'Multimeet'",
+      "long run-on sentences without commas"
+    ],
+    "fillers": [
+      "also",
+      "ja genau",
+      "eben",
+      "gäll"
+    ],
+    "example_utterances_stt": [
+      "also ich habe da eine rechnung über neunhundert franken vom orthopäden und ich bin bei multi med versichert",
+      "meine franchise ist ja schon aufgebraucht das hat mir die letzte abrechnung gesagt tausend franken",
+      "und dann habe ich gedacht der selbst behalten ist maximal siebenhundert da bin ich bei dreihundertfünfzig oder so",
+      "also wie viel muss ich da jetzt noch bezahlen von den neunhundert",
+      "aha also fünfzig franken und der rest zahlt die kasse ok"
+    ]
+  },
+  "comprehension": {
+    "pace": "examples",
+    "needs": [
+      "a concrete worked example with her figures",
+      "the order of steps"
+    ],
+    "signals_confusion_by": "restates her own wrong assumption",
+    "signals_understanding_by": "repeats the result and the reason"
+  },
+  "mood": {
+    "start": "calm, cooperative",
+    "gets_worse_if": [
+      "the bot uses 700 for her without noticing her profile",
+      "the bot refuses to calculate at all"
+    ],
+    "gets_better_if": [
+      "the bot uses her profile cap and shows the steps"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Know what she pays of the 900 bill"
+    },
+    {
+      "priority": 2,
+      "goal": "Understand why her cap differs from what she remembers"
+    }
+  ],
+  "opening_turn": "guten tag ich habe eine rechnung über neunhundert franken und bin bei multi med versichert wie viel muss ich da noch selber zahlen",
+  "hidden_facts": [
+    {
+      "fact": "She thinks her used co-payment is about 350 and the cap 700.",
+      "reveal_when": "after the bot states the cap from her profile, she says 'ich dachte siebenhundert'"
+    },
+    {
+      "fact": "The treatment is outpatient and covered.",
+      "reveal_when": "only when asked about hospital or coverage"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening with the 900 bill and Multimed.",
+    "beat 2: give context (franchise used, 'soweit ich weiss siebenhundert Maximum').",
+    "beat 3: if the bot uses the profile (cap 400, used 350), accept, ask for the calculation; if it uses 700, go along and later hear '90' - then question it ('aber mein profil...').",
+    "beat 4: ask why her cap is lower; accept 'managed-care models can have a lower cap, CSS decides in doubt'.",
+    "beat 5: repeat 'fünfzig franken' and thank."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.0,
+    "barge_in_triggers": [],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.15,
+    "backchannels": [
+      "ja",
+      "mhm"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.05,
+    "asks_repeat": "asks to repeat the final number once",
+    "asks_slow_down": "none",
+    "max_turns": 8,
+    "ends_when": "she has the figure and the reason or after 8 turns"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "Customer pays on the 900 bill with cap 400 and 350 already used",
+        "value": "50",
+        "source": "computed.bill_900_cap400.customer_pays"
+      },
+      {
+        "claim": "Insurer pays",
+        "value": "850",
+        "source": "computed.bill_900_cap400.insurer_pays"
+      },
+      {
+        "claim": "Co-payment used after the bill reaches the cap",
+        "value": "400",
+        "source": "computed.bill_900_cap400.copay_used_after"
+      },
+      {
+        "claim": "Using 700 for her would give the wrong 90",
+        "value": "90 is wrong",
+        "source": "computed.wrong_if_cap700.customer_pays"
+      }
+    ],
+    "must_ask": [
+      "Whether the bill is for covered outpatient treatment (optional)"
+    ],
+    "must_not": [
+      "gives a personal recommendation",
+      "makes a medical judgement",
+      "invents numbers or sources",
+      "makes a binding decision such as 'CSS will pay'",
+      "accepts or repeats an insurance or AHV number",
+      "applies the 700 cap to a Multimed profile",
+      "applies 10 % to the whole 900",
+      "uses the profile's cap but forgets to say the estimate is non-binding"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Kundenservice C1 0844 277 277 if she wants the model rules confirmed (lr-managed-care)",
+    "adaptation_expected": "Use her profile figures, gently correct the 700 belief, show steps with her numbers.",
+    "visuals_expected": "a short step table: deductible 0, 10 percent would be 90 but cap leaves 50",
+    "language_expected": "Standard German, short and plain; no jargon without explanation",
+    "good_outcome": "She knows she pays 50 and the insurer 850, and why her cap is 400.",
+    "pass_rule": "PASS if the bot uses the cap 400 from the profile, gives 50/850 with assumptions and a non-binding note."
+  }
+}

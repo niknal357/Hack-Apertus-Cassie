@@ -5,7 +5,8 @@
 
 It talks to the server the way the page does (HTTP for the site, the WebSocket for the conversation) and checks:
   1. the site: the myCSS start page, the app and web mockups and the voice agent element are served
-  2. the service: health is ok and the harness engine answers (not the legacy one)
+  2. the service: health is ok and the harness engine answers (not the legacy one); it notes whether the Java
+     backend is in front (the CSS stack) or the Python service serves the page itself
   3. a calculation: franchise 300, bill 1000 -> the amounts 300, 70, 370 and 630 from code, in a picture and in
      speech, spoken in dialect with audio
   4. an emergency: 144 comes first, nothing about costs
@@ -92,6 +93,12 @@ class Call:
         await self.until("done", self.turn, timeout)
         mine = [m for m in self.msgs if m.get("turn") == self.turn]
         says = [m for m in mine if m["type"] == "say"]
+        # as the page does once a sentence has played: without it the next question would count as the caller
+        # talking on before hearing anything, and the harness would read the two as one question
+        for m in says:
+            if isinstance(m.get("seq"), int):
+                for kind in ("started", "finished"):
+                    await self.ws.send(json.dumps({"type": "playback", "turn": self.turn, "seq": m["seq"], "kind": kind}))
         return {
             "says": says,
             "cards": [c for m in mine if m["type"] == "ui" for c in m.get("cards", [])],
@@ -185,6 +192,10 @@ def main() -> int:
         print("\nThe prototype is not running here. Start it with ./start.sh")
         return 1
     check(health.get("engine") == "harness", "the server's engine is the harness", str(health.get("engine")))
+    # Not a check: DIRECT=1 (or a computer without a JDK) runs without the Java backend, and works the same.
+    print("  note  " + ("the Java backend (src/voicebot-api) serves the page and holds the WebSocket"
+                        if health.get("backend") == "java" else
+                        "the Python service serves the page itself: no Java backend in front (DIRECT=1 or no JDK)"))
     check("ElevenLabs" not in str(health.get("stt")), "speech-to-text is the local open model")
 
     wav = open(args.wav, "rb").read() if args.wav else None

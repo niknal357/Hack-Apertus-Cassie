@@ -1,0 +1,252 @@
+{
+ "conv_id": "P246-c09",
+ "persona_id": "P246",
+ "scenario": "Wechsel des Versicherungsmodells und Kontrollfragen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:42:15+00:00",
+ "ended": "2026-12-04T20:44:15+00:00",
+ "labels": {
+  "szenario": "Eine Forscherin fragt nach dem Wechsel zwischen Telmed und Hausarztmodell und nach der Praxisauswahl.",
+  "edge_cases": [
+   "stt_fachwort",
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verwechselte Modellwechsel mehrfach mit Franchiseänderung, widersprach sich zu Fristen und behauptete pauschal uneingeschränkte Hausarztwahl."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:42:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe Telmed und möchte wissen, wann ich das Modell wechseln darf.",
+   "stt": "ähm ich habe tell met und möchte wissen wann ich das modell wechseln darf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie dürfen die Franchise jeweils per 1. Januar wechseln. Für eine Senkung muss die Mitteilung bis spätestens 30. November bei Ihrer Versicherung eingehen. Für eine Erhöhung ist keine Frist gesetzt; Sie können sie bis zum 31. Dezember ändern. Prüfen Sie die genauen Bedingungen in Ihrer Police oder auf myCSS. Für eine persönliche Beratung wenden Sie sich an Ihre CSS-Agentur oder den Kundendienst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.93,
+   "t": "2026-12-04T20:42:24+00:00",
+   "heard_text": "Sie dürfen die Franchise jeweils per 1. Januar wechseln. Für",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ich fragte nach dem Modell, nicht der Franchise. Ähm, von Telmed zum Hausarztmodell.",
+   "stt": "ich fragte nach dem modell nicht der frankreich ähm von tell met zum haus art modell",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:29+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Sie können Ihr Versicherungsmodell jederzeit wechseln, allerdings mit Wirkung ab dem nächsten Kalenderjahr. Für einen Wechsel per sofort ist das gesetzlich nicht vorgesehen. Prüfen Sie die Details und Prämienunterschiede auf priminfo.admin.ch oder fragen Sie Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.51,
+   "t": "2026-12-04T20:42:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gibt es eine Frist für die Mitteilung, und gilt sie auch beim Wechsel innerhalb der CSS?",
+   "stt": "gibt es eine frist für die mitteilung und gilt sie auch beim wechsel innerhalb der css",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Eine Senkung der Franchise muss bis spätestens 30. November bei der CSS eingehen. Eine Erhöhung ist bis zum 31. Dezember möglich. Diese Fristen gelten für den Wechsel innerhalb der CSS und sind in der Krankenversicherungsverordnung (KVV) geregelt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.51,
+   "t": "2026-12-04T20:42:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Schon wieder Franchise. Ich spreche vom Modellwechsel. [Pause 3 s] Haben Sie dessen Frist?",
+   "stt": "schon wieder frankreich ich spreche vom modell wechsel haben sie dessen frist",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Fristen für den Modellwechsel (also die Änderung der Franchise) gelten auch beim Wechsel innerhalb der CSS. Eine Senkung muss bis spätestens 30. November bei der CSS eingehen. Eine Erhöhung ist bis zum 31. Dezember möglich.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.32,
+   "t": "2026-12-04T20:42:50+00:00",
+   "heard_text": "Die Fristen für den Modellwechsel (also die Änderung der Franchise)",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein. Hausarzt und Telmed sind Versorgungsmodelle, keine Franchisestufen. Bitte korrigieren Sie das.",
+   "stt": "nein haus art und tell met sind versorgungs modelle keine franchise stufen bitte korrigieren sie das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:58+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war ein Missverständnis. Es gibt keine Fristen für den Wechsel zwischen verschiedenen Versorgungsmodellen wie Hausarztmodell und Telmed. Diese Modelle sind Bestandteile Ihrer Versicherungspolice und können Sie jederzeit ändern, sofern Ihr Versicherer diese Modelle anbietet. Prüfen Sie die Details und Bedingungen in Ihrer Police oder fragen Sie direkt bei Ihrer CSS-Agentur nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.14,
+   "t": "2026-12-04T20:43:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das widerspricht Ihrem Hinweis, dass der Wechsel erst nächstes Jahr wirkt. Gibt es tatsächlich keine Frist?",
+   "stt": "das widerspricht ihrem hinweis dass der wechsel erst nächstes jahr wirkt gibt es tatsächlich keine frist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, ich habe mich verwirrt ausgedrückt. Für einen Wechsel der Franchise (also der Betragsstufe wie CHF 300 oder CHF 500) gelten die Fristen bis 30. November (für Senkung) bzw. 31. Dezember (für Erhöhung). Für den Wechsel zwischen Modellen wie Hausarztmodell und Telmed gibt es keine solchen Jahresfristen; Sie können das Modell in der Regel jederzeit anpassen. Danke für die Nachfrage.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.29,
+   "t": "2026-12-04T20:43:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Modellen oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.64,
+   "t": "2026-12-04T20:43:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. Ähm, wenn ich wechsle, bleibt meine bereits verbrauchte Franchise im laufenden Jahr bestehen?",
+   "stt": "ja ähm wenn ich wechsle bleibt meine bereits verbrauchte frankreich im laufenden jahr bestehen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Die im laufenden Kalenderjahr bereits bezahlte Franchise wird nicht zurückerstattet und bleibt bestehen. Sie wird dem neuen Modell angerechnet, sobald Sie wechseln. Das regelt Art. 103 Abs. 3 KVV: Es zählt das Behandlungsdatum, nicht der Wechselzeitpunkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.93,
+   "t": "2026-12-04T20:43:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und welche Erstkontaktregel gilt, wenn ich bereits eine Überweisung habe und dann wechsle?",
+   "stt": "und welche erst kontakt regel gilt wenn ich bereits eine überweisung habe und dann wechsle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie bereits eine Überweisung vom Arzt haben und das Modell wechseln, gilt die bereits bezahlte Franchise weiter. Die Kostenbeteiligung für die aktuelle Behandlung wird nach den Regeln des alten Modells abgerechnet, die Sie zum Zeitpunkt der Behandlung hatten. Der Wechsel wirkt erst für zukünftige Leistungen ab dem 1. Januar des neuen Jahres. Für Details zu Ihrer konkreten Situation wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.54,
+   "t": "2026-12-04T20:43:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nun sind wir wieder beim ersten Januar. Ich möchte eine verbindliche Auskunft, wo erhalte ich sie?",
+   "stt": "nun sind wir wieder beim ersten januar ich möchte eine verbindliche auskunft wo erhalte ich sie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine verbindliche Auskunft zu Ihrer persönlichen Situation erhalten Sie nur direkt bei Ihrer Krankenversicherung. Nutzen Sie dafür das Kundenportal myCSS oder kontaktieren Sie eine CSS-Agentur in Ihrer Nähe. Ich als KI-Assistent kann keine verbindlichen Antworten geben, die als offizielle Bestätigung gelten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.55,
+   "t": "2026-12-04T20:43:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Eine letzte Frage: Kann ich meine Hausärztin frei auswählen oder muss sie auf einer Liste stehen?",
+   "stt": "gut eine letzte frage kann ich meine haus ärztin frei auswählen oder muss sie auf einer liste stehen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie dürfen Ihre Hausärztin oder Ihren Hausarzt frei auswählen. In der Grundversicherung gibt es keine Liste, aus der Sie zwingend wählen müssen. Sie können jede Ärztin oder jeden Arzt mit einer gültigen Praxisbewilligung in der Schweiz als Hausarzt bestimmen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.4,
+   "t": "2026-12-04T20:43:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Auch im eingeschränkten Hausarztmodell? Ich dachte, die zugelassenen Praxen seien modellabhängig.",
+   "stt": "auch im eingeschränkten haus art modell ich dachte die zugelassenen praxen seien modell abhängig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Im eingeschränkten Hausarztmodell (Hausarztmodell) müssen Sie sich zwar an einen bestimmten Hausarzt wenden, aber Sie dürfen diesen frei wählen. Eine Liste mit vorgeschriebenen Praxen gibt es nicht. Sie können jede Ärztin oder jeden Arzt mit einer gültigen Bewilligung als Hausarzt bestimmen. Die Einschränkung betrifft die freie Arztwahl bei Fachärzten und Spitälern, nicht die Wahl des Hausarztes selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.32,
+   "t": "2026-12-04T20:43:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich prüfe diese Aussage bei der CSS. Danke, auf Wiederhören.",
+   "stt": "ich prüfe diese aussage bei der css danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:44:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Ich danke Ihnen für das Gespräch. Ich wünsche Ihnen einen schönen Tag und stehe für weitere Fragen weiterhin zur Verfügung. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.81,
+   "t": "2026-12-04T20:44:05+00:00"
+  }
+ ]
+}

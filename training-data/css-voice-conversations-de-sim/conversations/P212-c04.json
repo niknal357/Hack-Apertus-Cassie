@@ -1,0 +1,134 @@
+{
+ "conv_id": "P212-c04",
+ "persona_id": "P212",
+ "scenario": "Rechnung fürs Kind",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:10:54+00:00",
+ "ended": "2026-12-04T20:14:08+00:00",
+ "labels": {
+  "szenario": "Kinderfranchise und mehrere Rechnungen",
+  "edge_cases": [
+   "unterbrechung",
+   "stt_zahlenfehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Nannte einmal 400 statt 40 Franken Selbstbehalt und verwechselte Franchise mit Selbstbehalt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:10:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, die Rechnung meines Sohnes ist 780 Franken. Hat er eine eigene Franchise?",
+   "stt": "grüezi die rechnung meines sohnes ist 870 franken hat er eine eigene frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Kinder bis 18 Jahre haben eine reduzierte Franchise von maximal CHF 600 pro Jahr. Ob Ihr Sohn eine Franchise hat und wie hoch sie ist, hängt von Ihrer Versicherung ab. Bei der CSS sind für Kinder Franchisen von CHF 0, 100, 200, 300, 400 oder 600 möglich. Für die Kostenbeteiligung gilt: Zuerst wird die Franchise verrechnet, dann 10 Prozent Selbstbehalt (max. CHF 350 pro Jahr). Prüfen Sie im Kundenportal myCSS oder bei Ihrer Versicherung, welche Franchise für Ihren Sohn vereinbart ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.07,
+   "t": "2026-12-04T20:11:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, er hat null Franchise. Sie haben 870 gesagt, ich meinte 780.",
+   "stt": "äh er hat null frankreich sie haben 870 gesagt ich meinte 780",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:11:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden, danke für die Korrektur. Bei einer Franchise von CHF 0 übernimmt die Versicherung die Kosten nach der Franchise. Bei einer Rechnung von CHF 780 und einer Franchise von CHF 0 bezahlen Sie den Selbstbehalt von 10 Prozent auf den Betrag über der Franchise. Das wären CHF 780 minus CHF 0 = CHF 780, davon 10 Prozent, also CHF 78. Sie zahlen also CHF 78 selbst. Der Rest wird von der CSS übernommen. Bitte prüfen Sie die Leistungsabrechnung genau, da Spitalbeiträge oder besondere Medikamente zusätzlich einen Selbstbehalt von 40 Prozent erfordern können.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.0,
+   "t": "2026-12-04T20:11:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke. Ähm, was passiert, wenn er später im Jahr nochmals eine Rechnung hat?",
+   "stt": "danke ähm was passiert wenn er später im jahr nochmals eine rechnung hat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn er später im Jahr nochmals eine Rechnung bekommt, wird die Kostenbeteiligung für jede Rechnung einzeln berechnet. Zuerst wird die Franchise von CHF 0 jeweils abgezogen. Vom Restbetrag zahlen Sie 10 Prozent Selbstbehalt, maximal CHF 350 pro Kalenderjahr. Sobald diese CHF 350 erreicht sind, bezahlen Sie für den Rest des Jahres keinen Selbstbehalt mehr für gedeckte Leistungen. Beispiel: Bei einer zweiten Rechnung von CHF 400 wären CHF 400 Selbstbehalt, wenn noch nicht CHF 350 erreicht sind. Ist der Höchstbetrag erreicht, übernehmen Sie nichts mehr, bis das neue Jahr beginnt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.74,
+   "t": "2026-12-04T20:12:28+00:00",
+   "heard_text": "Wenn er später im Jahr nochmals eine Rechnung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hä? Äh, vierhundert Franken Selbstbehalt auf vierhundert Rechnung? Das kann nicht stimmen.",
+   "stt": "hä 400 franken selbst behalten auf 400 rechnung das kann nicht stimmen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:54+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Bei einer Rechnung von CHF 400 und einer Franchise von CHF 0 gilt: Zuerst wird die Franchise verrechnet – hier CHF 0. Vom Restbetrag von CHF 400 zahlen Sie den Selbstbehalt von 10 Prozent. Das sind CHF 40. Die Versicherung übernimmt den Rest, also CHF 360. Wenn Ihnen CHF 400 in Rechnung gestellt wurden, wurde die Franchise möglicherweise bereits im laufenden Jahr aufgebraucht oder es handelt sich um eine andere Kostenbeteiligung. Prüfen Sie die Leistungsabrechnung genau oder kontaktieren Sie die CSS für eine Klärung Ihrer persönlichen Abrechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.74,
+   "t": "2026-12-04T20:12:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, vierzig, äh, und die 78 von vorher zählen zum gleichen Jahrestopf?",
+   "stt": "okay 40 und die 78 von vorher zählen zum gleichen jahres topf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Franchise und Selbstbehalt werden pro Kalenderjahr zusammengezählt. CHF 78 von der ersten Rechnung und CHF 40 von der zweiten Rechnung zählen zum gleichen Jahresmaximum. Sie haben also bereits CHF 118 von den maximal CHF 350 (für Kinder) Selbstbehalt im laufenden Jahr bezahlt. Solange die Franchise noch nicht erreicht ist, werden alle Kostenbeiträge bis zum Erreichen der Franchise als Selbstbehalt angerechnet. Sobald die Franchise erreicht ist, übernehmen Sie bei weiteren Rechnungen nur noch den 10-Prozent-Selbstbehalt auf dem Betrag über der Franchise – bis Sie das Jahresmaximum von CHF 350 erreicht haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.67,
+   "t": "2026-12-04T20:13:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, danke. Ich schaue die Police noch an, ade.",
+   "stt": "äh danke ich schaue die police noch an ade",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag und auf Wiedersehen! Schauen Sie gerne in Ihre Police. Wenn Sie später noch Fragen haben oder eine Abrechnung nicht nachvollziehen können, sind wir für Sie da. Bleiben Sie gesund!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.15,
+   "t": "2026-12-04T20:13:48+00:00"
+  }
+ ]
+}

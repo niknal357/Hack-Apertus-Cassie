@@ -1,0 +1,118 @@
+{
+ "conv_id": "P123-c06",
+ "persona_id": "P123",
+ "scenario": "Zahnreinigung und verwirrte Abrechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:52:33+00:00",
+ "ended": "2026-12-04T19:54:10+00:00",
+ "labels": {
+  "szenario": "Nachfrage zu Dentalhygiene und widersprüchlicher Deckungszusage.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet zuerst irreführend Karies und Zahnreinigung seien grundversichert, korrigiert später Vorsorge."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:52:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bekam für die Dentalhygiene dreihundertachtzig Franken Rechnung. Zahlt die CSS das?",
+   "stt": "ähm ich bekam für die dental hygiene 380 franken rechnung zahlt die css das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die CSS übernimmt ihren Anteil nach Franchise und Selbstbehalt. Ich benötige dafür deine gewählte Franchise und ob du dieses Jahr bereits Kosten bezahlt hast, um genau zu berechnen, wie viel du selbst trägst. Was ist deine Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.71,
+   "t": "2026-12-04T19:52:36+00:00",
+   "heard_text": "Die CSS übernimmt ihren Anteil nach Franchise und",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Fünfhundert, aber äh, ist Dentalhygiene überhaupt versichert?",
+   "stt": "500 aber äh ist dentalhygiene überhaupt versichert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:42+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, zahnärztliche Behandlungen sind in der obligatorischen Grundversicherung der Krankenkasse versichert – aber nur für bestimmte Leistungen. Dazu gehören zum Beispiel die Behandlung von Karies, Zahnfleischerkrankungen oder Zahnfleischbluten. Die Kostenbeteiligung (Franchise und Selbstbehalt) gilt auch hier. Ob die CSS genau diesen Betrag übernimmt, hängt von Ihrer gewählten Franchise ab. Was ist Ihre aktuelle Jahresfranchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.48,
+   "t": "2026-12-04T19:52:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich sagte fünfhundert. [Pause 3 s] Die Reinigung war nur Vorsorge, keine Krankheit.",
+   "stt": "ich sagte 500 die reinigung war nur vorsorge keine krankheit",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer reinen Vorsorge‑ oder Prophylaxe‑Behandlung (z. B. Zahnreinigung ohne Behandlung von Karies, Entzündungen o. Ä.) übernimmt die obligatorische Grundversicherung in der Regel nichts. Die Franchise und der Selbstbehalt werden nur für medizinisch notwendige, krankheitsbedingte Leistungen angerechnet.  \n\nWenn Sie bereits eine Franchise von CHF 500 gewählt haben, zahlen Sie die Kosten für die Vorsorge‑Reinigung also selbst – die CSS beteiligt sich nicht daran.  \n\nMöchten Sie wissen, wie die Kostenbeteiligung bei einer krankheitsbedingten Behandlung mit Ihrer Franchise von CHF 500 aussähe?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.91,
+   "t": "2026-12-04T19:53:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das haben Sie zuerst anders gesagt! Ähm, ich möchte eine Person sprechen.",
+   "stt": "das haben sie zuerst anders gesagt äh ich möchte eine person sprechen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:53:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin eine KI und habe keinen direkten Zugang zu einer menschlichen Beratung.  \nFür eine persönliche Auskunft zu Ihrer Franchise, Prämien oder einer konkreten Rechnung rufen Sie bitte die Kundenberatung der CSS unter der Nummer 058 800 00 00 an oder nutzen Sie das Kundenportal myCSS. Dort erhalten Sie eine verbindliche Antwort auf Ihre Fragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.59,
+   "t": "2026-12-04T19:53:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich rufe dort an. Tschüss.",
+   "stt": "gut äh ich rufe dort an tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:53:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen! Wenn Sie noch Fragen haben, sind wir für Sie da. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.82,
+   "t": "2026-12-04T19:53:20+00:00"
+  }
+ ]
+}

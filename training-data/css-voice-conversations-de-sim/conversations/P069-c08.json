@@ -1,0 +1,202 @@
+{
+ "conv_id": "P069-c08",
+ "persona_id": "P069",
+ "scenario": "Versicherungswechsel mit laufender Behandlung und Medikamenten",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:47:02+00:00",
+ "ended": "2026-12-04T19:48:57+00:00",
+ "labels": {
+  "szenario": "Luca fragt nach der Zuständigkeit für laufende Behandlung und ein Rezept über den Versichererwechsel hinaus.",
+  "edge_cases": [
+   "unterbrechung",
+   "widerspruch",
+   "frustration"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt, alte Kasse bleibe für nach Wechsel erbrachte laufende Behandlung zuständig; widerspricht sich zu Februar und Januar und ignoriert das Abholdatum."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:47:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, wenn ich während einer laufenden Behandlung die Grundversicherung wechsle, wer bezahlt weiter?",
+   "stt": "hm wenn ich während einer laufenden behandlung die grundversicherung wechsle wer bezahlt weiter",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einem Wechsel der Grundversicherung während einer bereits begonnenen Behandlung bleibt die bisherige Versicherung zuständig. Die Kostenbeteiligung (Franchise und Selbstbehalt) wird auf das Kalenderjahr bezogen und läuft bei derselben Versicherung weiter. Ein Wechsel ändert nichts an der Reihenfolge und den bereits angefangenen Anteilen. Prüfen Sie die Kündigungsfristen und melden Sie den Wechsel rechtzeitig. Für Details zu Ihrer konkreten Situation wenden Sie sich an Ihre aktuelle Versicherung oder eine CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.16,
+   "t": "2026-12-04T19:47:10+00:00",
+   "heard_text": "Bei einem Wechsel der Grundversicherung während einer bereits begonnenen Behandlung bleibt die bisherige Versicherung zuständig. Die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hm, auch Termine nach dem ersten Januar? Dann wozu neue Kasse?",
+   "stt": "hm auch termine nach dem ersten januar dann wozu neue kasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:24+00:00",
+   "interrupted_cassie_after_words": 16
+  },
+  {
+   "role": "cassie",
+   "text": "Die neue Kasse kommt erst ab dem 1. Januar des nächsten Jahres zum Tragen. Für die laufende Behandlung und alle Rechnungen vor dem Jahreswechsel bleibt die alte Versicherung zuständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.17,
+   "t": "2026-12-04T19:47:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also hm, Therapie im Februar zahlt neue, richtig?",
+   "stt": "also hm therapie im februar zahlt neue richtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Für eine Therapie im Februar bleibt die bisherige Versicherung zuständig. Die neue Kasse übernimmt erst Leistungen ab dem 1. Januar des Jahres, in dem der Wechsel wirksam ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.87,
+   "t": "2026-12-04T19:47:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Februar nach dem Wechsel meine ich. Äh, das widerspricht sich doch.",
+   "stt": "februar nach dem wechsel meine ich äh das widerspricht sich doch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das widerspricht sich nicht. Der Wechsel wirkt erst ab dem 1. Januar. Eine Behandlung im Februar fällt noch in die Zeit der alten Versicherung. Die neue Kasse zahlt erst ab diesem Datum.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.52,
+   "t": "2026-12-04T19:47:40+00:00",
+   "heard_text": "Das widerspricht sich nicht. Der Wechsel wirkt erst ab dem 1. Januar. Eine Behandlung im Februar fällt noch in die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Februar ist nach Januar. Hm, was ist mit einem Rezept vom Dezember?",
+   "stt": "februar ist nach januar hm was ist mit einem rezept vom dezember",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:46+00:00",
+   "interrupted_cassie_after_words": 20
+  },
+  {
+   "role": "cassie",
+   "text": "Ein Rezept vom Dezember wird in der Regel bei der Versicherung abgerechnet, die zum Zeitpunkt der Ausstellung des Rezepts oder der Abholung der Medikamente galt. Ob die Kosten an deine Franchise angerechnet werden, hängt vom Behandlungsdatum ab, nicht vom Rechnungsdatum. Prüfe das in deiner Leistungsabrechnung oder frage deine aktuelle Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.05,
+   "t": "2026-12-04T19:47:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, wenn ich erst im Januar abhole, gilt dann die neue Franchise?",
+   "stt": "hm wenn ich erst im januar abhole gilt dann die neue franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Für die Franchise zählt das Behandlungsdatum, nicht der Zeitpunkt der Abholung. Wurde das Medikament im Dezember verschrieben und abgeholt, zählt es zum alten Jahr und wird an die Franchise der damaligen Versicherung angerechnet. Die neue Franchise gilt erst für Behandlungen ab dem 1. Januar.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.44,
+   "t": "2026-12-04T19:48:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Abholung Januar, nicht Dezember! Äh, Sie hören nicht zu.",
+   "stt": "abholung januar nicht dezember äh sie hören nicht zu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich höre Ihnen sehr wohl zu und habe das bereits mehrfach erklärt. Für die Franchise zählt das Behandlungsdatum. Wurde das Medikament im Januar abgeholt und verschrieben, gilt die Franchise deiner Versicherung ab dem 1. Januar. Wurde es im Dezember abgeholt, zählt es zum alten Jahr. Bitte präzisieren Sie das Datum der Behandlung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.34,
+   "t": "2026-12-04T19:48:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Rezept Dezember, Abholung Januar. Hm, ich frage die Apotheke.",
+   "stt": "rezept dezember abholung januar hm ich frage die apotheke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn das Rezept im Dezember ausgestellt wurde und die Medikamente erst im Januar abgeholt wurden, gilt das Behandlungsdatum als massgeblich. Das ist also ein Fall für das alte Kalenderjahr. Die Apotheke kann Ihnen das genaue Datum auf der Packungsbeilage oder der Quittung zeigen. Prüfen Sie dann auf der Leistungsabrechnung Ihrer damaligen Versicherung, ob die Kosten an Ihre Franchise angerechnet wurden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.18,
+   "t": "2026-12-04T19:48:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, welche Unterlagen soll ich der neuen Kasse zu laufender Behandlung geben?",
+   "stt": "hm welche unterlagen soll ich der neuen kasse zu laufender behandlung geben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die neue Kasse kann nichts für eine bereits laufende Behandlung übernehmen. Geben Sie ihr keine Unterlagen zu einer Behandlung, die vor dem Wechsel begonnen hat. Melden Sie die laufende Behandlung ausschliesslich Ihrer bisherigen Versicherung. Für die neue Kasse benötigen Sie nur die Versicherungsbestätigung (Police) und die Versichertennummer ab dem Zeitpunkt des Wechsels (1. Januar).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.03,
+   "t": "2026-12-04T19:48:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das klingt falsch. Äh, ich kläre es selbst. Auf Wiederhören.",
+   "stt": "das klingt falsch äh ich kläre es selbst auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bleibe bei den gesetzlichen Fakten: Für eine Behandlung, die vor dem Wechsel begonnen hat, bleibt die bisherige Versicherung zuständig. Die neue Kasse übernimmt erst Leistungen ab dem 1. Januar. Geben Sie ihr keine Unterlagen zu einer laufenden Behandlung vor dem Wechsel. Wenn Sie unsicher sind, kontaktieren Sie Ihre bisherige Versicherung oder die CSS persönlich für eine verbindliche Auskunft zu Ihrer spezifischen Situation.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.3,
+   "t": "2026-12-04T19:48:46+00:00"
+  }
+ ]
+}

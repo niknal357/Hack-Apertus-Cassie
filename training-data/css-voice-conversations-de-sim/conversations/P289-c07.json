@@ -1,0 +1,153 @@
+{
+ "conv_id": "P289-c07",
+ "persona_id": "P289",
+ "scenario": "Telefonnummer für persönliche Beratung und Scherze über die Stimme",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:05:03+00:00",
+ "ended": "2026-12-04T21:05:50+00:00",
+ "labels": {
+  "szenario": "Martha bittet um eine langsam wiederholte Telefonnummer und scherzt über Cassies Stimme.",
+  "edge_cases": [
+   "sprachwechsel",
+   "absurd",
+   "pause",
+   "unterbrechung",
+   "sehbehinderung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Wiederholte die Telefonnummer unvollständig, widersprach der korrekt nachgesprochenen Nummer und nannte unterschiedliche Endziffern."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:05:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Bonjour, äh, ich kann meine Police nicht lesen. Wie erreiche ich eine Person bei CSS?",
+   "stt": "bon jour äh ich kann meine polizei nicht lesen wie erreiche ich eine person bei css",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:05:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Ich bin Cassie, die Sprachassistentin der CSS. Ich habe keinen Zugriff auf persönliche Daten oder Kontakte. Für eine persönliche Beratung wenden Sie sich bitte direkt an die CSS-Kundenberatung. Sie erreichen sie telefonisch unter 058 860 10 10 oder über das Kundenportal myCSS auf css.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.68,
+   "t": "2026-12-04T21:05:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, null fünf acht? Sagen Sie bitte die Nummer langsam in Gruppen.",
+   "stt": "äh null fünf acht sagen sie bitte die nummer langsam in gruppen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:05:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "null fünf acht – acht sechs – null",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.91,
+   "t": "2026-12-04T21:05:17+00:00",
+   "heard_text": "null fünf acht – acht sechs",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Das war nicht die ganze Nummer, oder? Äh, was kommt nach der Null?",
+   "stt": "das war nicht die ganze nummer oder äh was kommt nach der null",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:05:20+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Nach der Null kommt die fünf. Also: null – fünf – acht – acht – sechs.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.22,
+   "t": "2026-12-04T21:05:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, am Ende! [Pause 3 s] Sie klingen wie mein Toaster, wenn er hängen bleibt.",
+   "stt": "nein am ende sie klingen wie mein toaster wenn er hängen bleibt",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T21:05:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das tut mir leid. Ich bin eine Sprach-KI und mache keine Geräusche. Meine Stimme ist immer gleich. Wie kann ich Ihnen jetzt konkret weiterhelfen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.46,
+   "t": "2026-12-04T21:05:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, die letzten vier Ziffern der Nummer, bitte. Zehn zehn?",
+   "stt": "äh die letzten vier ziffern der nummer bitte 10 10",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:05:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die letzten vier Ziffern der Nummer sind 1010.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.42,
+   "t": "2026-12-04T21:05:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also null fünf acht, acht sechs null, eins null eins null. Stimmt das?",
+   "stt": "also null fünf acht acht sechs null eins null eins null stimmt das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:05:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das stimmt nicht. Die Nummer lautet null fünf acht acht sechs. Das sind sechs Ziffern. Wenn Sie die letzten vier Ziffern meinen, sind es acht sechs null null.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.12,
+   "t": "2026-12-04T21:05:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das wird mir zu bunt. Ich lasse meine Tochter die Nummer suchen, auf Wiederhören.",
+   "stt": "äh das wird mir zu bunt ich lasse meine tochter die nummer suchen auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:05:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören. Ihre Tochter findet die Nummer 058 860 10 10 sicher schnell. Wenn Sie später noch Fragen zur Krankenversicherung haben, bin ich gerne für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.47,
+   "t": "2026-12-04T21:05:44+00:00"
+  }
+ ]
+}

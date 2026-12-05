@@ -1,0 +1,121 @@
+{
+ "conv_id": "P183-c01",
+ "persona_id": "P183",
+ "scenario": "Erste Arztrechnung und unbekannte Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:56:02+00:00",
+ "ended": "2026-12-04T19:57:18+00:00",
+ "labels": {
+  "szenario": "Mariam versucht ihre erste Arztrechnung ohne bekannte Franchise zu verstehen.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt Rechnungsbetrag mit der unbekannten Franchise und fragt wiederholt nach bereits genanntem Betrag."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:56:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm hallo, ich habe Rechnung Arzt, was ist diese Franchise?",
+   "stt": "ähm hallo ich habe rechnung arzt was ist diese frankreich",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Der Begriff «Frankreich» ist wahrscheinlich ein Missverständnis. Gemeint ist wahrscheinlich die **Franchise** aus der Krankenversicherung: das ist jener Betrag pro Jahr, den du selbst für Arzt-, Spital- oder Medikamentenkosten bezahlst, bevor die Versicherung einspringt. \n\nUm zu berechnen, wie viel du von dieser Rechnung selbst trägst, brauche ich den **Betrag der Arztrechnung** und deine **gewählte Franchise** für dieses Jahr. Hast du diese beiden Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.56,
+   "t": "2026-12-04T19:56:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh Rechnung ist dreihundert, Franchise ich weiss nicht. [Pause 3 s] Wo finde ich?",
+   "stt": "äh rechnung ist 300 frankreich ich weiss nicht wo finde ich",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Es ist gut, dass du nachfragst. Der Begriff «Frankreich» passt hier nicht. Gemeint ist wahrscheinlich die **Franchise** deiner Krankenversicherung.\n\nUm deine Kostenbeteiligung zu berechnen, brauche ich zwei Zahlen:\n1. Den **Betrag der Arztrechnung** (zum Beispiel CHF 300).\n2. Deine **gewählte Franchise** für dieses Jahr (zum Beispiel CHF 300).\n\nFalls du deine Franchise nicht kennst: Sie steht in deiner Versicherungspolice oder im Kundenportal myCSS. Die Franchise beginnt jeweils am 1. Januar und wird pro Jahr gezählt.\n\nKannst du mir die Franchise nennen oder den genauen Rechnungsbetrag nochmals bestätigen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.12,
+   "t": "2026-12-04T19:56:24+00:00",
+   "heard_text": "Grüezi. Es ist gut, dass du nachfragst. Der Begriff «Frankreich» passt hier",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja dreihundert. Ähm Police ist Brief? Ich habe viele Brief.",
+   "stt": "ja 300 äh polizei ist brief ich habe viele briefe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:29+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich verstehe Sie nicht ganz. Gemeint ist wohl die **Franchise** von CHF 300 aus Ihrer Krankenversicherung? \n\nUm zu sehen, wie viel Sie von dieser Arztrechnung selbst bezahlen müssen, benötige ich den **genauen Rechnungsbetrag** (in Franken) und die **gewählte Franchise** (hier CHF 300). \n\nKönnten Sie mir bitte den Betrag der Arztrechnung nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.92,
+   "t": "2026-12-04T19:56:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie den Betrag der Arztrechnung, den Sie wissen möchten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.9,
+   "t": "2026-12-04T19:56:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, Sie verstehen nicht. Ähm ich suche Brief und rufe wieder. Danke.",
+   "stt": "nein sie verstehen nicht äh ich suche brief und rufe wieder danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe verstanden, dass Sie nach einem Brief suchen und nicht nach einer Franchise. \n\nIch bin ein Sprachassistent für die Krankenversicherung CSS und kann keine Briefe finden oder weiterleiten. Für behördliche oder andere Briefe wenden Sie sich bitte an die zuständige Stelle (z. B. Gemeindeverwaltung, Post, Behörde) oder nutzen Sie die offizielle Website der betreffenden Organisation.\n\nMöchten Sie trotzdem eine Frage zu Franchise, Selbstbehalt oder Prämien der Krankenversicherung klären?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 20.67,
+   "t": "2026-12-04T19:57:18+00:00"
+  }
+ ]
+}

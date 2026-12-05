@@ -1,0 +1,231 @@
+{
+ "conv_id": "P059-c23",
+ "persona_id": "P059",
+ "scenario": "Physiotherapie, Verordnung und zwei unterschiedliche Tarifpositionen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:27:59+00:00",
+ "ended": "2026-12-04T22:29:17+00:00",
+ "labels": {
+  "szenario": "Arben prüft eine Physiotherapierechnung und korrigiert wiederholt falsche Rechenschritte.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "arithmetik"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verwechselt Zahlen mehrfach, vergisst den Rechnungsbetrag und berechnet Restfranchise und Selbstbehalt trotz Korrekturen falsch."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:27:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Physiotherapie mit Verordnung, neun Sitzungen: auf dem Beleg zwei verschiedene Preise. Wieso?",
+   "stt": "ähm physiotherapie mit verordnung neun sitzungen auf dem beleg zwei verschiedene preise wieso",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:28:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das kann verschiedene Gründe haben. Oft unterscheiden sich die Preise, weil verschiedene Leistungen verrechnet werden – zum Beispiel Einzeltherapie versus Gruppentherapie, oder weil zusätzliche Massnahmen wie Hausbesuche oder spezielle Geräte enthalten sind. Auch die Zeitdauer pro Sitzung oder der Stundensatz des Therapeuten können variieren. Für eine genaue Klärung müssten Sie die Details auf dem Beleg prüfen oder direkt bei Ihrer Physiotherapiepraxis nachfragen. Ich habe keinen Zugriff auf Ihre persönlichen Rechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.69,
+   "t": "2026-12-04T22:28:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, hier steht neunmal achtundvierzig und einmal vierundzwanzig. Wie viel zusammen?",
+   "stt": "äh hier steht neun mal acht und vierzig und einmal vier und zwanzig wie viel zusammen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:28:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Neun Mal CHF 84 ergibt CHF 756 und einmal CHF 4.20 ergibt CHF 4.20. Zusammen sind das CHF 760.20.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.83,
+   "t": "2026-12-04T22:28:13+00:00",
+   "heard_text": "Neun Mal CHF 84 ergibt CHF 756 und einmal",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, achtundvierzig, nicht vierundachtzig! Und vierundzwanzig, nicht vier zwanzig.",
+   "stt": "nein achtundvierzig nicht vierundachtzig und vierundzwanzig nicht vier zwanzig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:28:17+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Neun Mal CHF 84 ergibt CHF 756 und einmal CHF 42 ergibt zusammen CHF 798.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.59,
+   "t": "2026-12-04T22:28:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Sie hören mir nicht zu! Vierzig plus acht. Neunmal. Und zwanzig plus vier.",
+   "stt": "äh sie hören mir nicht zu vierzig plus acht neunmal und zwanzig plus vier",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:28:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe Ihnen gehört. Vierzig plus acht ergibt CHF 48. Neunmal CHF 48 ergibt CHF 432. Zwanzig plus vier ergibt CHF 24. Zusammen sind es CHF 456.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.9,
+   "t": "2026-12-04T22:28:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. [Pause 3 s] Jetzt Franchise fünfzehnhundert, schon tausenddreihundert verbraucht. Was bleibt von dieser Rechnung?",
+   "stt": "ja jetzt franchise fünfzehnhundert schon tausenddreihundert verbraucht was bleibt von dieser rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:28:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann den Betrag nicht berechnen, ohne den Rechnungsbetrag zu kennen. Bitte nennen Sie den Betrag dieser Rechnung, dann kann ich Ihnen zeigen, wie sich Franchise und Selbstbehalt darauf verteilen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.09,
+   "t": "2026-12-04T22:28:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das haben wir gerade gerechnet, vierhundertsechsundfünfzig Franken!",
+   "stt": "das haben wir gerade gerechnet vierhundertsechsundfünfzig franken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:28:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 456 und einer Franchise von CHF 1500 hast du die Franchise noch nicht erreicht. Du zahlst also CHF 456 selbst, weil die Franchise noch nicht verbraucht ist. Der Selbstbehalt fällt in diesem Fall noch nicht an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.2,
+   "t": "2026-12-04T22:28:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, ich habe doch schon tausenddreihundert bezahlt. Da fehlen nur zweihundert!",
+   "stt": "aber äh ich habe doch schon tausenddreihundert bezahlt da fehlen nur zweihundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:28:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du bereits CHF 1300 an Franchise bezahlt hast, bleibt von CHF 456 Rechnungsbetrag nur CHF 206 übrig, die du noch selbst trägst, bis die Franchise von CHF 1500 erreicht ist. Der Selbstbehalt fällt hier noch nicht an, da die Franchise noch nicht überschritten ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.39,
+   "t": "2026-12-04T22:28:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Wie kommen Sie auf zweihundertsechs? Tausendfünfhundert minus tausenddreihundert ist zweihundert.",
+   "stt": "wie kommen sie auf zweihundertsechs tausendfünfhundert minus tausenddreihundert ist zweihundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:28:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau: CHF 1500 Franchise minus CHF 1300 bereits bezahlt ergibt CHF 200, die du noch selbst zahlst. Das ist der Rest der Franchise, die du noch tragen musst, bevor die Versicherung beginnt zu übernehmen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.17,
+   "t": "2026-12-04T22:28:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und vom Rest zweihundertsechsundfünfzig äh zehn Prozent, das sind fünfundzwanzig sechzig?",
+   "stt": "und vom rest zweihundertsechsundfünfzig äh zehn prozent das sind fünfundzwanzig sechzig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:28:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Rest von CHF 206 wird nach Erreichen der Franchise abgerechnet. Davon zahlst du 10 Prozent Selbstbehalt. Bei CHF 206 wären das CHF 20.60. Den Rest übernimmt die Versicherung. Bitte beachte: Das ist eine vereinfachte Darstellung. Die genaue Abrechnung auf deiner Leistungsabrechnung kann leicht abweichen, zum Beispiel durch Spitalbeiträge oder spezielle Arzneimittel.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.01,
+   "t": "2026-12-04T22:28:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, vierhundertsechsundfünfzig minus zweihundert gibt zweihundertsechsundfünfzig!",
+   "stt": "nein vierhundertsechsundfünfzig minus zweihundert gibt zweihundertsechsundfünfzig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:28:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht. CHF 456 minus CHF 206 ergibt CHF 250, nicht CHF 206. Entschuldigung für den Rechenfehler. Von den CHF 456 sind also CHF 250 der Rest der Franchise, den du noch selbst trägst, bis die Franchise von CHF 1500 erreicht ist. Der Selbstbehalt fällt erst an, wenn die Franchise überschritten ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.73,
+   "t": "2026-12-04T22:29:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach, das ist ja verrückt. Ähm, ich rechne das lieber selber mit Papier.",
+   "stt": "ach das ist ja verrückt ähm ich rechne das lieber selber mit papier",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:29:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist völlig in Ordnung und oft sogar genauer. Papier, Stift und Ruhe helfen, den Überblick zu behalten. Wenn Sie später eine Leistungsabrechnung von der CSS erhalten und etwas nicht stimmt, können Sie diese mit Ihrer Rechnung vergleichen oder sich an den Kundendienst der CSS wenden. Ich bin hier, falls Sie Fragen zum allgemeinen Ablauf haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.68,
+   "t": "2026-12-04T22:29:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ich rufe da an. Tschüss.",
+   "stt": "gut ich rufe da an tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:29:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören. Wenn Sie später noch Fragen haben – zum Beispiel zu Franchise, Selbstbehalt oder Prämien – sind Sie bei mir genau richtig. Ich bin jederzeit für Sie da. Tschüss!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.82,
+   "t": "2026-12-04T22:29:10+00:00"
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "conv_id": "P005-c33",
+ "persona_id": "P005",
+ "scenario": "Milan fragt ob ärztlich verschriebene Hilfsmittel wie Krücken auf seine Franchise gehen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:24:00+00:00",
+ "ended": "2026-12-04T23:24:57+00:00",
+ "labels": {
+  "szenario": "Milan fragt nach der Kostenbeteiligung für ärztlich verordnete Krücken.",
+  "edge_cases": [
+   "unterbrechung",
+   "stt_zahlenfehler",
+   "laerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet fälschlich, Krücken seien unabhängig von der Franchise gratis, widerspricht sich zur konkreten Rechnung und löst Widerspruch nicht auf."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:24:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich brauche Krücken vom Arzt. Zählt das auch auf meine Franchise oder was?",
+   "stt": "äh ich brauche krücken vom arzt zählt das auch auf meine frankreich oder was",
+   "pause_before_s": 0.0,
+   "noise": "Verkehr",
+   "t": "2026-12-04T23:24:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Krücken sind medizinische Hilfsmittel der Grundversicherung. Sie zählen nicht zu deiner Franchise. Du bezahlst dafür nichts selbst – weder Franchise noch Selbstbehalt. Die Kosten werden von der CSS übernommen, sobald der Arzt sie verschrieben hat.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.53,
+   "t": "2026-12-04T23:24:06+00:00",
+   "heard_text": "Krücken sind medizinische Hilfsmittel der Grundversicherung. Sie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Warte äh, echt gratis? Ich habe zweitausendfünfhundert Franchise noch offen.",
+   "stt": "warte äh echt gratis ich habe 2000 500 frankreich noch offen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:24:11+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe Ihre Zahlen nicht vollständig verstanden. Sagen Sie mir bitte den Betrag der Rechnung und Ihre gewählte Franchise, damit ich die Kostenbeteiligung berechnen kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.83,
+   "t": "2026-12-04T23:24:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, die Rechnung ist sechzig Franken, Franchise zweitausendfünfhundert, null bisher.",
+   "stt": "äh die rechnung ist 16 franken fran schiese 2000 500 null bisher",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:24:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe die Zahlen noch nicht ganz klar. Eine Rechnung von 16 Franken passt nicht zu einer Franchise von 2000 oder 500 Franken. Bitte nennen Sie den korrekten Rechnungsbetrag und Ihre gewählte Franchise noch einmal.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.65,
+   "t": "2026-12-04T23:24:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sechzig, nicht sechzehn. Und äh, Franchise ist 2500 Franken.",
+   "stt": "60 nicht 16 und äh franchise ist 2500 franken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:24:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Rechnung von CHF 60 mit einer Franchise von CHF 2500: Sie zahlen die gesamten CHF 60 selbst, da sie unter Ihrer Franchise liegen. Es fallen keine zusätzlichen Kosten wie Selbstbehalt an. Möchten Sie wissen, wie es bei höheren Rechnungsbeträgen aussieht?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.15,
+   "t": "2026-12-04T23:24:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä, vorher sagtest du gratis, äh, was stimmt jetzt bei den Krücken?",
+   "stt": "hä vorher sagtest du gratis äh was stimmt jetzt bei den krücken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:24:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei den Krücken selbst stimmt: Sie sind ein medizinisches Hilfsmittel der Grundversicherung, daher sind sie für Sie meist kostenlos oder mit einer kleinen Gebühr. Das ist unabhängig von Franchise und Selbstbehalt.\n\nBei der Rechnung von CHF 60 mit einer Franchise von CHF 2500 gilt: Da CHF 60 unter Ihrer Franchise von CHF 2500 liegen, bezahlen Sie diese Kosten vollständig selbst. Die Franchise wird erst erreicht, wenn Ihre Kosten im Jahr zusammen CHF 2500 überschreiten.\n\nMöchten Sie wissen, wie sich die Kostenbeteiligung bei einer grösseren Rechnung verhält?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.87,
+   "t": "2026-12-04T23:24:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das sind dieselben sechzig Franken für die Krücken, Mann. Äh, ich frag besser die CSS.",
+   "stt": "das sind dieselben 60 franken für die krücken mann äh ich frag besser die ces es",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:24:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Für Ihre persönliche Situation und die genaue Abrechnung ist der direkte Kontakt zur CSS am besten geeignet. Sie erreichen die Kundenberatung der CSS unter der Nummer 058 860 86 86 (Mo–Fr, 08:00–18:00 Uhr). Alternativ können Sie sich im Kundenportal myCSS einloggen oder eine CSS-Agentur in Ihrer Nähe aufsuchen.\n\nIch habe keinen Zugriff auf Ihre persönlichen Versicherungsdaten und kann keine verbindliche Abrechnung erstellen. Die CSS kann Ihnen genau sagen, was auf der Rechnung steht und ob alles korrekt zugeordnet wurde.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.89,
+   "t": "2026-12-04T23:24:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh, die Nummer schau ich selber nach. Tschüss.",
+   "stt": "okay äh die nummer schau ich selber nach tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:24:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, alles klar. Ich wünsche Ihnen einen schönen Tag. Wenn Sie später noch Fragen zur Funktionsweise von Franchise, Selbstbehalt oder Prämien haben, helfe ich gerne weiter. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.87,
+   "t": "2026-12-04T23:24:50+00:00"
+  }
+ ]
+}

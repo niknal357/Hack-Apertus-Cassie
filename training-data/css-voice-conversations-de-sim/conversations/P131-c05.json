@@ -1,0 +1,218 @@
+{
+ "conv_id": "P131-c05",
+ "persona_id": "P131",
+ "scenario": "Psychiatrischer Klinikaufenthalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:45:03+00:00",
+ "ended": "2026-12-04T19:50:21+00:00",
+ "labels": {
+  "szenario": "Nora erkundigt sich nach Kosten und Spitalliste bei psychiatrischem Klinikaufenthalt.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "stille",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Gibt irreführende Aussagen zur kantonalen Spitalliste und Anmeldung; versteht die englische Äusserung als Mantelfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:45:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn ich in eine psychiatrische Klinik muss, was zahlt die Grundversicherung?",
+   "stt": "ähm wenn ich in eine psychiatrische klinik muss was zahlt die grundversicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einem stationären Aufenthalt in einer psychiatrischen Klinik übernimmt die Grundversicherung die Kosten für die medizinisch notwendigen Leistungen. Du bezahlst jedoch weiterhin die Franchise und den Selbstbehalt, bis diese im Jahr erreicht sind. Zusätzlich fällt pro Spitaltag ein Spitalbeitrag von 15 Franken an – Kinder und junge Erwachsene in Ausbildung bezahlen diesen nicht. Die Grundversicherung deckt nicht alle Kosten vollständig, aber die medizinische Versorgung ist sichergestellt. Für Details zu deiner konkreten Situation und den Kostenanteilen empfehle ich eine persönliche Beratung bei deiner CSS oder im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.45,
+   "t": "2026-12-04T19:45:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, sind diese fünfzehn Franken zusätzlich zur Franchise?",
+   "stt": "äh sind diese fünf zehn franken zusätzlich zur frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Der Spitalbeitrag von 15 Franken pro Tag wird zusätzlich zur Franchise und zum Selbstbehalt fällig. Er wird nicht auf die Franchise angerechnet und hat keine Obergrenze pro Jahr. Kinder bis 18 Jahre, junge Erwachsene bis 25 Jahre in Ausbildung sowie Frauen für Leistungen bei Mutterschaft bezahlen diesen Betrag nicht. Für deine konkrete Rechnung und die genaue Abrechnung wende dich bitte an deine CSS oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.63,
+   "t": "2026-12-04T19:45:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, was wenn die Klinik in einem anderen Kanton ist?",
+   "stt": "okay ähm was wenn die klinik in einem anderen kanton ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das spielt für die Kostenbeteiligung der Grundversicherung keine Rolle. Franchise, Selbstbehalt und Spitalbeitrag gelten schweizweit gleich. Ob die Klinik im Kanton Zürich, Bern oder Genf liegt – die Regeln bleiben dieselben. Die Versicherer verrechnen die Leistungen über das nationale System Tiers garant oder Tiers payant. Für Fragen zu Transportkosten, Wahl der Klinik oder einer Kostengutsprache musst du dich direkt an deine CSS wenden oder im Kundenportal myCSS nachschauen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.51,
+   "t": "2026-12-04T19:46:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, also könnte die Wahl der Klinik mehr kosten? Das verstehe ich nicht.",
+   "stt": "hm also könnte die wahl der klinik mehr kosten das verstehe ich nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Die Wahl der Klinik beeinflusst die Franchise, den Selbstbehalt und den Spitalbeitrag nicht. Diese Beträge sind gesetzlich festgelegt und schweizweit einheitlich. Was aber teurer werden kann, sind Zusatzleistungen, die nicht von der Grundversicherung übernommen werden – zum Beispiel ein Einzelzimmer, besondere Verpflegung oder private Behandlungen. Diese musst du selbst bezahlen. Für eine genaue Einschätzung deiner Kostenbeteiligung bei einem Klinikaufenthalt empfehle ich dir, deine CSS direkt zu kontaktieren oder im myCSS-Portal deine Police zu prüfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.92,
+   "t": "2026-12-04T19:47:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Partner sagt, die Klinik sei auf der Spitalliste. Was ist das?",
+   "stt": "ähm mein partner sagt die klinik sei auf der spital liste was ist das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Klinik auf der Spitalliste bedeutet, dass sie einen Vertrag mit den Krankenversicherern hat und Leistungen der obligatorischen Grundversicherung erbringt. Das ist wichtig, damit deine Versicherung die Kosten übernimmt. Nur Spitäler auf der Spitalliste dürfen Leistungen der Grundversicherung abrechnen. Die Spitalliste wird von den Kantonen erstellt und vom Bundesamt für Gesundheit (BAG) genehmigt. Wenn die Klinik auf der Liste steht, deckt deine CSS die medizinisch notwendigen Kosten gemäss den Regeln der Grundversicherung (Franchise, Selbstbehalt, Spitalbeitrag). Für Details zu deiner konkreten Kostenbeteiligung wende dich bitte an deine CSS oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.52,
+   "t": "2026-12-04T19:47:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder anderen Themen der Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.54,
+   "t": "2026-12-04T19:48:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. Ähm, und muss die Klinik auch auf der Zürcher Liste stehen?",
+   "stt": "ja ähm und muss die klinik auch auf der zürcher liste stehen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Grundversicherung muss die Klinik auf der Spitalliste des Kantons stehen, in dem du wohnst oder in dem du dich behandeln lässt. Die Spitallisten werden kantonal erstellt und vom Bund genehmigt. Wenn du in Zürich wohnst, muss die Klinik auf der Zürcher Spitalliste sein, damit die obligatorische Grundversicherung die Kosten übernimmt. Ausnahme: In dringenden Notfällen oder bei fehlender Kapazität im eigenen Kanton kann auch eine Klinik ausserhalb des Kantons auf der Spitalliste des Behandlungsorts in Frage kommen. Für deine konkrete Situation und eine Kostengutsprache empfehle ich dir, dich direkt an deine CSS zu wenden oder im Kundenportal myCSS nachzusehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.99,
+   "t": "2026-12-04T19:48:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Pause 3 s] Ähm, my mental health is bad. Muss ich die Kasse vorher fragen?",
+   "stt": "ähm mein mantel hält ist bad muss ich die kasse vorher fragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für den Austausch oder die Reparatur deines Mantels ist die Krankenversicherung nicht zuständig. Die obligatorische Grundversicherung deckt nur medizinisch notwendige Leistungen ab, wie Arztbesuche, Medikamente, Spitalaufenthalte oder bestimmte Therapien. Für Kleidung, Reparaturen oder alltägliche Dinge musst du selbst aufkommen. Wenn du unsicher bist, ob eine Leistung versichert ist, kannst du deine CSS gerne kontaktieren oder im myCSS-Portal deine Police prüfen. Haben Sie noch eine Frage zur Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.23,
+   "t": "2026-12-04T19:48:52+00:00",
+   "heard_text": "Für den Austausch oder die Reparatur deines Mantels",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, nicht Mantel! Ich meine Klinikaufenthalt. Muss ich vorher CSS fragen?",
+   "stt": "nein ähm nicht mantel ich meine klinik aufenthalt muss ich vorher css fragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:27+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Für einen stationären Klinikaufenthalt musst du die CSS nicht im Voraus fragen – die obligatorische Grundversicherung übernimmt die medizinisch notwendigen Kosten, sobald die Klinik auf der Spitalliste des Kantons steht. Du musst die Klinik jedoch bei deiner CSS anmelden, damit die Rechnungen korrekt abgerechnet werden können. Bei einer Notfallaufnahme ist das nicht nötig. Für Details zu deiner Kostenbeteiligung (Franchise, Selbstbehalt, Spitalbeitrag) wende dich bitte an deine CSS oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.72,
+   "t": "2026-12-04T19:49:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Melden? Ähm, macht das Spital das nicht selbst?",
+   "stt": "melden ähm macht das spital das nicht selbst",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das Spital meldet den stationären Aufenthalt in der Regel direkt bei deiner Krankenversicherung an – das nennt man Tiers payant. Du musst also nichts unternehmen. Die CSS erhält die Rechnung vom Spital und stellt dir danach deine Kostenbeteiligung in Rechnung (Franchise, Selbstbehalt, Spitalbeitrag). Falls das Spital ausnahmsweise eine Anmeldung bei dir verlangt, informiere dich direkt dort oder bei deiner CSS. Für deine konkrete Kostenbeteiligung empfehle ich dir, im Kundenportal myCSS nachzusehen oder deine CSS zu kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.33,
+   "t": "2026-12-04T19:49:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, danke, ich frage die Klinik direkt. Tschüss.",
+   "stt": "okay ähm danke ich frage die klinik direkt tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss und gute Besserung. Wenn Sie später noch Fragen zur Kostenbeteiligung, Franchise oder Prämien haben, sind wir für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.3,
+   "t": "2026-12-04T19:50:05+00:00"
+  }
+ ]
+}

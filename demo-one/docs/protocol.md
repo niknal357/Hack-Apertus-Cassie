@@ -1,10 +1,12 @@
 # WebSocket protocol
 
-Browser and Python service talk over one WebSocket at `/ws`. Every message is a JSON object with a `type`. The TypeScript types are in `frontend/src/app/models/protocol.ts`; the server side is `Connection` (speech-to-text, engine switch) and the engines in `backend/main.py` (`Session`, the legacy engine) and `backend/bridge.py` (`HarnessEngine`).
+Browser and Python service talk over one WebSocket at `/ws`. In the prototype (`./start.sh`) the browser's end is held by the Java backend ([`src/voicebot-api`](../../src/voicebot-api/README.md)), which passes every message on to the Python service unchanged and in order; the protocol is the same on both sides of it. Every message is a JSON object with a `type`. The TypeScript types are in `frontend/src/app/models/protocol.ts`; the server side is `Connection` (speech-to-text, engine switch) and the engines in `backend/main.py` (`Session`, the legacy engine) and `backend/bridge.py` (`HarnessEngine`).
 
 This is **protocol v2**. It only adds messages and fields; a v1 client (one `audio` per utterance, no `final`) still works.
 
-There is one more HTTP route: `GET /api/health` returns `{"status": "ok", "engine": "harness"|"legacy", "models": {…}, "claude": true|false, "apertus_base": "…", "stt": "…"}`.
+`GET /api/health` returns `{"status": "ok", "engine": "harness"|"legacy", "models": {…}, "claude": true|false, "apertus_base": "…", "stt": "…"}`. Through the Java backend the answer also has `"backend": "java"`, and it is `503` with `"status": "down"` while the Python service is not running.
+
+The pipeline also exposes `GET /api/live` (200) and `GET /api/ready` (200 or 503, with individual checks and STT queue depth).
 
 ## Engines
 
@@ -12,10 +14,14 @@ The server has two engines behind one interface (`Engine` in `main.py`). The bro
 
 | Engine | What answers | What the caller hears |
 | --- | --- | --- |
-| `legacy` | The small model says a short thinking phrase, the large model answers from the knowledge base; amounts in code | German spoken in the connection's dialect by css-tts (WAV), other languages captions only. With `TTS=elevenlabs`: Standard German, French, Italian or English (ElevenLabs, MP3) |
-| `harness` | `css_harness` (Samuel's harness) through `bridge.py`; the 70B works in Standard German, code calculates, checks run | Only dialect: prepared dialect sentences or translated ones, css-tts voice (WAV), Piper while that service does not answer or with `TTS=piper` |
+| `legacy` | The small model says a short thinking phrase, the large model answers from the knowledge base; amounts in code | German spoken in the connection's dialect and English by css-tts (WAV), French and Italian captions only. With `TTS=elevenlabs`: Standard German, French, Italian or English (ElevenLabs, MP3) |
+| `harness` | `css_harness` (Samuel's harness) through `bridge.py`; the 70B works in Standard German, code calculates, checks run | German only in dialect: prepared dialect sentences or translated ones, css-tts voice (WAV), Piper while that service does not answer or with `TTS=piper`. English as written, by css-tts only. French captions only |
 
-If `bridge.py` cannot be loaded or the harness engine cannot start, the server says so with an `error` and answers with `legacy`.
+If the harness cannot start, the server sends `error` with code `engine_unavailable` and closes with 1011. Set `ENGINE_FALLBACK=legacy` to have the legacy engine take over.
+
+The Java handshake supplies `X-Voicebot-Call-Id` for log correlation and can supply `X-Voicebot-Profile-Token` for the caller. This token overrides the browser's profile, including later config updates. With `ALLOW_CLIENT_CONTROLS=0` the server chooses the engine, mode and profile. The dialect stays selectable.
+
+A malformed message produces an `invalid_message` error. Eight consecutive malformed messages close the connection with 1003. Rendering the `hello` response runs in the background while the server continues receiving messages.
 
 ## Turns
 
@@ -46,10 +52,12 @@ If the caller goes on after a snapshot, the browser sends `resume`, and at the n
 
 | Type | Fields | Meaning |
 | --- | --- | --- |
-| `config` | `mode` (`claude` / `apertus`), `engine?` (`legacy` / `harness`), `dialect?` (`ag be bs gr lu sg vs zh`), `profile_token?` | Engine, caller dialect and myCSS demo profile for this connection (`profile_token`: the name of a synthetic customer logs them in, `null` logs out, and either starts the conversation anew; left out, the server's `PROFILE` applies). Sent on every connect and on every change. The server answers `ready`; a harness engine then sends `fillers`. A new dialect keeps the conversation (`set_dialect`) |
+| `config` | `mode` (`claude` / `apertus`), `engine?` (`legacy` / `harness`), `dialect?` (`ag be bs gr lu sg vs zh`), `profile_token?`, `consent?` (bool) | Engine, caller dialect and myCSS demo profile for this connection (`profile_token`: the name of a synthetic customer logs them in, `null` logs out, and either starts the conversation anew; left out, the server's `PROFILE` applies). Sent on every connect and on every change. The server answers `ready`; a harness engine then sends `fillers`. A new dialect keeps the conversation (`set_dialect`) |
+| | | `consent` is the logged-in customer's answer to "Darf ich mir merken, wie ich Ihnen am besten erkläre?" (harness engine). Off until it is sent as `true`, ignored for an anonymous caller, and off again when the profile changes. Without it nothing is read from or written to the customer's stored learning profile; `false` after a yes deletes what was stored |
+| | | A `config` without `dialect` leaves the dialect to the server (harness engine, `backend/personal.py`): the logged-in customer's own from the profile, else `DIALECT`. The page has no control for the dialect or the detail level |
 | `hello` | | Sent once after the start tap. The server answers with `intro` |
-| `audio` | `turn`, `mime` (`audio/wav`), `data` (base64, 16 kHz mono 16-bit WAV), `final?` (default `true`) | `final: false`: speculative snapshot of the utterance so far. The server transcribes it; the engine may read, **nothing is spoken before `commit`**. `final: true`: the whole utterance, the turn runs. A newer `audio` drops a transcription that is still running |
-| `commit` | `turn` | The turn is confirmed and the last snapshot was the whole utterance. The server waits for that snapshot's transcript, then the engine answers. The legacy engine answers the last snapshot's text |
+| `audio` | `turn`, `mime` (`audio/wav`), `data` (base64, 16 kHz mono 16-bit WAV), `final?` (default `true`) | `final: false`: speculative snapshot of the utterance so far. The server transcribes it; the engine may read, **nothing is spoken before `commit`**. `final: true`: the whole utterance, the turn runs. At capacity it can displace a queued uncommitted snapshot. A newer `audio` drops a transcription that is still running |
+| `commit` | `turn` | The turn is confirmed and the last snapshot was the whole utterance. The server gives the queued snapshot final priority and waits for its transcript, then the engine answers. A failed recognition sends `stt_failed` and `done`. A snapshot dropped from a full queue sends `busy` and `done` at commit |
 | `resume` | `turn` | The caller spoke again after a snapshot: drop the speculative work. A later `audio` of the same turn replaces it |
 | `text` | `turn`, `text` | A typed question (DEV sheet, tests). Starts a turn |
 | `interrupt` | `turn`, `heard`, `spoken_ms` | The caller cut the answer of `turn` off. `heard` are the words of the `say` texts that had been played at full volume (dialect with the harness engine), `spoken_ms` the time spoken (fillers not counted). Cancels the turn; see [audio.md](audio.md#what-the-assistant-knows-after-a-cut) |
@@ -62,17 +70,18 @@ If the caller goes on after a snapshot, the browser sends `resume`, and at the n
 | Type | Fields | Meaning |
 | --- | --- | --- |
 | `ready` | `modes`, `stt`, `tts`, `mode`, `engine`, `engines`, `dialect` | Sent on connect and after every `config`: the models, the speech services, the engine and dialect in use. Shown in the DEV sheet |
-| `fillers` | `dialect`, `clips: {kind: [{id, text, mime, audio}]}` | The dialect filler pack, sent after `ready` and after a dialect change (harness engine only). Kinds: `ack` ("mhm", "jo", at most 0.6 s), `think` ("Momänt, ich lueg"), `calc` ("Ich rechne das schnäll"), `handover`. The browser decodes it once |
-| `intro` | `text`, `audio` | The AI notice, spoken and shown after the start |
-| `transcript` | `turn`, `text`, `lang`, `final?` | What was understood, for the caption. Personal numbers are removed for the screen (`privacy.py`). Also sent for snapshots (`final: false`) |
+| `fillers` | `dialect`, `clips: {kind: [{id, text, mime, audio}]}` | The dialect filler pack, sent after `ready`, after a dialect change and when the answers change between German and English (harness engine only). `dialect` is `en` for the English pack, which is empty when css-tts cannot speak English. Kinds: `ack` ("mhm", "jo", at most 0.6 s), `think` ("Momänt, ich lueg"), `calc` ("Ich rechne das schnäll"), `handover`. The browser decodes it once |
+| `intro` | `text`, `spoken`, `audio` | The greeting, spoken and shown after the start: who is speaking (Cassie, an AI assistant of CSS) and the question that opens the conversation. `text` is its first sentence alone; `spoken` is the very words the sound says (the question included, and in dialect where the voice speaks dialect), which the myCSS voice agent shows as captions |
+| `transcript` | `turn`, `text`, `lang`, `final?` | What was understood. The myCSS voice agent does not show it: its captions carry the assistant's words only. Personal numbers are removed in any case: the harness identifier filter (`css_harness.sanitize`), including IBANs and birth dates after a cue word, with the call's state when the engine has a `caption`. Also sent for snapshots (`final: false`) |
 | `endpoint` | `turn`, `hold_ms` | Suggested commit hold after a snapshot's transcript: 400 after a finished question, 900 when the sentence seems to go on ("und", "aber", "äh", a number at the end), else 550 |
 | `status` | `turn`, `step` (`listen`, `search`, `calc`, `answer`), `text` | What the assistant is doing, in the customer's language (screen only) |
 | `filler` | `turn`, `kind` | Play a filler of this kind now, if nothing is playing and no `say` of the turn has arrived |
-| `say` | `turn`, `layer` (`fast` / `deep`), `seq`, `text`, `text_de?`, `mime` (`audio/wav` / `audio/mpeg`), `audio`, `last?` | One spoken sentence. `text` is what is spoken (dialect with the harness engine) and drives the captions; `text_de` is the Standard German behind it. `audio` is base64, or `null` if text-to-speech failed (captions still run). `seq` is 0 for the legacy instant phrase and counts up for the answer |
+| `say` | `turn`, `layer` (`fast` / `deep`), `seq`, `text`, `text_de?`, `mime` (`audio/wav` / `audio/mpeg`), `audio`, `last?` | One spoken sentence. `text` is what is spoken (dialect with the harness engine) and drives the captions; `text_de` is the Standard German behind it. `audio` is base64, or `null` if text-to-speech failed or has no voice for the language (captions still run). `seq` is 0 for the legacy instant phrase and counts up for the answer |
 | `cancel` | `turn`, `from_seq?`, `reason?` | Stop the turn's audio now. `reason: "late_guard"` (a late safety flag): drop queued sentences with `seq >= from_seq`, but **play** sentences of the turn that arrive after the cancel (the handover). No reason: drop everything of the turn, also what arrives later |
 | `ui` | `turn`, `replace`, `cards` | Pictures for the stage. `replace: true` replaces what is shown |
 | `done` | `turn` | The turn is finished |
-| `error` | `turn`, `message` | The turn failed; `done` follows. `turn: null` for connection-level errors (an engine that could not be loaded) |
+| `dialect_heard` | `turn`, `dialect`, `previous`, `confidence`, `switch` (`auto`) | Only with `DIALECT_ID=1`: the voice now speaks `dialect`, the dialect heard most in the caller's German turns of this conversation (any of the 8), instead of `previous`. Already switched on the server, from the next sentence on, in the same conversation: nothing to ask. Sent while or after the turn is answered, each time the dialect heard most changes. The myCSS voice agent keeps it as its dialect (not saved), so a later `config` does not switch back |
+| `error` | `turn`, `message`, `code?` | A turn failure is followed by `done`. Connection-level errors carry `turn: null`. Pipeline codes include `invalid_message`, `engine_unavailable`, `stt_failed` and `busy`. |
 
 ## Rules in the browser
 
@@ -148,6 +157,14 @@ Lines over a numeric x axis. Used for the franchise comparison. This is the card
 ### `flow`
 
 Two to four steps in an order, for example franchise, then co-payment, then the insurer. Proposed by the model and filtered in code; the example shows the format.
+A node may name its pictogram (`icon`, one of the orb's pictogram names); without it the `kind` picks one. `"arrows": false`
+on the card means the nodes stand side by side and are not steps.
+
+The harness engine also sends pictures for an answer that explains a rule and has no calculation to show: `topic_cards`
+in `bridge.py` picks them by the source cards the answer rests on (a `flow`, or `key_facts` with one fact and an `icon`).
+A picture goes out with the sentence that says its number or its words (a `ui` without `replace`, just before that
+`say`), so no amount is shown that was not said; for a caller who asks about a child the adults' amounts are left out.
+When a turn carries a `handover` card, the screen shows the telephone only.
 
 ```json
 {
@@ -163,6 +180,7 @@ Two to four steps in an order, for example franchise, then co-payment, then the 
 ### `key_facts`
 
 Two to four figures with a short label. Proposed by the model and filtered in code; the example shows the format.
+The card may name a pictogram (`icon`) that the myCSS voice agent draws above the first figure.
 
 ```json
 {
@@ -173,10 +191,15 @@ Two to four figures with a short label. Proposed by the model and filtered in co
 
 ### `sources`
 
-One small line that names the publishers of the sources used, never a text card.
+One small line that names the sources used, never a text card. Each item may carry the `url` of the page the
+source can be read on (http or https); the screen then shows its name as a link to that page. An item without a
+`url` (a file in the repository, a source with no page) is shown as its name only.
 
 ```json
-{"type": "sources", "title": "Quellen", "items": [{"title": "CSS"}, {"title": "BAG"}]}
+{"type": "sources", "title": "Quellen", "items": [
+  {"title": "KVG Art. 64", "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"},
+  {"title": "BAG", "url": "https://www.bag.admin.ch/de/krankenversicherung-wahlfranchisen"}
+]}
 ```
 
 Titles and labels are produced in the customer's language (German, French or English).

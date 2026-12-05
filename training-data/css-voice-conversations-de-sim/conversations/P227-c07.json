@@ -1,0 +1,151 @@
+{
+ "conv_id": "P227-c07",
+ "persona_id": "P227",
+ "scenario": "Mutter fragt nach Medikamenten und Selbstbehalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:24:13+00:00",
+ "ended": "2026-12-04T20:26:59+00:00",
+ "labels": {
+  "szenario": "Elif übersetzt für ihre Mutter eine Frage zum Selbstbehalt bei Medikamenten.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "stt_wortfehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Nennt zunächst einen höheren Selbstbehalt gerade bei medizinischer Begründung und widerspricht sich anschließend; korrigiert den ursprünglichen Fehler nicht."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:24:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Mutter fragt: Anne, ilacın için ne kadar ödedin? Zählen ihre Medikamente zum Selbstbehalt?",
+   "stt": "äh meine mutter fragt anne ila zin isch ne kadar öde den zählen ihre medikamente zum selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:24:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Kostenbeteiligung gilt: Bei den meisten Medikamenten bezahlst du 10 Prozent Selbstbehalt, sobald deine Franchise im Jahr bereits erreicht ist. Es gibt jedoch eine Ausnahme: Für bestimmte Arzneimittel, die deutlich teurer sind als gleichwertige Generika, gilt ein Selbstbehalt von 40 Prozent. Das ist nur dann der Fall, wenn die Ärztin aus medizinischen Gründen das teurere Originalpräparat verschreibt.\n\nOb die Medikamente Ihrer Mutter genau diesen höheren Selbstbehalt auslösen, hängt vom Wirkstoff und dem konkreten Präparat ab. Das steht auf der Rechnung oder der Packungsbeilage.\n\nFür eine verbindliche Auskunft zu Ihrer persönlichen Situation wenden Sie sich bitte an die CSS-Kundenberatung oder schauen Sie auf der Leistungsabrechnung nach. Ich habe keinen Zugriff auf Ihre Versicherungsdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.79,
+   "t": "2026-12-04T20:24:44+00:00",
+   "heard_text": "Grüezi. Für die Kostenbeteiligung gilt: Bei den meisten Medikamenten bezahlst du 10 Prozent Selbstbehalt, sobald deine Franchise im Jahr bereits erreicht ist.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Vierzig Prozent? Äh, sie hat ein Original, aber es war medizinisch begründet. Trotzdem?",
+   "stt": "vierzig prozent äh sie hat ein original aber es war medizinisch begründet trotzdem",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:24:55+00:00",
+   "interrupted_cassie_after_words": 22
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn die Ärztin das Originalmedikament aus medizinischen Gründen verschrieben hat, gilt trotzdem der normale Selbstbehalt von 10 Prozent. Ein höherer Selbstbehalt von 40 Prozent kommt nur bei Arzneimitteln zur Anwendung, die teurer sind als gleichwertige Generika, nicht bei einem medizinisch begründeten Original.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.51,
+   "t": "2026-12-04T20:24:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, vorhin sagten Sie genau das Gegenteil. Ähm, was soll ich ihr jetzt sagen?",
+   "stt": "ah vorhin sagten sie genau das gegenteil äh was soll ich ihr jetzt sagen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe Ihnen gerade gesagt: Bei einem medizinisch begründeten Originalpräparat gilt der normale Selbstbehalt von 10 Prozent. Ein höherer Selbstbehalt von 40 Prozent kommt nur bei teureren Arzneimitteln ohne medizinische Notwendigkeit zum Einsatz. Sagen Sie Ihrer Mutter also: Für das medizinisch begründete Original bezahlt sie 10 Prozent Selbstbehalt, sobald die Franchise im Jahr erreicht ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.63,
+   "t": "2026-12-04T20:25:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, anne, doktor sebep yazmışsa yüzde on. Und wo steht, ob es anerkannt wurde?",
+   "stt": "gut äh anne doktor sepp jas misch sa jüsde on und wo steht ob es anerkannt wurde",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ob eine medizinische Begründung anerkannt wurde, entscheidet die Versicherung im Rahmen der Prüfung der Rechnung. Das ist kein offenes Kriterium, das man selbst vorab einfach nachschlagen kann. Die Anerkennung wird im Rahmen der Leistungsabrechnung geprüft. Für eine verbindliche Auskunft zu einer konkreten Rechnung wenden Sie sich bitte direkt an die CSS-Kundenberatung oder schauen Sie auf Ihrer Leistungsabrechnung nach, ob der Selbstbehalt korrekt berechnet wurde.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.0,
+   "t": "2026-12-04T20:25:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, sie hat die Abrechnung hier. Zählt die Franchise zuerst auch für diese Medikamente?",
+   "stt": "ähm sie hat die abrechnung hier zählt die fran schiese zuerst auch für diese medikamente",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist korrekt. Die Reihenfolge ist immer gleich: Zuerst bezahlst du die Franchise, dann kommt der Selbstbehalt von 10 Prozent (oder 40 Prozent bei bestimmten Medikamenten). Erst wenn diese beiden Schritte erfüllt sind, übernimmt die Versicherung den Rest. Das gilt auch für Medikamente. Wenn du also noch nicht die volle Franchise erreicht hast, zahlst du die Medikamente zunächst selbst, bis die Franchise aufgebraucht ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.5,
+   "t": "2026-12-04T20:26:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh und die Prämie läuft daneben ganz normal weiter?",
+   "stt": "okay äh und die premiere läuft daneben ganz normal weiter",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Genau. Die Franchise und der Selbstbehalt sind Kostenbeteiligungen, die du nur dann zahlst, wenn du medizinische Leistungen beziehst. Die Prämie für deine Grundversicherung musst du jeden Monat bezahlen – egal, ob du im Monat krank bist oder nicht. Franchise und Selbstbehalt beeinflussen die Prämie nur indirekt: Wer eine höhere Franchise wählt, erhält meist einen Prämienrabatt, trägt aber im Krankheitsfall mehr selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.26,
+   "t": "2026-12-04T20:26:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich frage wegen der Abrechnung bei der CSS nach. Danke und tschüss.",
+   "stt": "gut äh ich frage wegen der abrechnung bei der ces es nach danke und tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Alles Gute für Sie und Ihre Mutter. Tschüss.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.15,
+   "t": "2026-12-04T20:26:40+00:00"
+  }
+ ]
+}

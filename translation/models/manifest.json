@@ -1,0 +1,61 @@
+{
+  "_about": "Model weights the voicebot runs that are too large for git. Each file is fetched by `python -m dialect_voice.models fetch` (run in translation/runtime) into CSS_MODELS_DIR (default ~/.cache/css-voicebot/models) and checked against its sha256. url: hf://<owner>/<repo>/<file>[@revision], https://..., file:///... or a plain path. A url or sha256 of null is filled in by `models upload` or `models pin`. See translation/models/README.md.",
+  "default_translator": "apertus-8b-gsw-v2",
+  "translators": {
+    "apertus-8b-gsw-v2": {
+      "about": "Apertus v1.5 8B (text weights, Q8_0) + LoRA v2: Standard German -> 8 Swiss German dialects. chrF++ on 1,415 test sentences, served exactly like this: 62.2 real Swiss German web text, 59.7 human Tatoeba pairs, 51.0 real speakers' transcripts (same as the bf16 model); 0 changed numbers; first sentence in about 0.3 s on an RTX 5080 (8.8 GB VRAM). Trained in niknal357/apertus-local, swiss-german/ (results/eval-v1.md).",
+      "prompt": "apertus-8b-gsw",
+      "license": "base: Apache-2.0 (swiss-ai/Apertus). Adapter: not yet licensed. Its training data: 197k synthetic pairs written by DeepSeek V4.1 Flash 1017, 10.8k Leipzig web sentences (CC BY 4.0) and 4.5k FineWeb-2 gsw sentences (ODC-By 1.0), German side by the same teacher; attribution needed, no share-alike data.",
+      "files": {
+        "base": {
+          "name": "apertus-v1.5-8b-text-q8_0.gguf",
+          "url": "https://storage.googleapis.com/sg-train-fcc5117a/gguf/apertus-v1.5-8b-text-q8_0.gguf",
+          "sha256": "5080780d520d2e2595b0955fa5b1ffaa227cd63a2652d9cb1da00ff3e739d147",
+          "bytes": 8565374080
+        },
+        "lora": {
+          "name": "v2-lora-f16.gguf",
+          "url": "https://storage.googleapis.com/sg-train-fcc5117a/gguf/v2-lora-f16.gguf",
+          "sha256": "cf98a7b46cebf860cbb25eaf449fdee5a973f3f3ea75c0a203df2aac4baff10c",
+          "bytes": 318793824
+        }
+      },
+      "server": {
+        "port": 8091,
+        "ctx": 4096,
+        "parallel": 4,
+        "gpu_layers": 99
+      }
+    }
+  },
+  "dialect_id": {
+    "about": "Dialect identification from the caller's voice (dialect_id/, used with DIALECT_ID=1). The head (our phoneme n-gram classifier) is in this repository, dialect_id/models/ (repo:<path>, read in place and sha256 checked). The front end is loaded by transformers from the Hugging Face cache at the pinned revision.",
+    "default": "dialect-v5",
+    "models": {
+      "dialect-v5": {
+        "about": "Our phoneme 1-3-gram TF-IDF + logistic regression over 8 dialect regions + Other (French / Standard German) (v5). The pipeline uses the dialect heard most over all turns (any of the 8, from the first turn, switch=auto; top guess after 10 turns: balanced accuracy 0.47 FHNW). The research policy in its .json (only Bern, Wallis, St. Gallen at >= 0.70 after 3 turns, confirm) named 37 % of FHNW callers at 90 % precision.",
+        "license": "Apache-2.0",
+        "front_end": {
+          "repo": "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+          "revision": "2c733782da5604684829819a5eb744c193fe9398",
+          "license": "Apache-2.0",
+          "bytes": 1263535127
+        },
+        "files": {
+          "weights": {
+            "name": "dialect-id-v5.npz",
+            "url": "repo:dialect_id/models/dialect-id-v5.npz",
+            "sha256": "fc42222eefd05156936c1b3693d71c9b555d1016447175fbd4d5fd5701d31798",
+            "bytes": 2131192
+          },
+          "meta": {
+            "name": "dialect-id-v5.json",
+            "url": "repo:dialect_id/models/dialect-id-v5.json",
+            "sha256": "3331effaf3ba6c33ad590952ca73617c2194c65cce9212d90102501f4d856a84",
+            "bytes": 655383
+          }
+        }
+      }
+    }
+  }
+}

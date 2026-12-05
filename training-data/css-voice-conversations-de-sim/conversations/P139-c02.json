@@ -1,0 +1,103 @@
+{
+ "conv_id": "P139-c02",
+ "persona_id": "P139",
+ "scenario": "Alkoholentzug und Rechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:47:21+00:00",
+ "ended": "2026-12-04T19:47:50+00:00",
+ "labels": {
+  "szenario": "Nadia fragt nach Kostenbeteiligung und Spitalbeitrag beim Alkoholentzug ihres Bruders.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Die Ausnahmen beim Spitalbeitrag waren unvollständig; der Übertragungsfehler fünfzig wurde nicht angesprochen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:47:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Bruder war im Spital zum Alkoholentzug. Zählt das auch zur Franchise?",
+   "stt": "äh mein bruder war im spital zum alkoholentzug zählt das auch zur franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, ein stationärer Aufenthalt wegen einer Krankheit zählt zur Franchise und zum Selbstbehalt. Du bezahlst zuerst deine Franchise, dann 10 Prozent Selbstbehalt bis zum Jahresmaximum. Leistungen bei Mutterschaft sind jedoch ausgenommen. Für Details zu deiner konkreten Situation und deiner Franchise wende dich an myCSS oder deine CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.49,
+   "t": "2026-12-04T19:47:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh und da steht noch fünfzehn Franken pro Tag. Was ist das denn?",
+   "stt": "äh und da steht noch fünfzig franken pro tag was ist das denn",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist der Spitalbeitrag. Bei einem stationären Spitalaufenthalt zahlst du zusätzlich CHF 15 pro Tag direkt an das Spital. Dieser Beitrag wird nicht an die Franchise oder den Selbstbehalt angerechnet und hat keine Obergrenze pro Jahr. Kinder bis 18 Jahre und Frauen bei Mutterschaft bezahlen ihn nicht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.66,
+   "t": "2026-12-04T19:47:31+00:00",
+   "heard_text": "Das ist der Spitalbeitrag. Bei einem stationären Spitalaufenthalt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also äh auch wenn er die fünfhundert schon erreicht hat?",
+   "stt": "also äh auch wenn er die fünf hundert schon erreicht hat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:35+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Der Spitalbeitrag von 15 Franken pro Tag wird zusätzlich zur Franchise und zum Selbstbehalt fällig. Er wird nicht auf die Franchise angerechnet und hat keine Obergrenze pro Jahr. Selbst wenn die Franchise und der Selbstbehalt bereits erreicht sind, musst du den Spitalbeitrag bezahlen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.34,
+   "t": "2026-12-04T19:47:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh [Pause 2 s] dann muss ich ihm das erklären. Merci.",
+   "stt": "gut äh dann muss ich ihm das erklären merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Kurz zusammengefasst: Zuerst zahlst du deine Franchise (wenn sie noch nicht erreicht ist). Danach zahlst du 10 Prozent Selbstbehalt, bis du im Jahr maximal CHF 700 erreicht hast. Zusätzlich kommt pro Spitaltag ein Beitrag von CHF 15 hinzu – dieser zählt separat und wird nicht auf die Franchise angerechnet. Wenn du möchtest, kann ich dir ein einfaches Beispiel für eine Rechnung durchgeben, damit er sieht, wie sich das zusammenrechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.53,
+   "t": "2026-12-04T19:47:49+00:00"
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "conv_id": "P074-c28",
+ "persona_id": "P074",
+ "scenario": "Rückkehrer fragt nach Versicherung seiner im Ausland lebenden Tochter",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:59:30+00:00",
+ "ended": "2026-12-04T23:01:08+00:00",
+ "labels": {
+  "szenario": "Daniel fragt nach der Deckung seiner in England lebenden Tochter beim Ferienbesuch in der Schweiz.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet zunächst erfundene CSS-Deckung, danach kategorisch keine Anerkennung der britischen Karte und widerspricht sich mehrfach zum Zugang; verwechselt Tochter mit Schwiegertochter."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:59:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich bin zurück in Chur. Meine Tochter lebt bei ihrer Mutter in England. Kann ich sie mitversichern?",
+   "stt": "äh ich bin zurück in chur meine tochter lebt bei ihrer mutter in england kann ich sie mitversichern",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:59:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine persönlichen Daten wie Versichertennummern oder Adressen entgegennehmen. Für eine konkrete Antwort auf Ihre Frage benötige ich keine Details zu Ihnen oder Ihrer Tochter.\n\nGrundsätzlich gilt: Die obligatorische Krankenversicherung in der Schweiz ist für Personen mit Wohnsitz in der Schweiz obligatorisch. Für Personen mit Wohnsitz im Ausland gelten andere Regeln.\n\nFür eine verbindliche Auskunft zu Ihrer spezifischen Situation wenden Sie sich bitte direkt an den Kundendienst der CSS oder nutzen Sie das Kundenportal myCSS, wo Sie Ihre Fragen sicher stellen können.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.64,
+   "t": "2026-12-04T22:59:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, sie kommt in den Sommerferien für vier Wochen zu mir. Ist sie dann hier gedeckt?",
+   "stt": "äh sie kommt in den sommerferien für vier wochen zu mir ist sie dann hier gedeckt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:59:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, während ihres Aufenthalts in der Schweiz ist Ihre Tochter in der Grundversicherung der CSS versichert. Für Notfälle und medizinische Leistungen gilt sie dann wie jede andere versicherte Person hierzulande.\n\nBitte beachten Sie dennoch:\n- Die Versicherung greift nur für Leistungen der obligatorischen Grundversicherung.\n- Für die Einreise und den Aufenthalt gelten die allgemeinen Einreisebestimmungen für England.\n- Falls Sie für sie eine Reiseversicherung oder Zusatzversicherungen benötigen, erkundigen Sie sich bitte direkt bei der CSS.\n\nFür Details zu Ihrer Police oder speziellen Leistungen wenden Sie sich am besten an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.29,
+   "t": "2026-12-04T22:59:47+00:00",
+   "heard_text": "Ja, während ihres Aufenthalts in der Schweiz ist",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hä? Äh, sie hat gar keine CSS Police. Nur weil sie mich besucht?",
+   "stt": "hä äh sie hat gar keine css police nur weil sie mich besucht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:59:51+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn sie keinen gültigen Versicherungsvertrag in der Schweiz hat, ist sie für medizinische Leistungen während ihres Besuchs nicht durch die obligatorische Grundversicherung der CSS abgedeckt.\n\nFür Besucher aus dem Ausland empfiehlt sich eine Reiseversicherung, die für die Dauer des Aufenthalts Kosten für Arztbesuche, Spitalaufenthalte oder Notfälle übernimmt. Prüfen Sie die Versicherungsbedingungen Ihrer Tochter oder schliessen Sie gegebenenfalls eine separate Reiseversicherung ab.\n\nFür eine verbindliche Auskunft zu Ihrer persönlichen Situation wenden Sie sich bitte direkt an den Kundendienst der CSS oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.71,
+   "t": "2026-12-04T22:59:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm [Pause 3 s] sie hat britische Krankenkarte. Gilt die vielleicht?",
+   "stt": "ähm sie hat britische krankenkarte gilt die vielleicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:59:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die britische Krankenversicherung (NHS) gilt nur im Vereinigten Königreich. In der Schweiz ist sie nicht anerkannt.\n\nFür medizinische Leistungen während ihres Besuchs hier braucht Ihre Tochter entweder eine gültige Schweizer Grundversicherung oder eine private Reiseversicherung, die Leistungen in der Schweiz abdeckt.\n\nFür eine verbindliche Auskunft zu Ihrer Situation wenden Sie sich bitte direkt an den Kundendienst der CSS oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.26,
+   "t": "2026-12-04T23:00:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, sie sagt GHIC, Global Health Insurance Card. Gilt die wirklich nicht?",
+   "stt": "äh sie sagt g h i c global health insurance card gilt die wirklich nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:00:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, die GHIC (Global Health Insurance Card) deckt keine medizinischen Kosten in der Schweiz ab.\n\nDie GHIC gewährt Zugang zu Notfallbehandlungen und notwendigen medizinischen Leistungen während eines vorübergehenden Aufenthalts in EU-/EFTA-Staaten, aber die Schweiz ist kein EU-Mitglied. Für die Schweiz benötigt man entweder eine gültige Schweizer Grundversicherung oder eine private Reiseversicherung, die explizit Leistungen in der Schweiz einschliesst.\n\nFür eine verbindliche Auskunft zu Ihrer persönlichen Situation wenden Sie sich bitte direkt an den Kundendienst der CSS oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.51,
+   "t": "2026-12-04T23:00:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, aber Schweiz ist EFTA. Wo kann ich das vor Reise verbindlich klären?",
+   "stt": "äh aber schweiz ist efta wo kann ich das vor reise verbindlich klären",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:00:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist korrekt: Die Schweiz ist Mitglied der Efta und hat mit der EU ein Abkommen über die Krankenversicherung. Dennoch gilt die GHIC (Global Health Insurance Card) **nicht** für die Schweiz.\n\nDie Abkommen mit der EU decken die Grundversicherung in der Schweiz nicht automatisch ab. Für medizinische Leistungen in der Schweiz benötigen Sie entweder eine gültige Schweizer Grundversicherung oder eine private Reiseversicherung, die explizit Leistungen in der Schweiz einschliesst.\n\nUm vor der Reise eine verbindliche Klärung zu erhalten, wenden Sie sich bitte direkt an die Krankenversicherung Ihrer Tochter im Vereinigten Königreich oder an eine Schweizer Versicherung, die internationale Angebote hat. Der CSS-Kundendienst kann Ihnen keine verbindliche Auskunft zu Policen anderer Anbieter geben.\n\nFür Ihre persönliche Situation empfehle ich den Kontakt über das Kundenportal myCSS oder die Telefonnummer Ihrer CSS-Agentur in Ihrer Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.1,
+   "t": "2026-12-04T23:00:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh gut, dann fragt ihre Mutter beim NHS nach. Soll sie die Karte jedenfalls mitnehmen?",
+   "stt": "äh gut dann fragt ihre mutter beim nhs nach soll sie die karte jedenfalls mitnehmen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:00:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist ein guter Schritt. Lassen Sie ihre Schwiegertochter die Details bei ihrem NHS-Anbieter klären, damit sie weiss, welche Leistungen im Ausland abgedeckt sind.\n\nAber beachten Sie bitte: Die GHIC deckt in der Schweiz **nicht** die Kosten für Arztbesuche, Spitalaufenthalte oder Medikamente ab. Sie gewährt lediglich Zugang zu Notfallbehandlungen unter denselben Bedingungen wie für Schweizer Versicherte – und das ist oft nur eine Notfallversorgung, nicht eine umfassende Deckung.\n\nFür einen vierwöchigen Aufenthalt empfehle ich dennoch dringend, zusätzlich eine private Reiseversicherung abzuschliessen, die die Kostenbeteiligung (Franchise/Selbstbehalt) und Spitalaufenthalte in der Schweiz abdeckt. Die NHS-Karte allein reicht nicht aus.\n\nFür eine verbindliche Auskunft zu Ihrer persönlichen Situation wenden Sie sich bitte direkt an den Kundendienst der CSS oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.28,
+   "t": "2026-12-04T23:00:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, jetzt gewährt sie Zugang, vorher sagten Sie gar nicht. Ich frag wirklich direkt.",
+   "stt": "äh jetzt gewährt sie zugang vorher sagten sie gar nicht ich frag wirklich direkt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:00:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die GHIC gewährt tatsächlich Zugang zu medizinischen Leistungen im Rahmen der Notfallversorgung, wenn Sie sich in einem EU-/Efta-Land aufhalten. Das bedeutet: Sie wird nicht abgewiesen, aber sie ersetzt keine private Reiseversicherung.\n\nDer Zugang ist jedoch beschränkt und deckt nicht automatisch alle Kosten. Sie müssen die Kostenbeteiligung (Franchise und Selbstbehalt) selbst tragen und erhalten keine Rückerstattung vom NHS. Zudem gibt es keine Deckung für nicht-notfallmässige Behandlungen oder den Heimtransport.\n\nFür einen vierwöchigen Aufenthalt in der Schweiz ist die GHIC daher kein vollständiger Schutz. Um sicherzugehen, dass Ihre Tochter im Falle eines Spitals oder einer Behandlung nicht hohe Kosten selbst tragen muss, empfiehlt sich eine zusätzliche Reiseversicherung.\n\nFür eine verbindliche Auskunft zu Ihrer persönlichen Situation wenden Sie sich bitte direkt an den Kundendienst der CSS oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.38,
+   "t": "2026-12-04T23:00:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Na äh, ich prüfe es. Danke und tschüss.",
+   "stt": "na äh ich prüfe es danke und tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:00:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag, ich habe verstanden. Prüfen Sie die Details bitte direkt bei der NHS-Krankenversicherung Ihrer Tochter und vergleichen Sie die Deckung mit einer privaten Reiseversicherung für die Schweiz.\n\nFür eine verbindliche Auskunft zu Ihrer persönlichen Situation wenden Sie sich bitte direkt an den Kundendienst der CSS oder nutzen Sie das Kundenportal myCSS.\n\nIch wünsche Ihnen und Ihrer Familie eine gute Reisevorbereitung. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.87,
+   "t": "2026-12-04T23:01:01+00:00"
+  }
+ ]
+}

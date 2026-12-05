@@ -1,0 +1,146 @@
+{
+ "conv_id": "P089-c09",
+ "persona_id": "P089",
+ "scenario": "Patrick fragt nach versäumter Prämienzahlung und Mahnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:49:25+00:00",
+ "ended": "2026-12-04T19:50:25+00:00",
+ "labels": {
+  "szenario": "Patrick fragt wegen einer verspäteten Prämie nach Versicherungsschutz und Zahlungseingang.",
+  "edge_cases": [
+   "unterbrechung",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "personendaten"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Widerspricht sich über Aufhebung der obligatorischen Versicherung und suggeriert zeitweise unterbrochene Deckung; unklare Aussage zu Zugriff auf persönliche Daten."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:49:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ich habe die Prämie versehentlich zu spät bezahlt. Bin ich jetzt unversichert?",
+   "stt": "äh ich habe die prämie versehentlich zu spät bezahlt bin ich jetzt unversichert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine verspätete Prämienzahlung führt nicht sofort zum Verlust des Versicherungsschutzes. Die Versicherung bleibt bestehen, aber die Krankenkasse kann Verzugszinsen und Mahngebühren erheben. Sobald Sie die Prämie nachzahlen, sind Sie wieder korrekt versichert. Für eine genaue Auskunft zu Ihrer Situation wenden Sie sich bitte direkt an die Kundenberatung der CSS oder Ihr Kundenportal myCSS. Dort haben wir Zugriff auf Ihre persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.42,
+   "t": "2026-12-04T19:49:35+00:00",
+   "heard_text": "Eine verspätete Prämienzahlung führt nicht sofort",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, bleibt bestehen oder erst nach Nachzahlung wieder?",
+   "stt": "moment äh bleibt bestehen oder erst nach nachzahlung wieder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:39+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Die Versicherungsdeckung bleibt bestehen, solange du die Prämie nachzahlst. Sobald die Zahlung bei der CSS eingegangen ist, gilt die Versicherung wieder vollständig. Ohne Zahlung kann die CSS die Versicherung aufheben, aber erst nach einer schriftlichen Mahnung und einer Nachfrist. Für Details zu deiner konkreten Situation wende dich bitte an die Kundenberatung der CSS oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.84,
+   "t": "2026-12-04T19:49:42+00:00",
+   "heard_text": "Die Versicherungsdeckung bleibt bestehen, solange du",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh kann die obligatorische Grundversicherung wirklich aufgehoben werden?",
+   "stt": "äh kann die obligatorische grundversicherung wirklich aufgehoben werden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:47+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die obligatorische Grundversicherung bleibt bestehen, solange du in der Schweiz wohnst und arbeitest. Eine Zahlungsverzögerung führt nicht zum Verlust des Versicherungsschutzes. Du musst die Prämie jedoch nachzahlen, sonst kann die Versicherung Betreibung einleiten und Kosten für Mahnungen sowie Verzugszinsen erheben. Für Details zu deiner Situation wende dich direkt an deine CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.91,
+   "t": "2026-12-04T19:49:50+00:00",
+   "heard_text": "Nein. Die obligatorische Grundversicherung bleibt bestehen,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Sie sagten gerade das Gegenteil. Äh, was passiert bei einer Mahnung?",
+   "stt": "sie sagten gerade das gegenteil äh was passiert bei einer mahnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:54+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Mahnung musst du die ausstehenden Prämien und Kostenbeteiligungen nachzahlen. Solange dies erfolgt, bleibt deine Versicherungsdeckung bestehen. Zahlt du trotz Mahnung nicht, kann der Versicherer deine Leistungen vorübergehend einstellen und die Forderung auf dem Rechtsweg geltend machen. Für eine persönliche Prüfung deiner Situation wende dich direkt an deine CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.26,
+   "t": "2026-12-04T19:49:56+00:00",
+   "heard_text": "Bei einer Mahnung musst du",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh Stopp. Wie sehe ich ob Zahlung eingegangen ist?",
+   "stt": "äh stopp wie sehe ich ob zahlung eingegangen ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:03+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Sie können den Zahlungseingang im Kundenportal myCSS prüfen oder die Kundenberatung der CSS anrufen. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Zahlungsdetails.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.36,
+   "t": "2026-12-04T19:50:05+00:00",
+   "heard_text": "Sie können den Zahlungseingang im",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh ich prüfe selbst. Ihre Auskünfte widersprechen sich. Auf Wiederhören.",
+   "stt": "gut äh ich prüfe selbst ihre auskünfte widersprechen sich auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:10+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin eine KI und gebe Ihnen allgemeine Informationen. Ich habe Ihnen gerade erklärt, dass die obligatorische Grundversicherung bei einer verspäteten Zahlung nicht aufgehoben wird, sondern weiterhin besteht. Eine Mahnung bedeutet, dass Sie die ausstehende Prämie nachzahlen müssen. Für den exakten Zahlungsstatus Ihrer Prämie wenden Sie sich bitte direkt an den Kundendienst der CSS oder prüfen Sie im Kundenportal myCSS. Dort sehen Sie den aktuellen Zahlungsstatus. Ich habe keine Einsicht in Ihre persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.1,
+   "t": "2026-12-04T19:50:17+00:00"
+  }
+ ]
+}

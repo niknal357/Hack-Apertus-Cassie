@@ -1,0 +1,232 @@
+{
+ "conv_id": "P180-c03",
+ "persona_id": "P180",
+ "scenario": "Prämienrechnung und Zahlungsfrist",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:12:06+00:00",
+ "ended": "2026-12-04T20:15:55+00:00",
+ "labels": {
+  "szenario": "Noah verwechselt Prämie, Franchise und Selbstbehalt und versucht eine Beispielrechnung zu verstehen.",
+  "edge_cases": [
+   "stt_fehler",
+   "stt_zahlenfehler",
+   "absurd",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Mehrfach gravierend falsche und widersprüchliche Aussagen zum Selbstbehalt bei Nullfranchise; behauptet bei 100 Franken erst null, dann 100 Franken Eigenanteil und Franchise pro Rechnung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:12:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm hier steht Prämie und Mahnung, ich dachte die Franchise ist die Monatsrechnung?",
+   "stt": "ähm hier steht premiere und mahnung ich dachte die fran schiese ist die monatsrechnung",
+   "pause_before_s": 0.0,
+   "noise": "Freunde reden und kichern im Hintergrund",
+   "t": "2026-12-04T20:12:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie haben recht: Die Prämie ist die monatliche Zahlung an Ihre Krankenversicherung. Die Franchise ist Ihr jährlicher Selbstbehalt, den Sie zuerst selbst bezahlen, bevor die Versicherung Leistungen übernimmt. Eine Mahnung ist eine Zahlungserinnerung für die Prämie. Wenn Sie unsicher sind, wie viel Franchise Sie bereits erreicht haben oder wie eine Abrechnung genau aussieht, helfe ich gerne mit allgemeinen Erklärungen. Für Ihre persönliche Abrechnung wenden Sie sich bitte an myCSS oder Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.81,
+   "t": "2026-12-04T20:12:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh die Prämie ist monatlich und Franchise jährlich, richtig?",
+   "stt": "also äh die premiere ist monatlich und frankreich jährlich richtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:12:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau so ist es. Die Prämie zahlen Sie jeden Monat. Die Franchise ist Ihr jährlicher Selbstbehalt, den Sie pro Kalenderjahr nur einmal erreichen müssen. Wenn Sie möchten, erkläre ich Ihnen gern, wie die Reihenfolge funktioniert: Zuerst zahlen Sie die Franchise selbst, dann kommen 10 Prozent Selbstbehalt bis zum Jahresmaximum.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.37,
+   "t": "2026-12-04T20:12:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm und was ist dann der Selbstbehalt? Ich dachte das wäre identisch.",
+   "stt": "ähm und was ist dann das selbst behalten ich dachte das wäre identisch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, Franchise und Selbstbehalt sind zwei verschiedene Dinge und werden nacheinander berechnet.\n\nDie Franchise ist ein fester Betrag pro Jahr, den Sie selbst bezahlen, bevor die Versicherung etwas übernimmt. Erst wenn Sie diese Franchise erreicht haben, kommt der Selbstbehalt zum Tragen.\n\nDer Selbstbehalt beträgt 10 Prozent der Kosten, die über der Franchise liegen. Er ist pro Jahr begrenzt (für Erwachsene maximal CHF 700, für Kinder maximal CHF 350). Sobald dieser Höchstbetrag erreicht ist, übernimmt die Versicherung die restlichen Kosten für das Jahr vollständig.\n\nKurz gesagt: Zuerst zahlen Sie die Franchise, dann die 10 Prozent Selbstbehalt, bis das Jahresmaximum erreicht ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.67,
+   "t": "2026-12-04T20:13:09+00:00",
+   "heard_text": "Nein, Franchise und Selbstbehalt sind zwei verschiedene Dinge und werden nacheinander berechnet. Die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh und als Siebzehnjähriger habe ich auch dreihundert Franchise?",
+   "stt": "okay äh und als siebzigjähriger habe ich auch drei hundert fran schiese",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen und Kichern",
+   "t": "2026-12-04T20:13:22+00:00",
+   "interrupted_cassie_after_words": 13
+  },
+  {
+   "role": "cassie",
+   "text": "Als Siebzigjähriger gilt für Sie die ordentliche Franchise von CHF 300 pro Kalenderjahr. Sie können diese Franchise erhöhen, um die Prämie zu senken – die maximal mögliche Wahlfranchise beträgt CHF 2500. Die Erhöhung wirkt immer erst ab dem 1. Januar des Folgejahres. Möchten Sie wissen, wie sich eine höhere Franchise auf Ihre Prämie auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.71,
+   "t": "2026-12-04T20:13:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein siebzehn! Ähm ich bin noch nicht siebzig, meine Freunde lachen sich kaputt.",
+   "stt": "nein siebzehn äh ich bin noch nicht siebzig meine freunde lachen sich kaputt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, kein Grund zu lachen! Es ist völlig normal, dass Begriffe wie Franchise, Selbstbehalt und Prämie verwirrend sind. Als Erwachsener (ab 19 Jahren) beträgt die ordentliche Franchise CHF 300 pro Jahr. Sie können diese erhöhen – bis maximal CHF 2500 – um die monatliche Prämie zu reduzieren. Der Selbstbehalt von 10 Prozent kommt erst nach der Franchise zum Tragen.\n\nHaben Sie eine konkrete Frage dazu, zum Beispiel wie die Berechnung funktioniert oder welche Franchise für Sie sinnvoll sein könnte?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.54,
+   "t": "2026-12-04T20:13:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh du bist ja ein Taschenrechner mit schlechtem Gehör. Was gilt denn bei siebzehn?",
+   "stt": "okay äh du bist ja ein taschenrechner mit schlechtem gehör was gilt denn bei siebzehn",
+   "pause_before_s": 0.0,
+   "noise": "Freunde sprechen im Hintergrund",
+   "t": "2026-12-04T20:13:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Als Siebzehnjähriger gelten für Sie andere Regeln als für Erwachsene.\n\nFür Kinder bis 18 Jahre beträgt die ordentliche Franchise CHF 0. Sie können jedoch eine Wahlfranchise wählen, zum Beispiel CHF 100, CHF 200, CHF 300, CHF 400 oder CHF 600 pro Jahr.\n\nDer Selbstbehalt liegt bei CHF 0 (bis maximal CHF 350 pro Jahr, wenn eine Franchise gewählt ist), und es gibt keinen Spitalbeitrag.\n\nMöchten Sie wissen, wie sich eine gewählte Franchise auf die Prämie auswirkt oder welche Franchise für Ihr Budget passen könnte?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.84,
+   "t": "2026-12-04T20:14:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä äh kein Selbstbehalt bei null Franchise? Vorher sagtest du zehn Prozent.",
+   "stt": "hä äh kein selbst behalten bei null frankreich vorher sagtest du zehn prozent",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen im Hintergrund",
+   "t": "2026-12-04T20:14:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau, das ist richtig. Wenn die Franchise bei CHF 0 liegt, zahlen Sie keinen Selbstbehalt. Der Selbstbehalt von 10 Prozent kommt erst dann zum Tragen, wenn Ihre Franchise im laufenden Kalenderjahr bereits erreicht ist und Sie weitere medizinische Leistungen beanspruchen.\n\nBei einer Kinderfranchise von CHF 0 zahlen Sie also erst Kosten selbst, wenn die Rechnungen zusammen CHF 600 (bei einer gewählten Franchise von CHF 600) überschreiten – und dann immer noch nur 10 Prozent davon, bis maximal CHF 350 pro Jahr erreicht sind.\n\nMöchten Sie wissen, wie das konkret bei einer Beispielrechnung aussieht?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.24,
+   "t": "2026-12-04T20:14:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh mach ein Beispiel mit hundert Franken bei null Franchise. Was zahle ich?",
+   "stt": "äh mach ein beispiel mit hundert franken bei null fran schiese was zahle ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 100 und einer Franchise von CHF 0 zahlen Sie nichts selbst. Da die Franchise noch nicht erreicht ist, übernimmt die Grundversicherung die Kosten vollständig. Der Selbstbehalt von 10 Prozent kommt erst zum Tragen, wenn die Franchise im laufenden Jahr bereits erreicht wurde und die Rechnung darüber liegt.\n\nMöchten Sie ein Beispiel, wenn die Franchise bereits CHF 300 erreicht ist und Sie eine Rechnung von CHF 500 erhalten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.81,
+   "t": "2026-12-04T20:14:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh das kann doch nicht sein, null ist doch schon erreicht?",
+   "stt": "äh das kann doch nicht sein null ist doch schon erreicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, wenn die Franchise CHF 0 beträgt, ist sie sofort erreicht. Das bedeutet: Für jede medizinische Leistung müssen Sie den vollen Betrag selbst bezahlen, bis Sie den maximal möglichen Selbstbehalt erreicht haben.\n\nBei CHF 0 Franchise zahlen Sie also bei einer Rechnung von CHF 100 die gesamten CHF 100 selbst. Der Selbstbehalt von 10 Prozent kommt erst ins Spiel, wenn Sie im laufenden Jahr bereits CHF 350 (bei Kindern) oder CHF 700 (bei Erwachsenen) selbst bezahlt haben und weitere Leistungen beanspruchen.\n\nMöchten Sie wissen, wie sich das bis zum Jahresmaximum entwickelt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.84,
+   "t": "2026-12-04T20:15:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was? Erst null, jetzt hundert? Ähm ich verstehe gar nichts mehr.",
+   "stt": "was erst null jetzt hundert äh ich verstehe gar nichts mehr",
+   "pause_before_s": 0.0,
+   "noise": "Freunde reden laut",
+   "t": "2026-12-04T20:15:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, das ist verständlich – diese Begriffe sind verwirrend. Kurz gesagt: Die Franchise ist Ihr jährlicher Selbstbehalt, den Sie zuerst selbst bezahlen müssen.\n\n*   **Franchise CHF 0:** Sie zahlen bei jeder Rechnung den vollen Betrag selbst, bis Sie den maximalen Selbstbehalt erreicht haben (bei Kindern CHF 350, bei Erwachsenen CHF 700).\n*   **Franchise CHF 300:** Sie zahlen die ersten CHF 300 jeder Rechnung selbst. Alles darüber bis zum Jahresmaximum CHF 700 zahlen Sie nur noch zu 10 Prozent selbst.\n\nWenn Sie möchten, berechne ich Ihnen ein konkretes Beispiel mit Ihrer gewünschten Franchise. Welche Franchise haben Sie aktuell?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.59,
+   "t": "2026-12-04T20:15:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ich weiss die Franchise nicht, kann ich das in der Police nachschauen?",
+   "stt": "äh ich weiss die frankreich nicht kann ich das in der polizei nachschauen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, Sie können die Franchise nicht bei der Polizei erfragen. Die Polizei ist für sicherheits- und strafrechtliche Angelegenheiten zuständig, nicht für Versicherungsfragen.\n\nIhre Franchise finden Sie in Ihrer Versicherungspolice, die Sie von Ihrer Krankenversicherung erhalten haben. Alternativ können Sie im Kundenportal myCSS nachschauen oder Ihre CSS-Agentur in Ihrer Nähe anrufen. Diese haben Zugriff auf Ihre persönlichen Daten und können Ihnen sofort sagen, welche Franchise Sie gewählt haben.\n\nMöchten Sie wissen, wo genau Sie im Portal suchen müssen oder wie Sie die Agentur kontaktieren?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.37,
+   "t": "2026-12-04T20:15:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Police, nicht Polizei! Ähm ich frage lieber meine Mutter. Tschüss.",
+   "stt": "police nicht polizei ähm ich frage lieber meine mutter tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss und auf Wiederhören! Wenn Sie Fragen zur Franchise oder Ihrer Versicherung haben, sind wir für Sie da. Sie können jederzeit wieder anrufen oder im myCSS-Portal nachsehen. Alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.49,
+   "t": "2026-12-04T20:15:42+00:00"
+  }
+ ]
+}

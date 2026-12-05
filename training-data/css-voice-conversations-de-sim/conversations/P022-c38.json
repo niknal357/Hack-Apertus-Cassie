@@ -1,0 +1,100 @@
+{
+ "conv_id": "P022-c38",
+ "persona_id": "P022",
+ "scenario": "Verlorene Versichertenkarte vor einem Praxisbesuch",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:24:29+00:00",
+ "ended": "2026-12-04T23:25:03+00:00",
+ "labels": {
+  "szenario": "Verlorene Versichertenkarte vor Arzttermin, mit Baulärm und Unterbruch.",
+  "edge_cases": [
+   "stille",
+   "laerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet pauschal, ohne Karte müsse man zunächst selbst zahlen und Ausweis genüge; Abrechnung und Nachweis sind mit Praxis und CSS abzuklären."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:24:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, mein Versichertenkarte verloren. Ich habe morgen Arzt, was mache?",
+   "stt": "äh mein versichertenkarte verloren ich habe morgen arzt was mache",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:24:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Verlieren Sie bitte nicht die Ruhe. Ohne Versichertenkarte kann der Arzt trotzdem behandeln, aber Sie bezahlen vorerst selbst und reichen die Rechnung später bei Ihrer CSS ein. Notieren Sie sich die Versichertennummer und alle Details der Behandlung. Melden Sie den Verlust sofort der CSS, zum Beispiel über das Kundenportal myCSS oder telefonisch. Dort erhalten Sie eine Ersatzkarte. Für den Arzttermin morgen reicht Ihre Identitätskarte oder ein Ausweis.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.42,
+   "t": "2026-12-04T23:24:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:24:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zu Ihrer Versicherung oder zum Vorgehen mit dem Arzttermin?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.7,
+   "t": "2026-12-04T23:24:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh Bohrer laut. Muss ich immer alles bar zahlen ohne Karte?",
+   "stt": "ja äh bohrer laut muss ich immer alles bar zahlen ohne karte",
+   "pause_before_s": 0.0,
+   "noise": "Bohrmaschine",
+   "t": "2026-12-04T23:24:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das ist nicht korrekt. Ohne Karte bezahlen Sie die Rechnung vorerst selbst und erhalten den Anteil der CSS später zurück. Sobald Sie den Verlust gemeldet haben, erhalten Sie eine Ersatzkarte. Für den Arzttermin morgen reicht Ihre Identitätskarte. Die CSS erstattet Ihnen den gesetzlichen Anteil zurück, abzüglich Franchise und Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.08,
+   "t": "2026-12-04T23:24:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh gut, ich frage Praxis vorher, danke, tschüss.",
+   "stt": "äh gut ich frage praxis vorher danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:24:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss. Falls Sie noch Fragen haben, sind wir für Sie da. Gute Besserung!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.57,
+   "t": "2026-12-04T23:24:52+00:00"
+  }
+ ]
+}

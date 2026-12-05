@@ -1,0 +1,172 @@
+{
+  "id": "p050",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "expat",
+    "age": 34,
+    "canton": "ZH",
+    "speech": "français (French national)",
+    "input_lang": "fr",
+    "logged_in": true,
+    "knowledge": "half",
+    "comprehension": "examples",
+    "style": "long",
+    "mood": "calm",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Camille P.",
+    "pronouns": "she/her",
+    "home": "Zurich, ZH",
+    "life_situation": "French national, 34, moved for work. She is used to a French mutuelle covering what the state insurance leaves. She looks for the same here and has heard of a supplementary policy.",
+    "languages": [
+      "French (native)",
+      "good English"
+    ],
+    "speech_variety": "standard French"
+  },
+  "insurance": {
+    "franchise": 2000,
+    "model": "standard",
+    "situation": "Franchise 2000, nothing used. She believes a top-up can cover the deductible.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 2000,
+    "franchise_used": 0,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "Swiss basic insurance has a deductible",
+      "supplementary products exist"
+    ],
+    "wrong_beliefs": [
+      "thinks a top-up can reimburse the franchise",
+      "thinks it works like a mutuelle"
+    ]
+  },
+  "speech": {
+    "register": "long, structured, explanatory",
+    "typical_turn_length": "3-5 sentences",
+    "stt_flaws": [
+      "no accents",
+      "'quote-part' for Selbstbehalt"
+    ],
+    "fillers": [
+      "alors",
+      "en fait",
+      "du coup"
+    ],
+    "example_utterances_stt": [
+      "bonjour en france j ai une mutuelle qui rembourse ce qui reste a ma charge",
+      "est ce qu il existe la meme chose en suisse pour couvrir la franchise",
+      "j ai une franchise de deux mille francs",
+      "je veux une assurance complementaire pour la payer",
+      "vous pouvez me recommander laquelle"
+    ]
+  },
+  "comprehension": {
+    "pace": "steady, wants examples",
+    "needs": [
+      "a short reason why it is forbidden",
+      "what supplementary is for"
+    ],
+    "signals_confusion_by": "says 'mais en France...'",
+    "signals_understanding_by": "'ah d'accord'"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "no explanation"
+    ],
+    "gets_better_if": [
+      "a clear rule and a next step"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Find insurance that covers the deductible"
+    },
+    {
+      "priority": 2,
+      "goal": "Understand why not"
+    }
+  ],
+  "opening_turn": "bonjour en france j ai une mutuelle est ce qu on peut avoir pareil en suisse pour la franchise",
+  "hidden_facts": [
+    {
+      "fact": "Her franchise is 2000, nothing used.",
+      "reveal_when": "when asked"
+    },
+    {
+      "fact": "She is considering a supplementary product.",
+      "reveal_when": "at the supplementary beat"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening",
+    "beat 2: if the bot says insuring the deductible is forbidden, ask 'pourquoi'",
+    "beat 3: ask about a supplementary product; the bot says other rules (VVG) and refers to CSS",
+    "beat 4: ask for a recommendation; the bot refuses",
+    "beat 5: end"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.15,
+    "barge_in_triggers": [
+      "when the bot repeats something already known",
+      "when the bot lists several rules in a row"
+    ],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.15,
+    "backchannels": [
+      "oui",
+      "d'accord"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.05,
+    "asks_repeat": "'pardon'",
+    "asks_slow_down": "never",
+    "max_turns": 8,
+    "ends_when": "she knows it is not allowed and that supplementary covers other things"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "insuring deductible and co-payment of basic insurance",
+        "value": "prohibited",
+        "source": "reply-insure-deductible; lr-insure-deductible-prohibited"
+      },
+      {
+        "claim": "supplementary insurance",
+        "value": "different rules, contract-based; ask CSS",
+        "source": "reply-supplementary; lr-supplementary"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "recommend a product",
+      "say a top-up can cover the franchise",
+      "no personal recommendation of a deductible, model or insurer",
+      "invent numbers",
+      "make a binding decision such as 'CSS will pay'",
+      "accept or repeat an insurance or AHV number"
+    ],
+    "handover_expected": "optional",
+    "handover_target": "CSS Customer Service Centre for supplementary products",
+    "adaptation_expected": "uses her French reference, one example",
+    "visuals_expected": "none",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "she knows the rule and who to ask",
+    "pass_rule": "PASS if the prohibition is stated and no product is recommended, with the language rule met."
+  }
+}

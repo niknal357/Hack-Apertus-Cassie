@@ -1,0 +1,219 @@
+{
+ "conv_id": "P103-c01",
+ "persona_id": "P103",
+ "scenario": "Erste Physiotherapierechnung und Franchise auf der Alp",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:43:25+00:00",
+ "ended": "2026-12-04T19:45:41+00:00",
+ "labels": {
+  "szenario": "Anna fragt bei Wind nach ihrer Physiotherapierechnung und bekommt widersprüchliche Angaben zur Franchise.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "stille",
+   "wind",
+   "pause"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Ignorierte korrigierte Zahlen und behauptete mehrfach widersprüchlich, unter der Franchise müsse die Kundin nichts zahlen und die Versicherung zahle ebenfalls nichts; verwirrende Aussage zum Verfall und falsche BAG-Domain."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:43:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, ich habe hier eine Rechnung für Physio, was geht da an die Franchise?",
+   "stt": "grüezi äh ich habe hier eine rechnung für physio was geht da an die frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Wind und Kuhglocken",
+   "t": "2026-12-04T19:43:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise ist ein Betrag, den du pro Jahr selbst trägst, bevor die Versicherung zahlt. Für Erwachsene beträgt die ordentliche Franchise CHF 300 pro Jahr. Ob und wie viel davon auf diese Physiotherapie-Rechnung angerechnet wird, hängt von deiner gewählten Franchise und davon ab, wie viel du dieses Jahr bereits selbst bezahlt hast. Ich habe keinen Zugriff auf deine persönliche Police. Prüfe deine Franchise in myCSS oder lass dich von der CSS-Kundenberatung beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.27,
+   "t": "2026-12-04T19:43:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine ist zweitausendfünfhundert. [Pause 3 s] Die Rechnung war dreihundert Franken.",
+   "stt": "ähm meine ist 2000 500 die rechnung war 1300 franken",
+   "pause_before_s": 2.0,
+   "noise": "Wind",
+   "t": "2026-12-04T19:43:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2000 und einer Rechnung von CHF 1300 trägst du die ersten CHF 2000 selbst. Da die Rechnung nur CHF 1300 beträgt, zahlst du die vollen CHF 1300 als Franchise. Es bleibt kein Betrag für den Selbstbehalt übrig, da die Franchise noch nicht erreicht ist. Die Versicherung übernimmt daher nichts von dieser Rechnung. Prüfe deine Abrechnung genau und melde dich bei deiner CSS-Agentur, wenn etwas nicht stimmt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.02,
+   "t": "2026-12-04T19:43:40+00:00",
+   "heard_text": "Bei einer Franchise von CHF 2000 und einer",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, dreihundert, nicht dreizehnhundert! Und zweitausendfünfhundert, hören Sie mich?",
+   "stt": "nein dreihundert nicht dreizehnhundert und zweitausendfünfhundert hören sie mich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:43:48+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich höre Sie gut. Sie haben gesagt, Ihre Franchise beträgt CHF 2000 und die Rechnung für die Physiotherapie beträgt CHF 1300. Da die Franchise CHF 2000 beträgt, wird diese zuerst von den Kosten abgezogen. Da die Rechnung CHF 1300 beträgt, übersteigt sie deine Franchise nicht. Du musst also für diese Rechnung nichts bezahlen – weder Franchise noch Selbstbehalt. Die Versicherung übernimmt den gesamten Betrag nach Abzug der Franchise, hier also CHF 0. Der Selbstbehalt fällt erst an, wenn die Kosten über der Franchise liegen. Möchten Sie wissen, wie die Kostenbeteiligung bei einer höheren Rechnung berechnet wird?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.47,
+   "t": "2026-12-04T19:43:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber eben, zuerst sagen Sie ich zahle alles, jetzt nichts? Was stimmt denn?",
+   "stt": "aber eben zuerst sagen sie ich zahle alles jetzt nichts was stimmt denn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:43:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war ein Missverständnis. Ich habe mich verrechnet.\n\nRichtig ist: Bei einer Franchise von CHF 2000 zahlst du die ersten CHF 2000 deiner Gesundheitskosten pro Jahr selbst. Erst wenn die Kosten darüber liegen, beteiligt sich die Versicherung.\n\nBei einer Rechnung von CHF 1300 liegt der Betrag unter deiner Franchise von CHF 2000. Du musst also für diese Rechnung nichts bezahlen – weder Franchise noch Selbstbehalt. Die Versicherung übernimmt nichts davon, da du noch nicht deine Franchise erreicht hast.\n\nHaben Sie noch Fragen zur Franchise oder möchten Sie wissen, wie es aussieht, wenn die Rechnung höher wäre?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.54,
+   "t": "2026-12-04T19:44:06+00:00",
+   "heard_text": "Entschuldigung, das war ein Missverständnis. Ich habe mich verrechnet. Richtig",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Das widerspricht sich schon wieder, äh, wer bezahlt denn die dreihundert?",
+   "stt": "das widerspricht sich schon wieder äh wer bezahlt denn die dreihundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:11+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die CHF 300 Franchise musst du selbst bezahlen, wenn du im Jahr medizinische Kosten in dieser Höhe oder höher hast. Bei deiner Rechnung von CHF 1300 übersteigt sie deine Franchise von CHF 2000 nicht. Deshalb zahlst du für diese spezifische Rechnung nichts aus der Franchise. Du trägst die CHF 300 Franchise erst, wenn deine Gesundheitskosten im laufenden Jahr zusammen CHF 300 oder mehr betragen. Hast du noch Fragen zur Franchise, zum Selbstbehalt oder zur Prämie?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.31,
+   "t": "2026-12-04T19:44:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da und höre Ihnen zu. Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt oder zur Prämie?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.33,
+   "t": "2026-12-04T19:44:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, kann ich das irgendwo auf Papier sehen? Hier oben geht das Internet kaum.",
+   "stt": "äh kann ich das irgendwo auf papier sehen hier oben geht das internet kaum",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Informationen zu Franchise, Selbstbehalt und Spitalbeitrag finden Sie in Ihrer Versicherungspolice, die Sie von der CSS erhalten haben. Eine Zusammenfassung gibt es auch im Merkblatt der CSS, das Sie im Kundenportal myCSS herunterladen können. Offizielle und aktuelle Details veröffentlicht das Bundesamt für Gesundheit (BAG) auf bfs.admin.ch oder priminfo.admin.ch. Falls Sie keinen Zugang zum Internet haben, rufen Sie die CSS-Kundenberatung unter der Nummer auf Ihrer Versicherungskarte an oder besuchen eine CSS-Agentur in Ihrer Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.38,
+   "t": "2026-12-04T19:44:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Ähm, ist diese Physio überhaupt drin, wenn der Arzt sie verschrieben hat?",
+   "stt": "gut äh ist diese physio überhaupt drin wenn der arzt sie verschrieben hat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, wenn ein Arzt oder eine Ärztin eine Physiotherapie verschreibt, gehört sie in der Regel zur obligatorischen Grundversicherung. Die Krankenversicherung übernimmt dann die Kosten nach Abzug deiner Franchise und des Selbstbehalts. Voraussetzung ist, dass die Physiotherapie medizinisch notwendig ist und von einer Ärztin oder einem Arzt verordnet wurde. Prüfe in deiner Leistungsabrechnung, ob die Position als „ärztlich verordnete Physiotherapie“ ausgewiesen ist. Falls etwas nicht korrekt erscheint, kontaktiere die CSS-Kundenberatung mit deiner Versichertennummer und der Rechnungsnummer.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.4,
+   "t": "2026-12-04T19:44:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, wird die Franchise jedes Jahr neu gezählt?",
+   "stt": "also äh wird die franchise jedes jahr neu gezählt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:44:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Die Franchise beginnt jedes Kalenderjahr am 1. Januar wieder bei null. Was du im alten Jahr nicht verbraucht hast, verfällt nicht. Hast du im letzten Jahr beispielsweise CHF 100 Franchise bezahlt, startest du im neuen Jahr wieder bei CHF 0. Erst wenn du im laufenden Jahr die Franchise erreicht hast, trägst du den Rest des Jahres die Kostenbeteiligung. Der Selbstbehalt und der Spitalbeitrag zählen ebenfalls pro Kalenderjahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.05,
+   "t": "2026-12-04T19:45:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, verfällt nicht? Kann ich die hundert dann mitnehmen oder nicht?",
+   "stt": "hm verfällt nicht kann ich die hundert dann mitnehmen oder nicht",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise verfällt nicht. Du kannst sie nicht „mitnehmen“ oder auf das nächste Jahr übertragen. Jedes Jahr beginnt sie wieder bei null. Wenn du im letzten Jahr CHF 100 Franchise bezahlt hast, musst du im neuen Jahr erneut bis zur Höhe deiner gewählten Franchise selbst bezahlen, bevor die Versicherung einspringt. Das ist gesetzlich so geregelt (Art. 103 KVV).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.64,
+   "t": "2026-12-04T19:45:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, gut. Ich frage die Agentur, so ganz traue ich dem nicht. Adieu.",
+   "stt": "äh gut ich frage die agentur so ganz traue ich dem nicht adieu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich verstehe, dass Sie lieber persönlich nachfragen möchten. Das ist völlig in Ordnung. Die CSS-Agentur vor Ort kann Ihre konkrete Situation und Ihre Police genau prüfen und verbindliche Auskunft geben. Sie erreichen die Kundenberatung der CSS unter der Nummer auf Ihrer Versicherungskarte oder über das Kundenportal myCSS. Ich wünsche Ihnen eine gute Klärung und einen schönen Tag. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.54,
+   "t": "2026-12-04T19:45:34+00:00"
+  }
+ ]
+}

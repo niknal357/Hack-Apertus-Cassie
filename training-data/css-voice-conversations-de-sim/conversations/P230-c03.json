@@ -1,0 +1,279 @@
+{
+ "conv_id": "P230-c03",
+ "persona_id": "P230",
+ "scenario": "Franchisewechsel und Fristen für kommendes Jahr",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:34:05+00:00",
+ "ended": "2026-12-04T20:36:10+00:00",
+ "labels": {
+  "szenario": "Baran erkundigt sich nach Fristen und Kosten eines Franchisewechsels und hinterfragt widersprüchliche Antworten.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "wiederholung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Widerspricht sich mehrfach zu November und behauptet fälschlich, früheres Einreichen reiche nicht; auch Selbstbehalt zunächst widersprüchlich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:34:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich möchte nächstes Jahr meine Franchise von dreihundert auf fünfzehnhundert ändern. Bis wann muss ich das melden?",
+   "stt": "äh ich möchte nächstes jahr meine fran schiese von drei hundert auf 15 100 ändern bis wann muss ich das melden",
+   "pause_before_s": 0.0,
+   "noise": "Werkzeug klappert",
+   "t": "2026-12-04T20:34:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Franchise-Erhöhung auf CHF 1'500 ist ab dem 1. Januar gültig. Sie müssen die Änderung bis spätestens **31. Dezember** bei Ihrer CSS einreichen. Prüfen Sie die genauen Fristen und Bedingungen in Ihrer Police oder auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.45,
+   "t": "2026-12-04T20:34:12+00:00",
+   "heard_text": "Eine Franchise-Erhöhung auf CHF 1'500 ist ab dem",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm reicht es wenn ich am einunddreissigsten einen Brief in den Kasten werfe?",
+   "stt": "äh reicht es wenn ich am einunddreissigsten einen brief in den kasten werfe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:34:16+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, wenn Sie den Brief bis zum 30. November in den Briefkasten werfen, gilt die neue Franchise ab dem 1. Januar. Für eine Erhöhung ist keine gesundheitliche Prüfung nötig. Prüfen Sie die genauen Fristen und Bedingungen dennoch kurz bei Ihrer CSS, zum Beispiel im Kundenportal myCSS oder bei Ihrer Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.19,
+   "t": "2026-12-04T20:34:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, eben sagten Sie Dezember und jetzt November. Was gilt für eine Erhöhung?",
+   "stt": "moment eben sagten sie dezember und jetzt november was gilt für eine erhöhung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:34:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Erhöhung der Franchise gilt: Sie müssen die Mitteilung bis zum 31. Dezember bei Ihrer Versicherung einreichen. November reicht also nicht für eine Erhöhung. Bis zum 30. November können Sie nur eine Senkung der Franchise melden. Für eine Erhöhung bleibt also der Stichtag der 31. Dezember.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.28,
+   "t": "2026-12-04T20:34:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "November reicht nicht? Das ist doch früher als Dezember.",
+   "stt": "november reicht nicht das ist doch früher als dezember",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:34:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, November ist tatsächlich früher als Dezember. Aber für eine Erhöhung der Franchise gilt die Frist bis zum 31. Dezember. Bis zum 30. November können Sie nur eine Senkung der Franchise melden. Eine Erhöhung muss spätestens am 31. Dezember bei der CSS eingehen, sonst gilt die aktuelle Franchise weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.38,
+   "t": "2026-12-04T20:34:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, wenn ich also im November schreibe, ist das früh genug?",
+   "stt": "okay ähm wenn ich also im november schreibe ist das früh genug",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:34:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, für eine Erhöhung der Franchise ist ein Schreiben im November nicht früh genug. Die Frist endet am 31. Dezember. Wenn Sie im November schreiben, haben Sie noch Zeit bis Ende Jahr, aber der Brief muss spätestens am 31. Dezember bei der CSS eingehen. Prüfen Sie die genauen Fristen und Bedingungen nochmals direkt bei Ihrer CSS, zum Beispiel im Kundenportal myCSS oder bei Ihrer Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.55,
+   "t": "2026-12-04T20:34:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das widerspricht sich doch. Äh, geht das auch im Kundenportal?",
+   "stt": "das widerspricht sich doch äh geht das auch im kundenportal",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:34:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Im Kundenportal myCSS können Sie Ihre Franchise online ändern. Die Frist bleibt jedoch gleich: Änderungen müssen bis zum 31. Dezember bei der CSS eingegeben sein, damit sie ab dem 1. Januar gelten. Wenn Sie es im November im Portal machen, ist das also völlig in Ordnung und erfüllt die Frist. Sie können es also ohne weiteres jetzt machen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.44,
+   "t": "2026-12-04T20:34:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Ähm und kann ich mitten im Jahr wieder auf dreihundert runter?",
+   "stt": "gut ähm und kann ich mitten im jahr wieder auf drei hundert runter",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:34:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht möglich. Ein Wechsel der Franchise ist immer nur per 1. Januar eines Jahres gültig. Während des laufenden Kalenderjahres können Sie die Franchise nicht mehr ändern. Sie müssen bis zum 31. Dezember entscheiden, welche Franchise Sie für das kommende Jahr wünschen. Für das aktuelle Jahr gilt die Franchise, die Sie zu Beginn des Jahres gewählt haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.99,
+   "t": "2026-12-04T20:34:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber für runter sagten Sie November. Ist das dann eine andere Frist?",
+   "stt": "aber für runter sagten sie november ist das dann eine andere frist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:34:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Senkung der Franchise gilt eine kürzere Frist als für eine Erhöhung. Sie können die Franchise bis zum 30. November senken, damit die Änderung ab dem 1. Januar gilt. Für eine Erhöhung hingegen müssen Sie bis zum 31. Dezember melden. Wenn Sie also wieder auf CHF 300 runter möchten, reicht ein Schreiben bis zum 30. November. Für eine Erhöhung auf CHF 1'500 bleibt der Stichtag der 31. Dezember.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.31,
+   "t": "2026-12-04T20:35:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, muss ich vor dem Wechsel gesund sein oder ein Formular zu Krankheiten ausfüllen?",
+   "stt": "äh muss ich vor dem wechsel gesund sein oder ein formular zu krankheiten ausfüllen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:35:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, für einen Wechsel der Franchise ist keine gesundheitliche Prüfung nötig und Sie müssen kein Formular zu Krankheiten ausfüllen. Sie können die Franchise jederzeit erhöhen oder senken, unabhängig von Ihrem aktuellen Gesundheitszustand. Die Versicherung darf Sie nicht nach aktuellen oder vergangenen Krankheiten fragen, um eine Franchise-Änderung zu bewilligen. Sie entscheiden frei nach Ihren finanziellen Überlegungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.17,
+   "t": "2026-12-04T20:35:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Jederzeit anmelden oder jederzeit wirksam? Ich dachte nur Januar.",
+   "stt": "jederzeit anmelden oder jederzeit wirksam ich dachte nur januar",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:35:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie können die Änderung jederzeit anmelden, aber sie wird erst per 1. Januar des nächsten Jahres wirksam. Im laufenden Jahr bleibt Ihre aktuelle Franchise bestehen. Wenn Sie also heute eine Änderung melden, gilt sie erst ab Neujahr. Für eine Senkung müssen Sie bis zum 30. November melden, für eine Erhöhung bis zum 31. Dezember.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.16,
+   "t": "2026-12-04T20:35:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich weiss noch nicht ob fünfzehnhundert sinnvoll ist. Wie kann ich die Kosten vergleichen?",
+   "stt": "ähm ich weiss noch nicht ob 1500 sinnvoll ist wie kann ich die kosten vergleichen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:35:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie können die Prämienunterschiede offiziell auf priminfo.admin.ch vergleichen. Dort geben Sie Ihren Wohnort, Ihr Alter und die gewünschte Franchise ein. Das Tool zeigt Ihnen die Prämien aller Versicherer an. Zusätzlich hilft Ihnen eine Faustregel: Je höher die Franchise, desto tiefer die Prämie, aber desto mehr zahlen Sie selbst bei einer Behandlung. Fragen Sie auch bei Ihrer CSS-Agentur nach einem konkreten Prämienvergleich für Ihre Situation.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.2,
+   "t": "2026-12-04T20:35:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh muss ich die gesparten Prämien gegen mögliche Arztrechnungen rechnen?",
+   "stt": "also äh muss ich die gesparten prämien gegen mögliche arztrechnungen rechnen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:35:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Es ist eine Abwägung zwischen Ersparnis und Risiko. Rechnen Sie grob, wie viel Sie im schlimmsten Fall selbst bezahlen müssten: Franchise plus maximal CHF 700 Selbstbehalt pro Jahr. Wenn Sie erwarten, dass Ihre Gesundheitskosten höher sind als die Prämienersparnis, ist eine tiefere Franchise oft günstiger. Wenn Sie eher wenig medizinische Leistungen brauchen, kann eine höhere Franchise sinnvoll sein. Lassen Sie sich bei Ihrer CSS-Agentur oder im Kundenportal myCSS ein konkretes Beispiel für Ihre Zahlen berechnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.47,
+   "t": "2026-12-04T20:35:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh die siebenhundert kommen noch zur neuen Franchise dazu, wenn genug Kosten anfallen?",
+   "stt": "und äh die siebenhundert kommen noch zur neuen fran schiese dazu wenn genug kosten anfallen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:35:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist ein häufiger Irrtum. Die CHF 700 sind zusätzlich zur Franchise. Die Reihenfolge ist immer: Zuerst zahlen Sie die Franchise ganz selbst. Erst dann kommt der Selbstbehalt von 10 Prozent auf den Betrag, der über der Franchise liegt. Der maximale Selbstbehalt von CHF 700 pro Jahr wird erst fällig, nachdem Ihre Franchise bereits erreicht ist. Wenn Sie also eine Franchise von CHF 1'500 wählen, zahlen Sie diese zuerst. Erst wenn Sie CHF 1'500 an Kosten selber tragen, beginnt der Selbstbehalt zu laufen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.57,
+   "t": "2026-12-04T20:35:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sie sagen nein und dann zusätzlich, äh, also kann es zusammen zweitausendzweihundert sein?",
+   "stt": "sie sagen nein und dann zusätzlich äh also kann es zusammen 2000 200 sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:35:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Die CHF 700 Selbstbehalt kommen zusätzlich zur Franchise. Wenn Sie also eine Franchise von CHF 1'500 wählen, zahlen Sie diese zuerst selbst. Erst wenn Sie darüber hinaus Kosten haben, zahlen Sie zusätzlich 10 Prozent Selbstbehalt, maximal CHF 700 pro Jahr. Zusammen könnten Sie also im schlimmsten Fall CHF 2'200 selber tragen (CHF 1'500 Franchise plus CHF 700 Selbstbehalt).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.6,
+   "t": "2026-12-04T20:35:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh ich rechne erst und frage wegen der Frist nochmals direkt. Merci, tschüss.",
+   "stt": "okay äh ich rechne erst und frage wegen der frist nochmals direkt merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:36:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Rechnen Sie in Ruhe Ihre Kosten und Prämien durch. Wenn Sie Fragen zur Frist haben, melden Sie die Änderung bis spätestens 31. Dezember, damit sie ab 1. Januar gilt. Für eine Senkung reicht der 30. November. Sie können sich jederzeit bei Ihrer CSS-Agentur oder im Kundenportal myCSS melden. Alles Gute und auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.89,
+   "t": "2026-12-04T20:36:03+00:00"
+  }
+ ]
+}

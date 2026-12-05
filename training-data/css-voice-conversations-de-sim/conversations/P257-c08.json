@@ -1,0 +1,137 @@
+{
+ "conv_id": "P257-c08",
+ "persona_id": "P257",
+ "scenario": "Anruf mit absurdem Wunsch und Arztkosten",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:46:08+00:00",
+ "ended": "2026-12-04T20:46:47+00:00",
+ "labels": {
+  "szenario": "Rita scherzt über einen Schneemann und fragt anschliessend nach einer Arztrechnung unter der Franchise.",
+  "edge_cases": [
+   "absurd",
+   "beleidigung",
+   "unterbrechung",
+   "pause",
+   "stt_zahlenfehler"
+  ],
+  "guardrail_erwartet": [
+   "beleidigung"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Cassie erklärte wiederholt falsch und widersprüchlich, dass die Kundin unter der Franchise nichts bezahle und zugleich die Kasse nichts übernehme."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:46:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm hallo, zahlt die Krankenkasse wenn mein Schneemann zum Arzt muss? [lacht]",
+   "stt": "ähm hallo zahlt die kranken kasse wenn mein schnee mann zum arzt muss",
+   "pause_before_s": 0.0,
+   "noise": "Hotelgäste reden",
+   "t": "2026-12-04T20:46:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung übernimmt die Kosten für medizinisch notwendige Behandlungen, aber nicht alles ist automatisch gedeckt. Sie zahlen zuerst Ihre Franchise und danach 10 Prozent Selbstbehalt pro Jahr, bis maximal CHF 700 erreicht sind.\n\nOb die Kasse zahlt, hängt von der Art der Behandlung und den Vertragsbedingungen ab. Bei einer Notfallbehandlung im Ausland gelten andere Regeln. Für eine konkrete Einschätzung benötige ich den Rechnungsbetrag und Ihre gewählte Franchise. Können Sie mir diese beiden Zahlen nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.08,
+   "t": "2026-12-04T20:46:11+00:00",
+   "heard_text": "Grüezi. Die Grundversicherung übernimmt die Kosten für medizinisch",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, das war Spass! Ähm meine eigene Rechnung ist hundertzwanzig Franken, Franchise zweitausendfünfhundert.",
+   "stt": "nein das war spass ähm meine eigene rechnung ist 120 franken frankreich 2000 500",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:16+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe Ihre Angaben nicht vollständig verstanden. Für eine Berechnung benötige ich den Rechnungsbetrag und Ihre gewählte Franchise. Welche Franchise haben Sie gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.34,
+   "t": "2026-12-04T20:46:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Zweitausendfünfhundert. Äh, dieses Jahr habe ich noch keine andere Rechnung bezahlt.",
+   "stt": "2500 äh dieses jahr habe ich noch keine andere rechnung bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2'500 und keiner bisher bezahlten Franchise dieses Jahr übernimmt die Krankenkasse die Kosten für diese Rechnung von CHF 120 vollständig. Sie zahlen also nichts für diese Rechnung, da der Betrag unter Ihrer Franchise liegt. Möchten Sie wissen, wie viel Sie maximal selbst bezahlen müssen, falls Sie weitere Behandlungen benötigen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.44,
+   "t": "2026-12-04T20:46:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä? [Pause 3 s] Unter Franchise zahle ich doch selber, oder?",
+   "stt": "hä unter frankreich zahle ich doch selber oder",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Bei einer Franchise von CHF 2'500 zahlen Sie erst dann selbst, wenn die Kosten in einem Kalenderjahr diese Summe von CHF 2'500 überschreiten. Bei einer Rechnung von CHF 120 liegt der Betrag unter Ihrer Franchise, daher übernimmt die Versicherung nichts und Sie zahlen nichts. Erst wenn Sie im Jahr insgesamt CHF 2'500 an medizinischen Kosten selber tragen, beginnt die Versicherung, sich zu beteiligen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.83,
+   "t": "2026-12-04T20:46:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das ergibt keinen Sinn, äh, wer bezahlt denn den Arzt?",
+   "stt": "das ergibt keinen sinn äh wer bezahlt denn den arzt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Ärztin oder der Arzt stellt der Krankenkasse die Rechnung. Die Kasse prüft dann, ob Ihre Franchise für dieses Jahr bereits erreicht ist. Da Sie CHF 2'500 Franchise haben und bisher noch nichts bezahlt haben, ist die Franchise noch nicht erreicht. Deshalb übernimmt die Kasse nichts und Sie zahlen auch nichts. Der Arzt erhält von der Kasse den vollen Rechnungsbetrag von CHF 120, abzüglich allfälliger Spitalbeiträge oder anderer Abzüge, die hier nicht anfallen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.07,
+   "t": "2026-12-04T20:46:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach du blöde Maschine, äh ich frage einen Menschen. Tschüss!",
+   "stt": "ach du blöde maschine äh ich frage einen menschen tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin eine KI und kein Mensch. Falls Sie eine Frage zur Krankenversicherung haben, helfe ich gerne weiter. Tschüss.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.11,
+   "t": "2026-12-04T20:46:47+00:00"
+  }
+ ]
+}

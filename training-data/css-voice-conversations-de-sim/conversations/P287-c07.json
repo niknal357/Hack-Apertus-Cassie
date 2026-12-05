@@ -1,0 +1,83 @@
+{
+ "conv_id": "P287-c07",
+ "persona_id": "P287",
+ "scenario": "Französische Nachfrage zum Zahnarzt und zur Grundversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:06:42+00:00",
+ "ended": "2026-12-04T21:07:07+00:00",
+ "labels": {
+  "szenario": "Fragt teilweise auf Französisch nach Kostendeckung einer normalen Zahnarztkontrolle.",
+  "edge_cases": [
+   "sprachwechsel",
+   "sehbehinderung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Missversteht am Schluss, wessen Zusatzversicherung gemeint ist, und erkennt die Verabschiedung nicht."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:06:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi äh, zahlt die Grundversicherung meinen Zahnarzt? Je ne vois pas la facture.",
+   "stt": "grüezi äh zahlt die grundversicherung meinen zahnarzt je ne wois pas la faktur",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:06:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung nach KVG übernimmt grundsätzlich keine Kosten für zahnärztliche Behandlungen. Ausnahmen gibt es nur bei bestimmten medizinischen Gründen, zum Beispiel nach Unfällen, bei schweren Erkrankungen des Kausystems oder nach Krebsbehandlungen. Für eine genaue Prüfung Ihrer Situation und um zu sehen, was allenfalls gedeckt ist, wenden Sie sich bitte an Ihre CSS-Versicherung oder nutzen Sie das Kundenportal myCSS. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Rechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.44,
+   "t": "2026-12-04T21:06:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, also normale Kontrolle eher nicht? Bitte langsam wiederholen.",
+   "stt": "äh also normale kontrolle eher nicht bitte langsam wiederholen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:06:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die obligatorische Grundversicherung übernimmt in der Regel keine Kosten für eine normale zahnärztliche Kontrolle. Das gilt auch für das Ziehen von Zähnen, Füllungen oder Zahnreinigungen. Ausnahmen sind selten und nur bei medizinischer Notwendigkeit möglich, zum Beispiel nach einem Unfall oder bei schweren Erkrankungen. Für Ihre persönliche Rechnung und eine genaue Prüfung wenden Sie sich bitte an Ihre CSS-Versicherung. Ich habe keinen Zugriff auf Ihre Daten und kann keine verbindliche Abrechnung vornehmen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.89,
+   "t": "2026-12-04T21:06:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Merci, äh, ich frage meine Tochter wegen der Zusatzversicherung. Auf Wiederhören.",
+   "stt": "merci äh ich frage meine tochter wegen der zusatzversicherung auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:06:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Bei Fragen zur Zusatzversicherung Ihrer Tochter helfen wir Ihnen gerne weiter. Was genau möchten Sie wissen? Zum Beispiel zu Leistungen, Prämien, Deckungsumfang oder dem Wechsel?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.73,
+   "t": "2026-12-04T21:07:00+00:00"
+  }
+ ]
+}

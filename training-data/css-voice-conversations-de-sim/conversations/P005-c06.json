@@ -1,0 +1,225 @@
+{
+ "conv_id": "P005-c06",
+ "persona_id": "P005",
+ "scenario": "Milan fragt, was bei einem Umzug mit der Prämie passiert",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:24:59+00:00",
+ "ended": "2026-12-04T19:27:13+00:00",
+ "labels": {
+  "szenario": "Milan fragt beim Umzug nach regionaler Prämie, Adressänderung und Hausarztmodell.",
+  "edge_cases": [
+   "stt_fehler",
+   "laerm",
+   "unterbrechung",
+   "stille",
+   "pause",
+   "fluchen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Widerspricht sich mehrfach zur regionalen Prämie, rät vom Melden des Umzugs ab und behauptet pauschal freie Arztwahl auch im Hausarztmodell."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:24:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ich ziehe nach Zug, wird meine Prämie dann automatisch anders oder was?",
+   "stt": "äh ich ziehe nach zug wird meine premiere dann automatisch anders oder was",
+   "pause_before_s": 1.0,
+   "noise": "Verkehr und Wind",
+   "t": "2026-12-04T19:25:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, die Prämie ändert sich nicht automatisch durch einen Umzug. Sie hängt von Ihrer gewählten Franchise, Ihrem Versicherungsmodell und Ihrem Wohnkanton ab. Diese Faktoren bleiben gleich. Prämien werden jährlich von den Versicherern festgelegt und veröffentlicht. Prüfen Sie auf priminfo.admin.ch die Prämien für Ihren neuen Wohnort oder kontaktieren Sie die CSS für eine persönliche Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.02,
+   "t": "2026-12-04T19:25:10+00:00",
+   "heard_text": "Grüezi. Nein, die Prämie ändert sich nicht automatisch durch einen Umzug. Sie hängt von Ihrer gewählten",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hä äh aber Luzern und Zug sind doch andere Kantone? Du sagst die bleiben gleich.",
+   "stt": "hä äh aber luzern und zug sind doch andere kantone du sagst die bleiben gleich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:15+00:00",
+   "interrupted_cassie_after_words": 16
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie haben recht, Luzern und Zug sind verschiedene Kantone. Aber die Prämie für die Grundversicherung hängt nicht vom Kanton ab. Sie richtet sich nach Versicherer, Modell, Franchise und Alter. Ein Umzug ändert daran nichts. Für Details zu Ihrer konkreten Prämie vergleichen Sie auf priminfo.admin.ch oder kontaktieren Sie Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.34,
+   "t": "2026-12-04T19:25:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was? Eben hast du Kanton gesagt. Also äh hängt sie jetzt vom Wohnort ab oder nicht?",
+   "stt": "was eben hast du kanton gesagt also äh hängt sie jetzt vom wohnort ab oder nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, die Prämie hängt nicht vom Kanton ab. Sie richtet sich nach Versicherer, gewähltem Modell, Franchise und Ihrem Alter. Luzern oder Zug ändern daran nichts. Für Ihre persönliche Prämie vergleichen Sie auf priminfo.admin.ch oder fragen Sie direkt Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.3,
+   "t": "2026-12-04T19:25:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Scheisse, äh im Rechner muss ich doch die Postleitzahl eingeben. Wieso denn?",
+   "stt": "scheisse äh im rechner muss ich doch die postleitzahl eingeben wieso denn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Postleitzahl wird im Prämienrechner priminfo.admin.ch benötigt, weil die Prämien kantonal und regional unterschiedlich sind. Das hat nichts mit der Höhe der Franchise oder Selbstbehalt zu tun, sondern mit der Zuständigkeit der Versicherer und den kantonalen Kostenstrukturen. Für Ihre persönliche Prämie ist die PLZ also nötig. Ich habe keinen Zugriff auf Ihren Vertrag, aber priminfo.admin.ch ist die offizielle und genaue Quelle.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.47,
+   "t": "2026-12-04T19:25:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also doch regional, okay. [Pause 3 s] Äh muss ich den Umzug selber melden?",
+   "stt": "also doch regional okay äh muss ich den umzug selber melden",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, Sie müssen den Umzug nicht melden, um die Prämie anzupassen. Die Prämie bleibt gleich, egal wo Sie wohnen. Sie ändert sich nur, wenn Sie die Franchise wechseln oder ein anderes Modell wählen. Ein Umzug hat keinen Einfluss darauf. Für Änderungen an Ihrer Versicherung wenden Sie sich direkt an Ihre CSS-Agentur oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.21,
+   "t": "2026-12-04T19:25:51+00:00",
+   "heard_text": "Grüezi. Nein, Sie müssen den Umzug nicht melden, um",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hä schon wieder? Mann. Wie weiss CSS überhaupt meine neue Adresse?",
+   "stt": "hä schon wieder mann wie weiss css überhaupt meine neue adresse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:57+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die CSS kennt Ihre aktuelle Adresse aus Ihrer Versicherungspolice und Ihren Einträgen im Kundenportal myCSS. Für die Prämienberechnung ist die Adresse nur für die kantonale Zuordnung relevant, nicht für die Höhe der Franchise oder Selbstbehalt. Sie müssen den Umzug nicht extra melden, aber aktualisieren Sie Ihre Daten im myCSS-Portal, damit Ihre Korrespondenz korrekt ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.96,
+   "t": "2026-12-04T19:26:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt, Prämien oder dem Umzug?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.12,
+   "t": "2026-12-04T19:26:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh ein Lastwagen. Und was ist mit dem Hausarztmodell, wenn ich wegziehe?",
+   "stt": "ja äh ein lastwagen und was ist mit dem haus art modell wenn ich wegziehe",
+   "pause_before_s": 0.0,
+   "noise": "Lastwagen fährt vorbei",
+   "t": "2026-12-04T19:26:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Krankenversicherung unterscheidet nicht zwischen Haus, Wohnung oder LKW. Sie deckt medizinische Leistungen ab, die Sie als Person benötigen. Franchise, Selbstbehalt und Prämien hängen von Ihrer Versicherungspolice ab, nicht von Ihrem Wohnort oder Ihrer Arbeitsweise. Ob Sie in Luzern oder Zug wohnen, ändert daran nichts. Für Details zu Ihrer konkreten Police wenden Sie sich an die CSS-Kundenberatung oder das Portal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.77,
+   "t": "2026-12-04T19:26:29+00:00",
+   "heard_text": "Grüezi. Die Krankenversicherung unterscheidet nicht zwischen Haus, Wohnung oder LKW.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein Mann, Hausarztmodell! Muss ich einen neuen Hausarzt suchen?",
+   "stt": "nein mann hausarztmodell muss ich einen neuen hausarzt suchen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:35+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, beim Umzug müssen Sie keinen neuen Hausarzt suchen. Das Hausarztmodell ist ein Versicherungsmodell, das Sie bei Ihrer Versicherung wählen. Es hängt nicht von Ihrer Adresse ab. Sie können denselben Arzt behalten oder einen neuen wählen – das bleibt Ihnen überlassen. Für Details zu Ihrem Modell und Ihrer Franchise sehen Sie in Ihrer Police oder fragen Sie Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.23,
+   "t": "2026-12-04T19:26:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm und kann der Arzt überhaupt auf so einer Liste sein oder ist das egal?",
+   "stt": "ähm und kann der arzt überhaupt auf so einer liste sein oder ist das egal",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Es ist egal, wo Ihr Arzt wohnt. Für die Grundversicherung gibt es keine Liste von zugelassenen Ärzten. Sie können jede Ärztin oder jeden Arzt in der Schweiz wählen, die oder der eine kantonale Praxisbewilligung hat. Ob Ihr Hausarzt in Luzern oder Zug praktiziert, spielt für die Versicherung keine Rolle. Wichtig ist nur, dass er oder sie im Rahmen der obligatorischen Krankenpflegeversicherung (OKP) abrechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.26,
+   "t": "2026-12-04T19:26:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh ich frage lieber direkt nach. Das war ziemlich widersprüchlich. Tschüss.",
+   "stt": "okay äh ich frage lieber direkt nach das war ziemlich widersprüchlich tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:27:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Wiedersehen und alles Gute für Ihren Umzug! Falls Sie später noch Fragen zur Franchise, zum Selbstbehalt oder zu Ihrer Prämie haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.58,
+   "t": "2026-12-04T19:27:07+00:00"
+  }
+ ]
+}

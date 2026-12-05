@@ -1,0 +1,203 @@
+{
+ "conv_id": "P255-c03",
+ "persona_id": "P255",
+ "scenario": "Maria und Enkelin versuchen den Selbstbehalt auf einer Medikamentenrechnung zu verstehen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:37:30+00:00",
+ "ended": "2026-12-04T20:38:51+00:00",
+ "labels": {
+  "szenario": "Maria und ihre Enkelin klären eine Apothekenrechnung und scheitern an widersprüchlichen Erklärungen.",
+  "edge_cases": [
+   "sprachwechsel",
+   "akzentwechsel",
+   "stille",
+   "pause",
+   "unterbrechung",
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Erfindet Spitalbeitrag zur Apotheke, widerspricht sich bei Prozentrechnung und macht ungesicherte Aussagen zum konkreten Fall; versteht Enkelin-Frage nicht."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:37:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Apotheke Rechnung, da steht Selbstbehalt. [Pause 3 s] Was ist das?",
+   "stt": "äh apotheke rechnung da steht selbst behalten was ist das",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T20:37:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Selbstbehalt ist der Anteil an den Kosten, den du selbst trägst, sobald deine Franchise im Jahr bereits erreicht ist. Nach der Franchise bezahlst du 10 Prozent der darüber liegenden Kosten, bis du maximal CHF 700 pro Jahr erreicht hast. Danach übernimmt die Versicherung den Rest. Auf deiner Apothekenrechnung siehst du, wie viel die CSS bezahlt und wie viel du selbst zahlen musst. Hast du eine konkrete Rechnung vorliegen und möchtest wissen, wie sich die Beträge genau aufteilen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.84,
+   "t": "2026-12-04T20:37:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, hier steht achtzig Franken und dann acht. Aber Franchise auch?",
+   "stt": "ja äh hier steht achtzig franken und dann acht aber frankreich auch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:37:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es scheint, als ob die Rechnung zwei Posten zeigt: CHF 80 und CHF 8. Das ist ungewöhnlich für eine Apothekenrechnung.\n\nDer Betrag von CHF 80 könnte zum Beispiel die Kosten für ein Medikament sein, und die CHF 8 könnten ein Spitalbeitrag sein (CHF 15 pro Tag werden oft auf mehrere Positionen verteilt oder sind Teil einer Behandlung). Oder es handelt sich um einen Tippfehler auf der Rechnung.\n\nIch kann ohne den genauen Rechnungsbetrag und deine gewählte Franchise nicht berechnen, wie viel genau du selbst bezahlst. Die Reihenfolge ist immer: Zuerst Franchise, dann 10 Prozent Selbstbehalt auf den Rest.\n\nKannst du mir den Gesamtbetrag der Rechnung nennen und deine Franchise (CHF 300, 500, 1000 etc.)? Dann kann ich dir mit dem Tool genau zeigen, wie sich die Kosten aufteilen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.75,
+   "t": "2026-12-04T20:37:53+00:00",
+   "heard_text": "Es scheint, als ob die Rechnung zwei Posten zeigt: CHF 80 und CHF 8. Das ist ungewöhnlich für eine Apothekenrechnung.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Spital? Nein, ich war Apotheke! Äh, acht ist zehn Prozent von achtzig, oder?",
+   "stt": "spital nein ich war apotheke äh acht ist zehn prozent von achtzig oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:37:57+00:00",
+   "interrupted_cassie_after_words": 20
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. 10 Prozent von CHF 80 wären CHF 8. Aber hier steht CHF 8 separat neben CHF 80. Das ist nicht der Selbstbehalt, sondern wahrscheinlich ein anderer Posten, zum Beispiel Spitalbeitrag (CHF 15 pro Tag bei stationärem Aufenthalt) oder ein separater Artikel. Für eine genaue Aufteilung brauche ich den Gesamtbetrag der Rechnung und den genauen Behandlungszeitpunkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.27,
+   "t": "2026-12-04T20:38:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber Sie sagen nein und dann acht! Sofia, vieni qua, per favore.",
+   "stt": "aber sie sagen nein und dann acht sofia wieni qua für favone",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:38:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe Sie nicht ganz. Könnten Sie bitte die Rechnung zeigen oder den Gesamtbetrag nennen? Und wissen Sie, wann die Behandlung war (Datum)? Ohne diese Angaben kann ich nicht berechnen, wie sich Franchise, Selbstbehalt und Spitalbeitrag genau verteilen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.16,
+   "t": "2026-12-04T20:38:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Enkelin:] Hallo, hier steht Selbstbehalt acht Franken. Sie waren nicht im Spital.",
+   "stt": "hallo hier steht selbst behalten acht franken sie waren nicht im spital",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:38:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie in der Apotheke waren und kein Spitalaufenthalt stattfand, dann ist der Betrag von CHF 8 wahrscheinlich der Selbstbehalt. Das bedeutet: Ihre Franchise ist im laufenden Jahr bereits erreicht, und von den CHF 80 über der Franchise zahlst du CHF 8 selbst (10 Prozent), den Rest übernimmt die CSS. Der Betrag CHF 80 wurde bereits an deine Franchise angerechnet. Hast du noch weitere Rechnungen dieses Jahr?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.78,
+   "t": "2026-12-04T20:38:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Maria:] Ähm ja, viele. Was heisst erreicht? [Pause 4 s] Bezahlt schon?",
+   "stt": "ähm ja viele was heisst erreicht bezahlt schon",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T20:38:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "„Erreicht\" bedeutet, dass du deine Franchise für dieses Jahr bereits voll ausgeschöpft hast. Du hast also bereits CHF 300 (oder deine gewählte Franchise) an Kosten selbst bezahlt. Jetzt zahlst du bei jeder weiteren Rechnung nur noch 10 Prozent Selbstbehalt, bis du maximal CHF 700 pro Jahr erreicht hast. Danach zahlst du für das restliche Jahr nichts mehr selbst. Hast du eine aktuelle Übersicht über deine bereits bezahlten Kosten dieses Jahr?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.04,
+   "t": "2026-12-04T20:38:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:38:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt oder zur Rechnung? Ich warte gerne.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.56,
+   "t": "2026-12-04T20:38:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich suche Papier. Sofia sagt, wir schauen im myCSS. Kann sie das sehen?",
+   "stt": "ja äh ich suche papier sofia sagt wir schauen im mai css kann sie das sehen",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:38:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf persönliche Versicherungsdaten, Policen oder interne Systeme der CSS. Ich kann keine Dokumente einsehen oder prüfen, was im Mai vereinbart wird. Für eine verbindliche Auskunft zu Ihrer Franchise, Ihren bereits bezahlten Kosten oder Ihrer Police kontaktieren Sie bitte direkt die CSS. Nutzen Sie das Kundenportal myCSS, rufen Sie die Kundenberatung an oder besuchen Sie eine Agentur in Ihrer Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.57,
+   "t": "2026-12-04T20:38:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich meine Enkelin, äh, auf meinem Telefon kann sie sehen?",
+   "stt": "nein ich meine enkelin äh auf meinem telefon kann sie sehen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:38:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Ich habe keinen Zugriff auf Ihr Smartphone, keine Kamera und kann keine Bildschirme sehen. Ich bin eine Sprach-KI, die nur das hört, was Sie sagen, und darauf antwortet. Wenn Sie möchten, dass ich eine konkrete Rechnung prüfe, nennen Sie den Gesamtbetrag und das Datum der Behandlung – dann kann ich Ihnen erklären, wie sich Franchise und Selbstbehalt darauf auswirken.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.31,
+   "t": "2026-12-04T20:38:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Oh je. Ähm, Sofia hilft mir selber. Danke, fertig.",
+   "stt": "oh je äh sofia hilft mir selber danke fertig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:38:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Wenn Sie später noch Fragen zu Franchise, Selbstbehalt, Prämien oder Abrechnungen haben, bin ich für Sie da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.62,
+   "t": "2026-12-04T20:38:45+00:00"
+  }
+ ]
+}

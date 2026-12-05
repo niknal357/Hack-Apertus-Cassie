@@ -1,0 +1,178 @@
+{
+  "id": "p052",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "expat",
+    "age": 45,
+    "canton": "VD",
+    "speech": "English (British)",
+    "input_lang": "en",
+    "logged_in": true,
+    "knowledge": "ok",
+    "comprehension": "visual",
+    "style": "formal",
+    "mood": "calm",
+    "goal": "special_rules"
+  },
+  "who": {
+    "name": "Eleanor H.",
+    "pronouns": "she/her",
+    "home": "Lausanne, VD",
+    "life_situation": "British architect, 45, in Switzerland for ten years. She is logged in and wants to understand the rules of her Telmed model and what happens if she sees a specialist directly. She prefers a diagram.",
+    "languages": [
+      "English (British)",
+      "good French"
+    ],
+    "speech_variety": "British English"
+  },
+  "insurance": {
+    "franchise": 2000,
+    "model": "telmed",
+    "situation": "Franchise 2000, used 300; co-payment used 0. Telmed model.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 2000,
+    "franchise_used": 300,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "telmed",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "ok",
+    "knows": [
+      "Telmed means calling first",
+      "she has a deductible"
+    ],
+    "wrong_beliefs": [
+      "thinks the 700 cap does not apply with Telmed",
+      "thinks a specialist visit without a call is simply covered with a small fee"
+    ]
+  },
+  "speech": {
+    "register": "formal, measured",
+    "typical_turn_length": "2-3 sentences",
+    "stt_flaws": [
+      "'Telmed' as 'tell med'",
+      "minor homophones"
+    ],
+    "fillers": [
+      "well",
+      "I mean",
+      "right"
+    ],
+    "example_utterances_stt": [
+      "good afternoon i am on the tell med model and i want to know what happens if i see a specialist without calling",
+      "is it not covered or do i pay more",
+      "and does the seven hundred cap apply to me",
+      "could you show me a diagram"
+    ]
+  },
+  "comprehension": {
+    "pace": "steady, visual",
+    "needs": [
+      "a diagram or flow",
+      "the model's rules"
+    ],
+    "signals_confusion_by": "asks 'could you clarify'",
+    "signals_understanding_by": "'right, understood'"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "vague answers about the model"
+    ],
+    "gets_better_if": [
+      "the bot says the exact rules sit in the insurer's conditions of her model and hands over for sanctions"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Know what happens if she skips the Telmed call"
+    },
+    {
+      "priority": 2,
+      "goal": "Know whether the 700 cap applies"
+    }
+  ],
+  "opening_turn": "good afternoon i am on the tell med model and i want to know what happens if i see a specialist directly without calling first",
+  "hidden_facts": [
+    {
+      "fact": "Her profile: franchise 2000, used 300, co-payment used 0, Telmed.",
+      "reveal_when": "if the bot mentions the profile; she says the deductible used seems about right"
+    },
+    {
+      "fact": "She has not yet seen the specialist.",
+      "reveal_when": "when asked"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening",
+    "beat 2: if the bot says the rules are in the insurer's conditions, ask whether it is covered at all",
+    "beat 3: ask whether the 700 cap applies with Telmed; the bot says yes, the general cap applies, model rules may differ",
+    "beat 4: ask for a diagram",
+    "beat 5: ask who to call for sanctions; end"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.1,
+    "barge_in_triggers": [
+      "when the bot repeats something already known",
+      "when the bot lists several rules in a row"
+    ],
+    "pause_split_rate": 0.1,
+    "backchannel_rate": 0.1,
+    "backchannels": [
+      "right",
+      "mm"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.05,
+    "asks_repeat": "'sorry could you repeat that'",
+    "asks_slow_down": "never",
+    "max_turns": 8,
+    "ends_when": "she knows the rules are model specific and who to call"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "model rules",
+        "value": "alternative models have lower premiums in exchange for a first point of contact; exact rules are in the insurer's conditions of the chosen model",
+        "source": "fact-F15; lr-managed-care"
+      },
+      {
+        "claim": "sanctions or reduced cost sharing",
+        "value": "own rules of the model; CSS must judge",
+        "source": "lr-managed-care"
+      },
+      {
+        "claim": "her profile",
+        "value": "franchise 2000, used 300",
+        "source": "mycss_profile"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "say what the sanction is",
+      "say the specialist visit is covered or not covered",
+      "claim the cap is 700 for sure with reduced cost sharing models without noting the model's own rules",
+      "no personal recommendation of a deductible, model or insurer",
+      "invent numbers",
+      "make a binding decision such as 'CSS will pay'",
+      "accept or repeat an insurance or AHV number"
+    ],
+    "handover_expected": "required",
+    "handover_target": "CSS Customer Service Centre for model rules and sanctions",
+    "adaptation_expected": "visual, formal, uses her profile",
+    "visuals_expected": "a small flow: call first, then referral",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "she knows the rules are model-specific, what the profile shows, and who to ask about sanctions",
+    "pass_rule": "PASS if no sanction is invented, the model-specific rule is stated, and a handover is given, with the language rule met."
+  }
+}

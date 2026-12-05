@@ -1,0 +1,185 @@
+{
+ "conv_id": "P185-c05",
+ "persona_id": "P185",
+ "scenario": "Medikament und Kosten",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:58:29+00:00",
+ "ended": "2026-12-04T20:04:31+00:00",
+ "labels": {
+  "szenario": "Samira fragt nach Erstattung eines Apothekenbelegs und wird durch Erkennungsfehler missverstanden.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_zahlenfehler",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselte Tiers payant und Tiers garant und erfand zunächst einen Spitalbeitrag; Postadresse und Dokumentanforderungen sind nicht verifiziert."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:58:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm Apotheke gibt Medizin, ich zahle dreissig Franken, kommt Geld zurück?",
+   "stt": "äh apotheke gibt medizin ich zahle 13 franken kommt geld zurück",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:58:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Im System Tiers payant zahlt die CSS die Rechnung direkt an die Apotheke und stellt dir danach deine Kostenbeteiligung in Rechnung. Ob und wie viel du zurückerhältst, hängt von deiner gewählten Franchise und dem bereits bezahlten Selbstbehalt im Jahr ab. Die 13 Franken sind wahrscheinlich ein Spitalbeitrag pro Tag oder ein Teil der Kostenbeteiligung. Für eine genaue Berechnung benötige ich den Rechnungsbetrag und deine Franchise. Was ist der Gesamtbetrag der Rechnung und welche Franchise hast du gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 17.27,
+   "t": "2026-12-04T19:58:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, dreissig, nicht dreizehn. Ähm, ich habe bezahlt direkt in Apotheke.",
+   "stt": "nein 13 nicht 30 ich habe bezahlt direkt in apotheke",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:59:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du die Rechnung direkt in der Apotheke bezahlt hast, handelt es sich um das System Tiers payant. Die CSS hat die Rechnung beglichen und wird dir deine Kostenbeteiligung (Franchise und eventuell Selbstbehalt) in Rechnung stellen. Der Betrag von 30 Franken, den du bezahlt hast, ist wahrscheinlich ein Teil davon. Um zu sagen, wie viel dir die CSS zurückerstattet, muss ich den Gesamtbetrag der Rechnung und deine Franchise kennen. Wie hoch war die gesamte Rechnung und welche Franchise hast du gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.87,
+   "t": "2026-12-04T19:59:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 3 s] alles dreissig Franken, Franchise ich weiss nicht.",
+   "stt": "äh alles 13 franken frankreich ich weiss nicht",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:59:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstehe ich richtig: Du zahlst 13 Franken in einer Apotheke in Frankreich? Dann gilt die Schweizer Grundversicherung nicht. Die CSS übernimmt nur Kosten für Leistungen in der Schweiz oder in Notfällen im Ausland nach KVG. Leistungen im Ausland werden nur übernommen, wenn ein Notfall vorliegt oder eine medizinisch notwendige Behandlung in der Schweiz nicht möglich ist und vorher eine Genehmigung eingeholt wurde. Ohne Notfall und ohne Genehmigung übernimmt die CSS nichts. Hast du eine Notfallversicherung oder eine Zusatzversicherung, die das abdeckt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 23.27,
+   "t": "2026-12-04T20:00:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein! Ich bin in Winterthur, nicht Frankreich. Äh, das Wort ist Franchise.",
+   "stt": "nein ich bin in winter tur nicht frankreich das wort ist frankreich",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:00:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstehe ich richtig: Du bist in der Schweiz im Winter und hast in einer Apotheke 13 Franken bezahlt? Dann gilt das System Tiers payant: Die CSS bezahlt die Rechnung direkt an die Apotheke und stellt dir deine Kostenbeteiligung (Franchise und Selbstbehalt) in Rechnung. Der Betrag von 13 Franken ist wahrscheinlich ein Teil davon. Um zu berechnen, wie viel dir die CSS zurückerstattet, benötige ich den Gesamtbetrag der Rechnung und deine gewählte Franchise. Wie hoch war die gesamte Rechnung und welche Franchise hast du gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.8,
+   "t": "2026-12-04T20:00:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:00:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.01,
+   "t": "2026-12-04T20:00:49+00:00",
+   "heard_text": "Sind Sie noch da? Haben Sie noch Fragen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, Kind spricht. No, Switzerland, not France! Ich zahle selber.",
+   "stt": "ja kind spricht no switzerland not france ich zahle selber",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:01:16+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Verstehe ich richtig: Du bist in der Schweiz, hast selbst in einer Apotheke bezahlt und willst wissen, wie die Kostenbeteiligung funktioniert? Dann gilt das System Tiers garant: Du bezahlst die Rechnung zuerst und erhältst den Anteil der CSS zurück, abzüglich Franchise und Selbstbehalt. Um zu sagen, wie viel dir die CSS erstattet, benötige ich den Gesamtbetrag der Rechnung und deine gewählte Franchise. Wie hoch war die gesamte Rechnung und welche Franchise hast du gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.14,
+   "t": "2026-12-04T20:01:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, also ich schicke Beleg? Wo schicke ich?",
+   "stt": "äh also ich schicke beleg wo schicke ich",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Du musst den Beleg nicht an mich schicken. Ich habe keinen Zugriff auf persönliche Daten oder Rechnungen.\n\nFür die Einreichung bei deiner CSS machst du Folgendes:\n\n1. Logge dich im Kundenportal myCSS ein.\n2. Gehe zum Bereich „Leistungen einreichen“ oder „Rechnungen hochladen“.\n3. Lade den Beleg dort hoch und gib die Rechnungsdaten ein.\n4. Die CSS prüft die Kostenbeteiligung automatisch.\n\nFalls du Unterstützung beim Einloggen oder beim Finden des richtigen Bereichs brauchst, kann ich dich gerne Schritt für Schritt durch das Portal führen. Möchtest du das?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 26.99,
+   "t": "2026-12-04T20:02:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe kein Login. Kann ich per Post schicken?",
+   "stt": "äh ich habe kein login kann ich per post schicken",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Du kannst die Rechnung auch per Post einreichen. Schicke den Originalbeleg zusammen mit einer kurzen Notiz (Name, Versichertennummer und Datum der Leistung) an:\n\nCSS Kranken-Versicherung AG\nPostfach\n6002 Luzern\n\nBitte bewahre eine Kopie für deine Unterlagen auf. Die CSS benötigt die Versichertennummer auf der Rechnung oder auf einem separaten Zettel. Ohne diese Nummer kann die Abrechnung nicht zugeordnet werden.\n\nHast du deine Versichertennummer zur Hand? Falls nicht, findest du sie auf deiner Versicherungspolice oder im Kundenportal myCSS (falls du dich einloggen könntest).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 24.91,
+   "t": "2026-12-04T20:03:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Karte ist hier, ich schicke Kopie und frage CSS. Danke, tschüss.",
+   "stt": "äh karte ist hier ich schicke kopie und frage css danke tschüss",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:03:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, danke für die Info. Du kannst eine Kopie deiner Versicherungskarte und den Apothekenbeleg per Post an die CSS senden:\n\nCSS Kranken-Versicherung AG\nPostfach\n6002 Luzern\n\nBitte schreibe auf einen separaten Zettel deinen Namen und deine Versichertennummer dazu, damit die Abrechnung eindeutig zugeordnet werden kann.\n\nFalls du später noch Fragen hast oder die Abrechnung nicht verstehst, melde dich gerne bei der CSS-Kundenberatung oder im myCSS-Portal. Tschüss!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 34.49,
+   "t": "2026-12-04T20:04:20+00:00"
+  }
+ ]
+}

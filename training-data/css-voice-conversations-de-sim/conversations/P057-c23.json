@@ -1,0 +1,185 @@
+{
+ "conv_id": "P057-c23",
+ "persona_id": "P057",
+ "scenario": "Grenzübertritt ins neue Jahr bei Behandlung und späterer Rechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:28:55+00:00",
+ "ended": "2026-12-04T22:29:44+00:00",
+ "labels": {
+  "szenario": "Dezemberbehandlung und Januarrechnung werden den richtigen Versicherungsjahren zugeordnet und nachgerechnet.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "stille",
+   "rechenfehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Zunächst falscher Restbetrag und irreführende Aussage zu einer angeblichen Obergrenze von 300 Franken; spätere Rechnung richtig."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:28:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also Behandlung Ende Dezember, Rechnung erst im Februar. Welches Jahr zählt für die Franchise?",
+   "stt": "also behandlung ende dezember rechnung erst im februar welches jahr zählt für die franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:28:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Franchise zählt das Behandlungsdatum, nicht das Rechnungsdatum. Eine Behandlung Ende Dezember zählt also zum alten Kalenderjahr, auch wenn die Rechnung erst im Februar kommt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.73,
+   "t": "2026-12-04T22:28:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, im alten Jahr waren schon zweitausenddreihundert verbraucht. Die Dezemberleistung kostet vierhundert.",
+   "stt": "gut äh im alten jahr waren schon 2300 verbraucht die dezemberleistung kostet 400",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:29:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Dann hast du im alten Jahr bereits CHF 2300 Franchise erreicht. Die Dezember-Behandlung von CHF 400 wird zuerst auf deine Franchise angerechnet. Du musst also noch CHF 700 Franchise selbst bezahlen, bis die Versicherung bei dieser Behandlung ihren Anteil übernimmt. Der Rest wird dann mit 10 Prozent Selbstbehalt berechnet. Möchtest du wissen, wie viel das genau ausmacht?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.95,
+   "t": "2026-12-04T22:29:05+00:00",
+   "heard_text": "Dann hast du im alten Jahr bereits",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, Franchise zweitausendfünfhundert. Zweihundert fehlen, nicht siebenhundert.",
+   "stt": "nein äh franchise 2500 200 fehlen nicht 700",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:29:09+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer gewählten Franchise von CHF 2500 und bereits verbrauchten CHF 2300 sind noch CHF 200 Franchise offen. Da die ordentliche Franchise maximal CHF 300 beträgt, musst du von der CHF 400 Rechnung nur noch CHF 200 Franchise selbst bezahlen. Den Rest übernimmt die Versicherung. Der Selbstbehalt von 10 Prozent auf den Betrag über der Franchise wird separat berechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.87,
+   "t": "2026-12-04T22:29:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was heisst maximal dreihundert? Meine gewählte Stufe ist zweitausendfünfhundert.",
+   "stt": "was heisst maximal 300 meine gewählte stufe ist 2500",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:29:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die ordentliche gesetzliche Obergrenze für eine Franchise beträgt CHF 300 pro Jahr. Du hast eine höhere Wahlfranchise von CHF 2500 gewählt – das ist erlaubt und wird von den Versicherern angeboten. CHF 300 ist also die Grenze für die «normale» Franchise; deine CHF 2500 Franchise liegt deutlich darüber.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.47,
+   "t": "2026-12-04T22:29:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, [Pause 2 s] für die vierhundert wären es zweihundert Franchise und zwanzig Selbstbehalt?",
+   "stt": "also für die 400 wären es 200 franchise und 20 selbstbehalt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:29:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Bei CHF 400 Rechnung, CHF 2500 Franchise und bereits CHF 2300 verbraucht, zahlst du noch CHF 200 Franchise selbst. Vom Rest (CHF 200) zahlst du 10 Prozent Selbstbehalt, also CHF 20. Die Versicherung übernimmt den Rest.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.42,
+   "t": "2026-12-04T22:29:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und ein Termin am dritten Januar, äh, fällt dann in die neue Franchise?",
+   "stt": "und ein termin am dritten januar äh fällt dann in die neue franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:29:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Ein Termin am 3. Januar fällt in das neue Kalenderjahr. Die Franchise beginnt jedes Jahr am 1. Januar wieder bei null. Was du im alten Jahr noch offen hattest (die CHF 200), zählt nicht mehr. Im neuen Jahr musst du die Franchise von CHF 2500 wieder von vorne aufbrauchen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.31,
+   "t": "2026-12-04T22:29:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:29:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Selbstbehalt oder Prämien? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.59,
+   "t": "2026-12-04T22:29:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich schau gerade auf die Police. Falls ich die Stufe ändere, zählt die neue für Januar?",
+   "stt": "ja äh ich schau gerade auf die police falls ich die stufe ändere zählt die neue für januar",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:29:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Wenn Sie die Franchise bis zum 31. Dezember ändern, gilt die neue Stufe ab dem 1. Januar des neuen Jahres. Für einen Termin im Januar würden Sie dann die neue Franchise von vorne aufbrauchen. Eine Senkung müsste bis spätestens 30. November bei der CSS eingehen, um ab Januar zu gelten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.35,
+   "t": "2026-12-04T22:29:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, die Fristen prüfe ich. Äh, danke, ich muss weiter.",
+   "stt": "okay die fristen prüfe ich äh danke ich muss weiter",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:29:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Prüfen Sie die Fristen für einen Wechsel auf Ihrer Police oder auf myCSS. Wenn Sie später noch Fragen haben – zu Prämien, Abrechnungen oder Modellen – melden Sie sich einfach. Alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.95,
+   "t": "2026-12-04T22:29:39+00:00"
+  }
+ ]
+}

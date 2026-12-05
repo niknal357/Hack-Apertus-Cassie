@@ -1,0 +1,153 @@
+{
+ "conv_id": "P296-c04",
+ "persona_id": "P296",
+ "scenario": "Taxifahrer fragt für Nachtschichtpflegerin nach Prämie",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:04:19+00:00",
+ "ended": "2026-12-04T21:05:11+00:00",
+ "labels": {
+  "szenario": "Jonas fragt für eine Pflegefachfrau nach unbezahlten Prämien und Ratenzahlung.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "pause",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Erfindet einen automatischen Berufsrabatt und behauptet, die obligatorische Grundversicherung könne wegen ausstehender Prämien gekündigt werden."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:04:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, meine Fahrgästin ist Pflegefachfrau und kommt aus der Nachtschicht. Sie fragt wegen ihrer Prämie.",
+   "stt": "grüezi äh meine fahrgästin ist pflegefachfrau und kommt aus der nachtschicht sie fragt wegen ihrer premiere",
+   "pause_before_s": 0.0,
+   "noise": "Taxifunk und Verkehr",
+   "t": "2026-12-04T21:04:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Als Sprachassistentin der CSS helfe ich gerne zu den Prämien der Grundversicherung. Die Prämie hängt von Ihrer Franchise, Ihrem Wohnort, Ihrem Alter und dem gewählten Modell ab. Eine Pflegefachfrau hat oft Anspruch auf einen Prämienrabatt. Um eine genaue Angabe zu machen, benötige ich Ihre Versichertennummer oder den Kanton, in dem Sie wohnen. Möchten Sie die Prämien offiziell vergleichen? priminfo.admin.ch ist die sichere Plattform des Bundesamts für Gesundheit dafür.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.26,
+   "t": "2026-12-04T21:04:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sie hat die Rechnung vergessen, äh, wie kann sie sehen, ob sie bezahlt ist?",
+   "stt": "sie hat die rechnung vergessen äh wie kann sie sehen ob sie bezahlt ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:04:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ob eine Rechnung bezahlt ist, sieht man in der Regel im Kundenportal myCSS der CSS oder in der Versicherungs-App. Dort sind alle offenen und bereits beglichenen Rechnungen aufgelistet. Alternativ kann sie sich mit ihrer Versichertennummer und dem Geburtsdatum an die Kundenberatung der CSS wenden. Ich habe keinen Zugriff auf persönliche Daten oder Abrechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.49,
+   "t": "2026-12-04T21:04:30+00:00",
+   "heard_text": "Grüezi. Ob eine Rechnung bezahlt ist, sieht man in",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, Rabatt für den Beruf? [Pause 3 s] Ist das sicher bei der Grundversicherung?",
+   "stt": "äh rabatt für den beruf ist das sicher bei der grundversicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:04:35+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, für bestimmte Berufe gibt es in der Grundversicherung einen Prämienrabatt. Pflegefachfrauen gehören zu den Berufsgruppen, die oft profitieren. Der Rabatt wird automatisch gewährt, wenn Sie bei der Versicherung angemeldet sind und der Beruf anerkannt ist. Er senkt Ihre monatliche Prämie, ohne die Leistungen zu ändern. Prüfen Sie in Ihrer Police oder im Kundenportal myCSS, ob der Rabatt bereits berücksichtigt ist. Für eine verbindliche Auskunft wenden Sie sich direkt an Ihre CSS-Agentur oder den Kundendienst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.82,
+   "t": "2026-12-04T21:04:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:04:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie noch eine Frage zu Franchise, Prämien oder Ihrer Versicherung? Ich helfe gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.04,
+   "t": "2026-12-04T21:04:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das überrascht mich. Ähm, sie fragt, ob eine Mahnung gleich die Deckung beendet?",
+   "stt": "das überrascht mich ähm sie fragt ob eine mahnung gleich die deckung beendet",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:04:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, eine Mahnung beendet die Deckung nicht. Die Grundversicherung bleibt bestehen, solange Sie die Prämien rechtzeitig bezahlen und das Versicherungsverhältnis nicht gekündigt ist. Bei ausstehenden Prämien folgen jedoch Mahnungen und im schlimmsten Fall eine Betreibung. Bleiben die Prämien lange unbezahlt, kann der Versicherer den Vertrag kündigen – dann sind Sie jedoch nicht mehr versichert und müssen sich neu anmelden. Bezahlen Sie die offenen Beträge, um eine Unterbrechung der Leistungen zu vermeiden. Haben Sie offene Rechnungen bei der CSS?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.64,
+   "t": "2026-12-04T21:04:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, also sie soll direkt Kontakt aufnehmen. Kann sie eine Ratenzahlung anfragen?",
+   "stt": "okay also sie soll direkt kontakt aufnehmen kann sie eine ratenzahlung anfragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:04:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist möglich. Bei Zahlungsschwierigkeiten kann Ihre Fahrgästin eine Ratenzahlung mit der CSS vereinbaren. Sie sollte sich direkt an den Kundendienst der CSS wenden, zum Beispiel telefonisch oder über das Kundenportal myCSS. Dort wird man ihr helfen, eine Lösung zu finden, die zu ihrer aktuellen Situation passt. Ich habe keinen Zugriff auf persönliche Konten und kann keine Zahlungen veranlassen. Der direkte Kontakt ist der schnellste Weg.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.38,
+   "t": "2026-12-04T21:05:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, sie steigt aus. Merci.",
+   "stt": "gut sie steigt aus merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:05:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Wenn Sie oder Ihre Fahrgästin weitere Fragen zur Krankenversicherung haben, bin ich jederzeit für Sie da. Einen schönen Abend noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.31,
+   "t": "2026-12-04T21:05:04+00:00"
+  }
+ ]
+}

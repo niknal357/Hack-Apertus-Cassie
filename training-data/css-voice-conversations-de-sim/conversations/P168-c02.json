@@ -1,0 +1,133 @@
+{
+ "conv_id": "P168-c02",
+ "persona_id": "P168",
+ "scenario": "Eigene Spitalrechnung und Kostenbeteiligung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:52:37+00:00",
+ "ended": "2026-12-04T19:53:41+00:00",
+ "labels": {
+  "szenario": "Landwirt fragt nach Kostenbeteiligung an einer Spitalrechnung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "wind"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Behandelt zwei Nächte pauschal als zwei beitragspflichtige Tage und behauptet ohne Hinweis auf Ausnahmen, der Spitalbeitrag falle immer an; konkrete Abrechnung hängt von Umständen ab."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:52:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, ähm, ich habe eine Spitalrechnung über 1800 Franken. Meine Franchise ist 300. Was muss ich zahlen?",
+   "stt": "grüezi äh ich habe eine spitalrechnung über 800 franken meine frankreich ist 300 was muss ich zahlen",
+   "pause_before_s": 0.0,
+   "noise": "Traktor läuft",
+   "t": "2026-12-04T19:52:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Spitalrechnung von CHF 800 bei einer Franchise von CHF 300 zahlst du zuerst die Franchise von CHF 300 selbst. Vom Rest von CHF 500 zahlst du 10 Prozent Selbstbehalt, also CHF 50. Für den Spitalaufenthalt kommen zusätzlich CHF 15 pro Tag als Spitalbeitrag hinzu. Da ich den Aufenthaltstag nicht kenne, kann ich den genauen Betrag für den Spitalbeitrag nicht berechnen. Deine Kostenbeteiligung beträgt also mindestens CHF 300 + CHF 50 = CHF 350. Prüfe deine Leistungsabrechnung der CSS für den genauen Spitalbeitrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.34,
+   "t": "2026-12-04T19:52:44+00:00",
+   "heard_text": "Für eine Spitalrechnung von CHF 800 bei einer Franchise",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, ich sagte achtzehnhundert, nicht achthundert. Rechnen Sie nochmals?",
+   "stt": "moment äh ich sagte 1800 nicht 800 rechnen sie nochmals",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:49+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich habe die Zahl falsch verstanden. Für eine Spitalrechnung von CHF 1800 bei einer Franchise von CHF 300 muss ich das mit dem Werkzeug berechnen. Einen Augenblick bitte.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.18,
+   "t": "2026-12-04T19:52:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich war zwei Nächte drin. Ist das dann alles oder kommt noch etwas?",
+   "stt": "äh ich war zwei nächte drin ist das dann alles oder kommt noch etwas",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Kostenbeteiligung gilt zuerst die Franchise, dann der Selbstbehalt. Bei CHF 1800 Rechnungsbetrag und CHF 300 Franchise bezahlst du die ersten CHF 300 selbst. Vom Rest (CHF 1500) zahlst du 10 Prozent Selbstbehalt, also CHF 150. Zusammen sind das CHF 450 zu deinen Lasten. Zusätzlich fällt ein Spitalbeitrag von CHF 15 pro Tag an – da du zwei Nächte warst, kommen CHF 30 dazu. Der Spitalbeitrag wird nicht an die Franchise oder den Selbstbehalt angerechnet. Gesamt also CHF 480.\n\nBitte prüfe deine Leistungsabrechnung genau, da ich keine persönlichen Daten habe. Für deine konkrete Abrechnung wende dich an myCSS oder deine CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.85,
+   "t": "2026-12-04T19:53:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha. Ähm, zählt die Franchise auch, wenn ich sie dieses Jahr schon bezahlt habe?",
+   "stt": "aha äh zählt die franchise auch wenn ich sie dieses jahr schon bezahlt habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:53:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Franchise gilt pro Kalenderjahr. Ist sie bereits erreicht, bezahlst du nur noch den 10 Prozent Selbstbehalt bis zum Jahresmaximum (CHF 700 für Erwachsene). Die Franchise wird nicht zurückerstattet, auch wenn du sie schon bezahlt hast.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.1,
+   "t": "2026-12-04T19:53:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, der Spitalbeitrag kommt trotzdem dazu, auch wenn die Franchise schon voll ist?",
+   "stt": "und äh der spitalbeitrag kommt trotzdem dazu auch wenn die franchise schon voll ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:53:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, der Spitalbeitrag von CHF 15 pro Tag wird immer separat fällig, egal ob deine Franchise bereits erreicht ist oder nicht. Er wird nicht an die Franchise oder den Selbstbehalt angerechnet. Du zahlst ihn zusätzlich zu deiner Kostenbeteiligung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.96,
+   "t": "2026-12-04T19:53:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich schaue zuerst auf die Abrechnung. Merci.",
+   "stt": "gut ähm ich schaue zuerst auf die abrechnung merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:53:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Prüfe auf deiner Leistungsabrechnung genau, wie viel Franchise und wie viel Selbstbehalt bereits angerechnet wurden. Der Spitalbeitrag von CHF 15 pro Tag wird separat ausgewiesen. Wenn etwas unklar ist, kontaktiere deine CSS-Agentur oder nutze myCSS. Alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.91,
+   "t": "2026-12-04T19:53:32+00:00"
+  }
+ ]
+}

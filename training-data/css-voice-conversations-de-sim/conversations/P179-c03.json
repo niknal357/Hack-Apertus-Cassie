@@ -1,0 +1,216 @@
+{
+ "conv_id": "P179-c03",
+ "persona_id": "P179",
+ "scenario": "Volleyballverletzung und Unfallmeldung bei unbekanntem Versicherungsmodell",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:01:21+00:00",
+ "ended": "2026-12-04T20:06:10+00:00",
+ "labels": {
+  "szenario": "Lina erkundigt sich nach der Abrechnung einer Volleyballverletzung und macht mit einer Freundin einen Barcode-Witz.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "absurd",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet pauschal eine Franchise von null und automatische Erkennung über ein zentrales Register; sagt zudem fälschlich, der Unfall müsse der Krankenkasse nicht gemeldet werden. Rechnungs- und Kostenaussagen sind zu pauschal."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:01:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, beim Volleyball bin ich auf dem Finger gelandet, wer zahlt das eigentlich?",
+   "stt": "ähm beim volleyball bin ich auf dem singer gelandet wer zahlt das eigentlich",
+   "pause_before_s": 0.0,
+   "noise": "Freundinnen reden in der Sporthalle",
+   "t": "2026-12-04T20:01:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin für die Krankenversicherung da, nicht für Sportverletzungen. Für Unfälle beim Sport hängt die Kostenübernahme von deiner Versicherung ab. Bei der Grundversicherung werden Unfälle normalerweise gedeckt, aber die Franchise und der Selbstbehalt kommen zur Anwendung. Für eine genaue Abrechnung brauche ich die Rechnungssumme und deine gewählte Franchise. Hast du eine Rechnung erhalten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.73,
+   "t": "2026-12-04T20:01:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Noch nicht, äh, ich bin sechzehn und weiss meine Franchise gar nicht.",
+   "stt": "noch nicht äh ich bin sechzehn und weiss meine frankreich gar nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:01:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für dich als 16-Jährige gilt in der Grundversicherung eine Franchise von CHF 0. Du musst also nichts selbst bezahlen, bevor die Versicherung übernimmt. Bei Unfällen werden die Kosten nach Abzug der Franchise und des Selbstbehalts von 10 Prozent übernommen. Da du noch keine Rechnung hast, kann ich auch nichts berechnen. Hast du noch Fragen zu Franchise, Selbstbehalt oder Prämienmodellen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.22,
+   "t": "2026-12-04T20:01:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, muss ich den Unfall denn irgendwo melden oder macht das die Ärztin?",
+   "stt": "äh muss ich den unfall denn irgendwo melden oder macht das die ärztin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Kostenübernahme durch die Krankenversicherung musst du den Unfall nicht extra melden. Die Ärztin oder der Arzt stellt eine Rechnung aus, die dann wie jede andere Behandlung der Grundversicherung behandelt wird. Die Franchise und der Selbstbehalt werden automatisch abgezogen. Melden musst du den Unfall nur der Unfallversicherung (UVG), falls du bei deiner Arbeit oder Schule unfallversichert bist. Für die Krankenkasse ist nur die Rechnung relevant.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 24.82,
+   "t": "2026-12-04T20:02:24+00:00",
+   "heard_text": "Für die Kostenübernahme durch die Krankenversicherung musst du den Unfall nicht extra",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich gehe aber noch zur Schule. Was heisst unfallversichert dort?",
+   "stt": "okay äh ich gehe aber noch zur schule was heisst unfall versichert dort",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:30+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Für Unfälle in der Schule gilt die obligatorische Krankenversicherung. Wenn du dich bei einer Schulveranstaltung verletzt, sind die medizinischen Kosten grundsätzlich gedeckt. Die Franchise und der Selbstbehalt kommen zur Anwendung, es sei denn, es handelt sich um einen Unfall mit der Schulreise oder einem Schulausflug im Rahmen einer obligatorischen Schulveranstaltung. In solchen Fällen kann die Unfallversicherung des Kantons oder der Schule vorgehen. Für die normale Behandlung beim Arzt oder im Spital gilt deine Grundversicherung. Hast du eine Frage zu Franchise oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 20.52,
+   "t": "2026-12-04T20:02:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das war im Verein, nicht Schule. Ähm, kann ich meine Karte einfach zeigen?",
+   "stt": "das war im verein nicht schule ähm kann ich meine karte einfach zeigen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für medizinische Leistungen in der Schweiz musst du deine Versicherungskarte nicht vorzeigen. Die Leistungserbringer (Arzt, Spital, Apotheke) melden die Behandlung direkt deiner Krankenversicherung. Du bezahlst deine Kostenbeteiligung (Franchise, Selbstbehalt) erst, wenn du die Rechnung erhältst. Zeige deine Karte nur dann vor, wenn du explizit dazu aufgefordert wirst – das ist eher selten. Hast du noch Fragen zu Franchise oder Rechnungsstellung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 23.22,
+   "t": "2026-12-04T20:03:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hä, äh, woher wissen die dann überhaupt bei welcher Kasse ich bin?",
+   "stt": "hä äh woher wissen die dann überhaupt bei welcher kasse ich bin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:03:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Leistungserbringer haben Zugriff auf das zentrale Versicherungsregister (ZVR). Dort ist deine Versichertennummer hinterlegt. Wenn du dich behandeln lässt, wird deine Versicherung automatisch erfasst und die Kostenbeteiligung wird korrekt berechnet. Du musst nichts aktiv tun, um deine Versicherung zu «anzeigen». Hast du noch eine Frage zu Franchise, Prämien oder deiner Police?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 20.73,
+   "t": "2026-12-04T20:03:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Meine Freundin sagt, äh, die scannen meinen Finger wie einen Barcode. [lacht] Stimmt das?",
+   "stt": "okay meine freundin sagt äh die scannen meinen singer wie einen bart code stimmt das",
+   "pause_before_s": 0.0,
+   "noise": "Freundin kichert",
+   "t": "2026-12-04T20:03:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht korrekt. Bei einer medizinischen Behandlung wird deine Versicherung über das zentrale Versicherungsregister (ZVR) automatisch erkannt. Es wird nichts gescannt, weder ein Barcode noch ein QR-Code auf deiner Versicherungskarte. Die Leistungserbringer melden die Behandlung direkt an deine Krankenkasse. Deine Karte dient nur zur Identifikation, falls du sie vorlegst. Hast du noch Fragen zu Franchise oder Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 32.02,
+   "t": "2026-12-04T20:04:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und wenn die Praxis mir die Rechnung nach Hause schickt, was mache ich damit?",
+   "stt": "ähm und wenn die praxis mir die rechnung nach hause schickt was mache ich damit",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:04:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Praxis dir die Rechnung nach Hause schickt, bist du im System «Tiers garant». Das bedeutet: Du bezahlst die Rechnung zuerst selbst und reichst sie dann bei deiner Krankenversicherung ein. Die Versicherung prüft die Kostenbeteiligung (Franchise, Selbstbehalt) und erstattet dir den Restbetrag zurück. Bewahre die Originalrechnung gut auf. Hast du noch Fragen zu Franchise oder Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 18.72,
+   "t": "2026-12-04T20:04:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, zuerst bezahlen. Geht das Einreichen auch mit dem Natel?",
+   "stt": "also äh zuerst bezahlen geht das einreichen auch mit dem natel",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:04:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist möglich. Bei der CSS kannst du die Rechnung auch digital einreichen. Nutze dafür das Kundenportal myCSS auf deinem Smartphone oder scanne die Rechnung mit der myCSS-App ein. Die Versicherung prüft dann automatisch Franchise und Selbstbehalt. Du musst die Rechnung nicht per Post schicken. Hast du noch Fragen zur Einreichung oder zu Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 18.91,
+   "t": "2026-12-04T20:05:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, muss ich das selber zahlen, wenn ich noch gar kein eigenes Geld verdiene?",
+   "stt": "äh muss ich das selber zahlen wenn ich noch gar kein eigenes geld verdiene",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:05:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, grundsätzlich musst du die Kostenbeteiligung selbst tragen, auch wenn du noch kein eigenes Einkommen hast. Das Gesetz sieht vor, dass die Versicherten die Franchise und den Selbstbehalt übernehmen. Wenn es dir finanziell schwerfällt, kannst du dich bei der Sozialhilfe deiner Gemeinde melden. Sie prüfen, ob sie die Kosten übernehmen können. Ich kann keine Zahlungen veranlassen, aber die Sozialberatung deiner Gemeinde hilft dir weiter. Hast du noch Fragen zu Franchise oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 23.78,
+   "t": "2026-12-04T20:05:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay ähm, ich frage meine Mutter und die Praxis direkt. Merci, tschüss.",
+   "stt": "okay ähm ich frage meine mutter und die praxis direkt merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:05:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Viel Erfolg beim Einreichen und gute Besserung! Falls du später noch Fragen zu Franchise, Prämien oder deiner Police hast, bin ich für dich da. Tschüss!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.18,
+   "t": "2026-12-04T20:06:02+00:00"
+  }
+ ]
+}

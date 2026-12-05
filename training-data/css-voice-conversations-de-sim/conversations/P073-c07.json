@@ -1,0 +1,190 @@
+{
+ "conv_id": "P073-c07",
+ "persona_id": "P073",
+ "scenario": "Apotheke, Medikament und Quittung nach erstem Kauf",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:18:52+00:00",
+ "ended": "2026-12-04T19:20:26+00:00",
+ "labels": {
+  "szenario": "Ana fragt nach Erstattung eines selbst bezahlten rezeptfreien Medikaments und sucht ihre Franchise.",
+  "edge_cases": [
+   "sprachbarriere",
+   "stt_zahlenfehler",
+   "stt_fehler",
+   "unterbrechung",
+   "stille",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Ignoriert zunächst Selbstzahlung und verspricht danach pauschal Erstattung; behauptet alle verschriebenen Arzneimittel seien gedeckt, fragt später unpassend nach Arztrechnung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:18:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bezahle Medizin in Apotheke. Kann ich die Quittung schicken?",
+   "stt": "äh ich bezahle medizin in apotheke kann ich die quittung schicken",
+   "pause_before_s": 2.0,
+   "noise": "Küchengeräusche",
+   "t": "2026-12-04T19:18:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Im System Tiers payant bezahlt die CSS die Rechnung direkt an die Apotheke und stellt dir deine Kostenbeteiligung (Franchise, 10 Prozent Selbstbehalt, Spitalbeitrag) in Rechnung. Du musst die Quittung nicht einreichen. Falls du eine Kopie brauchst, behalte sie für deine Unterlagen. Hast du eine konkrete Rechnung und möchtest wissen, wie viel du selbst bezahlst?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.04,
+   "t": "2026-12-04T19:19:04+00:00",
+   "heard_text": "Im System Tiers payant bezahlt die CSS die Rechnung direkt an",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich habe schon selber bezahlt. [Pause 3 s] Nicht CSS.",
+   "stt": "nein ich habe schon selber bezahlt nicht css",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:08+00:00",
+   "interrupted_cassie_after_words": 11
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie die Rechnung selbst bezahlt haben, gilt das System Tiers garant. Sie bezahlen die Rechnung und reichen sie bei Ihrer CSS ein. Die CSS erstattet Ihnen den Anteil zurück, abzüglich Franchise und Selbstbehalt. Senden Sie die Originalrechnung mit der Zahlungsbestätigung an Ihre CSS. Für Details zu Ihrer persönlichen Franchise und Ihrem Selbstbehalt schauen Sie in Ihre Police oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.57,
+   "t": "2026-12-04T19:19:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, aber es war ohne Rezept. Bekomme ich Geld zurück?",
+   "stt": "äh aber es war ohne rezept bekomme ich geld zurück",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei rezeptfreien Medikamenten werden die Kosten in der Regel nicht von der Grundversicherung übernommen. Die CSS erstattet daher nichts zurück. Ausnahme: Wenn ein Arzt das Medikament aus medizinischen Gründen verschrieben hat, kann es anders sein. Prüfen Sie das Rezept oder fragen Sie den Apotheker. Für eine genaue Prüfung Ihrer Rechnung und Ihrer Franchise-Situation reichen Sie die Originalrechnung bei Ihrer CSS ein oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.57,
+   "t": "2026-12-04T19:19:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, Sie sagten vorher, ich kriege Geld. Ähm, also nicht sicher?",
+   "stt": "ah sie sagten vorher ich kriege geld äh also nicht sicher",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war ein Missverständnis. Bei nicht verschreibungspflichtigen Medikamenten ohne ärztliches Rezept erstattet die Grundversicherung in der Regel nichts. Nur verschriebene Arzneimittel werden übernommen. Franchise und Selbstbehalt werden erst fällig, wenn medizinische Leistungen der Grundversicherung in Rechnung gestellt werden. Prüfen Sie das Rezept auf dem Beleg oder fragen Sie den Apotheker. Für Ihre persönliche Abrechnung reichen Sie die Originalrechnung bei der CSS ein oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.12,
+   "t": "2026-12-04T19:19:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zu Franchise, Selbstbehalt oder Ihrer Abrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.92,
+   "t": "2026-12-04T19:19:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, ich suche Kassenzettel. Es war siebenunddreissig Franken.",
+   "stt": "ja ich suche kassen zettel es war sieben drei franken",
+   "pause_before_s": 0.0,
+   "noise": "Geschirr klappert",
+   "t": "2026-12-04T19:19:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Prüfung Ihrer Kostenbeteiligung benötige ich den genauen Rechnungsbetrag und Ihre gewählte Franchise. Sie haben den Betrag genannt (CHF 73.00), aber die Franchise fehlt. Wie hoch ist Ihre gewählte Jahresfranchise (z. B. CHF 300, 500, 1000 usw.)?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.86,
+   "t": "2026-12-04T19:19:51+00:00",
+   "heard_text": "Für eine Prüfung Ihrer Kostenbeteiligung benötige ich",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein nein, äh siebenunddreissig! Und Franchise weiss ich nicht.",
+   "stt": "nein nein äh siebenunddreissig und franchise weiss ich nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:55+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann Ihre Franchise nicht sehen. Bitte nennen Sie Ihre gewählte Jahresfranchise (z. B. CHF 300, CHF 500, …) und ob es sich um eine Arztrechnung aus der Grundversicherung handelt. Dann kann ich Ihnen sagen, ob und wie viel Sie selbst bezahlen müssen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.99,
+   "t": "2026-12-04T19:19:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber ähm ich sagte Apotheke ohne Rezept. Wo sehe ich Franchise?",
+   "stt": "aber äh ich sagte apotheke ohne rezept wo sehe ich frankreich",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei rezeptfreien Medikamenten in der Apotheke werden die Kosten in der Regel nicht von der Grundversicherung übernommen. Franchise und Selbstbehalt kommen hier nicht zur Anwendung. Diese greifen nur bei Leistungen der obligatorischen Krankenpflegeversicherung. Ihre Franchise finden Sie in Ihrer Versicherungspolice oder im Kundenportal myCSS. Möchten Sie wissen, wie Franchise und Selbstbehalt bei einer echten Grundversicherungsrechnung funktionieren?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.93,
+   "t": "2026-12-04T19:20:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, nein danke. Ich frage noch Apothekerin.",
+   "stt": "äh nein danke ich frage noch apothekerin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Die Apothekerin kann Ihnen genau sagen, welche Kosten Sie selbst tragen müssen und ob ein Rezept nötig wäre, damit die Grundversicherung etwas übernimmt. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Abrechnungen. Wenn Sie später Fragen zur Franchise, zum Selbstbehalt oder zu Prämien haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.71,
+   "t": "2026-12-04T19:20:19+00:00"
+  }
+ ]
+}

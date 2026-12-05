@@ -1,0 +1,150 @@
+{
+ "conv_id": "P052-c28",
+ "persona_id": "P052",
+ "scenario": "TV-Werbung für Bestattung und Verwechslung mit Spitalzusatz",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:36:57+00:00",
+ "ended": "2026-12-04T22:37:51+00:00",
+ "labels": {
+  "szenario": "Marco fragt nach Bestattungskosten und ob seine Spitalzusatzversicherung seine Tochter entlasten würde.",
+  "edge_cases": [
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet zunächst selbst den Kundendienst zu kontaktieren; verliert den Kontext und empfiehlt der Tochter irreführend höhere Franchise und eingeschränkten Leistungskatalog."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:36:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, im Fernsehen war Werbung für eine Bestattung. Ist das in meiner Spitalzusatz drin?",
+   "stt": "ähm im fernsehen war werbung für eine bestattung ist das in meiner spital zusatz drin",
+   "pause_before_s": 0.0,
+   "noise": "Fernsehwerbung",
+   "t": "2026-12-04T22:37:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, Bestattungskosten sind in der obligatorischen Grundversicherung der Krankenkasse nicht enthalten. Die Grundversicherung deckt medizinisch notwendige Behandlungen, Medikamente, Spitalaufenthalte und weitere Leistungen nach KVG. Für Bestattungen gibt es keine Leistungen. Prüfen Sie bitte Ihre Zusatzversicherungen oder sprechen Sie mit der Bestattungsorganisation direkt. Für Fragen zu Ihrer Police wende ich mich an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.22,
+   "t": "2026-12-04T22:37:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich fragte nach der Zusatz, nicht der Grundversicherung. Sie rufen dort an?",
+   "stt": "äh ich fragte nach der zusatz nicht der grund versicherung sie rufen dort an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie haben recht. Ich habe mich nicht eindeutig ausgedrückt. Die obligatorische Grundversicherung der Krankenkasse deckt Bestattungskosten nicht ab. Für solche Leistungen müssten Sie eine private Bestattungsversicherung oder eine Zusatzversicherung haben. Ich habe keinen Zugriff auf Ihre Police. Für eine verbindliche Auskunft rufen Sie bitte direkt bei Ihrer CSS-Agentur oder im Kundendienst an. Ich helfe gerne bei Fragen zur Grundversicherung, Franchise, Prämien oder Kostenbeteiligung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.34,
+   "t": "2026-12-04T22:37:11+00:00",
+   "heard_text": "Grüezi. Sie haben recht. Ich habe mich nicht",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, Sie können also nicht selbst für mich telefonieren?",
+   "stt": "gut äh sie können also nicht selbst für mich telefonieren",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:15+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig, ich kann keine Telefonate für Sie führen. Ich bin ein Sprachassistent, der Informationen gibt. Für eine persönliche Beratung oder das Abklären Ihrer Police wenden Sie sich bitte direkt an den Kundendienst der CSS. Wie kann ich Ihnen sonst weiterhelfen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.95,
+   "t": "2026-12-04T22:37:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Verstehe. [Pause 3 s] Ich will nur, dass meine Tochter später nicht alles zahlen muss.",
+   "stt": "verstehe ich will nur dass meine tochter später nicht alles zahlen muss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein wichtiges Anliegen. Für Ihre Tochter gibt es verschiedene Wege, die Kostenbeteiligung zu reduzieren oder zu umgehen: Sie kann eine höhere Franchise wählen (zum Beispiel CHF 500, 1000, 1500, 2000 oder 2500), was die monatliche Prämie senkt, aber den Selbstbehalt erhöht. Oder sie entscheidet sich für eine Versicherung mit eingeschränktem Leistungskatalog (z.B. Hausarztmodell), was ebenfalls Prämien spart. Für junge Erwachsene bis 25 Jahre gelten zudem besondere Regelungen. Für eine passende Lösung prüfen Sie die Prämien auf priminfo.admin.ch oder lassen Sie sich in einer CSS-Agentur beraten. Ich habe keinen Zugriff auf persönliche Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.33,
+   "t": "2026-12-04T22:37:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich meine meine Beerdigung, nicht ihre Franchise.",
+   "stt": "nein äh ich meine meine beerdigung nicht ihre franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Verstanden. Für Ihre eigene Beerdigung übernimmt die obligatorische Grundversicherung der Krankenkasse keine Kosten. Diese deckt ausschliesslich medizinisch notwendige Behandlungen, Spitalaufenthalte, Medikamente und weitere Leistungen nach KVG. Für Bestattungen müssen Sie privat vorsorgen – zum Beispiel mit einer Bestattungsvorsorge, einer privaten Versicherung oder aus Ersparnissen. Für Fragen zu Ihrer Krankenversicherung stehe ich gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.68,
+   "t": "2026-12-04T22:37:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, ich schaue meine Unterlagen mit meiner Tochter an. Äh, danke.",
+   "stt": "also ich schaue meine unterlagen mit meiner tochter an äh danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Es ist sehr verantwortungsbewusst, dass Sie gemeinsam die Unterlagen prüfen. Wenn Sie Fragen zu den Begriffen Franchise, Selbstbehalt, Spitalbeitrag oder den verschiedenen Versicherungsmodellen haben, helfe ich Ihnen gerne weiter. Wie kann ich Sie dabei unterstützen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.69,
+   "t": "2026-12-04T22:37:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, das war alles. Auf Wiederhören.",
+   "stt": "nein das war alles auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:37:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Wiederhören. Ich bin für Sie da, wenn Sie Fragen zur Krankenversicherung haben. Einen schönen Abend.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.43,
+   "t": "2026-12-04T22:37:45+00:00"
+  }
+ ]
+}

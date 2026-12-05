@@ -1,0 +1,232 @@
+{
+ "conv_id": "P328-c04",
+ "persona_id": "P328",
+ "scenario": "Altes Headset und Radio stören Fragen zu Medikamenten und Generika",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:30:44+00:00",
+ "ended": "2026-12-04T21:32:17+00:00",
+ "labels": {
+  "szenario": "Radio und Headset stören Fragen zu Medikamenten, Generika und Kostenbeteiligung.",
+  "edge_cases": [
+   "stt_fehler",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "radio"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt Franchisezahl, behauptet zunächst nichts werde angerechnet und widerspricht sich bei Selbstbehalt und Abrechnung; pauschale 40-Prozent-Aussagen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:30:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm das Radio läuft, äh was zahle ich für ein Generikum in der Apotheke?",
+   "stt": "hm das radio lauft äh was zahle ich für ein gen erikum in der apotheke",
+   "pause_before_s": 0.0,
+   "noise": "Radio und Headset knistert",
+   "t": "2026-12-04T21:30:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Im Tiers payant-System bezahlt die CSS die Arzneimittelrechnung direkt an die Apotheke. Du zahlst nur deine Kostenbeteiligung: zuerst die Franchise, dann 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Für bestimmte Arzneimittel gilt ein erhöhter Selbstbehalt von 40 Prozent, wenn das Originalpräparat teurer ist als ein gleichwertiges Generikum. Möchten Sie wissen, wie sich das konkret auf einen Rechnungsbetrag auswirkt? Dann nennen Sie mir bitte den Betrag der Rechnung und Ihre gewählte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.92,
+   "t": "2026-12-04T21:30:53+00:00",
+   "heard_text": "Im Tiers payant-System bezahlt die CSS die Arzneimittelrechnung direkt an die Apotheke. Du zahlst nur",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment äh ist das immer vierzig Prozent beim Original?",
+   "stt": "moment äh ist das immer vier zehn prozent beim original",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:30:57+00:00",
+   "interrupted_cassie_after_words": 15
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, es sind in der Regel 10 Prozent Selbstbehalt auf die Kosten über der Franchise. Für bestimmte Arzneimittel mit hohem Preis gilt jedoch ein erhöhter Selbstbehalt von 40 Prozent, wenn ein günstigeres Generikum verfügbar ist. Ob das bei Ihrem Medikament so ist, hängt vom Wirkstoff und der medizinischen Indikation ab. Fragen Sie dazu direkt bei Ihrer Apotheke oder der CSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.12,
+   "t": "2026-12-04T21:31:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm und wenn der Arzt das Original ausdrücklich will, gilt das auch?",
+   "stt": "hm und wenn der arzt das orginal ausdrücklich will gilt das auch",
+   "pause_before_s": 0.0,
+   "noise": "Radio",
+   "t": "2026-12-04T21:31:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, wenn die Ärztin oder der Arzt das Originalpräparat aus medizinischen Gründen verschreibt, gilt der normale Selbstbehalt von 10 Prozent. Der höhere Selbstbehalt von 40 Prozent kommt nur zur Anwendung, wenn ein gleichwertiges, günstigeres Generikum verfügbar ist. Die medizinische Notwendigkeit entscheidet also. Für Ihre konkrete Rechnung hilft unser Kostenbeteiligungsrechner weiter, wenn Sie mir den Rechnungsbetrag und Ihre aktuelle Franchise nennen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.26,
+   "t": "2026-12-04T21:31:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ich kenne den Betrag noch nicht. Kann die Apotheke mir das vorher sagen?",
+   "stt": "äh ich kenne den betrag noch nicht kann die apotheker mir das vor her sagen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:31:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Apotheke kann Ihnen den voraussichtlichen Betrag nennen, sobald sie die Rechnung erstellt und die Franchise berücksichtigt hat. Der Selbstbehalt von 10 Prozent wird erst berechnet, wenn die Franchise im laufenden Jahr bereits erreicht ist oder wenn Sie eine höhere Franchise gewählt haben. Wenn Sie uns den Rechnungsbetrag und Ihre gewählte Franchise nennen, kann ich Ihnen mit dem Rechner zeigen, wie sich die Kostenbeteiligung zusammensetzt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.39,
+   "t": "2026-12-04T21:31:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh bei höherer Franchise sofort Selbstbehalt? Das klingt falsch.",
+   "stt": "moment äh bei höherer fran schiese sofort selbst behalten das klingt falsch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:31:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist richtig verstanden. Bei einer höheren Franchise zahlst du zuerst die Franchise selbst. Sobald diese erreicht ist, zahlst du den Selbstbehalt von 10 Prozent auf die darüberliegenden Kosten – und zwar bei jeder weiteren Rechnung bis zum jährlichen Höchstbetrag (CHF 700 für Erwachsene). Es ist also nicht so, dass du sofort mehr Selbstbehalt zahlst, sondern erst nach Erreichen der Franchise und dann pro Rechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.08,
+   "t": "2026-12-04T21:31:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, äh ich habe zweitausendfünfhundert gewählt. Gilt das für die Medikamente auch?",
+   "stt": "aha äh ich habe 2000 500 gewählt gilt das für die medikamenten auch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:31:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Franchise von CHF 2000 gilt für alle Leistungen der Grundversicherung, also auch für Arzneimittel. Bis du diese CHF 2000 an Gesundheitskosten im Kalenderjahr selbst bezahlt hast, wird nichts an die Franchise angerechnet. Erst danach zahlst du den Selbstbehalt von 10 Prozent auf die darüberliegenden Kosten. Für Arzneimittel gilt zusätzlich: Wenn ein günstigeres Generikum verfügbar ist, zahlst du 40 Prozent Selbstbehalt statt 10 Prozent.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.41,
+   "t": "2026-12-04T21:31:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein zweitausendfünfhundert. Und was meinen Sie, nichts wird angerechnet?",
+   "stt": "nein 2000 500 und was meinen sie nichts wird an gerechnet",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:31:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Bei einer Franchise von CHF 2000 zahlst du die ersten CHF 2000 an Arzt-, Spital- und Arzneimittelkosten eines Jahres selbst. Erst wenn diese CHF 2000 erreicht sind, beteiligt sich die CSS an den Kosten – und zwar mit dem Selbstbehalt von 10 Prozent auf den Betrag, der über der Franchise liegt. Bis dahin wird nichts an die Franchise angerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.38,
+   "t": "2026-12-04T21:31:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm die bezahlten Rechnungen füllen doch gerade die Franchise auf, oder?",
+   "stt": "ähm die bezahlten rechnungen füllen doch gerade die frankreich auf oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:31:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Die von dir bezahlten Rechnungen füllen die Franchise schrittweise auf. Solange du die CHF 2000 noch nicht erreicht hast, zahlst du jede Rechnung vollständig selbst. Sobald die Franchise erreicht ist, zahlst du nur noch den Selbstbehalt von 10 Prozent auf die darüberliegenden Kosten. Die bereits bezahlten Beträge zählen also zur Franchise, bis sie vollständig ausgeschöpft ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.9,
+   "t": "2026-12-04T21:31:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm gut, also nicht nichts. Wo sehe ich meinen Stand eigentlich?",
+   "stt": "hm gut also nicht nichts wo sehe ich meinen strand eigentlich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:31:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Deinen aktuellen Stand der Franchise siehst du am besten in deinem Kundenportal myCSS oder auf den Leistungsabrechnungen der CSS. Dort wird für jede Rechnung angezeigt, wie viel bereits an deine Franchise angerechnet wurde und wie viel noch fehlt, bis sie erreicht ist. Alternativ kannst du deine Versicherung direkt anrufen oder eine CSS-Agentur in deiner Nähe besuchen. Ich habe keinen Zugriff auf deine persönlichen Daten oder Abrechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.31,
+   "t": "2026-12-04T21:31:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm auch wenn ich das Medikament bar bezahle, muss ich die Quittung einreichen?",
+   "stt": "ähm auch wenn ich das medikament wahr bezahle muss ich die quitung einreichen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:31:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Im System Tiers payant, das in der Apotheke üblich ist, bezahlt die CSS die Rechnung direkt an die Apotheke. Du erhältst eine Kopie der Rechnung vom Leistungserbringer. Diese musst du aufbewahren und bei Bedarf einreichen, zum Beispiel wenn du eine Rückerstattung beantragen willst oder wenn die CSS eine Nachfrage hat. Die Kostenbeteiligung (Franchise und Selbstbehalt) wird automatisch von der CSS berechnet und dir in der Leistungsabrechnung ausgewiesen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.92,
+   "t": "2026-12-04T21:32:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sie sagen ja und dann direkt abgerechnet. Ähm ich frage in der Apotheke.",
+   "stt": "sie sagen ja und dann direkt abge rechnet ähm ich frage in der apotheker",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:32:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie in der Apotheke nachfragen, ob die Rechnung direkt mit der CSS abgerechnet wird, dann ist das das System Tiers payant. Das bedeutet: Die Apotheke schickt die Rechnung direkt an die CSS. Die CSS bezahlt sie und stellt Ihnen die Kostenbeteiligung (Franchise und Selbstbehalt) in Rechnung. Sie erhalten eine Kopie der Rechnung vom Apotheker. Sie müssen nichts weiter unternehmen, ausser die Kostenbeteiligung zu bezahlen, wenn sie anfällt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.9,
+   "t": "2026-12-04T21:32:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut äh danke, ich mache das Radio aus. Auf Wiederhören.",
+   "stt": "gut äh danke ich mache das radio aus auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:32:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören! Wenn Sie später noch Fragen zur Franchise, zum Selbstbehalt oder zu Ihrer Prämie haben, sind Sie bei der CSS jederzeit willkommen. Ein schönes Wochenende!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.83,
+   "t": "2026-12-04T21:32:11+00:00"
+  }
+ ]
+}

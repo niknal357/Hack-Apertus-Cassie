@@ -1,0 +1,167 @@
+{
+ "conv_id": "P005-c34",
+ "persona_id": "P005",
+ "scenario": "Milan fragt nach Kosten und Regeln für eine ambulante Operation",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:25:04+00:00",
+ "ended": "2026-12-04T23:26:14+00:00",
+ "labels": {
+  "szenario": "Milan erkundigt sich zu einer ambulanten Operation und wechselt kurz ins Englische.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "stottern"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Anfangs Spitalbeitrag auch ambulant behauptet, später korrigiert; pauschale Aussage zur Bewilligung und verwirrende Behauptung, Modell könne den Spitalbeitrag beeinflussen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:25:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich ich ich bekomme vielleicht eine ambulante Operation. Was zahle ich da?",
+   "stt": "äh ich bekomme vielleicht eine ambulante operation was zahle ich da",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:25:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer ambulanten Operation zahlst du zuerst deine Franchise pro Jahr. Was darüber liegt, wird zu 10 Prozent Selbstbehalt berechnet, maximal CHF 700 pro Jahr für Erwachsene. Zusätzlich fällt ein Spitalbeitrag von CHF 15 pro Tag an. Ob und wie viel davon die CSS übernimmt, hängt vom Rechnungsbetrag und deiner gewählten Franchise ab. Für eine genaue Berechnung brauche ich den Betrag der Rechnung und deine gewählte Franchise. Hast du diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.68,
+   "t": "2026-12-04T23:25:13+00:00",
+   "heard_text": "Bei einer ambulanten Operation zahlst du zuerst deine Franchise pro",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Warte, äh, ambulant heisst doch ich gehe am selben Tag heim? No overnight stay?",
+   "stt": "warte äh ambulant heisst doch ich gehe am selben tag heim no ower neit steh",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:25:17+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Genau, ambulant bedeutet, du gehst am selben Tag nach Hause. Die Franchise und der Selbstbehalt werden trotzdem nach den Regeln der Grundversicherung berechnet: Zuerst zahlst du deine Franchise, dann 10 Prozent Selbstbehalt auf den Restbetrag, bis du maximal CHF 700 erreicht hast. Der Spitalbeitrag von CHF 15 pro Tag fällt zusätzlich an, wenn du stationär behandelt wirst – ambulant gilt das nicht. Für deine konkrete Situation empfehle ich den Prämienrechner auf priminfo.admin.ch oder eine Beratung bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.84,
+   "t": "2026-12-04T23:25:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, gut, vorhin klang es als müsste ich trotzdem diese fünfzehn Stutz zahlen.",
+   "stt": "äh gut vorhin klang es als müsste ich trotzdem diese fünfzehn stutz zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:25:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, für eine ambulante Behandlung fällt kein Spitalbeitrag von CHF 15 an. Dieser Betrag gilt nur für stationäre Aufenthalte im Spital. Bei ambulanten Leistungen zahlst du lediglich deine Franchise und den Selbstbehalt (10 % auf den Betrag über der Franchise), bis du das jährliche Maximum erreicht hast. Für eine genaue Berechnung benötige ich den Rechnungsbetrag und deine gewählte Franchise. Hast du diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.23,
+   "t": "2026-12-04T23:25:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh nein, ich kenne den Preis noch nicht. Muss ich das zuerst bewilligen lassen?",
+   "stt": "äh nein ich kenne den preis noch nicht muss ich das zuerst bewilligen lassen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:25:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Du musst den Eingriff und die Kosten nicht zuerst bewilligen lassen – die Grundversicherung übernimmt die Kosten für medizinisch notwendige ambulante Operationen. Was du im Voraus wissen solltest: Du trägst deine Franchise und den Selbstbehalt (10 % auf den Betrag über der Franchise). Sobald deine Franchise im Jahr erreicht ist, zahlst du nur noch den Selbstbehalt, bis du maximal CHF 700 erreicht hast. Der Spitalbeitrag von CHF 15 pro Tag fällt bei ambulanten Behandlungen nicht an. Hast du deine aktuelle Franchise und die Prämie deines Modells im Kopf? Dann kann ich dir zeigen, wie sich das auf deine Kosten auswirkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.07,
+   "t": "2026-12-04T23:25:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich weiss mein Modell nicht. Kann ich das irgendwo sehen bevor ich da was falsch mache?",
+   "stt": "ähm ich weiss mein modell nicht kann ich das irgendwo sehen bevor ich da was falsch mache",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:25:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das Modell findest du in deiner Versicherungspolice, im Kundenportal myCSS oder auf deinen letzten Prämienrechnungen der CSS. Du kannst auch die CSS-Kundenberatung anrufen (Telefonnummer auf der Rückseite der Police oder auf css.ch) – sie helfen dir, das Modell zu erkennen und die Franchise zu wählen. Ohne Modell weiss ich nicht, ob zum Beispiel der Spitalbeitrag oder der Selbstbehalt anders berechnet wird. Schau also kurz in deiner Police nach oder rufe bei der CSS an, bevor du eine Entscheidung triffst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.09,
+   "t": "2026-12-04T23:25:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, entscheidet das Modell auch ob ich vor dem Spezialisten zum Hausarzt muss?",
+   "stt": "äh entscheidet das modell auch ob ich vor dem spezialisten zum hausarzt muss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:25:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das Modell kann eine Vorleistungspflicht enthalten. Viele Versicherungsmodelle verlangen, dass du vor einem Facharzt zuerst deinen Hausarzt aufsuchst. Das soll unnötige Kosten vermeiden. Ob das bei deinem Modell gilt, steht in deiner Police oder auf myCSS. Falls du unsicher bist, frage bei der CSS-Kundenberatung nach – sie sagen dir genau, welche Wege du gehen musst, damit die Kosten gedeckt sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.35,
+   "t": "2026-12-04T23:25:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh, kann ich für einen Kostenvoranschlag beim Spital fragen ohne gleich zuzusagen?",
+   "stt": "okay äh kann ich für einen kostenvoranschlag beim spital fragen ohne gleich zuzusagen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:25:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das kannst du. Spitäler und Arztpraxen dürfen dir einen Kostenvoranschlag geben, ohne dass du sofort zusagen musst. Das hilft dir zu planen. Frage nach dem geschätzten Gesamtpreis (ärztliche Leistung, Material, Anästhesie, etc.) und nach den Anteilen, die du selbst tragen würdest (Franchise, Selbstbehalt, Spitalbeitrag). Der Voranschlag ist jedoch nur eine Schätzung – die tatsächlichen Kosten können davon abweichen. Für eine verbindliche Berechnung brauche ich den genauen Rechnungsbetrag und deine Franchise. Hast du diese Zahlen bereits?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.16,
+   "t": "2026-12-04T23:26:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein äh, sagte ich ja. Ich frage das Spital und schaue mein Modell an. Tschüss.",
+   "stt": "nein äh sagte ich ja ich frage das spital und schaue mein modell an tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:26:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss und viel Erfolg beim Einholen der Informationen! Wenn du später noch Fragen hast – zum Beispiel zur Kostenbeteiligung, wenn du den Voranschlag vom Spital hast – melde dich gerne. Ich bin hier, um zu helfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.56,
+   "t": "2026-12-04T23:26:06+00:00"
+  }
+ ]
+}

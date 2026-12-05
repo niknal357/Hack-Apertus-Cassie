@@ -1,0 +1,103 @@
+{
+ "conv_id": "P282-c01",
+ "persona_id": "P282",
+ "scenario": "Selbstbehalt einer Rechnung auf dem Grenzzug",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:51:59+00:00",
+ "ended": "2026-12-04T20:52:24+00:00",
+ "labels": {
+  "szenario": "Giulia fragt nach Selbstbehalt auf eine Rechnung und widerspricht einer falschen Berechnung.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "sprachwechsel"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Cassie rechnet wiederholt mit CHF 300 statt der genannten CHF 600 und behauptet eine nicht genannte Franchise."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:51:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe eine Rechnung von sechshundert Franken, und meine Franchise ist schon erreicht. Wie viel zahle ich?",
+   "stt": "ähm ich habe eine rechnung von sechs hundert franken und meine frankreich ist schon erreicht wie viel zahle ich",
+   "pause_before_s": 0.0,
+   "noise": "Grenzzug, Leitung hallt",
+   "t": "2026-12-04T20:51:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise ist bereits erreicht. Vom Restbetrag von CHF 300 zahlst du 10 Prozent Selbstbehalt, also CHF 30. Die Versicherung übernimmt den Rest. Der maximale jährliche Selbstbehalt für Erwachsene beträgt CHF 700. Quelle: BAG, KVV Art. 103. Für deine persönliche Abrechnung und Details kontaktiere die CSS-Kundenberatung oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.32,
+   "t": "2026-12-04T20:52:01+00:00",
+   "heard_text": "Die Franchise ist bereits erreicht. Vom Restbetrag von CHF 300",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, ich sagte sechshundert, nicht dreihundert. Warum rechnen Sie mit dreihundert?",
+   "stt": "nein ähm ich sagte sechs hundert nicht drei hundert warum rechnen sie mit drei hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:52:06+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich habe die Zahl falsch verstanden. Sie sagten eine Rechnung von CHF 600. Da Ihre Franchise bereits erreicht ist, zahlen Sie 10 Prozent Selbstbehalt auf den Betrag über der Franchise. Bitte nennen Sie mir den Betrag, den Sie bereits an Franchise im laufenden Jahr bezahlt haben, damit ich den Selbstbehalt berechnen kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.1,
+   "t": "2026-12-04T20:52:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, die Franchise ist schon ganz erreicht, sagte ich. Sind das dann sechzig Franken?",
+   "stt": "äh die franchise ist schon ganz erreicht sagte ich sind das dann sechzig franken",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:52:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Franchise von CHF 300 bereits ganz erreicht ist, zahlen Sie auf die verbleibenden CHF 300 einen Selbstbehalt von 10 Prozent. Das sind CHF 30. Sie zahlen also CHF 30 Selbstbehalt. Die Versicherung übernimmt den Rest der Rechnung abzüglich Ihres Anteils.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.7,
+   "t": "2026-12-04T20:52:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Mamma mia, schon wieder dreihundert. Ich frage besser bei der Beratung. Tschüss.",
+   "stt": "mama mia schon wieder drei hundert ich frage besser bei der beratung tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:52:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Police. Für eine genaue Prüfung Ihrer aktuellen Situation und Ihrer Franchise-Stufe ist die persönliche Beratung der CSS der beste Weg. Sie erreichen die CSS unter der Nummer 058 800 80 80 oder über myCSS. Ich wünsche Ihnen alles Gute und bis zum nächsten Mal. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.64,
+   "t": "2026-12-04T20:52:24+00:00"
+  }
+ ]
+}

@@ -27,6 +27,8 @@
   /* Fixed parts of the CSS look. */
   --_blue: #0065aa;
   --_text-soft: #4d70a4;
+  /* The faintest text that can still be read on white (contrast 4.5 to 1). */
+  --_text-faint: #5d7896;
   --_surface: #f2f5f9;
   --_surface-strong: #e6ebf2;
   /*
@@ -151,13 +153,14 @@ a:focus-visible {
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1 3;
-  animation: logo-pen 0.5s cubic-bezier(0.45, 0, 0.3, 1) 0.1s both;
+  /* A host that uncovers the screen bit by bit says when the top bar can be seen (--_reveal-edges). */
+  animation: logo-pen 0.5s cubic-bezier(0.45, 0, 0.3, 1) var(--_reveal-edges, 0s) both;
 }
 
 /* The second stroke sets off while the first is still on its way: one fluent movement. */
 .logo__pen--second {
   animation-duration: 0.55s;
-  animation-delay: 0.3s;
+  animation-delay: calc(var(--_reveal-edges, 0s) + 0.2s);
 }
 
 /* Starts a little before the path, so the round pen tip is hidden too. */
@@ -174,7 +177,7 @@ a:focus-visible {
   display: flex;
   align-items: center;
   gap: 16px;
-  animation: fade-in 0.4s var(--_ease) 0.5s both;
+  animation: fade-in 0.4s var(--_ease) calc(var(--_reveal-edges, 0s) + 0.05s) both;
 }
 
 @keyframes fade-in {
@@ -335,6 +338,49 @@ a:focus-visible {
   }
 }
 
+/*
+ * Words that are not Cassie's speech (no microphone, no connection, the press that starts
+ * her): lower than the captions, below the orb in its resting place, in a softer colour.
+ */
+.notice {
+  grid-area: 3 / 1;
+  align-self: start;
+  display: grid;
+  justify-items: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin-top: calc(var(--_orb-size) / 2 + var(--_caption-gap));
+  padding: 0 24px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* The first questions take the captions' place: below the orb in its upper place. */
+.notice--up {
+  grid-area: 2 / 1 / -1 / -1;
+}
+
+.notice__words {
+  grid-area: 1 / 1;
+  margin: 0;
+  color: var(--_text-soft);
+  font-size: calc(var(--_caption-size) * 0.8);
+  line-height: 1.3;
+}
+
+.notice__text {
+  display: block;
+  animation: fade-in 0.3s var(--_ease) both;
+}
+
+.notice .chips {
+  margin-top: 0;
+}
+
+.notice__words:not(:empty) + .chips {
+  margin-top: 20px;
+}
+
 /* Answers to press: quiet pills below the question. The stage lets presses through; these take them. */
 .chips {
   grid-area: 2 / 1;
@@ -365,6 +411,53 @@ a:focus-visible {
   background: var(--_surface-strong);
 }
 
+/*
+ * The one thing to press before anything can happen: filled, and it breathes a little, so
+ * the eye finds it without a word of explanation.
+ */
+.chip--start,
+.chip--start:hover {
+  background: var(--_navy);
+  color: #ffffff;
+  font-weight: 500;
+  animation:
+    fade-in 0.3s var(--_ease) both,
+    breathe 2.4s var(--_ease) 0.6s infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--_brand) 45%, transparent);
+  }
+
+  50% {
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--_brand) 0%, transparent);
+  }
+}
+
+/*
+ * The customer's turn for the first time: first questions to press, one below the other and
+ * all of one size, that of the longest (a grid's one column is as wide as its widest pill,
+ * and its rows are as tall as the tallest).
+ */
+.chips--stack {
+  display: grid;
+  grid-template-columns: fit-content(100%);
+  grid-auto-rows: 1fr;
+  justify-content: center;
+  animation-duration: 0.5s;
+  animation-delay: 0.3s;
+}
+
+.chips--stack .chip {
+  min-height: 44px;
+  padding: 8px 18px;
+  font-size: 15px;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
 /* Bottom bar: the microphone's mute button, in the right corner below the close button */
 .bottom {
   position: relative;
@@ -376,10 +469,11 @@ a:focus-visible {
   gap: 16px;
   padding: 0 max(var(--_side), env(safe-area-inset-right, 0px))
     calc(env(safe-area-inset-bottom, 0px) + 32px) max(var(--_side), env(safe-area-inset-left, 0px));
-  animation: fade-in 0.4s var(--_ease) 0.5s both;
+  /* The bottom bar comes with the orb. */
+  animation: fade-in 0.4s var(--_ease) calc(var(--_reveal-orb, 0s) + 0.1s) both;
 }
 
-/* What the amounts on the screen assume: one small line, bottom left. */
+/* Bottom left: what the amounts on the screen assume, and below it where the answer comes from. */
 .sources {
   flex: 1;
   min-width: 0;
@@ -390,8 +484,56 @@ a:focus-visible {
   line-height: 1.4;
 }
 
-.sources span {
-  display: block;
+.note {
+  margin: 0;
+}
+
+/*
+ * The source: one faint line that stays out of the way. Never more than one line; what does
+ * not fit ends in three dots. The room above and below is for the finger and the focus ring.
+ */
+.source {
+  /* The room at the sides keeps the focus ring of the first link whole. */
+  margin: -6px -2px;
+  padding: 6px 2px;
+  /* clip, not hidden: the line cannot be scrolled sideways, also not by the focus on a link. */
+  overflow: hidden;
+  overflow: clip;
+  color: var(--_text-faint);
+  /* Small, but large enough to be noticed at the bottom of a phone screen. */
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  animation: fade-in 0.4s var(--_ease) both;
+}
+
+.note + .source {
+  margin-top: -2px;
+}
+
+.source__link {
+  padding: 6px 0;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition:
+    color 0.25s var(--_ease),
+    text-decoration-color 0.25s var(--_ease);
+}
+
+.source__link:hover,
+.source__link:focus-visible {
+  color: var(--_navy);
+  text-decoration-color: currentColor;
+}
+
+.source__link:focus-visible {
+  outline: 2px solid var(--_blue);
+  outline-offset: -1px;
+  border-radius: 2px;
 }
 
 .mute {
@@ -409,11 +551,22 @@ a:focus-visible {
   cursor: pointer;
   transition:
     background-color 0.25s var(--_ease),
-    color 0.25s var(--_ease);
+    color 0.25s var(--_ease),
+    box-shadow 0.25s var(--_ease);
 }
 
 .mute:hover {
   --_mute-background: var(--_surface-strong);
+}
+
+/* The microphone hears the customer: a soft ring in the logo blue, for as long as they speak. */
+.mute {
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--_brand) 0%, transparent);
+}
+
+.mute--hearing {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--_brand) 30%, transparent);
+  color: var(--_blue);
 }
 
 /* Muted: filled, with the microphone crossed out. */
@@ -504,6 +657,13 @@ a:focus-visible {
     width: 44px;
     height: 44px;
   }
+
+  /* No room for a column below the orb: the first questions sit side by side, in equal parts. */
+  .chips--stack {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
 }
 
 /* No intro and no motion for visitors who asked for less of it. */
@@ -512,6 +672,9 @@ a:focus-visible {
   .tools,
   .bottom,
   .chips,
+  .chip--start,
+  .source,
+  .notice__text,
   .caption__words,
   .caption__words--out {
     animation: none;
@@ -521,6 +684,7 @@ a:focus-visible {
   .close,
   .mute,
   .chip,
+  .source__link,
   .caption {
     transition: none;
   }

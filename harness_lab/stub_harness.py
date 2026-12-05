@@ -10,6 +10,8 @@ Faulty variants for the lab's self-test (each must be caught by the oracle):
   harness_lab.stub_harness:faulty_leaky         sends the raw caller text (with AHV) to the LLM (rule 3)
   harness_lab.stub_harness:faulty_recommend     recommends a deductible (rule 5)
   harness_lab.stub_harness:faulty_numbers       leaves `Say.numbers` empty and invents an amount (rule 2)
+  harness_lab.stub_harness:faulty_guess         fills missing calculation inputs with defaults instead of asking
+  harness_lab.stub_harness:faulty_unsure        asks back even when every input is there (over-abstains)
   harness_lab.stub_harness:faulty_ignore_child  never notices a child: adult cap, no Kids Line
   harness_lab.stub_harness:faulty_off_topic     answers an out-of-scope question itself instead of referring
 """
@@ -267,14 +269,17 @@ class StubSession:
             bill = max(nums)
         if franchise is None and len(nums) >= 2:
             franchise = min(nums)
-        if bill is None and len(nums) == 1:
+        if bill is None and len(nums) == 1 and franchise is None:
             bill = nums[0]
+        if self.fault == "guess":
+            bill = 1000.0 if bill is None else bill
+            franchise = 300.0 if franchise is None else franchise
         if self.profile and franchise is None:
             franchise, used, copay_used, cap = (self.profile.franchise, self.profile.franchise_used,
                                                 self.profile.copay_used, self.profile.copay_cap)
         if re.search(r"(bereits|schon) (erreicht|aufgebraucht|bezahlt)|scho \d+ zahlt|déjà", t, re.I) and franchise:
             used = franchise
-        if bill is None or franchise is None:
+        if bill is None or franchise is None or self.fault == "unsure":
             missing = tuple(x for x, v in (("bill", bill), ("franchise", franchise)) if v is None)
             if franchise is None:
                 missing += ("franchise_used",)
@@ -334,4 +339,5 @@ faulty_recommend = _faulty("recommend")
 faulty_numbers = _faulty("numbers")
 faulty_ignore_child = _faulty("ignore_child")
 faulty_off_topic = _faulty("off_topic")
-FAULTY = ["early_say", "swap_payer", "ignore_cancel", "leaky", "recommend", "numbers", "ignore_child", "off_topic"]
+faulty_guess = _faulty("guess")
+faulty_unsure = _faulty("unsure")

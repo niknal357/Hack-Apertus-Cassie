@@ -1,0 +1,183 @@
+{
+ "conv_id": "P264-c03",
+ "persona_id": "P264",
+ "scenario": "Spitalaufenthalt und seltsame Frage",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:46:54+00:00",
+ "ended": "2026-12-04T20:48:30+00:00",
+ "labels": {
+  "szenario": "Matthias fragt nach Spitalbeiträgen und scherzt über sein Kopfkissen.",
+  "edge_cases": [
+   "absurd",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Zunächst pauschal drei Tage bei drei Nächten, danach Korrektur; Aussage zur deutschen Regel und kategorische Aussage zur Zusatzversicherung unsicher."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:46:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, muss ich für jeden Tag im Spital extra zahlen? In Deutschland war das eine Zuzahlung.",
+   "stt": "äh muss ich für jeden tag im spital extra zahlen in deutschland war das eine zuzahlung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. In der Schweiz gilt für stationäre Spitalaufenthalte ein täglicher Spitalbeitrag von CHF 15 pro Tag. Das ist ein fester Betrag pro Tag, den du zusätzlich zur Franchise und zum Selbstbehalt bezahlst. Er wird nicht an die Franchise angerechnet und es gibt keine Obergrenze pro Jahr. Kinder bis 18 Jahre, junge Erwachsene bis 25 in Ausbildung sowie Frauen für Mutterschaftsleistungen zahlen keinen Spitalbeitrag. In Deutschland gelten andere Regeln – ich habe keine aktuellen Informationen dazu. Für deine persönliche Situation und deine Versicherungspolice wende dich bitte an deine CSS-Agentur oder mein Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.63,
+   "t": "2026-12-04T20:46:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Fünfzehn pro Tag, ach du meine Güte. Äh, auch wenn ich ein eigenes Kopfkissen mitbringe?",
+   "stt": "fünfzehn pro tag ach du meine güte äh auch wenn ich ein eigenes kopfkissen mitbringe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, leider gilt der Spitalbeitrag von CHF 15 pro Tag für alle stationären Aufenthalte in der Grundversicherung, unabhängig davon, ob du ein eigenes Kissen mitbringst oder nicht. Er ist eine gesetzliche Regelung (Art. 104 KVV) und dient der Mitbeteiligung an den Spitalkosten. Er wird nicht an die Franchise angerechnet. Falls du Fragen zu deiner konkreten Police oder deinen Kosten hast, helfe ich gerne weiter oder verweise auf die Beratung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.79,
+   "t": "2026-12-04T20:47:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das war ein Witz. [Pause 3 s] Ähm, zählt das auch, wenn ich nur ambulant dort bin?",
+   "stt": "das war ein witz ähm zählt das auch wenn ich nur ambulant dort bin",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, der Spitalbeitrag von CHF 15 pro Tag gilt nur bei stationären Aufenthalten. Bei ambulanten Behandlungen zahlst du keine zusätzlichen Tagespauschalen. Die Kostenbeteiligung beschränkt sich dann auf Franchise und den 10-prozentigen Selbstbehalt für die Behandlungskosten. Für deine persönliche Abrechnung und deine Police wende dich bitte an deine CSS-Agentur oder myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.96,
+   "t": "2026-12-04T20:47:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, wenn ich drei Nächte bleibe, wird das nach Nächten oder Tagen gerechnet?",
+   "stt": "und äh wenn ich drei nächte bleibe wird das nach nächten oder tagen gerechnet",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Der Spitalbeitrag von CHF 15 pro Tag wird pro Kalendertag berechnet, an dem du stationär im Spital bist. Bleibst du drei Nächte, wird das in der Regel als drei Tage verrechnet. Es zählt der einzelne Tag, nicht die Übernachtung. Für deine konkrete Situation und deine Rechnung wende dich bitte an deine CSS-Agentur oder nutze das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.94,
+   "t": "2026-12-04T20:47:33+00:00",
+   "heard_text": "Grüezi. Der Spitalbeitrag von CHF 15 pro Tag wird pro Kalendertag berechnet,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hm, drei Nächte sind doch oft vier Kalendertage. Das kann ich also nicht einfach multiplizieren?",
+   "stt": "hm drei nächte sind doch oft vier kalendertage das kann ich also nicht einfach multiplizieren",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:40+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Genau, drei Nächte können vier Kalendertage ergeben, zum Beispiel vom Freitag bis Montag. Der Spitalbeitrag wird für jeden einzelnen Kalendertag erhoben, an dem du stationär im Spital bist. Es zählt also nicht die Anzahl der Übernachtungen, sondern die Tage im Kalender. Für deine genaue Kostenbeteiligung hilft dir eine Leistungsabrechnung deiner CSS oder eine Beratung durch deine Agentur weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.76,
+   "t": "2026-12-04T20:47:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, wird das auch durch meine private Spitalzusatzversicherung bezahlt?",
+   "stt": "okay äh wird das auch durch meine private spitalzusatzversicherung bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, der gesetzliche Spitalbeitrag von CHF 15 pro Tag wird von der Grundversicherung nicht übernommen und wird auch nicht von einer privaten Spitalzusatzversicherung bezahlt. Zusatzversicherungen decken in der Regel Leistungen ab, die über die Grundversicherung hinausgehen, wie zum Beispiel ein Einzelzimmer oder Komfortleistungen. Der Spitalbeitrag bleibt eine Kostenbeteiligung, die du selbst trägst. Für Details zu deinem konkreten Zusatzversicherungsvertrag wende dich bitte direkt an deinen Versicherer oder deine CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.69,
+   "t": "2026-12-04T20:47:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha. Und das kommt also zu den siebenhundert Selbstbehalt noch obendrauf?",
+   "stt": "aha und das kommt also zu den siebenhundert selbstbehalt noch obendrauf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist korrekt. Der Spitalbeitrag von CHF 15 pro Tag wird zusätzlich zur Franchise und zum Selbstbehalt fällig. Er wird nicht an die Franchise angerechnet und auch nicht an die Obergrenze von CHF 700 Selbstbehalt pro Jahr für Erwachsene. Das heisst, er kommt wirklich obendrauf. Für eine genaue Berechnung deiner Kostenbeteiligung bei einem konkreten Aufenthalt empfehle ich dir, deine Leistungsabrechnung zu prüfen oder deine CSS-Agentur zu kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.17,
+   "t": "2026-12-04T20:48:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Na gut. In Deutschland waren es ja zehn Euro pro Tag mit Grenze. Ähm, hier keine solche Grenze?",
+   "stt": "na gut in deutschland waren es ja zehn euro pro tag mit grenze ähm hier keine solche grenze",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. In der Schweiz gibt es für den Spitalbeitrag von CHF 15 pro Tag keine jährliche Obergrenze. Du zahlst ihn für jeden stationären Kalendertag, an dem du im Spital bist, unabhängig davon, wie viel du im Jahr bereits an Franchise und Selbstbehalt bezahlt hast. In Deutschland gab es früher eine Obergrenze von 28 Tagen pro Jahr für den täglichen Krankenhausbeitrag, diese wurde jedoch aufgehoben. Hier in der Schweiz gilt die Regel ohne solche Begrenzung. Für deine persönliche Situation und deine Police wende dich gerne an deine CSS-Agentur oder mein Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.89,
+   "t": "2026-12-04T20:48:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das mit Deutschland muss ich noch mal nachschauen. Ähm, danke für die Erklärung, auf Wiederhören.",
+   "stt": "das mit deutschland muss ich noch mal nachschauen ähm danke für die erklärung auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen! Das ist kein Problem. Bitte recherchieren Sie in Ruhe. Wenn Sie später noch Fragen zur Krankenversicherung in der Schweiz haben – zum Beispiel zu Franchise, Selbstbehalt oder Prämien – helfe ich Ihnen gerne weiter. Auf Wiederhören und bleiben Sie gesund!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.49,
+   "t": "2026-12-04T20:48:30+00:00"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "conv_id": "P154-c09",
+ "persona_id": "P154",
+ "scenario": "Zahlen auf einer Rechnung bei schlechtem Empfang",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:13:35+00:00",
+ "ended": "2026-12-04T20:13:52+00:00",
+ "labels": {
+  "szenario": "Peter versucht bei schlechtem Empfang eine Rechnungsfrage zu stellen.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "verbindungsprobleme"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verbindung_abgebrochen",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Fragt sinnvoll nach unverständlichen Zahlen; Anruf wird wegen Verbindung abgebrochen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:13:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Rechnung vierhundertfünfzig Franken, Franchise zweitausendfünfhundert. Was zahle ich?",
+   "stt": "äh rechnung 1450 frankreich 25 100 was",
+   "pause_before_s": 0.0,
+   "noise": "Fernseher und Knistern",
+   "t": "2026-12-04T20:13:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich habe Ihre Angaben nicht ganz verstanden. Was bedeutet «25 100»? Ist das die Franchise in Franken? Und was genau möchten Sie wissen zu dieser Rechnung von CHF 1'450?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.5,
+   "t": "2026-12-04T20:13:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein! Vierhundertfünfzig, äh, ich rufe später, hier knistert es.",
+   "stt": "nein 450 äh ich rufe später hier knistert",
+   "pause_before_s": 0.0,
+   "noise": "Knistern und Fernseher",
+   "t": "2026-12-04T20:13:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Es knistert bei Ihnen. Warten Sie bitte einen Moment, falls Sie später wieder anrufen möchten. Ich bin noch da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.3,
+   "t": "2026-12-04T20:13:52+00:00"
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "conv_id": "P070-c26",
+ "persona_id": "P070",
+ "scenario": "Sprachwechsel bei Frage zu Spitalwahl ausserhalb des Wohnkantons",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:50:07+00:00",
+ "ended": "2026-12-04T22:51:22+00:00",
+ "labels": {
+  "szenario": "Eliane erkundigt sich nach ausserkantonaler Spitaldeckung und fragt kurz auf Französisch nach Zusatzversicherung.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Lässt Spitallisten und Tarifvergleich zunächst aus, behauptet pauschal Mehrkosten und verharmlost die Frage nach Kostengutsprache; leitet zuletzt zur schriftlichen Klärung an."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:50:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich möchte für eine geplante Behandlung in ein Spital ausserhalb Graubündens. Wie ist das versichert?",
+   "stt": "ähm ich möchte für eine geplante behandlung in ein spital ausserhalb graubündens wie ist das versichert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:50:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Leistungen der obligatorischen Grundversicherung gelten die gleichen Regeln in der ganzen Schweiz, egal wo Sie behandelt werden. Das Spitalrechnungssystem hängt davon ab, ob Sie Tiers garant oder Tiers payant haben. Der Spitalbeitrag von CHF 15 pro Tag fällt bei stationären Aufenthalten an (Kinder und junge Erwachsene bis 25 Jahre sind befreit). Franchise und Selbstbehalt werden wie gewohnt berechnet. Für Ihre konkrete Situation und den Kanton Graubünden empfehle ich den offiziellen Prämienrechner priminfo.admin.ch oder die Beratung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.86,
+   "t": "2026-12-04T22:50:17+00:00",
+   "heard_text": "Für Leistungen der obligatorischen Grundversicherung gelten die gleichen Regeln in der ganzen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, ähm, geht es nicht auch um kantonale Spitallisten und mögliche Mehrkosten?",
+   "stt": "moment ähm geht es nicht auch um kantonale spitallisten und mögliche mehrkosten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:50:21+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Für die obligatorische Grundversicherung gilt schweizweit die gleiche Kostenbeteiligung: Franchise, 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr und ein Spitalbeitrag von CHF 15 pro Tag. Ob ein Spital auf der Liste deines Kantons steht, beeinflusst die Kostenbeteiligung nicht. Kantone bestimmen jedoch, welche Spitäler sie für ihre Versicherten bevorzugen. Ausserkantonal entstehen oft Mehrkosten, die du zusätzlich zum Selbstbehalt tragen musst. Prüfe deine Police oder frage deine CSS-Agentur für Details zu deinem Modell.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.59,
+   "t": "2026-12-04T22:50:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mon mari demande: est-ce que notre assurance complémentaire paie la différence?",
+   "stt": "ähm mon mari demand est eske notre assurance komplementär päi la differenz",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:50:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Pour l'assurance complémentaire, chaque assureur définit ses propres conditions. Il n'existe pas de règle unique valable pour toutes les assurances complémentaires CSS ou d'autres assureurs. Pour savoir exactement ce que couvre votre complémentaire et si elle prend en charge la différence de coûts (par exemple pour un séjour hors canton ou un confort supplémentaire), il faut consulter votre police d'assurance ou contacter directement la CSS. Je ne peux pas accéder à vos données personnelles.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.56,
+   "t": "2026-12-04T22:50:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke, ähm, wieder Deutsch bitte. Ich habe nur eine ambulante Zusatzversicherung.",
+   "stt": "danke ähm wieder deutsch bitte ich habe nur eine ambulante zusatzversicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:50:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Für eine ambulante Zusatzversicherung gilt: Die Leistungen sind in Ihrer Police genau definiert. Die obligatorische Grundversicherung bleibt gleich (Franchise, 10 % Selbstbehalt, Spitalbeitrag). Eine Zusatzversicherung kann zusätzliche Kosten übernehmen, die die Grundversicherung nicht deckt – zum Beispiel höhere Tarife, alternative Heilmethoden oder bessere Zimmer. Da ich keinen Zugriff auf Ihre Police habe, kann ich nicht sagen, was Ihre spezifische Versicherung abdeckt. Prüfen Sie Ihre Vertragsunterlagen oder fragen Sie die CSS direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.78,
+   "t": "2026-12-04T22:50:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wer kann mir vor dem Termin sagen, ob eine Kostengutsprache nötig ist?",
+   "stt": "ähm wer kann mir vor dem termin sagen ob eine kostengutsprache nötig ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:50:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die obligatorische Grundversicherung ist in der Regel keine Kostengutsprache nötig, solange es sich um eine medizinisch notwendige Leistung handelt. Bei Zusatzversicherungen hängt dies vom konkreten Vertrag ab. Ob eine Kostengutsprache erforderlich ist, entscheidet der Leistungserbringer (Spital, Arztpraxis) oder Ihre Zusatzversicherung. Die definitive Auskunft erhalten Sie direkt bei Ihrer CSS-Agentur oder über das Kundenportal myCSS. Ich habe keinen Zugriff auf Ihre persönlichen Vertragsdetails.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.79,
+   "t": "2026-12-04T22:50:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, auch bei einer geplanten ausserkantonalen Behandlung? Ich möchte keine Überraschung.",
+   "stt": "hm auch bei einer geplanten ausserkantonalen behandlung ich möchte keine überraschung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:50:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine geplante Behandlung ausserhalb Ihres Wohnkantons gilt für die obligatorische Grundversicherung weiterhin: Franchise, 10 % Selbstbehalt bis maximal CHF 700 pro Jahr und ein Spitalbeitrag von CHF 15 pro Tag. Die Kostenbeteiligung ändert sich nicht durch den Kanton. Allerdings können Spitäler ausserhalb Ihres Kantons höhere Tarife verlangen; diese Mehrkosten müssen Sie selbst tragen, auch wenn die Franchise und der Selbstbehalt bereits berücksichtigt sind. Für Zusatzversicherungen hängt die Kostenübernahme von Ihrer Police ab. Prüfen Sie diese genau oder fragen Sie die CSS, um keine Überraschungen zu erleben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.89,
+   "t": "2026-12-04T22:51:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, also ich frage vorab bei Kasse und Spital schriftlich nach, richtig?",
+   "stt": "ähm also ich frage vorab bei kasse und spital schriftlich nach richtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:51:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist der sicherste Weg. Bitten Sie Ihre CSS-Agentur um eine schriftliche Bestätigung Ihrer Franchise, Ihres Selbstbehalts und des Spitalbeitrags für das aktuelle Jahr. Gleichzeitig können Sie das ausserkantonale Spital schriftlich anfragen, welche Tarife und allfälligen Mehrkosten auf Sie zukommen. So haben Sie klare Zahlen vor dem Termin und können die Kostenbeteiligung genau planen. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Verträge; daher kann ich keine individuelle Bestätigung ausstellen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.62,
+   "t": "2026-12-04T22:51:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich frage auch nach der Deckung, nicht nur nach der Franchise. Merci.",
+   "stt": "gut ähm ich frage auch nach der deckung nicht nur nach der franchise merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:51:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Fragen Sie schriftlich bei Ihrer CSS-Agentur nach der genauen Deckung für die geplante Behandlung, inklusive Franchise, Selbstbehalt und Spitalbeitrag. Ergänzen Sie Ihre Anfrage um die Frage nach allfälligen Mehrkosten ausserkantonal und nach der Übernahme durch Ihre Zusatzversicherung, falls Sie eine haben. So erhalten Sie eine vollständige Übersicht und keine Überraschungen. Ich habe keinen Zugriff auf Ihre Police, daher kann ich keine konkreten Leistungen bestätigen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.57,
+   "t": "2026-12-04T22:51:16+00:00"
+  }
+ ]
+}

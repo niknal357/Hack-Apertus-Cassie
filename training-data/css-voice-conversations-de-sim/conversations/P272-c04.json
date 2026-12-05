@@ -1,0 +1,151 @@
+{
+ "conv_id": "P272-c04",
+ "persona_id": "P272",
+ "scenario": "Rechnung und Kostenbeteiligung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:49:44+00:00",
+ "ended": "2026-12-04T20:50:37+00:00",
+ "labels": {
+  "szenario": "Luca prüft zwei Rechnungen und den jährlichen Selbstbehalt.",
+  "edge_cases": [
+   "tts",
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Berechnet zweite Rechnung zweimal falsch, korrigiert erst nach Nachfrage; behauptet falsch, Franchise sei auch ohne Leistungen zu bezahlen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:49:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Vorlese-App:] Ähm, Rechnung über sechshundert. Franchise dreihundert. Noch nichts bezahlt dieses Jahr.",
+   "stt": "ähm rechnung über 600 frankreich 300 noch nichts bezahlt dieses jahr",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 600 und einer Franchise von CHF 300 zahlst du zuerst die Franchise selbst. Das sind CHF 300. Vom Rest von CHF 300 zahlst du 10 Prozent Selbstbehalt, also CHF 30. Du musst also insgesamt CHF 330 selbst bezahlen. Die Versicherung übernimmt den Rest von CHF 270. Die Franchise ist damit für dieses Jahr aufgebraucht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.03,
+   "t": "2026-12-04T20:49:46+00:00",
+   "heard_text": "Bei einer Rechnung von CHF 600 und einer Franchise von CHF 300 zahlst du zuerst",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "[Vorlese-App:] Gut. Ähm, zweite Rechnung vierhundert später im gleichen Jahr?",
+   "stt": "gut ähm zweite rechnung vier hundert später im gleichen jahr",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:52+00:00",
+   "interrupted_cassie_after_words": 15
+  },
+  {
+   "role": "cassie",
+   "text": "Dann zahlst du von den CHF 400 nochmals die Franchise von CHF 300. Vom Rest von CHF 100 zahlst du 10 Prozent Selbstbehalt, also CHF 10. Für diese zweite Rechnung zahlst du also CHF 310 selbst. Der jährliche Höchst-Selbstbehalt liegt bei CHF 700 für Erwachsene.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.06,
+   "t": "2026-12-04T20:49:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Vorlese-App:] Ähm, wieso nochmal dreihundert? Du sagtest Franchise aufgebraucht.",
+   "stt": "ähm wieso nochmal drei hundert du sagtest frank schiese auf gebraucht",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war ein Missverständnis. Wenn du bereits CHF 300 Franchise in diesem Jahr bezahlt hast, wird die Franchise bei der zweiten Rechnung nicht nochmals CHF 300 betragen.\n\nBei CHF 400 Rechnung und bereits bezahlten CHF 300 Franchise zahlst du nur noch CHF 100 Franchise und CHF 10 Selbstbehalt (10 % von CHF 100). Das sind zusammen CHF 110, die du selbst trägst.\n\nIch habe die Reihenfolge verwechselt. Danke für die Nachfrage.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.91,
+   "t": "2026-12-04T20:50:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Vorlese-App:] Wie bitte? Dreihundert ist doch alles. Ähm, warum noch hundert?",
+   "stt": "wie bitte drei hundert ist doch alles äh warum noch hundert",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Du hast recht, das war falsch von mir. Wenn du CHF 300 Franchise bereits bezahlt hast, ist die Franchise für die zweite Rechnung aufgebraucht.\n\nBei einer Rechnung von CHF 400 zahlst du dann nur noch den Selbstbehalt: 10 Prozent von CHF 400, also CHF 40.\n\nEntschuldigung für die Verwirrung. Die Franchise wird pro Jahr nur einmal fällig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.33,
+   "t": "2026-12-04T20:50:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Vorlese-App:] Ah, vierzig. Ähm, was passiert nach siebenhundert Selbstbehalt?",
+   "stt": "ah vierzig äh was passiert nach sieben hundert selbst behalten",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du im laufenden Jahr bereits CHF 700 Selbstbehalt erreicht hast, zahlst du für alle weiteren gedeckten Leistungen der Grundversicherung keinen Selbstbehalt mehr bis zum Jahresende.\n\nDie Franchise hingegen musst du pro Jahr immer komplett selbst tragen, egal wie viel du bereits bezahlt hast. Der jährliche Höchstbetrag für den Selbstbehalt beträgt CHF 700 für Erwachsene und CHF 350 für Kinder.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.95,
+   "t": "2026-12-04T20:50:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Vorlese-App:] Ähm, Franchise komplett auch wenn ich gar nicht zum Arzt gehe?",
+   "stt": "ähm frank schiese komplett auch wenn ich gar nicht zum arzt gehe",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Die Franchise ist ein fester Betrag pro Kalenderjahr, den du selbst bezahlen musst, egal ob du medizinische Leistungen in Anspruch nimmst oder nicht.\n\nErst wenn deine Gesundheitskosten die Franchise übersteigen, beteiligt sich die Versicherung an den Kosten. Wenn du also im Jahr keine Arztkosten hast, hast du dennoch die Franchise bezahlt und die Versicherung übernimmt nichts davon.\n\nFür den Selbstbehalt gilt das nicht: Den zahlst du nur, wenn du Leistungen beziehst und die Franchise bereits erreicht ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.5,
+   "t": "2026-12-04T20:50:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Vorlese-App:] Das glaube ich nicht. Ähm, ich prüfe schriftlich. Auf Wiederhören.",
+   "stt": "das glaube ich nicht ähm ich prüfe schriftlich auf wiederhören",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe, dass das schwer zu glauben ist – es ist eine der häufigsten Fragen zum KVG.\n\nDie Franchise ist gesetzlich geregelt (KVG Art. 64, KVV Art. 93 ff.) und gilt als Risikoteilung. Du trägst den Betrag selbst, bevor die Versicherung einspringt. Das ist unabhängig davon, ob du im Jahr krank bist oder nicht.\n\nIch kann dir gerne ein Beispiel mit dem offiziellen Rechner des BAG zeigen oder die Quelle zeigen, wenn du möchtest.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.25,
+   "t": "2026-12-04T20:50:32+00:00"
+  }
+ ]
+}

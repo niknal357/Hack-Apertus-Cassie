@@ -1,0 +1,135 @@
+{
+ "conv_id": "P297-c08",
+ "persona_id": "P297",
+ "scenario": "Taxifahrerin fragt Unsinn über Versicherungsroboter",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:11:08+00:00",
+ "ended": "2026-12-04T21:11:35+00:00",
+ "labels": {
+  "szenario": "Mara scherzt über ein krankes Taxi und fragt nach Velo- und Autoversicherung.",
+  "edge_cases": [
+   "absurd",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Keine wesentlichen Probleme bei der Abgrenzung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:11:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn mein Taxi krank wird, zahlt dann meine Krankenkasse die Garage?",
+   "stt": "ähm wenn mein taxi krank wird zahlt dann meine krankenkasse die garage",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Krankenkasse übernimmt Kosten für medizinische Behandlungen von Menschen. Für ein krankes Auto oder Reparaturen einer Garage bezahlt die Grundversicherung nichts. Die Kostenbeteiligung (Franchise, Selbstbehalt) gilt nur für medizinische Leistungen von Personen. Für Ihre Versicherungssituation wenden Sie sich bitte direkt an die CSS oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.45,
+   "t": "2026-12-04T21:11:11+00:00",
+   "heard_text": "Grüezi. Die Krankenkasse übernimmt Kosten für medizinische Behandlungen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Schade, äh, und braucht ein Roboter eigentlich eine Franchise für seinen Ölwechsel?",
+   "stt": "schade äh und braucht ein roboter eigentlich eine franchise für seinen ölwechsel",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:11+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, für einen Ölwechsel oder die Wartung eines Roboters übernimmt die Grundversicherung der Krankenkasse keine Kosten. Das ist kein medizinischer Leistungsbereich. Für Fragen zu Ihrer Versicherung stehe ich gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.36,
+   "t": "2026-12-04T21:11:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Haha, [Pause 2 s] nein im Ernst, ist Autoversicherung überhaupt bei Ihnen?",
+   "stt": "haha nein im ernst ist autoversicherung überhaupt bei ihnen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, die CSS bietet keine Autoversicherung an. Wir sind die Krankenversicherung für die medizinische Grundversorgung in der Schweiz. Für Fragen zur Autoversicherung wenden Sie sich bitte an eine Versicherungsgesellschaft oder einen Versicherungsmakler.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.41,
+   "t": "2026-12-04T21:11:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Mein Fahrgast fragt, ob sein Velo gegen Diebstahl versichert ist.",
+   "stt": "mein fahrgast fragt ob sein velo gegen diebstahl versichert ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung der Krankenkasse deckt keine Diebstähle von Velos oder anderen Gegenständen ab. Dafür benötigen Sie eine private Hausrat- oder Diebstahlversicherung. Für Details zu Ihrer Krankenversicherung helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.63,
+   "t": "2026-12-04T21:11:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, dafür lieber die entsprechende Police anschauen?",
+   "stt": "also äh dafür lieber die entsprechende police anschauen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Genau. Für Versicherungsfragen rund um Ihr Velo, Hausrat oder andere Sachwerte wenden Sie sich bitte an Ihren privaten Versicherer. Dort finden Sie in Ihrer Police die genauen Bedingungen und Leistungen. Ich helfe Ihnen gerne bei Fragen zur Krankenversicherung, Prämien, Franchise oder Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.18,
+   "t": "2026-12-04T21:11:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, danke, war ein langer Tag. Tschüss!",
+   "stt": "okay danke war ein langer tag tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:11:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Danke, dass Sie sich gemeldet haben. Einen schönen Abend und auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.03,
+   "t": "2026-12-04T21:11:20+00:00"
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "conv_id": "P006-c03",
+ "persona_id": "P006",
+ "scenario": "Erste Rechnung und Zahlendreher",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:23+00:00",
+ "ended": "2026-12-04T19:13:19+00:00",
+ "labels": {
+  "szenario": "Lena fragt zur Rechnung bei hoher Franchise und widerspricht falschen Zahlen.",
+  "edge_cases": [
+   "rechnung",
+   "zahlenverwechslung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verwechselt Franchise und Rechnungsbetrag, rechnet 120 Franken falsch und behauptet später widersprüchlich null Franchise und keine Leistung der Kasse; ignoriert bereits bezahlte Kosten."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, die Rechnung ist dreihundert Franken und meine Franchise fünfundzwanzighundert.",
+   "stt": "also die rechnung ist dreihundert franken und meine franchise fünfundzwanzighundert",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Franchise von CHF 2'500 ist deutlich höher als die ordentliche Franchise von CHF 300. Damit sparst du monatlich an der Prämie, trägst aber die Kosten selbst, bis CHF 2'500 erreicht sind. Bei einer Rechnung von CHF 300 zahlst du den ganzen Betrag selbst, da er unter deiner Franchise liegt. Möchten Sie wissen, wie sich das über das Jahr verteilt oder wie viel Sie bei einer höheren Franchise einsparen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.84,
+   "t": "2026-12-04T19:08:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, ich hab dieses Jahr schon zweihundert bezahlt. Ändert das was?",
+   "stt": "moment äh ich habe dieses jahr schon zweihundert bezahlt ändert das was",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ändert etwas. Da Sie bereits CHF 200 an Franchise bezahlt haben, bleibt von der CHF 300 Rechnung noch CHF 100 Franchise übrig. Den CHF 100 tragen Sie selbst. Für den Rest (CHF 200) gilt: Ist die Franchise im Jahr bereits erreicht, zahlen Sie noch 10 Prozent Selbstbehalt – hier also CHF 20. Total zahlen Sie CHF 120 selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.82,
+   "t": "2026-12-04T19:09:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein! Ähm, meine Franchise ist zweitausendfünfhundert, nicht dreihundert. Die Rechnung ist dreihundert.",
+   "stt": "nein! ähm meine franchise ist zweitausendfünfhundert nicht dreihundert die rechnung ist dreihundert",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:11:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Bei einer Franchise von CHF 2'500 zahlen Sie die ersten CHF 2'500 Ihrer Gesundheitskosten jedes Jahr selbst. Bei einer Rechnung von CHF 300 liegt der Betrag unter Ihrer Franchise. Sie zahlen also CHF 0 Franchise und CHF 0 Selbstbehalt für diesen Betrag. Die Versicherung übernimmt nichts davon. Möchten Sie wissen, wie viel Sie noch selbst tragen müssen, bis Ihre Franchise erreicht ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.65,
+   "t": "2026-12-04T19:11:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Wie bitte? Null Franchise und null Selbstbehalt, aber die Kasse zahlt nichts? Wer zahlt denn?",
+   "stt": "wie bitte null franchise und null selbstbehalt aber die kasse zahlt nichts wer zahlt denn",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 300 und einer Franchise von CHF 2'500 gilt: Die Franchise ist ein Betrag, den Sie pro Jahr selbst übernehmen, bis sie erreicht ist. Da CHF 300 weniger sind als CHF 2'500, haben Sie noch keinen Teil Ihrer Franchise verbraucht. Deshalb zahlt die Krankenkasse für diese Rechnung noch nichts. Sie tragen den ganzen Betrag von CHF 300 selbst. Die Kasse zahlt erst, wenn Ihre Franchise im Jahr aufgebraucht ist oder wenn es sich um eine Leistung handelt, die nicht unter die Franchise fällt (wie Mutterschaft).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.21,
+   "t": "2026-12-04T19:11:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, jetzt bin ich erst recht verwirrt. Ich frage lieber einen Menschen. Tschüss.",
+   "stt": "ähm jetzt bin ich erst recht verwirrt ich frage lieber einen menschen tschüss",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss. Falls Sie später Fragen haben, erreichen Sie die CSS persönlich per Telefon unter 058 860 10 10 oder im Kundenportal myCSS. Ich bin hier, wenn Sie mich wieder brauchen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.49,
+   "t": "2026-12-04T19:12:29+00:00"
+  }
+ ]
+}

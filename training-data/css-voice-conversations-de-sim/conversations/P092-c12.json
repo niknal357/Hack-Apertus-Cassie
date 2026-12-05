@@ -1,0 +1,174 @@
+{
+ "conv_id": "P092-c12",
+ "persona_id": "P092",
+ "scenario": "Zahnarztrechnung und Kostenvoranschlag vor Behandlung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:25:56+00:00",
+ "ended": "2026-12-04T19:27:45+00:00",
+ "labels": {
+  "szenario": "Murat sucht nach Deckung und Einreichung eines Kostenvoranschlags für eine Zahnkrone.",
+  "edge_cases": [
+   "stille",
+   "stt_zahlenfehler",
+   "stt_wortfehler",
+   "unterbrechung",
+   "pause",
+   "nebengeraeusch"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Ignoriert die Frage nach dem Einschicken des Kostenvoranschlags und verlangt wiederholt die Franchise, obwohl sie die Zahnleistung zuvor als grundsätzlich ungedeckt erklärt hat; unnötig kategorische Aussage zur Zusatzversicherung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:25:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich brauche wohl eine Krone. Bezahlt die Grundversicherung etwas beim Zahnarzt?",
+   "stt": "äh ich brauche eine krone bezahlt grundversicherung etwas beim zahnarzt",
+   "pause_before_s": 4.0,
+   "noise": "Lüftung und klapperndes Geschirr",
+   "t": "2026-12-04T19:25:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die obligatorische Grundversicherung der Krankenkasse übernimmt keine Kosten für zahnärztliche Behandlungen, ausser bei Unfällen oder bestimmten seltenen Erkrankungen. Für Zahnbehandlungen musst du selbst aufkommen oder eine Zusatzversicherung haben. Möchten Sie wissen, welche Leistungen die Grundversicherung genau deckt oder wie Zusatzversicherungen funktionieren?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.22,
+   "t": "2026-12-04T19:26:04+00:00",
+   "heard_text": "Grüezi. Die obligatorische Grundversicherung der Krankenkasse übernimmt keine Kosten für zahnärztliche Behandlungen, ausser bei Unfällen oder bestimmten",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich weiss nicht, ob ich eine Zahnzusatzversicherung habe. Wo schaue ich?",
+   "stt": "äh ich weiss nicht ob ich eine zahn zusatzversicherung habe wo schaue ich",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:10+00:00",
+   "interrupted_cassie_after_words": 17
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Prüfen Sie Ihre Police oder das Kundenportal myCSS auf der Website der CSS. Dort sehen Sie alle Ihre abgeschlossenen Versicherungen und Leistungen. Falls Sie keinen Zugang haben, rufen Sie die Kundenberatung der CSS an oder besuchen eine Agentur in Ihrer Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.72,
+   "t": "2026-12-04T19:26:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie eine Frage zur Grundversicherung, Prämien, Franchise oder Selbstbehalt? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.65,
+   "t": "2026-12-04T19:26:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, [Pause 3 s] der Kostenvoranschlag ist zwölfhundert Franken. Das ist viel.",
+   "stt": "ja äh der kosten voranschlag ist 200 franken das ist viel",
+   "pause_before_s": 3.0,
+   "noise": "Kaffeemaschine und Lüftung",
+   "t": "2026-12-04T19:26:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ein Betrag von CHF 200 ist für eine zahnärztliche Behandlung realistisch, da die Grundversicherung diese Kosten nicht übernimmt. Prüfen Sie Ihre Zusatzversicherung im Kundenportal myCSS oder Ihrer Police. Falls Sie keine Zusatzversicherung haben, müssen Sie diesen Betrag selbst tragen. Haben Sie noch Fragen zu Franchise oder Selbstbehalt bei medizinischen Leistungen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.83,
+   "t": "2026-12-04T19:26:40+00:00",
+   "heard_text": "Grüezi. Ein Betrag von CHF 200 ist für eine zahnärztliche Behandlung realistisch,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein äh, zwölfhundert, nicht zweihundert. Muss ich den Voranschlag vorher einschicken?",
+   "stt": "nein äh 1200 nicht 200 muss ich den anschlag vorher schicken",
+   "pause_before_s": 2.0,
+   "noise": "Tür schlägt zu",
+   "t": "2026-12-04T19:26:46+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für eine Rechnung von CHF 1200 benötige ich Ihre gewählte Franchise, um die Kostenbeteiligung zu berechnen. Haben Sie eine Franchise von CHF 300, CHF 500 oder eine andere Höhe gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.32,
+   "t": "2026-12-04T19:26:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, das ist ein Kostenvoranschlag für den Zahn, noch gar keine Rechnung.",
+   "stt": "äh das ist ein kostenvorschlag für den zahn noch gar keine rechnung",
+   "pause_before_s": 3.0,
+   "noise": "Lüftung",
+   "t": "2026-12-04T19:26:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Da es sich nur um einen Kostenvoranschlag handelt und noch keine Rechnung vorliegt, kann ich keine Kostenbeteiligung berechnen. Die Franchise und der Selbstbehalt werden erst fällig, wenn die Rechnung gestellt und bezahlt wird.\n\nWenn Sie wissen möchten, wie sich eine solche Summe auf Ihre Kostenbeteiligung auswirkt, nennen Sie mir bitte Ihre gewählte Franchise (z. B. CHF 300, CHF 500).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.69,
+   "t": "2026-12-04T19:27:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber Sie sagten doch, normale Zahnbehandlungen seien nicht in der Grundversicherung?",
+   "stt": "ähm aber sie sagten normale zahnbehandlungen seien nicht in grundversicherung",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:27:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig, die obligatorische Grundversicherung übernimmt keine Kosten für zahnärztliche Behandlungen, ausser bei Unfällen oder bestimmten seltenen Erkrankungen. Für solche Kosten benötigen Sie eine Zusatzversicherung.\n\nDa ich keinen Zugriff auf Ihre persönlichen Daten habe, kann ich nicht prüfen, ob Sie eine Zahnzusatzversicherung abgeschlossen haben. Schauen Sie in Ihrer Police nach oder nutzen Sie das Kundenportal myCSS auf der Website der CSS. Dort finden Sie alle Ihre Versicherungsprodukte.\n\nMöchten Sie wissen, welche Zusatzversicherungen die CSS anbietet, oder brauchen Sie Hilfe beim Einloggen auf myCSS?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.1,
+   "t": "2026-12-04T19:27:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich schaue erst meine Police an und frage dort. Danke für die Auskunft.",
+   "stt": "äh ich schaue erst meine police und frage dort danke für die auskunft",
+   "pause_before_s": 3.0,
+   "noise": "Lüftung",
+   "t": "2026-12-04T19:27:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine sehr gute Idee. Ihre Police oder das Kundenportal myCSS zeigen Ihnen genau, welche Zusatzversicherungen Sie abgeschlossen haben.\n\nVielen Dank, dass Sie sich informieren. Falls Sie später Fragen zu Prämien, Franchise oder Selbstbehalt der Grundversicherung haben, bin ich gerne für Sie da. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.97,
+   "t": "2026-12-04T19:27:38+00:00"
+  }
+ ]
+}

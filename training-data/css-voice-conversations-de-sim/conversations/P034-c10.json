@@ -1,0 +1,176 @@
+{
+ "conv_id": "P034-c10",
+ "persona_id": "P034",
+ "scenario": "Luca fragt bei lautem Aufbau nach Wechsel und Fristen in der Grundversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:23:12+00:00",
+ "ended": "2026-12-04T19:24:20+00:00",
+ "labels": {
+  "szenario": "Luca klärt Kündigungsfrist und Wechsel bei ausstehender Prämie während eines lauten Aufbaus.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "stille",
+   "hintergrundlaerm",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptete pauschal, Wechsel mit offener Prämie sei möglich und neue Kasse fordere alte Schulden ein oder übernehme sie; spätere Aussagen zu Zahlungsplan sind ebenfalls nicht verlässlich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:23:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, bis wann muss ich die Grundversicherung kündigen, wenn ich per Januar wechseln will?",
+   "stt": "äh bis wann muss ich grund versicherung kündigen wenn ich im januar weg will",
+   "pause_before_s": 0.0,
+   "noise": "laute Musik und Funkgerät",
+   "t": "2026-12-04T19:23:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie können Ihre Grundversicherung bis zum 30. November kündigen, damit das Versicherungsverhältnis per 31. Dezember endet. Die Kündigung muss schriftlich bei der CSS eintreffen. Prüfen Sie bitte auch die Vertragsbedingungen in Ihrer Police. Für eine persönliche Beratung wenden Sie sich an die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.68,
+   "t": "2026-12-04T19:23:22+00:00",
+   "heard_text": "Sie können Ihre Grundversicherung bis zum 30. November kündigen,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also äh, angekommen bis dreissigster November? Nicht einfach abgeschickt?",
+   "stt": "also angekommen bis 30 november nicht einfach geschickt",
+   "pause_before_s": 0.0,
+   "noise": "Drumcheck",
+   "t": "2026-12-04T19:23:26+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Sie müssen die Kündigung bis spätestens am 30. November bei Ihrer aktuellen Krankenversicherung einreichen. Ein einfaches E-Mail oder ein Brief mit Ihrer Versichertennummer genügt oft nicht; prüfen Sie die Formvorschriften auf der Website Ihrer Versicherung oder in Ihrer Police. Fragen Sie bei Unsicherheit direkt bei der CSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.34,
+   "t": "2026-12-04T19:23:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, gilt das auch bei meinem HMO-Modell mit zweitausendfünfhundert Franchise?",
+   "stt": "gilt das auch bei meinem emo modell mit 2000 500 frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Bass und Funk",
+   "t": "2026-12-04T19:23:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das gilt für alle Grundversicherungen bei der CSS, egal welches Modell Sie haben. Die Kündigungsfrist bis zum 30. November für einen Austritt per Ende Jahr ist einheitlich. Prüfen Sie dennoch in Ihrer Police oder auf myCSS, ob spezielle Bedingungen für Ihr Modell existieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.66,
+   "t": "2026-12-04T19:23:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Äh, [Pause 3 s] kann die neue Kasse mich wegen Krankheiten ablehnen?",
+   "stt": "okay kann die neue kasse mich wegen krankheit ablehnen hallo",
+   "pause_before_s": 2.0,
+   "noise": "Stimmen und Musik",
+   "t": "2026-12-04T19:23:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Hallo. Eine neue Krankenkasse darf Sie nicht wegen einer bestehenden Krankheit ablehnen. Das ist gesetzlich verboten (KVG Art. 7). Sie müssen die Grundversicherung akzeptieren, sobald Sie die Aufnahmebedingungen erfüllen (z. B. Wohnsitz in der Schweiz). Für Zusatzversicherungen hingegen kann eine Gesundheitsprüfung stattfinden. Haben Sie eine konkrete Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.38,
+   "t": "2026-12-04T19:23:47+00:00",
+   "heard_text": "Hallo. Eine neue Krankenkasse darf Sie nicht wegen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Und äh, wenn ich bei euch noch eine offene Prämie habe, funktioniert der Wechsel trotzdem?",
+   "stt": "und wenn ich bei euch noch offene premiere habe funktioniert wechsel trotzdem",
+   "pause_before_s": 0.0,
+   "noise": "lautes Schlagzeug",
+   "t": "2026-12-04T19:23:52+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, ein Wechsel ist auch mit offenen Prämien möglich. Die neue Kasse fordert die offenen Beträge direkt bei Ihnen ein oder übernimmt sie von der alten Kasse, wenn diese zustimmt. Sie dürfen nicht ohne Versicherungsschutz sein. Klären Sie die offenen Prämien vor dem Wechsel mit beiden Kassen ab.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.37,
+   "t": "2026-12-04T19:23:54+00:00",
+   "heard_text": "Ja, ein Wechsel ist auch mit offenen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, werden offene Forderungen nicht erst ein Hindernis, wenn gemahnt wurde?",
+   "stt": "moment werden offene forderungen nicht ein hindernis wenn gemalt wurde",
+   "pause_before_s": 0.0,
+   "noise": "Funk und Bass",
+   "t": "2026-12-04T19:23:58+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Offene Forderungen können den Wechsel erschweren oder verzögern, wenn sie nicht geregelt sind. Sobald Sie eine schriftliche Vereinbarung über die Begleichung mit Ihrer aktuellen Kasse haben, ist ein Wechsel meist möglich. Ohne Lösung muss die offene Schuld vor dem Wechsel beglichen oder ein Zahlungsplan vereinbart sein. Prüfen Sie die konkrete Situation am besten direkt mit der CSS oder auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.66,
+   "t": "2026-12-04T19:24:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Prämien oder dem Wechsel?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.59,
+   "t": "2026-12-04T19:24:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, das muss ich wohl direkt abklären. Danke, ich bin weg.",
+   "stt": "ja das muss ich wohl direkt klären danke bin weg",
+   "pause_before_s": 0.0,
+   "noise": "Musik",
+   "t": "2026-12-04T19:24:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Weg! Wenn Sie noch Fragen haben, sind wir jederzeit für Sie da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.28,
+   "t": "2026-12-04T19:24:13+00:00"
+  }
+ ]
+}

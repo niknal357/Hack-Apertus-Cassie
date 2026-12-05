@@ -1,0 +1,137 @@
+{
+ "conv_id": "P300-c03",
+ "persona_id": "P300",
+ "scenario": "Nadia möchte ihre Prämie nach dem Nachtdienst verstehen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:08:43+00:00",
+ "ended": "2026-12-04T21:09:39+00:00",
+ "labels": {
+  "szenario": "Nadia fragt nach Zahlungsproblemen und einer Kopie ihrer Prämienrechnung.",
+  "edge_cases": [
+   "stille",
+   "pause",
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Hinweis auf direkte Vereinbarung hilfreich; pauschale Aussage zur Einsicht von Zahlungshistorie und Kopien nicht geprüft."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:08:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 3 s] die Prämie ist gestiegen, kann ich sie einfach später bezahlen?",
+   "stt": "ähm die premiere ist gestiegen kann ich sie einfach später bezahlen",
+   "pause_before_s": 0.0,
+   "noise": "Bahnhofsdurchsage",
+   "t": "2026-12-04T21:08:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämien für die Krankenversicherung sind monatlich zu bezahlen. Eine Stundung oder ein späteres Bezahlen ist in der Regel nicht möglich. Es gibt keine gesetzliche Möglichkeit, die Prämienzahlung einfach zu verschieben. Bitte zahlen Sie die Prämien fristgerecht, um Nachteile zu vermeiden.\n\nFalls Sie finanzielle Schwierigkeiten haben, wenden Sie sich bitte frühzeitig an die CSS-Kundenberatung oder eine CSS-Agentur in Ihrer Nähe. Gemeinsam kann geprüft werden, ob eine Ratenzahlung oder eine andere Lösung möglich ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.83,
+   "t": "2026-12-04T21:08:47+00:00",
+   "heard_text": "Die Prämien für die Krankenversicherung sind monatlich zu bezahlen. Eine Stundung oder",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ah, ähm, eine Ratenzahlung müsste ich also vorher abmachen? Ich habe die Rechnung verlegt.",
+   "stt": "ah ähm eine raten zahlung müsste ich also vorher abmachen ich habe die rechnung zerlegt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:08:55+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Ratenzahlungen müssen Sie mit Ihrer CSS Versicherung direkt vereinbaren. Ich habe keinen Zugriff auf Ihre Vertragsdaten. Nutzen Sie das Kundenportal myCSS oder rufen Sie die Kundenberatung der CSS an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.1,
+   "t": "2026-12-04T21:08:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Äh, sehe ich in myCSS auch, ob ich schon bezahlt habe?",
+   "stt": "okay äh sehe ich in mein css auch ob ich schon bezahlt habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, im Kundenportal myCSS können Sie jederzeit den aktuellen Prämienstand und Ihre Zahlungshistorie einsehen. Alternativ finden Sie diese Informationen auch auf Ihrer letzten Prämienrechnung oder in der Leistungsabrechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.25,
+   "t": "2026-12-04T21:09:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": "Zug fährt ein",
+   "t": "2026-12-04T21:09:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.43,
+   "t": "2026-12-04T21:09:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, der Zug. Kann ich eine Kopie der Rechnung dort herunterladen?",
+   "stt": "ja äh der zug kann ich eine kopie der rechnung dort herunterladen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, im Kundenportal myCSS können Sie Ihre Leistungsabrechnungen und Rechnungen als PDF herunterladen und speichern. Alternativ erhalten Sie Kopien per Post oder können diese bei Ihrer CSS-Agentur anfordern.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.39,
+   "t": "2026-12-04T21:09:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich schaue nach dem Schlafen. Danke, tschüss.",
+   "stt": "gut ähm ich schaue nach dem schlafen danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:09:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gute Nacht und einen erholsamen Schlaf! Wenn Sie später noch Fragen zur Krankenversicherung haben, bin ich für Sie da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.76,
+   "t": "2026-12-04T21:09:29+00:00"
+  }
+ ]
+}

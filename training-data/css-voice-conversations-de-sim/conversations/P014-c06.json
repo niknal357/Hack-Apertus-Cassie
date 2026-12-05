@@ -1,0 +1,157 @@
+{
+ "conv_id": "P014-c06",
+ "persona_id": "P014",
+ "scenario": "Monatliche Prämien für Zwillinge und Familie",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:18:15+00:00",
+ "ended": "2026-12-04T19:20:02+00:00",
+ "labels": {
+  "szenario": "Noé fragt bei schreienden Zwillingen nach den monatlichen Prämien pro Person.",
+  "edge_cases": [
+   "stt_fachwortfehler",
+   "unterbrechung",
+   "stille",
+   "pause",
+   "babys_weinen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt mehrfach Prämie und Kostenbeteiligung und beantwortet die Frage nach dem individuellen Prämienbetrag nicht klar."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:18:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich habe zwei Babys. Prämie ist für Familie zusammen oder jede Person?",
+   "stt": "äh ich habe zwei babys premiere ist für familie zusammen oder jede person",
+   "pause_before_s": 2.0,
+   "noise": "Babys weinen",
+   "t": "2026-12-04T19:18:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für jedes Familienmitglied gilt eine eigene Franchise und ein eigener Selbstbehalt. Die Franchise und die Kostenbeteiligung werden pro Person berechnet. Sie können für jedes Familienmitglied eine andere Franchise wählen, zum Beispiel CHF 300 für ein Kind und CHF 500 für Sie. Für Details zu den Stufen und Prämienunterschieden schauen Sie auf priminfo.admin.ch oder kontaktieren Sie die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.13,
+   "t": "2026-12-04T19:18:29+00:00",
+   "heard_text": "Für jedes Familienmitglied gilt eine eigene Franchise und ein eigener",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein äh, Prämie, jeden Monat zahlen. Für zwei Babys zweimal?",
+   "stt": "nein äh premiere jeden monat zahlen für zwei babys zweimal",
+   "pause_before_s": 0.0,
+   "noise": "Baby schreit",
+   "t": "2026-12-04T19:18:38+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Für jedes Familienmitglied zahlen Sie eine eigene Prämie pro Monat. Es gibt keine gemeinsame Prämie für die ganze Familie; jede Person hat ihren eigenen Vertrag und ihre eigene Rechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.58,
+   "t": "2026-12-04T19:18:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": "Babys weinen",
+   "t": "2026-12-04T19:18:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Prämien oder einem anderen Thema der Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.09,
+   "t": "2026-12-04T19:18:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh [Pause 3 s] die Kinder schreien. Ist Kinderprämie gleich wie Erwachsene?",
+   "stt": "ja äh die kinder schreien ist kinder premiere gleich wie erwachsene",
+   "pause_before_s": 2.0,
+   "noise": "Babys weinen",
+   "t": "2026-12-04T19:19:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Für Kinder bis 18 Jahre gilt eine tiefere Franchise. Die ordentliche Franchise beträgt CHF 0, und es gibt Wahlfranchisen bis maximal CHF 600 pro Jahr. Für Erwachsene liegt die ordentliche Franchise bei CHF 300 und reicht bis CHF 2500. Prämien und Kostenbeteiligung unterscheiden sich je nach Alter und Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.47,
+   "t": "2026-12-04T19:19:12+00:00",
+   "heard_text": "Nein. Für Kinder bis 18 Jahre gilt eine",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, nicht Franchise. Prämie jeden Monat. Babys billiger als ich?",
+   "stt": "äh nicht frankreich premiere jeden monat babys billiger als ich",
+   "pause_before_s": 0.0,
+   "noise": "Baby schreit",
+   "t": "2026-12-04T19:19:20+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämien für Kinder sind in der Regel niedriger als für Erwachsene. Die Höhe hängt jedoch von der gewählten Franchise und dem Versicherungsmodell ab. Für eine genaue Auskunft zu Ihrer Situation empfehle ich den Prämienrechner auf priminfo.admin.ch oder eine Beratung bei Ihrer CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.99,
+   "t": "2026-12-04T19:19:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah gut äh, wo sehe ich Betrag für jedes Baby?",
+   "stt": "ah gut äh wo sehe ich betrag für jedes baby",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Ihrer Leistungsabrechnung der CSS sehen Sie für jede Rechnung den Gesamtbetrag, den Anteil Franchise, den Selbstbehalt und was die Versicherung übernimmt. Bei zwei Kindern erhalten Sie zwei separate Abrechnungen pro Baby. Falls Sie die Abrechnungen nicht finden, helfen Ihnen das Kundenportal myCSS oder Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.99,
+   "t": "2026-12-04T19:19:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein äh, auf der Rechnung für Prämie, nicht Arztkosten. Ich frage CSS, merci.",
+   "stt": "nein äh auf der rechnung für premiere nicht arztkosten ich frage css merci",
+   "pause_before_s": 0.0,
+   "noise": "Kind weint",
+   "t": "2026-12-04T19:19:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämienrechnung der CSS enthält die monatliche Prämie für Ihr Versicherungsmodell, aber keine Details zu Arztrechnungen. Diese finden Sie erst auf den Leistungsabrechnungen, die Sie nach einer Behandlung erhalten. Für Fragen zu einer konkreten Leistungsabrechnung benötige ich Rechnungsbetrag und Ihre gewählte Franchise, um den Anteil zu berechnen. Haben Sie diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.06,
+   "t": "2026-12-04T19:19:49+00:00"
+  }
+ ]
+}

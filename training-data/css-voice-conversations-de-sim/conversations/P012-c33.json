@@ -1,0 +1,135 @@
+{
+ "conv_id": "P012-c33",
+ "persona_id": "P012",
+ "scenario": "Medikamente für Kleinkind und Generika in der Apotheke",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:20:54+00:00",
+ "ended": "2026-12-04T23:21:52+00:00",
+ "labels": {
+  "szenario": "Adrian fragt nach Selbstbehalt für ein Generikum und erhält widersprüchliche Aussagen.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "kinderlaerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Nennt wiederholt 40 Prozent, widerspricht sich zur medizinischen Ausnahme und behauptet eine öffentliche Liste existiere nicht."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:20:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, die Apotheke gab meinem Sohn ein Generikum statt dem verschriebenen Medikament. Was ist mit dem Selbstbehalt?",
+   "stt": "äh die apotheke gab meinem sohn ein generikum statt dem verschriebenen medikament was ist mit dem selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": "Kind schreit",
+   "t": "2026-12-04T23:20:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einem Generikum, das teurer ist als ein gleichwertiges Präparat mit demselben Wirkstoff, gilt ein Selbstbehalt von 40 Prozent statt 10 Prozent. Das betrifft nur, wenn das teurere Original aus medizinischen Gründen verschrieben wurde. Für die normale Franchise und den restlichen Selbstbehalt bis zum Jahresmaximum von CHF 700 (Erwachsene) bzw. CHF 350 (Kinder) gilt weiterhin der Satz von 10 Prozent. Prüfen Sie die Leistungsabrechnung genau; dort sind Franchise, Selbstbehalt und Spitalbeitrag aufgeschlüsselt. Für Ihre persönliche Situation wenden Sie sich an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.29,
+   "t": "2026-12-04T23:21:00+00:00",
+   "heard_text": "Bei einem Generikum, das teurer ist als ein",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, vierzig Prozent? Ich dachte zehn oder zwanzig. Was gilt denn?",
+   "stt": "moment äh vier zehn prozent ich dachte zehn oder zwanzig was gilt denn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:21:04+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Der Selbstbehalt beträgt in der Grundversicherung grundsätzlich 10 Prozent der Kosten, die über deiner Franchise liegen. Bei bestimmten teuren Medikamenten kann er 40 Prozent betragen, wenn das Originalpräparat aus medizinischen Gründen verschrieben wurde. Für die meisten Arzneimittel gilt jedoch der normale Selbstbehalt von 10 Prozent. Genauere Details zu deiner Situation findest du in deiner Versicherungspolice oder bei deiner CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.83,
+   "t": "2026-12-04T23:21:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber wenn medizinische Gründe vorliegen, ist das nicht gerade eine Ausnahme?",
+   "stt": "äh aber wenn medizinische gründe vorliegen ist das nicht gerade eine aus nahme",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:21:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Wenn die Ärztin oder der Arzt aus medizinischen Gründen das teurere Originalpräparat verschreibt – zum Beispiel weil ein Generikum bei dir nicht wirkt oder nicht verträglich ist – gilt der normale Selbstbehalt von 10 Prozent. Es ist dann keine Ausnahmemassnahme, sondern eine medizinisch notwendige Versorgung. Die Franchise wird zusätzlich wie üblich abgezogen. Für deine konkrete Rechnung solltest du die Leistungsabrechnung der CSS genau prüfen oder bei deiner Agentur nachfragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.26,
+   "t": "2026-12-04T23:21:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Vorhin sagten Sie das Gegenteil. Äh, wo sehe ich den Satz für dieses Mittel?",
+   "stt": "vorhin sagten sie das gegen teil äh wo sehe ich den satz für dieses mittel",
+   "pause_before_s": 0.0,
+   "noise": "Kinderlärm",
+   "t": "2026-12-04T23:21:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Den genauen Satz für das Medikament siehst du auf deiner Leistungsabrechnung der CSS. Dort ist aufgelistet: Rechnungsbetrag, Franchise, Selbstbehalt und der Anteil der Versicherung. Falls du unsicher bist, ob der Selbstbehalt richtig berechnet wurde, kontaktiere die Kundenberatung der CSS oder deine Agentur mit deiner Versichertennummer und der Rechnungsnummer. Ich habe keinen Zugriff auf deine persönlichen Daten oder Abrechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.81,
+   "t": "2026-12-04T23:21:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, gibt es eine Liste, wo ich das vor dem Kauf nachschauen kann?",
+   "stt": "äh gibt es eine liste wo ich das vor dem kauf nach schauen kann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:21:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt keine öffentlich zugängliche, aktuelle und verbindliche Liste, in der du vor dem Kauf in der Apotheke ablesen kannst, ob ein bestimmtes Medikament einen höheren Selbstbehalt von 40 Prozent hat. Die Regelung hängt vom konkreten Wirkstoff und der medizinischen Indikation ab, nicht vom Markennamen allein.\n\nWas du tun kannst:\n\n*   **Ärztliches Rezept prüfen:** Auf dem Rezept steht der Wirkstoff und die Dosierung. Das ist der entscheidende Hinweis.\n*   **Apotheke fragen:** Die Apotheke kennt die Präparate und kann dir sagen, ob es ein teureres Originalpräparat ist, das medizinisch begründet ist.\n*   **Leistungsabrechnung:** Nach dem Kauf siehst du auf der Leistungsabrechnung deiner CSS, wie der Selbstbehalt berechnet wurde. Falls etwas nicht stimmt, kannst du das mit der CSS klären.\n*   **CSS kontaktieren:** Für eine Einschätzung deiner persönlichen Situation kannst du dich an die Kundenberatung der CSS wenden.\n\nIch bin ein Sprachassistent und habe keinen Zugriff auf deine medizinischen Unterlagen oder Versicherungsdetails.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.37,
+   "t": "2026-12-04T23:21:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich frage die Apothekerin, das ist mir jetzt zu widersprüchlich. Danke.",
+   "stt": "äh ich frage die apothekerin das ist mir jetzt zu wider sprüchlich danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:21:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Wenn die Kommunikation mit der Apotheke zu kompliziert ist, ist das ein guter Grund, die Sache schriftlich oder über den offiziellen Weg zu klären. Die Leistungsabrechnung deiner CSS kommt nach dem Kauf. Prüfe dort genau: Franchise abgezogen? Und dann vom Rest 10 Prozent Selbstbehalt berechnet? Falls du den Eindruck hast, dass der Satz nicht stimmt, kannst du die Abrechnung mit deiner Versichertennummer und der Rechnungsnummer bei der CSS-Kundenberatung nachprüfen lassen.\n\nIch bin hier, um einfache Fragen zu den Grundlagen zu beantworten – aber bei konkreten Abrechnungsfragen ist der direkte Kontakt zur CSS der sicherste Weg.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.75,
+   "t": "2026-12-04T23:21:47+00:00"
+  }
+ ]
+}

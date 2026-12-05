@@ -1,0 +1,114 @@
+{
+ "conv_id": "P071-c02",
+ "persona_id": "P071",
+ "scenario": "Erste Rechnung und Kostenbeteiligung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:17+00:00",
+ "ended": "2026-12-04T19:12:32+00:00",
+ "labels": {
+  "szenario": "Erste Rechnung unter hoher Franchise und Abgrenzung zur Prämie.",
+  "edge_cases": [
+   "rechnung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Berechnung setzt gedeckte Leistung voraus; sonst verständlich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, die Rechnung ist 800 Franken, meine Franchise 2500. Was zahle ich?",
+   "stt": "ähm, die rechnung ist 800 franken, meine franchise 2500. was zahle ich?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann das genau berechnen, wenn ich weiss, wie viel Franchise Sie dieses Jahr bereits bezahlt haben. Bitte nennen Sie mir den bereits bezahlten Betrag an der Franchise oder sagen Sie, ob es das erste Mal im Jahr ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.89,
+   "t": "2026-12-04T19:08:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das ist die erste Rechnung dieses Jahr.",
+   "stt": "ähm das ist die erste rechnung dieses jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Da es die erste Rechnung des Jahres ist, gilt die Franchise von CHF 2500 noch nicht als bezahlt. Sie zahlen also den vollen Betrag von CHF 800 selbst. Es fällt aktuell noch kein Selbstbehalt an, da die Franchise noch nicht erreicht ist. Die CSS übernimmt nichts davon.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.06,
+   "t": "2026-12-04T19:09:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, und zählt das dann für die nächste Rechnung mit?",
+   "stt": "okay ähm und zählt das dann für die nächste rechnung mit",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. CHF 800 werden an Ihre Franchise angerechnet. Wenn Sie im gleichen Jahr weitere medizinische Kosten haben, zählen diese CHF 800 bereits als bezahlt. Erst wenn Sie die volle Franchise von CHF 2500 erreicht haben, beteiligen Sie sich bei weiteren Rechnungen mit dem Selbstbehalt von 10 Prozent.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.82,
+   "t": "2026-12-04T19:10:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ist die Prämie in diesen 800 drin?",
+   "stt": "ähm ist die prämie in diesen 800 drin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Prämie zahlen Sie jeden Monat, egal ob Sie im Jahr krank sind oder nicht. Die CHF 800 sind Ihre Kostenbeteiligung für die aktuelle Behandlung und werden nur fällig, wenn Sie Leistungen der Grundversicherung beanspruchen. Die Franchise und der Selbstbehalt sind keine Bestandteile der Prämie.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.38,
+   "t": "2026-12-04T19:10:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, dann ist es klar. Danke.",
+   "stt": "gut ähm dann ist es klar danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Wenn Sie Fragen zu Ihrer Prämie oder anderen Modellen haben, helfe ich gerne weiter. Alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.86,
+   "t": "2026-12-04T19:11:32+00:00"
+  }
+ ]
+}

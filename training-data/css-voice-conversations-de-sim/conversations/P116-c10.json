@@ -1,0 +1,135 @@
+{
+ "conv_id": "P116-c10",
+ "persona_id": "P116",
+ "scenario": "Rettungskosten nach Bergunfall",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:50:45+00:00",
+ "ended": "2026-12-04T19:52:21+00:00",
+ "labels": {
+  "szenario": "Luca fragt nach Kosten einer Helikopterrettung.",
+  "edge_cases": [
+   "stt_fehler",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet fälschlich, es gebe keine separate Obergrenze für Rettungskosten und ignoriert die Nachfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:50:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 3 s] nach einem Bergunfall musste mich ein Helikopter retten. Wer zahlt die Rettung?",
+   "stt": "ähm nach einem bergunfall musste mich ein helikopter retten wer zahlt die rechnung",
+   "pause_before_s": 0.0,
+   "noise": "Wind und Verkehr",
+   "t": "2026-12-04T19:50:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rettung per Helikopter handelt es sich um eine medizinisch notwendige Leistung der obligatorischen Grundversicherung. Die Kosten werden von deiner Krankenkasse übernommen, abzüglich Franchise und Selbstbehalt. Der Spitalbeitrag von CHF 15 pro Tag fällt zusätzlich an. Für die genaue Abrechnung solltest du die Leistungsabrechnung deiner CSS abwarten oder dich bei deiner Versicherung erkundigen. Hast du deine aktuelle Franchise bereits dieses Jahr erreicht?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.8,
+   "t": "2026-12-04T19:51:01+00:00",
+   "heard_text": "Bei einer Rettung per Helikopter handelt es sich um eine",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, nein, ich frage nach Rettung, nicht nach einem Spitalaufenthalt.",
+   "stt": "äh nein ich frage nach rechnung nicht nach einem spital aufenthalt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:10+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Helikopterrettung ist Teil der medizinischen Notfallversorgung und wird von der obligatorischen Krankenversicherung übernommen. Der Spitalaufenthalt, der daraus resultiert, ist ebenfalls gedeckt. Du bezahlst deine Franchise und einen allfälligen Selbstbehalt (10 Prozent der Kosten über der Franchise), bis du die jeweiligen Jahreslimiten erreicht hast. Den genauen Betrag zu deiner Kostenbeteiligung kann ich nicht berechnen, da mir Rechnungsbetrag und deine Franchise fehlen. Für deine persönliche Abrechnung nutze myCSS oder kontaktiere die CSS Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.89,
+   "t": "2026-12-04T19:51:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gibt es nicht eine Obergrenze für Rettungskosten in der Grundversicherung?",
+   "stt": "ähm gibt es eine ober grenze für rechnung kosten in der grund versicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Die Kostenbeteiligung hat eine Obergrenze pro Kalenderjahr: Erwachsene zahlen maximal CHF 700 Selbstbehalt zusätzlich zur Franchise; Kinder maximal CHF 350. Ist dieser Betrag erreicht, übernimmt die Grundversicherung die restlichen Kosten für das Jahr vollständig. Der Spitalbeitrag von CHF 15 pro Tag wird nicht an diese Obergrenze angerechnet und muss zusätzlich bezahlt werden, sofern er anfällt. Für eine genaue Berechnung deiner Situation benötige ich den Rechnungsbetrag und deine gewählte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.79,
+   "t": "2026-12-04T19:51:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich meine die Limite für den Helikopter, nicht den Selbstbehalt.",
+   "stt": "nein äh ich meine die limite für den helikopter nicht selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Für die Helikopterrettung selbst gibt es keine separate Obergrenze. Sie wird wie jede andere medizinisch notwendige Behandlung von der obligatorischen Grundversicherung übernommen. Du trägst also deine Franchise und den Selbstbehalt (10 Prozent der Kosten über der Franchise), bis du die jährlichen Limits erreicht hast (CHF 700 für Erwachsene, CHF 350 für Kinder). Der Spitalbeitrag von CHF 15 pro Tag wird zusätzlich fällig, wenn du stationär behandelt wirst. Für die genaue Kostenbeteiligung brauche ich den Rechnungsbetrag und deine Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.82,
+   "t": "2026-12-04T19:51:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich glaube, das stimmt nicht. Wo kann ich die Begrenzung nachlesen?",
+   "stt": "äh ich glaube das stimmt nicht wo kann ich begrenzung nachlesen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Obergrenzen für Franchise und Selbstbehalt sind im Bundesrecht festgelegt. Du findest sie unter anderem in der Verordnung über die Krankenversicherung (KVV) des Bundesamts für Gesundheit (BAG). Eine einfache Übersicht bietet auch priminfo.admin.ch, der offizielle Prämienrechner des Bundes. Dort kannst du die Regeln nachlesen und deine persönliche Situation grob einschätzen. Für verbindliche Auskünfte zu deiner Police und deiner konkreten Abrechnung wende dich bitte an die CSS Beratung oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.22,
+   "t": "2026-12-04T19:51:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich frage direkt beim Versicherer nach der Rettung. Tschüss.",
+   "stt": "gut äh ich frage beim versicherer nach der rechnung tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen! Falls Sie später noch Fragen zur Franchise, zum Selbstbehalt oder zu Ihrer Abrechnung haben, helfe ich gerne weiter. Nutzen Sie für Ihre persönliche Rechnung das Kundenportal myCSS oder die CSS Beratung. Tschüss!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.56,
+   "t": "2026-12-04T19:52:08+00:00"
+  }
+ ]
+}

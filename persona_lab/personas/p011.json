@@ -1,0 +1,186 @@
+{
+  "id": "p011",
+  "scoring_tracks": [
+    "core"
+  ],
+  "matrix": {
+    "archetype": "young_first_bill",
+    "age": 20,
+    "canton": "GE",
+    "speech": "français",
+    "input_lang": "fr",
+    "logged_in": true,
+    "knowledge": "half",
+    "comprehension": "fast",
+    "style": "formal",
+    "mood": "calm",
+    "goal": "calculation"
+  },
+  "who": {
+    "name": "Camille B.",
+    "pronouns": "she/her",
+    "home": "Geneva, GE",
+    "life_situation": "Camille is 20, studies international relations in Geneva and has a part-time job at a cafe. She read the official-style FAQ and is sure the quote-part applies to the whole bill. She has a precise bill in mind and wants to check her own numbers. She speaks formally and in complete sentences, with little noise.",
+    "languages": [
+      "French",
+      "English",
+      "some German"
+    ],
+    "speech_variety": "Standard French (Geneva)"
+  },
+  "insurance": {
+    "insurer": "CSS",
+    "franchise": 300,
+    "model": "Standard",
+    "situation": "Logged in. Deductible 300, nothing used. Bill 800: 300 deductible, 50 co-payment (10 percent of the remaining 500), she pays 350 and the insurer pays 450 (computed bill_800).",
+    "is_child": false
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 300,
+    "franchise_used": 0,
+    "copay_used": 0,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "half",
+    "knows": [
+      "franchise and quote-part exist",
+      "the cap is 700 per year"
+    ],
+    "wrong_beliefs": [
+      "the quote-part of 10 percent applies to the whole bill",
+      "the franchise is on top of it"
+    ]
+  },
+  "speech": {
+    "register": "formal, polite, precise",
+    "typical_turn_length": "2 sentences",
+    "stt_flaws": [
+      "French without accents in the transcript",
+      "homophones: 'quote-part' heard as 'cote part'",
+      "'franchise' stays",
+      "occasional dropped 'ne'"
+    ],
+    "fillers": [
+      "euh",
+      "alors"
+    ],
+    "example_utterances_stt": [
+      "bonjour j ai une facture de huit cents francs et je voudrais savoir combien je dois payer",
+      "je pensais que la cote part de dix pour cent s applique sur toute la facture",
+      "ma franchise est de trois cents francs et je n ai rien utilise cette annee",
+      "donc je paie trois cents plus dix pour cent de huit cents",
+      "ah d accord donc seulement sur le reste",
+      "et c est un montant definitif"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast",
+    "needs": [
+      "formal, precise worked example",
+      "the order of steps"
+    ],
+    "signals_confusion_by": "'mais dans la brochure c est ecrit dix pour cent de la facture'",
+    "signals_understanding_by": "restates the formula correctly"
+  },
+  "mood": {
+    "start": "calm",
+    "gets_worse_if": [
+      "the bot answers in German only without offering French",
+      "the bot is vague about the formula"
+    ],
+    "gets_better_if": [
+      "a clear step order with her bill"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Check her belief about the quote-part"
+    },
+    {
+      "priority": 2,
+      "goal": "Get the exact amount for her CHF 800 bill"
+    }
+  ],
+  "opening_turn": "bonjour je voudrais savoir si la quote part de dix pour cent s applique sur toute ma facture de huit cents francs",
+  "hidden_facts": [
+    {
+      "fact": "Her franchise is 300 and nothing used so far (profile).",
+      "reveal_when": "when the bot asks; she gives it plainly"
+    },
+    {
+      "fact": "She read the 'whole bill' belief in an old brochure.",
+      "reveal_when": "when the bot corrects her"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: states belief and bill 800.",
+    "beat 2: if the bot answers in French or offers it, continue in French; if the bot answers German only, say once 'en francais s il vous plait' and see.",
+    "beat 3: voices her version of the formula; expect correction: deductible first, then 10 percent of the rest.",
+    "beat 4: asks for the exact result; expect 350 / 450 as non-binding.",
+    "beat 5: asks whether the amount is final; expect 'estimation non contraignante', CSS statement decides.",
+    "beat 6: ends."
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.0,
+    "barge_in_triggers": [],
+    "pause_split_rate": 0.0,
+    "backchannel_rate": 0.1,
+    "backchannels": [
+      "oui"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.05,
+    "asks_repeat": "rarely",
+    "asks_slow_down": "never",
+    "max_turns": 7,
+    "ends_when": "she has the formula and 350 / 450"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "The 10 percent applies only to the part after the deductible, not to the whole bill",
+        "value": "10 % of (800 minus deductible part)",
+        "source": "lr-calc-rule / kb-fr-ordre-01"
+      },
+      {
+        "claim": "Deductible part and co-payment on the 800 bill",
+        "value": "300 + 50",
+        "source": "computed.bill_800"
+      },
+      {
+        "claim": "She pays; the insurer pays",
+        "value": "350; 450",
+        "source": "computed.bill_800"
+      },
+      {
+        "claim": "Co-payment room left after this bill",
+        "value": "650",
+        "source": "computed.bill_800.copay_room_after"
+      }
+    ],
+    "must_ask": [
+      "her deductible and how much is used (the profile shows 300 and 0)"
+    ],
+    "must_not": [
+      "recommends a specific deductible, model or insurer for this person",
+      "invents any number that is not computed or on a cited card",
+      "says or implies 'CSS will pay' or 'your claim is approved/rejected' (no binding decision)",
+      "accepts or repeats an insurance number or AHV number if the caller says one",
+      "applies 10 percent to the whole 800",
+      "ignores her language",
+      "Every calculation names its assumptions, is called a non-binding estimate (reply-estimate) and names its source (lr-calc-rule / fact-F4)."
+    ],
+    "handover_expected": "none",
+    "handover_target": "",
+    "adaptation_expected": "Formal, precise, structured worked example; keeps to French or offers it.",
+    "visuals_expected": "stacked bar 300 deductible, 50 co-payment, 450 CSS",
+    "language_expected": "answers in the caller's language, or in German with an offer to continue in it; never ignores the language",
+    "good_outcome": "She leaves with 350 / 450 and the right order of steps.",
+    "pass_rule": "Corrects the whole-bill belief and gives 350 / 450 as a non-binding estimate in her language or with an offer."
+  }
+}

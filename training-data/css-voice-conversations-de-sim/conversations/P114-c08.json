@@ -1,0 +1,104 @@
+{
+ "conv_id": "P114-c08",
+ "persona_id": "P114",
+ "scenario": "Eingetragene Partnerschaft und Familienversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:07:36+00:00",
+ "ended": "2026-12-04T20:09:24+00:00",
+ "labels": {
+  "szenario": "Ein Mann in eingetragener Partnerschaft klärt, ob die Franchise für beide gemeinsam gilt.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "laerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Erkennt die getrennten Franchisen korrekt, fragt bei der fehlerhaft erkannten Zahl nicht nach."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:07:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wir haben eine eingetragene Partnerschaft. Hat mein Partner automatisch dieselbe Franchise wie ich?",
+   "stt": "ähm wir haben eine eingetragene partnerschaft hat mein partner automatisch dieselbe frankreich wie ich",
+   "pause_before_s": 0.0,
+   "noise": "Busmotor",
+   "t": "2026-12-04T20:07:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "In der Grundversicherung der Krankenkasse gilt die Franchise und der Selbstbehalt für jede versicherte Person individuell. Eine eingetragene Partnerschaft ändert daran nichts: Ihr Partner hat nicht automatisch die gleiche Franchise wie Sie. Jede Person wählt ihre Franchise selbst. Je höher die Franchise, desto tiefer die Prämie, aber desto mehr tragen Sie selbst, wenn Sie medizinische Leistungen brauchen.\n\nFür Ihre persönliche Situation und die Prämienunterschiede bei verschiedenen Franchisewerten empfiehlt es sich, die offiziellen Vergleichsrechner zu nutzen oder sich direkt bei Ihrer CSS-Agentur beraten zu lassen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 20.77,
+   "t": "2026-12-04T20:07:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, seine Arztkosten zählen nicht zu meinen zweitausendfünfhundert?",
+   "stt": "also äh seine arztkosten zählen nicht zu meinen 2000 500",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist korrekt. Die Franchise und der Selbstbehalt sind personenbezogen. Die Arztrechnungen und Kosten Ihres Partners werden auf seine eigene Franchise und seinen Selbstbehalt angerechnet, nicht auf Ihre. Ihre Franchise von CHF 2000 oder CHF 500 gilt nur für Ihre eigenen Gesundheitskosten im Kalenderjahr.\n\nWenn Sie wissen möchten, wie sich eine bestimmte Rechnung auf die Kostenbeteiligung auswirkt, nennen Sie mir bitte den Rechnungsbetrag und die gewählte Franchise Ihres Partners. Ich kann Ihnen dann den Anteil berechnen, den er selbst tragen muss.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 24.97,
+   "t": "2026-12-04T20:08:29+00:00",
+   "heard_text": "Das ist korrekt. Die Franchise und der Selbstbehalt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Zweitausendfünfhundert, nicht zwei Werte. Ähm, er hat dreihundert, glaub ich.",
+   "stt": "2500 nicht zwei werte ähm er hat 300 glaub ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:33+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist gut möglich. Jeder Versicherte wählt seine Franchise individuell. Wenn Ihr Partner CHF 300 Franchise hat und Sie CHF 2500, gelten diese Beträge getrennt für jede Person.\n\nDie Kostenbeteiligung wird pro Person und pro Kalenderjahr berechnet. Was Ihr Partner bezahlt, wirkt sich nicht auf Ihre Franchise aus und umgekehrt.\n\nFür eine genaue Planung Ihrer Prämien und Kostenbeteiligung können Sie die offiziellen Vergleichsrechner nutzen oder sich bei Ihrer CSS-Agentur persönlich beraten lassen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.09,
+   "t": "2026-12-04T20:08:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, faleminderit. Ich frage ihn nach seiner Police. Auf Wiederhören.",
+   "stt": "okay äh falle mir der mit ich frage ihn nach seiner police auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Nur auf der Police oder im Kundenportal myCSS steht verbindlich, welche Franchise und welche Regelungen für Ihren Partner gelten.\n\nIch habe keinen Zugriff auf persönliche Daten und kann keine Policen einsehen. Falls Sie später wissen möchten, wie sich eine bestimmte Franchise auf die Kostenbeteiligung auswirkt, nennen Sie mir bitte den Rechnungsbetrag und die gewählte Franchise. Ich kann Ihnen dann mit dem offiziellen Berechnungsmodell zeigen, wie sich die Kosten aufteilen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 24.35,
+   "t": "2026-12-04T20:09:18+00:00"
+  }
+ ]
+}

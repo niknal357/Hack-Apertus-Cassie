@@ -1,0 +1,103 @@
+{
+ "conv_id": "P295-c03",
+ "persona_id": "P295",
+ "scenario": "Fragt ob Cassie Schweizerdeutsch versteht und macht einen Scherz",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:02:51+00:00",
+ "ended": "2026-12-04T21:03:00+00:00",
+ "labels": {
+  "szenario": "Nora testet Dialektverständnis und scherzt über Cassies Stimme.",
+  "edge_cases": [
+   "sprachwechsel",
+   "absurd",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Dialekt wird durch die Erkennung verändert."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:02:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, verstehen Sie Schweizerdeutsch, oder brauchen Sie Hochdeutsch?",
+   "stt": "ähm verstehen sie schweizerdeutsch oder brauchen sie hochdeutsch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:02:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich spreche und verstehe Hochdeutsch (Schweizer Hochdeutsch). Ich antworte immer auf Hochdeutsch. Möchten Sie Ihre Frage auf Hochdeutsch formulieren?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.23,
+   "t": "2026-12-04T21:02:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, chönd Si mir säge, was d Franchise isch?",
+   "stt": "grüezi können sie mir sagen was die frankreich ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:02:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise ist ein fester Betrag pro Kalenderjahr, den Sie selbst an Ihre Gesundheitskosten bezahlen, bevor die Krankenversicherung einspringt. Erst wenn Ihre Kosten in einem Jahr die gewählte Franchise übersteigen, beteiligt sich die Versicherung. Für Erwachsene beträgt die ordentliche Franchise CHF 300 pro Jahr. Je höher die Franchise, desto tiefer die Prämie, desto mehr tragen Sie aber selbst, wenn Sie Leistungen brauchen.\n\nMöchten Sie wissen, welche Franchisestufen bei der CSS genau angeboten werden oder wie sich das auf die Prämie auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.66,
+   "t": "2026-12-04T21:02:57+00:00",
+   "heard_text": "Grüezi. Die Franchise ist ein fester Betrag pro",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also, äh, sind Sie eigentlich eine Kuh mit einem Telefon?",
+   "stt": "also äh sind sie eigentlich eine kuh mit einem telefon",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:02:57+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, ich bin keine Kuh. Ich bin Cassie, eine Sprachassistentin der CSS. Ich helfe Ihnen gerne mit Fragen zur Krankenversicherung auf Hochdeutsch. Was möchten Sie wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.4,
+   "t": "2026-12-04T21:02:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ich muss los. Merci.",
+   "stt": "gut ich muss los merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:02:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Weg! Wenn Sie später noch Fragen zur Franchise, zum Selbstbehalt, zu den Prämien oder zu Ihrer Versicherung haben, bin ich gerne für Sie da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.25,
+   "t": "2026-12-04T21:03:00+00:00"
+  }
+ ]
+}

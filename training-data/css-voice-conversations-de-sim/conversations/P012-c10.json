@@ -1,0 +1,218 @@
+{
+ "conv_id": "P012-c10",
+ "persona_id": "P012",
+ "scenario": "Prämienverbilligung bei knapper Haushaltskasse",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:29:59+00:00",
+ "ended": "2026-12-04T19:33:12+00:00",
+ "labels": {
+  "szenario": "Adrian erkundigt sich nach Prämienverbilligung in Zürich und Zahlungsproblemen.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "kinderlaerm",
+   "stt_wortfehler",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet ohne Absicherung separate Formulare für jedes Familienmitglied und formuliert widersprüchlich, ob die Verbilligung von der Prämie abgezogen wird; konkrete Antragsbedingungen sollten bei der SVA geprüft werden."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:29:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, die Prämien für uns drei sind grad echt viel. Wo beantrage ich eine Verbilligung in Zürich?",
+   "stt": "also die prämien für uns drei sind gerade echt viel wo beantrage ich eine verbilligung in zürich",
+   "pause_before_s": 0.0,
+   "noise": "Kind spielt laut",
+   "t": "2026-12-04T19:30:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Prämienverbilligung ist Sache des Kantons. Für den Kanton Zürich beantragen Sie diese bei der Sozialversicherungsanstalt (SVA) Zürich. Die Anmeldung erfolgt online über das Portal der SVA Zürich oder mit dem offiziellen Formular. Als Quelle gilt das kantonale Sozialamt Zürich. Ich habe keinen Zugriff auf Ihre persönlichen Daten. Für Details zu Fristen und Unterlagen besuchen Sie svazurich.ch oder rufen Sie die SVA Zürich an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.46,
+   "t": "2026-12-04T19:30:16+00:00",
+   "heard_text": "Eine Prämienverbilligung ist Sache des Kantons. Für den Kanton Zürich beantragen Sie diese",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ah SVA, äh muss ich für jedes Kind ein eigenes Formular ausfüllen?",
+   "stt": "ah sva äh muss ich für jedes kind ein eigenes formular ausfüllen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:30:28+00:00",
+   "interrupted_cassie_after_words": 13
+  },
+  {
+   "role": "cassie",
+   "text": "Für jedes Kind, das Anspruch auf Prämienverbilligung hat, wird in der Regel ein eigener Antrag gestellt, da die Berechnung pro Person erfolgt. Die genauen Anforderungen finden Sie auf der Website des Kantons Zürich unter www.zh.ch/prämienverbilligung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.39,
+   "t": "2026-12-04T19:30:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also drei Formulare? Äh auch für die Kleine, die erst sechs Monate ist?",
+   "stt": "also drei formulare äh auch für die kleine die erst sechs monate ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:30:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für jedes Familienmitglied, das Anspruch auf Prämienverbilligung haben kann – also auch für Ihr sechs Monate altes Kind – muss in der Regel ein eigenes Formular ausgefüllt werden. Die Berechnung erfolgt pro Person. Prüfen Sie die aktuellen Richtlinien auf der offiziellen Seite des Kantons Zürich.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.03,
+   "t": "2026-12-04T19:30:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh [Pause 3 s] ich dachte Familie geht zusammen. Aber ich frage da lieber nach.",
+   "stt": "äh ich dachte familie geht zusammen aber ich frage da lieber nach",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Frage. Für die Prämienverbilligung im Kanton Zürich wird in der Praxis oft pro Person ein Antrag gestellt, da die Berechnung individuell nach Einkommen und Familienstand erfolgt. Es ist jedoch ratsam, direkt beim Kanton Zürich nachzufragen, ob für Ihre spezifische Familiensituation ein gemeinsamer Antrag möglich ist oder ob separate Formulare nötig sind. Die aktuellsten Infos finden Sie auf www.zh.ch/prämienverbilligung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.29,
+   "t": "2026-12-04T19:31:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh und wird das Geld mir ausbezahlt oder direkt von der Prämie abgezogen?",
+   "stt": "äh und wird das geld mir ausbezahlt oder direkt von der premiere abgezogen",
+   "pause_before_s": 0.0,
+   "noise": "Baby schreit",
+   "t": "2026-12-04T19:31:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das Geld wird nicht Ihnen ausbezahlt, und es wird auch nicht direkt von der CSS-Prämie abgezogen.\n\nDer Kanton Zürich überweist die Prämienverbilligung direkt an Ihre Krankenversicherung. Die CSS erhält den Betrag vom Kanton und zieht ihn von Ihrer Monatsprämie ab. Sie zahlen also weniger, sobald der Antrag bewilligt ist.\n\nFalls Sie Fragen zu Ihrer CSS-Prämie oder der Abrechnung haben, helfen wir Ihnen gerne weiter. Für Details zum Antragsprozess wenden Sie sich bitte an den Kanton Zürich.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.59,
+   "t": "2026-12-04T19:31:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": "Baby schreit",
+   "t": "2026-12-04T19:31:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Prämienverbilligung oder zur Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.58,
+   "t": "2026-12-04T19:31:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja sorry, Fläschchen. Äh also CSS zieht den Beitrag dann von der Rechnung ab?",
+   "stt": "ja sorry fläschchen äh also ces es zieht den beitrag dann von der rechnung ab",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft",
+   "t": "2026-12-04T19:31:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau so funktioniert es. Wenn Ihr Antrag bewilligt ist, überweist der Kanton Zürich den Beitrag direkt an die CSS. Die CSS zieht diesen Betrag von Ihrer Monatsprämie ab. Sie erhalten keinen separaten Auszahlungsbetrag, sondern zahlen einfach eine reduzierte Prämie.\n\nFalls Sie später eine Leistungsabrechnung von uns erhalten und unsicher sind, wie der Abzug berücksichtigt wurde, können Sie diese gerne einreichen. Ansonsten wenden Sie sich für Details zum Antragsstatus direkt an die zuständige Stelle des Kantons Zürich.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.33,
+   "t": "2026-12-04T19:31:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh gut. Muss ich die normale Prämie zahlen, solange der Antrag noch läuft?",
+   "stt": "äh gut muss ich die normale premiere zahlen solange der antrag noch läuft",
+   "pause_before_s": 0.0,
+   "noise": "Kind schreit",
+   "t": "2026-12-04T19:31:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Solange Ihr Antrag auf Prämienverbilligung noch nicht bewilligt ist, müssen Sie die volle Prämie an die CSS bezahlen. Der Abzug erfolgt erst rückwirkend, sobald der Kanton Zürich den Beitrag bewilligt und die CSS informiert hat.\n\nEs lohnt sich also, den Antrag so früh wie möglich einzureichen. Falls Sie Fragen zu Ihrer aktuellen Rechnung oder der Zahlung haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.05,
+   "t": "2026-12-04T19:32:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also rückwirkend, hm. Was wenn ich die volle Rechnung diesen Monat nicht schaffe?",
+   "stt": "also rückwirkend hm was wenn ich die volle rechnung diesen monat nicht schaffe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie die volle Prämie für diesen Monat nicht zahlen können, kontaktieren Sie bitte umgehend die CSS-Kundenberatung. Sie erreichen uns unter der Nummer, die auf Ihrer Prämienrechnung steht, oder über das Kundenportal myCSS.\n\nWir können gemeinsam eine Lösung finden, zum Beispiel eine Ratenzahlung vereinbaren, um eine Mahnung oder einen Zahlungsausstand zu vermeiden. Bitte zögern Sie nicht, denn je früher wir darüber sprechen, desto einfacher lässt sich eine passende Lösung finden.\n\nIch kann keine Zahlungsaufschübe gewähren, aber ich kann Ihnen den Kontakt und den Weg genau erklären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.71,
+   "t": "2026-12-04T19:32:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh ich rufe da an. [zum Kind:] Gleich! Ist eine Ratenzahlung garantiert?",
+   "stt": "okay ich rufe da an gleich ist eine ratenzahlung garantiert",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft laut",
+   "t": "2026-12-04T19:32:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Ratenzahlung kann in vielen Fällen vereinbart werden, aber sie ist nicht automatisch garantiert. Das hängt von Ihrer individuellen Situation und den Richtlinien der CSS ab.\n\nIch kann Ihnen den Kontakt zur Kundenberatung nicht ersetzen, aber ich kann Ihnen gerne die Telefonnummer nennen, die auf Ihrer letzten Prämienrechnung steht, oder den Link zum Kundenportal myCSS, wo Sie einen Zahlungsaufschub online beantragen können.\n\nBitte rufen Sie die CSS direkt an, um das Vorgehen zu besprechen. Ich bin hier, falls Sie nach dem Gespräch noch Fragen haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.39,
+   "t": "2026-12-04T19:32:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut äh ich frage dort und bei der SVA nach. Danke, tschüss.",
+   "stt": "gut äh ich frage dort und bei der sva nach danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:32:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Rufen Sie die CSS unter der Nummer auf Ihrer Prämienrechnung an und informieren Sie sich auch auf www.zh.ch/prämienverbilligung beim Kanton Zürich. Ich wünsche Ihnen viel Erfolg und Geduld beim Anruf.\n\nFalls Sie später noch Fragen zu Ihrer Versicherung haben, sind Sie hier bei mir willkommen. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.53,
+   "t": "2026-12-04T19:32:57+00:00"
+  }
+ ]
+}

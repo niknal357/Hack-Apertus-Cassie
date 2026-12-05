@@ -1,0 +1,158 @@
+{
+ "conv_id": "P026-c06",
+ "persona_id": "P026",
+ "scenario": "Hausarztmodell und Spezialistin nach Umzug",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:15:29+00:00",
+ "ended": "2026-12-04T19:16:32+00:00",
+ "labels": {
+  "szenario": "Nadine fragt nach Überweisung und Hausarztwechsel nach einem Umzug und bezweifelt die Auskunft.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "verkehrslaerm",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet pauschal freie Arztwahl ohne Liste und jederzeitigen Wechsel trotz Hausarztmodell; verallgemeinert Augenarztüberweisung und korrigiert die Aussage auf Nachfrage nicht."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:15:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, ich bin umgezogen, muss ich jetzt zuerst wieder zu meinem Hausarzt für eine Spezialistin?",
+   "stt": "also äh ich bin umgezogen muss ich jetzt zuerst wieder zu meinem Hausarzt für eine Spezialistin",
+   "pause_before_s": 0.0,
+   "noise": "Verkehrslärm",
+   "t": "2026-12-04T19:15:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Versicherungsunterlagen. Ob ein neuer Hausarzt nötig ist, hängt von Ihrer Versicherung und deren Netz ab. Prüfen Sie bitte Ihre Police oder fragen Sie direkt bei Ihrer CSS-Agentur oder im myCSS-Portal nach. Für medizinische Empfehlungen wenden Sie sich an Ihre Ärztin oder Ihren Arzt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.98,
+   "t": "2026-12-04T19:15:34+00:00",
+   "heard_text": "Ich habe keinen Zugriff auf Ihre persönlichen Daten oder",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, aber ganz allgemein beim Hausarztmodell: muss ich eine Überweisung haben?",
+   "stt": "ja äh aber ganz allgemein beim Hausarztmodell muss ich eine Überweisung haben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:15:37+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Für eine Überweisung zu einer Spezialistin benötigen Sie im Hausarztmodell in der Regel eine Überweisung von Ihrem Hausarzt oder Ihrer Hausärztin. Das ist eine gängige Regel in der Grundversicherung. Für Details zu Ihrer konkreten Situation wenden Sie sich bitte an Ihre CSS-Versicherung oder eine Agentur in Ihrer Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.17,
+   "t": "2026-12-04T19:15:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh und Augenarzt auch? [Pause 2 s] Oder gibt es Ausnahmen?",
+   "stt": "äh und Augenarzt auch oder gibt es Ausnahmen",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:15:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für einen Augenarzt gilt das Gleiche: Im Hausarztmodell brauchen Sie in der Regel eine Überweisung von Ihrem Hausarzt oder Ihrer Hausärztin. Ausnahmen gibt es nur in Notfällen oder bei bestimmten Leistungen, die direkt zugänglich sind. Für Ihre persönliche Police und allfällige Ausnahmen wenden Sie sich bitte an Ihre CSS-Versicherung oder eine Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.3,
+   "t": "2026-12-04T19:15:49+00:00",
+   "heard_text": "Für einen Augenarzt gilt das Gleiche: Im Hausarztmodell",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also nur Notfälle? Ich dachte Augenarzt ist manchmal ausgenommen. Können Sie das sicher sagen?",
+   "stt": "also nur Notfälle ich dachte Augenarzt ist manchmal ausgenommen können sie das sicher sagen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:15:55+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann das nicht mit hundertprozentiger Sicherheit sagen. Die Regelungen können je nach Versicherer, Versicherungsmodell und Kanton leicht variieren. Für eine verbindliche Auskunft zu Ihrer persönlichen Police wenden Sie sich bitte direkt an Ihre CSS-Versicherung oder eine CSS-Agentur. Ich habe keinen Zugriff auf Ihre Vertragsdetails.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.21,
+   "t": "2026-12-04T19:15:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh gut. Und wenn die alte Hausärztin zu weit weg ist, kann ich einfach wechseln?",
+   "stt": "äh gut und wenn die alte Hausärztin zu weit weg ist kann ich einfach wechseln",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie können Ihren Hausarzt oder Ihre Hausärztin jederzeit wechseln. Es gibt keine Pflicht, bei einer bestimmten Person zu bleiben. Wenn die Entfernung zu gross ist, wählen Sie eine Praxis in Ihrer Nähe. Ein Wechsel ist jederzeit möglich, auch mitten im Jahr. Die Franchise und der Selbstbehalt laufen jedoch weiter wie bisher, bis zum Jahresende. Für Details zu Ihrer CSS-Police und zur Wahl einer neuen Praxis kontaktieren Sie Ihre Versicherung oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.35,
+   "t": "2026-12-04T19:16:07+00:00",
+   "heard_text": "Ja, Sie können Ihren Hausarzt oder Ihre Hausärztin jederzeit wechseln.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also jederzeit? Muss die neue Praxis nicht auf einer Liste sein?",
+   "stt": "also jederzeit muss die neue Praxis nicht auf einer Liste sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:11+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, es gibt keine Liste, auf der Ihre neue Praxis stehen muss. Sie können frei wählen. Wechseln Sie einfach zur Praxis Ihrer Wahl, informieren Sie diese über Ihren Versicherer und melden Sie den Wechsel bei Bedarf Ihrer CSS, damit die Abrechnungen korrekt laufen. Für die Formalitäten hilft Ihnen Ihre Versicherung gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.44,
+   "t": "2026-12-04T19:16:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das glaube ich nicht, äh im Modell gibt es doch ein Netz! Ich frage die CSS selber.",
+   "stt": "das glaube ich nicht äh im Modell gibt es doch ein Netz ich frage die CSS selber",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sollten die CSS direkt fragen, das ist der sicherste Weg für Ihre persönliche Situation. Ich habe keinen Zugriff auf Ihre Versicherungsdaten und kenne Ihr konkretes Modell nicht. Rufen Sie die CSS-Kundenberatung an oder nutzen Sie das Portal myCSS, um verbindliche Auskunft zu Ihrem Versicherungsnetz zu erhalten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.59,
+   "t": "2026-12-04T19:16:24+00:00"
+  }
+ ]
+}

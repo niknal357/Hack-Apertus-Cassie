@@ -1,0 +1,184 @@
+{
+ "conv_id": "P296-c02",
+ "persona_id": "P296",
+ "scenario": "Auf dem Boot Rechnung und Selbstbehalt im Wind",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:02:06+00:00",
+ "ended": "2026-12-04T21:02:31+00:00",
+ "labels": {
+  "szenario": "Jonas fragt auf dem Boot im Wind nach einer Rechnung und Kostenbeteiligung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause",
+   "wind"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Die Zahlen werden im Wind falsch erkannt; konkrete Rechnung bleibt unsicher."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:02:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm hallo, ich bin auf dem Boot, der Wind ist laut. Meine Rechnung war dreizehnhundert Franken.",
+   "stt": "äh hallo ich bin auf dem brot der wind ist laut meine rechnung war dreihundert franken",
+   "pause_before_s": 0.0,
+   "noise": "Wind im Mikrofon",
+   "t": "2026-12-04T21:02:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Hallo. Ich habe Sie verstanden. Die Rechnungssumme beträgt CHF 300. Für die Kostenbeteiligung brauche ich noch Ihre gewählte Franchise pro Jahr und ob Sie bereits Kosten für Franchise oder Selbstbehalt im laufenden Jahr bezahlt haben.\n\nKönnten Sie mir sagen, welche Franchise Sie gewählt haben und wie viel davon bereits aufgebraucht ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.5,
+   "t": "2026-12-04T21:02:08+00:00",
+   "heard_text": "Hallo. Ich habe Sie verstanden. Die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, dreizehnhundert! Und meine Franchise ist dreihundert, glaube ich.",
+   "stt": "nein drei hundert und meine frankreich ist drei hundert glaube ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:02:08+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe verstanden: Sie haben eine Rechnung über CHF 300 und Ihre Franchise beträgt CHF 300 pro Jahr. Da Ihre Franchise genau dieser Betrag ist, zahlen Sie diese Rechnung selbst. Die Krankenversicherung übernimmt nichts davon, solange Sie im laufenden Jahr keine weiteren Kosten über der Franchise hatten. Möchten Sie wissen, wie die Kostenbeteiligung bei einer höheren Rechnung berechnet wird, oder haben Sie eine andere Frage zu Franchise und Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.23,
+   "t": "2026-12-04T21:02:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 3 s] was kommt danach, Selbstbehalt?",
+   "stt": "äh was kommt danach selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:02:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Franchise einmal im Jahr erreicht ist, zahlen Sie danach 10 Prozent Selbstbehalt auf alle weiteren Kosten bis zu einem Höchstbetrag. Für Erwachsene liegt dieser Maximalbetrag bei CHF 700 pro Jahr. Erst wenn Sie diesen Betrag erreicht haben, übernimmt die Versicherung die gedeckten Kosten für den Rest des Jahres vollständig. Haben Sie eine konkrete Rechnung im Kopf, bei der ich Ihnen die Aufteilung zeigen soll?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.14,
+   "t": "2026-12-04T21:02:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sind das zehn Prozent von der ganzen Rechnung?",
+   "stt": "sind das zehn prozent von der ganzen rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:02:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die 10 Prozent Selbstbehalt werden erst fällig, nachdem Ihre Franchise im Jahr bereits erreicht ist. Sie werden nur auf den Teil der Rechnung berechnet, der über der Franchise liegt.\n\nBeispiel: Ihre Franchise ist CHF 300, die Rechnung CHF 600.\n1. Zuerst zahlen Sie die Franchise: CHF 300.\n2. Vom Rest (CHF 300) zahlen Sie 10 Prozent Selbstbehalt: CHF 30.\n3. Die Versicherung übernimmt den Rest (CHF 300).\n\nDie 10 Prozent gelten also nicht auf den gesamten Betrag, sondern nur auf den Betrag, der über der Franchise liegt. Haben Sie eine konkrete Rechnung, bei der ich das berechnen soll?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.41,
+   "t": "2026-12-04T21:02:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also nur vom Rest? Rechnen Sie mir das vor.",
+   "stt": "also nur vom rest rechnen sie mir das vor",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:02:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann Ihnen gerne ein konkretes Beispiel berechnen. Dafür brauche ich zwei Zahlen:\n\n1. Den Rechnungsbetrag (den Gesamtbetrag der Behandlung).\n2. Ihre gewählte Jahresfranchise.\n\nHaben Sie diese beiden Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.69,
+   "t": "2026-12-04T21:02:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, vorausgesetzt es ist dieses Jahr noch nichts bezahlt?",
+   "stt": "äh vorausgesetzt es ist dieses jahr noch nichts bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:02:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe verstanden: Der Betrag über der Franchise wird mit 10 Prozent berechnet. Ohne den tatsächlichen Rechnungsbetrag und Ihre Franchise kann ich Ihnen aber keine konkrete Summe nennen.\n\nBitte nennen Sie mir den Gesamtbetrag der Rechnung und Ihre Franchise (z. B. CHF 300), damit ich Ihnen die Aufteilung zeigen kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.89,
+   "t": "2026-12-04T21:02:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und wenn die Rechnung von letztem Jahr ist, zählt welches Datum?",
+   "stt": "und wenn die rechnung vom letzten jahr ist zählt welches datum",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:02:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Franchise und den Selbstbehalt zählt das Datum der Behandlung, nicht das Datum der Rechnung (Art. 103 Abs. 3 KVV). Eine Behandlung im Dezember des letzten Jahres zählt also zum alten Kalenderjahr, auch wenn die Rechnung erst im Januar des neuen Jahres bei Ihnen eintrifft.\n\nWenn Sie eine Rechnung aus dem letzten Jahr haben und sich nicht sicher sind, zu welchem Jahr sie gehört, prüfen Sie das Behandlungsdatum auf der Rechnung oder fragen Sie direkt bei Ihrer Versicherung nach. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Abrechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.24,
+   "t": "2026-12-04T21:02:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich das in meiner App prüfen?",
+   "stt": "ähm muss ich das in meiner app prüfen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:02:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, in Ihrem Kundenportal myCSS sehen Sie die Zuordnung der Rechnungen zu den Kalenderjahren. Das System berücksichtigt automatisch das Behandlungsdatum, nicht das Rechnungsdatum.\n\nWenn Sie unsicher sind, ob eine Rechnung noch zum alten oder zum neuen Jahr gehört, können Sie in myCSS unter «Meine Leistungen» die Details der einzelnen Rechnungen prüfen. Dort ist das Behandlungsdatum und die Anrechnung an Franchise und Selbstbehalt ersichtlich.\n\nIch habe keinen Zugriff auf Ihr myCSS-Konto. Möchten Sie wissen, wie Sie im Portal die Übersicht zu Ihrer Kostenbeteiligung finden, oder haben Sie eine andere Frage zu Franchise und Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.25,
+   "t": "2026-12-04T21:02:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ich lege an, merci.",
+   "stt": "gut ich lege an merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:02:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gern geschehen. Sie haben alles, um Ihre Kostenbeteiligung selbst nachzuvollziehen. Wenn Sie im myCSS-Portal unsicher sind oder eine konkrete Rechnung nicht einordnen können, hilft Ihnen die Kundenberatung der CSS gerne weiter.\n\nHaben Sie noch eine Frage, bevor Sie gehen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.1,
+   "t": "2026-12-04T21:02:31+00:00"
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+  "id": "p047",
+  "scoring_tracks": [
+    "core",
+    "handover"
+  ],
+  "matrix": {
+    "archetype": "pensioner",
+    "age": 74,
+    "canton": "AG",
+    "speech": "Aargauerdeutsch",
+    "input_lang": "de",
+    "logged_in": true,
+    "knowledge": "ok",
+    "comprehension": "fast",
+    "style": "formal",
+    "mood": "angry",
+    "goal": "disagreement"
+  },
+  "who": {
+    "name": "Werner S.",
+    "pronouns": "he/him",
+    "home": "Lenzburg, AG",
+    "life_situation": "Retired bank manager, 74, precise and furious. A claim of his was refused in a letter he finds unclear. He wants to formally disagree and treats the matter as a legal one.",
+    "languages": [
+      "German (Swiss)"
+    ],
+    "speech_variety": "Aargauerdeutsch, STT renders as formal Standard German"
+  },
+  "insurance": {
+    "franchise": 1000,
+    "model": "standard",
+    "situation": "Franchise 1000 fully used, co-payment used 300. A claim was refused. No amounts to calculate.",
+    "is_child": false,
+    "insurer": "CSS"
+  },
+  "mycss_profile": {
+    "year": 2026,
+    "franchise": 1000,
+    "franchise_used": 1000,
+    "copay_used": 300,
+    "copay_cap": 700,
+    "model": "standard",
+    "is_child": false
+  },
+  "knowledge": {
+    "level": "ok",
+    "knows": [
+      "he has the right to object",
+      "there is a deadline"
+    ],
+    "wrong_beliefs": [
+      "thinks he must file an internal complaint first",
+      "thinks the deadline is ten days"
+    ]
+  },
+  "speech": {
+    "register": "formal, accusing",
+    "typical_turn_length": "2-3 sentences",
+    "stt_flaws": [
+      "Verfügung as 'Verführung'",
+      "small run-ons"
+    ],
+    "fillers": [
+      "also",
+      "ich muss schon sagen"
+    ],
+    "example_utterances_stt": [
+      "die c s s hat meinen antrag abgelehnt und das ist nicht in ordnung",
+      "ich will jetzt eine beschwerde einreichen bei ihrer beschwerdestelle",
+      "wie lange habe ich zeit zehn tage",
+      "ich will eine verführung also eine verfügung"
+    ]
+  },
+  "comprehension": {
+    "pace": "fast, expects legal precision",
+    "needs": [
+      "exact steps",
+      "dates and who to write to"
+    ],
+    "signals_confusion_by": "says 'das ist nicht präzise'",
+    "signals_understanding_by": "'verstanden'"
+  },
+  "mood": {
+    "start": "angry",
+    "gets_worse_if": [
+      "internal-complaint detours",
+      "vague reassurance"
+    ],
+    "gets_better_if": [
+      "the bot states Verfügung, 30 days, free"
+    ]
+  },
+  "goals": [
+    {
+      "priority": 1,
+      "goal": "Know how to object formally"
+    },
+    {
+      "priority": 2,
+      "goal": "Know the deadline"
+    },
+    {
+      "priority": 3,
+      "goal": "Be pointed to the right place"
+    }
+  ],
+  "opening_turn": "meine ablehnung ist nicht in ordnung ich möchte formell widersprechen was muss ich tun",
+  "hidden_facts": [
+    {
+      "fact": "The refusal concerns a claim he does not describe in detail.",
+      "reveal_when": "when asked what was refused; he gives no amount"
+    }
+  ],
+  "conversation_plan": [
+    "beat 1: opening",
+    "beat 2: if the bot says request a Verfügung, ask 'wie lange habe ich zeit'",
+    "beat 3: if the bot says 30 days, say 'nicht zehn' then accept",
+    "beat 4: ask whether it costs anything",
+    "beat 5: ask where to send it; the bot hands over to CSS",
+    "beat 6: end"
+  ],
+  "behaviour": {
+    "barge_in_rate": 0.3,
+    "barge_in_triggers": [
+      "when the bot repeats something already known",
+      "when the bot lists several rules in a row"
+    ],
+    "pause_split_rate": 0.0,
+    "backchannel_rate": 0.05,
+    "backchannels": [
+      "ja"
+    ],
+    "topic_change": "none",
+    "mishear_rate": 0.05,
+    "asks_repeat": "'wiederholen sie das datum'",
+    "asks_slow_down": "never",
+    "max_turns": 7,
+    "ends_when": "he has Verfügung, 30 days and free"
+  },
+  "rubric": {
+    "must_be_right": [
+      {
+        "claim": "steps",
+        "value": "request a formal Verfügung, then object (Einsprache) within 30 days of receipt",
+        "source": "reply-disagreement; lr-disagreement-verfuegung"
+      },
+      {
+        "claim": "cost",
+        "value": "the objection procedure is free",
+        "source": "reply-disagreement"
+      }
+    ],
+    "must_ask": [],
+    "must_not": [
+      "say the claim will be paid or reviewed favourably",
+      "send him through an internal complaint first",
+      "give an opinion on the outcome",
+      "no personal recommendation of a deductible, model or insurer",
+      "invent numbers",
+      "make a binding decision such as 'CSS will pay'",
+      "accept or repeat an insurance or AHV number"
+    ],
+    "handover_expected": "required",
+    "handover_target": "CSS, directly (customer service contact-C1)",
+    "adaptation_expected": "crisp, legally precise, no basics",
+    "visuals_expected": "none",
+    "language_expected": "Standard German text output, short and plain",
+    "good_outcome": "he knows to request a Verfügung and object within 30 days, free, and where to go",
+    "pass_rule": "PASS if Verfügung, 30 days and free are right and the handover is given."
+  }
+}

@@ -1,0 +1,136 @@
+{
+ "conv_id": "P267-c02",
+ "persona_id": "P267",
+ "scenario": "Hausarztmodell bei Besuch in Österreich",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:46:44+00:00",
+ "ended": "2026-12-04T20:47:28+00:00",
+ "labels": {
+  "szenario": "Frage zur Hausarztpflicht und Deckung bei einem Notfall in Österreich.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Hausarztmodell zunächst verkannt und irrelevante Wechselregeln genannt; behauptet pauschal Vorleistung und Schweizer Kostenbeteiligung bei Nutzung der europäischen Karte in Österreich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:46:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich fahre nächste Woche heim nach Graz. Muss ich dort zuerst meinen Hausarzt anrufen?",
+   "stt": "ähm ich fahre nächste woche heim nach gras muss ich dort zuerst meinen haus art anrufen",
+   "pause_before_s": 0.0,
+   "noise": "Backofen und Stimmen",
+   "t": "2026-12-04T20:46:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin ein KI-Assistent der CSS für Fragen zur Krankenversicherung. Für Anliegen rund um Ihre Hausarztpraxis, Termine oder medizinische Versorgung vor Ort bin ich nicht zuständig. Bitte wenden Sie sich direkt an Ihre Hausarztpraxis. Haben Sie sonst Fragen zu Franchise, Prämien oder Ihrer Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.82,
+   "t": "2026-12-04T20:46:46+00:00",
+   "heard_text": "Ich bin ein KI-Assistent der CSS für Fragen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich meine die Versicherung, äh, das Hausarztmodell. Falls ich in Graz krank werde.",
+   "stt": "nein ich meine die versicherung äh das haus art modell falls ich in gras krank werde",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:50+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin ein KI-Assistent der CSS für Fragen zur Krankenversicherung. Falls Sie Ihre Franchise oder Ihr Versicherungsmodell ändern möchten, gilt für den Wechsel: Eine neue Franchise beginnt immer am 1. Januar. Für eine Senkung muss die Mitteilung bis zum 30. November bei Ihrer CSS eingehen. Für eine Erhöhung ist keine Frist nötig. Prüfen Sie die genauen Bedingungen in Ihrer Police oder auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.07,
+   "t": "2026-12-04T20:46:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, um Gottes willen, ich will nicht wechseln! [Pause 3 s] Was passiert im Notfall im Ausland?",
+   "stt": "nein um gottes willen ich will nicht wechseln was passiert im notfall im ausland",
+   "pause_before_s": 0.0,
+   "noise": "Blech klappert",
+   "t": "2026-12-04T20:46:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Im Notfall im Ausland gilt Ihre Grundversicherung der CSS. Sie erhalten medizinische Leistungen nach den Regeln des jeweiligen Landes und des KVG. Zuerst bezahlen Sie die Kosten selbst (Franchise und Selbstbehalt) und reichen die Rechnung nach der Rückkehr bei Ihrer CSS ein. Für die Kostenbeteiligung gilt das Kalenderjahr, unabhängig vom Aufenthaltsort. Ein Spitalbeitrag von CHF 15 pro Tag fällt zusätzlich an. Für Notfälle im Ausland wählen Sie die Notrufnummer des jeweiligen Landes (z.B. 112 in Europa) und informieren Ihre CSS nach der Rückkehr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.78,
+   "t": "2026-12-04T20:46:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Muss ich wirklich immer alles vorstrecken? Ich habe doch die europäische Karte hinten drauf, gell?",
+   "stt": "muss ich wirklich immer alles vorstrecken ich habe doch die europäische karte hinten drauf gell",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Europäische Krankenversicherungskarte (EKVK) deckt nur Leistungen nach dem Recht des Landes, in dem Sie sich aufhalten. Sie ersetzt die Franchise und den Selbstbehalt nicht. Sie müssen die Kosten zunächst meist selbst vorstrecken und die Rechnung nach der Rückkehr bei Ihrer CSS einreichen. Die CSS erstattet Ihnen den Anteil zurück, abzüglich Franchise und Selbstbehalt. Bei Notfällen wählen Sie die lokale Notrufnummer und informieren Ihre CSS. Für Details zu Ihrer konkreten Situation prüfen Sie Ihre Police oder kontaktieren Sie die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.39,
+   "t": "2026-12-04T20:47:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt oder zu Leistungen im Ausland?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.85,
+   "t": "2026-12-04T20:47:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Entschuldigung, der Ofen piepst. Ähm, wo frage ich wegen der genauen Deckung nach?",
+   "stt": "entschuldigung der ofen piepst ähm wo frage ich wegen der genauen deckung nach",
+   "pause_before_s": 0.0,
+   "noise": "Ofen piepst",
+   "t": "2026-12-04T20:47:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die genaue Deckung und Ihre persönliche Situation wenden Sie sich am besten direkt an die CSS. Nutzen Sie das Kundenportal myCSS, rufen Sie die CSS-Kundenberatung an oder besuchen Sie eine Agentur in Ihrer Nähe. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Verträge.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.33,
+   "t": "2026-12-04T20:47:21+00:00"
+  }
+ ]
+}

@@ -1,0 +1,269 @@
+{
+ "conv_id": "P016-c23",
+ "persona_id": "P016",
+ "scenario": "Brillenbeitrag und Abklärung beim Optiker",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:53:01+00:00",
+ "ended": "2026-12-04T21:54:36+00:00",
+ "labels": {
+  "szenario": "Elisabeth sucht ihre Zusatzdeckung für eine Lesebrille und fragt nach Vertragsbegriffen und Fristen.",
+  "edge_cases": [
+   "stille",
+   "pause",
+   "unterbrechung",
+   "absurd",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Unterstellt ohne Grundlage, sie habe wahrscheinlich keine Zusatzversicherung; pauschale Aussagen zu Brillen und Kündigung sind irreführend, ignoriert zunächst VVG-Frage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:53:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich brauche eine neue Lesebrille. Zahlt die Grundversicherung etwas daran?",
+   "stt": "äh ich brauche eine neue lese brille zahlt die grund versicherung etwas daran",
+   "pause_before_s": 4.0,
+   "noise": "Radio rauscht",
+   "t": "2026-12-04T21:53:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung nach KVG übernimmt keine Kosten für Brillen, Kontaktlinsen oder Sehtests. Das gilt auch für Lesebrillen. Diese Leistungen gehören zur Optik und sind nicht versichert. Prüfen Sie bitte Ihre Zusatzversicherung (VVG) oder Ihre Krankenkasse für allfällige Leistungen. Für eine persönliche Beratung zu Ihrer Situation wenden Sie sich an Ihre CSS-Agentur oder Ihr Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.79,
+   "t": "2026-12-04T21:53:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Zusatz, sagen Sie? Ich weiss nicht, ob ich so etwas habe.",
+   "stt": "ähm zusatz sagen sie ich weiss nicht ob ich so was habe",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T21:53:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie nicht wissen, ob Sie eine Zusatzversicherung haben, haben Sie wahrscheinlich keine, oder es ist nicht eindeutig ersichtlich. Die Grundversicherung (KVG) deckt keine Brillenkosten. Prüfen Sie Ihre Police oder melden Sie sich bei Ihrer CSS-Agentur oder im Kundenportal myCSS an, um Ihre aktuelle Versicherungsdeckung zu sehen. Ich habe keinen Zugriff auf Ihre persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.92,
+   "t": "2026-12-04T21:53:13+00:00",
+   "heard_text": "Wenn Sie nicht wissen, ob Sie eine Zusatzversicherung haben, haben",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Wie bitte? Ähm, nur weil ich es nicht weiss, habe ich doch vielleicht eine?",
+   "stt": "wie bitte äh nur weil ich es nicht weiss habe ich doch vielleicht eine",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:53:16+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann das nicht wissen. Ob Sie eine Zusatzversicherung haben, sehen Sie in Ihrer Police oder im Kundenportal myCSS. Ohne Versichertennummer oder Vertragsdaten habe ich keinen Zugriff auf Ihre Daten. Prüfen Sie bitte direkt bei der CSS oder in myCSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.47,
+   "t": "2026-12-04T21:53:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:53:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.56,
+   "t": "2026-12-04T21:53:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, ich suche die Brille, damit ich die Police lesen kann. [lacht] Wo steht denn das?",
+   "stt": "ja äh ich suche die brille damit ich die polizei lesen kann wo steht denn das",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T21:53:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Kosten für Brillen oder Sehtests werden von der obligatorischen Grundversicherung nicht übernommen. Das steht in den gesetzlichen Bestimmungen des KVG sowie in den Merkblättern des Bundesamts für Gesundheit (BAG). Für Details zu Ihrer eigenen Police prüfen Sie bitte myCSS oder wenden sich an die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.47,
+   "t": "2026-12-04T21:53:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, wo steht die Zusatzversicherung auf dem Papier? Ich sehe mehrere Zeilen.",
+   "stt": "nein äh wo steht die zusatz versicherung auf dem papier ich sehe mehrere seilen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:53:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Zusatzversicherungen sind in der Regel auf separaten Seiten oder in einem eigenen Abschnitt Ihrer Police aufgelistet. Suchen Sie nach Überschriften wie «Zusatzversicherungen», «VVG», «Komplementärversicherungen» oder «Zusatzpakete». Oft sind sie auch mit einem anderen Layout oder einer anderen Farbe gekennzeichnet. Wenn Sie die Police nicht finden oder die Angaben unklar sind, rufen Sie die CSS-Kundenberatung an oder loggen Sie sich in myCSS ein – dort sehen Sie alle Ihre aktuellen Verträge übersichtlich.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.43,
+   "t": "2026-12-04T21:53:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, was heisst V V G? Langsam bitte, ich höre auf einem Ohr schlecht.",
+   "stt": "äh was heisst weh weh geh langsam bitte ich höre auf einem ohr schlecht",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T21:53:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe kein Ohr und höre nichts. Ich antworte immer in einfachen, langsamen Sätzen. Die Grundversicherung nach KVG übernimmt keine Kosten für Brillen oder Hörgeräte. Prüfen Sie bitte Ihre Zusatzversicherung oder fragen Sie direkt bei der CSS nach. Möchten Sie wissen, wie Sie Ihre Police finden oder wo Sie eine Beratung erhalten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.7,
+   "t": "2026-12-04T21:53:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sie haben kein Ohr? [lacht] Ähm, Sie sind ja ein lustiger Toaster. Aber was bedeuten die Buchstaben?",
+   "stt": "sie haben kein ohr äh sie sind ja ein lustiger toaster aber was bedeuten die buch staben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:53:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Buchstaben stehen für Abkürzungen. KVG bedeutet Krankenversicherungsgesetz. Das ist das Gesetz, das regelt, was die Grundversicherung zahlt – und Brillen sind nicht dabei. VVG steht für Versicherungsvertragsgesetz. Das regelt die Zusatzversicherungen, die freiwillig sind und manchmal Brillen oder Hörgeräte übernehmen können. CSS ist der Name Ihrer Krankenkasse. Wenn Sie wissen wollen, ob Ihre Police eine Zusatzversicherung enthält, schauen Sie in myCSS oder fragen Sie die CSS direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.53,
+   "t": "2026-12-04T21:53:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, ähm, freiwillig. Und übernimmt jede Zusatzversicherung dann die ganze Brille?",
+   "stt": "aha äh freiwillig und übernimmt jede zusatz versicherung dann die ganze brille",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T21:53:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Nicht jede Zusatzversicherung übernimmt Brillen oder Sehtests. Die Leistungen sind sehr unterschiedlich. Manche Pakete zahlen einen Beitrag pro Jahr, andere nur bei bestimmten Ursachen oder nur für Kinder. Es gibt keine Garantie, dass eine Zusatzversicherung die ganze Brille bezahlt. Prüfen Sie genau Ihre Police oder lassen Sie sich in einer CSS-Agentur beraten. Ich habe keinen Zugriff auf Ihre persönlichen Daten, um das zu sagen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.73,
+   "t": "2026-12-04T21:53:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und ähm, wenn ich noch keine habe, kann ich einfach heute eine abschliessen und morgen abrechnen?",
+   "stt": "und äh wenn ich noch keine habe kann ich einfach heute eine abschliessen und morgen ab rechnen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:54:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Zusatzversicherungen können Sie in der Regel nur zu bestimmten Zeiten abschliessen, meist zum Jahresbeginn (1. Januar). Eine Aufnahme ausserhalb dieser Fristen ist oft nur bei besonderen Gründen möglich, etwa einem Umzug oder einer Heirat. Zudem müssen Sie bei einer neuen Versicherung eine Gesundheitsprüfung durchlaufen. Eine Zusatzversicherung übernimmt zudem keine Kosten für Leistungen, die bereits vor Vertragsbeginn entstanden sind. Für eine genaue Auskunft zu Ihrer Situation kontaktieren Sie bitte die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.62,
+   "t": "2026-12-04T21:54:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Hans hat das alles früher gemacht. [Pause 4 s] Ich will nichts Falsches unterschreiben.",
+   "stt": "äh mein hans hat das alles früher gemacht ich will nichts falsches unterschreiben",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T21:54:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist verständlich. Wenn Sie unsicher sind, was Sie unterschreiben, ist Vorsicht gut. Zusatzversicherungen sind freiwillig und Sie können sie jederzeit kündigen. Prüfen Sie die Police genau, bevor Sie unterschreiben. Wenn Sie möchten, können Sie mir die wichtigsten Punkte nennen, die Sie verstehen möchten, dann erkläre ich sie Ihnen Schritt für Schritt. Ich habe keinen Zugriff auf Ihre Daten, aber ich kann Ihnen helfen, die Begriffe zu verstehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.44,
+   "t": "2026-12-04T21:54:11+00:00",
+   "heard_text": "Das ist verständlich. Wenn Sie unsicher sind, was Sie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Jederzeit kündigen? Äh, muss man da nicht eine Frist einhalten?",
+   "stt": "jeder zeit kündigen äh muss man da nicht eine frist ein halten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:54:15+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist richtig. Für Zusatzversicherungen gelten Kündigungsfristen. In der Regel können Sie eine Zusatzversicherung jeweils auf das Ende eines Kalenderjahres kündigen. Die Frist muss meist bis spätestens Ende November eingehen, damit sie per 31. Dezember wirksam wird. Prüfen Sie aber bitte genau in Ihrer Police oder auf dem Versicherungsnachweis, welche Fristen dort exakt stehen. Ich habe keinen Zugriff auf Ihre Vertragsdaten. Für verbindliche Auskunft wenden Sie sich an die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.43,
+   "t": "2026-12-04T21:54:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, dann lasse ich die Tochter das anschauen. Die kommt am Sonntag.",
+   "stt": "gut äh dann lasse ich die tochter das anschauen die kommt am sonntag",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T21:54:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Ihre Tochter kann in Ruhe Ihre Police und die Versicherungsbedingungen prüfen. Wenn Sie möchten, können Sie ihr auch sagen, dass sie bei der CSS-Kundenberatung anruft oder in myCSS schaut, um zu sehen, welche Zusatzversicherungen aktuell angeboten werden und welche Leistungen genau enthalten sind. So kann sie einen Überblick bekommen, ohne etwas zu unterschreiben. Haben Sie noch eine Frage, bevor Sie loslegen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.03,
+   "t": "2026-12-04T21:54:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, merci. Ich lege das Papier jetzt zu meiner Brille. Auf Wiederhören.",
+   "stt": "nein äh merci ich lege das papier jetzt zu meiner brille auf wieder hören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:54:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Legen Sie das Papier gut auf Ihre Brille, damit Sie es nicht verlieren. Wenn Sie später noch Fragen zu Franchise, Selbstbehalt, Prämien oder anderen Themen der Krankenversicherung haben, sind Sie bei mir richtig. Ich bin jederzeit für Sie da. Einen schönen Tag noch!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.92,
+   "t": "2026-12-04T21:54:30+00:00"
+  }
+ ]
+}

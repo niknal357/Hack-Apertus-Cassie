@@ -33,7 +33,7 @@ class Profile:
     copay_cap: int = 700
     model: str = "standard"  # "standard" | "hausarzt" | "telmed" | "hmo"
     is_child: bool = False
-    preferences: dict[str, Any] = field(default_factory=dict)  # e.g. {"detail_level": "simple"}
+    preferences: dict[str, Any] = field(default_factory=dict)  # the learning profile, e.g. {"simple": True, "examples": True}
 
 
 @dataclass(frozen=True)
@@ -64,6 +64,9 @@ class LLM(Protocol):
 
 @runtime_checkable
 class ProfileProvider(Protocol):
+    """A store may also offer `save_preferences(token, preferences)` and `delete_preferences(token)`; the harness
+    saves the learning profile after a call only when the store has the first."""
+
     async def get(self, token: str) -> Profile | None: ...
 
 

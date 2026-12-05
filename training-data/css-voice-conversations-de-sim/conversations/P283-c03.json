@@ -1,0 +1,172 @@
+{
+ "conv_id": "P283-c03",
+ "persona_id": "P283",
+ "scenario": "Behandlung in Lyon und Rechnung im Ausland",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:53:41+00:00",
+ "ended": "2026-12-04T20:54:42+00:00",
+ "labels": {
+  "szenario": "Camille erkundigt sich nach einer ungeplanten Behandlung in Lyon und dem Einreichen der Rechnung.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "stt_zahlenfehler",
+   "inline_pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Ignoriert wiederholt genannte Franchise und Frage; pauschale Aussagen zu Auslandstarifen, Vorleistung und Spitalbeitrag ohne passende Einschränkungen; missversteht Portalfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:53:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich war in Lyon beim Arzt, plötzlich krank. Zahlt die Grundversicherung das?",
+   "stt": "ähm ich war in lion beim arzt plötzlich krank zahlt die grund versicherung das",
+   "pause_before_s": 0.0,
+   "noise": "Verkehr, mobiles Netz",
+   "t": "2026-12-04T20:53:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung übernimmt Kosten für Leistungen der obligatorischen Krankenversicherung, die von einem Arzt oder einer Ärztin erbracht werden – auch im Ausland, wenn es medizinisch notwendig war. \n\nFür die Kostenbeteiligung gilt aber: Du bezahlst zuerst deine Franchise (CHF 300 pro Jahr für Erwachsene, Kinder CHF 0) und dann 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Der Spitalbeitrag von CHF 15 pro Tag fällt zusätzlich an, aber nicht an Franchise oder Selbstbehalt an.\n\nOb die CSS genau diese Kosten übernimmt, hängt von deiner Versicherungspolice ab. Für deine persönliche Abrechnung und den genauen Betrag kontaktiere bitte den Kundendienst der CSS oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.25,
+   "t": "2026-12-04T20:53:46+00:00",
+   "heard_text": "Grüezi. Die Grundversicherung übernimmt Kosten für Leistungen der obligatorischen Krankenversicherung, die von einem Arzt oder",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also äh, ich habe fünfzehnhundert Franchise, nicht dreihundert. Gilt die auch dort?",
+   "stt": "also äh ich habe fünfzehn hundert frankreich nicht drei hundert gilt die auch dort",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:53:50+00:00",
+   "interrupted_cassie_after_words": 15
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Franchise von CHF 1500 gilt in der Schweiz nur, wenn Sie diese ausdrücklich gewählt haben. Die ordentliche Franchise für Erwachsene beträgt CHF 300. Höhere Franchisen wie CHF 1500 sind möglich, aber nur auf freiwilliger Basis. Prüfen Sie Ihre Police oder fragen Sie Ihre CSS-Agentur nach den für Sie geltenden Stufen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.21,
+   "t": "2026-12-04T20:53:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, das weiss ich. Aber für die Behandlung in Frankreich, äh, welche Kostenregel gilt?",
+   "stt": "ja das weiss ich aber für die behandlung in frankreich äh welche kosten regel gilt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:53:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für Behandlungen im Ausland gelten andere Regeln. Die Grundversicherung übernimmt Leistungen nach den Tarifen des jeweiligen Landes. Sie zahlen zunächst selbst und reichen die Originalrechnungen bei Ihrer CSS ein. Die Kostenbeteiligung (Franchise und Selbstbehalt) wird dann wie in der Schweiz berechnet, aber es gibt keine Spitalbeiträge. Für eine konkrete Abrechnung benötigen wir den Rechnungsbetrag und Ihre Franchise. Können Sie diese Zahlen nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.56,
+   "t": "2026-12-04T20:53:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, einhundertzwanzig Euro. [Pause 3 s] Die Karte habe ich nicht gezeigt.",
+   "stt": "ähm ein hundert zwanzig euro die karte habe ich nicht gezeigt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:54:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keinen Zugriff auf persönliche Daten oder Rechnungen. Für eine Abrechnung brauchen wir den genauen Betrag und Ihre Franchise. Zudem gilt für Behandlungen im Ausland: Sie bezahlen vor Ort und reichen die Originalquittungen bei Ihrer CSS ein. Die Kostenbeteiligung (Franchise und 10 Prozent Selbstbehalt) wird dann wie in der Schweiz berechnet. Können Sie mir den Betrag in Franken nennen oder die Franchise, die für Sie gilt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.97,
+   "t": "2026-12-04T20:54:06+00:00",
+   "heard_text": "Grüezi. Ich habe keinen Zugriff auf persönliche Daten oder Rechnungen. Für eine",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Die Franchise sagte ich schon, fünfzehnhundert. Ich weiss den Kurs nicht, äh.",
+   "stt": "die frankreich sagte ich schon fünfzehn hundert ich weiss den kurs nicht äh",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:54:10+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann keine Währungsumrechnung vornehmen und habe keinen Zugriff auf aktuelle Wechselkurse. Für die Abrechnung bei Ihrer CSS zählt der Betrag in Euro auf der Originalrechnung. Sie reichen die Rechnung ein, und die CSS berechnet Ihren Anteil basierend auf Ihrer gewählten Franchise und dem Selbstbehalt. Prüfen Sie Ihre Police für die aktuelle Franchise oder kontaktieren Sie Ihre CSS-Agentur für eine konkrete Einschätzung Ihrer Kostenbeteiligung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.59,
+   "t": "2026-12-04T20:54:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": "Durchsage am Bahnhof",
+   "t": "2026-12-04T20:54:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da. Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder der Abrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.98,
+   "t": "2026-12-04T20:54:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, Entschuldigung, der Zug. Kann ich das Foto der Quittung über myCSS schicken?",
+   "stt": "ja entschuldigung der zug kann ich das foto der quittung über mein css schicken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:54:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das ist leider nicht möglich. Ich bin eine Sprach-KI und habe keinen Zugriff auf E-Mails, SMS, Fotos oder persönliche Daten. Ich kann keine Dokumente empfangen oder weiterleiten.\n\nFür die Einreichung einer Rechnung aus dem Ausland nutzen Sie bitte das Kundenportal myCSS oder senden Sie die Originalrechnung per Post an Ihre CSS-Agentur. Sie finden die Kontaktdaten auf der Website css.ch.\n\nHaben Sie noch eine andere Frage zu den Kostenbeteiligungen oder den Regeln?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.31,
+   "t": "2026-12-04T20:54:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nicht Ihnen, im Portal meinte ich. Ähm, ich schaue da. Merci.",
+   "stt": "nicht ihnen im portal meinte ich ähm ich schaue da merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:54:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine gute Idee. Das Kundenportal myCSS ist der richtige Weg für Ihre persönlichen Daten und Abrechnungen. Ich habe keinen Zugriff darauf.\n\nFür allgemeine Fragen zu Franchise, Selbstbehalt oder den Abläufen helfe ich gerne weiter. Wenn Sie eine konkrete Rechnung abwickeln möchten, loggen Sie sich ein oder kontaktieren Sie Ihre CSS-Agentur direkt.\n\nHaben Sie noch eine Frage zu den Grundlagen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.03,
+   "t": "2026-12-04T20:54:35+00:00"
+  }
+ ]
+}

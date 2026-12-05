@@ -1,0 +1,115 @@
+{
+ "conv_id": "P091-c02",
+ "persona_id": "P091",
+ "scenario": "Arztrechnung und Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:44+00:00",
+ "ended": "2026-12-04T19:12:53+00:00",
+ "labels": {
+  "szenario": "Berechnung zweier Rechnungen bei hoher Franchise.",
+  "edge_cases": [
+   "zahlen",
+   "nachfrage"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": ""
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe eine Rechnung über dreihundert Franken. Muss ich das alles zahlen?",
+   "stt": "ähm ich habe eine rechnung über drei hundert franken muss ich das alles zahlen",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Rechnung von CHF 300 allein sagt noch nicht alles. Zuerst kommt deine Franchise zum Tragen. Die ordentliche Franchise für Erwachsene beträgt CHF 300 pro Jahr. Hast du diese Franchise im laufenden Jahr noch nicht erreicht, zahlst du die ganzen CHF 300 selbst. Ist die Franchise bereits erreicht, zahlst du nur noch 10 Prozent Selbstbehalt auf den Restbetrag – also auf CHF 0 in diesem Fall. \n\nUm es genau zu berechnen, benötige ich deine gewählte Franchise und den Betrag, den du dieses Jahr bereits an Franchise bezahlt hast. Was hast du bisher für Franchise im Jahr bezahlt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 24.65,
+   "t": "2026-12-04T19:09:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe 2500 Franchise und bisher nichts bezahlt.",
+   "stt": "ähm ich habe 2500 franchise und bisher nichts bezahlt",
+   "pause_before_s": 5.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2500 und bisher null bezahlter Franchise musst du die gesamte Rechnung von CHF 300 selbst tragen. Da die Franchise noch nicht erreicht ist, fällt kein Selbstbehalt an. \n\nDie CHF 300 werden vollumfänglich auf deine Franchise angerechnet. Erst wenn du im Jahr über CHF 2500 an Gesundheitskosten selbst bezahlst, beteiligt sich die Versicherung. \n\nHast du noch Fragen zur Franchise oder möchtest du die Prämien bei einer anderen Franchise vergleichen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.31,
+   "t": "2026-12-04T19:10:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und wenn später noch 2400 dazukommen?",
+   "stt": "ähm und wenn später noch 2400 dazukommen",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn später noch CHF 2400 an medizinischen Kosten dazukommen, dann hast du insgesamt CHF 2700 an Kosten erreicht (CHF 300 + CHF 2400).\n\nBei deiner Franchise von CHF 2500 zahlst du die ersten CHF 2500 selbst. Der Restbetrag von CHF 200 liegt über der Franchise.\n\nFür diesen CHF 200 zahlst du 10 Prozent Selbstbehalt, also CHF 20. Die Versicherung übernimmt den Rest.\n\nInsgesamt zahlst du also CHF 2520 (CHF 2500 Franchise + CHF 20 Selbstbehalt) selbst.\n\nHinweis: Das gilt, solange du den jährlichen Höchstbetrag des Selbstbehalts (bei Erwachsenen CHF 700) noch nicht erreicht hast.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 22.92,
+   "t": "2026-12-04T19:11:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das sind dann 2520 insgesamt, nicht zusätzlich?",
+   "stt": "ähm das sind dann 2520 insgesamt nicht zusätzlich",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Die CHF 2520 sind der Gesamtbetrag, den du selbst trägst, wenn die CHF 300 plus die CHF 2400 anfallen.\n\nEs ist nicht \"zusätzlich\" zu den CHF 300, sondern die Summe aus Franchise und Selbstbehalt für die gesamte Kostenhöhe.\n\nDu zahlst also nicht CHF 300 + CHF 20, sondern CHF 2520 insgesamt für diese beiden Rechnungen zusammen.\n\nFalls du den jährlichen Selbstbehalts-Höchstbetrag (CHF 700 für Erwachsene) noch nicht erreicht hast, bleiben die Regeln so. Hast du Fragen zur Berechnung oder möchtest du die Prämien bei einer anderen Franchise vergleichen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.26,
+   "t": "2026-12-04T19:11:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ja. Jetzt habe ich es verstanden. Merci.",
+   "stt": "ähm ja jetzt habe ich es verstanden merci",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:12:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Wenn Sie noch weitere Fragen haben – zum Beispiel zur Wahl einer anderen Franchise, zu den Prämien oder zur Abrechnung – helfe ich Ihnen gerne weiter.\n\nMerci vielmals und einen schönen Tag!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.31,
+   "t": "2026-12-04T19:12:07+00:00"
+  }
+ ]
+}

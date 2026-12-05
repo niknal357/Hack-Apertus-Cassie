@@ -1,0 +1,85 @@
+{
+ "conv_id": "P163-c01",
+ "persona_id": "P163",
+ "scenario": "App scannt Arztrechnung nicht",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:50:55+00:00",
+ "ended": "2026-12-04T19:51:13+00:00",
+ "labels": {
+  "szenario": "Der Scan-Knopf in myCSS ist grau und der Kunde sucht Hilfe.",
+  "edge_cases": [
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Keine konkrete Antwort auf die Frage zur Kameraberechtigung; verweist pauschal weiter."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:50:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Rechnung wird beim Scannen nicht erkannt, was mache ich?",
+   "stt": "ähm meine rechnung wird beim scannen nicht erkannt was mache ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das tut mir leid. Ich bin eine Sprach-KI und habe keinen Zugriff auf Ihr Gerät oder Scans. Versuchen Sie, die Rechnung mit einer anderen App zu scannen oder sie als Foto zu senden. Falls Sie Probleme haben, wenden Sie sich bitte direkt an den Kundendienst Ihrer CSS oder nutzen Sie das Kundenportal myCSS für Hilfe bei Ihrer spezifischen Abrechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.22,
+   "t": "2026-12-04T19:50:58+00:00",
+   "heard_text": "Grüezi. Das tut mir leid. Ich bin eine",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also, in myCSS selber ist der Knopf grau. Muss ich die Kamera freigeben?",
+   "stt": "also in my css selber ist der knopf grau muss ich die kamera freigeben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:03+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin eine KI und habe keinen Zugriff auf Ihr Handy oder Ihre Apps. Fragen Sie im Kundenportal myCSS im Hilfebereich nach oder rufen Sie die CSS-Kundenberatung an. Dort helfen Ihnen die Mitarbeitenden direkt beim Scannen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.38,
+   "t": "2026-12-04T19:51:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, das hilft mir jetzt nicht wirklich. Danke, ich rufe dort an.",
+   "stt": "hm das hilft mir jetzt nicht wirklich danke ich rufe dort an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich wünsche Ihnen viel Erfolg beim Anruf. Für allgemeine Fragen zur Krankenversicherung stehe ich Ihnen gerne jederzeit zur Verfügung. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.95,
+   "t": "2026-12-04T19:51:13+00:00"
+  }
+ ]
+}

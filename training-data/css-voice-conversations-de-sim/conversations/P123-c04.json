@@ -1,0 +1,135 @@
+{
+ "conv_id": "P123-c04",
+ "persona_id": "P123",
+ "scenario": "Ambulanzrechnung nach Sturz des Sohns",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:49:47+00:00",
+ "ended": "2026-12-04T19:51:00+00:00",
+ "labels": {
+  "szenario": "Mutter hinterfragt Ambulanzrechnung ihres Sohnes und Cassies Berechnung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Erfindet Franchise von 180 bei null Franchise; unterstellt volle Transportdeckung ohne Grenzen und macht verbindliche Rechnung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:49:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, für die Ambulanz meines Sohnes kam eine Rechnung über tausendachthundert. Warum müssen wir zahlen?",
+   "stt": "ähm für die ambulanz meines sohnes kam eine rechnung über 1008 warum müssen wir zahlen",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen und Verkehr",
+   "t": "2026-12-04T19:49:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Notfall-Ambulanzfahrt wird die Kostenbeteiligung (Franchise und Selbstbehalt) normalerweise angewendet, da es sich um eine medizinische Leistung der Grundversicherung handelt. Die Franchise wird zuerst fällig, dann kommt der Selbstbehalt von 10 Prozent auf den Restbetrag. Der Spitalbeitrag von CHF 15 pro Tag fällt hier nicht an, weil es eine ambulante Fahrt war. Ob und wie viel Sie zahlen, hängt von Ihrer gewählten Franchise und davon ab, wie viel Franchise Sie im aktuellen Jahr bereits erreicht haben. Für eine genaue Aufteilung dieser Rechnung benötige ich den Betrag Ihrer Franchise und ob Sie im laufenden Jahr bereits etwas bezahlt haben. Können Sie mir diese beiden Zahlen nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.14,
+   "t": "2026-12-04T19:49:53+00:00",
+   "heard_text": "Grüezi. Bei einer Notfall-Ambulanzfahrt wird die Kostenbeteiligung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, es sind tausendachthundert, nicht tausendacht! Äh, sein Franchise ist null.",
+   "stt": "nein es sind 1800 nicht 1008 äh sein franchise ist null",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:58+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Franchise von CHF 0 zahlst du die Kostenbeteiligung direkt ab der ersten Franken. Das bedeutet: Du trägst die Franchise von CHF 0 selbst, dann kommt der Selbstbehalt von 10 Prozent auf den Restbetrag. Für CHF 1'800 wären das CHF 180 Franchise plus CHF 162 Selbstbehalt, also CHF 342 zu deinen Lasten. Prüfe die Leistungsabrechnung genau.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.68,
+   "t": "2026-12-04T19:50:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was? Null Franchise und dann hundertachtzig Franchise? Äh erklären Sie das!",
+   "stt": "was null frankreich und dann 180 franchise äh erklären sie das",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist kein gültiges Modell. Für Erwachsene beträgt die ordentliche Franchise CHF 300 pro Jahr – CHF 0 ist nur für Kinder bis 18 Jahre möglich. Wenn dein Sohn 19 oder älter ist, muss die Franchise mindestens CHF 300 betragen. Falls er jünger ist: CHF 0 Franchise ist korrekt, aber dann wäre die Franchise CHF 0, nicht CHF 180. Prüfe bitte die Police oder kontaktiere die CSS, damit wir die Abrechnung korrekt klären können.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.57,
+   "t": "2026-12-04T19:50:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Er ist zwölf! [Pause 3 s] Und wie viel von der Fahrt ist überhaupt versichert?",
+   "stt": "er ist zwölf und wie viel von der fahrt ist überhaupt versichert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für Kinder bis 18 Jahre gilt eine Franchise von CHF 0 und ein Selbstbehalt von maximal CHF 350 pro Jahr. Die Ambulanzfahrt ist grundsätzlich eine Pflichtleistung der Grundversicherung und damit versichert. Das bedeutet: Du trägst die Kosten bis zum Selbstbehalt von CHF 350 im Jahr selbst. Alles darüber übernimmt die CSS. Da er zwölf ist, ist er von der Franchise befreit. Für den genauen Betrag der Kostenbeteiligung brauche ich den Rechnungsbetrag der Ambulanzfahrt, um den Anteil zu berechnen. Hast du diesen Betrag zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.73,
+   "t": "2026-12-04T19:50:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich sagte doch tausendachthundert! Ähm, ist nicht nur ein Teil der Transportkosten gedeckt?",
+   "stt": "ich sagte doch 1800 äh ist nicht nur ein teil der transportkosten gedeckt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Ambulanzfahrt im Notfall ist die medizinisch notwendige Transportleistung grundsätzlich eine Pflichtleistung der Grundversicherung. Das bedeutet: Der medizinisch notwendige Teil der Fahrt wird von der CSS übernommen. Du trägst jedoch deine Kostenbeteiligung, also Franchise und Selbstbehalt, darauf. Da dein Sohn zwölf Jahre alt ist, gilt eine Franchise von CHF 0 und ein Selbstbehalt von maximal CHF 350 pro Jahr.\n\nFür CHF 1'800 wären das CHF 0 Franchise plus CHF 180 Selbstbehalt (10 Prozent von CHF 1'800). Der Rest wird von der CSS bezahlt.\n\nBitte prüfe die Leistungsabrechnung genau. Falls ein Teil als nicht versichert markiert ist, liegt das meist an einer medizinischen Beurteilung der Notwendigkeit oder einer Abrechnung nach Tiers payant. Für eine genaue Prüfung deiner Leistungsabrechnung ist der persönliche Kontakt mit der CSS empfehlenswert.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.17,
+   "t": "2026-12-04T19:50:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich glaube Ihnen nicht mehr. Ich rufe jemand anderen an. Tschüss.",
+   "stt": "nein ich glaube ihnen nicht mehr ich rufe jemand anderen an tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist in Ordnung. Ich kann Ihre Fragen nicht beantworten, wenn Sie kein Vertrauen mehr haben. Ich wünsche Ihnen alles Gute und hoffe, dass Sie eine passende Unterstützung finden. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.48,
+   "t": "2026-12-04T19:50:49+00:00"
+  }
+ ]
+}

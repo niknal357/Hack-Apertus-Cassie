@@ -1,0 +1,102 @@
+{
+ "conv_id": "P001-c22",
+ "persona_id": "P001",
+ "scenario": "Versicherung und Fitnessabo",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:42:31+00:00",
+ "ended": "2026-12-04T21:42:57+00:00",
+ "labels": {
+  "szenario": "Luca fragt scherzhaft nach einem Fitnessabo über die Versicherung.",
+  "edge_cases": [
+   "absurd",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Pauschale Aussage, die Grundversicherung bezahle keine Vorsorge, ist falsch; Priminfo ist für Zusatzversicherungen kein passender Verweis."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:42:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zahlt ihr mein Gym? Das ist ja quasi Vorsorge, oder?",
+   "stt": "ähm zahlt ihr mein gym das ist ja quasi vorsorge oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:42:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Krankenversicherung nach KVG deckt medizinische Leistungen wie Arztbesuche, Spitalaufenthalte und Medikamente ab. Ein Fitnessabonnement gehört normalerweise nicht dazu – das ist keine medizinische Vorsorge im Sinne der Grundversicherung. Prüfen Sie bitte Ihre Police oder fragen Sie bei Ihrer CSS-Agentur nach, ob Ihr Modell Leistungen ausserhalb der Grundversicherung einschliesst. Für Fragen zu Ihrer aktuellen Abrechnung oder Police rufen Sie uns an oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.36,
+   "t": "2026-12-04T21:42:38+00:00",
+   "heard_text": "Grüezi. Die Krankenversicherung nach KVG deckt medizinische Leistungen wie Arztbesuche, Spitalaufenthalte und Medikamente ab. Ein Fitnessabonnement",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also muss ich erst krank werden, damit ihr meinen Bizeps bezahlt? [lacht]",
+   "stt": "also muss ich erst krank werden damit ihr meinen bizeps bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:42:41+00:00",
+   "interrupted_cassie_after_words": 16
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein. Die Grundversicherung nach KVG bezahlt keine Fitness oder Vorsorge. Sie übernimmt Kosten für medizinisch notwendige Behandlungen, zum Beispiel nach einem Unfall oder bei einer Krankheit. Für Fitness oder Prävention bezahlen Sie selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.03,
+   "t": "2026-12-04T21:42:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, aber es gibt doch so eine Zusatzversicherung dafür?",
+   "stt": "äh aber es gibt doch so eine zusatzversicherung dafür",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:42:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das stimmt. Für Zusatzversicherungen wie Fitness, Wellness oder Prävention gibt es Angebote auf dem privaten Markt. Diese sind freiwillig und werden nicht über die obligatorische Grundversicherung (KVG) finanziert. Für Details zu solchen Zusatzversicherungen wenden Sie sich direkt an Ihre Versicherung oder nutzen Sie den offiziellen Prämienrechner auf priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.54,
+   "t": "2026-12-04T21:42:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, guck ich mal. Merci, tschüss.",
+   "stt": "okay guck ich mal merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:42:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Merci, auf Wiedersehen. Wenn Sie Fragen zu Ihrer obligatorischen Grundversicherung haben, bin ich jederzeit für Sie da. Tschüss.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.74,
+   "t": "2026-12-04T21:42:52+00:00"
+  }
+ ]
+}

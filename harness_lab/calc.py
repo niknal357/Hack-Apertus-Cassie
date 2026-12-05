@@ -60,7 +60,7 @@ def split(bill: float, franchise: float, franchise_used: float = 0, copay_used: 
     co = min(ten // 100 + (1 if ten % 100 >= 50 else 0), max(0, cap - cu))
     hosp = hospital_days * HOSPITAL_DAY_RP
     patient = d + co + hosp
-    insurer = b - d - co
+    insurer = max(0, b - d - co - hosp)  # the hospital contribution is the customer's too (KVG 64(5)); 0 if it exceeds the bill
     return Split(*(from_rp(x) for x in (b, open_f, d, co, hosp, patient, insurer)))
 
 

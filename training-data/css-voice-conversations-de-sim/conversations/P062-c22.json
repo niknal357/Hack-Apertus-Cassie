@@ -1,0 +1,130 @@
+{
+ "conv_id": "P062-c22",
+ "persona_id": "P062",
+ "scenario": "Augenkontrolle bei Diabetes und Überweisung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:31:02+00:00",
+ "ended": "2026-12-04T22:31:41+00:00",
+ "labels": {
+  "szenario": "Arben erkundigt sich nach einer diabetischen Augenkontrolle, Überweisung und Brillenkosten.",
+  "edge_cases": [
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Die Deckung der konkreten Untersuchung und mögliche Ausnahmen bei Brillengläsern werden etwas pauschal formuliert."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:31:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, mein Augenarzt kontrolliert wegen Diabetes. Brauche ich im Standardmodell eine Überweisung?",
+   "stt": "äh mein augenarzt kontrolliert wegen diabetes brauche ich im standardmodell eine überweisung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:31:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine augenärztliche Kontrolle aufgrund von Diabetes benötigen Sie im Standardmodell der CSS keine Überweisung. Sie können direkt zum Augenarzt gehen. Für die Kostenbeteiligung gilt: Franchise und Selbstbehalt werden wie üblich abgezogen. Fragen Sie bei Ihrer CSS-Police nach dem aktuellen Betrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.74,
+   "t": "2026-12-04T22:31:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, und wenn die Kontrolle keine Schäden zeigt, zahlt die Kasse sie trotzdem?",
+   "stt": "gut äh und wenn die kontrolle keine schäden zeigt zahlt die kasse sie trotzdem",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:31:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Grundversicherung übernimmt die Kosten für die augenärztliche Kontrolle, auch wenn keine Schäden festgestellt werden. Die Kostenbeteiligung (Franchise und Selbstbehalt) wird dennoch abgezogen. Die Kontrolle ist eine medizinisch notwendige Vorsorgeleistung bei Diabetes.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.55,
+   "t": "2026-12-04T22:31:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha. Ähm [Pause 2 s] gilt das auch für die Brille, die ich vielleicht brauche?",
+   "stt": "aha ähm gilt das auch für die brille die ich vielleicht brauche",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:31:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Kosten für eine Brille werden von der Grundversicherung in der Regel nicht übernommen. Die Franchise und der Selbstbehalt gelten nur für ärztliche Behandlungen und medizinische Leistungen. Für Brillen müssen Sie selbst aufkommen, ausser es handle sich um eine medizinisch notwendige Spezialbrille, die von der Ärztin verschrieben wird. Fragen Sie dazu direkt bei Ihrer CSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.56,
+   "t": "2026-12-04T22:31:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also die Untersuchung ja, die gewöhnliche Brille nein. Hab ich das richtig?",
+   "stt": "also die untersuchung ja die gewöhnliche brille nein habe ich das richtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:31:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Die augenärztliche Untersuchung wegen Diabetes bezahlt die Grundversicherung (nach Abzug von Franchise und Selbstbehalt). Die gewöhnliche Brille wird nicht erstattet. Nur bei einer ärztlichen Verordnung für eine medizinisch notwendige Spezialbrille können sich Ausnahmen ergeben. Für Details prüfen Sie bitte Ihre Police oder fragen Sie die CSS direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.05,
+   "t": "2026-12-04T22:31:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, zählt die Kontrolle dann zu meinen fünfhundert Franken Franchise dazu?",
+   "stt": "okay äh zählt die kontrolle dann zu meinen fünfhundert franken franchise dazu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:31:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Die Kosten für die augenärztliche Kontrolle werden von deiner Franchise abgezogen. Sobald du im Jahr fünfhundert Franken an Gesundheitskosten selbst bezahlt hast, übernimmt die CSS den Rest der Leistungen nach Abzug des Selbstbehalts. Bis dahin trägst du die Kosten für solche Behandlungen selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.11,
+   "t": "2026-12-04T22:31:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, dann weiss ich mehr. Merci, auf Wiederhören.",
+   "stt": "gut äh dann weiss ich mehr merci auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:31:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Ich wünsche Ihnen alles Gute und eine gute Gesundheit. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.1,
+   "t": "2026-12-04T22:31:35+00:00"
+  }
+ ]
+}
