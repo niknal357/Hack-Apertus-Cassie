@@ -1,3 +1,10 @@
-Voice reference cut from CSS's challenge data: github.com/HackApertus/basel-css, data/06_bern_frage06.wav, 0.80-8.98 s, speaker "P." (Apache 2.0, marked "Frage 06 | Dialekt: Bern | Speaker-Einwilligung liegt vor"). Stored at 24 kHz with the peak at 0.9, as css-tts stores recorded voices.
-ref.txt is an UNVERIFIED DRAFT: nobody has listened to it. It was written from a speech-to-text transcript and a phoneme recogniser. Uncertain words: "Ig" (or "I"), "gsi", "ersch" (or "erscht"), "hani" (twice), "de grad", "zwöite", "gha". A Bernese speaker must check it by ear and correct it before the voice counts as verified; a wrong word makes the model copy it.
-CSS's consent note does not mention voice cloning. Ask CSS before using this voice outside the hackathon.
+The css-lu voice speaking Bernese. SYNTHETIC: a voice conversion, the words and accent of one real speaker in the voice of another. Neither of them said exactly this.
+Both recordings are from CSS's challenge data, github.com/HackApertus/basel-css (Apache 2.0, both marked "Speaker-Einwilligung liegt vor"):
+- words and accent: data/05_bern_frage05.wav, 3.10-10.66 s, speaker "P." (Bern)
+- voice: css-lu/ref.wav = data/10_innerschweiz_frage10.wav, 0.60-7.55 s, speaker "J." (Innerschweiz)
+CSS's consent note mentions neither voice cloning nor voice conversion. Ask CSS before using this voice outside the hackathon.
+
+How it was made: Chatterbox voice conversion (chatterbox-tts 0.1.7, ChatterboxVC, CPU, seed 0; code and weights MIT, weights revision 5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18), stored as css-tts stores voices (24 kHz, mono, 16 bit, peak 0.9). Then the two sentences were swapped: cut at 2.865 s, second one first, 5 ms fades, 0.30 s pause between them. In the original order the recording ended in "Säubschtbehaut dezue", and the model then started a sentence with "Säubschtbehaut" twice in 4 of 5 takes; now in 0 of 5.
+ref.wav carries Chatterbox's inaudible Perth watermark; the speech made from it does not.
+
+ref.txt is an UNVERIFIED DRAFT, written from a speech-to-text transcript and a phoneme recogniser. A Bernese speaker must check it by ear and correct it: a wrong word makes the model copy it. Check "da glych no e" first, then "nomau e", "vor Arztpraxis", "chunnt", "dezue".

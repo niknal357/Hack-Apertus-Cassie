@@ -141,10 +141,12 @@ _VOICE = [(re.compile(r"(?<![^\W\d_])Ch(?=[aeiouäöüyrl])"), "ch"),  # the tok
           (re.compile(r"(?:(?<=[ieäöüyIEÄÖÜY])|(?<=[eEäÄ]u))ch(?!s(?!ch|t))"), "hх")]  # х is Cyrillic; not "chs" = ks (sächs), but höchstens
 
 
-# Bern only, heard by the speech-to-text (5 Dec, 2 Bernese voices x 3 takes x 4 sentences): the word with "äu" (mäude, säuber) was
-# understood in 15 of 24 takes, as "äou" in 21. "Ching" is said "tsching" in every spelling tried, so the voice says "Chind".
+# Bern only, measured with the speech-to-text (5 Dec, 3 voices x 5 takes x 7 words): säuber, mäude, Gäut were understood in 84 of
+# 105 as "äou", and in 103 with the l, as it is also said in the city (sälber). Any other "äu" (schnäu) is said as "äou".
+# "Ching" is said "tsching" in every spelling tried, so the voice says "Chind".
 # shortcut: say "Ching" when a voice can; the screen already shows it.
-_VOICE_DIALECT = {"be": [(re.compile(r"\bching"), "chind"), (re.compile(r"([äÄ])u"), r"\1ou")]}
+_VOICE_DIALECT = {"be": [(re.compile(r"\bching"), "chind"),
+                         (re.compile(r"(?<![bklrBKLR])([äÄ])u(?=[bdt]|f[et])"), r"\1l"), (re.compile(r"([äÄ])u"), r"\1ou")]}
 
 
 def for_voice(text: str, d: str = "") -> str:
@@ -174,7 +176,7 @@ if __name__ == "__main__":  # every dialect file (or only those named) is comple
             == "Für chind und ihх: d Behandligs chöschte sind höhхschtens sächs Franke Franchise, auch für euhх, höhхstens.")
     assert swap_leftovers("350 Franke für Ching.", "be") == "350 Franke für Ching."  # nd -> ng is Bernese itself
     assert for_voice("Dr Betrag vo dr CSS, Dr. Müller, drü.") == "Der Betrag vo der CSS, Dr. Müller, drü."
-    assert for_voice("Für Ching, säuber mäude, Chingerarzt.", "be") == "Für chind, säouber mäoude, chinderarzt."
+    assert for_voice("Für Ching, säuber mäude, schnäu, Chingerarzt.", "be") == "Für chind, sälber mälde, schnäou, chinderarzt."
     assert for_voice("Säuber.", "zh") == "Säuber."
-    assert swap_leftovers("Alle zahle vieu Geld, ihnen isch das alles gliich.", "be") == "Aui zahle vieu Gäud, ihnen isch das alles gliich."
+    assert swap_leftovers("Alle zahle vieu Geld, ihnen isch das alles gliich.", "be") == "Aui zahle vieu Gäut, ihnen isch das alles gliich."
     print("dialect files: ok")
