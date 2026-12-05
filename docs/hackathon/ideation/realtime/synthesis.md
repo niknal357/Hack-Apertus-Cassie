@@ -2,7 +2,7 @@
 
 Six agents worked independently from the same [brief](brief.md): two each from Opus, Astra and Neon. One of each pair focused on the critical path in seconds, the other on human feel and on wiring the branches together. Their full proposals: [opus-a](opus-a.md), [opus-b](opus-b.md), [astra-a](astra-a.md), [astra-b](astra-b.md), [neon-a](neon-a.md), [neon-b](neon-b.md). This page keeps what most of them agree on, settles or flags where they differ, and ranks the changes.
 
-![Latency today vs target](../../../docs/latency.svg)
+![Latency today vs target](../../../latency.svg)
 
 ## Where the time goes today
 

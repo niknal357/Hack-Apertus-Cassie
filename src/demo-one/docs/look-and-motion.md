@@ -1,6 +1,6 @@
 # Look and motion
 
-The screen follows the team's CSS brand guide ([`hackathon/partners/css/css-brand-style-guide.md`](../../hackathon/partners/css/css-brand-style-guide.md)) and the myCSS mockups in [`src/mycss-mock`](../../src/mycss-mock): white screen, cyan wordmark, navy type in a light and a medium weight, quiet controls.
+The screen follows the team's CSS brand guide ([`hackathon/partners/css/css-brand-style-guide.md`](../../../docs/hackathon/partners/css/css-brand-style-guide.md)) and the myCSS mockups in [`src/mycss-mock`](../../mycss-mock): white screen, cyan wordmark, navy type in a light and a medium weight, quiet controls.
 
 ## Screen
 

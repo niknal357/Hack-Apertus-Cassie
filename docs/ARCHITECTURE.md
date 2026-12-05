@@ -1,8 +1,8 @@
 # Architecture
 
-How Cassie, the CSS voicebot, turns a caller's Swiss German question into a spoken answer in the caller's own dialect. This is the team layout agreed on 4 Dec 2026 ([original whiteboard](hackathon/ideation/realtime/whiteboard.jpg)). The parts run together as one prototype: `./start.sh` at the repo root ([README](README.md#run-the-prototype) lists which file fills which box).
+How Cassie, the CSS voicebot, turns a caller's Swiss German question into a spoken answer in the caller's own dialect. This is the team layout agreed on 4 Dec 2026 ([original whiteboard](hackathon/ideation/realtime/whiteboard.jpg)). The parts run together as one prototype: `./start.sh` at the repo root ([README](../README.md#run-the-prototype) lists which file fills which box).
 
-![Cassie voice pipeline](docs/architecture.svg)
+![Cassie voice pipeline](architecture.svg)
 
 ## Where it runs (the CSS stack)
 
@@ -12,14 +12,14 @@ How Cassie, the CSS voicebot, turns a caller's Swiss German question into a spok
 | Backend the browser talks to | Java | `src/voicebot-api/` (Spring Boot): the site, `/api/health`, `/api/live`, `/api/ready`, the WebSocket `/ws`; who may connect and how many calls |
 | Machine learning | Python | everything in the picture below (`demo-one/backend`, `css_harness/`, `translation/`, `css-tts/`), reachable from the Java backend only |
 
-The Java backend passes the conversation on unchanged; the boxes below are all in the Python pipeline. The cheat sheet line by line, the deployment behind Airlock and the decision: [`docs/arc42.md`](docs/arc42.md).
+The Java backend passes the conversation on unchanged; the boxes below are all in the Python pipeline. The cheat sheet line by line, the deployment behind Airlock and the decision: [`docs/arc42.md`](arc42.md).
 
 ## One turn
 
 1. **The caller speaks** Swiss German, in any of 8 dialects (AG, BE, BS, GR, LU, SG, VS, ZH).
 2. **Two things start on the same audio:**
    - **STT** turns the speech into **Standard German text**. The Swiss German Whisper model translates while it transcribes, so dialect words are gone after this step.
-   - **Dialect / language detection.** The language (German, French, Italian or English) is decided from the audio: a small detector looks at the utterance so far at every pause, beside the transcription, and the conversation keeps its language once a look of 3 s or more has backed it ([`demo-one/backend/lang_id.py`](demo-one/backend/lang_id.py), [README](demo-one/README.md#the-callers-language)). German is the fallback. The dialect is not heard: because the STT text no longer shows it, it comes from what we already know (the dialect in the myCSS profile, `preferences.dialect` in `css_deps/profiles.json`, standing in for the canton; `?dialect=` in the address or `DIALECT` otherwise), decided before the first answer and kept for the call. With `DIALECT_ID=1` (or `DIALECT_ID_URL`, the classifier as a service on a second GPU computer) a classifier on the audio ([`dialect_id/`](dialect_id/README.md): a pretrained phoneme recogniser and our phoneme n-gram model) hears each committed turn that speech-to-text recognised as German, after STT and beside the answer, and combines the turns of the call. It decides whether the translator runs: when "Other" (Standard German speech) holds at least half of the call's evidence the caller is answered in Standard German, untranslated; otherwise the voice takes the dialect heard most, any of the 8, from the first turn, without asking. The call's first German answer waits up to 1.5 s for the first decision; without one (service away or slow) the dialect setting stays. Turns in other languages are neither classified nor translated.
+   - **Dialect / language detection.** The language (German, French, Italian or English) is decided from the audio: a small detector looks at the utterance so far at every pause, beside the transcription, and the conversation keeps its language once a look of 3 s or more has backed it ([`demo-one/backend/lang_id.py`](../src/demo-one/backend/lang_id.py), [README](../src/demo-one/README.md#the-callers-language)). German is the fallback. The dialect is not heard: because the STT text no longer shows it, it comes from what we already know (the dialect in the myCSS profile, `preferences.dialect` in `css_deps/profiles.json`, standing in for the canton; `?dialect=` in the address or `DIALECT` otherwise), decided before the first answer and kept for the call. With `DIALECT_ID=1` (or `DIALECT_ID_URL`, the classifier as a service on a second GPU computer) a classifier on the audio ([`dialect_id/`](../src/dialect_id/README.md): a pretrained phoneme recogniser and our phoneme n-gram model) hears each committed turn that speech-to-text recognised as German, after STT and beside the answer, and combines the turns of the call. It decides whether the translator runs: when "Other" (Standard German speech) holds at least half of the call's evidence the caller is answered in Standard German, untranslated; otherwise the voice takes the dialect heard most, any of the 8, from the first turn, without asking. The call's first German answer waits up to 1.5 s for the first decision; without one (service away or slow) the dialect setting stays. Turns in other languages are neither classified nor translated.
 3. **The Standard German text goes three ways at once:**
    - **RAG** finds the CSS source cards for the question.
    - The **request checker** looks for emergencies and medical questions, in parallel with the answer. It can stop the answer and hand over.
@@ -27,7 +27,7 @@ The Java backend passes the conversation on unchanged; the boxes below are all i
 4. **The Standard German answer goes three ways:**
    - **Animations / visuals:** orb, live captions, cost cards on screen. The Standard German text is the authoritative version.
    - The **response checker** clears each sentence before it is spoken.
-   - The **translator** turns each sentence into the caller's dialect (only for a German caller the classifier did not hear speaking Standard German): the fine-tuned Apertus 8B + LoRA behind llama.cpp's `llama-server` on a team GPU (`TRANSLATOR_URL`; weights outside git, see [`translation/models/README.md`](translation/models/README.md)), else the 70B over the gateway.
+   - The **translator** turns each sentence into the caller's dialect (only for a German caller the classifier did not hear speaking Standard German): the fine-tuned Apertus 8B + LoRA behind llama.cpp's `llama-server` on a team GPU (`TRANSLATOR_URL`; weights outside git, see [`translation/models/README.md`](../src/translation/models/README.md)), else the 70B over the gateway.
 5. **TTS** speaks the dialect sentences one by one: css-tts, the team's Qwen3-TTS voice clone, reads the dialect text. A dialect speaker hears only dialect. A caller the dialect classifier hears speaking Standard German, or a French or English caller who asks for German, hears the Standard German sentence as written, untranslated.
 
 The one dialect of the call feeds both the translator (which dialect to write) and the TTS (how to spell it for the voice), so the two always agree.
@@ -38,8 +38,8 @@ The one dialect of the call feeds both the translator (which dialect to write) a
 |---|---|---|---|
 | Java backend in front of the pipeline (site, health, WebSocket, origins, limits, log) | Benaja | `src/voicebot-api/` (main) | working, started by `./start.sh` |
 | Browser audio (speech detection, echo guard, talk-over), STT, TTS | Sy101 | branch `demo-one-local-stt`: `demo-one/backend/main.py`, `demo-one/docs/{architecture,audio,protocol}.md` | working. The harness engine is the default: it answers through `bridge.py` in the caller's dialect (css-tts; a sentence it cannot voice is shown as a caption only); the legacy engine (`ENGINE=legacy`) uses css-tts too, or ElevenLabs with `TTS=elevenlabs` |
-| Backend: transcript in, checked sentences and cards out. Apertus 70B writes the answer after a label line; code calculates, checks every sentence and builds every card; RAG over 53 rule cards ([`css_harness/README.md`](css_harness/README.md)) | Samuel | `css_contract/`, `css_harness/`, `css_deps/`, `knowledge/cards/`, `persona_lab/` | working, with a hidden persona test set |
-| Dialect detection | Samuel | `dialect_id/` (runtime, opt-in `DIALECT_ID=1`); [classifier documentation](dialect_id/README.md) | optional: the voice takes the dialect heard most in the caller's German turns (any of the 8, from the first turn, without asking). Apertus cannot classify dialect from audio |
+| Backend: transcript in, checked sentences and cards out. Apertus 70B writes the answer after a label line; code calculates, checks every sentence and builds every card; RAG over 53 rule cards ([`css_harness/README.md`](../src/css_harness/README.md)) | Samuel | `css_contract/`, `css_harness/`, `css_deps/`, `knowledge/cards/`, `persona_lab/` | working, with a hidden persona test set |
+| Dialect detection | Samuel | `dialect_id/` (runtime, opt-in `DIALECT_ID=1`); [classifier documentation](../src/dialect_id/README.md) | optional: the voice takes the dialect heard most in the caller's German turns (any of the 8, from the first turn, without asking). Apertus cannot classify dialect from audio |
 | Language detection (German / French / Italian / English) | Sy101 | `demo-one/backend/lang_id.py`, measurements in `experiments/lang-id/` | working: a stock Whisper `base` as detector, a look at every pause, the language kept for the conversation |
 | Request and response checks (emergency, medical advice) | niknal | `experiments/arch-bench/` (main), `results/guard_REPORT.md` | measured. The input check runs in parallel with the answer; the output check runs per sentence |
 | Translator (Standard German → 8 dialects) and the dialect voice runtime | Benaja | `translation/` (main), training kit `translation/train_gpu/` | data and GPU kit ready, training on teammates' GPUs |
@@ -59,9 +59,9 @@ The one dialect of the call feeds both the translator (which dialect to write) a
 
 Six independent proposals (Opus, Astra and Neon, two each) and their synthesis are in [`hackathon/ideation/realtime/`](hackathon/ideation/realtime/synthesis.md).
 
-![Latency, measured](docs/latency.svg)
+![Latency, measured](latency.svg)
 
-**Measured on `t3/fast-voice`** (all parts merged: Sy101's demo-one with protocol v2, Samuel's harness, the bridge, prepared dialect sentences). The [bench](experiments/fast-voice-bench/) replays the 8 German official questions in Basel and Bern German (synthetic voices, 0.5 s pauses between sentences) in real time over the WebSocket, the way the browser sends them. Warm M4, Flix STT on MLX, Infomaniak 70B. Seconds after the caller's last word:
+**Measured on `t3/fast-voice`** (all parts merged: Sy101's demo-one with protocol v2, Samuel's harness, the bridge, prepared dialect sentences). The [bench](../src/experiments/fast-voice-bench/) replays the 8 German official questions in Basel and Bern German (synthetic voices, 0.5 s pauses between sentences) in real time over the WebSocket, the way the browser sends them. Warm M4, Flix STT on MLX, Infomaniak 70B. Seconds after the caller's last word:
 
 | | First sound | Transcript ready | First answer word | p90 |
 |---|---|---|---|---|
@@ -113,7 +113,7 @@ Single steps:
 <details>
 <summary>Editable diagram (Mermaid)</summary>
 
-The sketch above is generated by [`docs/architecture_sketch.py`](docs/architecture_sketch.py). The same graph in Mermaid:
+The sketch above is generated by [`docs/architecture_sketch.py`](architecture_sketch.py). The same graph in Mermaid:
 
 ```mermaid
 flowchart TD

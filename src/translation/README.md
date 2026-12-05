@@ -4,7 +4,7 @@
 
 This folder holds everything for the **spoken reply in the caller's dialect**: a small Apertus model, fine-tuned to translate Standard German ⇄ 8 Swiss German dialects sentence by sentence, plus the streaming runtime that turns the 70B's Standard German answer into checked dialect text. The team's css-tts service ([`css-tts/`](../css-tts/README.md)) speaks that text; this folder has no voice of its own.
 
-**Why and how it was decided:** [`hackathon/ideation/translation/synthesis.md`](../hackathon/ideation/translation/synthesis.md) (independent proposals: [astra.md](../hackathon/ideation/translation/astra.md), [neon.md](../hackathon/ideation/translation/neon.md)).
+**Why and how it was decided:** [`hackathon/ideation/translation/synthesis.md`](../../docs/hackathon/ideation/translation/synthesis.md) (independent proposals: [astra.md](../../docs/hackathon/ideation/translation/astra.md), [neon.md](../../docs/hackathon/ideation/translation/neon.md)).
 
 ## The pipeline in one picture
 

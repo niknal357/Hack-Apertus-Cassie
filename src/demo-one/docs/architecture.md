@@ -41,7 +41,7 @@ flowchart LR
 - **Speech-to-text:** an open Whisper model that runs inside the Python service by default. `STT=elevenlabs` uses the ElevenLabs cloud instead.
 - **Outside services:** text-to-speech and the language model. Only the Python service talks to them.
 
-The CSS stack has a Java backend between browser and Python service. The prototype has it: [`src/voicebot-api`](../../src/voicebot-api/README.md) serves the page and passes the WebSocket on, and this service is the pipeline behind it (`./start.sh`). The picture below shows the service on its own, as the first demo ran it and as `DIRECT=1 ./start.sh` still does.
+The CSS stack has a Java backend between browser and Python service. The prototype has it: [`src/voicebot-api`](../../voicebot-api/README.md) serves the page and passes the WebSocket on, and this service is the pipeline behind it (`./start.sh`). The picture below shows the service on its own, as the first demo ran it and as `DIRECT=1 ./start.sh` still does.
 
 ## One turn, step by step
 
@@ -139,7 +139,7 @@ If the customer explicitly asks to see something and the model proposes nothing 
 
 ## Rules enforced in code
 
-The persona prompt carries the rules for the answer (only facts from the sources, no arithmetic, no personal recommendation, no medical advice, no personal data, one clarifying question at a time). The full list is in [`hackathon/partners/css/legal-rules.md`](../../hackathon/partners/css/legal-rules.md). Prompts can be ignored by a model, so these checks run in code as well:
+The persona prompt carries the rules for the answer (only facts from the sources, no arithmetic, no personal recommendation, no medical advice, no personal data, one clarifying question at a time). The full list is in [`hackathon/partners/css/legal-rules.md`](../../../docs/hackathon/partners/css/legal-rules.md). Prompts can be ignored by a model, so these checks run in code as well:
 
 | Rule | Where |
 | --- | --- |

@@ -2,7 +2,7 @@
 
 The persona lab tests Cassie with 100 synthetic callers. Each caller is played by a language model in a multi-turn conversation with the answer engine. A second model judges each conversation against that caller's hidden rubric. The developer sees scores and failure patterns, never the test cases.
 
-Interface, scoring table and result format in full: [`persona_lab/README.md`](../persona_lab/README.md). This page is the how-to.
+Interface, scoring table and result format in full: [`persona_lab/README.md`](../src/persona_lab/README.md). This page is the how-to.
 
 ## What it tests, and what not
 
@@ -11,7 +11,7 @@ Interface, scoring table and result format in full: [`persona_lab/README.md`](..
 | The answer engine (`css_harness`): text in (what speech recognition would write, flaws included), Standard German sentences and screen cards out | Audio: speech recognition, the dialect translator, the voice, the browser |
 | Facts and amounts, sources, clarifying questions, safety, handover, adaptation, barge-ins, backchannels, pause-split questions, logged-in profiles, a second call by the same customer | The real UI; real speech timing (playback is simulated at 14 characters per second) |
 
-For the rest of the pipeline use `./start.sh --verify` (end to end through the running prototype) and `uv run python -m harness_lab conform --harness css_harness:create_session` (protocol checks against [`css_contract`](../css_contract/CONTRACT.md)).
+For the rest of the pipeline use `./start.sh --verify` (end to end through the running prototype) and `uv run python -m harness_lab conform --harness css_harness:create_session` (protocol checks against [`css_contract`](../src/css_contract/CONTRACT.md)).
 
 ## Two roles and the wall
 

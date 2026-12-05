@@ -60,7 +60,7 @@ From [`results/guard_REPORT.md`](results/guard_REPORT.md):
   - it fails clarifications without a "?".
 
   `crosscheck.py` corrects the first two.
-- **`facts.md` is a draft fact sheet.** [`hackathon/partners/css/legal-rules.md`](../../hackathon/partners/css/legal-rules.md) is more complete and has prepared replies that fit the fixed-reply design. Note that it refers medical questions to a doctor, not to the CSS medical line.
+- **`facts.md` is a draft fact sheet.** [`hackathon/partners/css/legal-rules.md`](../../../docs/hackathon/partners/css/legal-rules.md) is more complete and has prepared replies that fit the fixed-reply design. Note that it refers medical questions to a doctor, not to the CSS medical line.
 
 ## Files
 

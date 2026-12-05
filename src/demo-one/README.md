@@ -4,7 +4,7 @@ A hands-free voice assistant for questions about Franchise (deductible) and Selb
 
 Built on 4 Dec 2026 during Hack Apertus Basel for the CSS challenge.
 
-> **Status.** This service is the Python pipeline of the team's prototype. [`./start.sh`](../start.sh) at the repo root starts it behind the Java backend ([`src/voicebot-api`](../src/voicebot-api/README.md)), which serves the myCSS voice agent (`src/mycss-mock`) and passes the WebSocket on to it; the pipeline then listens on this computer only and serves no page (`FRONTEND=none`). It answers through the **harness engine**: local speech-to-text, `css_harness` with Apertus, the dialect translator and an open dialect voice. No closed API is used on that path.
+> **Status.** This service is the Python pipeline of the team's prototype. [`./start.sh`](../../start.sh) at the repo root starts it behind the Java backend ([`src/voicebot-api`](../voicebot-api/README.md)), which serves the myCSS voice agent (`src/mycss-mock`) and passes the WebSocket on to it; the pipeline then listens on this computer only and serves no page (`FRONTEND=none`). It answers through the **harness engine**: local speech-to-text, `css_harness` with Apertus, the dialect translator and an open dialect voice. No closed API is used on that path.
 >
 > It began as a demo of its own, and that demo is still here: the **legacy engine** (`ENGINE=legacy`) and the older screen (`FRONTEND=demo-one`). The legacy engine uses closed cloud APIs as development stand-ins (ElevenLabs text-to-speech and, in one of its two modes, Claude). Most of this README below "What it does" describes that first demo; where the two differ, it says so. See [Engines](#engines) and [What has to change for the submission](#what-has-to-change-for-the-submission).
 
@@ -285,11 +285,11 @@ Run the backend checks from `demo-one/backend`:
 
 - Text-to-speech must become an open-weights model, and the `STT=elevenlabs` option must go (the team's tests and choices are in `hackathon/partners/css/rules-and-voice-stack.md` and `hackathon/partners/css/speech-benchmark/`).
 - Claude mode must be removed or disabled; Apertus does the core task.
-- Done: the Java backend of the CSS stack is between browser and Python service ([`src/voicebot-api`](../src/voicebot-api/README.md)). The calculations and the answer rules stay in the pipeline, next to the model steps they run between (in the harness engine: `css_harness/calc.py`); the reasons are in the technical report, ADR-5.
+- Done: the Java backend of the CSS stack is between browser and Python service ([`src/voicebot-api`](../voicebot-api/README.md)). The calculations and the answer rules stay in the pipeline, next to the model steps they run between (in the harness engine: `css_harness/calc.py`); the reasons are in the technical report, ADR-5.
 - Every model used has to be listed with version and role in the technical report.
 
 ## Data and trademarks
 
-No real customer or health data is used. The sample bill ("Lea") is synthetic. The assistant gives general information, not medical, legal or personal insurance advice; the rules it follows are in [`hackathon/partners/css/legal-rules.md`](../hackathon/partners/css/legal-rules.md).
+No real customer or health data is used. The sample bill ("Lea") is synthetic. The assistant gives general information, not medical, legal or personal insurance advice; the rules it follows are in [`hackathon/partners/css/legal-rules.md`](../../docs/hackathon/partners/css/legal-rules.md).
 
 "CSS" and the CSS logo are trademarks of CSS Versicherung, shown only to illustrate the idea. The start screen says "Hackathon-Prototyp · kein CSS-Service". They are not covered by this repository's licence.

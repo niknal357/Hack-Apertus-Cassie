@@ -1,6 +1,6 @@
 # Cassie in the CSS stack (arc42)
 
-CSS documents its software with [arc42](https://arc42.org/); this is the architecture of the voice assistant in that order, with the weight on how it fits the CSS tech stack. The submitted report is [`technical_report.md`](../technical_report.md), in the organisers' template; what a turn does inside the pipeline is in [`ARCHITECTURE.md`](../ARCHITECTURE.md). Where a number or a rule is stated there, it is not repeated here.
+CSS documents its software with [arc42](https://arc42.org/); this is the architecture of the voice assistant in that order, with the weight on how it fits the CSS tech stack. The submitted report is [`technical_report.md`](../technical_report.md), in the organisers' template; what a turn does inside the pipeline is in [`ARCHITECTURE.md`](ARCHITECTURE.md). Where a number or a rule is stated there, it is not repeated here.
 
 ## 1. Introduction and goals
 
@@ -46,7 +46,7 @@ In the prototype there is no Airlock: the browser reaches the Java backend direc
 | Interface | Protocol | Data |
 |---|---|---|
 | Host page to `<css-voicebot>` | HTML attributes (`locale`, `live`, `service-url`, ...), DOM events; see [`src/mycss-mock/README.md`](../src/mycss-mock/README.md) | Language, theme, the backend's address |
-| `<css-voicebot>` to the Java backend | `GET /api/health`; WebSocket `/ws` with the messages of [`demo-one/docs/protocol.md`](../demo-one/docs/protocol.md) | Audio and text of the conversation, the chosen dialect, no identity from login |
+| `<css-voicebot>` to the Java backend | `GET /api/health`; WebSocket `/ws` with the messages of [`demo-one/docs/protocol.md`](../src/demo-one/docs/protocol.md) | Audio and text of the conversation, the chosen dialect, no identity from login |
 | Java backend to the Python pipeline | The same WebSocket messages, one connection per conversation, on the same computer or inside the sovereign zone; `GET /api/health`, `/api/ready` | The same; nothing of the browser's request (no cookie, token or query). Two headers set by the backend on the connection: `X-Voicebot-Call-Id` (always) and `X-Voicebot-Profile-Token` (on every call when a gateway identity header is configured: its value, empty for an anonymous caller) |
 | Pipeline to Apertus | OpenAI-compatible chat API | See [report, target architecture](../technical_report.md#target-architecture-mandatory) |
 
@@ -54,7 +54,7 @@ In the prototype there is no Airlock: the browser reaches the Java backend direc
 
 - One web component, `<css-voicebot>`, built with Angular Elements, for both the Ionic app and the Angular portal: one screen to maintain, embedded in the two existing help entry points.
 - A Java service is the only backend a browser reaches; the machine-learning pipeline is Python behind it (section 9).
-- The model reads and writes, code decides: routing, every amount and every check of a sentence are code ([`ARCHITECTURE.md`](../ARCHITECTURE.md)).
+- The model reads and writes, code decides: routing, every amount and every check of a sentence are code ([`ARCHITECTURE.md`](ARCHITECTURE.md)).
 - Before login: no identity is needed for the questions in scope, so login (Airlock, Kobil) is not touched.
 
 ## 5. Building block view
@@ -63,7 +63,7 @@ In the prototype there is no Airlock: the browser reaches the Java backend direc
 |---|---|---|---|
 | `<css-voicebot>` and the two mockups | Angular 22, Ionic 9 | The screen: orb, captions, cost figures; the microphone and speech detection | [`src/mycss-mock/`](../src/mycss-mock/) |
 | Voicebot API | Java 21, Spring Boot 4 | The site, `/api/health`, `/api/live`, `/api/ready`, the WebSocket; who may connect, message limit, limits on open calls (in total and per client), the call id and the identity hook, keeping a call alive, one log line per call without content | [`src/voicebot-api/`](../src/voicebot-api/README.md) |
-| Pipeline | Python 3.12, FastAPI | Speech-to-text, the harness with Apertus, calculator, checks, retrieval, translator, voice | [`demo-one/backend/`](../demo-one/README.md), [`css_harness/`](../css_harness/), [`translation/`](../translation/), [`css-tts/`](../css-tts/) |
+| Pipeline | Python 3.12, FastAPI | Speech-to-text, the harness with Apertus, calculator, checks, retrieval, translator, voice | [`demo-one/backend/`](../src/demo-one/README.md), [`css_harness/`](../src/css_harness/), [`translation/`](../src/translation/), [`css-tts/`](../src/css-tts/) |
 
 ## 6. Runtime view
 
@@ -139,7 +139,7 @@ flowchart TB
 - *Context.* CSS runs its web application on a Java backend and builds machine-learning pipelines in Python. The first demo let the browser talk to the Python service directly, which also served the page. One conversation is a stream: audio pieces in, and sentences with their audio out while the next sentence is still being written.
 - *Decision.* [`src/voicebot-api`](../src/voicebot-api/) (Java 21, Spring Boot) is the backend of the web application: it serves the site, answers `/api/health` and holds the browser's WebSocket. For each conversation it opens one WebSocket to the pipeline and passes every message on unchanged, in order and piece by piece. What belongs in front of a pipeline lives in it: which origins may connect, the message limit, keeping a silent call alive and ending a dead one, a log line per call without content, and the rule that nothing of the browser's request (cookie, token, address, query) goes on to the pipeline. The pipeline listens inside the sovereign zone only and serves no page.
 - *Consequences.* The assistant behaves as before: the same conversation through the backend and directly against the pipeline gives the same messages, and every file of the site arrives with the same status, type, cache rule and content (all files compared on 4 Dec 2026). The backend adds a few milliseconds per message. It needs no change when the pipeline's messages change, and a CSS team can put its own concerns (rate limits per customer, monitoring) into Java without touching Python. There are two processes to start; `./start.sh` does it, and on a computer without a JDK it falls back to the Python service alone and says so.
-- *Not moved into Java: the calculator and the answer rules.* They run between the model steps of a turn (read the question, calculate, write, check each sentence), in the same process as the models' client, and the prepared dialect sentences are built from the calculator's amounts. Calling a Java service for them would put a network hop into the middle of the pipeline and split one tested unit across two languages. If CSS wants one calculator for all channels, the place is a Java service the pipeline calls, with [`css_harness/calc.py`](../css_harness/calc.py) and its tests as the specification.
+- *Not moved into Java: the calculator and the answer rules.* They run between the model steps of a turn (read the question, calculate, write, check each sentence), in the same process as the models' client, and the prepared dialect sentences are built from the calculator's amounts. Calling a Java service for them would put a network hop into the middle of the pipeline and split one tested unit across two languages. If CSS wants one calculator for all channels, the place is a Java service the pipeline calls, with [`css_harness/calc.py`](../src/css_harness/calc.py) and its tests as the specification.
 - *Planned: the logged-in customer.* Today the assistant sits before login. The prototype can show a logged-in customer with `?profile=lea`: the page names one of the synthetic profiles in a `config` message, and the backend passes it on unread. That is a stand-in, not a design: a name the browser chooses proves nothing. In production Airlock authenticates the customer and hands the identity to the Java backend; the backend alone sets the customer reference on its connection to the pipeline, empty for a caller who is not logged in, and so any profile name that comes from the browser is dropped. The backend's half is built (`voicebot.identity-header`); the Airlock side is not tested.
 - *Rejected.* A Python-only public API: outside the CSS stack, and it puts page delivery, origin rules and the models into one process. Rewriting the conversation logic in Java: it would duplicate the protocol in two languages for no gain to the caller.
 

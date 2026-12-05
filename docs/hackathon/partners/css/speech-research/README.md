@@ -1,6 +1,6 @@
 # Swiss German speech: data, licences and models (2026-12-04)
 
-This is web research by five agents, one report each. It is not legal advice. Measured results on the CSS clips are in [`../speech-benchmark/`](../speech-benchmark/README.md).
+This is web research by five agents, one report each. It is not legal advice. Measured results on the CSS clips are in [`../speech-benchmark/`](../../../../../src/experiments/speech-benchmark/README.md).
 
 | Report | Question |
 |---|---|

@@ -43,6 +43,6 @@ For dialect output, give the translator explicit dialect examples, preserve all 
 
 ## Commercial-licence decision (2026-12-04)
 The team requires **open weights with a commercial licence**, so CC-BY-NC models (the Flurin17 STT fine-tunes) are out of the runtime.
-Benchmark on the 10 CSS clips: [`speech-benchmark/`](speech-benchmark/README.md).
+Benchmark on the 10 CSS clips: [`speech-benchmark/`](../../../../src/experiments/speech-benchmark/README.md).
 - **STT:** `Flix-AI/flix-swissgerman-full` (Apache-2.0). It got 95 % of the dialect key facts, the most of any commercially licensed model, and French is intact. Keep the readback of numbers and polarity.
 - **TTS:** Kyutai **Pocket TTS** `german_24l` (CC-BY-4.0). It runs in real time on a CPU and gets every number right, but numbers must be written out as words first. Upgrade path: fine-tune Pocket TTS or Qwen3-TTS (Apache-2.0) on commercially usable Swiss German audio.

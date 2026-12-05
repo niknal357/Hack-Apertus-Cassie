@@ -1,6 +1,6 @@
 # CSS voicebot: event info, jury criteria and myCSS integration plan (2026-12-04)
 
-Sources: photos of the CSS challenge slides (marked "öffentlich") and the opening agenda, a screenshot of the public myCSS login screen, and the existing notes in this folder ([challenge_description.md](../../../challenge_description.md), [kickoff-notes.md](kickoff-notes.md), [rules-and-voice-stack.md](rules-and-voice-stack.md), [../../ideation/css/synthesis.md](../../ideation/css/synthesis.md)).
+Sources: photos of the CSS challenge slides (marked "öffentlich") and the opening agenda, a screenshot of the public myCSS login screen, and the existing notes in this folder ([challenge_description.md](../../../../challenge_description.md), [kickoff-notes.md](kickoff-notes.md), [rules-and-voice-stack.md](rules-and-voice-stack.md), [../../ideation/css/synthesis.md](../../ideation/css/synthesis.md)).
 
 ## 1. Agenda
 
@@ -93,8 +93,8 @@ We have no access to the myCSS code, APIs, Airlock or Kobil, and the brief says 
 | **Teach-back test** | Volunteers hear the explanation, then predict a fresh bill split. | CSS's own hypothesis ("does spoken dialogue help understanding?"). |
 
 ### Update, 4 Dec 2026 (afternoon): what was built
-The mockups now exist in [`src/mycss-mock/`](../../../src/mycss-mock/): the app start screen (Ionic) and the web login page (Angular), each with the third help entry and the shared `<css-voicebot>` element. Two points differ from the advice in this section, by team decision:
-- **The CSS logo is in the repository**, so the mockups match the real screens. It is marked as a CSS trademark outside the Apache licence in [`NOTICE.md`](../../../src/mycss-mock/NOTICE.md), the start page of the mockup site says it is a hackathon design mockup and not a CSS service (the mockup screens themselves carry no badge any more, by team decision), every page is `noindex`, and the login fields are drawn shapes that cannot take input. **Still to do: get the CSS mentors' OK**, or swap the logo for a text label.
+The mockups now exist in [`src/mycss-mock/`](../../../../src/mycss-mock/): the app start screen (Ionic) and the web login page (Angular), each with the third help entry and the shared `<css-voicebot>` element. Two points differ from the advice in this section, by team decision:
+- **The CSS logo is in the repository**, so the mockups match the real screens. It is marked as a CSS trademark outside the Apache licence in [`NOTICE.md`](../../../../src/mycss-mock/NOTICE.md), the start page of the mockup site says it is a hackathon design mockup and not a CSS service (the mockup screens themselves carry no badge any more, by team decision), every page is `noindex`, and the login fields are drawn shapes that cannot take input. **Still to do: get the CSS mentors' OK**, or swap the logo for a text label.
 - **The web login layout was rebuilt** (one screen only, nothing behind it).
 
 The measured design values are in [`css-brand-style-guide.md`](css-brand-style-guide.md).

@@ -14,7 +14,7 @@ Every second team on this case will build **Whisper → vector RAG over BAG/CSS 
 
 That will **lose** in front of this specific jury:
 - **CSS's Chief Data & AI Officer is on the jury** `[verified: challenge-intel.md]`. CSS *already* runs a production GPT-4o-on-Azure RAG assistant for 400+ service-centre agents handling 1.7M calls/year in DE/FR/IT `[verified: challenge-intel.md]`. A generic RAG chatbot is table stakes they built years ago.
-- **Apertus 1.5's documented weaknesses are fatal for naked insurance RAG:** it hallucinates short factual details (~6–7/10 on PreciseWiki), trails peers on arithmetic, and over-refuses `[verified: 04-apertus-model.md]`. Current harness evaluation results and their configuration are recorded in [harness/README.md](../../../harness/README.md).
+- **Apertus 1.5's documented weaknesses are fatal for naked insurance RAG:** it hallucinates short factual details (~6–7/10 on PreciseWiki), trails peers on arithmetic, and over-refuses `[verified: 04-apertus-model.md]`. Current harness evaluation results and their configuration are recorded in [harness/README.md](../../../../src/harness/README.md).
 - **Most teams will accidentally violate commercial licensing or break French:** popular Swiss-German Whisper fine-tunes trained on STT4SG-350 or SwissDial inherit **CC-BY-NC / META-SHARE non-commercial** restrictions `[verified]`, and Swiss-German-only fine-tunes degrade French (Q3/Q4) unless gated by language ID.
 
 ### Our Winning Wedge: **"Apertus Explains — Code Calculates, Protects, and Proves"**
@@ -280,7 +280,7 @@ Put cleaned Markdown snapshots (with exact URL + retrieval date `2026-12-04` + a
 | Risk | Likelihood | Mitigation |
 |---|---|---|
 | `gcoli` Swiss-German Whisper download slow on venue Wi-Fi or slow on CPU | Medium | Download `ct2/` float16 weights (`~1.6 GB`); fall back to `openai/whisper-large-v3-turbo` + KVG `initial_prompt` if GPU unavailable; pre-cache transcriptions for instant UI replay *labelled as cached* while keeping live mode working. |
-| Keera gateway rate-limits or lacks native `tool_calls` | Medium | Use `apertus_harness probe --profile keera` to select the supported tool-call mode; see [harness/README.md](../../../harness/README.md). |
+| Keera gateway rate-limits or lacks native `tool_calls` | Medium | Use `apertus_harness probe --profile keera` to select the supported tool-call mode; see [harness/README.md](../../../../src/harness/README.md). |
 | Walliserdeutsch (Q7/Q8) still has high WER even with Swiss-German fine-tune | Medium–High | Domain `initial_prompt` + ASR confidence heatmap + "Did I hear you right?" 1-click edit turns imperfect dialect ASR into a *strength* (honest uncertainty UX, directly rewarded by the rubric!). |
 | Over-refusal by Apertus v1.5 on medical/insurance wording | Medium | Explicit system-prompt framing ("public educational KVG orientation, synthetic data only") + track refusals separately in eval harness. |
 | Accidental commercial-licence taint | Low (if disciplined) | Enforce strict rule: **Apache-2.0 / MIT only** at runtime (`gcoli/...-mit`, `openai/whisper-large-v3-turbo`, Apertus v1.5). Reject `apexAI` (CC-BY-NC), `matildecs` (STT4SG NC), `mms-tts` (CC-BY-NC), and Coqui XTTS (CPML). |

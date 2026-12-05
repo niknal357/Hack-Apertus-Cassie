@@ -6,7 +6,7 @@ small adapter, and the Mac converts it for the MLX runtime in one command.
 
 What we train: **one LoRA adapter, both directions, all 8 dialects**, selected by the system prompt
 (`Übersetze ins Berndeutsch.` / `Übersetze ins Hochdeutsche.`). Background and decisions:
-[`../README.md`](../README.md), [`synthesis.md`](../../hackathon/ideation/translation/synthesis.md).
+[`../README.md`](../README.md), [`synthesis.md`](../../../docs/hackathon/ideation/translation/synthesis.md).
 
 **Baselines to beat** (chrF++ macro over dialects, 120-row stratified subset of the real test set):
 

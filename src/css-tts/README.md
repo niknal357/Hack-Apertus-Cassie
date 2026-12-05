@@ -20,7 +20,7 @@ Put them in `voices/css-bs/` and `voices/css-zh/` (`ref.wav`, `ref.txt`, `NOTE.t
 
 1. `demo-one/backend/dialect.py`: `VOICE = {"be": "css-be", "bs": "css-bs", "zh": "css-zh"}`. Only once both folders are on every css-tts in use: for a missing voice each sentence costs a second request.
 2. Tests: `demo-one/backend/test_bridge.py` (`test_css_tts_asks_for_the_bernese_voice_and_falls_back_without_it`: `zh` then sends `css-zh`) and `test_tts.py` (the stand-in's `voices`, and the check that `zh` sends no voice).
-3. This paragraph, the one above, and the voice row in [`technical_report.md`](../technical_report.md).
+3. This paragraph, the one above, and the voice row in [`technical_report.md`](../../technical_report.md).
 
 ## Setup (Windows, NVIDIA GPU with about 6 GB free, Python 3.12, [uv](https://docs.astral.sh/uv/))
 

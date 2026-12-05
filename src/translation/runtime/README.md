@@ -4,7 +4,7 @@ Runtime for the voicebot's spoken reply. Apertus v1.5 70B writes the answer in S
 (streamed); this package cuts the stream into sentences, translates each one into the caller's
 dialect with the local Apertus v1.1 + LoRA translator and checks the numbers. The team's css-tts
 service ([`css-tts/`](../../css-tts/README.md)) speaks the result; this package has no voice of its own.
-Sentence N+1 is translated while sentence N is spoken. Architecture: [`hackathon/ideation/translation/synthesis.md`](../../hackathon/ideation/translation/synthesis.md).
+Sentence N+1 is translated while sentence N is spoken. Architecture: [`hackathon/ideation/translation/synthesis.md`](../../../docs/hackathon/ideation/translation/synthesis.md).
 
 ```
 LLM tokens ─▶ chunker ─▶ translator (1.5B + LoRA) ─▶ number guard ─▶ dialect text ─▶ css-tts (outside this package)
