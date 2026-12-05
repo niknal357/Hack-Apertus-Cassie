@@ -24,6 +24,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import bridge  # noqa: E402
+
+bridge.TTS_BUSY_WAIT_S = 0.0  # a busy css-tts is not asked again here, except in the test of exactly that
 from main import web_link as main_web_link  # noqa: E402
 from bridge import DialectVoice, HarnessEngine, map_card, short_source, source_name, web_link  # noqa: E402
 from css_contract import (  # noqa: E402
@@ -725,7 +727,7 @@ def test_the_voice_speaks_the_filler_texts_and_an_empty_pack_is_not_kept():
         def __init__(self):
             self.asked: list[str] = []
 
-        def ask(self, text, dialect, seed=None):
+        def ask(self, text, dialect, seed=None, background=False):
             self.asked.append(text)
             return silent_wav(0.2)
 
@@ -1956,7 +1958,7 @@ def test_blocking_work_stays_out_of_the_default_executor():
     async def main():
         asyncio.get_running_loop().set_default_executor(Spy(2))
         bridge._INTRO.clear()
-        table = {DE0: Prepared("Iri Franchise isch 300 Franke.", None)}
+        table = {DE0: Prepared("Iri Franchise isch 300 Franke.")}
         voice = DialectVoice(translators=[Pinged()], tts=FakeTTS(), prepared=lambda d: FakePrepared(d, table))
         voice.KEEPALIVE_S = 0.05
         eng, _, b = engine_on(voice, answer_script(says=(DE0, DE1), cards=False))
@@ -2086,6 +2088,125 @@ class BusyCssTts(FakeCssTts):
         if self.status != 200 and not self.down:
             return _Reply(self.status)
         return super().post(url, json=json)
+
+
+def test_an_answer_asks_a_busy_css_tts_again_and_the_fillers_wait_for_answers():
+    """css-tts generates one text at a time and there is no other voice: an answer sentence that finds it busy asks
+    again for a short while instead of going out without sound. The fillers are asked in the background: they
+    wait while an answer is voiced and do not ask a busy service twice."""
+    class BusyTwice(FakeCssTts):
+        busy = 2
+
+        def post(self, url, json=None):
+            if self.busy:
+                self.busy -= 1
+                return _Reply(503, headers={"retry-after": "2"})
+            return super().post(url, json)
+
+    class Loading(FakeCssTts):
+        asked = 0
+
+        def post(self, url, json=None):
+            self.asked += 1
+            return _Reply(503, headers={"retry-after": "10"})
+
+    async def main():
+        service = BusyTwice()
+        tts = bridge.CssTTS(url="http://tts.test", client=service, busy_wait_s=2.0)
+        tts.busy_pause_s = 0.01
+        wav, by = await tts.speak(DE0, "bs")
+        assert wav and by == "css-tts" and service.busy == 0 and not tts.away and tts._answers == 0
+
+        service.busy = 1  # a filler gives up at the first "busy": it is asked for again later
+        try:
+            tts.ask("Mhm.", "bs", seed=0, background=True)
+            raise AssertionError("the filler was asked twice")
+        except bridge.TtsBusy:
+            assert service.busy == 0
+
+        loading = Loading()  # "the model is still loading" is not over in time: not asked again
+        slow = bridge.CssTTS(url="http://tts.test", client=loading, busy_wait_s=2.0)
+        slow.busy_pause_s = 0.01
+        assert await no_sound(slow) is bridge.TtsBusy and loading.asked == 1
+
+        tts._answers = 1  # an answer sentence is being voiced: the filler waits for it
+        task = asyncio.get_running_loop().run_in_executor(None, lambda: tts.ask("Mhm.", "bs", seed=0, background=True))
+        await asyncio.sleep(0.3)
+        asked = len(service.bodies)
+        assert not task.done()
+        tts._answers = 0
+        assert await task and len(service.bodies) == asked + 1
+    run(main())
+
+
+def test_without_translator_and_without_voice_the_caller_reads_the_answer_itself():
+    """Every translator failed and css-tts is not there: "I'll show you that on the screen" without sound would hide
+    the answer, twice. The `say` then has no dialect text, so the caption is the answer (`text_de`)."""
+    async def main():
+        service = FakeCssTts()
+        service.down = True
+        tts = bridge.CssTTS(url="http://tts.test", client=service, retry_after_s=60)
+        eng, h, b, _ = make(answer_script(says=(DE0, DE1), cards=False), translator=FakeTranslator("raise"), tts=tts)
+        await eng.start()
+        await eng.on_text(1, "Was zahle ich?")
+        await b.wait_for("done", turn=1)
+        says = b.of("say")
+        assert [s["text_de"] for s in says] == [DE0, DE1]
+        assert all(s["text"] == "" and s["audio"] is None for s in says)
+        await eng.close()
+    run(main())
+
+
+def test_a_reply_that_is_not_a_wav_is_a_failure_and_one_good_answer_ends_the_away_time():
+    """A 200 with something else than a WAV in it (an error page of a proxy) is not speech: it counts towards
+    "away". And a request that comes back with speech ends the away time that failures beside it started."""
+    class Page(FakeCssTts):
+        page = True
+
+        def post(self, url, json=None):
+            if self.page:
+                return _Reply(200, content=b"<html>502 Bad Gateway</html>")
+            return super().post(url, json)
+
+    async def main():
+        service = Page()
+        tts = bridge.CssTTS(url="http://tts.test", client=service, retry_after_s=60)
+        assert await no_sound(tts) is RuntimeError and not tts.away
+        assert await no_sound(tts) is RuntimeError and tts.away  # two in a row
+        service.page = False
+        assert tts._ask_once(DE0, "bs")[:4] == b"RIFF" and not tts.away  # one that was under way came back fine
+        assert (await tts.speak(DE0, "bs"))[1] == "css-tts"
+    run(main())
+
+
+def test_after_a_dialect_change_the_browser_does_not_keep_the_other_dialects_fillers():
+    """The fillers of the new dialect are voiced in the background. Until they are there the browser gets an empty
+    pack, or a Bernese call would go on with Basel "Mhm, jo"."""
+    import threading
+    gate = threading.Event()
+
+    class SlowBern(FakeTTS):
+        def ask(self, text, dialect, seed=None, background=False):
+            if dialect == "be":
+                gate.wait(5)
+            return self(text, dialect)
+
+    async def main():
+        bridge._INTRO.clear()
+        eng, h, b, _ = make(tts=SlowBern())
+        await eng.start()
+        assert (await b.wait_for("fillers", dialect="bs"))["clips"]
+        await eng.set_dialect("be")
+        last = b.of("fillers")[-1]
+        assert last["dialect"] == "be" and last["clips"] == {}  # at once, not after the voice
+        gate.set()
+        for _ in range(300):
+            if b.of("fillers")[-1]["clips"]:
+                break
+            await asyncio.sleep(0.01)
+        assert b.of("fillers")[-1]["dialect"] == "be" and b.of("fillers")[-1]["clips"]
+        await eng.close()
+    run(main())
 
 
 def test_one_busy_answer_or_one_failure_does_not_take_css_tts_away_from_everyone():
@@ -2444,7 +2565,7 @@ def test_an_italian_caller_keeps_no_fillers_when_the_harness_answers_in_german()
 
     async def main():
         class ItalianCssTts(FakeTTS):  # css-tts speaks Italian: a German answer must still not reach it
-            def ask(self, text, dialect, seed=None):
+            def ask(self, text, dialect, seed=None, background=False):
                 self.texts.append(text)
                 return silent_wav(0.3)
 

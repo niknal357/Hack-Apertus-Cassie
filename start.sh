@@ -239,6 +239,7 @@ case "${1:-}" in
     say "myCSS site: orb figures, generative UI logic, live cards"
     [ -d "$SITE/node_modules" ] || (cd "$SITE" && npm ci --no-audit --no-fund)
     suite "$SITE" npm test
+    suite "$SITE" "$PY" scripts/test_css_voice.py
     if [ "$failed" != 0 ]; then
       say "Some suites failed (see above)"
     elif [ -n "$skipped" ]; then
@@ -282,7 +283,8 @@ fi
 # The voice is a service of its own (css-tts): say so when it does not answer, because Cassie is then read, not heard.
 TTS_AT="$(setting TTS_URL)"
 TTS_AT="${TTS_AT:-http://127.0.0.1:8020}"
-if [ "$(setting TTS)" != elevenlabs ] && ! "$PY" -c "
+# (only the legacy engine with TTS=elevenlabs speaks without it)
+if ! { [ "$(setting ENGINE)" = legacy ] && [ "$(setting TTS)" = elevenlabs ]; } && ! "$PY" -c "
 import sys, urllib.request
 urllib.request.urlopen(sys.argv[1].rstrip('/') + '/health', timeout=4)" "$TTS_AT" 2>/dev/null; then
   echo "Note: the voice (css-tts) does not answer at $TTS_AT. Cassie's answers are shown but not spoken until it" >&2

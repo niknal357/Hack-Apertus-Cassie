@@ -60,6 +60,8 @@ MARK = re.compile(r"\[([a-z]+)\]")
 TEXT = " ".join(MARK.sub(" ", SCRIPT).split())
 # The orb needs a moment to change: a figure sets off this long before its word.
 MARK_LEAD = 0.35
+# The voice of css-tts that reads it (css-tts/voices/): named, so that every machine gives the same voice.
+VOICE = "css-lu"
 # The same seed gives the same recording again; another one gives another reading.
 SEED = 1
 # A sentence read faster or slower than this (letters per second) was misread: try the next seed.
@@ -71,6 +73,15 @@ CLAUSE_END = ",.;:?!"
 BITRATE = "40k"
 
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[2] / "demo-one" / "backend"))
+
+
+def for_voice(sentence: str) -> str:
+    """The sentence as the voice gets it: the spellings the live prototype sends it too (bridge.CssTTS.spoken),
+    such as the "ch" it would otherwise read the Standard German way. Nobody sees this spelling."""
+    import dialect as voice_spelling  # demo-one/backend/dialect.py
+
+    return voice_spelling.for_voice(voice_spelling.spell_numbers(sentence, DIALECT), DIALECT)
 
 
 def sentence_sound(sentence: str, seed: int) -> tuple[bytes, int]:
@@ -79,7 +90,7 @@ def sentence_sound(sentence: str, seed: int) -> tuple[bytes, int]:
 
     letters = sum(1 for c in sentence if c.isalnum())
     for attempt in range(4):
-        pcm, rate = css_voice.speak(sentence, seed=seed + 100 * attempt)
+        pcm, rate = css_voice.speak(for_voice(sentence), seed=seed + 100 * attempt, voice=VOICE)
         pcm = css_voice.trimmed(pcm, rate)
         seconds = len(pcm) / 2 / rate
         if seconds and PACE[0] <= letters / seconds <= PACE[1]:
@@ -95,7 +106,10 @@ def synthesize(text: str = TEXT, seed: int = SEED) -> tuple[bytes, int, list[tup
     rate = 0
     words: list[tuple[float, float]] = []
     for sentence in re.split(r"(?<=[.!?])\s+", text.strip()):
-        sound, rate = sentence_sound(sentence, seed)
+        sound, this_rate = sentence_sound(sentence, seed)
+        if rate and this_rate != rate:
+            raise SystemExit(f"css-tts changed its sample rate from {rate} to {this_rate} Hz between two sentences.")
+        rate = this_rate
         if pcm:
             pcm += b"\x00\x00" * round(SENTENCE_PAUSE * rate)
         begin = len(pcm) / 2 / rate

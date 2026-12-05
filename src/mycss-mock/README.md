@@ -47,6 +47,7 @@ Add `?lang=de`, `fr`, `it` or `en` to choose the language. `npm run build` only 
 | `scripts/make-welcome.py`    | Records Cassie's welcome with css-tts (see [the welcome](#cassies-welcome-voice-captions-and-figures))                   |
 | `scripts/make-showcase.py`   | Records Cassie's voice for the showcase with css-tts                                                                     |
 | `scripts/css_voice.py`       | What the three scripts above share: asks css-tts for a sentence and works out the time of each word                      |
+| `scripts/test_css_voice.py`  | Checks those word times on sounds made on the spot (no css-tts needed)                                                   |
 | `scripts/record-genui.mjs`   | Records Apertus's answers to the showcase's questions from a running backend                                             |
 
 ## Use the element in another page
@@ -120,7 +121,7 @@ The recording is made with the project's voice, [css-tts](../../css-tts/README.m
 TTS_URL=https://<address of css-tts> python scripts/make-welcome.py   # writes projects/voicebot-element/src/app/speech/welcome.{mp3,ts}
 ```
 
-Change `SCRIPT` at the top of the script to try another text, or `SEED` for another reading of the same text. A mark such as `[bill]` in the script names the figure the orb turns into right before the next word; what each name shows is in [`welcome-figures.ts`](projects/voicebot-element/src/app/speech/welcome-figures.ts). Only the two numbers of the example are set there: the amounts come from the same sums and the same figures as every answer of the assistant (`genui/maths.ts`, `genui/scenes.ts`). The sound is built into `css-voicebot.js`, so the element stays one file; the recording is about 200 kB of it.
+The script names the voice (`VOICE`, `css-lu`) and sends the text with the same spellings for the voice as the live prototype (`demo-one/backend/dialect.py`). Change `SCRIPT` at the top of the script to try another text, or `SEED` for another reading of the same text. A mark such as `[bill]` in the script names the figure the orb turns into right before the next word; what each name shows is in [`welcome-figures.ts`](projects/voicebot-element/src/app/speech/welcome-figures.ts). Only the two numbers of the example are set there: the amounts come from the same sums and the same figures as every answer of the assistant (`genui/maths.ts`, `genui/scenes.ts`). The sound is built into `css-voicebot.js`, so the element stays one file; the recording is about 200 kB of it.
 
 The round button in the bottom right corner mutes the microphone. In this prototype it only changes its own look, because no microphone is used. Legal and cookie links are not repeated here: they are on the page that leads to the assistant.
 
@@ -289,7 +290,7 @@ Live, the element uses the voice session of the demo (`projects/voicebot-element
 - The app's "Login" and "Register" buttons and its loading screen are our estimate: the real ones were not visible in our reference.
 - The welcome and the example stories are fixed examples. Answers to questions come from Apertus through the gen-ui demo server, or from its recorded answers in the showcase; the figures and amounts of an answer are worked out by the element.
 - On its own (`npm start`) the prototype has no speech recognition: the customer's words are typed and the microphone is not used. Served by the Java backend ([`src/voicebot-api`](../voicebot-api/README.md), started with the pipeline by `./start.sh`), the element talks for real (see [Live](#live-talking-for-real-with-the-voice-backend)).
-- Answers to typed questions are read aloud only where the speech service runs (`scripts/say-server.py`) and reaches css-tts, and only in German: the voice reads Standard German text. Without it their captions run by the clock. The welcome and the showcase are recordings of the same voice.
+- Answers to typed questions are read aloud only where the speech service runs (`scripts/say-server.py`) and reaches css-tts, and only in German: the voice reads Standard German text. Without it their captions run by the clock. The voice needs about a third of the time it speaks, and the page waits 8 s for it: an answer of more than about three sentences is shown without sound. The times of the words are an estimate (see [the welcome](#cassies-welcome-voice-captions-and-figures)), least exact right after an amount. The welcome and the showcase are recordings of the same voice.
 - The model does not always pass on a number the customer said in a long sentence. Cassie then asks for it again.
 - The yearly limit on the co-payment is the adult one, CHF 700. The children's limit of CHF 350 is not handled.
 - Amounts are rounded to the Rappen, not to 5 Rappen.

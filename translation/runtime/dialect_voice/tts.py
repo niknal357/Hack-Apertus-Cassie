@@ -1,8 +1,9 @@
 """Audio type for the speaking pipeline. This package has no voice of its own.
 
-A host plugs in its own voice: any object with ``synthesize(text, dialect) -> Audio`` (see
-``pipeline.speak_stream``). In the prototype that is the bridge's client for the team's css-tts service
-(``css-tts/README.md``). Audio is mono 16-bit PCM at the voice's sample rate.
+A host that uses ``pipeline.speak_stream`` plugs in its own voice: any object with
+``synthesize(text, dialect) -> Audio``. The prototype does not use ``speak_stream``: its bridge
+(``demo-one/backend/bridge.py``) takes the texts from this package and asks the team's css-tts service
+(``css-tts/README.md``) for the sound itself. Audio is mono 16-bit PCM at the voice's sample rate.
 """
 
 from __future__ import annotations

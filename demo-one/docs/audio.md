@@ -34,7 +34,7 @@ On the M4 laptop the speech-to-text takes 1.5 to 2.3 s per question, so the `end
 
 ## Fillers
 
-With the harness engine the server sends a pack of short dialect clips once per session and dialect (`fillers`): `ack` ("mhm", "jo"), `think`, `calc`, `handover`. For a caller who speaks English an English pack replaces it, until they speak German again. The browser decodes them once.
+With the harness engine the server sends a pack of short dialect clips per session and dialect (`fillers`), as soon as css-tts has voiced it (in the background, once per dialect; not while css-tts is away): `ack` ("mhm", "jo"), `think`, `calc`, `handover`. For a caller who speaks English an English pack replaces it, until they speak German again. The browser decodes them once.
 
 | Rule | Value |
 | --- | --- |
@@ -150,4 +150,4 @@ Server-side lines for the same turn: `[turn 3] heard 12 words` (the length only,
 
 Checked this way: talking over with simulated echo, echo alone without a false cut, a forced false alarm, a question that begins during the intro. On a real device only one phone was used; the thresholds above are tuned to it and to the simulation.
 
-Protocol v2 (4 Dec 2026), checked in headless Chrome with a fake microphone (two recorded dialect questions, one with a 0.45 s pause inside), Flix on MLX and a stub engine, in speaker and call mode: snapshot, resume at the inner pause, second snapshot, commit after 550 ms, `ack` filler 200 ms later (a different clip on the next turn), answer, `playback` reports; in speaker mode the second question talked over the answer, which was turned down and cut after 608 ms of voice. Not yet checked on a phone, and not with the real harness engine.
+Protocol v2 (4 Dec 2026), checked in headless Chrome with a fake microphone (two synthetic dialect questions, one with a 0.45 s pause inside), Flix on MLX and a stub engine, in speaker and call mode: snapshot, resume at the inner pause, second snapshot, commit after 550 ms, `ack` filler 200 ms later (a different clip on the next turn), answer, `playback` reports; in speaker mode the second question talked over the answer, which was turned down and cut after 608 ms of voice. Not yet checked on a phone, and not with the real harness engine.

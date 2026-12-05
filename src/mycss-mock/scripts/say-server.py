@@ -33,6 +33,7 @@ import io
 import json
 import re
 import sys
+import time
 import wave
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -50,8 +51,9 @@ LANG = "de-CH"
 MOST_CHARS = 600
 MOST_BODY = 8_192
 SENTENCE_PAUSE = 0.35
-# Seconds css-tts may take for one sentence.
-WAIT = 20
+# The page waits 8 s for the voice of an answer (VOICE_MS in speech/live-voice.ts) and then shows it without
+# sound. An answer that is not voiced by then is given up here too, so css-tts is not kept busy for nobody.
+MOST_WAIT = 7.0
 
 
 def sentences(text: str) -> list[str]:
@@ -69,6 +71,7 @@ def sentences(text: str) -> list[str]:
 def speak(text: str) -> dict | None:
     """The sound of a text and the time of each of its words as they are written. None: nothing to say."""
     rate = 0
+    until = time.monotonic() + MOST_WAIT
     pcm = b""
     words: list[tuple[float, float]] = []
     kept: list[str] = []
@@ -78,7 +81,13 @@ def speak(text: str) -> dict | None:
         if not re.search(r"\w", sentence):
             continue
         # The same answer is the same sound again (css-tts keeps what it said with a seed).
-        sound, rate = css_voice.speak(sentence, dialect=False, seed=0, timeout=WAIT)
+        left = until - time.monotonic()
+        if left <= 0.2:
+            raise css_voice.NoVoice("the voice takes longer than the page waits")
+        sound, this_rate = css_voice.speak(sentence, dialect=False, seed=0, timeout=left)
+        if rate and this_rate != rate:
+            raise css_voice.NoVoice("css-tts changed its sample rate between two sentences")
+        rate = this_rate
         sound = css_voice.trimmed(sound, rate)
         if not sound:
             continue

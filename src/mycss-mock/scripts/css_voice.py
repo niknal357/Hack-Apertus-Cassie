@@ -14,6 +14,7 @@ Needs Python 3.10 or newer and nothing else.
 
 from __future__ import annotations
 
+import http.client
 import io
 import json
 import os
@@ -40,15 +41,26 @@ class NoVoice(RuntimeError):
     """css-tts did not return the sound."""
 
 
-def speak(text: str, *, lang: str = "de", dialect: bool = True, seed: int | None = 0, timeout: float = 120) -> tuple[bytes, int]:
+def speak(
+    text: str,
+    *,
+    lang: str = "de",
+    dialect: bool = True,
+    seed: int | None = 0,
+    voice: str | None = None,
+    timeout: float = 120,
+) -> tuple[bytes, int]:
     """The sound of `text` (16-bit mono PCM) and its sample rate.
 
     `dialect=False` is for Standard German text: css-tts then reads its numbers the Standard
-    German way. With a `seed` the same text gives the same sound again.
+    German way. With a `seed` the same text gives the same sound again. `voice` names one of
+    css-tts's voices; without it the service uses its default one.
     """
     body: dict = {"text": text, "lang": lang, "stream": False}
     if seed is not None:
         body["seed"] = seed
+    if voice:
+        body["voice"] = voice
     if lang == "de" and not dialect:
         body["dialect"] = False
     request = urllib.request.Request(
@@ -59,12 +71,19 @@ def speak(text: str, *, lang: str = "de", dialect: bool = True, seed: int | None
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             data = response.read()
-    except (urllib.error.URLError, TimeoutError, OSError) as error:
+    except (urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError) as error:
         raise NoVoice(f"css-tts at {TTS_URL} did not answer ({error}). Set TTS_URL to its address.") from error
-    with wave.open(io.BytesIO(data)) as sound:
-        if sound.getnchannels() != 1 or sound.getsampwidth() != 2:
-            raise NoVoice("css-tts returned a sound that is not 16-bit mono.")
-        return sound.readframes(sound.getnframes()), sound.getframerate()
+    try:
+        with wave.open(io.BytesIO(data)) as sound:
+            if sound.getnchannels() != 1 or sound.getsampwidth() != 2:
+                raise NoVoice("css-tts returned a sound that is not 16-bit mono.")
+            frames, rate = sound.getnframes(), sound.getframerate()
+            pcm = sound.readframes(frames)
+    except (wave.Error, EOFError) as error:
+        raise NoVoice(f"css-tts at {TTS_URL} returned something that is not a WAV ({error}).") from error
+    if not frames or rate <= 0 or len(pcm) != frames * 2:
+        raise NoVoice("css-tts returned a sound that is cut off.")
+    return pcm, rate
 
 
 def levels(pcm: bytes, rate: int) -> list[float]:
@@ -104,9 +123,18 @@ def trimmed(pcm: bytes, rate: int) -> bytes:
     return pcm[first * 2 : last * 2]
 
 
+# Read out, a digit is about this many letters ("850": "achthundertfünfzig"), and "CHF" is "Franken".
+LETTERS_PER_DIGIT = 6
+READ_AS = {"CHF": 7, "%": 7}
+
+
 def weight(word: str) -> int:
-    """How much of the time a word takes: its letters, and a little for the gap after it."""
-    return sum(1 for c in word if c.isalnum()) + 1
+    """How much of the time a word takes: its letters as they are read, and a little for the gap after it."""
+    bare = word.strip(".,;:!?()«»\"'")
+    if bare in READ_AS:
+        return READ_AS[bare] + 1
+    digits = sum(1 for c in word if c.isdigit())
+    return sum(1 for c in word if c.isalpha()) + digits * LETTERS_PER_DIGIT + 1
 
 
 def word_times(pcm: bytes, rate: int, words: list[str]) -> list[tuple[float, float]]:
@@ -118,6 +146,7 @@ def word_times(pcm: bytes, rate: int, words: list[str]) -> list[tuple[float, flo
     if not words:
         return []
     seconds = len(pcm) / 2 / rate
+    step = max(1, round(STEP * rate)) / rate  # the true length of one step of `levels`
     clauses: list[list[int]] = [[]]
     for index, word in enumerate(words):
         clauses[-1].append(index)
@@ -125,19 +154,29 @@ def word_times(pcm: bytes, rate: int, words: list[str]) -> list[tuple[float, flo
             clauses.append([])
     total = sum(weight(word) for word in words)
     pauses = [
-        (first * STEP, after * STEP)
+        (first * step, after * step)
         for first, after in silences(levels(pcm, rate))
-        if (after - first) * STEP >= PAUSE and first * STEP > EDGE and after * STEP < seconds - EDGE
+        if (after - first) * step >= PAUSE and first * step > EDGE and after * step < seconds - EDGE
     ]
-    # For every comma the pause nearest to where the letters put it, in order, each pause once.
-    cuts: list[tuple[float, float] | None] = []
+    # Where the letters put each comma. A pause belongs to the comma it is nearest to: a comma takes the
+    # nearest of its own pauses, in order, each pause once. A comma the voice runs over gets none.
+    dues: list[float] = []
     done = 0
-    earliest = 0.0
     for clause in clauses[:-1]:
         done += sum(weight(words[i]) for i in clause)
-        due = seconds * done / total
-        near = [p for p in pauses if p[0] >= earliest and abs((p[0] + p[1]) / 2 - due) <= NEAR * seconds]
-        best = min(near, key=lambda p: abs((p[0] + p[1]) / 2 - due), default=None)
+        dues.append(seconds * done / total)
+    middle = lambda p: (p[0] + p[1]) / 2  # noqa: E731
+    cuts: list[tuple[float, float] | None] = []
+    earliest = 0.0
+    for index, due in enumerate(dues):
+        near = [
+            p
+            for p in pauses
+            if p[0] >= earliest
+            and abs(middle(p) - due) <= NEAR * seconds
+            and min(range(len(dues)), key=lambda other: abs(middle(p) - dues[other])) == index
+        ]
+        best = min(near, key=lambda p: abs(middle(p) - due), default=None)
         cuts.append(best)
         if best:
             earliest = best[1]
