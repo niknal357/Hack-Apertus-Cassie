@@ -78,8 +78,7 @@ interface HeardSnapshot {
 
 /** 'speaker' = normal media playback on the loudspeaker; 'call' = phone call mode with echo cancellation. */
 export type AudioMode = 'speaker' | 'call';
-const FALLBACK_INTRO_TEXT =
-  'Sie sprechen mit einem KI-Assistenten der CSS, nicht mit einem Menschen. Allgemeine Informationen, keine verbindliche Auskunft.';
+const FALLBACK_INTRO_TEXT = 'Hey, ich bin Cassie, der KI-Assistent der CSS. Wie kann ich dir helfen?';
 const INTRO_FALLBACK_TIMEOUT_MS = 3000;
 const INTRO_NO_AUDIO_DURATION_MS = 5000;
 const RENDERABLE_CARD_TYPES = new Set([

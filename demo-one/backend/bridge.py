@@ -994,8 +994,7 @@ _VOICE: DialectVoice | None = None
 
 # The AI disclosure spoken at the first start (main.py `hello`), in the caller's dialect. The caption stays the
 # Standard German text from main.py. Rendered once per dialect and process (a few translator calls), then cached.
-INTRO_DE = ("Ich bin ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche "
-            "Auskunft. Wie kann ich Ihnen helfen?")
+INTRO_DE = "Hey, ich bin Cassie, der KI-Assistent der CSS. Wie kann ich dir helfen?"
 _INTRO: dict[tuple[str, str], str | None] = {}
 _INTRO_LOCKS: dict[tuple[str, str], asyncio.Lock] = {}
 _INTRO_SAID: dict[tuple[str, str], str] = {}  # the dialect words of that sound, for the captions
@@ -1095,10 +1094,10 @@ class _Turn:
 
 
 def fixed_intro(sentences: list[str], dialect: str) -> list[str] | None:
-    """The disclosure ("I am an AI assistant of CSS, not a human ...") as it is written out per dialect in
+    """The greeting ("Hey, I am Cassie, the AI assistant of CSS ...") as it is written out per dialect in
     `dialects/<code>.json` (`phrases`), one dialect sentence per Standard German sentence, or None when that
     file has no such text. The legal notice then depends on no model: it is spoken even while the gateway is
-    away. The file's text starts with a greeting ("Grüezi."), which is left out when `sentences` has none."""
+    away. A file's text may start with a sentence of its own ("Grüezi."), which is left out when `sentences` has none."""
     try:
         import dialect as dialect_files  # demo-one/backend/dialect.py
         phrases = dialect_files.spec(dialect)["phrases"]
