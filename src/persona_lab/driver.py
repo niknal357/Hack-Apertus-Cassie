@@ -1,7 +1,10 @@
 """Persona lab driver: plays persona conversations against css_harness.lab.run and judges them.
 
-    CASSIE_RAG=0 uv run python persona_lab/driver.py --run-id <id> --ids p001,p004   # or --all
+    CASSIE_RAG=1 <backend python> persona_lab/driver.py --run-id <id> --ids p001,p004   # or --all
     uv run python persona_lab/driver.py --run-id <id> --report-only                # rebuild results/
+
+Run it with the neural search on (CASSIE_RAG=1), as the app runs: that needs the backend's Python (torch with CUDA,
+see demo-one/backend/requirements-rag.txt) and the local css.ch crawl. The runs up to r13 had it off.
 
 Persona turns come from a Sonnet simulator (`claude -p`), one call per caller turn, holding only its own persona.
 Playback is simulated: 14 characters per second, seeded per persona; barge-ins, backchannels and pause splits are
