@@ -54,7 +54,7 @@ Wi-Fi often blocks traffic between computers) and keep the GPU computer from sle
 On the GPU computer (Windows, PowerShell; Python 3.12 and [uv](https://docs.astral.sh/uv/)):
 
 ```powershell
-git clone https://github.com/justmycode37/hack.git; cd hack
+git clone https://github.com/justmycode37/Hack-Apertus-CSS-Voice-Bot.git; cd Hack-Apertus-CSS-Voice-Bot
 uv venv --python 3.12 .venv-did
 uv pip install --python .venv-did\Scripts\python.exe torch --index-url https://download.pytorch.org/whl/cu128
 uv pip install --python .venv-did\Scripts\python.exe "transformers>=4.45,<5" "huggingface_hub>=0.23" numpy
