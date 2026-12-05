@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import difflib
 import hashlib
 import io
 import json
@@ -412,6 +413,41 @@ def digits_de(text: str) -> str:
         text = re.sub(r"(?i)\b([^\W\d_]+) ((?:[^\W\d_]*hundert|tausend)[^\W\d_]*)\b", join, text)
     text = re.sub(r"(?i)\b([^\W\d_]*(?:hundert|tausend)) ([^\W\d_]*(?:zig|ssig|ßig))\b", join, text)  # "zweihundert fünfzig"
     return re.sub(r"\b[^\W\d_]+\b", conv, text)
+
+
+# Echo guard: a transcript that is mostly what the assistant itself just said through the loudspeaker is the
+# assistant's own voice picked up by the microphone, not the caller. The browser is the first line (echo
+# cancellation, VAD); this is the second. Whisper hears the dialect voice and writes Standard German, so the
+# transcript is compared with both the spoken dialect text and its Standard German source (`text_de`).
+# It errs on the caller's side: a caller often repeats part of what was just said ("Warum 300 Franken pro Jahr?"),
+# and a question that gets no answer is worse than an echo that gets one. So only longer transcripts are judged,
+# only runs of three words count, and only against what was playing or had just ended when the audio arrived.
+ECHO_RATIO = float(os.getenv("ECHO_RATIO", "0.7"))      # share of the transcript's words found in runs; >1 = off
+ECHO_MIN_WORDS = int(os.getenv("ECHO_MIN_WORDS", "6"))  # shorter transcripts are never dropped
+ECHO_MIN_RUN = 3         # only runs of >= 3 consecutive words count: shared words and amounts ("300 Franken") do not
+ECHO_AFTER_S = 3.0       # audio that arrives this long after the browser reported a sentence finished or cut can hold it
+ECHO_MAX_S = 60.0        # ... or this long after it was sent, if no report came
+ECHO_KEEP = 64           # at most this many sentences per call (a long answer has about 10)
+_ECHO_FOLD = str.maketrans({"ä": "a", "ö": "o", "ü": "u", "ß": "ss", "é": "e", "è": "e", "à": "a"})
+
+
+def echo_words(text: str) -> list[str]:
+    return re.findall(r"\w+", digits_de(text).lower().translate(_ECHO_FOLD))
+
+
+def echo_ratio(heard: str, said: list[str]) -> float:
+    """How much of `heard` (0..1) repeats, in runs of consecutive words, one of the `said` texts."""
+    h = echo_words(heard)
+    if len(h) < ECHO_MIN_WORDS:
+        return 0.0
+    best = 0.0
+    for s in said:
+        w = echo_words(s)
+        if w:
+            m = difflib.SequenceMatcher(None, h, w, autojunk=False)
+            hit = sum(b.size for b in m.get_matching_blocks() if b.size >= ECHO_MIN_RUN)
+            best = max(best, hit / len(h))
+    return best
 
 
 def _num(v) -> float | None:
@@ -1735,10 +1771,45 @@ class Connection:
         self.dialect_turns: dict[int, Any] = {}  # turn -> its counted evidence (log-probabilities)
         self.dialect_dropped: set[int] = set()   # turns the browser merged into the next one: not counted
         self.dialect_gated = False  # the call's first scored turn held its answer for the decision (only that one)
+        # what the loudspeaker played recently: (turn, seq) or ("intro",) -> [expires, dialect text, Standard German]
+        self.said: dict[tuple, list] = {}
 
     async def send(self, **msg) -> None:
+        self.note_said(msg)  # both engines speak through here (make_engine gets self.send)
         async with self.lock:
             await self.ws.send_text(json.dumps(msg, ensure_ascii=False))
+
+    def note_said(self, msg: dict) -> None:
+        """Remember sentences that went out with audio: they may come back through the microphone."""
+        now = time.monotonic()
+        if msg.get("type") == "say" and msg.get("audio"):
+            self.said[(msg.get("turn"), msg.get("seq"))] = [now + ECHO_MAX_S, msg.get("text") or "",
+                                                             msg.get("text_de") or ""]
+        elif msg.get("type") == "intro" and msg.get("audio"):
+            self.said[("intro",)] = [now + ECHO_MAX_S, msg.get("spoken") or "", msg.get("text") or ""]
+        else:
+            return
+        self.forget_said(now)
+        while len(self.said) > ECHO_KEEP:  # a browser that never reports playback: the oldest go first
+            del self.said[next(iter(self.said))]
+
+    def forget_said(self, now: float) -> None:
+        for key in [k for k, v in self.said.items() if v[0] < now]:
+            del self.said[key]
+
+    def heard_out(self, turn, seq=None) -> None:
+        """The browser finished or cut a sentence (or a whole turn): its echo can last only a few seconds more."""
+        until = time.monotonic() + ECHO_AFTER_S
+        for key, v in self.said.items():
+            if key[0] == turn and (seq is None or key[1:] == (seq,)):
+                v[0] = min(v[0], until)
+
+    def recent_said(self, turn) -> list[str]:
+        """What the loudspeaker played recently, except `turn`'s own answer: that comes after the turn's transcript
+        (a late snapshot of the turn must not be dropped as an echo of its own answer)."""
+        self.forget_said(time.monotonic())
+        live = [v for k, v in self.said.items() if k[0] != turn]  # insertion order = the order they were sent
+        return [" ".join(v[1] for v in live), " ".join(v[2] for v in live)] if live else []
 
     def ready(self) -> dict:
         tts_name = f"ElevenLabs {TTS_MODEL}" if self.engine_name == "legacy" else "none (TTS is not css-tts)"
@@ -1837,6 +1908,9 @@ class Connection:
 
     async def transcribe(self, turn: int, data: str, mime: str, final: bool) -> None:
         generation = self.inc.generation
+        # what the loudspeaker could have put into this audio: taken now, when the audio arrives, not after the
+        # transcription (a second or two later the caller's own follow-up would be compared with it too)
+        said = self.recent_said(turn) if ECHO_RATIO <= 1 else []
         try:
             if final:
                 await self.send(type="status", turn=turn, step="listen", text=tr(getattr(self.engine, "lang", ""))["s_listen"])
@@ -1858,6 +1932,11 @@ class Connection:
         text = text.strip()
         if (lang or getattr(self.engine, "lang", "")) in ("de", ""):
             text = digits_de(text)  # number words -> digits, for every engine
+        if text and said and (ratio := echo_ratio(text, said)) >= ECHO_RATIO:
+            # the assistant's own voice: handled like noise (no caption, no answer, no language or dialect evidence
+            # for the engine; a final turn ends with `done`, a snapshot leaves nothing for its commit). No words logged.
+            print(f"call {self.call_id}: turn {turn} dropped as the assistant's own voice (echo {ratio:.2f})")
+            text, lang = "", ""
         if text and not getattr(self.engine, "sends_transcript", False):
             # what the caller said, for the caption, personal numbers removed: the engine's own cleaning when it has
             # one (the harness: css_harness.sanitize with the call's state), else the same filter without state
@@ -2081,10 +2160,13 @@ class Connection:
         elif kind == "client_log":
             print(time.strftime("%H:%M:%S"), "client:", str(msg.get("message"))[:500])
         elif kind == "interrupt":  # about the answer that was playing; a running snapshot of the new turn stays
+            self.heard_out(msg.get("turn"))  # the rest of that answer is not played: its echo dies out
             if not msg.get("heard") and not msg.get("spoken_ms") and isinstance(msg.get("turn"), int):
                 self.drop_dialect_turn(msg["turn"])  # nothing was said yet: the browser merges this turn into the next
             await self.engine.on_interrupt(msg)
         elif kind == "playback":  # the browser started/finished/cut a `say`; engines that track playback use it
+            if msg.get("kind") in ("finished", "interrupted"):
+                self.heard_out(msg.get("turn"), msg.get("seq"))
             if hasattr(self.engine, "on_playback"):
                 await self.engine.on_playback(msg)
         elif kind == "reset":
@@ -2095,6 +2177,7 @@ class Connection:
                 self.intro_task.cancel()
             self.language.reset()  # a new conversation starts in German again
             self.forget_dialect()
+            self.said.clear()  # turn numbers start again: the old call's sentences must not be taken for this one's
             await self.engine.reset()
         elif kind == "audio":
             if self.dialect_audio and self.dialect_audio[0] != msg.get("turn"):
