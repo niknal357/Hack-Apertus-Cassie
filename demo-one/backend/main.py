@@ -666,7 +666,23 @@ LANG_POOL = ThreadPoolExecutor(1, thread_name_prefix="lang")
 # on one thread of its own; at most DIALECT_ID_BACKLOG turns wait for it, further turns are not scored. The voice
 # speaks the dialect heard most over the whole conversation (dialect_id.Policy.most_heard): when that is another one
 # than the dialect in use, the voice switches to it from the next sentence on, and the browser gets `dialect_heard`.
-DIALECT_ID = os.environ.get("DIALECT_ID", "").strip() == "1"
+# DIALECT_ID_URL: the classifier runs as a service on another computer's GPU (`python -m dialect_id serve`, its
+# README): no torch here; it turns DIALECT_ID on. The call's decision gates the translator: a dialect -> the answer
+# is translated into it; a Standard German speaker (P(Other) >= DIALECT_ID_OTHER_TAU) -> no translation, the voice
+# speaks Standard German. Before the first decision of a call the first German answer waits up to DIALECT_ID_WAIT_S
+# for it; no decision (service away, too slow) -> the dialect setting, as without DIALECT_ID.
+DIALECT_ID_URL = os.environ.get("DIALECT_ID_URL", "").strip()
+DIALECT_ID = os.environ.get("DIALECT_ID", "").strip() == "1" or bool(DIALECT_ID_URL)
+
+
+def _wait_s() -> float:
+    try:
+        return max(0.0, float(os.getenv("DIALECT_ID_WAIT_S", "").strip() or 1.5))
+    except ValueError:
+        return 1.5
+
+
+DIALECT_ID_WAIT_S = _wait_s()
 DIALECT_MODEL = None  # dialect_id.Classifier once loaded (None: off, loading or failed)
 DIALECT_POOL = ThreadPoolExecutor(1, thread_name_prefix="dialect-id")
 def _backlog_size() -> int:
@@ -683,7 +699,15 @@ dialect_id_failed = False
 
 
 def load_dialect_id():
-    import dialect_id  # torch and transformers: only with DIALECT_ID=1
+    import dialect_id  # torch and transformers: only with DIALECT_ID=1 and no DIALECT_ID_URL
+    if DIALECT_ID_URL:
+        did = dialect_id.RemoteDialectID(DIALECT_ID_URL)
+        try:
+            did.health(timeout_s=5.0)
+        except Exception as exc:  # it may come later: every turn asks it again
+            print(f"dialect-id service at {DIALECT_ID_URL} does not answer yet ({type(exc).__name__}); "
+                  "until it does, the dialect stays the setting", flush=True)
+        return did
     return dialect_id.load(device=os.environ.get("DIALECT_ID_DEVICE", "").strip() or None)
 
 
@@ -701,7 +725,7 @@ def dialect_scores(data: str, stale=lambda: False, model=None):
 
 async def warm_dialect_id() -> None:
     global DIALECT_MODEL, dialect_id_failed
-    if stt_loading:
+    if stt_loading and not DIALECT_ID_URL:
         await asyncio.gather(stt_loading, return_exceptions=True)  # never in the way of speech-to-text's start
         if stt_loading is None or stt_loading.cancelled():
             return  # shutting down: no 1.26 GB load that nothing can interrupt any more
@@ -716,7 +740,8 @@ async def warm_dialect_id() -> None:
 def dialect_id_readiness() -> dict:
     """For /api/ready, with DIALECT_ID=1 only. Optional: it never makes the pipeline not ready."""
     model = DIALECT_MODEL
-    return {"enabled": True, "loaded": model is not None, "failed": dialect_id_failed,
+    return {"enabled": True, "loaded": model is not None, "failed": dialect_id_failed, "url": DIALECT_ID_URL or None,
+            "last_ok": getattr(model, "last_ok", None), "other_tau": getattr(getattr(model, "policy", None), "other_tau", None),
             "loading": bool(dialect_id_loading and not dialect_id_loading.done()),
             "model": getattr(model, "name", None), "device": getattr(model, "device", None),
             "policy": {"allow": list(model.policy.allow), "tau": model.policy.tau, "min_turns": model.policy.min_utts}
@@ -1873,6 +1898,8 @@ class Connection:
 
     def forget_dialect(self) -> None:
         """A new conversation: the voice's dialect evidence starts anew; scores still running are dropped."""
+        if getattr(self.engine, "standard", False) and hasattr(self.engine, "set_standard"):
+            self.spawn(self.engine.set_standard(False))  # the new caller is heard anew; until then, the setting
         self.dialect_call, self.dialect_audio = None, None
         self.dialect_turns.clear()
         self.dialect_dropped.clear()
@@ -1903,9 +1930,21 @@ class Connection:
         except RuntimeError:  # the pool is shut down
             DIALECT_BACKLOG.release()
             return
-        self.spawn(self.dialect_heard(turn, job, gen))
+        gate = None
+        if (self.dialect_call is None or not self.dialect_call.turns) and hasattr(self.engine, "hold_for_dialect"):
+            # no decision yet in this call: its first German answer is voiced once this turn is scored (bounded)
+            gate = asyncio.get_running_loop().create_future()
+            self.engine.hold_for_dialect(gate, DIALECT_ID_WAIT_S)
+        self.spawn(self.dialect_heard(turn, job, gen, gate))
 
-    async def dialect_heard(self, turn: int, job, generation: int) -> None:
+    async def dialect_heard(self, turn: int, job, generation: int, gate: asyncio.Future | None = None) -> None:
+        try:
+            await self._dialect_heard(turn, job, generation)
+        finally:
+            if gate is not None and not gate.done():
+                gate.set_result(None)  # the held answer goes on, decided or not
+
+    async def _dialect_heard(self, turn: int, job, generation: int) -> None:
         """The turn's score joins the call's evidence. The decision goes to the turn trace (the engine's
         `on_dialect_id`). When the dialect heard most over the conversation is not the one in use, the voice
         switches to it (`set_dialect`: same conversation, from the next sentence on) and the browser is told."""
@@ -1930,6 +1969,16 @@ class Connection:
         if hasattr(self.engine, "on_dialect_id"):
             await self.engine.on_dialect_id(turn, {**d.as_dict(), "current": self.dialect,
                                                    "evidence": score.logprobs is not None, "ms": round(score.ms)})
+        # the translator runs only for a caller who speaks dialect: a Standard German speaker hears Standard German
+        standard = bool(getattr(d, "standard", False))
+        if (d.dialect or standard) and hasattr(self.engine, "set_standard") and self.engine is not None                 and standard != bool(getattr(self.engine, "standard", False))                 and generation == self.dialect_gen and not self.closed_dialect:
+            await self.engine.set_standard(standard)
+            if standard:
+                msg = {"type": "dialect_heard", "turn": turn, "dialect": None, "previous": self.dialect,
+                       "standard": True, "confidence": round(d.confidence, 3), "switch": "auto"}
+                async with self.lock:
+                    if generation == self.dialect_gen and not self.closed_dialect:
+                        await self.ws.send_text(json.dumps(msg, ensure_ascii=False))
         # a tie keeps the dialect in use: the voice changes only for a dialect heard more than it
         if d.dialect in DIALECTS and d.dialect != self.dialect and d.switch == "auto" and self.engine is not None \
                 and d.probs.get(d.dialect, 0) > d.probs.get(self.dialect, 0) \

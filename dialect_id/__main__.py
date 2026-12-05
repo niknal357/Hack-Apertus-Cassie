@@ -1,13 +1,17 @@
-"""python -m dialect_id status | fetch | try FILE.wav [FILE.wav ...]   (run at the repository root)
+"""python -m dialect_id status | fetch | try FILE.wav [FILE.wav ...] | serve [--host H] [--port P] [--device D]
+(run at the repository root)
 
 status   the manifest's model, its head files (missing / ok / corrupt) and whether torch and transformers are here
 fetch    fetch the head files (2.8 MB) into CSS_MODELS_DIR, sha256 checked
 try      load the whole model (downloads the 1.26 GB phoneme recogniser on first use) and feed the files as the
          turns of one call; prints each turn's decision. 16-bit WAV at any rate.
+serve    load the whole model and score turns over HTTP for a voicebot on another computer (remote.py); listens on
+         127.0.0.1:8093 unless --host / --port (or DIALECT_ID_HOST / DIALECT_ID_PORT) say otherwise
 """
 from __future__ import annotations
 
 import importlib.util
+import os
 import sys
 import wave
 
@@ -53,6 +57,17 @@ def main(argv: list[str]) -> int:
             d = call.add(s.logprobs)
             print(f"{path}: {s.seconds:.1f}s audio, {s.phonemes} phonemes, {s.ms:.0f} ms ({did.device}) -> "
                   f"{d.as_dict()}")
+        return 0
+    if cmd == "serve":
+        import argparse
+        from .remote import DEFAULT_PORT, serve
+        ap = argparse.ArgumentParser(prog="python -m dialect_id serve")
+        ap.add_argument("--host", default=os.environ.get("DIALECT_ID_HOST") or "127.0.0.1",
+                        help="address to listen on: this computer's Tailscale address for a teammate's voicebot")
+        ap.add_argument("--port", type=int, default=int(os.environ.get("DIALECT_ID_PORT") or DEFAULT_PORT))
+        ap.add_argument("--device", default=os.environ.get("DIALECT_ID_DEVICE") or None, help="cuda, cpu (default: cuda if present)")
+        a = ap.parse_args(argv[1:])
+        serve(a.host, a.port, a.device)
         return 0
     print(__doc__)
     return 2

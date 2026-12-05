@@ -846,3 +846,48 @@ if __name__ == "__main__":
     for test in tests:
         test()
     print(f"{len(tests)} WebSocket checks passed")
+
+
+class GatedStubEngine(DialectStubEngine):
+    standard = False
+
+    async def set_standard(self, on):
+        calls.append(("set_standard", on))
+        self.standard = on
+
+    def hold_for_dialect(self, gate, wait_s):
+        calls.append(("hold", wait_s))
+        self.gate = gate
+
+
+def test_dialect_id_gates_the_translator():
+    """A Standard German speaker (the classifier's "Other") gets no translation (set_standard(True)); a dialect turns
+    it on again. The first German turn of a call holds the answer until it is scored; later turns do not. French
+    turns are never scored."""
+    calls.clear()
+    fake = FakeDialectID()
+    engines = []
+
+    def make_engine(send, cfg):
+        engines.append(GatedStubEngine(send, dialect=cfg["dialect"], mode="apertus"))
+        return engines[-1]
+    with patched(types.SimpleNamespace(create_engine=make_engine)), patch.object(main, "stt", fake_stt_lang), \
+            patch.object(main, "DIALECT_MODEL", fake), patch.object(main, "decode_wav", lambda raw: raw.decode()):
+        client = TestClient(main.app)
+        with client.websocket_connect("/ws") as ws:
+            recv_until(ws, "ready")
+            ws.send_text(json.dumps({"type": "config", "mode": "apertus", "engine": "harness", "dialect": "zh"}))
+            recv_until(ws, "fillers")
+            _snapshot_turn(ws, 1, "fr:Bonjour")
+            assert fake.scored == [] and not any(c[0] == "hold" for c in calls)
+            _snapshot_turn(ws, 2, "Guten Tag, wie hoch ist die Franchise?")  # no dialect word: "Other"
+            wait_for(lambda: ("set_standard", True) in calls)
+            heard = [c for c in calls if c[0] == "hold"]
+            assert heard == [("hold", main.DIALECT_ID_WAIT_S)] and engines[-1].gate.done()
+            assert ("set_dialect", "be") not in calls and engines[-1].standard
+            _snapshot_turn(ws, 3, "Bärn")
+            _snapshot_turn(ws, 4, "Bärn")
+            wait_for(lambda: ("set_standard", False) in calls)
+            assert ("set_dialect", "be") in calls and not engines[-1].standard
+            assert sum(c[0] == "hold" for c in calls) == 1  # only the call's first scored turn waits
+    print("dialect-id: Standard German speakers get no translation: ok")

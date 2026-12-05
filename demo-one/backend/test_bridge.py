@@ -2793,3 +2793,74 @@ if __name__ == "__main__":
         fn()
         print(f"ok  {name}  ({time.monotonic() - t0:.2f} s)")
     print("bridge: ok")
+
+
+# ---------------------------------------------------------------------- the dialect classifier gates the translator
+
+def test_css_tts_reads_standard_german_as_written():
+    """"hd": a caller the dialect classifier heard speaking Standard German. css-tts gets the text as written, with
+    no dialect spelling and no dialect number words."""
+    service = FakeCssTts()
+    tts = bridge.CssTTS(url="http://tts.test", client=service)
+    assert tts.ask("Sie zahlen 370 Franken.", "hd")
+    assert service.bodies == [{"text": "Sie zahlen 370 Franken.", "lang": "de", "dialect": False, "stream": False}]
+
+
+def test_a_standard_german_speaker_gets_no_translation():
+    """set_standard(True): German answers are spoken as written, the translator is never asked, and the fillers are
+    Standard German. set_standard(False): translated into the dialect again."""
+    async def main():
+        tr = FakeTranslator()
+        tts = FakeTTS()
+        eng, h, b, voice = make(answer_script(says=(DE0,), cards=False), translator=tr, tts=tts)
+        await eng.start()
+        await eng.set_standard(True)
+        await eng.on_transcript(1, "Wie hoch ist meine Franchise?", "de", final=True)
+        await b.wait_for("done", turn=1)
+        say = b.of("say")[-1]
+        assert say["text"] == DE0 and say["audio"] and tr.calls == []
+        assert DE0 in tts.asked and DE0 not in tts.texts  # the Standard German voice path, not the dialect one
+        for _ in range(100):
+            if b.of("fillers") and b.of("fillers")[-1]["dialect"] == "hd":
+                break
+            await asyncio.sleep(0.01)
+        assert b.of("fillers")[-1]["dialect"] == "hd"
+        await eng.set_standard(False)
+        await eng.on_transcript(2, "Und nochmal?", "de", final=True)
+        await b.wait_for("done", turn=2)
+        assert b.of("say")[-1]["text"] == "Dialäkt: " + DE0 and tr.calls == [DE0]
+        await eng.close()
+    run(main())
+
+
+def test_the_first_answer_waits_for_the_first_dialect_decision():
+    """hold_for_dialect: the first German answer is voiced only after the classifier decided (here: Standard
+    German), so its first sentence already has the right voice."""
+    async def main():
+        tr = FakeTranslator()
+        eng, h, b, voice = make(answer_script(says=(DE0,), cards=False), translator=tr)
+        await eng.start()
+        gate = asyncio.get_running_loop().create_future()
+        eng.hold_for_dialect(gate, 5.0)
+        await eng.on_transcript(1, "Wie hoch ist meine Franchise?", "de", final=True)
+        await asyncio.sleep(0.2)
+        assert not b.of("say")  # held
+        await eng.set_standard(True)
+        gate.set_result(None)
+        await b.wait_for("done", turn=1)
+        assert b.of("say")[-1]["text"] == DE0 and tr.calls == []
+        await eng.close()
+    run(main())
+
+
+def test_a_classifier_that_does_not_answer_in_time_leaves_the_dialect_setting():
+    async def main():
+        tr = FakeTranslator()
+        eng, h, b, voice = make(answer_script(says=(DE0,), cards=False), translator=tr)
+        await eng.start()
+        eng.hold_for_dialect(asyncio.get_running_loop().create_future(), 0.05)  # never decided
+        await eng.on_transcript(1, "Wie hoch ist meine Franchise?", "de", final=True)
+        await b.wait_for("done", turn=1)
+        assert b.of("say")[-1]["text"] == "Dialäkt: " + DE0 and tr.calls == [DE0]
+        await eng.close()
+    run(main())

@@ -16,7 +16,7 @@ turn audio (16 kHz) ─▶ phoneme recogniser ─▶ phoneme 1-3-grams ─▶ ou
 | | |
 |---|---|
 | Names | the dialect heard most over **all** of the call's German turns: any of the 8 regions, from the 1st turn, no threshold (`Policy.most_heard`, the team's choice) |
-| Never names | "Other" (French or Standard German speech): the dialect in use stays |
+| Standard German | when "Other" (French or Standard German speech) holds at least `DIALECT_ID_OTHER_TAU` (0.5) of the call's evidence, the caller speaks Standard German: **no translation**, css-tts reads the answer as written, with Standard German fillers. Below it the best of the 8 regions is named, even where "Other" alone is the strongest label |
 | `switch` | always `auto`: the voice switches without asking; a tie keeps the dialect in use |
 | Held out, top guess after 10 turns | right for about half of the callers: balanced accuracy 0.47 (FHNW); per region on FHNW from 20 % (Basel) to 71 % (Zürich). Fewer turns: less often right |
 | Held out, the research policy | the model's own policy (`.json`: only Bern, Wallis, St. Gallen from the 3rd turn at ≥ 0.70, confirm first) named a dialect for 37 % of FHNW callers (90 % right). Not used by the pipeline |
@@ -29,8 +29,13 @@ German.
 
 - Loaded at start, after speech-to-text, on a thread of its own. A failed load is logged; the dialect stays a setting.
 - Each committed turn that speech-to-text heard as German with words is scored on that thread (the final audio, or
-  the last snapshot when its turn is committed). The answer never waits for it. At most `DIALECT_ID_BACKLOG` (4) turns
-  wait; further ones are not scored.
+  the last snapshot when its turn is committed). Turns in another language are never scored, and never translated.
+  At most `DIALECT_ID_BACKLOG` (4) turns wait; further ones are not scored.
+- The call's first scored turn holds its answer's voice until the score is in, at most `DIALECT_ID_WAIT_S` (1.5 s);
+  the 70B writes meanwhile, so this rarely costs time. Later turns never wait. No decision yet (service away, slow, or
+  no evidence): the dialect setting, as without `DIALECT_ID`.
+- The decision gates the translator (`HarnessEngine.set_standard`): a Standard German speaker gets the answer as
+  written, a dialect speaker gets it translated. It may change at any turn as the evidence grows.
 - Every decision goes to the harness trace (`stage: "dialect_id"`, via `HarnessEngine.on_dialect_id`) and to the log.
 - When the dialect heard most is not the one in use, the voice switches to it (`HarnessEngine.set_dialect`: same
   conversation, new voice and fillers from the next sentence on) and the browser gets `dialect_heard`
@@ -38,6 +43,41 @@ German.
 - `/api/ready` reports `dialect_id: {enabled, loaded, loading, failed, model, device, policy}`. It is optional and
   never makes the pipeline not ready.
 - `reset`, a new profile or a new engine start the evidence anew.
+
+## On another computer
+
+The classifier can run on a second computer's GPU (the demo: an RTX 4080 beside the RTX 5080 that runs the pipeline
+and the translator), so the pipeline needs no torch. Only each German turn's audio goes there and only its 9 scores
+come back; the per-call decision stays with the pipeline. Join both computers to the same Tailscale network (venue
+Wi-Fi often blocks traffic between computers) and keep the GPU computer from sleeping.
+
+On the GPU computer (Windows, PowerShell; Python 3.12 and [uv](https://docs.astral.sh/uv/)):
+
+```powershell
+git clone https://github.com/justmycode37/hack.git; cd hack
+uv venv --python 3.12 .venv-did
+uv pip install --python .venv-did\Scripts\python.exe torch --index-url https://download.pytorch.org/whl/cu128
+uv pip install --python .venv-did\Scripts\python.exe "transformers>=4.45,<5" "huggingface_hub>=0.23" numpy
+tailscale ip -4                                    # this computer's address, 100.x.y.z
+.venv-did\Scripts\python.exe -m dialect_id serve --host 100.x.y.z --port 8093   # first start downloads 1.26 GB
+```
+
+Windows asks once whether Python may accept connections: allow it (private networks). Check from the pipeline
+computer with `curl http://100.x.y.z:8093/health`, then start the pipeline with
+`DIALECT_ID_URL=http://100.x.y.z:8093 ./start.sh`. `/api/ready` shows `dialect_id.last_ok`, the last turn the
+service scored. A turn the service does not score within `DIALECT_ID_TIMEOUT_S` (3 s) carries no evidence.
+
+| Setting | Default | Where | Meaning |
+|---|---|---|---|
+| `DIALECT_ID_URL` | — | pipeline | the service; turns `DIALECT_ID` on, no torch needed |
+| `DIALECT_ID_OTHER_TAU` | 0.5 | pipeline | share of "Other" from which the caller speaks Standard German (above 1: never) |
+| `DIALECT_ID_WAIT_S` | 1.5 | pipeline | how long the call's first German answer waits for the first decision |
+| `DIALECT_ID_TIMEOUT_S` | 3 | pipeline | one turn's request to the service |
+| `DIALECT_ID_HOST`, `DIALECT_ID_PORT` | 127.0.0.1, 8093 | service | where `serve` listens (also `--host`, `--port`) |
+| `DIALECT_ID_DEVICE` | cuda if present | service | `cpu` to keep the GPU free |
+
+Measured on the RTX 5080 through the service: 27 to 48 ms per turn. On a handful of clips, two real Swiss German speakers
+and four synthetic voices, Swiss German scored 0.01 to 0.14 for "Other" and synthetic Standard German 0.92 to 0.97.
 
 ## Weights
 
@@ -68,6 +108,7 @@ Voice (CC0) supplied the “Other” class. [FHNW dataset catalogue](https://cs.
 ## Tests
 
 `python -m pytest -q dialect_id/tests` (part of `./start.sh --test`): the policy against the experiment's reference
-code, the head maths, the weights tool, all without weights. `test_smoke.py` uses the real head (in the repository),
+code, the Standard German gate, the head maths, the weights tool and the HTTP service with a fake model, all without
+weights. `test_smoke.py` uses the real head (in the repository),
 and the whole model when torch, the cached recogniser and `DIALECT_ID_SMOKE_WAV=a.wav:b.wav:c.wav` are there. The
 pipeline wiring is tested with a fake classifier in `demo-one/backend/test_ws_v2.py`.

@@ -628,6 +628,13 @@ FILLERS_FOREIGN = {
         "calc": [("en-calc", "One moment, let me work that out.")],
         "handover": [("en-handover", "I'm happy to put you through.")],
     },
+    # "hd": a caller the dialect classifier heard speaking Standard German (main.py, DIALECT_ID): no translation
+    "hd": {
+        "ack": [("hd-mhm", "Mhm.")],
+        "think": [("hd-look", "Einen Moment bitte, ich schaue nach."), ("hd-question", "Gute Frage, einen Moment.")],
+        "calc": [("hd-calc", "Einen Moment, ich rechne das aus.")],
+        "handover": [("hd-handover", "Ich verbinde Sie gern.")],
+    },
     "fr": {
         "ack": [("fr-okay", "Okay."), ("fr-accord", "D'accord.")],
         "think": [("fr-look", "Un instant, s'il vous plaît, je regarde."), ("fr-question", "Bonne question, je réfléchis.")],
@@ -1103,8 +1110,9 @@ class CssTTS:
     def _ask_once(self, text: str, dialect: str, seed: int | None = None) -> bytes:
         """One request to the service."""
         import dialect as voice_spelling  # demo-one/backend/dialect.py
-        english = dialect in ("en", "fr", "it")  # languages css-tts reads as written; the rest are Swiss German dialects
-        body: dict[str, Any] = ({"text": text, "lang": dialect, "stream": False} if english else
+        english = dialect in ("en", "fr", "it", "hd")  # read as written ("hd": Standard German); the rest are dialects
+        body: dict[str, Any] = ({"text": text, "lang": "de", "dialect": False, "stream": False} if dialect == "hd" else
+                                {"text": text, "lang": dialect, "stream": False} if english else
                                 {"text": self.spoken(text, dialect), "dialect": True, "stream": False})
         if seed is not None:
             body["seed"] = seed
@@ -1146,7 +1154,7 @@ class CssTTS:
             except (TypeError, ValueError):
                 busy.again = True  # type: ignore[attr-defined]
             raise busy
-        if english and r.headers.get("content-language") != dialect:
+        if english and r.headers.get("content-language") not in (dialect, "de" if dialect == "hd" else dialect):
             raise NoEnglish("update the css-tts service")
         return r.content
 
@@ -1462,7 +1470,8 @@ class DialectVoice:
         except Exception as e:
             log(f"css-tts voice ({lang}) failed:", type(e).__name__, e if isinstance(e, NoEnglish) else "")
             return Rendered(text, None, 0.0, "tts_error")
-        return Rendered(text, wav, wav_duration(wav), "english", voice=getattr(tts, "name", ""))
+        return Rendered(text, wav, wav_duration(wav), "standard" if lang == "hd" else "english",
+                        voice=getattr(tts, "name", ""))
 
     async def render(self, text_de: str, lang: str, dialect: str, allow_fallback: bool = True,
                      order: asyncio.Lock | None = None, queue: SpeakQueue | None = None) -> Rendered:
@@ -1476,10 +1485,11 @@ class DialectVoice:
         3. The voice. `queue` is the calling engine's own `SpeakQueue`: its sentences reach css-tts one at a
            time, in arrival order. Sentence N is voiced while N+1 is translated.
 
-        English and Italian are not translated and are spoken by css-tts alone (`_english_sync`)."""
+        English and Italian are not translated and are spoken by css-tts alone (`_english_sync`), and so is "hd":
+        Standard German for a caller the dialect classifier heard speaking it (no prepared table, no translator)."""
         before, mine = queue.join() if queue is not None else (None, None)
         try:
-            if lang in ("en", "fr", "it"):  # no translator: straight to the voice pool
+            if lang in ("en", "fr", "it", "hd"):  # no translator: straight to the voice pool
                 await SpeakQueue.wait(before)
                 return await _in(_VOICE_POOL, self._english_sync, text_de, lang)
             if lang != "de":
@@ -1762,6 +1772,10 @@ class HarnessEngine:
         # whose fillers the browser has now: "de" the dialect's, "en"/"fr" that language's, "" none (Italian callers)
         self._fillers_for = "de"
         self._pack_of: str | None = None  # the dialect (or "en", "fr") whose fillers the browser holds now
+        # the dialect classifier (main.py, DIALECT_ID): a Standard German speaker gets no translation (`set_standard`);
+        # the call's first German answer waits for its first decision (`hold_for_dialect`)
+        self.standard = False
+        self._dialect_gate: tuple[asyncio.Future, float] | None = None
         self._intro_task: asyncio.Task | None = None  # the greeting being voiced at the start of the call
         self._fillers_task: asyncio.Task | None = None  # the one task that voices and sends the dialect's fillers
 
@@ -1894,6 +1908,32 @@ class HarnessEngine:
             if self.voice is not None:
                 self._spawn(_in(_WARM_POOL, self.voice.warm, dialect))
 
+    async def set_standard(self, on: bool) -> None:
+        """main.py: the dialect classifier heard a Standard German speaker (on) or a dialect (off). On: the German
+        answers are spoken in Standard German as written, with Standard German fillers; nothing is translated."""
+        if bool(on) == self.standard:
+            return
+        self.standard = bool(on)
+        log("voice: Standard German, no translation" if on else f"voice: dialect {self.dialect}, translated")
+        if self._fillers_for in ("de", "hd"):
+            await self._follow_language("de")
+
+    def hold_for_dialect(self, gate: asyncio.Future, wait_s: float) -> None:
+        """main.py: this call's first German turn is being scored. Its answer is voiced once `gate` is done or after
+        `wait_s`, whichever comes first, so the first sentence already has the right voice (the 70B is still
+        writing meanwhile, so this rarely costs time)."""
+        self._dialect_gate = (gate, wait_s)
+
+    async def _dialect_decided(self) -> None:
+        held = self._dialect_gate
+        if held is None:
+            return
+        gate, wait_s = held
+        if not gate.done():
+            await asyncio.wait({gate}, timeout=wait_s)
+        if self._dialect_gate is held:
+            self._dialect_gate = None  # decided, or too slow: the next sentences do not wait again
+
     async def send_fillers(self) -> None:
         assert self.voice is not None
         if self._fillers_for != "de":
@@ -1910,6 +1950,8 @@ class HarnessEngine:
     async def _follow_language(self, lang: str) -> None:
         """A caller answered in English or French hears no Swiss German "Mhm, jo" before it, and the other way
         round. An Italian caller hears none: there are no Italian fillers yet."""
+        if lang == "de" and self.standard:
+            lang = "hd"  # a Standard German speaker: Standard German fillers, not the dialect's
         want = lang if lang == "de" or lang in FILLERS_FOREIGN else ""
         if want == self._fillers_for:
             return
@@ -2468,6 +2510,10 @@ class HarnessEngine:
         verdict = (asyncio.ensure_future(self.guard.check_sentence(o.text_de))
                    if self.guard is not None and not o.fixed else None)
         try:
+            if spoken and lang == "de":
+                await self._dialect_decided()  # the call's first German answer: dialect or Standard German
+                if self.standard:
+                    lang = "hd"  # spoken as written: no translation
             r = (await self.voice.render(o.text_de, lang, self.dialect, order=self._order, queue=self._speaking) if spoken
                  else Rendered(o.text_de, None, 0.0, "no_voice"))
         except asyncio.CancelledError:
@@ -2504,9 +2550,10 @@ class HarnessEngine:
             o.dropped = True
             return None
         from css_harness import texts
-        call_144 = texts.fixed("emergency", lang)  # always follows, unless this answer already said it
+        text_lang = "de" if lang == "hd" else lang  # "hd" is the Standard German voice, its texts are German
+        call_144 = texts.fixed("emergency", text_lang)  # always follows, unless this answer already said it
         heard = any(x is not o and call_144 in (x.text_de or "") for x in t.outs)
-        o.text_de, o.fixed = texts.fixed("medical", lang) + ("" if heard else " " + call_144), True
+        o.text_de, o.fixed = texts.fixed("medical", text_lang) + ("" if heard else " " + call_144), True
         await self._ui(t, map_card("handover", {"reason": "medical"}, t.lang))
         try:
             return await self.voice.render(o.text_de, lang, self.dialect, order=self._order, queue=self._speaking)
