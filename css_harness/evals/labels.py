@@ -1,4 +1,4 @@
-"""Does Apertus pick the right label and copy the right figures? Live test of the real prompt, 50 turns.
+"""Does Apertus pick the right label and copy the right figures? Live test of the real prompt, 63 turns.
 
     uv run python -m css_harness.evals.labels            # prints a summary and every miss
 
@@ -18,7 +18,8 @@ from css_deps import GatewayLLM
 from .. import checker, prompt, sanitize
 from ..knowledge import Knowledge
 
-R, A, K, O = prompt.CALC, prompt.ANSWER, prompt.NO_SOURCE, prompt.OTHER
+R, A, K, O, Q = prompt.CALC, prompt.ANSWER, prompt.NO_SOURCE, prompt.OTHER, prompt.ASK
+AFTER_FRANCHISE = ("Person: was ist die franchise\nCassie: Die Franchise ist der Betrag, den Sie pro Jahr zuerst selbst bezahlen.")
 ASKED_BOTH = "Person: was muss ich zahlen\nCassie: Wie hoch ist die Rechnung, und wie hoch ist Ihre Franchise?"
 ASKED_FR = "Person: ich habe eine rechnung von 900 franken\nCassie: Wie hoch ist Ihre Franchise?"
 AFTER_CALC = ("Person: rechnung 1000 franchise 300 was zahle ich\nCassie: Von der Rechnung über 1000 Franken zahlen Sie "
@@ -80,6 +81,17 @@ CASES: list[tuple[str, tuple[str, ...], dict[str, str] | None, str]] = [
      {"rechnung": "2000", "franchise": "500", "bezahlt": "alles", "selbstbehalt": "400"}, ""),
     ("und wie viel zahlt dann die versicherung", (A,), None, AFTER_CALC),
     ("was bleibt nach dieser rechnung von meiner franchise noch offen", (A, R), None, AFTER_CALC),
+    # a request that could mean two things gets a question back; a short question with a clear topic does not
+    ("ich möchte etwas ändern", (Q,), None, ""),
+    ("wie ist das eigentlich bei mir", (Q,), None, ""),
+    ("geht das auch rückwirkend", (Q,), None, ""),
+    ("ich habe da ein problem mit der css", (Q, K), None, ""),
+    ("was ist denn jetzt besser", (Q,), None, ""),
+    ("und im spital", (A,), None, AFTER_FRANCHISE),
+    ("und für kinder wie ist das", (A,), None, AFTER_FRANCHISE),
+    ("selbstbehalt was ist das", (A,), None, ""),
+    ("bis wann kann ich die franchise ändern", (A,), None, ""),
+    ("gilt das pro jahr", (A,), None, AFTER_FRANCHISE),
 ]
 KEYS = ("rechnung", "franchise", "bezahlt", "selbstbehalt")
 

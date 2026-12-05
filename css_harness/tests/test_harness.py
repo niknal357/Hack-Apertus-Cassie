@@ -74,7 +74,7 @@ def make(llm: FakeLLM, guard: Any = False, **options: Any) -> tuple[HarnessSessi
     profiles = Profiles()
     deps = Deps(llm=llm, profiles=profiles, knowledge=None, clock=SimpleNamespace(now=lambda: datetime(2026, 12, 5, 10)),  # type: ignore[arg-type]
                 handover=null, trace=null)  # type: ignore[arg-type]
-    return create_session(SessionConfig(options={"guard": guard, "warm": False, "knowledge": KB, "name_source": False, **options}), deps), profiles  # type: ignore[return-value]
+    return create_session(SessionConfig(options={"guard": guard, "warm": False, "knowledge": KB, "name_source": False, "follow_ups": False, **options}), deps), profiles  # type: ignore[return-value]
 
 
 async def turn(s: HarnessSession, n: int, text: str, wait: bool = True) -> list[Any]:
