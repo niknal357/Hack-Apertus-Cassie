@@ -12,7 +12,7 @@ Not prepared yet: none.
 
 | File | What |
 |---|---|
-| `sources_de.json` | 193 Standard German sentences (32 of them templates) `{id, de, slots, kind, source}`, made by `extract.py`. It keeps older entries that `texts.py` no longer has |
+| `sources_de.json` | 210 Standard German sentences (32 of them templates) `{id, de, slots, kind, source}`, made by `extract.py`. It keeps older entries that `texts.py` no longer has |
 | `<d>.json` | `{dialect, needs_native_review, made_by, entries: [{id, de, dialect, slots, kind, source, confidence, needs_native_review}]}`. `dialect` in an entry is the dialect sentence |
 | `extract.py` | reads `css_harness/texts.py` and splits each German text with the harness's own `checker.split_sentences`. The harness speaks one sentence per `Say`, so one entry is one spoken sentence |
 | `assemble.py` | merges translator output (`<d>.jsonl`, `{id, gsw, confidence}`) into `<d>.json` and checks slots and numbers again; ids without a line keep their entry if the German text is unchanged |
@@ -35,6 +35,7 @@ Not prepared yet: none.
 3. `assemble.py` wrote `<d>.json`. It also splits glued articles so they stay separate words: St. Gallen `dCSS` becomes `d CSS`.
 4. 2026-12-05: 20 new harness sentences (scope offer, contacts, out-of-scope topics, plausibility checks, child franchises) were translated the same way by one DeepSeek translator and merged with `assemble.py`; the 143 older lines are unchanged.
 5. 2026-12-05: 33 more harness sentences (crisis line, medical line, contacts, error, several bills, profile Franchise, treatment year, discharge day, compare screen, questions back, source line) were translated by one DeepSeek translator and merged with `assemble.py`. Three ids got a new German text (`calc.fr_all.1`, `calc.total.1`, `misc.source_line.1`) and were retranslated; all other older lines are unchanged.
+6. 2026-12-05: 17 follow-up sentences (the questions a turn ends with, the replies to a yes or no, thank-you and goodbye) were translated the same way by one DeepSeek translator and merged with `assemble.py`; the older lines are unchanged.
 
 The translators flagged these doubts, which are worth a native look first:
 
