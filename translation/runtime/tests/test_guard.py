@@ -257,3 +257,22 @@ def test_kept_not_passes():
     assert not facts_match("Das zahlt die CSS wieder.", "Das zahlt d CSS nimme.")
     assert facts_match("Die CSS zahlt das nicht mehr.", "D CSS zahlt das nimme.")
     assert not facts_match("Sie zahlen weniger Prämie und weniger Selbstbehalt.", "Si zahled weniger Prämie und meh Selbstbehalt.")
+
+
+def test_weder_after_a_comparative_is_than_not_a_negation():
+    """ "meh weder 300 Franke" is "mehr als 300 Franken": the dialect "weder" (also "wie", "als") after a
+    comparative is no "not" when the source compares too. A "weniger" turned into "meh" is still refused."""
+    from dialect_voice.guard import facts_match
+    src = "Sie zahlen mehr als 300 Franken."
+    for out in ("Si zahle meh weder 300 Franke.", "Si zahle meh wie 300 Franke.", "Si zahle meh als 300 Franke.",
+                "Si zahle mee weder 300 Franke."):
+        assert facts_match(src, out), out
+        assert guarded_translate(lambda s, out=out: out, src).ok, out
+    assert facts_match("Die Rechnung ist höher als 300 Franken.", "D Rächnig isch höcher weder 300 Franke.")
+    assert facts_match("Sie zahlen weniger als 300 Franken.", "Si zahle weniger weder 300 Franke.")
+    assert not facts_match("Sie zahlen weniger als 300 Franken.", "Si zahle meh weder 300 Franke.")  # reversed
+    assert not guarded_translate(lambda s: "Si zahle meh weder 300 Franke.", "Sie zahlen weniger als 300 Franken.").ok
+    assert not facts_match("Sie zahlen nicht mehr als 300 Franken.", "Si zahle meh weder 300 Franke.")  # "nicht" lost
+    assert not facts_match(src, "Si zahle nid meh weder 300 Franke.")  # "nid" added
+    assert not facts_match("Sie zahlen 300 Franken.", "Si zahle weder 300 Franke.")  # no comparison: still a "not"
+    assert not facts_match("Sie zahlen mehr.", "Si zahle meh, weder d Franchise no de Sälbschtbehalt.")

@@ -126,6 +126,10 @@ _TAKE, _TAKE_SRC = re.compile(r"\b(nime|nimi|nimme|nimee)\b", re.I), re.compile(
 _AGAIN, _AGAIN_SRC = re.compile(r"\bweder\b", re.I), re.compile(r"\bwieder\w*\b", re.I)
 _WEDER_NOCH = re.compile(r"\bweder\b[^.!?]*?\b(?:no(?:ch)?|nu)\b", re.I)
 _LESS = re.compile(r"\b(w[eäi]n[ie]ger\w*|minder)\b", re.I)  # the comparative: "weniger", "wäniger", "minder"
+# "weder" as "than", after a comparative ("meh weder 300 Franke", "höcher weder"): no "not" when the source compares
+# too ("mehr als", "höher als"). "wie" and "als" after a comparative are never counted as a "not" anyway.
+_THAN_WEDER = re.compile(r"\b(?:meh|mee|mehr|w[eäi]n[ie]ger|minder|\w{3,}er)\s+weder\b(?![^.!?,;]*?\b(?:no(?:ch)?|nu)\b)", re.I)
+_THAN_SRC = re.compile(r"\b(?:mehr|meh|mee|w[eäi]n[ie]ger|minder|\w{3,}er)\s+(?:als|wie|weder)\b", re.I)
 
 
 def _nots(text: str) -> tuple[int, int]:
@@ -138,8 +142,9 @@ def facts_match(source: str, output: str) -> bool:
     """`numbers_match`, no "not" lost or added, no "less" lost or added."""
     src_all, src_sure = _nots(source)
     out_all, out_sure = _nots(output)
+    than = len(_THAN_WEDER.findall(output)) if _THAN_SRC.search(source) else 0  # "meh weder 300": "mehr als 300"
     kept = (out_sure + (0 if _TAKE_SRC.search(source) else len(_TAKE.findall(output)))
-            + (0 if _AGAIN_SRC.search(source) else len(_AGAIN.findall(output)) - len(_WEDER_NOCH.findall(output))))
+            + (0 if _AGAIN_SRC.search(source) else len(_AGAIN.findall(output)) - len(_WEDER_NOCH.findall(output)) - than))
     return (numbers_match(source, output) and kept >= src_sure and kept <= src_all
             and len(_LESS.findall(source)) == len(_LESS.findall(output)))
 
