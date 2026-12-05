@@ -1,0 +1,152 @@
+{
+ "conv_id": "P109-c03",
+ "persona_id": "P109",
+ "scenario": "Prämie und Selbstbehalt verwechseln",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:48:02+00:00",
+ "ended": "2026-12-04T19:49:09+00:00",
+ "labels": {
+  "szenario": "Claire verwechselt Prämie und Selbstbehalt und fragt nach dem Kindermaximum.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Antwortet zunächst widersprüchlich mit Ja zur Frage nach Selbstbehalt vor Erreichen der Franchise; bestätigt zuerst falsch, das Maximum sei gleich für Kinder."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:48:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Prämie bezahle ich jeden Monat. Ist das schon der Selbstbehalt?",
+   "stt": "äh meine premiere bezahle ich jeden monat ist das schon der selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": "Kundschaft im Laden",
+   "t": "2026-12-04T19:48:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht der Selbstbehalt. Die Prämie ist der monatliche Beitrag für die Versicherung, den du bezahlst – egal ob du medizinische Leistungen brauchst oder nicht. Den Selbstbehalt zahlst du erst, wenn du tatsächlich Kosten für medizinische Leistungen hast: Zuerst deine Franchise, dann 10 Prozent der Kosten darüber bis maximal CHF 700 pro Jahr. Möchten Sie wissen, wie die Franchise und der Selbstbehalt konkret berechnet werden?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.22,
+   "t": "2026-12-04T19:48:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, diese zehn Prozent, auch wenn ich noch nicht die Franchise fertig habe?",
+   "stt": "ja äh diese zehn prozent auch wenn ich noch nicht die frankreich fertig habe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau so ist es. Solange du deine Franchise im laufenden Jahr noch nicht erreicht hast, zahlst du bei jeder Rechnung zusätzlich 10 Prozent Selbstbehalt auf den Betrag, der über der Franchise liegt. Erst wenn deine Franchise erreicht ist, gilt der Selbstbehalt nur noch auf die Kosten darüber. Du zahlst also zuerst die Franchise selbst, dann erst den 10 Prozent-Selbstbehalt. Möchten Sie ein Beispiel mit Ihrer gewählten Franchise berechnen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.28,
+   "t": "2026-12-04T19:48:14+00:00",
+   "heard_text": "Ja, genau so ist es. Solange du deine Franchise im",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ja oder nein? Zusätzlich oder erst nachher? Ich verstehe nicht.",
+   "stt": "äh ja oder nein zusätzlich oder erst nachher ich verstehe nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:23+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise gilt zuerst. Du bezahlst sie komplett selbst, bevor die Versicherung etwas übernimmt. Erst wenn du die Franchise im laufenden Jahr erreicht hast, zahlst du zusätzlich 10 Prozent Selbstbehalt auf die Kosten darüber. Beispiel: Bei einer Rechnung von CHF 1'000 und einer Franchise von CHF 300 zahlst du CHF 300 Franchise. Von den restlichen CHF 700 zahlst du CHF 70 Selbstbehalt, die Versicherung übernimmt den Rest.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.28,
+   "t": "2026-12-04T19:48:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Möchten Sie ein konkretes Beispiel mit Ihrer Franchise durchrechnen oder haben Sie noch eine andere Frage zu Franchise und Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.83,
+   "t": "2026-12-04T19:48:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja pardon, Kundin. Ähm, das Maximum siebenhundert gilt auch für mein Sohn?",
+   "stt": "ja pardon kundin äh das maximum 700 gilt auch für mein sohn",
+   "pause_before_s": 0.0,
+   "noise": "Kasse piept",
+   "t": "2026-12-04T19:48:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das gilt für Erwachsene und Kinder gleich. Der maximale Selbstbehalt pro Jahr beträgt CHF 700 für Erwachsene und CHF 350 für Kinder. Sobald dieser Betrag erreicht ist, übernimmt die Grundversicherung die gedeckten Kosten für den Rest des Jahres vollständig, unabhängig davon, wie hoch deine Franchise ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.57,
+   "t": "2026-12-04T19:48:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah also dreihundertfünfzig für ihn, nicht siebenhundert? Er ist sieben.",
+   "stt": "ah also 350 für ihn nicht 700 er ist sieben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau, für Kinder bis 18 Jahre beträgt der maximale Selbstbehalt pro Jahr CHF 350. Für Erwachsene sind es CHF 700. Sobald dieser Betrag bei Ihrem Sohn erreicht ist, bezahlt die Versicherung die medizinischen Leistungen für den Rest des Jahres ohne weitere Kostenbeteiligung von ihm.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.11,
+   "t": "2026-12-04T19:48:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh danke. Ich muss wieder arbeiten, au revoir.",
+   "stt": "gut äh danke ich muss wieder arbeiten au revoir",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen! Wenn Sie später noch Fragen zu Prämien, Franchisen oder Ihrer Abrechnung haben, sind Sie bei der CSS jederzeit willkommen. Einen schönen Tag noch!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.31,
+   "t": "2026-12-04T19:49:01+00:00"
+  }
+ ]
+}

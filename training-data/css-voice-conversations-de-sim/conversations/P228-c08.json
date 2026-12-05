@@ -1,0 +1,83 @@
+{
+ "conv_id": "P228-c08",
+ "persona_id": "P228",
+ "scenario": "Stille bei Frage zur Zahlungsfrist",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:23:02+00:00",
+ "ended": "2026-12-04T20:23:30+00:00",
+ "labels": {
+  "szenario": "Baran fragt nach der Frist für eine Prämienrechnung und wird kurz abgelenkt.",
+  "edge_cases": [
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Nennt eine pauschale 30-Tage-Frist ohne sichere Grundlage und verwechselt nach der Pause die Prämienrechnung mit einer Leistungsabrechnung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:23:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wie lange habe ich Zeit, eine Prämienrechnung zu bezahlen?",
+   "stt": "ähm wie lange habe ich zeit eine prämienrechnung zu bezahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Zahlungsfristen für Prämien finden Sie in Ihrer Versicherungspolice oder in den Allgemeinen Versicherungsbedingungen Ihrer CSS. Üblich sind 30 Tage ab Rechnungsdatum, aber das kann je nach Tarif abweichen. Prüfen Sie bitte Ihre Police oder kontaktieren Sie den Kundendienst der CSS, um die genauen Fristen für Ihr Modell zu erfahren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.5,
+   "t": "2026-12-04T20:23:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Möchten Sie noch etwas zur Franchise, zu den Prämien oder zu einer Leistungsabrechnung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.72,
+   "t": "2026-12-04T20:23:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja sorry, äh meine Schwester hat mich was gefragt. Ich schaue auf der Rechnung, danke.",
+   "stt": "ja sorry äh meine schwester hat mich was gefragt ich schaue auf der rechnung danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, gerne. Schauen Sie auf den Betrag, der unter „Ihre Kostenbeteiligung“ oder „Ihr Anteil“ steht. Das ist die Summe aus Franchise, 10 Prozent Selbstbehalt und Spitalbeitrag. Der Rest wird von der CSS übernommen. Wenn Sie die Franchise oder den Selbstbehalt im laufenden Jahr bereits erreicht haben, wird der Rest der Franchise zuerst abgezogen, dann kommt der 10 Prozent Selbstbehalt auf den Rest. Haben Sie eine konkrete Rechnung vor sich, bei der Sie unsicher sind, was wie berechnet wird?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.32,
+   "t": "2026-12-04T20:23:25+00:00"
+  }
+ ]
+}

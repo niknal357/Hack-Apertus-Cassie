@@ -1,0 +1,163 @@
+{
+ "conv_id": "P236-c06",
+ "persona_id": "P236",
+ "scenario": "Spitalaufenthalt und Tagesbeitrag",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:25:58+00:00",
+ "ended": "2026-12-04T20:29:46+00:00",
+ "labels": {
+  "szenario": "Jon Duri fragt nach Spitalbeitrag und Schätzung bei drei Nächten.",
+  "edge_cases": [
+   "absurd",
+   "inline_pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Cassie setzt drei Nächte mit drei Tagen gleich und verwechselt später seine Frage nach vier Tagen mit vier Nächten; der Betrag bleibt deshalb unsicher."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:25:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, ich muss ins Spital. Was ist dieser Beitrag pro Tag?",
+   "stt": "grüezi äh ich muss ins spital was ist dieser beitrag pro tag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Der Spitalbeitrag ist ein Betrag von CHF 15 pro Tag, den du bei einem stationären Spitalaufenthalt zusätzlich zur Franchise und zum Selbstbehalt bezahlst. Er wird pro Tag des Aufenthalts erhoben und hat keine Obergrenze pro Jahr. Kinder bis 18 Jahre, junge Erwachsene bis 25 Jahre in Ausbildung und Frauen für Leistungen bei Mutterschaft zahlen ihn nicht. Er wird nicht an deine Franchise oder den Selbstbehalts-Höchstbetrag angerechnet. Für Details zu deiner konkreten Situation wende dich bitte an deine CSS-Police oder die Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.59,
+   "t": "2026-12-04T20:26:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, äh [Pause 3 s] fünfzehn pro Tag. Auch für den Tag wo ich heimgehe?",
+   "stt": "aha äh fünfzehn pro tag auch für den tag wo ich heimgehe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, der Spitalbeitrag von CHF 15 pro Tag gilt für jeden vollen Tag des stationären Aufenthalts – also auch für den Tag, an dem du entlassen wirst. Er wird pro Kalendertag berechnet, an dem du im Spital hospitalisiert bist. Sobald du entlassen bist und nicht mehr stationär behandelt wirst, endet die Berechnung für diesen Aufenthalt. Für deine persönliche Abrechnung und den genauen Betrag schau bitte auf deiner Leistungsabrechnung nach oder kontaktiere die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.68,
+   "t": "2026-12-04T20:26:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Nachbar sagt, das Spital verlangt auch Geld für die Bettdecke. Ist das eine Kuhmiete?",
+   "stt": "äh mein nachbar sagt das spital verlangt auch geld für die bettdecke ist das eine kuhmiete",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist kein offizieller Spitalbeitrag. Der gesetzliche Spitalbeitrag von CHF 15 pro Tag ist klar geregelt und betrifft nur die medizinische Behandlung. Kosten für Bettwäsche, Handtücher oder ähnliches gehören zur allgemeinen Infrastruktur und sind in der Grundversicherung nicht separat als „Kuhmiete\" vorgesehen. Falls dir solche Kosten in Rechnung gestellt werden, handelt es sich nicht um die Kostenbeteiligung der Krankenversicherung. Prüfe die Rechnung genau oder frage das Spital direkt nach, um sicherzugehen. Ich bin kein Ersatz für eine offizielle Abrechnungsprüfung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.01,
+   "t": "2026-12-04T20:27:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, also die fünfzehn sind zusätzlich, auch wenn meine Franchise schon voll ist?",
+   "stt": "hm also die fünfzehn sind zusätzlich auch wenn meine franchise schon voll ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Der Spitalbeitrag von CHF 15 pro Tag wird zusätzlich zur Franchise und zum Selbstbehalt fällig. Er hängt nicht davon ab, ob deine Franchise bereits erreicht ist oder nicht. Sobald du stationär im Spital bist, zahlst du diesen Beitrag pro Tag, bis du entlassen wirst. Er wird nicht an deine Franchise angerechnet und hat keine Obergrenze pro Jahr. Kinder bis 18 Jahre, junge Erwachsene in Ausbildung bis 25 Jahre und Mütter für Mutterschaftsleistungen sind davon befreit. Für deine persönliche Abrechnung schau bitte auf deiner Leistungsabrechnung nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.8,
+   "t": "2026-12-04T20:27:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und wenn ich nur ambulant im Spital bin, also am Abend wieder heim?",
+   "stt": "äh und wenn ich nur ambulant im spital bin also am abend wieder heim",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du nur ambulant im Spital bist und am gleichen Tag wieder nach Hause gehst, fällt der Spitalbeitrag von CHF 15 pro Tag in der Regel nicht an. Dieser Beitrag wird nur für stationäre Aufenthalte erhoben, also wenn du über Nacht im Spital bleibst. Für einen ambulanten Termin ohne Übernachtung zahlst du diesen zusätzlichen Beitrag nicht. Deine Franchise und der Selbstbehalt werden wie gewohnt berechnet, sobald du medizinische Leistungen beziehst. Für Details zu deiner konkreten Situation empfehle ich dir, deine Leistungsabrechnung zu prüfen oder die CSS-Kundenberatung zu kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.72,
+   "t": "2026-12-04T20:28:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich bin aber stationär. Wenn ich drei Nächte bleibe, wie rechne ich das ungefähr?",
+   "stt": "gut äh ich bin aber stationär wenn ich drei nächte bleibe wie rechne ich das ungefähr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:28:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du drei Nächte stationär im Spital bist, zahlst du den Spitalbeitrag von CHF 15 pro Tag. Das ergibt CHF 15 × 3 Tage = CHF 45. Dieser Betrag wird zusätzlich zu deiner Franchise und deinem Selbstbehalt fällig. Er wird nicht an deine Franchise angerechnet und hat keine Jahresobergrenze. Kinder bis 18 Jahre, junge Erwachsene in Ausbildung bis 25 Jahre und Mütter für Mutterschaftsleistungen sind davon befreit. Für die genaue Berechnung deiner gesamten Kostenbeteiligung (Franchise plus Selbstbehalt plus Spitalbeitrag) brauche ich den Rechnungsbetrag und deine gewählte Franchise. Hast du diese Zahlen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.06,
+   "t": "2026-12-04T20:28:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich habe die Rechnung noch nicht. Und drei Nächte sind doch vielleicht vier Tage?",
+   "stt": "äh ich habe die rechnung noch nicht und drei nächte sind doch vielleicht vier tage",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:29:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du vier Nächte stationär im Spital bleibst, beträgt der Spitalbeitrag CHF 15 pro Tag. Das ergibt CHF 15 × 4 Tage = CHF 60. Dieser Betrag ist zusätzlich zu deiner Franchise und deinem Selbstbehalt zu zahlen. Er wird nicht an deine Franchise angerechnet und hat keine Obergrenze pro Jahr. Kinder bis 18 Jahre, junge Erwachsene bis 25 Jahre in Ausbildung und Frauen für Mutterschaftsleistungen zahlen ihn nicht. Für die genaue Berechnung deiner gesamten Kostenbeteiligung benötige ich den Rechnungsbetrag und deine gewählte Franchise. Hast du diese Zahlen oder willst du wissen, wo du die offiziellen Informationen findest?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.58,
+   "t": "2026-12-04T20:29:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, drei Nächte, nicht vier. Ich weiss die Tage noch nicht. Ich frage das Spital. Grazcha.",
+   "stt": "nein äh drei nächte nicht vier ich weiss die tage noch nicht ich frage das spital grascha",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:29:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Du hast die genaue Aufenthaltsdauer noch nicht geklärt. Sobald du vom Spital weisst, wie viele Nächte du bleiben musst, kannst du den Spitalbeitrag einfach berechnen: CHF 15 pro Tag. Er wird zusätzlich zu deiner Franchise und deinem Selbstbehalt fällig und ist unabhängig davon, ob deine Franchise bereits erreicht ist. Kinder bis 18 Jahre, junge Erwachsene bis 25 Jahre in Ausbildung und Mütter für Mutterschaftsleistungen zahlen ihn nicht. Hast du noch andere Fragen zur Kostenbeteiligung oder soll ich dir sagen, wo du die offiziellen Werte nachschauen kannst?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.73,
+   "t": "2026-12-04T20:29:24+00:00"
+  }
+ ]
+}

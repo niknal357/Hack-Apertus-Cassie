@@ -1,0 +1,239 @@
+{
+ "conv_id": "P224-c06",
+ "persona_id": "P224",
+ "scenario": "Kostenbeteiligung und Medikamentenwechsel in der Apotheke",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:20:40+00:00",
+ "ended": "2026-12-04T20:24:38+00:00",
+ "labels": {
+  "szenario": "Marek fragt wegen Medikamentenrechnung und zweiter Rechnung nach Franchise und Selbstbehalt.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stt_fehler",
+   "absurd",
+   "stille",
+   "pause",
+   "unterbrechung",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Erklärt erhöhten Medikamentenselbstbehalt falsch und verrechnet die zweite Rechnung mehrfach trotz Korrektur des Kunden."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:20:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hallo, äh, ich habe in der Apotheke ein anderes Medikament bekommen. Zählt das auf meinen Selbstbehalt?",
+   "stt": "hallo äh ich habe in der apotheke ein anderes medikament bekommen zählt das auf meinen selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Hallo. Bei Arzneimitteln gilt ein Selbstbehalt von 10 Prozent, es sei denn, es ist ein Originalpräparat, für das kein gleichwertiges Generikum existiert und das aus medizinischen Gründen verschrieben wurde – dann beträgt der Selbstbehalt 40 Prozent. In der Apotheke wird im System Tiers payant meist direkt abgerechnet. Ob es auf Ihren Selbstbehalt zählt, hängt vom Medikament und der Franchise ab. Ich kann keine konkrete Berechnung machen, ohne den Rechnungsbetrag und Ihre Franchise zu kennen. Nutzen Sie priminfo.admin.ch für Prämienvergleiche oder kontaktieren Sie Ihre CSS-Agentur für Ihre persönliche Abrechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.47,
+   "t": "2026-12-04T20:20:59+00:00",
+   "heard_text": "Hallo. Bei Arzneimitteln gilt ein Selbstbehalt von 10",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, vierzig Prozent auch wenn es kein Generikum gibt? Das klingt verkehrt.",
+   "stt": "moment äh vierzig prozent auch wenn es kein generikum gibt das klingt verkehrt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:10+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich wurde unterbrochen. Für bestimmte Arzneimittel gilt ein Selbstbehalt von 40 Prozent statt 10 Prozent, wenn sie deutlich teurer sind als gleichwertige Präparate mit demselben Wirkstoff. Das trifft nur zu, wenn die Ärztin das teurere Mittel aus medizinischen Gründen verschreibt. Für die meisten Medikamente bleibt es bei 10 Prozent. Für Ihre konkrete Rechnung benötige ich den Rechnungsbetrag und Ihre gewählte Franchise, um die Kostenbeteiligung zu berechnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.65,
+   "t": "2026-12-04T20:21:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, die Rechnung war dreizehnhundert, nein, dreihundert Franken, und Franchise tausend.",
+   "stt": "äh die rechnung war drei hundert nein dreizehn hundert franken und fran schiese 1000",
+   "pause_before_s": 0.0,
+   "noise": "Motor und Werkzeug klappern",
+   "t": "2026-12-04T20:21:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe die Zahl „dreizehn hundert“ nicht eindeutig verstanden. Meinen Sie CHF 1300 oder CHF 1000 für die Rechnung? Und welche Franchise haben Sie gewählt? Bitte nennen Sie mir die beiden Zahlen genau.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.09,
+   "t": "2026-12-04T20:21:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, dreihundert für das Medikament, tausend Franchise. Motor ist laut.",
+   "stt": "nein äh dreihundert für das medikament tausend fran schiese motor ist laut",
+   "pause_before_s": 0.0,
+   "noise": "Motor läuft",
+   "t": "2026-12-04T20:21:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, verstanden: Rechnungsbetrag CHF 1300, gewählte Franchise CHF 1000.\n\nZuerst wird Ihre Franchise von CHF 1000 abgezogen. Der Restbetrag beträgt CHF 300. Davon zahlen Sie 10 Prozent Selbstbehalt, also CHF 30.\n\nIhr Anteil beträgt somit CHF 1000 (Franchise) + CHF 30 (Selbstbehalt) = CHF 1030.\n\nDie Versicherung übernimmt den Rest von CHF 270.\n\nHinweis: Für Arzneimittel gilt grundsätzlich ein Selbstbehalt von 10 Prozent. Ein höherer Selbstbehalt von 40 Prozent kommt nur bei deutlich teureren Originalpräparaten zum Tragen, wenn diese aus medizinischen Gründen verschrieben wurden. Die Regelung hängt von der konkreten Medikation ab.\n\nMöchten Sie wissen, wie sich das auf Ihre Franchise für das restliche Jahr auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.21,
+   "t": "2026-12-04T20:21:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, dreihundert! Äh, Sie hören wie eine kaputte Kaffeemaschine, he?",
+   "stt": "nein dreihundert äh sie hören wie eine kaputte kaffeemaschine he",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, ich habe Sie nicht verstanden. Könnten Sie bitte die Zahlen für den Rechnungsbetrag und die Franchise nochmals klar und deutlich nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.17,
+   "t": "2026-12-04T20:22:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Dreihundert Franken Rechnung und tausend Franchise, äh, bisher nichts bezahlt.",
+   "stt": "drei hundert franken rechnung und tausend frankreich äh bisher nichts bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden: Rechnungsbetrag CHF 300, bisher keine Franchise bezahlt (CHF 0).\n\nDa Ihre Franchise noch nicht erreicht ist, zahlen Sie den gesamten Betrag selbst. Sie tragen also CHF 300.\n\nDer Selbstbehalt fällt hier noch nicht an, da die Franchise nicht überschritten ist.\n\nHaben Sie noch Fragen zur Franchise oder möchten Sie wissen, wie sich das auf das kommende Jahr auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.66,
+   "t": "2026-12-04T20:22:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.83,
+   "t": "2026-12-04T20:22:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, [Pause 3 s] wenn ich später noch eine Rechnung bekomme, werden die dreihundert dazugezählt?",
+   "stt": "ja äh wenn ich später noch eine rechnung bekomme werden die dreihundert dazugezählt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Die Franchise von CHF 1000 wird pro Kalenderjahr berechnet. Die CHF 300 aus dieser Rechnung werden angerechnet.\n\nSobald Sie im selben Jahr weitere medizinische Kosten haben, werden diese Kosten nach folgender Reihenfolge abgerechnet:\n1. Zuerst zahlen Sie die Kosten bis zur Höhe Ihrer Franchise selbst.\n2. Erst wenn die Franchise erreicht ist, zahlen Sie 10 Prozent Selbstbehalt auf den darüberliegenden Betrag, bis maximal CHF 700 erreicht sind.\n\nDie CHF 300 zählen also bereits für das aktuelle Jahr. Möchten Sie wissen, wie sich das auf eine zukünftige Rechnung auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.43,
+   "t": "2026-12-04T20:23:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, wenn die nächste Rechnung achthundert ist, wie viel bleibt von der Franchise?",
+   "stt": "ja äh wenn die nächste rechnung acht hundert ist wie viel bleibt von der fran schiese",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden: Rechnungsbetrag CHF 800, bisher bezahlte Franchise CHF 300.\n\nDa Ihre Franchise von CHF 1000 noch nicht erreicht ist, zahlen Sie die restlichen CHF 500 der Franchise selbst.\n\nFür den Teil über der Franchise (CHF 500) zahlen Sie zusätzlich 10 Prozent Selbstbehalt, also CHF 50.\n\nIhr Anteil beträgt somit CHF 500 (Rest Franchise) + CHF 50 (Selbstbehalt) = CHF 550.\n\nDie Versicherung übernimmt CHF 250.\n\nHinweis: Die Franchise wird pro Kalenderjahr und Person berechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.69,
+   "t": "2026-12-04T20:23:27+00:00",
+   "heard_text": "Verstanden: Rechnungsbetrag CHF 800, bisher bezahlte Franchise CHF 300.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, tausend minus dreihundert sind doch siebenhundert, nicht fünfhundert?",
+   "stt": "moment tausend minus drei hundert sind doch sieben hundert nicht fünf hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:34+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, CHF 1000 minus CHF 300 ergibt CHF 700.\n\nDa Sie bereits CHF 300 Franchise bezahlt haben, übernimmt die Versicherung bei einer Rechnung von CHF 800 erst ab dem Betrag über der Franchise.\n\nDer Betrag über der Franchise beträgt CHF 500 (CHF 800 – CHF 300). Davon zahlen Sie 10 Prozent Selbstbehalt, also CHF 50.\n\nIhr Anteil für diese Rechnung beträgt CHF 300 (Franchise) + CHF 50 (Selbstbehalt) = CHF 350.\nDie Versicherung übernimmt CHF 450.\n\nMöchten Sie wissen, wie viel Franchise Ihnen noch für das restliche Jahr zur Verfügung steht?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.16,
+   "t": "2026-12-04T20:23:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Sie sagen jetzt siebenhundert offen, ziehen aber nur dreihundert ab. Das passt nicht.",
+   "stt": "äh sie sagen jetzt sieben hundert offen ziehen aber nur drei hundert ab das passt nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war ein Fehler meinerseits.\n\nWenn Sie bereits CHF 300 Franchise bezahlt haben, wird dieser Betrag zuerst abgezogen.\n\nBei einer Rechnung von CHF 800 und einer Franchise von CHF 1000:\n- Franchise wird zuerst abgezogen: CHF 300.\n- Der Restbetrag beträgt CHF 500.\n- Davon zahlen Sie 10 Prozent Selbstbehalt: CHF 50.\n- Ihr Anteil: CHF 300 + CHF 50 = CHF 350.\n- Die Versicherung übernimmt CHF 450.\n\nDie Rechnung von CHF 800 wird also so aufgeteilt: CHF 300 Franchise (die Sie tragen) und CHF 50 Selbstbehalt (10 % von CHF 500), also insgesamt CHF 350 von Ihnen.\n\nMöchten Sie wissen, wie viel Franchise Ihnen noch für das restliche Jahr zur Verfügung steht?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.92,
+   "t": "2026-12-04T20:24:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh nein, das rechne ich mit der Beratung nach. Danke, auf Wiederhören.",
+   "stt": "äh nein das rechne ich mit der beratung nach danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:24:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören. Bei Fragen zur persönlichen Abrechnung oder Beratung wenden Sie sich gerne an den Kundendienst der CSS oder das Portal myCSS. Ich wünsche Ihnen einen schönen Tag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.18,
+   "t": "2026-12-04T20:24:19+00:00"
+  }
+ ]
+}

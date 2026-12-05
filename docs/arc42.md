@@ -83,7 +83,7 @@ sequenceDiagram
   A->>P: the same message
   P->>P: speech-to-text, number words to digits, personal numbers removed
   P-->>A: transcript
-  A-->>E: transcript (caption)
+  A-->>E: transcript (not shown: captions are Cassie's words only)
   E->>A: commit (the caller stays silent)
   A->>P: commit
   P->>M: read the question (intent, slots)

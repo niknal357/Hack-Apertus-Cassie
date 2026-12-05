@@ -1,0 +1,155 @@
+{
+ "conv_id": "P256-c08",
+ "persona_id": "P256",
+ "scenario": "Tiago fragt nach Telmed bei befristeter Arbeit und Lärm in der Küche",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:49:38+00:00",
+ "ended": "2026-12-04T20:50:31+00:00",
+ "labels": {
+  "szenario": "Tiago fragt wiederholt nach der Telefonpflicht im Telmed-Modell.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "unterbrechung",
+   "pause",
+   "stille",
+   "laerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Ignoriert wiederholt das Telmed-Modell und verneint die spezifische Telefonpflicht; nennt unbelegt einen Selbstbehalt von 400 Franken."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:49:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Telmed, ich muss immer zuerst telefonieren, bevor ich zum Arzt gehe?",
+   "stt": "äh tell met ich muss immer zuerst telefonieren bevor ich zum arzt gehe",
+   "pause_before_s": 0.0,
+   "noise": "Geschirr und Küchenabzug",
+   "t": "2026-12-04T20:49:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe Sie. Das ist nicht korrekt. Für die Grundversicherung müssen Sie nicht erst telefonieren, bevor Sie einen Arzt oder eine Ärztin aufsuchen. Sie können direkt einen Termin vereinbaren. Das Telefonieren ist nur nötig, wenn Sie eine Kostengutsprache benötigen, zum Beispiel für eine teure Behandlung, ein Spitalaufenthalt oder eine bestimmte Therapie. Für eine normale Konsultation, eine Kontrolle oder eine Behandlung reicht ein direkter Arzttermin.\n\nHaben Sie eine konkrete Situation, bei der Sie sich unsicher sind, ob Sie vorgängig anrufen müssen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.87,
+   "t": "2026-12-04T20:49:45+00:00",
+   "heard_text": "Ich verstehe Sie. Das ist nicht korrekt. Für die Grundversicherung müssen Sie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, Telmed Modell! Äh, meine Police sagt zuerst Hotline.",
+   "stt": "nein tell met modell äh meine polizei sagt zuerst hotlein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:49+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Ihre Police kann spezielle Regeln haben. Zum Beispiel im Modell Multimed der CSS gilt ein begrenzter Selbstbehalt von CHF 400 für Erwachsene. Welche Werte für Sie gelten, steht in Ihrer Police oder erfahren Sie bei Ihrer Versicherung. Für allgemeine Fragen zur Kostenbeteiligung stehe ich gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.21,
+   "t": "2026-12-04T20:49:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Vierhundert? Äh, ich frage nicht Selbstbehalt. Muss ich Hotline anrufen?",
+   "stt": "vier hundert äh ich frage nicht selbst behalten muss ich hotlein anrufen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist nicht korrekt. Für die Grundversicherung müssen Sie nicht vor jedem Arztbesuch anrufen. Wenn Sie wissen möchten, wie viel Sie selbst bezahlen müssen, können Sie mich fragen oder Ihre Police prüfen. Für eine konkrete Rechnung hilft mein Tool oder eine Beratung Ihrer CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.8,
+   "t": "2026-12-04T20:49:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, no meu contrato está escrito! [Pause 3 s] Es steht Telefon zuerst.",
+   "stt": "äh no mein kontrakt da ist krieg es steht telefon zuerst",
+   "pause_before_s": 3.0,
+   "noise": "Pfanne fällt",
+   "t": "2026-12-04T20:50:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist falsch. Es gibt keine allgemeine Regel, dass Sie vor jedem Arztbesuch bei Ihrer Krankenversicherung anrufen müssen. Wenn Sie sich unsicher sind, wie viel Sie selbst bezahlen müssen, helfe ich Ihnen gerne mit allgemeinen Informationen oder bei der Berechnung einer konkreten Rechnung. Für Details zu Ihrem Vertrag wenden Sie sich bitte direkt an Ihre CSS-Agentur oder schauen Sie in Ihre Police.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.56,
+   "t": "2026-12-04T20:50:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt oder zur Prämie? Ich warte auf Ihre nächste Anfrage.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.75,
+   "t": "2026-12-04T20:50:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, Kollegin sagt Telmed gibt Rabatt, aber nur wenn ich zuerst dort anrufe.",
+   "stt": "ja äh kollegin sagt tell met gibt rabatt aber nur wenn ich zuerst dort anrufe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist nicht korrekt. Einen Rabatt für eine höhere Franchise erhalten Sie automatisch, wenn Sie diese wählen. Der Rabatt hängt von Ihrer gewählten Franchise und Ihrer Versicherung ab und wird auf der Prämie gewährt. Sie müssen dafür nicht vorher anrufen. Um den genauen Prämienunterschied für Ihre Situation zu sehen, nutzen Sie den offiziellen Prämienrechner priminfo.admin.ch oder lassen Sie sich von Ihrer CSS-Agentur beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.85,
+   "t": "2026-12-04T20:50:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Boah, äh, ich suche Telefonnummer auf Police. Danke, tschüss.",
+   "stt": "boah äh ich suche telefon nummer auf polizei danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:50:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann Ihnen keine Telefonnummern oder persönlichen Kontaktinformationen geben. Die offizielle Telefonnummer der CSS finden Sie auf der Website css.ch unter «Kontakt». Für eine persönliche Beratung wenden Sie sich bitte direkt an eine CSS-Agentur in Ihrer Nähe oder nutzen Sie das Kundenportal myCSS. Ich bin hier, wenn Sie Fragen zur Kostenbeteiligung haben. Tschüss!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.42,
+   "t": "2026-12-04T20:50:25+00:00"
+  }
+ ]
+}

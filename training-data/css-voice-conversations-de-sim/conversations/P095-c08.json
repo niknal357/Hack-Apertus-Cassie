@@ -1,0 +1,173 @@
+{
+ "conv_id": "P095-c08",
+ "persona_id": "P095",
+ "scenario": "Die WG diskutiert Prämienverbilligung während der Ausbildung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:19:47+00:00",
+ "ended": "2026-12-04T19:21:06+00:00",
+ "labels": {
+  "szenario": "Samira fragt nach Prämienverbilligung in Luzern und verwechselt sie zunächst mit der Franchise.",
+  "edge_cases": [
+   "stille",
+   "unterbrechung",
+   "pause",
+   "stt_wortfehler",
+   "nebengeraeusche"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Falsche und widersprüchliche Aussage, dass eine tiefere Franchise eine tiefere Prämie ergibt; nennt pauschal Sozialamt und Unterlagen statt die zuständige kantonale Stelle verlässlich zu klären."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:19:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Mitbewohnerin sagt Prämienverbilligung. Ist das das Gleiche wie eine tiefere Franchise?",
+   "stt": "ähm meine mitbewohnerin sagt prämien verbilligung ist das das gleiche wie eine tiefere frankreich",
+   "pause_before_s": 4.0,
+   "noise": "Küche, laufender Wasserhahn",
+   "t": "2026-12-04T19:19:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht dasselbe. Die Prämienverbilligung ist eine finanzielle Unterstützung des Bundes und der Kantone für Personen mit tiefem Einkommen. Sie reduziert deine monatliche Prämie direkt. Eine tiefere Franchise ist eine Wahl in der Krankenversicherung: Du trägst mehr Kosten selbst (Franchise plus Selbstbehalt), dafür ist deine Prämie niedriger. Prämienverbilligung und Franchise sind zwei unabhängige Dinge. Für konkrete Zahlen zur Verbilligung wenden Sie sich an Ihren Kanton oder prüfen Sie auf der Website des Bundesamts für Gesundheit.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.78,
+   "t": "2026-12-04T19:20:00+00:00",
+   "heard_text": "Nein, das ist nicht dasselbe. Die Prämienverbilligung ist eine finanzielle Unterstützung des Bundes und der Kantone für Personen mit tiefem Einkommen. Sie reduziert deine monatliche Prämie direkt. Eine tiefere Franchise ist eine Wahl in der Krankenversicherung: Du trägst mehr Kosten",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, tiefere Franchise und niedrigere Prämie? Ist es nicht umgekehrt?",
+   "stt": "ähm tiefere fran schiese und niedrigere premiere ist es nicht umgekehrt",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:06+00:00",
+   "interrupted_cassie_after_words": 40
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Je tiefer die Franchise, desto niedriger die Prämie. Je höher die Franchise, desto niedriger die Prämie, aber desto mehr zahlst du selbst, wenn du medizinische Leistungen brauchst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.62,
+   "t": "2026-12-04T19:20:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, beides niedriger? [Pause 3 s] Ich wollte eigentlich wissen, wo ich die Verbilligung beantrage.",
+   "stt": "äh beides niedriger ich wollte eigentlich wissen wo ich die verbilligung beantrage",
+   "pause_before_s": 5.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämienverbilligung beantragst du beim Sozialamt deines Wohnkantons. Die Fristen und Unterlagen variieren je nach Kanton. Auf der Website deines Kantons findest du das genaue Verfahren und die Anmeldung. Ich habe keinen Zugriff auf deine persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.19,
+   "t": "2026-12-04T19:20:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich wohne in Luzern. Muss ich meine Eltern fragen, weil ich noch lerne?",
+   "stt": "ähm ich wohne in luzern muss ich meine eltern fragen weil ich noch lerne",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, in Luzern musst du das Gesuch beim Sozialamt des Kantons Luzern einreichen. Da du noch lernst, hängt es von deinem Einkommen und dem deiner Eltern ab, ob du Anspruch hast. Es ist sinnvoll, dich direkt beim Sozialamt Luzern oder auf deren Website zu informieren und das Formular dort auszufüllen. Ich habe keinen Zugriff auf deine persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.52,
+   "t": "2026-12-04T19:20:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Krankenversicherung, zur Franchise oder zur Prämienverbilligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.82,
+   "t": "2026-12-04T19:20:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm. Ich bin 23 und wohne nicht bei ihnen. Ist das trotzdem möglich?",
+   "stt": "ja ähm ich bin 23 und wohne nicht bei ihnen ist das trotzdem möglich",
+   "pause_before_s": 5.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das Alter spielt für die Prämienverbilligung keine Rolle. Anspruch hast du, wenn dein steuerbares Einkommen unter dem Schwellenwert deines Kantons liegt. Da du 23 bist und noch lernst, wird das Einkommen deiner Eltern oft berücksichtigt. Es lohnt sich, das Gesuch beim Sozialamt des Kantons Luzern einzureichen. Ich habe keinen Zugriff auf deine persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.73,
+   "t": "2026-12-04T19:20:41+00:00",
+   "heard_text": "Ja, das Alter spielt für die Prämienverbilligung keine Rolle. Anspruch hast du, wenn dein steuerbares Einkommen unter dem Schwellenwert deines",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich dafür eine Rechnung fotografieren oder Steuerunterlagen suchen?",
+   "stt": "ähm muss ich dafür eine rechnung fotografieren oder steuer unterlagen suchen",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:45+00:00",
+   "interrupted_cassie_after_words": 20
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Prämienverbilligung brauchst du keine Rechnungen oder Fotos von Rechnungen. Du musst dein steuerbares Einkommen nachweisen. Das geschieht in der Regel mit der Steuererklärung oder einem aktuellen Steuerausweis. Der Kanton Luzern verlangt oft die Steuerveranlagung des Vorjahres. Prüfe die genauen Anforderungen auf der Website des Sozialamts Luzern. Ich habe keinen Zugriff auf deine persönlichen Unterlagen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.48,
+   "t": "2026-12-04T19:20:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm okay, ich schaue erst die kantonale Seite an. Merci.",
+   "stt": "ähm okay ich schaue erst die kantonale seite an merci",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Das ist ein guter Schritt. Wenn Sie Fragen zu Franchise, Selbstbehalt oder wie die Kostenbeteiligung funktioniert, sind Sie hier richtig. Ich helfe gerne weiter. Alles Gute für Ihre Anfrage beim Sozialamt Luzern.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.03,
+   "t": "2026-12-04T19:20:59+00:00"
+  }
+ ]
+}

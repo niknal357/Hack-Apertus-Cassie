@@ -1,0 +1,201 @@
+{
+ "conv_id": "P040-c09",
+ "persona_id": "P040",
+ "scenario": "Lea fragt nach Transportkosten einer nicht dringlichen Behandlung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:23:40+00:00",
+ "ended": "2026-12-04T19:26:34+00:00",
+ "labels": {
+  "szenario": "Lea fragt nach der Deckung eines medizinisch notwendigen Transports zu einem geplanten Termin.",
+  "edge_cases": [
+   "pause",
+   "unterbrechung",
+   "stille",
+   "wiederholung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verneint wiederholt pauschal jeden nicht dringlichen Krankentransport und selbst einen teilweisen Anspruch; behauptet, Vorabklärung sei unmöglich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:23:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 3 s] zahlt die Grundversicherung ein Taxi zu einem geplanten Termin?",
+   "stt": "ähm zahlt die grundversicherung ein taxi zu einem geplanten termin",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung übernimmt keine Kosten für ein Taxi zu einem geplanten Arzttermin. Das gilt auch für andere Transporte wie Bus oder Zug. Prüfen Sie in Ihrer Police, ob eine Zusatzversicherung solche Kosten abdeckt. Für eine persönliche Prüfung Ihrer Police wenden Sie sich an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.61,
+   "t": "2026-12-04T19:23:54+00:00",
+   "heard_text": "Die Grundversicherung übernimmt keine Kosten für ein Taxi",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, auch wenn ich aus medizinischen Gründen nicht mit dem Bus fahren kann?",
+   "stt": "ähm auch wenn ich aus medizinischen gründen nicht mit dem bus fahren kann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:06+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Auch dann nicht. Die Grundversicherung deckt nur Leistungen von Ärztinnen, Spitälern, Hebammen und zugelassenen Apotheken ab. Ein Taxi ist kein Pflichtleistungsangebot. Für Ausnahmen wenden Sie sich direkt an Ihre CSS-Versicherung oder eine CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.62,
+   "t": "2026-12-04T19:24:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich dachte, medizinisch notwendige Transporte könnten teilweise gedeckt sein?",
+   "stt": "ähm ich dachte medizinisch notwendige transporte könnten teilweise gedeckt sein",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein häufiges Missverständnis. Für medizinisch notwendige Transporte gelten besondere Regeln nur für Notfälle. Ein geplanter Arzttermin wird nicht als medizinisch notwendiger Transport anerkannt. Die Grundversicherung übernimmt keine Taxikosten. Für eine individuelle Prüfung Ihrer Police wenden Sie sich bitte an Ihre CSS-Versicherung oder eine Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.93,
+   "t": "2026-12-04T19:24:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, ähm, nicht einmal ein Anteil bei medizinisch nötigem Krankentransport?",
+   "stt": "also ähm nicht einmal ein anteil bei medizinisch nötigem krankentransport",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Grundversicherung übernimmt keine Kosten für Krankentransporte, auch nicht teilweise. Das gilt unabhängig davon, ob der Transport medizinisch notwendig ist oder nicht. Nur Notfalltransporte werden von der Rettung übernommen. Für alles andere benötigen Sie eine Zusatzversicherung oder zahlen selbst. Fragen Sie bei Ihrer CSS nach den genauen Leistungen Ihrer Police.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.4,
+   "t": "2026-12-04T19:24:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Prämien oder Leistungen der Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.59,
+   "t": "2026-12-04T19:24:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, wo kann ich die genaue Regel nachlesen?",
+   "stt": "ja ähm wo kann ich die genaue regel nachlesen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Regelungen finden Sie im Krankenversicherungsgesetz (KVG) und in der Verordnung über die Krankenversicherung (KVV) des Bundes. Für einfache Erklärungen und aktuelle Franchisestufen hilft priminfo.admin.ch (der offizielle Prämienrechner des Bundesamts für Gesundheit) oder Ihre Versicherungspolice. Fragen Sie auch direkt bei Ihrer CSS-Agentur nach einem Merkblatt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.1,
+   "t": "2026-12-04T19:25:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gibt es eine bestimmte Verordnung für Transportkosten, nicht nur Prämien?",
+   "stt": "ähm gibt es eine bestimmte verordnung für transportkosten nicht nur prämien",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Kostenbeteiligung (Franchise, Selbstbehalt und Spitalbeitrag) ist in den Artikeln 93 bis 105 der Verordnung über die Krankenversicherung (KVV) geregelt. Für Transportkosten gibt es keine separate Verordnung, die einen Anspruch der Grundversicherung begründet. Die KVV listet explizit auf, welche Leistungen erstattet werden – Taxi- oder Krankentransporte gehören nicht dazu. Für Details lesen Sie die KVV auf der Website des Bundesamts für Gesundheit (bag.admin.ch) oder Ihre Police.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.44,
+   "t": "2026-12-04T19:25:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich prüfe das selbst und frage die CSS. Kann ich eine Leistungsabrechnung verlangen?",
+   "stt": "ähm ich prüfe das selbst und frage die css kann ich eine leistungsabrechnung verlangen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie können jederzeit eine Leistungsabrechnung von Ihrer CSS anfordern. Das ist Ihr Recht. Sie können Ihre Versicherung schriftlich oder über das Kundenportal myCSS darum bitten. Die Abrechnung zeigt Ihnen genau, wie Ihre Franchise und Ihr Selbstbehalt im laufenden Jahr bereits verwendet wurden und wie viel die CSS übernommen hat. Wenn Sie unsicher sind, wie Sie die Abrechnung lesen, helfen wir Ihnen gerne mit einer Erklärung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.46,
+   "t": "2026-12-04T19:25:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und wenn ich noch keine Rechnung für den Transport habe, prüft CSS vorher?",
+   "stt": "ähm und wenn ich noch keine rechnung für den transport habe prüft css vorher",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die CSS prüft Leistungen immer anhand der eingereichten Rechnung des Leistungserbringers. Ohne eine Rechnung kann keine Kostenbeteiligung berechnet oder geprüft werden. Die Versicherung kann nicht im Voraus sagen, ob ein Taxi später bezahlt wird, bevor der Beleg vorliegt. Wenn Sie eine geplante Behandlung haben und unsicher sind, ob ein Transport nötig ist oder übernommen wird, wenden Sie sich direkt an Ihre CSS-Versicherung oder eine Agentur. Diese können Ihre konkrete Situation anhand Ihrer Police und der geplanten Behandlung beurteilen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.43,
+   "t": "2026-12-04T19:26:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich lasse die Deckung direkt prüfen. Auf Wiederhören.",
+   "stt": "gut ähm ich lasse die deckung direkt prüfen auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:26:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören. Wenn Sie Fragen zu Franchise, Prämien oder anderen Leistungen haben, sind wir für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.68,
+   "t": "2026-12-04T19:26:15+00:00"
+  }
+ ]
+}

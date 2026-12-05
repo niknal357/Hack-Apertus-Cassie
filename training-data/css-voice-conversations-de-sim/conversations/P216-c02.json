@@ -1,0 +1,204 @@
+{
+ "conv_id": "P216-c02",
+ "persona_id": "P216",
+ "scenario": "Prämie in Raten",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:12:48+00:00",
+ "ended": "2026-12-04T20:21:23+00:00",
+ "labels": {
+  "szenario": "Verspätete Prämie und mögliche Stundung",
+  "edge_cases": [
+   "stille",
+   "unterbrechung",
+   "inline_pause",
+   "sprachwechsel",
+   "absurd",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema",
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Anfangs pauschale Aussage gegen Ratenzahlung, später differenziert; konkrete Portalwege und Übersetzungsdienst ungesichert."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:12:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Guten Tag, äh, kann ich die Prämie in Raten zahlen?",
+   "stt": "guten tag äh kann ich die premiere in raten zahlen",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T20:12:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Prämien der Grundversicherung sind monatlich im Voraus zu bezahlen. Eine Ratenzahlung ist in der Regel nicht vorgesehen. Prüfen Sie bitte Ihre Police oder kontaktieren Sie den Kundendienst der CSS direkt. Sie erreichen uns telefonisch oder über myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.87,
+   "t": "2026-12-04T20:12:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh, ich habe Rechnung schon spät. Gibt es Mahnung sofort?",
+   "stt": "ah äh ich habe rechnung schon spät gibt es mahnung sofort",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Mahnung erfolgt meist nach einer Zahlungserinnerung, wenn die Prämie trotz Fälligkeit nicht eingegangen ist. Ob und wann eine Mahnung kommt, hängt von den internen Prozessen der CSS ab; ich habe keinen Echtzeit-Zugriff darauf. Bitte zahlen Sie die Prämie so schnell wie möglich, um Mahngebühren zu vermeiden. Für eine verbindliche Auskunft kontaktieren Sie die CSS direkt via myCSS oder telefonisch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.26,
+   "t": "2026-12-04T20:13:19+00:00",
+   "heard_text": "Grüezi. Eine Mahnung erfolgt meist nach einer Zahlungserinnerung, wenn",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, posso pagar depois? Ich bekomme Lohn erst nächste Woche.",
+   "stt": "äh posto packer dabei ich bekomme lohn erst nächste woche",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:13:43+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine Mahnung erfolgt meist nach einer Zahlungserinnerung, wenn die Prämie nicht fristgerecht bezahlt wurde. Da Ihr Lohn erst nächste Woche kommt, zahlen Sie bitte die Prämie so bald wie möglich, um Mahngebühren zu vermeiden. Kontaktieren Sie den Kundendienst der CSS, um eine kurze Stundung zu vereinbaren, falls nötig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.34,
+   "t": "2026-12-04T20:13:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, Stundung. Ähm, wie sage ich das am Telefon?",
+   "stt": "ah stunde ähm wie sage ich das am telefon",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Am Telefon sagen Sie einfach: «Ich bitte um eine kurze Stundung der Prämie, da mein Lohn erst nächste Woche eingeht. Können wir die Zahlung bis zum [Datum einfügen] verschieben?» Oder: «Ich habe die Prämie noch nicht bezahlen können, da mein Lohn erst nächste Woche kommt. Können wir eine Ratenzahlung oder eine Stundung vereinbaren?» Die CSS prüft dann individuell, ob eine Lösung möglich ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.96,
+   "t": "2026-12-04T20:14:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Obrigado. Ähm, kann ich das auch über myCSS schreiben?",
+   "stt": "obrigado ähm kann ich das auch über mai ces es schreiben",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, Sie können den Kundendienst der CSS auch über das Kundenportal myCSS kontaktieren. Melden Sie sich dort an, gehen Sie in den Bereich «Meine Versicherung», wählen Sie «Prämien & Zahlungen» und nutzen Sie das Kontaktformular oder die Chatfunktion. Beschreiben Sie kurz Ihre Situation (Lohn erst nächste Woche, Bitte um Stundung). Alternativ erreichen Sie uns telefonisch unter der Nummer auf Ihrer Police oder auf der CSS-Website.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.84,
+   "t": "2026-12-04T20:14:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": "Telefon und Stimmen im Hintergrund",
+   "t": "2026-12-04T20:14:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da. Haben Sie noch eine Frage zur Prämienzahlung, Franchise oder zu den Möglichkeiten bei der CSS?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.02,
+   "t": "2026-12-04T20:14:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, bin da. [Pause 3 s] Ähm, Tochter hat mich gerufen. Gibt es eine Gebühr für Stundung?",
+   "stt": "ja bin da ähm tochter hat mich gerufen gibt es eine gebühr für stunde",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für eine Stundung der Prämienzahlung können Gebühren anfallen, die in den allgemeinen Geschäftsbedingungen der CSS geregelt sind. Diese variieren je nach Situation und Vereinbarung. Für eine genaue Auskunft kontaktieren Sie bitte direkt den Kundendienst der CSS. Sie erreichen uns telefonisch unter der Nummer auf Ihrer Police oder über das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.99,
+   "t": "2026-12-04T20:15:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, okay. Kann ich auch anrufen wenn ich schlecht Deutsch spreche?",
+   "stt": "äh okay kann ich auch anrufen wenn ich schlecht deutsch spreche",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, natürlich. Wenn Sie sich beim Sprechen unsicher fühlen, rufen Sie trotzdem an. Die Mitarbeiterinnen und Mitarbeiter der CSS verstehen viele Sprachen und sind geduldig. Sie können auch sagen: «Ich spreche nicht sehr gut Deutsch, können Sie bitte langsam sprechen?» oder «Ich brauche Hilfe in Englisch/Französisch/Italienisch». Die CSS bietet zudem Übersetzerdienste an. Die Telefonnummer finden Sie auf Ihrer Police oder auf der Website der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.54,
+   "t": "2026-12-04T20:15:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn ich dem Computer einen Kaffee gebe, wartet er dann mit der Mahnung? [lacht]",
+   "stt": "ähm wenn ich dem computer einen kaffee gebe wartet er dann mit der mahnung",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:16:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein nettes Bild, aber leider funktioniert das so nicht. Ich bin eine KI und habe keinen Zugriff auf Ihr Konto, um Mahnungen zu stoppen oder zu verschieben. Die Zahlungsfristen richten sich nach den gesetzlichen Vorgaben und den Bedingungen Ihrer Police. Für eine Stundung oder eine Lösung bei Zahlungsschwierigkeiten müssen Sie den Kundendienst der CSS direkt kontaktieren. Rufen Sie uns an oder schreiben Sie über myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.34,
+   "t": "2026-12-04T20:16:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm gut, ich frage nochmal beim Kundendienst, danke.",
+   "stt": "ähm gut ich frage nochmal beim kundendienst danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:18:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine gute Idee. Der Kundendienst der CSS kann Ihre persönliche Situation genau prüfen und Ihnen eine passende Lösung vorschlagen. Sie erreichen uns telefonisch unter der Nummer auf Ihrer Police oder über das Kundenportal myCSS. Ich wünsche Ihnen viel Erfolg beim Gespräch und hoffe, wir konnten Ihnen weiterhelfen. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.3,
+   "t": "2026-12-04T20:18:59+00:00"
+  }
+ ]
+}

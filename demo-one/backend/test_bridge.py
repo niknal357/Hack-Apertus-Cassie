@@ -24,7 +24,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import bridge  # noqa: E402
-from bridge import DialectVoice, HarnessEngine, map_card, short_source  # noqa: E402
+from main import web_link as main_web_link  # noqa: E402
+from bridge import DialectVoice, HarnessEngine, map_card, short_source, source_name, web_link  # noqa: E402
 from css_contract import (  # noqa: E402
     Cancel, Card, Handover, Playback, Say, Status, Trace, Transcript, TurnDone,
 )
@@ -692,8 +693,8 @@ def test_llm_endpoint_answers_first_and_infomaniak_gets_no_foreign_model():
 
 
 class _Reply:
-    def __init__(self, status: int, content: bytes = b"", data: dict | None = None):
-        self.status_code, self.content, self._data = status, content, data
+    def __init__(self, status: int, content: bytes = b"", data: dict | None = None, headers: dict | None = None):
+        self.status_code, self.content, self._data, self.headers = status, content, data, headers or {}
 
     def json(self):
         return self._data
@@ -920,16 +921,18 @@ def test_local_translator_uses_the_adapter_named_by_the_environment(tmp_path=Non
 class FakeCssTts:
     """The css-tts service: records what it was asked to say; `down` makes every request fail."""
 
-    def __init__(self):
+    def __init__(self, english: bool = True):
         self.bodies: list[dict] = []
         self.down = False
+        self.english = english  # False: a service from before the `lang` field
 
     def post(self, url, json=None):
         assert url == "http://tts.test/speak", url
         if self.down:
             raise ConnectionError("refused")
         self.bodies.append(json)
-        return _Reply(200, content=pcm_to_wav(b"\x01\x00" * 2400, 24000))
+        return _Reply(200, content=pcm_to_wav(b"\x01\x00" * 2400, 24000),
+                      headers={"content-language": json.get("lang", "de")} if self.english else {})
 
 
 def test_css_tts_voices_everything_itself_and_piper_steps_in(tmp_path=None):
@@ -1001,6 +1004,61 @@ def test_css_tts_voices_everything_itself_and_piper_steps_in(tmp_path=None):
             bridge.TTS = orig
 
 
+def test_english_is_spoken_by_css_tts_only_and_with_english_fillers():
+    en = "In total you pay 370 francs."
+
+    async def script(h, ev):
+        if isinstance(ev, Transcript) and ev.kind == "final":
+            h.emit(Trace(ev.turn_id, "read", {"route": "calculate", "lang": ev.lang}),
+                   Say(ev.turn_id, 0, en if ev.lang == "en" else DE1, lang=ev.lang, numbers=(), last=True),
+                   TurnDone(ev.turn_id, "calculate", {"completed": True}))
+
+    def kinds(m):
+        return {clip["id"][:3] == "en-" for clips in m["clips"].values() for clip in clips}
+
+    async def main():
+        service, piper = FakeCssTts(), FakeTTS()
+        # away_after=1: one failed request marks the service away here (the default waits for two in a row)
+        tts = bridge.CssTTS(url="http://tts.test", fallback=piper, client=service, retry_after_s=60, away_after=1)
+        eng, h, b, voice = make(script, tts=tts)
+        await eng.start()
+        for _ in range(300):
+            if "en" in voice._own_fillers:
+                break
+            await asyncio.sleep(0.01)
+        await asyncio.sleep(0.02)
+        assert b.of("fillers") and all(kinds(m) == {False} for m in b.of("fillers"))  # nobody spoke English yet
+        await eng.on_transcript(1, "How much do I pay?", "en", final=True)
+        await b.wait_for("done", turn=1)
+        assert kinds(b.of("fillers")[-1]) == {True}
+        assert b.of("say")[0]["text"] == en and b.of("say")[0]["audio"]
+        assert service.bodies[-1] == {"text": en, "lang": "en", "stream": False}  # no translator, no dialect spelling
+        await eng.on_transcript(2, "Und auf Deutsch?", "de", final=True)
+        await b.wait_for("done", turn=2)
+        for _ in range(100):  # the dialect's fillers are back
+            if kinds(b.of("fillers")[-1]) == {False}:
+                break
+            await asyncio.sleep(0.01)
+        assert kinds(b.of("fillers")[-1]) == {False}
+        service.down = True
+        await eng.on_transcript(3, "And now?", "en", final=True)
+        await b.wait_for("done", turn=3)
+        assert b.of("say")[-1]["audio"] is None and tts.away and not piper.texts  # never a Swiss German voice
+        await eng.close()
+
+        # a service from before the `lang` field reads German numbers: no English audio, and German goes on as before
+        old = FakeCssTts(english=False)
+        tts = bridge.CssTTS(url="http://tts.test", fallback=piper, client=old, retry_after_s=60)
+        eng, h, b, voice = make(script, tts=tts)
+        await eng.start()
+        await eng.on_transcript(1, "How much do I pay?", "en", final=True)
+        await b.wait_for("done", turn=1)
+        assert b.of("say")[0]["audio"] is None and not tts.away
+        assert not b.of("fillers")[-1]["clips"]  # and no "Mhm, jo" either
+        await eng.close()
+    run(main())
+
+
 def test_profile_change_starts_the_conversation_anew():
     from css_contract import SessionStart
 
@@ -1054,6 +1112,7 @@ def test_intro_in_dialect_or_text_only():
         eng2, h2, b2, _ = make(answer_script(), translator=Echo(), tts=tts)
         await eng2.start()
         assert await eng2.intro_audio("Wie kann ich Ihnen helfen?") is None  # no dialect: text only, no audio
+        assert eng2.intro_said("Wie kann ich Ihnen helfen?") is None  # no sound, so no spoken words either
         assert "Wie kann ich Ihnen helfen?" not in tts.texts
         await eng2.close()
         bridge._INTRO.clear()
@@ -1076,6 +1135,9 @@ def test_the_legal_notice_is_spoken_from_the_dialect_files_without_a_model():
                                 voice=voice)
             audio = await eng.intro_audio(notice)
             assert audio and base64.b64decode(audio)[:4] == b"RIFF", d
+            # The captions show the words that are heard: the dialect text of the files, not the Standard German.
+            said = eng.intro_said(notice)
+            assert said and said != notice and len(said.split()) >= 8, (d, said)
         assert not tr.calls  # no translator was asked
         assert len(tts.texts) == 3 * len(bridge.DIALECTS) and "Ich bi en KI-Assischtänt vo de CSS, kei Mänsch." in tts.texts
         assert not any(t.startswith(("Grüezi", "Grüessech")) for t in tts.texts)  # the notice as main.py asks for it, no greeting added
@@ -1188,10 +1250,56 @@ def test_card_mapping():
                                            {"step": "insurer", "value": "630"}]})
     assert fl[0]["type"] == "flow" and [n["value"] for n in fl[0]["nodes"]] == ["CHF 300", "CHF 70", "CHF 630"]
     src = map_card("sources", {"sources": [
-        {"id": "kvg-64", "title": "Krankenversicherungsgesetz (KVG) Art. 64, Kostenbeteiligung"},
-        {"id": "kvv-94", "title": "KVV Art. 94 und BAG-Faktenblatt 2027, Wechsel der Franchise"},
+        {"id": "kvg-64", "title": "Krankenversicherungsgesetz (KVG) Art. 64, Kostenbeteiligung",
+         "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"},
+        {"id": "kvv-94", "title": "KVV Art. 94 und BAG-Faktenblatt 2027, Wechsel der Franchise",
+         "url": "hackathon/partners/css/legal-rules.md"},
         {"id": "bag", "title": "Bundesamt für Gesundheit (BAG), Krankenversicherung: Franchise und Selbstbehalt"}]})
     assert [i["title"] for i in src[0]["items"]] == ["KVG Art. 64", "KVV Art. 94", "BAG"]
+    # Each source carries the page it can be read on; a file in the repo or no address gives no link.
+    assert src[0]["items"][0]["url"] == "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"
+    assert "url" not in src[0]["items"][1] and "url" not in src[0]["items"][2]
+    # A topic's title is no name for a source: the publisher is, and two passages of one publisher are one source.
+    topics = map_card("sources", {"sources": [
+        {"title": "Was ist die Franchise?", "url": "https://www.bag.admin.ch/de/krankenversicherung-wahlfranchisen"},
+        {"title": "Was ist der Selbstbehalt?", "url": "https://www.bag.admin.ch/de/other"},
+        {"title": "Franchisestufen bei der CSS", "url": "https://www.css.ch/de/privatkunden.html"},
+        {"title": "Prämien", "url": "https://www.priminfo.admin.ch"}]})
+    assert topics[0]["items"] == [
+        {"title": "BAG", "url": "https://www.bag.admin.ch/de/krankenversicherung-wahlfranchisen"},
+        {"title": "CSS", "url": "https://www.css.ch/de/privatkunden.html"},
+        {"title": "priminfo.admin.ch", "url": "https://www.priminfo.admin.ch"}]
+    # A law on Fedlex is named as the law: KVG and KVV are two sources with two pages, not one "Fedlex".
+    laws = map_card("sources", {"sources": [
+        {"title": "Franchise pro Kalenderjahr", "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"},
+        {"title": "Selbstbehalt 10 Prozent", "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de"},
+        {"title": "Physiotherapie", "url": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de"}]})
+    assert laws[0]["items"] == [
+        {"title": "KVG", "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"},
+        {"title": "KVV", "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de"},
+        {"title": "KLV", "url": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de"}]
+    # Named twice, first without a page: the page of the second mention is its link. What is no source is skipped.
+    twice = map_card("sources", {"sources": [
+        {"title": "KVG Art. 64", "url": "knowledge/kvg.md"}, None, {"title": None, "url": None},
+        {"title": "KVG Art. 64", "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_64"}]})
+    assert twice[0]["items"] == [
+        {"title": "KVG Art. 64", "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_64"}]
+    assert source_name("Verfügung verlangen", "https://www.fedlex.admin.ch/eli/cc/2002/510/de") == "Fedlex"
+    assert source_name("KVV Art. 94 und BAG-Faktenblatt 2027", "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de") == "KVV Art. 94"
+    # The publisher is read from the host of the address, not from anything after it.
+    for trick in ("https://example.org#.css.ch", "https://example.org/?x=.bag.admin.ch", "https://css.ch@example.org/a",
+                  "https://example.org/css.ch"):
+        assert source_name("Hinweis", trick) == "Hinweis", trick
+    assert source_name("Wahlfranchisen", "https://www.bag.admin.ch?lang=de") == "BAG"
+    assert web_link("https://x") is None and main_web_link("https://x") is None
+    assert web_link("https://www.css.ch:port/a") is None and main_web_link("https://www.css.ch:99999/a") is None
+    assert main_web_link(" https://www.css.ch/a ") == "https://www.css.ch/a" and main_web_link("javascript:alert(1)") is None
+    assert source_name("Krankenversicherungsgesetz (KVG) Art. 64", "https://www.fedlex.admin.ch/x") == "KVG Art. 64"
+    assert source_name("Notfallnummern", "https://github.com/x/y") == "Notfallnummern"       # no known publisher
+    assert source_name("Rechnung", "https://notcss.ch/x") == "Rechnung" and source_name("Tarif", None) == "Tarif"
+    assert web_link(" https://www.bag.admin.ch/de/x ") == "https://www.bag.admin.ch/de/x"
+    for bad in (None, "", 7, "javascript:alert(1)", "ftp://x.ch/a", "https://", "https://a b.ch", "//x.ch", "x.ch/a"):
+        assert web_link(bad) is None, bad
     dl = map_card("deadline", {"for_year": 2027, "lower": {"deadline": "2026-11-30"}, "higher": {"deadline": "2026-12-31"}})
     assert [f["value"] for f in dl[0]["facts"]] == ["30.11.2026", "31.12.2026"]
     cmp = map_card("compare", {"bill": 1000, "rows": [{"franchise": "300", "patient": "370", "insurer": "630"},
@@ -2013,6 +2121,40 @@ def test_no_dotenv_reads_no_env_file_of_the_checkout(tmp_path=None):
         assert bridge.infomaniak_settings()[1] == "from-env"
     with _Env(VOICEBOT_NO_DOTENV="1", APERTUS_ENV_FILE=str(named), INFOMANIAK_API_KEY=None, INFOMANIAK_PRODUCT_ID=None):
         assert bridge._env_files() == [named] and bridge.infomaniak_settings()[1] == "from-file"
+
+
+def test_the_greeting_caption_is_the_words_of_the_voice_that_spoke_while_css_tts_is_busy():
+    """css-tts answers 503 (busy, not away): Piper speaks the notice in dialect. The caption words come with that
+    sound, not from a second lookup under the voice that would speak next (css-tts), which finds nothing and
+    made main.py show Standard German over dialect audio."""
+    import main as backend
+    notice = backend.INTRO_TEXT + " Wie kann ich Ihnen helfen?"
+    rate = lambda audio: int.from_bytes(base64.b64decode(audio)[24:28], "little")  # noqa: E731
+
+    async def main():
+        bridge._INTRO.clear()
+        service, piper = BusyCssTts(), FakeTTS()
+        tts = bridge.CssTTS(url="http://tts.test", fallback=piper, client=service, retry_after_s=60, away_after=99)
+        voice = DialectVoice(translators=[FakeTranslator()], tts=tts, prepared=lambda d: FakePrepared(d))
+        service.status = 503
+        eng, _, _ = engine_on(voice)
+        audio = await eng.intro_audio(notice)
+        assert audio and rate(audio) == 16000 and not tts.away  # Piper spoke, css-tts is only busy
+        said = eng.intro_said(notice)
+        assert said and said != notice and "kei Mänsch" in said, said
+        # the next caller's hello, css-tts still busy: again sound and its words together
+        other, _, _ = engine_on(voice)
+        assert rate(await other.intro_audio(notice)) == 16000
+        assert other.intro_said(notice) == said
+        # css-tts is back: its own voice, and the words of that sound
+        service.status = 200
+        third, _, _ = engine_on(voice)
+        assert rate(await third.intro_audio(notice)) == 24000 and third.intro_said(notice)
+        # no sound, no spoken words: an engine that has not made the notice says nothing about it
+        fourth, _, _ = engine_on(voice)
+        assert fourth.intro_said("Etwas anderes.") is None
+        bridge._INTRO.clear()
+    run(main())
 
 
 if __name__ == "__main__":

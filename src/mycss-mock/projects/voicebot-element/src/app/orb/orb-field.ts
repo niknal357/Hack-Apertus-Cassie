@@ -121,7 +121,7 @@ const FLUID_REACH = 1.85;
 /** A moment that makes a good still picture (used when motion is reduced). */
 export const ORB_STILL_TIME = 7.4;
 /** Seconds from the first blob appearing to the complete orb. */
-export const ORB_BUILD_SECONDS = 1.4;
+export const ORB_BUILD_SECONDS = 1.45;
 /** Share of the build-up one blob takes to grow from nothing to its size. */
 const BUILD_GROW = 0.36;
 /**

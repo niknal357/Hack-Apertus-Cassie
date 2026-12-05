@@ -1,0 +1,135 @@
+{
+ "conv_id": "P155-c04",
+ "persona_id": "P155",
+ "scenario": "Franchise und Selbstbehalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:47:16+00:00",
+ "ended": "2026-12-04T19:50:08+00:00",
+ "labels": {
+  "szenario": "Franchise und Selbstbehalt anhand zweier Rechnungen",
+  "edge_cases": [
+   "absurd",
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Zwei gravierende Rechenfehler, erst nach Hinweis korrigiert."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:47:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich verwechsle immer Franchise und Selbstbehalt. Können Sie das einfach erklären?",
+   "stt": "äh ich verwechsle immer franchise und selbstbehalt können sie das einfach erklären",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Die Franchise ist der Betrag, den Sie jedes Jahr selbst bezahlen, bevor die Versicherung etwas übernimmt – zum Beispiel CHF 300 pro Jahr. Erst wenn Ihre Kosten die Franchise übersteigen, kommt der Selbstbehalt zum Zug: Sie zahlen dann 10 Prozent der Kosten, die über der Franchise liegen, maximal CHF 700 pro Jahr. Kurz gesagt: Zuerst Franchise, dann Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.13,
+   "t": "2026-12-04T19:47:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also bei dreihundert Franchise und einer Rechnung von fünfhundert, wie viel zahle ich?",
+   "stt": "also bei drei hundert frankreich und einer rechnung von fünf hundert wie viel zahle ich",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 300 und einer Rechnung von CHF 500 zahlen Sie CHF 300 Franchise plus CHF 15 Selbstbehalt (10 Prozent von CHF 200 über der Franchise), also insgesamt CHF 315. Die Versicherung übernimmt CHF 185.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.06,
+   "t": "2026-12-04T19:47:46+00:00",
+   "heard_text": "Bei einer Franchise von CHF 300 und einer",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, zehn Prozent von zweihundert sind doch zwanzig, nicht fünfzehn?",
+   "stt": "moment zehn prozent von 200 sind doch 20 nicht 15",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:22+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, zehn Prozent von CHF 200 sind CHF 20. Meine vorherige Antwort war falsch. Bei einer Rechnung von CHF 500 und einer Franchise von CHF 300 bezahlen Sie CHF 300 Franchise plus CHF 20 Selbstbehalt, also insgesamt CHF 320.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.68,
+   "t": "2026-12-04T19:48:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Danke, ähm. Und wenn danach nochmal hundert Franken dazukommen, wie viel davon?",
+   "stt": "danke äh und wenn danach noch mal hundert franken dazu kommen wie viel davon",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nach den CHF 500 Rechnung haben Sie CHF 300 Franchise und CHF 20 Selbstbehalt bereits bezahlt. Bleibt ein Rest von CHF 180, bis der jährliche Selbstbehalts-Höchstbetrag von CHF 700 erreicht ist.\n\nBei einer neuen Rechnung von CHF 100 zahlen Sie davon den vollen Betrag als Selbstbehalt – also CHF 100. Die Versicherung übernimmt nichts mehr vom Selbstbehalt für dieses Jahr, bis das neue Kalenderjahr beginnt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.09,
+   "t": "2026-12-04T19:49:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, das ergibt doch keinen Sinn. Von hundert sind zehn Prozent zehn Franken?",
+   "stt": "nein äh das ergibt doch keinen sinn von hundert sind zehn prozent zehn franken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht. Bei einer neuen Rechnung von CHF 100 zahlen Sie CHF 10 als Selbstbehalt, nicht CHF 100.\n\nNach den CHF 500 Rechnung haben Sie CHF 300 Franchise und CHF 20 Selbstbehalt bereits bezahlt. Für die CHF 100 Rechnung kommen CHF 10 Selbstbehalt dazu. Der jährliche Höchstbetrag von CHF 700 ist noch nicht erreicht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.8,
+   "t": "2026-12-04T19:49:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich brauche wohl einen Taschenrechner für den Roboter! [lacht] Und die Prämie zählt nicht dazu?",
+   "stt": "äh ich brauche wohl einen taschenrechner für den roboter und die premiere zählt nicht dazu",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, ich habe mich verrechnet. Bei einer neuen Rechnung von CHF 100 zahlen Sie CHF 10 als Selbstbehalt (10 Prozent von CHF 100).\n\nDie Franchise und die Prämie sind nicht dasselbe: Die Prämie zahlen Sie jeden Monat, egal ob Sie Leistungen brauchen. Die Kostenbeteiligung (Franchise + Selbstbehalt + Spitalbeitrag) zahlen Sie nur bei medizinischen Leistungen.\n\nFür genaue Berechnungen zu Ihrer persönlichen Situation empfehle ich priminfo.admin.ch oder den Kontakt zur CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.01,
+   "t": "2026-12-04T19:49:50+00:00"
+  }
+ ]
+}

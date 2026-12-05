@@ -1,0 +1,220 @@
+{
+ "conv_id": "P020-c07",
+ "persona_id": "P020",
+ "scenario": "Martha fragt nach Spitalbeitrag bei einem stationären Aufenthalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:51:54+00:00",
+ "ended": "2026-12-04T19:53:31+00:00",
+ "labels": {
+  "szenario": "Martha fragt nach dem Spitalbeitrag und den Ausnahmen für ihren Enkel; eine falsch erkannte Zahl führt zu Verwirrung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stt_fachwortfehler",
+   "unterbrechung",
+   "stille",
+   "lange_pausen",
+   "hoergeraet"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Behauptet zunächst widersprüchlich eine Abhängigkeit von der erreichten Franchise und übernimmt die fehlerhaft erkannte Zahl 50 Franken pro Tag; korrigiert beides auf Nachfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:51:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, auf der Spitalabrechnung steht Tagesbeitrag. [Pause 3 s] Ist das zusätzlich zum Selbstbehalt?",
+   "stt": "hm auf der spital abrechnung steht tages betrag ist das zusätzlich zum selbst behalten",
+   "pause_before_s": 3.0,
+   "noise": "Hörgerät pfeift",
+   "t": "2026-12-04T19:52:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Der Tagesbeitrag von CHF 15 ist ein zusätzlicher Spitalbeitrag und wird nicht an die Franchise oder den Selbstbehalt angerechnet. Er wird pro Tag eines stationären Spitalsaufenthalts fällig. Die Franchise und der Selbstbehalt kommen zusätzlich dazu, sobald die Franchise im laufenden Jahr noch nicht erreicht ist. Fragen Sie bei Ihrer CSS nach, wie sich das konkret auf Ihre Abrechnung auswirkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.64,
+   "t": "2026-12-04T19:52:04+00:00",
+   "heard_text": "Ja, genau. Der Tagesbeitrag von CHF 15 ist ein zusätzlicher Spitalbeitrag und",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also fünfzehn Franken? Ich habe fünf Tage, macht das fünfundsiebzig?",
+   "stt": "also 50 franken ich habe fünf tage macht das 75",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:09+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Für fünf Tage sind das CHF 75 Spitalbeitrag. Dieser wird zusätzlich zur Franchise und zum Selbstbehalt fällig und ist nicht an die Höchstgrenze des Selbstbehalts von CHF 700 pro Jahr angerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.21,
+   "t": "2026-12-04T19:52:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, auch wenn mein Selbstbehalt schon am Maximum ist?",
+   "stt": "hm auch wenn mein selbst behalten schon am maximum ist",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Der Spitalbeitrag ist unabhängig von Franchise und Selbstbehalt. Er wird immer zusätzlich erhoben, sobald ein stationärer Spitalaufenthalt stattfindet. Auch wenn du deine Franchise und den Selbstbehalt für dieses Jahr bereits vollständig bezahlt hast, musst du den Spitalbeitrag pro Tag bezahlen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.3,
+   "t": "2026-12-04T19:52:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch weitere Fragen zu Ihrer Abrechnung oder zur Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.55,
+   "t": "2026-12-04T19:52:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, hm, mein Enkel war ambulant im Spital. Zahlt er das auch?",
+   "stt": "ja hm mein enkel war ambulant im spital zahlt er das auch",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der Spitalbeitrag von CHF 15 pro Tag gilt nur bei einem stationären Aufenthalt, also wenn ein Bett belegt wird und man über Nacht oder länger im Spital bleibt. Bei einer ambulanten Behandlung, wie zum Beispiel einem kurzen Eingriff ohne Übernachtung, fällt dieser Beitrag nicht an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.36,
+   "t": "2026-12-04T19:52:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, er ist erst zwölf. Gäbe es für Kinder eine Ausnahme bei stationär?",
+   "stt": "hm er ist erst zwölf gibt es für kinder eine ausnahme bei stationär",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für Kinder bis 18 Jahre und für junge Erwachsene bis 25 Jahre in Ausbildung sowie für Leistungen bei Mutterschaft bezahlt man keinen Spitalbeitrag. Dein Enkel ist zwölf Jahre alt und fällt somit unter diese Ausnahme. Er muss den Tagesbeitrag von CHF 15 bei einem stationären Aufenthalt nicht bezahlen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.52,
+   "t": "2026-12-04T19:52:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also für ihn keiner, für mich grundsätzlich schon. Hm, richtig?",
+   "stt": "also für ihn keiner für mich grundsätzlich schon hm richtig",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Für deinen Enkel (12 Jahre) fällt bei einem stationären Spitalaufenthalt kein Spitalbeitrag an. Für dich als Erwachsene gilt der Beitrag von CHF 15 pro Tag bei einem stationären Aufenthalt, solange du die Franchise und den Selbstbehalt noch nicht erreicht hast oder wenn es sich um einen zusätzlichen Beitrag handelt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.23,
+   "t": "2026-12-04T19:52:50+00:00",
+   "heard_text": "Richtig. Für deinen Enkel (12 Jahre) fällt bei einem stationären Spitalaufenthalt kein",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, vorhin sagten Sie unabhängig von Franchise. Was gilt denn nun?",
+   "stt": "moment äh vorhin sagten sie unabhängig von frankreich was gilt denn nun",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:56+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, das war ein Missverständnis. Der Spitalbeitrag gilt grundsätzlich für alle Personen, die stationär behandelt werden – also auch für dich. Er ist unabhängig von Franchise und Selbstbehalt. Die Ausnahme gilt nur für Kinder bis 18 Jahre, junge Erwachsene bis 25 Jahre in Ausbildung sowie für Leistungen bei Mutterschaft. Dein Enkel ist davon befreit, du nicht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.02,
+   "t": "2026-12-04T19:53:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm gut, und die fünfzehn zählen nicht zu den siebenhundert?",
+   "stt": "hm gut und die 50 zählen nicht zu den 700",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:53:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Die CHF 50 Spitalbeitrag werden nicht an die maximale Selbstbehalt-Grenze von CHF 700 pro Jahr angerechnet. Sie sind ein zusätzlicher, separat zu zahlender Betrag pro Spitaltag. Dein Selbstbehalt von 10 Prozent auf die Kosten über der Franchise bleibt davon unberührt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.57,
+   "t": "2026-12-04T19:53:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, fünfzehn pro Tag, nicht fünfzig. Das Radio pfeift schon wieder.",
+   "stt": "nein 15 pro tag nicht 50 das radio pfeift schon wieder",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:53:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Pro stationärem Spitaltag sind CHF 15 Spitalbeitrag fällig – nicht CHF 50. Dieser Betrag wird nicht an die CHF 700 Selbstbehalt-Grenze angerechnet. Wenn das Radio stört, versuchen Sie, die Lautstärke zu reduzieren oder den Raum zu wechseln. Haben Sie noch weitere Fragen zur Abrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.96,
+   "t": "2026-12-04T19:53:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, hm, ich prüfe die Abrechnung. Auf Wiederhören.",
+   "stt": "nein hm ich prüfe die abrechnung auf wiederhören",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:53:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Wenn Sie Fragen haben, bin ich da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.48,
+   "t": "2026-12-04T19:53:24+00:00"
+  }
+ ]
+}

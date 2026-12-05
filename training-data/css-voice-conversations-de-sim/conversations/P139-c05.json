@@ -1,0 +1,202 @@
+{
+ "conv_id": "P139-c05",
+ "persona_id": "P139",
+ "scenario": "Rechnung und verwechselte Selbstbeteiligung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:50:58+00:00",
+ "ended": "2026-12-04T19:52:44+00:00",
+ "labels": {
+  "szenario": "Nadia verwechselt Prämie und Franchise und rechnet eine Rechnung durch.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptete zunächst persönliche Franchise zu kennen und sagte später fälschlich, unter der Franchise zahle die Kundin nichts selbst; nach Korrektur richtig."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:50:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich verstehe diese Rechnung nicht. Meine Prämie ist fünfhundert, oder die Franchise?",
+   "stt": "äh ich verstehe diese rechnung nicht meine premiere ist fünf hundert oder die frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben die Wahlfranchise CHF 500 pro Jahr gewählt. Das bedeutet: Sie bezahlen die ersten CHF 500 Ihrer medizinischen Kosten pro Jahr selbst. Erst wenn Ihre Kosten im Jahr CHF 500 übersteigen, beteiligt sich die CSS. Zudem zahlen Sie 10 Prozent Selbstbehalt auf den Betrag, der über der Franchise liegt – maximal CHF 700 pro Jahr. Für Ihre konkrete Rechnung benötige ich den Betrag, um zu berechnen, wie viel Sie selbst bezahlen müssen. Können Sie mir den Rechnungsbetrag nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.99,
+   "t": "2026-12-04T19:51:03+00:00",
+   "heard_text": "Sie haben die Wahlfranchise CHF 500 pro Jahr",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Woher wissen Sie das denn? Ähm, meine Rechnung ist zwölfhundert Franken.",
+   "stt": "woher wissen sie das denn äh meine rechnung ist zwölf hundert franken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:10+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keine Einsicht in Ihre persönlichen Daten, Rechnungen oder Versicherungsverträge. Ich kann daher nicht sagen, ob Ihre Franchise CHF 500 beträgt oder woher ich diese Information hätte haben sollen. Für Ihre konkrete Rechnung von CHF 1200 benötige ich den Betrag, den Sie bereits als Franchise im laufenden Jahr bezahlt haben, um eine Aufteilung zu berechnen. Können Sie mir diesen Betrag nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.91,
+   "t": "2026-12-04T19:51:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, noch gar nichts, glaub ich. Was zahle ich denn bei fünfhundert?",
+   "stt": "äh noch gar nichts glaub ich was zahle ich denn bei 500",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 500 zahlen Sie die ersten CHF 500 Ihrer medizinischen Kosten pro Jahr selbst. Erst wenn Ihre Kosten im gleichen Jahr diese Grenze überschreiten, beteiligt sich die Versicherung. Das heisst: Bei einer Rechnung von CHF 1200 würden Sie CHF 500 Franchise zuzüglich 10 Prozent des Restbetrags als Selbstbehalt bezahlen. Für eine genaue Berechnung benötige ich den Betrag, den Sie im laufenden Jahr bereits als Franchise bezahlt haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.91,
+   "t": "2026-12-04T19:51:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh null! Ich sagte noch nichts. Also wieviel sind zehn Prozent vom Rest?",
+   "stt": "äh null ich sagte noch nichts also wieviel sind zehn prozent vom rest",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie im laufenden Jahr noch nichts als Franchise bezahlt haben, dann zahlen Sie bei einer Rechnung von CHF 1200 zunächst die ganzen CHF 500 Franchise selbst. Vom Restbetrag von CHF 700 zahlen Sie 10 Prozent Selbstbehalt, also CHF 70. Ihr Anteil an dieser Rechnung beträgt somit CHF 570. Der Rest wird von der CSS übernommen. Bitte beachten Sie, dass das nur eine vereinfachte Erklärung ist; die genaue Abrechnung hängt von Ihrer Police und dem Zeitpunkt der Behandlung ab.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.94,
+   "t": "2026-12-04T19:51:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah okay. Äh, ist das jeden Monat wieder fünfhundert?",
+   "stt": "ah okay äh ist das jeden monat wieder fünf hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, nicht jeden Monat. Die Franchise von CHF 500 gilt für ein ganzes Kalenderjahr. Sie zahlen diesen Betrag nur einmal pro Jahr selbst, und zwar für alle medizinischen Kosten zusammen. Erst wenn im selben Jahr Ihre Gesamtkosten die CHF 500 übersteigen, greift die Franchise. Solange Sie also im Jahr weniger als CHF 500 für Arzt, Spital etc. ausgeben, zahlen Sie nichts davon selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.29,
+   "t": "2026-12-04T19:51:52+00:00",
+   "heard_text": "Nein, nicht jeden Monat. Die Franchise von CHF 500 gilt für ein ganzes",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Wie bitte? Ähm, unter fünfhundert zahl ich doch alles selber?",
+   "stt": "wie bitte äh unter fünf hundert zahle ich doch alles selber",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:06+00:00",
+   "interrupted_cassie_after_words": 13
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Bei Kosten unter CHF 500 zahlen Sie alles selbst. Erst wenn Ihre medizinischen Kosten im selben Kalenderjahr die Franchise von CHF 500 überschreiten, beteiligt sich die CSS an den Kosten nach der Reihenfolge: zuerst Franchise, dann 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.14,
+   "t": "2026-12-04T19:52:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, und das ist zusätzlich zur monatlichen Prämie?",
+   "stt": "äh und das ist zusätzlich zur monatlichen prämie",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Die monatliche Prämie zahlen Sie unabhängig davon, ob Sie im Monat Leistungen beanspruchen oder nicht. Die Franchise und der Selbstbehalt sind Kostenbeteiligungen, die Sie nur dann tragen, wenn Sie medizinische Leistungen in Anspruch nehmen und die Kosten die Franchise überschreiten. Sie kommen also zusätzlich zur Prämie hinzu, wenn Sie Leistungen brauchen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.54,
+   "t": "2026-12-04T19:52:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm [Pause 3 s] ich dachte eben die Prämie zählt da rein.",
+   "stt": "hm ich dachte eben die premiere zählt da rein",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist ein häufiges Missverständnis. Die Franchise wird nicht auf die monatliche Prämie angerechnet. Die Prämie ist Ihr monatlicher Beitrag für die Versicherung, egal ob Sie krank sind oder nicht. Die Franchise ist ein Betrag, den Sie pro Kalenderjahr selbst bezahlen, bevor die Krankenversicherung ihre Leistungen übernimmt. Sie zählt also nicht zur Prämie hinzu, sondern wird separat fällig, sobald Ihre Gesundheitskosten im Jahr die Franchise überschreiten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.27,
+   "t": "2026-12-04T19:52:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also zuerst selber zahlen, auch unter fünfhundert. Ich schreib das auf.",
+   "stt": "also zuerst selber zahlen auch unter fünf hundert ich schreib das auf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Korrekt. Sie zahlen die ersten CHF 500 Ihrer medizinischen Kosten pro Jahr selbst. Bei einer Rechnung von CHF 400 bezahlen Sie also die ganzen CHF 400 selbst und die Versicherung beteiligt sich nicht. Erst wenn die Kosten im selben Jahr die Franchise von CHF 500 überschreiten, greift die Kostenbeteiligung der CSS. Notieren Sie sich das: Franchise zuerst, erst danach 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.76,
+   "t": "2026-12-04T19:52:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh danke, ich prüfe jetzt meine Police. Tschüss.",
+   "stt": "äh danke ich prüfe jetzt meine police tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Viel Erfolg beim Prüfen Ihrer Police. Wenn Sie noch Fragen haben oder eine konkrete Rechnung besprechen möchten, sind wir für Sie da. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.88,
+   "t": "2026-12-04T19:52:44+00:00"
+  }
+ ]
+}

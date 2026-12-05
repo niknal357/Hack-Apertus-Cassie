@@ -1,0 +1,151 @@
+{
+ "conv_id": "P229-c02",
+ "persona_id": "P229",
+ "scenario": "Elif übersetzt für ihre Mutter eine Frage zur Prämie",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:15:56+00:00",
+ "ended": "2026-12-04T20:22:32+00:00",
+ "labels": {
+  "szenario": "Elif übersetzt für ihre Mutter und fragt nach Prämien und Kosten einer höheren Franchise.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "empfehlung_verlangt"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Falsche Aussage, dass der Selbstbehalt nicht zusätzlich zur Franchise anfällt; missversteht die Frage zum maximalen Gesamtbetrag und gibt eine irreführende Wirtschaftlichkeitsregel."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:15:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Mutter ist hier. Anne, primin neden artmış? Sie fragt, warum ihre Prämie gestiegen ist.",
+   "stt": "ähm meine mutter ist hier anne primin nehmen art misch sie fragt warum ihre premiere gestiegen ist",
+   "pause_before_s": 0.0,
+   "noise": "Küchengeräusche",
+   "t": "2026-12-04T20:16:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie von der CSS. Ich habe keinen Zugriff auf persönliche Daten oder Verträge. Prämien können aus verschiedenen Gründen steigen, etwa wegen Änderungen im Modell, im Kanton oder weil die Grundversicherung allgemein angepasst wurde.\n\nFür eine genaue Auskunft zu Ihrer Mutter bitte ich Sie, direkt das Kundenportal myCSS zu nutzen oder die Kundenberatung der CSS zu kontaktieren. Dort kann man die Police und die konkreten Gründe für die Prämienänderung nachschauen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.68,
+   "t": "2026-12-04T20:16:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also sie ist nicht umgezogen, [Pause 3 s] aber die Nachbarin zahlt weniger. Wieso kann das sein?",
+   "stt": "also sie ist nicht umgezogen aber die nachbarin zahlt weniger wieso kann das sein",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:16:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine häufige Frage. Prämien sind nicht überall gleich. Sie hängen von vielen Faktoren ab: Kanton, Gemeinde, gewähltes Versicherungsmodell, Franchise und Alter. Zwei Personen können im gleichen Kanton wohnen, aber unterschiedliche Franchisen wählen oder andere Vertragsbedingungen haben – das wirkt sich direkt auf die Prämie aus.\n\nAuch die Versicherer bieten unterschiedliche Prämien für das gleiche Modell an. Deshalb kann die Nachbarin bei einem anderen Versicherer günstiger sein, selbst wenn sie gleich weit entfernt wohnt.\n\nFür einen offiziellen Vergleich der Prämien aller Versicherer in Ihrer Region nutzen Sie priminfo.admin.ch. Für eine persönliche Beratung zu den Optionen Ihrer Mutter wenden Sie sich bitte an die CSS-Kundenberatung oder eine Agentur in Ihrer Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.68,
+   "t": "2026-12-04T20:16:14+00:00",
+   "heard_text": "Grüezi. Das ist eine häufige Frage. Prämien sind",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Warten Sie, äh, heisst höhere Franchise immer tiefere Prämie?",
+   "stt": "warten sie äh heisst höhere frankreich immer tiefere prämie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:16:19+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, grundsätzlich gilt: Je höher die gewählte Franchise, desto tiefer ist die monatliche Prämie. Das liegt daran, dass Sie im Krankheitsfall mehr selbst bezahlen. Die Nachbarin zahlt vielleicht eine tiefere Franchise und entsprechend höhere Prämien – oder sie hat ein anderes Versicherungsmodell.\n\nDie genaue Prämie hängt aber auch vom Kanton, vom gewählten Modell und von Ihrer persönlichen Situation ab. Für einen konkreten Vergleich empfehle ich priminfo.admin.ch oder eine Beratung bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.55,
+   "t": "2026-12-04T20:16:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, und wenn sie weniger Arztkosten hat, lohnt sich das dann immer?",
+   "stt": "okay ähm und wenn sie weniger arztkosten hat lohnt sich das dann immer",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das kommt darauf an. Eine höhere Franchise lohnt sich finanziell dann, wenn Sie im Jahr weniger als den Betrag der höheren Franchise plus den maximalen Selbstbehalt (CHF 700 für Erwachsene) selbst bezahlen müssten.\n\nWenn Sie zum Beispiel eine Franchise von CHF 2500 wählen, sparen Sie vielleicht monatlich Prämien, tragen aber im Krankheitsfall deutlich mehr Kosten selbst. Hat Ihre Mutter wenig Arztkosten, ist eine tiefere Franchise oft die sicherere Wahl, um hohe Ausgaben im Ernstfall zu vermeiden.\n\nFür eine Berechnung Ihrer individuellen Situation empfehle ich priminfo.admin.ch zum Prämienvergleich oder eine persönliche Beratung bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.0,
+   "t": "2026-12-04T20:21:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das mit den 700 verstehe ich nicht. Ist das zusätzlich zu den 2500?",
+   "stt": "ähm das mit den 700 verstehe ich nicht ist das zusätzlich zu den 2500",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das ist nicht zusätzlich. Die CHF 2500 sind die Franchise, die Sie pro Jahr selbst bezahlen, bevor die Versicherung etwas übernimmt.\n\nDer Selbstbehalt von maximal CHF 700 ist etwas anderes: Das sind 10 Prozent der Kosten, die über der Franchise liegen. Sie zahlen diesen Selbstbehalt erst, nachdem die Franchise erreicht ist.\n\nZum Beispiel: Bei einer Rechnung von CHF 3000 zahlen Sie zuerst die ersten CHF 2500 Franchise selbst. Von den verbleibenden CHF 500 zahlen Sie 10 Prozent Selbstbehalt, also CHF 50. Die Versicherung übernimmt den Rest.\n\nDer Maximalbetrag von CHF 700 gilt pro Kalenderjahr für Erwachsene. Ist dieser erreicht, bezahlt die Versicherung den Rest der Kosten bis Ende Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.91,
+   "t": "2026-12-04T20:22:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber dann zahlt sie doch beides zusammen? Also bis 3200?",
+   "stt": "aber dann zahlt sie doch beides zusammen also bis 3200",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, das ist ein häufiges Missverständnis. Es ist nicht eine Addition der Beträge.\n\nDie Reihenfolge ist klar definiert: Zuerst zahlen Sie die Franchise, dann den Selbstbehalt.\n\nBeispiel mit Ihrer Zahl (CHF 3200): Wenn Ihre Franchise CHF 2500 beträgt, zahlen Sie diese CHF 2500 zuerst ganz selbst. Der Selbstbehalt von 10 Prozent fällt erst auf den Betrag an, der über der Franchise liegt.\n\nIn diesem Fall wären es CHF 3200 minus CHF 2500 = CHF 700. Von diesen CHF 700 zahlen Sie 10 Prozent Selbstbehalt, also CHF 70. Die Versicherung übernimmt den Rest.\n\nDie CHF 3200 wären also nicht der gesamte Betrag zu Ihren Lasten, sondern nur CHF 2500 Franchise plus CHF 70 Selbstbehalt = CHF 2570.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.47,
+   "t": "2026-12-04T20:22:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ich frage die Beratung. Anne, sonra bakarız. Danke, tschüss.",
+   "stt": "gut ich frage die beratung anne sonra bakariz danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne. Das ist ein sehr guter Entscheid. Wenn Sie Fragen zur Abrechnung oder zu Ihrer Police haben, sind die Fachpersonen der CSS für Sie da.\n\nIch wünsche Ihnen alles Gute und eine gute Beratung. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.09,
+   "t": "2026-12-04T20:22:26+00:00"
+  }
+ ]
+}

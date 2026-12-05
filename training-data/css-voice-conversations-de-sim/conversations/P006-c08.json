@@ -1,0 +1,207 @@
+{
+ "conv_id": "P006-c08",
+ "persona_id": "P006",
+ "scenario": "Lena fragt im lauten Bus nach Rechnungszustellung und Zahlungsfrist",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:26:49+00:00",
+ "ended": "2026-12-04T19:29:07+00:00",
+ "labels": {
+  "szenario": "Lena fragt im Bus nach Einreichung und Zahlung einer Arztrechnung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "laerm",
+   "unterbrechung",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Berechnet zunächst bei 420 Franken Rechnung einen Eigenanteil von 2517 Franken; korrigiert sich auf Nachfrage. Sagt zunächst Zahlung vor Einreichung nötig, später nicht."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:26:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh hallo, ich bin im Bus. Kommt die Arztrechnung eigentlich direkt zu mir?",
+   "stt": "äh hallo ich bin im bus kommt die arzt rechnung eigentlich direkt mir",
+   "pause_before_s": 0.0,
+   "noise": "Busmotor und Gespräche",
+   "t": "2026-12-04T19:26:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Hallo. Im Normalfall bekommst du die Rechnung vom Arzt oder der Klinik. Ob sie dir direkt zugeht, hängt vom System ab: Bei «Tiers garant» schickt die Praxis die Rechnung dir, bei «Tiers payant» geht sie direkt an die CSS. Die CSS stellt dir danach deine Kostenbeteiligung in Rechnung. Hast du eine konkrete Rechnung erhalten oder willst du wissen, wie die Kostenbeteiligung bei einer bestimmten Rechnung berechnet wird?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.49,
+   "t": "2026-12-04T19:26:56+00:00",
+   "heard_text": "Hallo. Im Normalfall bekommst du die Rechnung vom Arzt oder der Klinik. Ob sie dir direkt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh ja, die Praxis sagt ich muss zuerst zahlen. [Pause 2 s] Ich habe aber nur achtzig Stutz.",
+   "stt": "äh ja die praxis sagt ich muss zahlen ich habe aber nur 18 stutz",
+   "pause_before_s": 0.0,
+   "noise": "Bus bremst",
+   "t": "2026-12-04T19:27:04+00:00",
+   "interrupted_cassie_after_words": 16
+  },
+  {
+   "role": "cassie",
+   "text": "Es tut mir leid, dass das so knapp ist. Die Praxis stellt die Rechnung für ihre Leistung aus. Du musst den Betrag der Praxis bezahlen. Danach kannst du die Rechnung bei deiner Krankenversicherung einreichen. Die CSS prüft, wie viel Franchise und Selbstbehalt du übernehmen musst. Du kannst auch im Kundenportal myCSS deine Abrechnungen einsehen oder die CSS-Beratung anrufen, um zu verstehen, was genau du jetzt zahlen musst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.82,
+   "t": "2026-12-04T19:27:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also achtzig, nicht achtzehn. Kann ich die Rechnung trotzdem vorher einreichen?",
+   "stt": "also 80 nicht 18 kann ich die rechnung trotzdem vorher reichen",
+   "pause_before_s": 0.0,
+   "noise": "Haltestellenansage",
+   "t": "2026-12-04T19:27:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist kein Problem. Du kannst die Rechnung jederzeit bei deiner Krankenversicherung einreichen. Die CSS prüft dann, wie viel Franchise und Selbstbehalt du übernehmen musst. Ob du die Rechnung vorher oder erst später einreichst, ändert nichts an der Abrechnung. Du solltest die Rechnung jedoch zusammen mit einer Einzahlungsbestätigung einreichen, falls du bereits bezahlt hast. Hast du den Betrag der Rechnung und deine gewählte Franchise genannt, kann ich dir gerne zeigen, wie sich die Kostenbeteiligung berechnet?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.26,
+   "t": "2026-12-04T19:27:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zweitausendfünfhundert Franchise. Die Rechnung ist vierhundertzwanzig, glaub ich.",
+   "stt": "ähm 2000 500 frankreich die rechnung ist 420 glaube ich",
+   "pause_before_s": 0.0,
+   "noise": "Busmotor",
+   "t": "2026-12-04T19:27:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann dir die Kostenbeteiligung berechnen, wenn ich den genauen Rechnungsbetrag weiss. Du schreibst «glaube ich 420». Ist das 420 Franken? Und die Franchise ist 500 Franken?\n\nBitte gib mir den genauen Betrag der Rechnung, dann nutze ich das offizielle Tool, um dir zu zeigen, wie viel du selbst zahlen musst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.95,
+   "t": "2026-12-04T19:27:51+00:00",
+   "heard_text": "Ich kann dir die Kostenbeteiligung berechnen, wenn ich den",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, zweitausendfünfhundert! Äh, ich schau kurz auf dem Handy.",
+   "stt": "nein 2500 äh ich schau kurz auf handy",
+   "pause_before_s": 0.0,
+   "noise": "Gespräche im Bus",
+   "t": "2026-12-04T19:27:56+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, ich warte kurz. Hast du den Betrag der Rechnung noch genannt? Ich brauche den genauen Betrag in Franken, um die Kostenbeteiligung zu berechnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.04,
+   "t": "2026-12-04T19:27:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:28:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Ich warte auf den Betrag der Rechnung, um die Kostenbeteiligung zu berechnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.98,
+   "t": "2026-12-04T19:28:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, vierhundertzwanzig stimmt. Ich hatte dieses Jahr noch keine andere Rechnung.",
+   "stt": "ja äh 420 stimmt ich hatte dieses jahr noch keine rechnung",
+   "pause_before_s": 0.0,
+   "noise": "Bus fährt an",
+   "t": "2026-12-04T19:28:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise von CHF 2500 gilt pro Kalenderjahr. Da du noch keine Kostenbeteiligung dieses Jahr bezahlt hast, trägst du die ersten CHF 2500 der Rechnung selbst. Von den verbleibenden CHF 170 zahlst du 10 Prozent Selbstbehalt. Das sind CHF 17. Dein Anteil beträgt also CHF 2517. Die CSS übernimmt den Rest.\n\nHast du die Rechnung bereits bezahlt oder soll ich dir helfen, sie einzureichen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.92,
+   "t": "2026-12-04T19:28:32+00:00",
+   "heard_text": "Die Franchise von CHF 2500 gilt pro Kalenderjahr. Da du noch keine Kostenbeteiligung dieses Jahr bezahlt hast, trägst du die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hä? Die Rechnung ist doch nur vierhundertzwanzig! Wie kann ich mehr zahlen?",
+   "stt": "hä die rechnung ist doch nur 420 wie kann ich mehr zahlen",
+   "pause_before_s": 0.0,
+   "noise": "Bus quietscht",
+   "t": "2026-12-04T19:28:38+00:00",
+   "interrupted_cassie_after_words": 20
+  },
+  {
+   "role": "cassie",
+   "text": "Es tut mir leid, dass das verwirrend ist. Bei einer Franchise von CHF 2500 zahlst du die ersten CHF 2500 deiner medizinischen Kosten pro Jahr selbst. Da du dieses Jahr noch nichts bezahlt hast, musst du die ganze Rechnung von CHF 420 selbst übernehmen. Die Krankenversicherung beteiligt sich erst, wenn deine Kosten die Franchise von CHF 2500 übersteigen. Für CHF 420 zahlst du also die gesamten CHF 420 selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.06,
+   "t": "2026-12-04T19:28:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, und wegen der Frist frage ich die Praxis direkt?",
+   "stt": "okay äh wegen der frist frage ich die praxis direkt",
+   "pause_before_s": 0.0,
+   "noise": "Haltestellenansage",
+   "t": "2026-12-04T19:28:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Die Praxis kann dir bestätigen, wann sie die Rechnung gestellt hat und ob sie bereits bei deiner Versicherung eingegangen ist. Für deine persönliche Versicherungssituation, deine Franchise und deine Prämien ist die CSS oder deine lokale Agentur der richtige Ansprechpartner. Im Kundenportal myCSS oder telefonisch bei der CSS kannst du auch deine bisherige Kostenbeteiligung des Jahres einsehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.95,
+   "t": "2026-12-04T19:28:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich steig jetzt aus. Merci.",
+   "stt": "gut äh ich steig jetzt aus merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:28:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag und auf Wiedersehen! Wenn Sie noch Fragen zu Franchise, Selbstbehalt oder Prämien haben, sind wir für Sie da. Rufen Sie uns gerne an oder nutzen Sie myCSS. Gute Fahrt!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.66,
+   "t": "2026-12-04T19:29:01+00:00"
+  }
+ ]
+}

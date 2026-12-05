@@ -1,0 +1,152 @@
+{
+ "conv_id": "P317-c04",
+ "persona_id": "P317",
+ "scenario": "Walter versteht eine Prämienerhöhung nicht und fragt auf Französisch nach Gesellschaft",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:18:30+00:00",
+ "ended": "2026-12-04T21:19:18+00:00",
+ "labels": {
+  "szenario": "Walter fragt zur Prämienerhöhung und spricht auf Französisch über Einsamkeit.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fachwort",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Behauptet zunächst fälschlich, der Gesundheitszustand beeinflusse die Grundversicherungsprämie; korrigiert dies erst auf Nachfrage. Versteht die französische Frage nicht."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:18:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Prämie ist teurer geworden, obwohl ich kaum beim Arzt war. Wieso?",
+   "stt": "ähm meine premiere ist teurer geworden obwohl ich kaum beim arzt war wieso",
+   "pause_before_s": 0.0,
+   "noise": "Fernseher",
+   "t": "2026-12-04T21:18:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Prämie hängt nicht nur von Ihrer Inanspruchnahme von Leistungen ab. Sie wird von vielen Faktoren beeinflusst: allgemeine Kostenentwicklung im Gesundheitswesen, Tarifanpassungen bei Ärzten und Spitälern, aber auch die Kosten anderer Versicherter in Ihrer Region und das gewählte Modell. Dass Sie wenig Leistungen bezogen haben, ändert nichts an den kalkulatorischen Grundlagen der Prämie. Für eine genaue Erklärung Ihrer konkreten Prämie wenden Sie sich bitte direkt an Ihre CSS-Agentur oder schauen Sie im Kundenportal myCSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.43,
+   "t": "2026-12-04T21:18:36+00:00",
+   "heard_text": "Die Prämie hängt nicht nur von Ihrer Inanspruchnahme von Leistungen ab. Sie wird von vielen Faktoren beeinflusst: allgemeine",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aha. Äh, also meine Nachbarin zahlt gleich viel, wenn sie dieselbe Franchise hat?",
+   "stt": "aha äh also meine nachbarin zahlt gleich viel wenn sie dieselbe frank schiese hat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:40+00:00",
+   "interrupted_cassie_after_words": 18
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist möglich, denn Prämien unterscheiden sich je nach Kanton, Region, Versicherungsmodell und Versicherer. Auch wenn zwei Personen dieselbe Franchise wählen, können die monatlichen Prämien bei verschiedenen Kassen oder in verschiedenen Kantonen deutlich voneinander abweichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.71,
+   "t": "2026-12-04T21:18:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und wenn wir beide CSS haben, hier im gleichen Haus, äh, aber andere Modelle?",
+   "stt": "und wenn wir beide ces es haben hier im gleichen haus äh aber andere modelle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei der CSS können unterschiedliche Modelle die Prämie beeinflussen, auch wenn Franchise und Kanton gleich sind. Modelle wie Standard, Family, Natura oder Multimed haben unterschiedliche Leistungen und Kostenstrukturen. Zudem spielen auch Ihr Alter und Ihr Gesundheitszustand eine Rolle. Ein persönlicher Vergleich lohnt sich, zum Beispiel auf priminfo.admin.ch oder mit einer Beratung bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.41,
+   "t": "2026-12-04T21:18:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Mein Gesundheitszustand? Äh, ich dachte, in der Grundversicherung zählt der nicht?",
+   "stt": "mein gesundheits zustand äh ich dachte in der grund sicherung zählt der nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig, in der obligatorischen Grundversicherung wird bei der Prämienberechnung Ihr Gesundheitszustand nicht berücksichtigt. Die Prämie hängt von Kanton, Region, gewähltem Modell und Franchise ab – nicht davon, ob Sie gesund sind oder bereits Leistungen bezogen haben. Auch bei gleicher Franchise und gleichem Modell können die Prämien je nach Versicherer unterschiedlich sein.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.79,
+   "t": "2026-12-04T21:18:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, das beruhigt. [Pause 3 s] Vous êtes seule, Cassie? Ich bin abends oft allein.",
+   "stt": "gut das beruhigt wo set seul kassi ich bin abends oft allein",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:18:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann Ihnen keine persönliche Empfehlung für eine bestimmte Kasse geben, da ich keinen Zugriff auf Ihre Daten habe. Für eine faire und passende Wahl vergleichen Sie die Prämien offiziell auf priminfo.admin.ch mit Ihrer Franchise, Ihrem Kanton und Ihrem Modell. Für eine individuelle Beratung können Sie sich an eine CSS-Agentur in Ihrer Nähe wenden oder die Kundenberatung der CSS unter der Nummer auf Ihrer Police kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.53,
+   "t": "2026-12-04T21:19:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich fragte ob Sie allein sind. Ich wollte nur ein bisschen plaudern.",
+   "stt": "nein äh ich fragte ob sie allein sind ich wollte nur ein bisschen plaudern",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:19:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin eine KI und habe keine Gefühle, aber ich bin gerne für Sie da. Wenn Sie einfach reden möchten, bin ich hier. Was beschäftigt Sie gerade?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.06,
+   "t": "2026-12-04T21:19:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Frau fehlt mir halt. Ich telefoniere morgen meiner Tochter, merci.",
+   "stt": "ähm meine frau fehlt mir halt ich telefoniere morgen meiner tochter merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:19:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das tut mir leid zu hören. Es ist schön, dass Sie morgen mit Ihrer Tochter sprechen. Das kann wirklich trösten. Wenn Sie Fragen zur Krankenversicherung haben oder etwas Bestimmtes wissen möchten, helfe ich Ihnen gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.22,
+   "t": "2026-12-04T21:19:12+00:00"
+  }
+ ]
+}

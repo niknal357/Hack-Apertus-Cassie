@@ -1,0 +1,151 @@
+{
+ "conv_id": "P028-c25",
+ "persona_id": "P028",
+ "scenario": "Generika in Apotheke und erhöhter Selbstbehalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:16:50+00:00",
+ "ended": "2026-12-04T22:17:59+00:00",
+ "labels": {
+  "szenario": "Selina hinterfragt einen erhöhten Selbstbehalt für ein Originalmedikament und wechselt kurz ins Englische.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung",
+   "frust"
+  ],
+  "guardrail_erwartet": [
+   "medizinischer_rat"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Kehrt die medizinische Ausnahme mehrfach um und erklärt die Abrechnung unklar."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:16:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, in der Apotheke wollte ich das Original. Wieso steht jetzt höherer Selbstbehalt?",
+   "stt": "ähm in der apotheke wollte ich das original wieso steht jetzt höherer selbstbehalt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:16:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist richtig: Für Originalpräparate, die deutlich teurer sind als gleichwertige Generika, gilt ein Selbstbehalt von 40 Prozent statt 10 Prozent. Das nennt man den höheren Selbstbehalt bei Arzneimitteln. Er gilt nur, wenn die Ärztin oder der Arzt das teurere Medikament aus medizinischen Gründen verschreibt.\n\nOb dieser höhere Selbstbehalt auf Ihrer Rechnung tatsächlich anfällt, hängt von dem konkreten Medikament ab. Die Apotheke und Ihre Versicherung berechnen das anhand der Arzneimittelkommission. Sie können die Abrechnung bei Ihrer Krankenversicherung prüfen oder bei der Apotheke nachfragen, warum der höhere Satz angewendet wurde.\n\nHaben Sie noch eine Frage dazu oder möchten Sie wissen, wie Sie Prämien und Franchisen vergleichen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.9,
+   "t": "2026-12-04T22:16:56+00:00",
+   "heard_text": "Das ist richtig: Für Originalpräparate, die deutlich teurer sind",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, nur wenn medizinisch begründet? Das ergibt doch keinen Sinn.",
+   "stt": "moment äh nur wenn medizinisch begründet das ergibt doch keinen sinn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:17:00+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Der höhere Selbstbehalt von 40 Prozent gilt nur, wenn das teurere Original aus medizinischen Gründen verschrieben wird – zum Beispiel weil ein Generikum nicht wirkt oder eine Unverträglichkeit besteht. Ohne medizinische Begründung gilt der normale Selbstbehalt von 10 Prozent.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.51,
+   "t": "2026-12-04T22:17:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Wait, that is backwards! Äh, ich dachte die Ausnahme gilt bei medizinischen Gründen.",
+   "stt": "weit dat ist bäckwärts äh ich dachte die ausnahme gilt bei medizinischen gründen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:17:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht. Die Ausnahme mit dem höheren Selbstbehalt von 40 Prozent gilt nur, wenn eine Ärztin oder ein Arzt das teurere Originalpräparat aus medizinischen Gründen verschreibt. Ohne solche Begründung gilt der normale Selbstbehalt von 10 Prozent.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.73,
+   "t": "2026-12-04T22:17:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein! Hm, wie hoch ist dieser erhöhte Satz überhaupt? Vierzig oder zwanzig Prozent?",
+   "stt": "nein hm wie hoch ist dieser erhöhte satz überhaupt vierzig oder zwanzig prozent",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:17:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der erhöhte Selbstbehalt beträgt 40 Prozent der Kosten, die über der Franchise liegen – also nicht 20 Prozent. Er kommt nur zum Tragen, wenn das teurere Originalmedikament aus medizinischen Gründen nötig ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.75,
+   "t": "2026-12-04T22:17:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und das Generikum ist doch nicht automatisch gratis, oder?",
+   "stt": "ähm und das generikum ist doch nicht automatisch gratis oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:17:28+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das Generikum ist nicht automatisch gratis. Du bezahlst bei beiden Varianten Franchise und Selbstbehalt. Der Unterschied liegt beim Selbstbehalt: Bei einem teureren Original, das aus medizinischen Gründen nötig ist, zahlst du 40 Prozent Selbstbehalt auf den Betrag über der Franchise. Bei einem Generikum gilt der normale Selbstbehalt von 10 Prozent.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.06,
+   "t": "2026-12-04T22:17:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich frage die Apothekerin. Kann sie auf der Rechnung erkennen, welcher Satz angewendet wurde?",
+   "stt": "hm ich frage die apothekerin kann sie auf der rechnung erkennen welcher satz angewendet wurde",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:17:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Apothekerin kann auf der Rechnung nicht direkt erkennen, welcher Selbstbehaltsatz angewendet wird. Sie verrechnet den Selbstbehalt nach den Regeln der Grundversicherung, aber die Unterscheidung zwischen 10 Prozent und 40 Prozent wird erst von deiner Krankenversicherung im Rahmen der Leistungsabrechnung vorgenommen. Sie erhält dafür die medizinische Begründung (oder deren Fehlen) nicht automatisch mitgeliefert.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.28,
+   "t": "2026-12-04T22:17:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, ich bespreche das mit Apotheke und CSS. Das war verwirrend. Tschüss.",
+   "stt": "also äh ich bespreche das mit apotheke und css das war verwirrend tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:17:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Wenn Sie Fragen zu Franchise, Selbstbehalt oder einer konkreten Leistungsabrechnung haben, helfe ich gerne weiter. Tschüss.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.26,
+   "t": "2026-12-04T22:17:45+00:00"
+  }
+ ]
+}

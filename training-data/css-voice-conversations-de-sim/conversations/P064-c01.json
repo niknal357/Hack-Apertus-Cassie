@@ -1,0 +1,114 @@
+{
+ "conv_id": "P064-c01",
+ "persona_id": "P064",
+ "scenario": "Dialyse und Kostenbeteiligung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:26+00:00",
+ "ended": "2026-12-04T19:12:16+00:00",
+ "labels": {
+  "szenario": "Regelmässige Dialyse und Kosten nach Jahresende",
+  "edge_cases": [
+   "wiederholung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Mehrfach erneut begrüsst und geduzt; suggeriert Franchise sei nur bei Überschreitung zu bezahlen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich gehe dreimal die Woche zur Dialyse. Muss ich jedes Mal Selbstbehalt zahlen?",
+   "stt": "hm ich gehe dreimal die woche zur dialyse. muss ich jedes mal selbstbehalt zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Dialyse gelten die normalen Regeln der Grundversicherung: Du zahlst zuerst deine Franchise pro Jahr und dann maximal 10 Prozent Selbstbehalt bis CHF 700 (bei Erwachsenen). Der Selbstbehalt wird pro Kalenderjahr und pro Person berechnet, nicht pro Behandlung. Wenn deine Franchise im Jahr bereits erreicht ist, zahlst du nur noch den 10‑Prozent‑Selbstbehalt pro Rechnung, bis der Jahreshöchstbetrag erreicht ist. Für eine genaue Berechnung benötige ich den Betrag einer einzelnen Dialyse-Rechnung und deine gewählte Franchise. Hast du diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.37,
+   "t": "2026-12-04T19:08:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, nein, die Rechnung habe ich nicht hier. Was passiert nach den siebenhundert?",
+   "stt": "hm, nein, die rechnung habe ich nicht hier. was passiert nach den siebenhundert?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn du im Kalenderjahr den maximalen Selbstbehalt von CHF 700 (für Erwachsene) erreicht hast, übernimmt deine Krankenversicherung die restlichen Kosten für die gedeckten Leistungen der Grundversicherung bis zum Jahresende vollständig. Du musst dann für weitere Behandlungen in diesem Jahr keinen Selbstbehalt mehr bezahlen. Die Franchise musst du pro Jahr nur einmal bezahlen, danach gilt sie als erreicht. Für eine konkrete Berechnung einer Rechnung brauche ich den Betrag und deine Franchise. Hast du diese Angaben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.78,
+   "t": "2026-12-04T19:09:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, die dreihundert habe ich schon bezahlt. Und nach Dezember?",
+   "stt": "hm, die dreihundert habe ich schon bezahlt. und nach dezember?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise von CHF 300 gilt pro Kalenderjahr und beginnt am 1. Januar wieder bei null. Im neuen Jahr musst du sie erneut bezahlen, wenn du wieder über die Franchise hinaus medizinische Leistungen in Anspruch nimmst. Der Selbstbehalt von maximal CHF 700 pro Jahr wird ebenfalls jedes Jahr neu berechnet. Hast du noch Fragen zu den Regeln oder möchtest du wissen, wo du deine persönlichen Franchisestufen einsehen kannst?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.46,
+   "t": "2026-12-04T19:10:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, also muss ich die dreihundert im Januar wieder selbst zahlen?",
+   "stt": "hm, also muss ich die dreihundert im januar wieder selbst zahlen?",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, genau so ist es. Die Franchise von CHF 300 gilt pro Kalenderjahr und wird am 1. Januar wieder auf null zurückgesetzt. Im Januar musst du sie also erneut bezahlen, wenn du Leistungen beanspruchst, die über der Franchise liegen. Hast du noch Fragen dazu oder möchtest du wissen, wie du deine Franchisestufen bei der CSS ändern kannst?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.67,
+   "t": "2026-12-04T19:10:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, gut. Ich schaue die Abrechnung an. Danke.",
+   "stt": "hm, gut. ich schaue die abrechnung an. danke.",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:11:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sehr gerne. Wenn Sie Fragen zu Ihrer konkreten Leistungsabrechnung haben – zum Beispiel, wie viel Franchise und Selbstbehalt bereits angerechnet wurden – nutzen Sie am besten das Kundenportal myCSS oder kontaktieren Sie die CSS-Beratung. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Rechnungen. Alles Gute und bleiben Sie gesund.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.91,
+   "t": "2026-12-04T19:11:18+00:00"
+  }
+ ]
+}

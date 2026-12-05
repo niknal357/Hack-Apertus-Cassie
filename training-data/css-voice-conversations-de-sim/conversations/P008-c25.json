@@ -1,0 +1,152 @@
+{
+ "conv_id": "P008-c25",
+ "persona_id": "P008",
+ "scenario": "Unfallversicherung über Caféjob bei wechselnden Wochenstunden",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:59:42+00:00",
+ "ended": "2026-12-04T22:00:43+00:00",
+ "labels": {
+  "szenario": "Noémie fragt bei unregelmässigem Caféjob nach Unfalldeckung und möglicher Prämienersparnis.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt falsch, bei weniger als acht Stunden bestehe keine obligatorische Berufsunfallversicherung über den Arbeitgeber; nennt Grunddeckung freiwillig."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:59:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich arbeite im Café nur manchmal. Kann ich Unfalldeckung bei Krankenkasse weglassen?",
+   "stt": "ähm ich arbeite im café nur manchmal kann ich unfall deckung bei krankenkasse weglassen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:59:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine verbindliche Auskunft geben, aber generell gilt: Die Unfallversicherung ist in der Grundversicherung der Krankenkasse für Arbeitnehmende obligatorisch enthalten. Sie können diese nicht einfach weglassen, wenn Sie in einem Arbeitsverhältnis stehen. Für Unfälle auf dem Arbeitsweg und während der Arbeit sind Sie automatisch über die obligatorische Unfallversicherung (UVG) versichert. Wenn Sie selbstständig sind, gilt das nicht automatisch. Für Details zu Ihrem konkreten Fall wenden Sie sich bitte an Ihre Krankenkasse oder Ihre Arbeitgeberin.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.22,
+   "t": "2026-12-04T21:59:46+00:00",
+   "heard_text": "Ich kann keine verbindliche Auskunft geben, aber generell gilt: Die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Freundin sagte ab acht Stunden pro Woche geht das. Stimmt nicht?",
+   "stt": "ähm meine freundin sagte ab acht stunden pro woche geht das stimmt nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:59:51+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine verbindliche Auskunft geben, aber generell gilt: Die Unfallversicherung ist für Arbeitnehmende obligatorisch, wenn sie mindestens acht Stunden pro Woche beim gleichen Arbeitgeber arbeiten. Wer weniger arbeitet, ist in der Regel nicht über die Arbeitgeber-Unfallversicherung versichert. Für solche Fälle bietet die Krankenversicherung eine freiwillige Unfallversicherung an. Prüfen Sie die Bedingungen und Prämien auf myCSS oder lassen Sie sich von der CSS persönlich beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.24,
+   "t": "2026-12-04T21:59:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, auch bei Arbeit selber nicht versichert, wenn ich sechs Stunden mache?",
+   "stt": "äh auch bei arbeit selber nicht versichert wenn ich sechs stunden mache",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:59:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine verbindliche Auskunft geben, aber generell gilt: Die obligatorische Unfallversicherung über den Arbeitgeber ist nur bei einer wöchentlichen Arbeitszeit von mindestens acht Stunden vorgesehen. Wer weniger arbeitet, ist über den Arbeitgeber nicht automatisch versichert. Für den Unfallschutz bei einer geringeren Arbeitszeit bietet die Krankenversicherung eine freiwillige Unfallversicherung an. Die genauen Bedingungen, Prämien und Deckungsumfang finden Sie auf myCSS oder bei einer persönlichen Beratung durch die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.46,
+   "t": "2026-12-04T22:00:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm [Pause 3 s] ich arbeite sechs eine Woche, zehn die andere. Wer weiss das sicher?",
+   "stt": "ähm ich arbeite sechs eine woche zehn die andere wer weiss das sicher",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:00:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine verbindliche Auskunft geben, aber generell gilt: Die obligatorische Unfallversicherung über den Arbeitgeber ist nur bei einer wöchentlichen Arbeitszeit von mindestens acht Stunden vorgesehen. Bei unregelmässiger Arbeit ist es entscheidend, wie viele Stunden Sie im Durchschnitt pro Woche leisten. Wenn Sie in der Summe nicht auf mindestens acht Stunden pro Woche kommen, gilt die Unfallversicherung über den Arbeitgeber nicht. Für diesen Fall bietet die Krankenversicherung eine freiwillige Unfallversicherung an. Für Ihre konkrete Situation wenden Sie sich bitte an die CSS persönlich oder prüfen Sie die Bedingungen auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.87,
+   "t": "2026-12-04T22:00:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ähm, kann Arbeitgeber seine Unfallversicherung fragen, bevor ich etwas kündige?",
+   "stt": "also ähm kann arbeitgeber seine unfallversicherung fragen bevor ich etwas kündige",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:00:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine verbindliche Auskunft geben, aber generell gilt: Der Arbeitgeber ist verpflichtet, Arbeitnehmende obligatorisch zu versichern, wenn diese mindestens acht Stunden pro Woche beim gleichen Arbeitgeber tätig sind. Bei unregelmässiger Arbeit muss die wöchentliche Arbeitszeit im Durchschnitt erreicht werden. Wenn Sie kündigen möchten und sich unsicher sind, ob Sie unter die obligatorische Versicherung fallen, fragen Sie den Arbeitgeber direkt nach Ihrer wöchentlichen Sollarbeitszeit und den Versicherungsbedingungen. Für eine verbindliche Klärung wenden Sie sich zudem an die CSS oder prüfen Sie Ihre Police auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.19,
+   "t": "2026-12-04T22:00:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:00:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Möchten Sie noch etwas zur Unfallversicherung, zur Franchise oder zu Ihrer Prämie wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.71,
+   "t": "2026-12-04T22:00:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm ich frage Arbeitgeber und CSS bevor ich irgendwas ändere. Merci.",
+   "stt": "ja ähm ich frage arbeitgeber und css bevor ich irgendwas ändere merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:00:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine sehr gute Idee. Fragen Sie zuerst bei Ihrem Arbeitgeber nach der wöchentlichen Arbeitszeit und den Versicherungsbedingungen. Danach können Sie bei der CSS auf myCSS nachsehen, welche freiwillige Unfallversicherung für Sie passt, oder sich persönlich beraten lassen. So handeln Sie sicher und vermeiden Lücken im Schutz. Haben Sie noch weitere Fragen zu Franchise, Prämien oder Abrechnungen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.82,
+   "t": "2026-12-04T22:00:34+00:00"
+  }
+ ]
+}

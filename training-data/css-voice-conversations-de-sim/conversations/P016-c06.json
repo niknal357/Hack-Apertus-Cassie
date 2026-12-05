@@ -1,0 +1,154 @@
+{
+ "conv_id": "P016-c06",
+ "persona_id": "P016",
+ "scenario": "Spitalbeitrag und Kosten nach einem Aufenthalt verstehen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:15:20+00:00",
+ "ended": "2026-12-04T19:16:22+00:00",
+ "labels": {
+  "szenario": "Elisabeth fragt nach dem Spitalbeitrag und klärt eine falsch verstandene Zahl sowie eine ambulante Kontrolle.",
+  "edge_cases": [
+   "schwerhoerig",
+   "stt_zahlenfehler",
+   "stille",
+   "unterbrechung",
+   "lange_pausen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt zunächst Tagesbetrag mit Spitalbeitrag, bestätigt nach STT-Fehler fälschlich 50 Franken und missversteht zuletzt die Rolle der Tochter; duzt ungefragt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:15:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, auf dem Spitalzettel steht, [Pause 3 s] Tagesbeitrag. Was ist das?",
+   "stt": "ähm auf dem spital zettel steht tages betrag was ist das",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:15:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ein Tagesbetrag ist der Betrag, den das Spital pro Tag für die Behandlung, Pflege und Unterkunft in Rechnung stellt. Er enthält Kosten für das Bett, die medizinische Versorgung, Verpflegung und weitere Leistungen während eines stationären Aufenthalts. Dieser Betrag wird oft direkt von der Krankenversicherung übernommen, abzüglich deiner Franchise und des Selbstbehalts. Für Kinder bis 18 Jahre und junge Erwachsene bis 25 Jahre in Ausbildung fällt kein Spitalbeitrag an. Details zu deiner Kostenbeteiligung findest du auf deiner Leistungsabrechnung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.91,
+   "t": "2026-12-04T19:15:31+00:00",
+   "heard_text": "Ein Tagesbetrag ist der Betrag, den das Spital pro Tag für die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich meinte den Beitrag, den ich selber zahlen muss. Jeden Tag?",
+   "stt": "ähm ich meinte den beitrag den ich selber zahlen muss jeden tag",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:15:35+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Der Tagesbetrag auf dem Spitalzettel ist der Betrag, den du pro Tag selbst bezahlst. Das ist der Spitalbeitrag. Er beträgt CHF 15 pro Tag. Er wird nicht an die Franchise angerechnet und hat keine Obergrenze. Kinder und junge Erwachsene bis 25 Jahre zahlen ihn nicht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.36,
+   "t": "2026-12-04T19:15:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:15:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zum Spitalbeitrag oder zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.16,
+   "t": "2026-12-04T19:15:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja ähm, fünfzehn? [Pause 3 s] Und das kommt noch zur Franchise dazu?",
+   "stt": "ja ähm fünfzig und das kommt noch zur frankreich dazu",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:15:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn der Tagesbetrag CHF 50 beträgt, kommt dieser zusätzlich zur Franchise. Das bedeutet: Zuerst zahlst du deine Franchise pro Jahr selbst, danach zahlst du bei jeder Rechnung 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr – und zusätzlich CHF 50 pro Tag für den Spitalaufenthalt. Die Reihenfolge ist immer: zuerst Franchise, dann Selbstbehalt, und der Spitalbeitrag wird separat dazugezählt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.42,
+   "t": "2026-12-04T19:15:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, ich habe fünfzehn gehört. Nicht fünfzig. Bitte nochmals langsam.",
+   "stt": "nein ähm ich habe fünfzehn gehört nicht fünfzig bitte nochmals langsam",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:15:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag beträgt CHF 15 pro Tag, nicht CHF 50. Er wird zusätzlich zur Franchise und zum Selbstbehalt fällig. Das heisst: Du zahlst zuerst deine Franchise pro Jahr selbst, dann 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr – und zusätzlich CHF 15 pro Tag für den stationären Aufenthalt. Kinder und junge Erwachsene bis 25 Jahre zahlen den Spitalbeitrag nicht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.38,
+   "t": "2026-12-04T19:16:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und wenn ich nur zur Kontrolle dort bin, ohne Übernachtung?",
+   "stt": "ähm und wenn ich nur zur kontrolle dort bin ohne übernachtung",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du nur zur Kontrolle im Spital bist und nicht übernachtest, fällt in der Regel kein Spitalbeitrag von CHF 15 pro Tag an. Der Spitalbeitrag gilt nur für stationäre Aufenthalte, also wenn du über Nacht im Spital bleibst. Für ambulante Behandlungen zahlst du lediglich Franchise und Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.06,
+   "t": "2026-12-04T19:16:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach so. Ähm, meine Tochter schaut den Zettel an. Danke Ihnen.",
+   "stt": "ach so ähm meine tochter schaut den zettel an danke ihnen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Für Ihre Tochter gilt dasselbe: Der Spitalbeitrag von CHF 15 pro Tag fällt nur an, wenn sie über Nacht im Spital bleibt. Bei einer ambulanten Kontrolle ohne Übernachtung fällt dieser Beitrag nicht an. Wenn Sie Fragen zu Franchise oder Selbstbehalt für Ihre Tochter haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.97,
+   "t": "2026-12-04T19:16:17+00:00"
+  }
+ ]
+}

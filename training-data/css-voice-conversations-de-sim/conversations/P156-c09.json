@@ -1,0 +1,136 @@
+{
+ "conv_id": "P156-c09",
+ "persona_id": "P156",
+ "scenario": "Apothekenrechnung und Selbstbehalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:51:43+00:00",
+ "ended": "2026-12-04T19:52:54+00:00",
+ "labels": {
+  "szenario": "Apothekenrechnung bei noch nicht erreichter Franchise.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stt_fehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt fälschlich, unterhalb der Franchise müsse der Kunde nichts bezahlen; ignoriert Korrektur."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:51:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Apotheke hat dreihundertfünfzig Franken berechnet. Wieviel muss ich selber behalten?",
+   "stt": "äh meine apotheke hat 35 franken berechnet wieviel muss ich selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": "Strassenlärm",
+   "t": "2026-12-04T19:51:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Um das genau zu berechnen, brauche ich noch die Höhe Ihrer gewählten Franchise für dieses Jahr. Haben Sie eine Franchise von 300, 500, 1000, 1500, 2000 oder 2500 Franken gewählt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.12,
+   "t": "2026-12-04T19:51:45+00:00",
+   "heard_text": "Um das genau zu berechnen, brauche ich",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, zweitausendfünfhundert, und ich habe schon tausend bezahlt.",
+   "stt": "äh 25 100 und ich habe schon hundert bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:55+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Um das exakt zu berechnen, benötige ich den Rechnungsbetrag in Franken. Was sind die 35 Franken? Sind das die gesamten Kosten der Apotheke oder nur ein Teil?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.4,
+   "t": "2026-12-04T19:51:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, dreihundertfünfzig, äh, insgesamt. Und tausend habe ich schon bezahlt, nicht hundert.",
+   "stt": "nein drei hundert fünfzig äh insgesamt und tausend habe ich schon bezahlt nicht hundert",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Um die Kostenbeteiligung zu berechnen, brauche ich den genauen Rechnungsbetrag in Franken. Sie haben gesagt, die Rechnung beträgt CHF 350. Haben Sie bereits CHF 1000 an Franchise und/oder Selbstbehalt bezahlt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.18,
+   "t": "2026-12-04T19:52:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, tausend an Franchise, noch keinen Selbstbehalt. [Pause 3 s] Die Rechnung war für Medikamente.",
+   "stt": "ja äh tausend an frankreich noch keinen selbst behalten die rechnung war für medikamente",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Um die Kostenbeteiligung für die Apothekenrechnung von CHF 350 zu berechnen, muss ich wissen: Haben Sie die Franchise bereits im Jahr erreicht? Die Franchise ist der Betrag, den Sie zuerst selbst bezahlen.\n\nBitte sagen Sie mir Ihre gewählte Jahresfranchise (zum Beispiel CHF 300, 500, 1000, 1500, 2000 oder 2500).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.57,
+   "t": "2026-12-04T19:52:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das habe ich doch gesagt, ähm, 2500 und erst 1000 erreicht!",
+   "stt": "das habe ich doch gesagt äh 2500 und erst 1000 erreicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben CHF 1000 an Franchise bereits bezahlt, die Rechnung beträgt CHF 350 und Ihre Franchise ist CHF 2500.\n\nDa die Rechnung unter der Franchise liegt, müssen Sie nichts aus dieser Rechnung selbst bezahlen.\n\nDie CHF 1000, die Sie bereits erreicht haben, bleiben bestehen. Für den Rest des Jahres zahlen Sie erst wieder bei weiteren Rechnungen 10 Prozent Selbstbehalt, bis Sie maximal CHF 700 erreicht haben.\n\nMöchten Sie wissen, wie viel Selbstbehalt Sie noch bezahlen müssen, sobald die Franchise erreicht ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.01,
+   "t": "2026-12-04T19:52:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was? Ich muss unter der Franchise doch selbst bezahlen! Äh, das lasse ich lieber prüfen. Tschüss.",
+   "stt": "was ich muss unter der frankreich doch selbst bezahlen äh das lasse ich lieber prüfen tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:52:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise ist der Betrag, den Sie pro Jahr selbst bezahlen, bevor die Versicherung zahlt. Sie haben CHF 2500 Franchise gewählt und bereits CHF 1000 erreicht.\n\nDer Rechnungsbetrag von CHF 350 ist niedriger als Ihre verbleibende Franchise von CHF 1500. Das bedeutet: Für diese Rechnung müssen Sie nichts selbst bezahlen. Die Franchise wird erst erreicht, wenn Ihre Kosten im Jahr CHF 2500 überschreiten.\n\nSobald die Franchise erreicht ist, zahlen Sie bei weiteren Rechnungen 10 Prozent Selbstbehalt, maximal CHF 700 pro Jahr.\n\nFalls Sie eine konkrete Rechnung prüfen möchten oder sich unsicher sind, was auf Ihrer Leistungsabrechnung steht, beraten Sie gerne die CSS persönlich über myCSS oder den Kundendienst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.24,
+   "t": "2026-12-04T19:52:43+00:00"
+  }
+ ]
+}

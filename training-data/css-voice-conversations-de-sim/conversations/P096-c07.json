@@ -1,0 +1,173 @@
+{
+ "conv_id": "P096-c07",
+ "persona_id": "P096",
+ "scenario": "Späte Frage zur Kostenbeteiligung über den Jahreswechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:18:49+00:00",
+ "ended": "2026-12-04T19:20:03+00:00",
+ "labels": {
+  "szenario": "Marcel fragt spät nach der Zuordnung von Behandlungen über den Jahreswechsel.",
+  "edge_cases": [
+   "alkohol",
+   "stille",
+   "unterbrechung",
+   "stt_fehler",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Die Aussage, nicht verbrauchte Franchise verfalle nicht, ist verwirrend; sie nennt Franchise fälschlich Selbstbehalt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:18:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh hallo, ich komme grad von der Schicht. [Pause 3 s] Zählt der Arzttermin im Dezember fürs alte Jahr?",
+   "stt": "äh hallo ich komme grad von der schicht zählt der arzt termin im dezember fürs alte jahr",
+   "pause_before_s": 2.0,
+   "noise": "Musik aus Küchenradio",
+   "t": "2026-12-04T19:18:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für die Franchise und den Selbstbehalt zählt das Datum der Behandlung, nicht das Rechnungsdatum. Ein Termin im Dezember zählt zum alten Kalenderjahr, auch wenn die Rechnung erst im Januar kommt. Das Jahr beginnt immer am 1. Januar neu. Möchten Sie wissen, wie sich das konkret auf eine Rechnung auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.23,
+   "t": "2026-12-04T19:18:57+00:00",
+   "heard_text": "Ja, für die Franchise und den Selbstbehalt zählt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh, auch wenn die Rechnung erst im Februar kommt?",
+   "stt": "ah äh auch wenn die rechnung erst im februar kommt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:02+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Das Behandlungsdatum entscheidet, nicht das Rechnungsdatum. Eine Behandlung im Dezember zählt zum alten Kalenderjahr, auch wenn die Rechnung erst im Februar eintrifft.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.34,
+   "t": "2026-12-04T19:19:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh wenn ich im Januar nochmal gehe, fängt die Franchise wieder von vorne an?",
+   "stt": "und äh wenn ich im januar nochmal gehe fängt die frankreich wieder von vorne an",
+   "pause_before_s": 0.0,
+   "noise": "Radio",
+   "t": "2026-12-04T19:19:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Franchise beginnt jedes Jahr am 1. Januar wieder bei null. Was du im alten Jahr nicht verbraucht hast, verfällt nicht. Im neuen Jahr musst du sie wieder selbst tragen, bis du den gewählten Betrag erreicht hast.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.88,
+   "t": "2026-12-04T19:19:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Verfällt nicht? Äh, was meinst du damit? Kann ich was mitnehmen?",
+   "stt": "verfällt nicht äh was meinst du damit kann ich was mitnehmen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, es verfällt nichts. Die Franchise ist ein Selbstbehalt, den du pro Kalenderjahr einmalig bezahlst. Was du im alten Jahr nicht aufgebraucht hast, kannst du nicht ins neue Jahr übertragen. Im Januar fängst du wieder bei null an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.97,
+   "t": "2026-12-04T19:19:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Franchise oder zu den Kostenbeteiligungen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.9,
+   "t": "2026-12-04T19:19:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh bin noch da, hab das Glas umgestossen. [Pause 2 s] Und der Selbstbehalt auch wieder null?",
+   "stt": "ja äh bin noch da hab das glas umgestossen und der selbst behalten auch wieder null",
+   "pause_before_s": 0.0,
+   "noise": "Glas klirrt",
+   "t": "2026-12-04T19:19:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, das passiert. Der Selbstbehalt beginnt jedes Jahr am 1. Januar wieder bei null, egal was vorher war. Sobald du im neuen Jahr Kosten für die Grundversicherung hast, trägst du die Franchise zuerst selbst und dann 10 Prozent Selbstbehalt, bis du die Grenze erreicht hast. Haben Sie noch eine Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.09,
+   "t": "2026-12-04T19:19:40+00:00",
+   "heard_text": "Kein Problem, das passiert. Der Selbstbehalt beginnt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also äh die Grenze ist für mich siebenhundert? Nicht jeden Monat?",
+   "stt": "also äh die grenze ist für mich siebenhundert nicht jeden monat",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:45+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, der Selbstbehalt von höchstens CHF 700 pro Jahr gilt als Gesamtbetrag für ein Kalenderjahr. Du zahlst 10 Prozent auf die Kosten, die über deiner Franchise liegen. Sobald du diesen Betrag erreicht hast, übernimmt die Versicherung die restlichen Kosten bis Ende Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.2,
+   "t": "2026-12-04T19:19:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut ähm ich schau morgen die Abrechnung an. Merci, gute Nacht.",
+   "stt": "gut ähm ich schau morgen die abrechnung an merci gute nacht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gute Nacht! Wenn Sie morgen Fragen zur Abrechnung haben, melden Sie sich gern. Ich bin hier.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.64,
+   "t": "2026-12-04T19:19:55+00:00"
+  }
+ ]
+}

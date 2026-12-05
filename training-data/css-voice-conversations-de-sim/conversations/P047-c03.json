@@ -1,0 +1,114 @@
+{
+ "conv_id": "P047-c03",
+ "persona_id": "P047",
+ "scenario": "Ähm, was ist eigentlich eine Franchise für mich mit sechzehn?",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:08:19+00:00",
+ "ended": "2026-12-04T19:11:28+00:00",
+ "labels": {
+  "szenario": "Jugendlicher fragt nach Franchise und Selbstbehalt für Kinder.",
+  "edge_cases": [
+   "begriffe_verwechseln"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt fälschlich, bei null Franchise falle kein Selbstbehalt an; nennt die Kinderfranchise pauschal null."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:08:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, was ist eigentlich eine Franchise für mich mit sechzehn?",
+   "stt": "ähm was ist eigentlich eine franchise für mich mit sechzehn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für dich als 16-Jährige gilt die Franchise von CHF 0. Du zahlst also im Jahr nichts selbst von deinen Gesundheitskosten der Grundversicherung, bevor die Versicherung beginnt zu zahlen. Das ist gesetzlich für Kinder bis 18 Jahre so festgelegt. Quelle: BAG. Möchten Sie wissen, wie Franchise und Selbstbehalt ab 19 Jahren funktionieren?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.16,
+   "t": "2026-12-04T19:08:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, aber muss ich dann nicht trotzdem Selbstbehalt zahlen?",
+   "stt": "äh aber muss ich dann nicht trotzdem selbstbehalt zahlen",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:08:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, nicht zusätzlich zur Franchise. Bei einer Franchise von CHF 0 zahlst du gar nichts selbst, bevor die Versicherung einspringt. Der Selbstbehalt von 10 Prozent kommt erst zum Tragen, wenn die Franchise bereits erreicht ist – das ist bei CHF 0 aber gar nicht möglich. Du zahlst also weder Franchise noch Selbstbehalt, bis du 18 Jahre alt bist. Quelle: BAG.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.59,
+   "t": "2026-12-04T19:09:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, bei null ist die Franchise doch sofort erreicht, oder?",
+   "stt": "aber äh bei null ist die franchise doch sofort erreicht oder",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:09:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist ein häufiges Missverständnis. Bei CHF 0 Franchise musst du nichts selbst bezahlen, bevor die Versicherung übernimmt. Die Franchise ist der Betrag, den du pro Jahr selbst übernehmen musst; bei CHF 0 ist dieser Betrag null. Erst wenn du Kosten über der Franchise hast, kommt der Selbstbehalt zum Tragen. Bei CHF 0 Franchise gibt es also nichts zu erreichen – die Versicherung zahlt ab dem ersten Franken der Behandlung. Quelle: BAG.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.62,
+   "t": "2026-12-04T19:09:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, das klingt widersprüchlich. Muss ich nun zehn Prozent zahlen?",
+   "stt": "äh das klingt widersprüchlich. muss ich nun zehn prozent zahlen",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:10:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, bei einer Franchise von CHF 0 zahlst du keinen Selbstbehalt von 10 Prozent. Der Selbstbehalt von 10 Prozent gilt erst für Kosten, die über der Franchise liegen. Da deine Franchise CHF 0 beträgt, gibt es keinen Betrag, der zuerst von dir getragen werden müsste. Du zahlst erst etwas selbst, wenn die Behandlungskosten höher sind als deine Franchise – und bei CHF 0 ist das erst gar nicht der Fall. Quelle: BAG.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.97,
+   "t": "2026-12-04T19:10:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das verstehe ich nicht, äh, ich frage meinen Vater. Tschüss.",
+   "stt": "das verstehe ich nicht äh ich frage meinen vater tschüss",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:10:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss. Wenn Sie Fragen zur Franchise oder zu Ihrer Versicherung haben, helfe ich gerne weiter. Sie erreichen die CSS-Kundenberatung auch unter der Nummer 058 860 60 60 oder im Portal myCSS. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.5,
+   "t": "2026-12-04T19:10:45+00:00"
+  }
+ ]
+}

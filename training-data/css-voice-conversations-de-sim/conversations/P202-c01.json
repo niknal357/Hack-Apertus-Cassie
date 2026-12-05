@@ -1,0 +1,136 @@
+{
+ "conv_id": "P202-c01",
+ "persona_id": "P202",
+ "scenario": "Spitalrechnung und Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:06:31+00:00",
+ "ended": "2026-12-04T20:09:57+00:00",
+ "labels": {
+  "szenario": "Arjun klärt eine Spitalrechnung, Franchise und täglichen Spitalbeitrag.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Die Formulierung voller Kalendertag ist hinsichtlich Eintritts- und Austrittstag unklar; verweist auf Abrechnung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:06:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Guten Tag, äh, meine Spitalrechnung ist dreitausend Franken. My deductible ist fünfzehnhundert, was zahle ich?",
+   "stt": "guten Tag äh meine Spital Rechnung ist 3000 Franken mei Detektiv ist 15 100 was zahle ich",
+   "pause_before_s": 0.0,
+   "noise": "Tramgeräusch",
+   "t": "2026-12-04T20:06:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Ich habe Ihre Zahlen nicht ganz verstanden. Könnten Sie bitte den Rechnungsbetrag und Ihre gewählte Franchise nennen? Zum Beispiel: „Meine Rechnung beträgt CHF 3000 und meine Franchise ist CHF 1500.“ Dann kann ich Ihnen die Kostenbeteiligung berechnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.64,
+   "t": "2026-12-04T20:06:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, also dreitausend Rechnung und meine Franchise ist tausendfünfhundert. [Pause 2 s] Ich hatte noch keine Kosten.",
+   "stt": "ja also 3000 Rechnung und meine Frankreich ist 1500 ich hatte noch keine Kosten",
+   "pause_before_s": 1.1,
+   "noise": null,
+   "t": "2026-12-04T20:06:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Rechnung CHF 3000, Franchise CHF 1500 und noch keine Kosten im Jahr bezahlt.\n\nDa die Rechnung über Ihrer Franchise liegt, zahlen Sie zuerst die Franchise CHF 1500 selbst. Vom Rest CHF 1500 zahlen Sie 10 Prozent Selbstbehalt, also CHF 150. Ihr Anteil beträgt also CHF 1650.\n\nDie Versicherung übernimmt CHF 1350. Beachten Sie, dass der jährliche Selbstbehalts-Höchstbetrag CHF 700 beträgt. Wenn Sie diesen bereits erreicht haben, fällt kein Selbstbehalt mehr an.\n\nFür eine genaue Abrechnung und Ihre konkrete Police wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 26.94,
+   "t": "2026-12-04T20:07:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh, das ist nur wenn die ganze Rechnung gedeckt ist, oder?",
+   "stt": "okay äh das ist nur wenn die ganze Rechnung gedeckt ist oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Das gilt nur für Leistungen, die in der Grundversicherung gedeckt sind.\n\nWenn die CHF 3000 Rechnung vollständig von der Grundversicherung übernommen wird, zahlen Sie Franchise plus 10 Prozent Selbstbehalt auf den Betrag über der Franchise.\n\nWenn die Rechnung nur teilweise gedeckt ist (zum Beispiel weil ein Teil nicht versichert ist oder Sie Zusatzversicherungen nutzen), ändert sich die Berechnung. Dann wird nur der versicherte Anteil berücksichtigt.\n\nFür Ihre persönliche Abrechnung und die genaue Aufteilung empfehle ich Ihnen den Kundenbereich myCSS oder eine Beratung bei Ihrer CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 22.51,
+   "t": "2026-12-04T20:07:55+00:00",
+   "heard_text": "Genau. Das gilt nur für Leistungen, die in der Grundversicherung gedeckt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh und das Spital verlangt noch fünfzehn Franken pro Tag, ist das extra?",
+   "stt": "äh und das Spital verlangt noch fünfzig Franken pro Tag ist das extra",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:06+00:00",
+   "interrupted_cassie_after_words": 11
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist extra. Zusätzlich zur Franchise und zum Selbstbehalt fällt ein Spitalbeitrag von CHF 15 pro Tag an. Dieser wird nicht an die Franchise oder den Selbstbehalts-Höchstbetrag angerechnet.\n\nBei einem stationären Aufenthalt zahlen Sie also zusätzlich zum Anteil aus Franchise und Selbstbehalt diesen täglichen Betrag direkt im Spital oder erhalten ihn in Rechnung gestellt. Kinder bis 18 Jahre und junge Erwachsene in Ausbildung zahlen keinen Spitalbeitrag.\n\nFür Ihre genaue Abrechnung prüfen Sie bitte die Leistungsabrechnung der CSS oder fragen in der Spitalverwaltung nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 30.35,
+   "t": "2026-12-04T20:08:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah fünfzehn, ja, äh danke. Ist das für jeden Tag im Spital?",
+   "stt": "ah 15 ja äh danke ist das für jeden Tag im Spital",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, der Spitalbeitrag von CHF 15 pro Tag gilt für jeden vollen Kalendertag eines stationären Spitalaufenthaltes.\n\nEr wird pro Tag berechnet, an dem Sie im Spital sind. Er zählt nicht als Teil der Franchise oder des Selbstbehalts und hat keine Jahresobergrenze.\n\nKinder bis 18 Jahre, junge Erwachsene bis 25 Jahre in Ausbildung sowie Frauen für Leistungen bei Mutterschaft sind davon befreit. Für alle anderen gilt der Beitrag pro Tag.\n\nBitte prüfen Sie Ihre Leistungsabrechnung der CSS oder fragen direkt im Spital nach, wie viele Tage genau verrechnet wurden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 25.48,
+   "t": "2026-12-04T20:09:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich schaue meine Abrechnung dann an. Danke.",
+   "stt": "okay äh ich schaue meine Abrechnung dann an danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:09:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Wenn Sie Fragen zu Ihrer konkreten Leistungsabrechnung haben, wenden Sie sich bitte an Ihre CSS-Agentur oder das Kundenportal myCSS. Ich wünsche Ihnen alles Gute.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.22,
+   "t": "2026-12-04T20:09:37+00:00"
+  }
+ ]
+}

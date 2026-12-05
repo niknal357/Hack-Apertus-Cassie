@@ -1,0 +1,166 @@
+{
+ "conv_id": "P002-c34",
+ "persona_id": "P002",
+ "scenario": "Alina fragt nach ärztlich angeordneter Spitex nach einer Operation und wechselt kurz ins Englische.",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:19:12+00:00",
+ "ended": "2026-12-04T23:20:09+00:00",
+ "labels": {
+  "szenario": "Alina fragt nach Spitex-Pflege, Haushaltshilfe und Kosten nach einer Operation.",
+  "edge_cases": [
+   "sprachwechsel",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet zunächst fälschlich Deckung für Putzen, korrigiert dies auf Nachfrage; verneint pauschal einen möglichen Pflegebeitrag und vermischt Haushaltshilfe mit Franchise."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:19:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nach meiner Operation kommt vielleicht die Spitex zu mir. Zahlt das die Kasse?",
+   "stt": "ähm nach meiner operation kommt vielleicht die spitex zu mir zahlt das die kasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Spitex-Leistungen werden von der obligatorischen Krankenversicherung übernommen, wenn sie ärztlich angeordnet sind und von einer zugelassenen Spitex-Organisation erbracht werden. Ob die Kosten vollständig gedeckt sind, hängt von Ihrer Franchise und Ihrem bereits bezahlten Selbstbehalt ab. Die CSS übernimmt ihren Anteil nach Abzug von Franchise und Selbstbehalt. Für eine genaue Berechnung benötige ich den Rechnungsbetrag und Ihre gewählte Franchise. Können Sie mir diese beiden Zahlen nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.62,
+   "t": "2026-12-04T23:19:21+00:00",
+   "heard_text": "Die Spitex-Leistungen werden von der obligatorischen Krankenversicherung übernommen, wenn sie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Warte, äh, ich hab noch keine Rechnung. Gilt das auch fürs Putzen?",
+   "stt": "warte äh ich habe noch keine rechnung gilt das auch fürs putzen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:24+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, wenn eine Ärztin oder ein Arzt die Spitex-Leistungen verordnet hat und diese medizinisch notwendig sind, übernimmt die Grundversicherung die Kosten. Das kann auch Hilfe beim Putzen und bei der Körperpflege umfassen. Ob und wie viel die Versicherung zahlt, hängt von der Verordnung und den Tarifen ab. Für Details zu Ihrer konkreten Situation wenden Sie sich bitte an Ihre CSS oder schauen Sie in Ihre Police.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.12,
+   "t": "2026-12-04T23:19:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, cleaning the flat? Meine Freundin sagt, das sei Haushalt und nicht Pflege.",
+   "stt": "äh klining de flät meine freundin sagt das sei haushalt und nicht pflege",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Haushaltshilfe wird von der obligatorischen Grundversicherung in der Regel nicht übernommen. Die Krankenkasse zahlt nur für medizinische Pflege und Betreuung, die aufgrund einer Krankheit, eines Unfalls oder einer Behinderung nötig sind und von einer Fachperson oder unter deren Anleitung erbracht werden. Reinigung und normale Haushaltsführung gehören nicht dazu. Ihre Freundin hat recht. Für Fragen zu Ihrer Police oder einer Verordnung wende ich mich bitte an die CSS oder eine Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.06,
+   "t": "2026-12-04T23:19:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, also Körperpflege und Wohnung putzen sind zwei verschiedene Sachen?",
+   "stt": "okay äh also körperpflege und wohnung putzen sind zwei verschiedene sachen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Körperpflege (zum Beispiel Waschen, Anziehen, Toilettenhygiene) kann unter bestimmten Voraussetzungen von der Grundversicherung übernommen werden, wenn sie medizinisch notwendig ist und von einer Pflegefachperson oder unter deren Anleitung erfolgt. Normales Putzen der Wohnung zählt nicht dazu. Für Ihre konkrete Situation und eine Verordnung wenden Sie sich bitte an Ihre CSS oder eine Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.23,
+   "t": "2026-12-04T23:19:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wer bestimmt denn, wie oft jemand kommen darf? Die Ärztin?",
+   "stt": "äh wer bestimmt denn wie oft jemand kommen darf die ärztin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Ärztin oder der Arzt entscheidet aufgrund Ihres medizinischen Bedarfs, welche Leistungen und wie oft diese notwendig sind. Sie verordnet die Spitex-Leistungen und legt den Umfang fest. Die Krankenkasse prüft dann, ob die Verordnung den Kriterien der Grundversicherung entspricht und übernimmt die Kosten im Rahmen der gesetzlichen Vorgaben. Für Details zu Ihrem Fall wenden Sie sich bitte an Ihre CSS oder direkt an die behandelnde Ärztin.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.39,
+   "t": "2026-12-04T23:19:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich zusätzlich zur Franchise noch einen täglichen Beitrag zahlen?",
+   "stt": "ähm muss ich zusätzlich zur franchise noch einen täglichen beitrag zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Zusätzlich zur Franchise zahlen Sie nur noch den Selbstbehalt von 10 Prozent auf die Kosten über der Franchise, bis maximal CHF 700 pro Jahr (Erwachsene) erreicht sind. Einen täglichen Beitrag gibt es nicht. Der Spitalbeitrag von CHF 15 pro Tag wird separat berechnet und ebenfalls nicht als täglicher Beitrag zur Franchise gezählt. Alles andere übernimmt die Krankenversicherung, sobald Franchise und Selbstbehalt erfüllt sind. Für Ihre konkrete Abrechnung wenden Sie sich bitte an die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.04,
+   "t": "2026-12-04T23:19:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh, kann die Spitex mir vorher sagen, was die Haushaltshilfe kostet?",
+   "stt": "okay äh kann die spitex mir vorher sagen was die haushaltshilfe kostet",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:19:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Spitex kann Ihnen in der Regel einen Kostenvoranschlag geben, aber keine verbindliche Zusage. Die tatsächlichen Kosten hängen von Art und Dauer der Leistungen, dem Tarif der Spitex-Organisation sowie Ihrer gewählten Franchise und Ihrem bereits verbrauchten Selbstbehalt ab. Die Krankenkasse übernimmt nur die medizinisch notwendigen Kosten gemäss Verordnung. Für eine genaue Berechnung Ihrer Kostenbeteiligung bei einer konkreten Rechnung nutzen Sie bitte das offizielle Tool auf priminfo.admin.ch oder lassen Sie sich von der CSS beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.55,
+   "t": "2026-12-04T23:19:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich frage dort und bei meiner Ärztin nach. Merci, tschüss.",
+   "stt": "gut äh ich frage dort und bei meiner ärztin nach merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:20:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Wenn Sie später noch Fragen haben – etwa zu Franchise, Selbstbehalt oder Prämien – melden Sie sich jederzeit. Ich wünsche Ihnen alles Gute und gute Besserung. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.81,
+   "t": "2026-12-04T23:20:03+00:00"
+  }
+ ]
+}

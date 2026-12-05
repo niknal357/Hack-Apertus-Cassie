@@ -1,0 +1,136 @@
+{
+ "conv_id": "P251-c08",
+ "persona_id": "P251",
+ "scenario": "Réchnung für Physiotherapie und Einreichen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:43:22+00:00",
+ "ended": "2026-12-04T20:43:55+00:00",
+ "labels": {
+  "szenario": "Maria fragt mit Hilfe der Enkelin nach dem Einreichen einer Physiotherapierechnung.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Stellt Abrechnungsweg fälschlich als Versicherungsmodell dar und behauptet pauschal Zahlungsnachweis und Originalrechnung seien nötig."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:43:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi äh, ich habe Physio Rechnung, muss ich an CSS schicken?",
+   "stt": "grüezi äh ich habe fiso rechnung muss ich an ces es schicken",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie von der CSS. Ob Sie die Rechnung an die CSS senden müssen, hängt vom Versicherungsmodell ab. Im Standardmodell Tiers garant schicken Sie die Originalrechnung an uns. Im Modell Tiers payant bezahlt die CSS direkt und sendet Ihnen die Kostenbeteiligung in Rechnung. Schauen Sie in Ihrer Police nach oder melden Sie sich im Kundenportal myCSS an. Haben Sie den Namen des Modells auf Ihrer Police?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.07,
+   "t": "2026-12-04T20:43:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, nicht Modell wissen. [Pause 4 s] Physiotherapeut sagt ich selber zahlen.",
+   "stt": "äh nicht modell wissen fiso therapeut sagt ich selber zahlen",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn der Therapeut sagt, dass Sie selbst zahlen müssen, handelt es sich höchstwahrscheinlich um das Modell Tiers garant. Das bedeutet: Sie bezahlen die Rechnung zunächst selbst und reichen die Originalrechnung inklusive Zahlungsnachweis bei der CSS ein. Wir übernehmen dann unseren Anteil abzüglich Franchise und Selbstbehalt. Bitte senden Sie die Rechnung mit Ihrer Versichertennummer und dem Behandlungsdatum an die CSS, damit wir sie bearbeiten können. Haben Sie noch Fragen zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.56,
+   "t": "2026-12-04T20:43:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, und nach zahlen, Foto mit Handy genügt?",
+   "stt": "ja und nach zahlen foto mit händi genügt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Einreichung genügt oft ein gutes Foto der Originalrechnung mit allen Angaben, zusammen mit dem Zahlungsnachweis. Achten Sie darauf, dass die Versichertennummer, das Behandlungsdatum und der Rechnungsbetrag gut lesbar sind. Senden Sie das Foto und den Beleg per E-Mail an Ihre CSS oder laden Sie es im Kundenportal myCSS hoch. Ich habe keinen Zugriff auf Ihre Daten, daher bitte keine sensiblen Informationen hier im Chat teilen. Haben Sie noch etwas anderes zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.63,
+   "t": "2026-12-04T20:43:35+00:00",
+   "heard_text": "Für die Einreichung genügt oft ein gutes Foto der Originalrechnung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Sara, äh, fai la foto per me? Ich kann nicht Handy.",
+   "stt": "sara äh feil foto per mehr ich kann nicht händi",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:44+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie die Rechnung nicht fotografieren können, senden Sie sie per Post an die CSS. Alternativ können Sie die Rechnung in einer CSS-Agentur in Ihrer Nähe abgeben. Das Foto ist eine bequeme Option, aber nicht zwingend erforderlich. Wichtig ist, dass die Rechnung vollständig und lesbar bei uns eintrifft. Möchten Sie die Adresse der nächstgelegenen Agentur wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.66,
+   "t": "2026-12-04T20:43:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Enkelin:] Ich helfe. Muss die ärztliche Verordnung dazu?",
+   "stt": "ich helfe muss die ärztliche ver ordnung dazu",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Einreichung bei der CSS braucht es in der Regel nur die Originalrechnung des Leistungserbringers (Arztpraxis, Spital etc.). Eine zusätzliche „ärztliche Verordnung\" ist für die Kostenbeteiligung der Grundversicherung normalerweise nicht erforderlich, es sei denn, es geht um eine spezielle Kostengutsprache oder ein Medikament, das eine besondere Bewilligung braucht.\n\nBitte senden Sie die Rechnung mit Ihrer Versichertennummer und dem Behandlungsdatum an die CSS. Haben Sie die Rechnung noch nicht fotografiert oder eingescannt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.13,
+   "t": "2026-12-04T20:43:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, gut. Wir fragen CSS direkt, danke vielmals.",
+   "stt": "äh gut wir fragen ces es direkt danke vielmals",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Wenn Sie die Rechnung direkt an die CSS senden, geben Sie bitte Ihre Versichertennummer und das Behandlungsdatum an. So können wir die Kostenbeteiligung korrekt zuordnen.\n\nFalls Sie noch Fragen haben – etwa zur Franchise, zum Selbstbehalt oder zum Spitalbeitrag – helfe ich Ihnen gerne weiter. Danke, dass Sie mit der CSS zusammenarbeiten. Einen schönen Tag!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.79,
+   "t": "2026-12-04T20:43:55+00:00"
+  }
+ ]
+}

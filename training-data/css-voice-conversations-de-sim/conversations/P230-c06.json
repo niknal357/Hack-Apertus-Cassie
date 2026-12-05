@@ -1,0 +1,163 @@
+{
+ "conv_id": "P230-c06",
+ "persona_id": "P230",
+ "scenario": "Vater erkundigt sich nach Spitalbeitrag",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:38:17+00:00",
+ "ended": "2026-12-04T20:39:28+00:00",
+ "labels": {
+  "szenario": "Baran übersetzt für seinen Vater Fragen zum Spitalbeitrag und dessen Verhältnis zur Franchise.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Erklärt Grundprinzip, ist bei anrechenbaren Tagen und Ausnahmen sehr pauschal und erst widersprüchlich zu vollen Tagen und Eintritt am Nachmittag."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:38:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, mein Vater hat nach einem Spitalaufenthalt einen Tagesbeitrag auf der Abrechnung. Was ist das?",
+   "stt": "ähm mein vater hat nach einem spitalaufenthalt einen tagesbeitrag auf der abrechnung was ist das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:38:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Tagesbeitrag ist der Spitalbeitrag. Das sind CHF 15 pro Tag für einen stationären Spitalaufenthalt. Er wird zusätzlich zur Franchise und zum Selbstbehalt fällig und ist nicht an die Franchise begrenzt. Kinder bis 18 Jahre und junge Erwachsene in Ausbildung zahlen ihn nicht. Fragen Sie bei Ihrer CSS-Police oder im Kundenportal myCSS nach den Details zu Ihrem konkreten Fall.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.84,
+   "t": "2026-12-04T20:38:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[zum Vater:] Baba, günlük on beş frank diyor. [Pause 3 s] Ähm, ist das pro Nacht oder pro Tag?",
+   "stt": "baba günlük on bes frank dio ähm ist das pro nacht oder pro tag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:38:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau, CHF 15 pro Tag. Der Betrag wird für jeden vollen Kalendertag Ihres stationären Spitalaufenthalts fällig, solange Sie im Spital sind. Er wird zusätzlich zur Franchise und zum Selbstbehalt berechnet und ist unabhängig davon, wie hoch diese bereits ausgeschöpft sind. Kinder bis 18 Jahre und junge Erwachsene in Ausbildung zahlen diesen Beitrag nicht. Für Ihre persönliche Abrechnung und die genaue Anzahl der Tage wenden Sie sich bitte an die CSS-Kundenberatung oder schauen Sie in Ihr Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.62,
+   "t": "2026-12-04T20:38:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, zählt denn der Eintrittstag mit? Er kam am Nachmittag hinein.",
+   "stt": "äh zählt denn der eintrittstag mit er kam am nachmittag hinein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:38:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, der Eintrittstag wird voll angerechnet. Sobald Sie am Tag des Spitaleintritts aufgenommen werden, beginnt die Berechnung des Spitalbeitrags von CHF 15 pro Tag. Auch wenn Ihr Vater erst am Nachmittag eingetreten ist, zählt dieser Tag als ganzer Kalendertag für den Beitrag. Der Austrittstag wird in der Regel nicht mehr mitgezählt. Für die genaue Abrechnung und die Gesamtkosten empfiehlt es sich, die Leistungsabrechnung der CSS zu prüfen oder die Kundenberatung zu kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.15,
+   "t": "2026-12-04T20:38:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, er war Montag bis Donnerstag da. Wären das dann drei Tage?",
+   "stt": "okay äh er war montag bis donnerstag da wären das dann drei tage",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:38:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn der Aufenthalt von Montag bis Donnerstag dauerte, sind das drei volle Tage. Der Spitalbeitrag beträgt CHF 15 pro Tag, also wären das CHF 45 für den Beitrag. Hinzu kommen noch Franchise und Selbstbehalt, je nach Ihrer gewählten Franchise und dem bereits verbrauchten Betrag im Jahr. Die genaue Summe hängt von Ihrer persönlichen Police ab. Prüfen Sie bitte Ihre Leistungsabrechnung oder kontaktieren Sie die CSS-Kundenberatung für die exakte Aufteilung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.72,
+   "t": "2026-12-04T20:38:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh wenn seine Franchise schon erreicht war, zahlt er diesen Beitrag trotzdem?",
+   "stt": "und äh wenn seine franchise schon erreicht war zahlt er diesen beitrag trotzdem",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:38:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, der Spitalbeitrag wird immer zusätzlich fällig. Er ist nicht an die Franchise gebunden und wird nicht angerechnet. Auch wenn die Franchise bereits erreicht ist, zahlen Sie diesen CHF 15 pro Tag zusätzlich. Er gehört zu Ihrer persönlichen Kostenbeteiligung und wird von der Versicherung nicht übernommen. Die CHF 15 pro Tag kommen also obendrauf zu Franchise und Selbstbehalt. Für die genaue Abrechnung Ihres Vaters schauen Sie bitte auf seine Leistungsabrechnung der CSS oder wenden Sie sich direkt an die Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.99,
+   "t": "2026-12-04T20:38:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, gilt das auch wenn der Selbstbehalt schon voll ist?",
+   "stt": "ähm gilt das auch wenn der selbstbehalt schon voll ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:39:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das gilt ebenfalls. Der Spitalbeitrag von CHF 15 pro Tag wird immer zusätzlich erhoben. Er ist unabhängig davon, ob Franchise oder Selbstbehalt bereits erreicht sind. Er wird nicht an die Franchise angerechnet und nicht vom Selbstbehalt abgezogen. Er zählt zu Ihrer persönlichen Kostenbeteiligung und muss von Ihnen getragen werden, solange Sie stationär im Spital sind. Für die konkrete Abrechnung Ihres Vaters empfehle ich, die Leistungsabrechnung der CSS genau zu prüfen oder die Kundenberatung zu kontaktieren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.37,
+   "t": "2026-12-04T20:39:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh der Betrag hat also nichts mit einem Einzelzimmer zu tun?",
+   "stt": "und äh der betrag hat also nichts mit einem einzelzimmer zu tun",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:39:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, der Spitalbeitrag von CHF 15 pro Tag hängt nicht von der Zimmerart ab. Er gilt für jede stationäre Behandlung im Spital gleichermassen – egal ob Einzel- oder Mehrbettzimmer. Er ist eine gesetzliche Pauschale pro Kalendertag und dient der Mitbeteiligung an den Spitalkosten. Die Kosten für ein Einzelzimmer werden separat vom Spital oder der Versicherung in Rechnung gestellt und sind nicht Teil dieses CHF 15 Beitrags. Wenn Sie Fragen zu den Zusatzkosten für ein Einzelzimmer haben, wenden Sie sich bitte direkt an das Spital oder Ihre CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.9,
+   "t": "2026-12-04T20:39:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, wir schauen die Anzahl Tage auf dem Beleg an. Danke für die Erklärung.",
+   "stt": "okay äh wir schauen die anzahl tage auf dem beleg an danke für die erklärung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:39:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sehr gerne. Das ist ein guter Schritt. Prüfen Sie bitte genau, wie viele volle Tage auf der Leistungsabrechnung der CSS aufgeführt sind – jeder Tag zählt für den Beitrag von CHF 15. Sollten Sie Fragen zu den einzelnen Positionen oder der Gesamtsumme haben, hilft Ihnen die Kundenberatung der CSS gerne weiter. Alles Gute für Ihren Vater.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.56,
+   "t": "2026-12-04T20:39:23+00:00"
+  }
+ ]
+}

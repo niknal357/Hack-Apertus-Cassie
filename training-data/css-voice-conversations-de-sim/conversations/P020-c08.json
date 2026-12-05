@@ -1,0 +1,184 @@
+{
+ "conv_id": "P020-c08",
+ "persona_id": "P020",
+ "scenario": "Martha prüft den Unterschied zwischen Rechnungen und Leistungsabrechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:53:35+00:00",
+ "ended": "2026-12-04T19:54:59+00:00",
+ "labels": {
+  "szenario": "Martha fragt, wie sie eine Arztkopie und die Leistungsabrechnung unterscheidet und doppelte Zahlung vermeidet.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "lange_pausen",
+   "hoergeraet",
+   "missverstaendnis"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Verwechselt die Frage nach einem Hinweis auf direkte Abrechnung mit einem Zahlungsnachweis und behauptet pauschal, ohne Zahlungsnachweis könne die CSS die Leistung nicht prüfen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:53:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich habe eine Rechnungskopie vom Arzt und eine Leistungsabrechnung. [Pause 3 s] Muss ich beide zahlen?",
+   "stt": "hm ich habe eine rechnung kopie vom arzt und eine leistungs abrechnung muss ich beide zahlen",
+   "pause_before_s": 3.0,
+   "noise": "Hörgerät pfeift",
+   "t": "2026-12-04T19:53:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Bei der Grundversicherung gilt: Wenn die Versicherung die Rechnung bereits bezahlt hat, musst du nichts doppelt zahlen. Prüfe deine Leistungsabrechnung genau. Dort steht, ob die CSS bereits geleistet hat und was noch zu deinen Lasten geht (Franchise, Selbstbehalt, Spitalbeitrag). Wenn du unsicher bist, kontaktiere die CSS-Kundenberatung oder schau im Portal myCSS nach deiner aktuellen Abrechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.06,
+   "t": "2026-12-04T19:53:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also die Kopie ist nur zur Kontrolle, wenn die Praxis direkt an CSS rechnet?",
+   "stt": "also die kopie ist nur zur kontrolle wenn die praxis direkt an ces es rechnet",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:53:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Wenn die Praxis direkt an die CSS rechnet (Tiers payant), bekommst du die Leistungsabrechnung direkt von der CSS. Die Kopie der Arztrechnung dient nur deiner Kontrolle. Du musst die Rechnung selbst nicht nochmals bezahlen, solange du keine Zahlungsaufforderung von der CSS erhältst. Die CSS prüft die Kostenbeteiligung (Franchise, Selbstbehalt, Spitalbeitrag) und stellt dir den Rest in Rechnung. Wenn du Fragen zu deiner Leistungsabrechnung hast, wende dich an die CSS-Kundenberatung oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.79,
+   "t": "2026-12-04T19:53:54+00:00",
+   "heard_text": "Genau. Wenn die Praxis direkt an die CSS rechnet (Tiers payant), bekommst",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hm, und wenn ich selbst die Arztrechnung bezahle, wie heisst das?",
+   "stt": "hm und wenn ich selbst die arzt rechnung bezahle wie heisst das",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:53:59+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Das nennt sich Tiers garant. Du bezahlst die Rechnung zuerst selbst und reichst sie dann bei deiner Versicherung ein. Die CSS erstattet dir den Anteil zurück, abzüglich Franchise und Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.69,
+   "t": "2026-12-04T19:54:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zu Franchise, Selbstbehalt oder zur Abrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.61,
+   "t": "2026-12-04T19:54:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, hm, dieses Französisch muss ich mir nicht merken. Woran sehe ich den Unterschied?",
+   "stt": "ja hm dieses französisch muss ich mir nicht merken woran sehe ich den unterschied",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, das Französisch brauchen Sie nicht zu merken. Der Unterschied liegt im Ablauf:\n\n- **Tiers payant:** Der Arzt schickt die Rechnung direkt an die CSS. Die CSS bezahlt und stellt Ihnen Ihre Kostenbeteiligung (Franchise, Selbstbehalt, Spitalbeitrag) in Rechnung.\n- **Tiers garant:** Sie bezahlen die Rechnung zuerst selbst (z. B. in der Praxis oder Apotheke) und reichen sie dann bei der CSS ein. Die CSS erstattet Ihnen den Anteil zurück.\n\nAuf Ihrer Leistungsabrechnung der CSS sehen Sie immer, welcher Betrag an die Franchise angerechnet wurde und wie viel Selbstbehalt noch auf Sie entfällt. So erkennen Sie, wie viel Sie tatsächlich selbst tragen müssen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.3,
+   "t": "2026-12-04T19:54:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, bei meiner Kopie steht kein Einzahlungsschein. Ist das allein ein Beweis?",
+   "stt": "hm bei meiner kopie steht kein einzahlung schein ist das allein ein beweis",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, eine Kopie ohne Einzahlungsschein ist kein Zahlungsnachweis. Sie dient nur der Kontrolle. Ob und wie viel Sie bereits bezahlt haben, sieht Ihre Versicherung erst auf der Originalrechnung oder bei einer Einzahlung. Wenn Sie selbst bezahlt haben (Tiers garant), reichen Sie die Originalrechnung bei der CSS ein. Ohne Nachweis der Zahlung kann die CSS die Leistung nicht prüfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.62,
+   "t": "2026-12-04T19:54:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, hm, ich frage ob das ein Beweis für direkte Abrechnung ist.",
+   "stt": "nein hm ich frage ob das ein beweis für direkte abrechnung ist",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, eine Kopie ohne Einzahlungsschein ist kein Beweis für eine direkte Abrechnung (Tiers payant). Der Nachweis dafür ist, dass der Leistungserbringer die Rechnung direkt an die CSS schickt – das sehen Sie auf der Originalrechnung oder auf der Leistungsabrechnung der CSS selbst. Eine Kopie allein reicht dafür nicht aus.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.7,
+   "t": "2026-12-04T19:54:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also kann ich in der Praxis nachfragen, bevor ich etwas bezahle?",
+   "stt": "also kann ich in der praxis nachfragen bevor ich etwas bezahle",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist eine gute Idee. Fragen Sie in der Praxis einfach: «Wie wird die Rechnung abgerechnet? Wird sie direkt an die CSS geschickt (Tiers payant) oder muss ich sie selbst einreichen (Tiers garant)?» So wissen Sie vor Ort, ob Sie bezahlen müssen oder ob die Versicherung direkt übernimmt. Das vermeidet doppelte Zahlungen oder unnötige Rückfragen später.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.27,
+   "t": "2026-12-04T19:54:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, gut, das tue ich. Merci, auf Wiederhören.",
+   "stt": "hm gut das tue ich merci auf wiederhören",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gern geschehen! Wenn Sie noch Fragen haben – zum Beispiel zu Franchise, Selbstbehalt oder wie Sie Ihre Abrechnung prüfen – melden Sie sich jederzeit. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.82,
+   "t": "2026-12-04T19:54:51+00:00"
+  }
+ ]
+}

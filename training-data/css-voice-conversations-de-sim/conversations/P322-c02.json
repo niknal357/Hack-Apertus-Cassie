@@ -1,0 +1,83 @@
+{
+ "conv_id": "P322-c02",
+ "persona_id": "P322",
+ "scenario": "Hält die App für Siri und will Wetter erfahren",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:20:02+00:00",
+ "ended": "2026-12-04T21:20:26+00:00",
+ "labels": {
+  "szenario": "Arben verwechselt Cassie mit Siri und fragt nach Wetter und Veloschaden.",
+  "edge_cases": [
+   "falsche_identitaet",
+   "absurd"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Keine wesentlichen Probleme."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:20:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hey Siri, äh, regnet es heute in Baden? Ich muss mit Velo heim.",
+   "stt": "hey siri äh regnet es heute in baden ich muss mit velo heim",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:20:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie von der CSS, kein Siri. Ich habe keinen Zugriff auf Wetterdaten. Für aktuelle Wetterinformationen nutzen Sie bitte eine Wetterapp oder eine Suchmaschine. Ich helfe Ihnen gerne bei Fragen zur Krankenversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.04,
+   "t": "2026-12-04T21:20:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, falsch gedrückt. Also äh, zahlt die Grundversicherung ein kaputtes Velo?",
+   "stt": "ah falsch gedrückt also äh zahlt die grundversicherung ein kaputtes velo",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:20:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung der Krankenversicherung übernimmt nur Kosten für Leistungen, die der medizinischen Behandlung oder der Verhütung von Krankheiten dienen. Ein kaputtes Velo gehört nicht dazu. Für Schäden am Velo benötigen Sie eine private Versicherung, zum Beispiel eine Hausrat- oder Velo-Versicherung. Haben Sie sonst Fragen zur Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.5,
+   "t": "2026-12-04T21:20:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, alles klar. Danke, tschüss.",
+   "stt": "nein alles klar danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:20:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Wiederhören. Wenn Sie später Fragen zur Krankenversicherung haben, bin ich gerne für Sie da. Einen schönen Abend.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.12,
+   "t": "2026-12-04T21:20:18+00:00"
+  }
+ ]
+}

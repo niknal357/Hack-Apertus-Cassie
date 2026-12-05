@@ -1,0 +1,135 @@
+{
+ "conv_id": "P140-c09",
+ "persona_id": "P140",
+ "scenario": "Rechnung für Suchtbehandlung unterwegs",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:02:55+00:00",
+ "ended": "2026-12-04T20:05:45+00:00",
+ "labels": {
+  "szenario": "Arben fragt bei Verkehrslärm, wie eine Arztkonsultation nach Rückfall auf seine Franchise angerechnet wird.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "laerm",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Vereinfachte Berechnung unter den genannten Annahmen stimmig."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:02:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, zählt eine Arztkonsultation wegen Rückfall auch an meine Franchise?",
+   "stt": "äh zählt eine arzt konsultation wegen rückfall auch an meine frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Verkehr im Hintergrund",
+   "t": "2026-12-04T20:02:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, jede medizinische Leistung, die deine Grundversicherung deckt, zählt für deine Franchise und deinen Selbstbehalt, egal ob es ein Erstbesuch oder ein Rückfall ist. Das Jahr läuft vom 1. Januar bis 31. Dezember; die Reihenfolge ist immer erst Franchise, dann 10 Prozent Selbstbehalt. Für deine persönliche Situation, deine aktuelle Franchise und den bereits verbrauchten Betrag dieses Jahr kann ich dir keine Auskunft geben – dafür nutze myCSS oder kontaktiere die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 23.19,
+   "t": "2026-12-04T20:03:18+00:00",
+   "heard_text": "Ja, jede medizinische Leistung, die deine Grundversicherung deckt,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn ich fünfzehnhundert gewählt habe und noch nichts bezahlt?",
+   "stt": "äh wenn ich 15 100 gewählt habe und nichts bezahlt",
+   "pause_before_s": 0.0,
+   "noise": "Verkehrslärm",
+   "t": "2026-12-04T20:03:26+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn du noch nichts bezahlt hast, gilt deine Franchise von CHF 1500 für das laufende Kalenderjahr noch als ganz offen. Du trägst die Kosten bis zu diesem Betrag selbst. Sobald du medizinische Leistungen im Wert von CHF 1500 in Anspruch nimmst, bist du bei den darüberliegenden Kosten an den 10 Prozent Selbstbehalt gebunden. Für eine genaue Berechnung einer konkreten Rechnung brauche ich den Betrag der Behandlung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.22,
+   "t": "2026-12-04T20:03:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh die Rechnung war dreihundertzwanzig, glaub ich. Was bezahl ich?",
+   "stt": "äh die rechnung war 320 glaub ich was bezahlt",
+   "pause_before_s": 2.0,
+   "noise": "Verkehrslärm",
+   "t": "2026-12-04T20:03:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Rechnung von CHF 320 liegt unter deiner gewählten Franchise von CHF 1500. Du bezahlst diese Rechnung also selbst. Da deine Franchise noch nicht erreicht ist, fällt aktuell noch kein Selbstbehalt an. Wenn du weitere Leistungen im laufenden Jahr in Anspruch nimmst, die zusammen die Franchise überschreiten, zahlst du dann 10 Prozent Selbstbehalt auf den Betrag über CHF 1500.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 31.22,
+   "t": "2026-12-04T20:04:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, bleiben dann noch tausendeinhundertachtzig von der Franchise offen?",
+   "stt": "äh bleiben dann noch 110 80 von der frankreich offen",
+   "pause_before_s": 0.0,
+   "noise": "Motorgeräusch",
+   "t": "2026-12-04T20:04:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Deine Franchise von CHF 1500 ist noch nicht erreicht. Die CHF 320 werden voll an deine Franchise angerechnet. Es bleiben CHF 1180 deiner Franchise für das laufende Kalenderjahr übrig. Erst wenn du weitere Leistungen im Wert von CHF 1180 oder mehr beziehst, wird die Franchise voll ausgeschöpft und es beginnt der Selbstbehalt von 10 Prozent auf die darüberliegenden Kosten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 17.04,
+   "t": "2026-12-04T20:04:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, und meine monatliche Prämie kommt noch dazu, richtig?",
+   "stt": "okay äh meine monatliche premiere kommt noch dazu richtig",
+   "pause_before_s": 1.0,
+   "noise": "Verkehr",
+   "t": "2026-12-04T20:04:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Die Franchise und der Selbstbehalt sind deine Kostenbeteiligung bei medizinischen Leistungen. Die monatliche Prämie musst du unabhängig davon bezahlen, ob du im Monat krank bist oder nicht. Sie deckt deine Grundversicherung ab und wird vom Versicherer festgelegt. Franchise und Prämie sind also zwei verschiedene Posten, die du im Blick behalten solltest.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 17.85,
+   "t": "2026-12-04T20:05:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, gut, ich prüfe die Rechnung zu Hause. Tschüss.",
+   "stt": "äh gut ich prüfe rechnung zu hause tschüss",
+   "pause_before_s": 0.0,
+   "noise": "Verkehr",
+   "t": "2026-12-04T20:05:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Ich wünsche Ihnen alles Gute und eine gute Prüfung Ihrer Unterlagen. Falls Sie später noch Fragen haben oder etwas unklar ist, sind wir für Sie da. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.76,
+   "t": "2026-12-04T20:05:36+00:00"
+  }
+ ]
+}

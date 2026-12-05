@@ -1,0 +1,169 @@
+{
+ "conv_id": "P018-c07",
+ "persona_id": "P018",
+ "scenario": "Rosa fragt nach einem vergessenen Telmed-Anruf und einer Facharztkontrolle",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:35:37+00:00",
+ "ended": "2026-12-04T19:37:11+00:00",
+ "labels": {
+  "szenario": "Rosa hat möglicherweise den vorgeschriebenen Telmed-Anruf vergessen und versucht vergeblich, die Frage zu klären.",
+  "edge_cases": [
+   "stt_fachwortfehler",
+   "unterbrechung",
+   "stille",
+   "lange_pausen",
+   "hintergrundlaerm",
+   "wiederholung"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verwechselt Telmed wiederholt mit Tiers payant und behauptet falsch, vor dem Arzttermin müsse nichts unternommen werden. Nennt ungeprüfte Nummer und geht auf die konkrete Frage nicht ein."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:35:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich war beim Spezialisten, habe vorher Telmed vergessen. [Pause 3 s] Was mache ich jetzt?",
+   "stt": "äh ich war beim spezialisten habe vorher tell met vergessen was mache ich jetzt",
+   "pause_before_s": 3.0,
+   "noise": "Radio und Geschirrklappern",
+   "t": "2026-12-04T19:35:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Hallo. Sie haben eine Rechnung vom Spezialisten erhalten, aber vergessen, den Betrag gegen Ihre Franchise anzurechnen. Das ist kein Problem – Sie können die Rechnung jederzeit bei Ihrer CSS einreichen. Die Franchise wird in der Reihenfolge verrechnet: zuerst die Franchise, dann der Selbstbehalt von 10 Prozent bis zum jährlichen Höchstbetrag von CHF 700 für Erwachsene. Der Spitalbeitrag von CHF 15 pro Tag wird zusätzlich fällig, sofern zutreffend.\n\nUm zu erfahren, wie viel Sie selbst bezahlen müssen, benötige ich den Rechnungsbetrag und Ihre gewählte Franchise. Haben Sie diese Zahlen zur Hand? Falls nicht, bewahren Sie die Originalrechnung gut auf und reichen Sie sie bei der CSS ein. Für eine genaue Berechnung Ihrer Kostenbeteiligung nutzen Sie am besten das Kundenportal myCSS oder wenden sich an Ihre Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.06,
+   "t": "2026-12-04T19:35:57+00:00",
+   "heard_text": "Hallo. Sie haben eine Rechnung vom Spezialisten erhalten, aber vergessen, den Betrag",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich meinte das Telefonmodell. Ich habe vor dem Termin nicht angerufen.",
+   "stt": "nein äh ich meinte das telefon modell ich habe vor dem termin nicht angerufen",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:36:02+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Für das Telefonmodell (Tiers payant) schickt die Arztpraxis die Rechnung direkt an die CSS. Sie erhalten später eine Leistungsabrechnung von uns, in der Ihre Kostenbeteiligung (Franchise, Selbstbehalt, Spitalbeitrag) ausgewiesen ist. Sie müssen nichts zusätzlich vor dem Termin unternehmen. Haben Sie noch Fragen zur Abrechnung oder zur Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.46,
+   "t": "2026-12-04T19:36:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, eben, Telmed, zuerst anrufen bevor man zum Arzt geht! Ich habe das vergessen.",
+   "stt": "nein eben tell mit zuerst anrufen bevor man zum arzt geht ich habe das vergessen",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:36:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie müssen vor einem Arzttermin nicht anrufen, um das Telefonmodell (Tiers payant) zu aktivieren. Das gilt automatisch, wenn nichts anderes vereinbart ist. Die Praxis schickt die Rechnung direkt an die CSS. Sie erhalten von uns eine Abrechnung mit Ihrer Kostenbeteiligung. Falls Sie das Modell wechseln möchten, können Sie das nur per Stichtag 30. November für das nächste Jahr tun. Haben Sie noch eine Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.72,
+   "t": "2026-12-04T19:36:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:36:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie noch eine Frage zur Franchise, zum Selbstbehalt, zur Abrechnung oder zu einem anderen Thema der Grundversicherung? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.61,
+   "t": "2026-12-04T19:36:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, meine Schwester sagt, ich soll die Beratungsnummer anrufen. Ist das jetzt zu spät?",
+   "stt": "äh meine schwester sagt ich soll die beratung nummer anrufen ist das jetzt zu spät",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:36:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, es ist nie zu spät für eine Beratung. Die CSS ist für Ihre Fragen rund um Versicherung, Franchise, Prämien und Abrechnungen da. Sie können jederzeit die Kundenberatung der CSS kontaktieren oder im Portal myCSS nachsehen, welche Franchise für Sie passen könnte. Möchten Sie die Telefonnummer der CSS-Kundenberatung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.82,
+   "t": "2026-12-04T19:36:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ja bitte. Langsam, ich höre nicht so gut.",
+   "stt": "äh ja bitte langsam ich höre nicht so gut",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:36:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Die Telefonnummer der CSS-Kundenberatung lautet: 0848 803 803. Sie erreichen uns Montag bis Freitag von 08:00 bis 18:00 Uhr. Für dringende medizinische Notfälle wählen Sie bitte die 144. Für seelische Notlagen gibt es die Dargebotene Hand unter der Nummer 143. Haben Sie noch eine Frage dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.68,
+   "t": "2026-12-04T19:36:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Eben, ich schreibe das auf. Äh, null acht vier acht, und dann?",
+   "stt": "eben ich schreibe das auf äh 0848 und dann",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:36:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Nummer ist korrekt: 0848 803 803. Sie können sie einfach so wählen. Wenn Sie möchten, kann ich Ihnen noch den Link zum offiziellen Prämienrechner des Bundesamts für Gesundheit geben: priminfo.admin.ch. Dort können Sie die Prämien verschiedener Versicherer und Franchisen vergleichen. Brauchen Sie noch etwas anderes?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.72,
+   "t": "2026-12-04T19:36:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, danke. Ich frage dort, meine Schwester hilft mir. Auf Wiederhören.",
+   "stt": "äh danke ich frage dort meine schwester hilft mir auf wiederhören",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:37:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören und viel Erfolg beim Vergleichen. Wenn Sie später noch Fragen haben – zum Beispiel zu Franchise, Selbstbehalt oder einer konkreten Rechnung – rufen Sie uns an oder schreiben Sie mir. Ich bin gerne für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.54,
+   "t": "2026-12-04T19:37:04+00:00"
+  }
+ ]
+}

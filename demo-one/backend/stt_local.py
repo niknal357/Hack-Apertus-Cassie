@@ -246,9 +246,14 @@ def _ct2_path(model_id: str) -> Path:
                     if path == cached or (offline() and name == "tokenizer.json"):
                         raise RuntimeError(f"Missing {name} for {model_id} (offline={offline()})") from None
                     continue  # native CT2 checkpoints may use the 80-bin Whisper default
-                with tempfile.NamedTemporaryFile(dir=path, delete=False) as file:
-                    file.write(data)
-                Path(file.name).replace(path / name)
+                try:
+                    with tempfile.NamedTemporaryFile(dir=path, delete=False) as file:
+                        file.write(data)
+                    Path(file.name).replace(path / name)
+                except OSError as e:
+                    if path == cached:
+                        raise
+                    print(f"STT: could not write {path / name}: {e!r}"[:300])  # a read-only model folder: load as before
             return path
 
     from ctranslate2.converters import TransformersConverter

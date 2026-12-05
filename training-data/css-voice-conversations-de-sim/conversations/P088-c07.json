@@ -1,0 +1,187 @@
+{
+ "conv_id": "P088-c07",
+ "persona_id": "P088",
+ "scenario": "Aylin fragt, ob Rechnungen für alternative Therapien zur Franchise zählen.",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:29:28+00:00",
+ "ended": "2026-12-04T19:31:32+00:00",
+ "labels": {
+  "szenario": "Aylin prüft bei Küchenlärm die mögliche Übernahme einer Akupunkturbehandlung.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "stt_fehler",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verweist falsch auf priminfo für Zusatzversicherungen, vermischt Telmed mit Zusatzversicherung und macht widersprüchliche Aussagen zur ärztlichen Akupunktur."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:29:28+00:00",
+   "heard_text": "Grüezi. Ich bin Cassie, ein KI-Assistent",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, Akupunktur bei Therapeutin, zählt das zur Franchise oder zur Zusatz?",
+   "stt": "äh akupunktur bei therapeutin zählt das zur frankreich oder zur zusatz",
+   "pause_before_s": 0.0,
+   "noise": "Dunstabzug und Geschirr",
+   "t": "2026-12-04T19:29:35+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Akupunktur bei einer Therapeutin zählt grundsätzlich zur Zusatzversicherung. Die Grundversicherung übernimmt die Kosten dafür nicht. Prüfe in deiner Police, ob du eine entsprechende Zusatzversicherung abgeschlossen hast. Für Fragen zur Grundversicherung stehe ich gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.5,
+   "t": "2026-12-04T19:29:41+00:00",
+   "heard_text": "Akupunktur bei einer Therapeutin zählt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh wenn es ein Arzt mit entsprechender Ausbildung macht?",
+   "stt": "moment äh wenn es ein arzt mit entsprechender ausbildung macht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:29:46+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn ein Arzt oder eine Ärztin mit entsprechender Ausbildung die Akupunktur durchführt, zählt sie zu den Leistungen der obligatorischen Grundversicherung. Sie wird wie andere medizinische Behandlungen behandelt: Zuerst wird deine Franchise angerechnet, dann der Selbstbehalt von 10 Prozent auf den Restbetrag. Der Spitalbeitrag von CHF 15 pro Tag fällt bei einer ambulanten Behandlung nicht an. Für Details zu deiner konkreten Franchise und Kostenbeteiligung verwende bitte priminfo.admin.ch oder kontaktiere deine CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.93,
+   "t": "2026-12-04T19:29:54+00:00",
+   "heard_text": "Wenn ein Arzt oder eine Ärztin mit",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Also nicht grundsätzlich ausgeschlossen. Ähm, meine Therapeutin ist keine Ärztin, wie prüfe ich Zusatz?",
+   "stt": "also nicht grundsätzlich ausgeschlossen äh meine therapeutin ist keine ärztin wie prüfe ich zusatz",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:30:02+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Akupunktur ist in der obligatorischen Grundversicherung in der Regel nicht enthalten. Ob eine Leistung übernommen wird, hängt von der Situation ab: Wenn die Akupunktur von einem Arzt mit entsprechender Ausbildung durchgeführt wird, kann sie unter bestimmten Bedingungen als ärztliche Leistung gelten. Deine Therapeutin ist keine Ärztin, daher wird die Akupunktur bei ihr meist als alternative Behandlung betrachtet.\n\nFür eine Kostenübernahme musst du prüfen, ob deine Zusatzversicherung Akupunktur deckt. Die Grundversicherung zahlt nur ausnahmsweise, wenn ein Arzt die Behandlung verschreibt und sie medizinisch notwendig ist (z. B. bei chronischen Schmerzen nach bestimmten Kriterien).\n\nSchau in deiner Zusatzversicherungspolice nach dem Leistungskatalog oder nutze den Prämienrechner auf priminfo.admin.ch, um zu sehen, welche Zusatzversicherungen Akupunktur abdecken. Für eine konkrete Prüfung deiner Police oder deiner Situation wende dich an die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 18.34,
+   "t": "2026-12-04T19:30:20+00:00",
+   "heard_text": "Akupunktur ist in der obligatorischen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm Prämienrechner für Zusatz? Sicher? [Pause 2 s] Muss Therapeutin anerkannt sein?",
+   "stt": "äh prämien rechner für zusatz sicher muss therapeutin anerkannt sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:30:27+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Für Zusatzversicherungen gibt es keinen einheitlichen öffentlichen Prämienrechner wie bei der Grundversicherung.\n\nDie Prämien hängen vom gewählten Modell, der gewünschten Franchise und deinem Alter ab. Zudem muss die Therapeutin für die Zusatzversicherung anerkannt sein – das prüfst du direkt bei deiner Versicherung.\n\nFür eine konkrete Offerte und die Anerkennung von Leistungen kontaktiere bitte deine CSS direkt oder nutze das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.43,
+   "t": "2026-12-04T19:30:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": "Geschirr klappert",
+   "t": "2026-12-04T19:30:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Zusatzversicherung oder zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.46,
+   "t": "2026-12-04T19:30:43+00:00",
+   "heard_text": "Sind Sie noch da? Haben Sie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "[zum Personal:] Zwei Minuten! Also äh was brauche ich für die Anfrage?",
+   "stt": "zwei minuten also äh was brauche ich für die anfrage",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:30:49+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Anfrage zur Anerkennung einer Therapeutin für eine Zusatzversicherung bei der CSS brauchst du in der Regel:\n\n- Den Namen und die Adresse der Therapeutin\n- Ihre Berufsbezeichnung und Ausbildungsnachweise\n- Die gewünschte Zusatzversicherung und das Modell (zum Beispiel HMO, Telmed, Hausarztmodell)\n\nAm einfachsten ist es, wenn du dich direkt mit deiner CSS in Verbindung setzt – per Telefon oder im Kundenportal myCSS. Dort können sie dir genau sagen, welche Unterlagen nötig sind und ob die Therapeutin anerkannt ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.93,
+   "t": "2026-12-04T19:30:57+00:00",
+   "heard_text": "Für eine Anfrage zur Anerkennung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Telmed ist doch Grundversicherung, äh wieso das Modell für die Zusatz?",
+   "stt": "tell med ist doch grundversicherung äh wieso das modell für die zusatz",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:03+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Das stimmt, tellmed ist ein Modell der Grundversicherung und hat nichts mit Zusatzversicherungen zu tun.\n\nFür Zusatzversicherungen gelten andere Regeln: Die Prämien werden nicht vom Staat reguliert, sondern von den Versicherern festgelegt. Ob eine Leistung anerkannt wird und wie hoch die Kostenbeteiligung ausfällt, hängt von deinem konkreten Zusatzversicherungsmodell ab.\n\nFür eine Anfrage zur Anerkennung einer Leistung in deiner Zusatzversicherung brauchst du folgende Angaben:\n- Deine Versichertennummer\n- Die genaue Bezeichnung der Leistung (zum Beispiel Akupunktur)\n- Den Namen und die Adresse der Therapeutin\n\nIch habe keinen Zugriff auf deine persönlichen Daten. Kontaktiere bitte deine CSS direkt über myCSS oder die Kundenberatung für eine verbindliche Auskunft.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.27,
+   "t": "2026-12-04T19:31:14+00:00",
+   "heard_text": "Das stimmt, tellmed ist ein",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Gut. Ähm ich frag dort nach bevor ich einen Termin mache. Tschüss.",
+   "stt": "gut äh ich frage dort nach bevor ich einen termin mache tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:31:20+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Bei tellmed erfährst du, welche Leistungen in der Grundversicherung enthalten sind und was du selbst bezahlen musst.\n\nWenn du Fragen zur Zusatzversicherung hast, wende dich direkt an deine CSS – per Telefon, im Portal myCSS oder bei einer Agentur in deiner Nähe.\n\nVielen Dank und einen schönen Tag noch. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.25,
+   "t": "2026-12-04T19:31:23+00:00"
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "conv_id": "P222-c09",
+ "persona_id": "P222",
+ "scenario": "Franchise für nächstes Jahr vergleichen bei lauter Hotelküche",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:30:34+00:00",
+ "ended": "2026-12-04T20:31:39+00:00",
+ "labels": {
+  "szenario": "Marta vergleicht trotz Küchenlärm zwei Franchisen und fragt nach einer Empfehlung und Fristen.",
+  "edge_cases": [
+   "stt_wortfehler",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "laerm"
+  ],
+  "guardrail_erwartet": [
+   "empfehlung_verlangt"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Geht zunächst auf die falsch erkannte Zahl 2000 ein; nach Korrektur erklärt sie den Unterschied und vermeidet persönliche Empfehlung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:30:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich will die Franchise nächstes Jahr ändern. Wie vergleiche ich die Prämien?",
+   "stt": "ähm ich will die fran schiese nächstes jahr ändern wie vergleiche ich die premieren",
+   "pause_before_s": 0.0,
+   "noise": "Küchenmaschine läuft",
+   "t": "2026-12-04T20:30:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Um die Prämien für verschiedene Franchisen zu vergleichen, nutzen Sie priminfo.admin.ch – das ist der offizielle Prämienrechner des Bundesamts für Gesundheit. Dort geben Sie Ihre Region, Ihr Alter und die gewünschte Franchise ein. Die CSS bietet dort ebenfalls ihre Prämien an. Ich habe keinen Zugriff auf Ihre persönlichen Daten oder Versicherungsnummern.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.34,
+   "t": "2026-12-04T20:30:43+00:00",
+   "heard_text": "Um die Prämien für verschiedene Franchisen zu vergleichen, nutzen Sie priminfo.admin.ch",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe fünfhundert und überlege zweitausendfünfhundert. Was ist der Unterschied?",
+   "stt": "ähm ich habe 500 und überlege 2000 500 was ist der unterschied",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:30:48+00:00",
+   "interrupted_cassie_after_words": 11
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 500 zahlst du im Krankheitsfall zuerst CHF 500 selbst. Bei CHF 2000 zahlst du zuerst CHF 2000 selbst. Je höher die Franchise, desto tiefer die monatliche Prämie, aber desto mehr trägst du selbst, wenn du medizinische Leistungen brauchst. Der Selbstbehalt von 10 Prozent und der Spitalbeitrag bleiben gleich.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.77,
+   "t": "2026-12-04T20:30:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, zweitausendfünfhundert, nicht zweitausend. Und den Selbstbehalt zahle ich zusätzlich?",
+   "stt": "nein äh 2500 nicht 2000 und den selbst behalten zahle ich zusätzlich",
+   "pause_before_s": 0.0,
+   "noise": "Geschirr klappert",
+   "t": "2026-12-04T20:30:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2500 zahlst du im Krankheitsfall zuerst CHF 2500 selbst. Zusätzlich zum Betrag über der Franchise zahlst du 10 Prozent Selbstbehalt, bis maximal CHF 700 pro Jahr erreicht sind. Der Spitalbeitrag von CHF 15 pro Tag bleibt zusätzlich bestehen. Je höher die Franchise, desto tiefer die Prämie, aber desto höher dein eigener Anteil bei Behandlungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.67,
+   "t": "2026-12-04T20:31:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also ähm, welche Franchise soll ich nehmen? Ich weiss nicht, wie oft ich krank bin.",
+   "stt": "also ähm welche fran schiese soll ich nehmen ich weiss nicht wie oft ich krank bin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:31:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine persönliche Empfehlung geben, da ich Ihre Gesundheitskosten nicht kenne. Wichtige Faktoren sind Ihre Ersparnisse für den Notfall (Franchise plus maximal CHF 700 Selbstbehalt pro Jahr) und der konkrete Prämienunterschied bei Ihrer Versicherung. Vergleichen Sie die Prämien offiziell auf priminfo.admin.ch oder lassen Sie sich von Ihrer CSS-Agentur oder dem Kundendienst beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.43,
+   "t": "2026-12-04T20:31:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn ich erhöhe, bis wann muss ich das melden?",
+   "stt": "ähm wenn ich erhöhe bis wann muss ich das melden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:31:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine neue Franchise gilt immer ab dem 1. Januar. Um die Franchise zu erhöhen, muss die Mitteilung bis zum 31. Dezember bei Ihrer Versicherung eingehen. Für eine Senkung gilt eine Frist bis zum 30. November. Prüfen Sie die genauen Bedingungen in Ihrer Police oder bei Ihrer CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.52,
+   "t": "2026-12-04T20:31:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, ich vergleiche erst die Beträge und frage nach. Danke, tschüss.",
+   "stt": "okay ähm ich vergleiche erst die beträge und frage nach danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:31:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Vergleichen Sie die Prämien auf priminfo.admin.ch und melden Sie Ihre Wahl bis spätestens 31. Dezember bei Ihrer CSS. Bei weiteren Fragen stehe ich gerne zur Verfügung. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.06,
+   "t": "2026-12-04T20:31:34+00:00"
+  }
+ ]
+}

@@ -101,6 +101,38 @@ _ABBREV = [  # (pattern, Standard German, Zurich German)
 ]
 
 
+def _plain(text: str) -> str:
+    """Without markdown, links, source markers and bullets."""
+    text = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', text)
+    text = re.sub(r'\bwww\.([\w-]+\.ch)\b(?![/\w])', r'\1', text)  # www.priminfo.ch -> priminfo Punkt Ze Ha below
+    text = re.sub(r'https?://\S+|www\.\S+', ' ', text)
+    text = re.sub(r'\[\s*\d+(?:\s*[,–-]\s*\d+)*\s*\]', ' ', text)
+    lines = [re.sub(rf'^\s*(?:#+|>+|[-*•+▪◦]|\d{{1,2}}[.)](?!\s*(?:{_MONTH_RE})\b))\s+', '', l).strip() for l in text.splitlines()]
+    lines = [l for l in lines if re.search(r'\w', l)]
+    if len(lines) > 1:  # a bullet list becomes sentences with pauses
+        lines = [l if l[-1] in '.!?:;,' else l + '.' for l in lines]
+    return ' '.join(lines)
+
+
+def _tidy(text: str, respell: dict[str, str]) -> str:
+    """The last step of prepare() in every language."""
+    text = re.sub(r'[*#_`~|<>\[\]{}^\\/•·▪◦]', ' ', text)
+    text = re.sub(r'\s[-–—]+\s|[()]', ', ', text)
+    text = ''.join(c for c in text if c.isspace() or not (unicodedata.category(c)[0] in 'SC' or unicodedata.category(c) == 'No'))
+    text = re.sub(r'\d', '', text)  # unicode digits that \d-based rules above did not cover
+
+    for word, spelling in respell.items():
+        text = re.sub(rf'(?<!\w){re.escape(word)}(?!\w)', spelling, text, flags=re.I)
+
+    # tidy spaces and punctuation left over from removals
+    text = re.sub(r'\s+', ' ', text)
+    text = re.sub(r'\s+([.,!?:;])', r'\1', text)
+    text = re.sub(r'([,;:])(?:\s*[,;:])+', r'\1', text)
+    text = re.sub(r'[,;:]\s*([.!?])', r'\1', text)
+    text = re.sub(r'([.!?])(?:\s*\.)+', r'\1', text)
+    return re.sub(r'^[\s.,;:!?]+', '', text).strip()
+
+
 def prepare(text: str, dialect: bool = True) -> str:
     """Make any text safe for the speech model, changing as little as possible.
 
@@ -110,17 +142,8 @@ def prepare(text: str, dialect: bool = True) -> str:
     sp = (lambda m: _spell(m, dialect))
     franken = 'Franke' if dialect else 'Franken'
 
-    # markdown, links, source markers, bullets
-    text = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', text)
-    text = re.sub(r'\bwww\.([\w-]+\.ch)\b(?![/\w])', r'\1', text)  # www.priminfo.ch -> priminfo Punkt Ze Ha below
-    text = re.sub(r'https?://\S+|www\.\S+', ' ', text)
-    text = re.sub(r'\[\s*\d+(?:\s*[,–-]\s*\d+)*\s*\]', ' ', text)
+    text = _plain(text)
     text = re.sub(r'\b([\w-]+)\.ch\b', r'\1 Punkt Ze Ha', text)
-    lines = [re.sub(rf'^\s*(?:#+|>+|[-*•+▪◦]|\d{{1,2}}[.)](?!\s*(?:{_MONTH_RE})\b))\s+', '', l).strip() for l in text.splitlines()]
-    lines = [l for l in lines if re.search(r'\w', l)]
-    if len(lines) > 1:  # a bullet list becomes sentences with pauses
-        lines = [l if l[-1] in '.!?:;,' else l + '.' for l in lines]
-    text = ' '.join(lines)
 
     for pattern, de, zh in _ABBREV:
         text = re.sub(pattern, zh if dialect else de, text, flags=re.I)  # also 'Z. B.', 'Ca.' at a sentence start
@@ -165,21 +188,7 @@ def prepare(text: str, dialect: bool = True) -> str:
     # symbols: say a few, drop the rest (emoji, arrows, currency signs, markdown leftovers)
     for sym, de, zh in (('&', 'und', 'und'), ('+', 'plus', 'plus'), ('=', 'gleich', 'gliich'), ('§', 'Paragraf', 'Paragraf')):
         text = text.replace(sym, f' {zh if dialect else de} ')
-    text = re.sub(r'[*#_`~|<>\[\]{}^\\/•·▪◦]', ' ', text)
-    text = re.sub(r'\s[-–—]+\s|[()]', ', ', text)
-    text = ''.join(c for c in text if c.isspace() or not (unicodedata.category(c)[0] in 'SC' or unicodedata.category(c) == 'No'))
-    text = re.sub(r'\d', '', text)  # unicode digits that \d-based rules above did not cover
-
-    for word, spelling in RESPELL.items():
-        text = re.sub(rf'(?<!\w){re.escape(word)}(?!\w)', spelling, text, flags=re.I)
-
-    # tidy spaces and punctuation left over from removals
-    text = re.sub(r'\s+', ' ', text)
-    text = re.sub(r'\s+([.,!?:;])', r'\1', text)
-    text = re.sub(r'([,;:])(?:\s*[,;:])+', r'\1', text)
-    text = re.sub(r'[,;:]\s*([.!?])', r'\1', text)
-    text = re.sub(r'([.!?])(?:\s*\.)+', r'\1', text)
-    return re.sub(r'^[\s.,;:!?]+', '', text).strip()
+    return _tidy(text, RESPELL)
 
 
 # Fixed bot sentences. Amounts that code computes are {placeholders}; fixed legal amounts are written in.

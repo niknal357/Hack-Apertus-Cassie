@@ -1,0 +1,215 @@
+{
+ "conv_id": "P237-c02",
+ "persona_id": "P237",
+ "scenario": "Wechsel des Hausarztmodells nach Umzug des Arztes",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:25:58+00:00",
+ "ended": "2026-12-04T20:27:49+00:00",
+ "labels": {
+  "szenario": "Hausarzt zieht weg; Kunde fragt nach Ersatz und Regeln bis zur Anmeldung.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "widerspruch"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Missversteht Umzug, behauptet pauschal Arzt- und Spezialistenbesuch ohne Folgen erlaubt und widerspricht sich beim Hausarztmodell."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:25:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh mein Hausarzt zieht weg, was mache ich mit meinem Hausarztmodell?",
+   "stt": "grüezi äh mein haus art zieht weg was mache ich mit meinem hausarzt modell",
+   "pause_before_s": 0.0,
+   "noise": "Werkstattmaschine",
+   "t": "2026-12-04T20:26:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn Sie umziehen, ändert das nichts an Ihrem Hausarzt-Modell an sich. Sie bleiben bei Ihrer gewählten Franchise und Ihrem Versicherungsmodell. Melden Sie den Umzug aber bitte Ihrer CSS, damit Ihre Korrespondenz und Prämienrechnungen an die neue Adresse gehen. Für persönliche medizinische Fragen wenden Sie sich weiterhin an Ihren bisherigen Arzt oder suchen sich einen neuen in der neuen Region. Haben Sie eine konkrete Frage zu Franchise, Prämie oder Abrechnung nach dem Umzug?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.22,
+   "t": "2026-12-04T20:26:11+00:00",
+   "heard_text": "Grüezi. Wenn Sie umziehen, ändert das nichts an Ihrem Hausarzt-Modell an sich.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, nicht ich ziehe, äh der Arzt geht fort. Kann ich einen anderen wählen?",
+   "stt": "nein nicht ich ziehe äh der arzt geht fort kann ich einen anderen wählen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:15+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, Sie können einen neuen Hausarzt wählen. Melden Sie ihn einfach bei Ihrer CSS an. Prüfen Sie Ihren Vertrag, ob dafür Fristen gelten. Für Details zu Ihrem persönlichen Fall wenden Sie sich an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.36,
+   "t": "2026-12-04T20:26:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh muss das einer auf einer Liste sein, oder jeder Doktor im Tal?",
+   "stt": "äh muss das einer auf einer liste sein oder jeder doktor im tal",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, es muss nicht einer auf einer Liste sein. Sie können grundsätzlich jeden Arzt wählen, der in der Schweiz zur Berufsausübung zugelassen ist und eine Vertragsbindung mit Ihrer Versicherung hat. Ob ein bestimmter Arzt für Sie als Hausarzt verfügbar ist, hängt von seiner Praxisorganisation und den Versicherungsverträgen ab. Prüfen Sie die Versicherungsbedingungen oder fragen Sie direkt bei der CSS nach, welche Ärzte in Ihrer Region unter Ihrem gewünschten Versicherungsmodell als Hausarzt akzeptiert werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.45,
+   "t": "2026-12-04T20:26:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, äh diese Liste finde ich im Natel, im myCSS?",
+   "stt": "aha äh diese kiste finde ich im natel im mai ces es",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keinen Zugriff auf Ihr Handy oder Ihre Versicherungsdaten. Diese Informationen sind vertraulich. Sie finden Ihre Police und die Versicherungsbedingungen im Kundenportal myCSS oder in Ihrer Versicherungspolice. Für eine persönliche Beratung wenden Sie sich an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.55,
+   "t": "2026-12-04T20:26:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh ich frage wo die Arztliste ist, nicht meine Police.",
+   "stt": "nein äh ich frage wo die arztliste ist nicht meine polizei",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keinen Zugriff auf persönliche Versicherungsdaten oder Arztlisten. Diese Informationen sind vertraulich und werden nicht über diesen Chat ausgetauscht. Für eine Übersicht der Ärzte in Ihrer Region, die unter Ihrem Modell als Hausarzt akzeptiert werden, nutzen Sie bitte das Kundenportal myCSS oder kontaktieren Sie die Kundenberatung der CSS direkt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.14,
+   "t": "2026-12-04T20:26:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Und äh wenn die neue Praxis mich nicht nimmt, was dann?",
+   "stt": "gut und äh wenn die neue praxis mich nicht nimmt was dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn eine Praxis Sie nicht aufnimmt, suchen Sie einfach eine andere Praxis in Ihrer Region, die unter Ihrem CSS-Modell Hausärzte akzeptiert. Sie können sich auf der Website der CSS oder im Portal myCSS informieren, welche Ärzte in Ihrer Nähe verfügbar sind. Alternativ hilft der Kundendienst der CSS, eine passende Praxis zu finden. Es gibt keine Pflicht, bei einem bestimmten Arzt zu bleiben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.15,
+   "t": "2026-12-04T20:26:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich muss morgen zum Doktor, bevor ich einen neuen gemeldet habe. Ist das erlaubt?",
+   "stt": "ähm ich muss morgen zum doktor bevor ich einen neuen gemeldet habe ist das erlaubt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist erlaubt. Sie können jederzeit einen Arzt aufsuchen, auch bevor Sie einen neuen als Hausarzt bei Ihrer CSS gemeldet haben. Die Kostenbeteiligung (Franchise, Selbstbehalt) wird wie gewohnt berechnet. Melden Sie den neuen Hausarzt einfach so bald wie möglich, damit er künftige Behandlungen koordinieren und die Kostenbeteiligung korrekt abrechnen kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.75,
+   "t": "2026-12-04T20:27:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Eben, auch wenn das Hausarztmodell so Regeln hat? Ich will keine Probleme.",
+   "stt": "eben auch wenn das haus art modell so regeln hat ich will keine probleme",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:13+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Es entstehen keine Probleme. Sie können jederzeit einen Arzt aufsuchen, unabhängig davon, ob Sie bereits einen neuen Hausarzt gemeldet haben oder nicht. Die Kostenbeteiligung wird wie üblich berechnet. Melden Sie den neuen Hausarzt einfach zeitnah, damit er Ihre künftigen Behandlungen koordinieren kann. Für Details zu Ihrer persönlichen Situation wenden Sie sich an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.21,
+   "t": "2026-12-04T20:27:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, und wenn ich direkt zum Spezialisten gehe, ist auch gleich?",
+   "stt": "hm und wenn ich direkt zum spezialisten gehe ist auch gleich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist gleich. Sie können auch direkt einen Spezialisten aufsuchen, ohne vorher einen Hausarzt zu konsultieren. In der Grundversicherung benötigen Sie für eine Überweisung an einen Spezialisten keinen Hausarzt, ausser das verlangt Ihr Versicherungsmodell explizit. Prüfen Sie Ihre Police oder fragen Sie die CSS, ob bei Ihrem Modell eine Überweisung nötig ist. Die Kostenbeteiligung (Franchise, Selbstbehalt) wird wie bei jeder Behandlung berechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.64,
+   "t": "2026-12-04T20:27:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber ich habe ja Hausarztmodell, äh das habe ich schon gesagt.",
+   "stt": "aber ich habe ja hausarztmodell äh das habe ich schon gesagt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Dann ist es korrekt, dass Sie das Hausarztmodell haben. Das heisst: Für viele Leistungen benötigen Sie eine Überweisung von Ihrem Hausarzt an einen Spezialisten. Gehen Sie ohne Überweisung zum Spezialisten, wird die Leistung unter Umständen nicht von der Grundversicherung übernommen. Sie dürfen aber jederzeit einen neuen Hausarzt wählen und anmelden. Bis dahin wenden Sie sich bei medizinischen Fragen zuerst an Ihren aktuellen Hausarzt oder den Notfalldienst, um Kostenfolgen zu klären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.32,
+   "t": "2026-12-04T20:27:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah jetzt, äh zuerst haben Sie anders gesagt. Ich frage lieber bei CSS. Auf Wiederhören.",
+   "stt": "ah jetzt äh zuerst haben sie anders gesagt ich frage lieber bei ces es auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Verstanden. Ich habe keinen Zugriff auf Ihr Versicherungsdossier und kann keine verbindlichen Auskünfte zu Ihrer Police geben. Für Ihre persönliche Situation wenden Sie sich bitte direkt an die Kundenberatung der CSS oder nutzen Sie das Portal myCSS. Ich bin hier, um allgemeine Fragen zu Franchise, Selbstbehalt und Versicherungsmodellen zu beantworten. Wünschen Sie dazu noch etwas?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.37,
+   "t": "2026-12-04T20:27:43+00:00"
+  }
+ ]
+}

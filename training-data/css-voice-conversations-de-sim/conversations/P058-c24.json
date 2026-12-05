@@ -1,0 +1,268 @@
+{
+ "conv_id": "P058-c24",
+ "persona_id": "P058",
+ "scenario": "Schwer hörbare Stimme: Vergleich von drei Arztbelegen und Selbstbehalt über das Jahr",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:32:38+00:00",
+ "ended": "2026-12-04T22:34:42+00:00",
+ "labels": {
+  "szenario": "Eine Rentnerin prüft drei aufeinanderfolgende Rechnungen und korrigiert wiederholte Rechenfehler.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "laerm",
+   "unterbrechung",
+   "pause",
+   "rechenfehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verliert den bereits verbrauchten Franchisebetrag und verwechselt Rechnungsbetrag mit Eigenanteil; zahlreiche widersprüchliche Rechnungen."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:32:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, Franchise dreihundert, schon hundertzwanzig verbraucht. Jetzt kommen drei Belege: neunzig, hundert und zweihundert.",
+   "stt": "hm frankreich 300 schon 120 gebraucht jetzt kommen drei beläge 90 100 und 200",
+   "pause_before_s": 0.0,
+   "noise": "Radio",
+   "t": "2026-12-04T22:32:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe Sie nicht ganz. Sie sprechen von einer Franchise von 300 Franken, von denen Sie bereits 120 Franken verbraucht haben. Jetzt kommen drei Rechnungen über 90, 100 und 200 Franken.\n\nIch kann keine Berechnung ohne genaue Franchise und Versicherungsdaten machen, da die Regeln je nach Versicherer und Modell leicht abweichen können. Zudem weiss ich nicht, ob Sie Erwachsene oder Kind sind und welches Versicherungsmodell Sie haben.\n\nKurz gesagt: Die Franchise wird zuerst bezahlt. Von den Kosten über der Franchise zahlen Sie 10 Prozent Selbstbehalt, bis maximal CHF 700 pro Jahr erreicht sind.\n\nFür Ihre drei Rechnungen müsste ich den Betrag über Ihrer Franchise berechnen. Können Sie mir sagen, ob Sie Erwachsene sind und welche Franchise Sie genau gewählt haben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.58,
+   "t": "2026-12-04T22:32:46+00:00",
+   "heard_text": "Ich verstehe Sie nicht ganz. Sie sprechen von einer Franchise",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, ich bin erwachsen, Standard, dreihundert Franchise. Hundertzwanzig sind schon bezahlt.",
+   "stt": "ja äh ich bin erwachsen stand art 300 frankreich 120 schon bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:32:51+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, bei einer ordentlichen Franchise von CHF 300 haben Sie CHF 120 bereits selbst bezahlt. Für die drei neuen Rechnungen à CHF 90, CHF 100 und CHF 200 gilt: Zuerst wird die Franchise weiter aufgebraucht, dann kommt der 10‑Prozent‑Selbstbehalt auf den Betrag über der Franchise. Ich benötige den bereits bezahlten Selbstbehalt dieses Jahres, um die genaue Kostenbeteiligung zu berechnen. Wie hoch ist er bisher?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.18,
+   "t": "2026-12-04T22:32:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, null Selbstbehalt bisher. Es fehlen hundertachtzig Franchise, stimmt das?",
+   "stt": "hm null selbst behalten bisher es fehlen 180 frankreich stimmt das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:32:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist korrekt. Da Sie bisher CHF 0 Selbstbehalt gezahlt haben und Ihre Franchise noch CHF 180 offen hat (CHF 300 – CHF 120 bereits bezahlt), werden die drei Rechnungen wie folgt aufgeteilt:\n\n- Rechnung CHF 90: Franchise wird aufgebraucht → Sie zahlen CHF 90 Franchise.\n- Rechnung CHF 100: Franchise wird aufgebraucht → Sie zahlen CHF 100 Franchise.\n- Rechnung CHF 200: CHF 180 Franchise werden abgezogen → CHF 20 verbleiben, davon 10 % Selbstbehalt = CHF 2.\n  → Sie zahlen also CHF 20 Franchise plus CHF 2 Selbstbehalt = CHF 22.\n\nInsgesamt zahlen Sie für diese drei Rechnungen CHF 90 + CHF 100 + CHF 22 = CHF 212 selbst.\n\nHinweis: Der Selbstbehalts-Höchstbetrag von CHF 700 pro Jahr ist damit noch nicht erreicht. Quelle: KVV Art. 103–105, BAG.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.98,
+   "t": "2026-12-04T22:33:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber hm, neunzig und hundert ergeben hundertneunzig. Da ist die Franchise doch schon voll?",
+   "stt": "aber hm 90 und 100 ergeben 190 da ist die frankreich doch schon voll",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht. CHF 90 plus CHF 100 ergeben CHF 190. Da Ihre Franchise CHF 300 beträgt, ist sie nach diesen beiden Rechnungen bereits vollständig erreicht.\n\nFür die dritte Rechnung von CHF 200 zahlen Sie dann nur noch den 10‑Prozent‑Selbstbehalt auf den Betrag über der Franchise. Da die Franchise bereits aufgebraucht ist, gilt:\n\n- Franchise: CHF 0\n- Selbstbehalt: 10 % von CHF 200 = CHF 20\n\nSie zahlen also für die dritte Rechnung CHF 20 Selbstbehalt. Für die ersten beiden Rechnungen zahlen Sie je die gesamte Rechnungssumme als Franchise.\n\nInsgesamt zahlen Sie für die drei Rechnungen CHF 90 + CHF 100 + CHF 20 = CHF 210 selbst.\n\nQuelle: KVV Art. 103–105 (BAG).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.24,
+   "t": "2026-12-04T22:33:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, aber zehn von der zweiten Rechnung sind schon über der Franchise. Das gibt einen Franken Selbstbehalt.",
+   "stt": "hm aber zehn von der zweiten rechnung sind schon über frankreich das gibt einen franken selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht. Wenn die Franchise bereits erreicht ist, gilt für jede weitere Rechnung nur noch der 10‑Prozent‑Selbstbehalt auf dem gesamten Rechnungsbetrag.\n\nFür die Rechnung von CHF 100 zahlen Sie also CHF 10 Selbstbehalt (weil die Franchise bereits aufgebraucht war).\n\nFür die Rechnung von CHF 90 zahlen Sie CHF 90 Franchise (da die Franchise noch nicht erreicht war).\n\nFür die Rechnung von CHF 200 zahlen Sie CHF 20 Selbstbehalt (da die Franchise bereits erreicht war).\n\nInsgesamt zahlen Sie CHF 90 + CHF 10 + CHF 20 = CHF 120 selbst.\n\nQuelle: KVV Art. 103–105 (BAG).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.63,
+   "t": "2026-12-04T22:33:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, [Pause 3 s] nach den neunzig waren noch neunzig offen. Nicht null!",
+   "stt": "nein nach den 90 waren noch 90 offen nicht null",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, Sie haben recht. Nach den ersten CHF 90 waren noch CHF 210 offen (CHF 300 – CHF 90).\n\nFür die zweite Rechnung von CHF 100 gilt dann:\n- Zuerst wird die Franchise weiter aufgebraucht: CHF 100 werden angerechnet.\n- Da die Franchise nun erreicht ist (CHF 300), zahlen Sie für die CHF 100 einen 10‑Prozent‑Selbstbehalt von CHF 10.\n\nFür die dritte Rechnung von CHF 200 zahlen Sie ebenfalls nur den 10‑Prozent‑Selbstbehalt auf den gesamten Betrag, da die Franchise bereits erreicht ist:\n- Selbstbehalt: 10 % von CHF 200 = CHF 20.\n\nInsgesamt zahlen Sie CHF 90 (erste Rechnung) + CHF 10 (Selbstbehalt zweite Rechnung) + CHF 20 (Selbstbehalt dritte Rechnung) = CHF 120 selbst.\n\nQuelle: KVV Art. 103–105 (BAG).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.41,
+   "t": "2026-12-04T22:33:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sie vergessen die hundertzwanzig vom Anfang. Ähm, ich schreibe das einmal auf.",
+   "stt": "sie vergessen die 120 vom anfang äh ich schreibe das einmal auf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Notieren Sie sich für das laufende Jahr:\n\n- Ihre Franchise beträgt CHF 300.\n- Bereits bezahlt: CHF 120 Franchise.\n- Offen: CHF 180 Franchise.\n\nFür die drei Rechnungen:\n- Rechnung 1: CHF 90 → wird als Franchise angerechnet → Sie zahlen CHF 90.\n- Rechnung 2: CHF 100 → wird als Franchise angerechnet → Franchise ist erreicht (CHF 300). Sie zahlen 10 % Selbstbehalt auf CHF 100 → CHF 10.\n- Rechnung 3: CHF 200 → Franchise ist erreicht → Sie zahlen 10 % Selbstbehalt auf CHF 200 → CHF 20.\n\nGesamtbetrag zu Ihren Lasten: CHF 90 + CHF 10 + CHF 20 = CHF 120.\n\nQuelle: KVV Art. 103–105 (BAG).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.65,
+   "t": "2026-12-04T22:33:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, die zweite kostet mich doch einundneunzig: neunzig plus ein Franken.",
+   "stt": "hm die zweite kostet mich doch 91 90 plus ein franken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die zweite Rechnung CHF 91 beträgt, ändert sich die Berechnung leicht:\n\n- Rechnung 1: CHF 90 → Franchise → Sie zahlen CHF 90.\n- Rechnung 2: CHF 91 → Franchise wird erreicht (CHF 90 + CHF 1 = CHF 91). Der Rest von CHF 1 wird als Selbstbehalt berechnet → CHF 0.10.\n- Rechnung 3: CHF 200 → Franchise ist bereits erreicht → Sie zahlen 10 % Selbstbehalt → CHF 20.\n\nGesamtbetrag zu Ihren Lasten: CHF 90 + CHF 0.10 + CHF 20 = CHF 110.10.\n\nQuelle: KVV Art. 103–105 (BAG).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.1,
+   "t": "2026-12-04T22:33:46+00:00",
+   "heard_text": "Wenn die zweite Rechnung CHF 91 beträgt,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, Rechnung hundert! Mein Anteil einundneunzig. Hören Sie mich?",
+   "stt": "nein rechnung 100 mein anteil 91 hören sie mich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:50+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die zweite Rechnung CHF 100 beträgt und Sie meinen, Ihr Anteil sei CHF 91, dann wurde wahrscheinlich bereits ein Teil der Franchise angerechnet – aber das lässt sich ohne den bereits bezahlten Betrag nicht eindeutig berechnen.\n\nBitte nennen Sie mir den bereits bezahlten Teil der Franchise im laufenden Jahr (in CHF), dann kann ich Ihnen genau sagen, wie viel Sie für diese CHF 100 zahlen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.01,
+   "t": "2026-12-04T22:33:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hundertzwanzig vorher, plus neunzig erste Rechnung. Bleiben neunzig von dreihundert.",
+   "stt": "120 vorher plus 90 erste rechnung bleiben 90 von 300",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Da Sie CHF 120 Franchise bereits bezahlt haben, bleiben CHF 180 offen.\n\nFür die erste Rechnung von CHF 90 werden diese CHF 90 als Franchise angerechnet. Sie zahlen CHF 90 selbst.\n\nFür die zweite Rechnung von CHF 100 gilt:\n- Die Franchise ist nach der ersten Rechnung bereits erreicht (CHF 180 + CHF 90 = CHF 270 > CHF 180? Nein, CHF 180 + CHF 90 = CHF 270? Das wäre CHF 270, was über CHF 180 liegt. Also ist die Franchise bereits erreicht.)\n\nDa die Franchise erreicht ist, zahlen Sie für die CHF 100 einen 10‑Prozent‑Selbstbehalt:\n- 10 % von CHF 100 = CHF 10.\n\nFür die dritte Rechnung von CHF 200 gilt ebenfalls:\n- Franchise ist erreicht → Sie zahlen 10 % Selbstbehalt.\n- 10 % von CHF 200 = CHF 20.\n\nInsgesamt zahlen Sie CHF 90 (erste Rechnung) + CHF 10 (Selbstbehalt zweite Rechnung",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.1,
+   "t": "2026-12-04T22:34:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, das ist ja ein Rechensalat. Dreihundert minus zweihundertzehn ist neunzig.",
+   "stt": "hm das ist ja ein rechen salat 300 minus 210 ist 90",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:34:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht. Nach den ersten CHF 120 bleiben CHF 180 offen.\n\n- Erste Rechnung CHF 90: Diese CHF 90 werden als Franchise angerechnet → Sie zahlen CHF 90.\n- Franchise ist nun aufgebraucht (CHF 180 erreicht).\n\nFür die zweite Rechnung CHF 100 und die dritte Rechnung CHF 200 zahlen Sie jeweils nur den 10‑Prozent‑Selbstbehalt, da die Franchise bereits erreicht ist.\n\n- Zweite Rechnung CHF 100 → Selbstbehalt: 10 % von CHF 100 = CHF 10.\n- Dritte Rechnung CHF 200 → Selbstbehalt: 10 % von CHF 200 = CHF 20.\n\nInsgesamt zahlen Sie CHF 90 + CHF 10 + CHF 20 = CHF 120 selbst.\n\nQuelle: KVV Art. 103–105 (BAG).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.73,
+   "t": "2026-12-04T22:34:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, nein. Ich rufe meine Tochter an. Die neunzig fehlen ja weiterhin.",
+   "stt": "äh nein ich rufe meine tochter an die 90 fehlen ja weiterhin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:34:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Okay, dann ist die Franchise nach den CHF 120 noch offen und die CHF 90 werden weiterhin als Franchise angerechnet.\n\nFür die zweite Rechnung von CHF 100 gilt dann:\n- Die Franchise ist noch nicht erreicht (CHF 120 + CHF 90 = CHF 210 < CHF 300).\n- Sie zahlen die CHF 100 als Franchise → CHF 100 selbst.\n- Franchise ist nun aufgebraucht (CHF 300 erreicht).\n\nFür die dritte Rechnung von CHF 200 zahlen Sie dann nur den 10‑Prozent‑Selbstbehalt:\n- Selbstbehalt: 10 % von CHF 200 = CHF 20.\n\nInsgesamt zahlen Sie CHF 90 + CHF 100 + CHF 20 = CHF 210 selbst.\n\nQuelle: KVV Art. 103–105 (BAG).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.04,
+   "t": "2026-12-04T22:34:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Da sind zehn zu viel als Franchise. Hm, neunzig plus einundneunzig plus zwanzig gibt zweihunderteins.",
+   "stt": "da sind zehn zu viel als franchise hm 90 plus 91 plus 20 gibt 201",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:34:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie sagen, dass bei der zweiten Rechnung CHF 91 als Franchise angerechnet werden soll, dann ändert sich die Berechnung:\n\n- Erste Rechnung CHF 90 → Franchise → CHF 90 selbst bezahlt.\n- Zweite Rechnung CHF 91 → Franchise → CHF 91 selbst bezahlt.\n- Franchise ist nun erreicht (CHF 90 + CHF 91 = CHF 181 < CHF 300).\n\nFür die dritte Rechnung CHF 200 zahlen Sie dann nur den 10‑Prozent‑Selbstbehalt auf den Betrag über der Franchise:\n- Betrag über Franchise: CHF 200\n- Selbstbehalt: 10 % von CHF 200 = CHF 20.\n\nInsgesamt zahlen Sie CHF 90 + CHF 91 + CHF 20 = CHF 201 selbst.\n\nQuelle: KVV Art. 103–105 (BAG).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.69,
+   "t": "2026-12-04T22:34:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, die zweite Rechnung bleibt hundert. Ich frage die Beratung. Auf Wiederhören.",
+   "stt": "nein äh die zweite rechnung bleibt 100 ich frage die beratung auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:34:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Ich wünsche Ihnen einen schönen Tag. Wenn Sie Fragen zu Ihrer persönlichen Abrechnung haben, wenden Sie sich direkt an Ihre CSS-Versicherung oder nutzen Sie myCSS. Ich bin hier nur für allgemeine Informationen da.\n\nAuf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.56,
+   "t": "2026-12-04T22:34:36+00:00"
+  }
+ ]
+}

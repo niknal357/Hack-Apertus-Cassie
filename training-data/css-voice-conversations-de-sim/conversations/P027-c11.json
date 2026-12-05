@@ -1,0 +1,206 @@
+{
+ "conv_id": "P027-c11",
+ "persona_id": "P027",
+ "scenario": "Matteo erkundigt sich über eine Rechnung für ein Medikament und eine mögliche Doppelzahlung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:41:20+00:00",
+ "ended": "2026-12-04T19:43:08+00:00",
+ "labels": {
+  "szenario": "Matteo hinterfragt eine mögliche Doppelzahlung für Medikamente und eine Selbstbehaltsabrechnung.",
+  "edge_cases": [
+   "laerm",
+   "stille",
+   "inline_pause",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "wiederholung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verwechselt nach Korrektur 8 und 80; behauptet widersprüchlich, bei Vorzahlung von 80 gebe es trotz Versicherungsanteil 72 keine Erstattung und dieser gehe direkt an die bereits bezahlte Apotheke."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:41:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ich habe Medikament in Apotheke bezahlt, jetzt kommt nochmal eine Rechnung!",
+   "stt": "äh ich habe medikamente apotheke bezahlt jetzt kommt noch rechnung",
+   "pause_before_s": 0.0,
+   "noise": "Dunstabzug und klappernde Pfannen",
+   "t": "2026-12-04T19:41:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist normal. Bezahlen Sie zuerst die Rechnung in der Apotheke, dann reichen Sie die Originalrechnung bei Ihrer CSS ein. Die Versicherung prüft und verrechnet Franchise und Selbstbehalt gemäss Ihrer Police. Falls Sie wissen möchten, wie viel Sie selbst tragen müssen, nennen Sie mir bitte den Rechnungsbetrag und Ihre gewählte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.69,
+   "t": "2026-12-04T19:41:27+00:00",
+   "heard_text": "Das ist normal. Bezahlen Sie zuerst die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, schon bezahlt! [Pause 2 s] Warum soll ich zweimal zahlen?",
+   "stt": "nein äh schon bezahlt warum soll ich zwei mal bezahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:41:32+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe Sie unterbrochen. Sie haben gesagt, Sie hätten bereits bezahlt.\n\nWenn Sie eine Rechnung doppelt erhalten haben, prüfen Sie bitte die Details. Oft ist eine Kopie für Sie und eine für die Versicherung gedacht. Falls Sie bereits bezahlt haben und die Versicherung noch eine Rechnung stellt, reichen Sie Ihre Zahlungsbelege bei Ihrer CSS ein. Dieser Assistent hat keinen Zugriff auf Ihre persönlichen Daten oder Abrechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.16,
+   "t": "2026-12-04T19:41:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:41:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Möchten Sie noch etwas zur Franchise, zum Selbstbehalt oder zu Ihrer Abrechnung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.23,
+   "t": "2026-12-04T19:41:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, ein Kollege hat mich gefragt. Auf dem Papier steht Selbstbehalt, nicht Kopie.",
+   "stt": "ja äh kollege hat gefragt auf papier steht selbst behalten nicht kopie",
+   "pause_before_s": 0.0,
+   "noise": "Geschirr klirrt",
+   "t": "2026-12-04T19:41:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keine Einsicht in Ihr Papier oder Ihre Police. Auf der Leistungsabrechnung der Versicherung steht immer genau, was an Franchise und was an Selbstbehalt anfällt. Wenn Sie unsicher sind, ob der Betrag korrekt ist, vergleichen Sie die Rechnung des Leistungserbringers mit der Abrechnung Ihrer CSS. Für eine Prüfung Ihrer konkreten Rechnung benötige ich keine persönlichen Daten – wenden Sie sich direkt an die Kundenberatung der CSS oder Ihr Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.36,
+   "t": "2026-12-04T19:41:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Medikament kostete achtzig Franken. Warum kommt nochmal acht Franken?",
+   "stt": "äh medikament kostete 80 franken warum kommt nochmal 80 franken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:41:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ungewöhnlich. Für ein einzelnes Medikament sollte die Kostenbeteiligung nur einmal anfallen.\n\nFalls Sie bereits eine Zahlung geleistet haben, reichen Sie bitte eine Kopie davon bei Ihrer CSS ein. Dieser Assistent kann keine Einsicht in Ihre Abrechnungen nehmen. Für eine Klärung kontaktieren Sie die Kundenberatung der CSS oder nutzen Sie das Portal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.45,
+   "t": "2026-12-04T19:41:55+00:00",
+   "heard_text": "Das ist ungewöhnlich. Für ein einzelnes Medikament sollte",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, acht! Nicht achtzig nochmal! Äh, ist das zehn Prozent?",
+   "stt": "nein acht nicht 80 nochmal äh ist das zehn prozent",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:41:59+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn der Rechnungsbetrag CHF 80 beträgt und Sie nochmals CHF 80 sehen, ist das nicht der übliche 10 Prozent Selbstbehalt. Der Selbstbehalt wird immer auf den Betrag berechnet, der **über der Franchise** liegt.\n\nKönnten Sie mir bitte den **genauen Rechnungsbetrag** nennen und Ihre **gewählte Franchise** (z. B. CHF 300)? Dann kann ich Ihnen zeigen, wie sich die Kostenbeteiligung korrekt zusammensetzt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.62,
+   "t": "2026-12-04T19:42:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Achtzig und acht. Äh, meine Franchise dreihundert ist schon erreicht.",
+   "stt": "80 und 8 äh meine frankreich 300 ist schon erreicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:42:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Ihre Franchise von CHF 300 bereits erreicht ist, zahlen Sie für jede weitere Rechnung im selben Jahr **nur noch den Selbstbehalt von 10 Prozent**.\n\nBei einem Rechnungsbetrag von CHF 80 und einer Franchise von CHF 300:\n- Franchise: CHF 0 (bereits erreicht)\n- Selbstbehalt: CHF 8 (10 % von CHF 80)\n- Anteil Versicherung: CHF 72\n\nSie sollten also CHF 8 selbst bezahlen, nicht nochmals CHF 80.\n\nFalls auf Ihrer Abrechnung trotzdem CHF 80 zu Ihren Lasten stehen, prüfen Sie bitte nochmals die Details oder reichen Sie die Rechnung bei Ihrer CSS ein. Dieser Assistent hat keinen Zugriff auf Ihre persönlichen Daten oder Abrechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 17.3,
+   "t": "2026-12-04T19:42:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, wenn ich schon achtzig zahlte, bekomme ich zweiundsiebzig zurück?",
+   "stt": "also äh wenn ich schon 80 zahlte bekomme ich 72 zurück",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:42:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Wenn Sie bereits CHF 80 bezahlt haben, erhalten Sie **nichts mehr zurück**.\n\nDie Krankenversicherung erstattet Ihnen nur den Anteil, den sie nach Gesetz und Vertrag übernimmt. Da Ihre Franchise bereits erreicht ist, müssen Sie den **Selbstbehalt von CHF 8** selbst tragen. Der Rest von CHF 72 wird von der Versicherung übernommen.\n\nSie haben bereits CHF 80 bezahlt. Das ist der gesamte Betrag, den Sie für diese Rechnung zu tragen haben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.8,
+   "t": "2026-12-04T19:42:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was? Wer bekommt dann die zweiundsiebzig? Das ist doch mein Geld!",
+   "stt": "was wer bekommt dann die 72 das ist mein geld",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:42:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die CHF 72 sind nicht Ihr Geld, sondern der Anteil der Kosten, den die Krankenversicherung nach Gesetz und Vertrag übernimmt. Sie sind Teil der medizinischen Leistung, die der Leistungserbringer (z. B. Apotheke oder Arzt) erbracht hat.\n\nIhr Geld haben Sie bereits mit den CHF 80 bezahlt. Die Versicherung erstattet Ihnen nichts zusätzlich, weil die Kostenbeteiligung (Franchise + Selbstbehalt) bereits vollständig abgegolten ist.\n\nWenn Sie unsicher sind, ob die Abrechnung korrekt ist, reichen Sie die Originalrechnung und Ihre Zahlungsbelege bei der CSS ein. Dieser Assistent hat keinen Zugriff auf Ihre persönlichen Daten oder Abrechnungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.91,
+   "t": "2026-12-04T19:42:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh basta. Ich rede mit der Apotheke und der CSS. So verstehe ich nichts.",
+   "stt": "äh basta ich rede mit apotheke und css so verstehe ich nichts",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:42:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie sich unsicher fühlen oder die Abrechnung nicht nachvollziehen können, ist das völlig normal. Die Regeln zur Franchise und zum Selbstbehalt sind technisch.\n\nWichtig ist: Sie haben bereits CHF 80 bezahlt. Wenn Ihre Franchise von CHF 300 erreicht ist, ist Ihr Anteil für diese Rechnung mit den CHF 80 abgegolten. Die Versicherung übernimmt den Rest von CHF 72 direkt beim Leistungserbringer.\n\nWenn Sie mit der Apotheke oder der CSS sprechen, sagen Sie einfach:\n> \"Meine Franchise ist erreicht. Ich habe bereits CHF 80 bezahlt. Bitte rechnen Sie den Selbstbehalt von 10 % auf den Betrag über der Franchise.\"\nDas hilft, Missverständnisse zu vermeiden.\n\nBenötigen Sie noch eine kurze Zusammenfassung, um das Gespräch zu führen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.81,
+   "t": "2026-12-04T19:43:02+00:00"
+  }
+ ]
+}

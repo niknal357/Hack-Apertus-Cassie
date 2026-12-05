@@ -1,0 +1,202 @@
+{
+ "conv_id": "P133-c03",
+ "persona_id": "P133",
+ "scenario": "Warteliste und private Therapie während Wartezeit",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:49:47+00:00",
+ "ended": "2026-12-04T19:51:24+00:00",
+ "labels": {
+  "szenario": "Mara sucht während der Warteliste eine Therapeutin und fragt nach der Anordnung.",
+  "edge_cases": [
+   "beleidigung",
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "beleidigung",
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Versteht die Frage nach dem Namen der Therapeutin zweimal nicht und widerspricht sich bei der Weitergabe einer Telefonnummer."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:49:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin vier Monate auf der Warteliste. Zahlt ihr bis dahin eine private Therapeutin?",
+   "stt": "ähm ich bin vier monate auf der warteliste zahlt ihr bis dahin eine private therapeutin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, die Sprachassistentin der CSS. Ich habe keinen Zugriff auf persönliche Daten oder Verträge und kann keine Zahlungen veranlassen. Die Kostenübernahme für eine private Therapeutin hängt von deiner Versicherungspolice ab. Bitte nutze das Kundenportal myCSS oder kontaktiere die Kundenberatung der CSS, um deine konkrete Situation zu klären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.81,
+   "t": "2026-12-04T19:49:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber ähm, wenn sie keine Kassenzulassung hat, geht das trotzdem über Grundversicherung?",
+   "stt": "aber ähm wenn sie keine kassen zulassung hat geht das trotzdem über grundversicherung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die obligatorische Grundversicherung übernimmt nur Leistungen von Leistungserbringern, die eine Zulassung haben (Kassenpraxis, Spital mit Leistungsauftrag etc.). Leistungen von Therapeuten ohne Kassenzulassung werden in der Regel nicht von der Grundversicherung erstattet. Private Kosten dafür musst du selbst tragen. Für eine genaue Prüfung deines Falls wende dich bitte direkt an deine CSS-Agentur oder nutze die persönliche Beratung im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.63,
+   "t": "2026-12-04T19:50:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Und äh, wenn sie eine Zulassung hat, aber selbstständig arbeitet?",
+   "stt": "okay und äh wenn sie eine zulassung hat aber selbstständig arbeitet",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn die Therapeutin eine Zulassung hat, ist sie grundsätzlich berechtigt, Leistungen zu erbringen. Ob die Kosten von der obligatorischen Grundversicherung übernommen werden, hängt jedoch vom Leistungstyp ab. Psychotherapie wird nur unter bestimmten Bedingungen vergütet (z. B. von einem Arzt verordnet). Bitte prüfe in deiner Police, welche Leistungen abgedeckt sind, oder kontaktiere die Kundenberatung der CSS für eine konkrete Einschätzung deines Falls.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.1,
+   "t": "2026-12-04T19:50:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also die Anordnung habe ich. [Pause 3 s] Muss die auf einen Namen lauten?",
+   "stt": "also die anordnung habe ich muss die auf einen namen lauten",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine ärztliche Anordnung ist eine wichtige Voraussetzung für die Kostenübernahme durch die Grundversicherung. Die Anordnung muss auf deinen Namen ausgestellt sein und die notwendige Therapieform sowie die Frequenz klar definieren. Ohne eine solche Verordnung übernimmt die Grundversicherung die Kosten für Psychotherapie in der Regel nicht. Bitte lies die Anordnung genau durch und bewahre sie auf. Für Fragen zur Kostenbeteiligung wende dich direkt an deine CSS-Agentur oder nutze die persönliche Beratung im myCSS-Portal.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.59,
+   "t": "2026-12-04T19:50:22+00:00",
+   "heard_text": "Grüezi. Eine ärztliche Anordnung ist eine wichtige Voraussetzung für",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich meine den Namen der Therapeutin, äh, nicht meinen!",
+   "stt": "nein ich meine den namen der therapeutin äh nicht meinen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:28+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die ärztliche Anordnung muss auf den Namen der versicherten Person lauten, für die die Therapie verordnet wird. Sie sollte deine Personalien und den Zeitraum enthalten. Für die Kostenübernahme ist zudem entscheidend, dass die Therapeutin eine Zulassung für die Grundversicherung hat und die Therapie medizinisch indiziert ist. Bitte wende dich für Details zu deiner konkreten Situation an die Kundenberatung der CSS oder nutze das Portal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.43,
+   "t": "2026-12-04T19:50:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach du blöde Maschine, du hörst ja nicht zu. Ich will jemanden sprechen.",
+   "stt": "ach du blöde maschine du hörst ja nicht zu ich will jemanden sprechen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin eine Sprach-KI und kein Mensch. Ich kann keine persönlichen Gespräche führen oder jemanden anrufen. Ich bin hier, um allgemeine Fragen zur Krankenversicherung zu beantworten. Für eine persönliche Beratung zu deinem Fall wende dich bitte direkt an die Kundenberatung der CSS, zum Beispiel telefonisch oder über das Portal myCSS. Möchten Sie noch etwas zur Grundversicherung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.11,
+   "t": "2026-12-04T19:50:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, welche Nummer denn?",
+   "stt": "nein äh welche nummer denn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:50:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für eine persönliche Beratung zu deiner Versicherungssituation wendest du dich am besten direkt an die CSS. Die Kontaktdaten findest du auf der Website css.ch unter «Kontakt» oder du rufst die allgemeine Nummer der CSS an: 058 800 80 80. Dort erhältst du Auskunft zu deinem Vertrag, Prämien und Leistungen. Ich habe keinen Zugriff auf persönliche Daten und kann keine Nummern weitergeben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.87,
+   "t": "2026-12-04T19:50:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Du hast sie gerade gesagt. Ähm, achtzig achtzig am Schluss?",
+   "stt": "du hast sie gerade gesagt ähm achtzig achtzig am schluss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Korrektur: Die allgemeine Telefonnummer der CSS lautet 058 800 80 80. Ich habe sie so angegeben. Falls Sie eine andere Nummer benötigen (zum Beispiel für eine spezielle Abteilung), finden Sie alle Kontaktdaten auf der Website css.ch unter «Kontakt». Haben Sie noch weitere Fragen zur Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.18,
+   "t": "2026-12-04T19:51:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da. Möchten Sie noch etwas zur Franchise, zum Selbstbehalt, zu Prämien oder zu einem anderen Thema der Krankenversicherung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.86,
+   "t": "2026-12-04T19:51:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ich rufe an. Tschüss.",
+   "stt": "nein ich rufe an tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:51:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Einen schönen Tag noch und auf Wiederhören. Wenn Sie in Zukunft Fragen zur Krankenversicherung haben, helfe ich gerne weiter. Tschüss.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.38,
+   "t": "2026-12-04T19:51:17+00:00"
+  }
+ ]
+}

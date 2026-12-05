@@ -29,6 +29,7 @@ await build({
       export * from '../speech/spoken-line';
       export * from '../speech/welcome';
       export * from '../speech/welcome-figures';
+      export { timeOfProgress, progressAt, frontReach, frontPoint, frameLight } from '../../../../shared/bubble';
     `,
     resolveDir: orb,
     loader: 'ts',
@@ -1233,4 +1234,154 @@ test('all 100 FAQ stories: exact topic ids, four languages and drawable cues as 
   assert.equal(new Set(ids).size, 100);
   assert.deepEqual(FAQ_IDS, ids);
   assert.equal(findFaq('constructor'), undefined);
+});
+
+test('the white that opens the voice agent: slow, fast, slow, and each place is reached in its turn', () => {
+  const { timeOfProgress, progressAt } = lib;
+  assert.ok(Math.abs(timeOfProgress(0)) < 1e-3);
+  assert.ok(Math.abs(timeOfProgress(1) - 1) < 1e-3);
+  // Half the way is done at half the time: the two halves mirror each other.
+  assert.ok(Math.abs(timeOfProgress(0.5) - 0.5) < 1e-3);
+  for (const share of [0.1, 0.25, 0.4]) {
+    assert.ok(Math.abs(timeOfProgress(share) + timeOfProgress(1 - share) - 1) < 1e-3);
+    // The way done after a time, and the time a way takes, are each other's reverse.
+    assert.ok(Math.abs(progressAt(timeOfProgress(share)) - share) < 1e-3);
+  }
+  assert.equal(progressAt(-1), 0);
+  assert.equal(progressAt(2), 1);
+  // What is further from the press is reached later, and the middle of the way goes fastest.
+  let before = -1;
+  for (let share = 0; share <= 1.0001; share += 0.05) {
+    const at = timeOfProgress(Math.min(1, share));
+    assert.ok(at >= before);
+    before = at;
+  }
+  assert.ok(timeOfProgress(0.6) - timeOfProgress(0.4) < timeOfProgress(0.2) - timeOfProgress(0));
+});
+
+test('the white flows like a liquid: it creeps ahead along an edge and never falls behind its front', () => {
+  const { frontReach } = lib;
+  // Pressed at the bottom of a phone screen; the front is a third of the way up.
+  const front = {
+    x: 195,
+    y: 700,
+    width: 390,
+    height: 844,
+    radius: 240,
+    sway: 0,
+    phase: 0,
+    meniscus: 30,
+  };
+  // Straight up there is no edge near: the front is where it is.
+  assert.ok(Math.abs(frontReach(front, -Math.PI / 2) - 240) < 1e-3);
+  // Towards the right edge, a little above where the front meets it, the white is ahead
+  // of the front and nearly at the edge: the meniscus.
+  const touching = -Math.acos(195 / 240); // the direction in which the front meets the right edge
+  const above = touching - 0.06;
+  const edge = 195 / Math.cos(above);
+  const reach = frontReach(front, above);
+  assert.ok(reach > 240 + 3 && reach <= edge);
+  // Further up the edge the white is back at its front.
+  assert.ok(frontReach(front, touching - 0.6) - 240 < 2);
+  // From straight up to where it meets the edge, the white is never behind its front and never jumps.
+  let last = frontReach(front, -Math.PI / 2);
+  // (also across the place where it meets the edge, and on along the edge that is white)
+  for (let angle = -Math.PI / 2; angle < touching; angle += 0.002) {
+    const now = frontReach(front, angle);
+    assert.ok(now >= 240 - 1e-6);
+    assert.ok(Math.abs(now - last) < 6);
+    last = now;
+  }
+  // Where the front is past the edge, the white reaches the edge and no further.
+  assert.ok(Math.abs(frontReach(front, 0) - 195) < 1e-9);
+  assert.ok(Math.abs(frontReach(front, Math.PI / 2) - 144) < 1e-9);
+  // Swaying, the front stays within its sway of the plain circle where no edge is near.
+  const swaying = { ...front, sway: 12, phase: 2 };
+  for (let angle = -2.0; angle < -1.1; angle += 0.05) {
+    assert.ok(Math.abs(frontReach(swaying, angle) - 240) <= 12.5);
+  }
+});
+
+test('the outline of the white: on the screen up to the edges, out past them, and never folded back', () => {
+  const { frontPoint, frontReach } = lib;
+  // As it is drawn: 420 points round the pressed point. A phone, and a wide screen pressed
+  // near its corner, where the white meets the far edges at a flat angle.
+  for (const [width, height, x, y] of [
+    [390, 844, 195, 700],
+    [390, 844, 60, 760],
+    [1440, 900, 1250, 730],
+  ]) {
+    const whole = Math.hypot(Math.max(x, width - x), Math.max(y, height - y)) + 18;
+    for (let step = 1; step <= 100; step++) {
+      const progress = step / 100;
+      const front = {
+        x,
+        y,
+        width,
+        height,
+        radius: whole * progress,
+        sway: 16 * Math.sin(Math.PI * progress),
+        phase: 4 * progress,
+        meniscus: 46,
+      };
+      const points = [];
+      for (let n = 0; n < 420; n++) {
+        const angle = (n / 420) * 2 * Math.PI;
+        const point = frontPoint(front, angle);
+        const reach = frontReach(front, angle);
+        const plain = Math.hypot(point.x - x, point.y - y);
+        // Never short of where the white is on the screen.
+        assert.ok(plain >= reach - 1e-6);
+        // Past where the white is: only off the screen, to cover its edge.
+        if (plain > reach + 1e-6) {
+          assert.ok(point.x <= 0 || point.x >= width || point.y <= 0 || point.y >= height);
+        }
+        points.push(point);
+      }
+      // No long stretch of the outline turns back on the one before it.
+      for (let n = 0; n < points.length; n++) {
+        const [a, b, c] = [0, 1, 2].map((k) => points[(n + k) % points.length]);
+        const first = [b.x - a.x, b.y - a.y];
+        const second = [c.x - b.x, c.y - b.y];
+        const lengths = Math.hypot(...first) * Math.hypot(...second);
+        if (Math.hypot(...first) < 24 || Math.hypot(...second) < 24) continue;
+        assert.ok((first[0] * second[0] + first[1] * second[1]) / lengths > -0.2);
+      }
+    }
+  }
+  // At full size the whole screen is inside the outline: its corners too.
+  const full = {
+    x: 60,
+    y: 760,
+    width: 390,
+    height: 844,
+    radius: 900,
+    sway: 0,
+    phase: 0,
+    meniscus: 46,
+  };
+  for (let n = 0; n < 420; n++) {
+    const point = frontPoint(full, (n / 420) * 2 * Math.PI);
+    assert.ok(point.x <= 0 || point.x >= 390 || point.y <= 0 || point.y >= 844);
+  }
+});
+
+test('the frame lights up where the white touches it: dark before, a flare, a steady light, dark again', () => {
+  const { frameLight } = lib;
+  assert.equal(frameLight(-50), 0);
+  assert.equal(frameLight(0), 0);
+  // It comes up within a tenth of a second, brightest soon after, and settles lower.
+  const flare = Math.max(...[60, 90, 110, 140, 180].map(frameLight));
+  assert.ok(flare > 0.8 && flare <= 1);
+  const steady = frameLight(650);
+  assert.ok(steady > 0.5 && steady < flare - 0.15);
+  // Each point goes dark in its own time after it was touched, so the frame clears in the
+  // order in which it lit up.
+  assert.ok(frameLight(900) < steady && frameLight(900) > 0);
+  assert.equal(frameLight(1080), 0);
+  assert.equal(frameLight(5000), 0);
+  // No jumps on the way.
+  for (let since = 0; since < 1500; since += 10) {
+    assert.ok(Math.abs(frameLight(since + 10) - frameLight(since)) < 0.2);
+  }
 });

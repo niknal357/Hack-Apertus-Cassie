@@ -1,0 +1,85 @@
+{
+ "conv_id": "P080-c10",
+ "persona_id": "P080",
+ "scenario": "Telmed und Termin beim Zahnarzt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:29:33+00:00",
+ "ended": "2026-12-04T19:31:04+00:00",
+ "labels": {
+  "szenario": "Samira fragt an der Kasse nach Telmed und zahnärztlicher Behandlung.",
+  "edge_cases": [
+   "kassenlaerm",
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Gibt ohne Kenntnis der Modellbedingungen pauschale Anweisung zum Zahnarzt und suggeriert zunächst Grundversicherungsdeckung; schränkt später ein, behauptet aber unterschiedliche Selbstbehalte je Modell."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:29:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich beim Telmed zuerst anrufen, wenn ich zum Zahnarzt gehe?",
+   "stt": "äh muss ich beim tell met zuerst anrufen wenn ich zum zahnarzt gehe",
+   "pause_before_s": 0.0,
+   "noise": "Wind, Stimmen und Motor",
+   "t": "2026-12-04T19:29:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das brauchen Sie nicht. Für die Grundversicherung (obligatorisch) gilt: Sie gehen einfach zum Zahnarzt, lassen sich behandeln und bezahlen die Rechnung zunächst selbst. Die Franchise und der Selbstbehalt werden erst bei der Einreichung der Rechnung bei Ihrer CSS berücksichtigt. Es ist kein vorheriger Anruf nötig, ausser Sie möchten eine Kostengutsprache für eine sehr teure Behandlung. Für Details zu Franchise und Selbstbehalt schauen Sie in Ihre Police oder auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.3,
+   "t": "2026-12-04T19:29:50+00:00",
+   "heard_text": "Nein, das brauchen Sie nicht. Für die Grundversicherung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zahlt die Grundversicherung denn jeden Zahnarztbesuch?",
+   "stt": "äh zahlt grundversicherung denn jeden zahnarzt besuch",
+   "pause_before_s": 0.0,
+   "noise": "Umgebungslärm",
+   "t": "2026-12-04T19:30:00+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die obligatorische Grundversicherung übernimmt nur Kosten für zahnärztliche Behandlungen, wenn eine schwere Erkrankung des Kausystems vorliegt oder bei bestimmten medizinischen Notfällen. Für Routinebehandlungen wie Zahnreinigungen oder Füllungen bezahlen Sie selbst. Prüfen Sie Ihre Police oder fragen Sie Ihre CSS-Agentur nach den genauen Bedingungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.82,
+   "t": "2026-12-04T19:30:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich prüfe die Regeln im Modell vor dem Termin. Merci.",
+   "stt": "gut äh ich prüfe regeln im modell vor termin merci",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen und Lärm",
+   "t": "2026-12-04T19:30:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Die einzelnen Versicherungsmodelle können unterschiedliche Franchisen und Selbstbehalte haben. Schauen Sie in Ihrer Police nach oder kontaktieren Sie direkt Ihre CSS-Agentur vor dem Termin. Ich habe keinen Zugriff auf Ihre persönlichen Vertragsdaten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.61,
+   "t": "2026-12-04T19:30:30+00:00"
+  }
+ ]
+}

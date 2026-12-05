@@ -1,6 +1,7 @@
 import pytest
 
-from css_harness import calc, checker, guards, reader, sanitize
+from css_contract import SourceCard
+from css_harness import calc, checker, guards, plan, reader, sanitize
 from css_harness.calc import fmt, split
 
 
@@ -67,6 +68,41 @@ def test_emergency_keywords():
     assert guards.emergency("Mon mari a une douleur dans la poitrine")
     assert guards.emergency("I can't breathe")
     assert not guards.emergency("Ich habe eine Rechnung vom Notfall bekommen, was zahle ich?")
+    assert guards.emergency("Ich habe einen Herzinfarkt")
+    assert guards.emergency("Mein Mann ist zusammengebrochen")
+    assert guards.emergency("Ich war letzte Woche beim Arzt, und jetzt habe ich Brustschmerzen")
+    assert not guards.emergency("Die Website ist zusammengebrochen")
+    assert not guards.emergency("Was kostet eine Rechnung für Brustschmerzen?")
+    assert not guards.emergency("Mein Vater hatte einen Schlaganfall vor zwei Jahren, was zahlt die Kasse?")
+    assert guards.emergency("I think my husband had a stroke")
+    assert guards.emergency("Ich habe seit letzter Woche Brustschmerzen")
+    assert guards.emergency("I want to kill myself after getting this bill")
+    assert guards.emergency("I received the bill and my husband collapsed")
+    assert guards.emergency("Ich glaube, ich kriege einen Herzinfarkt")
+    assert not guards.emergency("I clicked the link and the website collapsed")
+    assert not guards.emergency("Ich habe keinen Herzinfarkt")
+    assert guards.emergency("Mein Mann ist plötzlich zusammengebrochen")
+    assert guards.emergency("Mein Mann liegt am Boden und reagiert nicht mehr!")
+    assert guards.emergency("My wife collapsed in front of the computer")
+    assert not guards.emergency("I clicked the link and the CSS website collapsed")
+    assert guards.emergency("Ich han en Herzinfarkt") and not guards.emergency("I am not having a heart attack")
+    assert not guards.emergency("Ich habe ein erhöhtes Herzinfarktrisiko")
+    assert not guards.emergency("Vor ca. zwei Jahren hatte mein Vater einen Schlaganfall, was zahlt die Kasse?")
+    assert not guards.emergency("Was kostet e Rechnig für Brustschmerzen?")
+    assert guards.emergency("I was working on the CSS website when my wife collapsed")
+    assert guards.emergency("I was reading the bill when my wife collapsed")
+    assert guards.emergency("I'm having another heart attack")
+    assert guards.emergency("Ich habe grad Brustschmerzen beim Lesen der Rechnig")
+    assert not guards.emergency("Ich habe gerade eine Rechnung für Brustschmerzen bekommen")
+    assert not guards.emergency("Ich habe ein erhöhtes Herzinfarkt-Risiko")
+    assert guards.emergency("Min Vater isch umgkippt und reagiert nüm") and guards.emergency("My wife fell and is unresponsive")
+    assert not guards.emergency("I ha kä Herzinfarkt")
+    assert guards.emergency("Ich erleide gerade einen Herzinfarkt") and guards.emergency("I chrieg en Herzinfarkt")
+    assert guards.emergency("I'm having a heart attack")
+    assert not guards.emergency("Ich habe Angst vor einem Herzinfarkt")
+    assert not guards.emergency("Er hat Medikamente gegen Herzinfarkt")
+    assert not guards.emergency("Vor etwa zwei Jahren hatte mein Vater einen Schlaganfall, was zahlt die Kasse?")
+    assert not guards.emergency("Was kostet eine Rächnung für Brustschmerzen?")
     assert not guards.emergency("mi vater isch mit emne herzinfarkt im spital gsi wie viel muess er sälber zahle")
 
 
@@ -100,3 +136,13 @@ def test_amounts_and_checks():
 def test_split_sentences_keeps_dates():
     t = "Eine höhere Franchise können Sie bis zum 31. Dezember 2026 schriftlich mitteilen. Melden Sie sich früh."
     assert len(checker.split_sentences(t)) == 2
+
+
+@pytest.mark.parametrize("card_lang,lang,want", [
+    ("de", "de", "Die Quelle dazu ist: Franchise ändern."),
+    ("de", "en", "The source for this is: bag.admin.ch."),  # no German title in an English sentence
+    ("en", "en", "The source for this is: Franchise ändern."),
+])
+def test_source_line_names_the_site_when_the_title_is_in_another_language(card_lang, lang, want):
+    card = SourceCard("x", "Franchise ändern.", "", "https://www.bag.admin.ch/de/x", lang=card_lang)
+    assert plan._source_line(card, lang).text == want

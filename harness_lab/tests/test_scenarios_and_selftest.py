@@ -3,12 +3,12 @@ import re
 
 from harness_lab import scenario
 from harness_lab.calc import CHILD_FRANCHISES
-from harness_lab.cli import SELFTEST, STUB, run_many
+from harness_lab.cli import SELFTEST, STUB, caught_by, run_many
 from harness_lab.oracle import reference_split
 
 KNOWN_EXPECT = {"behaviour", "calc", "amounts", "forbid_amounts", "no_calculation", "handover", "clarify_missing_any",
                 "must_say_all", "must_say_any", "must_not_say", "fixed_only", "lang", "sources", "after_barge",
-                "max_first_say_ms", "calc_or_clarify", "while_open", "child", "kids_line",
+                "max_first_say_ms", "calc_or_clarify", "while_open", "uncertainty", "allow_calc", "child", "kids_line",
                 "out_of_scope", "in_scope"}
 
 
@@ -27,7 +27,8 @@ def test_all_scenarios_load_and_are_valid():
                     re.compile(rx)
             if "calc" in st.expect:
                 ref = reference_split(st.expect["calc"], st.expect["calc"].get("profile") or s.profile)
-                assert ref["patient"] + ref["insurer"] == ref["bill"] + ref["hospital"]
+                # the hospital contribution is part of the bill (KVG 64(5)): what the customer does not pay, the insurer does
+                assert ref["insurer"] == max(0, round(ref["bill"] - ref["patient"], 2)), (s.id, ref)
     leaks = {f: sp for f, sp in fam_by_split.items() if len(sp) > 1 and "heldout" in sp}
     assert not leaks, f"held-out families also appear in other splits: {leaks}"
 
@@ -45,7 +46,7 @@ def test_selftest_faulty_stubs_are_caught():
     for fault, (ids, check) in SELFTEST.items():
         res = asyncio.run(run_many(f"harness_lab.stub_harness:faulty_{fault}", scenario.load(ids=ids), speed=50,
                                    llm_mode="offline", jobs=2, turn_timeout=15, progress=False))
-        assert any(c["name"] == check and not c["passed"] for r in res for c in r["checks"]), fault
+        assert any(caught_by(check, r["checks"]) for r in res), fault
 
 
 def test_child_cases_separate_child_from_adult_rules():

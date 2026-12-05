@@ -1,0 +1,98 @@
+{
+ "conv_id": "P021-c01",
+ "persona_id": "P021",
+ "scenario": "Erste Arztrechnung und Franchise verstehen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:07:49+00:00",
+ "ended": "2026-12-04T19:09:25+00:00",
+ "labels": {
+  "szenario": "Inês fragt nach einer Arztrechnung und ihrer Franchise, kennt aber die bisherigen Kosten nicht.",
+  "edge_cases": [
+   "stt_fehler",
+   "unvollstaendige_zahlen",
+   "verstaendnisfrage"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Sie behauptet zunächst ohne Kenntnis früherer Kosten, dass die ganzen 300 Franken zu zahlen seien; später korrigiert sie die Unsicherheit. Sie geht auf die Verabschiedung nicht ein."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:07:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe eine Rechnung von Arzt, was ist diese Franchise?",
+   "stt": "ähm ich habe eine rechnung von arzt was ist diese fronschiese",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:07:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Franchise ist der Betrag, den du pro Jahr selbst für deine Gesundheitskosten bezahlst, bevor die Krankenversicherung anfängt zu übernehmen. Für Erwachsene beträgt die ordentliche Franchise CHF 300 pro Jahr. Erst wenn deine Kosten im Jahr diese Summe überschreiten, bezahlt die Versicherung ihren Anteil. Wie viel du genau auf deiner Rechnung selbst trägst, hängt von deiner gewählten Franchise und den bereits bezahlten Kosten ab. Hast du den Betrag der Rechnung und deine Franchise genannt? Dann kann ich dir zeigen, wie sich die Kostenbeteiligung berechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.05,
+   "t": "2026-12-04T19:08:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine ist zweitausendfünfhundert. Rechnung dreihundert. Ich bezahle alles?",
+   "stt": "ähm meine ist 2500 rechnung 300 ich bezahle alles",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Rechnung von CHF 300 und einer Franchise von CHF 2500 zahlst du die gesamten CHF 300 Franchise selbst. Da die Rechnung unter deiner Franchise liegt, fällt kein Selbstbehalt an und die Versicherung übernimmt nichts. Der Betrag zu deinen Lasten beträgt also CHF 300. Die Franchise gilt pro Kalenderjahr; die bereits bezahlten CHF 300 werden angerechnet. Hast du noch eine andere Rechnung dieses Jahres oder möchtest du wissen, wie sich die Franchise bei höheren Kosten verhält?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.09,
+   "t": "2026-12-04T19:08:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, ähm, auch wenn ich schon andere Rechnung habe dieses Jahr?",
+   "stt": "ah ähm auch wenn ich schon andere rechnung habe dieses jahr",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:22+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann nicht sehen, wie viel Franchise du dieses Jahr bereits bezahlt hast. Die Franchise gilt pro Kalenderjahr und wird in der Reihenfolge der Rechnungen angerechnet. Ohne den bereits bezahlten Betrag kann ich dir nicht sagen, wie viel du jetzt noch selbst bezahlst oder ob die Versicherung schon übernimmt.\n\nUm dir eine genaue Aufteilung zu berechnen, brauche ich zwei Zahlen: Deine aktuelle Franchise (z. B. CHF 2500) und den Betrag, den du dieses Jahr bereits als Franchise bezahlt hast.\n\nKannst du mir sagen, wie viel du dieses Jahr bereits für die Franchise bezahlt hast?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.06,
+   "t": "2026-12-04T19:08:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich weiss nicht. Ich schaue Papier, danke, auf Wiederhören.",
+   "stt": "äh ich weiss nicht ich schaue papier danke auf wiederhören",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:08:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist verständlich. Ich habe keinen Zugriff auf deine persönlichen Unterlagen oder Versicherungsdaten. Für eine genaue Berechnung deiner Kostenbeteiligung brauche ich den bereits bezahlten Franchise-Betrag dieses Jahres.\n\nFür deine aktuelle Rechnung von CHF 300 und einer Franchise von CHF 2500 gilt: Solange du die Franchise noch nicht erreicht hast, trägst du den vollen Betrag selbst. Sobald du die CHF 2500 im Jahr erreicht hast, übernimmt die Versicherung die Kosten ab dem nächsten Franken, abzüglich 10 Prozent Selbstbehalt (bis maximal CHF 700 pro Jahr).\n\nSchau auf deinen Versicherungsausweisen oder deiner letzten Leistungsabrechnung nach, wie viel Franchise du dieses Jahr bereits bezahlt hast. Sonst kannst du dich auch im Kundenportal myCSS anmelden oder die CSS-Kundenberatung unter der Nummer auf deiner Police anrufen. Möchtest du noch etwas anderes wissen, zum Beispiel wie die Prämien bei einer höheren Franchise sinken?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 33.18,
+   "t": "2026-12-04T19:09:17+00:00"
+  }
+ ]
+}

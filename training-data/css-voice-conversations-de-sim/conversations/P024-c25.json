@@ -1,0 +1,189 @@
+{
+ "conv_id": "P024-c25",
+ "persona_id": "P024",
+ "scenario": "Spitalbeitrag bei stationärem Aufenthalt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:12:07+00:00",
+ "ended": "2026-12-04T22:13:14+00:00",
+ "labels": {
+  "szenario": "Olena berechnet den Spitalbeitrag und fragt nach einer Geburt.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stille",
+   "unterbrechung",
+   "pause",
+   "stt_zahlenfehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt fälschlich, bei Mutterschaft falle der Spitalbeitrag an; übergeht zunächst die Frage dazu."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:12:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 3 s] auf Rechnung steht Spitalbeitrag fünfzehn pro Tag. Was ist das?",
+   "stt": "äh auf rechnung steht spital betrag fünfzig pro tag was ist das",
+   "pause_before_s": 0.0,
+   "noise": "Kaffeemaschine",
+   "t": "2026-12-04T22:12:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist der Spitalbeitrag. Er beträgt CHF 15 pro Tag bei einem stationären Spitalaufenthalt. Er wird zusätzlich zur Franchise und zum Selbstbehalt fällig und ist nicht an die Obergrenze des Selbstbehalts angerechnet. Kinder bis 18 Jahre und junge Erwachsene in Ausbildung zahlen ihn nicht. Quelle: BAG.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.16,
+   "t": "2026-12-04T22:12:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach, fünfzehn, ja. Ähm, das ist für Essen im Spital?",
+   "stt": "ach fünf zehn ja äh das ist für essen im spital",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:12:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Der Spitalbeitrag von CHF 15 pro Tag deckt die Kosten für Verpflegung und allgemeine Leistungen während eines stationären Aufenthalts. Er wird pro Tag berechnet und ist unabhängig von deiner Franchise und deinem Selbstbehalt zu zahlen. Kinder bis 18 Jahre und junge Erwachsene in Ausbildung sind davon befreit.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.82,
+   "t": "2026-12-04T22:12:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wenn ich drei Tage war, wie viel zahlen? Ich schreibe langsam.",
+   "stt": "äh wenn ich drei tage war wie viel zahlen ich schreibe langsam",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T22:12:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei drei Tagen zahlst du den Spitalbeitrag für drei Tage. Das ergibt CHF 15 pro Tag multipliziert mit drei Tagen.\n\n3 × CHF 15 = CHF 45\n\nDu zahlst also CHF 45 für die Verpflegung und allgemeinen Leistungen während des Spitalaufenthalts.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.86,
+   "t": "2026-12-04T22:12:26+00:00",
+   "heard_text": "Bei drei Tagen zahlst du den Spitalbeitrag",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Sorok pjat, äh, fünfundvierzig. Ist das zusätzlich zu meine Franchise?",
+   "stt": "sorge fjatt äh fünfund vierzig ist das zusätzlich zu meine frankreich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:12:31+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Der Spitalbeitrag von CHF 15 pro Tag ist **zusätzlich** zur Franchise und zum Selbstbehalt. Er wird separat fällig, sobald du stationär im Spital bist. Er wird nicht an deine Franchise angerechnet und nicht in den maximalen Selbstbehalt von CHF 700 (Erwachsene) einbezogen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.36,
+   "t": "2026-12-04T22:12:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe meine siebenhundert schon bezahlt. Trotzdem fünfundvierzig?",
+   "stt": "äh ich habe meine sieben hundert schon bezahlt trotzdem fünf und vierzig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:12:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag ist nicht Teil der Kostenbeteiligung (Franchise + Selbstbehalt). Er ist ein eigener Beitrag für Verpflegung und allgemeine Leistungen im Spital und wird nicht auf die Obergrenze von CHF 700 angerechnet. Du musst ihn zusätzlich zahlen, auch wenn du deinen Selbstbehalt bereits erreicht hast. Quelle: BAG.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.69,
+   "t": "2026-12-04T22:12:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": "Kaffeemaschine",
+   "t": "2026-12-04T22:12:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu den Kosten oder zur Abrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.35,
+   "t": "2026-12-04T22:12:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, Kollege Kaffee macht, ich nicht höre. Für Tochter schwanger auch?",
+   "stt": "ja äh kollege kaffee macht ich nicht höre für tochter schwanger auch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:12:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich höre Sie weiterhin. Für Ihre Tochter: Während der Schwangerschaft und bis 8 Wochen nach der Geburt zahlst du für die Mutterschaftsleistungen (Kontrollen, Geburt, Stillberatung) weder Franchise noch Selbstbehalt. Für andere Krankheiten oder Komplikationen vor der 13. Schwangerschaftswoche gelten Franchise und Selbstbehalt normal. Nach der 13. Woche bist du für alle Leistungen der Grundversicherung von der Kostenbeteiligung befreit. Quelle: BAG.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.48,
+   "t": "2026-12-04T22:12:53+00:00",
+   "heard_text": "Ich höre Sie weiterhin. Für Ihre Tochter: Während",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich frage Spitalbeitrag wenn Baby kommt, nicht andere Rechnungen.",
+   "stt": "äh ich frage spital beitrag wenn baby kommt nicht andere rechnungen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:12:57+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Der Spitalbeitrag gilt auch bei einer Geburt. Er beträgt CHF 15 pro Tag für stationäre Aufenthalte. Für Leistungen bei Mutterschaft (Kontrolluntersuchungen, Geburt, Stillberatung) zahlst du jedoch keine Franchise und keinen Selbstbehalt. Der Spitalbeitrag fällt hier ebenfalls an, sofern keine Ausnahmeregelung (z. B. Kinder bis 18) greift. Quelle: BAG.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.79,
+   "t": "2026-12-04T22:13:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich sage Tochter sie fragt Hebamme. Ähm, danke für erklären.",
+   "stt": "hm ich sage tochter sie fragt hebamme äh danke für erklären",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:13:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne geschehen. Für Ihre Tochter und die Geburt gilt: Die besonderen Leistungen bei Mutterschaft sind frei von Franchise und Selbstbehalt. Der Spitalbeitrag von CHF 15 pro Tag bleibt jedoch bestehen, sofern er nicht durch eine Ausnahmeregelung (z. B. Kinder bis 18) entfällt. Fragen Sie die Hebamme oder die CSS direkt nach den genauen Kosten für ihren Fall.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.44,
+   "t": "2026-12-04T22:13:07+00:00"
+  }
+ ]
+}

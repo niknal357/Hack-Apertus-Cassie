@@ -1,0 +1,153 @@
+{
+ "conv_id": "P226-c10",
+ "persona_id": "P226",
+ "scenario": "Deniz fragt vor einer Reise nach Notfallbehandlung im Ausland und benötigten Belegen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:38:23+00:00",
+ "ended": "2026-12-04T20:39:25+00:00",
+ "labels": {
+  "szenario": "Deniz erkundigt sich vor Italienreise nach Notfallbehandlung, europäischer Karte und Belegen und erhält widersprüchliche Auskünfte.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stt_fehler",
+   "unterbrechung",
+   "pause",
+   "verkehr"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet fälschlich wiederholt, die Grundversicherung gelte in Italien gar nicht, widerspricht zugleich ihrer Erklärung zur europäischen Karte und macht widersprüchliche pauschale Aussagen zur Franchise. Erkennt die verstümmelte Zahl nicht; verweist für verbindliche Klärung an CSS."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:38:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, ich fahre nach Italien. Wenn ich dort plötzlich ins Spital muss, gilt meine Grundversicherung?",
+   "stt": "äh ich fahre nach italien wenn ich dort plötzlich ins spezial muss gilt meine grund versicherung",
+   "pause_before_s": 0.0,
+   "noise": "Verkehr am offenen Fenster",
+   "t": "2026-12-04T20:38:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Grundversicherung nach KVG gilt nur in der Schweiz und im Fürstentum Liechtenstein. In Italien benötigen Sie eine Reiseversicherung oder eine Zusatzversicherung, die Auslandleistungen abdeckt. Für Notfälle im Ausland wählen Sie bitte die Notrufnummer 112. Für Fragen zu Ihrer Versicherung wenden Sie sich an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.52,
+   "t": "2026-12-04T20:38:29+00:00",
+   "heard_text": "Nein. Die Grundversicherung nach KVG gilt nur in der Schweiz und im",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, und die europäische Karte hinten auf meiner Versicherungskarte? [Pause 2 s] Wozu ist die dann?",
+   "stt": "moment äh und die europäische karte hinten auf meiner versicherungs garten wozu ist die dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:38:34+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Die Europäische Krankenversicherungskarte (EKVK) gilt in den EU- und EWR-Staaten sowie in der Schweiz und Liechtenstein. Sie ermöglicht den Zugang zu medizinisch notwendigen Leistungen des öffentlichen Gesundheitswesens zu den gleichen Bedingungen und Kosten wie für Einheimische. Sie ersetzt aber nicht die Schweizer Grundversicherung und deckt keine Rücktransporte oder private Leistungen ab. Für eine vollständige Deckung im Ausland empfiehlt sich eine Zusatzversicherung. Details finden Sie auf priminfo.admin.ch oder im Merkblatt der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.52,
+   "t": "2026-12-04T20:38:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, aber äh vorhin sagten Sie, die Grundversicherung gilt dort gar nicht. Was stimmt jetzt?",
+   "stt": "aha aber äh vorhin sagten sie die grund versicherung gilt dort gar nicht was stimmt jetzt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:38:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung für die Verwirrung. Die ordentliche Grundversicherung nach KVG gilt in der Schweiz und im Fürstentum Liechtenstein. In anderen Ländern, auch Italien, greift sie nicht. Die Europäische Krankenversicherungskarte (EKVK) erleichtert den Zugang zu medizinischer Versorgung im Ausland, deckt aber nur Notfälle und notwendige Leistungen nach den Regeln des jeweiligen Landes. Sie ersetzt nicht die Schweizer Grundversicherung. Für umfassende Abdeckung im Ausland empfiehlt sich eine Zusatzversicherung. Fragen Sie Ihre CSS-Agentur oder schauen Sie auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.01,
+   "t": "2026-12-04T20:38:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, äh, wenn ich eine Rechnung dort selber zahle, welche Belege soll ich aufheben?",
+   "stt": "hm äh wenn ich eine rechnung dort selber zahle welche beläge soll ich aufheben",
+   "pause_before_s": 0.0,
+   "noise": "Bus fährt vorbei",
+   "t": "2026-12-04T20:38:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bewahren Sie die Originalrechnung, eine detaillierte Leistungsabrechnung des Leistungserbringers und alle Zahlungsbelege auf. Wichtig sind das Datum der Behandlung, der Rechnungsbetrag, die Art der Leistung und die Angaben zum Leistungserbringer. Falls Sie im Ausland im System Tiers payant behandelt wurden, fordern Sie eine Kopie der Rechnung vom Spital oder Arzt an. Reichen Sie alle Unterlagen bei Ihrer CSS ein, damit die Kostenbeteiligung korrekt berechnet werden kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.23,
+   "t": "2026-12-04T20:38:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, kommt da meine Franchise von zweitausendfünfhundert drauf oder die italienische Beteiligung?",
+   "stt": "und äh kommt da meine fran schiese von 2000 500 drauf oder die italienische beteiligung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:38:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise von CHF 2000 gilt für die Schweizer Grundversicherung. In Italien gilt diese Franchise nicht. Die Kostenbeteiligung richtet sich nach den italienischen Regeln und der dortigen Abrechnung. Ihre CHF 2000 Franchise werden erst in der Schweiz angerechnet, wenn Sie Leistungen der Grundversicherung in der Schweiz in Anspruch nehmen. Für die Behandlung in Italien zahlen Sie nach den dortigen Bestimmungen und der EKVK-Regelung. Fragen Sie nach der italienischen Rechnung und reichen Sie diese bei Ihrer CSS ein, damit wir die Rückerstattung prüfen können.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.63,
+   "t": "2026-12-04T20:39:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, zweitausendfünfhundert, das Headset spinnt. Kann ich das vor der Reise bei CSS verbindlich klären?",
+   "stt": "nein äh 2000 500 das headset springt kann ich das vor der reise bei ces es verbindlich klären",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T20:39:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das Headset springt leider, ich habe Ihre letzte Zahl nicht verstanden. Sie haben geschrieben „2000 500“ – meinen Sie die Franchisen CHF 2000 oder CHF 500?\n\nKurz zur Frage: Franchisen lassen sich vor einer Reise nicht „verbindlich klären“, weil sie pro Kalenderjahr gelten und sich nicht auf einzelne Länder aufteilen. Eine Franchise von CHF 500 oder CHF 2000 gilt immer für das ganze Jahr, egal, wo Sie sich aufhalten.\n\nFür eine verbindliche Auskunft zu Ihrer konkreten Police und den Kosten im Ausland wenden Sie sich bitte direkt an Ihre CSS-Agentur oder den Kundendienst. Ich habe keinen Zugriff auf Ihre persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.8,
+   "t": "2026-12-04T20:39:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich frage dort nach der Auslanddeckung und den Kosten. Danke, auf Wiederhören.",
+   "stt": "okay äh ich frage dort nach der ausland deckung und den kosten danke auf wieder hören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:39:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne, danke für die Rückmeldung. Wenn Sie bei der CSS Ihre Auslandsdeckung erfragen, fragen Sie konkret nach der Zusatzversicherung für Auslandaufenthalte (z. B. «Hospitalisation weltweit» oder «Kurzfristige Auslandversicherung»), der Gültigkeit, den Deckungslimiten und den Selbstbehalten. Lassen Sie sich die Bedingungen schriftlich oder per E-Mail bestätigen.\n\nWenn Sie später eine Rechnung aus dem Ausland einreichen müssen, bewahren Sie die Originalrechnung, die Leistungsabrechnung und die Zahlungsbelege auf und reichen Sie diese bei Ihrer CSS ein. Ich wünsche Ihnen eine gute Reise und bleibe für allgemeine Fragen zur Grundversicherung hier erreichbar. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.59,
+   "t": "2026-12-04T20:39:18+00:00"
+  }
+ ]
+}

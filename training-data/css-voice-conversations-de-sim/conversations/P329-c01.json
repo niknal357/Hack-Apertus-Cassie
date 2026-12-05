@@ -1,0 +1,119 @@
+{
+ "conv_id": "P329-c01",
+ "persona_id": "P329",
+ "scenario": "Kind greift beim Kochen zum Telefon und plappert",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:22:03+00:00",
+ "ended": "2026-12-04T21:22:42+00:00",
+ "labels": {
+  "szenario": "Das Kleinkind plappert ins Telefon, danach fragt die Mutter nach der Kostenbeteiligung.",
+  "edge_cases": [
+   "kind",
+   "unterbrechung",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Behauptet pauschal Kinderfranchise sei null; freiwillige Kinderfranchisen sind möglich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:22:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Kind:] Bababa, dada, äh, gaga!",
+   "stt": "papa da da äh gaga",
+   "pause_before_s": 0.0,
+   "noise": "Kind plappert, Pfanne klappert",
+   "t": "2026-12-04T21:22:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstehe ich Sie richtig? Sie haben geschrieben: «papa da da äh gaga». Das scheint kein vollständiger Satz zu sein. Was genau möchten Sie wissen? Fragen Sie nach Franchise, Selbstbehalt, Prämien oder etwas anderem zur Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.91,
+   "t": "2026-12-04T21:22:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Oh äh, mein Kleiner hat das Handy erwischt. Sag mal hallo!",
+   "stt": "oh äh mein kleiner hat das handy erwischt sag mal hallo",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:22:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Hallo! Ich bin Cassie, die Sprachassistentin der CSS. Ich helfe Ihnen gerne mit Fragen zur Krankenversicherung, Franchise, Selbstbehalt oder Prämien. Wie kann ich Ihnen heute weiterhelfen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.51,
+   "t": "2026-12-04T21:22:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zahlt mein Sohn eigentlich auch Franchise, wenn er zum Kinderarzt muss?",
+   "stt": "ähm zahlt mein sohn eigentlich auch franchise wenn er zum kinderarzt muss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:22:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Kinder zahlen eine Franchise. Bis zum vollendeten 18. Lebensjahr beträgt sie CHF 0. Ab dem 19. Lebensjahr gilt die ordentliche Franchise von CHF 300 pro Jahr, sofern keine höhere Wahlfranchise gewählt wurde. Der Selbstbehalt von 10 Prozent kommt erst nach Erreichen der Franchise zur Anwendung. Für eine genaue Berechnung einer konkreten Rechnung benötige ich den Rechnungsbetrag und die gewählte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.08,
+   "t": "2026-12-04T21:22:25+00:00",
+   "heard_text": "Ja. Kinder zahlen eine Franchise. Bis zum vollendeten 18. Lebensjahr beträgt sie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, null? Dann also gleich die zehn Prozent?",
+   "stt": "moment äh null dann also gleich die zehn prozent",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:22:29+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Bis zum vollendeten 18. Lebensjahr gilt für Kinder eine Franchise von CHF 0. Das heisst, sie zahlen keine Franchise. Aber sie zahlen den Selbstbehalt von 10 Prozent auf die Kosten, sobald die Franchise (hier also null) erreicht ist. Der Selbstbehalt ist pro Jahr bei CHF 350 begrenzt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.6,
+   "t": "2026-12-04T21:22:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, ich muss jetzt auflegen, er zieht die Pfanne runter!",
+   "stt": "okay ähm ich muss jetzt auflegen er zieht die pfanne runter",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:22:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Auf Wiederhören und viel Glück beim Küchendienst! Wenn Sie später noch Fragen zur Krankenversicherung haben, rufen Sie gern die CSS an oder besuchen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.26,
+   "t": "2026-12-04T21:22:36+00:00"
+  }
+ ]
+}

@@ -1,5 +1,7 @@
 # Out-of-scope baseline: css_harness on main (d0d679e), 4 December 2026
 
+Result after the prompt optimisation: [prompt_optimisation.md](prompt_optimisation.md).
+
 ```sh
 uv run python -m harness_lab run --harness css_harness:create_session --split all \
     --tag out_of_scope --tag scope_near_miss --llm replay     # the LLM answers of this run are in cache/llm

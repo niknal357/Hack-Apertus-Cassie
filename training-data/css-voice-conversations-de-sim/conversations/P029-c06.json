@@ -1,0 +1,134 @@
+{
+ "conv_id": "P029-c06",
+ "persona_id": "P029",
+ "scenario": "Behandlungsdatum über Jahreswechsel",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:16:43+00:00",
+ "ended": "2026-12-04T19:18:25+00:00",
+ "labels": {
+  "szenario": "Urs fragt nach der Zuordnung von Behandlungen und Rechnungen über den Jahreswechsel.",
+  "edge_cases": [
+   "pause",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Erklärt Behandlungsdatum nachvollziehbar; die Formulierung zum abgeschlossenen Jahr ist etwas pauschal."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:16:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Behandlung im Dezember, Rechnung im Januar. Welches Jahr zählt?",
+   "stt": "ähm Behandlung im Dezember Rechnung im Januar welches Jahr zählt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Zuordnung zum Jahr zählt das Datum der Behandlung, nicht das Datum der Rechnung. Eine Behandlung im Dezember zählt also zum alten Kalenderjahr, auch wenn die Rechnung erst im Januar kommt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.0,
+   "t": "2026-12-04T19:16:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, auch wenn ich die Rechnung erst [Pause 3 s] nach Neujahr bezahle?",
+   "stt": "ähm auch wenn ich die Rechnung erst nach Neujahr bezahle",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:16:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ändert nichts an der Zuordnung zum Jahr. Entscheidend ist das Datum der medizinischen Leistung (Behandlung). Bezahlen Sie die Rechnung auch erst im Januar, so zählt der Betrag dennoch zum Vorjahr, wenn die Behandlung im Dezember stattfand.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.42,
+   "t": "2026-12-04T19:17:00+00:00",
+   "heard_text": "Das ändert nichts an der Zuordnung zum Jahr. Entscheidend ist das Datum",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aha. Ähm, und wenn eine Behandlung im Januar weitergeht?",
+   "stt": "aha ähm und wenn eine Behandlung im Januar weitergeht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:12+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn eine Behandlung über den Jahreswechsel hinweg andauert, wird sie nach KVV Art. 103 Abs. 3 nach dem Datum der einzelnen Leistung zugeordnet. Leistungen im Januar zählen zum neuen Jahr, auch wenn die Behandlung im Dezember begonnen hat.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.74,
+   "t": "2026-12-04T19:17:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, [Pause 3 s] dann läuft die Franchise im Januar wieder neu?",
+   "stt": "ähm dann läuft die Frankreich im Januar wieder neu",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, genau. Die Franchise beginnt am 1. Januar jedes Kalenderjahres wieder bei null. Das alte Jahr ist abgeschlossen, egal wann die Rechnung kommt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.29,
+   "t": "2026-12-04T19:17:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich die Rechnung im Dezember noch einreichen, damit das gilt?",
+   "stt": "ähm muss ich die Rechnung im Dezember noch einreichen damit das gilt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:17:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Das Datum der Rechnung spielt keine Rolle. Entscheidend ist das Datum der Behandlung. Wenn die Behandlung im Dezember stattfand, wird sie dem alten Jahr zugeordnet und die Franchise wird im Januar wieder bei null begonnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.87,
+   "t": "2026-12-04T19:17:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut ähm, dann schaue ich auf das Behandlungsdatum. Danke Ihnen.",
+   "stt": "gut ähm dann schaue ich auf das Behandlungsdatum danke Ihnen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:18:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Genau so machen Sie es richtig: Prüfen Sie immer das Datum der Behandlung auf dem Arztbericht oder der Rechnung. Das ist die verbindliche Grundlage für die Zuordnung zum Kalenderjahr. Haben Sie noch weitere Fragen zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.97,
+   "t": "2026-12-04T19:18:09+00:00"
+  }
+ ]
+}

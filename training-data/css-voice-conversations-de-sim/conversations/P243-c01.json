@@ -1,0 +1,104 @@
+{
+ "conv_id": "P243-c01",
+ "persona_id": "P243",
+ "scenario": "Arztrechnung und Tochter übernimmt das Telefon",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:27:16+00:00",
+ "ended": "2026-12-04T20:28:01+00:00",
+ "labels": {
+  "szenario": "Mutter fragt zur Rechnung und reicht das Telefon an ihre Tochter weiter.",
+  "edge_cases": [
+   "akzentwechsel",
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Cassie behauptet wiederholt fälschlich, die Franchise sei erreicht und es bleibe keine Franchise; sie missversteht die Telefonübergabe."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:27:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe eine Rechnung für dreizehnhundert Franken, muss ich das alles zahlen?",
+   "stt": "ähm ich habe eine rechnung für drei hundert franken muss ich das alles zahlen",
+   "pause_before_s": 0.0,
+   "noise": "Geschirr klappert",
+   "t": "2026-12-04T20:27:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Rechnung von CHF 300 allein sagt noch nicht alles. Zuerst kommt deine Franchise zum Abzug. Die ordentliche Franchise beträgt CHF 300 pro Jahr. Wenn du also noch nichts davon bezahlt hast, musst du die ganzen CHF 300 selbst übernehmen. Der Rest wird dann von der CSS bezahlt.\n\nWenn du bereits CHF 200 an deiner Franchise bezahlt hast, zahlst du nur noch CHF 100 plus den Selbstbehalt von 10 Prozent auf den Rest. Ohne Franchise-Bestand zahlst du also wahrscheinlich die ganzen CHF 300 selbst.\n\nFür eine genaue Berechnung benötige ich den Betrag deiner bereits bezahlten Franchise dieses Jahr. Hast du bereits etwas bezahlt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.57,
+   "t": "2026-12-04T20:27:24+00:00",
+   "heard_text": "Eine Rechnung von CHF 300 allein sagt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, dreizehnhundert! Und meine Franchise ist fünfzehnhundert.",
+   "stt": "nein äh dreizehn hundert und meine frankreich ist fünfzehn hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:29+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 1'300 und einer Franchise von CHF 1'500 musst du diese Rechnung selbst bezahlen. Du trägst CHF 1'500 Franchise und CHF 0 Selbstbehalt, da die Franchise bereits erreicht ist. Der Rest wird von der Versicherung übernommen. Prüfe deine Leistungsabrechnung genau. Für deine persönliche Situation empfiehlt sich eine Beratung bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.39,
+   "t": "2026-12-04T20:27:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Pause 3 s] Ähm, das verstehe ich nicht. Tochter, du redest bitte.",
+   "stt": "ähm das verstehe ich nicht tochter du redest bitte",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin keine Person und habe keine Tochter. Ich bin ein Sprachassistent der CSS.\n\nBei CHF 1'300 Rechnung und CHF 1'500 Franchise gilt: Du zahlst die ersten CHF 1'500 selbst (das ist deine Franchise). Da die Franchise erreicht ist, fällt für diese Rechnung kein zusätzlicher Selbstbehalt von 10 Prozent an. Die Versicherung übernimmt nichts von diesen CHF 1'300.\n\nIch kann keine persönlichen Daten einsehen. Für deine konkrete Abrechnung nutze das Kundenportal myCSS oder rufe die CSS-Kundenberatung an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.79,
+   "t": "2026-12-04T20:27:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Tochter, mit Schweizer Akzent:] Hallo, ich bin ihre Tochter. Sie hat noch nichts bezahlt. Bleiben also zweihundert Franchise?",
+   "stt": "hallo ich bin ihre tochter sie hat noch nichts bezahlt bleiben also 200 franchise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:27:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin kein Mensch und habe keine Tochter. Ich bin ein Sprachassistent der CSS.\n\nWenn die Franchise CHF 1'500 beträgt und bisher nichts bezahlt wurde, musst du die gesamten CHF 1'300 dieser Rechnung selbst tragen. Es verbleibt keine Franchise mehr für das Jahr.\n\nFür deine persönliche Situation und deine Abrechnung: Gib hier keine Versichertennummern oder Rechnungsdetails ein. Nutze das Kundenportal myCSS oder kontaktiere die CSS-Kundenberatung für eine verbindliche Auskunft.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.41,
+   "t": "2026-12-04T20:27:52+00:00"
+  }
+ ]
+}

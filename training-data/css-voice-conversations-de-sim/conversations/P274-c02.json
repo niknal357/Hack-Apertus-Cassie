@@ -1,0 +1,83 @@
+{
+ "conv_id": "P274-c02",
+ "persona_id": "P274",
+ "scenario": "Text-to-Speech und Zugang zu schriftlicher Beratung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:49:14+00:00",
+ "ended": "2026-12-04T20:49:31+00:00",
+ "labels": {
+  "szenario": "Mauro sucht eine schriftliche Alternative zum Telefon und fragt nach Rechnungseinreichung.",
+  "edge_cases": [
+   "tts",
+   "barrierefreiheit"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Keine konkreten Kontaktdaten genannt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:49:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Sprachausgabe:] Guten Tag. Ich kann nicht sprechen. Gibt es schriftliche Beratung bei CSS?",
+   "stt": "guten tag ich kann nicht sprechen gibt es schriftliche beratung bei css",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Ja, die CSS bietet schriftliche Beratung an. Sie können sich per E-Mail an den Kundendienst wenden oder im Kundenportal myCSS Ihre Fragen klären. Zudem finden Sie viele Informationen auf der offiziellen Website der CSS. Für persönliche Fragen hilft auch eine Agentur in Ihrer Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.22,
+   "t": "2026-12-04T20:49:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Sprachausgabe:] Danke. Kann ich dort Rechnung hochladen ohne Telefon?",
+   "stt": "danke kann ich dort rechnung hochladen ohne telefon",
+   "pause_before_s": 5.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Im Kundenportal myCSS können Sie Rechnungen und Dokumente hochladen und Ihre Versicherungssituation verwalten. Für eine schriftliche Prüfung einer konkreten Rechnung ist das Portal der praktischste Weg. Ansonsten steht Ihnen der Kundendienst per E-Mail oder eine CSS-Agentur für eine schriftliche Beratung zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.38,
+   "t": "2026-12-04T20:49:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[Sprachausgabe:] Gut. Dann probiere ich das. Auf Wiedersehen.",
+   "stt": "gut dann probiere ich das auf wiedersehen",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:49:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag. Auf Wiedersehen und viel Erfolg mit myCSS. Wenn Sie später noch Fragen haben, sind wir für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.73,
+   "t": "2026-12-04T20:49:31+00:00"
+  }
+ ]
+}

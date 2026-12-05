@@ -1,7 +1,8 @@
 """Number guard for translations and the TTS-only pronunciation normaliser.
 
-Number guard: the multiset of numbers in the translation must equal the source's (parser:
-``numparse.py``, shared with the eval and the synthetic-data filter). On mismatch: retry once with
+Number guard: the translation must keep the source's numbers in the same order (parser:
+``numparse.py``, shared with the eval and the synthetic-data filter), and its "not" and "less" (a dropped
+"nicht" keeps every number but says the opposite). On mismatch: retry once with
 numbers masked as placeholders (⟦1⟧, ⟦2⟧ ...) and restore them; if still wrong: return the Standard
 German source, flagged. Negation guard: the translation must keep the source's number of negations ("nicht",
 "kein" -> "nöd", "kei"), per clause when both have the same clauses; a lost, added or moved "not" flips the
@@ -60,7 +61,7 @@ def numbers_match(source: str, output: str) -> bool:
 # Negations. Standard German on the source side; on the output side the dialect words plus the Standard German ones
 # (the translator sometimes leaves a German word in). Whole words only: "nie" must not match "Niere". "weder" also
 # means "than" in Swiss German ("meh weder 300 Franke"), so in the output it only counts with a "noch"/"no" after it.
-# Checked against every reviewed prepared sentence (143 x 8 dialects, tests/test_guard.py): no false rejection.
+# Checked against every reviewed prepared sentence (163 x 8 dialects, tests/test_guard.py): no false rejection.
 _NEG_DE = (r"nicht|nichts|kein\w*|nie|niemals|niemand\w*|nirgends|nirgendwo|ohne|weder")
 _NEG_GSW = (r"nid|nöd|ned|net|nit|nüd|nöt|nüt|nüüt|nünt|nüüd|nix|nüm|nüme|nümm|nümme|nümmä|nümä|nümmi|ke|kes|kei\w*|käi\w*"
             r"|kä|kän|käs|käni|nie|niemer\w*|niemert|niemmer|nieme|niemals|niene|nienet|ohni|ohnä")
@@ -108,6 +109,44 @@ def negations_match(source: str, output: str) -> bool:
     if sum(src) != sum(out):
         return False
     return len(src) <= 1 or not any(src) or src == out
+
+
+# "Not" in Standard German and in the eight dialects (the `neg` lists of demo-one/backend/dialects/*.json), and
+# "less": a translation that drops a "nicht" or turns "weniger" into "meh" keeps every number but says the opposite.
+# The same lists serve both directions (Standard German -> dialect for the voice, dialect -> Standard German in eval).
+_NEG = re.compile(
+    r"\b(nicht|nichts|kei\w*|niemand\w*|ohne|weder|ned|nid|nit|nöd|nüd|nöt|net|nüt|nüüt|nyt|nünt|nint|nix|nüm\w*"
+    r"|nöm\w*|nime|nimi|nimme|nimee|ke|kes|kene|kener|keni|kem|kä|käi\w*|käni\w*|kai|kain\w*|nie|nia|niemals|niemols"
+    r"|niamols|niemer\w*|niamert\w*|ohni)\b", re.I)
+# Words that are also something else ("nime", "nimme" = I take in BE, LU; "weder" = again in AG): such a word stands for a
+# "not", kept or added, unless the source has the word it would otherwise translate ("nehme", "wieder").
+# "weder ... noch" is a sure one.
+_NEG_AMBIGUOUS = re.compile(r"\b(nime|nimi|nimme|nimee|weder)\b", re.I)
+_TAKE, _TAKE_SRC = re.compile(r"\b(nime|nimi|nimme|nimee)\b", re.I), re.compile(r"\b(n[ie]hm\w*|nimm\w*)\b", re.I)
+_AGAIN, _AGAIN_SRC = re.compile(r"\bweder\b", re.I), re.compile(r"\bwieder\w*\b", re.I)
+_WEDER_NOCH = re.compile(r"\bweder\b[^.!?]*?\b(?:no(?:ch)?|nu)\b", re.I)
+_LESS = re.compile(r"\b(w[eäi]n[ie]ger\w*|minder)\b", re.I)  # the comparative: "weniger", "wäniger", "minder"
+# "weder" as "than", after a comparative ("meh weder 300 Franke", "höcher weder"): no "not" when the source compares
+# too ("mehr als", "höher als"). "wie" and "als" after a comparative are never counted as a "not" anyway.
+_THAN_WEDER = re.compile(r"\b(?:meh|mee|mehr|w[eäi]n[ie]ger|minder|\w{3,}er)\s+weder\b(?![^.!?,;]*?\b(?:no(?:ch)?|nu)\b)", re.I)
+_THAN_SRC = re.compile(r"\b(?:mehr|meh|mee|w[eäi]n[ie]ger|minder|\w{3,}er)\s+(?:als|wie|weder)\b", re.I)
+
+
+def _nots(text: str) -> tuple[int, int]:
+    """(every word for "not", the unambiguous ones)."""
+    every = len(_NEG.findall(text))
+    return every, every - len(_NEG_AMBIGUOUS.findall(text)) + len(_WEDER_NOCH.findall(text))
+
+
+def facts_match(source: str, output: str) -> bool:
+    """`numbers_match`, no "not" lost or added, no "less" lost or added."""
+    src_all, src_sure = _nots(source)
+    out_all, out_sure = _nots(output)
+    than = len(_THAN_WEDER.findall(output)) if _THAN_SRC.search(source) else 0  # "meh weder 300": "mehr als 300"
+    kept = (out_sure + (0 if _TAKE_SRC.search(source) else len(_TAKE.findall(output)))
+            + (0 if _AGAIN_SRC.search(source) else len(_AGAIN.findall(output)) - len(_WEDER_NOCH.findall(output)) - than))
+    return (numbers_match(source, output) and kept >= src_sure and kept <= src_all
+            and len(_LESS.findall(source)) == len(_LESS.findall(output)))
 
 
 @dataclass
@@ -210,10 +249,11 @@ def guarded_translate(translate: Callable[[str], Any], source: str) -> GuardResu
 
 
 def _facts_reason(source: str, output: str) -> str:
-    """'' if numbers and negations survived, else "numbers" or "negation"."""
+    """'' if numbers and negations survived, else "numbers" or "negation". Both negation checks must pass: the
+    count per clause (`negations_match`) and the word lists of the dialect files with "less" (`facts_match`)."""
     if not numbers_match(source, output):
         return "numbers"
-    if not negations_match(source, output):
+    if not negations_match(source, output) or not facts_match(source, output):
         return "negation"
     return ""
 

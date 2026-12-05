@@ -1,0 +1,185 @@
+{
+ "conv_id": "P324-c05",
+ "persona_id": "P324",
+ "scenario": "Marco denkt an seine Bank und fragt nach Prämienzahlung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:25:42+00:00",
+ "ended": "2026-12-04T21:26:59+00:00",
+ "labels": {
+  "szenario": "Marco fragt wegen einer doppelten Prämienzahlung und verwechselt die CSS zunächst mit der Bank.",
+  "edge_cases": [
+   "stille",
+   "inline_pause",
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "personendaten"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet ohne Grundlage, eine Gutschrift sei ausgeschlossen, missversteht die Frage und verliert den Gesprächskontext."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:25:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Bank? Meine Prämie ist doppelt abgebucht, können Sie mein Konto ansehen?",
+   "stt": "äh bank meine premiere ist doppelt abgebucht können sie mein konto ansehen",
+   "pause_before_s": 0.0,
+   "noise": "Strassenlärm",
+   "t": "2026-12-04T21:25:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keinen Zugriff auf Konten oder Bankdaten haben. Das ist nicht möglich und auch nicht erlaubt. Ich helfe Ihnen gerne mit Fragen zur Krankenversicherung. Für Bankprobleme wenden Sie sich bitte direkt an Ihre Bank oder Ihren Bankberater.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.17,
+   "t": "2026-12-04T21:25:48+00:00",
+   "heard_text": "Ich kann keinen Zugriff auf Konten oder Bankdaten haben. Das",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ah, äh, sind Sie von der CSS? Die Prämie ist zweimal weg, nicht die Miete.",
+   "stt": "ah äh sind sie von der ces es die premiere ist zweimal weg nicht die mitte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:25:53+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin Cassie von der CSS, der Schweizer Krankenversicherung. Ich habe keinen Zugriff auf Bankkonten oder Zahlungen. Ich helfe Ihnen gerne bei Fragen zu Franchise, Selbstbehalt, Prämien oder Leistungsabrechnungen der Grundversicherung. Was möchten Sie wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.22,
+   "t": "2026-12-04T21:25:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, wie kriege ich die zweite Zahlung zurück? Äh, ich habe beide Belege.",
+   "stt": "ja wie kriege ich die zweite zahlung zurück äh ich habe beide belege",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:26:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine Banktransaktionen rückgängig machen oder Konten einsehen. Prüfen Sie bitte im Online-Banking oder wenden Sie sich direkt an Ihre Bank. Für Fragen zu Ihrer CSS-Prämie oder Abrechnung nutzen Sie das Kundenportal myCSS oder rufen Sie die CSS-Kundenberatung an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.73,
+   "t": "2026-12-04T21:26:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also CSS anrufen, gut. [Pause 3 s] Ähm, wird das sonst automatisch gutgeschrieben?",
+   "stt": "also css anrufen gut ähm wird das sonst automatisch gut geschrieben",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T21:26:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei der CSS wird eine doppelte Prämienabbuchung nicht automatisch gutgeschrieben. Bitte kontaktieren Sie die CSS-Kundenberatung telefonisch oder via myCSS, damit der Betrag manuell zurückerstattet werden kann. Ich kann keine Zahlungen bearbeiten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.75,
+   "t": "2026-12-04T21:26:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm. Kann ich das Geld auf die nächste Prämie anrechnen lassen?",
+   "stt": "hm kann ich das geld auf die nächste premiere anrechnen lassen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:26:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist nicht möglich. Prämienzahlungen und Kostenbeteiligungen (Franchise, Selbstbehalt) sind zwei verschiedene Dinge und werden separat behandelt. Die Prämie ist Ihre monatliche Versicherungsgebühr, die Kostenbeteiligung fällt nur an, wenn Sie medizinische Leistungen beanspruchen. Für eine Rückerstattung der doppelten Prämie wenden Sie sich bitte direkt an die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.92,
+   "t": "2026-12-04T21:26:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, nächste Prämie, nicht Franchise. Ähm, Sie hören mich schlecht.",
+   "stt": "nein nächste premiere nicht frankreich ähm sie hören mich schlecht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:26:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich höre Sie gut. Möchten Sie etwas zur Krankenversicherung wissen, zum Beispiel zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.23,
+   "t": "2026-12-04T21:26:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:26:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Ich bin bereit, Ihre Fragen zur Krankenversicherung zu beantworten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.27,
+   "t": "2026-12-04T21:26:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. Ähm, welche Angaben soll ich für die Beratung bereithalten?",
+   "stt": "ja äh welche angaben soll ich für die beratung bereit halten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:26:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine persönliche Beratung bei der CSS sollten Sie folgende Angaben bereit halten:\n- Ihre Versichertennummer\n- Das gewünschte Versicherungsmodell (zum Beispiel Basis, Hausarztmodell, HMO)\n- Ihre aktuelle Franchise\n- Ihre aktuelle Prämie und den Kanton, in dem Sie wohnen\n- Die Versicherungsnummer Ihrer aktuellen Police\n- Eine Übersicht über Ihre erwarteten Gesundheitskosten im nächsten Jahr (falls bekannt)\n- Ihre Frage oder das Ziel der Beratung (zum Beispiel Prämien sparen, Franchise wechseln)\n\nDiese Daten helfen der Beratung, Ihnen passende Lösungen zu zeigen. Sie können die Beratung telefonisch oder via myCSS vereinbaren.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.85,
+   "t": "2026-12-04T21:26:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Es geht um die doppelte Zahlung, nicht um ein neues Modell. Ich rufe dort an, ciao.",
+   "stt": "es geht um die doppelte zahlung nicht um ein neues modell ich rufe dort an ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:26:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe verstanden: Sie haben eine doppelte Prämienzahlung erhalten und werden die CSS direkt kontaktieren. Das ist der richtige Schritt. Wenn Sie später Fragen zu Franchise, Selbstbehalt oder Leistungsabrechnungen haben, bin ich gerne für Sie da. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.27,
+   "t": "2026-12-04T21:26:54+00:00"
+  }
+ ]
+}

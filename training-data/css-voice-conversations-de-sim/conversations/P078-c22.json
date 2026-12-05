@@ -1,0 +1,84 @@
+{
+ "conv_id": "P078-c22",
+ "persona_id": "P078",
+ "scenario": "Wind auf Baustelle: Rechnungen aus zwei Kalenderjahren",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:43:36+00:00",
+ "ended": "2026-12-04T22:43:58+00:00",
+ "labels": {
+  "szenario": "Arben fragt bei Wind nach der Zuordnung von Behandlung und Rechnung über den Jahreswechsel.",
+  "edge_cases": [
+   "wind",
+   "stt_fehler",
+   "nebengespraech"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 5,
+  "cassie_probleme": "Keine erkennbaren Probleme."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:43:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Behandlung Dezember, Rechnung erst Januar, welches Jahr für Franchise?",
+   "stt": "äh behandlung dezember rechnung erst januar welches jahr für frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Wind am Mikrofon",
+   "t": "2026-12-04T22:43:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Franchise und den Selbstbehalt zählt das Datum der Behandlung, nicht das Rechnungsdatum. Eine Behandlung im Dezember gehört zum alten Kalenderjahr, auch wenn die Rechnung erst im Januar bei Ihnen eintrifft.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.4,
+   "t": "2026-12-04T22:43:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, ähm und wenn ein Termin dann im Januar war?",
+   "stt": "aha ähm und wenn ein termin dann im januar war",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:43:47+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Dann zählt dieser Termin zum neuen Kalenderjahr. Die Franchise und der Selbstbehalt werden pro Jahr separat berechnet und am 1. Januar wieder auf null gesetzt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.76,
+   "t": "2026-12-04T22:43:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, [zum Kollegen:] ich komme! Merci, tschüss.",
+   "stt": "okay ich komme merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:43:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiederhören! Wenn Sie weitere Fragen zur Krankenversicherung haben, sind wir gerne für Sie da. Tschüss!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.4,
+   "t": "2026-12-04T22:43:52+00:00"
+  }
+ ]
+}

@@ -9,6 +9,7 @@ import httpx  # noqa: E402
 import main  # noqa: E402
 
 sent: list[httpx.Request] = []
+service_lang = "en"  # the header a css-tts with the `lang` field answers an English text with
 reply = ""  # what the stand-in for Apertus answers; empty = a rate limit
 
 
@@ -20,11 +21,11 @@ async def llm_text(mode, tier, system, messages, max_tokens=400):
 
 async def answer(req: httpx.Request) -> httpx.Response:
     sent.append(req)
-    return httpx.Response(200, content=b"RIFFwav")
+    return httpx.Response(200, content=b"RIFFwav", headers={"content-language": service_lang})
 
 
 async def check() -> None:
-    global reply
+    global reply, service_lang
     main.http = httpx.AsyncClient(transport=httpx.MockTransport(answer))
     main.llm_text = llm_text
     body = lambda: json.loads(sent[-1].content)
@@ -46,7 +47,13 @@ async def check() -> None:
     assert (await main.to_dialect(main.INTRO_SPOKEN, "be")).startswith("Grüessech")
     assert await main.speak(main.INTRO_SPOKEN, "de", "be") and body()["text"].startswith("Grüessehх")  # х: for_voice's back ch
 
-    # captions only in other languages
+    # English as written: no translation, css-tts writes the numbers out; an old service would say them in German
+    assert await main.tts("You pay 370 francs.", "en", "be")
+    assert body() == {"text": "You pay 370 francs.", "lang": "en", "stream": False}, body()
+    service_lang = ""
+    assert await main.tts("You pay 370 francs.", "en", "be") is None
+
+    # captions only in French and Italian
     sent.clear()
     assert await main.tts("Vous payez 370 francs.", "fr", "be") is None and not sent
 

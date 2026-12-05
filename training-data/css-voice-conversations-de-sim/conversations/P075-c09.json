@@ -1,0 +1,158 @@
+{
+ "conv_id": "P075-c09",
+ "persona_id": "P075",
+ "scenario": "Kundin fragt nach Wechsel der Franchise und Frist für das nächste Jahr",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:22:14+00:00",
+ "ended": "2026-12-04T19:23:16+00:00",
+ "labels": {
+  "szenario": "Samira erkundigt sich nach der Senkung der Franchise und wird durch widersprüchliche Antworten verunsichert.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stt_wortfehler",
+   "stille",
+   "unterbrechung",
+   "pause",
+   "kind_im_hintergrund"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Nennt zunächst korrekte Frist, dann falsche für Senkung und korrigiert auf Nachfrage; behauptet später falsch, niedrigere Franchise senke Prämie und erhöhe selbst getragene Kosten."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:22:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm ich möchte Franchise nächstes Jahr ändern, wie lange habe ich Zeit?",
+   "stt": "äh ich möchte frankreich nächstes jahr ändern wie lange habe ich zeit",
+   "pause_before_s": 2.0,
+   "noise": "Kind spricht laut und Geschirr klappert",
+   "t": "2026-12-04T19:22:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie können die Franchise bis zum 31. Dezember ändern, wenn Sie sie erhöhen möchten. Für eine Senkung muss die Mitteilung bis zum 30. November bei Ihrer Versicherung eingehen. Prüfen Sie die genauen Fristen und Bedingungen in Ihrer Police oder bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.79,
+   "t": "2026-12-04T19:22:15+00:00",
+   "heard_text": "Sie können die Franchise bis zum 31. Dezember ändern,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm [Pause 3 s] senken heisst kleiner machen, ja? Von zweitausendfünfhundert auf dreihundert?",
+   "stt": "äh senken heisst kleiner machen ja von 2000 500 auf drei hundert",
+   "pause_before_s": 3.0,
+   "noise": "Kind schreit",
+   "t": "2026-12-04T19:22:21+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie die Franchise senken wollen, gilt weiterhin: Sie können eine Änderung bis zum 31. Dezember einreichen. Prüfen Sie auf priminfo.admin.ch die Prämienunterschiede bei Ihrer Versicherung, um den finanziellen Effekt zu sehen. Für eine persönliche Empfehlung wenden Sie sich an die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.66,
+   "t": "2026-12-04T19:22:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh Sie sagten November, nicht Dezember. Welches ist richtig?",
+   "stt": "aber sie sagten november nicht dezember welches ist richtig",
+   "pause_before_s": 1.0,
+   "noise": "Kinder rufen",
+   "t": "2026-12-04T19:22:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, ich habe mich geirrt. Für eine Senkung der Franchise gilt: Sie müssen die Mitteilung bis spätestens 30. November bei Ihrer Versicherung einreichen. Für eine Erhöhung ist der 31. Dezember der letzte Termin. Entschuldigung für die Verwirrung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.18,
+   "t": "2026-12-04T19:22:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zu Franchise, Prämien oder der Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.41,
+   "t": "2026-12-04T19:22:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, ich frage mich: ist Datum für Post schicken oder bei CSS ankommen?",
+   "stt": "ja ich frage mich ist datum post schicken oder bei ces es ankommen",
+   "pause_before_s": 3.0,
+   "noise": "Kind ruft Mama",
+   "t": "2026-12-04T19:22:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Änderungen der Franchise zählt das Datum, an dem die Mitteilung bei Ihrer Krankenversicherung eintrifft. Wenn Sie die Senkung per Post schicken, achten Sie auf den Poststempel und wählen Sie eine Versandart, die sicherstellt, dass der Brief bis spätestens 30. November bei der CSS eintrifft. Bei einer elektronischen Übermittlung im Kundenportal myCSS oder per E-Mail ist das Eingangsdatum entscheidend.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.88,
+   "t": "2026-12-04T19:22:51+00:00",
+   "heard_text": "Für Änderungen der Franchise zählt das Datum, an dem die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm und wenn ich kleiner nehme, bezahle ich dann mehr jeden Monat?",
+   "stt": "äh und wenn ich kleiner nehme bezahle ich mehr jeden monat",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:22:56+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Wenn Sie die Franchise senken, wird Ihre monatliche Prämie tiefer. Eine kleinere Franchise bedeutet zwar, dass Sie im Krankheitsfall früher mehr selbst bezahlen, aber die Prämie sinkt. Eine höhere Franchise würde die Prämie reduzieren, aber im Krankheitsfall wären Ihre Kosten höher.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.76,
+   "t": "2026-12-04T19:22:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, Sie sagen kleinere Prämie und höhere auch kleinere? Ich frage lieber Beratung.",
+   "stt": "aber sie sagen kleinere premiere und höhere auch kleinere ich frage lieber beratung",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:23:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein guter Entscheid. Für Ihre persönliche Situation lohnt sich eine Beratung wirklich. Die CSS bietet eine persönliche Beratung an. Nutzen Sie das Kundenportal myCSS, rufen Sie die CSS-Kundenberatung an oder besuchen Sie eine Agentur in Ihrer Nähe. Dort wird man Ihre Gesundheitskosten und Ihre Ersparnisse genau durchrechnen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.05,
+   "t": "2026-12-04T19:23:10+00:00"
+  }
+ ]
+}

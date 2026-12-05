@@ -1,0 +1,227 @@
+{
+ "conv_id": "P007-c31",
+ "persona_id": "P007",
+ "scenario": "Arben erkundigt sich nach Kosten einer psychologischen Behandlung auf ärztliche Anordnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T23:08:05+00:00",
+ "ended": "2026-12-04T23:10:43+00:00",
+ "labels": {
+  "szenario": "Arben fragt nach psychologischer Behandlung, Anordnung und Kostenbeteiligung und bemerkt Rechenfehler.",
+  "edge_cases": [
+   "stt_fehler",
+   "stille",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet trotz Telmed-Nennung wiederholt pauschal, ein vorgängiger Anruf sei nicht nötig; verrechnet Versicherungsanteil und verbleibenden Selbstbehalt, korrigiert nach Hinweis."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T23:08:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zahlt die Grundversicherung eigentlich psychologische Therapie, wenn der Hausarzt mich schickt?",
+   "stt": "ähm zahlt die grund versicherung eigentlich psychologische theorie wenn der haus art mich schickt",
+   "pause_before_s": 0.0,
+   "noise": "Maschinen in der Werkstatt",
+   "t": "2026-12-04T23:08:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung übernimmt Leistungen von zugelassenen Leistungserbringern, wenn ein medizinischer Grund vorliegt. Psychotherapie wird übernommen, wenn sie von einer Ärztin oder einem Psychotherapeuten mit entsprechender Bewilligung durchgeführt wird und eine psychische Erkrankung vorliegt. Der Hausarzt kann eine Überweisung geben, ist aber nicht der Kostenträger. Ob die Kosten gedeckt sind, hängt von der Diagnose und der Bewilligung des Therapeuten ab. Für Details zu Ihrer Situation und zur Kostenbeteiligung wenden Sie sich bitte direkt an die CSS oder prüfen Sie Ihre Versicherungspolice.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.0,
+   "t": "2026-12-04T23:08:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, also braucht es eine Anordnung, oder reicht das wenn ich selber jemanden suche?",
+   "stt": "ähm also braucht es eine an ordnung oder reicht das wenn ich selber jemand suche",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:08:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für eine Kostenübernahme durch die Grundversicherung braucht es in der Regel eine ärztliche Anordnung oder eine ärztliche Verordnung. Der Hausarzt kann eine Überweisung ausstellen, aber die Behandlung muss medizinisch notwendig sein. Es reicht also nicht automatisch aus, dass Sie jemanden selber suchen. Der Therapeut muss zudem über eine Bewilligung zur Abrechnung mit der Krankenkasse verfügen. Für eine verbindliche Auskunft zu Ihrer konkreten Situation wenden Sie sich bitte direkt an die CSS oder prüfen Sie Ihre Police.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.95,
+   "t": "2026-12-04T23:08:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und ähm, muss ich bei meinem Telmed zuerst anrufen, bevor ich zum Hausarzt gehe?",
+   "stt": "und ähm muss ich bei meinem tell met zuerst anrufen bevor ich zum haus art gehe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:08:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für eine Kostengutsprache der Grundversicherung müssen Sie nicht zwingend zuerst bei der CSS anrufen, bevor Sie zum Hausarzt gehen. Sie können den Hausarzt aufsuchen; dieser entscheidet medizinisch, ob eine Therapie nötig ist und stellt gegebenenfalls eine Verordnung aus. Diese reicht dann für die Kostenübernahme. Ein vorheriger Anruf ist nicht vorgeschrieben, kann aber sinnvoll sein, wenn Sie wissen möchten, welche Therapeuten bei Ihrer CSS in der Region anerkannt sind. Für Ihre persönliche Situation hilft die Kundenberatung der CSS weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 17.9,
+   "t": "2026-12-04T23:09:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber ähm, ist bei Telmed nicht zuerst die telefonische Beratung Pflicht?",
+   "stt": "aber ähm ist bei tell met nicht zuerst die telefonische beratung pflicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:09:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, eine telefonische Beratung ist für den Hausarztbesuch oder die Inanspruchnahme von Leistungen der Grundversicherung nicht vorgeschrieben. Sie können direkt einen Termin beim Hausarzt vereinbaren. Ein Anruf bei der CSS ist freiwillig und dient dazu, Fragen zu Franchise, Prämien oder anerkannten Therapeuten zu klären. Falls Sie unsicher sind, welche Kosten anfallen, können Sie uns gerne nach den allgemeinen Regeln zur Kostenbeteiligung fragen. Für eine verbindliche Abklärung Ihrer persönlichen Police wenden Sie sich bitte an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.18,
+   "t": "2026-12-04T23:09:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:09:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Kostenbeteiligung oder zur Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.17,
+   "t": "2026-12-04T23:09:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, ich schaue lieber in die Police. Wie viel muss ich denn selbst zahlen bei Therapie?",
+   "stt": "ja äh ich schaue lieber in die polizei wie viel muss ich denn selbst zahlen bei theorie",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:09:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keinen Zugriff auf Ihre persönliche Versicherungspolice oder Ihre medizinische Vorgeschichte. Daher kann ich nicht sagen, wie viel genau Sie bei einer Therapie selbst bezahlen müssen. Die Kostenbeteiligung hängt von Ihrer gewählten Franchise, Ihrem jährlichen Selbstbehalt und der Rechnungshöhe ab.\n\nFür eine konkrete Berechnung benötige ich den Rechnungsbetrag und Ihre Franchise. Können Sie mir diese beiden Zahlen nennen? Falls Sie wissen möchten, wie die Berechnung funktioniert, kann ich Ihnen gerne das Prinzip erklären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.41,
+   "t": "2026-12-04T23:09:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm dreihundert Franchise und sagen wir eine Rechnung über vierhundert Franken, noch nichts bezahlt dieses Jahr.",
+   "stt": "ähm drei hundert fran schiese und sagen wir eine rechnung über vier hundert franken noch nichts bezahlt dieses jahr",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:09:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei einer Rechnung von CHF 400 und einer Franchise von CHF 300 gilt Folgendes:\n\nZuerst bezahlen Sie die Franchise von CHF 300 selbst. Vom Restbetrag von CHF 100 bezahlen Sie den Selbstbehalt von 10 Prozent, also CHF 10. Die Krankenversicherung übernimmt den Rest von CHF 60.\n\nIhr Selbstbehalt für dieses Jahr erhöht sich dadurch um CHF 10. Sie haben noch maximal CHF 690 Selbstbehalt (für Erwachsene) bis zum Jahresende zu tragen.\n\nFür eine exakte Abrechnung nach Ihren persönlichen Werten (Modell, Alter, bisherige Zahlungen) kann ich keine verbindliche Auskunft geben. Fragen Sie dazu gerne bei der CSS nach oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.64,
+   "t": "2026-12-04T23:09:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, äh, dreihundert und zehn und sechzig sind doch nur dreihundertsiebzig?",
+   "stt": "moment äh drei hundert und zehn und sechzig sind doch nur drei hundert siebzig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:09:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie haben recht, die Addition ist korrekt: CHF 300 (Franchise) plus CHF 10 (Selbstbehalt) ergibt CHF 310, die Sie selbst tragen. Die Versicherung übernimmt CHF 90.\n\nIch hatte mich verrechnet. Danke für die Korrektur. Die Franchise wird immer zuerst vollständig bezahlt, erst danach kommt der Selbstbehalt von 10 Prozent auf den Restbetrag. In diesem Beispiel tragen Sie CHF 310 selbst, die CSS zahlt CHF 90.\n\nFür Ihre persönliche Abrechnung wenden Sie sich bitte an die CSS oder prüfen Sie Ihre Police.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.65,
+   "t": "2026-12-04T23:09:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah, und ähm wenn später noch zweihundert Franken dazukommen, wie viel davon dann?",
+   "stt": "ah und ähm wenn später noch zwei hundert franken dazu kommen wie viel davon dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:10:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Wenn später eine weitere Rechnung von CHF 200 kommt, gilt Folgendes:\n\nDa Sie bereits CHF 300 Franchise im Jahr bezahlt haben, fällt keine zusätzliche Franchise an.\n\nVom Betrag über der Franchise (CHF 200) zahlen Sie den Selbstbehalt von 10 Prozent, also CHF 20. Die Versicherung übernimmt CHF 180.\n\nIhr Selbstbehalt erhöht sich um CHF 20. Sie haben bis zum Jahresende noch maximal CHF 690 (Erwachsene) Selbstbehalt zu tragen.\n\nFür eine verbindliche Abrechnung nach Ihren persönlichen Werten wenden Sie sich bitte an die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.34,
+   "t": "2026-12-04T23:10:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm vorher waren es zehn Selbstbehalt und jetzt zwanzig, bleiben nicht sechshundertsiebzig?",
+   "stt": "ähm vorher waren es zehn selbst behalten und jetzt zwanzig bleiben nicht sechs hundert siebzig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:10:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie haben recht. Wenn Sie bei der ersten Rechnung CHF 10 Selbstbehalt bezahlt haben und bei der zweiten CHF 20, dann sind es insgesamt CHF 30 Selbstbehalt, nicht CHF 670.\n\nDer jährliche Selbstbehalts-Höchstbetrag für Erwachsene beträgt CHF 700. Sie haben also noch CHF 670 Selbstbehalt bis zum Jahresende zu tragen.\n\nIch danke Ihnen für die Aufmerksamkeit und korrigiere meinen Fehler. Falls Sie eine konkrete Rechnungsabrechnung wünschen, wenden Sie sich bitte an die CSS oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.29,
+   "t": "2026-12-04T23:10:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, zählt die Franchise dann ab Januar wieder neu, auch wenn die Therapie weitergeht?",
+   "stt": "okay ähm zählt die fran schiese dann ab januar wieder neu auch wenn die theorie weiter geht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:10:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das ist korrekt. Franchise und Selbstbehalt gelten pro Kalenderjahr und werden jeweils am 1. Januar wieder auf null gesetzt.\n\nAuch wenn Ihre Therapie über das Jahresende hinaus weitergeht, wird die Kostenbeteiligung ab Januar neu berechnet. Sie müssen die Franchise und den Selbstbehalt also nicht für das gesamte Behandlungskontinuum auf einmal bezahlen, sondern jährlich.\n\nFür Details zu Ihrer persönlichen Versicherungssituation wenden Sie sich bitte an die CSS oder prüfen Sie Ihre Police im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.56,
+   "t": "2026-12-04T23:10:27+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm zählt dabei der Termin oder das Datum wann die Rechnung kommt?",
+   "stt": "ähm zählt dabei der termin oder das datum wann die rechnung kommt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T23:10:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Zuordnung zu einem Kalenderjahr zählt das Behandlungsdatum, nicht das Datum der Rechnung.\n\nWenn Sie eine Therapie im Dezember besuchen, zählt diese zum alten Jahr, auch wenn die Rechnung erst im Januar bei Ihnen eintrifft. Die Franchise und der Selbstbehalt werden jeweils pro Kalenderjahr abgerechnet.\n\nFür eine verbindliche Auskunft zu Ihrer konkreten Abrechnung wenden Sie sich bitte an die CSS oder prüfen Sie Ihre Police im Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.47,
+   "t": "2026-12-04T23:10:34+00:00"
+  }
+ ]
+}

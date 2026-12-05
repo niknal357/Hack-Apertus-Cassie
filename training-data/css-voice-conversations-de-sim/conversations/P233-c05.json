@@ -1,0 +1,138 @@
+{
+ "conv_id": "P233-c05",
+ "persona_id": "P233",
+ "scenario": "Zahnzusatzversicherung und Kostenvoranschlag für Krone",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:30:14+00:00",
+ "ended": "2026-12-04T20:31:12+00:00",
+ "labels": {
+  "szenario": "Giulia fragt nach Kostenübernahme und Voranschlag für eine Zahnkrone.",
+  "edge_cases": [
+   "stt_fehler",
+   "stt_zahlenfehler",
+   "stille",
+   "unterbrechung",
+   "familienlärm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Missverstand Hintergrundwort als Krone Piano; beantwortete die Frage zum Voranschlag zunächst nur ausweichend."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:30:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm meine Zahnzusatzversicherung, zahlt die eine Krone? [zum Kind:] Piano!",
+   "stt": "ähm meine zahn zusatz versicherung zahlt die eine krone piano",
+   "pause_before_s": 0.0,
+   "noise": "Kinder und Geschirr",
+   "t": "2026-12-04T20:30:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin Cassie von der CSS und bin für die obligatorische Grundversicherung zuständig. Zusatzversicherungen wie Zahnpflege werden von den jeweiligen Versicherern verwaltet. Für Fragen zu Ihrer Zahnzusatzversicherung wenden Sie sich bitte direkt an Ihre private Versicherung, die Ihnen Auskunft zu Leistungen wie dem \"Krone Piano\" geben kann. Möchten Sie etwas zur Grundversicherung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.25,
+   "t": "2026-12-04T20:30:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, die ist auch bei CSS, äh Krone, nicht Piano, mein Kind!",
+   "stt": "nein die ist auch bei ces es äh krone nicht piano mein kind",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:30:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin für die obligatorische Grundversicherung der CSS da. Leistungen wie Zahnbehandlungen sind in der Grundversicherung nur sehr eingeschränkt gedeckt (z. B. bei bestimmten Erkrankungen des Kausystems). Für Zahnbehandlungen wie eine Krone gilt meist die Zusatzversicherung. Da Sie die Versicherung bei der CSS haben, wenden Sie sich bitte direkt an die CSS-Zusatzversicherungen (z. B. per Telefon oder myCSS) für Details zu Ihrem Tarif und der Kostenübernahme.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.04,
+   "t": "2026-12-04T20:30:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh muss ich den Kostenvoranschlag vorher schicken oder erst nachher?",
+   "stt": "äh muss ich den kosten vor anschlag vorher schicken oder erst nachher",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:30:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die obligatorische Grundversicherung (KVG) schickt man die Originalrechnungen in der Regel erst nach der Behandlung ein. Die Versicherung prüft die Kostenbeteiligung (Franchise und Selbstbehalt) anhand der Rechnung. Für Zusatzversicherungen (VVG) hängt das vom jeweiligen Versicherer ab; oft wird die Rechnung direkt eingereicht. Da Sie bei der CSS sind, empfehle ich Ihnen, die Originalbelege aufzubewahren und bei Bedarf über myCSS oder die CSS-Kundenberatung einzureichen. Haben Sie noch eine Frage zur Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.74,
+   "t": "2026-12-04T20:30:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:30:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Grundversicherung, Franchise, Selbstbehalt oder zu den offiziellen Informationen auf priminfo.admin.ch?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.29,
+   "t": "2026-12-04T20:30:44+00:00",
+   "heard_text": "Sind Sie noch da? Haben Sie noch",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, mein Zahnarzt schätzt zweitausendfünfhundert Franken, ich möchte vorher wissen was ich zahle.",
+   "stt": "ja äh mein zahnarzt schätzt 2000 500 franken ich möchte vorher wissen was ich zahle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:30:50+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann keine verbindliche Abrechnung für Ihre private Zahnzusatzversicherung machen, da ich nur für die obligatorische Grundversicherung der CSS da bin. Für Zusatzversicherungen wenden Sie sich bitte direkt an die CSS-Zusatzversicherungen (Telefon oder myCSS). Dort können Sie den konkreten Tarif und die Kostenübernahme für die Krone prüfen lassen, bevor Sie die Behandlung durchführen lassen. Möchten Sie dennoch etwas zur Grundversicherung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.29,
+   "t": "2026-12-04T20:30:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh dann frage ich dort vor dem Termin. Danke, ciao.",
+   "stt": "gut äh dann frage ich dort vor dem termin danke ciao",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:31:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Das ist der richtige Weg. Die CSS-Zusatzversicherungen können Ihnen vor dem Termin genau sagen, was Ihre Versicherung übernimmt und was Sie selbst tragen müssen. Vielen Dank für das Gespräch, und ciao! Falls Sie später noch Fragen zur obligatorischen Grundversicherung haben, helfe ich Ihnen gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.43,
+   "t": "2026-12-04T20:31:04+00:00"
+  }
+ ]
+}

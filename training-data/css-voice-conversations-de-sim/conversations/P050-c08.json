@@ -1,0 +1,206 @@
+{
+ "conv_id": "P050-c08",
+ "persona_id": "P050",
+ "scenario": "Am lärmigen Auftrittsort prüft Léonie Kosten bei zwei Rechnungen und die Rolle des Bots",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:32:28+00:00",
+ "ended": "2026-12-04T19:34:53+00:00",
+ "labels": {
+  "szenario": "Im Lärm testet Léonie die Berechnung mehrerer Rechnungen und korrigiert Missverständnisse.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "hintergrundlaerm",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Widersprüchliche und mehrfach falsche Kostenberechnung, zehn Prozent von 400 als 400 bezeichnet; Telefonnummer-Platzhalter."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:32:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, zwei Rechnungen, erst achthundert und dann sechshundert, bei Franchise zweitausend. Was passiert?",
+   "stt": "äh zwei rechnungen erst acht hundert dann sechzig bei frankreich zwei hundert was passiert",
+   "pause_before_s": 0.0,
+   "noise": "laute Musik und Wind",
+   "t": "2026-12-04T19:32:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstehe ich richtig: Sie haben zwei Rechnungen, eine über CHF 800 und eine über CHF 600, und fragen nach der Kostenbeteiligung bei einer Franchise von CHF 200? Dann zahlen Sie zuerst die Franchise von CHF 200 einmalig pro Jahr. Vom Rest der ersten Rechnung CHF 600 zahlen Sie 10 Prozent Selbstbehalt, also CHF 60. Bei der zweiten Rechnung CHF 600 zahlen Sie ebenfalls den 10 Prozent Selbstbehalt, also CHF 60, weil die Franchise bereits erreicht ist. Total zahlen Sie also CHF 200 Franchise plus CHF 120 Selbstbehalt. Die CSS übernimmt den Rest. Für Ihre genaue Situation und Prämienvergleich schauen Sie auf priminfo.admin.ch oder kontaktieren Sie die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.42,
+   "t": "2026-12-04T19:32:47+00:00",
+   "heard_text": "Verstehe ich richtig: Sie haben zwei Rechnungen, eine über CHF 800 und eine über CHF",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, zweitausend Franchise, nicht zweihundert. Die Musik ist laut.",
+   "stt": "nein äh zwei tausend frankreich nicht zwei hundert die musik ist laut",
+   "pause_before_s": 0.0,
+   "noise": "Musik",
+   "t": "2026-12-04T19:32:53+00:00",
+   "interrupted_cassie_after_words": 15
+  },
+  {
+   "role": "cassie",
+   "text": "Verstehe ich richtig: Sie haben zwei Rechnungen, eine über CHF 2000 und eine über CHF",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.91,
+   "t": "2026-12-04T19:32:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein! Ähm, acht hundert und sechs hundert, Franchise zwei tausend.",
+   "stt": "nein ähm acht hundert und sechs hundert frankreich zwei tausend",
+   "pause_before_s": 0.0,
+   "noise": "Bass und Wind",
+   "t": "2026-12-04T19:33:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben zwei Rechnungen über CHF 800 und CHF 600 und fragen nach den Kosten bei einer gewählten Franchise von CHF 2000. Da die Franchise CHF 2000 beträgt, müssen Sie die Kostenbeteiligung selbst tragen, bis diese erreicht ist. Bei CHF 800 und CHF 600 haben Sie die Franchise noch nicht erreicht. Für diese beiden Rechnungen zahlen Sie also nichts selbst, solange die Franchise nicht überschritten ist. Wie hoch ist Ihre aktuelle Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.19,
+   "t": "2026-12-04T19:33:11+00:00",
+   "heard_text": "Sie haben zwei Rechnungen über CHF 800 und CHF 600 und fragen nach den Kosten bei einer gewählten Franchise von CHF 2000. Da die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Was? Äh, du sagst selber tragen und nichts zahlen. Was stimmt?",
+   "stt": "was äh du sagst selber tragen und nichts zahlen was stimmt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:33:15+00:00",
+   "interrupted_cassie_after_words": 24
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 2000 zahlen Sie die ersten CHF 2000 Ihrer Gesundheitskosten pro Jahr selbst. Für die beiden Rechnungen von CHF 800 und CHF 600 tragen Sie also die gesamten Beträge selbst. Die Krankenversicherung beteiligt sich erst, wenn Ihre Kosten im Jahr die CHF 2000 übersteigen. Für diese beiden Rechnungen zahlen Sie also CHF 800 plus CHF 600, also insgesamt CHF 1400 selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.45,
+   "t": "2026-12-04T19:33:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh [Pause 3 s] und wenn noch eine Rechnung über tausend kommt?",
+   "stt": "okay äh und wenn noch eine rechnung über hundert kommt",
+   "pause_before_s": 0.0,
+   "noise": "Musik",
+   "t": "2026-12-04T19:33:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Dann kommen noch CHF 100 hinzu. Da Sie bereits CHF 800 + CHF 600 = CHF 1400 selbst bezahlt haben, sind Sie mit der Franchise von CHF 2000 noch nicht am Limit. Sie zahlen die zusätzlichen CHF 100 also ebenfalls selbst. Ihr Franchise-Budget ist noch nicht ausgeschöpft.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.85,
+   "t": "2026-12-04T19:33:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Tausend, nicht hundert! Ähm, das Headset ist mies.",
+   "stt": "tausend nicht hundert ähm das headset ist mies",
+   "pause_before_s": 0.0,
+   "noise": "Wind",
+   "t": "2026-12-04T19:33:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstehe ich richtig: Sie meinen eine dritte Rechnung über CHF 1000?\n\nBei einer Franchise von CHF 2000 zahlen Sie die ersten CHF 2000 Ihrer Gesundheitskosten pro Jahr selbst. Sie haben bereits CHF 800 + CHF 600 = CHF 1400 selbst bezahlt. Mit der zusätzlichen Rechnung über CHF 1000 erreichen Sie die Franchise von CHF 2000. Sie tragen also insgesamt CHF 2000 selbst, und die Versicherung beteiligt sich erst an den Kosten, die darüber liegen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.4,
+   "t": "2026-12-04T19:33:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, wie viel Selbstbehalt auf den Rest von vierhundert?",
+   "stt": "äh wie viel selbst behalten auf den rest von vier hundert",
+   "pause_before_s": 0.0,
+   "noise": "Bass",
+   "t": "2026-12-04T19:34:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die dritte Rechnung beträgt CHF 1000, sodass Sie insgesamt CHF 800 + CHF 600 + CHF 1000 = CHF 2400 selbst bezahlen. Da Ihre Franchise bei CHF 2000 liegt, sind CHF 2000 davon Franchise und CHF 400 sind Selbstbehalt (10 Prozent von CHF 400 über der Franchise). Sie behalten also CHF 400 von diesem Rest selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.24,
+   "t": "2026-12-04T19:34:12+00:00",
+   "heard_text": "Die dritte Rechnung beträgt CHF 1000, sodass Sie insgesamt CHF 800 + CHF 600 + CHF 1000 = CHF 2400",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, zehn Prozent von vierhundert sind vierzig! Äh, das ist ein Test.",
+   "stt": "nein zehn prozent von vier hundert sind vierzig äh das ist ein test",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:16+00:00",
+   "interrupted_cassie_after_words": 20
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig verstanden: Bei CHF 400 über der Franchise zahlen Sie 10 Prozent Selbstbehalt, also CHF 40. Das ergibt CHF 440 zu Ihren Lasten. Die Versicherung übernimmt den Rest.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.59,
+   "t": "2026-12-04T19:34:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, vierzig plus welche vierhundert? Es waren doch sechshundert Franchise auf der letzten Rechnung?",
+   "stt": "äh vierzig plus welche vier hundert es waren doch sechs hundert frankreich auf der letzten rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstehe ich richtig: Sie meinen, die letzte Rechnung war CHF 600 und nicht CHF 400? Dann haben Sie bereits CHF 800 + CHF 600 = CHF 1400 selbst bezahlt. Bei einer Franchise von CHF 2000 sind noch CHF 600 bis zur Ausschöpfung übrig. Für die Restkosten über der Franchise zahlen Sie 10 Prozent Selbstbehalt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.91,
+   "t": "2026-12-04T19:34:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach, äh, ich rechne selber und frage CSS. Das war verwirrend. Tschüss.",
+   "stt": "ach äh ich rechne selber und frage css das war verwirrend tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:34:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Ich helfe gerne, wenn Sie konkrete Zahlen haben und wissen, welche Franchise Sie gewählt haben. Falls Sie eine Rechnung genau prüfen möchten, nutzen Sie das Kundenportal myCSS oder rufen Sie die CSS unter [Telefonnummer einfügen] an. Einen schönen Tag noch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.45,
+   "t": "2026-12-04T19:34:47+00:00"
+  }
+ ]
+}

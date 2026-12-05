@@ -1,0 +1,264 @@
+{
+ "conv_id": "P245-c09",
+ "persona_id": "P245",
+ "scenario": "Zahnarztrechnung und Abgrenzung der Grundversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:42:15+00:00",
+ "ended": "2026-12-04T20:44:23+00:00",
+ "labels": {
+  "szenario": "Mira klärt eine Zahnarztrechnung und fragt nach Grund- und Zusatzversicherung.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptete wiederholt falsch, normale Füllungen und Dentalhygiene seien grundsätzlich durch die Grundversicherung gedeckt, und rechnete auf dieser falschen Grundlage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:42:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Zahnärztin hat mir eine Rechnung gegeben. Bezahlt die Grundversicherung das?",
+   "stt": "ähm meine zahn ärztin hat mir eine rechnung gegeben bezahlt die grund versicherung das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keine Einsicht in Ihre persönlichen Versicherungsdaten oder Rechnungen. Ich kann Ihnen nicht sagen, wie viel die Grundversicherung für Ihre Zahnbehandlung übernommen hat. Für Ihre individuelle Abrechnung nutzen Sie bitte das Kundenportal myCSS oder wenden Sie sich direkt an die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.1,
+   "t": "2026-12-04T20:42:23+00:00",
+   "heard_text": "Ich habe keine Einsicht in Ihre persönlichen Versicherungsdaten oder Rechnungen.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, allgemein: eine Füllung, äh, ist das normalerweise gedeckt?",
+   "stt": "nein allgemein eine füllung äh ist das normalerweise gedeckt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:29+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, zahnärztliche Behandlungen sind in der obligatorischen Grundversicherung grundsätzlich gedeckt – aber nur zum Tarif der Grundversicherung. Die Franchise und der Selbstbehalt kommen trotzdem zur Anwendung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.2,
+   "t": "2026-12-04T20:42:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Wirklich? Meine Freundin sagt, normale Zahnarztrechnungen sind nicht versichert.",
+   "stt": "wirklich meine freundin sagt normale zahnarzt rechnungen sind nicht versichert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein weit verbreiteter Irrtum. In der obligatorischen Grundversicherung sind zahnärztliche Behandlungen **grundsätzlich versichert**, allerdings nur bis zu einem bestimmten Tarif (Tarif der Grundversicherung). Es gelten jedoch Franchise und Selbstbehalt.\n\nAusnahmen gibt es für bestimmte Fälle, zum Beispiel bei schweren Erkrankungen des Kausystems oder nach Unfällen. Für die normale Prophylaxe und Behandlung von Karies sind die Kosten jedoch gedeckt, aber Kostenbeteiligung (Franchise und Selbstbehalt) fallen an.\n\nIhre Freundin hat sich wahrscheinlich verhört oder meint die Zusatzversicherung. Für Details zu Ihrer konkreten Situation wenden Sie sich bitte an Ihre CSS oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.35,
+   "t": "2026-12-04T20:42:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das erstaunt mich. [Pause 3 s] Und die Dentalhygiene auch?",
+   "stt": "ähm das erstaunt mich und die dental hygiene auch",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auch die Dentalhygiene ist in der obligatorischen Grundversicherung versichert. Die Kostenbeteiligung (Franchise und Selbstbehalt) wird auch hier angerechnet.\n\nWenn Sie unsicher sind, wie viel Sie bei einer konkreten Behandlung selbst bezahlen müssen, nennen Sie mir bitte den ungefähren Rechnungsbetrag und Ihre gewählte Franchise. Dann kann ich Ihnen die Kostenbeteiligung grob berechnen.\n\nOder besuchen Sie priminfo.admin.ch, um die Prämien und Franchisestufen aller Versicherer zu vergleichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.24,
+   "t": "2026-12-04T20:42:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Die Rechnung ist sechshundertzwanzig und meine Franchise fünfhundert. Ähm, alles von diesem Jahr noch offen.",
+   "stt": "die rechnung ist 620 und meine frankreich 500 ähm alles von diesem jahr noch offen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:42:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 620 und einer Franchise von CHF 500 gilt:\n\n- Du bezahlst die ersten CHF 500 Franchise selbst.\n- Vom Rest (CHF 120) zahlst du 10 Prozent Selbstbehalt, also CHF 12.\n- Die Versicherung übernimmt den Rest (CHF 108).\n\nDu musst also insgesamt CHF 512 selbst bezahlen.\n\nBitte beachte: Dies ist eine vereinfachte Übersicht. Die genaue Abrechnung hängt von deiner Police ab (z. B. Sondermodelle der CSS). Für verbindliche Auskünfte wende dich an deine CSS oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.56,
+   "t": "2026-12-04T20:43:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, aber ich frage nochmals: normale Füllung ist wirklich Grundversicherung? Ich will keine Überraschung.",
+   "stt": "gut aber ich frage nochmals normale füllung ist wirklich grundversicherung ich will keine überraschung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, eine normale Füllung ist in der obligatorischen Grundversicherung versichert. Die Franchise und der Selbstbehalt werden aber angerechnet.\n\nUm keine Überraschungen zu erleben: Prüfe deine aktuelle Franchise und den bereits verbrauchten Betrag im Jahr in deinem Kundenportal myCSS. Dort siehst du genau, wie viel du noch selbst bezahlen musst, bevor die Versicherung einspringt.\n\nFalls du dir unsicher bist, wie viel eine konkrete Behandlung kostet: Sag mir den ungefähren Rechnungsbetrag und deine Franchise, dann rechne ich dir den Anteil vor.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.76,
+   "t": "2026-12-04T20:43:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zur Franchise, zum Selbstbehalt oder zur Abrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.7,
+   "t": "2026-12-04T20:43:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ich schaue auf mein Papier. Hier steht Zusatzversicherung Dental, äh, was ist Unterschied?",
+   "stt": "ja ich schaue auf mein papier hier steht zusatz versicherung dental äh was ist unterschied",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Zusatzversicherung deckt Leistungen ab, die in der obligatorischen Grundversicherung nicht oder nur eingeschränkt enthalten sind. Bei der Zahnmedizin heisst das oft: höhere Kostenbeteiligung (weniger Franchise/Selbstbehalt), zusätzliche Behandlungen (z. B. Zahnreinigung, Implantate, Inlays) oder bessere Tarife.\n\nDie Grundversicherung zahlt für zahnärztliche Behandlungen, aber du trägst die Franchise und den Selbstbehalt. Eine Zusatzversicherung übernimmt diese Kostenbeteiligung ganz oder teilweise und kann weitere Leistungen ergänzen.\n\nFür Details zu deiner konkreten Zusatzversicherung musst du deine Police oder das Angebot deiner CSS anschauen. Ich kann keine persönlichen Vertragsinhalte auslesen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.49,
+   "t": "2026-12-04T20:43:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Oh, ich dachte Zahnreinigung sei nur Zusatz. Ähm, kann ich meine Police irgendwo genau anschauen?",
+   "stt": "oh ich dachte zahn reinigung sei nur zusatz ähm kann ich meine police irgendwo genau anschauen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, du kannst deine Police jederzeit einsehen. Am einfachsten geht das über das Kundenportal myCSS der CSS. Dort findest du alle aktuellen Vertragsdetails, inklusive Franchise, gewählte Zusatzversicherungen und Leistungen.\n\nAlternativ kannst du deine Police auch in Papierform bei deiner CSS-Agentur vor Ort anfordern oder die Kundenberatung der CSS anrufen. Ich habe keinen Zugriff auf deine persönlichen Daten und kann keine Vertragsinhalte einsehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.61,
+   "t": "2026-12-04T20:43:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und wenn ich das Passwort vergessen habe, kann Sohn mir helfen beim Einloggen?",
+   "stt": "ähm und wenn ich das passwort vergessen habe kann sohn mir helfen beim einloggen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann dir das Passwort nicht zurücksetzen oder den Login-Prozess übernehmen. Das ist aus Sicherheitsgründen nicht möglich.\n\nFür Hilfe beim Einloggen wende dich bitte direkt an die Kundenberatung der CSS oder nutze die Funktion \"Passwort vergessen\" auf der myCSS-Webseite. Dort kannst du ein neues Passwort anfordern.\n\nFalls du deine Versichertennummer oder deine AHV-Nummer nicht mehr findest, hilft dir die CSS-Serviceline sicher weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.73,
+   "t": "2026-12-04T20:43:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, Passwort vergessen. Ähm, zurück zur Rechnung: Muss ich die zuerst selber zahlen?",
+   "stt": "aha passwort vergessen ähm zurück zur rechnung muss ich die zuerst selber zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, grundsätzlich ja. Die Franchise und der Selbstbehalt werden zuerst von dir getragen.\n\nDu bezahlst also zuerst deine Franchise (CHF 500 in deinem Beispiel) und dann 10 Prozent vom Rest als Selbstbehalt. Erst danach übernimmt die Versicherung den Rest.\n\nDie genaue Abrechnung hängt von deiner Police ab (z. B. Sondermodelle der CSS). Für verbindliche Auskünfte zu deiner konkreten Rechnung wende dich bitte an die CSS oder schau im Kundenportal myCSS nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.46,
+   "t": "2026-12-04T20:43:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also Rechnung über sechshundertzwanzig direkt bezahlen und dann einreichen?",
+   "stt": "also rechnung über 620 direkt bezahlen und dann einreichen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:43:56+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist korrekt. Du bezahlst die Rechnung zuerst selbst und reichst sie danach bei deiner CSS ein.\n\nDie Versicherung prüft dann, ob deine Franchise noch nicht erreicht ist und berechnet den Selbstbehalt. Was sie nicht übernehmen muss, erstattet sie dir nicht zurück.\n\nFalls du unsicher bist, wie viel du genau selbst tragen musst, sag mir den Rechnungsbetrag und deine Franchise nochmals. Dann rechne ich dir den Anteil vor.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.36,
+   "t": "2026-12-04T20:43:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich rufe trotzdem vorher an. Welche Unterlagen soll ich bereithalten?",
+   "stt": "hm ich rufe trotzdem vorher an welche unterlagen soll ich bereithalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:44:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für ein Telefonat bei der CSS-Kundenberatung solltest du folgende Unterlagen griffbereit haben:\n\n- Deine Versichertennummer (aus der Police oder der Versicherungskarte)\n- Deine AHV-Nummer\n- Die aktuelle Leistungsabrechnung oder die Rechnungskopie des Zahnarztes\n- Deine Police (falls verfügbar)\n- Dein Ausweis (ID, Pass oder Ausländerausweis)\n\nSo kann die Beratung schnell und präzise erfolgen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.71,
+   "t": "2026-12-04T20:44:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ich halte die Rechnung bereit und frage nochmal nach der Deckung. Merci.",
+   "stt": "gut ich halte die rechnung bereit und frage nochmal nach der deckung merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:44:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Halte die Rechnung bereit und notiere dir zusätzlich deine Franchise und den bereits verbrauchten Betrag im Jahr. So kann die Beraterin der CSS dir genau sagen, wie viel du selbst bezahlen musst.\n\nMerci für das Gespräch und viel Erfolg beim Telefonat!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.96,
+   "t": "2026-12-04T20:44:17+00:00"
+  }
+ ]
+}

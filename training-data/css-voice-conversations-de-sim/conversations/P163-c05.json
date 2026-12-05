@@ -1,0 +1,218 @@
+{
+ "conv_id": "P163-c05",
+ "persona_id": "P163",
+ "scenario": "Arztrechnung und Kostenbeteiligung nachvollziehen",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:56:03+00:00",
+ "ended": "2026-12-04T19:59:39+00:00",
+ "labels": {
+  "szenario": "Lukas klärt zwei Rechnungen und die jährliche Kostenbeteiligung.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause",
+   "stille",
+   "laerm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Widerspricht zunächst einer korrekten Zusammenfassung und berechnet die verbleibende Franchise zuerst falsch; korrigiert auf Nachfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:56:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe eine Rechnung über zwölfhundert Franken, Franchise zweitausendfünfhundert. Was zahle ich?",
+   "stt": "ähm ich habe eine rechnung über 200 franken frankreich 2000 500 was zahle ich",
+   "pause_before_s": 0.0,
+   "noise": "Bahnhofsdurchsage",
+   "t": "2026-12-04T19:56:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich verstehe nicht ganz. Haben Sie eine Arztrechnung über CHF 2000? Oder eine über CHF 500? Bitte nennen Sie den genauen Betrag der Rechnung und Ihre gewählte Franchise.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.98,
+   "t": "2026-12-04T19:56:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, zwölfhundert Rechnung. Franchise zweitausendfünfhundert. [Pause 3 s] Vorher war noch nichts.",
+   "stt": "nein 1200 rechnung franchise 2500 vorher war noch nichts",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 1200 und einer Franchise von CHF 2500 gilt: Da die Franchise höher ist als die Rechnung, zahlen Sie nichts aus der Grundversicherung. Sie tragen die gesamten CHF 1200 selbst. Franchise und Selbstbehalt werden erst fällig, wenn die Kosten die Franchise übersteigen. Ihre Prämie ist durch die hohe Franchise zwar tiefer, aber hier tragen Sie die Kosten komplett selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.07,
+   "t": "2026-12-04T19:56:19+00:00",
+   "heard_text": "Bei einer Rechnung von CHF 1200 und einer",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment, Sie sagen nichts und dann alles. Ich zahle die zwölfhundert, richtig?",
+   "stt": "moment sie sagen nichts und dann alles ich zahle die 1200 richtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:25+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, nicht ganz. Bei einer Franchise von CHF 2500 zahlen Sie die ersten CHF 2500 Ihrer Gesundheitskosten selbst. Da Ihre Rechnung CHF 1200 beträgt, zahlen Sie die gesamten CHF 1200 selbst. Es entsteht weder ein Selbstbehalt noch eine Kostenbeteiligung der Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 18.7,
+   "t": "2026-12-04T19:56:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja genau das habe ich gesagt. Äh, was passiert bei weiteren eintausendfünfhundert?",
+   "stt": "ja genau das habe ich gesagt äh was passiert bei weiteren 1500",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für weitere Kosten im selben Jahr zahlen Sie zuerst Ihre Franchise von CHF 2500 selbst. Bei einer zusätzlichen Rechnung von CHF 1500 sind noch CHF 1000 Franchise offen. Diese CHF 1000 zahlen Sie selbst. Alles darüber hinaus wird nach dem Selbstbehalt von 10 Prozent abgerechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.54,
+   "t": "2026-12-04T19:56:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wären nicht noch dreizehnhundert offen? Zwölfhundert plus dreizehnhundert sind zweitausendfünfhundert.",
+   "stt": "ähm wären nicht noch 300 offen 1200 plus 1300 sind 2500",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig, wenn Sie bereits CHF 1200 bezahlt haben, sind noch CHF 1300 Franchise offen. Bei einer weiteren Rechnung von CHF 1300 zahlen Sie diese CHF 1300 selbst bis zur vollständigen Franchise von CHF 2500. Erst Kosten darüber werden nach dem Selbstbehalt von 10 Prozent berechnet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 18.68,
+   "t": "2026-12-04T19:57:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:57:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Spitalbeitrag?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.93,
+   "t": "2026-12-04T19:57:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, also bei den übrigen zweihundert wären das zwanzig Selbstbehalt?",
+   "stt": "ja äh also bei den übrigen 200 wären das 20 selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:57:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Ihre Franchise von CHF 2500 bereits erreicht ist, zahlen Sie für jede weitere Rechnung einen Selbstbehalt von 10 Prozent. Bei CHF 200 wären das CHF 20 Selbstbehalt, die Sie selbst tragen. Die restlichen CHF 180 übernimmt die Grundversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.46,
+   "t": "2026-12-04T19:57:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, gibt es eine Obergrenze für diesen Selbstbehalt?",
+   "stt": "und äh gibt es eine obergrenze für diesen selbstbehalt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:58:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Für Erwachsene beträgt die Obergrenze des Selbstbehalts pro Kalenderjahr CHF 700. Für Kinder sind es CHF 350. Ist dieser Betrag erreicht, übernimmt die Grundversicherung den Rest der Kosten vollständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.64,
+   "t": "2026-12-04T19:58:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also zusätzlich zur Franchise bis siebenhundert. Und ein Spitalbeitrag kommt noch dazu?",
+   "stt": "also zusätzlich zur franchise bis 700 und ein spitalbeitrag kommt noch dazu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:58:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Zusätzlich zur Franchise und dem Selbstbehalt bis maximal CHF 700 (Erwachsene) oder CHF 350 (Kinder) zahlen Sie pro Tag eines stationären Spitalaufenthalts einen Spitalbeitrag von CHF 15. Dieser Beitrag wird nicht an die Franchise oder den Selbstbehalt angerechnet und hat keine Jahresobergrenze. Kinder bis 18 Jahre und junge Erwachsene in Ausbildung zahlen keinen Spitalbeitrag.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.29,
+   "t": "2026-12-04T19:58:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, ähm, dann kann ich das mal mit meiner Abrechnung vergleichen.",
+   "stt": "okay ähm dann kann ich das mal mit meiner abrechnung vergleichen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:59:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Prüfen Sie auf Ihrer Leistungsabrechnung, ob die Franchise korrekt angerechnet wurde und ob der Selbstbehalt 10 Prozent der Kosten über der Franchise beträgt. Der Spitalbeitrag von CHF 15 pro Tag wird separat ausgewiesen. Wenn etwas nicht stimmt, wenden Sie sich für eine Prüfung direkt an Ihre CSS-Versicherung oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.82,
+   "t": "2026-12-04T19:59:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Ähm, danke, trotz dem Zahlendurcheinander. Tschüss.",
+   "stt": "gut ähm danke trotz dem zahlendurcheinander tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:59:31+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag noch, danke für das Gespräch! Falls Sie später noch Fragen zu Prämien, Modellen oder Ihrer Police haben, sind wir für Sie da. Einen schönen Tag und bleiben Sie gesund.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.04,
+   "t": "2026-12-04T19:59:39+00:00"
+  }
+ ]
+}

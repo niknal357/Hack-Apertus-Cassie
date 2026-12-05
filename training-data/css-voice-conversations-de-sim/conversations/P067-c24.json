@@ -1,0 +1,277 @@
+{
+ "conv_id": "P067-c24",
+ "persona_id": "P067",
+ "scenario": "Kündigung per Einschreiben und Empfangsnachweis bei Abwesenheit",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:39:07+00:00",
+ "ended": "2026-12-04T22:41:33+00:00",
+ "labels": {
+  "szenario": "Martin plant die Zustellung seiner Kündigung vor einer Reise und fragt nach Empfangsnachweisen.",
+  "edge_cases": [
+   "stt_fehler",
+   "stille",
+   "fristen"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt irreführend, bei Sonntag genüge Montag im Dezember, vertauscht zunächst die Melderichtung zwischen Kassen, verwechselt Kündigung mit Franchiseänderung und stellt Versandquittung als Eingangsbeweis dar; garantiert Zustellung bei frühem Versand."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:39:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin Ende November verreist. Wann muss mein Kündigungsbrief bei Ihnen sein?",
+   "stt": "ähm ich bin ende november verreist wann muss mein kündigungs briefe bei ihnen sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Kündigung bei der CSS muss der Brief bis spätestens am 30. November bei uns eingehen, damit die Änderung ab dem 1. Januar gültig ist. Falls Sie die Franchise senken möchten, ist der 30. November die letzte Frist. Für eine Erhöhung können Sie bis zum 31. Dezember kündigen. Prüfen Sie die genauen Bedingungen in Ihrer Police oder auf myCSS. Möchten Sie noch etwas anderes wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.39,
+   "t": "2026-12-04T22:39:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zählt der Poststempel, oder muss der Brief wirklich angekommen sein?",
+   "stt": "ähm zählt der posten stempel oder muss der brief wirklich angekommen sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Brief muss tatsächlich bei der CSS eingegangen sein. Der Poststempel allein reicht nicht aus, wenn der Brief erst nach dem 30. November bei uns eintrifft. Es empfiehlt sich, den Brief per Einschreiben zu senden oder ihn persönlich in einer CSS-Agentur abzugeben, damit Sie den Eingang nachweisen können. Für eine verbindliche Bestätigung wenden Sie sich am besten direkt an den Kundendienst der CSS. Haben Sie noch weitere Fragen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.28,
+   "t": "2026-12-04T22:39:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und ähm, wenn der Dreissigste auf einen Sonntag fällt, was dann?",
+   "stt": "und ähm wenn der dreißigste auf einen sonntag fehlt was dann",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn der 30. November auf einen Sonntag fällt, gilt der darauffolgende Werktag als letzter Termin. In diesem Fall müsste Ihr Brief also spätestens am Montag, 1. Dezember, bei der CSS eintreffen, damit die Änderung ab dem 1. Januar gültig ist. Es lohnt sich, den Brief frühzeitig zu verschicken oder persönlich abzugeben, um sicherzugehen. Möchten Sie wissen, wie Sie den Kundendienst der CSS erreichen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.65,
+   "t": "2026-12-04T22:39:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich habe aber gelesen, es muss am letzten Arbeitstag im November da sein.",
+   "stt": "hm ich habe aber gelesen es muss am letzten arbeits tag im november da sein",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist korrekt. Wenn der 30. November ein Sonntag ist, ist der letzte mögliche Arbeits- und Einreichungstag der darauffolgende Montag, der 1. Dezember. Der Brief muss dann bis zum Ende dieses Werktags bei der CSS eingegangen sein. Für die Einhaltung der Frist ist der Eingang bei der CSS entscheidend, nicht der Poststempel. Um auf Nummer sicher zu gehen, können Sie den Brief per Einschreiben senden oder ihn persönlich in einer CSS-Agentur abgeben. Haben Sie noch weitere Fragen zur Franchise oder Ihrer Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.69,
+   "t": "2026-12-04T22:39:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da? Haben Sie noch eine Frage zur Franchise, den Fristen oder Ihrer Versicherung? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.6,
+   "t": "2026-12-04T22:39:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, ich suche gerade den Kalender. Ich schicke es lieber eine Woche früher.",
+   "stt": "ja ähm ich suche gerade den kalender ich schicke es lieber eine woche frühe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Wenn Sie den Brief eine Woche früher einreichen, haben Sie mehr Sicherheit und vermeiden Stress. So ist sichergestellt, dass er rechtzeitig bei der CSS eintrifft, egal ob der 30. November ein Werktag oder ein Sonntag ist. Möchten Sie wissen, wie Sie eine CSS-Agentur in Ihrer Nähe finden oder wie Sie den Brief adressieren?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.57,
+   "t": "2026-12-04T22:39:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ja, genügt die Adresse auf meiner Prämienrechnung für das Einschreiben?",
+   "stt": "ähm ja genügt die adresse auf meiner premier rechnung für das ein schreiben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:39:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, die Adresse auf Ihrer Prämienrechnung ist korrekt und kann für das Schreiben verwendet werden. Sie können den Brief an die CSS Kranken-Versicherung AG, Abteilung Kundendienst, an Ihre persönliche Adresse senden. Achten Sie darauf, dass Sie Ihre Versichertennummer und eine klare Formulierung wie «Ich möchte meine Franchise ab dem 1. Januar 2025 auf CHF 500 erhöhen» im Brief erwähnen. Für den Nachweis des Eingangs empfiehlt sich ein Einschreiben oder die persönliche Abgabe. Haben Sie noch weitere Fragen, zum Beispiel zur Adresse einer Agentur in Ihrer Nähe?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.13,
+   "t": "2026-12-04T22:40:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, ich kündige die Grundversicherung, ich erhöhe nicht die Franchise.",
+   "stt": "nein ähm ich kündige die grund versicherung ich erhöhe nicht die fran schiese",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:40:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie die Grundversicherung kündigen möchten, beachten Sie bitte: Die Kündigungsfrist muss eingehen, damit Ihr Versicherungsschutz zum gewünschten Zeitpunkt endet. Für eine ordentliche Kündigung muss der Brief spätestens am letzten Arbeitstag im November bei der CSS eingehen (bei einem Sonntag ist es der darauffolgende Montag, also aktuell der 1. Dezember). Der Poststempel allein genügt nicht; der Brief muss tatsächlich bei uns eingegangen sein. Zudem müssen Sie eine neue Versicherung nachweisen, bevor Ihr Schutz bei der CSS endet – sonst droht eine Lücke. Möchten Sie wissen, wie Sie eine neue Versicherung finden oder wie Sie den Kündigungsprozess sicher abschliessen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.36,
+   "t": "2026-12-04T22:40:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich selber diese Bestätigung der neuen Kasse an Sie schicken?",
+   "stt": "ähm muss ich selber diese bestätigung der neuen kasse an sie schicken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:40:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, Sie müssen die Bestätigung der neuen Krankenkasse nicht selbst an die CSS senden. Sobald Sie die Kündigung bei der CSS eingereicht haben, ist die CSS verpflichtet, Ihre Versicherungsbestätigung der neuen Kasse zu übermitteln. Das ist eine gesetzliche Pflicht der CSS. Sie brauchen nichts weiter zu tun, ausser sicherzustellen, dass Ihre Kündigung fristgerecht bei uns eintrifft. Möchten Sie noch wissen, wie Sie eine CSS-Agentur in Ihrer Nähe finden, um den Brief persönlich abzugeben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.36,
+   "t": "2026-12-04T22:40:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber ähm, die neue Kasse bestätigt doch der alten, dass ich dort aufgenommen bin?",
+   "stt": "aber ähm die neue kasse bestätigt doch der alten dass ich dort auf genommen bin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:40:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist richtig. Die neue Kasse bestätigt der CSS, dass Sie dort aufgenommen wurden. Das übernimmt die neue Versicherung für Sie. Ihre Aufgabe ist es, die Kündigung bei der CSS fristgerecht einzureichen. Alles Weitere regelt die CSS mit der neuen Kasse. Wichtig: Achten Sie darauf, dass Ihre Kündigung vor dem gewünschten Austrittstermin bei uns eintrifft, damit keine Versicherungslücke entsteht. Möchten Sie noch wissen, wie Sie den Kundendienst der CSS erreichen, falls Sie den Brief persönlich abgeben möchten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.32,
+   "t": "2026-12-04T22:40:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich nehme eine Kopie mit. Soll ich die Zusatzversicherung ausdrücklich ausschliessen?",
+   "stt": "hm ich nehme eine kopie mit soll ich die zusatz versicherung ausdrücklich aus schließen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:40:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Grundversicherung reichen Sie die Kündigung ein. Für Zusatzversicherungen müssen Sie diese meist gesondert kündigen, wenn Sie sie nicht behalten möchten. Prüfen Sie Ihre Police: Oft sind Zusatzversicherungen separat geregelt und enden nicht automatisch mit der Grundversicherung. Wenn Sie eine Zusatzversicherung kündigen wollen, formulieren Sie das im Kündigungsschreiben ausdrücklich, zum Beispiel: «Ich kündige hiermit auch alle Zusatzversicherungen». Andernfalls bleiben diese bestehen. Möchten Sie wissen, wie Sie Ihre Police einsehen können, um die Details zu prüfen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.72,
+   "t": "2026-12-04T22:40:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich will die Zusatzversicherung behalten, deshalb schreibe ich nur Grundversicherung, ja?",
+   "stt": "ähm ich will die zusatz versicherung behalten deshalb schreibe ich nur grund versicherung ja",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:40:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Schreiben Sie dann ausdrücklich nur zur Kündigung der Grundversicherung. Zum Beispiel so: «Hiermit kündige ich meine Grundversicherung bei der CSS per [Datum], alle Zusatzversicherungen bleiben unverändert.» So ist klar, dass Sie nur die Grundversicherung wechseln oder aufgeben wollen. Achten Sie darauf, dass der Brief fristgerecht bei der CSS eintrifft (bei einem Sonntag ist es der darauffolgende Montag). Möchten Sie noch wissen, wie Sie eine CSS-Agentur in Ihrer Nähe finden, um den Brief persönlich abzugeben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.52,
+   "t": "2026-12-04T22:40:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, die Einschreibungsquittung behalte ich dann als Beleg?",
+   "stt": "und äh die einschreibungs quittung behalte ich dann als belag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:40:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, behalten Sie die Einschreibungsquittung unbedingt als Nachweis. Sie dokumentiert, dass Sie den Brief fristgerecht abgeschickt haben und wann er bei der Post aufgegeben wurde. Falls es später zu Unklarheiten kommt, können Sie damit belegen, dass Sie die Kündigung rechtzeitig eingereicht haben. Speichern Sie die Quittung gut auf, bis Sie die Bestätigung der CSS erhalten haben, dass Ihre Kündigung angenommen wurde. Haben Sie noch weitere Fragen zum Versicherungswechsel oder zur Abwicklung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.26,
+   "t": "2026-12-04T22:41:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber ähm, die Quittung beweist doch nur den Versand, nicht den Eingang?",
+   "stt": "aber ähm die quittung beweist doch nur den versand nicht den eingang",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:41:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht. Die Einschreibungsquittung beweist nur, dass Sie den Brief abgeschickt haben. Sie belegt nicht, dass er tatsächlich bei der CSS eingegangen ist. Für die Einhaltung der Kündigungsfrist ist der Eingang bei der CSS entscheidend. Wenn Sie auf Nummer sicher gehen möchten, empfehle ich Ihnen, den Brief per Einschreiben zu senden und zusätzlich eine Kopie des Schreibens per E-Mail an den Kundendienst der CSS zu schicken (oder den Brief persönlich in einer Agentur abzugeben). So haben Sie mehrere Nachweise. Möchten Sie wissen, wie Sie eine CSS-Agentur in Ihrer Nähe finden?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.8,
+   "t": "2026-12-04T22:41:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, ich frage bei der Agentur nach dem Empfang und gehe früh vorbei. Danke.",
+   "stt": "gut ähm ich frage bei der agentur nach dem empfang und gehe früh vorbei danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:41:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine sehr gute Idee. Wenn Sie den Brief persönlich in einer CSS-Agentur abgeben und sich den Empfang bestätigen lassen, haben Sie den sichersten Nachweis. Gehen Sie am besten früh vorbei, dann haben Sie genug Zeit und vermeiden Stress. So ist garantiert, dass die Kündigungsfrist eingehalten wird. Haben Sie noch eine Frage, zum Beispiel zur Adresse einer Agentur in Ihrer Nähe oder zum Inhalt des Kündigungsschreibens?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.63,
+   "t": "2026-12-04T22:41:28+00:00"
+  }
+ ]
+}

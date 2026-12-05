@@ -1,0 +1,234 @@
+{
+ "conv_id": "P055-c26",
+ "persona_id": "P055",
+ "scenario": "Verirrter Anruf zu verlorener Theatergarderobe, danach Kosten eines Hörtests",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:34:22+00:00",
+ "ended": "2026-12-04T22:35:53+00:00",
+ "labels": {
+  "szenario": "Noah landet auf der Suche nach der Theatergarderobe bei CSS und fragt nach Hörtest und HMO.",
+  "edge_cases": [
+   "off_topic",
+   "stt_zahlenfehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "HMO-Frage mehrfach übergangen, Franchise falsch interpretiert und zunächst grob falsch gerechnet; nach Korrektur verbessert."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:34:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh hallo, ist da die Theatergarderobe? Mein Mantel ist weg.",
+   "stt": "äh hallo ist da die theater garderobe mein mandel ist weg",
+   "pause_before_s": 0.0,
+   "noise": "Musik hinter der Bühne",
+   "t": "2026-12-04T22:34:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Entschuldigung, aber ich bin Cassie, die Sprachassistentin der CSS Krankenversicherung. Ich helfe zu Themen wie Franchise, Prämien, Selbstbehalt, Spitalbeitrag und offizielle Informationen. Ich habe keinen Zugriff auf Theatergarderoben und kann keine verlorenen Gegenstände finden. Was kann ich Ihnen zu Ihrer Krankenversicherung sagen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.43,
+   "t": "2026-12-04T22:34:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach Mist, äh, falsche Nummer. [Pause 2 s] Aber ich wollte eh was fragen.",
+   "stt": "ach ist äh falsche nummer aber ich wollte er was fragen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:34:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Ich bin Cassie, die Sprachassistentin der CSS Krankenversicherung. Ich helfe zu Themen rund um die Grundversicherung: Franchise, Prämien, Selbstbehalt, Spitalbeitrag und wo Sie offizielle Informationen finden. Was möchten Sie zu Ihrer Krankenversicherung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.12,
+   "t": "2026-12-04T22:34:34+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm nach dem Konzert piepst es. Zahlt die Grundversicherung einen Hörtest beim Arzt?",
+   "stt": "ähm nach dem konzern piepst es zahlt die grund versicherung einen hör fest beim arzt",
+   "pause_before_s": 0.0,
+   "noise": "Bass und Stimmen",
+   "t": "2026-12-04T22:34:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Grundversicherung übernimmt die Kosten für Leistungen der Ärztin oder des Arztes nach KVG. Ob ein fester Betrag pro Konsultation gezahlt wird, hängt nicht vom Konzern oder einem Piepton ab. Die Kostenbeteiligung richtet sich nach Franchise und Selbstbehalt. Erst wenn diese erreicht sind, übernimmt die Versicherung die vollen Kosten der gedeckten Leistungen. Für Details zu Ihrer Situation empfehle ich die persönliche Beratung der CSS oder das Portal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.24,
+   "t": "2026-12-04T22:34:42+00:00",
+   "heard_text": "Die Grundversicherung übernimmt die Kosten für Leistungen der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, Hörtest! Nicht Hörfest. Äh, ich bin im HMO, muss ich zuerst dorthin?",
+   "stt": "nein hör fest nicht hör best äh ich bin im ha mo muss ich zuerst dorthin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:34:46+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Für einen Arztbesuch im Spital oder einer Klinik gilt: Die Grundversicherung übernimmt die medizinisch notwendigen Kosten, abzüglich Franchise und 10 Prozent Selbstbehalt (bis maximal CHF 700 pro Jahr für Erwachsene). Zusätzlich zahlst du einen Spitalbeitrag von CHF 15 pro Tag, sofern du stationär behandelt wirst. Kinder und junge Erwachsene bis 25 Jahre zahlen keinen Spitalbeitrag. Möchten Sie wissen, wie die Kostenbeteiligung konkret berechnet wird?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.78,
+   "t": "2026-12-04T22:34:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh nein, kein Spital. HMO Praxis, muss ich die zuerst anrufen?",
+   "stt": "äh nein kein spital ha mo praxis muss ich sie zuerst aufrufen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:34:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Arztpraxis gilt: Du trägst zuerst deine Franchise pro Kalenderjahr (bei Erwachsenen CHF 300, bei Kindern CHF 0 bis CHF 600 je nach Wahl). Sobald die Franchise erreicht ist, zahlst du 10 Prozent Selbstbehalt auf die darüber liegenden Kosten, maximal CHF 700 pro Jahr. Der Spitalbeitrag CHF 15 pro Tag fällt bei einer Praxis nicht an. Möchten Sie wissen, wie man die Kostenbeteiligung bei einer konkreten Rechnung berechnet?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.17,
+   "t": "2026-12-04T22:34:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sie hören mir ja gar nicht zu. [Pause 2 s] Meine Franchise ist zweitausendfünfhundert.",
+   "stt": "sie hören mir ja gar nicht zu meine fran schiese ist 2000 500",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich höre Ihnen zu und verstehe Sie. Sie haben eine Franchise von CHF 2000. Das bedeutet, dass Sie die ersten CHF 2000 Ihrer medizinischen Kosten pro Kalenderjahr selbst bezahlen. Erst wenn diese Summe erreicht ist, beteiligt sich die Krankenversicherung an den weiteren Kosten mit dem Selbstbehalt von 10 Prozent (maximal CHF 700 pro Jahr). Der Spitalbeitrag CHF 15 pro Tag fällt hier nicht an. Möchten Sie wissen, wie sich das auf eine konkrete Rechnung auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.91,
+   "t": "2026-12-04T22:35:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Zweitausendfünfhundert! Ähm, noch nichts bezahlt dieses Jahr, Test kostet zweihundert.",
+   "stt": "2000 500 äh noch nichts bezahlt dieses jahr test kostet zwei hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben eine Franchise von CHF 2000 pro Jahr und haben noch nichts bezahlt. Eine Rechnung über CHF 200 wird zuerst an Ihre Franchise angerechnet. Da CHF 200 unter CHF 2000 liegen, müssen Sie den ganzen Betrag selbst bezahlen. Es entsteht kein Selbstbehalt. Möchten Sie wissen, wie sich das ändert, wenn die Franchise bereits erreicht ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.0,
+   "t": "2026-12-04T22:35:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also zweihundert ganz selber. Und äh, wenn ich später noch dreihundert bezahle?",
+   "stt": "also zwei hundert ganz selber und äh wenn ich später noch drei hundert bezahle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie später im selben Jahr weitere CHF 300 an medizinischen Kosten haben, wird zuerst Ihre Franchise von CHF 2000 erreicht. Die restlichen CHF 100 (aus den CHF 300) werden dann nach dem Selbstbehalt von 10 Prozent berechnet. Sie zahlen also CHF 10 Selbstbehalt, den Rest übernimmt die Versicherung. Zusammen tragen Sie also CHF 200 (Franchise) + CHF 10 (Selbstbehalt) = CHF 210 für diese CHF 300 Rechnung. Möchten Sie wissen, wie hoch der Selbstbehalt maximal pro Jahr ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.22,
+   "t": "2026-12-04T22:35:21+00:00",
+   "heard_text": "Wenn Sie später im selben Jahr weitere CHF 300",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hä? Zweihundert plus dreihundert ist fünfhundert, nicht zweitausend! [Pause 2 s]",
+   "stt": "hä zwei hundert plus drei hundert ist 500 nicht 2000",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:25+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig, CHF 200 plus CHF 300 ergibt CHF 500. Ihre Franchise von CHF 2000 ist damit noch lange nicht erreicht. Sie tragen diese CHF 500 selbst. Erst wenn Ihre Kosten im Jahr die Franchise von CHF 2000 übersteigen, beteiligt sich die CSS an den weiteren Kosten mit dem Selbstbehalt von 10 Prozent (maximal CHF 700 pro Jahr). Möchten Sie wissen, wie sich die Kostenbeteiligung ändert, sobald die Franchise erreicht ist?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.87,
+   "t": "2026-12-04T22:35:28+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm, und zählt der Hörtest überhaupt wenn es ein Geschäft statt Arzt ist?",
+   "stt": "okay ähm und zählt der hör fest überhaupt wenn es ein geschäft statt arzt ist",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der Selbstbehalt von 10 Prozent und die Franchise gelten nur für Leistungen der obligatorischen Krankenversicherung. Dazu gehören Arztbesuche, Spitalaufenthalte, Medikamente und bestimmte Therapien. Für Leistungen, die nicht von der Grundversicherung gedeckt sind – zum Beispiel ein privater Hörtest, Schönheitsbehandlungen oder Wellness – gibt es keine Kostenbeteiligung. Diese musst du in der Regel selbst bezahlen. Möchten Sie mehr über die Leistungen der Grundversicherung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.14,
+   "t": "2026-12-04T22:35:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aha, äh, also frage ich vorher bei der HMO Praxis und beim Geschäft nach?",
+   "stt": "aha äh also frage ich vorher bei der ha mo praxis und beim gesicht nach",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein sehr guter und wichtiger Schritt. Fragen Sie bei der Praxis oder beim Leistungserbringer genau nach, welche Kosten von der Grundversicherung übernommen werden und welche Sie selbst tragen müssen. So kommen Sie nicht überraschend vor Rechnungen zu stehen. Ich kann Ihnen nicht sagen, ob ein bestimmter Hörtest oder eine Schönheitsbehandlung versichert ist – das hängt vom konkreten Angebot ab. Möchten Sie wissen, wo Sie offizielle Informationen zu den Leistungen der Grundversicherung finden?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.72,
+   "t": "2026-12-04T22:35:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein danke, ich suche jetzt meinen Mantel. Tschüss.",
+   "stt": "nein danke ich suche jetzt meinen mandel tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:35:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss und viel Erfolg beim Suchen. Falls Sie später noch Fragen zur Krankenversicherung haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.71,
+   "t": "2026-12-04T22:35:47+00:00"
+  }
+ ]
+}

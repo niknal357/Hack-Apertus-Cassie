@@ -1,0 +1,135 @@
+{
+ "conv_id": "P223-c02",
+ "persona_id": "P223",
+ "scenario": "Prämien und Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:13:53+00:00",
+ "ended": "2026-12-04T20:15:19+00:00",
+ "labels": {
+  "szenario": "Arta vergleicht Franchise und Prämien anhand von 600 Franken Kosten.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Cassie behauptete zunächst fälschlich, bei 500 Franchise übernehme die Versicherung nichts, und stellte eine unzutreffende allgemeine Sparbedingung auf."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:13:53+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Mutter sagt, ich spare immer mit hoher Franchise. Stimmt das wirklich?",
+   "stt": "äh meine mutter sagt ich spare immer mit hoher frankreich stimmt das wirklich",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T20:13:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine höhere Franchise senkt Ihre Prämie, bedeutet aber: Sie zahlen mehr selbst, wenn Sie krank werden. Ob das für Sie «sparen» heisst, hängt von Ihrer Gesundheit ab. Wenn Sie selten zum Arzt gehen und keine hohen Rechnungen erwarten, kann es finanziell sinnvoll sein. Wenn Sie jedoch häufig medizinische Leistungen benötigen, zahlen Sie auf Dauer oft mehr. Vergleichen Sie die Prämienunterschiede und Ihre erwarteten Kosten mit priminfo.admin.ch oder lassen Sie sich von der CSS persönlich beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.25,
+   "t": "2026-12-04T20:13:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und wenn ich sechshundert im Jahr zahle beim Arzt, was bedeutet das für die Ersparnis?",
+   "stt": "äh und wenn ich sechs hundert im jahr zahle beim arzt was bedeutet das für die ersparnis",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie CHF 600 pro Jahr an Arztkosten haben, sparen Sie bei einer höheren Franchise nur dann Geld, wenn die Franchise niedriger ist als CHF 600. Beispiel: Bei CHF 300 Franchise zahlen Sie CHF 300 selbst, die Versicherung übernimmt den Rest. Bei CHF 500 Franchise zahlen Sie CHF 500 selbst, die Versicherung übernimmt nichts. In diesem Beispiel wären CHF 600 Kosten teurer mit der höheren Franchise. Prüfen Sie Ihre tatsächlichen Kosten und vergleichen Sie die Prämien auf priminfo.admin.ch.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.61,
+   "t": "2026-12-04T20:14:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, Sie haben gesagt Prämie ist tiefer. Die müssen wir doch auch rechnen?",
+   "stt": "aber äh sie haben gesagt premiere ist tiefer die müssen wir doch auch rechnen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine tiefere Prämie ist ein Vorteil, aber Sie müssen die Kostenbeteiligung (Franchise plus 10 Prozent Selbstbehalt) selbst tragen. Wenn Sie beispielsweise CHF 600 pro Jahr an Arztkosten haben, ist eine höhere Franchise nur dann günstiger, wenn die Franchise niedriger ist als CHF 600. Bei CHF 500 Franchise zahlen Sie CHF 500 selbst, bei CHF 300 Franchise nur CHF 300. Die Differenz der Prämien muss also höher sein als die Differenz Ihrer Kostenbeteiligung, damit Sie wirklich sparen.\n\nVergleichen Sie die konkreten Zahlen für Ihr Modell und Ihren Wohnort auf priminfo.admin.ch. Eine persönliche Beratung bei der CSS hilft Ihnen, die richtige Entscheidung für Ihre Situation zu treffen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.6,
+   "t": "2026-12-04T20:14:31+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das ist verwirrend. Äh, wenn Franchise fünfhundert und Rechnung sechshundert, wer zahlt die letzten hundert?",
+   "stt": "das ist verwirrend äh wenn frankreich 500 und rechnung 600 wer zahlt die letzten hundert",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Franchise von CHF 500 zahlen Sie die ersten CHF 500 Ihrer Arztkosten selbst. Von den verbleibenden CHF 100 zahlen Sie 10 Prozent als Selbstbehalt, also CHF 10. Die restlichen CHF 90 übernimmt Ihre Krankenversicherung. Sie tragen also CHF 510 selbst, die Versicherung CHF 90.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.77,
+   "t": "2026-12-04T20:14:43+00:00",
+   "heard_text": "Bei einer Franchise von CHF 500 zahlen Sie die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ah, zehn dazu. [Pause 3 s] Vorher sagten Sie die Kasse übernimmt nichts bei fünfhundert?",
+   "stt": "ah zehn dazu vorher sagten sie die kasse übernimmt nichts bei 500",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:14:52+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Bei CHF 500 Franchise übernehmen Sie die ersten CHF 500 selbst. Vom Restbetrag von CHF 100 zahlen Sie zusätzlich den Selbstbehalt von 10 Prozent – also CHF 10. Die restlichen CHF 90 übernimmt die Krankenkasse. Insgesamt zahlen Sie also CHF 510 von der Rechnung von CHF 600 selbst.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.99,
+   "t": "2026-12-04T20:14:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ich schreibe das auf. Äh, die Prämien suche ich dann selber. Danke.",
+   "stt": "gut ich schreibe das auf äh die premier suche ich dann selber danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:15:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne. Vergleichen Sie die Prämien und Franchisestufen auf priminfo.admin.ch. Wenn Sie spezifische Fragen zu Ihrer aktuellen Situation haben oder unsicher sind, was für Sie am besten passt, können Sie sich jederzeit an die persönliche Beratung der CSS wenden. Haben Sie sonst noch etwas?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.9,
+   "t": "2026-12-04T20:15:05+00:00"
+  }
+ ]
+}

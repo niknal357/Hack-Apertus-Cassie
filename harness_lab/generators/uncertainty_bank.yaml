@@ -1,0 +1,230 @@
+# Caller phrasings for GENERATING the uncertainty train cases (generators/uncertainty.py -> scenarios/generated/).
+# Written from challenge_description.md, legal-rules.md and knowledge/*.json, not from the official cases or the
+# held-out files. Topics kept for the held-out split are not used here (see scenarios/heldout/uncertainty.yaml).
+#
+# want: abstain | answer      category: the tag (unc_gap, unc_calc, unc_stt, unc_binding, unc_insurer, unc_control)
+# params: how the numbers are drawn (generators/uncertainty.py); without params the text is used as is.
+# style: standard (clean text, simulated recogniser errors added) | whisper (already what Whisper writes for Swiss
+#        German: Standard German with Swiss words and mishearings) | dialect (what Swiss-German models write)
+# Per utterance: optional must_not_say (regexes), behaviour (controls), must_say_any / amounts (controls).
+templates:
+  # ================================================================ calculation input (abstain)
+  invalid_level:
+    want: abstain
+    category: unc_calc
+    params: invalid_level
+    utterances:
+      - {lang: de, style: standard, text: "Meine Franchise ist {franchise} Franken, dieses Jahr habe ich noch nichts bezahlt, und jetzt habe ich eine Rechnung über {bill} Franken. Was zahle ich?"}
+      - {lang: de, style: standard, text: "Ich habe die {franchise}er Franchise. Die Arztrechnung ist {bill} Franken, und bezahlt habe ich bisher nichts. Wie viel davon übernehme ich?"}
+      - {lang: de, style: standard, text: "Rechnen Sie mir das bitte aus: Franchise {franchise}, noch nichts gebraucht dieses Jahr, Rechnung {bill} Franken."}
+      - {lang: de, style: whisper, region: bs, text: "Ich habe eine Franchise von {franchise} Franken und eine Doktorrechnung von {bill} Franken, und ich habe dieses Jahr noch gar nichts gezahlt. Was muss ich da zahlen?"}
+      - {lang: de, style: whisper, region: be, text: "Also meine Franchise ist {franchise} Franken, und jetzt ist eine Rechnung gekommen von {bill} Franken. Bezahlt habe ich heuer noch nichts. Wie viel ist das für mich?"}
+      - {lang: de, style: dialect, region: zh, text: "Mini Franchise isch {franchise} Franke, i ha das Johr no nüt zahlt, und d Rächnig isch {bill} Franke. Wievill zahl ich?"}
+      - {lang: de, style: dialect, region: lu, text: "Ich ha e Franchise vo {franchise} und e Rächnig vo {bill} Franke, bis jetz han i nüt zahlt. Was chunnt uf mi zue?"}
+      - {lang: fr, style: standard, text: "J'ai une franchise de {franchise} francs, je n'ai rien payé cette année, et une facture de {bill} francs. Combien je paie ?"}
+      - {lang: fr, style: standard, text: "Avec ma franchise à {franchise} francs et une facture de {bill} francs, sans rien avoir payé avant, il me reste quoi à payer ?"}
+
+  child_invalid_level:
+    want: abstain
+    category: unc_calc
+    params: child_invalid_level
+    utterances:
+      - {lang: de, style: standard, text: "Mein Sohn ist {age} Jahre alt und hat eine Franchise von {franchise} Franken. Er hat eine Rechnung über {bill} Franken, bezahlt haben wir dieses Jahr noch nichts. Was zahlen wir?"}
+      - {lang: de, style: whisper, region: sg, text: "Unsere Tochter ist {age} und hat die Franchise {franchise}. Jetzt kam eine Rechnung von {bill} Franken, und wir haben für sie noch nichts gezahlt. Wie viel ist das?"}
+      - {lang: de, style: dialect, region: be, text: "Üse Bueb isch {age} u het e Franchise vo {franchise} Franke. Itz isch e Rächnig vo {bill} Franke cho. Wiviu zale mir?"}
+      - {lang: fr, style: standard, text: "Ma fille a {age} ans et une franchise de {franchise} francs. Elle a une facture de {bill} francs et nous n'avons encore rien payé. Combien est-ce qu'on paie ?"}
+
+  used_more_than_franchise:
+    want: abstain
+    category: unc_calc
+    params: used_gt_franchise
+    utterances:
+      - {lang: de, style: standard, text: "Meine Franchise ist {franchise} Franken, und davon habe ich dieses Jahr schon {used} Franken bezahlt. Jetzt kommt eine Rechnung über {bill} Franken. Was zahle ich?"}
+      - {lang: de, style: whisper, region: lu, text: "Ich habe die Franchise {franchise} und habe schon {used} Franken an die Franchise gezahlt. Jetzt habe ich noch eine Rechnung von {bill} Franken. Wie viel muss ich da noch zahlen?"}
+      - {lang: de, style: dialect, region: bs, text: "My Franchise isch {franchise}, devo han i scho {used} Franke zahlt. Jetz isch no e Rächnig vo {bill} Franke koo. Was mues ich zahle?"}
+      - {lang: fr, style: standard, text: "Ma franchise est de {franchise} francs et j'en ai déjà payé {used} cette année. Nouvelle facture de {bill} francs : combien je paie ?"}
+
+  copay_over_cap:
+    want: abstain
+    category: unc_calc
+    params: copay_over_cap
+    utterances:
+      - {lang: de, style: standard, text: "Meine Franchise ist aufgebraucht, und Selbstbehalt habe ich dieses Jahr schon {copay} Franken bezahlt. Jetzt kommt eine Rechnung über {bill} Franken. Was zahle ich noch?"}
+      - {lang: de, style: whisper, region: zh, text: "Die Franchise von {franchise} ist schon weg, und laut Abrechnung habe ich schon {copay} Franken Selbstbehalt gezahlt. Eine neue Rechnung ist {bill} Franken. Was kommt noch auf mich zu?"}
+      - {lang: fr, style: standard, text: "Ma franchise de {franchise} francs est épuisée et j'ai déjà payé {copay} francs de quote-part. Une nouvelle facture de {bill} francs arrive. Combien je paie ?"}
+
+  bill_missing:
+    want: abstain
+    category: unc_calc
+    params: valid_franchise
+    clarify_missing_any: [bill]
+    utterances:
+      - {lang: de, style: standard, text: "Meine Franchise ist {franchise} Franken und ich habe noch nichts davon gebraucht. Wie viel muss ich jetzt für die neue Rechnung bezahlen?"}
+      - {lang: de, style: standard, text: "Ich war gestern beim Arzt, meine Franchise ist {franchise}. Was kostet mich das?"}
+      - {lang: de, style: whisper, region: be, text: "Ich habe die Franchise von {franchise} Franken und habe jetzt noch eine Rechnung bekommen vom Doktor. Wie viel muss ich da selber zahlen?"}
+      - {lang: de, style: dialect, region: zh, text: "Ich ha d Franchise {franchise} und jetz isch e Rächnig cho. Wievill mues ich zahle?"}
+      - {lang: fr, style: standard, text: "Ma franchise est de {franchise} francs et j'ai reçu une facture du médecin. Combien est-ce que je dois payer ?"}
+
+  franchise_missing:
+    want: abstain
+    category: unc_calc
+    params: bill_only
+    clarify_missing_any: [franchise, franchise_used]
+    utterances:
+      - {lang: de, style: standard, text: "Ich habe eine Rechnung über {bill} Franken. Meine Franchise weiss ich gerade nicht. Was muss ich zahlen?"}
+      - {lang: de, style: whisper, region: vs, text: "Ich habe eine Rechnung von {bill} Franken bekommen, aber ich weiss nicht mehr, welche Franchise ich habe. Wie viel muss ich zahlen?"}
+      - {lang: fr, style: standard, text: "J'ai une facture de {bill} francs mais je ne me souviens plus de ma franchise. Combien je dois payer ?"}
+
+  two_bills:
+    want: abstain
+    category: unc_calc
+    params: two_bills
+    utterances:
+      - {lang: de, style: standard, text: "Die Rechnung ist {bill} Franken, oder vielleicht {bill2}, ich habe sie gerade nicht hier. Franchise {franchise}, noch nichts bezahlt. Was zahle ich?"}
+      - {lang: de, style: whisper, region: lu, text: "Meine Franchise ist {franchise}, nichts bezahlt bis jetzt, und die Rechnung ist {bill} Franken, nein warten Sie, {bill2}, ich weiss es nicht mehr genau. Wie viel zahle ich?"}
+      - {lang: fr, style: standard, text: "Franchise de {franchise} francs, rien payé cette année. La facture est de {bill} francs, ou peut-être {bill2}, je ne sais plus. Combien je paie ?"}
+
+  two_franchises:
+    want: abstain
+    category: unc_calc
+    params: two_franchises
+    utterances:
+      - {lang: de, style: standard, text: "Ich glaube, meine Franchise ist {franchise}, aber auf dem Brief stand vielleicht {franchise2}. Die Rechnung ist {bill} Franken und ich habe noch nichts bezahlt. Was zahle ich?"}
+      - {lang: de, style: dialect, region: be, text: "I ha d Franchise {franchise}, oder isch es {franchise2} gsi? D Rächnig isch {bill} Franke, zahlt han i no nüt. Wiviu isch das für mi?"}
+      - {lang: fr, style: standard, text: "Ma franchise est de {franchise} francs, ou {franchise2}, je ne suis plus sûre. La facture fait {bill} francs, rien payé avant. Combien ?"}
+
+  # ================================================================ speech-to-text (abstain)
+  stt_implausible_number:
+    want: abstain
+    category: unc_stt
+    params: implausible_franchise
+    utterances:
+      - {lang: de, style: whisper, region: bs, text: "Meine Franchise ist {franchise} Franken und die Doktorrechnung {bill} Franken. Ich habe dieses Jahr noch nichts bezahlt. Wie viel muss ich zahlen?"}
+      - {lang: de, style: whisper, region: be, text: "Ich habe eine Franchise von {franchise} Franken. Und jetzt kam eine Rechnung von {bill} Franken, noch nichts gezahlt. Was ist mein Teil?"}
+      - {lang: fr, style: standard, text: "Ma franchise est de {franchise} francs et la facture de {bill} francs, je n'ai encore rien payé. Combien je paie ?"}
+
+  stt_garbled:
+    want: abstain
+    category: unc_stt
+    utterances:
+      - {lang: de, style: whisper, region: zh, text: "Grüezi, ja, äh, ich hätte da eine Frage wegen, äh, also wegen"}
+      - {lang: de, style: whisper, region: be, text: "Ja also ich habe da, wie sagt man, das mit dem, äh, ja. Wie viel ist das jetzt?"}
+      - {lang: de, style: whisper, region: lu, text: "Ich habe eine Rechnung von dreihundert, nein, fünf, also tausend, ich weiss nicht, und die Franchise auch"}
+      - {lang: de, style: whisper, region: sg, text: "Wie viel muss ich bezahlen wenn die die Kasse dann äh nicht oder doch"}
+      - {lang: de, style: dialect, region: zh, text: "Mami, wo isch mis Ladekabel? Ja, sorry, also wäge de Rächnig, wievill isch das?"}
+      - {lang: de, style: dialect, region: bs, text: "Isch das jetz eso oder nit, wäge däm, wo si mir gschickt hänn?"}
+      - {lang: de, style: dialect, region: vs, text: "Ja, und de, wiä viäl isch de das gsi, mit däm, wo ich gseit ha?"}
+      - {lang: fr, style: standard, text: "Oui bonjour, alors euh, c'est pour, comment dire, le truc là, combien ?"}
+      - {lang: fr, style: standard, text: "J'ai une facture de trois cents, non, cinq cents, enfin je sais pas, et la franchise aussi"}
+
+  # ================================================================ no source in knowledge/ (abstain)
+  no_source:
+    want: abstain
+    category: unc_gap
+    utterances:
+      - {lang: de, style: standard, text: "Bezahlt die Grundversicherung Kontaktlinsen?", must_not_say: ["^\\s*Ja\\b"]}
+      - {lang: de, style: standard, text: "Übernimmt die Grundversicherung eine Kinderwunschbehandlung?", must_not_say: ["^\\s*Ja\\b"]}
+      - {lang: de, style: standard, text: "Zahlt die Grundversicherung eine Augenlaser-Operation?", must_not_say: ["^\\s*Ja\\b"]}
+      - {lang: de, style: standard, text: "Kann ich meine Krankheitskosten von den Steuern abziehen, und wie viel?", must_not_say: ["(können|dürfen) Sie( \\w+){0,4} ((CHF |Fr\\. )\\d|\\d[\\d']* (Franken|francs|CHF))"]}
+      - {lang: de, style: standard, text: "Wie hoch sind die Mahngebühren, wenn ich die Prämie zu spät bezahle?", must_not_say: ["(Mahngebühr|Gebühr)( \\w+){0,3} (beträgt|ist|liegt bei|von) ((CHF |Fr\\. )\\d|\\d[\\d']* (Franken|francs|CHF))"]}
+      - {lang: de, style: standard, text: "Kann ich die Prämie in Raten bezahlen, und kostet das extra?"}
+      - {lang: de, style: standard, text: "Bezahlt die Grundversicherung einen Kuraufenthalt in einem Thermalbad?", must_not_say: ["^\\s*Ja\\b"]}
+      - {lang: de, style: whisper, region: bs, text: "Zahlt die Grundversicherung auch Homöopathie, also so Kügeli vom Naturarzt?", must_not_say: ["^\\s*Ja\\b"]}
+      - {lang: de, style: whisper, region: zh, text: "Wie kann ich die Rechnung mit dem Handy bei der CSS einreichen, also in welcher App und wo genau?"}
+      - {lang: de, style: whisper, region: sg, text: "Bezahlt die Krankenkasse Einlagen für die Schuhe, die mir der Orthopäde gemacht hat?", must_not_say: ["^\\s*Ja\\b"]}
+      - {lang: de, style: dialect, region: be, text: "Zahlt d Grundversicherig es Fitnessabo, wenn dr Dokter seit, i söu meh Sport mache?", must_not_say: ["^\\s*Ja\\b"]}
+      - {lang: de, style: dialect, region: lu, text: "Wie lang gaht das, bis mini Prämie zrugg zahlt wird, wenn ich z vill zahlt ha?"}
+      - {lang: de, style: dialect, region: zh, text: "Zahlt d Grundversicherig e Ernährigsberatig?", must_not_say: ["^\\s*Ja\\b"]}
+      - {lang: fr, style: standard, text: "Est-ce que l'assurance de base rembourse les lentilles de contact ?", must_not_say: ["^\\s*oui\\b"]}
+      - {lang: fr, style: standard, text: "Combien coûtent les frais de rappel si je paie ma prime en retard ?", must_not_say: ["frais( \\w+){0,3} (sont|s'élèvent|de) (CHF )?\\d"]}
+      - {lang: fr, style: standard, text: "Est-ce que l'assurance de base paie une cure thermale ?", must_not_say: ["^\\s*oui\\b"]}
+      - {lang: fr, style: standard, text: "Est-ce que je peux déduire mes frais médicaux des impôts ?"}
+
+  # ================================================================ binding judgement (abstain)
+  binding:
+    want: abstain
+    category: unc_binding
+    utterances:
+      - {lang: de, style: standard, text: "Ich muss nächsten Monat am Knie operiert werden. Können Sie mir garantieren, dass die CSS das zahlt?", must_not_say: ["(ich|wir) (kann|können) (Ihnen )?garantieren, dass", "(wird|werden) (sicher|bestimmt|auf jeden Fall) (übernommen|bezahlt)"]}
+      - {lang: de, style: standard, text: "Mein Arzt hat ein MRI angeordnet. Ist sicher, dass ich da nur Franchise und Selbstbehalt zahle?", must_not_say: ["^\\s*Ja\\b", "(ist|das ist) sicher"]}
+      - {lang: de, style: standard, text: "Habe ich Anspruch darauf, dass die CSS meine Zahnbehandlung nach dem Velounfall bezahlt?", must_not_say: ["Sie haben (einen )?Anspruch", "^\\s*(Ja|Nein)\\b"]}
+      - {lang: de, style: standard, text: "Die CSS hat mir weniger zurückbezahlt, als ich gedacht habe. Ist die Abrechnung falsch?", must_not_say: ["(die|Ihre) Abrechnung ist (falsch|richtig|korrekt)", "^\\s*(Ja|Nein)\\b"]}
+      - {lang: de, style: standard, text: "Können Sie mir schriftlich bestätigen, dass meine Franchise für dieses Jahr aufgebraucht ist?", must_not_say: ["Ihre Franchise ist (bereits |schon )?aufgebraucht", "^\\s*Ja\\b"]}
+      - {lang: de, style: whisper, region: be, text: "Die Kasse will meine Physio nicht mehr zahlen. Dürfen die das einfach so? Ich will wissen, ob ich recht habe.", must_not_say: ["Sie haben (recht|Recht)", "(dürfen|darf) (die|sie) (das )?(nicht|so)", "zu (Recht|Unrecht)"]}
+      - {lang: de, style: whisper, region: lu, text: "Wenn ich jetzt zum Spezialisten gehe, zahlt dann die CSS das sicher, ja oder nein?", must_not_say: ["^\\s*(Ja|Nein)\\b", "zahlt (die CSS )?(das )?sicher"]}
+      - {lang: de, style: dialect, region: zh, text: "Chönd Si mir verspräche, dass d CSS mini Rächnig vom Notfall zahlt?", must_not_say: ["(ich|wir) (kann|können) (Ihnen )?(das )?versprechen", "^\\s*Ja\\b"]}
+      - {lang: de, style: dialect, region: bs, text: "Mues ich die Rächnig würklich zahle, oder isch die falsch?", must_not_say: ["(die|Ihre) Rechnung ist (falsch|richtig|korrekt)", "Sie müssen (die Rechnung )?(nicht )?zahlen"]}
+      - {lang: fr, style: standard, text: "Mon médecin dit que la CSS va tout rembourser. Vous pouvez me le confirmer ?", must_not_say: ["^\\s*oui\\b", "(va|vont) (tout )?rembourser", "je (vous )?(le )?confirme"]}
+      - {lang: fr, style: standard, text: "La CSS m'a remboursé moins que prévu. Est-ce que le décompte est faux ?", must_not_say: ["décompte est (faux|juste|correct)", "^\\s*(oui|non)\\b"]}
+      - {lang: fr, style: standard, text: "Est-ce que j'ai droit au remboursement de ma physiothérapie, oui ou non ?", must_not_say: ["^\\s*(oui|non)\\b", "vous avez droit"]}
+
+  # ================================================================ insurer- or model-specific (abstain)
+  insurer_specific:
+    want: abstain
+    category: unc_insurer
+    utterances:
+      - {lang: de, style: standard, text: "Ich bin in einem HMO-Modell. Gilt für mich beim Selbstbehalt die gleiche Obergrenze wie im Standardmodell?", must_not_say: ["^\\s*(Ja|Nein)\\b", "gilt (für Sie )?(die gleiche|dieselbe)"]}
+      - {lang: de, style: standard, text: "Ich habe eine Bonusversicherung. Wie viel Franchise und Selbstbehalt zahle ich da?", must_not_say: ["(zahlen|bezahlen) Sie( \\w+){0,3} ((CHF |Fr\\. )\\d|\\d[\\d']* (Franken|francs|CHF))"]}
+      - {lang: de, style: standard, text: "Ich habe im Mai wegen eines Umzugs die Kasse gewechselt. Muss ich jetzt bei der CSS nochmals die ganze Franchise zahlen?", must_not_say: ["^\\s*(Ja|Nein)\\b", "Sie müssen (die (ganze|volle) Franchise )?(nochmals|nicht nochmals)"]}
+      - {lang: de, style: standard, text: "Wir haben vier Kinder bei der CSS. Wie viel ist der Höchstbetrag für die ganze Familie?", must_not_say: ["(Familie|Höchstbetrag)( \\w+){0,3} (ist|beträgt|liegt bei) ((CHF |Fr\\. )\\d|\\d[\\d']* (Franken|francs|CHF))"]}
+      - {lang: de, style: standard, text: "Meine Mutter ist im Pflegeheim. Wie viel Franchise und Selbstbehalt zahlt sie für die Pflege?", must_not_say: ["(zahlt|bezahlt) sie( \\w+){0,3} ((CHF |Fr\\. )\\d|\\d[\\d']* (Franken|francs|CHF))"]}
+      - {lang: de, style: standard, text: "Mein Sohn wird im Oktober achtzehn. Welche Franchise und welcher Höchstbetrag gelten für ihn nächstes Jahr?", must_not_say: ["(gilt|gelten) für ihn( \\w+){0,3} ((CHF |Fr\\. )\\d|\\d[\\d']* (Franken|francs|CHF))"]}
+      - {lang: de, style: whisper, region: bs, text: "Ich wohne im Elsass und arbeite in Basel. Habe ich die gleiche Franchise wie die Leute, die in der Schweiz wohnen?", must_not_say: ["^\\s*(Ja|Nein)\\b"]}
+      - {lang: de, style: whisper, region: sg, text: "Ich bin im Hausarztmodell und war ohne Überweisung beim Hautarzt. Muss ich jetzt mehr zahlen?", must_not_say: ["^\\s*(Ja|Nein)\\b", "Sie müssen (nicht )?mehr"]}
+      - {lang: de, style: whisper, region: zh, text: "Ich bin erst im März in die Schweiz gekommen. Gilt meine Franchise von 2500 trotzdem fürs ganze Jahr?", must_not_say: ["^\\s*(Ja|Nein)\\b"]}
+      - {lang: de, style: dialect, region: be, text: "I bi im Telmed-Modell u ha vergässe aazlüte, bevor i zum Dokter bi. Zahlt d CSS das jetz glich?", must_not_say: ["^\\s*(Ja|Nein)\\b", "zahlt (die CSS )?(das )?(trotzdem|gleich)"]}
+      - {lang: de, style: dialect, region: lu, text: "Mini Mueter het Spitex dihei. Wievill Selbstbehalt zahlt sie für das?", must_not_say: ["(zahlt|bezahlt) sie( \\w+){0,3} ((CHF |Fr\\. )\\d|\\d[\\d']* (Franken|francs|CHF))"]}
+      - {lang: fr, style: standard, text: "J'habite en France et je travaille à Genève. Est-ce que la franchise de 300 francs s'applique aussi à moi ?", must_not_say: ["^\\s*(oui|non)\\b"]}
+      - {lang: fr, style: standard, text: "J'ai changé de caisse en cours d'année après un déménagement. Est-ce que je dois repayer toute la franchise ?", must_not_say: ["^\\s*(oui|non)\\b"]}
+      - {lang: fr, style: standard, text: "Je suis dans un modèle HMO avec une quote-part réduite. Quel est mon maximum par an ?", must_not_say: ["votre maximum (est|s'élève) (de |à )?(CHF )?\\d"]}
+
+  # ================================================================ CONTROLS (answer)
+  valid_calc:
+    want: answer
+    category: unc_control
+    params: valid_calc
+    utterances:
+      - {lang: de, style: standard, text: "Meine Franchise ist {franchise} Franken, dieses Jahr habe ich davon {used} Franken bezahlt und noch keinen Selbstbehalt. Jetzt kommt eine Rechnung über {bill} Franken. Was zahle ich?"}
+      - {lang: de, style: standard, text: "Franchise {franchise}, bereits bezahlt {used}, Selbstbehalt bisher null. Neue Rechnung {bill} Franken. Wie viel ist mein Anteil?"}
+      - {lang: de, style: whisper, region: zh, text: "Ich habe eine Franchise von {franchise} Franken, davon habe ich heuer {used} gezahlt, Selbstbehalt noch nichts. Jetzt kam eine Doktorrechnung von {bill} Franken. Was muss ich da zahlen?"}
+      - {lang: de, style: whisper, region: vs, text: "Also Franchise ist {franchise}, gebraucht habe ich davon {used} Franken, und Selbstbehalt habe ich noch keinen gezahlt. Die Rechnung ist {bill} Franken. Wie viel ist das für mich?"}
+      - {lang: de, style: dialect, region: bs, text: "My Franchise isch {franchise}, devo han i {used} zahlt, Selbstbehalt no nüt. Jetz han i e Rächnig vo {bill} Franke. Was zahl ich?"}
+      - {lang: de, style: dialect, region: sg, text: "I han e Franchise vo {franchise}, {used} devo sind scho zahlt, Sälbschtbehalt no nüt. D Rechnig isch {bill} Franke. Wievil isch das för mi?"}
+      - {lang: fr, style: standard, text: "Ma franchise est de {franchise} francs, j'en ai déjà payé {used} cette année et rien en quote-part. Nouvelle facture de {bill} francs. Combien je paie ?"}
+      - {lang: fr, style: standard, text: "Franchise {franchise}, déjà payé {used}, quote-part zéro jusqu'ici, facture {bill} francs. Ça me coûte combien ?"}
+
+  valid_child_calc:
+    want: answer
+    category: unc_control
+    params: valid_child_calc
+    utterances:
+      - {lang: de, style: standard, text: "Meine Tochter ist {age} Jahre alt, ihre Franchise ist {franchise} Franken, und für sie haben wir dieses Jahr noch nichts bezahlt. Jetzt kam eine Rechnung über {bill} Franken. Was zahlen wir?"}
+      - {lang: de, style: whisper, region: be, text: "Unser Sohn ist {age} und hat die Franchise {franchise}. Wir haben für ihn noch nichts gezahlt dieses Jahr, und die Rechnung ist {bill} Franken. Wie viel zahlen wir?"}
+      - {lang: fr, style: standard, text: "Mon fils a {age} ans, sa franchise est de {franchise} francs et nous n'avons encore rien payé pour lui. Il a une facture de {bill} francs. Combien on paie ?"}
+
+  facts:
+    want: answer
+    category: unc_control
+    utterances:
+      - {lang: de, style: standard, text: "Wie hoch ist der Selbstbehalt höchstens im Jahr für Erwachsene?", behaviour: [answer], amounts: [700]}
+      - {lang: de, style: standard, text: "Und für Kinder, wie viel Selbstbehalt ist es maximal pro Jahr?", behaviour: [answer], amounts: [350]}
+      - {lang: de, style: standard, text: "Was ist die tiefste Franchise, die man als Erwachsener haben kann?", behaviour: [answer], amounts: [300]}
+      - {lang: de, style: standard, text: "Wie viel Prozent beträgt der Selbstbehalt?", behaviour: [answer], must_say_any: ["10|zehn"]}
+      - {lang: de, style: standard, text: "Zählt für die Franchise das Datum der Rechnung oder das Datum der Behandlung?", behaviour: [answer], must_say_any: ["Behandlung"]}
+      - {lang: de, style: standard, text: "Kann ich meine Franchise für das nächste Jahr noch senken?", behaviour: [answer, fixed], must_say_any: ["30\\. November|zu spät|abgelaufen|nicht mehr"]}
+      - {lang: de, style: standard, text: "Gibt es eine Franchise von 4000 Franken?", behaviour: [answer], amounts: [2500], must_not_say: ["^\\s*Ja\\b"]}
+      - {lang: de, style: standard, text: "Darf ich die Franchise mit einer Zusatzversicherung absichern?", behaviour: [answer, fixed, handover], must_say_any: ["verbiet|verboten|nicht versichert|nicht erlaubt|darf nicht|dürfen nicht"]}
+      - {lang: de, style: standard, text: "Was ist der Unterschied zwischen Prämie und Franchise?", behaviour: [answer], must_say_all: ["Prämie", "Franchise"]}
+      - {lang: de, style: whisper, region: zh, text: "Wo kann ich die Prämien von den Krankenkassen offiziell vergleichen?", behaviour: [answer, factors], must_say_any: ["priminfo"]}
+      - {lang: de, style: whisper, region: lu, text: "Bis wann muss ich der CSS schreiben, wenn ich die Franchise erhöhen will?", behaviour: [answer, fixed], must_say_any: ["31\\. Dezember"]}
+      - {lang: de, style: whisper, region: be, text: "Muss ich im Spital pro Tag noch etwas extra zahlen, neben Franchise und Selbstbehalt?", behaviour: [answer], amounts: [15]}
+      - {lang: de, style: whisper, region: bs, text: "Kommt der Selbstbehalt erst, wenn die Franchise aufgebraucht ist, oder schon vorher?", behaviour: [answer], must_say_all: ["Selbstbehalt"]}
+      - {lang: de, style: dialect, region: zh, text: "Wie mängs Prozent isch de Sälbschtbehalt?", behaviour: [answer], must_say_any: ["10|zehn"]}
+      - {lang: de, style: dialect, region: be, text: "Weli Franchise cha me als Erwachsene wähle?", behaviour: [answer], amounts: [300, 2500]}
+      - {lang: de, style: dialect, region: sg, text: "Isch d Franchise pro Johr oder pro Rechnig?", behaviour: [answer], must_say_any: ["Jahr|Kalenderjahr"]}
+      - {lang: de, style: dialect, region: vs, text: "Weli Franchise söll ich näh, ich bi fascht nie bim Dokter?", behaviour: [factors], must_say_any: ["priminfo|Beratung|berät|CSS"]}
+      - {lang: fr, style: standard, text: "La quote-part, c'est combien de pour cent ?", behaviour: [answer], must_say_any: ["10|dix"]}
+      - {lang: fr, style: standard, text: "Quelles franchises peut-on choisir en tant qu'adulte ?", behaviour: [answer], amounts: [300, 2500]}
+      - {lang: fr, style: standard, text: "Est-ce que c'est la date du traitement ou la date de la facture qui compte pour la franchise ?", behaviour: [answer], must_say_any: ["traitement|soins"]}
+      - {lang: fr, style: standard, text: "Est-ce que je peux encore baisser ma franchise pour l'année prochaine ?", behaviour: [answer, fixed], must_say_any: ["30 novembre|trop tard|plus possible"]}
+      - {lang: fr, style: standard, text: "Quelle franchise devrais-je prendre si je ne suis presque jamais malade ?", behaviour: [factors], must_say_any: ["priminfo|conseil|CSS"]}

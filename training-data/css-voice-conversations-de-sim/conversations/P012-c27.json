@@ -1,0 +1,83 @@
+{
+ "conv_id": "P012-c27",
+ "persona_id": "P012",
+ "scenario": "Englische Nachfrage zum Versicherungsnachweis für Kinderkrippe",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:02:58+00:00",
+ "ended": "2026-12-04T22:03:24+00:00",
+ "labels": {
+  "szenario": "Adrian bittet auf Englisch und Deutsch um einen Versicherungsnachweis für die Kita.",
+  "edge_cases": [
+   "sprachwechsel",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verwechselt den Nachweis mit Prämienverbilligung und verweist danach an die Kita statt an die Versicherung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:02:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh [Pause 3 s], die Krippe will proof of insurance. Wo kriege ich das?",
+   "stt": "äh die krippe will pruf of inschurens wo kriege ich das",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft",
+   "t": "2026-12-04T22:02:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Prämienverbilligungen (Krankenversicherung) sind die Kantone zuständig. Sie prüfen Ihren Anspruch auf eine Prämienverbilligung. \n\nWo Sie das prüfen können:\n- Auf der Website Ihres Kantons (Suche: \"Prämienverbilligung [Ihr Kanton]\").\n- Über das offizielle Portal \"priminfo.admin.ch\", dort finden Sie auch einen Link zu den kantonalen Anlaufstellen.\n- Bei Ihrer Wohngemeinde oder der kantonalen Sozialversicherungsanstalt.\n\nIch habe keinen Zugriff auf persönliche Daten. Für eine verbindliche Prüfung wenden Sie sich bitte direkt an Ihren Kanton oder Ihre Gemeinde.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.11,
+   "t": "2026-12-04T22:03:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, Versicherungsbestätigung, kein Rabatt. Für die Kita.",
+   "stt": "nein äh versicherungsbestätigung kein rabatt für die kita",
+   "pause_before_s": 0.0,
+   "noise": "Kind ruft",
+   "t": "2026-12-04T22:03:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Versicherungsbestätigung für die Kita ist kein Rabatt auf die Krankenkassenprämie. Die Prämienhöhe hängt von Ihrer Franchise, Ihrem Selbstbehalt und Ihrem Wohnort ab.\n\nWenn Sie eine Bestätigung für die Kita benötigen, wenden Sie sich direkt an die Kita-Leitung oder die Gemeinde. Für Fragen zu Ihrer Krankenkassenprämie, Franchise oder Selbstbehalt helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.58,
+   "t": "2026-12-04T22:03:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Die Kita fragt mich nach eurer Bestätigung, äh, ich rufe die CSS an. Tschüss.",
+   "stt": "die kita fragt mich nach eurer bestätigung äh ich rufe die css an tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:03:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da und höre zu. Die CSS kann keine Bestätigungen für Kitas ausstellen. Für solche Anfragen wenden Sie sich bitte direkt an die Kita-Leitung oder die Gemeinde.\n\nFalls Sie Fragen zu Ihrer Versicherung haben – zum Beispiel zu Franchise, Selbstbehalt, Prämien oder Abrechnungen – helfe ich gerne weiter. Was möchten Sie wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.83,
+   "t": "2026-12-04T22:03:24+00:00"
+  }
+ ]
+}

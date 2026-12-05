@@ -1,0 +1,217 @@
+{
+ "conv_id": "P054-c26",
+ "persona_id": "P054",
+ "scenario": "Samira ist einsam nach Frühschicht, scherzt über Cassies Stimme und fragt nach Kontakt zur Kundenberatung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:33:15+00:00",
+ "ended": "2026-12-04T22:34:22+00:00",
+ "labels": {
+  "szenario": "Samira sucht nach der Frühschicht Gesellschaft und fragt später nach Hilfe mit einer Abrechnung.",
+  "edge_cases": [
+   "absurd",
+   "stille",
+   "unterbrechung",
+   "stt_zahlenfehler"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Freundlich, aber stellt 300 als einzige Erwachsenenfranchise dar und nennt ein stark vereinfachtes Beispiel ohne Hinweis auf den bisherigen Jahresstand."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:33:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich komme gerade von der Frühschicht. Kannst du einfach ein bisschen mit mir reden?",
+   "stt": "äh ich komme gerade von der früh schicht kannst du einfach bisschen mit mir reden",
+   "pause_before_s": 0.0,
+   "noise": "Busmotor und Durchsage",
+   "t": "2026-12-04T22:33:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne rede ich ein bisschen mit Ihnen. Was beschäftigt Sie gerade? Die Arbeit, das Wochenende oder haben Sie Fragen zu Ihrer Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.68,
+   "t": "2026-12-04T22:33:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, die WG ist leer und ich bin müde. Du klingst wie ein sprechender Backofen.",
+   "stt": "also die wg ist leer und ich bin müde du klingst wie ein sprechender bahnhof",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "(lacht) Ah, ich bin ein bisschen wie ein sprechender Bahnhof – immer da, immer bereit für den nächsten Zug, egal ob es um Versicherungen oder ein kurzes Schwätzchen geht. Was braucht Ihr heute, um den Tag ein bisschen heller zu machen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.21,
+   "t": "2026-12-04T22:33:24+00:00",
+   "heard_text": "(lacht) Ah, ich bin ein bisschen wie ein sprechender Bahnhof – immer da,",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Backofen, nicht Bahnhof! [lacht] Ähm, ich will einfach jemanden hören.",
+   "stt": "backofen nicht bahnhof äh ich will einfach jemanden hören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:28+00:00",
+   "interrupted_cassie_after_words": 13
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin gerne hier, um Ihnen zuzuhören. Es ist ruhig um Sie herum, und ich bin für Sie da. Was möchten Sie teilen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.75,
+   "t": "2026-12-04T22:33:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:32+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie sind noch da. Möchten Sie etwas erzählen oder lieber noch ein wenig schweigen? Ich warte geduldig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.53,
+   "t": "2026-12-04T22:33:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Entschuldigung, mein Bus ist gerade angekommen. Ich sitze jetzt drin.",
+   "stt": "äh entschuldigung mein boss ist gerade angekommen ich sitze jetzt drin",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, ich verstehe. Wenn Sie möchten, bin ich hier, sobald Sie wieder Zeit haben. Alles Gute für den Rest des Tages.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.68,
+   "t": "2026-12-04T22:33:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe eigentlich auch einen Brief von der Kasse, aber verstehe ihn nicht.",
+   "stt": "äh ich habe eigentlich auch einen brief von der kasse aber verstehe ihn nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem, ich helfe gerne beim Verstehen. Schreiben Sie mir doch ein paar Stichworte aus dem Brief oder sagen Sie mir, um welche Leistung es geht (zum Beispiel Arztrechnung, Prämienrechnung, Franchise, Spitalaufenthalt). Dann erkläre ich es Ihnen einfach und verweise auf die offiziellen Quellen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.47,
+   "t": "2026-12-04T22:33:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, da steht Leistungsabrechnung, aber die habe ich zu Hause liegen lassen.",
+   "stt": "äh da steht leistungs ab rechnung aber die habe ich zu hause liegen lassen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Kein Problem. Ohne die genaue Rechnung kann ich keine Berechnung machen, aber ich kann Ihnen erklären, wie die Kostenbeteiligung funktioniert, damit Sie wissen, worauf Sie zu Hause achten müssen.\n\nZuerst bezahlen Sie die Franchise pro Jahr selbst (bei Erwachsenen CHF 300, bei Kindern CHF 0). Erst wenn diese erreicht ist, zahlt die Versicherung mit. Vom Rest übernehmen Sie 10 Prozent Selbstbehalt – maximal CHF 700 pro Jahr für Erwachsene. Spitalaufenthalte haben zusätzlich einen täglichen Beitrag von CHF 15.\n\nWenn Sie möchten, können Sie mir den ungefähren Betrag der Rechnung nennen. Dann zeige ich Ihnen anhand eines Beispiels, wie sich Franchise, Selbstbehalt und Spitalbeitrag zusammensetzen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.5,
+   "t": "2026-12-04T22:33:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, aber ich habe fünfzehnhundert gewählt, nicht dreihundert.",
+   "stt": "äh aber ich habe fünf hundert gewählt nicht drei hundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Franchise von CHF 500 pro Jahr bedeutet, dass Sie zuerst CHF 500 Ihrer Gesundheitskosten selbst bezahlen, bevor die Versicherung einspringt. Sobald diese CHF 500 erreicht sind, übernehmen Sie zusätzlich 10 Prozent Selbstbehalt auf den darüber liegenden Kosten – maximal CHF 700 pro Jahr.\n\nZum Beispiel: Bei einer Rechnung von CHF 1'200 zahlen Sie CHF 500 Franchise plus CHF 70 (10 Prozent von CHF 700 Rest) Selbstbehalt – also CHF 570 insgesamt. Die Versicherung übernimmt CHF 630.\n\nHaben Sie noch Fragen dazu oder möchten Sie wissen, wie sich das auf Ihre Prämie auswirkt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.8,
+   "t": "2026-12-04T22:33:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, fünfzehn hundert. Ähm, ich lese später nach.",
+   "stt": "nein fünfzehn hundert äh ich lese später nach",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:34:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstanden. Wenn Sie später den Brief noch einmal lesen und eine konkrete Frage haben – zum Beispiel, wie sich CHF 1'500 Franchise auf Ihre Prämie auswirkt oder wie eine bestimmte Rechnung berechnet wird – helfe ich Ihnen gerne weiter.\n\nIch bin noch hier.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.32,
+   "t": "2026-12-04T22:34:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, kann ich auch mit einem Menschen sprechen, wenn ich es nicht verstehe?",
+   "stt": "äh kann ich auch mit einem menschen sprechen wenn ich es nicht verstehe",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:34:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, absolut. Ich bin eine KI und kann allgemeine Fragen beantworten, aber für eine persönliche Situation oder eine spezifische Abrechnung ist ein Mensch oft besser geeignet.\n\nWenn Sie eine Leistungsabrechnung haben und nicht verstehen, was genau verrechnet wurde, können Sie sich direkt an den Kundendienst der CSS wenden.\n\nSie erreichen die CSS unter der Telefonnummer 058 860 00 00 (Mo–Fr, 08:00–18:00 Uhr). Alternativ nutzen Sie das Kundenportal myCSS auf der Website css.ch oder besuchen eine CSS-Agentur in Ihrer Nähe.\n\nIch bin hier, solange Sie möchten, aber für verbindliche Auskünfte zu Ihrem Vertrag empfehle ich den direkten Kontakt. Haben Sie noch etwas anderes auf dem Herzen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.75,
+   "t": "2026-12-04T22:34:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich schaue nach der Nummer zu Hause. Merci, tschüss.",
+   "stt": "gut äh ich schaue nach der nummer zu hause merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:34:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag und auf Wiedersehen! Wenn Sie Fragen haben, sind wir für Sie da. Rufen Sie gerne an oder nutzen Sie myCSS. Alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.73,
+   "t": "2026-12-04T22:34:16+00:00"
+  }
+ ]
+}

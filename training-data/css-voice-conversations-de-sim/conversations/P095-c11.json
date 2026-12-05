@@ -1,0 +1,170 @@
+{
+ "conv_id": "P095-c11",
+ "persona_id": "P095",
+ "scenario": "Frage zu Impfkosten und Kostenbeteiligung in lauter WG-Küche",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:23:58+00:00",
+ "ended": "2026-12-04T19:25:36+00:00",
+ "labels": {
+  "szenario": "Samira fragt in der lauten WG nach der Deckung einer Reiseimpfung und deren Kostenbeteiligung.",
+  "edge_cases": [
+   "stille",
+   "unterbrechung",
+   "pause",
+   "stt_wortfehler",
+   "nebengeraeusche"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet pauschal und wiederholt, Reiseimpfungen seien von der Grundversicherung gedeckt; Ausnahmen bei der Kostenbeteiligung werden ebenfalls verneint. Beantwortet Frage zur Zusatzversicherung zunächst mit Grundversicherungsregeln."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:23:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zählt eine Impfung eigentlich auch zur Franchise? [Pause 3 s] Meine Mitbewohnerin meint nein.",
+   "stt": "ähm zählt eine impfung eigentlich auch zur frankreich meine mitbewohnerin meint nein",
+   "pause_before_s": 5.0,
+   "noise": "Geschirr klappert, Wasser läuft in WG-Küche",
+   "t": "2026-12-04T19:24:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Eine Impfung zählt grundsätzlich zur Grundversicherung und damit zur Franchise. Das Bundesamt für Gesundheit (BAG) weist darauf hin, dass medizinische Leistungen von Ärztinnen, Apotheken und Spitälern in der Regel unter die Franchise fallen. Ob eine Impfung genau darunter fällt, hängt von der Art der Leistung und dem Leistungserbringer ab, aber für die meisten Impfungen gilt: Sie werden über die Franchise abgerechnet, solange du diese noch nicht erreicht hast.\n\nDeine Mitbewohnerin hat möglicherweise andere Kosten im Kopf (zum Beispiel Selbstbehalt bei Medikamenten oder Spitalbeiträge), aber für die Franchise ist eine Impfung meist relevant. Für eine verbindliche Auskunft zu deiner konkreten Situation und deiner Police wende dich bitte an deine CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.07,
+   "t": "2026-12-04T19:24:12+00:00",
+   "heard_text": "Eine Impfung zählt grundsätzlich zur Grundversicherung und damit zur Franchise. Das Bundesamt für Gesundheit (BAG) weist darauf hin, dass medizinische Leistungen von",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, es geht um eine Reiseimpfung. Ist die denn überhaupt gedeckt?",
+   "stt": "ähm es geht um eine reise übung ist die überhaupt entdeckt",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:16+00:00",
+   "interrupted_cassie_after_words": 22
+  },
+  {
+   "role": "cassie",
+   "text": "Reiseimpfungen zählen ebenfalls zur Grundversicherung. Sie werden wie andere medizinische Leistungen behandelt: Zuerst wird die Franchise abgezogen, dann kommen 10 Prozent Selbstbehalt bis zum Jahresmaximum dazu. Der Rest wird von der Versicherung übernommen. Die Höhe Ihrer Franchise bestimmt, wie viel Sie selbst bezahlen. Für Details zu Ihrer Police wenden Sie sich bitte an die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.47,
+   "t": "2026-12-04T19:24:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wirklich alle Reiseimpfungen? Ich habe online etwas anderes gelesen.",
+   "stt": "ähm wirklich alle reise übungen ich habe online was anderes gelesen",
+   "pause_before_s": 4.0,
+   "noise": "Wasserhahn rauscht",
+   "t": "2026-12-04T19:24:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist richtig: Alle Leistungen der obligatorischen Grundversicherung, also auch Reiseimpfungen, fallen unter die Franchise und den Selbstbehalt. Es gibt keine Ausnahme für Reiseimpfungen. Falls Sie online etwas anderes gelesen haben, könnte es sich um ein anderes Land oder um Zusatzversicherungen handeln. Für Ihre konkrete Situation gilt: Prüfen Sie Ihre Franchise und den bereits verbrauchten Betrag im laufenden Jahr auf myCSS oder bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.84,
+   "t": "2026-12-04T19:24:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 8.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.47,
+   "t": "2026-12-04T19:24:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, ich weiss nicht mal, ob meine Zusatzversicherung dafür etwas zahlt.",
+   "stt": "ja äh ich weiss nicht ob meine zusatz versicherung dafür was sagt",
+   "pause_before_s": 5.0,
+   "noise": null,
+   "t": "2026-12-04T19:24:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Zusatzversicherungen sind freiwillig und separat von der obligatorischen Grundversicherung. Leistungen aus einer Zusatzversicherung (z. B. Reiseversicherung, Unfallversicherung, Spitalzusatz) werden nicht über die Franchise und den Selbstbehalt der Grundversicherung abgerechnet. Ob Ihre Zusatzversicherung die Kosten einer Reiseimpfung übernimmt, hängt von den konkreten Vertragsbedingungen ab. Diese finden Sie in Ihrer Police oder auf der Website Ihres Zusatzversicherers. Für Auskünfte zu Ihrer Zusatzversicherung wenden Sie sich bitte direkt an Ihren Versicherer.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.75,
+   "t": "2026-12-04T19:25:00+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, muss ich denen sagen, welche Impfung genau, oder genügt die Rechnung?",
+   "stt": "äh muss ich denen sagen welche übung genau oder genügt die rechnung",
+   "pause_before_s": 4.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Abrechnung mit der obligatorischen Grundversicherung reicht die Rechnung des Leistungserbringers (Arztpraxis, Impfzentrum). Sie müssen nicht im Voraus angeben, um welche Impfung es sich handelt. Die Franchise und der Selbstbehalt werden anhand des Rechnungsbetrags berechnet. Die CSS prüft die medizinische Notwendigkeit und die Deckung nach Erhalt der Rechnung. Wenn Sie unsicher sind, ob eine bestimmte Impfung gedeckt ist, fragen Sie vorab bei Ihrer CSS oder im myCSS-Portal nach.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.41,
+   "t": "2026-12-04T19:25:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich wollte vor dem Termin wissen, was ich bezahlen muss. Ich frage direkt nach.",
+   "stt": "ähm ich wollte vor termin wissen was ich bezahlen muss ich frage direkt nach",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist der sichere Weg. Fragen Sie vor dem Termin direkt bei Ihrer CSS oder in Ihrem myCSS-Portal nach, welche Kostenbeteiligung (Franchise und Selbstbehalt) auf die geplante Impfung anfallen. Ich habe keinen Zugriff auf Ihre persönlichen Vertragsdetails und kann keine konkrete Zahl nennen. Die CSS kann Ihnen genau sagen, wie viel Sie selbst bezahlen müssen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.81,
+   "t": "2026-12-04T19:25:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay ähm danke, tschüss.",
+   "stt": "okay äh danke tschüss",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T19:25:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen! Wenn Sie später noch Fragen zur Franchise, zum Selbstbehalt oder zu Ihrer Versicherung haben, sind wir für Sie da. Einen schönen Tag noch!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.68,
+   "t": "2026-12-04T19:25:29+00:00"
+  }
+ ]
+}

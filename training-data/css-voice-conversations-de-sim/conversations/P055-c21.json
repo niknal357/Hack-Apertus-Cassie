@@ -1,0 +1,88 @@
+{
+ "conv_id": "P055-c21",
+ "persona_id": "P055",
+ "scenario": "Noah verwechselt CSS mit der Autoversicherung und fragt nach einem Parkschaden",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:25:30+00:00",
+ "ended": "2026-12-04T22:25:56+00:00",
+ "labels": {
+  "szenario": "Noah verwechselt die Krankenversicherung mit der Autoversicherung nach einem Parkschaden.",
+  "edge_cases": [
+   "off_topic",
+   "absurd",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Ordnet den Schaden korrekt ein, beantwortet aber die Frage nach der gewählten Nummer nicht und nennt Teilkasko pauschal."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:25:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh hallo, mein Auto hat einen Kratzer beim Parkieren. Zahlt ihr das?",
+   "stt": "äh hallo mein auto hat einen kratzer beim parkieren zahlt ihr das",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:25:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die CSS ist eine Krankenversicherung und übernimmt keine Kosten für Autoschäden. Das gehört zur Motorfahrzeug-Haftpflicht- oder Teilkaskoversicherung. Für Fragen dazu wenden Sie sich bitte an Ihre Autoversicherung oder eine entsprechende Fachstelle. Haben Sie sonst noch Fragen zur Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.41,
+   "t": "2026-12-04T22:25:37+00:00",
+   "heard_text": "Grüezi. Die CSS ist eine Krankenversicherung und übernimmt keine Kosten",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ach so, äh [Pause 2 s] mein Auto ist wohl nicht grundversichert. [lacht] Welche Nummer habe ich gewählt?",
+   "stt": "ach so äh mein auto ist wohl nicht grundversichert welche nummer habe ich gewählt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:25:41+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich habe keinen Zugriff auf persönliche Versicherungsdaten oder Policen. Für Ihre Autoversicherung wenden Sie sich bitte direkt an Ihre Autoversicherungsgesellschaft oder schauen in Ihre Vertragspapiere.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.2,
+   "t": "2026-12-04T22:25:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, falsche Baustelle. Merci, tschüss!",
+   "stt": "okay falsche baustelle merci tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:25:50+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss. Falls Sie doch Fragen zur Krankenversicherung haben, helfe ich gerne weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.42,
+   "t": "2026-12-04T22:25:50+00:00"
+  }
+ ]
+}

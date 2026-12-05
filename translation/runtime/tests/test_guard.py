@@ -221,10 +221,58 @@ def test_prepared_sentences_pass_negation_guard():
             n += 1
             if not negations_match(e["de"], e["dialect"]):
                 bad.append((p.stem, e["id"], e["de"], e["dialect"]))
-    assert n >= 143 * 8 and not bad, bad
+    assert n >= 163 * 8 and not bad, bad
 
 
 def test_merged_clauses_cannot_move_negation():
     source = "Sie zahlen die Franchise, aber nicht den Selbstbehalt."
     result = guarded_translate(lambda _: "Si zahle kei Franchise und de Sälbschtbehalt scho", source)
     assert result.fallback and result.reason == "negation" and result.text == source
+
+
+def test_lost_not_or_less_falls_back():
+    r = guarded_translate(lambda s: "Das zahlt d CSS.", "Das zahlt die CSS nicht.")
+    assert not r.ok and r.text == "Das zahlt die CSS nicht."
+    r = guarded_translate(lambda s: "Si zahle meh Prämie.", "Sie zahlen weniger Prämie.")
+    assert not r.ok
+    r = guarded_translate(lambda s: "Das zahlt d CSS nöd.", "Das zahlt die CSS.")
+    assert not r.ok
+
+
+def test_kept_not_passes():
+    from dialect_voice.guard import facts_match
+    assert facts_match("Ich habe keinen Zugriff auf Ihre Abrechnungen.", "I han kei Zuegriff uf Ihri Abrächnige.")
+    assert facts_match("Das zahlt die CSS nicht.", "Das zahlt d CSS nöd.")
+    assert facts_match("Ich nehme auch an, dass sie zahlt.", "I nime-n-o aa, dass si zahlt.")
+    assert facts_match("D CSS zahlt das nöd.", "Die CSS zahlt das nicht.")  # the eval's dialect -> Standard German rows
+    assert not facts_match("Sie zahlen Selbstbehalt.", "Si zahled ke Selbstbehalt.")
+    assert not facts_match("Das zahlt die CSS nicht.", "Das zahlt d CSS nöd, nie.")
+    assert not facts_match("Sie zahlen weniger, wenn Ihr Kind minderjährig ist.", "Si zahled meh, wenn Ihres Chind minderjährig isch.")
+    assert not facts_match("Die CSS nimmt das.", "D CSS nimmt das nöd.")
+    assert not facts_match("Sie zahlen weder Franchise noch Selbstbehalt.", "Si zahled Franchise und Selbstbehalt.")
+    assert facts_match("Sie zahlen weder Franchise noch Selbstbehalt.", "Si zahled weder Franchise no Selbstbehalt.")
+    assert not facts_match("Sie zahlen 300 Franken.", "Si zahled weniger als 300 Franke.")
+    assert not facts_match("Ich nehme das nicht.", "I nime das.")
+    assert not facts_match("Das zahlt die CSS.", "Das zahlt d CSS nimme.")
+    assert not facts_match("Das zahlt die CSS wieder.", "Das zahlt d CSS nimme.")
+    assert facts_match("Die CSS zahlt das nicht mehr.", "D CSS zahlt das nimme.")
+    assert not facts_match("Sie zahlen weniger Prämie und weniger Selbstbehalt.", "Si zahled weniger Prämie und meh Selbstbehalt.")
+
+
+def test_weder_after_a_comparative_is_than_not_a_negation():
+    """ "meh weder 300 Franke" is "mehr als 300 Franken": the dialect "weder" (also "wie", "als") after a
+    comparative is no "not" when the source compares too. A "weniger" turned into "meh" is still refused."""
+    from dialect_voice.guard import facts_match
+    src = "Sie zahlen mehr als 300 Franken."
+    for out in ("Si zahle meh weder 300 Franke.", "Si zahle meh wie 300 Franke.", "Si zahle meh als 300 Franke.",
+                "Si zahle mee weder 300 Franke."):
+        assert facts_match(src, out), out
+        assert guarded_translate(lambda s, out=out: out, src).ok, out
+    assert facts_match("Die Rechnung ist höher als 300 Franken.", "D Rächnig isch höcher weder 300 Franke.")
+    assert facts_match("Sie zahlen weniger als 300 Franken.", "Si zahle weniger weder 300 Franke.")
+    assert not facts_match("Sie zahlen weniger als 300 Franken.", "Si zahle meh weder 300 Franke.")  # reversed
+    assert not guarded_translate(lambda s: "Si zahle meh weder 300 Franke.", "Sie zahlen weniger als 300 Franken.").ok
+    assert not facts_match("Sie zahlen nicht mehr als 300 Franken.", "Si zahle meh weder 300 Franke.")  # "nicht" lost
+    assert not facts_match(src, "Si zahle nid meh weder 300 Franke.")  # "nid" added
+    assert not facts_match("Sie zahlen 300 Franken.", "Si zahle weder 300 Franke.")  # no comparison: still a "not"
+    assert not facts_match("Sie zahlen mehr.", "Si zahle meh, weder d Franchise no de Sälbschtbehalt.")

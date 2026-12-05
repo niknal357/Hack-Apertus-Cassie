@@ -1,0 +1,212 @@
+{
+ "conv_id": "P048-c24",
+ "persona_id": "P048",
+ "scenario": "Farid fragt im Hotel nach häuslicher Pflege für seine Mutter",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:32:35+00:00",
+ "ended": "2026-12-04T22:33:51+00:00",
+ "labels": {
+  "szenario": "Farid fragt bei Hotelgeräuschen nach Spitexkosten für seine Mutter.",
+  "edge_cases": [
+   "stt_fehler",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Sie behauptet falsch, die Spitex-Patientenbeteiligung sei unabhängig vom Kanton und beliebig durch Organisationen festgelegt; nennt zunächst einen Spitalbeitrag zu Hause und korrigiert ihn erst auf Nachfrage."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:32:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Mutter braucht Spitex zuhause, zahlt Grundversicherung diese Pflege?",
+   "stt": "ähm meine mutter braucht spitze ex zu hause zahlt rund versicherung diese pflege",
+   "pause_before_s": 0.0,
+   "noise": "Lüftung und Hotelgäste",
+   "t": "2026-12-04T22:32:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie von der CSS. Ich kann keine verbindliche Auskunft zu einem konkreten Fall geben, da ich keine persönlichen Daten oder Verträge einsehen kann. Die Grundversicherung übernimmt keine Kosten für Pflege zu Hause durch Angehörige. Für solche Situationen gibt es die Spitex oder private Pflegefachpersonen. Fragen Sie die CSS-Kundenberatung oder schauen Sie auf myCSS nach den Leistungen der Langzeitpflegeversicherung (Spitex).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.22,
+   "t": "2026-12-04T22:32:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, ich meine Spitex, nicht Familie. Wie ist die Kostenbeteiligung?",
+   "stt": "ja äh ich meine spitze ex nicht familie wie ist die kosten beteiligung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:32:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. \"Spitze ex\" ist kein medizinischer Begriff. Vermutlich meinen Sie eine medizinische Leistung, zum Beispiel eine Operation, ein Gerät oder eine spezielle Behandlung? Die Kostenbeteiligung hängt von Ihrer gewählten Franchise und Ihrem Selbstbehalt ab. Zuerst bezahlen Sie die Franchise selbst, dann 10 Prozent von den restlichen Kosten bis maximal CHF 700 pro Jahr. Ohne den Rechnungsbetrag und Ihre Franchise kann ich keine Berechnung machen. Was genau wurde denn behandelt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.62,
+   "t": "2026-12-04T22:32:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, Spitex, häusliche Krankenpflege, äh meine Mutter ist siebenundsiebzig.",
+   "stt": "nein spitex häusliche kranken pflege äh meine mutter ist sieben und siebzig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:32:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung der Krankenkasse übernimmt einen Beitrag an Leistungen der Spitex, wenn eine ärztliche Anordnung vorliegt und die Pflege medizinisch notwendig ist. Die Kostenbeteiligung gilt jedoch weiterhin: Sie zahlen zuerst Ihre Franchise und anschliessend 10 Prozent des Restbetrags bis maximal CHF 700 pro Jahr. Zudem fällt ein Spitalbeitrag von CHF 15 pro Tag an, sofern Sie zu Hause hospitalisiert sind. Für Details zu den Leistungen und der Abrechnung wenden Sie sich bitte an die CSS-Kundenberatung oder schauen Sie in myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.49,
+   "t": "2026-12-04T22:32:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Spitalbeitrag auch wenn sie zuhause wohnt? Sie ist nicht im Spital.",
+   "stt": "äh spital beitrag auch wenn sie zu hause wohnt sie ist nicht im spital",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie haben recht. Der Spitalbeitrag von CHF 15 pro Tag fällt nur an, wenn eine Behandlung oder Überwachung im Spital oder in einem Geburtshaus erfolgt. Bei Pflege zu Hause mit ärztlicher Anordnung wird kein Spitalbeitrag erhoben. Die Kostenbeteiligung bleibt jedoch bestehen: Franchise zuerst, dann 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr. Für die genaue Abrechnung Ihrer Mutter fragen Sie die CSS-Kundenberatung oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.28,
+   "t": "2026-12-04T22:33:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zur Kostenbeteiligung bei der Spitex oder zur Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.54,
+   "t": "2026-12-04T22:33:07+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja äh, Kunde kam herein. Die Pflege macht Verband, aber auch einkaufen?",
+   "stt": "ja äh kunde kam herein die pflege macht verband aber auch ein kaufen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung übernimmt die medizinisch notwendige Pflege zu Hause durch eine Spitex-Organisation oder eine Pflegefachperson. Die Kostenbeteiligung (Franchise und Selbstbehalt) gilt jedoch weiterhin für jede medizinische Leistung, die abgerechnet wird. Ein einfacher Einkauf ist keine medizinische Leistung und wird nicht von der Krankenversicherung übernommen. Wenn die Pflegefachperson jedoch medizinische Verbände anlegt oder Medikamente verabreicht, werden diese Kosten nach den Regeln der Grundversicherung abgerechnet. Für Details zu Ihrer konkreten Situation wenden Sie sich bitte an die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.98,
+   "t": "2026-12-04T22:33:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und was ist eine Patientenbeteiligung bei Spitex, zusätzlich zum Selbstbehalt?",
+   "stt": "ähm und was ist eine patienten beteiligung bei spitex zusätzlich zum selbst behalten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei Leistungen der Spitex zahlen Sie zunächst Ihre gewählte Franchise und anschliessend den jährlichen Selbstbehalt von 10 Prozent auf die Kosten, die über der Franchise liegen. Zusätzlich zur Kostenbeteiligung der Grundversicherung können Spitex-Organisationen eine sogenannte Patientenbeteiligung erheben. Diese ist eine zusätzliche Gebühr, die nicht an die Franchise oder den Selbstbehalt angerechnet wird und direkt von Ihnen an die Spitex zu bezahlen ist. Die Höhe dieser Patientenbeteiligung hängt von der jeweiligen Spitex-Organisation ab und ist nicht einheitlich geregelt. Prüfen Sie die Details dazu bitte direkt bei der Spitex Ihrer Mutter oder in den Vertragsbedingungen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.79,
+   "t": "2026-12-04T22:33:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, ist das abhängig vom Kanton Waadt auch oder nur von der Organisation?",
+   "stt": "also äh ist das abhängig vom kanton watt auch oder nur von der organisation",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Patientenbeteiligung bei der Spitex ist in der Regel unabhängig vom Kanton und wird von der jeweiligen Spitex-Organisation festgelegt. Es gibt keine kantonale Vorgabe für diese zusätzliche Gebühr. Die Höhe variiert je nach Organisation, Region und Art der Leistung. Sie wird nicht an Ihre Franchise oder den Selbstbehalt angerechnet. Für die genauen Beträge und Konditionen Ihrer Spitex-Organisation wenden Sie sich bitte direkt an diese oder an die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.13,
+   "t": "2026-12-04T22:33:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, kann man vorab eine Schätzung der Kosten für einen Monat bekommen?",
+   "stt": "hm kann man vor ab eine schätzung der kosten für einen mond bekommen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:29+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Eine genaue Schätzung der Kosten für einen Monat Spitex-Pflege hängt von vielen Faktoren ab: der benötigten Pflegestufe, der Anzahl Stunden pro Woche, den medizinischen Leistungen und der gewählten Spitex-Organisation. Ich kann keine verbindliche Berechnung erstellen, da ich keine persönlichen Daten oder den konkreten Pflegebedarf kenne. Für eine realistische Schätzung wenden Sie sich bitte direkt an die Spitex Ihrer Mutter oder an die CSS-Kundenberatung. Diese können Ihnen anhand des ärztlichen Pflegeauftrags eine Offerte erstellen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.26,
+   "t": "2026-12-04T22:33:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, braucht Mutter eine Anordnung vom Arzt bevor die Pflege anfängt?",
+   "stt": "ähm braucht mutter eine an ordnung vom arzt bevor die pflege anfängt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, für die Kostenübernahme durch die Grundversicherung ist eine ärztliche Anordnung zwingend erforderlich. Die Spitex-Leistungen müssen medizinisch notwendig sein und vom behandelnden Arzt verordnet werden. Ohne diese Anordnung übernimmt die Krankenkasse die Kosten für die Pflege zu Hause nicht. Die ärztliche Verordnung wird meist für einen bestimmten Zeitraum ausgestellt und muss bei der Spitex-Organisation eingereicht werden. Für Fragen zur Verordnung wenden Sie sich bitte an die Ärztin Ihrer Mutter oder an die CSS-Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.95,
+   "t": "2026-12-04T22:33:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut äh, ich frage Spitex und CSS wegen dem genauen Betrag. Merci, auf Wiederhören.",
+   "stt": "gut äh ich frage spitex und ces es wegen dem genauen betrag merci auf wieder hören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:33:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein sehr guter Schritt. Fragen Sie die Spitex-Organisation Ihrer Mutter direkt nach einem Kostenvoranschlag. Sie können auch die CSS-Kundenberatung kontaktieren; diese kann Ihnen erklären, welche Leistungen der Grundversicherung abgedeckt sind und wie die Kostenbeteiligung (Franchise und Selbstbehalt) genau berechnet wird. Ich wünsche Ihnen viel Erfolg bei den Abklärungen und bin für Sie da, wenn Sie weitere Fragen haben. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.08,
+   "t": "2026-12-04T22:33:45+00:00"
+  }
+ ]
+}

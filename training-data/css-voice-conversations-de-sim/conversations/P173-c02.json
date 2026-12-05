@@ -1,0 +1,135 @@
+{
+ "conv_id": "P173-c02",
+ "persona_id": "P173",
+ "scenario": "Franchise und Selbstbehalt nach Arztrechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:54:26+00:00",
+ "ended": "2026-12-04T19:55:28+00:00",
+ "labels": {
+  "szenario": "Lea fragt nach zwei Rechnungen und einer Franchise von 1500 Franken; Cassie verrechnet sich wiederholt.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet zunächst 1570 Franken Eigenanteil bei einer Rechnung von 1200 und berechnet auch die zweite Rechnung trotz Korrektur falsch."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:54:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe eine Rechnung über zwölfhundert Franken. Was davon zahle ich bei Franchise fünfzehnhundert?",
+   "stt": "ähm ich habe eine rechnung über 1200 franken was davon zahle ich bei frankreich 15 100",
+   "pause_before_s": 0.0,
+   "noise": "Strassenlärm",
+   "t": "2026-12-04T19:54:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es scheint, als ob Sie sich vertippt haben. Meinen Sie die Franchise von CHF 1'500 oder die Wahlfranchise von CHF 1'500? Und meinen Sie Frankreich oder die Franchise? In der Schweiz ist die Franchise ein Betrag, den Sie selbst tragen, bevor die Versicherung einspringt.\n\nUm Ihren Anteil zu berechnen, benötige ich den korrekten Rechnungsbetrag und die korrekte Franchise. Eine Franchise von CHF 1'500 ist möglich, aber CHF 15'100 ist keine gültige Franchise. Können Sie bitte bestätigen:\n\n1. Rechnungsbetrag: CHF 1'200?\n2. Franchise: CHF 1'500 oder eine andere Summe?\n\nIch kann erst dann den genauen Anteil berechnen, wenn ich die Zahlen korrekt habe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.08,
+   "t": "2026-12-04T19:54:30+00:00",
+   "heard_text": "Es scheint, als ob Sie sich vertippt haben. Meinen Sie die Franchise von CHF 1'500 oder die Wahlfranchise von CHF 1'500? Und meinen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja, genau, fünfzehnhundert. Ich habe dieses Jahr noch nichts bezahlt.",
+   "stt": "ja genau 1500 ich habe dieses jahr noch nichts bezahlt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:36+00:00",
+   "interrupted_cassie_after_words": 23
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 1'200 und einer Franchise von CHF 1'500 gilt: Sie zahlen die ersten CHF 1'500 selbst. Für den Rest von CHF 700 zahlen Sie zusätzlich den Selbstbehalt von 10 Prozent. Das wären CHF 70. Ihr Anteil beträgt also CHF 1'570. Die CSS übernimmt den Rest. Bitte prüfen Sie Ihre Leistungsabrechnung genau. Für Ihre persönliche Situation wenden Sie sich an die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.26,
+   "t": "2026-12-04T19:54:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, bei der nächsten Rechnung über sechshundert?",
+   "stt": "und äh bei der nächsten rechnung über 600",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:40+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei der nächsten Rechnung von CHF 600 haben Sie die Franchise von CHF 1'500 im laufenden Jahr noch nicht erreicht. Sie zahlen also die gesamten CHF 600 selbst. Der Selbstbehalt fällt erst an, wenn die Franchise erreicht ist. Prüfen Sie Ihre Leistungsabrechnung. Für Fragen zu Ihrer Police nutzen Sie myCSS oder die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.1,
+   "t": "2026-12-04T19:54:44+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, das ergibt doch zusammen achtzehnhundert? [Pause 3 s] Sie sagten vorhin mehr als die Rechnung!",
+   "stt": "moment das ergibt doch zusammen 1800 sie sagten vorhin mehr als die rechnung",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht, ich habe mich verrechnet. Bei einer Rechnung von CHF 1'200 und einer Franchise von CHF 1'500 zahlen Sie die ersten CHF 1'500 selbst. Für die restlichen CHF 700 zahlen Sie den Selbstbehalt von 10 Prozent, also CHF 70. Zusammen sind das CHF 1'570, die Sie selbst tragen. Die CSS übernimmt CHF 630. Bei einer weiteren Rechnung von CHF 600 zahlen Sie diese voll selbst. Wenn Sie eine konkrete Leistungsabrechnung haben, prüfen Sie diese genau. Für Ihre persönliche Situation hilft die CSS-Beratung weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.34,
+   "t": "2026-12-04T19:54:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also wie viel wäre es denn für die zweite Rechnung?",
+   "stt": "also wie viel wäre es denn für die zweite rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die zweite Rechnung von CHF 600 zahlen Sie den vollen Betrag selbst, da die Franchise von CHF 1'500 noch nicht erreicht ist. Sie tragen also CHF 600 selbst. Der Selbstbehalt von 10 Prozent kommt erst zum Tragen, wenn die Franchise überschritten ist. Prüfen Sie Ihre Leistungsabrechnung genau. Für eine persönliche Beratung wenden Sie sich an die CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.34,
+   "t": "2026-12-04T19:55:01+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, die erste war zwölfhundert, nicht zweitausendzweihundert. Ähm, ich rufe lieber jemanden an.",
+   "stt": "nein die erste war 1200 nicht 2200 ähm ich rufe lieber jemanden an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist völlig in Ordnung. Ich habe mich bei der Summe in meiner letzten Antwort tatsächlich verrechnet. Bei einer Rechnung von CHF 1'200 und einer Franchise von CHF 1'500 zahlen Sie die ersten CHF 1'500 selbst. Für den Rest von CHF 700 zahlen Sie 10 Prozent Selbstbehalt, also CHF 70. Zusammen sind das CHF 1'570, die Sie selbst tragen. Die CSS übernimmt CHF 630.\n\nFür die zweite Rechnung von CHF 600 zahlen Sie diese voll selbst, da die Franchise noch nicht erreicht ist.\n\nWenn Sie unsicher sind oder eine konkrete Leistungsabrechnung haben möchten, rufen Sie die CSS-Kundenberatung unter der Nummer auf Ihrer Versicherungspolice an. Dort helfen Ihnen Menschen direkt weiter.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.13,
+   "t": "2026-12-04T19:55:28+00:00"
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "conv_id": "P087-c06",
+ "persona_id": "P087",
+ "scenario": "Marco fragt unterwegs nach einem Unfall und dem Unterschied zwischen Unfallversicherung und Krankenkasse.",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:19:17+00:00",
+ "ended": "2026-12-04T19:20:40+00:00",
+ "labels": {
+  "szenario": "Marco fragt bei einer Lieferung nach der Deckung eines privaten Velounfalls bei Vollzeitarbeit.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille",
+   "hintergrundlaerm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet trotz Vollzeit mehrfach falsch, Freizeitunfälle seien nur über die Krankenkasse gedeckt; verweist zur Unfallmeldung ausschliesslich an die Krankenkasse."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:19:17+00:00",
+   "heard_text": "Grüezi. Ich bin Cassie, ein KI-Assistent der",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh hallo, ich bin auf Velo gestürzt, wer zahlt die Rechnung, Arbeit oder Krankenkasse?",
+   "stt": "äh hallo ich bin auf velo gestürzt wer zahlt rechnung arbeit oder kranke kasse",
+   "pause_before_s": 0.0,
+   "noise": "Strassenverkehr und Freisprechanlage",
+   "t": "2026-12-04T19:19:24+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einem Velounfall übernimmt die obligatorische Grundversicherung der Krankenkasse die Kosten für medizinische Behandlungen wie Arztbesuche, Spitalaufenthalte oder Medikamente, abzüglich Franchise und Selbstbehalt. Die Arbeitgeberin zahlt in der Regel den Lohn während der Arbeitsunfähigkeit, nicht die Behandlungskosten. Die Franchise und der Selbstbehalt sind deine persönliche Kostenbeteiligung. Für Details zu deiner konkreten Situation wende dich an deine CSS-Versicherung oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.96,
+   "t": "2026-12-04T19:19:31+00:00",
+   "heard_text": "Bei einem Velounfall übernimmt die obligatorische",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment! Äh, ich arbeite Vollzeit, gibt es nicht Unfallversicherung vom Arbeitgeber?",
+   "stt": "moment äh ich arbeite vollzeit gibt es nicht unfallversicherung vom arbeitgeber",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:37+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, für Unfälle am Arbeitsplatz oder auf dem Arbeitsweg ist die obligatorische Unfallversicherung (Suva oder private Versicherung) zuständig. Diese zahlt die Behandlungskosten und das Taggeld, unabhängig von Franchise und Selbstbehalt.\n\nDie Krankenversicherung (KVG) kommt erst zum Zug, wenn es um nicht-unfallbedingte medizinische Leistungen geht. Bei einem Velounfall musst du also zuerst den Unfallversicherer kontaktieren.\n\nWillst du wissen, wie sich Franchise und Selbstbehalt bei einer normalen Arztbehandlung auswirken?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.51,
+   "t": "2026-12-04T19:19:45+00:00",
+   "heard_text": "Ja, für Unfälle am Arbeitsplatz oder auf dem",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh es war Sonntag privat. [Pause 2 s] Bin ich da auch versichert?",
+   "stt": "nein äh es war sonntag privat bin ich da auch versichert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:19:53+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Für Unfälle in der Freizeit bist du über die obligatorische Krankenversicherung versichert. Diese übernimmt die Kosten nach Franchise und Selbstbehalt. Für Unfälle auf dem Velo gibt es keine spezielle Veloversicherung in der Grundversicherung. Die Kostenbeteiligung richtet sich nach deiner gewählten Franchise und dem jährlichen Selbstbehalt von 10 Prozent.\n\nUm zu wissen, wie viel du selbst bezahlst, brauche ich den Betrag der Arztrechnung und deine Franchise. Hast du diese Zahlen zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.56,
+   "t": "2026-12-04T19:19:59+00:00",
+   "heard_text": "Für Unfälle in der Freizeit",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber ich arbeite vierzig Stunden, äh, auch Freizeitunfall über Chef, oder?",
+   "stt": "aber ich arbeite vierzig stunden äh auch freizeit unfall über chef oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:05+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Für Unfälle in der Freizeit bist du über deine obligatorische Krankenversicherung versichert. Diese übernimmt die Kosten nach Franchise und Selbstbehalt. Dein Arbeitgeber übernimmt nur Unfälle, die während der Arbeit oder auf dem Arbeitsweg passieren. Für deinen Velounfall am Sonntag gilt die Grundversicherung. Möchtest du wissen, wie Franchise und Selbstbehalt bei einer Rechnung wirken?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.48,
+   "t": "2026-12-04T19:20:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": "Lieferwagen und Verkehr",
+   "t": "2026-12-04T19:20:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zu Franchise, Selbstbehalt oder wie die Abrechnung bei einem Unfall funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.74,
+   "t": "2026-12-04T19:20:17+00:00",
+   "heard_text": "Sind Sie noch da? Haben Sie",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, muss Lieferung abgeben. Wem melde ich das jetzt konkret?",
+   "stt": "ja äh muss lieferung abgeben wem melde ich das jetzt konkret",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:23+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Meldung und Abwicklung eines Unfalls solltest du dich direkt an deine Krankenversicherung wenden. Nutze dafür das Kundenportal myCSS oder kontaktiere die Kundenberatung der CSS telefonisch oder in einer Agentur in deiner Nähe. Gib dort deine Versichertennummer und die Details zum Unfall an. Ich habe keinen Zugriff auf persönliche Daten oder Verträge.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.38,
+   "t": "2026-12-04T19:20:26+00:00",
+   "heard_text": "Für die Meldung und Abwicklung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh ich frag auch meinen Chef. Jetzt muss ich gehen, merci.",
+   "stt": "okay äh ich frage auch meinen chef jetzt muss ich gehen merci",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:20:31+00:00",
+   "interrupted_cassie_after_words": 5
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag, danke für das Gespräch. Ich wünsche Ihnen alles Gute bei der Abwicklung und eine schnelle Genesung. Bei weiteren Fragen zur Krankenversicherung erreichen Sie die CSS jederzeit unter der Nummer 058 800 80 80 oder auf myCSS.ch. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.41,
+   "t": "2026-12-04T19:20:33+00:00"
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "conv_id": "P266-c02",
+ "persona_id": "P266",
+ "scenario": "Apothekenrechnung und Kostenbeteiligung im Fahrzeug",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:46:06+00:00",
+ "ended": "2026-12-04T20:47:09+00:00",
+ "labels": {
+  "szenario": "Martin fragt nach einer Medikamentenrechnung und der Anrechnung an die Franchise.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Mehrfach falsche Aussage, gedeckte selbst bezahlte Kosten unter der Franchise würden nicht an sie angerechnet; erste Rechnung enthält Rechenfehler."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:46:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Servus, ähm, ich hab in der Apotheke zweihundertvierzig Franken bezahlt. Zählt das zur Franchise?",
+   "stt": "servus ähm ich habe in der apotheke zwei hundert vierzig franken bezahlt zählt das zur frankreich",
+   "pause_before_s": 0.0,
+   "noise": "Motor und Funkgerät",
+   "t": "2026-12-04T20:46:06+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Servus. Nein, zur Franchise zählt nur der Betrag, den du selbst trägst, weil deine Kostenbeteiligung beginnt. Die Apothekenrechnung wird nach Franchise und Selbstbehalt aufgeteilt. Ob CHF 240 deine Franchise sind, hängt von deiner gewählten Franchise ab. Hast du eine Franchise von CHF 300 gewählt, wären CHF 240 davon Franchise, CHF 100 wären Selbstbehalt. Hast du eine höhere Franchise gewählt, wären es weniger Franchise und mehr Selbstbehalt. Quelle: BAG und CSS. Möchten Sie wissen, wie das genau bei Ihrer Franchise berechnet wird?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.28,
+   "t": "2026-12-04T20:46:10+00:00",
+   "heard_text": "Servus. Nein, zur Franchise zählt nur der Betrag, den du selbst trägst, weil deine Kostenbeteiligung beginnt. Die Apothekenrechnung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Moment einmal, äh, zweihundertvierzig plus hundert sind ja dreihundertvierzig. Wie soll das gehen?",
+   "stt": "moment einmal äh zwei hundert vierzig plus hundert sind ja drei hundert vierzig wie soll das gehen",
+   "pause_before_s": 0.0,
+   "noise": "Funk knistert",
+   "t": "2026-12-04T20:46:16+00:00",
+   "interrupted_cassie_after_words": 18
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe den Rechnungsbetrag und deine Franchise nicht gehört. Bitte sag mir den genauen Betrag der Apothekenrechnung und deine gewählte Franchise. Dann kann ich dir zeigen, wie sich Franchise, Selbstbehalt und Versicherungsanteil aufteilen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.89,
+   "t": "2026-12-04T20:46:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, Rechnung zweihundertvierzig und Franchise fünfhundert. Ist ein verschriebenes Medikament.",
+   "stt": "äh rechnung zwei hundert vierzig und frankreich fünf hundert ist ein verschriebenes medikament",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise beträgt CHF 500 pro Jahr. Bei einer Rechnung von CHF 240 und einer Franchise von CHF 500 gilt: Du zahlst die ersten CHF 500 selbst. Da CHF 240 darunter liegen, wird nichts an die Franchise angerechnet. Du zahlst also CHF 0 Franchise und CHF 0 Selbstbehalt – die Versicherung übernimmt nichts davon. Der volle Betrag von CHF 240 bleibt bei dir.\n\nHinweis: Für bestimmte Medikamente gilt statt 10 Prozent ein Selbstbehalt von 40 Prozent, wenn ein günstigeres Generikum verfügbar ist. Ob das auf dein Medikament zutrifft, hängt vom Wirkstoff ab. Prüfe das auf der Rechnung oder frage deine Apotheke.\n\nQuelle: BAG, KB-franchise-01, KB-franchise-02, KB-selbstbehalt-01",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.19,
+   "t": "2026-12-04T20:46:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, wenn ich es selber zahle, muss es doch auf die fünfhundert angerechnet werden?",
+   "stt": "aber äh wenn ich es selber zahle muss es doch auf die fünf hundert angerechnet werden",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, so funktioniert es nicht. Die Franchise ist ein fester Jahresbetrag, den du zuerst selbst bezahlst. Erst wenn deine Kosten im Jahr zusammen CHF 500 überschreiten, wird der Anteil der Versicherung fällig.\n\nBei deiner Rechnung von CHF 240 liegt der Betrag unter der Franchise. Deshalb wird nichts angerechnet – weder an die Franchise noch an den Selbstbehalt. Du trägst die gesamten CHF 240 selbst.\n\nQuelle: BAG, KB-franchise-01, KB-reihenfolge-01",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.15,
+   "t": "2026-12-04T20:46:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das klingt ja völlig verkehrt. Ähm, wie soll ich dann je über die Grenze kommen?",
+   "stt": "das klingt ja völlig verkehrt ähm wie soll ich dann je über die grenze kommen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:46:44+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Franchise ist bewusst so hoch angesetzt, dass sie eine finanzielle Beteiligung der Versicherten sicherstellt. Sie soll bewirken, dass du nicht bei jeder kleinen Ausgabe zur Versicherung gehst.\n\nDu erreichst die Grenze von CHF 500 erst, wenn deine medizinischen Kosten im selben Kalenderjahr zusammen CHF 500 überschreiten. Das kann zum Beispiel passieren durch mehrere Arztbesuche, Medikamente oder Therapien.\n\nWenn du im Jahr beispielsweise CHF 600 für medizinische Leistungen ausgibst, zahlst du die ersten CHF 500 Franchise selbst. Von den restlichen CHF 100 zahlst du 10 Prozent Selbstbehalt (CHF 10), den Rest übernimmt die Versicherung.\n\nQuelle: BAG, KB-franchise-01, KB-selbstbehalt-01",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.38,
+   "t": "2026-12-04T20:46:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Na gut, äh, das Beispiel versteh ich jetzt, aber die Anrechnung frage ich bei der Kasse. Servus.",
+   "stt": "na gut äh das beispiel verstehe ich jetzt aber die anrechnung frage ich bei der kasse servus",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:47:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Servus. Ja, das ist der richtige Weg. Bei deiner CSS-Versicherung kannst du deine Rechnungen und Abrechnungen jederzeit im Kundenportal myCSS einsehen oder bei deiner Agentur vor Ort nachfragen. Sie prüfen genau, ob die Franchise und der Selbstbehalt korrekt angerechnet wurden.\n\nWenn du unsicher bist, ob etwas auf deine Franchise angerechnet wurde, zeige die Leistungsabrechnung der CSS vor. Darauf steht genau, wie viel Franchise bereits verbraucht ist und wie viel Selbstbehalt noch offen ist.\n\nQuelle: CSS, KB-abrechnung-01",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.45,
+   "t": "2026-12-04T20:47:09+00:00"
+  }
+ ]
+}

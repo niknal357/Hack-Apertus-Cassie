@@ -123,14 +123,23 @@ function running(audio: AudioContext, called: AbortSignal): Promise<void> {
   });
 }
 
+/** The lead a caller asked for, in seconds, as it is at this moment. */
+function leadOf(options: SayOptions): number {
+  return (typeof options.lead === 'function' ? options.lead() : options.lead) ?? 0;
+}
+
 /** What `say` tells its caller, and when. */
 export interface SayOptions {
   /** Called once it is certain the line will sound, `lead` seconds before it does. */
   onSoon?: () => void;
   /** Called at the moment the line begins to sound. */
   onStart?: () => void;
-  /** Seconds between `onSoon` and the first sound: time for the screen to get ready. */
-  lead?: number;
+  /**
+   * Seconds between `onSoon` and the first sound: time for the screen to get ready. A
+   * function is asked right before `onSoon`, which may be long after the call: the browser
+   * holds a sound back until the first press on the page.
+   */
+  lead?: number | (() => number);
   /** Called if the line cannot be said after all, because its sound cannot be read. */
   onFail?: () => void;
 }
@@ -142,14 +151,12 @@ export interface SayOptions {
  */
 export function sayWithoutSound(options: SayOptions = {}): Voice {
   let startedAt = Number.NaN;
+  const lead = leadOf(options);
   options.onSoon?.();
-  const timer = setTimeout(
-    () => {
-      startedAt = performance.now();
-      options.onStart?.();
-    },
-    (options.lead ?? 0) * 1000,
-  );
+  const timer = setTimeout(() => {
+    startedAt = performance.now();
+    options.onStart?.();
+  }, lead * 1000);
   return {
     level: () => 0,
     position: () => (Number.isNaN(startedAt) ? -1 : (performance.now() - startedAt) / 1000),
@@ -204,9 +211,10 @@ export function say(sound: Uint8Array, options: SayOptions = {}): Voice | undefi
       await running(audio, off.signal);
       if (off.signal.aborted) return;
       if (audio.state !== 'running') return release();
+      const lead = leadOf(options);
       options.onSoon?.();
-      if (options.lead) {
-        await pause(options.lead);
+      if (lead) {
+        await pause(lead);
         // Once more: a call may have come in during the lead.
         await running(audio, off.signal);
       }

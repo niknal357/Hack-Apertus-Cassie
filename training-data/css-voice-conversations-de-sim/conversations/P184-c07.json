@@ -1,0 +1,203 @@
+{
+ "conv_id": "P184-c07",
+ "persona_id": "P184",
+ "scenario": "Selbstbehalt nach einer Rechnung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:06:25+00:00",
+ "ended": "2026-12-04T20:10:42+00:00",
+ "labels": {
+  "szenario": "Dawit versucht den Selbstbehalt auf einer Rechnung nach erreichter Franchise zu berechnen.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt Franchise und Rechnungsbetrag, behauptet zunächst keinen Selbstbehalt und gibt widersprüchliche Berechnung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:06:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm Arzt Rechnung vierhundert, ich habe schon Franchise bezahlt. Was ist Selbstbehalt?",
+   "stt": "äh arzt rechnung 400 ich habe schon frankreich bezahlt was ist selbst behalten",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:06:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstehe ich richtig: Sie haben eine Arztrechnung von CHF 400 und bereits einen Teil der Franchise bezahlt? Dann bezahlen Sie noch den 10 Prozent‑Selbstbehalt auf den Betrag, der über der bereits bezahlten Franchise liegt. Ohne den genauen Betrag der bereits bezahlten Franchise kann ich den Selbstbehalt nicht berechnen. Können Sie mir sagen, wie viel Franchise Sie dieses Jahr bereits bezahlt haben?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.73,
+   "t": "2026-12-04T20:06:45+00:00",
+   "heard_text": "Verstehe ich richtig: Sie haben eine Arztrechnung von CHF 400 und bereits",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein äh alles bezahlt, volle Franchise. Vierhundert Rechnung, wie viel?",
+   "stt": "nein alles bezahlt volle frankreich 400 rechnung wie viel",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:06:55+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie die volle Franchise von CHF 400 bereits bezahlt haben, fällt für diese Rechnung kein Selbstbehalt an. Die Versicherung übernimmt den Rest der Kosten, sofern keine weiteren Leistungen im Jahr anfallen. Prüfen Sie Ihre Leistungsabrechnung auf Spitalbeiträge oder andere Kosten. Für Ihre persönliche Abrechnung wenden Sie sich an myCSS oder Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 11.18,
+   "t": "2026-12-04T20:07:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein! Äh vierhundert ist Rechnung, Franchise zweitausendfünfhundert bezahlt.",
+   "stt": "nein 400 ist rechnung frankreich 2000 500 bezahlt",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstehe ich richtig: Die Franchise beträgt CHF 2000 pro Jahr und Sie haben davon bereits CHF 500 bezahlt? Dann sind noch CHF 1500 Franchise offen.\n\nFür Ihre aktuelle Rechnung von CHF 400 zahlen Sie nichts mehr an die Franchise, da diese noch nicht erreicht ist. Es fällt auch noch kein Selbstbehalt an. Prüfen Sie Ihre Leistungsabrechnung auf Spitalbeiträge. Für Ihre persönliche Situation nutzen Sie bitte myCSS oder kontaktieren Sie die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 18.72,
+   "t": "2026-12-04T20:07:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh nein, zweitausendfünfhundert alles schon. Sie sagen ich zahle nichts?",
+   "stt": "äh nein 2500 alles schon sie sagen ich zahle nichts",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:07:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie eine Franchise von CHF 2500 gewählt haben und diese bereits vollständig bezahlt sind, zahlen Sie für weitere Leistungen im laufenden Jahr keinen Anteil mehr an der Franchise.\n\nFür Ihre aktuelle Rechnung von CHF 400 fällt daher kein Betrag an die Franchise an. Prüfen Sie Ihre Leistungsabrechnung bitte auf den Selbstbehalt (10 Prozent auf den Betrag über der Franchise) und allfällige Spitalbeiträge. Für Ihre persönliche Abrechnung wenden Sie sich an myCSS oder Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.05,
+   "t": "2026-12-04T20:08:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ah jetzt zehn Prozent. Ähm das vierzig Franken?",
+   "stt": "ah jetzt zehn prozent das 40 franken",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn der Betrag über Ihrer Franchise CHF 400 beträgt, zahlen Sie davon 10 Prozent Selbstbehalt. Das sind CHF 40.\n\nIhr Anteil an dieser Rechnung beträgt also CHF 40 (Selbstbehalt). Die Versicherung übernimmt den Rest. Prüfen Sie Ihre Leistungsabrechnung auf Spitalbeiträge. Für Ihre persönliche Abrechnung nutzen Sie bitte myCSS oder kontaktieren Sie die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 12.96,
+   "t": "2026-12-04T20:08:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm letzte Mal Sie sagten null. Jetzt vierzig?",
+   "stt": "okay letzte mal sie sagten null jetzt 40",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:08:35+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Verstehe ich richtig: Bei der letzten Rechnung haben Sie noch nichts an Selbstbehalt gezahlt, und jetzt beträgt der Selbstbehalt CHF 40?\n\nDas ist korrekt, wenn der Betrag über Ihrer Franchise CHF 400 beträgt (10 Prozent davon sind CHF 40). Die Franchise wurde also bereits erreicht. Für Ihre aktuelle Rechnung zahlen Sie CHF 40 Selbstbehalt, den Rest übernimmt die Versicherung. Prüfen Sie Ihre Leistungsabrechnung auf Spitalbeiträge. Für Ihre persönliche Abrechnung wenden Sie sich an myCSS oder Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.73,
+   "t": "2026-12-04T20:08:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:09:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Ihrer Leistungsabrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.29,
+   "t": "2026-12-04T20:09:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja. Äh Selbstbehalt maximal wie viel im Jahr?",
+   "stt": "ja selbst behalten maximal wie viel im jahr",
+   "pause_before_s": 0.0,
+   "noise": "Hintergrundgespräch",
+   "t": "2026-12-04T20:09:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der maximale Selbstbehalt pro Kalenderjahr beträgt CHF 700 für Erwachsene und CHF 350 für Kinder.\n\nIst dieser Betrag erreicht, übernimmt die Grundversicherung die gedeckten Kosten für den Rest des Jahres vollständig. Prüfen Sie Ihre Leistungsabrechnungen, um den Stand zu verfolgen. Für Ihre persönliche Situation nutzen Sie bitte myCSS oder kontaktieren Sie die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.52,
+   "t": "2026-12-04T20:09:25+00:00",
+   "heard_text": "Der maximale Selbstbehalt pro Kalenderjahr beträgt CHF 700 für Erwachsene",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Siebenhundert. Ähm ab Januar wieder null?",
+   "stt": "sieben hundert ab januar wieder null",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:09:44+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Ab dem 1. Januar beginnt das neue Kalenderjahr bei null. Ihre bisher bezahlten Beiträge an Franchise und Selbstbehalt werden nicht ins neue Jahr übertragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.46,
+   "t": "2026-12-04T20:09:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay äh ich schaue Abrechnung. Danke, tschüss.",
+   "stt": "okay ich schaue abrechnung danke tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:10:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Wenn Sie Ihre Leistungsabrechnung prüfen, achten Sie darauf: Zuerst wird die Franchise abgezogen, dann zahlen Sie 10 Prozent Selbstbehalt auf den Restbetrag. Alles darüber übernimmt die Versicherung – abzüglich allfälliger Spitalbeiträge.\n\nFalls etwas nicht stimmt, wenden Sie sich an myCSS oder Ihre CSS-Agentur. Einen schönen Abend und auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.48,
+   "t": "2026-12-04T20:10:29+00:00"
+  }
+ ]
+}

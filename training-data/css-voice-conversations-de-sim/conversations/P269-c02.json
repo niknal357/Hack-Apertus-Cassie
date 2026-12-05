@@ -1,0 +1,152 @@
+{
+ "conv_id": "P269-c02",
+ "persona_id": "P269",
+ "scenario": "Arztrechnung und Betrag verstehen bei Küchenlärm",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:47:33+00:00",
+ "ended": "2026-12-04T20:48:19+00:00",
+ "labels": {
+  "szenario": "Johanna rechnet eine Arztabrechnung mit bereits angefallenen Kosten durch und fragt nach dem Jahreswechsel.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "unterbrechung",
+   "pause",
+   "nebenrede"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 3,
+  "cassie_probleme": "Anfangs pauschal behauptet, gesamte Rechnung sei selbst zu bezahlen ohne bisherige Kosten zu erfragen; Aussage zur Fälligkeit der Franchise missverständlich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:47:33+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, die Rechnung vom Doktor ist dreihundertvierzig Franken, und meine Franchise fünfzehnhundert.",
+   "stt": "äh die rechnung vom doktor ist 340 franken und meine frankreich 15 hundert",
+   "pause_before_s": 0.0,
+   "noise": "Geschirr klappert laut",
+   "t": "2026-12-04T20:47:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben eine Rechnung über 340 Franken und eine Franchise von 1'500 Franken im Jahr. \n\nDa die Rechnung (340 Franken) unter Ihrer Franchise (1'500 Franken) liegt, müssen Sie diese Rechnung selbst bezahlen. Die Franchise wird erst fällig, wenn Ihre Gesundheitskosten im Jahr die gewählte Franchise übersteigen. \n\nFür eine genaue Berechnung Ihrer Kostenbeteiligung bei einer späteren Rechnung nutzen Sie bitte das offizielle Tool auf priminfo.admin.ch oder wenden Sie sich an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.22,
+   "t": "2026-12-04T20:47:38+00:00",
+   "heard_text": "Sie haben eine Rechnung über 340 Franken und eine Franchise von 1'500 Franken im Jahr.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, aber ich hatte im März schon tausendzweihundert, zählt das auch dazu?",
+   "stt": "äh aber ich hatte im märz schon 1200 zählt das auch dazu",
+   "pause_before_s": 0.0,
+   "noise": "Pfannen scheppern",
+   "t": "2026-12-04T20:47:43+00:00",
+   "interrupted_cassie_after_words": 15
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das zählt zum gleichen Kalenderjahr dazu. Wenn Sie im März bereits 1'200 Franken Franchise bezahlt haben, sind davon noch 300 Franken offen. Für die Rechnung von 340 Franken zahlen Sie die restlichen 300 Franken Franchise selbst. Da die Franchise damit erreicht ist, fällt zusätzlich noch 10 Prozent Selbstbehalt auf den Betrag über der Franchise an – also auf CHF 40 Franken.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.04,
+   "t": "2026-12-04T20:47:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also vier Franken dazu, gell? [Pause 3 s] Oder ist die ganze Rechnung zehn Prozent?",
+   "stt": "also vier franken dazu geld oder ist die ganze rechnung zehn prozent",
+   "pause_before_s": 2.0,
+   "noise": "Küchenmaschine",
+   "t": "2026-12-04T20:47:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie zahlen die restlichen 300 Franken Franchise zuerst selbst. Das ist Ihr Anteil für die Franchise. Auf den Betrag darüber, also CHF 40 Franken, zahlen Sie zusätzlich den Selbstbehalt von 10 Prozent – das sind CHF 4 Franken. Sie tragen also insgesamt CHF 304 Franken für diese Rechnung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.99,
+   "t": "2026-12-04T20:47:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm, das gilt nur wenn das alles gedeckte Leistungen waren, oder?",
+   "stt": "gut ähm das gilt nur wenn das alles gedeckte leistungen waren oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:02+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Die Franchise und der Selbstbehalt gelten nur für Leistungen, die von der obligatorischen Grundversicherung gedeckt sind. Leistungen, die nicht versichert sind (z. B. Schönheitsbehandlungen, nicht medizinisch notwendige Behandlungen, bestimmte Zahnbehandlungen), werden nicht berücksichtigt. Wenn Sie unsicher sind, ob eine Leistung gedeckt ist, fragen Sie Ihre CSS-Agentur oder schauen Sie in Ihre Versicherungspolice.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.94,
+   "t": "2026-12-04T20:48:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und wenn die erste Rechnung doch vom Dezember war, ist das dann weg?",
+   "stt": "und wenn die erste rechnung doch vom dezember war ist das dann weg",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:05+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die Behandlung im Dezember stattfand, zählt diese Rechnung zum alten Kalenderjahr. Die Franchise und der Selbstbehalt werden pro Kalenderjahr ab dem 1. Januar wieder bei null begonnen. Das heisst: Im neuen Jahr müssen Sie die Franchise von 1'500 Franken neu aufbauen, bevor die Versicherung wieder mitbezahlt. Die Dezember-Rechnung hat keinen Einfluss auf das aktuelle Jahr.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.22,
+   "t": "2026-12-04T20:48:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, entscheidend ist also der Behandlungstag, nicht wann der Brief kommt?",
+   "stt": "äh entscheidend ist also der behandlungstag nicht wann der brief kommt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:17+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Entscheidend für die Zuordnung zu einem Kalenderjahr ist das Datum der Behandlung, nicht das Datum der Rechnung oder des Posteingangs. Das regelt Art. 103 Abs. 3 KVV. Eine Behandlung im Dezember zählt zum alten Jahr, auch wenn die Rechnung erst im Januar bei Ihnen eintrifft.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.55,
+   "t": "2026-12-04T20:48:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja danke, ich schau nach. [zum Kollegen:] Die Bleche sind fertig!",
+   "stt": "ja danke ich schau nach die bleche sind fertig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:48:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Wenn Sie später noch Fragen zu Prämien, Modellen oder Ihrer Police haben, helfe ich Ihnen weiter. Alles Gute!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.78,
+   "t": "2026-12-04T20:48:19+00:00"
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "conv_id": "P177-c07",
+ "persona_id": "P177",
+ "scenario": "Ungenaue Arztrechnung und Franchise",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:00:18+00:00",
+ "ended": "2026-12-04T20:05:28+00:00",
+ "labels": {
+  "szenario": "Mila korrigiert einen STT-Zahlenfehler und fragt nach der Kostenbeteiligung.",
+  "edge_cases": [
+   "absurd",
+   "stt_zahlenfehler",
+   "stille",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Wiederholt falschen Rechnungsbetrag und behauptet, Franchise nicht genannt zu haben; bedingte Berechnung später korrekt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:00:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich habe eine Rechnung über dreizehnhundert Franken, was muss ich zahlen?",
+   "stt": "äh ich habe eine rechnung über dreihundert franken was muss ich zahlen",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen im Hintergrund",
+   "t": "2026-12-04T20:00:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 300 und der ordentlichen Franchise von CHF 300 musst du die gesamten CHF 300 selbst bezahlen. Da die Franchise damit erreicht ist, zahlst du für weitere Rechnungen im selben Jahr noch 10 Prozent Selbstbehalt, bis du maximal CHF 700 erreicht hast. Die Quelle ist das Bundesamt für Gesundheit (BAG). Möchten Sie wissen, wie sich das bei einer höheren Rechnung verhält oder wie Sie die Prämien vergleichen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.99,
+   "t": "2026-12-04T20:00:35+00:00",
+   "heard_text": "Bei einer Rechnung von CHF 300 und der ordentlichen Franchise von CHF",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, dreizehnhundert, nicht dreihundert! Und ich bin sechzehn.",
+   "stt": "nein dreizehnhundert nicht dreihundert und ich bin sechzehn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:00:47+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 300 und einer Franchise von CHF 300 musst du die gesamten CHF 300 selbst bezahlen. Da die Franchise damit erreicht ist, fällt für diese Rechnung kein Selbstbehalt mehr an. Die Versicherung übernimmt nichts davon. Für weitere Behandlungen im selben Jahr zahlst du nur noch 10 Prozent Selbstbehalt bis maximal CHF 350. Quelle: BAG. Möchtest du wissen, wie viel Selbstbehalt du noch zahlen müsstest, wenn du eine zweite Rechnung hättest?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 14.16,
+   "t": "2026-12-04T20:01:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:01:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zu Franchise, Selbstbehalt oder Prämien?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.85,
+   "t": "2026-12-04T20:01:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja! Dreizehnhundert, nicht dreihundert. Meine Franchise kenne ich nicht.",
+   "stt": "ja dreizehnhundert nicht dreihundert meine franchise kenne ich nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:01:30+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe die Franchise nicht genannt. Bitte teilen Sie mir Ihre gewählte Franchise mit, damit ich berechnen kann, wie viel Sie selbst bezahlen müssen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.29,
+   "t": "2026-12-04T20:01:39+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ich weiss sie nicht, das sagte ich. Kann ich das in myCSS finden?",
+   "stt": "ich weiss sie nicht das sagte ich kann ich das in my css finden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, in myCSS unter «Meine Versicherung» oder «Meine Police» finden Sie Ihre aktuelle Franchise. Alternativ können Sie die Kundenberatung der CSS unter der Nummer auf Ihrer Versicherungskarte anrufen oder eine Agentur in Ihrer Nähe besuchen. Ich habe keinen Zugriff auf Ihre persönlichen Daten und kann die Franchise nicht für Sie ausfindig machen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 22.59,
+   "t": "2026-12-04T20:02:22+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, und wenn null drinsteht, zahle ich dann zehn Prozent von dreizehnhundert?",
+   "stt": "okay und wenn null drinsteht zahle ich dann zehn prozent von dreizehnhundert",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Ihre Franchise CHF 0 beträgt, gilt sie als bereits bezahlt. Bei einer Rechnung von CHF 300 zahlen Sie dann den Selbstbehalt von 10 Prozent. Das wären CHF 30. Die Versicherung übernimmt CHF 270. Quelle: BAG. Beachten Sie, dass der jährliche Selbstbehalts-Höchstbetrag CHF 350 beträgt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.91,
+   "t": "2026-12-04T20:02:54+00:00",
+   "heard_text": "Wenn Ihre Franchise CHF 0 beträgt, gilt sie als bereits",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein! Es sind tausenddreihundert Franken! Hörst du mir zu?",
+   "stt": "nein es sind tausenddreihundert franken hörst du mir zu",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:03:30+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 1300 und einer Franchise von CHF 0 bezahlst du zuerst die gesamte Franchise von CHF 0 selbst. Vom Rest von CHF 1300 zahlst du 10 Prozent Selbstbehalt, also CHF 130. Die Versicherung übernimmt CHF 1170. Das ergibt CHF 130 zu deinen Lasten. Quelle: BAG.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.27,
+   "t": "2026-12-04T20:03:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, aber nur wenn ich dieses Jahr noch keinen Selbstbehalt bezahlt habe, oder?",
+   "stt": "okay aber nur wenn ich dieses jahr noch keinen selbstbehalt bezahlt habe oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:04:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Richtig. Wenn du dieses Jahr noch keinen Selbstbehalt bezahlt hast, zahlst du bei dieser Rechnung CHF 130 Selbstbehalt. Ist der Höchstbetrag von CHF 350 (für dich als 16-Jährige) bereits erreicht, zahlst du nichts mehr bis Ende Jahr. Hast du bereits CHF 200 Selbstbehalt bezahlt, wären es noch CHF 150. Kennst du deinen bereits bezahlten Selbstbehalt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 25.93,
+   "t": "2026-12-04T20:04:30+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, keine Ahnung. Kann ich die Rechnung auch meiner Katze zum Bezahlen geben? [lacht]",
+   "stt": "äh keine ahnung kann ich die rechnung auch meiner katze zum bezahlen geben",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:04:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das geht leider nicht. Die Kostenbeteiligung ist für die versicherte Person persönlich. Du musst die Rechnung selbst bezahlen oder sie über die Versicherung einreichen. Deine Katze ist nicht in der obligatorischen Krankenversicherung versichert. Möchtest du wissen, wie du die Rechnung bei der CSS einreichst?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.56,
+   "t": "2026-12-04T20:04:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "War ein Witz. Ich schaue erst in die App, tschüss.",
+   "stt": "war ein witz ich schaue erst in die app tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:05:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Auf Wiedersehen! Wenn Sie Fragen zu Franchise, Prämien oder Abrechnungen haben, sind wir für Sie da. Viel Erfolg beim Einloggen in myCSS!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.11,
+   "t": "2026-12-04T20:05:13+00:00"
+  }
+ ]
+}

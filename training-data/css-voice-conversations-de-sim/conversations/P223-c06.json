@@ -1,0 +1,221 @@
+{
+ "conv_id": "P223-c06",
+ "persona_id": "P223",
+ "scenario": "Zahlungsfrist und Raten für offene Prämie",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:20:40+00:00",
+ "ended": "2026-12-04T20:24:08+00:00",
+ "labels": {
+  "szenario": "Arta sucht wegen einer offenen Prämienrechnung eine Ratenvereinbarung und fragt nach Mahngebühren.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stille",
+   "pause",
+   "unterbrechung",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Verwechselt Zahlungsfrist zunächst mit Franchisewechsel und nennt unterschiedliche Telefonnummern; verweist an Kundenberatung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:20:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh, meine Prämienrechnung ist offen und ich kann nicht alles zahlen. Geht das in Raten?",
+   "stt": "grüezi äh meine premiere rechnung ist offen und ich kann nicht alles zahlen geht das in raten",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich kann keine Zahlungsvereinbarungen treffen oder Raten vereinbaren. Das regelt Ihre Versicherung direkt mit Ihnen. Ich empfehle Ihnen, sich umgehend mit der CSS-Kundenberatung in Verbindung zu setzen oder das Kundenportal myCSS zu nutzen. Dort können Sie Ihre Situation besprechen und eine Lösung finden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.54,
+   "t": "2026-12-04T20:20:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss ich dort anrufen bevor die Frist vorbei ist? [Pause 3 s] Ich finde den Brief gerade nicht.",
+   "stt": "ähm muss ich dort anrufen bevor die frist vorbei ist ich finde den brief gerade nicht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:10+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Frist für einen Franchise-Wechsel endet jeweils am 31. Dezember für eine Erhöhung und am 30. November für eine Senkung. Ohne den Brief weiss ich nicht, welche Frist für Sie genau gilt. Rufen Sie bitte sofort bei der CSS an: 058 860 60 60 (Mo–Fr, 08:00–18:00 Uhr). Sie können auch eine Nachricht auf myCSS hinterlassen. Wichtig: Geben Sie keine persönlichen Daten wie Ihre AHV-Nummer am Telefon preis.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.88,
+   "t": "2026-12-04T20:21:17+00:00",
+   "heard_text": "Die Frist für einen Franchise-Wechsel endet jeweils am",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, nicht Franchisewechsel! Es geht um die unbezahlte Prämie.",
+   "stt": "nein äh nicht franchisewechsel es geht um die unbezahlte premiere",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:28+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben eine offene Prämienrechnung und möchten Ratenzahlungen vereinbaren. Das kann ich nicht für Sie tun. Bitte kontaktieren Sie die CSS-Kundenberatung telefonisch oder über das Kundenportal myCSS. Dort wird man Ihnen helfen, eine Zahlungsvereinbarung zu treffen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.66,
+   "t": "2026-12-04T20:21:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "[zur Mutter:] Mami, ku është letra? Ähm, sie sucht den Brief.",
+   "stt": "mami ku eshte letra ähm sie sucht den brief",
+   "pause_before_s": 0.0,
+   "noise": "Kaffeemaschine",
+   "t": "2026-12-04T20:21:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin eine KI und habe keinen Zugriff auf persönliche Dokumente wie Briefe oder Post. Ich kann Ihnen nicht sagen, wo genau der Brief liegt. Ich kann Ihnen aber helfen, Ihre Prämienrechnung zu verstehen oder eine Zahlungsvereinbarung mit Ihrer Versicherung zu finden. Möchten Sie wissen, wie Sie die CSS-Kundenberatung erreichen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.97,
+   "t": "2026-12-04T20:21:50+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ja, wie erreiche ich jemanden? Ich möchte keine neuen Schulden.",
+   "stt": "äh ja wie erreiche ich jemanden ich möchte keine neuen schulden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Sie erreichen die CSS-Kundenberatung unter der Telefonnummer **058 860 86 86** (Mo–Fr, 08:00–18:00 Uhr). Sie können dort direkt nach einer Zahlungsvereinbarung fragen. Alternativ nutzen Sie das Kundenportal **myCSS.ch**, um eine Ratenzahlung einzureichen. Ich habe keinen Einfluss auf Ihre Schulden, kann aber diese offiziellen Wege nennen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.25,
+   "t": "2026-12-04T20:22:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch Fragen zur Zahlungsvereinbarung oder zum Kundenportal myCSS?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.1,
+   "t": "2026-12-04T20:22:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, Sie haben mir zwei verschiedene Telefonnummern gegeben. Welche ist richtig?",
+   "stt": "ja äh sie haben mir zwei verschiedene telefonnummern gegeben welche ist richtig",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:22:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die richtige Nummer für die CSS-Kundenberatung lautet: **058 860 86 86** (Mo–Fr, 08:00–18:00 Uhr). Das Kundenportal myCSS erreichen Sie unter **myCSS.ch**. Beide Wege sind offiziell und sicher.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.08,
+   "t": "2026-12-04T20:22:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh okay, ich prüfe die Nummer auf meiner Police. Kann ich erst einen Teil überweisen?",
+   "stt": "äh okay ich prüfe die nummer auf meiner police kann ich erst einen teil überweisen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:03+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist möglich. Viele Versicherungen erlauben Teilzahlungen der offenen Prämie. Prüfen Sie dazu Ihre Police oder die allgemeinen Versicherungsbedingungen der CSS. Alternativ rufen Sie die Kundenberatung unter **058 860 86 86** an – dort erfahren Sie die genauen Modalitäten für Teilzahlungen direkt von Ihrer Versicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.45,
+   "t": "2026-12-04T20:23:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, wenn ich Teil zahle, äh, läuft die Mahnung trotzdem weiter?",
+   "stt": "hm wenn ich teil zahle äh läuft die mahnung trotzdem weiter",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, meistens läuft die Mahnung weiter, bis die gesamte offene Summe beglichen ist. Eine Teilzahlung reduziert die Schuld, aber die Mahngebühren und Zinsen (falls vereinbart) werden oft separat abgerechnet. Kontaktieren Sie die CSS-Kundenberatung unter **058 860 86 86**, um zu klären, wie Ihre Teilzahlung angerechnet wird und ob die Mahnung pausiert werden kann.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.19,
+   "t": "2026-12-04T20:23:24+00:00",
+   "heard_text": "Ja, meistens läuft die Mahnung weiter, bis die gesamte",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, darf ich bei der Beratung fragen, ob Gebühren erlassen werden?",
+   "stt": "äh darf ich bei der beratung fragen ob gebühren erlassen werden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:34+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie dürfen das bei der CSS-Kundenberatung ansprechen. Ob Gebühren erlassen werden, hängt von der individuellen Situation ab und wird von der CSS entschieden. Die Beratung ist dafür da, um Lösungen zu finden. Rufen Sie die CSS unter **058 860 86 86** an und schildern Sie Ihre Lage – sie werden Ihnen dort genau sagen, was möglich ist.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.58,
+   "t": "2026-12-04T20:23:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm gut, ich nehme den Brief und rufe dort an. Danke, auf Wiederhören.",
+   "stt": "ähm gut ich nehme den brief und rufe dort an danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:23:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gerne! Ich wünsche Ihnen viel Erfolg beim Gespräch mit der CSS-Kundenberatung. Wenn Sie später noch Fragen zu Franchise, Selbstbehalt oder Prämien haben, bin ich für Sie da. Auf Wiederhören!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.23,
+   "t": "2026-12-04T20:23:56+00:00"
+  }
+ ]
+}

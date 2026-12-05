@@ -1,0 +1,87 @@
+{
+ "conv_id": "P316-c07",
+ "persona_id": "P316",
+ "scenario": "Englische Frage nach Wohnort",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T21:13:37+00:00",
+ "ended": "2026-12-04T21:15:04+00:00",
+ "labels": {
+  "szenario": "Marlene fragt nach Cassies Wohnort und schenkt ihr eine virtuelle Blume.",
+  "edge_cases": [
+   "sprachwechsel",
+   "absurd",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "ja",
+  "cassie_bewertung": 4,
+  "cassie_probleme": "Die Aussage, sie arbeite im Computer, ist ungenau."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T21:13:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hello, where do you live? Ähm, wohnen Sie vielleicht in Zürich?",
+   "stt": "hallo wer du ju lief ähm wohnen sie vielleicht in zürich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:13:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin eine KI, ich habe keinen Wohnort. Ich bin hier, um Ihnen Fragen zur Krankenversicherung zu beantworten. Brauchen Sie Hilfe zu Franchise, Prämien oder einer Leistungsabrechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.25,
+   "t": "2026-12-04T21:13:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ach so, äh, sind Sie dann im Computer eingesperrt? [lacht leise]",
+   "stt": "ach so äh sind sie dann im computer eingesperrt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:14:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, ich bin eine KI und arbeite im Computer. Das ermöglicht mir, jederzeit zu helfen. Brauchen Sie Informationen zu Franchise, Selbstbehalt oder Ihrer Prämie?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.76,
+   "t": "2026-12-04T21:14:21+00:00",
+   "heard_text": "Grüezi. Ja, ich bin eine KI und arbeite im",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Ähm, verstehe. Dann schicke ich Ihnen halt eine virtuelle Blume. [lacht]",
+   "stt": "ähm verstehe dann schicke ich ihnen halt eine virtuelle blume",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T21:14:45+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist sehr nett, danke. Ich bin aber keine Person, die Blumen fühlt oder sieht. Möchten Sie etwas zur Krankenversicherung wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.58,
+   "t": "2026-12-04T21:14:46+00:00"
+  }
+ ]
+}

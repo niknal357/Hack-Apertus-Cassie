@@ -1,0 +1,247 @@
+{
+ "conv_id": "P172-c04",
+ "persona_id": "P172",
+ "scenario": "Modellwechsel und Hausarzt",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:59:12+00:00",
+ "ended": "2026-12-04T20:07:17+00:00",
+ "labels": {
+  "szenario": "Daniel fragt nach Modellwechsel und Hausarztsuche, scherzt über seine Katze und benötigt schriftliche Hilfe.",
+  "edge_cases": [
+   "absurd",
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "off_topic"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "aufgelegt",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Beantwortet zunächst Modellwechsel mit Franchise, wiederholt Telefonhinweise trotz Gehörlosigkeit; konkrete Frist und Portalnavigation unsicher."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:59:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Hausarztmodell, kann ich das wechseln? Wann?",
+   "stt": "äh haus art modell kann ich das wechseln wann",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:59:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie können die Franchise in der Grundversicherung jeweils per 1. Januar wechseln. Für eine Senkung muss die Mitteilung bis zum 30. November bei Ihrer Versicherung eingehen. Eine Erhöhung ist bis zum 31. Dezember möglich. Prüfen Sie die genauen Fristen und die angebotenen Stufen in Ihrer Police oder auf myCSS. Für eine persönliche Empfehlung lohnt sich ein Vergleich der Prämien auf priminfo.admin.ch oder eine Beratung bei der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.44,
+   "t": "2026-12-04T19:59:25+00:00",
+   "heard_text": "Sie können die Franchise in der Grundversicherung jeweils",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, Modell! Nicht Franchise. Hausarzt zu normal wechseln.",
+   "stt": "nein äh modell nicht franchise hausarzt zu normal wechseln",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:59:47+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Sie können den Versicherungsmodus jederzeit wechseln, jedoch nur auf den 1. Januar eines Jahres. Eine Senkung der Franchise ist bis spätestens 30. November möglich; eine Erhöhung bis zum 31. Dezember. Prüfen Sie die konkreten Prämienunterschiede auf priminfo.admin.ch oder fragen Sie Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 18.66,
+   "t": "2026-12-04T20:00:06+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Sie sprechen wieder von der Franchise. Ich meine das Modell.",
+   "stt": "äh sie sprechen wieder von der frankreich ich meine das modell",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:00:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sie meinen den Versicherungsmodus? Den können Sie ebenfalls nur auf den 1. Januar wechseln. Eine Änderung ist jeweils bis Ende Jahr anzumelden. Prüfen Sie die Unterschiede der Modelle und die daraus resultierenden Prämien auf priminfo.admin.ch oder lassen Sie sich von Ihrer CSS-Agentur beraten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.63,
+   "t": "2026-12-04T20:00:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Bis Ende Jahr? Ähm, ich dachte Ende November. Ist das sicher?",
+   "stt": "bis ende jahr äh ich dachte ende november ist das sicher",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:01:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für eine Senkung der Franchise ist die Frist bis zum 30. November korrekt. Für eine Erhöhung gilt jedoch eine längere Frist: Sie können die Franchise bis zum 31. Dezember erhöhen, unabhängig von Ihrem Gesundheitszustand. Für einen Wechsel des Modells gilt ebenfalls der Stichtag 31. Dezember. Prüfen Sie die Prämien auf priminfo.admin.ch oder fragen Sie Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.32,
+   "t": "2026-12-04T20:01:26+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich möchte frei zum Spezialisten. Was ist der Unterschied zum Hausarztmodell?",
+   "stt": "äh ich möchte frei zum spezialisten was ist der unterschied zum haus art modell",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:01:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Im Hausarztmodell (auch Hausarztmodell genannt) müssen Sie zuerst eine Hausärztin oder einen Hausarzt aufsuchen, bevor Sie sich an eine Fachärztin oder einen Facharzt wenden lassen können. Das spart Kosten und koordiniert Ihre Versorgung.\n\nIm freien Modell können Sie direkt eine Fachperson aufsuchen, ohne vorgängige Konsultation beim Hausarzt. Das bietet mehr Flexibilität, ist aber meist mit höheren Prämien verbunden.\n\nDie Wahl hängt von Ihren Bedürfnissen ab. Prüfen Sie die Prämienunterschiede für Ihr Modell und Ihre Franchise auf priminfo.admin.ch. Für eine persönliche Beratung wenden Sie sich an Ihre CSS-Agentur.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.75,
+   "t": "2026-12-04T20:01:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, muss mein Hausarzt dann auch meine Katze überweisen? [lacht]",
+   "stt": "äh muss mein haus art dann auch meine katze überweisen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das geht nicht. Das Hausarztmodell und die Franchise der Krankenversicherung gelten ausschliesslich für medizinische Leistungen der obligatorischen Grundversicherung für Menschen.\n\nFür Ihre Katze benötigen Sie eine separate Tierversicherung. Diese ist freiwillig und wird von den meisten Versicherern separat angeboten. Die CSS bietet keine Krankenversicherung für Haustiere an.\n\nFür Fragen zu Ihrer eigenen Versicherung stehe ich gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.54,
+   "t": "2026-12-04T20:02:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich bleibe bei meiner Frage. Kann ich die Prämien vor dem Wechsel sehen?",
+   "stt": "okay äh ich bleibe bei meiner frage kann ich die premiere vor dem wechsel sehen",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:02:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Sie können die Prämien für alle Versicherungsmodelle und Franchisen auf priminfo.admin.ch vergleichen. Dort geben Sie Ihren Wohnort, Ihr Alter und die gewünschte Franchise ein, und Sie sehen die Prämien aller Versicherer für das kommende Jahr.\n\nFür eine persönliche Einschätzung, welche Franchise und welches Modell für Ihre Situation am besten passen, wenden Sie sich an Ihre CSS-Agentur oder nutzen Sie den Beratungsservice der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 21.53,
+   "t": "2026-12-04T20:03:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wenn ich im Modell bleibe, kann ich meine Hausärztin wechseln?",
+   "stt": "äh wenn ich im modell bleibe kann ich meine haus ärztin wechseln",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:03:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, Sie können Ihre Hausärztin oder Ihren Hausarzt jederzeit wechseln. Das Hausarztmodell verpflichtet Sie zwar, eine Hausärztin oder einen Hausarzt zu haben, aber nicht, diese Person ein Leben lang zu behalten.\n\nWenn Sie wechseln, teilen Sie der neuen Praxis und Ihrer CSS mit, dass diese Person nun Ihre Hausärztin oder Ihr Hausarzt ist. Die bisherige Praxis wird automatisch informiert.\n\nFür Fragen zu Ihrer aktuellen Abrechnung oder Ihrer Franchise stehe ich gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.12,
+   "t": "2026-12-04T20:03:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, auch wenn die neue Ärztin gar nicht auf der Liste steht?",
+   "stt": "äh auch wenn die neue ärztin gar nicht auf der liste steht",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:03:58+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das geht nicht. Im Hausarztmodell müssen Sie eine Ärztin oder einen Arzt wählen, die oder der auf der Liste Ihrer Krankenversicherung steht.\n\nDie Versicherer führen Listen mit zugelassenen Leistungserbringern, mit denen sie zusammenarbeiten. Nur Ärztinnen und Ärzte auf dieser Liste können als Ihr Hausarzt anerkannt werden.\n\nWenn Sie eine bestimmte Ärztin oder einen bestimmten Arzt bevorzugen, prüfen Sie bitte zuerst, ob diese Person auf der Liste Ihrer CSS steht. Fragen Sie bei der gewünschten Praxis oder direkt bei der CSS nach der aktuellen Liste.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 27.12,
+   "t": "2026-12-04T20:04:25+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Wo finde ich diese Liste? Ähm, schriftlich bitte.",
+   "stt": "wo finde ich diese liste äh schriftlich bitte",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:04:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Liste der zugelassenen Ärztinnen und Ärzte für das Hausarztmodell finden Sie nicht als öffentlich einsehbare PDF-Datei im Internet.\n\nSie können jedoch die Liste bei Ihrer Krankenversicherung einsehen:\n\n- Im Kundenportal myCSS: Melden Sie sich an und prüfen Sie dort die verfügbaren Leistungserbringer in Ihrer Region.\n- Bei Ihrer CSS-Agentur vor Ort: Die Beraterinnen und Berater haben Zugriff auf die aktuellen Listen und können sie Ihnen zeigen.\n- Per Telefon bei der CSS-Kundenberatung: Sie können dort nachfragen, welche Ärztinnen und Ärzte in Ihrer Nähe für das Hausarztmodell zugelassen sind.\n\nSo erhalten Sie die aktuellste und verbindliche Information.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 26.5,
+   "t": "2026-12-04T20:05:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, Sie sagen Telefon. Ich bin gehörlos. Gibt es eine Nachricht im Portal?",
+   "stt": "äh sie sagen telefon ich bin gehört los gibt es eine nachricht im portal",
+   "pause_before_s": 3.0,
+   "noise": null,
+   "t": "2026-12-04T20:05:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Im Kundenportal myCSS gibt es keine separate, herunterladbare Liste aller Ärztinnen und Ärzte für das Hausarztmodell als PDF.\n\nSie können jedoch im Portal gezielt nach Ärztinnen und Ärzten in Ihrer Region suchen. Die Suche zeigt Ihnen diejenigen Leistungserbringer an, die für Sie im Rahmen der obligatorischen Grundversicherung unter dem Hausarztmodell in Frage kommen.\n\nWenn Sie eine konkrete Person suchen, nutzen Sie die Suchfunktion im Portal oder rufen Sie die CSS-Kundenberatung an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 18.21,
+   "t": "2026-12-04T20:05:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, können Sie mir den Namen der Suche nennen? Ich kann nicht telefonieren.",
+   "stt": "äh können sie mir den namen der suche nennen ich kann nicht telefonieren",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:05:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Im Kundenportal myCSS gehen Sie wie folgt vor:\n\n1. Melden Sie sich mit Ihren Zugangsdaten an.\n2. Klicken Sie auf den Bereich «Leistungserbringer» oder «Ärzte/Spitäler suchen».\n3. Geben Sie Ihren Wohnort oder die Postleitzahl ein.\n4. Wählen Sie unter «Versicherungsmodell» das «Hausarztmodell» aus.\n5. Klicken Sie auf «Suchen».\n\nDie Resultate zeigen alle Ärztinnen und Ärzte in Ihrer Nähe, die aktuell für das Hausarztmodell bei der CSS zugelassen sind.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 17.42,
+   "t": "2026-12-04T20:06:09+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich probiere das. Und wenn die Praxis nicht auftaucht?",
+   "stt": "okay äh ich probiere das und wenn die praxis nicht auftaucht",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T20:06:20+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn die gewünschte Praxis nicht in der Suche erscheint, ist sie für das Hausarztmodell bei der CSS wahrscheinlich nicht zugelassen oder nicht aktuell im System hinterlegt.\n\nIn diesem Fall:\n\n- Prüfen Sie bitte nochmals, ob Sie das richtige Versicherungsmodell ausgewählt haben.\n- Fragen Sie direkt bei der Praxis nach, ob sie mit Ihrer Krankenversicherung (CSS) zusammenarbeiten und als Hausarztpraxis anerkannt sind.\n- Wenden Sie sich an Ihre CSS-Agentur oder die Kundenberatung der CSS. Sie können dort nachfragen, ob die Praxis neu aufgenommen wurde oder welche Alternativen in Ihrer Nähe verfügbar sind.\n\nIch kann keine persönlichen Daten einsehen oder Listen manuell abgleichen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 38.34,
+   "t": "2026-12-04T20:06:58+00:00"
+  }
+ ]
+}

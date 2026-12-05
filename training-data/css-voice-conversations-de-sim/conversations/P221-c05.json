@@ -1,0 +1,218 @@
+{
+ "conv_id": "P221-c05",
+ "persona_id": "P221",
+ "scenario": "Unfallversicherung über Arbeitgeber bei reduzierter Arbeitszeit",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:19:48+00:00",
+ "ended": "2026-12-04T20:22:04+00:00",
+ "labels": {
+  "szenario": "Arben fragt bei reduzierter Arbeitszeit nach Unfalldeckung und bezweifelt die Antworten.",
+  "edge_cases": [
+   "absurd",
+   "unterbrechung",
+   "pause"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt falsch, die Grundversicherung könne Freizeitunfälle nicht decken, empfiehlt private Versicherung und verkennt die Bedeutung der Achtstundengrenze; nennt unbestätigte Telefonnummer."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:19:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also äh, ich arbeite neu weniger Stunden. Muss ich Unfall bei der Krankenkasse einschliessen?",
+   "stt": "also äh ich arbeite neu weniger stunden muss ich unfall bei der krankenkasse einschliessen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:19:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Grundversicherung nach KVG deckt Unfälle nicht automatisch ab. Dafür braucht es eine zusätzliche Unfallversicherung. Ob Sie diese über Ihre Krankenkasse oder separat abschliessen, hängt von Ihrer Arbeitssituation ab. Bei einem Arbeitgeber mit mindestens 8 Stunden pro Woche übernimmt meist die obligatorische Unfallversicherung (UVG) der Arbeitgeberin die Kosten. Arbeiten Sie weniger, ist dies nicht immer der Fall. Prüfen Sie bitte Ihre Police oder fragen Sie Ihren Arbeitgeber. Für eine persönliche Einschätzung Ihrer Situation kontaktieren Sie die CSS-Beratung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.52,
+   "t": "2026-12-04T20:19:58+00:00",
+   "heard_text": "Grüezi. Die Grundversicherung nach KVG deckt Unfälle nicht automatisch ab. Dafür braucht",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, sieben Stunden pro Woche beim gleichen Chef, vorher waren es zwölf.",
+   "stt": "äh sieben stunden pro woche beim gleichen chef vorher waren es zwölf",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:01+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die obligatorische Grundversicherung nach KVG deckt Unfälle nur ab, wenn sie während der Arbeit, auf dem Arbeitsweg oder bei einer unfallähnlichen Körperschädigung passieren. Bei einem Pensum von sieben Stunden pro Woche ist das Risiko geringer, aber keine Versicherung deckt alle Unfälle im Alltag automatisch ab. Für umfassenden Schutz empfehle ich eine private Unfallversicherung. Prüfen Sie auch, ob Ihr Arbeitgeber eine Versicherung anbietet. Für Details zu Ihrer persönlichen Situation wenden Sie sich bitte an die CSS-Beratung oder schauen Sie auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.16,
+   "t": "2026-12-04T20:20:11+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, also wenn ich am Sonntag vom Velo falle, zahlt dann niemand?",
+   "stt": "moment also wenn ich am sonntag vom velo falle zahlt dann niemand",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig. Die obligatorische Grundversicherung nach KVG zahlt bei einem Velounfall am Sonntag, der nicht auf dem Arbeitsweg oder während der Arbeit passiert, nichts. Sie deckt nur Unfälle am Arbeitsplatz, auf dem Arbeitsweg und unfallähnliche Körperschädigungen (wie Muskelrisse). Für einen solchen Fall brauchen Sie eine private Unfallversicherung. Diese übernehmen Kosten wie Heilbehandlung, Invaliditätsleistungen oder Todesfallleistungen. Für eine persönliche Beratung zu einer privaten Unfallversicherung kontaktieren Sie bitte die CSS oder nutzen Sie myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.95,
+   "t": "2026-12-04T20:20:20+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh mein Kollege sagt, Unfall kann in Grundversicherung rein. Ist das nicht so?",
+   "stt": "aber äh mein kollege sagt unfall kann in grundversicherung rein ist das nicht so",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:24+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist ein weit verbreiteter Irrtum. Die obligatorische Grundversicherung nach KVG deckt Unfälle nur in drei Fällen: während der Arbeit, auf dem direkten Arbeitsweg oder bei einer unfallähnlichen Körperschädigung (z.B. Meniskusriss beim Sport). Ein Velounfall am Sonntag, der nicht auf dem Weg zur Arbeit passiert, ist kein versicherter Unfall im KVG. Ihr Kollege verwechselt das möglicherweise mit der Unfallversicherung nach UVG, die Arbeitgeber für ihre Angestellten abschliessen müssen. Für den privaten Alltag braucht es eine separate private Unfallversicherung. Lassen Sie sich bei der CSS persönlich beraten oder schauen Sie auf myCSS für Details.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.21,
+   "t": "2026-12-04T20:20:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das klingt komisch. [Pause 3 s] Äh, soll ich also CSS anrufen und Unfall einschliessen lassen?",
+   "stt": "das klingt komisch äh soll ich also css anrufen und unfall einschliessen lassen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:38+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die CSS kann Ihnen keine Unfallversicherung nach KVG anbieten. Die obligatorische Grundversicherung nach KVG deckt Unfälle nur in den drei genannten Fällen ab (Arbeit, Arbeitsweg, unfallähnliche Körperschädigung). Für umfassenden Unfallschutz brauchen Sie eine private Unfallversicherung, die Sie bei der CSS oder einem anderen Versicherer abschliessen können. Ich kann keine Versicherungsverträge abschliessen oder persönliche Daten entgegennehmen. Für ein konkretes Angebot rufen Sie die CSS-Kundenberatung an oder nutzen Sie das Portal myCSS, um eine private Unfallversicherung zu prüfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.87,
+   "t": "2026-12-04T20:20:46+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Sind Sie sicher? Äh, meine Frau hat Unfall in ihrer Grundversicherung, glaube ich.",
+   "stt": "sind sie sicher äh meine frau hat unfall in ihrer grundversicherung glaube ich",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:20:51+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin eine KI und kann keine persönlichen Versicherungsdaten einsehen. Ich kann nur allgemeine Regeln nennen. Die obligatorische Grundversicherung nach KVG deckt Unfälle nur ab, wenn sie während der Arbeit, auf dem Arbeitsweg oder bei einer unfallähnlichen Körperschädigung passieren. Wenn Ihre Frau einen Unfall hatte, der nicht in diese Kategorie fällt, zahlt die Grundversicherung nichts. Ob ihre Versicherung etwas übernimmt, hängt vom genauen Hergang ab. Für eine verbindliche Auskunft muss Ihre Frau die CSS-Kundenberatung kontaktieren oder ihre Police prüfen. Ich kann keine persönlichen Abrechnungen einsehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.89,
+   "t": "2026-12-04T20:20:59+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Also, muss ich jetzt einen Helm sogar im Bett tragen? [lacht] Das ist doch verrückt.",
+   "stt": "also muss ich jetzt einen helm sogar im bett tragen das ist doch verrückt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist natürlich nicht nötig und auch nicht sinnvoll. Ich habe das nicht gesagt. Ich habe nur erklärt, dass die obligatorische Grundversicherung nach KVG keinen umfassenden Schutz bietet. Für Unfälle im Alltag, auch im Bett, braucht es eine private Unfallversicherung. Das ist eine zusätzliche Absicherung, die Sie freiwillig abschliessen können. Sie müssen weder im Bett noch sonst wo einen Helm tragen. Möchten Sie wissen, wie Sie eine private Unfallversicherung bei der CSS prüfen können, oder haben Sie noch eine andere Frage zur Grundversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.37,
+   "t": "2026-12-04T20:21:10+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, was ist dann der Unterschied zwischen Arbeitsunfall und Freizeitunfall bei sieben Stunden?",
+   "stt": "äh was ist dann der unterschied zwischen arbeitsunfall und freizeitunfall bei sieben stunden",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Der Unterschied liegt im Zeitpunkt und Ort des Unfalls:\n\n*   **Arbeitsunfall:** Passiert während der Arbeit oder auf dem direkten Arbeitsweg. Er wird von der obligatorischen Unfallversicherung (UVG) übernommen, die Ihr Arbeitgeber abschliesst. Sie müssen nichts zusätzlich zahlen.\n*   **Freizeitunfall:** Passiert in der Freizeit, zum Beispiel beim Velofahren am Sonntag, beim Sport oder im Haushalt. Die obligatorische Grundversicherung nach KVG zahlt nur, wenn es sich um eine unfallähnliche Körperschädigung handelt (z.B. Meniskusriss beim Sport) oder wenn Sie sich auf dem Arbeitsweg verletzen.\n\nBei einem Pensum von sieben Stunden pro Woche sind Sie während der Arbeit und auf dem Arbeitsweg versichert. In der restlichen Zeit sind Sie im Rahmen der Grundversicherung nur sehr eingeschränkt geschützt. Für den umfassenden Schutz im Alltag empfiehlt sich eine private Unfallversicherung. Möchten Sie wissen, wie Sie eine solche bei der CSS prüfen können?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.75,
+   "t": "2026-12-04T20:21:23+00:00",
+   "heard_text": "Grüezi. Der Unterschied liegt im Zeitpunkt und Ort des Unfalls:",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Und äh wenn ich wieder zwölf Stunden arbeite, muss ich dann der CSS Bescheid sagen?",
+   "stt": "und äh wenn ich wieder zwölf stunden arbeite muss ich dann der css bescheid sagen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:28+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein, Sie müssen der CSS keine Arbeitszeitänderung melden. Ihre Grundversicherung bleibt gleich, egal ob Sie sieben oder zwölf Stunden pro Woche arbeiten. Die obligatorische Grundversicherung nach KVG deckt Unfälle nur während der Arbeit, auf dem Arbeitsweg oder bei unfallähnlichen Körperschädigungen ab. Die Anzahl Ihrer Arbeitsstunden beeinflusst den Versicherungsschutz nicht. Falls Sie eine private Unfallversicherung abgeschlossen haben, prüfen Sie bitte die Bedingungen in Ihrer Police, ob sich die Deckung mit der höheren Arbeitszeit ändert. Für Details zu Ihrer Police wenden Sie sich an die CSS-Kundenberatung oder myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.24,
+   "t": "2026-12-04T20:21:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Vorher sagten Sie doch acht Stunden beim Arbeitgeber. Äh, jetzt spielt das keine Rolle?",
+   "stt": "vorher sagten sie doch acht stunden beim arbeitgeber äh jetzt spielt das keine rolle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Genau. Die Anzahl Ihrer Arbeitsstunden spielt für die obligatorische Grundversicherung nach KVG keine Rolle. Diese deckt Unfälle nur während der Arbeit, auf dem Arbeitsweg oder bei einer unfallähnlichen Körperschädigung ab. Ob Sie sieben oder zwölf Stunden arbeiten, ändert nichts daran. Eine höhere Arbeitszeit beeinflusst den Versicherungsschutz der Grundversicherung nicht. Wenn Sie sich trotzdem umfassend absichern möchten, hilft eine private Unfallversicherung. Für Ihre persönliche Situation und die Möglichkeit einer privaten Versicherung kontaktieren Sie die CSS-Beratung oder schauen Sie auf myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.89,
+   "t": "2026-12-04T20:21:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich frage meinen Arbeitgeber und die CSS selber. Das überzeugt mich nicht. Tschüss.",
+   "stt": "nein äh ich frage meinen arbeitgeber und die css selber das überzeugt mich nicht tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:21:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich verstehe, dass Sie verunsichert sind. Die Regeln kommen jedoch vom Gesetzgeber (KVG und KVV) und gelten für alle Versicherer gleich. Ich kann keine Ausnahmen gewähren oder anders antworten, als es die offiziellen Quellen vorgeben. Wenn Sie unsicher sind, ist eine persönliche Beratung bei der CSS der beste Weg. Sie können die CSS jederzeit unter der kostenlosen Nummer 0800 22 22 20 anrufen oder myCSS nutzen. Ich wünsche Ihnen alles Gute und einen guten Tag. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.46,
+   "t": "2026-12-04T20:21:58+00:00"
+  }
+ ]
+}

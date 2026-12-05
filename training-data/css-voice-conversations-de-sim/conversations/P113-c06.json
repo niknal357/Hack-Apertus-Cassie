@@ -1,0 +1,221 @@
+{
+ "conv_id": "P113-c06",
+ "persona_id": "P113",
+ "scenario": "Prämienrechnung für Ehefrau und Zahlung durch Partnerin",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:55:41+00:00",
+ "ended": "2026-12-04T19:58:27+00:00",
+ "labels": {
+  "szenario": "Eine Frau fragt nach Zahlung der Prämien ihrer Ehefrau und der Kinder und nach Sammelrechnungen.",
+  "edge_cases": [
+   "sprachwechsel",
+   "stt_fehler",
+   "stille",
+   "pause",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Wiederholt Begrüssung, macht unbelegte pauschale Aussagen zu Sammelrechnungen und zur Kombination zweier Referenzen in einer Zahlung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:55:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, meine Frau ist bei CSS, ich auch. Kann ich ihre Prämienrechnung von meinem Konto bezahlen?",
+   "stt": "ähm meine frau ist bei css ich auch kann ich ihre premiere rechnung von meinem konto bezahlen",
+   "pause_before_s": 0.0,
+   "noise": "Werkstattlärm",
+   "t": "2026-12-04T19:55:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie von der CSS. Als Sprachassistentin habe ich keinen Zugriff auf Konten oder Zahlungen. Sie können die Prämienrechnung Ihrer Frau nicht über mein System bezahlen.\n\nFür Zahlungen nutzen Sie bitte das Kundenportal myCSS, die CSS-App oder die Zahlungsoptionen auf der Rechnung selbst (z.B. QR-Code, Bankdetails). Bei Fragen zur Rechnung oder zum Konto wenden Sie sich am besten direkt an die Kundenberatung der CSS unter der Nummer, die auf Ihrer Rechnung oder im Portal steht.\n\nHaben Sie sonst noch Fragen zur Krankenversicherung, zum Beispiel zu Franchise, Selbstbehalt oder Prämienmodellen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.12,
+   "t": "2026-12-04T19:55:47+00:00",
+   "heard_text": "Grüezi. Ich bin Cassie von der CSS. Als Sprachassistentin",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, nicht durch Sie. Ähm, per Bank, mein Konto, ihr QR-Code?",
+   "stt": "nein nicht durch sie ähm per bank mein konto ihr qr code",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:51+00:00",
+   "interrupted_cassie_after_words": 9
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das geht nicht über mich. Bezahlen Sie die Prämienrechnung direkt über Ihr Bankkonto mit dem QR‑Code auf der Rechnung oder über das Kundenportal myCSS. Für Fragen zur Rechnung wenden Sie sich an die CSS‑Kundenberatung oder eine Agentur in Ihrer Nähe.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.88,
+   "t": "2026-12-04T19:55:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. [Pause 3 s] Muss ihr Name bei der Überweisung stehen oder meiner?",
+   "stt": "okay muss ihr name bei der überweisung stehen oder meiner",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Bei der Zahlung per QR‑Code oder e‑Banking muss in der Regel Ihre eigene IBAN angegeben werden. Der Name der versicherten Person (Ihre Frau) erscheint auf der Rechnung, aber für die Überweisung braucht die Bank Ihre Kontodaten. Prüfen Sie die Angaben auf der Rechnung oder im myCSS‑Portal. Für Details zur Zahlung empfiehlt sich ein kurzer Anruf bei der CSS‑Kundenberatung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.93,
+   "t": "2026-12-04T19:56:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, wichtig ist doch die Referenznummer, oder? Damit sie zugeordnet wird.",
+   "stt": "ähm wichtig ist doch die referenznummer oder damit sie zugeordnet wird",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:07+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig: Für die Zuordnung der Zahlung ist die Referenznummer auf der Prämienrechnung entscheidend. Geben Sie diese Nummer in das Feld „Verwendungszweck“ oder „Zahlungsreferenz“ ein. Der Name der versicherten Person ist für die Zuordnung nicht zwingend erforderlich, solange die Referenznummer korrekt ist. Sollten Sie unsicher sein, rufen Sie die CSS‑Kundenberatung an – die Nummer finden Sie auf der Rechnung oder im myCSS‑Portal.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.82,
+   "t": "2026-12-04T19:56:14+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und ähm die Kinderrechnung hat eine andere Nummer? Je dois vérifier?",
+   "stt": "und ähm die kinder rechnung hat eine andere nummer jeh dwa werifje",
+   "pause_before_s": 1.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, jede Rechnung hat eine eigene Referenznummer. Die Kinderrechnung hat eine andere Nummer als die erwachsene. Verwenden Sie für die jeweilige Rechnung die Referenznummer, die genau darauf gedruckt ist. Geben Sie diese Nummer im Feld „Verwendungszweck“ oder „Zahlungsreferenz“ ein, damit die Zahlung korrekt zugeordnet wird. Haben Sie die Nummer auf der Rechnung nicht mehr, rufen Sie die CSS‑Kundenberatung an – die Nummer kann dort nachgeschlagen werden.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.54,
+   "t": "2026-12-04T19:56:23+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:27+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da. Haben Sie noch eine Frage zur Zahlung oder zur Zuordnung der Referenznummer?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 15.85,
+   "t": "2026-12-04T19:56:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ich suchte die Rechnung. Ähm, kann ich beide Beträge in einer Zahlung zusammenfassen?",
+   "stt": "ja ich suchte die rechnung ähm kann ich beide beträge in einer zahlung zusammenfassen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Grundsätzlich können Sie die beiden Prämienrechnungen zusammen überweisen, wenn Ihre Bank das zulässt und Sie die beiden Referenznummern korrekt im Verwendungszweck angeben. Es ist jedoch einfacher und sicherer, jede Rechnung einzeln zu bezahlen, damit die CSS die Beträge eindeutig zuordnen kann. Prüfen Sie die Bedingungen Ihrer Bank und die Angaben auf den Rechnungen. Für eine persönliche Empfehlung rufen Sie die CSS‑Kundenberatung an – die Nummer finden Sie auf der Rechnung oder im myCSS‑Portal.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.9,
+   "t": "2026-12-04T19:56:53+00:00",
+   "heard_text": "Grüezi. Grundsätzlich können Sie die beiden Prämienrechnungen zusammen",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich mache lieber zwei. Und wenn ich versehentlich zweimal dieselbe zahle?",
+   "stt": "hm ich mache lieber zwei und wenn ich versehentlich zweimal dieselbe zahle",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:59+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist eine gute Vorsichtsmassnahme. Bezahlen Sie lieber zwei separate Überweisungen mit den jeweiligen Referenznummern der beiden Rechnungen. So ist sichergestellt, dass jede Rechnung korrekt zugeordnet wird. Sollten Sie versehentlich doppelt zahlen, kontaktieren Sie umgehend die CSS‑Kundenberatung – die können das dann klären.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 19.54,
+   "t": "2026-12-04T19:57:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Ähm, bekommen wir überhaupt eine gemeinsame Rechnung als Ehepaar?",
+   "stt": "gut ähm bekommen wir überhaupt eine gemeinsame rechnung als ehepaar",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:57:23+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. In der obligatorischen Grundversicherung der Krankenkasse gibt es keine gemeinsame Rechnung für Ehepaare. Jede Person hat ihr eigenes Versicherungsverhältnis und erhält eine eigene Prämienrechnung. Die Prämien werden separat berechnet und separat bezahlt, auch wenn Sie zusammenleben. Für die Ehepartner‑Prämie gibt es keine gesetzliche Regelung; die Versicherer bieten keine gemeinsamen Abrechnungen an. Fragen Sie bei der CSS‑Kundenberatung nach, ob es in Ihrer Situation andere Möglichkeiten gibt, die Zahlungsabwicklung zu vereinfachen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 22.35,
+   "t": "2026-12-04T19:57:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, ich dachte, eine Sammelrechnung wäre möglich. Ähm, das kläre ich direkt.",
+   "stt": "hm ich dachte eine sammelrechnung wäre möglich ähm das kläre ich direkt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:57:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist verständlich, aber in der obligatorischen Grundversicherung gibt es keine Sammelrechnung für Ehepaare. Jede Person hat ihr eigenes Versicherungsverhältnis und erhält eine eigene Prämienrechnung. Für Fragen zur Abwicklung Ihrer Zahlungen oder um zu klären, was in Ihrer Police genau steht, wenden Sie sich direkt an die CSS‑Kundenberatung oder eine Agentur in Ihrer Nähe. Ich habe keinen Zugriff auf persönliche Versicherungsdaten und kann keine individuellen Policen einsehen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 23.69,
+   "t": "2026-12-04T19:58:13+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja danke, auf Wiederhören.",
+   "stt": "ja danke auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:58:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Auf Wiederhören und alles Gute. Wenn Sie weitere Fragen haben – auch zu Franchise, Selbstbehalt oder Prämien – melden Sie sich gern.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.13,
+   "t": "2026-12-04T19:58:20+00:00"
+  }
+ ]
+}

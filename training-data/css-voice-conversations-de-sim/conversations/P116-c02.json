@@ -1,0 +1,215 @@
+{
+ "conv_id": "P116-c02",
+ "persona_id": "P116",
+ "scenario": "Fussball und gebrochenes Bein",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:44:52+00:00",
+ "ended": "2026-12-04T19:50:26+00:00",
+ "labels": {
+  "szenario": "Nach einem Fussballbruch fragt Luca nach der zuständigen Versicherung.",
+  "edge_cases": [
+   "unterbrechung",
+   "stille"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet wiederholt, UVG decke keine Freizeitunfälle, trotz Hinweis auf mehr als acht Stunden und Nichtberufsunfall."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:44:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, beim Fussball ist mein Bein gebrochen. Welche Versicherung zahlt das Spital?",
+   "stt": "äh beim fussball ist mein bein gebrochen welche versicherung zahlt das spital",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:15+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einem Unfall beim Fussball zahlt die obligatorische Krankenversicherung (Grundversicherung) die medizinisch notwendigen Leistungen. Das Spital wird also von deiner Krankenkasse übernommen, abzüglich Franchise und Selbstbehalt. Für Schäden an Dritten (z. B. andere Spieler, Eigentum) kommt deine private Haftpflichtversicherung auf. Falls du eine Unfallversicherung hast, kann diese Leistungen ergänzen. Für Details zu deiner konkreten Abrechnung wende dich an deine CSS-Agentur oder nutze myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.22,
+   "t": "2026-12-04T19:45:22+00:00",
+   "heard_text": "Bei einem Unfall beim Fussball zahlt die obligatorische Krankenversicherung (Grundversicherung) die medizinisch",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Aber äh, ich arbeite mehr als acht Stunden. Zahlt nicht die Unfallversicherung vom Chef?",
+   "stt": "aber äh ich arbeite mehr als acht stunden zahlt nicht die unfallversicherung vom chef",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:45:45+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Sie haben recht. Für Unfälle während der Arbeit oder auf dem Arbeitsweg ist die Unfallversicherung (UVG) Ihres Arbeitgebers zuständig. Die Krankenversicherung übernimmt nur die Kosten, wenn es sich um eine Krankheit handelt oder wenn Sie ausserhalb der Arbeit und nicht auf dem Arbeitsweg verunfallen. Für Ihre Beinverletzung wenden Sie sich bitte direkt an Ihre Unfallversicherung oder Ihren Arbeitgeber. Ich kann keine persönlichen Daten einsehen oder Abrechnungen prüfen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.09,
+   "t": "2026-12-04T19:45:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 5.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:04+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie noch eine Frage zur Kostenbeteiligung oder zu Ihrer Versicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.72,
+   "t": "2026-12-04T19:46:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, Sie sagten aber gerade, Freizeit sei nicht gedeckt. Das war am Sonntag.",
+   "stt": "ja äh sie sagten aber gerade freizeit sei nicht gedeckt das war am sonntag",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:46:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist korrekt. Die Unfallversicherung (UVG) deckt Unfälle während der Arbeit und auf dem Arbeitsweg ab. Bei einem Unfall in der Freizeit, zum Beispiel beim Fussball am Sonntag, übernimmt die obligatorische Krankenversicherung (Grundversicherung) die Kosten für die medizinische Behandlung. Die Kostenbeteiligung (Franchise und Selbstbehalt) kommt dann zur Anwendung. Haben Sie Fragen dazu, wie die Kostenbeteiligung bei Ihrer CSS konkret berechnet wird?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.79,
+   "t": "2026-12-04T19:46:58+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, das glaube ich nicht. Ein Kollege sagte Nichtberufsunfall ist bei meinem Pensum dabei.",
+   "stt": "ähm das glaube ich nicht ein kollege sagte nichtberufsunfall ist bei meinem pensum dabei",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:25+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich kann Ihre Versicherungspolice nicht einsehen. Ob ein Nichtberufsunfall bei Ihrem Pensum versichert ist, hängt von der Police und den Bedingungen Ihres Arbeitgebers ab. Die obligatorische Krankenversicherung übernimmt zwar die Behandlung, aber die Kostenbeteiligung (Franchise und Selbstbehalt) bleibt bestehen. Die Unfallversicherung (UVG) ist für Nichtberufsunfälle nur bei bestimmten Arbeitsverhältnissen oder über eine private Zusatzversicherung abgedeckt. Prüfen Sie bitte Ihre Police oder fragen Sie direkt bei Ihrer CSS nach, welche Leistungen für Sie genau gelten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.27,
+   "t": "2026-12-04T19:47:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, sollte ich also direkt beim Chef eine Unfallmeldung machen?",
+   "stt": "okay äh sollte ich also direkt beim chef eine unfallmeldung machen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja, das ist der richtige Schritt, wenn Sie glauben, dass ein Unfallversicherer involviert sein könnte. Melden Sie den Vorfall sofort bei Ihrem Arbeitgeber. Er ist verpflichtet, den Unfall bei seiner Unfallversicherung zu melden. Die Krankenversicherung bleibt für die medizinische Versorgung zuständig, bis geklärt ist, wer letztlich die Kosten übernimmt. Sie können sich parallel auch bei der CSS erkundigen, wie die Kostenbeteiligung bei Ihrer Franchise für die Behandlung berechnet wird. Haben Sie die Franchise bereits erreicht, oder ist das noch offen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 5.15,
+   "t": "2026-12-04T19:47:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, nein, die Franchise ist noch nicht erreicht. Aber ich will erstmal wissen, wer zuständig ist.",
+   "stt": "äh nein die frankreich ist noch nicht erreicht aber ich will erstmal wissen wer zuständig ist",
+   "pause_before_s": 1.5,
+   "noise": null,
+   "t": "2026-12-04T19:48:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für Unfälle in der Freizeit ist grundsätzlich die obligatorische Krankenversicherung (Grundversicherung) zuständig. Die Unfallversicherung (UVG) übernimmt nur bei Unfällen während der Arbeit oder auf dem Arbeitsweg. Da Sie am Sonntag Fussball gespielt haben, liegt ein Freizeitunfall vor. Die CSS übernimmt die medizinischen Kosten gemäss Ihrer Franchise und dem Selbstbehalt. Die Unfallversicherung Ihres Arbeitgebers greift hier nicht. Möchten Sie wissen, wie die Kostenbeteiligung bei Ihrer aktuellen Franchise konkret berechnet wird, sobald eine Rechnung vorliegt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.19,
+   "t": "2026-12-04T19:48:52+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, ähm, das ist doch ein Nichtberufsunfall. Was heisst UVG überhaupt?",
+   "stt": "nein ähm das ist doch ein nichtberufsunfall was heisst uvg überhaupt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "UVG steht für «Unfallversicherungsgesetz». Die Unfallversicherung nach UVG ist für Unfälle während der Arbeit und auf dem Arbeitsweg da. Für einen Unfall beim Fussball am Sonntag handelt es sich um einen Nichtberufsunfall. Die UVG übernimmt hier nicht. Die obligatorische Krankenversicherung (Grundversicherung) zahlt die Behandlung, aber Sie tragen die Kostenbeteiligung (Franchise und Selbstbehalt) selbst. Möchten Sie wissen, wie hoch diese Kostenbeteiligung bei Ihrer aktuellen Franchise wäre, wenn Sie eine Rechnung für die Behandlung erhalten?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.03,
+   "t": "2026-12-04T19:49:05+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin verwirrt. Wo finde ich eine verlässliche Auskunft zu Nichtberufsunfällen?",
+   "stt": "ähm ich bin verwirrt wo finde ich eine verlässliche auskunft zu nichtberufsunfällen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die verlässlichste Quelle ist die offizielle Website des Bundesamts für Gesundheit (BAG) unter bfs.admin.ch oder bag.admin.ch. Dort finden Sie Merkblätter und Erklärungen zur obligatorischen Krankenversicherung und zur Unfallversicherung. Auch auf priminfo.admin.ch können Sie die Prämien und Leistungen der Versicherer vergleichen. Für Ihre persönliche Situation wenden Sie sich direkt an Ihre CSS Versicherung oder eine Agentur in Ihrer Nähe. Ich habe keinen Zugriff auf Ihre Police und kann keine individuelle Auskunft geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.38,
+   "t": "2026-12-04T19:49:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, danke. Ich frage zuerst die Personalstelle und schaue beim BAG nach.",
+   "stt": "äh danke ich frage zuerst die personalstelle und schaue beim bag nach",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist ein sehr guter Plan. Die Personalstelle Ihres Arbeitgebers weiss am schnellsten, ob für Sie eine private Unfallversicherung besteht. Das BAG liefert die allgemeinen gesetzlichen Grundlagen. Für Ihre konkrete Abrechnung und Franchise bleibt die CSS Ihre Ansprechpartnerin. Wenn Sie später eine Rechnung für die Behandlung haben, helfe ich Ihnen gerne, die Kostenbeteiligung zu verstehen. Haben Sie sonst noch Fragen zur Krankenversicherung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.43,
+   "t": "2026-12-04T19:49:37+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, äh, das war alles. Ich melde den Unfall jetzt. Tschüss.",
+   "stt": "ja äh das war alles ich melde den unfall jetzt tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:49:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss und gute Besserung! Falls Sie später Fragen zu Franchise, Selbstbehalt oder Prämien haben, sind Sie bei der CSS gut aufgehoben. Gute Erholung!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.82,
+   "t": "2026-12-04T19:49:55+00:00"
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "conv_id": "P142-c02",
+ "persona_id": "P142",
+ "scenario": "Entsendung nach Deutschland und Versicherungsstatus",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:47:18+00:00",
+ "ended": "2026-12-04T19:48:04+00:00",
+ "labels": {
+  "szenario": "Ein entsandter Techniker fragt nach seiner Versicherung und dem Formular A1.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "stille",
+   "stt_auslassung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Pauschale und ungesicherte Zusagen zum Versicherungsstatus; A1-Frage wiederholt verfehlt und Formular pauschal als unnötig dargestellt."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:47:18+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich werde für sechs Monate nach Stuttgart geschickt. Bleibe ich bei der CSS versichert?",
+   "stt": "äh ich werde für sechs monate nach stuttgart geschickt bleibe ich bei der css versichert",
+   "pause_before_s": 0.0,
+   "noise": "Werkhalle",
+   "t": "2026-12-04T19:47:18+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, Sie bleiben bei der CSS versichert. Die Grundversicherung nach KVG gilt in der ganzen Schweiz und auch im Ausland, solange Sie in der Schweiz wohnen und Ihre Prämien bezahlen. Für Ihre Zeit in Stuttgart gilt Ihr Vertrag unverändert. Fragen Sie bei der CSS oder auf myCSS nach, ob Sie für die Zeit im Ausland besondere Vorkehrungen treffen müssen, zum Beispiel für die Rückerstattung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.48,
+   "t": "2026-12-04T19:47:21+00:00",
+   "heard_text": "Grüezi. Ja, Sie bleiben bei der CSS versichert. Die Grundversicherung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, die Firma zahlt den Lohn weiter, ich wohne unter der Woche im Hotel. Brauch ich ein Formular?",
+   "stt": "äh die firma zahlt den lohn weiter ich wohne unter der woche im hotel brauche ich ein formular",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:34+00:00",
+   "interrupted_cassie_after_words": 10
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Versicherung bleibt alles gleich. Ein spezielles Formular für den Umzug braucht die CSS nicht. Falls Sie Leistungen im Ausland benötigen, ist die Europäische Krankenversicherungskarte wichtig. Prüfen Sie, ob Ihre Karte noch gültig ist. Für Details zu Auslandleistungen und Kostenbeteiligung im Ausland wenden Sie sich direkt an Ihre CSS-Agentur oder das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.38,
+   "t": "2026-12-04T19:47:36+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Mein Chef meinte A eins, [Pause 3 s] ist das die Karte oder was anderes?",
+   "stt": "mein chef meinte eins ist das die karte oder was anderes",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Europäische Krankenversicherungskarte (EKVK) ist der wichtigste Nachweis für die Kostenübernahme im EU-Ausland. Sie gilt in den EU- und EWR-Staaten sowie in der Schweiz und Liechtenstein. Zusätzlich kann für bestimmte Leistungen oder bei privaten Kliniken ein Zusatzversicherungsnachweis nötig sein, aber für die Grundversicherung ist die EKVK der entscheidende Ausweis. Lassen Sie sich von Ihrer CSS-Agentur bestätigen, dass Ihre Karte gültig ist, bevor Sie reisen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.42,
+   "t": "2026-12-04T19:47:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, A eins, das Formular vom Arbeitgeber. Nicht die Karte.",
+   "stt": "nein a eins das formular vom arbeitgeber nicht die karte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:45+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Für die Versicherung bei der CSS brauchen Sie kein Formular vom Arbeitgeber. Die Versicherungsdeckung bleibt bestehen, solange Ihr Arbeitsverhältnis besteht und Sie Ihre Prämien bezahlen. Ein Formular von der Firma ist für die Krankenversicherung nicht erforderlich. Falls Ihr Chef etwas anderes meinte – zum Beispiel für die Lohnabrechnung, Steuern oder die Arbeitsbewilligung –, dann ist das ein anderes Thema und nicht meine Zuständigkeit. Für Ihre Versicherungsfragen stehe ich gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.75,
+   "t": "2026-12-04T19:47:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 6.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:47:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich bin noch da. Haben Sie noch eine Frage zu Franchise, Selbstbehalt, Prämien oder Auslandleistungen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.65,
+   "t": "2026-12-04T19:47:51+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Hm, das klingt sehr sicher. Ich kläre es lieber mit der Personalabteilung. Danke.",
+   "stt": "hm das klingt sehr sicher ich kläre es lieber mit der personalabteilung danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:48:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine gute Idee. Die Personalabteilung kann Ihnen sicher Auskunft zu firmeninternen Formularen oder administrativen Abläufen geben. Ich bin hier für Fragen rund um die Grundversicherung, Franchise, Selbstbehalt, Prämien und Auslandleistungen da. Wenn Sie später noch etwas zur CSS-Versicherung wissen möchten, melden Sie sich gerne wieder. Alles Gute für Stuttgart!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.68,
+   "t": "2026-12-04T19:48:04+00:00"
+  }
+ ]
+}

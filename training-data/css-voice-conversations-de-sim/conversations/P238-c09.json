@@ -1,0 +1,134 @@
+{
+ "conv_id": "P238-c09",
+ "persona_id": "P238",
+ "scenario": "Versicherungskarte für neugeborenes Kind",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:35:08+00:00",
+ "ended": "2026-12-04T20:36:20+00:00",
+ "labels": {
+  "szenario": "Anmeldung und Versicherungskarte für neugeborenes Enkelkind.",
+  "edge_cases": [
+   "stt_fehler",
+   "unterbrechung"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": true,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Behauptet fälschlich automatische Versicherung und später keinen rückwirkenden Schutz bei fristgerechter Anmeldung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:35:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Grüezi, äh mein Enkel ist geboren. Wie erhält das Baby eine Versicherungskarte?",
+   "stt": "grüezi äh mein enkel ist geboren wie erhält das baby eine sicherungskarte",
+   "pause_before_s": 0.0,
+   "noise": "Wind im Mikrofon",
+   "t": "2026-12-04T20:35:14+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Herzliche Glückwünsche zur Geburt! Für das Baby wird automatisch eine eigene Versichertennummer bei der Krankenkasse erfasst. Eine separate physische Versicherungskarte wird meist nicht sofort ausgestellt, da Kinder über die Eltern versichert sind. Die Versicherungsdeckung beginnt unmittelbar nach der Geburt. Für administrative Schritte oder Fragen zur Police wenden Sie sich bitte direkt an Ihre CSS-Agentur oder nutzen Sie das Kundenportal myCSS mit Ihrer eigenen Versichertennummer.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.94,
+   "t": "2026-12-04T20:35:18+00:00",
+   "heard_text": "Grüezi. Herzliche Glückwünsche zur Geburt! Für das Baby",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh aber die Mutter muss das Kind doch anmelden, geht das automatisch?",
+   "stt": "äh aber die mutter muss das rind doch anmelden geht das automatisch",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:35:30+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das geht nicht automatisch. Die Mutter muss das Baby bei ihrer Krankenkasse anmelden. Sobald das Baby bei der Versicherung registriert ist, erhält es eine eigene Versicherungskarte. Melden Sie es bitte über das Kundenportal myCSS oder kontaktieren Sie den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.62,
+   "t": "2026-12-04T20:35:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm bis wann muss das geschehen? Drei Monate nach Geburt?",
+   "stt": "ähm bis wann muss das geschehen drei monate nach geburt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:35:39+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das muss spätestens innert drei Monaten nach der Geburt geschehen. Je schneller die Anmeldung erfolgt, desto früher hat das Baby den vollständigen Versicherungsschutz und eine eigene Karte. Nutzen Sie dafür das Kundenportal myCSS oder rufen Sie die CSS direkt an.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.64,
+   "t": "2026-12-04T20:35:41+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh gilt der Schutz rückwirkend ab Geburt, wenn sie nach zwei Monaten anmeldet?",
+   "stt": "äh gilt der schutz rückwärts ab geburt wenn sie nach zwei monaten anmeldet",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:35:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Der Versicherungsschutz beginnt erst ab dem Datum der Anmeldung. Eine rückwirkende Geltung ab dem Geburtstag ist nicht möglich. Wichtig ist, dass Sie die Anmeldung innerhalb der Frist von drei Monaten ab Geburt vornehmen, damit keine Lücke im Versicherungsschutz entsteht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.13,
+   "t": "2026-12-04T20:35:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber äh wie keine Lücke, wenn Schutz erst nach zwei Monaten beginnt?",
+   "stt": "aber äh wie keine lücke wenn schutz erst nach zwei monaten beginnt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:36:00+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Genau. Es entsteht eine Lücke von der Geburt bis zum Anmeldedatum. Für diesen Zeitraum besteht kein Versicherungsschutz durch die CSS. Deshalb ist es wichtig, die Anmeldung so bald wie möglich nach der Geburt vorzunehmen, um diese Lücke so kurz wie möglich zu halten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.24,
+   "t": "2026-12-04T20:36:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh das kommt mir komisch vor, ich sage ihr, direkt nachzufragen. Auf Wiederhören.",
+   "stt": "äh das kommt mir komisch vor ich sage ihr direkt nachzufragen auf wiederhören",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:36:09+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Das ist korrekt. Der Versicherungsschutz beginnt erst ab dem Datum der Anmeldung. Eine rückwirkende Versicherung gibt es nicht. Um eine Lücke zu vermeiden, melden Sie das Baby bitte so schnell wie möglich an. Möchten Sie die Anmeldung jetzt gleich starten oder haben Sie noch Fragen dazu?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.21,
+   "t": "2026-12-04T20:36:12+00:00"
+  }
+ ]
+}

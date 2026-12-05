@@ -1,0 +1,218 @@
+{
+ "conv_id": "P144-c07",
+ "persona_id": "P144",
+ "scenario": "Prämienzahlung während Entsendung und Familienversicherung",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T19:54:42+00:00",
+ "ended": "2026-12-04T19:57:45+00:00",
+ "labels": {
+  "szenario": "Entsandter Vater fragt zu Prämien und zur Kostenbeteiligung seiner in Chur lebenden Tochter.",
+  "edge_cases": [
+   "unterbrechung",
+   "pause",
+   "stt_wortfehler"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "teilweise",
+  "cassie_bewertung": 2,
+  "cassie_probleme": "Behauptet zunächst falsch, dass bei Kinderfranchise null kein Selbstbehalt anfällt, und korrigiert sich erst auf Nachfrage; Aussagen zum Zahlungsrhythmus und Adresse widersprüchlich."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T19:54:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich bin für sechs Monate in Deutschland. Zahlen meine Tochter und ich die Prämien weiter?",
+   "stt": "ähm ich bin für sechs monate in deutschland zahlen meine tochter und ich die prämien weiter",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:42+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Als Schweizer Krankenversicherung CSS gilt für Sie und Ihre Tochter die obligatorische Grundversicherung nach KVG. Für die Prämienpflicht ist entscheidend, wo Sie und Ihre Tochter gemeldet sind und wo Sie sich überwiegend aufhalten. Wenn Sie sechs Monate in Deutschland leben und arbeiten, ändert sich die Prämienpflicht meist nicht automatisch. Sie bleiben in der Regel in der Schweiz versichert, wenn Ihr Lebensmittelpunkt weiterhin in der Schweiz ist und Sie nicht nach Deutschland umziehen. Prämien werden quartalsweise fällig. Für eine verbindliche Auskunft zu Ihrer konkreten Situation kontaktieren Sie bitte die CSS-Kundenberatung oder Ihr Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.73,
+   "t": "2026-12-04T19:54:45+00:00",
+   "heard_text": "Grüezi. Als Schweizer Krankenversicherung CSS gilt für Sie und Ihre Tochter die",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Meine Tochter bleibt bei ihrer Mutter in Chur, äh, nur ich gehe. Immer quartalsweise?",
+   "stt": "meine tochter bleibt bei ihrer mutter in chur äh nur ich gehe immer quartalsweise",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:54:51+00:00",
+   "interrupted_cassie_after_words": 12
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Die Versicherungspflicht in der Schweiz bleibt für Sie und Ihre Tochter bestehen, auch wenn Sie zeitweise im Ausland sind. Sie zahlen die Prämien weiterhin bei der CSS. Für Ihre Tochter, die in Chur bei der Mutter bleibt, gilt dasselbe. Fragen Sie bei der CSS nach, ob sich durch den Wegzug für sechs Monate etwas an den Prämien oder der Franchise ändert.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.37,
+   "t": "2026-12-04T19:54:55+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, ich ziehe nicht endgültig um. Ich bin entsandt. Kann ich monatlich zahlen?",
+   "stt": "ähm ich ziehe nicht endgültig um ich bin entsandt kann ich monatlich zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Als entsandte Person bleiben Sie in der Regel in der Schweiz krankenversicherungspflichtig. Die CSS bietet oft flexible Zahlungsrhythmen an, aber das hängt von Ihrer Police ab. Bitte kontaktieren Sie den Kundendienst der CSS direkt, um zu klären, ob monatliche Prämienzahlungen möglich sind und ob sich durch die Entsendung etwas an Franchise oder Leistungen ändert.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.6,
+   "t": "2026-12-04T19:55:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. [Pause 3 s] Äh, muss ich meine Adresse in Deutschland melden?",
+   "stt": "okay äh muss ich meine adresse in deutschland melden",
+   "pause_before_s": 2.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Für die Versicherungspflicht in der Schweiz ist Ihre Meldeadresse in der Schweiz entscheidend. Sie müssen der CSS keine Adresse im Ausland melden. Falls Sie länger als drei Monate im Ausland wohnen, informieren Sie die CSS bitte, damit Ihre Korrespondenz korrekt läuft. Für Details kontaktieren Sie die Kundenberatung der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 13.17,
+   "t": "2026-12-04T19:55:24+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Keine Adresse melden, aber informieren? Äh, was genau denn?",
+   "stt": "keine adresse melden aber informieren äh was genau denn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Informieren Sie die CSS einfach, dass Sie für sechs Monate in Deutschland leben und arbeiten. Nennen Sie Ihre aktuelle Kontaktadresse im Ausland und Ihre Schweizer Meldeadresse. So wird Ihre Post während dieser Zeit sicher weitergeleitet und es entstehen keine Unterbrüche bei der Korrespondenz. Für eine persönliche Beratung wenden Sie sich direkt an den Kundendienst der CSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.46,
+   "t": "2026-12-04T19:55:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut. Äh, meine Tochter hat eine Kinderfranchise null. Muss sie trotzdem Selbstbehalt zahlen?",
+   "stt": "gut äh meine tochter hat eine kinderfranchise null muss sie trotzdem selbst behalten zahlen",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:55:46+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Nein. Bei einer Kinderfranchise von CHF 0 muss Ihre Tochter keinen Selbstbehalt zahlen. Der Selbstbehalt gilt nur, wenn die Franchise im laufenden Jahr bereits erreicht wurde und die Kosten über der Franchise liegen. Da die Franchise bei CHF 0 liegt, fällt kein Selbstbehalt an. Fragen Sie bei der CSS nach, wie es bei stationären Aufenthalten oder Spitalbeiträgen für Kinder genau aussieht.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.7,
+   "t": "2026-12-04T19:55:51+00:00",
+   "heard_text": "Grüezi. Nein. Bei einer Kinderfranchise von CHF 0",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Hä? Null ist doch schon erreicht. Ähm, sind das nicht zehn Prozent ab erstem Franken?",
+   "stt": "hä null ist doch schon erreicht ähm sind das nicht zehn prozent ab erstem franken",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:02+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Richtig. Bei einer Franchise von CHF 0 ist diese bereits erreicht. Du zahlst dann bei jeder medizinischen Leistung den Selbstbehalt von 10 Prozent, sobald die Franchise überschritten ist. Da die Franchise bei CHF 0 liegt, gilt der Selbstbehalt bereits ab dem ersten Franken der Kosten. Der maximale jährliche Selbstbehalt beträgt für Kinder CHF 350.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.77,
+   "t": "2026-12-04T19:56:08+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, gut. Also bei hundert Franken Rechnung wären es zehn, wenn gedeckt?",
+   "stt": "äh gut also bei hundert franken rechnung wären es zehn wenn gedeckt",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:19+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Genau. Bei einer gedeckten Rechnung von CHF 100 und einer Kinderfranchise von CHF 0 zahlst du 10 Prozent Selbstbehalt, also CHF 10 selbst. Den Rest übernimmt die Versicherung. Der maximale Selbstbehalt pro Jahr liegt bei CHF 350 für Kinder.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.91,
+   "t": "2026-12-04T19:56:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Und äh, gilt das auch wenn sie vorher schon Rechnungen hatte?",
+   "stt": "und äh gilt das auch wenn sie vorher schon rechnungen hatte",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ja, das gilt pro Kalenderjahr. Der Selbstbehalt von 10 Prozent wird in der Reihenfolge der Rechnungen berechnet, sobald die Franchise erreicht ist. Wenn deine Tochter bereits im Jahr Rechnungen hatte und du den bereits bezahlten Betrag nicht kennst, musst du den Stand bei deiner Versicherung erfragen. Ich kann den genauen Restbetrag nicht berechnen, ohne den bereits gezahlten Anteil zu kennen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 21.95,
+   "t": "2026-12-04T19:56:48+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, und wenn sie die 350 schon erreicht hat, dann null für diese Rechnung?",
+   "stt": "ähm und wenn sie die 350 schon erreicht hat dann null für diese rechnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:56:57+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Korrekt. Hat deine Tochter im laufenden Kalenderjahr bereits den maximalen Selbstbehalt von CHF 350 erreicht, zahlst du für zusätzliche gedeckte Leistungen bis Ende Jahr keinen Selbstbehalt mehr. Die Versicherung übernimmt dann den vollen Anteil nach Abzug der Franchise (die bei CHF 0 liegt).",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 18.12,
+   "t": "2026-12-04T19:57:15+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay, äh, ich prüfe den Stand in der App und melde die Adresse. Danke.",
+   "stt": "okay äh ich prüfe den stand in der app und melde die adresse danke",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T19:57:34+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Grüezi. Gerne geschehen. Prüfe den Stand in der myCSS-App und informiere die CSS über deine Adresse im Ausland. So läuft alles reibungslos weiter. Bei weiteren Fragen zur Kostenbeteiligung oder den Prämien stehe ich gerne zur Verfügung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 10.87,
+   "t": "2026-12-04T19:57:45+00:00"
+  }
+ ]
+}

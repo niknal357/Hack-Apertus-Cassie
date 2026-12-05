@@ -1,0 +1,212 @@
+{
+ "conv_id": "P232-c01",
+ "persona_id": "P232",
+ "scenario": "Telmed vor einem Arztbesuch und Erreichbarkeit",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T20:23:47+00:00",
+ "ended": "2026-12-04T20:27:05+00:00",
+ "labels": {
+  "szenario": "Luca fragt nach der telefonischen Erstkontaktpflicht im Telmed-Modell und dessen Erreichbarkeit.",
+  "edge_cases": [
+   "stille",
+   "stt_fehler"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verneint wiederholt die telefonische Erstkontaktpflicht und verwechselt Telmed und Terminvereinbarung; reagiert auf Erkennungsfehler mit unpassendem Rat zur Hörberatung."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T20:23:47+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ich habe Telmed, glaube ich. Muss ich vor jedem Arztbesuch zuerst dort anrufen?",
+   "stt": "äh ich habe tell met glaube ich muss ich vor jedem arztbesuch zuerst dort anrufen",
+   "pause_before_s": 0.0,
+   "noise": "Fernseher und laute Familie",
+   "t": "2026-12-04T20:23:53+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keine Informationen darüber, dass Sie vor jedem Arztbesuch bei der CSS anrufen müssen. Das ist nicht nötig. Sie können die Arztpraxis direkt besuchen. Falls Sie sich unsicher sind, ob eine Leistung gedeckt ist, fragen Sie die Arztpraxis oder Ihre CSS-Agentur. Haben Sie eine andere Frage zu Franchise, Prämie oder Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.95,
+   "t": "2026-12-04T20:23:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Echt? Ähm bei Telmed steht doch zuerst telefonieren. Was ist dieses Modell denn?",
+   "stt": "echt ähm bei tell met steht doch zuerst telefonieren was ist dieses modell denn",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:24:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es gibt kein Modell bei der CSS namens «tell met» und keine Vorschrift, vor jedem Arztbesuch anzurufen. Vielleicht verwechseln Sie etwas? Die CSS hat verschiedene Versicherungsmodelle wie Hausarztmodell, HMO oder Telmed, aber kein «tell met». Falls Sie eine Broschüre oder eine Nachricht falsch verstanden haben, prüfen Sie bitte die offizielle Website der CSS oder rufen Sie die Kundenberatung unter der Nummer auf Ihrer Versicherungspolice an. Ich habe keinen Zugriff auf Ihre persönlichen Daten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.32,
+   "t": "2026-12-04T20:24:16+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein nein, Telmed, T E L M E D! Ähm was mache ich am Wochenende?",
+   "stt": "nein nein telmed t e l m e d ähm was mache ich am wochenende",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:24:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Beim Telmed-Modell der CSS rufen Sie am Wochenende oder abends nicht selbst an. Sie gehen wie gewohnt in die Notfallstation eines Spitals oder in eine Notfallpraxis, wenn medizinisch notwendig. Für nicht dringende Fälle gilt das normale System: Sie vereinbaren einen Termin bei Ihrer Hausarztpraxis oder Facharztpraxis. Die Telmed-Leistung betrifft die Organisation der medizinischen Versorgung, nicht die Terminvereinbarung. Haben Sie eine Frage zu Franchise, Selbstbehalt oder Prämien bei diesem Modell?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 16.08,
+   "t": "2026-12-04T20:24:42+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": "Grossmutter spricht laut zum Fernseher",
+   "t": "2026-12-04T20:24:52+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Möchten Sie noch etwas zu Franchise, Selbstbehalt, Prämien oder dem Telmed-Modell wissen? Ich bin für Sie da.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.22,
+   "t": "2026-12-04T20:24:54+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, Nonna, piano! Ähm die Hotline auf meiner Karte ist doch immer erreichbar, oder?",
+   "stt": "ja nona piano ähm die holzleine auf meiner karte ist doch immer erreichbar oder",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:24:59+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die Telmed-Leistung bedeutet nicht, dass Sie rund um die Uhr eine Hotline erreichen können, um einen Termin zu vereinbaren. Sie bietet eine medizinische Versorgung an, die Sie über eine zentrale Stelle organisiert beziehen, zum Beispiel bei akuten Beschwerden am Wochenende oder abends. Für die Terminvereinbarung gehen Sie wie gewohnt vor oder nutzen Sie die Notfallwege. Die Erreichbarkeit einer Hotline hängt von den Öffnungszeiten der CSS ab. Möchten Sie wissen, wie Sie im Notfall vorgehen oder welche Kostenbeteiligung bei Telmed gilt?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.18,
+   "t": "2026-12-04T20:25:02+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh ich will keinen Termin dort, sondern wissen, ob ich zuerst medizinisch anrufen muss.",
+   "stt": "äh ich will keinen termin dort sondern wissen ob ich zuerst medizinisch anrufen muss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:12+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Für medizinische Notfälle rufen Sie die Notrufnummer 144 an. Für die Telmed-Leistung der CSS müssen Sie nicht vorab anrufen, um einen Termin zu bekommen. Sie gehen direkt in eine Notfallstation oder eine Notfallpraxis, wenn medizinisch notwendig. Für Routineuntersuchungen vereinbaren Sie wie gewohnt einen Termin bei Ihrer gewohnten Arztpraxis. Möchten Sie wissen, wie die Kostenbeteiligung bei einem Notfallaufenthalt funktioniert?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.29,
+   "t": "2026-12-04T20:25:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm Nonna sagt, auf der Karte steht zuerst anrufen. Ich schaue nachher die Police an.",
+   "stt": "ähm nona sagt auf der karte steht zuerst anrufen ich schaue nachher die polizei an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:33+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist eine falsche Information auf Ihrer Karte. Für medizinische Notfälle rufen Sie die Notrufnummer 144 an – niemals die Polizei (117). Die Polizei ist für Unfälle, Gewaltsituationen oder Straftaten zuständig, nicht für medizinische Hilfe. Die Telmed-Leistung der CSS organisiert die Versorgung, aber sie ersetzt nicht den Notruf bei akuter Gefahr für Leben oder Gesundheit. Wenn Sie sich unsicher sind, rufen Sie 144. Möchten Sie wissen, wie die Kostenbeteiligung bei einem Notfallaufenthalt genau berechnet wird?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.8,
+   "t": "2026-12-04T20:25:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, Police, Versicherungspolice! Äh ich meine nicht die Polizei. Das Telefon hört schlecht.",
+   "stt": "nein polize versicherungspolize äh ich meine nicht die polizei das telefon hört schlecht",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:25:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe kein Telefon und kann nichts hören. Ich bin ein Sprachassistent, der Ihnen hier antwortet. Falls Sie Probleme mit dem Hören haben, wenden Sie sich bitte an Ihre Hausarztpraxis oder eine Hörberatung. Möchten Sie dennoch etwas zu Franchise, Selbstbehalt oder Prämien wissen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.36,
+   "t": "2026-12-04T20:25:56+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Oh Mann. Ähm wenn ich Telmed habe, wo finde ich die Regeln genau?",
+   "stt": "oh mann ähm wenn ich tell met habe wo finde ich die regeln genau",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:11+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Die genauen Regeln für das Telmed-Modell der CSS finden Sie in Ihrer Versicherungspolice oder auf der offiziellen Website der CSS unter «Versicherungsmodelle». Zudem regelt die Verordnung über die Krankenversicherung (KVV) die Grundlagen für solche Modelle. Für persönliche Fragen zu Ihrer Police oder konkreten Leistungen wenden Sie sich direkt an Ihre CSS-Agentur oder nutzen Sie das Kundenportal myCSS. Ich habe keinen Zugriff auf Ihre persönlichen Vertragsdaten. Haben Sie eine andere Frage zu Kostenbeteiligung oder Franchise?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.22,
+   "t": "2026-12-04T20:26:19+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Okay. Ähm fällt für diesen Anruf bei Telmed eine separate Franchise an?",
+   "stt": "okay ähm fällt für diesen anruf bei tell met eine separate frankreich an",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:37+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein. Die Franchise ist ein fester Betrag pro Kalenderjahr, den Sie einmalig bezahlen, bis er erreicht ist. Für einen Telefonanruf fällt keine separate Franchise an. Die Franchise gilt für medizinische Leistungen und Behandlungen. Haben Sie eine Frage zu einem konkreten Arztbesuch oder zur Berechnung der Kostenbeteiligung bei einer Rechnung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.31,
+   "t": "2026-12-04T20:26:40+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, ähm ich kläre das Modell direkt bei CSS. Grazie, tschüss.",
+   "stt": "gut ähm ich kläre das modell direkt bei css gratzi tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T20:26:54+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Guten Tag, ich habe Sie verstanden. Sie klären das Modell direkt bei der CSS. Das ist der beste Weg für verbindliche Auskünfte zu Ihrer Police. Ich wünsche Ihnen viel Erfolg beim Gespräch und einen schönen Tag. Auf Wiederhören.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.9,
+   "t": "2026-12-04T20:26:56+00:00"
+  }
+ ]
+}

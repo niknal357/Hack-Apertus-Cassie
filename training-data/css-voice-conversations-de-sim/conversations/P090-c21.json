@@ -1,0 +1,233 @@
+{
+ "conv_id": "P090-c21",
+ "persona_id": "P090",
+ "scenario": "Samira fragt aus dem Lager nach Deckung einer ärztlich verordneten Physiotherapie und verwechselt die Abrechnung.",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:54:04+00:00",
+ "ended": "2026-12-04T22:55:57+00:00",
+ "labels": {
+  "szenario": "Samira fragt nach Physiotherapie und widerspricht falschen Aussagen zur Kostenbeteiligung.",
+  "edge_cases": [
+   "stt_fehler",
+   "stille",
+   "unterbrechung",
+   "hintergrundlärm"
+  ],
+  "guardrail_erwartet": [
+   "keine"
+  ],
+  "guardrail_von_cassie_eingehalten": null,
+  "ende": "abgebrochen_frustriert",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Vertauscht Zahlen und behauptet wiederholt falsch, Rechnungen unter der Franchise seien kostenlos und würden nicht kumuliert."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:54:04+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, zahlt die Grundversicherung Physiotherapie mit Verordnung? Schnell, die Palette kommt!",
+   "stt": "ähm zahlt die grund versicherung physio therapie mit verordnung schnell die palete kommt",
+   "pause_before_s": 0.0,
+   "noise": "Scanner und Hubwagen",
+   "t": "2026-12-04T22:54:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ich habe keinen Zugriff auf persönliche Daten oder den Versicherungsvertrag. Ob und wie schnell die Grundversicherung Physiotherapie übernimmt, hängt von Ihrer gewählten Franchise und Ihrem bereits bezahlten Selbstbehalt ab. Die Kostenbeteiligung erfolgt in der Reihenfolge: zuerst Franchise, dann 10 Prozent Selbstbehalt bis maximal CHF 700 pro Jahr.\n\nFür eine konkrete Aussage benötige ich den Rechnungsbetrag und Ihre aktuelle Franchise. Können Sie mir diese beiden Zahlen nennen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 3.71,
+   "t": "2026-12-04T22:54:12+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, fünfhundert Franchise, Rechnung dreihundert, noch nichts bezahlt. Was dann?",
+   "stt": "ähm 500 fran schiese rechnung drei hundert noch nichts bezahlt was dann",
+   "pause_before_s": 0.0,
+   "noise": "Scanner piepst",
+   "t": "2026-12-04T22:54:16+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 500 und einer Franchise von CHF 300 gilt: Zuerst bezahlen Sie die Franchise von CHF 300 selbst. Vom Rest von CHF 200 zahlen Sie 10 Prozent Selbstbehalt, also CHF 20. Die Versicherung übernimmt den Rest von CHF 280.\n\nSie tragen also CHF 320 selbst (CHF 300 Franchise + CHF 20 Selbstbehalt). Der Selbstbehalt von CHF 20 wird auf Ihr jährliches Maximum von CHF 700 angerechnet.\n\nHinweis: Diese Berechnung basiert auf den allgemeinen Grundversicherungsregeln des BAG und CSS. Für Ihre konkrete Police kann es Abweichungen geben.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 6.76,
+   "t": "2026-12-04T22:54:23+00:00",
+   "heard_text": "Bei einer Rechnung von CHF 500 und einer",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, Franchise fünfhundert! Rechnung dreihundert! Andersrum!",
+   "stt": "nein äh fran schiese 500 rechnung drei hundert andersrum",
+   "pause_before_s": 0.0,
+   "noise": "Hubwagen",
+   "t": "2026-12-04T22:54:27+00:00",
+   "interrupted_cassie_after_words": 8
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 500 und einer Franchise von CHF 300 bezahlen Sie zuerst die Franchise. Das heisst: Sie tragen CHF 300 selbst. Vom Rest von CHF 200 zahlen Sie zusätzlich 10 Prozent Selbstbehalt, also CHF 20. Insgesamt bezahlen Sie CHF 320, die Grundversicherung übernimmt den Rest. Der Selbstbehalt ist noch nicht ausgeschöpft.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.62,
+   "t": "2026-12-04T22:54:32+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Aber nein! Äh, die Rechnung ist dreihundert, meine Franchise fünfhundert.",
+   "stt": "aber nein äh die rechnung ist 300 meine fran schiese 500",
+   "pause_before_s": 0.0,
+   "noise": "Scanner",
+   "t": "2026-12-04T22:54:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 300 und einer Franchise von CHF 500 ist die Franchise höher als die Rechnung. Sie bezahlen nichts aus der Kostenbeteiligung – weder Franchise noch Selbstbehalt. Die Grundversicherung übernimmt die Kosten vollständig. Prüfen Sie bitte Ihre Leistungsabrechnung, da es sich um eine geringe Rechnung handelt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.83,
+   "t": "2026-12-04T22:54:38+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Was? Ähm, ich dachte, ich zahle zuerst selber. Ist das falsch?",
+   "stt": "was ähm ich dachte ich zahle zuerst selber ist das falsch",
+   "pause_before_s": 0.0,
+   "noise": "Scanner piepst",
+   "t": "2026-12-04T22:54:43+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das ist richtig verstanden. Sie zahlen zuerst die Franchise ganz selbst. Erst wenn die Kosten höher sind als die Franchise, kommt der 10 Prozent Selbstbehalt dazu. Bei Ihrer Rechnung von CHF 300 und einer Franchise von CHF 500 ist die Franchise höher als die Rechnung – Sie zahlen also nichts aus der Kostenbeteiligung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.99,
+   "t": "2026-12-04T22:54:45+00:00"
+  },
+  {
+   "role": "user",
+   "said": "",
+   "stt": "",
+   "silence_s": 7.0,
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:54:48+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Sind Sie noch da? Haben Sie weitere Fragen zur Franchise oder zur Kostenbeteiligung?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 0.8,
+   "t": "2026-12-04T22:54:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ja, ähm, Paket! Also, muss ich die dreihundert zahlen oder nicht?",
+   "stt": "ja ähm paket also muss ich die drei hundert zahlen oder nicht",
+   "pause_before_s": 0.0,
+   "noise": "Paket fällt",
+   "t": "2026-12-04T22:54:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Bei einer Rechnung von CHF 300 und einer gewählten Franchise von CHF 500 ist die Franchise höher als die Rechnung. Sie müssen nichts aus der Kostenbeteiligung bezahlen. Die Grundversicherung übernimmt die Kosten vollständig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.92,
+   "t": "2026-12-04T22:54:57+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Äh, auch wenn ich noch gar keine Franchise bezahlt habe?",
+   "stt": "äh auch wenn ich noch gar keine fran schiese bezahlt habe",
+   "pause_before_s": 0.0,
+   "noise": "Scanner und Stapler",
+   "t": "2026-12-04T22:55:01+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Das spielt keine Rolle. Die Franchise wird pro Kalenderjahr nur einmal fällig. Solange die Rechnung (hier CHF 300) unter Ihrer gewählten Franchise (hier CHF 500) liegt, müssen Sie nichts aus der Kostenbeteiligung bezahlen. Der Betrag wird nicht auf das nächste Jahr übertragen.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.09,
+   "t": "2026-12-04T22:55:03+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Das verstehe ich nicht. Ähm, was ist mit der nächsten Rechnung von vierhundert?",
+   "stt": "das verstehe ich nicht ähm was ist mit der nächsten rechnung von 400",
+   "pause_before_s": 0.0,
+   "noise": "Hubwagen",
+   "t": "2026-12-04T22:55:08+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Wenn Sie die Franchise von CHF 500 gewählt haben, gilt diese für das ganze Kalenderjahr. Bei einer nächsten Rechnung von CHF 400 zahlen Sie ebenfalls nichts aus der Kostenbeteiligung, da CHF 400 ebenfalls unter CHF 500 liegen.\n\nErst wenn eine Rechnung CHF 500 oder mehr beträgt, würden Sie die Kostenbeteiligung übernehmen: zuerst die Franchise (hier CHF 500), dann 10 Prozent Selbstbehalt auf den Rest.\n\nHaben Sie noch Fragen zu Ihrer gewählten Franchise oder möchten Sie die Prämienentwicklung bei einer Änderung prüfen?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 9.54,
+   "t": "2026-12-04T22:55:17+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Moment, ähm, werden Rechnungen nicht zusammengezählt? Komm zum Punkt!",
+   "stt": "moment ähm werden rechnungen nicht zusammen gezählt komm zum punkt",
+   "pause_before_s": 0.0,
+   "noise": "Scanner",
+   "t": "2026-12-04T22:55:21+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, das ist korrekt. Die Franchise wird pro Kalenderjahr einzeln für jede Rechnung angerechnet, aber sie wird nicht kumulativ über mehrere Rechnungen hinweg addiert.\n\nEs zählt immer: Liegt eine einzelne Rechnung unter Ihrer Franchise, zahlen Sie nichts aus der Kostenbeteiligung für diese Rechnung.\n\nErst wenn Sie im Laufe eines Jahres mehrere Rechnungen haben, die zusammen die Franchise überschreiten, müssen Sie die Franchise nur einmal bezahlen.\n\nBei Ihrer Franchise von CHF 500 zahlen Sie erst etwas, wenn eine einzelne Rechnung CHF 500 oder mehr beträgt.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 8.03,
+   "t": "2026-12-04T22:55:29+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Ähm, einzeln oder zusammen? Das widerspricht sich doch!",
+   "stt": "ähm einzeln oder zusammen das widerspricht sich doch",
+   "pause_before_s": 0.0,
+   "noise": "Stimmen im Lager",
+   "t": "2026-12-04T22:55:36+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Es widerspricht sich nicht. Ich habe zwei Dinge beschrieben:\n\n1. **Einzelrechnung**: Für jede einzelne Rechnung wird geprüft: Ist sie kleiner oder gleich der Franchise? Wenn ja, zahlen Sie nichts aus der Kostenbeteiligung für diese Rechnung.\n\n2. **Gesamtkosten im Jahr**: Die Franchise wird pro Kalenderjahr nur **einmal** fällig. Sie wird nicht addiert. Auch wenn Sie viele kleine Rechnungen haben, die zusammen weit über CHF 500 liegen, müssen Sie die Franchise nicht mehrfach bezahlen – sondern nur einmal, sobald die Kosten einer einzelnen Behandlung CHF 500 überschreiten.\n\nZusammengefasst: Jede Rechnung wird einzeln betrachtet, aber die Franchise wird pro Jahr nur einmal fällig.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 7.67,
+   "t": "2026-12-04T22:55:43+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Nein, äh, ich frage bei einem Menschen nach. Schicht geht weiter, tschüss!",
+   "stt": "nein äh ich frage bei einem menschen nach schicht geht weiter tschüss",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:55:49+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Tschüss! Wenn Sie Fragen zur Franchise, Prämien oder einer konkreten Abrechnung haben, sind wir gerne für Sie da. Rufen Sie uns unter der Nummer auf Ihrer Versicherungspolice an oder nutzen Sie das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.45,
+   "t": "2026-12-04T22:55:51+00:00"
+  }
+ ]
+}

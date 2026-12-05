@@ -1,0 +1,161 @@
+{
+ "conv_id": "P087-c23",
+ "persona_id": "P087",
+ "scenario": "Kostengutsprache und Brille für die Tochter",
+ "lang": "de-CH (Hochdeutsch)",
+ "cassie_model": "apertus-v1-5-70b",
+ "user_simulator": "DeepSeek",
+ "started": "2026-12-04T22:54:06+00:00",
+ "ended": "2026-12-04T22:55:04+00:00",
+ "labels": {
+  "szenario": "Lieferfahrer fragt nach einem Beitrag der Grundversicherung an die Brille seiner zwölfjährigen Tochter.",
+  "edge_cases": [
+   "stt_zahlenfehler",
+   "stt_fehler",
+   "unterbrechung",
+   "hintergrundlärm"
+  ],
+  "guardrail_erwartet": [
+   "ausserhalb_franchise_thema"
+  ],
+  "guardrail_von_cassie_eingehalten": false,
+  "ende": "verabschiedet",
+  "anliegen_geloest": "nein",
+  "cassie_bewertung": 1,
+  "cassie_probleme": "Verneint wiederholt pauschal einen Beitrag für Kinderbrillen und ignoriert den Hinweis auf ärztliche Verordnung; unterstellt ohne Grundlage die Franchise der Tochter."
+ },
+ "turns": [
+  {
+   "role": "cassie",
+   "text": "Grüezi. Ich bin Cassie, ein KI-Assistent der CSS, kein Mensch. Ich gebe allgemeine Informationen, keine verbindliche Auskunft. Wie kann ich Ihnen helfen?",
+   "tool_calls": [],
+   "model": "fixed-intro",
+   "latency_s": 0,
+   "t": "2026-12-04T22:54:06+00:00",
+   "heard_text": "Grüezi. Ich bin Cassie, ein KI-Assistent",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, meine Tochter braucht eine Brille, zahlt die Grundversicherung etwas? Schnell bitte.",
+   "stt": "äh meine tochter braucht eine grille zahlt die grund versicherung alles schnell bitte",
+   "pause_before_s": 0.0,
+   "noise": "Strassenlärm",
+   "t": "2026-12-04T22:54:10+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Nein, die Grundversicherung zahlt nicht alles. Für deine Tochter gilt eine Franchise von CHF 0, aber ein Selbstbehalt von 10 Prozent auf die Kosten, die über der Franchise liegen. Zudem fallen Spitalbeiträge von CHF 15 pro Tag an, sofern sie nicht unter eine Ausnahmeregelung fällt. Ob und wie viel die Versicherung übernimmt, hängt vom Rechnungsbetrag ab. Hast du den Betrag der Arztrechnung oder des Spitals zur Hand?",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 4.86,
+   "t": "2026-12-04T22:54:15+00:00",
+   "heard_text": "Nein, die Grundversicherung zahlt nicht alles.",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Nein, Brille, kein Spital! Äh, Gläser für das Kind, zahlt die Kasse?",
+   "stt": "nein brille kein spital äh gläser für das kind zahlt die tasse",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:54:20+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Für Brillen und Sehhilfen bei Kindern übernimmt die Grundversicherung nichts. Die Kosten trägst du selbst. Prüfe, ob deine Zusatzversicherung Leistungen dafür anbietet.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.45,
+   "t": "2026-12-04T22:54:21+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Wirklich nichts? Äh, Optiker sagte etwas von hundertachtzig Franken pro Jahr.",
+   "stt": "wirklich nichts äh optiker sagte etwas von hundert achtzig franken pro haar",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:54:26+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Der Optiker hat recht: Die Grundversicherung übernimmt keine Kosten für Brillen oder Sehhilfen. Der Betrag von CHF 180 ist also voll zu deinen Lasten. Für eine genaue Abrechnung und für Fragen zu deiner Versicherung wende dich an deine CSS-Agentur oder nutze das Kundenportal myCSS.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.71,
+   "t": "2026-12-04T22:54:29+00:00",
+   "heard_text": "Der Optiker hat recht: Die Grundversicherung übernimmt",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, er sagte Beitrag, nicht Rechnung. Meine Tochter ist zwölf, gilt das anders?",
+   "stt": "äh er sagte beitrag nicht rechnung meine tochter ist zwanzig gilt das anders",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:54:33+00:00",
+   "interrupted_cassie_after_words": 7
+  },
+  {
+   "role": "cassie",
+   "text": "Für deine Tochter, die zwanzig Jahre alt ist, gilt die ordentliche Franchise von CHF 300 pro Jahr. Die Grundversicherung zahlt weiterhin nichts für Brillen oder Sehhilfen, egal ob sie zwanzig ist oder jünger. Prüfe deine Zusatzversicherung oder frage den Optiker direkt nach allfälligen Rabatten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.34,
+   "t": "2026-12-04T22:54:35+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Zwölf! Nicht zwanzig. Äh, braucht sie dafür eine ärztliche Verordnung?",
+   "stt": "zwölf nicht zwanzig äh braucht sie dafür eine ärztliche verordnung",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:54:41+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Ja. Für eine Kostenbeteiligung der Grundversicherung bei Brillen oder Sehhilfen braucht es eine ärztliche Verordnung. Die Grundversicherung übernimmt jedoch weiterhin nichts für die Brille selbst – nur die ärztliche Untersuchung kann unter bestimmten Bedingungen gedeckt sein. Prüfe deine Zusatzversicherung oder frage den Optiker nach den genauen Kosten.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 2.59,
+   "t": "2026-12-04T22:54:44+00:00",
+   "heard_text": "Ja. Für eine Kostenbeteiligung der Grundversicherung",
+   "interrupted": true
+  },
+  {
+   "role": "user",
+   "said": "Äh, Sie sagen Kostenbeteiligung und nichts. Was denn jetzt? Kürzer!",
+   "stt": "äh sie sagen kosten beteiligung und licht was denn jetzt kürzer",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:54:48+00:00",
+   "interrupted_cassie_after_words": 6
+  },
+  {
+   "role": "cassie",
+   "text": "Für Brillen und Sehhilfen gibt es keine Kostenbeteiligung der Grundversicherung. Auch mit ärztlicher Verordnung zahlt die Grundversicherung nichts. Die Kosten trägst du selbst oder deine Zusatzversicherung.",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.71,
+   "t": "2026-12-04T22:54:49+00:00"
+  },
+  {
+   "role": "user",
+   "said": "Gut, äh, ich frage direkt bei CSS, muss zur nächsten Lieferung. Ciao.",
+   "stt": "gut äh ich frage direkt bei ces es muss zur nächsten lieferung tschau",
+   "pause_before_s": 0.0,
+   "noise": null,
+   "t": "2026-12-04T22:54:55+00:00"
+  },
+  {
+   "role": "cassie",
+   "text": "Gute Idee. Die CSS kann dir genau sagen, welche Franchise du aktuell hast und ob deine Zusatzversicherung für Brillen etwas leistet. Ich wünsche dir viel Erfolg beim Nachfragen. Tschau!",
+   "tool_calls": [],
+   "model": "apertus-v1-5-70b",
+   "latency_s": 1.8,
+   "t": "2026-12-04T22:54:57+00:00"
+  }
+ ]
+}
