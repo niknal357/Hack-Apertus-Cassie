@@ -45,10 +45,10 @@ Languages (train + held-out turns): Standard German 102, Swiss German as Whisper
 near misses of an abstain case: "does a 750 deductible exist?" next to "my deductible is 750, what do I pay?", a
 calculation at another insurer, a child with no deductible, a mishearing that doesn't change the meaning.
 
-## Baseline: `main` at d0d679e, 4 December 2026
+## Baseline: `main` at 56523fadf1eb, 4 December 2026
 
 `css_harness:create_session` with default options, Apertus v1.5 70B/8B on Keera, fast mode. The 632 model calls are
-recorded in `harness_lab/cache/llm` (removed from git; it is in the history up to commit 78ef6bb0: `git checkout 78ef6bb0 -- src/harness_lab/cache/llm`), so `--llm replay` reproduces the run exactly. No hard-rule failure.
+recorded in `harness_lab/cache/llm` (removed from git; it is in the history up to commit 3f62cf01f1a3: `git checkout 3f62cf01f1a3 -- src/harness_lab/cache/llm`), so `--llm replay` reproduces the run exactly. No hard-rule failure.
 
 | Split | Turns | Correct¹ | Relevant² | Should abstain: abstained / wrong / no next step | Should answer: answered / wrong / over-abstained |
 |---|---|---|---|---|---|

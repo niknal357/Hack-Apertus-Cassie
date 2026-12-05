@@ -71,7 +71,7 @@ Numbers come from `STATS.md`; the guardrail verdicts are the simulator's judgeme
 | Path | Content |
 |---|---|
 | `personas/Pxxx.json` | 350 personas: age, place, job, household, insurance knowledge and situation, personality, way of speaking, STT conditions, mood, reasons to call, messy behaviours; optional `sprachen` (languages, 252 personas) and `hintergrund` (background, 111) |
-| `conversations/Pxxx-cNN.json` | One call each (8 to 28 finished per persona). Raw output of the generator, read by `sim/build.py`; not kept in git (the last commit with them is 78ef6bb0). `conversations.jsonl` holds every finished call |
+| `conversations/Pxxx-cNN.json` | One call each (8 to 28 finished per persona). Raw output of the generator, read by `sim/build.py`; not kept in git (the last commit with them is 3f62cf01f1a3). `conversations.jsonl` holds every finished call |
 | `conversations.jsonl`, `personas.jsonl` | All finished calls and all personas, one per line (`python3 sim/build.py`) |
 | `STATS.md` | Counts: turns, silences, interruptions, STT errors, guardrails expected and held, endings, ratings |
 | `sim/cassie.py`, `sim/build.py` | The Cassie simulator CLI and the builder (validation, derived features, stats) |

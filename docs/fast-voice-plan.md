@@ -77,7 +77,7 @@ Miss → live path: translator (LoRA adapter if present, else 70B few-shot over 
 
 ## Rules for every worker
 
-- Work only in your own worktree; commit to `t3/fast-voice-<letter>` and push that branch. No PRs, no merges into other branches, never push to `main`.
+- Work only in your own worktree; commit to `t3/fast-voice-<letter>` and push that branch. Do not propose integration, merge into other branches or push to `main`.
 - Keys: the Infomaniak 70B key and product id are in `/Users/benajaheger/Documents/museum of failures/Apertus/.env` (`INFOMANIAK_API_KEY`, `INFOMANIAK_PRODUCT_ID`). OpenAI-compatible base: `https://api.infomaniak.com/2/ai/<product_id>/openai/v1`, model `swiss-ai/Apertus-v1.5-70B` (list `/models` for others). Load them into the process environment; never print, log or commit them.
 - The laptop is a shared 16 GB M4: no training, one STT model loaded at a time, keep runs short. Small downloads (an STT model) are fine.
 - Existing tests must keep passing (`src/css_harness/tests`, `src/harness_lab` tests, `src/demo-one/backend/test_*.py`, `src/translation/runtime/tests`). Add tests for what you change.

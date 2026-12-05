@@ -1,5 +1,7 @@
 **The harness designer thread must not open `persona_lab/personas/`, `persona_lab/matrix.json`, `persona_lab/build_matrix.py`, `persona_lab/private/` or `persona_lab/drafting_brief.md`.** Everything else in this folder is safe to read.
 
+Some early development revisions are outside the imported history; see the [revision notes](../../docs/HISTORY.md). Their recorded hashes are preserved as provenance.
+
 # Persona lab: hidden conversation tests for Cassie
 
 A set of 100 synthetic callers, played by simulator agents in multi-turn voice-style conversations with the middle of the pipeline (STT text in, Standard German sentences and visuals out), and judged against a per-persona rubric. Only the test agent reads the personas; the designer sees aggregated scores, ids and failure patterns written about the bot's behaviour.

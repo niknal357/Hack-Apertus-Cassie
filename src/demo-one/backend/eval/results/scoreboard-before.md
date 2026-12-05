@@ -1,6 +1,6 @@
 # Answer test scoreboard
 
-2026-12-04 16:29 · endpoint gateway.keera.ch · models apertus-v1-5-8b (routing) / apertus-v1-5-70b (answers) · backend ab136a4 (before the answer fixes) · 3 runs per case
+2026-12-04 16:29 · endpoint gateway.keera.ch · models apertus-v1-5-8b (routing) / apertus-v1-5-70b (answers) · backend 452e401f3152 (before the answer fixes) · 3 runs per case
 
 | | runs passed | cases passed in all runs | infrastructure errors |
 |---|---|---|---|

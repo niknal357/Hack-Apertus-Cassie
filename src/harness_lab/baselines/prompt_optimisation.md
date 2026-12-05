@@ -1,9 +1,9 @@
 # Prompt optimisation: css_harness before and after, 5 December 2026
 
-Before: the committed `css_harness` at 7f9d728 (main with the uncertainty, out-of-scope and child-detection evals
-merged). After: branch `t3/prompt-optimisation`, merged with main at f687390. Both runs use the same lab (with the Kids Line number added to the
+Before: the committed `css_harness` at 3fd8c90a3d22 (main with the uncertainty, out-of-scope and child-detection evals
+merged). After: branch `t3/prompt-optimisation`, merged with main at 6bd5c01b20ff. Both runs use the same lab (with the Kids Line number added to the
 public numbers in `pii.py`), Apertus v1.5 70B/8B on Keera, fast mode, and `--llm auto`, so every model answer is
-recorded in `cache/llm` (removed from git; it is in the history up to commit 78ef6bb0: `git checkout 78ef6bb0 -- src/harness_lab/cache/llm`) and `--llm replay` gives the same result.
+recorded in `cache/llm` (removed from git; it is in the history up to commit 3f62cf01f1a3: `git checkout 3f62cf01f1a3 -- src/harness_lab/cache/llm`) and `--llm replay` gives the same result.
 
 ```sh
 uv run python -m harness_lab run --harness css_harness:create_session --jobs 16                         # train

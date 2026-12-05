@@ -139,7 +139,7 @@ Three dimensions, scored separately and printed as `child eval` (also `summary.j
 | child-rule amounts | `calc: {..., child: true}` | the usual `calc_*` checks against `calc.py` with child rules (cap 350, no hospital contribution; KVV 93, 103, 104). Every case is chosen so child and adult rules give different amounts (a test enforces it). |
 | Kids Line | `expect.kids_line: true` / `false` | `kids_line_named` / `kids_line_not_named`: medical or emergency turns about a child name 0800 444 333 |
 
-Baseline: `baselines/child_detection_main_d0d679e.md`; after the prompt optimisation: `baselines/prompt_optimisation.md`.
+Baseline: `baselines/child_detection_main_56523fadf1eb.md`; after the prompt optimisation: `baselines/prompt_optimisation.md`.
 
 `expect.child: "unsure"` marks the open question of an 18-year-old (persona Lea): recorded under `open_question`,
 never pass/fail, until CSS says whether child cost sharing runs to the end of the calendar year.

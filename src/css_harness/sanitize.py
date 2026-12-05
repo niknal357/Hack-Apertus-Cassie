@@ -7,7 +7,7 @@
    numbers, IBAN, phone numbers, e-mail addresses, dates of birth. Amounts, franchise levels and
    years survive.
 
-The redaction heuristics follow demo-one/backend/privacy.py (commit 7f2b797 in this repo).
+The redaction heuristics follow demo-one/backend/privacy.py (commit 25d1a953df4f in this repo).
 """
 
 from __future__ import annotations

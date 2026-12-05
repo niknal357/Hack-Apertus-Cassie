@@ -14,7 +14,7 @@ contact channels, processes, myCSS, or French and Italian wording.
 
 | What | Where | What it gives us | CSS website content? |
 |---|---|---|---|
-| Knowledge base of the CSS-stack voicebot | `Hack-Apertus-CSS-Voice-Bot--css-stack/src/ml-service/knowledge/passages.json` | 27 passages (22 German, 5 French) on Franchise, Selbstbehalt, order of calculation, Spitalbeitrag, maternity, year attribution, franchise change, premium vs cost share, tiers garant/payant, planned reform, contact. Sources: BAG, CSS, ch.ch, fedlex, FMH | 6 passages from 4 css.ch URLs and one CSS PDF |
+| Knowledge base of the CSS-stack voicebot | `earlier CSS-stack checkout: src/ml-service/knowledge/passages.json` | 27 passages (22 German, 5 French) on Franchise, Selbstbehalt, order of calculation, Spitalbeitrag, maternity, year attribution, franchise change, premium vs cost share, tiers garant/payant, planned reform, contact. Sources: BAG, CSS, ch.ch, fedlex, FMH | 6 passages from 4 css.ch URLs and one CSS PDF |
 | Domain brief | `research/track-css-tech.md` §5 and §6 | Core numbers with sources, premium discount per franchise, deadlines, worked sample bills, a list of about 25 CSS/BAG/ch.ch URLs for a retrieval corpus (§5.7) | URLs listed, content not stored |
 | Challenge description | team repo `hackathon/partners/css/challenge_description.md` | Task, minimum scope, success and evaluation criteria, ethics rules | no |
 | Test set | `hackathon/partners/css/data_description.md` | The 10 spoken test questions with expected behaviour | no |

@@ -1,5 +1,7 @@
 # Hack Apertus Basel: CSS voicebot
 
+Repository history and benchmark revision references: [history notes](docs/HISTORY.md).
+
 Our team's work on the **CSS challenge** at [Hack Apertus Basel](https://hackapertus.ch/) (4–5 Dec 2026): a voicebot that helps Swiss health insurance customers understand the deductible (Franchise), co-payment (Selbstbehalt) and annual cap, with sources and clarifying questions, in Swiss German and French. Built on the Apertus v1.5 model family. The repo follows the [HackApertus/basel-css](https://github.com/HackApertus/basel-css) template layout: `README.md`, `technical_report.md`, `challenge_description.md`, `LICENSE`, all code in `src/`, the challenge's test set in `data/` and diagrams and notes in `docs/`.
 
 ## Run the prototype

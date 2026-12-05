@@ -250,7 +250,7 @@ def main() -> int:
 
     if online:
         # Links into this (private) repository cannot be fetched anonymously; their local file is the evidence.
-        own = "github.com/justmycode37/Hack-Apertus-CSS-Voice-Bot/"
+        own = "github.com/niknal357/Hack-Apertus-Cassie/"
         urls = {s["url"] for c in cards for s in c["sources"] if s["url"].startswith("http")}
         skipped = sorted(u for u in urls if own in u)
         if skipped:

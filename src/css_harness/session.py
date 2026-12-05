@@ -286,7 +286,7 @@ _AGO = re.compile(r"\b(vor|in|innert|binnen|within|il y a|dans|tra)\s+(?:\w+\s+)
 _STAYED = re.compile(r"\b(war|waren|gsi|gewesen|lag|blieb|geblieben|nur|insgesamt|genau|stay(ed)?|was|were|only|resté\w*|étais|était|"
                      r"seulement|rimast\w*|stat[oa]|solo|soltanto)\b", re.I)
 # a stay nobody had: "was kostet es, wenn man 5 Tage im Spital ist?"
-# KVV Art. 104: young adults in education (up to 25) pay no hospital contribution. From main's planner (eb3aa1f8).
+# KVV Art. 104: young adults in education (up to 25) pay no hospital contribution. From main's planner (7e0382700c35).
 _EDUCATION = re.compile(r"\b(?:in (?:der |einer )?ausbildung|studium|student(?:in|en|innen|s)?|studiere|lehre|"
                         r"lernende[nr]?|[ée]tudiante?s?|[ée]tudes|en formation|apprentie?s?|apprentissage|"
                         r"apprentice(?:ship)?|in (?:full[- ]time )?(?:education|training)|studying|"

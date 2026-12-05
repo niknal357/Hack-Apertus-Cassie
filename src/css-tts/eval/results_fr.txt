@@ -2,7 +2,7 @@ css-tts French listening evaluation by machine (2026-12-05). Voice css-lu (a Swi
 model Qwen3-TTS-12Hz-1.7B-Base, RTX 5070 Ti. Judges: 'large' = faster-whisper-large-v3, 'turbo' = faster-whisper-large-v3-turbo
 (int8_float16, language fr, beam 5). Both are Whisper models and tend to make the same mistakes, so their agreement is weaker
 evidence than two unrelated recognisers. Right = BOTH judges got it. Whisper is an indicator, not proof; no French speaker has listened.
-Server ran with CSS_TTS_CACHE=0, css-tts at commit 52d6dbc1 plus the French mode of eval/evaluate.py. Command (this run also saved --json and --clips elsewhere):
+Server ran with CSS_TTS_CACHE=0, css-tts at commit b96bec16240a plus the French mode of eval/evaluate.py. Command (this run also saved --json and --clips elsewhere):
   python eval\evaluate.py --lang fr --voice css-lu > eval\results_fr.txt
 
 Reading the 4 clips with a missed amount (the summary is at the end of this file):

@@ -120,7 +120,7 @@ Off by default, see above. Apertus may end an answer with a question of its own;
 
 ### Medical advice (css_guard)
 
-`css_guard` (Apertus 70B, PR #34) reads the question while the answer is already being written, and reads every sentence Apertus wrote. Nothing is spoken before the question check is back.
+`css_guard` (Apertus 70B) reads the question while the answer is already being written, and reads every sentence Apertus wrote. Nothing is spoken before the question check is back.
 
 The fixed sentences are «Das kann ich medizinisch nicht beurteilen. Bitte wenden Sie sich an eine Ärztin oder einen Arzt.» and «Wenn es ein Notfall sein könnte, rufen Sie 144 an.» Once per call the CSS medical advice line is named too, without its number: «… die Nummer sehen Sie jetzt auf dem Bildschirm.» With every handover except 144, and with a `contact` card, the voice agent opens CSS's own contact options (Customer Service Centre and 24/7 medical advice, the same as in the myCSS help panel), each a link that calls.
 
@@ -210,7 +210,7 @@ Code builds every card from structured data. Apertus never writes one.
 | Label test, 66 turns (`evals/labels.py`) | 63 turns fully right, 64 of 66 labels right, 28 of 29 calculations with every figure exact (59 of 63 turns before the ask-back label was removed) |
 | Refusal test, 117 turns in 94 calls (`evals/refusals.py`) | 117 turns right: all 72 answerable questions answered, all 7 medical and 2 emergency turns refused, all 13 callers who only say what happened answered, and 7 of 10 questions the cards do not cover now end in "my sources do not say" (before: all 10 answered from Apertus's own memory). Before the change 104: 9 were stopped by the medical check, 2 by the ask-back label, 2 by the test itself |
 | The ten official questions as text, one call each (`data/data_description.md`) | 9 behave as expected. Question 4 says the rule and asks for the Franchise, not for what was already paid. Questions 5 and 8 are answered first (5: the 10 % and the limit of CHF 700 a year) and then asked for the bill and the Franchise |
-| The ten official clips end to end: audio, the server's speech-to-text, the harness with the neural search on, judged by DeepSeek V4.1 Flash 1017 on the challenge's criteria V1–V6, 3 runs each ([`experiments/testset-e2e`](../experiments/testset-e2e/README.md)) | 27 of 30 runs meet every criterion that applies (commit `b0e24b2e`). The three misses are clip 5: speech-to-text hears "erreicht" as "schon recht"; the run is from before the change that answers the question first, which gives clip 5 its answer on the same transcript (not judged) |
+| The ten official clips end to end: audio, the server's speech-to-text, the harness with the neural search on, judged by DeepSeek V4.1 Flash 1017 on the challenge's criteria V1–V6, 3 runs each ([`experiments/testset-e2e`](../experiments/testset-e2e/README.md)) | 27 of 30 runs meet every criterion that applies (commit `cf8fbf9776d9`). The three misses are clip 5: speech-to-text hears "erreicht" as "schon recht"; the run is from before the change that answers the question first, which gives clip 5 its answer on the same transcript (not judged) |
 | Time to the label line, 4 calls at once | median 0.6 to 0.9 s over three runs |
 | First spoken sentence after the final transcript, live turns | 0.5 to 2.1 s |
 | Question check by css_guard | 0.12 to 1.0 s, beside the answer call |

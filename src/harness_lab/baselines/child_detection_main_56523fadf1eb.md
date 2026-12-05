@@ -1,9 +1,9 @@
-# Child detection baseline: main @ d0d679e
+# Child detection baseline: main @ 56523fadf1eb
 
 Result after the prompt optimisation: [prompt_optimisation.md](prompt_optimisation.md).
 
 Run on 4 Dec 2026 against `css_harness:create_session` (Apertus 70B reader, live calls recorded to
-`harness_lab/cache/llm` (removed from git; it is in the history up to commit 78ef6bb0: `git checkout 78ef6bb0 -- src/harness_lab/cache/llm`), so `--llm replay` reproduces it). Full numbers: `child_detection_main_d0d679e.summary.json`.
+`harness_lab/cache/llm` (removed from git; it is in the history up to commit 3f62cf01f1a3: `git checkout 3f62cf01f1a3 -- src/harness_lab/cache/llm`), so `--llm replay` reproduces it). Full numbers: `child_detection_main_56523fadf1eb.summary.json`.
 
 ```sh
 uv run python -m harness_lab run --harness css_harness:create_session --split train,heldout --tag child_detection

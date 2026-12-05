@@ -32,6 +32,8 @@ Results count only for this snapshot. Hashes are sha256 with line endings normal
 
 Any later change to a card, an ask or a question means a new snapshot (new hashes here) and a rerun. Never edit silently.
 
+The repository migration changed only repository source URLs in `cards.json`; its current SHA-256 prefix is `1481ea01a499ef83`. The table above records the evaluated snapshot, not a new run. All other card fields are unchanged; no evaluation was rerun for this metadata update.
+
 ## Why 53 cards and not 99
 
 The aim was not a lower number. It was one owner per fact, no contradictions, and better answers. Of the 99 old cards:

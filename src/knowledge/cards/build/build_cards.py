@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 CSSQ = json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else HERE / "css_quotes.json").read_text(encoding="utf-8"))
 
 LR = "../../../docs/hackathon/partners/css/legal-rules.md"
-LR_URL = "https://github.com/justmycode37/Hack-Apertus-CSS-Voice-Bot/blob/main/docs/hackathon/partners/css/legal-rules.md"
+LR_URL = "https://github.com/niknal357/Hack-Apertus-Cassie/blob/main/docs/hackathon/partners/css/legal-rules.md"
 KVG = ("sources/kvg.txt", "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de", "KVG, Fassung 1.7.2026")
 KVV = ("sources/kvv.txt", "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de", "KVV, Fassung 22.10.2026")
 KLV = ("sources/klv.txt", "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de", "KLV, Fassung 1.8.2026")

@@ -1,5 +1,7 @@
 # Persona testing: how to run it
 
+Some early development revisions are outside the imported history; see the [revision notes](HISTORY.md). Their recorded hashes are preserved as provenance.
+
 The persona lab tests Cassie with 100 synthetic callers. Each caller is played by a language model in a multi-turn conversation with the answer engine. A second model judges each conversation against that caller's hidden rubric. The developer sees scores and failure patterns, never the test cases.
 
 Interface, scoring table and result format in full: [`src/persona_lab/README.md`](../src/persona_lab/README.md). This page is the how-to.
