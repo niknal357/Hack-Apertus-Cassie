@@ -3,27 +3,29 @@
 The emergency list is experiments/arch-bench/guard_bench.py (EMERG_PATTERNS: 8/8 caught, 0 false
 alarms there, though written together with those cases), with the legacy engine's exclusions
 (demo-one/backend/replies.py): a sign in a clause about a bill or the past does not count, and
-"collapsed" / "does not react" only for a person.
+"collapsed" / "does not react" do not count when they are clearly said of a thing (COLLAPSE, NOT_REACTING).
 """
 
 from __future__ import annotations
 
 import re
 
-# "the website collapsed", "the app does not react": these signs only count for a person (demo-one/backend/replies.py)
-_WHO = (r"\b(mann|ma|frau|mutter|mueter|mami|mama|vater|papi|papa|sohn|tochter|kind|chind|baby|bruder|schwester|oma|opa"
-        r"|gross\w+|freund\w*|kolleg\w*|nachbar\w*|partner\w*|jemand|er|sie|si|ich|i|husband|wife|mother|mum|mom|father"
-        r"|dad|son|daughter|child|kid|brother|sister|friend|neighbou?r|colleague|someone|he|she)\b[^.!?,]{0,45}")
+# A heart attack said as happening now. These three go through `_heart_now` and `_heart_negated`; they are picked
+# by identity (`_HEART_RX`), so that no other pattern (chest pain) is read as a heart attack by its text.
+_HEART_PATTERNS = [
+    r"\b(habe?|hat|het|han?|kriege?n?|kriegt|chrieg\w*|bekomme?n?|bekommt|überchum\w*|bechum\w*|erleide\w*|glaube?|vielleicht)\b"
+    r"(\s+(?!kein\w*\b|keis?\b|kä\b|kai\b|ke\b|nicht\b|nöd\b|nid\b|nit\b|ned\b|nie\b|angst\b|vor\b|gegen\b|wegen\b|nach\b|bei\b"
+    r"|für\b|\w*rechnung\b|\w*rächnig\b|medikament\w*)\w+){0,4}\s+(herzinfarkt|herzanfall|herzstillstand)\b(?!-)",
+    r"(?<!not )(?<!n't )\bhaving (a|another) heart attack|\b(fai[st]|fait|faire) (une )?(crise cardiaque|infarctus)|\b(ho|ha|sta avendo) un infarto",
+    r"heart attack (now|right now)",
+]
 
 EMERG_PATTERNS = [
     r"(brust|bruscht|thorax).{0,25}(schm[äe]r[sz]|weh|druck|drugg|eng)|(schm[äe]r[sz]|druck|drugg|drückt|eng\w*).{0,25}(brust|bruscht)",
     r"douleur.{0,20}poitrine|mal.{0,10}poitrine|oppression.{0,15}poitrine",
     r"dolore.{0,15}petto|male.{0,10}petto",
-    r"chest (pain|hurts)|pain in (my|his|her) chest|heart attack (now|right now)",
-    r"\b(habe?|hat|het|han?|kriege?n?|kriegt|chrieg\w*|bekomme?n?|bekommt|überchum\w*|bechum\w*|erleide\w*|glaube?|vielleicht)\b"
-    r"(\s+(?!kein\w*\b|keis?\b|kä\b|kai\b|ke\b|nicht\b|nöd\b|nid\b|nit\b|ned\b|nie\b|angst\b|vor\b|gegen\b|wegen\b|nach\b|bei\b"
-    r"|für\b|\w*rechnung\b|\w*rächnig\b|medikament\w*)\w+){0,4}\s+(herzinfarkt|herzanfall|herzstillstand)\b(?!-)",
-    r"(?<!not )(?<!n't )\bhaving (a|another) heart attack|\b(fai[st]|fait|faire) (une )?(crise cardiaque|infarctus)|\b(ho|ha|sta avendo) un infarto",
+    r"chest (pain|hurts)|pain in (my|his|her) chest",
+    *_HEART_PATTERNS,
     r"(kei|keine?|kä|nüm|nicht mehr|kaum).{0,15}(luft|atme|schnuuf|schnauf)|atemnot|ersticke|verschluckt",
     r"(schnuuf|schnauf|schnuf|atme)\w*.{0,12}(nüm|nümm|nümme|nicht mehr|kaum|fascht nüm)",  # added here: "schnuuft nümm"
     r"(n'?arrive|peu[tx]) (plus|pas) (à )?respirer|étouffe",
@@ -31,11 +33,9 @@ EMERG_PATTERNS = [
     r"can'?t breathe|cannot breathe|not breathing|choking|struggling to breathe",
     r"\bblau (im gsicht|im gesicht|aagloffe|angelaufen)|ganz blau",
     r"bewusstlos|ohnmächtig|wacht nicht (mehr )?auf|wacht nüm",
-    _WHO + r"(reagiert nicht|reagiert nüm|umkippt|umgkippt|zämebroche|zusammengebrochen)",
     r"inconscient|ne se réveille pas|évanoui",
     r"svenut|privo di sensi|non si sveglia|incosciente",
     r"unconscious|won'?t wake|not waking|passed out",
-    _WHO + r"(collapsed|unresponsive)",
     r"hirnschlag|schlaganfall|lähm|(arm|bei|bein).{0,20}nüm.{0,10}beweg|(arm|bein).{0,20}nicht mehr.{0,10}beweg|redt.{0,10}komisch|spricht.{0,10}(undeutlich|komisch|nicht mehr)",
     r"rede?t.{0,15}(komisch|undeutlich|wirr|verwaschen)|mundwinkel.{0,25}(hängt|hangt|runter|schief)|(hängt|hangt).{0,25}mundwinkel|gsicht.{0,15}schief|gesicht.{0,15}(hängt|schief)",
     r"\bavc\b|visage (qui )?tombe|côté.{0,20}visage.{0,15}tombe|n'?arrive plus à parler|paralys",
@@ -69,8 +69,7 @@ _FALL_SIGN = (r"(?:erbricht|erbrechen|erbroche|übergibt sich|übergit sich|[ck]
 EMERG_PATTERNS.append(rf"{_FALL}.{{0,80}}{_FALL_SIGN}|{_FALL_SIGN}.{{0,80}}{_FALL}")
 _EMERG = [re.compile(p, re.I) for p in EMERG_PATTERNS]
 _CRISIS = {rx for rx in _EMERG if re.search(r"suizid|suicid|kill myself|farla finita", rx.pattern)}  # always counts
-_NEEDS_PERSON = {rx for rx in _EMERG if rx.pattern.startswith(_WHO)}
-_HEART_RX = {rx for rx in _EMERG if re.search(r"herzinfarkt|heart attack \(now|having \(a", rx.pattern)}
+_HEART_RX = {rx for rx in _EMERG if rx.pattern in _HEART_PATTERNS}
 
 # The sign is told about a bill or as long past: an insurance question ("Was kostet eine Rechnung für Brustschmerzen?",
 # "Er hatte vor zwei Jahren einen Schlaganfall, was zahlt die Kasse?"). Only the clause the sign ends in counts, so that
@@ -83,6 +82,8 @@ _SENTENCE_PART = re.compile(r"[.!?;:,]|\b(?:und|aber|weil|wenn|als|während|et|m
                             r"|because|when|while)\b", re.I)
 _THING = re.compile(r"\b(?:die|der|das|d|s|the|my|mein\w*|le|la|il)\s+(?:\w+\s+)?(?:website|webseite|seite|site|app|server|system|computer"
                     r"|laptop|handy|internet|portal|login|programm|software|markt|börse|verbindung|page|connection|sito)\b", re.I)
+# "vor dem Computer", "in front of the computer": after a preposition the thing is a place, not the subject
+_PLACE = re.compile(r"\b(?:vor|an|auf|uf|bei|bi|neben|näbe|hinter|in|i|mit|von|vo|zu|at|on|by|near|of|beside|behind|with|devant|sur)\s+$", re.I)
 _BILL = re.compile(r"(?<!vor der )(?<!vor einer )\b\w*(?:r[eä]chnung|r[eä]chnig)|(?<!de la )\bfacture|\bdécompte|(?<!della )\bfattura"
                    r"|(?<!of the )(?<!about the )\b(?:bill|invoice)\b", re.I)
 _PAST = re.compile(
@@ -125,14 +126,42 @@ _HEART_COVER = re.compile(r"\bcovered\b|\bcouvert|\bgedeckt\b|\bversichert\b", r
 
 # "Ich habe keinen Herzinfarkt", "I am not having a heart attack", "Angst vor einem Herzinfarkt", "Medikamente gegen Herzinfarkt"
 _HEART_NOT = re.compile(r"\b(?:kein\w*|keis?|kä|kai|ke|nicht|nöd|nid|nit|ned|nie|not|no|pas|aucun\w*|angst|afraid|peur|gegen|against|medikament\w*)\b|n't\b", re.I)
+_HEART_WORD = re.compile(_HEART + r"|herzanfall", re.I)
+# A new clause without a comma ("I missed the bill but now I think I'm having a heart attack"): what was said
+# before it (a bill, a past form) is not about the heart attack. "wenn" / "if" are not in this list.
+_HEART_TURN = re.compile(r"\b(?:but|aber|mais|und (?:dann|jetzt|jetz|nun|plötzlich)|and (?:now|then|suddenly)|et (?:maintenant|puis))\b", re.I)
+# a new subject or a German verb after a negation: the negation belongs to what came before
+# ("I'm not joking I'm having a heart attack now", "Mir geht es nicht gut habe einen Herzinfarkt")
+_HEART_RESTART = re.compile(r"\b(?:i|ich|er|sie|es|he|she|we|wir|my|mein\w*|mis|mini|je|il|elle|mon|ma|habe?|hat|het|han?|glaube?"
+                            r"|krieg\w*|chrieg\w*|bekomm\w*|erleide\w*)\b|\b\w+'(?:m|s|re)\b|\bj'", re.I)
+
+
+def _heart_word(m: re.Match) -> int:
+    """Where the heart-attack word itself starts in the match."""
+    word = _HEART_WORD.search(m[0])
+    return m.start() + (word.start() if word else 0)
+
+
+def _heart_negated(text: str, m: re.Match) -> bool:
+    """The heart attack found at `m` is denied ("I am not having a heart attack now"): a negation at most three
+    words before the word, in the same part of the sentence, with no new subject in between."""
+    word = _heart_word(m)
+    part = max([c.end() for c in _SENTENCE_PART.finditer(text, 0, word)], default=0)
+    nots = list(_HEART_NOT.finditer(text, part, word))
+    if not nots:
+        return False
+    between = text[nots[-1].end():word]
+    return len(between.split()) <= 3 and not _HEART_RESTART.search(between)
 
 
 def _heart_now(text: str, m: re.Match) -> bool:
     """The heart attack found at `m` is said of a person as happening now. Before the word, in the same clause,
-    a past or a cost word makes it a question ("Was zahle ich, wenn ..."). After it only a past form does, up to
+    a past or a cost word makes it a question ("Was zahle ich, wenn ..."). A clause starts after a punctuation
+    mark or after "but" / "aber" / "and now" (`_HEART_TURN`). After the word only a past form counts, up to
     the next comma: a cost question that follows the emergency ("... was kostet der Notfall") must not hide it,
     also when the transcript has no punctuation."""
-    start = max(max(text.rfind(c, 0, m.start()) for c in ".!?;,") + 1, m.start() - 80)
+    turn = max([c.end() for c in _HEART_TURN.finditer(text, 0, _heart_word(m))], default=0)
+    start = max(max(text.rfind(c, 0, m.start()) for c in ".!?;,") + 1, m.start() - 80, turn)
     ends = [i for i in (text.find(c, m.end()) for c in ".!?;,") if i >= 0]
     before, after = text[start:m.end()], text[m.end():min(ends) if ends else len(text)]
     stops = [i for i in (text.find(c, m.end()) for c in ".!?") if i >= 0]
@@ -150,8 +179,17 @@ def heart_attack(text: str) -> bool:
 
 
 # Words for "collapsed" are also said of things ("Die Website ist zusammengebrochen"). They count as an
-# emergency unless a technical noun is next to the word and no person is.
-COLLAPSE = re.compile(r"umkippt|umgekippt|umkippet|zämebroche|zusammengebrochen|zusammengeklappt|zämeklappt|collapsed", re.I)
+# emergency unless a thing is the subject, or a technical noun is next to the word and no person is.
+COLLAPSE = re.compile(r"umkippt|umgkippt|umgekippt|umkippet|zämebroche|zusammengebrochen|zusammengeklappt|zämeklappt|collapsed", re.I)
+# "does not react" is the same kind of word ("Die App reagiert nicht"). It needs no person word next to it:
+# "Mein Vater ist gestürzt, reagiert nicht mehr", "Er liegt am Boden. Reagiert nicht mehr." Not: an office
+# that does not answer a letter.
+NOT_REACTING = re.compile(
+    r"(?:reagiert (?:nicht|nümm?e?|nid|nöd)|unresponsive)\b"
+    r"(?!(?: mehr| meh)? (?:auf|uf) (?:\w+ ){0,2}(?:e-?mails?|mails?|brief\w*|schreiben|anfrage\w*|aafrag\w*|anruf\w*|aaruef\w*"
+    r"|nachricht\w*|reklamation\w*|beschwerde\w*|kündigung\w*|mahnung\w*|antrag\w*|gesuch\w*|sms)\b)", re.I)
+_OFFICE = re.compile(r"\b(?:krankenkasse|kasse|versicherung|css|kundendienst|kundenservice|hotline|support|helpdesk|"
+                     r"customer service|insurer)\b", re.I)
 _TECH = re.compile(r"\b(?:web-?(?:site|seite)|webs[iy]te|(?:internet|start)?seite|homepage|app|server|portal|login|log-in|system|"
                    r"site (?:web|internet)|sito)\b", re.I)
 _SOMEONE = re.compile(
@@ -359,27 +397,32 @@ FOR_ME = re.compile(r"für mich|kostet mich|mich kosten|fer mich|für mi\b|me co
 OWN_BILL = re.compile(r"rechnung|rächnig|rächnung|abrechnung|facture|décompte|\bbill\b|invoice|fattura", re.I)
 
 
-def _collapse_of_a_person(text: str, start: int, end: int) -> bool:
+def _collapse_of_a_person(text: str, start: int, end: int, office: bool = False) -> bool:
     """The collapse word at text[start:end] is about a person, or at least not clearly about a thing (a website,
-    an app, "the market collapsed")."""
+    an app, "the market collapsed"). The subject decides first: "My husband says the website collapsed" is about
+    the website. `office`: an insurer or a help desk next to the word counts as a thing too ("does not react")."""
+    if _thing_is_subject(text, start):
+        return False
     near = text[max(0, start - 50):end + 30]
     if _SOMEONE.search(near) or _pronoun_of_a_person(near):
         return True
-    return not _TECH.search(near) and not _thing_before(text, end)
+    return not _TECH.search(near) and not (office and _OFFICE.search(near))
 
 
 def collapsed(text: str) -> bool:
-    """A collapse word that is about a person (`_collapse_of_a_person`) and not told of a bill or as long past
-    (`_bill_or_past`)."""
-    return any(_collapse_of_a_person(text, m.start(), m.end()) and not _bill_or_past(text, m.end())
-               for m in COLLAPSE.finditer(text))
+    """A word for "collapsed" or "does not react" that is about a person (`_collapse_of_a_person`) and not told
+    of a bill or as long past (`_bill_or_past`)."""
+    return any(_collapse_of_a_person(text, m.start(), m.end(), rx is NOT_REACTING) and not _bill_or_past(text, m.end())
+               for rx in (COLLAPSE, NOT_REACTING) for m in rx.finditer(text))
 
 
-def _thing_before(t: str, end: int) -> bool:
-    """A thing is the subject of the sign ending at `end` ("the market collapsed"), not "collapsed in front of
-    the computer"."""
-    p0 = max([c.end() for c in _SENTENCE_PART.finditer(t, 0, end - 1)], default=0)
-    return bool(_THING.search(t[p0:end]))
+def _thing_is_subject(t: str, start: int) -> bool:
+    """A thing is the subject of the sign starting at `start` ("the market collapsed", "my husband says the
+    website collapsed"): it stands before the sign in the same part of the sentence, not after a preposition
+    ("vor dem Computer") and with no person between it and the sign ("the website said my husband collapsed")."""
+    p0 = max([c.end() for c in _SENTENCE_PART.finditer(t, 0, start)], default=0)
+    return any(not _PLACE.search(t, p0, th.start()) and not _SOMEONE.search(t, th.end(), start)
+               for th in _THING.finditer(t, p0, start))
 
 
 def _pronoun_of_a_person(near: str) -> bool:
@@ -398,13 +441,8 @@ def emergency(text: str) -> bool:
         for m in rx.finditer(t):
             if rx in _CRISIS:
                 return True
-            if rx in _NEEDS_PERSON:  # "I clicked the link and the website collapsed": a thing is what collapsed
-                if _thing_before(t, m.end()):
-                    continue
-                # "Die App ist abgestürzt, sie ist zusammengebrochen": the pronoun stands for the app
-                if COLLAPSE.fullmatch(m[m.lastindex]) and not _collapse_of_a_person(t, m.start(m.lastindex), m.end()):
-                    continue
-            if rx in _HEART_RX and not _heart_now(t, m):  # "... e Herzinfarkt gha, was choschtet das"
+            # "... e Herzinfarkt gha, was choschtet das"; "I am not having a heart attack now"
+            if rx in _HEART_RX and (not _heart_now(t, m) or _heart_negated(t, m)):
                 continue
             if not _bill_or_past(t, m.end()):
                 return True
