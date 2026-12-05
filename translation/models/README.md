@@ -59,7 +59,10 @@ Pick a host. The sha256 in the manifest is what makes any host safe to use: a ch
       --url-prefix https://storage.googleapis.com/BUCKET/DIR
   ```
 
-  A private bucket needs a signed link per file as its `url`.
+  A private bucket needs a signed link per file. Never commit those: put them in
+  `translation/models/sources.local.json` (ignored by git), `{"v2-lora-f16.gguf": "https://...signed..."}`, on each
+  computer that fetches, and pin without `--url-prefix`. Fetch tries that file before the manifest's url and prints
+  urls without their query (signatures) or user info.
 
 Commit the changed `manifest.json`. A new adapter with another training prompt also needs its prompt format in
 `PROMPTS` ([`server_translator.py`](../runtime/dialect_voice/server_translator.py)) and a new manifest entry; the
@@ -83,6 +86,7 @@ The sha256s still have to be in the manifest (`models pin`, no `--url-prefix` ne
 | `CSS_MODELS_DIR` | `~/.cache/css-voicebot/models` | where the weights are kept |
 | `CSS_MODELS_MIRROR` | — | base URL or folder tried before the manifest's urls |
 | `CSS_MODELS_MANIFEST` | this folder's `manifest.json` | another manifest (tests) |
+| `CSS_MODELS_SOURCES` | this folder's `sources.local.json` | untracked file name -> url map (signed links), tried before the manifest |
 | `HF_TOKEN` | `~/.cache/huggingface/token` | for private Hugging Face repos; never sent to the storage host the Hub redirects to |
 | `LLAMA_SERVER` | `llama-server` on the `PATH` | the llama.cpp server binary |
 | `TRANSLATOR_HOST`, `TRANSLATOR_PORT` | `127.0.0.1`, manifest (8091) | where `models serve` listens |

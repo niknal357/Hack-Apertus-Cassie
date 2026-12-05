@@ -284,8 +284,11 @@ stop_translator() {
 if [ "$(setting TRANSLATOR_SERVE)" = 1 ] && [ -z "$(setting TRANSLATOR_URL)" ]; then
   TRANSLATOR_PORT="$(setting TRANSLATOR_PORT)"
   TRANSLATOR_PORT="${TRANSLATOR_PORT:-8091}"
+  # the manifest entry the pipeline will use (its prompt format) is the one fetched and served; empty: the default
+  TRANSLATOR_MODEL="$(setting TRANSLATOR_MODEL)"
+  export TRANSLATOR_MODEL
   say "Dialect translator: weights (translation/models/manifest.json), then llama-server on 127.0.0.1:$TRANSLATOR_PORT"
-  (cd "$ROOT/translation/runtime" && "$PY" -m dialect_voice.models fetch >/dev/null) || {
+  (cd "$ROOT/translation/runtime" && "$PY" -m dialect_voice.models fetch ${TRANSLATOR_MODEL:+"$TRANSLATOR_MODEL"} >/dev/null) || {
     echo "The translator's weights are not here (see above). Without TRANSLATOR_SERVE=1 the gateway translates." >&2
     exit 1
   }
@@ -293,7 +296,7 @@ if [ "$(setting TRANSLATOR_SERVE)" = 1 ] && [ -z "$(setting TRANSLATOR_URL)" ]; 
   while IFS= read -r arg; do
     TRANSLATOR_CMD+=("$arg")
   done < <(cd "$ROOT/translation/runtime" && TRANSLATOR_HOST=127.0.0.1 TRANSLATOR_PORT="$TRANSLATOR_PORT" \
-           "$PY" -m dialect_voice.models serve --no-fetch --argv | tr -d '\r')
+           "$PY" -m dialect_voice.models serve ${TRANSLATOR_MODEL:+"$TRANSLATOR_MODEL"} --no-fetch --argv | tr -d '\r')
   [ "${#TRANSLATOR_CMD[@]}" -gt 0 ] || { echo "No llama-server command (see above)." >&2; exit 1; }
   # Windows (Git Bash): Python names the program C:\...\llama-server.exe; bash runs it by its /c/... name
   if command -v cygpath >/dev/null 2>&1; then TRANSLATOR_CMD[0]="$(cygpath -u "${TRANSLATOR_CMD[0]}")"; fi
@@ -373,8 +376,15 @@ if [ -z "$JAVA" ]; then
   if [ -z "$TRANSLATOR_PID" ]; then
     exec "$PY" -m uvicorn main:app --host "$HOST" --port "$PORT"
   fi
-  "$PY" -m uvicorn main:app --host "$HOST" --port "$PORT"  # not exec: the translator server stops with it
-  exit $?
+  # not exec, and in the background: a TERM to this script stops both (bash runs no trap while a foreground child runs)
+  "$PY" -m uvicorn main:app --host "$HOST" --port "$PORT" &
+  DIRECT_PID=$!
+  trap '[ -z "${DIRECT_PID:-}" ] || kill "$DIRECT_PID" 2>/dev/null || true; stop_translator; wait 2>/dev/null || true' EXIT
+  set +e
+  wait "$DIRECT_PID"
+  status=$?
+  set -e
+  exit "$status"
 fi
 
 # ---------------------------------------------------------------- pipeline (Python) behind the backend (Java)

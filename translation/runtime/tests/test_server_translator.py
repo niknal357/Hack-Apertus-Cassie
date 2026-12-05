@@ -133,3 +133,34 @@ def test_output_limit_bounds():
 def test_unknown_prompt_format():
     with pytest.raises(ValueError):
         LlamaServerTranslator("http://x", prompt="nope")
+
+
+def test_a_server_that_trickles_is_cut_at_the_deadline():
+    import time
+
+    class Trickle(BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_POST(self):
+            self.rfile.read(int(self.headers["Content-Length"]))
+            self.send_response(200)
+            self.send_header("Content-Length", "100000")
+            self.end_headers()
+            try:
+                for _ in range(100):
+                    self.wfile.write(b" " * 1000)
+                    self.wfile.flush()
+                    time.sleep(0.1)
+            except OSError:
+                pass
+
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), Trickle)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        t0 = time.monotonic()
+        with pytest.raises(TimeoutError):
+            LlamaServerTranslator(f"http://127.0.0.1:{srv.server_address[1]}").translate_ex("Hallo.", "be", timeout=0.5)
+        assert time.monotonic() - t0 < 1.5
+    finally:
+        srv.shutdown()

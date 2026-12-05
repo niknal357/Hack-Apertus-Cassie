@@ -167,6 +167,8 @@ _TRANSLATE_POOL = ThreadPoolExecutor(TRANSLATE_CONC + 2, "bridge-translate")  # 
 _VOICE_POOL = ThreadPoolExecutor(int(_env_number("BRIDGE_VOICE_CONC", 16, 1)), "bridge-voice")  # css-tts requests
 _CPU_POOL = ThreadPoolExecutor(int(_env_number("BRIDGE_CPU_CONC", min(4, os.cpu_count() or 2), 1)), "bridge-cpu")  # Piper
 _LOCAL_POOL = ThreadPoolExecutor(1, "bridge-local")        # the local translator (MLX): one sentence at a time
+# the translator server (`ServerTranslator`) has its own threads: a hanging server never takes the gateway's
+_SERVER_POOL = ThreadPoolExecutor(TRANSLATE_CONC + 2, "bridge-server")
 _PREPARED_POOL = ThreadPoolExecutor(2, "bridge-prepared")  # prepared tables and recordings: nothing slow runs here
 _WARM_POOL = ThreadPoolExecutor(2, "bridge-warm")          # loading models at a call's start; may take long
 
@@ -758,7 +760,7 @@ class ServerTranslator:
     `RETRY_AFTER_S` and the next translator speaks. `TRANSLATOR_MODEL` names its manifest entry (the prompt format
     the adapter was trained with); default: the manifest's `default_translator`."""
     name = "server"
-    local = False  # the server answers several requests at once (its slots): the shared translation pool
+    local = False  # the server answers several requests at once (its slots): its own pool, `_SERVER_POOL`
     RETRY_AFTER_S = 5.0
     WARM_TEXT = "Guten Tag."
 
@@ -1399,7 +1401,8 @@ class DialectVoice:
                 # not the last one: it leaves time for the next, so one hanging endpoint does not cost the sentence
                 more = any(getattr(x, "ready", True) is not False for x in self.translators[i + 1:])
                 step = left * self.STEP_SHARE if more else left
-                pool = _LOCAL_POOL if getattr(tr, "local", False) else _TRANSLATE_POOL
+                pool = (_LOCAL_POOL if getattr(tr, "local", False)
+                        else _SERVER_POOL if isinstance(tr, ServerTranslator) else _TRANSLATE_POOL)
                 try:
                     # the thread gives up at the same moment (`_translate_one`); the short grace lets it say why
                     got = await asyncio.wait_for(_in(pool, self._translate_one, tr, src, dialect, time.monotonic() + step),

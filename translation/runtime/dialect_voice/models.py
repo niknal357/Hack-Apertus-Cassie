@@ -28,6 +28,7 @@ import os
 import shutil
 import subprocess
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
@@ -80,8 +81,40 @@ class FileSpec:
         return models_dir() / self.name
 
 
+def safe_name(name: str) -> str:
+    """A weights file name is a plain file name: never a path, so nothing outside ``CSS_MODELS_DIR`` is written,
+    replaced or deleted because of what the manifest says."""
+    if (not isinstance(name, str) or not name or name in (".", "..") or "/" in name or "\\" in name
+            or ":" in name or name.startswith(".") or Path(name).name != name):
+        raise SystemExit(f"bad file name in the manifest: {name!r} (a plain file name, no folders)")
+    return name
+
+
+def local_sources() -> dict[str, str]:
+    """Untracked extra sources by file name (``CSS_MODELS_SOURCES``, default ``translation/models/sources.local.json``,
+    ignored by git): for links that must not be committed, such as a private bucket's signed URLs. Tried before the
+    manifest's url."""
+    p = Path(os.environ.get("CSS_MODELS_SOURCES", "").strip() or MANIFEST.with_name("sources.local.json"))
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {str(k): str(v) for k, v in data.items() if v} if isinstance(data, dict) else {}
+
+
+def redact(url: str | None) -> str:
+    """A url as it may be printed: no query (signatures, tokens) and no user info."""
+    if not url:
+        return "-"
+    u = urllib.parse.urlsplit(url)
+    if not u.scheme or u.scheme == "file" or len(u.scheme) == 1:  # a path (C:\... included)
+        return url
+    host = u.hostname or ""
+    return urllib.parse.urlunsplit((u.scheme, host + (f":{u.port}" if u.port else ""), u.path, "", ""))
+
+
 def files_of(entry: dict) -> list[FileSpec]:
-    return [FileSpec(role, f["name"], f.get("url"), (f.get("sha256") or "").lower() or None, f.get("bytes"))
+    return [FileSpec(role, safe_name(f["name"]), f.get("url"), (f.get("sha256") or "").lower() or None, f.get("bytes"))
             for role, f in entry["files"].items()]
 
 
@@ -161,10 +194,16 @@ def _local_path(url: str) -> Path | None:
     return None
 
 
+def part_path(url: str, dest: Path) -> Path:
+    """The partial download of ``dest`` from this source: one per source, so a resume never joins two sources."""
+    tag = hashlib.sha256(redact(url).encode()).hexdigest()[:10]
+    return dest.with_name(f"{dest.name}.{tag}.part")
+
+
 def download(url: str, dest: Path, quiet: bool = False) -> None:
-    """To ``dest`` through ``dest.part``, resuming a broken download where the server allows it."""
+    """To ``dest`` through a partial file of this source, resuming a broken download where the server allows it."""
     dest.parent.mkdir(parents=True, exist_ok=True)
-    part = dest.with_name(dest.name + ".part")
+    part = part_path(url, dest)
     local = _local_path(url)
     if local is not None:
         if not local.is_file():
@@ -174,11 +213,19 @@ def download(url: str, dest: Path, quiet: bool = False) -> None:
         return
     real, headers = source_url(url)
     have = part.stat().st_size if part.exists() else 0
-    if have:
-        headers = {**headers, "Range": f"bytes={have}-"}
     opener = urllib.request.build_opener(_NoAuthAcrossHosts)
-    with opener.open(urllib.request.Request(real, headers=headers), timeout=60) as r:
-        if have and r.status != 206:  # the server ignored the range: start over
+    req = urllib.request.Request(real, headers={**headers, "Range": f"bytes={have}-"} if have else headers)
+    try:
+        r = opener.open(req, timeout=60)
+    except urllib.error.HTTPError as e:
+        if e.code != 416 or not have:
+            raise
+        part.unlink()  # the part is longer than the file there: start over
+        have = 0
+        r = opener.open(urllib.request.Request(real, headers=headers), timeout=60)
+    with r:
+        # resume only on a 206 that starts where the part ends; anything else starts over
+        if have and not (r.status == 206 and (r.headers.get("Content-Range") or "").startswith(f"bytes {have}-")):
             have = 0
         total = int(r.headers.get("Content-Length") or 0) + have
         done, last = have, -1
@@ -208,24 +255,30 @@ def fetch(name: str | None = None, mirror: str | None = None, quiet: bool = Fals
             spec.path.unlink()
             st = "missing"
         if st == "missing":
-            sources = [s for s in (mirror and mirror.rstrip("/") + "/" + spec.name, spec.url) if s]
+            extra = local_sources()
+            sources = [s for s in (mirror and mirror.rstrip("/") + "/" + spec.name, extra.get(spec.name), spec.url) if s]
             if not sources:
                 raise SystemExit(f"{spec.name} is not in {models_dir()} and the manifest has no url for it yet: "
                                  f"run `models upload` or `models pin` on the computer that has it, or set "
                                  f"CSS_MODELS_MIRROR, or copy it into {models_dir()}")
-            for i, src in enumerate(sources):
+            errors = []
+            for src in sources:  # each source's file is checked before it counts: a stale mirror is not the end
                 try:
                     if not quiet:
-                        print(f"fetching {spec.name} from {src.split('?')[0]}", file=sys.stderr)
+                        print(f"fetching {spec.name} from {redact(src)}", file=sys.stderr)
                     download(src, spec.path, quiet)
-                    break
                 except Exception as e:
-                    if i == len(sources) - 1:
-                        raise SystemExit(f"{spec.name}: download failed ({type(e).__name__}: {e})")
-                    print(f"  {type(e).__name__}: trying the next source", file=sys.stderr)
-            st = state(spec)
-            if st == "corrupt":
-                raise SystemExit(f"{spec.name}: the downloaded file does not match the manifest's sha256")
+                    errors.append(f"{redact(src)}: {type(e).__name__}")
+                    continue
+                st = state(spec)
+                if st != "corrupt":
+                    break
+                errors.append(f"{redact(src)}: sha256 does not match the manifest")
+                spec.path.unlink()
+            else:
+                raise SystemExit(f"{spec.name}: no source gave the right file ({'; '.join(errors)})")
+            if errors and not quiet:
+                print(f"  after: {'; '.join(errors)}", file=sys.stderr)
         if st == "unpinned" and not quiet:
             print(f"WARNING {spec.name} has no sha256 in the manifest: run `models pin` so others can check it",
                   file=sys.stderr)
@@ -311,7 +364,7 @@ def _status(name: str | None) -> None:
         n, entry = translator_entry(n, data)
         print(f"\n{n}{'  (default)' if n == data.get('default_translator') else ''}  prompt={entry.get('prompt')}")
         for spec in files_of(entry):
-            print(f"  {spec.role:5} {spec.name:40} {state(spec):9} url={spec.url or '-'}")
+            print(f"  {spec.role:5} {spec.name:40} {state(spec):9} url={redact(spec.url)}")
     url = os.environ.get("TRANSLATOR_URL", "").strip()
     if url:
         from .server_translator import LlamaServerTranslator

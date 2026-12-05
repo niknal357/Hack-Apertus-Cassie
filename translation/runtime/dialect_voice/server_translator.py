@@ -73,9 +73,16 @@ class LlamaServerTranslator:
     def _request(self, path: str, body: dict | None, timeout: float) -> Any:
         data = None if body is None else json.dumps(body).encode()
         req = urllib.request.Request(self.url + path, data, {"Content-Type": "application/json"} if data else {})
+        deadline = time.monotonic() + timeout
         try:
             with self._open(req, timeout=timeout) as r:
-                return json.loads(r.read())
+                # the socket timeout holds per read: a server that trickles bytes must not keep the thread longer
+                body = bytearray()
+                while chunk := (r.read1(65536) if hasattr(r, "read1") else r.read(65536)):
+                    body += chunk
+                    if time.monotonic() > deadline:
+                        raise TimeoutError("translator server answered too slowly")
+                return json.loads(bytes(body))
         except urllib.error.HTTPError as e:
             if e.code == 503:
                 raise ServerUnavailable("translator server is loading") from None

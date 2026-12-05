@@ -102,6 +102,7 @@ class RangeServer(BaseHTTPRequestHandler):
             start = int(rng.split("=")[1].split("-")[0])
             data = BASE[start:]
             self.send_response(206)
+            self.send_header("Content-Range", f"bytes {start}-{len(BASE) - 1}/{len(BASE)}")
         else:
             data = BASE
             self.send_response(200)
@@ -124,7 +125,7 @@ def test_http_download_resumes(setup):
     try:
         with pytest.raises(Exception):
             M.download(url, dest, quiet=True)  # breaks off: the part stays
-        assert dest.with_name("base.gguf.part").stat().st_size == len(BASE) // 2
+        assert M.part_path(url, dest).stat().st_size == len(BASE) // 2
         M.download(url, dest, quiet=True)
     finally:
         srv.shutdown()
@@ -183,3 +184,60 @@ def test_checked_sha_is_remembered_and_renewed(setup):
     assert M.checked_sha(p) == sha(b"one")
     p.write_bytes(b"two!")  # another size: read again
     assert M.checked_sha(p) == sha(b"two!")
+
+
+def test_a_stale_mirror_does_not_block_the_real_source(setup):
+    mirror = setup / "mirror"
+    mirror.mkdir()
+    (mirror / "base.gguf").write_bytes(b"stale")  # wrong file on the mirror, the manifest's source is right
+    M.fetch(mirror=str(mirror), quiet=True)
+    assert (setup / "cache" / "base.gguf").read_bytes() == BASE
+
+
+@pytest.mark.parametrize("bad", ["../evil.gguf", "/etc/passwd", "a/b.gguf", "..", ".hidden", "C:x.gguf", "a\\b.gguf"])
+def test_file_names_cannot_leave_the_cache(setup, bad):
+    data = M.load_manifest()
+    data["translators"]["t"]["files"]["base"]["name"] = bad
+    M.save_manifest(data)
+    with pytest.raises(SystemExit, match="bad file name"):
+        M.fetch(quiet=True)
+
+
+def test_untracked_sources_come_first_and_urls_are_printed_without_secrets(setup, monkeypatch):
+    other = setup / "private"
+    other.mkdir()
+    (other / "lora.gguf").write_bytes(LORA)
+    (setup / "remote" / "lora.gguf").unlink()
+    local = setup / "sources.local.json"
+    local.write_text(json.dumps({"lora.gguf": str(other / "lora.gguf")}))
+    monkeypatch.setenv("CSS_MODELS_SOURCES", str(local))
+    M.fetch(quiet=True)
+    assert (setup / "cache" / "lora.gguf").read_bytes() == LORA
+    assert M.redact("https://user:pw@storage.googleapis.com/b/f.gguf?X-Goog-Signature=abc") == \
+        "https://storage.googleapis.com/b/f.gguf"
+    assert M.redact("/data/f.gguf") == "/data/f.gguf"
+
+
+def test_a_part_longer_than_the_file_starts_over(setup):
+    class Short(RangeServer):
+        def do_GET(self):
+            if self.headers.get("Range"):
+                self.send_response(416)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(BASE)))
+            self.end_headers()
+            self.wfile.write(BASE)
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), Short)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    dest = setup / "cache" / "base.gguf"
+    url = f"http://127.0.0.1:{srv.server_address[1]}/base.gguf"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    M.part_path(url, dest).write_bytes(BASE + b"extra")
+    try:
+        M.download(url, dest, quiet=True)
+    finally:
+        srv.shutdown()
+    assert dest.read_bytes() == BASE
