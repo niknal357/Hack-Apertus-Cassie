@@ -355,11 +355,6 @@ a:focus-visible {
   text-wrap: balance;
 }
 
-/* The first questions take the captions' place: below the orb in its upper place. */
-.notice--up {
-  grid-area: 2 / 1 / -1 / -1;
-}
-
 .notice__words {
   grid-area: 1 / 1;
   margin: 0;
@@ -434,28 +429,6 @@ a:focus-visible {
   50% {
     box-shadow: 0 0 0 10px color-mix(in srgb, var(--_brand) 0%, transparent);
   }
-}
-
-/*
- * The customer's turn for the first time: first questions to press, one below the other and
- * all of one size, that of the longest (a grid's one column is as wide as its widest pill,
- * and its rows are as tall as the tallest).
- */
-.chips--stack {
-  display: grid;
-  grid-template-columns: fit-content(100%);
-  grid-auto-rows: 1fr;
-  justify-content: center;
-  animation-duration: 0.5s;
-  animation-delay: 0.3s;
-}
-
-.chips--stack .chip {
-  min-height: 44px;
-  padding: 8px 18px;
-  font-size: 15px;
-  line-height: 1.3;
-  text-wrap: balance;
 }
 
 /* Bottom bar: the microphone's mute button, in the right corner below the close button */
@@ -657,13 +630,6 @@ a:focus-visible {
   .mute {
     width: 44px;
     height: 44px;
-  }
-
-  /* No room for a column below the orb: the first questions sit side by side, in equal parts. */
-  .chips--stack {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
   }
 }
 
