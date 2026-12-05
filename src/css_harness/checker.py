@@ -112,12 +112,17 @@ class Sentences:
 
 def numbers(text: str) -> set[str]:
     """Every number in a text in one form: "1'000.–" and "1 000" are "1000", "65,50" is "65.50", "10,5" is "10.50"."""
-    out = set()
+    return set(number_list(text))
+
+
+def number_list(text: str) -> list[str]:
+    """`numbers` in the order they stand in the text: to pick one of them, never take one out of a set."""
+    out = []
     for m in _NUM.findall(_GROUPED.sub("", text)):
         m = m.replace(",", ".")
         if "." in m and len(m.split(".")[1]) == 1:
             m += "0"
-        out.add(m[:-3] if m.endswith(".00") else m)
+        out.append(m[:-3] if m.endswith(".00") else m)
     return out
 
 

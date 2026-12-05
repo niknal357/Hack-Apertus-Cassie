@@ -1633,7 +1633,7 @@ class HarnessSession:
         here = {float(n) for n in checker.numbers(q)}
 
         def val(key: str) -> float | None:
-            n = next(iter(checker.numbers(fields.get(key, ""))), None)
+            n = next(iter(checker.number_list(fields.get(key, ""))), None)  # the label's first number, not one of a set
             return float(n) if n is not None and float(n) in said else None
         bill, fr = val("rechnung"), val("franchise")
         parts = [float(x) for x in re.findall(r"\d+(?:\.\d\d)?", fields.get("rechnung", "").replace("'", ""))]

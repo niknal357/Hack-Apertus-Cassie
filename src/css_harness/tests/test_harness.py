@@ -642,6 +642,7 @@ def test_sentence_stream_and_tidy():
     assert got == ["Die Frist ist der 31. Dezember 2026.", "Das gilt nach Art. 7 KVG.", "Neu"]
     assert checker.tidy("- **Zuerst** die Franchise [1], [3].") == ("Zuerst die Franchise.", [1, 3])
     assert checker.numbers("1'000.– und 65,50 und 2 500") == {"1000", "65.50", "2500"}
+    assert checker.number_list("120+80+400 und 80") == ["120", "80", "400", "80"]  # in the text's order, to pick one from
     assert checker.unsupported("Sie zahlen 370 Franken in 3 Schritten bis 2026.", {"370"}) == ["2026"]
     assert checker.recommends("Am besten nehmen Sie die Franchise von 2500.") and not checker.recommends("Ich empfehle keine bestimmte Franchise.")
 
