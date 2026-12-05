@@ -8,8 +8,9 @@
  * frame: each point of an edge of the screen lights up in the logo blue the moment the
  * white touches it, so the light starts where the white first hits and runs along the
  * frame with it, like a wave, the way the frame of a phone lights up when its voice
- * assistant wakes up. It flares where it is new, settles, and at the end the whole frame
- * fades together.
+ * assistant wakes up. It flares where it is new and settles. It goes dark the same way,
+ * each point a moment after it lit up: the frame clears from where the white started
+ * round to where it arrived last, never all at once.
  *
  * The voice agent does not wait for the white to finish. It is there from the start and
  * is shown through the white (`reveal`): whatever the white has reached can be seen, so
@@ -22,10 +23,10 @@
 const DURATION_MS = 850;
 /** Slow, fast, slow: the control points of the cubic-bezier easing of the white. */
 const EASE = [0.76, 0, 0.24, 1] as const;
-/** The whole frame has faded this long after the white covered the screen. */
+/** A point of the frame stays lit this long after the white touched it. */
 const AFTERGLOW_MS = 700;
-/** The frame takes this long to fade at the end. */
-const FADE_MS = 460;
+/** Then it takes this long to go dark. */
+const FADE_MS = 380;
 /** The light of an edge is worked out at this many points along it. */
 const LIGHT_POINTS = 48;
 /** The front is drawn through this many points around the point that was pressed. */
@@ -292,7 +293,7 @@ export function expandBubble(
   // where it first touches to the last corner. It stays close to the edge: `depth` is how
   // far its faintest part reaches in.
   const depth = Math.max(28, Math.min(60, size * 0.055));
-  const end = DURATION_MS + AFTERGLOW_MS;
+  const end = DURATION_MS + AFTERGLOW_MS + FADE_MS;
   const glow = document.createElement('canvas');
   glow.className = 'bubble__lights';
   glow.width = canvas.width;
@@ -349,15 +350,12 @@ export function expandBubble(
       whenDone();
       return;
     }
-    // At the end the whole frame fades together: slowly, fast, slowly.
-    const left = Math.min(1, (end - elapsed) / FADE_MS);
-    const fading = left * left * (3 - 2 * left);
     if (gctx && sctx && inward) {
       for (const edge of edges) {
         if (elapsed <= Math.min(...edge.touched)) continue; // the white is not there yet
         const along = sctx.createLinearGradient(0, 0, edge.length, 0);
         edge.touched.forEach((at, n) => {
-          const light = frameLight(elapsed - at) * fading;
+          const light = frameLight(elapsed - at);
           along.addColorStop(n / LIGHT_POINTS, `rgba(${blue.join(', ')}, ${light.toFixed(3)})`);
         });
         sctx.globalCompositeOperation = 'source-over';
@@ -400,12 +398,21 @@ export function expandBubble(
 
 /**
  * How brightly a point of the frame is lit, 0..1, `since` milliseconds after the white
- * touched it: it flares up at once and settles to a steady light.
+ * touched it: it flares up at once, settles to a steady light, and after a while goes dark
+ * again (slowly, fast, slowly). Every point does so in its own time, so the frame goes dark
+ * the way it lit up: from where the white started, round to where it arrived last.
  */
 export function frameLight(since: number): number {
-  if (since <= 0) return 0;
+  if (since <= 0 || since >= AFTERGLOW_MS + FADE_MS) return 0;
   const rise = Math.min(1, since / 110);
-  return rise * rise * (3 - 2 * rise) * (0.58 + 0.42 * Math.exp(-since / 260));
+  const left = Math.min(1, (AFTERGLOW_MS + FADE_MS - since) / FADE_MS);
+  return (
+    rise *
+    rise *
+    (3 - 2 * rise) *
+    (0.58 + 0.42 * Math.exp(-since / 260)) *
+    (left * left * (3 - 2 * left))
+  );
 }
 
 /** The three numbers of a colour written as "#rrggbb", or nothing. */
