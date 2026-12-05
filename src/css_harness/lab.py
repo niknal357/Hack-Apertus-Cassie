@@ -33,7 +33,7 @@ from . import texts
 from .session import HarnessSession
 
 CARD_NAMES = {"cost_split": "cost_breakdown", "calc_steps": "steps", "sources": "source", "compare": "level_table",
-              "key_facts": "glossary", "deadline": "other", "profile": "other"}
+              "key_facts": "glossary", "deadline": "other", "profile": "other", "contact": "contact"}
 _PREFS: dict[str, dict] = {}  # learning preferences per user id, kept across sessions of one process
 
 
