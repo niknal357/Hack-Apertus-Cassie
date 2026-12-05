@@ -201,8 +201,10 @@ class PendingLook:
     the speech-to-text thread asks for it (`pick`, `pick_tail`) or the event loop does (`language`); it counts
     for the conversation only after `accept` (speech-to-text found words in this audio)."""
 
-    def __init__(self, conv: Conversation, turn: int, heard_s: float, future: Future | None, name: str, full: bool):
+    def __init__(self, conv: Conversation, turn: int, heard_s: float, future: Future | None, name: str, full: bool,
+                 skip: bool = False):
         self.conv, self.turn, self.heard_s, self.future, self.name = conv, turn, heard_s, future, name
+        self.skip = skip  # this audio cannot change the language ("Ja genau" in a settled conversation): no look
         self.full = full  # no detector: decode the whole utterance again, so the speech-to-text model can look at it
         self.dropped: Any = None  # set by the caller: `is_set()` says the transcription is not needed any more
         self._lock = threading.Lock()
@@ -267,7 +269,7 @@ class PendingLook:
         with self._lock:
             if self._lang is not None:
                 return self._lang
-            if probs is None and stt_probs:
+            if probs is None and stt_probs and not self.skip:
                 probs, source = stt_probs, "stt"
             look = self.conv.consider(self.turn, self.heard_s, probs, source, ms) \
                 if probs is not None and self.heard_s >= MIN_S else None
@@ -305,7 +307,8 @@ class Layer:
         agreed = last is not None and last.stage != "short" and max(LANGS, key=lambda k: last.probs.get(k, 0.0)) == last.lang
         full = self.detector is None and not settled and heard_s >= EARLY_S and \
             (last is None or (last.stage != st and not agreed))
-        return PendingLook(self.conv, turn, heard_s, future, getattr(self.detector, "name", ""), full)
+        return PendingLook(self.conv, turn, heard_s, future, getattr(self.detector, "name", ""), full,
+                           skip=NEED[settled][st] is None)
 
     def _detect(self, x: np.ndarray) -> tuple[dict[str, float], float]:
         t0 = time.time()

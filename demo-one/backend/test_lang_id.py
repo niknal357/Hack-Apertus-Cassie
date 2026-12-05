@@ -230,8 +230,8 @@ def test_a_settled_conversation_does_not_ask_the_detector_about_a_short_turn():
     det = FakeDetector(lambda s: SWISS)
     layer = lang_id.Layer(det, ThreadPoolExecutor(1))
     heard(layer, 1, 5)
-    assert heard(layer, 2, 1.2) == "de" and layer.conv.settled and det.calls == [5.0]   # "Ja genau": no look
-    assert layer.report()["prob"] == 0.95
+    assert heard(layer, 2, 1.2, {"en": 0.99}) == "de" and layer.conv.settled and det.calls == [5.0]   # "Ja genau": no look
+    assert layer.conv.state()[2] is None and layer.report()["prob"] == 0.95   # nor by the speech model's scores
     heard(layer, 2, 4)
     assert det.calls == [5.0, 4.0]                               # from 3 s on it looks again
 

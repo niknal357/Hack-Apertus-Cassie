@@ -95,6 +95,10 @@ One caller, one conversation, one language: German (every Swiss German dialect a
 - **A look counts only when words were found.** A cough or background noise that sounds French to the detector does not move the language: the look is kept only if speech-to-text found words in the same audio.
 - **The conversation keeps its language.** Once a look of 3 s or more has backed it, "Oui" or "Ja genau" keep it (the detector is not even asked), and only a clear utterance of 3 s or more in another language changes it. Going back to German needs less than leaving it.
 - **A one-word greeting is not enough.** "Bonjour." as the first thing a caller says is answered in German; the first full sentence moves the conversation.
+
+**Not fully tested.** The language recognition was measured on recordings and synthetic voices ([`experiments/lang-id/`](../experiments/lang-id/README.md)). With a live microphone it was tried once, on a laptop over an SSH tunnel: French was recognised in both calls. Nothing more is known about live use, and nothing was tried on the demo Mac.
+
+**What a French caller gets today.** The French answer is written, not spoken (no French voice yet), and there are no fillers. In the live try this looked as if nothing happened: the caption with the answer was taken for the caller's own words, and talking while it was shown cut it, as it cuts a spoken answer. A French or Italian voice, or a clearer screen for a written answer, is still to do.
 - **What follows from it.** The harness gets the turn's language with a real confidence (before: always 0.8). Dialect fillers and the dialect voice are for German callers. English callers hear css-tts with English fillers; French and Italian callers read the answer and get no fillers. Italian is still answered in German: the harness has no Italian texts.
 
 | Variable | Default | Meaning |
