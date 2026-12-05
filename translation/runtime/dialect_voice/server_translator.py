@@ -25,13 +25,13 @@ GSW_NAMES = {"ag": "Aargauerdütsch", "be": "Bärndütsch", "bs": "Baseldytsch",
 
 def apertus_8b_gsw(text: str, dialect: str) -> str:
     """Apertus 8B + LoRA v2 (the team's 8B dialect adapter): Apertus chat template, deliberation and tools
-    off, one instruction line with the dialect, then the Standard German sentence. ``<s>`` is part of the prompt as
-    in training and in the measured server setup (translate_local.py)."""
+    off, one instruction line with the dialect, then the Standard German sentence. No ``<s>``: llama-server adds the
+    BOS itself, and training saw exactly one (a literal ``<s>`` made two and cost 0.6 chrF++ on real text)."""
     if dialect not in GSW_NAMES:
         raise ValueError(f"unknown dialect {dialect!r}; use one of {sorted(GSW_NAMES)}")
     system = "Du übersetzt Hochdeutsch in gesprochenes Schweizerdeutsch."
     code = dialect.upper()
-    return (f"<s><|system_start|>{system}<|system_end|><|developer_start|>Deliberation: disabled\n"
+    return (f"<|system_start|>{system}<|system_end|><|developer_start|>Deliberation: disabled\n"
             f"Tool Capabilities: disabled<|developer_end|><|user_start|>"
             f"Übersetze ins Schweizerdeutsche ({code}, {GSW_NAMES[dialect]}):\n{text}"
             f"<|user_end|><|assistant_start|>")
