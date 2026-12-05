@@ -139,7 +139,7 @@ class RateLimiter(Protocol):
     several replicas share one gateway budget; `LocalRateLimiter` is the per-process default."""
 
     async def wait_slot(self) -> None:
-        """Return when a request may start (RPM spacing and any cooldown are over)."""
+        """Atomically claim one start on return, respecting prior claims, RPM spacing and cooldown."""
 
     def push_back(self, seconds: float) -> None:
         """No request may start for `seconds` (a 429 or Retry-After)."""
@@ -195,6 +195,7 @@ class Gateway:
     discover_models: bool = False
     limiter: RateLimiter | None = field(default=None, repr=False)  # None: a LocalRateLimiter(rpm)
     _sem: asyncio.Semaphore | None = field(default=None, repr=False)
+    _admission: asyncio.Lock = field(default_factory=asyncio.Lock, init=False, repr=False)
     in_use: int = field(default=0, repr=False)  # concurrency slots held right now
     stats: dict[str, int] = field(default_factory=lambda: {"ok": 0, "retry": 0, "fail": 0, "429": 0})
 
@@ -227,17 +228,22 @@ class Gateway:
         """Take a concurrency slot and a rate-limit start together. The concurrency slot is never held while
         waiting on the limiter. With a limiter that has `try_slot`, the start is claimed only once the
         concurrency slot is held: a call that queued for the slot then still keeps the RPM spacing when it
-        frees. Without it (a shared limiter): wait for the start first, then queue for the slot, and give the
-        slot back if a 429 cooldown started meanwhile."""
+        frees. For a wait-only limiter, serialize admission so that capacity stays available during the wait."""
         self._ensure()
         assert self._sem is not None and self.limiter is not None
         try_slot = getattr(self.limiter, "try_slot", None)
-        while True:
-            if try_slot is None:
+        if try_slot is None:
+            async with self._admission:
+                await self._sem.acquire()
+                self._sem.release()
                 await self.wait_slot()
+                await self._sem.acquire()
+                self.in_use += 1
+            return
+        while True:
             await self._sem.acquire()
-            wait = 0.0 if try_slot is None else try_slot()
-            if wait <= 0 and (try_slot is not None or not self.cooling()):
+            wait = try_slot()
+            if wait <= 0:
                 self.in_use += 1
                 return
             self._sem.release()

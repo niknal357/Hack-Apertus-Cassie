@@ -121,10 +121,20 @@ def test_stream_failover_before_first_delta_unchanged():
     assert out == ["x", "y"] and in_use == [0, 0]
 
 
-def test_queued_requests_keep_the_rpm_spacing():
+@pytest.mark.parametrize("protocol_only", [False, True])
+def test_queued_requests_keep_the_rpm_spacing(protocol_only):
     """Requests that queued for the one concurrency slot still start at least 60/rpm apart once it frees."""
     async def go():
         gw = _gw(conc=1, rpm=600)  # 100 ms apart
+        if protocol_only:
+            local = LocalRateLimiter(600)
+
+            class Shared:
+                wait_slot = staticmethod(local.wait_slot)
+                cooldown_left = staticmethod(local.cooldown_left)
+                push_back = staticmethod(local.push_back)
+
+            gw.limiter = Shared()
         starts = []
         await gw.acquire()  # the first call holds the slot longer than three spacings
         starts.append(time.monotonic())
