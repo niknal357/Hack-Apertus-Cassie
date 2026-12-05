@@ -7,9 +7,12 @@ that start on their own when the slide opens:
   by frame from Chrome) that plays once and stays on its last frame;
 - every moving orb (opening and end slide) is a seamless video loop of the real orb.
 
-Run from docs/pitch:  uvx --with playwright --with python-pptx python make_pptx.py
+Run from docs/pitch:  uvx --with playwright --with python-pptx --with pillow python make_pptx.py
+With `--demo demovid.mp4` the empty slide carries the demo film full-size, with sound, starting
+when the slide opens (the film is not in the repo; `--out` writes the deck somewhere else).
 Needs Google Chrome (H.264) and ffmpeg.
 """
+import argparse
 import pathlib
 import subprocess
 import tempfile
@@ -49,7 +52,7 @@ PLAY = """<p:par><p:cTn id="{id}" presetID="1" presetClass="mediacall" presetSub
 <p:cmd type="call" cmd="playFrom(0.0)"><p:cBhvr><p:cTn id="{id1}" dur="{dur}" fill="hold"/><p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cBhvr></p:cmd>
 </p:childTnLst></p:cTn></p:par>"""
 
-MEDIA = """<p:video><p:cMediaNode vol="80000" mute="1"><p:cTn id="{id}"{repeat} fill="hold" display="0"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst></p:cTn>
+MEDIA = """<p:video><p:cMediaNode vol="80000"{mute}><p:cTn id="{id}"{repeat} fill="hold" display="0"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst></p:cTn>
 <p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cMediaNode></p:video>"""
 
 # Wipe from the left, eased slow-fast-slow like the CSS animation (.8 s after .35 s).
@@ -135,6 +138,7 @@ def capture(tmp: pathlib.Path):
                 mp4, poster = record_orb(page, box, tmp, f"orb{i}-{k}")
                 info["videos"].append(dict(mp4=mp4, poster=poster, dur=ORB_LOOP, name="Cassie orb", loop=True,
                                            rect=(box["x"], box["y"], box["width"], box["height"])))
+            info["empty"] = sec.evaluate("s => s.children.length === 0")
             info["shot"] = tmp / f"slide{i}.png"
             page.screenshot(path=info["shot"])
             slides.append(info)
@@ -143,8 +147,22 @@ def capture(tmp: pathlib.Path):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--demo", type=pathlib.Path, help="video for the first empty slide (full size, with sound)")
+    ap.add_argument("--demo-poster", type=float, default=1.0, help="second of the demo shown before it plays")
+    ap.add_argument("--out", type=pathlib.Path, default=OUT)
+    args = ap.parse_args()
     with tempfile.TemporaryDirectory() as t:
         slides = capture(pathlib.Path(t))
+        if args.demo:
+            empty = next(s for s in slides if s["empty"])
+            poster = pathlib.Path(t) / "demo-poster.png"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(args.demo_poster), "-i", str(args.demo),
+                            "-frames:v", "1", str(poster)], check=True)
+            dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                        str(args.demo)], capture_output=True, text=True, check=True).stdout)
+            empty["videos"].append(dict(mp4=args.demo, poster=poster, dur=dur, rect=(0, 0, W, H), name="Demo film",
+                                        loop=False, sound=True))
         prs = Presentation()
         prs.slide_width, prs.slide_height = Emu(12192000), Emu(6858000)  # 13.333 x 7.5 in, 16:9
         px = prs.slide_width / W
@@ -168,7 +186,8 @@ def main():
                 movie = slide.shapes.add_movie(str(v["mp4"]), x, y, w, h, poster_frame_image=str(v["poster"]), mime_type="video/mp4")
                 movie.name = v["name"]
                 effects.append(PLAY.format(id=nid, id1=nid + 1, dur=round(v["dur"] * 1000), spid=movie.shape_id))
-                media.append(MEDIA.format(id=nid + 2, spid=movie.shape_id, repeat=' repeatCount="indefinite"' if v["loop"] else ""))
+                media.append(MEDIA.format(id=nid + 2, spid=movie.shape_id, repeat=' repeatCount="indefinite"' if v["loop"] else "",
+                                           mute="" if v.get("sound") else ' mute="1"'))
                 nid += 3
             if effects:
                 old = slide._element.find(f"{{{P}}}timing")
@@ -176,8 +195,8 @@ def main():
                     slide._element.remove(old)
                 slide._element.append(etree.fromstring(TIMING.format(
                     P=P, effects="\n".join(effects), media="\n".join(media), build=f"<p:bldLst>{build}</p:bldLst>" if build else "")))
-        prs.save(OUT)
-    print(f"{OUT.name}: {len(slides)} slides")
+        prs.save(args.out)
+    print(f"{args.out}: {len(slides)} slides")
 
 
 if __name__ == "__main__":
