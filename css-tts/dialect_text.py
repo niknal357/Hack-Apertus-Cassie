@@ -1,7 +1,7 @@
 """Text layer for the Swiss German read-aloud service.
 
 number_words(n)          0..9999 -> Zurich German words
-prepare(text, dialect)   any text -> text that is safe to speak (no digits, symbols, markdown, URLs)
+prepare(text, dialect, numbers)   any text -> text that is safe to speak (no digits, symbols, markdown, URLs)
 SENTENCES, render(key)   fixed bot sentences, Standard German for the screen, Zurich German for the voice
 
 The Zurich German was written by an AI, not a native speaker. See SENTENCES.md.
@@ -29,8 +29,13 @@ RESPELL: dict[str, str] = {
 # remain for text that already has the words in it (SENTENCES 'franchise_explained', number words a translator wrote)
 
 
-def _words(n: int, dialect: bool) -> str:
-    ones, tens, hundred, thousand = _ZH if dialect else _DE
+def _table(dialect) -> tuple:
+    """Number words: the caller's table (a tuple, see prepare), else Zurich or Standard German."""
+    return dialect if isinstance(dialect, tuple) else _ZH if dialect else _DE
+
+
+def _words(n: int, dialect) -> str:
+    ones, tens, hundred, thousand = _table(dialect)[:4]
     if n < 20:
         return ones[n]
     if n < 100:
@@ -39,6 +44,8 @@ def _words(n: int, dialect: bool) -> str:
             return t
         if not dialect:
             return ('ein' if o == 1 else ones[o]) + 'und' + t
+        if isinstance(dialect, tuple):  # the caller's compounds, as number_words() in demo-one/backend/dialect.py
+            return dialect[4][o - 1] + (dialect[5] if t[0] in 'aäeioöuü' else '') + t
         o = 'ein' if o == 1 else ones[o]
         # einezwänzg, sibenezwänzg, einenachzg
         return o + ('ne' if o.endswith('e') else 'e') + ('n' if t[0] == 'a' else '') + t
@@ -63,8 +70,15 @@ def number_words(n: int) -> str:
     return _words(n, True)
 
 
-def _ordinal(n: int, dialect: bool) -> str:
+def _ordinal(n: int, dialect) -> str:
     """Day of the month, dative form: 'am drissgischte' / 'am dreissigsten'."""
+    if isinstance(dialect, tuple):  # from the caller's words: säggste, sibte (sibe, sibu), achte, einedrissigschte
+        w = _words(n, dialect)
+        if n in (1, 3):
+            return 'erschte' if n == 1 else 'dritte'
+        if n >= 20:
+            return w + ('schte' if w.endswith('ig') else 'ischte')
+        return w + 'e' if w.endswith('t') else re.sub('[eau]$', '', w) + 'te'
     if dialect:
         if n <= 12:
             return 'erscht zweit dritt viert füft sächst sibt acht nüünt zäht elft zwölft'.split()[n - 1] + 'e'
@@ -73,13 +87,13 @@ def _ordinal(n: int, dialect: bool) -> str:
     return irregular.get(n) or _words(n, False) + ('ten' if n < 20 else 'sten')
 
 
-def _spell(num: str, dialect: bool) -> str:
+def _spell(num: str, dialect) -> str:
     """'1'000', '370', '370.50', '007' -> words. Decimals are read digit by digit, as 'Komma'."""
     grouped = bool(re.fullmatch(r"[1-9]\d{0,2}(?:[.'’  \xa0]\d{3}){1,2}", num))
     if grouped:
         num = re.sub(r'\D', '', num)  # 1'000, 1.000, 10 000, 1'000'000
     whole, _, dec = re.sub(r"['’]", '', num).replace(',', '.').partition('.')
-    ones = (_ZH if dialect else _DE)[0]
+    ones = _table(dialect)[0]
     if not grouped and (len(whole) > 6 or (len(whole) > 1 and whole[0] == '0')):
         out = ' '.join(ones[int(c)] for c in whole if c.isdecimal())  # phone or customer numbers: digit by digit
     else:
@@ -148,12 +162,15 @@ def _tidy(text: str, respell: dict[str, str]) -> str:
     return re.sub(r'^[\s.,;:!?]+', '', text).strip()
 
 
-def prepare(text: str, dialect: bool = True) -> str:
+def prepare(text: str, dialect: bool = True, numbers: dict | None = None) -> str:
     """Make any text safe for the speech model, changing as little as possible.
 
-    Numbers become Zurich German words (dialect=True) or Standard German words. Acronyms such as
-    KVG, KVV, CSS stay as written; add a RESPELL entry if the voice reads one badly.
+    Numbers become Zurich German words (dialect=True) or Standard German words. `numbers` (with dialect=True): another
+    dialect's number words, shaped as "numbers" in demo-one/backend/dialects/<code>.json, used instead of Zurich's.
+    Acronyms such as KVG, KVV, CSS stay as written; add a RESPELL entry if the voice reads one badly.
     """
+    if dialect and numbers:  # from here on `dialect` carries the table; it is still true
+        dialect = tuple(numbers[k] for k in ('ones', 'tens', 'hundred', 'thousand', 'compound', 'before_vowel'))
     sp = (lambda m: _spell(m, dialect))
     franken = 'Franke' if dialect else 'Franken'
 
@@ -164,7 +181,7 @@ def prepare(text: str, dialect: bool = True) -> str:
         text = re.sub(pattern, zh if dialect else de, text, flags=re.I)  # also 'Z. B.', 'Ca.' at a sentence start
 
     # phone numbers, digit by digit in their groups: 0844 277 277, +41 58 277 77 77; before amounts, which read "0800 444 333" as thousands
-    ones = (_ZH if dialect else _DE)[0]
+    ones = _table(dialect)[0]
     text = re.sub(r"(?<![\w.,'’])(\+|0)(\d[\d  \xa0]{7,}\d)\b",
                   lambda m: ('plus ' if m[1] == '+' else '') + ', '.join(' '.join(ones[int(c)] for c in g) for g in m[0].lstrip('+').split()), text)
 
@@ -193,7 +210,7 @@ def prepare(text: str, dialect: bool = True) -> str:
         return m[1] + (word if dialect or m[1].split()[-1].lower() in _DATIVE else word[:-1]) + ' '
     text = re.sub(rf'(\b(?i:{_BEFORE_ORDINAL})\s+)([1-9]\d?)\.\s+(?!(?:{_SENTENCE_START})\b)(?=\w)', ordinal, text)
     # years: seit 1996 -> sit nüünzähhundertsächsenüünzg, not tuusignüünhundert...; only after words that announce a year
-    hundred = (_ZH if dialect else _DE)[2]
+    hundred = _table(dialect)[2]
     text = re.sub(r'(\b(?i:seit|Jahrgang|Jahr|Jahre|im|anno)\s+)(1[1-9]\d\d)\b(?!\s*(?:Franke|Franken|CHF|Fr\.|Rappe|%|Prozent))',
                   lambda m: m[1] + _words(int(m[2]) // 100, dialect) + hundred + (_words(int(m[2]) % 100, dialect) if int(m[2]) % 100 else ''),
                   text)

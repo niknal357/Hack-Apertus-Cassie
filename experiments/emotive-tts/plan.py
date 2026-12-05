@@ -45,7 +45,7 @@ def sentences():
         for split, picks in splits.items():
             for sid, d in picks:
                 gsw = next(r['gsw'] for r in rows(f'out/{d}*.jsonl') if r['id'] == sid)
-                spoken = dialect_text.prepare(dialect.for_voice(dialect.spell_numbers(gsw, d)))  # demo-one, then css-tts /speak
+                spoken = dialect_text.prepare(dialect.for_voice(dialect.spell_numbers(gsw, d)), True, dialect.voice_numbers(d))  # demo-one, then css-tts /speak
                 out.append(dict(id=f'{sid}_{d}', group=group, split=split, dialect=d, de=de[sid], gsw=gsw, spoken=spoken))
     json.dump(out, open(HERE / 'sentences.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for r in out: print(r['split'], r['group'], r['dialect'], '|', r['spoken'])

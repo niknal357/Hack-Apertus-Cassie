@@ -1,13 +1,13 @@
 """HTTP service for the Swiss German read-aloud voice. Run: python server.py  (http://127.0.0.1:8020)"""
 import hmac, itertools, os, re, sys
 from pathlib import Path
-from typing import Literal, Optional
+from typing import Annotated, Literal, Optional
 from urllib.parse import quote
 
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response, StreamingResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 import dialect_text
 import engine as eng
@@ -87,6 +87,19 @@ def sentences():
     return {k: {**s, 'placeholders': sorted(set(re.findall(r'\{(\w+)\}', s['display'])))} for k, s in dialect_text.SENTENCES.items()}
 
 
+Word = Annotated[str, Field(min_length=1, max_length=40, pattern=r'^[^\W\d_]+$')]  # letters only: a table cannot add sentences or digits
+
+
+class Numbers(BaseModel):
+    """A dialect's number words, as "numbers" in demo-one/backend/dialects/<code>.json; checked here, not mid-sentence."""
+    ones: Annotated[list[Word], Field(min_length=20, max_length=20)]  # 0..19
+    tens: Annotated[list[Word], Field(min_length=8, max_length=8)]  # 20..90
+    compound: Annotated[list[Word], Field(min_length=9, max_length=9)]  # 1..9 before a ten: eine(n)zwanzig
+    before_vowel: Annotated[str, Field(max_length=40, pattern=r'^[^\W\d_]*$')]  # between compound and a ten that starts with a vowel
+    hundred: Word
+    thousand: Word
+
+
 class SpeakRequest(BaseModel):
     text: Optional[str] = None
     sentence: Optional[str] = None
@@ -95,6 +108,7 @@ class SpeakRequest(BaseModel):
     raw: bool = False
     lang: Literal['de', 'en', 'fr', 'it'] = 'de'  # language of "text"; fixed sentences are always German
     dialect: bool = True  # only for German. false: the text is Standard German, so numbers and dates are spoken in Standard German
+    numbers: Optional[Numbers] = None  # with dialect: the caller's dialect's number words instead of Zurich's
     seed: Optional[int] = None
     stream: bool = True  # false: whole file with exact sizes in the header (simplest for clients that buffer anyway)
 
@@ -116,7 +130,7 @@ def speak(req: SpeakRequest):
         if not req.text.strip(): raise HTTPException(400, 'The text is empty.')
         if len(req.text) > MAX_TEXT: raise HTTPException(413, f'The text has {len(req.text)} characters; at most {MAX_TEXT} are allowed. Split it.')
         try:
-            spoken = (req.text.strip() if req.raw else dialect_text.prepare(req.text, req.dialect) if req.lang == 'de' else
+            spoken = (req.text.strip() if req.raw else dialect_text.prepare(req.text, req.dialect, req.numbers and req.numbers.model_dump()) if req.lang == 'de' else
                       {'en': english_text, 'fr': french_text, 'it': italian_text}[req.lang].prepare(req.text))
         except Exception as e:  # a normaliser bug must not cost the caller the voice: read the text as written
             print(f'prepare failed, speaking raw text: {e.__class__.__name__}: {e}', flush=True)

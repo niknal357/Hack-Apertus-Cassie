@@ -992,6 +992,8 @@ async def tts_css(text: str, lang: str, d: str) -> str | None:
         else:  # "dialect" decides how css-tts says numbers
             spoken = await to_dialect(text, d)
             body = {"text": dialect.for_voice(spoken, d) if spoken else text, "dialect": bool(spoken), "stream": False}
+            if spoken and (numbers := dialect.voice_numbers(d)):  # dates, Rappen, % in the dialect's words too
+                body["numbers"] = numbers
         # also for the Standard German fallback: the caller keeps hearing one person; css-tts picks the voice for en and it
         voice = dialect.VOICE.get(d) if lang == "de" else None
         r = await http.post(f"{TTS_URL}/speak", json={**body, "voice": voice} if voice else body)  # no seed: it then writes no answer to its disk cache

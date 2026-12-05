@@ -41,7 +41,8 @@ async def check() -> None:
     assert await main.to_dialect(de, "be") == "Das zahlt d CSS nid für Ching, Dir zahlet drühundertsibezg Franke."
     assert await main.tts(de, "de", "be")
     assert str(sent[-1].url) == f"{main.TTS_URL}/speak"
-    said = {"text": "Das zahlt d CSS nid für chind, Dir zahlet drühundertsibezg Franke.", "dialect": True, "stream": False}
+    said = {"text": "Das zahlt d CSS nid für chind, Dir zahlet drühundertsibezg Franke.", "dialect": True, "stream": False,
+            "numbers": main.dialect.voice_numbers("be")}  # css-tts spells dates, Rappen and % with them
     assert body() == {**said, "voice": "css-be"}, body()  # Bern has its own Bernese voice
 
     # a css-tts without that voice: asked again without one, so its default voice speaks, as before
@@ -50,9 +51,13 @@ async def check() -> None:
     assert [json.loads(r.content) for r in sent[n:]] == [{**said, "voice": "css-be"}, said]
     voices.add("css-be")
 
-    # other dialects send no voice
+    # other dialects send no voice; Zurich no number table either (css-tts's own words are Zurich's)
     reply = "Das zahlt d CSS nöd für Chind, Sie zahled 370 Franke."
-    assert await main.tts(de, "de", "zh") and "voice" not in body(), body()
+    assert await main.tts(de, "de", "zh") and "voice" not in body() and "numbers" not in body(), body()
+    # Basel: its number words, in the voice spelling as the words spell_numbers writes ("sächzäh" -> "sähхzäh")
+    reply = "Das zahlt d CSS nid für Chind, Si zahle 370 Franke."
+    assert await main.tts(de, "de", "bs") and "voice" not in body(), body()
+    assert body()["numbers"]["tens"][:2] == ["zwanzig", "drissig"] and body()["numbers"]["ones"][16] == "sähхzäh", body()
 
     # a changed number, a lost "not", a rate limit: Standard German instead
     for reply in ("Das zahlt d CSS nid für Chind, Dir zahlet 730 Franke.", "Das zahlt d CSS für Chind, Dir zahlet 370 Franke.", ""):

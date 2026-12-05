@@ -1,8 +1,12 @@
 """Run: python test_dialect_text.py  (plain asserts, prints OK)."""
+import importlib.util
+import json
 import re
 import sys
 import time
+from pathlib import Path
 
+import dialect_text
 from dialect_text import RESPELL, SENTENCES, number_words, placeholders, prepare, render
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -206,5 +210,42 @@ for d in (True, False):  # amounts, dates and customer numbers as before
 eq(prepare('Am 01.01.2026'), 'Am erschte Januar zwöituusigsächsezwänzg')
 for odd in ('1 000,5', '10 000.5%', '9\xa0066.8', '5.640,33'):  # used to crash _spell on the separator
     prepare(odd), prepare(odd, dialect=False)
+# a caller's dialect table (Dec 5): every number form in that dialect's words, none in Zurich's; no table: Zurich as before
+SCENES = ('370 Franke, das sind 10 % vo 3700 Franke', 'CHF 12.50 bis 31.12.2026')
+eq([prepare(t) for t in SCENES], ['drühundertsibezg Franke, das sind zäh Prozänt vo drütuusigsibehundert Franke',
+                                  'zwölf Franke füfzg bis einedrissgischte Dezämber zwöituusigsächsezwänzg'])
+TABLES = Path(__file__).resolve().parent.parent / 'demo-one' / 'backend' / 'dialects'
+if not TABLES.is_dir():
+    print('skipped the dialect tables: no', TABLES)
+else:
+    tables = {f.stem: json.loads(f.read_text(encoding='utf-8'))['numbers'] for f in TABLES.glob('*.json')}
+    bs = tables['bs']
+    for said, want in {
+            SCENES[0]: 'dreihundertsibzig Franke, das sind zäh Prozänt vo dreituusigsibehundert Franke',
+            SCENES[1]: 'zwölf Franke fufzig bis einedrissigschte Dezämber zweituusigsäggsezwanzig',
+            'Das sind 3.5 Prozent.': 'Das sind drei Komma fünf Prozent.',
+            'Ab dem 18. Altersjahr.': 'Ab dem achtzähte Altersjahr.',
+            'Am 3. Januar und am 6. Mai.': 'Am dritte Januar und am säggste Mai.',
+            'Das kostet Fr. 0.35.': 'Das kostet fünfedrissig Rappe.',
+            'Ab 08:30 Uhr.': 'Ab acht Uhr drissig.',
+            'Sie sind seit 1996 versichert.': 'Sie sind seit nünzähhundertsäggsenünzig versichert.',
+            'Die Nummer 0844.': 'Die Nummer null acht vier vier.',
+            'Rüefed Si a: 061 123 45 67, 1500 Franke.': 'Rüefed Si a: null säggs eis, eis zwei drei, vier fünf, säggs sibe, fufzähhundert Franke.',
+            'CHF 2.5 Mio.': 'zwei Komma fünf Millione Franke.'}.items():
+        eq(prepare(said, numbers=bs), want)
+    eq(prepare('Am 3. Januar.', dialect=False, numbers=bs), prepare('Am 3. Januar.', dialect=False))  # Standard German ignores it
+    # the same words as demo-one/backend/dialect.py number_words(), which spells the whole numbers before css-tts sees them
+    spec = importlib.util.spec_from_file_location('backend_dialect', TABLES.parent / 'dialect.py')
+    backend = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(backend)
+    # the table as the backend sends it, in the voice spelling: endings are added to the respelled words
+    eq(prepare('Am 16. Juni, 16.5 %.', numbers=backend.voice_numbers('be')), 'Am sähхzähte Juni, sähхzäh Komma füf Prozänt.')
+    assert all(re.fullmatch(r'[^\W\d_]+', w) for d in tables if tables[d] for v in backend.voice_numbers(d).values()
+               for w in ([v] if isinstance(v, str) else v) if w), 'css-tts refuses a table word that is not letters only'
+    for d, t in tables.items():
+        if t:
+            tab = tuple(t[k] for k in ('ones', 'tens', 'hundred', 'thousand', 'compound', 'before_vowel'))
+            for n in [*range(10000), *range(10000, 100000, 7)]:
+                assert dialect_text._words(n, tab) == backend.number_words(n, d), (d, n)
 
 print('OK')

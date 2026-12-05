@@ -59,8 +59,18 @@ def number_words(n: int, d: str) -> str:
     return (number_words(th, d) if th > 1 else "") + s["thousand"] + (number_words(r, d) if r else "")
 
 
-# shortcut: only whole numbers that stand alone (370 Franke, CHF 370, 1'000, 10 000). Decimals, dates, ordinals, times, millions
-# and "10 %" stay digits, which css-tts says the Zurich way; give css-tts the number words per dialect when that is heard.
+@lru_cache(None)
+def voice_numbers(d: str) -> dict | None:
+    """The dialect's number words for css-tts's "numbers" field, in the voice spelling (for_voice) that the words of
+    spell_numbers get too. None for Zurich: css-tts's own words are Zurich's. Read only, it is shared."""
+    # shortcut: respelled word by word, so css-tts says "sächste" and "sächstuusig" (6., CHF 6000.50) where for_voice on the
+    # whole word gives "sähхste", "sähхstuusig"; settle which of the two is right in for_voice when it is heard.
+    n = spec(d)["numbers"]
+    return n and {k: [for_voice(w, d) for w in v] if isinstance(v, list) else for_voice(v, d) for k, v in n.items()}
+
+
+# Whole numbers that stand alone (370 Franke, CHF 370, 1'000, 10 000) are spelled here; decimals, dates, ordinals, times, millions
+# and "10 %" stay digits, and css-tts spells them with the dialect's words sent along as "numbers" (voice_numbers).
 _WHOLE = re.compile(r"(?<![\w.,:'’])(?<!CHF )(?<!Fr\. )(\d{1,3}(?:['’]\d{3})+|\d{1,3}(?: \d{3})+(?!\d)|\d+)"
                     r"(?![\w:'’]|[.,]\d|\.\s?\w|\.[-–]|\s*%|\s*(?:Mio\b|Million))")
 # css-tts reads these from the digits (300–2500 -> bis), so they must run before the digits become words here
@@ -75,7 +85,8 @@ _YEAR = re.compile(r"(\b(?i:seit|Jahrgang|Jahr|Jahre|im|anno)\s+)(1[1-9]\d\d)\b(
 
 
 def spell_numbers(out: str, d: str) -> str:
-    """Whole numbers as words of the dialect, for the voice. Zurich has none: css-tts says digits the Zurich way itself."""
+    """Whole numbers as words of the dialect, for the voice; css-tts spells the other number forms with voice_numbers(d).
+    Zurich has no table: css-tts's own number words are Zurich's."""
     if not spec(d)["numbers"]:
         return out
 

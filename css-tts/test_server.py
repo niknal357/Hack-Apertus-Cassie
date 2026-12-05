@@ -6,6 +6,7 @@ import tempfile
 import threading
 import time
 from pathlib import Path
+from urllib.parse import unquote
 
 os.environ['CSS_TTS_FAKE'] = '1'  # before the imports: engine reads it once
 for k in ('CSS_TTS_VOICE', 'CSS_TTS_WAIT', 'CSS_TTS_MAX_QUEUE', 'CSS_TTS_MAX_CACHE_FILES', 'CSS_TTS_ADMIN_TOKEN', 'CSS_TTS_DEV'):
@@ -14,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 sys.stdout.reconfigure(encoding='utf-8')
 
 from fastapi import HTTPException  # noqa: E402
+from pydantic import ValidationError  # noqa: E402
 
 import engine as eng  # noqa: E402
 import server  # noqa: E402
@@ -84,6 +86,19 @@ try:
     assert r.status_code == 200 and r.headers['x-spoken-text'] == 'Tel.%20058%20277%2011%2011', r.headers
 finally:
     server.dialect_text.prepare = real_prepare
+# ---- a dialect's number table: its words in the spoken text; a malformed one is refused before any speech (FastAPI: 422)
+TABLE = {'ones': 'null eis zwei drei vier fünf säggs sibe acht nüün zäh elf zwölf dreizäh vierzäh fufzäh sächzäh sibzäh achtzäh nünzäh'.split(),
+         'tens': 'zwanzig drissig vierzig fufzig sächzig sibzig achzig nünzig'.split(),
+         'compound': 'eine zweie dreie viere fünfe säggse sibene achte nüne'.split(), 'before_vowel': 'n', 'hundred': 'hundert', 'thousand': 'tuusig'}
+r = server.speak(server.SpeakRequest(text='CHF 12.50 bis 31.12.2026', numbers=TABLE, stream=False))
+assert unquote(r.headers['x-spoken-text']) == 'zwölf Franke fufzig bis einedrissigschte Dezämber zweituusigsäggsezwanzig', r.headers
+for bad in ({**TABLE, 'ones': TABLE['ones'][:19]}, {**TABLE, 'tens': [*TABLE['tens'][:7], 5]}, {**TABLE, 'compound': [''] * 9},
+            {k: v for k, v in TABLE.items() if k != 'hundred'}, {**TABLE, 'thousand': 'x' * 41}, {**TABLE, 'ones': ['5. Achtung', *TABLE['ones'][1:]]}):
+    try:
+        server.SpeakRequest(text='370 Franke', numbers=bad)
+        raise AssertionError(bad)
+    except ValidationError:
+        pass
 
 # ---- admin token on POST /voices and DELETE /voices/{name}
 for route in server.app.routes:

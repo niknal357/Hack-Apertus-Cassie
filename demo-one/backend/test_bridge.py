@@ -28,6 +28,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import bridge  # noqa: E402
+import dialect  # noqa: E402
 
 bridge.TTS_BUSY_WAIT_S = 0.0  # a busy css-tts is not asked again here, except in the test of exactly that
 from main import web_link as main_web_link  # noqa: E402
@@ -1073,7 +1074,9 @@ def test_css_tts_voices_everything_and_while_it_is_away_the_caller_reads():
         assert s0["text"] == prepared_text and s0["text_de"] == DE0  # the screen keeps the dialect sentence
         assert base64.b64decode(s0["audio"])[24:28] == (24000).to_bytes(4, "little")
         spoken = [x for x in service.bodies[before:] if "seed" not in x]
-        assert spoken[0] == {"text": bridge.CssTTS.spoken(prepared_text, "bs"), "dialect": True, "stream": False}
+        assert spoken[0] == {"text": bridge.CssTTS.spoken(prepared_text, "bs"), "dialect": True, "stream": False,
+                             "numbers": dialect.voice_numbers("bs")}  # css-tts spells dates, Rappen, % in Basel words
+        assert spoken[0]["numbers"]["ones"][16] == "sähхzäh"  # the voice spelling the words of spell_numbers get too
         assert spoken[0]["text"] != prepared_text and "chind" in spoken[0]["text"] and "300" not in spoken[0]["text"]
         assert s1["text"] == "Dialäkt: " + DE1 and s1["audio"]
         service.down = True  # the service goes away: captions only, and after two failures it is not asked for a while
@@ -1162,13 +1165,14 @@ def test_css_tts_asks_for_the_bernese_voice_and_falls_back_without_it():
     tts = bridge.CssTTS(url="http://tts.test", client=service)
     tts.ask("Für Ching.", "be", seed=0)
     tts.ask("Für Chind.", "zh")
-    assert service.bodies == [{"text": "Für chind.", "dialect": True, "stream": False, "seed": 0, "voice": "css-be"},
+    be = dialect.voice_numbers("be")  # Bern's number words go along; Zurich has none, css-tts's own are Zurich's
+    assert service.bodies == [{"text": "Für chind.", "dialect": True, "stream": False, "seed": 0, "numbers": be, "voice": "css-be"},
                               {"text": "Für chind.", "dialect": True, "stream": False}], service.bodies
     post = service.post
     service.post = lambda url, json=None: _Reply(404) if json.get("voice") else post(url, json)
     service.bodies.clear()
     assert tts.ask("Für Ching.", "be")
-    assert service.bodies == [{"text": "Für chind.", "dialect": True, "stream": False}], service.bodies
+    assert service.bodies == [{"text": "Für chind.", "dialect": True, "stream": False, "numbers": be}], service.bodies  # kept on the retry
 
 
 def test_css_tts_logs_when_the_dialect_voice_is_missing():
@@ -1180,7 +1184,7 @@ def test_css_tts_logs_when_the_dialect_voice_is_missing():
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
         assert tts.ask("Für Ching.", "be") and tts.ask("Für Ching.", "be")
-    assert service.bodies == [{"text": "Für chind.", "dialect": True, "stream": False}] * 2, service.bodies
+    assert service.bodies == [{"text": "Für chind.", "dialect": True, "stream": False, "numbers": dialect.voice_numbers("be")}] * 2, service.bodies
     lines = [l for l in out.getvalue().splitlines() if "is not installed on css-tts" in l]
     assert len(lines) == 2 and "'css-be'" in lines[0] and "'be'" in lines[0], lines
 

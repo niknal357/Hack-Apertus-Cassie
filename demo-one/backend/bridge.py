@@ -1025,7 +1025,8 @@ class CssTTS:
 
     It gets the dialect sentence the caller is shown (prepared or translated, numbers checked), with whole
     numbers as words of the dialect and the "ch" spellings the voice needs (`dialect.spell_numbers`,
-    `dialect.for_voice`, as for the legacy engine). An HTTP 503, a read timeout or a failure leaves that sentence
+    `dialect.for_voice`, as for the legacy engine), and the dialect's number words for the other number forms
+    (`dialect.voice_numbers`). An HTTP 503, a read timeout or a failure leaves that sentence
     without audio: the caller reads it. After `away_after` consecutive failures to connect or return valid audio
     the service is not asked for `retry_after_s`, so no caller waits `timeout_s` per sentence for a service that
     is gone. English (`ask(text, "en")`) goes out as written."""
@@ -1107,6 +1108,8 @@ class CssTTS:
                                 {"text": self.spoken(text, dialect), "dialect": True, "stream": False})
         if seed is not None:
             body["seed"] = seed
+        if not english and (numbers := voice_spelling.voice_numbers(dialect)):  # dates, Rappen, % in the dialect's words too
+            body["numbers"] = numbers
         voice = voice_spelling.VOICE.get(dialect)
         try:
             r = self._http().post(self.url + "/speak", json={**body, "voice": voice} if voice else body)

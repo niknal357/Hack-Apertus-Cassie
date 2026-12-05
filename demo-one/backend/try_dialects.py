@@ -30,6 +30,8 @@ SENTENCES = [  # the two fixed phrases, then what the demo typically answers
 
 async def speak(row: dict, wav: Path, say: str) -> None:
     body = {"text": say, "dialect": bool(row["spoken"]), "stream": False}
+    if row["spoken"] and (numbers := dialect.voice_numbers(row["dialect"])):
+        body["numbers"] = numbers
     if voice := dialect.VOICE.get(row["dialect"]):  # as the demo sends it
         body["voice"] = voice
     for _ in range(20):  # the voice is shared: wait while it is busy with other work
