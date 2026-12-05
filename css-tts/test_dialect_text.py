@@ -151,4 +151,26 @@ try:
 except KeyError:
     pass
 
+# number review (Dec 5): spaced thousands, ordinals, millions, long .ch addresses, times with a dot, Rappen, years, Dr.
+for said, want in {
+        'Die Franchise beträgt CHF 10 000.': 'Die Franchise beträgt zähtuusig Franke.',
+        'Sie zahlen 2 500 Franken pro Jahr.': 'Sie zahlen zwöituusigfüfhundert Franken pro Jahr.',
+        'In 2026 300 Fälle.': 'In zwöituusigsächsezwänzg drühundert Fälle.',
+        'Ab dem 18. Altersjahr zahlen Sie mehr.': 'Ab dem achzähte Altersjahr zahlen Sie mehr.',
+        'Die 3. Säule ist freiwillig.': 'Die dritte Säule ist freiwillig.',
+        'Das kostet 50. Kinder zahlen nichts.': 'Das kostet füfzg. Kinder zahlen nichts.',
+        'Kinder bis 18. Danach zahlen Sie.': 'Kinder bis achzäh. Danach zahlen Sie.',
+        'Die Deckung beträgt CHF 1 Mio.': 'Die Deckung beträgt e Million Franke.',
+        'Es sind 2.5 Mio. Versicherte.': 'Es sind zwöi Komma füf Millione Versicherte.',
+        "Es sind 1'000'000 Franken.": 'Es sind e Million Franken.',
+        'Mehr auf www.priminfo.admin.ch. Dort sehen Sie alles.': 'Mehr auf priminfo Punkt admin Punkt Ze Ha. Dort sehen Sie alles.',
+        'Siehe https://www.css.ch/de/x. Dort steht es.': 'Siehe. Dort steht es.',
+        'Wir sind von 8.00–17.30 Uhr erreichbar.': 'Wir sind von acht Uhr bis sibezäh Uhr drissg erreichbar.',
+        'Das kostet Fr. 0.35 pro Tag.': 'Das kostet füfedrissg Rappe pro Tag.',
+        'Sie sind seit 1996 versichert.': 'Sie sind seit nüünzähhundertsächsenüünzg versichert.',
+        'Fragen Sie Dr. Müller.': 'Fragen Sie Dokter Müller.'}.items():
+    eq(prepare(said), want)
+eq(prepare('Ab dem 18. Altersjahr, die 3. Säule.', dialect=False), 'Ab dem achtzehnten Altersjahr, die dritte Säule.')
+eq(prepare('Seit 1996 und CHF 1 Mio.', dialect=False), 'Seit neunzehnhundertsechsundneunzig und eine Million Franken.')
+
 print('OK')

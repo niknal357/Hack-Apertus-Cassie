@@ -41,6 +41,18 @@ def status_of(fn, *a, **k):
 assert eng.WAIT == 8 and eng.MAX_QUEUE == 4 and eng.MAX_CACHE_FILES == 500, (eng.WAIT, eng.MAX_QUEUE, eng.MAX_CACHE_FILES)
 assert "os.environ.get('CSS_TTS_HOST', '127.0.0.1')" in Path(server.__file__).read_text(encoding='utf-8')  # local only by default
 
+# ---- language switch: Italian text gets Italian number words and the Italian voice, German never gets that voice
+assert server.default_voice('it') == 'dev-x'  # no Italian voice installed: the default one
+it = tmp / 'voices' / 'it-synth'
+it.mkdir()
+(it / 'ref.wav').write_bytes(b'not audio')
+(it / 'ref.txt').write_text('Buongiorno.', encoding='utf-8')
+assert server.default_voice('it') == 'it-synth' and server.default_voice('de') == server.default_voice() == 'dev-x'
+r = server.speak(server.SpeakRequest(text='Paga CHF 45.80.', lang='it', stream=False))
+assert r.headers['content-language'] == 'it' and r.headers['x-spoken-text'] == 'Paga%20quarantacinque%20franchi%20e%20ottanta%20centesimi.', r.headers
+import shutil  # noqa: E402
+shutil.rmtree(it)
+
 # ---- admin token on POST /voices and DELETE /voices/{name}
 for route in server.app.routes:
     if getattr(route, 'path', '') in ('/voices', '/voices/{name}') and route.methods & {'POST', 'DELETE'}:
