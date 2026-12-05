@@ -250,7 +250,7 @@ async def test_missing_figure_is_asked_and_a_bare_number_needs_no_model():
     llm = FakeLLM("@RECHNEN rechnung=200 franchise=? bezahlt=?")
     s, _ = make(llm)
     ev = await turn(s, 1, "ich habe eine rechnung über 200 franken was zahle ich")
-    assert said(ev) == ["Wie hoch ist Ihre Franchise?"] and any(isinstance(e, Clarify) and e.missing == ("franchise",) for e in ev)
+    assert said(ev) == [texts.clarify("rule", "de"), "Wie hoch ist Ihre Franchise?"] and any(isinstance(e, Clarify) and e.missing == ("franchise",) for e in ev)
     await heard(s, 1)
     ev = await turn(s, 2, "500")
     assert "zahlen Sie 200 Franken selbst" in said(ev)[0]
@@ -261,7 +261,7 @@ async def test_missing_figure_is_asked_and_a_bare_number_needs_no_model():
 async def test_a_figure_the_caller_never_said_is_ignored():
     s, _ = make(FakeLLM("@RECHNEN rechnung=1000 franchise=300 bezahlt=?"))
     ev = await turn(s, 1, "ich habe eine rechnung über 1000 franken")
-    assert said(ev) == ["Wie hoch ist Ihre Franchise?"]
+    assert said(ev) == [texts.clarify("rule", "de"), "Wie hoch ist Ihre Franchise?"]
 
 
 async def test_a_bill_without_figures_gets_the_rule_and_a_question_and_a_general_question_an_answer():
@@ -280,7 +280,7 @@ async def test_the_franchise_is_asked_for_once_and_then_the_ordinary_one_is_take
     label = "@RECHNEN rechnung=200 franchise=? bezahlt=?"
     s, _ = make(FakeLLM(label, label, "@RECHNEN rechnung=200 franchise=1000 bezahlt=?"))
     ev = await turn(s, 1, "ich habe eine rechnung über 200 franken was zahle ich")
-    assert said(ev) == ["Wie hoch ist Ihre Franchise?"]
+    assert said(ev) == [texts.clarify("rule", "de"), "Wie hoch ist Ihre Franchise?"]
     await heard(s, 1)
     ev = await turn(s, 2, "das weiss ich leider nicht")
     assert split_of(ev)["inputs"]["franchise"] == "300" and texts.calc("assume_franchise", "de", franchise="300") in said(ev)
@@ -900,7 +900,7 @@ async def test_a_question_back_is_not_asked_twice_in_the_same_words():
     label = "@RECHNEN rechnung=? franchise=300 bezahlt=?"
     s, _ = make(FakeLLM(label, label, label, "@ANTWORT\nDie Franchise zahlen Sie zuerst selbst. [1]"))
     ev = await turn(s, 1, "meine franchise ist 300 was zahle ich für meine rechnung")
-    assert said(ev) == [texts.clarify("ask_bill", "de")]
+    assert said(ev) == [texts.clarify("rule", "de"), texts.clarify("ask_bill", "de")]
     await heard(s, 1)
     ev = await turn(s, 2, "das waren glaube ich 7 oder so")  # a number came, but not one the label took as the bill
     assert said(ev) == checker.split_sentences(texts.clarify("ask_bill_again", "de"))
@@ -1002,7 +1002,7 @@ async def test_another_franchise_than_ones_own_is_a_what_if():
 async def test_hospital_days_named_before_the_bill_belong_to_it():
     s, _ = make(FakeLLM(L.format("?", 300, "?")))
     ev = await turn(s, 1, "ich war 4 tage im spital und meine franchise ist 300")
-    assert said(ev) == [texts.clarify("ask_bill", "de")]
+    assert said(ev) == [texts.clarify("rule", "de"), texts.clarify("ask_bill", "de")]
     await heard(s, 1)
     ev = await turn(s, 2, "4000")
     assert (split_of(ev)["hospital"], split_of(ev)["patient"]) == ("45", "715")

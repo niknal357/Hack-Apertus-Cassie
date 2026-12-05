@@ -1819,8 +1819,10 @@ class HarnessSession:
         if missing:
             self._asked, self._asks = missing, asks + 1
             turn.behaviour = "clarify"
-            if len(missing) == 2:
-                self._say(turn, texts.clarify("rule", lang), fixed=True, kind="clarify", sources=("core-reihenfolge",))
+            # the caller asked something: the rule first, once per call, then the figure that is missing
+            rule = texts.clarify("rule", lang)
+            if len(missing) == 2 or not (answering or any(x.text == rule for t in self.order for x in t.says)):
+                self._say(turn, rule, fixed=True, kind="clarify", sources=("core-reihenfolge",))
             ask = texts.clarify("ask_bill_franchise" if len(missing) == 2 else f"ask_{missing[0]}", lang)
             if missing == ("franchise",) and (answering or turn.checks.get("franchise_not_offered")):
                 which = calc.CHILD_FRANCHISES if child else calc.ADULT_FRANCHISES  # asked before, or not one that exists
