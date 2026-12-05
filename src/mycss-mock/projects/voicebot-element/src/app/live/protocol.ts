@@ -369,6 +369,15 @@ export const RECONNECT_MAX_MS = 15000;
 export const RECONNECT_JITTER = 0.3;
 
 /**
+ * Cassie is in the middle of her answer: a sentence plays, or the next one is still coming (the play queue can run
+ * dry between two sentences while the server translates and voices the next). Speech then gets the talk-over check
+ * (duck, cut only on real speech); outside an answer it cuts at once.
+ */
+export function midAnswer(playingAnswer: boolean, answerStarted: boolean, moreToCome: boolean): boolean {
+  return playingAnswer || (answerStarted && moreToCome);
+}
+
+/**
  * How long to wait before the next try to reach the voice service: 1 s, 2 s, 4 s ... at most 15 s,
  * each spread by up to 30 % either way (never above 15 s) so that many browsers do not come back at the same moment.
  * `attempt` counts the tries since the last time the service answered (0 = the first).
