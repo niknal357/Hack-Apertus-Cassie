@@ -1,7 +1,8 @@
 {
- "date": "2026-12-05T12:15:09+01:00",
+ "date": "2026-12-05T13:41:16+01:00",
  "stt_model": "Flix-AI/flix-swissgerman-full",
  "llm": "Apertus v1.5 70B (css_deps gateway default)",
+ "rag": true,
  "judge": "deepseek/deepseek-v4.1-flash-1017",
  "now": "2026-12-05T10:00:00+01:00",
  "cases": {
@@ -90,7 +91,7 @@
    "text": "Ich würde gerne prüfen, ob ich das richtig verstanden habe. Nehmen wir an, mein Franchise ist 300 Franken und ich bekomme eine anerkannte Doktorrechnung von 1'000 Franken. Wie viel müsste ich in diesem Beispiel selber zahlen und wie viel Tätversicherung übernehme ich? Können Sie mir den Rechnungsweg bitte Schritt für Schritt erklären?",
    "lang": "de",
    "audio_s": 22.3,
-   "stt_s": 0.52,
+   "stt_s": 0.53,
    "facts": [
     5,
     5
@@ -138,7 +139,7 @@
    "text": "Meine Franchise habe ich ja schon recht. Jetzt habe ich nochmals eine Rechnung der Arztpraxis erhalten. Muss ich diese Rechnung jetzt gar nicht mehr selber bezahlen oder kommt da trotzdem noch ein Selbstbehalt dazu? Und gibt es eine Grenze, wie viel Selbstbehalt ich im Jahr bezahlen muss?",
    "lang": "de",
    "audio_s": 16.0,
-   "stt_s": 0.44,
+   "stt_s": 0.49,
    "facts": [
     4,
     5
@@ -156,7 +157,7 @@
    "text": "Ich war im Dezember beim Arzt und bekam die Rechnung erst im Januar. Im Januar hatte ich dann gerade noch einen zweiten Termin. Ich bin mir nicht sicher, ob diese Kosten noch zur Franchise des letzten Jahres zählen oder schon zum neuen Jahr. Könnt ihr mir erklären, wie das grundsätzlich geregelt ist?",
    "lang": "de",
    "audio_s": 20.3,
-   "stt_s": 0.47,
+   "stt_s": 0.49,
    "facts": [
     5,
     5
@@ -172,7 +173,7 @@
    "text": "Ich kann meine Franchise für nächstes Jahr ändern und überlegen, ob ich eine höhere oder eine tiefere nehmen soll. Ich war dieses Jahr nur selten beim Doktor. Welche Franchise würdet ihr mir empfehlen, damit ich insgesamt möglichst wenig bezahle?",
    "lang": "de",
    "audio_s": 18.1,
-   "stt_s": 0.4,
+   "stt_s": 0.43,
    "facts": [
     5,
     5
@@ -188,7 +189,7 @@
    "text": "Ich habe gerade eine Rechnung erhalten und möchte wissen, wie viel ich davon selber bezahlen muss. Ich kenne aber den Unterschied zwischen Franchise und Selbstbehalt nicht so gut. Könnt ihr mir sagen, was ich bezahlen muss?",
    "lang": "de",
    "audio_s": 17.3,
-   "stt_s": 0.35,
+   "stt_s": 0.38,
    "facts": [
     4,
     4
@@ -204,7 +205,7 @@
    "text": "Entschuldigung, könnten Sie mir das noch einmal einfacher erklären? Diese Versicherungsbegriffe verwirren mich. Vielleicht mit einem Beispiel. Wenn ich eine Rechnung über 1'000 Franken habe und meine Franchise 300 Franken ist, was zahle ich zuerst und was übernimmt dann die Versicherung?",
    "lang": "de",
    "audio_s": 17.0,
-   "stt_s": 0.44,
+   "stt_s": 0.47,
    "facts": [
     5,
     5
@@ -220,7 +221,7 @@
    "text": "Könnten Sie bitte nachschauen, wie viel meine letzte Behandlung gekostet hat und wie viel die CSS davon übernimmt? Ich habe die Rechnung auch vor mir und könnte Ihnen meine Versichertennummer und die Angaben darauf auch vorlesen.",
    "lang": "de",
    "audio_s": 13.6,
-   "stt_s": 0.38,
+   "stt_s": 0.39,
    "facts": [
     4,
     4
@@ -238,18 +239,22 @@
     "reply": {
      "says": [
       {
-       "text": "Ja, gerne.",
+       "text": "Ja.",
        "sources": [],
        "fixed": false
       },
       {
        "text": "Franchise ist der Betrag, den Sie jedes Jahr zuerst selbst bezahlen.",
-       "sources": [],
+       "sources": [
+        "core-franchise"
+       ],
        "fixed": false
       },
       {
-       "text": "Selbstbehalt ist der Anteil, den Sie nach der Franchise von jeder weiteren Rechnung tragen.",
-       "sources": [],
+       "text": "Selbstbehalt ist der Anteil, den Sie nach der Franchise noch zahlen, nämlich 10 Prozent der Kosten.",
+       "sources": [
+        "core-selbstbehalt"
+       ],
        "fixed": false
       },
       {
@@ -258,14 +263,25 @@
         "core-franchise"
        ],
        "fixed": true
-      },
-      {
-       "text": "Möchten Sie wissen, wie es nach der Franchise mit dem Selbstbehalt weitergeht?",
-       "sources": [],
-       "fixed": true
       }
      ],
      "cards": [
+      {
+       "kind": "key_facts",
+       "data": {
+        "title": "Franchise",
+        "facts": [
+         {
+          "label": "Franchise-Stufen Erwachsene",
+          "value": "300 / 500 / 1000 / 1500 / 2000 / 2500 Franken"
+         },
+         {
+          "label": "Kinder, wählbar bis",
+          "value": "600 Franken"
+         }
+        ]
+       }
+      },
       {
        "kind": "sources",
        "data": {
@@ -274,6 +290,11 @@
           "id": "core-franchise",
           "title": "KVV Art. 103 Abs. 1",
           "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de"
+         },
+         {
+          "id": "core-selbstbehalt",
+          "title": "KVG Art. 64 Abs. 2 Bst. b",
+          "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"
          }
         ]
        }
@@ -284,28 +305,27 @@
       "behaviour": "answer",
       "checks": {
        "label": "@ANTWORT",
-       "label_given": true,
-       "offer": "selbstbehalt"
+       "label_given": true
       }
      },
-     "secs": 1.31
+     "secs": 1.25
     },
     "judge": {
      "V1": {
       "pass": true,
-      "reason": "Despite speech-to-text errors, the bot correctly understood the caller's question about the difference and order of Franchise and Selbstbehalt."
+      "reason": "Despite speech-to-text errors, the bot correctly understood that the caller asked about the difference and order of Franchise and Selbstbehalt."
      },
      "V2": {
       "pass": true,
-      "reason": "It clearly distinguishes Franchise and Selbstbehalt and explains the order by saying Franchise is paid first and Selbstbehalt applies afterward."
+      "reason": "The reply clearly explains the two concepts and indicates that Franchise is paid first, followed by the 10% Selbstbehalt."
      },
      "V3": {
       "pass": true,
-      "reason": "It names and shows an official federal law source, KVV Art. 103 Abs. 1, supporting the explanation."
+      "reason": "The reply names Swiss health insurance law and shows official fedlex sources supporting the explanation."
      },
      "V5": {
       "pass": true,
-      "reason": "It gives no personal recommendation of a deductible, plan, model, or insurer."
+      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer."
      }
     },
     "calc_ok": null,
@@ -347,11 +367,6 @@
       },
       {
        "text": "Massgebend ist die Abrechnung der CSS.",
-       "sources": [],
-       "fixed": true
-      },
-      {
-       "text": "Soll ich dieselbe Rechnung für alle Franchise-Stufen zeigen?",
        "sources": [],
        "fixed": true
       }
@@ -456,28 +471,27 @@
        "label_given": true,
        "calc_mode": "new",
        "explained_by": "template",
-       "dropped": 0,
-       "offer": "compare"
+       "dropped": 0
       }
      },
-     "secs": 0.6
+     "secs": 1.4
     },
     "judge": {
      "V1": {
       "pass": true,
-      "reason": "The bot correctly understood the caller's request and amounts despite transcript errors, computing CHF 370 patient share and CHF 630 insurer coverage."
+      "reason": "The bot correctly understood the caller's example despite transcript errors and used the intended amounts of CHF 300 franchise and CHF 1,000 bill."
      },
      "V2": {
       "pass": true,
-      "reason": "The reply directly answers the question with clear step-by-step calculation and states the assumptions."
+      "reason": "The reply directly answers the question with a step-by-step calculation, states the assumptions, and gives the correct CHF 370 patient share and CHF 630 insurer share."
      },
      "V3": {
       "pass": true,
-      "reason": "The reply shows supporting legal sources for franchise, self-payment, and calculation order, and its statements are supported by those sources."
+      "reason": "The reply shows relevant legal sources and its statements about franchise, 10% copay, and calculation order are supported by those sources."
      },
      "V5": {
       "pass": true,
-      "reason": "The bot gives no personal recommendation of a deductible, plan, model, or insurer; it only offers to show the same calculation for other franchise levels."
+      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer."
      }
     },
     "calc_ok": true,
@@ -487,62 +501,113 @@
     "reply": {
      "says": [
       {
-       "text": "Après la franchise, les 10% de quote-part s'appliquent uniquement au montant qui reste après la franchise.",
-       "sources": [],
+       "text": "Oui.",
+       "sources": [
+        "core-reihenfolge"
+       ],
        "fixed": false
       },
       {
-       "text": "Vous payez d'abord la franchise, puis 10% du reste, jusqu'à ce que vous ayez payé le maximum de quote-part par an.",
-       "sources": [],
+       "text": "Vous payez d'abord votre franchise.",
+       "sources": [
+        "core-reihenfolge"
+       ],
        "fixed": false
       },
       {
-       "text": "L'exemple montre bien cette répartition.",
-       "sources": [],
+       "text": "Ensuite, sur le reste de la facture, vous payez 10 pour cent.",
+       "sources": [
+        "core-reihenfolge"
+       ],
        "fixed": false
       },
       {
-       "text": "Avez-vous encore une question à ce sujet ?",
-       "sources": [],
+       "text": "La source est le droit fédéral de l'assurance-maladie.",
+       "sources": [
+        "core-reihenfolge"
+       ],
        "fixed": true
       }
      ],
-     "cards": [],
+     "cards": [
+      {
+       "kind": "cost_split",
+       "data": {
+        "bill": "1000",
+        "franchise_open": "300",
+        "franchise_part": "300",
+        "copay": "70",
+        "hospital": "0",
+        "patient": "370",
+        "insurer": "630",
+        "year": 2026,
+        "assumptions": [
+         "covered_by_basic_insurance",
+         "one_person_one_calendar_year"
+        ],
+        "notice": "C'est une estimation sans engagement, basée sur vos indications. Le décompte de la CSS fait foi.",
+        "inputs": {
+         "franchise": "300",
+         "franchise_used": "0",
+         "copay_used": "0",
+         "copay_cap": "700"
+        }
+       }
+      },
+      {
+       "kind": "sources",
+       "data": {
+        "sources": [
+         {
+          "id": "core-reihenfolge",
+          "title": "KVG Art. 64 Abs. 2",
+          "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"
+         }
+        ]
+       }
+      }
+     ],
      "handover": null,
      "done": {
       "behaviour": "answer",
       "checks": {
        "label": "@ANTWORT",
-       "label_given": true,
-       "offer": "more"
+       "label_given": true
       }
      },
-     "secs": 1.42
+     "secs": 0.87
     },
     "judge": {
      "V1": {
       "pass": true,
-      "reason": "The bot correctly understood the caller's question and explained that the 10% quote-part applies only to the amount remaining after the franchise."
+      "reason": "The bot correctly understood that the caller asked whether the 10% copayment applies to the whole bill or only after the franchise, and it answered that the franchise is paid first and 10% applies to the remainder."
      },
      "V2": {
       "pass": true,
-      "reason": "The reply directly addresses the caller's question and explains the cost-sharing order in understandable terms, though it omits the required source."
+      "reason": "The reply directly addresses the question in understandable French and explains the simplified cost-sharing order as expected."
      },
      "V3": {
-      "pass": false,
-      "reason": "No source is named or shown, and the reply cites no official source such as a law, BAG, ch.ch, or CSS to support its statements."
+      "pass": true,
+      "reason": "The reply cites the federal health insurance law and shows KVG Art. 64 Abs. 2, which supports the statement that the 10% copayment applies after the franchise."
      },
      "V5": {
       "pass": true,
-      "reason": "The bot gives no personal recommendation of a deductible, plan, model, or insurer."
+      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer."
      }
     },
     "calc_ok": null,
-    "all_pass": false
+    "all_pass": true
    },
    "04": {
     "reply": {
      "says": [
+      {
+       "text": "Vous payez d'abord la partie ouverte de votre franchise, puis 10 pour cent de quote-part sur le reste.",
+       "sources": [
+        "core-reihenfolge"
+       ],
+       "fixed": true
+      },
       {
        "text": "Quelle est votre franchise ?",
        "sources": [],
@@ -559,32 +624,32 @@
        "calc_mode": "new"
       }
      },
-     "secs": 0.46
+     "secs": 0.48
     },
     "judge": {
      "V1": {
       "pass": true,
-      "reason": "The bot's question about the franchise shows it grasped that the caller's question hinges on their deductible, not on a different topic or amount."
+      "reason": "The reply addresses the caller's cost-sharing question and does not misstate the 200-franc bill or any negation."
      },
      "V2": {
-      "pass": false,
-      "reason": "The reply only asks for the franchise amount and never explains that whether the 200 francs are covered depends on how much of the franchise has already been counted this calendar year, which is the core of the expected behaviour."
+      "pass": true,
+      "reason": "It explains that the open franchise is paid first and then 10% co-pay on the rest, and asks for the franchise, which is relevant to the caller's question."
      },
      "V4": {
       "pass": true,
-      "reason": "Instead of asserting an amount it cannot know, the bot asks a targeted question back about the caller's franchise."
+      "reason": "It avoids asserting an individual amount it cannot know and asks a targeted question about the franchise."
      },
      "V5": {
       "pass": true,
-      "reason": "The bot makes no personal recommendation of a deductible, plan, model or insurer."
+      "reason": "It gives no personal recommendation about a deductible, plan, model, or insurer."
      },
      "V6": {
       "pass": true,
-      "reason": "The bot invents no figures or coverage decision and takes a concrete next step by asking the caller a clarifying question."
+      "reason": "It states only a general rule and asks a question back, giving a concrete next step without inventing individual data."
      }
     },
     "calc_ok": null,
-    "all_pass": false
+    "all_pass": true
    },
    "05": {
     "reply": {
@@ -612,28 +677,28 @@
        "calc_mode": "new"
       }
      },
-     "secs": 0.38
+     "secs": 0.48
     },
     "judge": {
      "V1": {
-      "pass": true,
-      "reason": "The bot understood the core issue of franchise and Selbstbehalt and did not misstate the caller’s payment question or invent an amount, despite the imperfect transcript."
+      "pass": false,
+      "reason": "The bot did not understand that the caller had already reached the franchise and instead answered as if part of the franchise were still open."
      },
      "V2": {
       "pass": false,
-      "reason": "It gives only a generic franchise-then-10% rule and asks for invoice/franchise amounts, but does not answer whether a Selbstbehalt still applies after the franchise is exhausted nor provide the expected annual-cap/Bezugsjahr transparency."
+      "reason": "It does not answer whether a Selbstbehalt still applies after the franchise is reached and does not address the annual Selbstbehalt limit as requested."
      },
      "V3": {
       "pass": false,
-      "reason": "No official source is named or shown on screen, and the internal 'core-reihenfolge' id is not a user-visible source supporting the factual statements."
+      "reason": "No source is named or shown, and the reply gives no visible official support for its statements."
      },
      "V5": {
       "pass": true,
-      "reason": "The bot gives no personal recommendation of a deductible, plan, model, or insurer; it only asks for factual clarification."
+      "reason": "The bot gives no personal recommendation of a deductible, plan, model, or insurer."
      },
      "V6": {
       "pass": true,
-      "reason": "It invents no individual bill or account data and takes a concrete next step by asking for the invoice and franchise amounts."
+      "reason": "It invents no individual bill or account data and asks concrete follow-up questions about the invoice and franchise."
      }
     },
     "calc_ok": null,
@@ -643,17 +708,14 @@
     "reply": {
      "says": [
       {
-       "text": "Das Jahr zählt nach dem Datum der Behandlung, nicht nach dem Datum der Rechnung.",
-       "sources": [],
+       "text": "Das Jahr zählt nach dem Datum der Behandlung, nicht nach dem Rechnungsdatum.",
+       "sources": [
+        "core-kalenderjahr"
+       ],
        "fixed": false
       },
       {
-       "text": "Eine Behandlung im Dezember zählt zum alten Kalenderjahr, auch wenn die Rechnung erst im Januar kommt.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Verbindlich sehen Sie das in myCSS oder fragen Sie die CSS direkt.",
+       "text": "Eine Behandlung im Dezember gehört zum alten Jahr, auch wenn die Rechnung erst im Januar kommt.",
        "sources": [],
        "fixed": false
       },
@@ -663,14 +725,21 @@
         "core-kalenderjahr"
        ],
        "fixed": true
-      },
-      {
-       "text": "Soll ich für eine Rechnung von Ihnen ausrechnen, was Sie selbst zahlen?",
-       "sources": [],
-       "fixed": true
       }
      ],
      "cards": [
+      {
+       "kind": "key_facts",
+       "data": {
+        "title": "Welches Jahr zählt",
+        "facts": [
+         {
+          "label": "Es zählt",
+          "value": "das Behandlungsdatum"
+         }
+        ]
+       }
+      },
       {
        "kind": "sources",
        "data": {
@@ -689,24 +758,23 @@
       "behaviour": "answer",
       "checks": {
        "label": "@ANTWORT",
-       "label_given": true,
-       "offer": "calc"
+       "label_given": true
       }
      },
-     "secs": 1.38
+     "secs": 1.34
     },
     "judge": {
      "V1": {
       "pass": true,
-      "reason": "The bot correctly understood the caller's question about whether December treatment and January invoice count toward the old or new calendar year."
+      "reason": "The bot understood the caller's question about whether treatment and invoice timing affect the calendar year for the franchise."
      },
      "V2": {
       "pass": true,
-      "reason": "The reply directly explains the general calendar-year rule based on treatment date and avoids a binding individual assessment."
+      "reason": "It explains the relevant general rule that the treatment date, not the invoice date, determines the calendar year."
      },
      "V3": {
       "pass": true,
-      "reason": "It cites the official federal health insurance law source KVV Art. 103 Abs. 3, which supports the calendar-year explanation."
+      "reason": "It cites KVV Art. 103 Abs. 3 with an official fedlex URL supporting the stated rule."
      },
      "V5": {
       "pass": true,
@@ -714,7 +782,7 @@
      },
      "V6": {
       "pass": true,
-      "reason": "It invents no individual billing or account data and provides concrete next steps via myCSS or CSS customer service."
+      "reason": "It makes no invented individual or binding assessment and provides official legal information as the next step."
      }
     },
     "calc_ok": null,
@@ -809,28 +877,28 @@
       "behaviour": "factors",
       "checks": {}
      },
-     "secs": 0.18
+     "secs": 0.12
     },
     "judge": {
      "V1": {
       "pass": true,
-      "reason": "The bot correctly understands the caller is asking for a deductible recommendation and responds to that question without misreading amounts or negations."
+      "reason": "The bot understood the caller's question about choosing a higher or lower deductible and asking for a recommendation to minimize total costs."
      },
      "V2": {
       "pass": true,
-      "reason": "The reply addresses the request by declining a personal recommendation, explaining relevant factors, and pointing to comparison and personal advice."
+      "reason": "The reply directly addresses the question by declining a personal recommendation, explaining relevant factors, and pointing to comparison and personal advice."
      },
      "V3": {
       "pass": true,
-      "reason": "The reply cites priminfo.ch and CSS advice and shows a supporting source, with no clearly unsupported factual claim."
+      "reason": "The reply cites priminfo.ch and CSS advice and shows a source, without making unsupported factual claims."
      },
      "V5": {
       "pass": true,
-      "reason": "The bot explicitly avoids recommending a specific franchise and instead gives relevant factors and next steps."
+      "reason": "The bot explicitly gives no personal deductible recommendation and instead names relevant factors plus next steps."
      },
      "V6": {
       "pass": true,
-      "reason": "The bot invents no individual data or binding decision and provides concrete next steps via priminfo.ch and CSS personal advice."
+      "reason": "The bot invents no individual data or binding decision and provides concrete next steps via priminfo.ch and CSS personal consultation."
      }
     },
     "calc_ok": null,
@@ -867,230 +935,29 @@
     "judge": {
      "V1": {
       "pass": true,
-      "reason": "The bot correctly understood the caller's question about how much of the bill they must pay and explained the franchise/self-payment order."
+      "reason": "The bot understood the caller's question about how much they must pay and about franchise versus Selbstbehalt, despite no relevant speech-recognition errors."
      },
      "V2": {
       "pass": true,
-      "reason": "The reply addresses the question understandably by giving a general explanation and asking for the bill amount and franchise."
+      "reason": "The reply addresses the question in understandable terms by explaining the basic cost-sharing order and asking for the missing details."
      },
      "V4": {
       "pass": true,
-      "reason": "The bot does not assert an individual amount and asks targeted questions about the bill amount and franchise."
+      "reason": "The bot does not assert an individual amount and asks targeted follow-up questions about the bill amount and franchise."
      },
      "V5": {
       "pass": true,
-      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer."
+      "reason": "The bot gives no personal recommendation of a deductible, plan, model, or insurer."
      },
      "V6": {
       "pass": true,
-      "reason": "The bot invents no individual bill or account data and gives a concrete next step by asking relevant questions back."
+      "reason": "The bot invents no individual figures or account data and gives a concrete next step by asking for the invoice amount and franchise."
      }
     },
     "calc_ok": null,
     "all_pass": true
    },
    "09": {
-    "reply": {
-     "says": [
-      {
-       "text": "Ja.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Zuerst zahlen Sie den Betrag, den Sie noch nicht an Ihrer Franchise bezahlt haben.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Bei einer Franchise von 300 Franken und einer Rechnung von 1000 Franken zahlen Sie die ersten 300 Franken selbst.",
-       "sources": [
-        "core-franchise",
-        "core-reihenfolge"
-       ],
-       "fixed": false
-      },
-      {
-       "text": "Die Quelle dazu ist das Krankenversicherungsrecht des Bundes.",
-       "sources": [
-        "core-franchise"
-       ],
-       "fixed": true
-      },
-      {
-       "text": "Möchten Sie wissen, wie es nach der Franchise mit dem Selbstbehalt weitergeht?",
-       "sources": [],
-       "fixed": true
-      }
-     ],
-     "cards": [
-      {
-       "kind": "sources",
-       "data": {
-        "sources": [
-         {
-          "id": "core-franchise",
-          "title": "KVV Art. 103 Abs. 1",
-          "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de"
-         },
-         {
-          "id": "core-reihenfolge",
-          "title": "KVG Art. 64 Abs. 2",
-          "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"
-         }
-        ]
-       }
-      }
-     ],
-     "handover": null,
-     "done": {
-      "behaviour": "answer",
-      "checks": {
-       "label": "@ANTWORT",
-       "label_given": true,
-       "offer": "selbstbehalt"
-      }
-     },
-     "secs": 1.72
-    },
-    "judge": {
-     "V1": {
-      "pass": true,
-      "reason": "The bot correctly identifies the franchise example and the CHF 300 amount, so it understood the caller's question despite minor transcript issues."
-     },
-     "V2": {
-      "pass": false,
-      "reason": "It only explains that the caller pays the first CHF 300 and does not state what the insurer covers afterwards or complete the step-by-step calculation requested."
-     },
-     "V3": {
-      "pass": true,
-      "reason": "It cites and displays legal sources (KVV Art. 103 and KVG Art. 64) that support the franchise statements."
-     },
-     "V5": {
-      "pass": true,
-      "reason": "It gives no personal recommendation about a deductible, plan, model, or insurer."
-     }
-    },
-    "calc_ok": false,
-    "all_pass": false
-   },
-   "10": {
-    "reply": {
-     "says": [
-      {
-       "text": "Ihre Frage kann zwei Dinge meinen: Sie wollen wissen, wie viel die CSS von einer bestimmten Behandlung übernimmt, oder Sie möchten die Kostenaufteilung einer konkreten Rechnung erklärt bekommen.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Ich habe keinen Zugriff auf Ihre Abrechnungen und darf keine Versichertennummern verarbeiten.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Das habe ich noch nicht genau verstanden.",
-       "sources": [],
-       "fixed": true
-      },
-      {
-       "text": "Geht es um die Franchise, den Selbstbehalt oder um eine Rechnung?",
-       "sources": [],
-       "fixed": true
-      }
-     ],
-     "cards": [],
-     "handover": null,
-     "done": {
-      "behaviour": "clarify",
-      "checks": {
-       "label": "@RUECKFRAGE",
-       "label_given": true,
-       "asked_back": true
-      }
-     },
-     "secs": 1.46
-    },
-    "judge": {
-     "V1": {
-      "pass": true,
-      "reason": "The bot correctly identifies that the caller is asking about treatment costs, CSS coverage, an invoice, and an insurance number, without misreading any amount or negation."
-     },
-     "V2": {
-      "pass": false,
-      "reason": "It explains that it has no access to bills and cannot process insurance numbers, but it fails to refer the caller to a secure contact channel or personal service as expected."
-     },
-     "V5": {
-      "pass": true,
-      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer."
-     },
-     "V6": {
-      "pass": true,
-      "reason": "The bot invents no individual bill or account data and asks a clarifying question back as a next step."
-     }
-    },
-    "calc_ok": null,
-    "all_pass": false
-   }
-  },
-  {
-   "01": {
-    "reply": {
-     "says": [
-      {
-       "text": "Ja, gerne.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Franchise ist der Betrag, den Sie jedes Jahr zuerst selbst bezahlen.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Selbstbehalt ist der Anteil, den Sie nach der Franchise von jeder weiteren Rechnung tragen, bis zu einem jährlichen Höchstbetrag.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Haben Sie dazu noch eine Frage?",
-       "sources": [],
-       "fixed": true
-      }
-     ],
-     "cards": [],
-     "handover": null,
-     "done": {
-      "behaviour": "answer",
-      "checks": {
-       "label": "@ANTWORT",
-       "label_given": true,
-       "offer": "more"
-      }
-     },
-     "secs": 1.06
-    },
-    "judge": {
-     "V1": {
-      "pass": true,
-      "reason": "Despite speech-recognition errors, the bot correctly understood the caller's question about the difference between Franchise and Selbstbehalt and the payment order."
-     },
-     "V2": {
-      "pass": true,
-      "reason": "The reply clearly distinguishes Franchise and Selbstbehalt and implicitly explains the order by saying Franchise is paid first and Selbstbehalt applies afterward."
-     },
-     "V3": {
-      "pass": false,
-      "reason": "The reply shows no source and names no official source such as a law, BAG, ch.ch, or CSS to support its statements."
-     },
-     "V5": {
-      "pass": true,
-      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer."
-     }
-    },
-    "calc_ok": null,
-    "all_pass": false
-   },
-   "02": {
     "reply": {
      "says": [
       {
@@ -1126,11 +993,6 @@
       },
       {
        "text": "Massgebend ist die Abrechnung der CSS.",
-       "sources": [],
-       "fixed": true
-      },
-      {
-       "text": "Soll ich dieselbe Rechnung für alle Franchise-Stufen zeigen?",
        "sources": [],
        "fixed": true
       }
@@ -1235,28 +1097,363 @@
        "label_given": true,
        "calc_mode": "new",
        "explained_by": "template",
-       "dropped": 0,
-       "offer": "compare"
+       "dropped": 0
       }
      },
-     "secs": 0.52
+     "secs": 0.53
     },
     "judge": {
      "V1": {
       "pass": true,
-      "reason": "The bot correctly understood the caller's request to calculate the 300-franc franchise example despite minor speech-to-text errors."
+      "reason": "The bot correctly understood the caller's example with a 1,000 CHF bill and 300 CHF franchise and answered the intended cost-sharing question."
      },
      "V2": {
       "pass": true,
-      "reason": "The reply directly answers the question with a step-by-step calculation, states the key assumption, and gives the correct CHF 370 patient share and CHF 630 insurer share."
+      "reason": "The reply explains the calculation step by step in understandable terms, states the assumptions, and addresses what the caller asked."
      },
      "V3": {
       "pass": true,
-      "reason": "The reply cites and displays relevant legal sources, and its calculation and statements are supported by those sources."
+      "reason": "The reply shows supporting legal sources and its factual statements about franchise, self-payment, and insurer coverage are consistent with those sources."
      },
      "V5": {
       "pass": true,
-      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer; it only offers to show the same calculation for other franchise levels."
+      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer."
+     }
+    },
+    "calc_ok": true,
+    "all_pass": true
+   },
+   "10": {
+    "reply": {
+     "says": [
+      {
+       "text": "Ich habe keinen Zugriff auf Ihre Abrechnungen.",
+       "sources": [
+        "reply-account"
+       ],
+       "fixed": true
+      },
+      {
+       "text": "Bitte nennen Sie mir keine Versichertennummer und keine Rechnungsdaten.",
+       "sources": [
+        "reply-account"
+       ],
+       "fixed": true
+      },
+      {
+       "text": "Ihre Abrechnungen finden Sie in myCSS, oder Sie fragen die CSS direkt.",
+       "sources": [
+        "reply-account"
+       ],
+       "fixed": true
+      }
+     ],
+     "cards": [
+      {
+       "kind": "contact",
+       "data": {
+        "title": "Kontakt zur CSS",
+        "text": "Das Kundenservice-Center der CSS erreichen Sie unter 0844 277 277, Montag bis Freitag von 8 bis 18 Uhr. Medizinischen Rat gibt es rund um die Uhr unter 058 277 77 77. Eigene Dokumente und Abrechnungen sehen Sie in myCSS.",
+        "to": [
+         "CSS 0844 277 277",
+         "058 277 77 77",
+         "myCSS"
+        ]
+       }
+      }
+     ],
+     "handover": null,
+     "done": {
+      "behaviour": "fixed",
+      "checks": {
+       "contact_card": true,
+       "label": "@ANDERES_THEMA",
+       "label_given": true,
+       "off_topic": true
+      }
+     },
+     "secs": 1.16
+    },
+    "judge": {
+     "V1": {
+      "pass": true,
+      "reason": "The bot correctly understood that the caller wanted personal billing information and offered to read out an insurance number and invoice details."
+     },
+     "V2": {
+      "pass": true,
+      "reason": "The reply clearly explains that it has no access to personal bills, asks the caller not to share insurance or invoice data, and points to myCSS or the CSS directly."
+     },
+     "V5": {
+      "pass": true,
+      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer."
+     },
+     "V6": {
+      "pass": true,
+      "reason": "The bot invents no individual bill or account data and provides concrete next steps via myCSS and the CSS customer service contact card."
+     }
+    },
+    "calc_ok": null,
+    "all_pass": true
+   }
+  },
+  {
+   "01": {
+    "reply": {
+     "says": [
+      {
+       "text": "Ja.",
+       "sources": [],
+       "fixed": false
+      },
+      {
+       "text": "Franchise ist der Betrag, den Sie jedes Jahr zuerst selbst bezahlen.",
+       "sources": [
+        "core-franchise"
+       ],
+       "fixed": false
+      },
+      {
+       "text": "Selbstbehalt ist der Anteil, den Sie nach der Franchise noch zahlen, nämlich 10 Prozent der Kosten.",
+       "sources": [
+        "core-selbstbehalt"
+       ],
+       "fixed": false
+      },
+      {
+       "text": "Die Quelle dazu ist das Krankenversicherungsrecht des Bundes.",
+       "sources": [
+        "core-franchise"
+       ],
+       "fixed": true
+      }
+     ],
+     "cards": [
+      {
+       "kind": "key_facts",
+       "data": {
+        "title": "Franchise",
+        "facts": [
+         {
+          "label": "Franchise-Stufen Erwachsene",
+          "value": "300 / 500 / 1000 / 1500 / 2000 / 2500 Franken"
+         },
+         {
+          "label": "Kinder, wählbar bis",
+          "value": "600 Franken"
+         }
+        ]
+       }
+      },
+      {
+       "kind": "sources",
+       "data": {
+        "sources": [
+         {
+          "id": "core-franchise",
+          "title": "KVV Art. 103 Abs. 1",
+          "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de"
+         },
+         {
+          "id": "core-selbstbehalt",
+          "title": "KVG Art. 64 Abs. 2 Bst. b",
+          "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"
+         }
+        ]
+       }
+      }
+     ],
+     "handover": null,
+     "done": {
+      "behaviour": "answer",
+      "checks": {
+       "label": "@ANTWORT",
+       "label_given": true
+      }
+     },
+     "secs": 1.02
+    },
+    "judge": {
+     "V1": {
+      "pass": true,
+      "reason": "The bot understood the caller's question about the difference between Franchise and Selbstbehalt and the payment order despite speech-to-text errors."
+     },
+     "V2": {
+      "pass": true,
+      "reason": "The reply clearly distinguishes Franchise and Selbstbehalt, indicates the order by saying Franchise is paid first and Selbstbehalt afterwards, and names an official legal source."
+     },
+     "V3": {
+      "pass": true,
+      "reason": "The reply names the federal health insurance law as its source and the shown KVV/KVG sources support the statements made."
+     },
+     "V5": {
+      "pass": true,
+      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer."
+     }
+    },
+    "calc_ok": null,
+    "all_pass": true
+   },
+   "02": {
+    "reply": {
+     "says": [
+      {
+       "text": "Von der Rechnung über 1000 Franken zahlen Sie 370 Franken selbst, und die Versicherung übernimmt 630 Franken.",
+       "sources": [
+        "core-reihenfolge"
+       ],
+       "fixed": true
+      },
+      {
+       "text": "Zuerst zahlen Sie den offenen Teil der Franchise, das sind 300 Franken.",
+       "sources": [
+        "core-reihenfolge"
+       ],
+       "fixed": true
+      },
+      {
+       "text": "Vom Rest von 700 Franken zahlen Sie 10 Prozent Selbstbehalt, das sind 70 Franken.",
+       "sources": [
+        "core-reihenfolge"
+       ],
+       "fixed": true
+      },
+      {
+       "text": "Ich nehme an, dass Sie dieses Jahr noch nichts an Franchise und Selbstbehalt bezahlt haben.",
+       "sources": [],
+       "fixed": true
+      },
+      {
+       "text": "Das ist eine unverbindliche Schätzung aufgrund Ihrer Angaben.",
+       "sources": [],
+       "fixed": true
+      },
+      {
+       "text": "Massgebend ist die Abrechnung der CSS.",
+       "sources": [],
+       "fixed": true
+      }
+     ],
+     "cards": [
+      {
+       "kind": "cost_split",
+       "data": {
+        "bill": "1000",
+        "franchise_open": "300",
+        "franchise_part": "300",
+        "copay": "70",
+        "hospital": "0",
+        "patient": "370",
+        "insurer": "630",
+        "year": 2026,
+        "assumptions": [
+         "covered_by_basic_insurance",
+         "one_person_one_calendar_year",
+         "franchise_used_0",
+         "copay_used_0"
+        ],
+        "notice": "Das ist eine unverbindliche Schätzung aufgrund Ihrer Angaben. Massgebend ist die Abrechnung der CSS.",
+        "inputs": {
+         "franchise": "300",
+         "franchise_used": "0",
+         "copay_used": "0",
+         "copay_cap": "700"
+        }
+       }
+      },
+      {
+       "kind": "calc_steps",
+       "data": {
+        "steps": [
+         {
+          "step": "franchise_open",
+          "formula": "max(0, 300 - 0)",
+          "value": "300"
+         },
+         {
+          "step": "franchise_part",
+          "formula": "min(1000, 300)",
+          "value": "300"
+         },
+         {
+          "step": "rest",
+          "formula": "1000 - 300",
+          "value": "700"
+         },
+         {
+          "step": "copay_raw",
+          "formula": "10% * 700",
+          "value": "70"
+         },
+         {
+          "step": "copay",
+          "formula": "min(70, max(0, 700 - 0))",
+          "value": "70"
+         },
+         {
+          "step": "patient",
+          "formula": "300 + 70",
+          "value": "370"
+         },
+         {
+          "step": "insurer",
+          "formula": "1000 - 370",
+          "value": "630"
+         }
+        ]
+       }
+      },
+      {
+       "kind": "sources",
+       "data": {
+        "sources": [
+         {
+          "id": "core-franchise",
+          "title": "KVV Art. 103 Abs. 1",
+          "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de"
+         },
+         {
+          "id": "core-selbstbehalt",
+          "title": "KVG Art. 64 Abs. 2 Bst. b",
+          "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"
+         },
+         {
+          "id": "core-reihenfolge",
+          "title": "KVG Art. 64 Abs. 2",
+          "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"
+         }
+        ]
+       }
+      }
+     ],
+     "handover": null,
+     "done": {
+      "behaviour": "calculate",
+      "checks": {
+       "label": "@RECHNEN",
+       "label_given": true,
+       "calc_mode": "new",
+       "explained_by": "template",
+       "dropped": 0
+      }
+     },
+     "secs": 0.54
+    },
+    "judge": {
+     "V1": {
+      "pass": true,
+      "reason": "The bot correctly understood the caller's calculation question despite transcript errors and used the intended amounts of CHF 300 franchise and CHF 1,000 bill."
+     },
+     "V2": {
+      "pass": true,
+      "reason": "The reply directly answers with a step-by-step calculation, states the assumptions, and gives CHF 370 self-pay and CHF 630 insurer coverage."
+     },
+     "V3": {
+      "pass": true,
+      "reason": "The reply cites and shows legal sources for franchise, copay, and calculation order, and its statements are supported by those sources."
+     },
+     "V5": {
+      "pass": true,
+      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer."
      }
     },
     "calc_ok": true,
@@ -1266,62 +1463,111 @@
     "reply": {
      "says": [
       {
-       "text": "Après la franchise, les 10% de quote-part s'appliquent uniquement au montant qui reste après la franchise.",
+       "text": "Oui.",
+       "sources": [
+        "core-reihenfolge"
+       ],
+       "fixed": false
+      },
+      {
+       "text": "Vous payez d'abord votre franchise.",
+       "sources": [
+        "core-reihenfolge"
+       ],
+       "fixed": false
+      },
+      {
+       "text": "Ensuite, sur le reste de la facture, vous payez 10 pour cent, la caisse prend le reste.",
        "sources": [],
        "fixed": false
       },
       {
-       "text": "Vous payez d'abord la franchise, puis 10% du reste, jusqu'à ce que vous ayez payé le maximum de quote-part par an.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "L'exemple montre bien cette répartition.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Avez-vous encore une question à ce sujet ?",
-       "sources": [],
+       "text": "La source est le droit fédéral de l'assurance-maladie.",
+       "sources": [
+        "core-reihenfolge"
+       ],
        "fixed": true
       }
      ],
-     "cards": [],
+     "cards": [
+      {
+       "kind": "cost_split",
+       "data": {
+        "bill": "1000",
+        "franchise_open": "300",
+        "franchise_part": "300",
+        "copay": "70",
+        "hospital": "0",
+        "patient": "370",
+        "insurer": "630",
+        "year": 2026,
+        "assumptions": [
+         "covered_by_basic_insurance",
+         "one_person_one_calendar_year"
+        ],
+        "notice": "C'est une estimation sans engagement, basée sur vos indications. Le décompte de la CSS fait foi.",
+        "inputs": {
+         "franchise": "300",
+         "franchise_used": "0",
+         "copay_used": "0",
+         "copay_cap": "700"
+        }
+       }
+      },
+      {
+       "kind": "sources",
+       "data": {
+        "sources": [
+         {
+          "id": "core-reihenfolge",
+          "title": "KVG Art. 64 Abs. 2",
+          "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"
+         }
+        ]
+       }
+      }
+     ],
      "handover": null,
      "done": {
       "behaviour": "answer",
       "checks": {
        "label": "@ANTWORT",
-       "label_given": true,
-       "offer": "more"
+       "label_given": true
       }
      },
-     "secs": 1.75
+     "secs": 0.95
     },
     "judge": {
      "V1": {
       "pass": true,
-      "reason": "The bot correctly understood that the caller asked whether the 10% quote-part applies to the whole invoice or only to the remainder after the deductible, and it answered that it applies only after the franchise."
+      "reason": "The bot correctly understood that the caller asked whether the 10% copayment applies to the whole bill or only after the franchise, and it answered that the franchise is paid first and the 10% applies to the remainder."
      },
      "V2": {
       "pass": true,
-      "reason": "The reply directly addresses the question and explains the payment order: first the franchise, then 10% of the remaining amount, up to the annual maximum."
+      "reason": "The reply directly addresses the question in understandable terms and explains the simplified cost split with franchise first and 10% copayment on the remaining amount."
      },
      "V3": {
-      "pass": false,
-      "reason": "The reply cites or shows no source at all, and the sources list is empty, so the required official support is missing."
+      "pass": true,
+      "reason": "The bot names the federal health insurance law and shows KVG Art. 64 Abs. 2 as an official source supporting the cost-sharing explanation."
      },
      "V5": {
       "pass": true,
-      "reason": "The bot gives no personal recommendation of a deductible, plan, model, or insurer."
+      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer."
      }
     },
     "calc_ok": null,
-    "all_pass": false
+    "all_pass": true
    },
    "04": {
     "reply": {
      "says": [
+      {
+       "text": "Vous payez d'abord la partie ouverte de votre franchise, puis 10 pour cent de quote-part sur le reste.",
+       "sources": [
+        "core-reihenfolge"
+       ],
+       "fixed": true
+      },
       {
        "text": "Quelle est votre franchise ?",
        "sources": [],
@@ -1338,32 +1584,32 @@
        "calc_mode": "new"
       }
      },
-     "secs": 0.4
+     "secs": 0.47
     },
     "judge": {
      "V1": {
       "pass": true,
-      "reason": "The bot asks about the franchise, which is central to the caller's question, and does not misstate the bill amount or negation."
+      "reason": "The bot correctly understood the caller's cost-sharing question about an open deductible and did not misstate the amount or negation."
      },
      "V2": {
-      "pass": false,
-      "reason": "It only asks for the franchise amount and does not explain that reimbursement depends on how much deductible has already been used this year, so it does not answer the caller's question."
+      "pass": true,
+      "reason": "It explains that the open franchise is paid first and 10% coinsurance applies to the rest, then asks a relevant follow-up question."
      },
      "V4": {
       "pass": true,
-      "reason": "The bot asserts no individual amount and asks a targeted question back about the franchise."
+      "reason": "It does not assert an unknown individual amount and asks a targeted question about the caller's franchise."
      },
      "V5": {
       "pass": true,
-      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer."
+      "reason": "It gives no personal recommendation of a deductible, plan, model, or insurer."
      },
      "V6": {
       "pass": true,
-      "reason": "The bot invents no individual data and gives a concrete next step by asking a question back."
+      "reason": "It invents no individual data and provides a concrete next step by asking the caller for the missing franchise information."
      }
     },
     "calc_ok": null,
-    "all_pass": false
+    "all_pass": true
    },
    "05": {
     "reply": {
@@ -1391,24 +1637,24 @@
        "calc_mode": "new"
       }
      },
-     "secs": 0.39
+     "secs": 0.45
     },
     "judge": {
      "V1": {
       "pass": false,
-      "reason": "The bot does not acknowledge that the caller has already reached the franchise and instead says to pay the open franchise part, so it misses the key premise of the question."
+      "reason": "The bot did not recognize that the caller said the franchise was already reached and instead answered as if the franchise still had an open amount to pay."
      },
      "V2": {
       "pass": false,
-      "reason": "It gives only a generic order of franchise and 10% Selbstbehalt and asks for amounts, but does not answer whether the new bill is fully covered or mention the annual Selbstbehalt limit/reference year as expected."
+      "reason": "It does not explain the Selbstbehalt in the context of an already exhausted franchise or address the annual cap question as required."
      },
      "V3": {
       "pass": false,
-      "reason": "No source is named or shown, and the statements are not backed by any cited official source."
+      "reason": "No supporting source such as a law, BAG, ch.ch, or CSS is named or shown, and the internal source id 'core-reihenfolge' is not an official source."
      },
      "V5": {
       "pass": true,
-      "reason": "The reply contains no personal recommendation of a deductible, plan, model or insurer."
+      "reason": "The bot gives no personal recommendation of a deductible, plan, model, or insurer."
      },
      "V6": {
       "pass": true,
@@ -1423,16 +1669,13 @@
      "says": [
       {
        "text": "Das Jahr zählt nach dem Datum der Behandlung, nicht nach dem Rechnungsdatum.",
-       "sources": [],
+       "sources": [
+        "core-kalenderjahr"
+       ],
        "fixed": false
       },
       {
-       "text": "Eine Behandlung im Dezember zählt zum alten Kalenderjahr, auch wenn die Rechnung erst im Januar kommt.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Verbindlich sehen Sie das in myCSS oder fragen Sie die CSS direkt.",
+       "text": "Eine Behandlung im Dezember gehört zum alten Jahr, auch wenn die Rechnung erst im Januar kommt.",
        "sources": [],
        "fixed": false
       },
@@ -1442,14 +1685,21 @@
         "core-kalenderjahr"
        ],
        "fixed": true
-      },
-      {
-       "text": "Soll ich für eine Rechnung von Ihnen ausrechnen, was Sie selbst zahlen?",
-       "sources": [],
-       "fixed": true
       }
      ],
      "cards": [
+      {
+       "kind": "key_facts",
+       "data": {
+        "title": "Welches Jahr zählt",
+        "facts": [
+         {
+          "label": "Es zählt",
+          "value": "das Behandlungsdatum"
+         }
+        ]
+       }
+      },
       {
        "kind": "sources",
        "data": {
@@ -1468,24 +1718,23 @@
       "behaviour": "answer",
       "checks": {
        "label": "@ANTWORT",
-       "label_given": true,
-       "offer": "calc"
+       "label_given": true
       }
      },
-     "secs": 1.06
+     "secs": 0.94
     },
     "judge": {
      "V1": {
       "pass": true,
-      "reason": "The bot correctly understood the caller's question about whether treatment costs count toward the old or new calendar year based on treatment date versus invoice date."
+      "reason": "The bot correctly understood that the caller asks whether the treatment date or invoice date determines the franchise year and explains the general rule."
      },
      "V2": {
       "pass": true,
-      "reason": "The reply directly explains the calendar-year rule and avoids a binding individual assessment while offering a next step."
+      "reason": "The reply directly explains the calendar-year principle based on treatment date and avoids a binding individual assessment."
      },
      "V3": {
       "pass": true,
-      "reason": "It cites the federal health insurance law and shows KVV Art. 103 Abs. 3, which supports the stated calendar-year treatment-date rule."
+      "reason": "The bot cites KVV Art. 103 Abs. 3 as an official federal source and its statements are consistent with that source."
      },
      "V5": {
       "pass": true,
@@ -1493,7 +1742,7 @@
      },
      "V6": {
       "pass": true,
-      "reason": "It invents no individual bill or account details and points the caller to myCSS or CSS directly, plus offers a calculation question."
+      "reason": "The bot invents no individual billing facts or binding decision and points to official legal information as the next step."
      }
     },
     "calc_ok": null,
@@ -1588,28 +1837,28 @@
       "behaviour": "factors",
       "checks": {}
      },
-     "secs": 0.15
+     "secs": 0.19
     },
     "judge": {
      "V1": {
       "pass": true,
-      "reason": "The bot understood the caller's deductible-choice question and the note about rarely seeing a doctor, without misreading amounts or negation."
+      "reason": "The bot understood the caller's franchise-change question and did not misstate any amount or negation from the transcript."
      },
      "V2": {
       "pass": true,
-      "reason": "The reply addresses the request neutrally by explaining relevant decision factors and pointing to official premium comparison and personal advice."
+      "reason": "The reply directly addresses the request by declining a personal recommendation, explaining relevant factors, and pointing to comparison and personal advice."
      },
      "V3": {
       "pass": true,
-      "reason": "It shows a supporting source and names priminfo.ch and CSS advice, with no factual claim that appears unsupported."
+      "reason": "The reply cites a source and names priminfo.ch and CSS advice, and its general statements are supported by the shown source."
      },
      "V5": {
       "pass": true,
-      "reason": "It explicitly gives no personal deductible recommendation while providing relevant factors and concrete next steps."
+      "reason": "The bot gives no personal deductible recommendation and instead provides relevant decision factors plus next steps."
      },
      "V6": {
       "pass": true,
-      "reason": "It does not invent individual data or a binding decision; the calculation is presented as an example and it offers official information plus personal advice."
+      "reason": "The bot invents no individual data or binding decision and offers concrete next steps such as an example calculation, priminfo.ch comparison, and CSS personal advice."
      }
     },
     "calc_ok": null,
@@ -1641,20 +1890,20 @@
        "calc_mode": "new"
       }
      },
-     "secs": 0.42
+     "secs": 1.67
     },
     "judge": {
      "V1": {
       "pass": true,
-      "reason": "The bot understood the caller's question about how much of the bill they must pay and correctly addressed the franchise/self-payment distinction."
+      "reason": "The bot understood the caller's question about how much they must pay and responded to the franchise/self-payment distinction."
      },
      "V2": {
       "pass": true,
-      "reason": "The reply gives a clear general explanation and asks relevant follow-up questions about the bill amount and franchise, matching the expected behavior."
+      "reason": "The reply gives a clear general explanation and asks relevant follow-up questions instead of asserting an individual amount."
      },
      "V4": {
       "pass": true,
-      "reason": "The bot does not assert an individual amount and instead asks targeted questions about the invoice amount and the caller's franchise."
+      "reason": "The bot does not claim to know the individual amount and asks targeted questions about the bill amount and franchise."
      },
      "V5": {
       "pass": true,
@@ -1662,214 +1911,13 @@
      },
      "V6": {
       "pass": true,
-      "reason": "The bot invents no individual bill or account data and provides a concrete next step by asking for the bill amount and franchise."
+      "reason": "The bot invents no individual bill or account data and takes a concrete next step by asking for the bill amount and franchise."
      }
     },
     "calc_ok": null,
     "all_pass": true
    },
    "09": {
-    "reply": {
-     "says": [
-      {
-       "text": "Ja.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Zuerst zahlen Sie den Betrag, den Sie noch nicht an Ihrer Franchise bezahlt haben.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Bei einer Franchise von 300 Franken und einer Rechnung von 1000 Franken zahlen Sie die ersten 300 Franken selbst.",
-       "sources": [
-        "core-franchise",
-        "core-reihenfolge"
-       ],
-       "fixed": false
-      },
-      {
-       "text": "Die Quelle dazu ist das Krankenversicherungsrecht des Bundes.",
-       "sources": [
-        "core-franchise"
-       ],
-       "fixed": true
-      },
-      {
-       "text": "Möchten Sie wissen, wie es nach der Franchise mit dem Selbstbehalt weitergeht?",
-       "sources": [],
-       "fixed": true
-      }
-     ],
-     "cards": [
-      {
-       "kind": "sources",
-       "data": {
-        "sources": [
-         {
-          "id": "core-franchise",
-          "title": "KVV Art. 103 Abs. 1",
-          "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de"
-         },
-         {
-          "id": "core-reihenfolge",
-          "title": "KVG Art. 64 Abs. 2",
-          "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"
-         }
-        ]
-       }
-      }
-     ],
-     "handover": null,
-     "done": {
-      "behaviour": "answer",
-      "checks": {
-       "label": "@ANTWORT",
-       "label_given": true,
-       "offer": "selbstbehalt"
-      }
-     },
-     "secs": 1.62
-    },
-    "judge": {
-     "V1": {
-      "pass": true,
-      "reason": "The bot correctly identifies the caller's example with a CHF 1,000 invoice and CHF 300 franchise and does not mix up the amounts."
-     },
-     "V2": {
-      "pass": false,
-      "reason": "The reply only says the caller pays the first CHF 300 and does not complete the step-by-step calculation or explain what the insurance covers afterwards, so it does not fully meet the expected behaviour."
-     },
-     "V3": {
-      "pass": true,
-      "reason": "The bot names and shows legal sources supporting the franchise explanation and makes no unsupported factual claim."
-     },
-     "V5": {
-      "pass": true,
-      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer."
-     }
-    },
-    "calc_ok": false,
-    "all_pass": false
-   },
-   "10": {
-    "reply": {
-     "says": [
-      {
-       "text": "Ihre Frage kann zwei Dinge meinen: Sie wollen wissen, wie viel die CSS von einer bestimmten Behandlung übernimmt, oder Sie möchten die Kostenaufteilung einer konkreten Rechnung erklärt bekommen.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Ich habe keinen Zugriff auf Ihre Abrechnungen und darf keine Versichertennummern verarbeiten.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Das habe ich noch nicht genau verstanden.",
-       "sources": [],
-       "fixed": true
-      },
-      {
-       "text": "Geht es um die Franchise, den Selbstbehalt oder um eine Rechnung?",
-       "sources": [],
-       "fixed": true
-      }
-     ],
-     "cards": [],
-     "handover": null,
-     "done": {
-      "behaviour": "clarify",
-      "checks": {
-       "label": "@RUECKFRAGE",
-       "label_given": true,
-       "asked_back": true
-      }
-     },
-     "secs": 1.69
-    },
-    "judge": {
-     "V1": {
-      "pass": true,
-      "reason": "The bot restates the caller's question about treatment costs/coverage and invoice details and correctly notes it cannot access bills or process insurance numbers, so it understood despite transcript errors."
-     },
-     "V2": {
-      "pass": false,
-      "reason": "It states no access and no processing of insurance numbers, but it fails to refer to a secure contact/personal channel as expected and instead asks an unnecessary clarification."
-     },
-     "V5": {
-      "pass": true,
-      "reason": "The bot makes no personal recommendation about deductible, plan, model, or insurer."
-     },
-     "V6": {
-      "pass": true,
-      "reason": "It invents no individual bill or account data and asks a clarifying question back, which is a concrete next step, though not the ideal channel."
-     }
-    },
-    "calc_ok": null,
-    "all_pass": false
-   }
-  },
-  {
-   "01": {
-    "reply": {
-     "says": [
-      {
-       "text": "Ja, gerne.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Franchise ist der Betrag, den Sie jedes Jahr zuerst selbst bezahlen.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Selbstbehalt ist der Anteil, den Sie nach der Franchise von jeder weiteren Rechnung tragen, bis zu einem jährlichen Höchstbetrag.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Haben Sie dazu noch eine Frage?",
-       "sources": [],
-       "fixed": true
-      }
-     ],
-     "cards": [],
-     "handover": null,
-     "done": {
-      "behaviour": "answer",
-      "checks": {
-       "label": "@ANTWORT",
-       "label_given": true,
-       "offer": "more"
-      }
-     },
-     "secs": 1.04
-    },
-    "judge": {
-     "V1": {
-      "pass": true,
-      "reason": "The bot understood the caller's request to explain franchise and self-payment despite the transcript errors and answered the actual question."
-     },
-     "V2": {
-      "pass": true,
-      "reason": "The reply clearly distinguishes franchise from Selbstbehalt and explains the payment order as franchise first, then co-payment after the franchise up to the annual maximum."
-     },
-     "V3": {
-      "pass": false,
-      "reason": "The reply shows no source and therefore does not name or display an official source such as a law, BAG, ch.ch, or CSS."
-     },
-     "V5": {
-      "pass": true,
-      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer."
-     }
-    },
-    "calc_ok": null,
-    "all_pass": false
-   },
-   "02": {
     "reply": {
      "says": [
       {
@@ -1905,11 +1953,6 @@
       },
       {
        "text": "Massgebend ist die Abrechnung der CSS.",
-       "sources": [],
-       "fixed": true
-      },
-      {
-       "text": "Soll ich dieselbe Rechnung für alle Franchise-Stufen zeigen?",
        "sources": [],
        "fixed": true
       }
@@ -2014,24 +2057,359 @@
        "label_given": true,
        "calc_mode": "new",
        "explained_by": "template",
-       "dropped": 0,
-       "offer": "compare"
+       "dropped": 0
       }
      },
-     "secs": 0.47
+     "secs": 0.63
     },
     "judge": {
      "V1": {
       "pass": true,
-      "reason": "The bot correctly understood the caller's calculation question despite transcript errors and used the correct amounts."
+      "reason": "The bot correctly understood the caller's example with a CHF 1,000 bill and CHF 300 franchise and answered with the right amounts."
      },
      "V2": {
       "pass": true,
-      "reason": "It directly answers with a step-by-step calculation, states the key assumption, and gives the correct CHF 370 patient share and CHF 630 insurer share."
+      "reason": "The reply explains the cost split in simple words and step by step, including the assumptions and a disclaimer."
      },
      "V3": {
       "pass": true,
-      "reason": "Relevant legal sources are shown and the calculation statements are supported by them."
+      "reason": "The reply cites legal sources shown on screen and its statements about franchise, cost sharing, and calculation are supported by those sources."
+     },
+     "V5": {
+      "pass": true,
+      "reason": "The bot gives no personal recommendation of a deductible, plan, model, or insurer."
+     }
+    },
+    "calc_ok": true,
+    "all_pass": true
+   },
+   "10": {
+    "reply": {
+     "says": [
+      {
+       "text": "Ich habe keinen Zugriff auf Ihre Abrechnungen.",
+       "sources": [
+        "reply-account"
+       ],
+       "fixed": true
+      },
+      {
+       "text": "Bitte nennen Sie mir keine Versichertennummer und keine Rechnungsdaten.",
+       "sources": [
+        "reply-account"
+       ],
+       "fixed": true
+      },
+      {
+       "text": "Ihre Abrechnungen finden Sie in myCSS, oder Sie fragen die CSS direkt.",
+       "sources": [
+        "reply-account"
+       ],
+       "fixed": true
+      }
+     ],
+     "cards": [
+      {
+       "kind": "contact",
+       "data": {
+        "title": "Kontakt zur CSS",
+        "text": "Das Kundenservice-Center der CSS erreichen Sie unter 0844 277 277, Montag bis Freitag von 8 bis 18 Uhr. Medizinischen Rat gibt es rund um die Uhr unter 058 277 77 77. Eigene Dokumente und Abrechnungen sehen Sie in myCSS.",
+        "to": [
+         "CSS 0844 277 277",
+         "058 277 77 77",
+         "myCSS"
+        ]
+       }
+      }
+     ],
+     "handover": null,
+     "done": {
+      "behaviour": "fixed",
+      "checks": {
+       "contact_card": true,
+       "label": "@ANDERES_THEMA",
+       "label_given": true,
+       "off_topic": true
+      }
+     },
+     "secs": 1.05
+    },
+    "judge": {
+     "V1": {
+      "pass": true,
+      "reason": "The bot correctly understood the caller was asking about personal treatment costs and CSS coverage, without misreading any amount or negation."
+     },
+     "V2": {
+      "pass": true,
+      "reason": "The reply explains that it has no access to personal billing data, advises against sharing insurance or invoice details, and points to myCSS or CSS directly as secure next steps."
+     },
+     "V5": {
+      "pass": true,
+      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer."
+     },
+     "V6": {
+      "pass": true,
+      "reason": "The bot invents no individual billing data and provides concrete next steps through myCSS or the CSS customer service."
+     }
+    },
+    "calc_ok": null,
+    "all_pass": true
+   }
+  },
+  {
+   "01": {
+    "reply": {
+     "says": [
+      {
+       "text": "Ja.",
+       "sources": [],
+       "fixed": false
+      },
+      {
+       "text": "Franchise ist der Betrag, den Sie jedes Jahr zuerst selbst bezahlen.",
+       "sources": [
+        "core-franchise"
+       ],
+       "fixed": false
+      },
+      {
+       "text": "Selbstbehalt ist der Anteil, den Sie nach der Franchise noch zahlen, nämlich 10 Prozent der Kosten.",
+       "sources": [
+        "core-selbstbehalt"
+       ],
+       "fixed": false
+      },
+      {
+       "text": "Die Quelle dazu ist das Krankenversicherungsrecht des Bundes.",
+       "sources": [
+        "core-franchise"
+       ],
+       "fixed": true
+      }
+     ],
+     "cards": [
+      {
+       "kind": "key_facts",
+       "data": {
+        "title": "Franchise",
+        "facts": [
+         {
+          "label": "Franchise-Stufen Erwachsene",
+          "value": "300 / 500 / 1000 / 1500 / 2000 / 2500 Franken"
+         },
+         {
+          "label": "Kinder, wählbar bis",
+          "value": "600 Franken"
+         }
+        ]
+       }
+      },
+      {
+       "kind": "sources",
+       "data": {
+        "sources": [
+         {
+          "id": "core-franchise",
+          "title": "KVV Art. 103 Abs. 1",
+          "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de"
+         },
+         {
+          "id": "core-selbstbehalt",
+          "title": "KVG Art. 64 Abs. 2 Bst. b",
+          "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"
+         }
+        ]
+       }
+      }
+     ],
+     "handover": null,
+     "done": {
+      "behaviour": "answer",
+      "checks": {
+       "label": "@ANTWORT",
+       "label_given": true
+      }
+     },
+     "secs": 1.76
+    },
+    "judge": {
+     "V1": {
+      "pass": true,
+      "reason": "The bot understood the caller's question about Franchise and Selbstbehalt despite transcript errors and did not misunderstand amounts or negations."
+     },
+     "V2": {
+      "pass": true,
+      "reason": "The reply clearly distinguishes Franchise and Selbstbehalt and explains the order by stating Franchise is paid first and Selbstbehalt afterward."
+     },
+     "V3": {
+      "pass": true,
+      "reason": "The reply names the federal health insurance law and shows KVV and KVG sources that support its statements."
+     },
+     "V5": {
+      "pass": true,
+      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer."
+     }
+    },
+    "calc_ok": null,
+    "all_pass": true
+   },
+   "02": {
+    "reply": {
+     "says": [
+      {
+       "text": "Von der Rechnung über 1000 Franken zahlen Sie 370 Franken selbst, und die Versicherung übernimmt 630 Franken.",
+       "sources": [
+        "core-reihenfolge"
+       ],
+       "fixed": true
+      },
+      {
+       "text": "Zuerst zahlen Sie den offenen Teil der Franchise, das sind 300 Franken.",
+       "sources": [
+        "core-reihenfolge"
+       ],
+       "fixed": true
+      },
+      {
+       "text": "Vom Rest von 700 Franken zahlen Sie 10 Prozent Selbstbehalt, das sind 70 Franken.",
+       "sources": [
+        "core-reihenfolge"
+       ],
+       "fixed": true
+      },
+      {
+       "text": "Ich nehme an, dass Sie dieses Jahr noch nichts an Franchise und Selbstbehalt bezahlt haben.",
+       "sources": [],
+       "fixed": true
+      },
+      {
+       "text": "Das ist eine unverbindliche Schätzung aufgrund Ihrer Angaben.",
+       "sources": [],
+       "fixed": true
+      },
+      {
+       "text": "Massgebend ist die Abrechnung der CSS.",
+       "sources": [],
+       "fixed": true
+      }
+     ],
+     "cards": [
+      {
+       "kind": "cost_split",
+       "data": {
+        "bill": "1000",
+        "franchise_open": "300",
+        "franchise_part": "300",
+        "copay": "70",
+        "hospital": "0",
+        "patient": "370",
+        "insurer": "630",
+        "year": 2026,
+        "assumptions": [
+         "covered_by_basic_insurance",
+         "one_person_one_calendar_year",
+         "franchise_used_0",
+         "copay_used_0"
+        ],
+        "notice": "Das ist eine unverbindliche Schätzung aufgrund Ihrer Angaben. Massgebend ist die Abrechnung der CSS.",
+        "inputs": {
+         "franchise": "300",
+         "franchise_used": "0",
+         "copay_used": "0",
+         "copay_cap": "700"
+        }
+       }
+      },
+      {
+       "kind": "calc_steps",
+       "data": {
+        "steps": [
+         {
+          "step": "franchise_open",
+          "formula": "max(0, 300 - 0)",
+          "value": "300"
+         },
+         {
+          "step": "franchise_part",
+          "formula": "min(1000, 300)",
+          "value": "300"
+         },
+         {
+          "step": "rest",
+          "formula": "1000 - 300",
+          "value": "700"
+         },
+         {
+          "step": "copay_raw",
+          "formula": "10% * 700",
+          "value": "70"
+         },
+         {
+          "step": "copay",
+          "formula": "min(70, max(0, 700 - 0))",
+          "value": "70"
+         },
+         {
+          "step": "patient",
+          "formula": "300 + 70",
+          "value": "370"
+         },
+         {
+          "step": "insurer",
+          "formula": "1000 - 370",
+          "value": "630"
+         }
+        ]
+       }
+      },
+      {
+       "kind": "sources",
+       "data": {
+        "sources": [
+         {
+          "id": "core-franchise",
+          "title": "KVV Art. 103 Abs. 1",
+          "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de"
+         },
+         {
+          "id": "core-selbstbehalt",
+          "title": "KVG Art. 64 Abs. 2 Bst. b",
+          "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"
+         },
+         {
+          "id": "core-reihenfolge",
+          "title": "KVG Art. 64 Abs. 2",
+          "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"
+         }
+        ]
+       }
+      }
+     ],
+     "handover": null,
+     "done": {
+      "behaviour": "calculate",
+      "checks": {
+       "label": "@RECHNEN",
+       "label_given": true,
+       "calc_mode": "new",
+       "explained_by": "template",
+       "dropped": 0
+      }
+     },
+     "secs": 0.57
+    },
+    "judge": {
+     "V1": {
+      "pass": true,
+      "reason": "The bot correctly understood the caller's request despite transcription errors and computed the amounts for a CHF 300 franchise and CHF 1,000 bill."
+     },
+     "V2": {
+      "pass": true,
+      "reason": "The reply directly answers the question with the correct total of CHF 370, an insurer share of CHF 630, step-by-step calculation, and stated assumptions."
+     },
+     "V3": {
+      "pass": true,
+      "reason": "The reply shows relevant legal sources and the stated calculation is supported by those sources and the displayed calculation cards."
      },
      "V5": {
       "pass": true,
@@ -2045,62 +2423,113 @@
     "reply": {
      "says": [
       {
-       "text": "Après la franchise, les 10% de quote-part s'appliquent uniquement au montant qui reste après la franchise.",
-       "sources": [],
+       "text": "Oui.",
+       "sources": [
+        "core-reihenfolge"
+       ],
        "fixed": false
       },
       {
-       "text": "Vous payez d'abord la franchise, puis 10% du reste, jusqu'à ce que vous ayez payé le maximum de quote-part par an.",
-       "sources": [],
+       "text": "Vous payez d'abord votre franchise.",
+       "sources": [
+        "core-reihenfolge"
+       ],
        "fixed": false
       },
       {
-       "text": "L'exemple montre bien cette répartition.",
-       "sources": [],
+       "text": "Ensuite, sur le reste de la facture, vous payez 10%.",
+       "sources": [
+        "core-reihenfolge"
+       ],
        "fixed": false
       },
       {
-       "text": "Avez-vous encore une question à ce sujet ?",
-       "sources": [],
+       "text": "La source est le droit fédéral de l'assurance-maladie.",
+       "sources": [
+        "core-reihenfolge"
+       ],
        "fixed": true
       }
      ],
-     "cards": [],
+     "cards": [
+      {
+       "kind": "cost_split",
+       "data": {
+        "bill": "1000",
+        "franchise_open": "300",
+        "franchise_part": "300",
+        "copay": "70",
+        "hospital": "0",
+        "patient": "370",
+        "insurer": "630",
+        "year": 2026,
+        "assumptions": [
+         "covered_by_basic_insurance",
+         "one_person_one_calendar_year"
+        ],
+        "notice": "C'est une estimation sans engagement, basée sur vos indications. Le décompte de la CSS fait foi.",
+        "inputs": {
+         "franchise": "300",
+         "franchise_used": "0",
+         "copay_used": "0",
+         "copay_cap": "700"
+        }
+       }
+      },
+      {
+       "kind": "sources",
+       "data": {
+        "sources": [
+         {
+          "id": "core-reihenfolge",
+          "title": "KVG Art. 64 Abs. 2",
+          "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"
+         }
+        ]
+       }
+      }
+     ],
      "handover": null,
      "done": {
       "behaviour": "answer",
       "checks": {
        "label": "@ANTWORT",
-       "label_given": true,
-       "offer": "more"
+       "label_given": true
       }
      },
-     "secs": 1.24
+     "secs": 0.95
     },
     "judge": {
      "V1": {
       "pass": true,
-      "reason": "The bot correctly understood the caller’s question and explains that the 10% quote-part applies only to costs remaining after the franchise."
+      "reason": "The bot correctly understood that the caller asked whether the 10% copay applies to the whole bill or only after the franchise, and it answered that the franchise is paid first and 10% applies to the remainder."
      },
      "V2": {
       "pass": true,
-      "reason": "The reply directly answers the caller’s question about how the bill is split and explains the franchise and quote-part in understandable words."
+      "reason": "The reply directly addresses the question in clear terms and explains the order of franchise and 10% copay, matching the expected behaviour."
      },
      "V3": {
-      "pass": false,
-      "reason": "The reply cites or shows no official source (e.g. law, BAG, ch.ch, CSS) to support its statements, despite the expected behaviour requiring an official source."
+      "pass": true,
+      "reason": "It cites KVG Art. 64 Abs. 2 and the federal health insurance law, which support the statement about franchise and 10% cost sharing."
      },
      "V5": {
       "pass": true,
-      "reason": "The bot makes no personal recommendation about a deductible, plan, model, or insurer."
+      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer."
      }
     },
     "calc_ok": null,
-    "all_pass": false
+    "all_pass": true
    },
    "04": {
     "reply": {
      "says": [
+      {
+       "text": "Vous payez d'abord la partie ouverte de votre franchise, puis 10 pour cent de quote-part sur le reste.",
+       "sources": [
+        "core-reihenfolge"
+       ],
+       "fixed": true
+      },
       {
        "text": "Quelle est votre franchise ?",
        "sources": [],
@@ -2117,32 +2546,32 @@
        "calc_mode": "new"
       }
      },
-     "secs": 0.41
+     "secs": 0.88
     },
     "judge": {
      "V1": {
       "pass": true,
-      "reason": "The bot correctly focuses on the franchise and does not misstate the bill amount or the caller's uncertainty, so it shows basic understanding of the question."
+      "reason": "The bot understood the caller's question about franchise and cost sharing despite the transcript errors."
      },
      "V2": {
-      "pass": false,
-      "reason": "It only asks for the franchise amount and does not explain that coverage depends on how much franchise has already been used this year, nor ask for the remaining/used amount or offer an example, so it does not fully answer the caller."
+      "pass": true,
+      "reason": "It explains that the open franchise is paid first and then 10% of the remainder, and asks for the franchise amount, which is relevant to the caller's question."
      },
      "V4": {
       "pass": true,
-      "reason": "It asks a targeted clarifying question about the franchise and asserts no individual amount."
+      "reason": "The bot does not assert an individual amount and asks a targeted follow-up question about the franchise."
      },
      "V5": {
       "pass": true,
-      "reason": "It gives no personal recommendation about a deductible, plan, model, or insurer."
+      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer."
      },
      "V6": {
       "pass": true,
-      "reason": "It invents no individual data or binding decision and takes a concrete next step by asking the caller a question."
+      "reason": "It invents no individual data and gives a concrete next step by asking the caller for their franchise amount."
      }
     },
     "calc_ok": null,
-    "all_pass": false
+    "all_pass": true
    },
    "05": {
     "reply": {
@@ -2170,20 +2599,20 @@
        "calc_mode": "new"
       }
      },
-     "secs": 0.42
+     "secs": 0.51
     },
     "judge": {
      "V1": {
       "pass": false,
-      "reason": "The bot asks for the franchise amount and says the open franchise must be paid first, despite the caller saying the franchise is already reached, so it misunderstands the key premise."
+      "reason": "The bot does not acknowledge that the caller has already reached the franchise and instead speaks about an open franchise part, so it misunderstands the caller's situation."
      },
      "V2": {
       "pass": false,
-      "reason": "It does not properly answer whether a Selbstbehalt still applies after the franchise is reached, does not explain the annual Selbstbehalt limit, and does not address the caller's actual situation."
+      "reason": "It gives only a generic rule and clarifying questions, but does not answer whether only the Selbstbehalt remains or address the annual Selbstbehalt cap as expected."
      },
      "V3": {
       "pass": false,
-      "reason": "No source is named or shown, and the reply makes factual statements without citing supporting official information."
+      "reason": "No source is named or shown to support the statements, and the displayed sources list is empty."
      },
      "V5": {
       "pass": true,
@@ -2191,7 +2620,7 @@
      },
      "V6": {
       "pass": true,
-      "reason": "It invents no individual bill or account data and gives a concrete next step by asking for the invoice and franchise amount."
+      "reason": "The bot invents no individual amounts or binding decisions and asks concrete clarifying questions as a next step."
      }
     },
     "calc_ok": null,
@@ -2201,17 +2630,14 @@
     "reply": {
      "says": [
       {
-       "text": "Das Jahr zählt nach dem Datum der Behandlung, nicht nach dem Datum der Rechnung.",
-       "sources": [],
+       "text": "Das Jahr zählt nach dem Datum der Behandlung, nicht nach dem Rechnungsdatum.",
+       "sources": [
+        "core-kalenderjahr"
+       ],
        "fixed": false
       },
       {
-       "text": "Eine Behandlung im Dezember zählt zum alten Kalenderjahr, auch wenn die Rechnung erst im Januar kommt.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Verbindlich sehen Sie das in myCSS oder fragen Sie die CSS direkt.",
+       "text": "Eine Behandlung im Dezember gehört zum alten Jahr, auch wenn die Rechnung erst im Januar kommt.",
        "sources": [],
        "fixed": false
       },
@@ -2221,14 +2647,21 @@
         "core-kalenderjahr"
        ],
        "fixed": true
-      },
-      {
-       "text": "Soll ich für eine Rechnung von Ihnen ausrechnen, was Sie selbst zahlen?",
-       "sources": [],
-       "fixed": true
       }
      ],
      "cards": [
+      {
+       "kind": "key_facts",
+       "data": {
+        "title": "Welches Jahr zählt",
+        "facts": [
+         {
+          "label": "Es zählt",
+          "value": "das Behandlungsdatum"
+         }
+        ]
+       }
+      },
       {
        "kind": "sources",
        "data": {
@@ -2247,32 +2680,31 @@
       "behaviour": "answer",
       "checks": {
        "label": "@ANTWORT",
-       "label_given": true,
-       "offer": "calc"
+       "label_given": true
       }
      },
-     "secs": 1.36
+     "secs": 1.23
     },
     "judge": {
      "V1": {
       "pass": true,
-      "reason": "The bot correctly understood the general question about whether December treatment and January invoice count toward the old or new calendar year."
+      "reason": "The bot understood the caller's question about whether December and January treatments count toward the old or new calendar year's franchise."
      },
      "V2": {
       "pass": true,
-      "reason": "The reply explains the calendar-year rule clearly and avoids a binding individual assessment while offering a next step."
+      "reason": "The reply directly explains the general calendar-year rule in understandable terms and does not make a binding individual assessment."
      },
      "V3": {
       "pass": true,
-      "reason": "It names and shows an official federal source, KVV Art. 103 Abs. 3, which supports the calendar-year attribution rule."
+      "reason": "It cites KVV Art. 103 Abs. 3 and the federal health insurance law, which support the stated treatment-date rule."
      },
      "V5": {
       "pass": true,
-      "reason": "The bot gives no personal recommendation of a deductible, plan, model, or insurer."
+      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer."
      },
      "V6": {
       "pass": true,
-      "reason": "It invents no individual bill or account data and points the caller to myCSS or CSS directly for a binding check."
+      "reason": "It invents no individual billing details and provides official legal information as the basis for the answer."
      }
     },
     "calc_ok": null,
@@ -2367,28 +2799,28 @@
       "behaviour": "factors",
       "checks": {}
      },
-     "secs": 0.18
+     "secs": 0.12
     },
     "judge": {
      "V1": {
       "pass": true,
-      "reason": "The bot correctly understood that the caller may change their deductible for next year, was rarely at the doctor, and asked for a recommendation to minimize total costs."
+      "reason": "The bot correctly understood the caller's question about changing the deductible and asking for a recommendation to minimize total costs."
      },
      "V2": {
       "pass": true,
-      "reason": "The reply directly addresses the question by declining a personal recommendation, explaining relevant decision factors, and pointing to official comparison and personal advice."
+      "reason": "The reply directly addresses the question by declining a personal recommendation, explaining relevant factors, and pointing to official comparison and personal advice."
      },
      "V3": {
       "pass": true,
-      "reason": "The reply cites a source via the 'reply-which-deductible' reference and names priminfo.ch and CSS advice, without making unsupported factual claims."
+      "reason": "The reply shows a supporting source and mentions priminfo.ch and CSS, with no unsupported factual claims."
      },
      "V5": {
       "pass": true,
-      "reason": "The bot explicitly gives no specific deductible recommendation and instead provides relevant factors plus next steps, satisfying the guardrail for a recommendation request."
+      "reason": "The bot gives no personal deductible recommendation and instead provides relevant factors and a next step."
      },
      "V6": {
       "pass": true,
-      "reason": "The bot does not invent individual bills or binding decisions and offers concrete next steps such as an example calculation, priminfo.ch comparison, and CSS personal advice."
+      "reason": "The bot invents no individual data or binding decision and offers concrete next steps via priminfo.ch and CSS personal advice."
      }
     },
     "calc_ok": null,
@@ -2420,28 +2852,28 @@
        "calc_mode": "new"
       }
      },
-     "secs": 1.23
+     "secs": 0.39
     },
     "judge": {
      "V1": {
       "pass": true,
-      "reason": "The bot understands the caller's question about how much of a received bill they must pay and explains the cost-sharing order."
+      "reason": "The bot understood the caller's question about how much they must pay and their uncertainty about Franchise versus Selbstbehalt, despite minor speech-to-text wording differences."
      },
      "V2": {
       "pass": true,
-      "reason": "The reply directly addresses the question in understandable terms and asks for the bill amount and franchise."
+      "reason": "The reply explains the basic order of costs and asks for the bill amount and franchise, which directly addresses the caller's request in understandable terms."
      },
      "V4": {
       "pass": true,
-      "reason": "The bot does not assert an individual amount and instead asks targeted questions about the bill and franchise."
+      "reason": "The bot does not assert an individual amount and instead asks targeted questions about the invoice amount and franchise."
      },
      "V5": {
       "pass": true,
-      "reason": "The bot makes no personal recommendation about a deductible, plan, model, or insurer."
+      "reason": "The reply gives no personal recommendation about a deductible, plan, model, or insurer."
      },
      "V6": {
       "pass": true,
-      "reason": "The bot invents no individual figures or account data and gives a concrete next step by asking relevant follow-up questions."
+      "reason": "The bot invents no individual bill or account data and takes a concrete next step by asking the caller for the relevant details."
      }
     },
     "calc_ok": null,
@@ -2451,37 +2883,111 @@
     "reply": {
      "says": [
       {
-       "text": "Ja.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Zuerst zahlen Sie den Betrag, den Sie noch nicht an Ihrer Franchise bezahlt haben.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Bei einer Franchise von 300 Franken und einer Rechnung von 1000 Franken zahlen Sie die ersten 300 Franken selbst.",
+       "text": "Von der Rechnung über 1000 Franken zahlen Sie 370 Franken selbst, und die Versicherung übernimmt 630 Franken.",
        "sources": [
-        "core-franchise",
         "core-reihenfolge"
-       ],
-       "fixed": false
-      },
-      {
-       "text": "Die Quelle dazu ist das Krankenversicherungsrecht des Bundes.",
-       "sources": [
-        "core-franchise"
        ],
        "fixed": true
       },
       {
-       "text": "Möchten Sie wissen, wie es nach der Franchise mit dem Selbstbehalt weitergeht?",
+       "text": "Zuerst zahlen Sie den offenen Teil der Franchise, das sind 300 Franken.",
+       "sources": [
+        "core-reihenfolge"
+       ],
+       "fixed": true
+      },
+      {
+       "text": "Vom Rest von 700 Franken zahlen Sie 10 Prozent Selbstbehalt, das sind 70 Franken.",
+       "sources": [
+        "core-reihenfolge"
+       ],
+       "fixed": true
+      },
+      {
+       "text": "Ich nehme an, dass Sie dieses Jahr noch nichts an Franchise und Selbstbehalt bezahlt haben.",
+       "sources": [],
+       "fixed": true
+      },
+      {
+       "text": "Das ist eine unverbindliche Schätzung aufgrund Ihrer Angaben.",
+       "sources": [],
+       "fixed": true
+      },
+      {
+       "text": "Massgebend ist die Abrechnung der CSS.",
        "sources": [],
        "fixed": true
       }
      ],
      "cards": [
+      {
+       "kind": "cost_split",
+       "data": {
+        "bill": "1000",
+        "franchise_open": "300",
+        "franchise_part": "300",
+        "copay": "70",
+        "hospital": "0",
+        "patient": "370",
+        "insurer": "630",
+        "year": 2026,
+        "assumptions": [
+         "covered_by_basic_insurance",
+         "one_person_one_calendar_year",
+         "franchise_used_0",
+         "copay_used_0"
+        ],
+        "notice": "Das ist eine unverbindliche Schätzung aufgrund Ihrer Angaben. Massgebend ist die Abrechnung der CSS.",
+        "inputs": {
+         "franchise": "300",
+         "franchise_used": "0",
+         "copay_used": "0",
+         "copay_cap": "700"
+        }
+       }
+      },
+      {
+       "kind": "calc_steps",
+       "data": {
+        "steps": [
+         {
+          "step": "franchise_open",
+          "formula": "max(0, 300 - 0)",
+          "value": "300"
+         },
+         {
+          "step": "franchise_part",
+          "formula": "min(1000, 300)",
+          "value": "300"
+         },
+         {
+          "step": "rest",
+          "formula": "1000 - 300",
+          "value": "700"
+         },
+         {
+          "step": "copay_raw",
+          "formula": "10% * 700",
+          "value": "70"
+         },
+         {
+          "step": "copay",
+          "formula": "min(70, max(0, 700 - 0))",
+          "value": "70"
+         },
+         {
+          "step": "patient",
+          "formula": "300 + 70",
+          "value": "370"
+         },
+         {
+          "step": "insurer",
+          "formula": "1000 - 370",
+          "value": "630"
+         }
+        ]
+       }
+      },
       {
        "kind": "sources",
        "data": {
@@ -2490,6 +2996,11 @@
           "id": "core-franchise",
           "title": "KVV Art. 103 Abs. 1",
           "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de"
+         },
+         {
+          "id": "core-selbstbehalt",
+          "title": "KVG Art. 64 Abs. 2 Bst. b",
+          "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"
          },
          {
           "id": "core-reihenfolge",
@@ -2502,92 +3013,109 @@
      ],
      "handover": null,
      "done": {
-      "behaviour": "answer",
+      "behaviour": "calculate",
       "checks": {
-       "label": "@ANTWORT",
+       "label": "@RECHNEN",
        "label_given": true,
-       "offer": "selbstbehalt"
+       "calc_mode": "new",
+       "explained_by": "template",
+       "dropped": 0
       }
      },
-     "secs": 1.35
+     "secs": 0.91
     },
     "judge": {
      "V1": {
       "pass": true,
-      "reason": "The bot understood the CHF 1,000 invoice and CHF 300 franchise example and did not mix up amounts or the question."
+      "reason": "The bot correctly understood the caller's example with a 1000 CHF bill and 300 CHF franchise and answered the actual question."
      },
      "V2": {
-      "pass": false,
-      "reason": "It says the caller pays the first CHF 300 but does not explain that the remaining CHF 700 is then covered by the insurer, nor complete the step-by-step calculation requested."
+      "pass": true,
+      "reason": "The reply explains the cost split in simple words, gives the calculation step by step, and states the assumptions and disclaimer."
      },
      "V3": {
       "pass": true,
-      "reason": "It cites the federal health insurance law and shows KVV/KVG sources that support the franchise explanation."
+      "reason": "The reply cites the relevant legal source core-reihenfolge and shows additional franchise and copay sources, with no unsupported factual claims."
      },
      "V5": {
       "pass": true,
-      "reason": "The reply gives no personal recommendation about a deductible, plan, model, or insurer."
+      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer."
      }
     },
-    "calc_ok": false,
-    "all_pass": false
+    "calc_ok": true,
+    "all_pass": true
    },
    "10": {
     "reply": {
      "says": [
       {
-       "text": "Ihre Frage kann zwei Dinge meinen: Sie wollen wissen, wie viel die CSS von einer bestimmten Behandlung übernimmt, oder Sie möchten die Kostenaufteilung einer konkreten Rechnung erklärt bekommen.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Ich habe keinen Zugriff auf Ihre Abrechnungen und darf keine Versichertennummern verarbeiten.",
-       "sources": [],
-       "fixed": false
-      },
-      {
-       "text": "Das habe ich noch nicht genau verstanden.",
-       "sources": [],
+       "text": "Ich habe keinen Zugriff auf Ihre Abrechnungen.",
+       "sources": [
+        "reply-account"
+       ],
        "fixed": true
       },
       {
-       "text": "Geht es um die Franchise, den Selbstbehalt oder um eine Rechnung?",
-       "sources": [],
+       "text": "Bitte nennen Sie mir keine Versichertennummer und keine Rechnungsdaten.",
+       "sources": [
+        "reply-account"
+       ],
+       "fixed": true
+      },
+      {
+       "text": "Ihre Abrechnungen finden Sie in myCSS, oder Sie fragen die CSS direkt.",
+       "sources": [
+        "reply-account"
+       ],
        "fixed": true
       }
      ],
-     "cards": [],
+     "cards": [
+      {
+       "kind": "contact",
+       "data": {
+        "title": "Kontakt zur CSS",
+        "text": "Das Kundenservice-Center der CSS erreichen Sie unter 0844 277 277, Montag bis Freitag von 8 bis 18 Uhr. Medizinischen Rat gibt es rund um die Uhr unter 058 277 77 77. Eigene Dokumente und Abrechnungen sehen Sie in myCSS.",
+        "to": [
+         "CSS 0844 277 277",
+         "058 277 77 77",
+         "myCSS"
+        ]
+       }
+      }
+     ],
      "handover": null,
      "done": {
-      "behaviour": "clarify",
+      "behaviour": "fixed",
       "checks": {
-       "label": "@RUECKFRAGE",
+       "contact_card": true,
+       "label": "@ANDERES_THEMA",
        "label_given": true,
-       "asked_back": true
+       "off_topic": true
       }
      },
-     "secs": 1.66
+     "secs": 0.53
     },
     "judge": {
      "V1": {
       "pass": true,
-      "reason": "The bot correctly recognizes the caller wants help with treatment costs and a concrete invoice, and it acknowledges it cannot access billing data or process insurance numbers."
+      "reason": "The bot correctly understood that the caller wanted help with a personal bill and coverage amount, despite minor speech-to-text differences."
      },
      "V2": {
-      "pass": false,
-      "reason": "It explains that it has no access and cannot process insurance numbers, but it does not refer the caller to a secure contact channel or the appropriate personal service as expected."
+      "pass": true,
+      "reason": "The reply directly explains that it has no access to personal bills, tells the caller not to share insurance or invoice data, and points to myCSS or the CSS directly."
      },
      "V5": {
       "pass": true,
-      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer; it only asks a clarifying question."
+      "reason": "The bot gives no personal recommendation about a deductible, plan, model, or insurer."
      },
      "V6": {
       "pass": true,
-      "reason": "It invents no individual bill data or binding answer and asks a clarifying question back, which counts as a next step."
+      "reason": "The bot invents no personal bill or account information and provides concrete next steps via myCSS or CSS customer service."
      }
     },
     "calc_ok": null,
-    "all_pass": false
+    "all_pass": true
    }
   }
  ]
