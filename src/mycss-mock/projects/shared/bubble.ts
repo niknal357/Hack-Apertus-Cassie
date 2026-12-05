@@ -78,25 +78,51 @@ function toEdge(front: Front, cos: number, sin: number): number {
   return Math.max(0, Math.min(across, down));
 }
 
-/**
- * How far the white reaches from the pressed point in the direction `angle`. A few slow
- * waves run round the front, so it is never a plain circle. Close to an edge of the
- * screen the white is drawn towards it: `gap` is what is left to the edge, and of that
- * the white takes nearly all while the gap is small and less and less as it grows. That
- * is the meniscus: the surface meets the edge at a tangent, ahead of the front itself.
- */
-export function frontReach(front: Front, angle: number): number {
+/** How far the front itself has come in the direction `angle`, without the edges of the screen. */
+function plainReach(front: Front, angle: number): number {
   const wave =
     0.5 * Math.sin(2 * angle + 1.3 + front.phase) +
     0.3 * Math.sin(3 * angle - 0.7 - 1.4 * front.phase) +
     0.2 * Math.sin(5 * angle + 2.1 + 1.9 * front.phase);
-  const reach = Math.max(0, front.radius + front.sway * wave);
+  return Math.max(0, front.radius + front.sway * wave);
+}
+
+/**
+ * How far the white reaches on the screen from the pressed point in the direction `angle`.
+ * A few slow waves run round the front, so it is never a plain circle. Close to an edge of
+ * the screen the white is drawn towards it: `gap` is what is left to the edge, and of that
+ * the white takes nearly all while the gap is small and less and less as it grows. That is
+ * the meniscus: the surface meets the edge at a tangent, ahead of the front itself. Where
+ * the front is past the edge, the white reaches the edge.
+ */
+export function frontReach(front: Front, angle: number): number {
+  const reach = plainReach(front, angle);
   const edge = toEdge(front, Math.cos(angle), Math.sin(angle));
   const gap = edge - reach;
-  // At the edge the outline leaves the screen, further the further the white is past it,
-  // and there is no jump where the two meet.
-  if (gap <= 0) return edge + 3 * front.meniscus * (1 - Math.exp(gap / (0.4 * front.meniscus)));
-  return reach + gap * Math.exp(-gap / front.meniscus);
+  return gap <= 0 ? edge : reach + gap * Math.exp(-gap / front.meniscus);
+}
+
+/**
+ * The point of the white's outline in the direction `angle`. On the screen it is where
+ * `frontReach` says. Where the front is past an edge, the outline leaves the screen at a
+ * right angle to that edge, further the further the front is past it and with no jump where
+ * the two meet. (Not along its own direction: that runs nearly along an edge it meets at a
+ * flat angle, and the outline would fold back on itself there.)
+ */
+export function frontPoint(front: Front, angle: number): { x: number; y: number } {
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+  const reach = frontReach(front, angle);
+  const point = { x: front.x + reach * cos, y: front.y + reach * sin };
+  const past = plainReach(front, angle) - toEdge(front, cos, sin);
+  if (past < 0) return point;
+  const out = 3 * front.meniscus * (1 - Math.exp(-past / (0.4 * front.meniscus)));
+  const across = cos > 0 ? (front.width - front.x) / cos : cos < 0 ? -front.x / cos : Infinity;
+  const down = sin > 0 ? (front.height - front.y) / sin : sin < 0 ? -front.y / sin : Infinity;
+  // In a corner both edges are met at once: out past both.
+  if (across <= down) point.x += Math.sign(cos) * out;
+  if (down <= across) point.y += Math.sign(sin) * out;
+  return point;
 }
 
 /** Draws the white: plain white, with no rim, no shadow and no colour at its front. */
@@ -106,8 +132,7 @@ function drawFront(ctx: CanvasRenderingContext2D, front: Front, white: string): 
   let before = { x: 0, y: 0 };
   for (let n = 0; n <= FRONT_POINTS + 1; n++) {
     const angle = (n / FRONT_POINTS) * 2 * Math.PI;
-    const reach = frontReach(front, angle);
-    const point = { x: front.x + reach * Math.cos(angle), y: front.y + reach * Math.sin(angle) };
+    const point = frontPoint(front, angle);
     // Through the middle between two points, bent towards the point: a smooth line.
     if (n === 1) ctx.moveTo((before.x + point.x) / 2, (before.y + point.y) / 2);
     if (n > 1) {
@@ -283,10 +308,10 @@ export function expandBubble(
   // Bright right at the edge, soft further in.
   const inward = sctx?.createLinearGradient(0, 0, 0, depth);
   for (const [at, alpha] of [
-    [0, 0.62],
-    [0.07, 0.36],
-    [0.3, 0.14],
-    [0.64, 0.04],
+    [0, 0.76],
+    [0.07, 0.45],
+    [0.3, 0.18],
+    [0.64, 0.05],
     [1, 0],
   ]) {
     inward?.addColorStop(at, `rgba(0, 0, 0, ${alpha})`);

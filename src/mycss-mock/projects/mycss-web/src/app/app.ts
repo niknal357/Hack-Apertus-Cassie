@@ -153,12 +153,13 @@ export class App {
     this.agentCovers.set(true);
     // The entry that had the focus is hidden now: hand the focus to the agent's close button.
     requestAnimationFrame(() =>
-      requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        if (!this.agentCovers()) return; // closed meanwhile
         this.helpDialog()
           .nativeElement.querySelector('css-voicebot')
           ?.shadowRoot?.querySelector<HTMLElement>('button.close')
-          ?.focus(),
-      ),
+          ?.focus();
+      }),
     );
   }
 

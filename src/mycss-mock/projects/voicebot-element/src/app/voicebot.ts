@@ -576,13 +576,14 @@ export class Voicebot implements OnInit {
       this.session.introLeadMs = this.raised() ? 0 : RISE_SECONDS * 1000;
     });
     // Live: the wait for the greeting is over once it begins, and also when it cannot come
-    // yet (a press is needed, something failed) or the customer was faster.
+    // yet (a press is needed, something failed) or the customer was faster. A microphone
+    // that cannot be used does not count: she greets all the same.
     effect(() => {
       if (!this.isLive() || !this.greetingAhead()) return;
       const state = this.session.orbState();
       if (
         this.needsTap() ||
-        this.session.lastError() ||
+        (this.session.lastError() && this.session.micAvailable()) ||
         this.session.introPhase() !== 'idle' ||
         state === 'thinking' ||
         state === 'speaking'
@@ -655,8 +656,9 @@ export class Voicebot implements OnInit {
     const pressed = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } })
       .userActivation?.hasBeenActive;
     const welcomes = !isOff(this.welcome()) && !(this.demo() ?? '').trim();
-    // Live on a page that was opened directly, a press has to come first: the orb waits in the middle.
-    return pressed === false ? !wantsLive && welcomes : wantsLive || welcomes;
+    // On a page that was opened directly, a press has to come first, for the microphone and
+    // for any sound: the orb waits in the middle.
+    return pressed === false ? false : wantsLive || welcomes;
   }
 
   /**
@@ -691,6 +693,8 @@ export class Voicebot implements OnInit {
       return;
     }
     if (this.probing.signal.aborted) return;
+    // No voice service and no welcome either: nothing to wait for in the upper place.
+    if (isOff(this.welcome()) || this.question > 0) this.greetingAhead.set(false);
     const wait = Math.max(0, greetsAt() - (performance.now() - began));
     this.timer = setTimeout(() => {
       // A host that asked or spoke first is not talked over by the welcome.
@@ -999,8 +1003,10 @@ export class Voicebot implements OnInit {
     let soundless = !act.sound;
     // Where the browser still holds the sound back, this waits for the first press or key.
     const options: SayOptions = {
-      // The orb that formed in its upper place for the greeting has no way to go.
-      lead: untracked(this.greetingAhead) ? 0 : RISE_SECONDS,
+      // The orb that is in its upper place already has no way to go. Asked when the line is
+      // about to sound: the browser may hold it back for a long time, and the orb may have
+      // gone back to the middle by then.
+      lead: () => (untracked(this.raised) ? 0 : RISE_SECONDS),
       onSoon: () => {
         this.answering.set(true);
         this.greetingAhead.set(false);

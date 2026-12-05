@@ -96,14 +96,17 @@ export class App {
     this.helpOpen.set(false);
     if (this.presented) {
       clearBubbleDisc(layer);
+      // From now on, closing slides the assistant away as usual.
+      this.assistantAnimated.set(true);
     }
     // Nothing in the assistant took the focus while the white spread: its close button does now.
-    requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      if (attempt !== this.attempts || !this.assistantOpen()) return; // closed meanwhile
       this.assistant()
         .nativeElement.querySelector('css-voicebot')
         ?.shadowRoot?.querySelector('button.close')
-        ?.focus(),
-    );
+        ?.focus();
+    });
   }
 
   /** The help sheet was closed: an opening that is on its way is called off. */
@@ -120,11 +123,13 @@ export class App {
   /** The assistant's modal is on the screen. Once it covers the screen, the white has done its job. */
   protected assistantShown(): void {
     this.presented = true;
+    // While the white still spreads the assistant is cut to it: called off now, it has to be
+    // gone at once, not slide away in full view. Only once it is whole does closing slide it
+    // away as usual, unless motion is reduced.
     if (!this.opening) {
       clearBubbleDisc(this.bubble().nativeElement);
+      this.assistantAnimated.set(!prefersReducedMotion());
     }
-    // Closing slides the assistant away as usual, unless motion is reduced.
-    this.assistantAnimated.set(!prefersReducedMotion());
   }
 
   /** Keeps Tab inside the assistant: after its last control comes its first, and back. */
@@ -151,6 +156,8 @@ export class App {
       this.opening = false;
       resetBubble(this.bubble().nativeElement);
     }
+    // The help sheet is still open after an opening that was called off: the focus stays in it.
+    if (this.helpOpen()) return;
     // Ionic finishes its own focus handling after this event, so wait one frame.
     requestAnimationFrame(() => this.helpButton().nativeElement.focus());
   }

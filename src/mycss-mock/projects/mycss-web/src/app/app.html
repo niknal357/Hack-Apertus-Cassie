@@ -91,8 +91,8 @@
   #helpDialog
   class="help"
   [class.help--agent]="agentCovers()"
-  [attr.aria-labelledby]="agentOpen() ? null : 'help-title'"
-  [attr.aria-label]="agentOpen() ? t().assistantTitle : null"
+  [attr.aria-labelledby]="agentCovers() ? null : 'help-title'"
+  [attr.aria-label]="agentCovers() ? t().assistantTitle : null"
   (click)="closeOnBackdrop($event)"
   (close)="helpClosed()"
 >
@@ -128,9 +128,7 @@
     -->
     <a class="help__row" [href]="'voice-agent/?lang=' + locale()" (click)="openAgent($event)">
       <span class="help__text">
-        <span class="help__name"
-          >{{ t().assistantTitle }} <span class="help__badge">{{ t().assistantNew }}</span></span
-        >
+        <span class="help__name">{{ t().assistantTitle }}</span>
         <span class="help__detail">{{ t().assistantHint }}</span>
       </span>
       <svg class="help__chevron" viewBox="0 0 16 16" aria-hidden="true">

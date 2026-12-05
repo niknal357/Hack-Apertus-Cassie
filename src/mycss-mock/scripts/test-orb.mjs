@@ -29,7 +29,7 @@ await build({
       export * from '../speech/spoken-line';
       export * from '../speech/welcome';
       export * from '../speech/welcome-figures';
-      export { timeOfProgress, progressAt, frontReach, frameLight } from '../../../../shared/bubble';
+      export { timeOfProgress, progressAt, frontReach, frontPoint, frameLight } from '../../../../shared/bubble';
     `,
     resolveDir: orb,
     loader: 'ts',
@@ -1286,16 +1286,83 @@ test('the white flows like a liquid: it creeps ahead along an edge and never fal
   // From straight up to where it meets the edge, the white is never behind its front and never jumps.
   let last = frontReach(front, -Math.PI / 2);
   // (also across the place where it meets the edge, and on along the edge that is white)
-  for (let angle = -Math.PI / 2; angle < touching + 0.3; angle += 0.002) {
+  for (let angle = -Math.PI / 2; angle < touching; angle += 0.002) {
     const now = frontReach(front, angle);
     assert.ok(now >= 240 - 1e-6);
     assert.ok(Math.abs(now - last) < 6);
     last = now;
   }
+  // Where the front is past the edge, the white reaches the edge and no further.
+  assert.ok(Math.abs(frontReach(front, 0) - 195) < 1e-9);
+  assert.ok(Math.abs(frontReach(front, Math.PI / 2) - 144) < 1e-9);
   // Swaying, the front stays within its sway of the plain circle where no edge is near.
   const swaying = { ...front, sway: 12, phase: 2 };
   for (let angle = -2.0; angle < -1.1; angle += 0.05) {
     assert.ok(Math.abs(frontReach(swaying, angle) - 240) <= 12.5);
+  }
+});
+
+test('the outline of the white: on the screen up to the edges, out past them, and never folded back', () => {
+  const { frontPoint, frontReach } = lib;
+  // As it is drawn: 420 points round the pressed point. A phone, and a wide screen pressed
+  // near its corner, where the white meets the far edges at a flat angle.
+  for (const [width, height, x, y] of [
+    [390, 844, 195, 700],
+    [390, 844, 60, 760],
+    [1440, 900, 1250, 730],
+  ]) {
+    const whole = Math.hypot(Math.max(x, width - x), Math.max(y, height - y)) + 18;
+    for (let step = 1; step <= 100; step++) {
+      const progress = step / 100;
+      const front = {
+        x,
+        y,
+        width,
+        height,
+        radius: whole * progress,
+        sway: 16 * Math.sin(Math.PI * progress),
+        phase: 4 * progress,
+        meniscus: 46,
+      };
+      const points = [];
+      for (let n = 0; n < 420; n++) {
+        const angle = (n / 420) * 2 * Math.PI;
+        const point = frontPoint(front, angle);
+        const reach = frontReach(front, angle);
+        const plain = Math.hypot(point.x - x, point.y - y);
+        // Never short of where the white is on the screen.
+        assert.ok(plain >= reach - 1e-6);
+        // Past where the white is: only off the screen, to cover its edge.
+        if (plain > reach + 1e-6) {
+          assert.ok(point.x <= 0 || point.x >= width || point.y <= 0 || point.y >= height);
+        }
+        points.push(point);
+      }
+      // No long stretch of the outline turns back on the one before it.
+      for (let n = 0; n < points.length; n++) {
+        const [a, b, c] = [0, 1, 2].map((k) => points[(n + k) % points.length]);
+        const first = [b.x - a.x, b.y - a.y];
+        const second = [c.x - b.x, c.y - b.y];
+        const lengths = Math.hypot(...first) * Math.hypot(...second);
+        if (Math.hypot(...first) < 24 || Math.hypot(...second) < 24) continue;
+        assert.ok((first[0] * second[0] + first[1] * second[1]) / lengths > -0.2);
+      }
+    }
+  }
+  // At full size the whole screen is inside the outline: its corners too.
+  const full = {
+    x: 60,
+    y: 760,
+    width: 390,
+    height: 844,
+    radius: 900,
+    sway: 0,
+    phase: 0,
+    meniscus: 46,
+  };
+  for (let n = 0; n < 420; n++) {
+    const point = frontPoint(full, (n / 420) * 2 * Math.PI);
+    assert.ok(point.x <= 0 || point.x >= 390 || point.y <= 0 || point.y >= 844);
   }
 });
 

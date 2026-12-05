@@ -10,6 +10,12 @@
 
 .bubble--on {
   display: block;
+  /*
+   * While the white spreads, a press on the screen is the white's: what it covers (the help
+   * panel, its backdrop) must not get it. The agent lies above the white and takes its own
+   * presses once it is whole.
+   */
+  pointer-events: auto;
 }
 
 /* The white itself: a canvas on which bubble.ts draws the liquid, frame by frame. */
@@ -23,6 +29,7 @@
 /* The lights at the edges lie above the voice agent, which lies above the white. */
 .bubble--lights {
   z-index: 100002;
+  pointer-events: none;
 }
 
 /* The light of the frame: a canvas on which bubble.ts draws it, frame by frame. */
