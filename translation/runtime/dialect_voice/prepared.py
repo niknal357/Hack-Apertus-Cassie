@@ -32,6 +32,8 @@ import hashlib
 import json
 import os
 import re
+import threading
+import uuid
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -244,9 +246,14 @@ def write_atomic(path: Path, data: bytes) -> None:
     """Write via a temporary file and rename: a crash or a second renderer never leaves half a WAV behind (the
     cache counts a file as rendered once it exists)."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
-    tmp.write_bytes(data)
-    os.replace(tmp, path)
+    # unique per process, thread and call (same directory, so the rename stays atomic): two threads rendering the
+    # same clip never write into one temporary file
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.{threading.get_ident()}.{uuid.uuid4().hex}.tmp")
+    try:
+        tmp.write_bytes(data)
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def render_filler(dialect: str, fid: str, path: Path, tts=None) -> float:

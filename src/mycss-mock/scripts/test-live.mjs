@@ -20,6 +20,14 @@ await build({
       export * from './live/captions';
       export * from './live/word-times';
       export * from './live/service-address';
+      export {
+        appendFrame,
+        configMessage,
+        MAX_UTTERANCE_FRAMES,
+        mergeFrames,
+        pickFiller,
+        reconnectDelayMs,
+      } from './live/protocol';
       export { readFigureSpec } from './orb/figures/index';
     `,
     resolveDir: app,
@@ -42,6 +50,12 @@ const {
   sourcesWord,
   spokenCaption,
   webLink,
+  appendFrame,
+  configMessage,
+  MAX_UTTERANCE_FRAMES,
+  mergeFrames,
+  pickFiller,
+  reconnectDelayMs,
 } = lib;
 
 // The examples of demo-one/docs/protocol.md.
@@ -129,6 +143,128 @@ test('a franchise comparison shows where it tips; without that point, no figure'
     'Gesundheitskosten pro Jahr: Welche Franchise lohnt sich?',
   );
   assert.equal(figureForCard({ ...LINE_CHART, markers: [] }), null);
+});
+
+test('the pictures of an explanation: the pictogram a card names, a row without arrows, a handover alone', () => {
+  const { figuresForCards, figureSequence, staysAfterwards } = lib;
+  const fact = {
+    type: 'key_facts',
+    icon: 'wallet',
+    facts: [{ label: 'Ordinary deductible per year', value: 'CHF 300' }],
+  };
+  assert.deepEqual(figureForCard(fact), {
+    kind: 'amount',
+    text: 'CHF 300',
+    icon: 'wallet',
+    caption: 'Ordinary deductible per year',
+  });
+  // A pictogram the orb does not have is left out, not guessed.
+  assert.equal(figureForCard({ ...fact, icon: 'no-such-picture' }).icon, undefined);
+  const models = {
+    type: 'flow',
+    title: 'First point of contact by model',
+    arrows: false,
+    nodes: [
+      { label: 'Family doctor', value: '', kind: 'other', icon: 'doctor' },
+      { label: 'HMO', value: '', kind: 'other', icon: 'clinic' },
+      { label: 'Telmed', value: '', kind: 'other', icon: 'phone' },
+    ],
+  };
+  const row = figureForCard(models);
+  assert.equal(row.arrows, false);
+  assert.deepEqual(
+    row.items.map((item) => item.icon),
+    ['doctor', 'clinic', 'phone'],
+  );
+  assert.ok(readFigureSpec(row));
+
+  // All pictures of an answer, in their order; text and sources are none.
+  const all = figuresForCards([fact, models, SOURCES]);
+  assert.deepEqual(
+    all.map((figure) => figure.kind),
+    ['amount', 'row'],
+  );
+  // While the answer is said they come one after the other, and the main picture once more
+  // at the end if it is one that stays.
+  assert.deepEqual(
+    figureSequence(all).map((figure) => figure.kind),
+    ['amount', 'row', 'amount'],
+  );
+  assert.deepEqual(
+    figureSequence([all[1], all[0]]).map((figure) => figure.kind),
+    ['row', 'amount'],
+  );
+  assert.deepEqual(figureSequence([all[0]]).length, 1);
+  assert.deepEqual(figureSequence([]), []);
+  // Afterwards a graph or an amount stays; a pictogram or a row of them gives way to the orb.
+  assert.equal(staysAfterwards(all[0]), true);
+  assert.equal(staysAfterwards(all[1]), false);
+  assert.equal(staysAfterwards({ kind: 'icon', name: 'person' }), false);
+  assert.equal(staysAfterwards(figureForCard(COST_SPLIT)), true);
+  // Handed on: only who takes over, whatever the answer had shown before; an emergency first.
+  const withdrawn = [fact, models, SOURCES, { type: 'handover', reason: 'medical' }];
+  assert.deepEqual(
+    figuresForCards(withdrawn).map((figure) => [figure.kind, figure.name ?? figure.text]),
+    [['icon', 'doctor']],
+  );
+  assert.deepEqual(
+    figuresForCards([...withdrawn, { type: 'handover', reason: 'emergency' }]).map(
+      (figure) => figure.text,
+    ),
+    ['144'],
+  );
+});
+
+test('the pictures of an answer: each is on for five seconds of speaking, and the main one stays afterwards', () => {
+  const { figuresForCards, figureSequence, figureAfterwards, tickFigures } = lib;
+  const flow = {
+    type: 'flow',
+    nodes: [
+      { label: 'Franchise', value: '', kind: 'franchise' },
+      { label: 'CSS', value: '', kind: 'insurer' },
+    ],
+  };
+  const shown = figureSequence(figuresForCards([COST_SPLIT, PROGRESS, flow]));
+  assert.deepEqual(
+    shown.map((figure) => figure.kind),
+    ['split', 'meter', 'row', 'split'],
+  );
+  // Speaking time moves it on; the last one stays however long she speaks.
+  let clock = { step: 0, shown: 0, of: '' };
+  const steps = [];
+  for (let at = 0; at < 24000; at += 200) {
+    clock = tickFigures(clock, shown, 200, 5000);
+    if (steps.at(-1) !== clock.step) steps.push(clock.step);
+  }
+  assert.deepEqual(steps, [0, 1, 2, 3]);
+  assert.equal(clock.step, 3);
+  // Just short of five seconds it has not moved; no time passing (she is silent) moves nothing.
+  clock = tickFigures({ step: 0, shown: 0, of: '' }, shown, 4900, 5000);
+  assert.equal(clock.step, 0);
+  assert.equal(tickFigures(clock, shown, 0, 5000).step, 0);
+  assert.equal(tickFigures(clock, shown, 200, 5000).step, 1);
+  // Wherever the showing had got to, afterwards the main picture is on: the bill's split stays.
+  assert.equal(figureAfterwards(shown).kind, 'split');
+  // A row or a pictogram as the main picture: the orb comes back.
+  assert.equal(figureAfterwards(figuresForCards([flow, PROGRESS])), null);
+  assert.equal(figureAfterwards([]), null);
+
+  // Pictures that come later (with their sentences) are shown in their turn, none is left out.
+  const [amount, row, cap] = [
+    { kind: 'amount', text: '10 %' },
+    figuresForCards([flow])[0],
+    { kind: 'amount', text: 'CHF 700' },
+  ];
+  clock = tickFigures({ step: 0, shown: 0, of: '' }, [amount], 12000, 5000);
+  assert.equal(clock.step, 0);
+  clock = tickFigures(clock, figureSequence([amount, row]), 200, 5000);
+  assert.equal(clock.step, 1); // the first one has had its time: the new one now
+  clock = tickFigures(clock, figureSequence([amount, row]), 6000, 5000);
+  assert.equal(clock.step, 2); // the main picture again
+  clock = tickFigures(clock, figureSequence([amount, row, cap]), 200, 5000);
+  assert.deepEqual([clock.step, clock.shown], [2, 200]); // the new third one, from the beginning
+  assert.equal(tickFigures(clock, figureSequence([amount, row, cap]), 4800, 5000).step, 3);
+  assert.deepEqual(tickFigures(clock, [], 200, 5000), { step: 0, shown: 0, of: '' });
 });
 
 test('text and sources are no figure; the first card with one wins', () => {
@@ -329,6 +465,122 @@ test("an address that is none falls back to the page's own site", () => {
     vad: 'https://my.css.example/voicebot/assets/vad/',
     onnx: 'https://my.css.example/voicebot/assets/onnx/',
   });
+});
+
+// A handover (demo-one/backend/bridge.py map_card "handover"): who takes over, as a figure.
+const HANDOVER = (reason) => ({ type: 'handover', title: 'Weiter zu einer Person', reason });
+
+test('an emergency shows 144 large, with a phone', () => {
+  const spec = figureForCard(HANDOVER('emergency'));
+  assert.deepEqual(spec, { kind: 'amount', text: '144', icon: 'phone' });
+  assert.ok(readFigureSpec(spec), 'the orb accepts the 144 figure');
+});
+
+test("a medical handover shows a doctor, any other a person, with the card's title", () => {
+  for (const [reason, icon] of [
+    ['medical', 'doctor'],
+    ['no_source', 'person'],
+    ['account', 'person'],
+    ['', 'person'],
+    [undefined, 'person'],
+  ]) {
+    const spec = figureForCard(HANDOVER(reason));
+    assert.equal(spec.kind, 'icon', String(reason));
+    assert.equal(spec.name, icon, String(reason));
+    assert.equal(spec.caption, 'Weiter zu einer Person');
+    assert.ok(readFigureSpec(spec), `the orb accepts the ${reason} handover`);
+  }
+  assert.equal(figureForCard({ type: 'handover', reason: 'medical' }).caption, undefined);
+});
+
+test('a handover wins over the picture of the answer it replaces; an emergency over the rest', () => {
+  assert.equal(figureForCards([COST_SPLIT, HANDOVER('medical')]).name, 'doctor');
+  assert.equal(figureForCards([HANDOVER('medical'), HANDOVER('emergency')]).text, '144');
+  assert.equal(figureForCards([PROGRESS, SOURCES]).kind, 'meter');
+});
+
+// Reconnecting: 1 s, doubled each try, at most 15 s, spread by 30 % either way.
+test('reconnect waits 1 s, 2 s, 4 s, 8 s, then 15 s at most', () => {
+  const middle = () => 0.5;
+  assert.deepEqual(
+    [0, 1, 2, 3, 4, 5, 20].map((n) => reconnectDelayMs(n, middle)),
+    [1000, 2000, 4000, 8000, 15000, 15000, 15000],
+  );
+  assert.equal(
+    reconnectDelayMs(0, () => 0),
+    700,
+  );
+  assert.equal(
+    reconnectDelayMs(0, () => 1),
+    1300,
+  );
+  assert.equal(
+    reconnectDelayMs(3, () => 0),
+    5600,
+  );
+  assert.equal(
+    reconnectDelayMs(10, () => 0),
+    10500,
+  );
+  for (let n = 0; n < 50; n++) {
+    const ms = reconnectDelayMs(n);
+    assert.ok(ms >= 700 && ms <= 15000, `${n}: ${ms}`);
+  }
+});
+
+test("an utterance stops growing at the server's 60 s of audio", () => {
+  assert.ok(MAX_UTTERANCE_FRAMES * 512 <= 60 * 16000, 'the cap fits into 60 s at 16 kHz');
+  assert.ok(MAX_UTTERANCE_FRAMES * 512 > 59 * 16000, 'and is close to it');
+  const frames = [];
+  const frame = new Float32Array(512);
+  let added = 0;
+  for (let i = 0; i < MAX_UTTERANCE_FRAMES + 50; i++) added += appendFrame(frames, frame) ? 1 : 0;
+  assert.equal(frames.length, MAX_UTTERANCE_FRAMES);
+  assert.equal(added, MAX_UTTERANCE_FRAMES);
+  assert.equal(appendFrame([1, 2, 3], frame, 3), false);
+});
+
+test('two utterances merged keep the first 60 s, not the last', () => {
+  const merged = mergeFrames(['a1', 'a2', 'a3'], ['b1', 'b2'], 4);
+  assert.deepEqual(merged, { frames: ['a1', 'a2', 'a3', 'b1'], full: true });
+  assert.deepEqual(mergeFrames(['a1'], ['b1'], 4), { frames: ['a1', 'b1'], full: false });
+  assert.deepEqual(mergeFrames(['a1', 'a2'], ['b1', 'b2'], 4), {
+    frames: ['a1', 'a2', 'b1', 'b2'],
+    full: false,
+  });
+  const long = Array.from({ length: MAX_UTTERANCE_FRAMES }, (_, i) => i);
+  const all = mergeFrames(long, ['later']);
+  assert.equal(all.frames.length, MAX_UTTERANCE_FRAMES);
+  assert.equal(all.frames[0], 0, 'the beginning of the question stays');
+  assert.ok(all.full);
+});
+
+test('config sends the model only when chosen here', () => {
+  assert.deepEqual(configMessage({}), { type: 'config' });
+  assert.deepEqual(configMessage({ engine: 'harness', dialect: 'zh' }), {
+    type: 'config',
+    engine: 'harness',
+    dialect: 'zh',
+  });
+  assert.deepEqual(configMessage({ mode: 'apertus', profile: 'lea' }), {
+    type: 'config',
+    mode: 'apertus',
+    profile_token: 'lea',
+  });
+});
+
+test('a filler kind with one clip ("Mhm") gives that clip every time', () => {
+  const mhm = { id: 'ack_mhm' };
+  let recent = [];
+  for (let i = 0; i < 5; i++) {
+    const clip = pickFiller([mhm], recent);
+    assert.equal(clip, mhm);
+    recent = [...recent.filter((id) => id !== clip.id), clip.id].slice(-3);
+  }
+  assert.equal(pickFiller([], []), null);
+  const two = [{ id: 'a' }, { id: 'b' }];
+  assert.equal(pickFiller(two, ['a']).id, 'b');
+  assert.equal(pickFiller(two, ['b', 'a']).id, 'b', 'all used: the one used longest ago');
 });
 
 // A clip at 16 kHz: silence, then a tone for each [from, to] in seconds.

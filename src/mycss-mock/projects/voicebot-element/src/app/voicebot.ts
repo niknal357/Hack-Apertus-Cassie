@@ -52,7 +52,16 @@ import {
 } from './speech/spoken-line';
 import { LIVE_CAPTION_WORDS, spokenCaption } from './live/captions';
 import { wordAt } from './live/word-times';
-import { type ShownSource, figureForCards, sourcesOf, sourcesWord } from './live/cards';
+import {
+  type FigureClock,
+  type ShownSource,
+  figureAfterwards,
+  figureSequence,
+  figuresForCards,
+  sourcesOf,
+  sourcesWord,
+  tickFigures,
+} from './live/cards';
 import { VoiceSessionService } from './live/voice-session.service';
 import { serviceAddress } from './live/service-address';
 import { WELCOME } from './speech/welcome';
@@ -75,6 +84,16 @@ interface Texts {
   noMic: string;
   /** Live: something went wrong with an answer. */
   failed: string;
+  /** Live: the speech was not understood (server code "stt_failed", unless the server sends its own text). */
+  notHeard: string;
+  /** Live: the service takes no more calls just now (code "busy"). */
+  busy: string;
+  /** Live: the answering engine could not start (code "engine_unavailable"). */
+  unavailable: string;
+  /** Live: the link broke during a turn; the service starts a new conversation. */
+  restarted: string;
+  /** Live: the caller spoke longer than 60 s; only the beginning is answered. */
+  tooLong: string;
   /** Live: the name of the group of first questions, for screen readers. Not shown. */
   invite: string;
   /** Live: first questions to press instead of saying one. Each can be answered as it stands. */
@@ -88,7 +107,13 @@ const LIVE_PROBE_MS = 1200;
  * The assistant greets this long after the orb began to form: most of it is there, and
  * its last blobs fall into place during her first words.
  */
-const GREETS_AT_MS = 1150;
+const GREETS_AT_MS = 850;
+/** Live: how long each picture of an answer is shown before the next one. */
+const LIVE_FIGURE_MS = 5000;
+/** Live: how often the time a picture has been on is counted. */
+const LIVE_TICK_MS = 200;
+/** Live: this long after her last word the answer counts as said. */
+const LIVE_SETTLE_MS = 1200;
 /** Seconds the orb has to get to its upper place before the first word (see orb.ts). */
 const RISE_SECONDS = ORB_MOVE_SECONDS;
 /** A greeting that has not come by then is not waited for: the orb goes to its resting place. */
@@ -154,6 +179,11 @@ const TEXTS: Record<Locale, Texts> = {
     offline: 'Reconnecting…',
     noMic: 'No microphone. Tap to try again',
     failed: 'That did not work. Please ask again',
+    notHeard: 'I did not understand you, please say it again',
+    busy: 'All lines are busy. Please try again shortly',
+    unavailable: 'The assistant is not available just now',
+    restarted: 'Connection lost. A new conversation has started',
+    tooLong: 'That was long. I answer the first minute; please ask shorter questions',
     invite: 'Just ask, in your own words',
     starters: [
       'What is the deductible?',
@@ -169,6 +199,11 @@ const TEXTS: Record<Locale, Texts> = {
     offline: 'Verbindung wird wiederhergestellt…',
     noMic: 'Kein Mikrofon. Zum Wiederholen tippen',
     failed: 'Das hat nicht geklappt. Bitte nochmals fragen',
+    notHeard: 'Ich habe Sie nicht verstanden, bitte wiederholen Sie.',
+    busy: 'Gerade sind alle Leitungen besetzt. Bitte gleich nochmals versuchen',
+    unavailable: 'Die Assistentin ist gerade nicht verfügbar',
+    restarted: 'Verbindung unterbrochen. Ein neues Gespräch hat begonnen',
+    tooLong: 'Das war lang. Ich beantworte die erste Minute, bitte fragen Sie kürzer',
     invite: 'Fragen Sie einfach, so wie Sie reden',
     starters: [
       'Was ist die Franchise?',
@@ -184,6 +219,11 @@ const TEXTS: Record<Locale, Texts> = {
     offline: 'Reconnexion…',
     noMic: 'Pas de micro. Touchez pour réessayer',
     failed: 'Cela n’a pas marché. Veuillez redemander',
+    notHeard: 'Je ne vous ai pas compris, veuillez répéter',
+    busy: 'Toutes les lignes sont occupées. Veuillez réessayer bientôt',
+    unavailable: 'L’assistante n’est pas disponible pour le moment',
+    restarted: 'Connexion perdue. Une nouvelle conversation a commencé',
+    tooLong: 'C’était long. Je réponds à la première minute, posez des questions plus courtes',
     invite: 'Posez votre question, tout simplement',
     starters: [
       'C’est quoi, la franchise\u202f?',
@@ -199,6 +239,11 @@ const TEXTS: Record<Locale, Texts> = {
     offline: 'Riconnessione…',
     noMic: 'Nessun microfono. Tocca per riprovare',
     failed: 'Non ha funzionato. Chiedi di nuovo',
+    notHeard: 'Non l’ho capita, per favore ripeta',
+    busy: 'Tutte le linee sono occupate. Riprovi tra poco',
+    unavailable: 'L’assistente non è disponibile al momento',
+    restarted: 'Connessione persa. È iniziata una nuova conversazione',
+    tooLong: 'Era lungo. Rispondo al primo minuto, faccia domande più brevi',
     invite: 'Chieda pure, con parole sue',
     starters: [
       'Che cos’è la franchigia?',
@@ -467,12 +512,34 @@ export class Voicebot implements OnInit {
       this.session.introPhase() === 'docked' &&
       this.session.orbState() === 'idle' &&
       !this.session.lastError() &&
+      !this.session.notice() &&
       this.liveFigure() === null &&
       this.liveCaptions().length === 0,
   );
+  /**
+   * Live: the pictures of the answer, in the order they are shown while it is said. (The
+   * service sends an answer's cards more than once: the same pictures are the same list.)
+   */
+  private readonly liveFigures = computed<OrbFigureSpec[]>(
+    () => figureSequence(figuresForCards(this.session.visibleCards())),
+    { equal: (a, b) => JSON.stringify(a) === JSON.stringify(b) },
+  );
+  /** Live: which of the answer's pictures is on. */
+  private readonly liveStep = signal(0);
+  /** Live: how long the picture that is on has been on, in speaking time (see `tickFigures`). */
+  private liveClock: FigureClock = { step: 0, shown: 0, of: '' };
+  /** Live: the first of the pictures being shown; another first one is another answer. */
+  private liveFirst = '';
+  /** Live: Cassie has begun to say the answer these pictures belong to. */
+  private readonly liveSpoken = signal(false);
+  /** Live: the answer has been said. A picture that only went with the words is gone. */
+  private readonly liveSettled = signal(false);
   /** Live: the figure for the pictures of the answer, `null` for the orb. */
   private readonly liveFigure = computed<OrbFigure | null>(() => {
-    const spec = figureForCards(this.session.visibleCards());
+    const figures = this.liveFigures();
+    const spec = this.liveSettled()
+      ? figureAfterwards(figures)
+      : figures[Math.min(this.liveStep(), figures.length - 1)];
     return spec ? figureFromCue(spec) : null;
   });
   /** Live: which word of the service's greeting is being said; -1 before its first. */
@@ -502,7 +569,7 @@ export class Voicebot implements OnInit {
   });
   /**
    * Live: a word from the screen that is not Cassie's speech: no connection, no microphone,
-   * or something went wrong. It is shown lower than the captions, below the orb in its
+   * the service's short line (not understood, busy, a new conversation), or something went wrong. It is shown lower than the captions, below the orb in its
    * resting place, and the orb stays where it is. Not while Cassie is speaking: her words
    * come first.
    */
@@ -510,6 +577,21 @@ export class Voicebot implements OnInit {
     if (!this.isLive() || this.liveCaptions().length) return '';
     // Nor while the orb moves up for her greeting: it would show for a moment and go again.
     if (this.session.introPhase() === 'centered') return '';
+    // A short line of the service's (not understood, busy, a new conversation); while the link is down
+    // only "busy" and "not available" stay, the rest gives way to "reconnecting".
+    const told = this.session.notice();
+    const lasting = told?.code === 'busy' || told?.code === 'engine_unavailable';
+    if (told && (this.session.connected() || lasting)) {
+      const texts = this.text();
+      const own: Record<string, string> = {
+        stt_failed: texts.notHeard,
+        busy: texts.busy,
+        engine_unavailable: texts.unavailable,
+        restarted: texts.restarted,
+        too_long: texts.tooLong,
+      };
+      return told.text ?? own[told.code] ?? texts.failed;
+    }
     if (this.session.started() && !this.session.connected()) return this.text().offline;
     // The service's own error texts are long and in German: the screen says it short.
     if (this.session.lastError()) {
@@ -568,6 +650,45 @@ export class Voicebot implements OnInit {
           this.liveCaptions().length > 0,
       );
       this.muted.set(this.session.muted());
+    });
+    // Live: an answer's pictures come one after the other while it is said. Another first
+    // picture is another answer and starts from the beginning; pictures that are added to an
+    // answer (they come with its sentences) are shown in their turn.
+    effect(() => {
+      const [first] = this.liveFigures();
+      const key = first ? JSON.stringify(first) : '';
+      if (key === this.liveFirst) return;
+      this.liveFirst = key;
+      this.liveClock = { step: 0, shown: 0, of: '' };
+      this.liveStep.set(0);
+      this.liveSpoken.set(false);
+      this.liveSettled.set(false);
+    });
+    effect((onCleanup) => {
+      if (!this.isLive() || !this.liveFigures().length) return;
+      const state = this.session.orbState();
+      if (state === 'speaking') {
+        this.liveSpoken.set(true);
+        this.liveSettled.set(false);
+      } else if (state !== 'thinking' && untracked(this.liveSpoken)) {
+        // Thinking after she spoke: the next sentence is on its way, the answer is not over.
+        // Else it is, once she has been silent for longer than a breath.
+        const timer = setTimeout(() => this.liveSettled.set(true), LIVE_SETTLE_MS);
+        onCleanup(() => clearTimeout(timer));
+      }
+    });
+    effect((onCleanup) => {
+      const figures = this.liveFigures();
+      if (!this.isLive() || figures.length < 2 || this.session.orbState() !== 'speaking') return;
+      // Only her speaking time counts: a breath, or an answer cut off, moves nothing on.
+      let before = performance.now();
+      const timer = setInterval(() => {
+        const now = performance.now();
+        this.liveClock = tickFigures(this.liveClock, figures, now - before, LIVE_FIGURE_MS);
+        before = now;
+        this.liveStep.set(this.liveClock.step);
+      }, LIVE_TICK_MS);
+      onCleanup(() => clearInterval(timer));
     });
     // Live: the greeting waits for the orb to be in its upper place. Formed up there, the orb
     // has no way to go; from the middle it moves up first. The service reads this the moment

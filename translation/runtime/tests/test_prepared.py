@@ -197,11 +197,19 @@ def test_wav_of_an_older_text_is_not_used(tmp_path):
 def test_filler_kinds_non_empty_every_dialect():
     assert set(fillers.FILLER_KINDS) == {"ack", "think", "calc", "handover"}
     for kind, ids in fillers.FILLER_KINDS.items():
-        assert 3 <= len(ids) <= 4, kind
+        assert 3 <= len(ids) <= 4 or kind == "ack", kind
         for fid in ids:
             assert fillers.kind_of(fid) == kind
             for d in DIALECTS:
                 assert fillers.FILLERS[fid][d].strip(), (fid, d)
+
+
+def test_ack_is_only_neutral_mhm():
+    """The ack plays before any check has read the question: nothing that sounds like agreeing ("Okay.", "Jo.")."""
+    assert fillers.FILLER_KINDS["ack"] == ("ack_mhm",)
+    assert all(fillers.FILLERS["ack_mhm"][d] == "Mhm." for d in DIALECTS)
+    assert not any(t in ("Okay.", "Jo.", "Ja.") for fid in fillers.FILLER_KINDS["ack"]
+                   for t in fillers.FILLERS[fid].values())
 
 
 def test_filler_legacy_api_kept():
@@ -269,3 +277,51 @@ def test_ack_too_long_is_resped_with_the_given_tts_and_written_whole(tmp_path):
     prepared_mod.render_filler("bs", "ack_mhm", p, tts=tts)
     assert tts.calls == 5 and p.exists()  # 1 + 4 tries, all with the given TTS
     assert not [f for f in p.parent.iterdir() if f.name.endswith(".tmp")]  # no temporary file left
+
+
+# ---- write_atomic ----------------------------------------------------------------------------
+def test_write_atomic_temp_names_unique_per_call_and_thread(tmp_path, monkeypatch):
+    import os
+    import threading
+
+    from dialect_voice import prepared
+
+    seen, real = [], os.replace
+
+    def spy(src, dst):
+        seen.append(Path(src))
+        return real(src, dst)
+
+    monkeypatch.setattr(prepared.os, "replace", spy)
+    target = tmp_path / "be" / "x.wav"
+    prepared.write_atomic(target, b"a")
+    prepared.write_atomic(target, b"b")
+    th = threading.Thread(target=prepared.write_atomic, args=(target, b"c"))
+    th.start()
+    th.join()
+    assert len(set(seen)) == 3 and all(p.parent == target.parent for p in seen)
+    assert target.read_bytes() == b"c" and [p.name for p in target.parent.iterdir()] == ["x.wav"]
+
+
+def test_write_atomic_concurrent_writers(tmp_path):
+    import threading
+
+    from dialect_voice.prepared import write_atomic
+
+    target, errors = tmp_path / "f.wav", []
+    blobs = [bytes([i]) * 4096 for i in range(8)]
+
+    def worker(b):
+        try:
+            for _ in range(25):
+                write_atomic(target, b)
+        except Exception as e:  # noqa: BLE001
+            errors.append(e)
+
+    ths = [threading.Thread(target=worker, args=(b,)) for b in blobs]
+    for th in ths:
+        th.start()
+    for th in ths:
+        th.join()
+    assert not errors and target.read_bytes() in blobs
+    assert [p.name for p in tmp_path.iterdir()] == ["f.wav"]

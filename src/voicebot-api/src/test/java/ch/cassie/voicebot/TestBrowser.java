@@ -14,6 +14,7 @@ final class TestBrowser implements WebSocket.Listener {
 
     final BlockingQueue<String> messages = new LinkedBlockingQueue<>();
     final CompletableFuture<Integer> closed = new CompletableFuture<>();
+    volatile String closeReason;
     private final StringBuilder piece = new StringBuilder();
     private WebSocket socket;
 
@@ -56,6 +57,7 @@ final class TestBrowser implements WebSocket.Listener {
 
     @Override
     public CompletionStage<?> onClose(WebSocket webSocket, int statusCode, String reason) {
+        closeReason = reason;
         closed.complete(statusCode);
         return null;
     }

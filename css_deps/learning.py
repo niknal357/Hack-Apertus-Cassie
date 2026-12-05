@@ -28,11 +28,18 @@ from __future__ import annotations
 import json
 import os
 import re
+import tempfile
 import threading
+from contextlib import contextmanager
 from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+
+try:
+    import fcntl  # Linux (Azure) and macOS; without it only the lock within one process holds
+except ImportError:  # pragma: no cover
+    fcntl = None
 
 DETAIL_LEVELS = ("simple", "normal", "fast")
 SETTINGS = ("detail_level", "dialect")
@@ -76,31 +83,54 @@ class JsonLearningStore:
 
     def _write(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = self.path.with_name(self.path.name + ".tmp")
-        tmp.write_text(json.dumps(self._data, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
-        os.replace(tmp, self.path)  # a reader never sees half a file
+        # a file name of its own: two writers never share (and move away) one temporary file
+        fd, tmp = tempfile.mkstemp(prefix=self.path.name + ".", suffix=".tmp", dir=self.path.parent)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                f.write(json.dumps(self._data, ensure_ascii=False, indent=1, sort_keys=True))
+            os.replace(tmp, self.path)  # a reader never sees half a file
+        except BaseException:
+            Path(tmp).unlink(missing_ok=True)
+            raise
+
+    @contextmanager
+    def _changing(self):
+        """One change at a time: the thread lock within this process, a lock file across the processes that share
+        the file (several pipeline instances), so no change overwrites another's."""
+        with self._lock:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with open(self.path.with_name(self.path.name + ".lock"), "a") as lock:
+                if fcntl is not None:
+                    fcntl.flock(lock, fcntl.LOCK_EX)
+                try:
+                    self._data = self._read()
+                    yield
+                finally:
+                    if fcntl is not None:
+                        fcntl.flock(lock, fcntl.LOCK_UN)
 
     def get(self, user_id: str) -> dict[str, Any]:
-        """The customer's `learning_profile` (a copy), or {} when nothing is kept."""
-        with self._lock:
-            self._data = self._read()
-            return json.loads(json.dumps(self._data.get(user_id, {})))
+        """The customer's `learning_profile` (a copy), or {} when nothing is kept. No lock: the file is only ever
+        replaced whole, so a read sees the old or the new one."""
+        return json.loads(json.dumps(self._read().get(user_id, {})))
 
     def remember(self, user_id: str, setting: str, value: str, source: str = "said") -> dict[str, Any]:
-        """Keep one setting. An unknown setting or value changes nothing. Returns the `learning_profile`."""
+        """Keep one setting. An unknown setting or value changes nothing. Returns the `learning_profile`. A file
+        that cannot be written is reported and the call goes on: a lost setting never breaks a turn."""
         if user_id and valid(setting, value):
-            with self._lock:
-                self._data = self._read()
-                entry = self._data.setdefault(user_id, {})
-                entry[setting] = value
-                entry.setdefault("from", {})[setting] = source
-                entry["updated_at"] = self._now().isoformat(timespec="seconds")
-                self._write()
+            try:
+                with self._changing():
+                    entry = self._data.setdefault(user_id, {})
+                    entry[setting] = value
+                    entry.setdefault("from", {})[setting] = source
+                    entry["updated_at"] = self._now().isoformat(timespec="seconds")
+                    self._write()
+            except OSError as e:
+                print(f"learning: could not keep {setting} ({type(e).__name__})", flush=True)
         return self.get(user_id)
 
     def forget(self, user_id: str) -> None:
-        with self._lock:
-            self._data = self._read()
+        with self._changing():
             if self._data.pop(user_id, None) is not None:
                 self._write()
 
@@ -110,8 +140,8 @@ class JsonLearningStore:
             return json.loads(json.dumps(self._data))
 
     def forget_all(self) -> None:
-        with self._lock:
-            if self._read():
+        with self._changing():
+            if self._data:
                 self._data = {}
                 self._write()
 

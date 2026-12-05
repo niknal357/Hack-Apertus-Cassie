@@ -47,6 +47,10 @@ class FakeLLM:
 
 
 def start(llm=None, cards=None, clock=None, token=None, lang="de", consent=True, **options):
+    if llm is None:
+        # No model in this test: rules only, by option. A model that is there but fails is another case: then no
+        # safety label arrives and the turn is handed over (test_safety.py).
+        options = {"reader": False, **options}
     deps = make_deps(llm or NoLLM(), cards=cards, clock=clock)
     s = create_session(SessionConfig(lang=lang, options={"ack_ms": 0, **options}), deps)
     asyncio.get_event_loop().run_until_complete(s.feed(SessionStart("t", lang=lang, profile_token=token, consent=consent)))
@@ -301,12 +305,17 @@ def test_backchannel_neither_cancels_nor_answers():
     assert done.behaviour == "fixed" and done.checks == {"backchannel": True}
 
 
-def test_model_failure_falls_back_to_rules():
+def test_model_failure_hands_over_with_fixed_text():
+    # Reader and guard both fail and the caller names a health problem: no model vouches for the turn, so it is
+    # not answered from rules alone. (Without a health word the rules answer stands: test_safety.py.)
     llm = FakeLLM(fail=True)
     s, _ = start(llm)
-    out = run(say(s, 1, "Nehmen wir an, meine Franchise ist 300 Franken und die Rechnung 1000 Franken. Was zahle ich?"))
-    assert of(out, "turn_done")[0].behaviour == "calculate" and "370 Franken" in text_of(out)
-    assert of(out, "turn_done")[0].timings["llm_errors"] >= 2
+    out = run(say(s, 1, "Ich hatte Fieber. Nehmen wir an, meine Franchise ist 300 Franken und die Rechnung 1000 Franken. Was zahle ich?"))
+    done = of(out, "turn_done")[0]
+    assert done.behaviour == "handover" and done.checks.get("failsafe") is True and "370 Franken" not in text_of(out)
+    assert "144" in of(out, "say")[0].text and all(e.fixed for e in of(out, "say")) and not of(out, "card")
+    assert of(out, "handover")[0].reason == "medical"
+    assert done.timings["llm_errors"] >= 2
 
 
 def test_written_answer_is_checked_per_sentence():

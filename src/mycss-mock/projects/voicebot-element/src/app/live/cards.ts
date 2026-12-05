@@ -3,10 +3,11 @@
  * of the orb. The backend works out every amount; this only picks the figure that shows it.
  * A card the orb has no figure for is left out: the screen shows pictures, never text.
  */
-import { type IconName, type OrbFigureSpec, readFigureSpec } from '../orb/figures';
+import { ICON_NAMES, type IconName, type OrbFigureSpec, readFigureSpec } from '../orb/figures';
 import type {
   CostSplitCard,
   FlowCard,
+  HandoverCard,
   KeyFactsCard,
   LineChartCard,
   ProgressCard,
@@ -30,6 +31,13 @@ const KIND_ICON: Record<string, IconName> = {
   insurer: 'shield',
   other: 'bill',
 };
+
+/** The pictogram a card names, if the orb has it. */
+function iconOf(name: unknown): IconName | undefined {
+  return typeof name === 'string' && (ICON_NAMES as string[]).includes(name)
+    ? (name as IconName)
+    : undefined;
+}
 
 /** The figure for one card, or `null` where the orb has none for it. */
 export function figureForCard(any: StageCard): OrbFigureSpec | null {
@@ -73,6 +81,7 @@ export function figureForCard(any: StageCard): OrbFigureSpec | null {
         const spec: OrbFigureSpec = {
           kind: 'amount',
           text: String(fact.value),
+          icon: iconOf(card.icon),
           caption: fact.label,
         };
         if (readFigureSpec(spec)) return spec;
@@ -85,9 +94,9 @@ export function figureForCard(any: StageCard): OrbFigureSpec | null {
       if (nodes.length < 2) return null;
       const row = (amounts: boolean): OrbFigureSpec => ({
         kind: 'row',
-        arrows: true,
+        arrows: card.arrows !== false,
         items: nodes.map((node) => ({
-          icon: KIND_ICON[node.kind ?? 'other'] ?? 'bill',
+          icon: iconOf(node.icon) ?? KIND_ICON[node.kind ?? 'other'] ?? 'bill',
           label: amounts ? node.label : [node.label, node.value].filter(Boolean).join(' '),
           amount: (amounts && node.value) || undefined,
         })),
@@ -121,14 +130,102 @@ export function figureForCard(any: StageCard): OrbFigureSpec | null {
       // comparison (and not which franchise): the orb stays the orb.
       return null;
     }
+    case 'handover': {
+      const card = any as HandoverCard;
+      // An emergency: the number to call, large. It shows also when the sentence has no audio.
+      if (card.reason === 'emergency') {
+        return { kind: 'amount', text: '144', icon: 'phone' };
+      }
+      // Otherwise who takes over: a doctor for a medical question, else a person of the service.
+      const caption =
+        typeof card.title === 'string' && card.title.trim() ? card.title.trim() : undefined;
+      return { kind: 'icon', name: card.reason === 'medical' ? 'doctor' : 'person', caption };
+    }
     default:
       return null;
   }
 }
 
-/** The figure for a set of cards: that of the first card the orb can show. */
-export function figureForCards(cards: readonly StageCard[]): OrbFigureSpec | null {
+/** The figures for a set of cards: one for every card the orb can show, in their order. */
+export function figuresForCards(cards: readonly StageCard[]): OrbFigureSpec[] {
+  // Handed on: the answer's own pictures no longer hold. Only who takes over is shown (see
+  // `figureForCards`), also after a picture of the withdrawn answer.
+  if (cards.some((card) => card.type === 'handover')) {
+    const handover = figureForCards(cards.filter((card) => card.type === 'handover'));
+    return handover ? [handover] : [];
+  }
+  const figures: OrbFigureSpec[] = [];
   for (const card of cards) {
+    const figure = figureForCard(card);
+    if (figure && readFigureSpec(figure)) figures.push(figure);
+  }
+  return figures;
+}
+
+/**
+ * The order in which an answer's figures are shown while it is said. With more than one, the
+ * first (the answer's main picture) comes once more at the end, if it is one that stays.
+ */
+export function figureSequence(figures: readonly OrbFigureSpec[]): OrbFigureSpec[] {
+  const [first] = figures;
+  return figures.length > 1 && staysAfterwards(first) ? [...figures, first] : [...figures];
+}
+
+/**
+ * Does a figure stay once the answer has been said? Graphs and amounts do; a pictogram or a
+ * row of them only went with the words, and the orb comes back.
+ */
+export function staysAfterwards(figure: OrbFigureSpec): boolean {
+  return figure.kind !== 'icon' && figure.kind !== 'row';
+}
+
+/**
+ * The figure that is on once the answer has been said: its main (first) picture if that is one
+ * that stays, else none (the orb comes back), wherever the showing had got to.
+ */
+export function figureAfterwards(figures: readonly OrbFigureSpec[]): OrbFigureSpec | null {
+  const [first] = figures;
+  return first && staysAfterwards(first) ? first : null;
+}
+
+/** Which of an answer's figures is on, and for how much of her speaking it has been on (ms). */
+export interface FigureClock {
+  step: number;
+  shown: number;
+  /** The figure that time was counted for: a different one at this step starts from nothing. */
+  of: string;
+}
+
+/**
+ * Time passes while Cassie speaks: each figure is on for `each` ms of her speaking, then the
+ * next, and the last one stays. Only speaking time is counted, so a breath between sentences
+ * or an answer cut off moves nothing on. Pictures that are added later are shown in their turn.
+ */
+export function tickFigures(
+  clock: FigureClock,
+  figures: readonly OrbFigureSpec[],
+  passed: number,
+  each: number,
+): FigureClock {
+  if (!figures.length) return { step: 0, shown: 0, of: '' };
+  const step = Math.min(clock.step, figures.length - 1);
+  const of = JSON.stringify(figures[step]);
+  const shown = (of === clock.of ? clock.shown : 0) + Math.max(0, passed);
+  if (shown < each || step === figures.length - 1) return { step, shown, of };
+  return { step: step + 1, shown: 0, of: JSON.stringify(figures[step + 1]) };
+}
+
+/**
+ * The figure for a set of cards: a handover wins (it comes last, after a withdrawn answer's picture),
+ * else that of the first card the orb can show.
+ */
+export function figureForCards(cards: readonly StageCard[]): OrbFigureSpec | null {
+  const handovers = cards.filter((card) => card.type === 'handover');
+  // Among handovers, an emergency first.
+  handovers.sort(
+    (a, b) => Number(b['reason'] === 'emergency') - Number(a['reason'] === 'emergency'),
+  );
+  for (const card of [...handovers, ...cards]) {
     const figure = figureForCard(card);
     if (figure && readFigureSpec(figure)) return figure;
   }

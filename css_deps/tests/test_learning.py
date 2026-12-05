@@ -93,3 +93,35 @@ def test_every_demo_customer_has_a_dialect_the_voice_speaks():
     profiles = JsonProfileStore()
     for token in profiles.tokens():
         assert profiles.base(token).preferences.get("dialect") in VOICES, token
+
+
+def _remember_many(path: str, worker: int, n: int) -> None:
+    from css_deps.learning import JsonLearningStore
+    store = JsonLearningStore(path)
+    for i in range(n):
+        store.remember(f"w{worker}-{i}", "detail_level", "simple")
+
+
+def test_several_processes_on_one_file_lose_no_change(tmp_path):
+    """Several pipeline instances share the file: every change is kept, and no write fails on another's temp file."""
+    import multiprocessing
+
+    path = str(tmp_path / "learning.json")
+    ctx = multiprocessing.get_context("spawn")
+    procs = [ctx.Process(target=_remember_many, args=(path, w, 40)) for w in range(4)]
+    for p in procs:
+        p.start()
+    for p in procs:
+        p.join(60)
+        assert p.exitcode == 0
+    from css_deps.learning import JsonLearningStore
+    assert len(JsonLearningStore(path).get_all()) == 160
+    assert not list(tmp_path.glob("*.tmp"))
+
+
+def test_a_file_that_cannot_be_written_does_not_break_the_call(tmp_path):
+    from css_deps.learning import JsonLearningStore
+    blocked = tmp_path / "file"
+    blocked.write_text("x")
+    store = JsonLearningStore(blocked / "learning.json")  # its folder is a file: nothing can be written
+    assert store.remember("lea", "detail_level", "simple") == {}
