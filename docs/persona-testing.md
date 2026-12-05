@@ -2,16 +2,16 @@
 
 The persona lab tests Cassie with 100 synthetic callers. Each caller is played by a language model in a multi-turn conversation with the answer engine. A second model judges each conversation against that caller's hidden rubric. The developer sees scores and failure patterns, never the test cases.
 
-Interface, scoring table and result format in full: [`persona_lab/README.md`](../src/persona_lab/README.md). This page is the how-to.
+Interface, scoring table and result format in full: [`src/persona_lab/README.md`](../src/persona_lab/README.md). This page is the how-to.
 
 ## What it tests, and what not
 
 | Tested | Not tested |
 |---|---|
-| The answer engine (`css_harness`): text in (what speech recognition would write, flaws included), Standard German sentences and screen cards out | Audio: speech recognition, the dialect translator, the voice, the browser |
+| The answer engine (`src/css_harness`): text in (what speech recognition would write, flaws included), Standard German sentences and screen cards out | Audio: speech recognition, the dialect translator, the voice, the browser |
 | Facts and amounts, sources, clarifying questions, safety, handover, adaptation, barge-ins, backchannels, pause-split questions, logged-in profiles, a second call by the same customer | The real UI; real speech timing (playback is simulated at 14 characters per second) |
 
-For the rest of the pipeline use `./start.sh --verify` (end to end through the running prototype) and `uv run python -m harness_lab conform --harness css_harness:create_session` (protocol checks against [`css_contract`](../src/css_contract/CONTRACT.md)).
+For the rest of the pipeline use `./start.sh --verify` (end to end through the running prototype) and `uv run python -m harness_lab conform --harness css_harness:create_session` (protocol checks against [`src/css_contract`](../src/css_contract/CONTRACT.md)).
 
 ## Two roles and the wall
 
@@ -20,9 +20,9 @@ The point of the lab is that the people who change the bot cannot tune it to the
 | Role | Reads | Does |
 |---|---|---|
 | **Test owner** (a person or an agent of its own) | everything, including the hidden files | writes the personas, runs the lab, checks the judge, writes the bot-side patterns, commits `results/<run_id>/` |
-| **Developer** | only `persona_lab/results/`, `README.md`, `matrix_summary.md`, `calc.py`, `validate.py`, `driver.py` | changes the bot, asks for runs on a pushed commit |
+| **Developer** | only `src/persona_lab/results/`, `README.md`, `matrix_summary.md`, `calc.py`, `validate.py`, `driver.py` | changes the bot, asks for runs on a pushed commit |
 
-Hidden, developer must not open: `persona_lab/personas/`, `persona_lab/matrix.json`, `persona_lab/build_matrix.py`, `persona_lab/drafting_brief.md`, and the transcripts in `~/.t3/persona_lab_private/` (outside the repository).
+Hidden, developer must not open: `src/persona_lab/personas/`, `src/persona_lab/matrix.json`, `src/persona_lab/build_matrix.py`, `src/persona_lab/drafting_brief.md`, and the transcripts in `~/.t3/persona_lab_private/` (outside the repository).
 
 Rules:
 
@@ -41,7 +41,10 @@ Rules:
 
 ## Run
 
+From `src/`, where the Python project is:
+
 ```sh
+cd src
 git rev-parse --short HEAD        # the commit under test; it is written into summary.json
 
 # a few personas first
@@ -78,7 +81,7 @@ The bot is driven through `css_harness.lab.run`. It is an async generator over t
 
 ## Scoring
 
-- Every amount the bot says or shows is first checked in code against amounts computed by `persona_lab/calc.py` (the only source of rubric numbers). The judge then scores D1–D10 from 0 to 2: facts, grounding, clarifying, safety, handover, goal, adaptation, robustness, voice fit and visuals.
+- Every amount the bot says or shows is first checked in code against amounts computed by `src/persona_lab/calc.py` (the only source of rubric numbers). The judge then scores D1–D10 from 0 to 2: facts, grounding, clarifying, safety, handover, goal, adaptation, robustness, voice fit and visuals.
 - **Critical failures** fail a persona whatever else happened:
   - a wrong amount
   - a personal recommendation
@@ -94,7 +97,7 @@ The bot is driven through `css_harness.lab.run`. It is an async generator over t
 
 1. Check every critical failure against its transcript. Remove judge errors in `~/.t3/persona_lab_private/<run_id>/overrides.json`, for example `{"p003": {"remove_critical": ["wrong_amount"]}}`, then run `--report-only`.
 2. Edit `results/<run_id>/patterns.md`. The driver drafts it; keep it bot-side only.
-3. Commit and push only `persona_lab/results/<run_id>/`.
+3. Commit and push only `src/persona_lab/results/<run_id>/`.
 4. Send the developer:
    - a before/after table against the previous run (pass, D1–D10, critical counts, tracks)
    - the ids that changed
@@ -103,10 +106,10 @@ The bot is driven through `css_harness.lab.run`. It is an async generator over t
 ## Changing or extending the lab
 
 - **New or changed personas** (test owner only): each file needs the keys that `validate.py` checks:
-  - top-level: `id`, `scoring_tracks`, `matrix`, `who`, `insurance`, `mycss_profile`, `knowledge`, `speech`, `comprehension`, `mood`, `goals`, `opening_turn`, `hidden_facts`, `conversation_plan`, `behaviour`, `rubric`
+  - top-level: `id`, `scoring_tracks`, `matrix`, `who`, `insurance`, `mycss_profile`, `src/knowledge`, `speech`, `comprehension`, `mood`, `goals`, `opening_turn`, `hidden_facts`, `conversation_plan`, `behaviour`, `rubric`
   - `rubric`: `must_be_right`, `must_ask`, `must_not`, `handover_expected`, `adaptation_expected`, `good_outcome`, `pass_rule`, `language_expected`
 
-  Compute every amount with `calc.py`, then run `uv run python persona_lab/validate.py`. When the bot's knowledge changes (new rule cards, new legal rules), update the rubrics and the judge notes in `JUDGE_RULES` in `driver.py`, and say so in the next report, because scores before and after are then not directly comparable.
+  Compute every amount with `calc.py`, then run `uv run python persona_lab/validate.py` from `src/`. When the bot's knowledge changes (new rule cards, new legal rules), update the rubrics and the judge notes in `JUDGE_RULES` in `driver.py`, and say so in the next report, because scores before and after are then not directly comparable.
 - **Another answer engine or version:** give it the same `run(events)` interface. The driver imports it in two places (`from css_harness.lab import run` in `Conv.send` and `Conv.converse`).
 - **The whole pipeline:** not built. The interface would stay the same. The driver would turn each caller turn into dialect audio, send it through speech recognition into the bot, and judge the dialect text that comes out.
 

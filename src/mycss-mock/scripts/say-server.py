@@ -39,7 +39,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[2]
+REPO = HERE.parents[1]  # src/
 sys.path.insert(0, str(REPO / "translation" / "runtime"))
 sys.path.insert(0, str(HERE))
 

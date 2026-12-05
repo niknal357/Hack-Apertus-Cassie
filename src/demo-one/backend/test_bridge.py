@@ -1644,7 +1644,7 @@ def test_card_mapping():
         {"id": "kvg-64", "title": "Krankenversicherungsgesetz (KVG) Art. 64, Kostenbeteiligung",
          "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"},
         {"id": "kvv-94", "title": "KVV Art. 94 und BAG-Faktenblatt 2027, Wechsel der Franchise",
-         "url": "hackathon/partners/css/legal-rules.md"},
+         "url": "docs/hackathon/partners/css/legal-rules.md"},
         {"id": "bag", "title": "Bundesamt für Gesundheit (BAG), Krankenversicherung: Franchise und Selbstbehalt"}]})
     assert [i["title"] for i in src[0]["items"]] == ["KVG Art. 64", "KVV Art. 94", "BAG"]
     # Each source carries the page it can be read on; a file in the repo or no address gives no link.

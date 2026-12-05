@@ -1,7 +1,7 @@
 """Builder for knowledge/cards/cards.json (build-time helper, not shipped). Card text is written here by hand (AI-drafted,
 see ../README.md); quotes for CSS pages come from css_quotes.json, search questions and aliases from asks.json.
 
-    python knowledge/cards/build/build_cards.py && python knowledge/cards/validate.py     # from the repo root
+    python knowledge/cards/build/build_cards.py && python knowledge/cards/validate.py     # from src/
 """
 import json
 import sys
@@ -12,8 +12,8 @@ OUT = ROOT / "knowledge" / "cards" / "cards.json"
 HERE = Path(__file__).resolve().parent
 CSSQ = json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else HERE / "css_quotes.json").read_text(encoding="utf-8"))
 
-LR = "../../hackathon/partners/css/legal-rules.md"
-LR_URL = "https://github.com/justmycode37/Hack-Apertus-CSS-Voice-Bot/blob/main/hackathon/partners/css/legal-rules.md"
+LR = "../../../docs/hackathon/partners/css/legal-rules.md"
+LR_URL = "https://github.com/justmycode37/Hack-Apertus-CSS-Voice-Bot/blob/main/docs/hackathon/partners/css/legal-rules.md"
 KVG = ("sources/kvg.txt", "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de", "KVG, Fassung 1.7.2026")
 KVV = ("sources/kvv.txt", "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de", "KVV, Fassung 22.10.2026")
 KLV = ("sources/klv.txt", "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de", "KLV, Fassung 1.8.2026")
@@ -27,7 +27,7 @@ BAGM = ("sources/bag-mm-mutterschaft-2027.txt", "https://www.bag.admin.ch/de/new
 BAGI = ("sources/bag-impfungen.txt", "https://www.bag.admin.ch/de/prophylaktische-impfungen", "BAG, abgerufen 4.12.2026")
 CHCH = ("sources/chch-praemien.txt", "https://www.ch.ch/de/pramien-krankenkasse", "ch.ch, abgerufen 4.12.2026")
 PRIM = ("sources/priminfo.txt", "https://www.priminfo.admin.ch/de/praemien", "priminfo.admin.ch, abgerufen 4.12.2026")
-DD = ("../../hackathon/partners/css/data_description.md", "https://github.com/HackApertus/basel-css/blob/main/data/data_description.md", "CSS-Testset (Challenge), 2026")
+DD = ("../../../data/data_description.md", "https://github.com/HackApertus/basel-css/blob/main/data/data_description.md", "CSS-Testset (Challenge), 2026")
 
 
 def S(src, quote, cites=None):
@@ -584,9 +584,9 @@ card(id="beispiel-anna", kind="example", title="Beispielabrechnung Anna (synthet
      owns=["example_anna"],
      amounts=[A(500, "example_franchise"), A(1200, "example_bill"), dict(chf=700, what="example_rest", derived="1200-500"),
               A(70, "example_copay"), A(570, "example_patient"), A(630, "example_insurer")],
-     sources=[{"file": SB + "#bill-v1-anna.raw", "url": "hackathon/partners/css/synthetic_leistungsabrechnung.pdf",
+     sources=[{"file": SB + "#bill-v1-anna.raw", "url": "data/synthetic_leistungsabrechnung.pdf",
                "label": "Synthetische Beispielabrechnung (Challenge)", "quote": "Ihr Anteil in dieser Abrechnung: CHF 570.00 (Franchise CHF 500.00 + Selbstbehalt CHF 70.00)"},
-              {"file": SB + "#bill-v1-anna.raw", "url": "hackathon/partners/css/synthetic_leistungsabrechnung.pdf",
+              {"file": SB + "#bill-v1-anna.raw", "url": "data/synthetic_leistungsabrechnung.pdf",
                "label": "Synthetische Beispielabrechnung (Challenge)", "quote": "Total 1'200.00 500.00 70.00 630.00"}],
      visual="cost_split", replaces=["bill-v1-anna"])
 
@@ -596,9 +596,9 @@ card(id="beispiel-lea", kind="example", title="Beispielabrechnung Lea (synthetis
           "Franchise sind danach noch 1300 Franken offen; erst dann beginnt der Selbstbehalt von 10 Prozent.",
      owns=["example_lea"],
      amounts=[A(2500, "example_franchise"), A(1200, "example_bill"), A(1300, "example_franchise_open")],
-     sources=[{"file": SB + "#bill-v2-lea.raw", "url": "hackathon/partners/css/synthetic_leistungsabrechnung_v2.pdf",
+     sources=[{"file": SB + "#bill-v2-lea.raw", "url": "data/synthetic_leistungsabrechnung_v2.pdf",
                "label": "Synthetische Beispielabrechnung (Challenge)", "quote": "Ihr Anteil in dieser Abrechnung: CHF 1'200.00 (vollständig Franchise)"},
-              {"file": SB + "#bill-v2-lea.raw", "url": "hackathon/partners/css/synthetic_leistungsabrechnung_v2.pdf",
+              {"file": SB + "#bill-v2-lea.raw", "url": "data/synthetic_leistungsabrechnung_v2.pdf",
                "label": "Synthetische Beispielabrechnung (Challenge)", "quote": "Franchise im Kalenderjahr 2026: CHF 1'200.00 von CHF 2'500.00 ausgeschöpft, CHF 1'300.00 offen"}],
      visual="cost_split", replaces=["bill-v2-lea"])
 

@@ -23,7 +23,7 @@ import numpy as np
 
 # The data and the models are not in the repository. LANG_ID_ROOT: the folder that holds research/
 # (default: the folder the repository lies in).
-ROOT = Path(os.environ.get("LANG_ID_ROOT", Path(__file__).resolve().parents[3]))
+ROOT = Path(os.environ.get("LANG_ID_ROOT", Path(__file__).resolve().parents[4]))
 DATA = ROOT / "research" / "lang-id" / "data"
 AUDIO = DATA / "audio16k"
 HERE = Path(__file__).resolve().parent

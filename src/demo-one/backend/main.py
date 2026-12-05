@@ -2201,7 +2201,7 @@ async def fresh_index(request, call_next):
 # else the older demo-one frontend. FRONTEND=demo-one picks the older one even when both are built.
 # FRONTEND=none serves no page: this service is then the pipeline alone, behind the Java backend
 # (src/voicebot-api), which serves the page and passes /ws on. That is how ./start.sh runs it.
-_MYCSS_SITE = HERE.parents[1] / "src" / "mycss-mock" / "dist" / "site"
+_MYCSS_SITE = HERE.parents[1] / "mycss-mock" / "dist" / "site"
 _DEMO_ONE = (HERE.parent / "frontend" / "dist" / "frontend" / "browser", HERE.parent / "frontend" / "www")
 _FRONTEND = os.environ.get("FRONTEND", "").strip().lower()
 _FRONTENDS = () if _FRONTEND == "none" else _DEMO_ONE if _FRONTEND == "demo-one" else (_MYCSS_SITE, *_DEMO_ONE)

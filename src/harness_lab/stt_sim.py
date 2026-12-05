@@ -6,7 +6,7 @@
 - Words older than `stable_lag_ms` are committed and announced as `stable` (that prefix never changes).
 - `final` comes `endpoint_ms` (default 600 ms) after the last word, with the full recognised text.
 - Recognition errors: a profile of substitutions seen in our real Swiss-German Whisper outputs on the
-  10 CSS clips (hackathon/partners/css/speech-benchmark/stt-results), applied with a probability each,
+  10 CSS clips (experiments/speech-benchmark/stt-results), applied with a probability each,
   plus scenario-specific errors. `replay` uses a real transcript verbatim.
 
 The output is computed up front from a seed, so a scenario replays identically.
@@ -24,7 +24,7 @@ from typing import Any
 from css_contract import Transcript
 
 ROOT = Path(__file__).resolve().parent.parent
-STT_RESULTS = ROOT / "hackathon" / "partners" / "css" / "speech-benchmark" / "stt-results"
+STT_RESULTS = ROOT / "experiments" / "speech-benchmark" / "stt-results"
 
 # (regex on intended text, replacement, probability, note). Seen in the real outputs of the 7 models.
 WHISPER_CH_ERRORS: list[tuple[str, str, float, str]] = [

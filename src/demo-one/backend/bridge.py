@@ -124,7 +124,8 @@ from typing import Any, Awaitable, Callable
 import httpx
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[1]
+REPO = HERE.parents[1]  # src/: the code
+TOP = REPO.parent  # the repository root
 for _p in (REPO, REPO / "translation" / "runtime"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
@@ -213,8 +214,8 @@ def _env_files() -> list[Path]:
         out.append(Path(os.environ["APERTUS_ENV_FILE"]))
     if no_dotenv():
         return out  # only a file named on purpose: no walk through the checkout or the main worktree
-    out += [REPO / ".env", HERE.parent / ".env", HERE / ".env"]
-    git = REPO / ".git"
+    out += [TOP / ".env", REPO / ".env", HERE.parent / ".env", HERE / ".env"]
+    git = TOP / ".git"
     if git.is_file():  # a git worktree: the main checkout holds the .env
         m = re.match(r"gitdir:\s*(.+)", git.read_text(encoding="utf-8").strip())
         if m:

@@ -24,7 +24,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-LEGAL_RULES = ROOT / "hackathon" / "partners" / "css" / "legal-rules.md"
+LEGAL_RULES = ROOT.parent / "docs" / "hackathon" / "partners" / "css" / "legal-rules.md"
 CRAWL = re.compile(r"css-website/(pages|pdfs)/")  # source files of the local css.ch crawl, not in the repository
 
 KINDS = {"rule", "reply", "boundary", "scope", "contact", "example"}
@@ -196,7 +196,7 @@ def main() -> int:
                 amount_keys.setdefault(a["what"], []).append((cid, a["chf"], v))
         # fixed texts
         if c["fixed"] and norm_ws(c["text"]) not in legal:
-            errs.append(f"{cid}: fixed text differs from hackathon/partners/css/legal-rules.md")
+            errs.append(f"{cid}: fixed text differs from docs/hackathon/partners/css/legal-rules.md")
         # next step
         if c["kind"] in ("boundary", "scope", "contact"):
             tos = (c.get("handover") or {}).get("to") or []

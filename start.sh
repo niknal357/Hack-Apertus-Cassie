@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Starts the whole prototype with one command, laid out like the CSS stack: the Java backend (src/voicebot-api)
 # serves the myCSS site with the voice agent (src/mycss-mock, Angular and Ionic) and is the one address the browser
-# talks to; behind it, on this computer only, runs the Python pipeline (demo-one/backend): local speech-to-text,
+# talks to; behind it, on this computer only, runs the Python pipeline (src/demo-one/backend): local speech-to-text,
 # the harness with Apertus (css_harness), the dialect translator and the dialect voice.
 #
 #   ./start.sh            build what is missing, then serve http://127.0.0.1:8787
@@ -9,7 +9,7 @@
 #   ./start.sh --test     run every test suite of the prototype's parts, start nothing
 #   ./start.sh --verify   ask a running prototype three questions and check the answers (see check_prototype.py)
 #
-# Settings come from the environment or from demo-one/.env (keys; see demo-one/README.md). The ones that matter:
+# Settings come from the environment or from src/demo-one/.env (keys; see src/demo-one/README.md). The ones that matter:
 #   PORT=8787  HOST=127.0.0.1   where the prototype is served (the Java backend)
 #   PIPELINE_PORT=18787         where the Python pipeline listens, on 127.0.0.1 only (default: PORT + 10000, or
 #                               PORT - 10000 where that would be past the last port)
@@ -17,29 +17,30 @@
 #                               Outside the CSS stack; for a computer without a JDK (also chosen when none is found)
 #   JAVA_HOME=/path/to/jdk      use this JDK (21 or newer) instead of looking for one
 #   DIALECT=be                  the dialect Cassie speaks: ag be bs gr lu sg vs zh (also ?dialect=zh in the address)
-#   PROFILE=lea                 every caller is this synthetic myCSS customer (css_deps/profiles.json); unset: anonymous
+#   PROFILE=lea                 every caller is this synthetic myCSS customer (src/css_deps/profiles.json); unset: anonymous
 #   ENGINE=legacy               the first demo's own engine instead of the harness
 #   TTS_URL=http://127.0.0.1:8020   the css-tts service that speaks (Qwen3-TTS, NVIDIA GPU). Start it first, see
-#                               css-tts/README.md; while it does not answer, the answers are captions only
+#                               src/css-tts/README.md; while it does not answer, the answers are captions only
 #   TTS=elevenlabs              ElevenLabs speaks (legacy engine only; the harness engine has no voice then)
 #   TRANSLATOR_SERVE=1          also start the team's dialect translator (Apertus 8B + LoRA) on this computer's GPU:
-#                               fetches its weights once (translation/models/README.md), then runs llama.cpp's
+#                               fetches its weights once (src/translation/models/README.md), then runs llama.cpp's
 #                               llama-server on 127.0.0.1:8091 (TRANSLATOR_PORT). Needs llama-server (LLAMA_SERVER=path)
 #   TRANSLATOR_URL=http://host:8091   use a translator server that already runs (here or on a teammate's computer);
 #                               without either, the 70B over the gateway translates
-#   DIALECT_ID=1                also hear the caller's dialect from their voice (dialect_id/): the voice switches to
+#   DIALECT_ID=1                also hear the caller's dialect from their voice (src/dialect_id/): the voice switches to
 #                               the dialect heard most, without asking, and a Standard German speaker gets no translation.
-#                               Its 2.8 MB head is in dialect_id/models/; the phoneme recogniser
+#                               Its 2.8 MB head is in src/dialect_id/models/; the phoneme recogniser
 #                               (1.26 GB) downloads on first start. Needs backend/requirements-dialect-id.txt
 #   DIALECT_ID_URL=http://host:8093   the same, scored by `python -m dialect_id serve` on another computer's GPU
-#                               (dialect_id/README.md, "On another computer"); no torch here
+#                               (src/dialect_id/README.md, "On another computer"); no torch here
 #   PYTHON=/path/to/python      use this Python instead of looking for one
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BACKEND="$ROOT/demo-one/backend"
-SITE="$ROOT/src/mycss-mock"
-API="$ROOT/src/voicebot-api"
+SRC="$SRC/src"  # all the code, as the HackApertus/basel-css template lays it out
+BACKEND="$SRC/demo-one/backend"
+SITE="$SRC/mycss-mock"
+API="$SRC/voicebot-api"
 say() { printf '\n== %s\n' "$*"; }
 
 # ---------------------------------------------------------------- Python with the backend's packages
@@ -55,7 +56,7 @@ find_python() {
 }
 
 make_venv() {
-  say "No Python environment found: creating demo-one/backend/.venv (once, a few minutes)" >&2
+  say "No Python environment found: creating src/demo-one/backend/.venv (once, a few minutes)" >&2
   local vpy reqs=(-r "$BACKEND/requirements.txt" -r "$BACKEND/requirements-harness.txt")
   # Off Apple Silicon the speech model is converted once at first start, which needs these extra packages.
   [ "$(uname -s)" = Darwin ] || reqs+=("faster-whisper[conversion]")
@@ -123,14 +124,14 @@ api_is_stale() {
   [ -n "$(find "$API/src" "$API/pom.xml" -newer "$jar" -print -quit)" ]
 }
 
-# A setting as the pipeline reads it (main.py): the environment, then demo-one/backend/.env, then demo-one/.env.
+# A setting as the pipeline reads it (main.py): the environment, then src/demo-one/backend/.env, then src/demo-one/.env.
 setting() {  # setting <NAME>
   local name="$1" file line
   if [ -n "${!name+set}" ]; then
     printf '%s' "${!name}"
     return
   fi
-  for file in "$BACKEND/.env" "$ROOT/demo-one/.env"; do
+  for file in "$BACKEND/.env" "$SRC/demo-one/.env"; do
     [ -f "$file" ] || continue
     line="$(grep -E "^[[:space:]]*$name[[:space:]]*=" "$file" | head -1 || true)"
     if [ -n "$line" ]; then
@@ -155,10 +156,10 @@ site_dir() {
   local cand frontend mycss="$SITE/dist/site"
   frontend="$(setting FRONTEND | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')"
   if [ "$frontend" = none ]; then
-    echo "$ROOT/demo-one/frontend/no-page"
+    echo "$SRC/demo-one/frontend/no-page"
     return
   fi
-  for cand in "$mycss" "$ROOT/demo-one/frontend/dist/frontend/browser" "$ROOT/demo-one/frontend/www"; do
+  for cand in "$mycss" "$SRC/demo-one/frontend/dist/frontend/browser" "$SRC/demo-one/frontend/www"; do
     if [ "$cand" = "$mycss" ] && [ "$frontend" = demo-one ]; then
       continue
     fi
@@ -168,7 +169,7 @@ site_dir() {
     fi
   done
   if [ "$frontend" = demo-one ]; then
-    echo "$ROOT/demo-one/frontend/dist/frontend/browser"
+    echo "$SRC/demo-one/frontend/dist/frontend/browser"
   else
     echo "$mycss"
   fi
@@ -211,22 +212,22 @@ case "${1:-}" in
       suite "$BACKEND" "$PY" "$t.py"
     done
     say "css-tts: the text it speaks (the voice itself needs an NVIDIA GPU)"
-    for t in test_dialect_text test_english_text test_french_text test_italian_text; do suite "$ROOT/css-tts" "$PY" "$t.py"; done
+    for t in test_dialect_text test_english_text test_french_text test_italian_text; do suite "$SRC/css-tts" "$PY" "$t.py"; done
     if "$PY" -c 'import fastapi; from importlib.metadata import version; version("python-multipart")' >/dev/null 2>&1; then
-      suite "$ROOT/css-tts" "$PY" test_server.py
+      suite "$SRC/css-tts" "$PY" test_server.py
     else
       echo "SKIPPED: css-tts server tests need fastapi and python-multipart in $PY"
       skipped="the css-tts server tests (missing Python dependencies)"
     fi
     say "Medical-advice guard (css_guard), offline"
-    suite "$ROOT" "$PY" -m unittest discover -q -s css_guard/tests -t .
+    suite "$SRC" "$PY" -m unittest discover -q -s css_guard/tests -t .
     say "Dialect from the voice (dialect_id), no model weights needed"
-    suite "$ROOT" "$PY" -m pytest -q dialect_id/tests
-    say "Dialect voice runtime (translation/runtime)"
-    suite "$ROOT/translation/runtime" "$PY" -m pytest -q tests
+    suite "$SRC" "$PY" -m pytest -q dialect_id/tests
+    say "Dialect voice runtime (src/translation/runtime)"
+    suite "$SRC/translation/runtime" "$PY" -m pytest -q tests
     say "Harness, its dependencies and the test lab"
     if command -v uv >/dev/null 2>&1; then
-      suite "$ROOT" uv run --group dev pytest -q
+      suite "$SRC" uv run --group dev pytest -q
     else
       echo "SKIPPED: needs uv (https://docs.astral.sh/uv/)"
       skipped="${skipped:+$skipped, }the harness suites (uv is missing)"
@@ -273,8 +274,8 @@ export PYTHONUNBUFFERED=1
 HOST="${HOST:-127.0.0.1}"
 PORT="${PORT:-8787}"
 
-if [ ! -f "$ROOT/demo-one/.env" ] && [ -z "${LLM_API_KEY:-}" ]; then
-  echo "Note: no demo-one/.env and no LLM_API_KEY. Without a key for Apertus only the prepared answers work." >&2
+if [ ! -f "$SRC/demo-one/.env" ] && [ -z "${LLM_API_KEY:-}" ]; then
+  echo "Note: no src/demo-one/.env and no LLM_API_KEY. Without a key for Apertus only the prepared answers work." >&2
 fi
 
 # An environment from before the harness engine was the default lacks its packages: say how to add them.
@@ -291,11 +292,11 @@ if ! { [ "$(setting ENGINE)" = legacy ] && [ "$(setting TTS)" = elevenlabs ]; } 
 import sys, urllib.request
 urllib.request.urlopen(urllib.request.Request(sys.argv[1].rstrip('/') + '/health', headers={'user-agent': 'start.sh'}), timeout=4)" "$TTS_AT" 2>/dev/null; then
   echo "Note: the voice (css-tts) does not answer at $TTS_AT. Cassie's answers are shown but not spoken until it" >&2
-  echo "  does. Start it (css-tts/README.md) or name the computer it runs on: TTS_URL=http://host:8020 ./start.sh" >&2
+  echo "  does. Start it (src/css-tts/README.md) or name the computer it runs on: TTS_URL=http://host:8020 ./start.sh" >&2
 fi
 
 # The dialect from the voice (optional): a missing package is said here. Its weights are fetched by the pipeline in
-# the background after speech-to-text has loaded (with the settings of demo-one/.env), never before the start.
+# the background after speech-to-text has loaded (with the settings of src/demo-one/.env), never before the start.
 if [ "$(setting DIALECT_ID)" = 1 ] && [ -z "$(setting DIALECT_ID_URL)" ]; then  # a service elsewhere needs no torch here
   if ! "$PY" -c "import torch, transformers" 2>/dev/null; then
     echo "DIALECT_ID=1, but this Python lacks torch and transformers. Add them with:" >&2
@@ -318,7 +319,7 @@ if [ "$(setting TRANSLATOR_SERVE)" = 1 ] && [ -z "$(setting TRANSLATOR_URL)" ]; 
     echo "  TRANSLATOR_URL=http://127.0.0.1:$TRANSLATOR_PORT ./start.sh   (else choose another TRANSLATOR_PORT)" >&2
     exit 1
   fi
-  # the weights tool reads these from the environment: a demo-one/.env entry counts too
+  # the weights tool reads these from the environment: a src/demo-one/.env entry counts too
   for name in LLAMA_SERVER HF_TOKEN CSS_MODELS_DIR CSS_MODELS_MIRROR CSS_MODELS_SOURCES; do
     value="$(setting "$name")"
     if [ -n "$value" ]; then export "$name=$value"; fi
@@ -326,15 +327,15 @@ if [ "$(setting TRANSLATOR_SERVE)" = 1 ] && [ -z "$(setting TRANSLATOR_URL)" ]; 
   # the manifest entry the pipeline will use (its prompt format) is the one fetched and served; empty: the default
   TRANSLATOR_MODEL="$(setting TRANSLATOR_MODEL)"
   export TRANSLATOR_MODEL
-  say "Dialect translator: weights (translation/models/manifest.json), then llama-server on 127.0.0.1:$TRANSLATOR_PORT"
-  (cd "$ROOT/translation/runtime" && "$PY" -m dialect_voice.models fetch ${TRANSLATOR_MODEL:+"$TRANSLATOR_MODEL"} >/dev/null) || {
+  say "Dialect translator: weights (src/translation/models/manifest.json), then llama-server on 127.0.0.1:$TRANSLATOR_PORT"
+  (cd "$SRC/translation/runtime" && "$PY" -m dialect_voice.models fetch ${TRANSLATOR_MODEL:+"$TRANSLATOR_MODEL"} >/dev/null) || {
     echo "The translator's weights are not here (see above). Without TRANSLATOR_SERVE=1 the gateway translates." >&2
     exit 1
   }
   TRANSLATOR_CMD=()
   while IFS= read -r arg; do
     TRANSLATOR_CMD+=("$arg")
-  done < <(cd "$ROOT/translation/runtime" && TRANSLATOR_HOST=127.0.0.1 TRANSLATOR_PORT="$TRANSLATOR_PORT" \
+  done < <(cd "$SRC/translation/runtime" && TRANSLATOR_HOST=127.0.0.1 TRANSLATOR_PORT="$TRANSLATOR_PORT" \
            "$PY" -m dialect_voice.models serve ${TRANSLATOR_MODEL:+"$TRANSLATOR_MODEL"} --no-fetch --argv | tr -d '\r')
   [ "${#TRANSLATOR_CMD[@]}" -gt 0 ] || { echo "No llama-server command (see above)." >&2; exit 1; }
   # Windows (Git Bash): Python names the program C:\...\llama-server.exe; bash runs it by its /c/... name

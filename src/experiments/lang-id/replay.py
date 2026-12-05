@@ -31,7 +31,7 @@ sys.path.insert(0, str(HERE.parents[1] / "demo-one" / "backend"))
 import lang_id  # noqa: E402
 
 SR = 16000
-DATA = Path(os.environ.get("LANG_ID_DATA", HERE.parents[2] / "research" / "lang-id" / "data"))
+DATA = Path(os.environ.get("LANG_ID_DATA", HERE.parents[3] / "research" / "lang-id" / "data"))
 CUTS = (1.5, 4.0, 10.5)  # snapshots, as if the caller paused there
 
 

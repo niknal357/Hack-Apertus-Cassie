@@ -174,8 +174,8 @@ def answer(llm: S.Apertus, sel: dict, deep: str = "apertus-v1-5-70b", profile_li
 
 
 def official_questions() -> list:
-    """The ten official test questions (German text) from hackathon/partners/css/data_description.md."""
-    path = HERE.parents[1] / "hackathon" / "partners" / "css" / "data_description.md"
+    """The ten official test questions (German text) from data/data_description.md."""
+    path = HERE.parents[2] / "data" / "data_description.md"
     out, title = [], ""
     for line in open(path, encoding="utf-8"):
         m = re.match(r"## (\d+)\. (.*)", line)
