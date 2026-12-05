@@ -1710,6 +1710,7 @@ class Connection:
         self.header_profile = headers.get("x-voicebot-profile-token")
         self.profile_token = DEFAULT_PROFILE if self.header_profile is None else self.header_profile or None
         self.consent = False  # `config.consent`: the customer's yes to keeping their learning profile
+        self.reports_playback = False  # `config.playback`: the browser reports when each `say` plays (see tell_playback)
         try:
             self.call_id = str(UUID(headers["x-voicebot-call-id"]))
         except (KeyError, ValueError):
@@ -1746,6 +1747,13 @@ class Connection:
         return dict(type="ready", modes=MODELS, stt=stt_name(), tts=tts_name, mode=self.mode,
                     engine=self.engine_name, engines=list(ENGINES), dialect=self.dialect)
 
+    def tell_playback(self) -> None:
+        """A browser that reports playback itself (`config.playback: true`) may keep a sentence back while the caller
+        goes on after a commit: the engine must not guess from the send time that it was heard. Browsers that do not
+        say so keep the engine's estimate."""
+        if self.reports_playback and self.engine is not None and hasattr(self.engine, "browser_reports_playback"):
+            self.engine.browser_reports_playback()
+
     async def use_engine(self, name: str, dialect: str) -> None:
         """Create the engine on first use, or swap it when the engine or the dialect changes."""
         if self.engine and name == self.engine_name and dialect == self.dialect:
@@ -1770,6 +1778,7 @@ class Connection:
             await old.close()
         try:
             self.engine = make_engine(name, self.send, self.mode, dialect, self.profile_token, self.consent)
+            self.tell_playback()
             self.engine_name, self.dialect = name, dialect
             await self.send(**self.ready())
             await self.engine.start()
@@ -2026,6 +2035,9 @@ class Connection:
     async def handle(self, msg: dict) -> None:
         kind = msg.get("type")
         if kind == "config":
+            if msg.get("playback") is True:  # for the whole connection, also for an engine made later
+                self.reports_playback = True
+                self.tell_playback()  # the engine made when the socket opened
             if self.allow_controls and msg.get("mode") in MODELS and (msg["mode"] != "claude" or claude):
                 self.mode = msg["mode"]
                 if isinstance(self.engine, Session):

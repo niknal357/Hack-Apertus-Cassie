@@ -2273,6 +2273,12 @@ class HarnessEngine:
         self._playhead = time.monotonic()
         await self.personal_cut(t, msg)
 
+    def browser_reports_playback(self) -> None:
+        """The browser said at session setup (`config.playback`) that it reports playback itself: no estimate from
+        the send time, from the first sentence on. A sentence may wait in the browser while the caller goes on
+        after a commit; an estimate would call it heard, and the empty `interrupt` that follows could not undo it."""
+        self._real_playback = True
+
     async def on_playback(self, msg: dict) -> None:
         """Optional (worker B): real per-sentence playback events {turn, seq, kind, heard}. Once called, the
         engine stops estimating playback from WAV lengths."""

@@ -418,6 +418,24 @@ def test_playback_estimate_reports_finished_sentences():
     run(main())
 
 
+def test_no_playback_estimate_for_a_browser_that_reports_playback():
+    """`config.playback`: the browser may hold the first sentence while the caller goes on after a commit. Nothing
+    counts as heard before the browser says so, so the empty interrupt that follows finds nothing heard."""
+    async def main():
+        eng, h, b, _ = make(answer_script(says=(DE0, DE1)), tts=FakeTTS(seconds_per_word=0.01))
+        eng.browser_reports_playback()
+        await eng.start()
+        await eng.on_text(1, "Was zahle ich?")
+        await b.wait_for("done", turn=1)
+        await asyncio.sleep(0.8)  # the estimate would have reported both sentences as finished (~0.6 s)
+        assert [e for e in h.fed if isinstance(e, Playback)] == [], h.fed
+        # the browser's own report still counts
+        await eng.on_playback({"type": "playback", "turn": 1, "seq": 0, "kind": "started"})
+        assert [(e.say_seq, e.kind) for e in h.fed if isinstance(e, Playback)] == [(0, "started")]
+        await eng.close()
+    run(main())
+
+
 def test_no_standard_german_audio_when_translation_fails():
     for mode in ("raise", "bad_numbers"):
         async def main():
