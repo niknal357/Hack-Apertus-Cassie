@@ -11,6 +11,7 @@ fixed prefix of the prompt is computed once per server slot. Standard library on
 from __future__ import annotations
 
 import json
+import os
 import time
 import urllib.error
 import urllib.request
@@ -62,17 +63,24 @@ class LlamaServerTranslator:
     """
 
     def __init__(self, url: str, prompt: str = "apertus-8b-gsw", timeout: float = 20.0,
-                 opener: Callable[..., Any] | None = None):
+                 opener: Callable[..., Any] | None = None, api_key: str | None = None):
         if prompt not in PROMPTS:
             raise ValueError(f"unknown prompt format {prompt!r}; known: {sorted(PROMPTS)}")
         self.url = url.rstrip("/")
+        # TRANSLATOR_API_KEY: the server's `--api-key` (a server behind a public tunnel); sent as a bearer token
+        self.api_key = (os.environ.get("TRANSLATOR_API_KEY", "") if api_key is None else api_key).strip()
         self.prompt = prompt
         self.timeout = timeout
         self._open = opener or urllib.request.urlopen  # tests pass a fake
 
     def _request(self, path: str, body: dict | None, timeout: float) -> Any:
         data = None if body is None else json.dumps(body).encode()
-        req = urllib.request.Request(self.url + path, data, {"Content-Type": "application/json"} if data else {})
+        headers = {"User-Agent": "css-voicebot/1.0"}  # a tunnel in front may refuse Python's default agent
+        if data:
+            headers["Content-Type"] = "application/json"
+        if self.api_key:
+            headers["Authorization"] = f"Bearer {self.api_key}"
+        req = urllib.request.Request(self.url + path, data, headers)
         deadline = time.monotonic() + timeout
         try:
             with self._open(req, timeout=timeout) as r:
@@ -86,6 +94,8 @@ class LlamaServerTranslator:
         except urllib.error.HTTPError as e:
             if e.code == 503:
                 raise ServerUnavailable("translator server is loading") from None
+            if e.code == 401:
+                raise RuntimeError("translator server HTTP 401: set TRANSLATOR_API_KEY to the server's key") from None
             raise RuntimeError(f"translator server HTTP {e.code}") from None
         except (urllib.error.URLError, ConnectionError) as e:
             raise ServerUnavailable(f"translator server unreachable: {type(e).__name__}") from None

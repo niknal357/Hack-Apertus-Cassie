@@ -33,12 +33,14 @@
   .story .line { font-size: 44px; line-height: 1.35; color: var(--soft); }
   .story .line em { font-style: normal; color: var(--navy); font-weight: 500; }
 
+  .lia { position: absolute; right: 170px; top: 50%; height: 270px; width: auto; transform: translateY(-50%); }
+
   /* 3 — solution */
   .orb { position: absolute; left: 72px; top: 50%; width: 400px; height: 400px; margin-top: -200px; }
   .solution { position: absolute; left: 512px; right: 112px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
   .solution h2 { white-space: nowrap; font-size: 44px; font-weight: 300; line-height: 1.15; margin-bottom: 44px; }
   .cassie-inline { height: 0.96em; width: auto; vertical-align: -0.02em; margin-left: 0.12em; }
-  .solution sup { font-size: 0.6em; color: var(--cyan); margin-left: 2px; }
+  .solution sup { font-size: 0.6em; color: var(--muted); margin-left: 2px; }
   .note { position: absolute; right: 40px; bottom: 28px; font-size: 13px; color: var(--muted); }
   .solution ul { list-style: none; display: grid; gap: 22px; }
   .solution li { font-size: 32px; line-height: 1.2; display: flex; align-items: baseline; gap: 22px; white-space: nowrap; }
@@ -91,6 +93,7 @@
       <div class="line">She speaks <em class="cyan">Swiss German</em>.</div>
     </div>
   </div>
+  <img class="lia" src="assets/lia.svg" alt="">
 </section>
 
 <!-- 3 · solution -->
@@ -102,8 +105,8 @@
     <ul>
       <li><i class="dot"></i><b>24/7</b></li>
       <li><i class="dot"></i><b>In her preferred language and dialect</b></li>
-      <li><i class="dot"></i><b>Remembers her<sup>*</sup></b><span>her plan and her bills when logged in</span></li>
-      <li><i class="dot"></i><b>Shows the source</b><span>numbers computed, never guessed</span></li>
+      <li><i class="dot"></i><b>Remembers her<sup>*</sup></b></li>
+      <li><i class="dot"></i><b>Shows the source</b></li>
     </ul>
   </div>
 </section>
@@ -123,17 +126,18 @@
       <path d="M356,380 H389" marker-end="none"/>
       <path d="M421,380 H452"/>
       <path d="M405,452 V400"/>
-      <path d="M648,380 H738"/>
+      <path d="M648,380 H677" marker-end="none"/>
+      <path d="M709,380 H738"/>
       <path d="M918,380 H982"/>
       <path d="M1130,380 H1162"/>
       <!-- context into 70B -->
       <path d="M492,272 V346"/>
       <path d="M608,272 V346"/>
       <!-- response guard -->
-      <path d="M828,450 V412"/>
+      <path d="M693,452 V400"/>
       <!-- screen -->
-      <path d="M550,412 V506"/>
-      <path d="M648,538 H1180 Q1200,538 1200,520 V420"/>
+      <path d="M550,412 V526"/>
+      <path d="M648,558 H1180 Q1200,558 1200,540 V420"/>
       <!-- audio into dialect id -->
       <path d="M118,350 V150 Q118,132 136,132 H196"/>
     </g>
@@ -185,9 +189,11 @@
     <text x="828" y="398" text-anchor="middle" font-size="13" fill="#E6F6FC">translates into dialect</text>
 
     <!-- response guard -->
-    <rect x="772" y="452" width="112" height="52" rx="8" fill="#fff" stroke="#00A4E0" stroke-width="2"/><use href="#lam" x="868" y="459"/>
-    <text x="828" y="475" text-anchor="middle" font-size="17" font-weight="500" fill="#00327D">Guard</text>
-    <text x="828" y="494" text-anchor="middle" font-size="13" fill="#4D70A4">every sentence</text>
+    <rect x="637" y="452" width="112" height="52" rx="8" fill="#fff" stroke="#00A4E0" stroke-width="2"/><use href="#lam" x="733" y="459"/>
+    <path d="M693,365 L706,370 V380 Q706,390 693,396 Q680,390 680,380 V370 Z" fill="#fff" stroke="#00A4E0" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M687.5,380.5 L691.5,384.5 L699,376.5" fill="none" stroke="#00A4E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="693" y="475" text-anchor="middle" font-size="17" font-weight="500" fill="#00327D">Guard</text>
+    <text x="693" y="494" text-anchor="middle" font-size="13" fill="#4D70A4">every sentence</text>
 
     <!-- TTS -->
     <rect x="984" y="348" width="144" height="64" rx="8" fill="#00327D"/>
@@ -195,9 +201,9 @@
     <text x="1056" y="398" text-anchor="middle" font-size="13" fill="#CCD6E5">in her dialect</text>
 
     <!-- screen -->
-    <rect x="454" y="508" width="192" height="60" rx="8" fill="#fff" stroke="#CCD6E5" stroke-width="2"/>
-    <text x="550" y="533" text-anchor="middle" font-size="17" font-weight="500" fill="#00327D">Screen</text>
-    <text x="550" y="553" text-anchor="middle" font-size="13" fill="#4D70A4">captions, cost cards, sources</text>
+    <rect x="454" y="528" width="192" height="60" rx="8" fill="#fff" stroke="#CCD6E5" stroke-width="2"/>
+    <text x="550" y="553" text-anchor="middle" font-size="17" font-weight="500" fill="#00327D">Visuals</text>
+    <text x="550" y="573" text-anchor="middle" font-size="13" fill="#4D70A4">captions, cost cards, sources</text>
   </svg>
   <div class="foot">Standard German inside. Her dialect at both ends. Code does every calculation.</div>
 </section>
