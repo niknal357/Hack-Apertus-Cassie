@@ -1366,15 +1366,20 @@ test('the outline of the white: on the screen up to the edges, out past them, an
   }
 });
 
-test('the frame lights up where the white touches it: dark before, a flare, then a steady light', () => {
+test('the frame lights up where the white touches it: dark before, a flare, a steady light, dark again', () => {
   const { frameLight } = lib;
   assert.equal(frameLight(-50), 0);
   assert.equal(frameLight(0), 0);
   // It comes up within a tenth of a second, brightest soon after, and settles lower.
   const flare = Math.max(...[60, 90, 110, 140, 180].map(frameLight));
   assert.ok(flare > 0.8 && flare <= 1);
-  const steady = frameLight(2000);
+  const steady = frameLight(650);
   assert.ok(steady > 0.5 && steady < flare - 0.15);
+  // Each point goes dark in its own time after it was touched, so the frame clears in the
+  // order in which it lit up.
+  assert.ok(frameLight(900) < steady && frameLight(900) > 0);
+  assert.equal(frameLight(1080), 0);
+  assert.equal(frameLight(5000), 0);
   // No jumps on the way.
   for (let since = 0; since < 1500; since += 10) {
     assert.ok(Math.abs(frameLight(since + 10) - frameLight(since)) < 0.2);
