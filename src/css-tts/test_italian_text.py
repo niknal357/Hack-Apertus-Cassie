@@ -45,6 +45,8 @@ for text, want in {
     # a bare run of more than 6 digits is a reference, read digit by digit; a separated one is an amount
     "polizza 87654321, CHF 1'250'000, 1.250.000 franchi, 1.250.000 persone, 654321":
         'polizza otto sette sei cinque quattro tre due uno, un milione duecentocinquantamila franchi, un milione duecentocinquantamila franchi, un milione duecentocinquantamila persone, seicentocinquantaquattromilatrecentoventuno',
+    # a grouped number keeps its decimals without a currency word too
+    "1'250.50, 5'000.00, 1.234,50": 'milleduecentocinquanta virgola cinque zero, cinquemila virgola zero zero, milleduecentotrentaquattro virgola cinque zero',
 }.items():
     got = prepare(text)
     assert got == want, f'\n got: {got!r}\nwant: {want!r}'

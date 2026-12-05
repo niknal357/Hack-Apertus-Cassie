@@ -117,7 +117,7 @@ def prepare(text: str) -> str:
 
     # amounts: CHF 1'234.50, CHF 300.–, Fr. 45, 370.50 franchi, 1.234,50 CHF
     cents = r"(?:[.,](\d{1,2})(?!['’]?\d)|\.[-–]{1,2})?"
-    text = re.sub(rf'\b(?:CHF|Fr\.)\s*({_NUM}{_DEC}) (milioni|miliardi)\b', lambda m: f'{_number(m[1])} {m[2]} di franchi', text)
+    text = re.sub(rf'\b(?:CHF|Fr\.)\s*((?:{_NUM}){_DEC}) (milioni|miliardi)\b', lambda m: f'{_number(m[1])} {m[2]} di franchi', text)
     text = re.sub(rf'\b(?:CHF|SFr\.|Fr\.)\s*({_NUM}){cents}', lambda m: _money(m[1], m[2]), text)
     text = re.sub(rf"(?<![\d.,'’])({_NUM}){cents}\s*(?:CHF|franchi\b|franco\b)", lambda m: _money(m[1], m[2]), text)
     text = re.sub(rf"(?<![\d.,'’])({_NUM})\.[-–]{{1,2}}", lambda m: _money(m[1], None), text)  # 300.– is always francs
@@ -126,7 +126,7 @@ def prepare(text: str) -> str:
     text = re.sub(r'(?<=\d)\s*%', ' per cento', text)
     text = re.sub(r'(?<=\d)(?=[^\W\d_])', ' ', text)  # pilastro 3a -> tre a, not "trea"
     text = re.sub(r"(?<![\w.,'’])1 (?=([^\W\d_]{3,}))", lambda m: _one(m[1]), text)  # una franchigia, un anno, un'ora
-    text = re.sub(rf'{_NUM}{_DEC}', lambda m: _number(m[0]), text)
+    text = re.sub(rf'(?:{_NUM}){_DEC}', lambda m: _number(m[0]), text)
     for sym, word in (('&', 'e'), ('+', 'più'), ('=', 'uguale a'), ('§', 'paragrafo')):
         text = text.replace(sym, f' {word} ')
     return _tidy(text, RESPELL)
