@@ -36,7 +36,7 @@ A typical turn with the harness engine:
 ← transcript  {turn: 3, text: "Ab wann lohnt sich welche Franchise?", lang: "de", final: false}
 ← endpoint    {turn: 3, hold_ms: 400}
 → commit      {turn: 3}                                                      hold reached, caller silent
-   (browser plays a dialect "mhm" from the filler pack at once unless a `say` is already there)
+   (browser plays a dialect "mhm" from the filler pack 250 ms later unless a `say` is already there or the caller speaks again)
 ← status      {turn: 3, step: "search", text: "…"}
 ← ui          {turn: 3, replace: true, cards: [{type: "line_chart", …}, {type: "sources", …}]}
 ← say         {turn: 3, layer: "deep", seq: 1, text: "<dialect>", text_de: "<Standard German>", mime: "audio/wav", audio: "…"}
@@ -52,9 +52,9 @@ If the caller goes on after a snapshot, the browser sends `resume`, and at the n
 
 | Type | Fields | Meaning |
 | --- | --- | --- |
-| `config` | `mode` (`claude` / `apertus`), `engine?` (`legacy` / `harness`), `dialect?` (`ag be bs gr lu sg vs zh`), `profile_token?`, `consent?` (bool) | Engine, caller dialect and myCSS demo profile for this connection (`profile_token`: the name of a synthetic customer logs them in, `null` logs out, and either starts the conversation anew; left out, the server's `PROFILE` applies). Sent on every connect and on every change. The server answers `ready`; a harness engine sends `fillers` once css-tts has voiced them (see `fillers`). A new dialect keeps the conversation (`set_dialect`) |
+| `config` | `mode` (`claude` / `apertus`), `engine?` (`legacy` / `harness`), `dialect?` (`ag be bs gr lu sg vs zh`), `profile_token?`, `consent?` (bool), `playback?` (bool) | Engine, caller dialect and myCSS demo profile for this connection (`profile_token`: the name of a synthetic customer logs them in, `null` logs out, and either starts the conversation anew; left out, the server's `PROFILE` applies). Sent on every connect and on every change. The server answers `ready`; a harness engine sends `fillers` once css-tts has voiced them (see `fillers`). A new dialect keeps the conversation (`set_dialect`) |
 | | | `consent` is the logged-in customer's answer to "Darf ich mir merken, wie ich Ihnen am besten erkläre?" (harness engine). Off until it is sent as `true`, ignored for an anonymous caller, and off again when the profile changes. Without it nothing is read from or written to the customer's stored learning profile; `false` after a yes deletes what was stored |
-| | | A `config` without `dialect` leaves the dialect to the server (harness engine, `backend/personal.py`): the logged-in customer's own from the profile, else `DIALECT`. The page has no control for the dialect or the detail level |
+| | | `playback: true` says the browser reports when each `say` really starts and ends (`playback` messages). The harness engine then makes no estimate of its own from the time it sent a sentence, from the first sentence on: the browser may keep a sentence back while the caller goes on after a commit (see the rules below). The myCSS voice agent always sends it. Without it the engine estimates until the first `playback` message arrives, as before. A `config` without `dialect` leaves the dialect to the server (harness engine, `backend/personal.py`): the logged-in customer's own from the profile, else `DIALECT`. The page has no control for the dialect or the detail level |
 | `hello` | | Sent once after the start tap. The server answers with `intro` |
 | `audio` | `turn`, `mime` (`audio/wav`), `data` (base64, 16 kHz mono 16-bit WAV), `final?` (default `true`) | `final: false`: speculative snapshot of the utterance so far. The server transcribes it; the engine may read, **nothing is spoken before `commit`**. `final: true`: the whole utterance, the turn runs. At capacity it can displace a queued uncommitted snapshot. A newer `audio` drops a transcription that is still running |
 | `commit` | `turn` | The turn is confirmed and the last snapshot was the whole utterance. The server gives the queued snapshot final priority and waits for its transcript, then the engine answers. A failed recognition sends `stt_failed` and `done`. A snapshot dropped from a full queue sends `busy` and `done` at commit |
@@ -90,10 +90,12 @@ If the caller goes on after a snapshot, the browser sends `resume`, and at the n
 | Snapshot | at 300 ms of silence, once the utterance has at least 280 ms of speech |
 | Commit hold | `endpoint.hold_ms` if it has arrived, else 550 ms; never below 300 or above 1000 ms |
 | Resume | about 100 ms of speech after a snapshot |
-| Ack filler | one `ack` clip at the commit unless a `say` is already there (`ACK_WAIT_MS` = 0: the answer comes >= 1 s after the commit, so waiting only adds silence); at most one per turn unless the server sends `filler` |
+| Ack filler | one `ack` clip 250 ms after the commit (`ACK_WAIT_MS`) unless a `say` is already there or the caller is speaking again (one or two frames of speech at that moment: it looks again 64 ms later, up to 4 times); the answer comes >= 1 s after the commit, so waiting longer only adds silence. At most one per turn unless the server sends `filler` |
 | Filler variety | never the same clip id within 3 fillers |
 | Filler vs caller | a filler stops the moment the caller speaks; a `say` waits until a playing filler ends |
-| Caller goes on after a commit, before any `say` | the committed turn is interrupted and the caller's audio is sent again as one utterance (new turn) |
+| Caller goes on after a commit, before any `say` | the committed turn is interrupted (`heard` empty, `spoken_ms` 0) and the caller's audio is sent again as one utterance (new turn). Also in speaker mode while the ack filler is audible: there the echo guard first waits until the filler has been silent for the echo margin, then the whole utterance is sent, not only the part after that point. The turn is taken back only once the new speech counts as an utterance (about 280 ms): a shorter sound leaves the committed turn as it is |
+| `say` or `ui` while the caller goes on after the commit | the turn's messages wait in the browser, in order, until that speech is decided: merged (they are dropped with the turn), or the caller silent for 300 ms (they play); 1.5 s at most. One or two frames of new speech already count as going on. An `error` of the turn waits behind them; an `error` without a turn drops them. No server `filler` plays meanwhile |
+| `done` or `cancel` before any `say` | the turn is over: no ack for it, and what the caller says next is a new turn, not merged with it |
 
 ## Pictures (cards)
 

@@ -358,9 +358,12 @@ export function appendFrame(frames: Float32Array[], frame: Float32Array, max = M
 /**
  * One utterance made of two (the caller went on after a commit): the earlier frames, then the later ones, up to
  * `max`. As for a single utterance the beginning is kept and the rest dropped. `full`: something was dropped.
+ * A later utterance starts with the microphone's last ~300 ms (its pre-roll), which may be frames the earlier one
+ * already holds (the very same objects): those are taken once, so no sound is heard twice at the seam.
  */
 export function mergeFrames<T>(earlier: T[], later: T[], max = MAX_UTTERANCE_FRAMES): { frames: T[]; full: boolean } {
-  const all = [...earlier, ...later];
+  const held = new Set(earlier);
+  const all = [...earlier, ...later.filter((f) => !held.has(f))];
   return { frames: all.slice(0, max), full: all.length > max };
 }
 
@@ -392,14 +395,16 @@ export function reconnectDelayMs(attempt: number, random: () => number = Math.ra
 /**
  * The `config` message. Mode, engine and dialect go only when chosen in this browser; otherwise the
  * server's own settings apply (a fresh browser must not switch the server's model or engine).
+ * `playback: true`: this element reports when each `say` really starts and ends (`playback` messages), so the
+ * server must not guess it from the time it sent the sentence: a sentence may wait here while the caller goes on.
  */
 export function configMessage(chosen: {
   mode?: AssistantMode;
   engine?: EngineName;
   dialect?: Dialect;
   profile?: string;
-}): Record<string, string> {
-  const msg: Record<string, string> = { type: 'config' };
+}): Record<string, string | boolean> {
+  const msg: Record<string, string | boolean> = { type: 'config', playback: true };
   if (chosen.mode) {
     msg['mode'] = chosen.mode;
   }

@@ -45,6 +45,7 @@ const {
   CONTACT,
   LIVE_CAPTION_WORDS,
   contactCards,
+  owedContact,
   figureForCard,
   figureForCards,
   money,
@@ -285,6 +286,22 @@ test('a handover or a pointer to the screen opens CSS contact options; 144 does 
       ['tel:0844277277', 'tel:+41582777777'],
     );
   }
+});
+
+test('a caller who cuts Cassie off still gets the contact options, 144 first after an emergency', () => {
+  const person = { type: 'handover', reason: 'user_request' };
+  const emergency = { type: 'handover', reason: 'emergency' };
+  // A handover owes the sheet; the caller speaking over it does not settle that.
+  const owed = owedContact(null, [person], [], false);
+  assert.deepEqual(owed, { emergency: false });
+  assert.equal(owedContact(owed, [], [person], true), owed);
+  // Nothing new and nothing cut off: nothing owed.
+  assert.equal(owedContact(null, [], [SOURCES, person], true), null);
+  assert.equal(owedContact(null, [], [emergency], false), null);
+  // An emergency cut off: its large 144 goes with the next answer, so the sheet shows it.
+  assert.deepEqual(owedContact(null, [], [emergency], true), { emergency: true });
+  assert.deepEqual(owedContact({ emergency: true }, [person], [], false), { emergency: true });
+  for (const texts of Object.values(CONTACT)) assert.equal(texts.emergency.href, 'tel:144');
 });
 
 test('text and sources are no figure; the first card with one wins', () => {
@@ -582,15 +599,26 @@ test('two utterances merged keep the first 60 s, not the last', () => {
   assert.ok(all.full);
 });
 
+test('two utterances merged: frames both hold (the pre-roll of the later one) are taken once', () => {
+  const [a, b, c, d] = [0, 1, 2, 3].map(() => new Float32Array(512));
+  const merged = mergeFrames([a, b, c], [b, c, d]);
+  assert.deepEqual(merged.frames, [a, b, c, d]);
+  assert.equal(merged.full, false);
+  // equal sound in different frames is not the same frame: silence must not be cut out
+  assert.equal(mergeFrames([a], [new Float32Array(512)]).frames.length, 2);
+});
+
 test('config sends the model only when chosen here', () => {
-  assert.deepEqual(configMessage({}), { type: 'config' });
+  assert.deepEqual(configMessage({}), { type: 'config', playback: true }); // it reports playback itself
   assert.deepEqual(configMessage({ engine: 'harness', dialect: 'zh' }), {
     type: 'config',
+    playback: true,
     engine: 'harness',
     dialect: 'zh',
   });
   assert.deepEqual(configMessage({ mode: 'apertus', profile: 'lea' }), {
     type: 'config',
+    playback: true,
     mode: 'apertus',
     profile_token: 'lea',
   });

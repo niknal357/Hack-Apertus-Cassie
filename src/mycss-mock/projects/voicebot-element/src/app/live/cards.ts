@@ -244,6 +244,30 @@ export function contactCards(cards: readonly StageCard[]): StageCard[] {
   );
 }
 
+/** Live: CSS's contact options the caller is still owed; `emergency`: with 144 on top. */
+export interface OwedContact {
+  emergency: boolean;
+}
+
+/**
+ * Live: what the contact sheet owes the caller. A handover or a pointer to the screen the sheet
+ * was not owed for yet (`fresh`) owes it. An emergency on the screen (`cards`) that the caller
+ * cut off (`cutOff`) owes it too, with 144 on it: its large 144 goes with the next answer. Only
+ * the sheet opening settles it, so an answer the caller talked over still opens the sheet once
+ * Cassie is silent again.
+ */
+export function owedContact(
+  owed: OwedContact | null,
+  fresh: readonly StageCard[],
+  cards: readonly StageCard[],
+  cutOff: boolean,
+): OwedContact | null {
+  const emergency =
+    cutOff && cards.some((card) => card.type === 'handover' && card['reason'] === 'emergency');
+  if (!fresh.length && !emergency) return owed;
+  return { emergency: Boolean(owed?.emergency) || emergency };
+}
+
 /** A source of an answer: its short name and, where there is one, the page it can be read on. */
 export interface ShownSource {
   name: string;
