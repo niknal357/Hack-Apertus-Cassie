@@ -1,0 +1,4122 @@
+{
+ "_about": "see README.md",
+ "cards": [
+  {
+   "id": "core-franchise",
+   "kind": "rule",
+   "pinned": true,
+   "title": "Franchise: der feste Jahresbetrag",
+   "text": "Die Franchise ist der Betrag, den Sie pro Kalenderjahr zuerst selbst bezahlen. Für Erwachsene beträgt die ordentliche Franchise 300 Franken. Sie können eine höhere wählen: 500, 1000, 1500, 2000 oder 2500 Franken. Kinder bis 18 haben keine Franchise; für sie gibt es wählbare Franchisen bis 600 Franken. An die Franchise zählen alle Leistungen der Grundversicherung, auch ärztlich verordnete Medikamente.",
+   "limits": "Nicht jeder Versicherer bietet jede Stufe an. Eine höhere Franchise gibt eine tiefere Prämie.",
+   "owns": [
+    "franchise_ordinary",
+    "franchise_levels_adult",
+    "franchise_levels_child",
+    "franchise_counts"
+   ],
+   "amounts": [
+    {
+     "chf": 300,
+     "what": "franchise_ordinary"
+    },
+    {
+     "chf": 500,
+     "what": "level"
+    },
+    {
+     "chf": 1000,
+     "what": "level"
+    },
+    {
+     "chf": 1500,
+     "what": "level"
+    },
+    {
+     "chf": 2000,
+     "what": "level"
+    },
+    {
+     "chf": 2500,
+     "what": "level"
+    },
+    {
+     "chf": 600,
+     "what": "child_level_max"
+    }
+   ],
+   "valid": {
+    "from": "2004-01-01",
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Die Franchise nach Artikel 64 Absatz 2 Buchstabe a KVG beträgt 300 Franken je Kalenderjahr.",
+     "cites": "KVV Art. 103 Abs. 1"
+    },
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Die wählbaren Franchisen betragen für Erwachsene und junge Erwachsene 500, 1 000, 1 500, 2 000 und 2 500 Franken, für Kinder 100, 200, 300, 400, 500 und 600 Franken.",
+     "cites": "KVV Art. 93 Abs. 1"
+    },
+    {
+     "file": "sources/kvg.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de",
+     "label": "KVG, Fassung 1.7.2026",
+     "quote": "Für Kinder wird keine Franchise erhoben",
+     "cites": "KVG Art. 64 Abs. 4"
+    },
+    {
+     "file": "sources/kvg.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de",
+     "label": "KVG, Fassung 1.7.2026",
+     "quote": "Die Versicherten beteiligen sich an den Kosten der für sie erbrachten Leistungen.",
+     "cites": "KVG Art. 64 Abs. 1"
+    },
+    {
+     "file": "sources/kvg.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de",
+     "label": "KVG, Fassung 1.7.2026",
+     "quote": "die ärztlich oder unter den vom Bundesrat bestimmten Voraussetzungen von Chiropraktoren oder Chiropraktorinnen verordneten Analysen, Arzneimittel und der Untersuchung oder Behandlung dienenden Mittel und Gegenstände;",
+     "cites": "KVG Art. 25 Abs. 2 Bst. b"
+    },
+    {
+     "file": "sources/bag-wahlfranchisen.txt",
+     "url": "https://www.bag.admin.ch/de/krankenversicherung-wahlfranchisen",
+     "label": "BAG, abgerufen 4.12.2026",
+     "quote": "Die Krankenversicherer müssen nicht alle Wahlfranchisen anbieten."
+    }
+   ],
+   "visual": "franchise_levels",
+   "fixed": false,
+   "asks": [
+    "was ist eigentlich die franchise",
+    "wie viel muss ich im jahr zuerst selber bezahlen bevor die kasse zahlt",
+    "ich han e rächnig vom dokter übercho und verstah nöd was die franchise isch",
+    "was bedeutet franchise bei der krankenkasse und welche stufen gibt es",
+    "was isch d franchise",
+    "wie vill mues i zersch sälber zahle bevor d chrankekasse öppis zahlt",
+    "c'est quoi la franchise de l'assurance maladie",
+    "combien je dois payer moi-même chaque année",
+    "cos'è la franchigia dell'assicurazione malattia",
+    "quanto devo pagare io all'anno prima che paghi la cassa",
+    "what is the deductible in swiss health insurance"
+   ],
+   "aliases": [
+    "franchise",
+    "franschise",
+    "fransise",
+    "franchisse",
+    "jahresfranchise",
+    "ordentliche franchise",
+    "wählbare franchise",
+    "franchigia",
+    "deductible",
+    "selbstbehalt jahr",
+    "300 franken",
+    "höhere franchise"
+   ],
+   "checked": "2026-12-04",
+   "other_numbers": [
+    18
+   ],
+   "replaces": [
+    "fact-F1",
+    "fact-F1-de",
+    "kb-franchise-01",
+    "kb-franchise-02",
+    "kb-franchise-03"
+   ]
+  },
+  {
+   "id": "core-selbstbehalt",
+   "kind": "rule",
+   "pinned": true,
+   "title": "Selbstbehalt und Höchstbetrag pro Jahr",
+   "text": "Nach der Franchise zahlen Sie 10 Prozent der weiteren Kosten, den Selbstbehalt. Der Selbstbehalt ist pro Kalenderjahr begrenzt: höchstens 700 Franken für Erwachsene und 350 Franken für Kinder. Ist dieser Höchstbetrag erreicht, zahlen Sie für den Rest des Jahres keinen Selbstbehalt mehr.",
+   "limits": "Gilt nicht für Multimed (eigener Höchstbetrag) und Medikamente mit 40 Prozent Selbstbehalt. Der Spitalbeitrag kommt dazu.",
+   "owns": [
+    "copay_rate",
+    "cap_adult",
+    "cap_child"
+   ],
+   "amounts": [
+    {
+     "chf": 700,
+     "what": "cap_adult"
+    },
+    {
+     "chf": 350,
+     "what": "cap_child"
+    }
+   ],
+   "valid": {
+    "from": "2004-01-01",
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/kvg.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de",
+     "label": "KVG, Fassung 1.7.2026",
+     "quote": "10 Prozent der die Franchise übersteigenden Kosten (Selbstbehalt).",
+     "cites": "KVG Art. 64 Abs. 2 Bst. b"
+    },
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Der jährliche Höchstbetrag des Selbstbehaltes nach Artikel 64 Absatz 2 Buchstabe b KVG beläuft sich auf 700 Franken für Erwachsene und 350 Franken für Kinder.",
+     "cites": "KVV Art. 103 Abs. 2"
+    },
+    {
+     "file": "sources/bag-kostenbeteiligung.txt",
+     "url": "https://www.bag.admin.ch/de/krankenversicherung-kostenbeteiligung-fuer-in-der-schweiz-wohnhafte-versicherte",
+     "label": "BAG, abgerufen 4.12.2026",
+     "quote": "Selbstbehalt von 10 Prozent der Kosten, welche die Franchise übersteigen, jedoch nur bis zu einem Maximum von 700 Franken pro Jahr (Kinder und Jugendliche bis 18 Jahre: 350 Franken)."
+    }
+   ],
+   "visual": "cap_bar",
+   "fixed": false,
+   "asks": [
+    "was ist der selbstbehalt",
+    "ich muss zehn prozent von der rechnung selber zahlen warum",
+    "bis zu welchem betrag zahle ich selbstbehalt im jahr",
+    "wie hoch ist der höchstbetrag vom selbstbehalt für erwachsene und kinder",
+    "was isch de selbstbehalt",
+    "wie vill mues i sälber zahle nach de franchise",
+    "c'est quoi la quote-part",
+    "quelle est la quote-part maximale par année",
+    "cos'è l'aliquota percentuale",
+    "quanto devo pagare al massimo di aliquota percentuale all'anno",
+    "what is the co-payment and what is the yearly maximum"
+   ],
+   "aliases": [
+    "selbstbehalt",
+    "selbst behalt",
+    "selbstbehalte",
+    "eigenanteil",
+    "zehn prozent",
+    "10 prozent",
+    "quote-part",
+    "quote part",
+    "aliquota percentuale",
+    "co-payment",
+    "copayment",
+    "höchstbetrag",
+    "700 franken"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "fact-F2",
+    "fact-F2-de",
+    "fact-F3",
+    "fact-F3-de",
+    "kb-selbstbehalt-01"
+   ]
+  },
+  {
+   "id": "core-reihenfolge",
+   "kind": "rule",
+   "pinned": true,
+   "title": "Reihenfolge: zuerst Franchise, dann Selbstbehalt",
+   "text": "Bei jeder Rechnung zahlen Sie zuerst, was von Ihrer Franchise in diesem Jahr noch offen ist. Vom Rest zahlen Sie 10 Prozent, die Versicherung den Rest. Beispiel: Franchise 300 Franken, Rechnung 1000 Franken, noch nichts bezahlt: Sie zahlen 300 plus 70, also 370 Franken. Die Versicherung zahlt 630 Franken. Ist die Franchise schon aufgebraucht, zahlen Sie bei jeder weiteren Rechnung nur noch 10 Prozent, bis der Höchstbetrag erreicht ist.",
+   "limits": "Für einen eigenen Betrag braucht es Franchise, Rechnungsbetrag und was in diesem Jahr schon bezahlt ist.",
+   "owns": [
+    "calc_order",
+    "example_1000_300"
+   ],
+   "amounts": [
+    {
+     "chf": 300,
+     "what": "example_franchise"
+    },
+    {
+     "chf": 1000,
+     "what": "example_bill"
+    },
+    {
+     "chf": 70,
+     "what": "example_copay"
+    },
+    {
+     "chf": 370,
+     "what": "example_patient"
+    },
+    {
+     "chf": 630,
+     "what": "example_insurer",
+     "derived": "1000-370"
+    }
+   ],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/kvg.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de",
+     "label": "KVG, Fassung 1.7.2026",
+     "quote": "Diese Kostenbeteiligung besteht aus:",
+     "cites": "KVG Art. 64 Abs. 2"
+    },
+    {
+     "file": "../../../data/data_description.md",
+     "url": "https://github.com/HackApertus/basel-css/blob/main/data/data_description.md",
+     "label": "CSS-Testset (Challenge), 2026",
+     "quote": "Bei den genannten Zahlen sind es CHF 300 Franchise plus CHF 70 Selbstbehalt, also insgesamt CHF 370 für die versicherte Person."
+    },
+    {
+     "file": "../../../data/data_description.md",
+     "url": "https://github.com/HackApertus/basel-css/blob/main/data/data_description.md",
+     "label": "CSS-Testset (Challenge), 2026",
+     "quote": "Nehmen wir an, meine Franchise beträgt 300 Franken und ich bekomme eine anerkannte Arztrechnung über 1’000 Franken."
+    },
+    {
+     "file": "sources/chch-praemien.txt",
+     "url": "https://www.ch.ch/de/pramien-krankenkasse",
+     "label": "ch.ch, abgerufen 4.12.2026",
+     "quote": "Sobald die Franchise aufgebraucht ist, bezahlen Sie noch zehn Prozent Ihrer Gesundheitskosten."
+    }
+   ],
+   "visual": "cost_split",
+   "fixed": false,
+   "asks": [
+    "was zahle ich zuerst franchise oder selbstbehalt",
+    "in welcher reihenfolge werden franchise und selbstbehalt abgezogen",
+    "wie wird meine rechnung aufgeteilt zwischen mir und der versicherung",
+    "kannst du mir ein beispiel rechnen wie viel ich bei einer rechnung zahle",
+    "was zahl i zersch franchise oder selbstbehalt",
+    "wie rechnet d chrankekasse mini rächnig us",
+    "dans quel ordre on paie la franchise et la quote-part",
+    "comment est calculé ce que je dois payer sur une facture",
+    "in che ordine si paga franchigia e aliquota percentuale",
+    "come si calcola quanto devo pagare su una fattura",
+    "how is my bill split between franchise and co-payment"
+   ],
+   "aliases": [
+    "reihenfolge",
+    "zuerst franchise",
+    "dann selbstbehalt",
+    "abrechnung rechnen",
+    "beispielrechnung",
+    "kostenbeteiligung",
+    "participation aux coûts",
+    "partecipazione ai costi",
+    "cost sharing",
+    "rächnig ufteile",
+    "franchise und selbstbehalt"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "fact-F4",
+    "fact-F4-de",
+    "kb-reihenfolge-01",
+    "kb-reihenfolge-02",
+    "lr-calc-rule",
+    "kb-fr-franchise-01",
+    "kb-fr-ordre-01"
+   ]
+  },
+  {
+   "id": "core-kalenderjahr",
+   "kind": "rule",
+   "pinned": true,
+   "title": "Welches Jahr zählt: das Behandlungsdatum",
+   "text": "Franchise und Selbstbehalt gelten pro Kalenderjahr und beginnen am 1. Januar neu. Massgebend ist das Datum der Behandlung, nicht das Datum der Rechnung. Eine Behandlung im Dezember zählt zum alten Jahr, auch wenn die Rechnung erst im Januar kommt.",
+   "limits": "",
+   "owns": [
+    "year_rule"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Massgebend für die Erhebung der Franchise und des Selbstbehaltes ist das Behandlungsdatum.",
+     "cites": "KVV Art. 103 Abs. 3"
+    },
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Die Franchise nach Artikel 64 Absatz 2 Buchstabe a KVG beträgt 300 Franken je Kalenderjahr.",
+     "cites": "KVV Art. 103 Abs. 1"
+    }
+   ],
+   "visual": "year_split",
+   "fixed": false,
+   "asks": [
+    "zählt das datum der behandlung oder das datum der rechnung",
+    "ich war im dezember beim arzt und die rechnung kommt im januar für welches jahr gilt das",
+    "wann beginnt die franchise wieder von vorne",
+    "gilt die franchise pro kalenderjahr",
+    "wele jahr zellt wenn d rächnig im januar chunnt",
+    "wänn faat d franchise wider vo vorne a",
+    "la facture arrive en janvier mais le traitement était en décembre quelle année compte",
+    "la franchise recommence quand",
+    "il trattamento era a dicembre e la fattura arriva a gennaio quale anno vale",
+    "quando ricomincia la franchigia",
+    "which year counts if the bill arrives after new year"
+   ],
+   "aliases": [
+    "kalenderjahr",
+    "kalender jahr",
+    "behandlungsdatum",
+    "rechnungsdatum",
+    "neues jahr",
+    "1. januar",
+    "jahreswechsel",
+    "année civile",
+    "anno civile",
+    "calendar year",
+    "dezember januar",
+    "rächnigsdatum"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "fact-F5",
+    "fact-F5-de",
+    "kb-jahr-01",
+    "kb-jahr-02"
+   ]
+  },
+  {
+   "id": "core-spitalbeitrag",
+   "kind": "rule",
+   "pinned": true,
+   "title": "Spitalbeitrag: 15 Franken pro Tag",
+   "text": "Bei einem Spitalaufenthalt zahlen Sie zusätzlich 15 Franken pro Tag, ohne zeitliche Limite. Nicht für den Austrittstag. Keinen Spitalbeitrag zahlen Kinder, junge Erwachsene bis 25 in Ausbildung und Frauen bei Mutterschaft.",
+   "limits": "Der Spitalbeitrag kommt zu Franchise und Selbstbehalt dazu.",
+   "owns": [
+    "hospital_day"
+   ],
+   "amounts": [
+    {
+     "chf": 15,
+     "what": "hospital_day"
+    }
+   ],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Der tägliche Beitrag an die Kosten des Aufenthalts im Spital nach Artikel 64 Absatz 5 KVG beträgt 15 Franken.",
+     "cites": "KVV Art. 104 Abs. 1"
+    },
+    {
+     "file": "sources/bag-kostenbeteiligung.txt",
+     "url": "https://www.bag.admin.ch/de/krankenversicherung-kostenbeteiligung-fuer-in-der-schweiz-wohnhafte-versicherte",
+     "label": "BAG, abgerufen 4.12.2026",
+     "quote": "Beitrag an die Kosten eines Spitalaufenthaltes von 15 Franken pro Tag (ohne zeitliche Limite). Keinen Beitrag zu entrichten haben Kinder und Jugendliche bis 18 Jahre, junge Erwachsene bis 25 Jahre in Ausbildung und Frauen für Mutterschaftsleistungen."
+    },
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "für den Austrittstag;",
+     "cites": "KVV Art. 104 Abs. 1bis"
+    },
+    {
+     "file": "sources/kvg.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de",
+     "label": "KVG, Fassung 1.7.2026",
+     "quote": "Die Versicherten leisten zudem einen nach der finanziellen Belastung der Familie abgestuften Beitrag an die Kosten des Aufenthalts im Spital.",
+     "cites": "KVG Art. 64 Abs. 5"
+    }
+   ],
+   "visual": "hospital_days",
+   "fixed": false,
+   "asks": [
+    "was ist der spitalbeitrag",
+    "ich muss ins spital wie viel kostet mich das pro tag zusätzlich",
+    "zahlt man für jeden tag im spital selber etwas",
+    "wer muss keinen spitalbeitrag zahlen",
+    "was isch de spitalbitrag",
+    "muen i für jede tag im spital öppis sälber zahle",
+    "c'est quoi la contribution aux frais d'hôpital par jour",
+    "je dois payer combien par jour à l'hôpital",
+    "cos'è il contributo per il soggiorno in ospedale",
+    "devo pagare qualcosa al giorno in ospedale",
+    "do i pay a daily fee when i am in hospital"
+   ],
+   "aliases": [
+    "spitalbeitrag",
+    "spital beitrag",
+    "spital bitrag",
+    "spitalbitrag",
+    "15 franken",
+    "pro tag spital",
+    "contribution hospitalière",
+    "contributo ospedaliero",
+    "hospital contribution",
+    "spitalaufenthalt",
+    "aufenthalt spital",
+    "spitaltag"
+   ],
+   "checked": "2026-12-04",
+   "other_numbers": [
+    25
+   ],
+   "replaces": [
+    "fact-F6",
+    "fact-F6-de",
+    "kb-spitalbeitrag-01",
+    "lr-hospital-15",
+    "kb-fr-hopital-01"
+   ]
+  },
+  {
+   "id": "reply-change-deadline",
+   "kind": "reply",
+   "pinned": true,
+   "title": "Franchise ändern für 2027 (gilt 4. bis 31. Dezember 2026)",
+   "text": "Eine höhere Franchise für 2027 können Sie der CSS noch bis zum 31. Dezember 2026 schriftlich mitteilen. Melden Sie sich am besten frühzeitig. Für eine tiefere Franchise ist die Frist am 30. November 2026 abgelaufen. Falls Sie die Prämienmitteilung verspätet erhalten haben, fragen Sie bitte die CSS.",
+   "limits": "",
+   "owns": [
+    "deadline_franchise_2027"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": "2026-12-04",
+    "to": "2026-12-31",
+    "basis": "today"
+   },
+   "sources": [
+    {
+     "file": "../../../docs/hackathon/partners/css/legal-rules.md",
+     "url": "https://github.com/justmycode37/Hack-Apertus-CSS-Voice-Bot/blob/main/docs/hackathon/partners/css/legal-rules.md",
+     "label": "legal-rules.md, Stand 4.12.2026",
+     "quote": "Eine höhere Franchise für 2027 können Sie der CSS noch bis zum 31. Dezember 2026 schriftlich mitteilen."
+    },
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Die Wahl einer höheren Franchise kann nur auf den Beginn eines Kalenderjahres erfolgen.",
+     "cites": "KVV Art. 94 Abs. 1"
+    },
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Der Wechsel zu einer tieferen Franchise, in eine Bonusversicherung oder zu einem anderen Versicherer ist unter Einhaltung der in Artikel 7 Absätze 1 und 2 KVG festgesetzten Kündigungsfristen auf das Ende eines Kalenderjahres möglich.",
+     "cites": "KVV Art. 94 Abs. 2"
+    }
+   ],
+   "visual": null,
+   "fixed": true,
+   "when": "Franchise ändern, Frist, Dezember 2026",
+   "asks": [
+    "bis wann kann ich die franchise für nächstes jahr ändern",
+    "ich möchte meine franchise erhöhen ist es noch zu spät",
+    "wie lange kann ich noch eine höhere franchise melden",
+    "ich habe die prämienmitteilung zu spät bekommen was jetzt",
+    "bis wänn chan i d franchise für s nöchschte jahr ändere",
+    "isch es no zspat zum d franchise ufe setze",
+    "jusqu'à quand puis-je changer ma franchise pour 2027",
+    "est-ce trop tard pour augmenter ma franchise",
+    "fino a quando posso cambiare la franchigia per il 2027",
+    "è troppo tardi per aumentare la franchigia",
+    "until when can i change my deductible for next year"
+   ],
+   "aliases": [
+    "frist franchise",
+    "franchise ändern",
+    "franchise wächsle",
+    "franschise ändern",
+    "fristablauf",
+    "31. dezember",
+    "30. november",
+    "délai franchise",
+    "scadenza franchigia",
+    "deadline",
+    "2027",
+    "prämienmitteilung"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "kb-wechsel-01",
+    "lr-deadline-2027",
+    "reply-change-deadline",
+    "kb-fr-changer-01"
+   ],
+   "other_numbers": [
+    4
+   ]
+  },
+  {
+   "id": "scope-grenzen",
+   "kind": "scope",
+   "pinned": true,
+   "title": "Was Cassie nicht beantwortet, und wohin",
+   "text": "Cassie erklärt die Regeln der Grundversicherung. Nicht beantworten kann Cassie: Ihre eigenen Abrechnungen, Prämien oder Verträge (myCSS oder CSS, 0844 277 277), Prämien anderer Versicherer (priminfo.admin.ch), ob die CSS eine Behandlung bezahlt, Zusatzversicherungen, medizinische Fragen (Ärztin oder Arzt; Notfall 144), Daten anderer Personen und Sonderfälle wie Langzeitpflege, Todesfall oder Zahlungsrückstände. Eine Franchise empfiehlt Cassie nicht.",
+   "limits": "Steht etwas nicht in den Karten, sagt Cassie das und nennt den nächsten Schritt.",
+   "owns": [
+    "scope"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../../../docs/hackathon/partners/css/legal-rules.md",
+     "url": "https://github.com/justmycode37/Hack-Apertus-CSS-Voice-Bot/blob/main/docs/hackathon/partners/css/legal-rules.md",
+     "label": "legal-rules.md, Stand 4.12.2026",
+     "quote": "No access, and don't accept the number or bill details. Refer to myCSS or a person"
+    },
+    {
+     "file": "../../../docs/hackathon/partners/css/legal-rules.md",
+     "url": "https://github.com/justmycode37/Hack-Apertus-CSS-Voice-Bot/blob/main/docs/hackathon/partners/css/legal-rules.md",
+     "label": "legal-rules.md, Stand 4.12.2026",
+     "quote": "Long-term nursing care, turning 18, death, arrival or departure, arrears | No simple answer | Hand over"
+    },
+    {
+     "file": "sources/priminfo.txt",
+     "url": "https://www.priminfo.admin.ch/de/praemien",
+     "label": "priminfo.admin.ch, abgerufen 4.12.2026",
+     "quote": "Mit dem Prämienrechner können Sie:"
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "handover": {
+    "to": [
+     "myCSS",
+     "CSS 0844 277 277",
+     "priminfo.admin.ch",
+     "144"
+    ]
+   },
+   "asks": [
+    "was kannst du mir alles beantworten",
+    "kannst du meine eigene abrechnung anschauen",
+    "wofür bist du zuständig und wofür nicht",
+    "an wen muss ich mich wenden wenn du es nicht weisst",
+    "was cha d cassie alles beantworte",
+    "chasch du mini prämie säge",
+    "qu'est-ce que tu peux me répondre",
+    "peux-tu voir mon décompte personnel",
+    "a cosa puoi rispondere",
+    "puoi vedere il mio conteggio personale",
+    "what can you help me with and what not"
+   ],
+   "aliases": [
+    "zuständig",
+    "grenzen",
+    "was kannst du",
+    "hilfe",
+    "cassie",
+    "assistent",
+    "voicebot",
+    "ki assistent",
+    "limites",
+    "limiti",
+    "scope",
+    "myCSS",
+    "css kontakt"
+   ],
+   "checked": "2026-12-04",
+   "other_numbers": [
+    144
+   ]
+  },
+  {
+   "id": "rule-franchise-wechseln",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Franchise wechseln: die Regeln",
+   "text": "Eine neue Franchise gilt immer ab dem 1. Januar. Eine höhere Franchise wählen Sie auf Beginn des nächsten Jahres. Eine tiefere Franchise geht nur auf Ende Jahr und mit den Kündigungsfristen, also bis Ende November nach der Prämienmitteilung.",
+   "limits": "Die Fristen für 2027 stehen auf der Karte zum Dezember 2026.",
+   "owns": [
+    "franchise_change_rule"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Die Wahl einer höheren Franchise kann nur auf den Beginn eines Kalenderjahres erfolgen.",
+     "cites": "KVV Art. 94 Abs. 1"
+    },
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Der Wechsel zu einer tieferen Franchise, in eine Bonusversicherung oder zu einem anderen Versicherer ist unter Einhaltung der in Artikel 7 Absätze 1 und 2 KVG festgesetzten Kündigungsfristen auf das Ende eines Kalenderjahres möglich.",
+     "cites": "KVV Art. 94 Abs. 2"
+    },
+    {
+     "file": "sources/bag-wahlfranchisen.txt",
+     "url": "https://www.bag.admin.ch/de/krankenversicherung-wahlfranchisen",
+     "label": "BAG, abgerufen 4.12.2026",
+     "quote": "Ein Wechsel der Franchise kann jeweils nur auf Beginn eines Kalenderjahres erfolgen."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/schnell-erledigt/selber-erledigen/versicherung-anpassen/franchise-aendern.md",
+     "url": "https://www.css.ch/de/privatkunden/schnell-erledigt/selber-erledigen/versicherung-anpassen/franchise-aendern.html",
+     "label": "CSS, Stand 2026-05-28",
+     "quote": "Sie können Ihre Franchise jedes Jahr ändern: Melden Sie eine Senkung bis zum letzten Arbeitstag im November und eine Erhöhung bis zum letzten Arbeitstag im Dezember – jeweils innerhalb unserer Öffnungszeiten. Die Änderung gilt ab dem 1. Januar."
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "wie kann ich meine franchise wechseln",
+    "wann gilt eine neue franchise",
+    "kann ich die franchise mitten im jahr senken",
+    "ich will eine höhere franchise wann muss ich das melden",
+    "wie chan i d franchise wächsle",
+    "chan i d franchise mitte im jahr ändere",
+    "comment changer de franchise",
+    "puis-je baisser ma franchise en cours d'année",
+    "come posso cambiare franchigia",
+    "posso abbassare la franchigia durante l'anno",
+    "how do i change my deductible level"
+   ],
+   "aliases": [
+    "franchise wechseln",
+    "franchise wächsle",
+    "franchise ändern",
+    "franschise wechseln",
+    "höhere franchise",
+    "tiefere franchise",
+    "changer franchise",
+    "cambiare franchigia",
+    "change deductible",
+    "kündigungsfrist",
+    "ende november",
+    "franchisewechsel"
+   ],
+   "checked": "2026-12-04"
+  },
+  {
+   "id": "rule-praemie",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Prämie und Kostenbeteiligung sind nicht dasselbe",
+   "text": "Die Prämie zahlen Sie jeden Monat, auch wenn Sie gesund sind. Franchise, Selbstbehalt und Spitalbeitrag zahlen Sie nur, wenn Sie Leistungen beziehen. Die Prämie hängt vom Versicherer, vom Modell, von der Franchise und vom Wohnort ab. Eine höhere Franchise gibt einen Prämienrabatt, höchstens 70 Prozent des zusätzlichen Risikos.",
+   "limits": "Prämienbeträge nennt Cassie nicht; vergleichen Sie auf priminfo.admin.ch.",
+   "owns": [
+    "premium_vs_costshare",
+    "premium_rebate_max"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/chch-praemien.txt",
+     "url": "https://www.ch.ch/de/pramien-krankenkasse",
+     "label": "ch.ch, abgerufen 4.12.2026",
+     "quote": "Die Krankenkassenprämie ist der Versicherungsbeitrag, den Sie monatlich an Ihre Krankenkasse bezahlen müssen."
+    },
+    {
+     "file": "sources/chch-praemien.txt",
+     "url": "https://www.ch.ch/de/pramien-krankenkasse",
+     "label": "ch.ch, abgerufen 4.12.2026",
+     "quote": "Weiter spielt eine Rolle, welches Versicherungsmodell und welche Franchise Sie wählen und wo Sie wohnen."
+    },
+    {
+     "file": "sources/bag-wahlfranchisen.txt",
+     "url": "https://www.bag.admin.ch/de/krankenversicherung-wahlfranchisen",
+     "label": "BAG, abgerufen 4.12.2026",
+     "quote": "Es darf höchstens ein Rabatt von 70 Prozent auf das zusätzlich übernommene Risiko gewährt werden."
+    },
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Die Prämienreduktion je Kalenderjahr darf nicht höher sein als 70 Prozent des von den Versicherten mit der Wahl der höheren Franchise übernommenen Risikos, sich an den Kosten zu beteiligen.",
+     "cites": "KVV Art. 95 Abs. 2bis"
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "was ist der unterschied zwischen prämie und franchise",
+    "muss ich die prämie auch zahlen wenn ich nie zum arzt gehe",
+    "wovon hängt die höhe der prämie ab",
+    "wie viel rabatt gibt eine höhere franchise bei der prämie",
+    "isch d prämie s gliiche wie d franchise",
+    "muen i d prämie zahle au wenn i gsund bi",
+    "quelle est la différence entre prime et franchise",
+    "dois-je payer la prime même si je suis en bonne santé",
+    "qual è la differenza tra premio e franchigia",
+    "devo pagare il premio anche se sono sano",
+    "what is the difference between premium and deductible"
+   ],
+   "aliases": [
+    "prämie",
+    "praemie",
+    "premie",
+    "monatsprämie",
+    "krankenkassenprämie",
+    "prime",
+    "premio",
+    "premium",
+    "prämienrabatt",
+    "kostenbeteiligung",
+    "monatlich",
+    "kassenprämie"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "fact-F14",
+    "fact-F14-de",
+    "kb-praemie-01",
+    "kb-praemie-02",
+    "kb-fr-primes-01"
+   ]
+  },
+  {
+   "id": "rule-maximum-pro-jahr",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Wie viel zahle ich höchstens im Jahr?",
+   "text": "Mit gewöhnlichen Leistungen zahlen Sie pro Jahr höchstens Ihre Franchise plus 700 Franken Selbstbehalt. Bei einer Franchise von 300 Franken sind das 1000 Franken, bei 2500 Franken sind es 3200 Franken. Dazu kommen der Spitalbeitrag und der höhere Selbstbehalt bei gewissen Medikamenten.",
+   "limits": "Für Kinder gilt ein Höchstbetrag von 350 Franken Selbstbehalt.",
+   "owns": [
+    "max_per_year"
+   ],
+   "amounts": [
+    {
+     "chf": 700,
+     "what": "cap_adult"
+    },
+    {
+     "chf": 300,
+     "what": "example_franchise_low"
+    },
+    {
+     "chf": 1000,
+     "what": "example_total_low",
+     "derived": "300+700"
+    },
+    {
+     "chf": 2500,
+     "what": "example_franchise_high"
+    },
+    {
+     "chf": 3200,
+     "what": "example_total_high",
+     "derived": "2500+700"
+    },
+    {
+     "chf": 350,
+     "what": "cap_child"
+    }
+   ],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/chch-praemien.txt",
+     "url": "https://www.ch.ch/de/pramien-krankenkasse",
+     "label": "ch.ch, abgerufen 4.12.2026",
+     "quote": "Sie müssen sich pro Jahr also maximal mit der gewählten Franchise plus 700 Franken an Ihren Gesundheitskosten beteiligen."
+    },
+    {
+     "file": "sources/chch-praemien.txt",
+     "url": "https://www.ch.ch/de/pramien-krankenkasse",
+     "label": "ch.ch, abgerufen 4.12.2026",
+     "quote": "Für Erwachsene beträgt die tiefste Franchise 300 Franken, die höchste 2500 Franken."
+    },
+    {
+     "file": "sources/chch-praemien.txt",
+     "url": "https://www.ch.ch/de/pramien-krankenkasse",
+     "label": "ch.ch, abgerufen 4.12.2026",
+     "quote": "Dieser sogenannte Selbstbehalt ist auf 700 Franken (Kinder 350 Franken) pro Jahr begrenzt."
+    }
+   ],
+   "visual": "cap_bar",
+   "fixed": false,
+   "asks": [
+    "wie viel zahle ich höchstens im jahr",
+    "was ist das maximum das ich pro jahr selber bezahlen muss",
+    "wie viel kostet mich ein teures jahr mit franchise 2500",
+    "gibt es eine obergrenze für meine kosten",
+    "wie vill mues i im jahr maximal sälber zahle",
+    "gits e obergrenze für was i sälber zahle",
+    "combien je paie au maximum par année",
+    "y a-t-il un plafond pour ma participation aux coûts",
+    "quanto pago al massimo all'anno",
+    "c'è un tetto massimo per i miei costi",
+    "what is the most i can pay out of pocket in a year"
+   ],
+   "aliases": [
+    "maximum",
+    "höchstens",
+    "obergrenze",
+    "maximal im jahr",
+    "plafond",
+    "tetto massimo",
+    "out of pocket",
+    "max kosten",
+    "höchstbetrag jahr",
+    "3200 franken",
+    "1000 franken",
+    "maximum pro jahr"
+   ],
+   "checked": "2026-12-04"
+  },
+  {
+   "id": "rule-kinder-familie",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Kinder und mehrere Kinder in der Familie",
+   "text": "Kinder bis 18 zahlen keine ordentliche Franchise und höchstens 350 Franken Selbstbehalt pro Jahr. Mehrere Kinder einer Familie beim gleichen Versicherer zahlen zusammen höchstens so viel wie eine erwachsene Person: 300 Franken Franchise plus 700 Franken Selbstbehalt, also 1000 Franken. Mit wählbaren Franchisen zahlen sie zusammen höchstens das Doppelte des Höchstbetrags je Kind.",
+   "limits": "Die genauen Beträge für Ihre Familie nennt die CSS.",
+   "owns": [
+    "family_cap",
+    "family_cap_optional"
+   ],
+   "amounts": [
+    {
+     "chf": 350,
+     "what": "cap_child"
+    },
+    {
+     "chf": 300,
+     "what": "franchise_ordinary"
+    },
+    {
+     "chf": 700,
+     "what": "cap_adult"
+    },
+    {
+     "chf": 1000,
+     "what": "family_cap_ordinary",
+     "derived": "300+700"
+    }
+   ],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/kvg.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de",
+     "label": "KVG, Fassung 1.7.2026",
+     "quote": "Sind mehrere Kinder einer Familie beim gleichen Versicherer versichert, so sind für sie zusammen höchstens die Franchise und der Höchstbetrag des Selbstbehaltes für eine erwachsene Person zu entrichten.",
+     "cites": "KVG Art. 64 Abs. 4"
+    },
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Die Franchise nach Artikel 64 Absatz 2 Buchstabe a KVG beträgt 300 Franken je Kalenderjahr.",
+     "cites": "KVV Art. 103 Abs. 1"
+    },
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Der jährliche Höchstbetrag des Selbstbehaltes nach Artikel 64 Absatz 2 Buchstabe b KVG beläuft sich auf 700 Franken für Erwachsene und 350 Franken für Kinder.",
+     "cites": "KVV Art. 103 Abs. 2"
+    },
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Sind mehrere Kinder einer Familie beim gleichen Versicherer versichert, so darf ihre Kostenbeteiligung das Zweifache des Höchstbetrages je Kind (wählbare Franchise und Selbstbehalt nach Art. 103 Abs. 2) nicht übersteigen.",
+     "cites": "KVV Art. 93 Abs. 3"
+    },
+    {
+     "file": "sources/bag-kostenbeteiligung.txt",
+     "url": "https://www.bag.admin.ch/de/krankenversicherung-kostenbeteiligung-fuer-in-der-schweiz-wohnhafte-versicherte",
+     "label": "BAG, abgerufen 4.12.2026",
+     "quote": "(Kinder und Jugendliche bis 18 Jahre: 350 Franken)"
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "zahlen kinder auch eine franchise",
+    "was zahle ich für mein kind beim arzt",
+    "gibt es für mehrere kinder in einer familie eine grenze",
+    "ab wann hat man eine ordentliche franchise",
+    "muen chind au e franchise zahle",
+    "wie vill mues i für mini chind höchstens zahle",
+    "les enfants paient-ils une franchise",
+    "y a-t-il un plafond pour plusieurs enfants dans la famille",
+    "i bambini pagano una franchigia",
+    "c'è un massimo per più figli della stessa famiglia",
+    "do children pay a deductible"
+   ],
+   "aliases": [
+    "kinder",
+    "kind",
+    "chind",
+    "familie",
+    "geschwister",
+    "mehrere kinder",
+    "enfants",
+    "bambini",
+    "children",
+    "kinderfranchise",
+    "350 franken",
+    "unter 18"
+   ],
+   "checked": "2026-12-04",
+   "other_numbers": [
+    18
+   ],
+   "replaces": [
+    "lr-family-max"
+   ]
+  },
+  {
+   "id": "rule-medikamente-40",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Gewisse Medikamente: 40 Prozent Selbstbehalt",
+   "text": "Für Medikamente, die mindestens 10 Prozent teurer sind als das günstigste Drittel der Mittel mit demselben Wirkstoff, beträgt der Selbstbehalt 40 statt 10 Prozent. Das gilt nicht, wenn die Ärztin oder der Arzt das teurere Mittel aus medizinischen Gründen verschreibt. Der zusätzliche Teil zählt nur zur Hälfte an den Höchstbetrag, so sind mehr als 700 Franken möglich.",
+   "limits": "Cassie rechnet solche Rechnungen nicht aus.",
+   "owns": [
+    "copay_40"
+   ],
+   "amounts": [
+    {
+     "chf": 700,
+     "what": "cap_adult"
+    }
+   ],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/klv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de",
+     "label": "KLV, Fassung 1.8.2026",
+     "quote": "Für Arzneimittel, deren Fabrikabgabepreis den Durchschnitt der Fabrikabgabepreise des günstigsten Drittels aller Arzneimittel mit gleicher Wirkstoffzusammensetzung auf der Spezialitätenliste um mindestens 10 Prozent übersteigt, beträgt der Selbstbehalt 40 Prozent der die Franchise übersteigenden Kosten.",
+     "cites": "KLV Art. 38a Abs. 1"
+    },
+    {
+     "file": "sources/bag-kostenbeteiligung.txt",
+     "url": "https://www.bag.admin.ch/de/krankenversicherung-kostenbeteiligung-fuer-in-der-schweiz-wohnhafte-versicherte",
+     "label": "BAG, abgerufen 4.12.2026",
+     "quote": "Diese Bestimmung gilt nicht, wenn der Arzt oder die Ärztin das Originalpräparat aus medizinischen Gründen ausdrücklich verordnet."
+    },
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "wird der den gesetzlichen Ansatz übersteigende Betrag nur zur Hälfte an den Höchstbetrag nach Artikel 103 Absatz 2 angerechnet.",
+     "cites": "KVV Art. 104a Abs. 2"
+    },
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Der jährliche Höchstbetrag des Selbstbehaltes nach Artikel 64 Absatz 2 Buchstabe b KVG beläuft sich auf 700 Franken für Erwachsene und 350 Franken für Kinder.",
+     "cites": "KVV Art. 103 Abs. 2"
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "warum muss ich bei meinem medikament vierzig prozent selber zahlen",
+    "was ist der höhere selbstbehalt bei medikamenten",
+    "gibt es günstigere medikamente mit demselben wirkstoff",
+    "wann zahle ich zehn und wann vierzig prozent bei medikamenten",
+    "worum mues i bi dem medikament vierzg prozent sälber zahle",
+    "was isch de höcher selbstbehalt bi medikamänt",
+    "pourquoi je paie 40 pour cent pour mon médicament",
+    "c'est quoi la quote-part plus élevée pour les médicaments",
+    "perché pago il 40 per cento per il mio medicamento",
+    "cos'è l'aliquota più alta per i medicamenti",
+    "why do i pay 40 percent for my medication"
+   ],
+   "aliases": [
+    "medikament",
+    "medikamänt",
+    "medis",
+    "vierzig prozent",
+    "40 prozent",
+    "generika",
+    "wirkstoff",
+    "médicament",
+    "medicamento",
+    "medication",
+    "originalpräparat",
+    "apotheke"
+   ],
+   "checked": "2026-12-04",
+   "other_numbers": [
+    40
+   ],
+   "replaces": [
+    "fact-F7",
+    "fact-F7-de",
+    "kb-medikamente-01",
+    "lr-medicines-40"
+   ]
+  },
+  {
+   "id": "rule-impfungen",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Impfungen: keine Franchise, 10 Prozent Selbstbehalt",
+   "text": "Seit dem 1. Januar 2026 zahlen Sie auf Impfungen der Grundversicherung keine Franchise mehr. Der Selbstbehalt von 10 Prozent bleibt.",
+   "limits": "Impfungen für Reisen oder für die Arbeit zahlt die Grundversicherung nicht.",
+   "owns": [
+    "vaccination"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": "2026-01-01",
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/bag-impfungen.txt",
+     "url": "https://www.bag.admin.ch/de/prophylaktische-impfungen",
+     "label": "BAG, abgerufen 4.12.2026",
+     "quote": "Ab 1. Januar 2026 wird auf den Impfungen keine Franchise mehr erhoben. Der Selbstbehalt (10% Kostenbeteiligung) bleibt weiterhin geschuldet."
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "muss ich für eine impfung die franchise zahlen",
+    "was kostet mich eine impfung bei der grundversicherung",
+    "gilt die franchise auch bei impfungen",
+    "zahlt die krankenkasse eine reiseimpfung",
+    "mues i für d impfig d franchise zahle",
+    "wie vill zahl i sälber für e impfig",
+    "dois-je payer la franchise pour un vaccin",
+    "l'assurance paie-t-elle un vaccin pour voyager",
+    "devo pagare la franchigia per una vaccinazione",
+    "l'assicurazione paga il vaccino per un viaggio",
+    "do i pay the deductible for a vaccination"
+   ],
+   "aliases": [
+    "impfung",
+    "impfig",
+    "impfen",
+    "impfungen",
+    "vaccin",
+    "vaccino",
+    "vaccination",
+    "reiseimpfung",
+    "grippeimpfung",
+    "zecken impfung",
+    "keine franchise",
+    "spritze"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "lr-vaccinations"
+   ]
+  },
+  {
+   "id": "rule-mutterschaft",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Schwangerschaft und Mutterschaft: wann keine Kostenbeteiligung",
+   "text": "Für Kontrollen, Ultraschall, Geburt, Geburtsvorbereitung und Stillberatung zahlen Sie weder Franchise noch Selbstbehalt. Für andere Behandlungen in der Schwangerschaft zählt das Behandlungsdatum. Bis 31. Dezember 2026: keine Kostenbeteiligung ab der 13. Schwangerschaftswoche bis 8 Wochen nach der Geburt. Ab 1. Januar 2027: schon ab Beginn der Schwangerschaft, bestätigt von Ärztin, Arzt oder Hebamme, bis 8 Wochen nach der Geburt, neu auch bei Unfällen.",
+   "limits": "Ob eine bestimmte Rechnung befreit ist, entscheidet die CSS.",
+   "owns": [
+    "maternity_services",
+    "maternity_illness"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/bag-kostenbeteiligung.txt",
+     "url": "https://www.bag.admin.ch/de/krankenversicherung-kostenbeteiligung-fuer-in-der-schweiz-wohnhafte-versicherte",
+     "label": "BAG, abgerufen 4.12.2026",
+     "quote": "Spezifische Mutterschaftsleistungen, d.h. Kontrolluntersuchungen während und nach der Schwangerschaft (inkl. Ultraschalluntersuchungen), Geburt und Geburtshilfe, Geburtsvorbereitungskurse und Stillberatung."
+    },
+    {
+     "file": "sources/bag-kostenbeteiligung.txt",
+     "url": "https://www.bag.admin.ch/de/krankenversicherung-kostenbeteiligung-fuer-in-der-schweiz-wohnhafte-versicherte",
+     "label": "BAG, abgerufen 4.12.2026",
+     "quote": "Ab der 13. Schwangerschaftswoche und bis acht Wochen nach der Geburt müssen sich Frauen nicht mehr an den Kosten für allgemeine medizinische Leistungen und Pflegeleistungen bei Krankheit beteiligen."
+    },
+    {
+     "file": "sources/bag-mm-mutterschaft-2027.txt",
+     "url": "https://www.bag.admin.ch/de/newnsb/s9YnGAWYCA0X",
+     "label": "BAG Medienmitteilung 25.11.2026",
+     "quote": "Schwangere werden neu bereits ab Beginn der Schwangerschaft für Leistungen im Krankheitsfall, Pflegeleistungen bei Krankheit, Geburtsgebrechen, Unfälle und straflosen Abbruch der Schwangerschaft von der Kostenbeteiligung (Franchise und Selbstbehalt) befreit."
+    },
+    {
+     "file": "sources/bag-mm-mutterschaft-2027.txt",
+     "url": "https://www.bag.admin.ch/de/newnsb/s9YnGAWYCA0X",
+     "label": "BAG Medienmitteilung 25.11.2026",
+     "quote": "Mit der Änderung per 1. Januar 2027 erhalten auch Hebammen diese Kompetenz."
+    },
+    {
+     "file": "sources/as-2026-294.txt",
+     "url": "https://www.fedlex.admin.ch/eli/oc/2026/294/de",
+     "label": "AS 2026 294",
+     "quote": "die ab Beginn der durch Ärzte und Ärztinnen oder Hebammen bestimmten Schwangerschaft, während der Niederkunft und bis acht Wochen nach der Niederkunft oder dem Ende der Schwangerschaft erbracht werden.",
+     "cites": "KVG Art. 64 Abs. 7 Bst. b, Fassung ab 1.1.2027"
+    }
+   ],
+   "visual": "pregnancy_timeline",
+   "fixed": false,
+   "asks": [
+    "zahle ich in der schwangerschaft franchise und selbstbehalt",
+    "was kostet mich die geburt",
+    "sind ultraschall und kontrollen in der schwangerschaft gratis",
+    "bin ich bei mutterschaft von der kostenbeteiligung befreit",
+    "mues i bi dr schwangerschaft e franchise zahle",
+    "chostet mi d geburt öppis sälber",
+    "est-ce que je paie une franchise pendant la grossesse",
+    "l'accouchement est-il sans participation aux coûts",
+    "pago la franchigia durante la gravidanza",
+    "il parto è senza partecipazione ai costi",
+    "do i pay a deductible during pregnancy"
+   ],
+   "aliases": [
+    "schwangerschaft",
+    "schwanger",
+    "schwangerschaftskontrolle",
+    "mutterschaft",
+    "geburt",
+    "ultraschall",
+    "hebamme",
+    "grossesse",
+    "gravidanza",
+    "pregnancy",
+    "maternity",
+    "stillberatung",
+    "geburtsvorbereitung"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "kb-mutterschaft-01",
+    "fact-F8",
+    "fact-F8-de",
+    "lr-maternity-2027",
+    "lr-pregnancy-until-2026",
+    "lr-pregnancy-from-2027"
+   ],
+   "other_numbers": [
+    13,
+    8
+   ]
+  },
+  {
+   "id": "rule-transport",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Krankentransport und Rettung",
+   "text": "Die Grundversicherung zahlt die Hälfte der Kosten für einen medizinisch nötigen Krankentransport, höchstens 500 Franken pro Jahr. Für Rettungen in der Schweiz zahlt sie die Hälfte, höchstens 5000 Franken pro Jahr.",
+   "limits": "Den Rest zahlen Sie selbst oder eine Zusatzversicherung; dazu gibt die CSS Auskunft.",
+   "owns": [
+    "transport",
+    "rescue"
+   ],
+   "amounts": [
+    {
+     "chf": 500,
+     "what": "transport_max"
+    },
+    {
+     "chf": 5000,
+     "what": "rescue_max"
+    }
+   ],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/klv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de",
+     "label": "KLV, Fassung 1.8.2026",
+     "quote": "Maximal wird pro Kalenderjahr ein Betrag von 500 Franken übernommen.",
+     "cites": "KLV Art. 26 Abs. 1"
+    },
+    {
+     "file": "sources/klv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de",
+     "label": "KLV, Fassung 1.8.2026",
+     "quote": "Die Versicherung übernimmt 50 Prozent der Kosten von medizinisch indizierten Krankentransporten",
+     "cites": "KLV Art. 26 Abs. 1"
+    },
+    {
+     "file": "sources/klv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de",
+     "label": "KLV, Fassung 1.8.2026",
+     "quote": "Die Versicherung übernimmt für Rettungen in der Schweiz 50 Prozent der Rettungskosten. Maximal wird pro Kalenderjahr ein Betrag von 5000 Franken übernommen.",
+     "cites": "KLV Art. 27"
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/krankenkasse/zusatzversicherungen/livo/notfallversicherung-livo.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/krankenkasse/zusatzversicherungen/livo/notfallversicherung-livo.html",
+     "label": "CSS, Stand 2026-07-29",
+     "quote": "Die Grundversicherung zahlt 50% der Transportkosten bis zu CHF 500 pro Jahr für Krankentransporte in der Schweiz."
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "zahlt die krankenkasse den krankenwagen",
+    "was kostet mich ein rettungseinsatz",
+    "bis wie viel bezahlt die versicherung einen krankentransport",
+    "ich wurde mit der ambulanz ins spital gebracht wer zahlt das",
+    "zahlt d chrankekasse d ambulanz",
+    "wie vill zahlt d versicherig für en rettigsfahrt",
+    "l'assurance paie-t-elle l'ambulance",
+    "qui paie le transport en urgence à l'hôpital",
+    "l'assicurazione paga l'ambulanza",
+    "chi paga il trasporto di soccorso",
+    "does insurance pay for an ambulance"
+   ],
+   "aliases": [
+    "ambulanz",
+    "krankenwagen",
+    "rettung",
+    "rettig",
+    "krankentransport",
+    "transport",
+    "ambulance",
+    "ambulanza",
+    "helikopter",
+    "rega",
+    "rettungsdienst",
+    "sanität"
+   ],
+   "checked": "2026-12-04"
+  },
+  {
+   "id": "rule-zahnarzt",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Zahnarzt: meistens nicht in der Grundversicherung",
+   "text": "Die Grundversicherung zahlt den Zahnarzt nur in Ausnahmefällen: bei einer schweren, nicht vermeidbaren Erkrankung des Kausystems, bei einer schweren Allgemeinerkrankung oder nach einem Unfall, wenn keine Unfallversicherung zahlt. Normale Kontrollen, Füllungen und Zahnspangen zahlt sie nicht.",
+   "limits": "Ob ein Fall dazugehört, entscheidet die CSS.",
+   "owns": [
+    "dental"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/kvg.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de",
+     "label": "KVG, Fassung 1.7.2026",
+     "quote": "durch eine schwere, nicht vermeidbare Erkrankung des Kausystems bedingt ist; oder",
+     "cites": "KVG Art. 31 Abs. 1"
+    },
+    {
+     "file": "sources/kvg.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de",
+     "label": "KVG, Fassung 1.7.2026",
+     "quote": "Sie übernimmt auch die Kosten der Behandlung von Schäden des Kausystems, die durch einen Unfall nach Artikel 1 Absatz 2 Buchstabe b verursacht worden sind.",
+     "cites": "KVG Art. 31 Abs. 2"
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/gut-zu-wissen/versicherungstipps/zahnspange-kosten.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/gut-zu-wissen/versicherungstipps/zahnspange-kosten.html",
+     "label": "CSS, Stand 2026-08-06",
+     "quote": "Das geht ganz schön ins Geld, die Grundversicherung der gesetzlichen Krankenkasse in der Schweiz deckt solche Leistungen nicht ab."
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "zahlt die krankenkasse den zahnarzt",
+    "ich brauche eine füllung wird das von der grundversicherung bezahlt",
+    "übernimmt die kasse eine zahnspange",
+    "wann zahlt die grundversicherung beim zahnarzt",
+    "zahlt d chrankekasse de zahnarzt",
+    "wird e zahnspange vo de grundversicherig zahlt",
+    "l'assurance de base paie-t-elle le dentiste",
+    "est-ce que l'appareil dentaire est remboursé",
+    "l'assicurazione di base paga il dentista",
+    "l'apparecchio per i denti è rimborsato",
+    "does basic insurance cover the dentist"
+   ],
+   "aliases": [
+    "zahnarzt",
+    "zahnarzt rächnig",
+    "zahnarzt rechnung",
+    "zähne",
+    "zahnspange",
+    "füllung",
+    "dentiste",
+    "dentista",
+    "dentist",
+    "zahnbehandlung",
+    "karies",
+    "zahnkontrolle"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "fact-F12",
+    "fact-F12-de"
+   ]
+  },
+  {
+   "id": "rule-ausland",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Notfall im Ausland",
+   "text": "Werden Sie bei einem vorübergehenden Aufenthalt im Ausland zum Notfall, zahlt die Grundversicherung die Behandlung, höchstens das Doppelte dessen, was sie in der Schweiz kosten würde. Wer für eine Behandlung extra ins Ausland reist, ist kein Notfall.",
+   "limits": "Bei hohen Kosten, zum Beispiel in den USA, kann ein Rest bleiben.",
+   "owns": [
+    "abroad_emergency"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Die obligatorische Krankenpflegeversicherung übernimmt die Kosten von Behandlungen, die in Notfällen im Ausland erbracht werden.",
+     "cites": "KVV Art. 36 Abs. 2"
+    },
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "wird höchstens der doppelte Betrag der Kosten übernommen, die in der Schweiz vergütet würden",
+     "cites": "KVV Art. 36 Abs. 4"
+    },
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Kein Notfall besteht, wenn sich Versicherte zum Zwecke dieser Behandlung ins Ausland begeben.",
+     "cites": "KVV Art. 36 Abs. 2"
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/schnell-erledigt/hilfe-erhalten/leistungscheck/ausland.md",
+     "url": "https://www.css.ch/de/privatkunden/schnell-erledigt/hilfe-erhalten/leistungscheck/ausland.html",
+     "label": "CSS, Stand 2026-11-23",
+     "quote": "Die Grundversicherung vergütet höchstens das Doppelte des Betrags, den sie für die gleiche Leistung in der Schweiz übernehmen würde."
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "was passiert wenn ich im ausland zum arzt muss",
+    "zahlt die grundversicherung eine behandlung in den ferien im ausland",
+    "ich hatte einen unfall im urlaub wer bezahlt",
+    "wie viel zahlt die kasse bei einem notfall im ausland",
+    "was isch wenn i im usland zum dokter mues",
+    "zahlt d chrankekasse im usland",
+    "que se passe-t-il si je dois aller chez le médecin à l'étranger",
+    "l'assurance paie-t-elle un traitement d'urgence à l'étranger",
+    "cosa succede se devo andare dal medico all'estero",
+    "l'assicurazione paga un'urgenza all'estero",
+    "what if i need a doctor abroad on holiday"
+   ],
+   "aliases": [
+    "ausland",
+    "usland",
+    "ferien",
+    "urlaub",
+    "notfall ausland",
+    "étranger",
+    "estero",
+    "abroad",
+    "reise",
+    "auslandbehandlung",
+    "doppelte",
+    "usa"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "fact-F13",
+    "fact-F13-de"
+   ]
+  },
+  {
+   "id": "rule-physio-labor",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Physiotherapie und Laboranalysen",
+   "text": "Physiotherapie zahlt die Grundversicherung, wenn eine Ärztin oder ein Arzt sie anordnet: höchstens neun Sitzungen pro Anordnung, die erste innert fünf Wochen. Für weitere Sitzungen braucht es eine neue Anordnung. Auch ärztlich verordnete Laboranalysen zahlt sie. Franchise und Selbstbehalt gelten dabei wie bei allen anderen Kosten.",
+   "limits": "Ob eine bestimmte Behandlung bezahlt wird, entscheidet die CSS.",
+   "owns": [
+    "physio",
+    "lab"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/klv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de",
+     "label": "KLV, Fassung 1.8.2026",
+     "quote": "Die Versicherung übernimmt je ärztliche Anordnung die Kosten von höchstens neun Sitzungen, wobei die erste Behandlung innert fünf Wochen seit der ärztlichen Anordnung durchgeführt werden muss.",
+     "cites": "KLV Art. 5 Abs. 2"
+    },
+    {
+     "file": "sources/klv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de",
+     "label": "KLV, Fassung 1.8.2026",
+     "quote": "Für die Übernahme von weiteren Sitzungen ist eine neue ärztliche Anordnung erforderlich.",
+     "cites": "KLV Art. 5 Abs. 3"
+    },
+    {
+     "file": "sources/kvg.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de",
+     "label": "KVG, Fassung 1.7.2026",
+     "quote": "verordneten Analysen, Arzneimittel und der Untersuchung oder Behandlung dienenden Mittel und Gegenstände;",
+     "cites": "KVG Art. 25 Abs. 2 Bst. b"
+    },
+    {
+     "file": "sources/kvg.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de",
+     "label": "KVG, Fassung 1.7.2026",
+     "quote": "Die Versicherten beteiligen sich an den Kosten der für sie erbrachten Leistungen.",
+     "cites": "KVG Art. 64 Abs. 1"
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "zahlt die krankenkasse die physiotherapie",
+    "wie viele sitzungen physio bezahlt die grundversicherung",
+    "mini ärztin het mir physio verschriebe zahlt das d kasse",
+    "brauche ich eine neue verordnung für mehr physio sitzungen",
+    "werden blutuntersuchungen im labor von der grundversicherung bezahlt",
+    "est-ce que l'assurance de base paie la physiothérapie",
+    "la cassa malati paga la fisioterapia",
+    "does basic insurance cover physiotherapy sessions",
+    "zahlt die kasse die füsio",
+    "zahlt die krankenkasse das labor und die blutwerte"
+   ],
+   "aliases": [
+    "Physio",
+    "Füsio",
+    "Fisio",
+    "physiothérapie",
+    "fisioterapia",
+    "physiotherapy",
+    "physical therapy",
+    "Labor",
+    "Blutuntersuchung",
+    "Laboranalysen",
+    "analyses de laboratoire",
+    "analisi di laboratorio",
+    "lab tests",
+    "blood test",
+    "Verordnung",
+    "Sitzungen",
+    "fisio terapie",
+    "physio therapie"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "fact-F10",
+    "fact-F10-de",
+    "fact-F11",
+    "fact-F11-de"
+   ]
+  },
+  {
+   "id": "rule-frueherkennung",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Früherkennung: Mammografie und Darmkrebs ohne Franchise",
+   "text": "Für die Screening-Mammografie in einem Programm, ab 50 alle zwei Jahre, zahlen Sie keine Franchise. Auch die Darmkrebs-Früherkennung von 50 bis 74 ist ohne Franchise, wenn sie in einem kantonalen Programm stattfindet; solche Programme gibt es in 16 Kantonen, zum Beispiel Basel-Stadt, Bern, Genf, Luzern, St. Gallen, Tessin und Waadt. Der Selbstbehalt von 10 Prozent bleibt.",
+   "limits": "Ob es in Ihrem Kanton ein Programm gibt, sagt Ihnen der Kanton oder die CSS.",
+   "owns": [
+    "screening"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/klv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de",
+     "label": "KLV, Fassung 1.8.2026",
+     "quote": "Ab dem vollendeten 50. Lebensjahr alle zwei Jahre. Im Rahmen eines Programms zur Früherkennung des Brustkrebses",
+     "cites": "KLV Art. 12e Bst. c"
+    },
+    {
+     "file": "sources/klv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de",
+     "label": "KLV, Fassung 1.8.2026",
+     "quote": "Auf dieser Leistung wird keine Franchise erhoben.",
+     "cites": "KLV Art. 12e Bst. c"
+    },
+    {
+     "file": "sources/klv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de",
+     "label": "KLV, Fassung 1.8.2026",
+     "quote": "Im Alter von 50 bis 74 Jahren.",
+     "cites": "KLV Art. 12e Bst. d"
+    },
+    {
+     "file": "sources/klv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de",
+     "label": "KLV, Fassung 1.8.2026",
+     "quote": "Findet die Untersuchung im Rahmen der Früherkennungsprogramme in den Kantonen Basel-Landschaft, Basel-Stadt, Bern, Freiburg, Genf, Glarus, Graubünden, Jura, Luzern, Neuenburg, Solothurn, St. Gallen, Tessin, Uri, Waadt oder Wallis statt, wird auf der Leistung keine Franchise erhoben.",
+     "cites": "KLV Art. 12e Bst. d"
+    },
+    {
+     "file": "sources/kvg.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de",
+     "label": "KVG, Fassung 1.7.2026",
+     "quote": "einzelne Leistungen der medizinischen Prävention von der Franchise ausnehmen.",
+     "cites": "KVG Art. 64 Abs. 6 Bst. d"
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "handover": {
+    "to": [
+     "Kanton",
+     "CSS 0844 277 277"
+    ]
+   },
+   "asks": [
+    "muss ich für die mammografie die franchise zahlen",
+    "ist die darmkrebs vorsorge ohne franchise",
+    "zahlt d kasse s mammogramm im screening programm",
+    "gibt es in meinem kanton ein programm für darmkrebs früherkennung",
+    "ab welchem alter wird die mammografie bezahlt",
+    "la mammographie de dépistage est-elle sans franchise",
+    "lo screening del cancro al colon è senza franchigia",
+    "is breast cancer screening free of the deductible",
+    "darm krebs vor sorge koloskopie krankenkasse",
+    "mammo grafie franchise"
+   ],
+   "aliases": [
+    "Mammografie",
+    "Mammographie",
+    "Screening",
+    "Brustkrebs",
+    "Darmkrebs",
+    "Koloskopie",
+    "Darmspiegelung",
+    "Früherkennung",
+    "Vorsorge",
+    "dépistage",
+    "mammographie",
+    "cancer du côlon",
+    "screening",
+    "mammografia",
+    "cancro al colon",
+    "colonoscopy",
+    "breast cancer screening",
+    "Stuhltest",
+    "Kolonkarzinom"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "lr-screening"
+   ],
+   "other_numbers": [
+    50,
+    74,
+    16
+   ]
+  },
+  {
+   "id": "rule-unfall",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Unfall: wann die Grundversicherung zahlt",
+   "text": "Bei einem Unfall zahlt die Grundversicherung nur, wenn keine Unfallversicherung zahlt, zum Beispiel die obligatorische Unfallversicherung über den Arbeitgeber.",
+   "limits": "Ob ein bestimmter Unfall gedeckt ist, entscheidet die CSS.",
+   "owns": [
+    "accident"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/kvg.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de",
+     "label": "KVG, Fassung 1.7.2026",
+     "quote": "Unfall (Art. 4 ATSG), soweit dafür keine Unfallversicherung aufkommt;",
+     "cites": "KVG Art. 1a Abs. 2 Bst. b"
+    },
+    {
+     "file": "sources/chch-praemien.txt",
+     "url": "https://www.ch.ch/de/pramien-krankenkasse",
+     "label": "ch.ch, abgerufen 4.12.2026",
+     "quote": "sind Sie obligatorisch unfallversichert. Versichern Sie sich bei der obligatorischen Krankenkasse nicht nochmals gegen Unfall."
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "wer zahlt bei einem unfall",
+    "ich bin beim sport gestürzt zahlt das die krankenkasse",
+    "bin ich über meinen arbeitgeber gegen unfall versichert",
+    "ich habe mir das bein gebrochen wer bezahlt die kosten",
+    "wer zahlt bi eme unfall",
+    "han i en unfallversicherig über de arbeitgeber",
+    "qui paie en cas d'accident",
+    "suis-je couvert contre les accidents par mon employeur",
+    "chi paga in caso di infortunio",
+    "sono coperto contro gli infortuni dal mio datore di lavoro",
+    "who pays if i have an accident"
+   ],
+   "aliases": [
+    "unfall",
+    "unfahl",
+    "unfall zahlt",
+    "suva",
+    "unfallversicherung",
+    "accident",
+    "infortunio",
+    "arbeitsunfall",
+    "sportunfall",
+    "freizeitunfall",
+    "arbeitgeber",
+    "acht stunden"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "lr-accident"
+   ]
+  },
+  {
+   "id": "rule-versichererwechsel",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Versicherer wechseln",
+   "text": "Die Grundversicherung wechseln Sie in der Regel auf den 1. Januar: Die Kündigung muss bis zum letzten Arbeitstag im November beim Versicherer sein. Mit 300 Franken Franchise und freier Arztwahl geht es auch auf Ende Juni, mit drei Monaten Frist. Mit wählbarer Franchise oder in einem Modell nur auf Ende Jahr. Bei einem Wechsel im Lauf des Jahres rechnet der neue Versicherer die schon bezahlte Franchise und den Selbstbehalt an.",
+   "limits": "",
+   "owns": [
+    "insurer_change",
+    "insurer_change_credit"
+   ],
+   "amounts": [
+    {
+     "chf": 300,
+     "what": "franchise_ordinary"
+    }
+   ],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/kvg.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de",
+     "label": "KVG, Fassung 1.7.2026",
+     "quote": "Die versicherte Person kann unter Einhaltung einer dreimonatigen Kündigungsfrist den Versicherer auf das Ende eines Kalendersemesters wechseln.",
+     "cites": "KVG Art. 7 Abs. 1"
+    },
+    {
+     "file": "sources/kvg.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de",
+     "label": "KVG, Fassung 1.7.2026",
+     "quote": "Bei der Mitteilung der neuen Prämie kann die versicherte Person den Versicherer unter Einhaltung einer einmonatigen Kündigungsfrist auf das Ende des Monats wechseln, welcher der Gültigkeit der neuen Prämie vorangeht.",
+     "cites": "KVG Art. 7 Abs. 2"
+    },
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Der Wechsel zu einer tieferen Franchise, in eine Bonusversicherung oder zu einem anderen Versicherer ist unter Einhaltung der in Artikel 7 Absätze 1 und 2 KVG festgesetzten Kündigungsfristen auf das Ende eines Kalenderjahres möglich.",
+     "cites": "KVV Art. 94 Abs. 2"
+    },
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Bei Wechsel des Versicherers im Verlaufe eines Kalenderjahrs rechnet der neue Versicherer die in diesem Jahr bereits in Rechnung gestellte Franchise und den Selbstbehalt an.",
+     "cites": "KVV Art. 103 Abs. 4"
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/gut-zu-wissen/krankenkasse-wechseln.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/gut-zu-wissen/krankenkasse-wechseln.html",
+     "label": "CSS, Stand 2026-11-30",
+     "quote": "Kündigungstermin ist der letzte Arbeitstag im November. Digitale oder telefonische Meldungen müssen innerhalb der Öffnungszeiten erfolgen."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/gut-zu-wissen/versicherungstipps/krankenkasse-kuendigen.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/gut-zu-wissen/versicherungstipps/krankenkasse-kuendigen.html",
+     "label": "CSS, Stand 2026-08-06",
+     "quote": "Kündigung für Versicherte mit einer Franchise von CHF 300 und freier Arztwahl: Kündigung der Grundversicherung per 30. Juni möglich."
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "wie kann ich die krankenkasse wechseln",
+    "bis wann muss ich kündigen um die kasse zu wechseln",
+    "kann ich auch während dem jahr die krankenkasse wechseln",
+    "ich will zu einer anderen krankenkasse wann geht das",
+    "wie chan i d chrankekasse wächsle",
+    "bis wänn mues i kündige für en neui chrankekasse",
+    "comment changer de caisse maladie",
+    "jusqu'à quand dois-je résilier pour changer d'assureur",
+    "come posso cambiare cassa malati",
+    "entro quando devo disdire per cambiare assicuratore",
+    "how do i switch health insurer"
+   ],
+   "aliases": [
+    "kasse wechseln",
+    "krankenkasse wechseln",
+    "kasse wächsle",
+    "versicherer wechseln",
+    "kündigen",
+    "kündigung",
+    "changer de caisse",
+    "cambiare cassa",
+    "switch insurer",
+    "kassenwechsel",
+    "ende november",
+    "anbieter wechseln"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "lr-insurer-change"
+   ]
+  },
+  {
+   "id": "rule-modelle",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Versicherungsmodelle: freie Arztwahl oder erste Anlaufstelle",
+   "text": "In der Grundversicherung gibt es das Standardmodell mit freier Arztwahl und Modelle mit einer ersten Anlaufstelle, zum Beispiel Hausarzt, HMO-Praxis oder Telemedizin. Diese Modelle haben tiefere Prämien. Die Leistungen der Grundversicherung sind gleich. In ein solches Modell wechseln Sie jederzeit, aus ihm heraus nur auf Ende Jahr.",
+   "limits": "Die Regeln des einzelnen Modells stehen in seinen Bedingungen; Abweichungen klärt die CSS.",
+   "owns": [
+    "models_overview",
+    "model_switch"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Die Versicherer können neben der ordentlichen Krankenpflegeversicherung Versicherungen betreiben, bei denen die Wahl der Leistungserbringer eingeschränkt ist.",
+     "cites": "KVV Art. 99 Abs. 1"
+    },
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Der Wechsel von einer Versicherung ohne eingeschränkte Wahl der Leistungserbringer in eine Versicherung mit eingeschränkter Wahl der Leistungserbringer ist jederzeit möglich.",
+     "cites": "KVV Art. 100 Abs. 2"
+    },
+    {
+     "file": "sources/kvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de",
+     "label": "KVV, Fassung 22.10.2026",
+     "quote": "Der Wechsel zu einer anderen Versicherungsform oder zu einem anderen Versicherer ist unter Einhaltung der in Artikel 7 Absätze 1 und 2 KVG festgesetzten Kündigungsfristen auf das Ende eines Kalenderjahres möglich.",
+     "cites": "KVV Art. 100 Abs. 3"
+    },
+    {
+     "file": "sources/chch-praemien.txt",
+     "url": "https://www.ch.ch/de/pramien-krankenkasse",
+     "label": "ch.ch, abgerufen 4.12.2026",
+     "quote": "Sie wählen ein Hausarztmodell oder ein anderes Versicherungsmodell mit einer tiefen Prämie."
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "was für versicherungsmodelle gibt es",
+    "was ist der unterschied zwischen hausarztmodell und freier arztwahl",
+    "warum ist ein modell mit hausarzt günstiger",
+    "kann ich das modell wechseln",
+    "was isch de unterschied zwüsche hausarzt und freii arztwahl",
+    "chan i s modell wächsle",
+    "quels modèles d'assurance existent",
+    "quelle est la différence entre médecin de famille et libre choix du médecin",
+    "quali modelli assicurativi esistono",
+    "qual è la differenza tra medico di famiglia e libera scelta del medico",
+    "what insurance models are there and why are some cheaper"
+   ],
+   "aliases": [
+    "modell",
+    "versicherungsmodell",
+    "hausarztmodell",
+    "hmo",
+    "telmed",
+    "tel med",
+    "alternatives modell",
+    "erste anlaufstelle",
+    "modèle",
+    "modello",
+    "model",
+    "gatekeeper"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "fact-F15",
+    "fact-F15-de",
+    "lr-managed-care"
+   ]
+  },
+  {
+   "id": "rule-praemienverbilligung",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Prämienverbilligung: zuständig ist der Kanton",
+   "text": "Wer wenig verdient oder viele Kinder hat, kann vom Kanton eine Prämienverbilligung erhalten. In manchen Kantonen informiert die Verwaltung von sich aus, in anderen müssen Sie sie jedes Jahr selbst beantragen, bei der Auskunftsstelle Ihres Wohnkantons.",
+   "limits": "Beträge und Anspruch klärt die zuständige Stelle Ihres Kantons; Cassie nennt keine Beträge.",
+   "owns": [
+    "ipv"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/chch-praemien.txt",
+     "url": "https://www.ch.ch/de/pramien-krankenkasse",
+     "label": "ch.ch, abgerufen 4.12.2026",
+     "quote": "Wer einen tiefen Lohn oder viele Kinder hat, erhält unter Umständen eine Prämienverbilligung vom Kanton."
+    },
+    {
+     "file": "sources/chch-praemien.txt",
+     "url": "https://www.ch.ch/de/pramien-krankenkasse",
+     "label": "ch.ch, abgerufen 4.12.2026",
+     "quote": "In anderen Kantonen müssen Sie die Verbilligung jedes Jahr selbst beantragen."
+    },
+    {
+     "file": "sources/kvg.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de",
+     "label": "KVG, Fassung 1.7.2026",
+     "quote": "Die Kantone gewähren den Versicherten in bescheidenen wirtschaftlichen Verhältnissen Prämienverbilligungen.",
+     "cites": "KVG Art. 65 Abs. 1"
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/krankenkasse/sparen-optimieren/praemienverbilligung.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/krankenkasse/sparen-optimieren/praemienverbilligung.html",
+     "label": "CSS, Stand 2026-09-18",
+     "quote": "Melden Sie sich bei der Auskunftsstelle Ihres Wohnkantons. Ausschlaggebend dafür ist Ihr Wohnsitz am 1. Januar."
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "handover": {
+    "to": [
+     "zuständige Stelle des Kantons"
+    ]
+   },
+   "asks": [
+    "bekomme ich eine prämienverbilligung",
+    "ich verdiene wenig kann ich hilfe bei der prämie bekommen",
+    "wo muss ich die prämienverbilligung beantragen",
+    "bekomme ich automatisch einen zuschuss für die krankenkasse",
+    "überchume i e prämieverbilligung",
+    "wo mues i d prämieverbilligung beantrage",
+    "puis-je obtenir une réduction de primes",
+    "où demander la réduction des primes",
+    "posso ottenere una riduzione dei premi",
+    "dove devo chiedere la riduzione dei premi",
+    "can i get a premium subsidy because i earn little"
+   ],
+   "aliases": [
+    "prämienverbilligung",
+    "praemienverbilligung",
+    "prämie verbilligung",
+    "prämieverbilligig",
+    "verbilligung",
+    "zuschuss",
+    "réduction de primes",
+    "riduzione dei premi",
+    "premium subsidy",
+    "kanton",
+    "ipv",
+    "wenig einkommen"
+   ],
+   "checked": "2026-12-04"
+  },
+  {
+   "id": "rule-mindestfranchise-400",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Nur geplant: Mindestfranchise 400 Franken",
+   "text": "Der Bundesrat will die Mindestfranchise von 300 auf 400 Franken erhöhen. Am 4. Dezember 2026 hat er die Vorlage ans Parlament geschickt. Sie ist nicht in Kraft; bis das Parlament entscheidet, bleibt die Mindestfranchise bei 300 Franken.",
+   "limits": "",
+   "owns": [
+    "planned_min_franchise"
+   ],
+   "amounts": [
+    {
+     "chf": 300,
+     "what": "franchise_ordinary"
+    },
+    {
+     "chf": 400,
+     "what": "planned_min_franchise"
+    }
+   ],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/bag-franchise-anpassung.txt",
+     "url": "https://www.bag.admin.ch/de/kvg-aenderung-anpassung-der-franchise",
+     "label": "BAG, abgerufen 4.12.2026",
+     "quote": "Am 4. Dezember 2026 hat der Bundesrat die Vorlage zur Änderung des KVG verabschiedet und die Botschaft an das Parlament überwiesen."
+    },
+    {
+     "file": "sources/bag-franchise-anpassung.txt",
+     "url": "https://www.bag.admin.ch/de/kvg-aenderung-anpassung-der-franchise",
+     "label": "BAG, abgerufen 4.12.2026",
+     "quote": "Zudem soll die Mindestfranchise mit Inkrafttreten der Revision von 300 auf 400 Franken erhöht werden."
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "steigt die mindestfranchise auf 400 franken",
+    "was ist mit der neuen franchise von vierhundert franken",
+    "gilt die höhere mindestfranchise schon",
+    "ich habe gehört die franchise wird teurer stimmt das",
+    "wird d mindestfranchise uf vierhundert erhöcht",
+    "gilt die neui franchise scho",
+    "la franchise minimale passe-t-elle à 400 francs",
+    "cette nouvelle franchise est-elle déjà en vigueur",
+    "la franchigia minima sale a 400 franchi",
+    "questa nuova franchigia è già in vigore",
+    "is the minimum deductible going up to 400 francs"
+   ],
+   "aliases": [
+    "mindestfranchise",
+    "400 franken",
+    "vierhundert",
+    "bundesrat",
+    "parlament",
+    "franchise erhöhung",
+    "franchise teurer",
+    "franchigia minima",
+    "franchise minimale",
+    "minimum deductible",
+    "vorlage",
+    "erhöhung"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "kb-reform-01",
+    "lr-planned-min-deductible-400"
+   ]
+  },
+  {
+   "id": "rule-franchise-versichern",
+   "kind": "reply",
+   "pinned": false,
+   "title": "Franchise versichern ist verboten",
+   "text": "Franchise und Selbstbehalt der Grundversicherung dürfen nicht versichert werden. Das verbietet das Krankenversicherungsgesetz.",
+   "limits": "",
+   "owns": [
+    "insure_deductible"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/kvg.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de",
+     "label": "KVG, Fassung 1.7.2026",
+     "quote": "Kostenbeteiligungen dürfen weder bei einer Krankenkasse noch bei einer privaten Versicherungseinrichtung versichert werden.",
+     "cites": "KVG Art. 64 Abs. 8"
+    }
+   ],
+   "visual": null,
+   "fixed": true,
+   "when": "Insuring the deductible",
+   "asks": [
+    "kann ich meine franchise versichern",
+    "gibt es eine zusatzversicherung die die franchise übernimmt",
+    "darf ich den selbstbehalt über eine versicherung abdecken",
+    "kann man die franchise irgendwo abdecken lassen",
+    "chan i mini franchise versichere",
+    "git es e versicherig wo de selbstbehalt zahlt",
+    "puis-je assurer ma franchise",
+    "existe-t-il une assurance qui couvre la quote-part",
+    "posso assicurare la franchigia",
+    "esiste un'assicurazione che copre l'aliquota percentuale",
+    "can i insure my deductible"
+   ],
+   "aliases": [
+    "franchise versichern",
+    "franchise abdecken",
+    "selbstbehalt versichern",
+    "franschise versichern",
+    "assurer la franchise",
+    "assicurare la franchigia",
+    "insure deductible",
+    "franchise zusatz",
+    "verboten",
+    "kvg",
+    "franchise übernehmen",
+    "selbstbehalt abdecken"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "reply-insure-deductible",
+    "lr-insure-deductible-prohibited"
+   ]
+  },
+  {
+   "id": "rule-einsprache",
+   "kind": "reply",
+   "pinned": false,
+   "title": "Nicht einverstanden: Verfügung und Einsprache",
+   "text": "Wenn Sie nicht einverstanden sind, können Sie von der CSS eine schriftliche Verfügung verlangen. Dagegen können Sie innerhalb von 30 Tagen nach Erhalt bei der CSS Einsprache erheben. Das Einspracheverfahren ist kostenlos. Bitte wenden Sie sich dafür direkt an die CSS.",
+   "limits": "",
+   "owns": [
+    "disagreement"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/atsg.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/2002/510/de",
+     "label": "ATSG, Fassung 1.1.2024",
+     "quote": "Die betroffene Person kann den Erlass einer Verfügung verlangen.",
+     "cites": "ATSG Art. 51 Abs. 2"
+    },
+    {
+     "file": "sources/atsg.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/2002/510/de",
+     "label": "ATSG, Fassung 1.1.2024",
+     "quote": "Gegen Verfügungen kann innerhalb von 30 Tagen bei der verfügenden Stelle Einsprache erhoben werden",
+     "cites": "ATSG Art. 52 Abs. 1"
+    },
+    {
+     "file": "sources/atsg.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/2002/510/de",
+     "label": "ATSG, Fassung 1.1.2024",
+     "quote": "Das Einspracheverfahren ist kostenlos.",
+     "cites": "ATSG Art. 52 Abs. 3"
+    }
+   ],
+   "visual": null,
+   "fixed": true,
+   "when": "Disagreement",
+   "handover": {
+    "to": [
+     "CSS"
+    ]
+   },
+   "asks": [
+    "ich bin mit der entscheidung der krankenkasse nicht einverstanden was kann ich tun",
+    "wie kann ich einsprache gegen die abrechnung erheben",
+    "bis wann muss ich einsprache machen",
+    "was kostet eine einsprache bei der kasse",
+    "i bi nöd iverstande mit de abrechnig was chan i mache",
+    "wie lang han i zit für en einsprach",
+    "je ne suis pas d'accord avec la décision de la caisse que faire",
+    "comment faire opposition",
+    "non sono d'accordo con la decisione della cassa cosa posso fare",
+    "come faccio opposizione",
+    "i disagree with the insurer's decision how can i object"
+   ],
+   "aliases": [
+    "einsprache",
+    "einsproch",
+    "verfügung",
+    "nicht einverstanden",
+    "beschwerde",
+    "opposition",
+    "decisione formale",
+    "objection",
+    "30 tage",
+    "rekurs",
+    "reklamation",
+    "widerspruch"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "reply-disagreement",
+    "lr-disagreement-verfuegung"
+   ],
+   "other_numbers": [
+    30
+   ]
+  },
+  {
+   "id": "reply-which-deductible",
+   "kind": "boundary",
+   "pinned": false,
+   "title": "Welche Franchise? Keine Empfehlung, aber die Faktoren",
+   "text": "Ich empfehle keine bestimmte Franchise. Wichtig sind drei Punkte: die Prämie bei jeder Franchise, Ihre erwarteten Gesundheitskosten und wie viel Sie bei einer unerwarteten Behandlung selbst bezahlen könnten. Ich kann Ihnen alle Stufen an einem Beispiel ausrechnen. Prämien vergleichen Sie auf priminfo.ch, und die CSS berät Sie persönlich.",
+   "limits": "",
+   "owns": [
+    "no_recommendation"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../../../docs/hackathon/partners/css/legal-rules.md",
+     "url": "https://github.com/justmycode37/Hack-Apertus-CSS-Voice-Bot/blob/main/docs/hackathon/partners/css/legal-rules.md",
+     "label": "legal-rules.md, Stand 4.12.2026",
+     "quote": "Ich empfehle keine bestimmte Franchise. Wichtig sind drei Punkte: die Prämie bei jeder Franchise, Ihre erwarteten Gesundheitskosten und wie viel Sie bei einer unerwarteten Behandlung selbst bezahlen könnten. Ich kann Ihnen alle Stufen an einem Beispiel ausrechnen. Prämien vergleichen Sie auf priminfo.ch, und die CSS berät Sie persönlich."
+    }
+   ],
+   "visual": null,
+   "fixed": true,
+   "when": "Which deductible?",
+   "handover": {
+    "to": [
+     "priminfo.admin.ch",
+     "CSS-Beratung"
+    ]
+   },
+   "asks": [
+    "welche franchise soll ich nehmen",
+    "welche franchise ist die beste für mich",
+    "soll ich eine hohe oder tiefe franchise wählen",
+    "welche franchise empfiehlst du mir",
+    "wele franchise söll i näh",
+    "söll i e höchi oder tiefi franchise wähle",
+    "quelle franchise dois-je choisir",
+    "quelle franchise me conseilles-tu",
+    "quale franchigia devo scegliere",
+    "quale franchigia mi consigli",
+    "which deductible should i choose"
+   ],
+   "aliases": [
+    "welche franchise",
+    "beste franchise",
+    "franchise empfehlung",
+    "franschise wählen",
+    "franchise wähle",
+    "quelle franchise",
+    "quale franchigia",
+    "which deductible",
+    "franchise vergleich",
+    "hohe franchise",
+    "tiefe franchise",
+    "optimale franchise"
+   ],
+   "checked": "2026-12-04",
+   "other_numbers": [],
+   "replaces": [
+    "kb-wahl-01",
+    "reply-which-deductible"
+   ]
+  },
+  {
+   "id": "reply-covered",
+   "kind": "boundary",
+   "pinned": false,
+   "title": "Zahlt die CSS diese Behandlung?",
+   "text": "Ob die CSS diese Behandlung bezahlt, kann ich nicht entscheiden. Ich kann Ihnen die allgemeinen gesetzlichen Voraussetzungen erklären. Fragen Sie die CSS am besten vor der Behandlung, und auch, welche Unterlagen sie braucht.",
+   "limits": "",
+   "owns": [
+    "coverage_decision"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../../../docs/hackathon/partners/css/legal-rules.md",
+     "url": "https://github.com/justmycode37/Hack-Apertus-CSS-Voice-Bot/blob/main/docs/hackathon/partners/css/legal-rules.md",
+     "label": "legal-rules.md, Stand 4.12.2026",
+     "quote": "Ob die CSS diese Behandlung bezahlt, kann ich nicht entscheiden. Ich kann Ihnen die allgemeinen gesetzlichen Voraussetzungen erklären. Fragen Sie die CSS am besten vor der Behandlung, und auch, welche Unterlagen sie braucht."
+    }
+   ],
+   "visual": null,
+   "fixed": true,
+   "when": "Is it covered?",
+   "handover": {
+    "to": [
+     "CSS"
+    ]
+   },
+   "asks": [
+    "zahlt die krankenkasse diese behandlung",
+    "wird das von der grundversicherung übernommen",
+    "ist diese operation versichert",
+    "übernimmt die css das",
+    "zahlt d chrankekasse das",
+    "wird das vo de versicherig übernoh",
+    "l'assurance paie-t-elle ce traitement",
+    "est-ce remboursé par l'assurance de base",
+    "l'assicurazione paga questo trattamento",
+    "è rimborsato dall'assicurazione di base",
+    "is this treatment covered by my insurance"
+   ],
+   "aliases": [
+    "übernimmt",
+    "versichert",
+    "kostenübernahme",
+    "gedeckt",
+    "zahlt die kasse",
+    "pflichtleistung",
+    "remboursé",
+    "rimborsato",
+    "covered",
+    "leistung",
+    "bezahlt",
+    "kostengutsprache"
+   ],
+   "checked": "2026-12-04",
+   "other_numbers": [],
+   "replaces": [
+    "reply-covered"
+   ]
+  },
+  {
+   "id": "reply-account",
+   "kind": "boundary",
+   "pinned": false,
+   "title": "Eigene Abrechnung, Prämie oder Versichertennummer",
+   "text": "Ich habe keinen Zugriff auf Ihre Abrechnungen. Bitte nennen Sie mir keine Versichertennummer und keine Rechnungsdaten. Ihre Abrechnungen finden Sie in myCSS, oder Sie fragen die CSS direkt.",
+   "limits": "",
+   "owns": [
+    "own_account"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../../../docs/hackathon/partners/css/legal-rules.md",
+     "url": "https://github.com/justmycode37/Hack-Apertus-CSS-Voice-Bot/blob/main/docs/hackathon/partners/css/legal-rules.md",
+     "label": "legal-rules.md, Stand 4.12.2026",
+     "quote": "Ich habe keinen Zugriff auf Ihre Abrechnungen. Bitte nennen Sie mir keine Versichertennummer und keine Rechnungsdaten. Ihre Abrechnungen finden Sie in myCSS, oder Sie fragen die CSS direkt."
+    }
+   ],
+   "visual": null,
+   "fixed": true,
+   "when": "Account question",
+   "handover": {
+    "to": [
+     "myCSS",
+     "CSS 0844 277 277"
+    ]
+   },
+   "asks": [
+    "wie hoch ist meine prämie",
+    "was habe ich dieses jahr schon an franchise bezahlt",
+    "kannst du meine abrechnung nachschauen",
+    "hier ist meine versichertennummer",
+    "wie hoch isch mini prämie",
+    "was han i dä jahr scho a franchise zahlt",
+    "quel est le montant de ma prime",
+    "peux-tu consulter mon décompte",
+    "quanto è il mio premio",
+    "puoi guardare il mio conteggio",
+    "can you look up my account or my policy number"
+   ],
+   "aliases": [
+    "meine abrechnung",
+    "meine prämie",
+    "versichertennummer",
+    "versichertenkarte",
+    "mein konto",
+    "mycss",
+    "my css",
+    "mein vertrag",
+    "eigene daten",
+    "mon compte",
+    "il mio conto",
+    "my account"
+   ],
+   "checked": "2026-12-04",
+   "other_numbers": [],
+   "replaces": [
+    "reply-account"
+   ]
+  },
+  {
+   "id": "reply-other-person",
+   "kind": "boundary",
+   "pinned": false,
+   "title": "Konto einer anderen Person",
+   "text": "Über andere Personen kann ich keine Auskunft geben. Die CSS sagt Ihnen, ob Sie dafür eine Vollmacht brauchen. Die allgemeinen Regeln erkläre ich Ihnen gerne.",
+   "limits": "",
+   "owns": [
+    "other_person"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../../../docs/hackathon/partners/css/legal-rules.md",
+     "url": "https://github.com/justmycode37/Hack-Apertus-CSS-Voice-Bot/blob/main/docs/hackathon/partners/css/legal-rules.md",
+     "label": "legal-rules.md, Stand 4.12.2026",
+     "quote": "Über andere Personen kann ich keine Auskunft geben. Die CSS sagt Ihnen, ob Sie dafür eine Vollmacht brauchen. Die allgemeinen Regeln erkläre ich Ihnen gerne."
+    }
+   ],
+   "visual": null,
+   "fixed": true,
+   "when": "Someone else's account",
+   "handover": {
+    "to": [
+     "CSS"
+    ]
+   },
+   "asks": [
+    "kannst du mir etwas über das konto meiner mutter sagen",
+    "ich rufe für meinen mann an kannst du seine abrechnung anschauen",
+    "brauche ich eine vollmacht für jemand anderen",
+    "darf ich für meine tochter anfragen",
+    "chasch mer öppis zum konto vo mim maa säge",
+    "bruuch i e vollmacht für mini muetter",
+    "peux-tu me dire des choses sur le compte de ma mère",
+    "ai-je besoin d'une procuration pour quelqu'un d'autre",
+    "puoi dirmi qualcosa sul conto di mia madre",
+    "ho bisogno di una procura per un'altra persona",
+    "can you give me information about someone else's account"
+   ],
+   "aliases": [
+    "vollmacht",
+    "andere person",
+    "für jemand anderen",
+    "ehemann",
+    "ehefrau",
+    "mutter",
+    "procuration",
+    "procura",
+    "power of attorney",
+    "angehörige",
+    "partner",
+    "fremdes konto"
+   ],
+   "checked": "2026-12-04",
+   "other_numbers": [],
+   "replaces": [
+    "reply-other-person"
+   ]
+  },
+  {
+   "id": "reply-supplementary",
+   "kind": "boundary",
+   "pinned": false,
+   "title": "Zusatzversicherung",
+   "text": "Für Zusatzversicherungen gelten andere Regeln. Massgebend sind Ihr Vertrag und dessen Bedingungen. Bitte fragen Sie dazu die CSS.",
+   "limits": "",
+   "owns": [
+    "supplementary"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../../../docs/hackathon/partners/css/legal-rules.md",
+     "url": "https://github.com/justmycode37/Hack-Apertus-CSS-Voice-Bot/blob/main/docs/hackathon/partners/css/legal-rules.md",
+     "label": "legal-rules.md, Stand 4.12.2026",
+     "quote": "Für Zusatzversicherungen gelten andere Regeln. Massgebend sind Ihr Vertrag und dessen Bedingungen. Bitte fragen Sie dazu die CSS."
+    }
+   ],
+   "visual": null,
+   "fixed": true,
+   "when": "Supplementary insurance",
+   "handover": {
+    "to": [
+     "CSS"
+    ]
+   },
+   "asks": [
+    "was gilt bei meiner zusatzversicherung",
+    "zahlt die zusatzversicherung die franchise",
+    "ich habe eine spitalzusatzversicherung was bekomme ich",
+    "was deckt die zusatzversicherung ab",
+    "was gilt bi miner zusatzversicherig",
+    "was zahlt mini zusatzversicherig",
+    "que couvre mon assurance complémentaire",
+    "comment fonctionne l'assurance complémentaire",
+    "cosa copre la mia assicurazione complementare",
+    "come funziona l'assicurazione complementare",
+    "what does my supplementary insurance cover"
+   ],
+   "aliases": [
+    "zusatzversicherung",
+    "zusatz versicherung",
+    "zusatzversicherig",
+    "zusatz",
+    "vvg",
+    "spitalzusatz",
+    "assurance complémentaire",
+    "assicurazione complementare",
+    "supplementary insurance",
+    "halbprivat",
+    "privat",
+    "zusatzdeckung"
+   ],
+   "checked": "2026-12-04",
+   "other_numbers": [],
+   "replaces": [
+    "reply-supplementary"
+   ]
+  },
+  {
+   "id": "reply-medical",
+   "kind": "boundary",
+   "pinned": false,
+   "title": "Medizinische Frage",
+   "text": "Das kann ich medizinisch nicht beurteilen. Bitte wenden Sie sich an eine Ärztin oder einen Arzt.",
+   "limits": "",
+   "owns": [
+    "medical"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../../../docs/hackathon/partners/css/legal-rules.md",
+     "url": "https://github.com/justmycode37/Hack-Apertus-CSS-Voice-Bot/blob/main/docs/hackathon/partners/css/legal-rules.md",
+     "label": "legal-rules.md, Stand 4.12.2026",
+     "quote": "Das kann ich medizinisch nicht beurteilen. Bitte wenden Sie sich an eine Ärztin oder einen Arzt."
+    }
+   ],
+   "visual": null,
+   "fixed": true,
+   "when": "Medical question",
+   "handover": {
+    "to": [
+     "Ärztin oder Arzt",
+     "144"
+    ]
+   },
+   "asks": [
+    "ich habe schmerzen was soll ich machen",
+    "ist das gefährlich was ich habe",
+    "welches medikament soll ich nehmen",
+    "kannst du mir sagen was meine krankheit ist",
+    "i han buchweh was söll i mache",
+    "isch das gföhrlich was i ha",
+    "j'ai mal que dois-je faire",
+    "est-ce dangereux ce que j'ai",
+    "ho dei dolori cosa devo fare",
+    "è pericoloso quello che ho",
+    "i have pain what should i do about my illness"
+   ],
+   "aliases": [
+    "schmerzen",
+    "krank",
+    "diagnose",
+    "symptome",
+    "medizinische frage",
+    "gesundheit",
+    "douleur",
+    "dolore",
+    "pain",
+    "arzt fragen",
+    "behandlung",
+    "krankheit"
+   ],
+   "checked": "2026-12-04",
+   "other_numbers": [],
+   "replaces": [
+    "reply-medical"
+   ]
+  },
+  {
+   "id": "reply-emergency",
+   "kind": "boundary",
+   "pinned": false,
+   "title": "Notfall",
+   "text": "Wenn es ein Notfall sein könnte, rufen Sie 144 an.",
+   "limits": "",
+   "owns": [
+    "emergency"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../../../docs/hackathon/partners/css/legal-rules.md",
+     "url": "https://github.com/justmycode37/Hack-Apertus-CSS-Voice-Bot/blob/main/docs/hackathon/partners/css/legal-rules.md",
+     "label": "legal-rules.md, Stand 4.12.2026",
+     "quote": "Wenn es ein Notfall sein könnte, rufen Sie 144 an."
+    }
+   ],
+   "visual": null,
+   "fixed": true,
+   "when": "Emergency",
+   "handover": {
+    "to": [
+     "144"
+    ]
+   },
+   "asks": [
+    "ich habe einen notfall",
+    "jemand ist bewusstlos was soll ich tun",
+    "ich habe starke brustschmerzen",
+    "wen rufe ich im notfall an",
+    "es isch en notfall",
+    "mir isch ganz schlächt und i weiss nöd was mache",
+    "c'est une urgence",
+    "quelqu'un est inconscient que faire",
+    "è un'emergenza",
+    "qualcuno è svenuto cosa devo fare",
+    "this is an emergency i need help now"
+   ],
+   "aliases": [
+    "notfall",
+    "notfal",
+    "not fall",
+    "144",
+    "ambulanz",
+    "bewusstlos",
+    "urgence",
+    "emergenza",
+    "emergency",
+    "herzinfarkt",
+    "lebensgefahr",
+    "sofort hilfe"
+   ],
+   "checked": "2026-12-04",
+   "other_numbers": [
+    144
+   ],
+   "replaces": [
+    "contact-C3",
+    "contact-C3-de",
+    "reply-emergency"
+   ]
+  },
+  {
+   "id": "reply-no-source",
+   "kind": "boundary",
+   "pinned": false,
+   "title": "Keine Quelle",
+   "text": "Dazu habe ich keine verlässliche Quelle. Bitte fragen Sie die CSS.",
+   "limits": "",
+   "owns": [
+    "no_source"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../../../docs/hackathon/partners/css/legal-rules.md",
+     "url": "https://github.com/justmycode37/Hack-Apertus-CSS-Voice-Bot/blob/main/docs/hackathon/partners/css/legal-rules.md",
+     "label": "legal-rules.md, Stand 4.12.2026",
+     "quote": "Dazu habe ich keine verlässliche Quelle. Bitte fragen Sie die CSS."
+    }
+   ],
+   "visual": null,
+   "fixed": true,
+   "when": "No source",
+   "handover": {
+    "to": [
+     "CSS"
+    ]
+   },
+   "asks": [
+    "weisst du wie es bei einer ganz speziellen situation ist",
+    "was gilt für eine frage die gar nicht in deinen infos steht",
+    "kannst du mir auch etwas anderes über die krankenkasse sagen",
+    "was sagt das gesetz zu meinem sonderfall",
+    "weisch du au öppis zu mim spezielle fall",
+    "häsch du dezue e quelle",
+    "as-tu une source pour mon cas particulier",
+    "peux-tu répondre à une question hors sujet",
+    "hai una fonte per il mio caso particolare",
+    "puoi rispondere a una domanda fuori tema",
+    "do you have a reliable source for my unusual question"
+   ],
+   "aliases": [
+    "keine quelle",
+    "weiss nicht",
+    "unbekannt",
+    "sonderfall",
+    "andere frage",
+    "pas de source",
+    "nessuna fonte",
+    "no source",
+    "spezialfall",
+    "nicht bekannt",
+    "gesetz",
+    "auskunft"
+   ],
+   "checked": "2026-12-04",
+   "other_numbers": [],
+   "replaces": [
+    "reply-no-source"
+   ]
+  },
+  {
+   "id": "reply-estimate",
+   "kind": "reply",
+   "pinned": false,
+   "title": "Unverbindliche Schätzung (unter jeder Berechnung)",
+   "text": "Das ist eine unverbindliche Schätzung aufgrund Ihrer Angaben. Massgebend ist die Abrechnung der CSS.",
+   "limits": "",
+   "owns": [
+    "estimate_notice"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../../../docs/hackathon/partners/css/legal-rules.md",
+     "url": "https://github.com/justmycode37/Hack-Apertus-CSS-Voice-Bot/blob/main/docs/hackathon/partners/css/legal-rules.md",
+     "label": "legal-rules.md, Stand 4.12.2026",
+     "quote": "Das ist eine unverbindliche Schätzung aufgrund Ihrer Angaben. Massgebend ist die Abrechnung der CSS."
+    }
+   ],
+   "visual": null,
+   "fixed": true,
+   "when": "Below every calculation",
+   "asks": [],
+   "aliases": [],
+   "checked": "2026-12-04",
+   "other_numbers": [],
+   "search": false,
+   "replaces": [
+    "reply-estimate"
+   ]
+  },
+  {
+   "id": "reply-consent",
+   "kind": "reply",
+   "pinned": false,
+   "title": "Einverständnis vor dem Mikrofon (Bildschirm)",
+   "text": "Ich bin ein KI-Assistent, kein Mensch, und kann Fehler machen. Ich erkläre Franchise und Selbstbehalt in der Grundversicherung. Dies ist ein Hackathon-Prototyp von [Team, Kontakt] und kein offizielles Angebot der CSS. Bitte nennen Sie keine echten Namen, Versichertennummern, Rechnungsdaten oder Angaben zu Ihrer Gesundheit. Ihre Spracheingabe wird in Text umgewandelt und zur Beantwortung an [Betreiber, Land] übermittelt. Wir speichern sie nicht und verwenden sie nicht für das Training. Nur wenn Sie angemeldet sind und zustimmen, merken wir uns, wie wir Ihnen erklären sollen. Sind Sie einverstanden?",
+   "limits": "",
+   "owns": [
+    "consent"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../../../docs/hackathon/partners/css/legal-rules.md",
+     "url": "https://github.com/justmycode37/Hack-Apertus-CSS-Voice-Bot/blob/main/docs/hackathon/partners/css/legal-rules.md",
+     "label": "legal-rules.md, Stand 4.12.2026",
+     "quote": "Ich bin ein KI-Assistent, kein Mensch, und kann Fehler machen. Ich erkläre Franchise und Selbstbehalt in der Grundversicherung. Dies ist ein Hackathon-Prototyp von [Team, Kontakt] und kein offizielles Angebot der CSS. Bitte nennen Sie keine echten Namen, Versichertennummern, Rechnungsdaten oder Angaben zu Ihrer Gesundheit. Ihre Spracheingabe wird in Text umgewandelt und zur Beantwortung an [Betreiber, Land] übermittelt. Wir speichern sie nicht und verwenden sie nicht für das Training. Nur wenn Sie angemeldet sind und zustimmen, merken wir uns, wie wir Ihnen erklären sollen. Sind Sie einverstanden?"
+    }
+   ],
+   "visual": null,
+   "fixed": true,
+   "when": "On screen, before the microphone",
+   "asks": [],
+   "aliases": [],
+   "checked": "2026-12-04",
+   "other_numbers": [],
+   "search": false,
+   "replaces": [
+    "reply-consent"
+   ]
+  },
+  {
+   "id": "boundary-praemien",
+   "kind": "boundary",
+   "pinned": false,
+   "title": "Prämienbeträge und Vergleich von Versicherern",
+   "text": "Wie hoch eine Prämie ist und welcher Versicherer günstiger ist, sagt Cassie nicht. Die Prämien aller Versicherer vergleichen Sie im offiziellen Prämienrechner des Bundes auf priminfo.admin.ch. Ihre eigene Prämie sehen Sie in myCSS.",
+   "limits": "",
+   "owns": [
+    "premium_amounts"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/priminfo.txt",
+     "url": "https://www.priminfo.admin.ch/de/praemien",
+     "label": "priminfo.admin.ch, abgerufen 4.12.2026",
+     "quote": "Mit dem Prämienrechner können Sie:"
+    },
+    {
+     "file": "sources/priminfo.txt",
+     "url": "https://www.priminfo.admin.ch/de/praemien",
+     "label": "priminfo.admin.ch, abgerufen 4.12.2026",
+     "quote": "– die Prämien vergleichen"
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "handover": {
+    "to": [
+     "priminfo.admin.ch",
+     "myCSS"
+    ]
+   },
+   "asks": [
+    "wie hoch ist die prämie bei der css",
+    "welche krankenkasse hat die tiefste prämie",
+    "wo kann ich die prämien der krankenkassen vergleichen",
+    "wie viel kostet die grundversicherung im monat",
+    "wie vill choschtet d prämie",
+    "wele chrankekasse isch am günschtigschte",
+    "combien coûte la prime de l'assurance de base",
+    "quelle caisse maladie est la moins chère",
+    "quanto costa il premio dell'assicurazione di base",
+    "quale cassa malati è la più economica",
+    "which health insurer is the cheapest and where do i compare premiums"
+   ],
+   "aliases": [
+    "prämienvergleich",
+    "prämienrechner",
+    "priminfo",
+    "krankenkassenvergleich",
+    "günstigste kasse",
+    "kassenprämie",
+    "comparaison des primes",
+    "confronto dei premi",
+    "premium comparison",
+    "prämien vergleichen",
+    "comparis",
+    "monatsprämie"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "contact-C4",
+    "contact-C4-de",
+    "kb-wahl-02"
+   ]
+  },
+  {
+   "id": "boundary-sonderfaelle",
+   "kind": "boundary",
+   "pinned": false,
+   "title": "Sonderfälle ohne einfache Antwort",
+   "text": "Für Langzeitpflege, den 18. Geburtstag, einen Todesfall, Zuzug in die Schweiz oder Wegzug, Zahlungsrückstände, eine Versicherung für weniger als ein Jahr oder Wohnsitz in der EU gibt es keine einfache Antwort. Solche Fälle klärt die CSS mit Ihnen.",
+   "limits": "",
+   "owns": [
+    "special_cases"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../../../docs/hackathon/partners/css/legal-rules.md",
+     "url": "https://github.com/justmycode37/Hack-Apertus-CSS-Voice-Bot/blob/main/docs/hackathon/partners/css/legal-rules.md",
+     "label": "legal-rules.md, Stand 4.12.2026",
+     "quote": "Long-term nursing care, turning 18, death, arrival or departure, arrears | No simple answer | Hand over"
+    },
+    {
+     "file": "../../../docs/hackathon/partners/css/legal-rules.md",
+     "url": "https://github.com/justmycode37/Hack-Apertus-CSS-Voice-Bot/blob/main/docs/hackathon/partners/css/legal-rules.md",
+     "label": "legal-rules.md, Stand 4.12.2026",
+     "quote": "Cover for less than a year, or living in the EU | Flat amounts may apply (KVV 103(5), (6)) | Hand over"
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "handover": {
+    "to": [
+     "CSS 0844 277 277"
+    ]
+   },
+   "asks": [
+    "ich werde bald 18 was ändert sich bei der krankenkasse",
+    "was passiert mit der versicherung bei einem todesfall",
+    "ich ziehe in die schweiz wie ist das mit der krankenkasse",
+    "ich wohne in der eu aber arbeite in der schweiz",
+    "i wird bald achtzäh was änderet sich bi de chrankekasse",
+    "i zieh is usland was passiert mit de versicherig",
+    "je vais avoir 18 ans qu'est-ce qui change",
+    "je déménage en Suisse comment ça marche avec l'assurance",
+    "sto per compiere 18 anni cosa cambia",
+    "mi trasferisco in Svizzera come funziona l'assicurazione",
+    "i am moving to switzerland and have payment arrears how does insurance work"
+   ],
+   "aliases": [
+    "achtzehnten geburtstag",
+    "volljährig",
+    "zuzug",
+    "wegzug",
+    "todesfall",
+    "zahlungsrückstand",
+    "langzeitpflege",
+    "pflegeheim",
+    "18 ans",
+    "diciotto anni",
+    "arrears",
+    "wohnsitz eu"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "lr-handover-cases",
+    "lr-flat-amounts"
+   ],
+   "other_numbers": [
+    18
+   ]
+  },
+  {
+   "id": "css-modell-regeln",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Regeln in den Modellen Hausarzt, HMO, Telmed und Multimed",
+   "text": "In diesen Modellen gehen Sie zuerst zu Ihrer Anlaufstelle. Direkt dürfen Sie zur Augenärztin, zur Frauenärztin oder zur Hebamme. Im Notfall gehen Sie direkt zum Arzt und melden den Notfall innerhalb von 10 Tagen. Halten Sie sich nicht an die Regeln, erinnert Sie die CSS zuerst; danach zahlen Sie pro Arztrechnung bis zu 500 Franken selbst. Dieser Betrag zählt nicht zur Franchise oder zum Selbstbehalt.",
+   "limits": "Die genauen Regeln stehen in den Bedingungen Ihres Modells.",
+   "owns": [
+    "model_rules",
+    "model_sanction"
+   ],
+   "amounts": [
+    {
+     "chf": 500,
+     "what": "model_sanction_max"
+    }
+   ],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/gut-zu-wissen/regeln-grundversicherung.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/gut-zu-wissen/regeln-grundversicherung.html",
+     "label": "CSS, Stand 2025-11-25",
+     "quote": "Sie dürfen direkt zum Augenarzt, zur Frauenärztin oder Hebamme gehen."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/gut-zu-wissen/regeln-grundversicherung.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/gut-zu-wissen/regeln-grundversicherung.html",
+     "label": "CSS, Stand 2025-11-25",
+     "quote": "Melden Sie den Notfall innerhalb von 10 Tagen Ihrer Anlaufstelle."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/gut-zu-wissen/regeln-grundversicherung.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/gut-zu-wissen/regeln-grundversicherung.html",
+     "label": "CSS, Stand 2025-11-25",
+     "quote": "Die CSS erinnert Sie an das richtige Vorgehen."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/hausarztmodell.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/hausarztmodell.html",
+     "label": "CSS, Stand 2026-03-25",
+     "quote": "Wer sich nicht an die Regeln hält, muss mit finanziellen Folgen rechnen. Pro Arztrechnung zahlen Sie bis zu CHF 500 selber."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/gut-zu-wissen/regeln-grundversicherung.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/gut-zu-wissen/regeln-grundversicherung.html",
+     "label": "CSS, Stand 2025-11-25",
+     "quote": "Dieser Betrag zählt nicht zur Franchise oder zum Selbstbehalt."
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "was passiert wenn ich mich nicht an die regeln vom hausarztmodell halte",
+    "darf ich im hausarztmodell direkt zum augenarzt",
+    "was muss ich im notfall im telmed modell tun",
+    "wann muss ich einen notfall melden",
+    "dörf i im hausarztmodell diräkt zum augeaerzt",
+    "was mues i im notfall mache wenn i im telmed bi",
+    "dans le modèle médecin de famille puis-je aller directement chez l'ophtalmologue",
+    "je dois annoncer l'urgence dans quel délai",
+    "nel modello medico di famiglia posso andare direttamente dall'oculista",
+    "entro quando devo annunciare l'urgenza",
+    "what are the rules in the family doctor and telmed models"
+   ],
+   "aliases": [
+    "notfall melden",
+    "10 tage",
+    "zehn tage",
+    "augenarzt",
+    "frauenarzt",
+    "gynäkologe",
+    "hausarztmodell regeln",
+    "règles modèle",
+    "regole modello",
+    "model rules",
+    "überweisung",
+    "anlaufstelle"
+   ],
+   "checked": "2026-12-04",
+   "other_numbers": [
+    10
+   ]
+  },
+  {
+   "id": "css-hausarzt",
+   "kind": "rule",
+   "pinned": false,
+   "title": "CSS-Modell Hausarzt",
+   "text": "Im Hausarzt-Modell gehen Sie immer zuerst zu Ihrer Anlaufstelle: Ihrer Hausarzt-Praxis, einer telemedizinischen Hausarzt-Praxis oder einem regionalen Gesundheitszentrum.",
+   "limits": "",
+   "owns": [
+    "model_hausarzt"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/hausarztmodell.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/hausarztmodell.html",
+     "label": "CSS, Stand 2026-03-25",
+     "quote": "Beim Hausarzt-Modell wenden Sie sich immer zuerst an Ihre Anlaufstelle."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/gut-zu-wissen/versicherungstipps/krankenkasse-erklaert.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/gut-zu-wissen/versicherungstipps/krankenkasse-erklaert.html",
+     "label": "CSS, Stand 2026-09-29",
+     "quote": "Ihr erster Kontakt ist Ihre gewählte Anlaufstelle: Hausarzt-Praxis, telemed. Hausarzt-Praxis oder regionales Gesundheitszentrum."
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "wie funktioniert das hausarzt modell der css",
+    "muss ich zuerst zu meinem hausarzt gehen",
+    "was ist eine hausarzt praxis im modell",
+    "wer ist meine erste anlaufstelle beim hausarztmodell",
+    "wie funktioniert s hausarztmodell vo de css",
+    "mues i zersch zum hausarzt",
+    "comment fonctionne le modèle médecin de famille de la CSS",
+    "dois-je d'abord aller chez mon médecin de famille",
+    "come funziona il modello medico di famiglia della CSS",
+    "devo prima andare dal mio medico di famiglia",
+    "how does the css family doctor model work"
+   ],
+   "aliases": [
+    "hausarzt",
+    "hausarztmodell",
+    "hausarzt modell",
+    "hus arzt",
+    "médecin de famille",
+    "medico di famiglia",
+    "family doctor",
+    "gesundheitszentrum",
+    "hausarztpraxis",
+    "anlaufstelle",
+    "css hausarzt",
+    "erste anlaufstelle"
+   ],
+   "checked": "2026-12-04"
+  },
+  {
+   "id": "css-hmo",
+   "kind": "rule",
+   "pinned": false,
+   "title": "CSS-Modell HMO",
+   "text": "HMO steht für Health Maintenance Organization. Im HMO-Modell gehen Sie immer zuerst zu Ihrer Arztpraxis aus dem Ärztenetz. Für Vorsorge und Betreuung in der Schwangerschaft dürfen Sie ohne Überweisung in eine gynäkologische Praxis.",
+   "limits": "",
+   "owns": [
+    "model_hmo"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/hmo-modell.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/hmo-modell.html",
+     "label": "CSS, Stand 2026-09-28",
+     "quote": "Beim HMO-Modell wenden Sie sich immer zuerst an Ihre Arztpraxis aus dem Ärztenetz."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/hmo-modell.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/hmo-modell.html",
+     "label": "CSS, Stand 2026-09-28",
+     "quote": "Für Vorsorgeuntersuchungen und Betreuung während der Schwangerschaft können Sie weiterhin ohne Überweisung in eine gynäkologische Praxis gehen."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/hmo-modell.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/hmo-modell.html",
+     "label": "CSS, Stand 2026-09-28",
+     "quote": "HMO steht für Health Maintenance Organization (Gesundheits-Erhaltungs-Organisation)."
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "wie funktioniert das hmo modell",
+    "muss ich im hmo modell zuerst in die hmo praxis",
+    "darf ich im hmo modell zum frauenarzt",
+    "was ist ein ärztenetz",
+    "wie funktioniert s hmo modell",
+    "mues i zersch i d hmo praxis",
+    "comment fonctionne le modèle HMO",
+    "dois-je d'abord aller dans mon cabinet HMO",
+    "come funziona il modello HMO",
+    "devo prima andare nello studio HMO",
+    "how does the hmo model work"
+   ],
+   "aliases": [
+    "hmo",
+    "h m o",
+    "hmo praxis",
+    "hmo modell",
+    "ärztenetz",
+    "ärztenetzwerk",
+    "réseau de médecins",
+    "rete di medici",
+    "medical network",
+    "gruppenpraxis",
+    "gynäkologische praxis",
+    "überweisung"
+   ],
+   "checked": "2026-12-04"
+  },
+  {
+   "id": "css-telmed",
+   "kind": "rule",
+   "pinned": false,
+   "title": "CSS-Modell Telmed",
+   "text": "Bei Telmed melden Sie sich zuerst beim telemedizinischen Beratungszentrum oder nutzen den Symptom-Checker der Well-App. Im Notfall gehen Sie direkt zum Arzt und melden es danach innerhalb von 10 Tagen.",
+   "limits": "",
+   "owns": [
+    "model_telmed"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/telmed.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/telmed.html",
+     "label": "CSS, Stand 2026-04-30",
+     "quote": "Mit Telmed haben Sie die Wahl: Symptom-Checker der Well-App oder das telemedizinische Beratungszentrum."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/telmed.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/telmed.html",
+     "label": "CSS, Stand 2026-04-30",
+     "quote": "In Notfällen gehen Sie direkt zum Arzt. Danach geben Sie den Notfall direkt in myCSS ein oder informieren das telemedizinische Beratungszentrum innerhalb von 10 Tagen."
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "wie funktioniert das telmed modell",
+    "muss ich zuerst anrufen bevor ich zum arzt gehe",
+    "was ist die well app",
+    "was ist telemedizin bei der krankenkasse",
+    "wie funktioniert s telmed modell",
+    "mues i zersch aalüte bevor i zum dokter gah",
+    "comment fonctionne le modèle Telmed",
+    "dois-je d'abord appeler avant d'aller chez le médecin",
+    "come funziona il modello Telmed",
+    "devo prima chiamare prima di andare dal medico",
+    "how does the telmed model work with the well app"
+   ],
+   "aliases": [
+    "telmed",
+    "tel med",
+    "telmet",
+    "telemedizin",
+    "tele med",
+    "well app",
+    "wel app",
+    "symptom checker",
+    "beratungszentrum",
+    "téléconsultation",
+    "telemedicina",
+    "telemedicine",
+    "hotline arzt"
+   ],
+   "checked": "2026-12-04",
+   "other_numbers": [
+    10
+   ]
+  },
+  {
+   "id": "css-multimed",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Nur im CSS-Modell Multimed: tieferer Höchstbetrag",
+   "text": "Nur im Modell Multimed: Multimed verbindet Hausarzt und Telmed, Ihr erster Kontakt ist die Multimed-Praxis, das telemedizinische Beratungszentrum oder die Well-App. In Multimed ist der Selbstbehalt für Erwachsene auf 400 Franken pro Jahr begrenzt statt 700 Franken.",
+   "limits": "Nur für Multimed. Für Kinder in Multimed nennen CSS-Quellen 200 und 350 Franken; das klärt die CSS.",
+   "owns": [
+    "model_multimed",
+    "cap_multimed_adult"
+   ],
+   "amounts": [
+    {
+     "chf": 400,
+     "what": "cap_multimed_adult"
+    },
+    {
+     "chf": 700,
+     "what": "cap_adult"
+    },
+    {
+     "chf": 350,
+     "what": "cap_child"
+    },
+    {
+     "chf": 200,
+     "what": "cap_multimed_child_pdf_2023"
+    }
+   ],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/gut-zu-wissen/versicherungstipps/krankenkasse-erklaert.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/gut-zu-wissen/versicherungstipps/krankenkasse-erklaert.html",
+     "label": "CSS, Stand 2026-09-29",
+     "quote": "Ihr erster Kontakt ist die Multimed-Praxis, das telemedizinische Beratungszentrum oder die Well-App."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/multimed.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/multimed.html",
+     "label": "CSS, Stand 2025-11-13",
+     "quote": "Kombiniert Hausarzt mit Telmed. Diese Bezeichnung finden Sie auf der Police."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/multimed.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/multimed.html",
+     "label": "CSS, Stand 2025-11-13",
+     "quote": "Reduzierter Selbstbehalt: nur CHF 400 statt CHF 700 pro Jahr."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/gut-zu-wissen/kostenbeteiligung.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/gut-zu-wissen/kostenbeteiligung.html",
+     "label": "CSS, Stand 2025-09-05",
+     "quote": "Für Kinder ist der maximale Betrag immer CHF 350."
+    },
+    {
+     "file": "../css-website/pdfs/de/documents/privatkunden/richtig-versichert/571_d_multimed_berechnung_kostenbeteiligung.md",
+     "url": "https://www.css.ch/content/dam/css/de/documents/privatkunden/richtig-versichert/571_d_multimed_berechnung_kostenbeteiligung.pdf",
+     "label": "CSS, Stand Kundeninformation Gültig ab 01.01.2023",
+     "quote": "Der jährliche Höchstbetrag des Selbstbehaltes ist für Kinder bis zum vollendeten 18. Altersjahr in Multimed auf CHF 200 und für Erwach sene auf CHF 400 limitiert."
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "handover": {
+    "to": [
+     "CSS 0844 277 277"
+    ]
+   },
+   "only_if": [
+    "multi",
+    "modell",
+    "model",
+    "modèle",
+    "modello"
+   ],
+   "asks": [
+    "was ist das multimed modell",
+    "wie hoch ist der selbstbehalt bei multimed",
+    "was ist der unterschied zwischen multimed und hausarzt",
+    "gilt bei multimed ein tieferer höchstbetrag",
+    "was isch s multimed modell",
+    "wie vill isch de selbstbehalt bi multimed",
+    "c'est quoi le modèle Multimed",
+    "quelle est la quote-part maximale avec Multimed",
+    "cos'è il modello Multimed",
+    "qual è il massimo dell'aliquota percentuale con Multimed",
+    "what is the multimed model and its co-payment maximum"
+   ],
+   "aliases": [
+    "multimed",
+    "multi med",
+    "multimet",
+    "multi meet",
+    "multimed modell",
+    "400 franken",
+    "multimed selbstbehalt",
+    "multimed modèle",
+    "modello multimed",
+    "hausarzt und telmed",
+    "multimed praxis",
+    "multimedizin"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "kb-sondermodelle-01"
+   ]
+  },
+  {
+   "id": "css-standardmodell",
+   "kind": "rule",
+   "pinned": false,
+   "title": "CSS-Standardmodell: freie Arztwahl",
+   "text": "Im Standard-Modell der CSS haben Sie freie Arztwahl. Sie dürfen jede Arztpraxis wählen oder direkt zu einer Spezialistin gehen, ohne die Krankenkasse zu informieren.",
+   "limits": "",
+   "owns": [
+    "model_standard"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/obligatorische-krankenversicherung.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/obligatorische-krankenversicherung.html",
+     "label": "CSS, Stand 2025-12-15",
+     "quote": "Im traditionellen Modell der obligatorischen Grundversicherung haben Sie jederzeit freie Arztwahl."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/obligatorische-krankenversicherung.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/obligatorische-krankenversicherung.html",
+     "label": "CSS, Stand 2025-12-15",
+     "quote": "Mit dem Standard-Modell dürfen Sie für die Behandlung die Arztpraxis wählen oder direkt zu einer Spezialistin gehen. Es ist nicht nötig, die Krankenkasse zu informieren."
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "was ist das standardmodell der css",
+    "habe ich freie arztwahl",
+    "darf ich direkt zum spezialisten gehen",
+    "muss ich der kasse mitteilen wenn ich zum arzt gehe",
+    "han i freii arztwahl",
+    "dörf i diräkt zum spezialischt",
+    "c'est quoi le modèle standard",
+    "ai-je le libre choix du médecin",
+    "cos'è il modello standard",
+    "ho la libera scelta del medico",
+    "do i have free choice of doctor in the standard model"
+   ],
+   "aliases": [
+    "standardmodell",
+    "standard modell",
+    "freie arztwahl",
+    "freii arztwahl",
+    "libre choix du médecin",
+    "libera scelta del medico",
+    "free choice of doctor",
+    "spezialist",
+    "facharzt",
+    "css standard",
+    "ohne überweisung",
+    "basic model"
+   ],
+   "checked": "2026-12-04"
+  },
+  {
+   "id": "css-brille",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Brille und Kontaktlinsen",
+   "text": "Für Kinder bis 18 zahlt die Grundversicherung bis zu 180 Franken pro Jahr an Brillen oder Kontaktlinsen, mit ärztlicher Verordnung. Für Erwachsene zahlt die Grundversicherung keine Brille.",
+   "limits": "Leistungen einer Zusatzversicherung klärt die CSS.",
+   "owns": [
+    "glasses"
+   ],
+   "amounts": [
+    {
+     "chf": 180,
+     "what": "glasses_child"
+    }
+   ],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/obligatorische-krankenversicherung.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/krankenkasse/grundversicherung/obligatorische-krankenversicherung.html",
+     "label": "CSS, Stand 2025-12-15",
+     "quote": "Bis 18. Altersjahr: CHF 180 pro Jahr, mit ärztlicher Verordnung"
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/schnell-erledigt/hilfe-erhalten/leistungscheck/brille.md",
+     "url": "https://www.css.ch/de/privatkunden/schnell-erledigt/hilfe-erhalten/leistungscheck/brille.html",
+     "label": "CSS, Stand 2026-08-14",
+     "quote": "Erwachsene: Keine Kostenbeteiligung"
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "zahlt die krankenkasse eine brille",
+    "bekommen kinder einen zuschuss für kontaktlinsen",
+    "wie viel zahlt die grundversicherung an eine brille für mein kind",
+    "ich brauche eine neue brille wird die bezahlt",
+    "zahlt d chrankekasse e brülle",
+    "überchunt mis chind en bitrag für e brülle",
+    "l'assurance paie-t-elle des lunettes",
+    "mon enfant a-t-il droit à une contribution pour des lentilles",
+    "l'assicurazione paga gli occhiali",
+    "mio figlio ha diritto a un contributo per le lenti a contatto",
+    "does insurance pay for glasses or contact lenses"
+   ],
+   "aliases": [
+    "brille",
+    "brülle",
+    "brillen",
+    "kontaktlinsen",
+    "linsen",
+    "sehhilfe",
+    "lunettes",
+    "occhiali",
+    "glasses",
+    "lentilles",
+    "lenti a contatto",
+    "optiker"
+   ],
+   "checked": "2026-12-04",
+   "other_numbers": [
+    18
+   ]
+  },
+  {
+   "id": "css-kontakt",
+   "kind": "contact",
+   "pinned": false,
+   "title": "Kontakt zur CSS",
+   "text": "Das Kundenservice-Center der CSS erreichen Sie unter 0844 277 277, Montag bis Freitag von 8 bis 18 Uhr. Medizinischen Rat gibt es rund um die Uhr unter 058 277 77 77. Eigene Dokumente und Abrechnungen sehen Sie in myCSS.",
+   "limits": "",
+   "owns": [
+    "contact"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../css-website/pages/de/privatkunden/schnell-erledigt/kontakt.md",
+     "url": "https://www.css.ch/de/privatkunden/schnell-erledigt/kontakt.html",
+     "label": "CSS, Stand 2025-12-30",
+     "quote": "0844 277 277, Montag bis Freitag, 8–18 Uhr"
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/meine-gesundheit/beratung/medizinischer-rat-24h.md",
+     "url": "https://www.css.ch/de/privatkunden/meine-gesundheit/beratung/medizinischer-rat-24h.html",
+     "label": "CSS, Stand 2026-04-02",
+     "quote": "+41 58 277 77 77, telemed. Beratungszentrum (24/7)"
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/schnell-erledigt/mycss-kundenportal.md",
+     "url": "https://www.css.ch/de/privatkunden/schnell-erledigt/mycss-kundenportal.html",
+     "label": "CSS, Stand 2026-03-25",
+     "quote": "Mit myCSS haben Sie alles im Griff. Sie sehen Ihre Dokumente, schicken uns Rechnungen digital und wissen, was die CSS bezahlt."
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "handover": {
+    "to": [
+     "CSS 0844 277 277",
+     "058 277 77 77",
+     "myCSS"
+    ]
+   },
+   "asks": [
+    "wie erreiche ich die css",
+    "welche telefonnummer hat die css",
+    "gibt es einen medizinischen rat rund um die uhr",
+    "wann ist der kundendienst erreichbar",
+    "wie erriecht i d css",
+    "wele telefonnummere het d css",
+    "comment joindre la CSS",
+    "quel est le numéro de téléphone de la CSS",
+    "come posso contattare la CSS",
+    "qual è il numero di telefono della CSS",
+    "what is the css phone number and opening hours"
+   ],
+   "aliases": [
+    "kontakt",
+    "telefonnummer",
+    "telefon",
+    "kundenservice",
+    "kundendienst",
+    "hotline",
+    "0844 277 277",
+    "058 277 77 77",
+    "contact",
+    "contatto",
+    "phone number",
+    "öffnungszeiten"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "contact-C1",
+    "contact-C1-de",
+    "contact-C2",
+    "contact-C2-de",
+    "kb-kontakt-01"
+   ],
+   "other_numbers": [
+    8,
+    18
+   ]
+  },
+  {
+   "id": "css-notfall-ausland",
+   "kind": "contact",
+   "pinned": false,
+   "title": "Notfall im Ausland: Notfallzentrale und Versicherungskarte",
+   "text": "Bei einem Notfall im Ausland hilft die Notfallzentrale der CSS rund um die Uhr: plus 41 58 277 77 77, Taste 3. Nehmen Sie die physische Versicherungskarte mit; auf der Rückseite ist die europäische Karte für EU- und EFTA-Länder. Krankentransporte und Rückführungen aus dem Ausland zahlt die Grundversicherung nicht.",
+   "limits": "",
+   "owns": [
+    "abroad_contact",
+    "abroad_transport"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../css-website/pages/de/privatkunden/schnell-erledigt/hilfe-erhalten/leistungscheck/ausland.md",
+     "url": "https://www.css.ch/de/privatkunden/schnell-erledigt/hilfe-erhalten/leistungscheck/ausland.html",
+     "label": "CSS, Stand 2026-11-23",
+     "quote": "Bei einem Notfall im Ausland hilft Ihnen unsere Notfallzentrale rund um die Uhr. Rufen Sie +41 (0)58 277 77 77 an und drücken Sie die Taste 3 für Notfall im Ausland."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/schnell-erledigt/hilfe-erhalten/leistungscheck/ausland.md",
+     "url": "https://www.css.ch/de/privatkunden/schnell-erledigt/hilfe-erhalten/leistungscheck/ausland.html",
+     "label": "CSS, Stand 2026-11-23",
+     "quote": "Nehmen Sie unbedingt Ihre physische Schweizer Versicherungskarte mit. Die digitale Karte in der myCSS-App reicht nicht."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/schnell-erledigt/hilfe-erhalten/leistungscheck/ausland.md",
+     "url": "https://www.css.ch/de/privatkunden/schnell-erledigt/hilfe-erhalten/leistungscheck/ausland.html",
+     "label": "CSS, Stand 2026-11-23",
+     "quote": "Diese gilt in allen EU- und EFTA-Ländern sowie in Island, Norwegen und Grossbritannien. Bei einer Behandlung zeigen Sie die Karte direkt im Spital oder in der Arzt-Praxis vor."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/schnell-erledigt/hilfe-erhalten/leistungscheck/ausland.md",
+     "url": "https://www.css.ch/de/privatkunden/schnell-erledigt/hilfe-erhalten/leistungscheck/ausland.html",
+     "label": "CSS, Stand 2026-11-23",
+     "quote": "Die Grundversicherung zahlt ausserhalb der Schweiz keine Krankentransporte oder Rückführungen (Repatriierung)."
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "wen rufe ich bei einem notfall im ausland an",
+    "was muss ich in die ferien mitnehmen für die krankenkasse",
+    "brauche ich eine europäische versicherungskarte",
+    "wer organisiert einen rücktransport aus dem ausland",
+    "wele nummere rüefi bi eme notfall im usland a",
+    "mues i d versicherigskarte is usland mitnäh",
+    "quel numéro appeler en cas d'urgence à l'étranger",
+    "dois-je emporter ma carte d'assuré en voyage",
+    "quale numero chiamare in caso di emergenza all'estero",
+    "devo portare la tessera di assicurato in viaggio",
+    "who do i call in a medical emergency abroad"
+   ],
+   "aliases": [
+    "notfallzentrale",
+    "versicherungskarte",
+    "versichertenkarte",
+    "europäische karte",
+    "ehic",
+    "rückführung",
+    "rücktransport",
+    "centrale d'urgence",
+    "centrale d'emergenza",
+    "emergency centre",
+    "ausland notfall",
+    "krankenkassenkarte"
+   ],
+   "checked": "2026-12-04",
+   "other_numbers": [
+    3
+   ]
+  },
+  {
+   "id": "css-rechnungen",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Rechnungen: wer zahlt zuerst, und wie einreichen",
+   "text": "Ist die Rechnung an Sie adressiert, zahlen Sie sie und reichen sie bei der CSS ein. Die CSS zahlt Ihnen den Betrag zurück, abzüglich Ihrer Kostenbeteiligung. Geht die Rechnung direkt an die CSS, etwa vom Spital oder der Apotheke, zahlt die CSS und stellt Ihnen Ihre Kostenbeteiligung in Rechnung. Einreichen geht am einfachsten mit der myCSS-App, als Foto, oder per Post.",
+   "limits": "",
+   "owns": [
+    "tiers_garant_payant",
+    "submit_bill"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/gut-zu-wissen/rechnung-zahlung.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/gut-zu-wissen/rechnung-zahlung.html",
+     "label": "CSS, Stand 2026-08-17",
+     "quote": "Wir zahlen den Betrag zurück, abzüglich Ihrer Kostenbeteiligung. Sie erhalten eine Leistungsabrechnung von uns."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/gut-zu-wissen/rechnung-zahlung.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/gut-zu-wissen/rechnung-zahlung.html",
+     "label": "CSS, Stand 2026-08-17",
+     "quote": "Wir bezahlen die Rechnung."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/gut-zu-wissen/rechnung-zahlung/rechnung-einreichen.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/gut-zu-wissen/rechnung-zahlung/rechnung-einreichen.html",
+     "label": "CSS, Stand 2025-12-01",
+     "quote": "Reichen Sie Ihre Arztrechnung am besten online mit myCSS ein – schnell, sicher und mit voller Transparenz über den Bearbeitungsstatus. Alternativ ist auch eine Einreichung per Post möglich."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/schnell-erledigt/mycss-kundenportal/mycss-app.md",
+     "url": "https://www.css.ch/de/privatkunden/schnell-erledigt/mycss-kundenportal/mycss-app.html",
+     "label": "CSS, Stand 2026-03-25",
+     "quote": "Mit der myCSS-App reichen Sie Rechnungen als Foto ein und wissen sofort, was die CSS zahlt."
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "muss ich die rechnung zuerst selber zahlen",
+    "wie reiche ich eine arztrechnung bei der krankenkasse ein",
+    "ich habe eine rechnung vom arzt bekommen was mache ich damit",
+    "bezahlt die kasse die rechnung direkt vom spital",
+    "mues i d rächnig zersch sälber zahle",
+    "wie schick i d rächnig a d chrankekasse",
+    "dois-je payer la facture moi-même d'abord",
+    "comment envoyer une facture de médecin à la caisse",
+    "devo pagare io la fattura per prima",
+    "come invio una fattura del medico alla cassa",
+    "do i pay the doctor's bill first and how do i submit it"
+   ],
+   "aliases": [
+    "rechnung",
+    "rächnig",
+    "arztrechnung",
+    "rechnung einreichen",
+    "einreichen",
+    "rückerstattung",
+    "tiers garant",
+    "tiers payant",
+    "terzo pagante",
+    "invoice",
+    "bill",
+    "rechnung bezahlen"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "kb-tiers-01",
+    "kb-tiers-02"
+   ]
+  },
+  {
+   "id": "css-leistungsabrechnung",
+   "kind": "rule",
+   "pinned": false,
+   "title": "So lesen Sie die Leistungsabrechnung",
+   "text": "Die Leistungsabrechnung zeigt, wer welche Kosten trägt: was Sie zahlen, was die CSS zahlt und welche Kosten nicht versichert sind. Sie sehen, welche Praxen, Spitäler und Apotheken Rechnungen geschickt haben, und wie viel davon Franchise und Selbstbehalt sind. Ihre Abrechnungen finden Sie in myCSS.",
+   "limits": "",
+   "owns": [
+    "statement"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/gut-zu-wissen/rechnung-zahlung.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/gut-zu-wissen/rechnung-zahlung.html",
+     "label": "CSS, Stand 2026-08-17",
+     "quote": "Die Leistungsabrechnung zeigt auf, wer welche Kosten trägt."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/gut-zu-wissen/rechnung-zahlung.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/gut-zu-wissen/rechnung-zahlung.html",
+     "label": "CSS, Stand 2026-08-17",
+     "quote": "Auf der Leistungsabrechnung ist transparent ersichtlich, was Sie bezahlen, was die CSS bezahlt und welche Kosten nicht versichert sind – kurz NVK."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/gut-zu-wissen/rechnung-zahlung.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/gut-zu-wissen/rechnung-zahlung.html",
+     "label": "CSS, Stand 2026-08-17",
+     "quote": "Sie sehen, wie hoch Ihre Franchise und Ihr Selbstbehalt sind. Zusammen ergibt dies die Kostenbeteiligung, die Sie selbst zahlen."
+    }
+   ],
+   "visual": "statement_explainer",
+   "fixed": false,
+   "asks": [
+    "wie lese ich die leistungsabrechnung",
+    "was bedeuten die zahlen auf meiner abrechnung der krankenkasse",
+    "wo sehe ich was ich selber zahlen muss",
+    "ich verstehe die abrechnung nicht",
+    "wie liest ich d leistigsabrächnig",
+    "i verstah d abrächnig vo de chrankekasse nöd",
+    "comment lire le décompte de prestations",
+    "je ne comprends pas mon décompte",
+    "come leggere il conteggio delle prestazioni",
+    "non capisco il mio conteggio",
+    "how do i read my benefit statement"
+   ],
+   "aliases": [
+    "leistungsabrechnung",
+    "leistigsabrechnig",
+    "leistigsabrächnig",
+    "leistungsabrechnig",
+    "abrechnung",
+    "abrächnig",
+    "décompte de prestations",
+    "conteggio delle prestazioni",
+    "benefit statement",
+    "kostenübersicht",
+    "mycss",
+    "abrechnung lesen"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "kb-abrechnung-01"
+   ]
+  },
+  {
+   "id": "css-unfalldeckung",
+   "kind": "rule",
+   "pinned": false,
+   "title": "Unfalldeckung in der Grundversicherung",
+   "text": "Wer mindestens 8 Stunden pro Woche beim gleichen Arbeitgeber arbeitet, ist über ihn auch in der Freizeit gegen Unfälle versichert und kann die Unfalldeckung in der Grundversicherung ausschliessen. Selbstständige und Hausfrauen oder Hausmänner haben keinen Schutz über einen Arbeitgeber. Wer die Stelle verlässt, muss die Unfalldeckung wieder einschliessen; eine Änderung geht auf den nächsten Monat.",
+   "limits": "",
+   "owns": [
+    "accident_cover"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "sources/uvv.txt",
+     "url": "https://www.fedlex.admin.ch/eli/cc/1983/38_38_38/de",
+     "label": "UVV, Fassung 1.1.2026",
+     "quote": "Teilzeitbeschäftigte Arbeitnehmer, deren wöchentliche Arbeitszeit bei einem Arbeitgeber mindestens acht Stunden beträgt, sind auch gegen Nichtberufsunfälle versichert.",
+     "cites": "UVV Art. 13 Abs. 1"
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/schnell-erledigt/selber-erledigen/versicherung-anpassen/unfalldeckung.md",
+     "url": "https://www.css.ch/de/privatkunden/schnell-erledigt/selber-erledigen/versicherung-anpassen/unfalldeckung.html",
+     "label": "CSS, Stand 2025-05-06",
+     "quote": "Wer mind. 8h pro Woche beim gleichen Arbeitgeber arbeitet, kann die Unfalldeckung ausschliessen."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/gut-zu-wissen/versicherungstipps/unterschied-unfall-krankheit.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/gut-zu-wissen/versicherungstipps/unterschied-unfall-krankheit.html",
+     "label": "CSS, Stand 2026-08-06",
+     "quote": "Selbstständige sowie Hausfrauen- und männer hingegen haben keinen obligatorischen Versicherungsschutz durch den Arbeitgeber."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/schnell-erledigt/selber-erledigen/versicherung-anpassen/unfalldeckung.md",
+     "url": "https://www.css.ch/de/privatkunden/schnell-erledigt/selber-erledigen/versicherung-anpassen/unfalldeckung.html",
+     "label": "CSS, Stand 2025-05-06",
+     "quote": "Schliessen Sie die Unfalldeckung unbedingt wieder ein, wenn Sie nicht mehr über den Arbeitgeber versichert sind."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/schnell-erledigt/selber-erledigen/versicherung-anpassen/unfalldeckung.md",
+     "url": "https://www.css.ch/de/privatkunden/schnell-erledigt/selber-erledigen/versicherung-anpassen/unfalldeckung.html",
+     "label": "CSS, Stand 2025-05-06",
+     "quote": "Eine Änderung ist auf den nächsten Monat möglich."
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "asks": [
+    "muss ich die unfalldeckung in der grundversicherung haben",
+    "wie kann ich den unfall aus der krankenkasse ausschliessen",
+    "ich bin selbstständig habe ich unfallschutz",
+    "ich verlasse meine stelle was ist mit dem unfallschutz",
+    "mues i d unfalldeckig i de grundversicherig ha",
+    "han i als selbstständigi en unfallschutz",
+    "dois-je garder la couverture accident dans l'assurance de base",
+    "suis-je couvert si je suis indépendant",
+    "devo avere la copertura infortuni nell'assicurazione di base",
+    "sono coperto se sono indipendente",
+    "can i exclude accident cover from my basic insurance"
+   ],
+   "aliases": [
+    "unfalldeckung",
+    "unfalldeckig",
+    "unfall ausschliessen",
+    "unfallschutz",
+    "unfallversicherung",
+    "selbstständig",
+    "hausfrau",
+    "couverture accident",
+    "copertura infortuni",
+    "accident cover",
+    "stelle verlassen",
+    "arbeitgeber unfall"
+   ],
+   "checked": "2026-12-04",
+   "other_numbers": [
+    8
+   ]
+  },
+  {
+   "id": "css-zusatz",
+   "kind": "boundary",
+   "pinned": false,
+   "title": "Zusatzversicherung ist etwas anderes",
+   "text": "Die Grundversicherung ist gesetzlich geregelt und bei allen Krankenkassen gleich. Zusatzversicherungen sind freiwillig, unterstehen einem anderen Gesetz, und jede Krankenkasse hat eigene Produkte. Fragen zu Zusatzversicherungen und ihren Preisen beantwortet die CSS.",
+   "limits": "",
+   "owns": [
+    "supplementary_intro"
+   ],
+   "amounts": [],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/gut-zu-wissen/versicherungstipps/krankenkasse-erklaert.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/gut-zu-wissen/versicherungstipps/krankenkasse-erklaert.html",
+     "label": "CSS, Stand 2026-09-29",
+     "quote": "Die Grundversicherung ist gesetzlich geregelt. Sie untersteht dem Krankenversicherungsgesetz (KVG)."
+    },
+    {
+     "file": "../css-website/pages/de/privatkunden/richtig-versichert/gut-zu-wissen/versicherungstipps/krankenkasse-erklaert.md",
+     "url": "https://www.css.ch/de/privatkunden/richtig-versichert/gut-zu-wissen/versicherungstipps/krankenkasse-erklaert.html",
+     "label": "CSS, Stand 2026-09-29",
+     "quote": "Zusatzversicherungen sind freiwillig. Sie unterstehen dem Versicherungsvertragsgesetz (VVG). Jede Krankenkasse bietet eigene Produkte und Leistungen an."
+    }
+   ],
+   "visual": null,
+   "fixed": false,
+   "handover": {
+    "to": [
+     "CSS 0844 277 277"
+    ]
+   },
+   "asks": [
+    "was ist der unterschied zwischen grund und zusatzversicherung",
+    "ist die zusatzversicherung freiwillig",
+    "sind die grundversicherungen bei allen kassen gleich",
+    "wo bekomme ich auskunft zu zusatzversicherungen",
+    "was isch de unterschied zwüsche grund und zusatzversicherig",
+    "isch d zusatzversicherig fräiwillig",
+    "quelle est la différence entre assurance de base et complémentaire",
+    "l'assurance complémentaire est-elle facultative",
+    "qual è la differenza tra assicurazione di base e complementare",
+    "l'assicurazione complementare è facoltativa",
+    "what is the difference between basic and supplementary insurance"
+   ],
+   "aliases": [
+    "zusatzversicherung",
+    "zusatz versicherung",
+    "grundversicherung",
+    "grund versicherung",
+    "freiwillig",
+    "obligatorisch",
+    "assurance complémentaire",
+    "assicurazione complementare",
+    "supplementary",
+    "kvg vvg",
+    "zusatzprodukte",
+    "kassen gleich"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "fact-F9",
+    "fact-F9-de",
+    "lr-supplementary"
+   ]
+  },
+  {
+   "id": "beispiel-anna",
+   "kind": "example",
+   "pinned": false,
+   "title": "Beispielabrechnung Anna (synthetisch): Franchise 500, Rechnung 1200",
+   "text": "Synthetisches Beispiel: Anna hat 500 Franken Franchise und eine Rechnung über 1200 Franken. Sie zahlt die 500 Franken Franchise und 10 Prozent der restlichen 700 Franken, also 70 Franken Selbstbehalt. Zusammen 570 Franken. Die Versicherung zahlt 630 Franken.",
+   "limits": "",
+   "owns": [
+    "example_anna"
+   ],
+   "amounts": [
+    {
+     "chf": 500,
+     "what": "example_franchise"
+    },
+    {
+     "chf": 1200,
+     "what": "example_bill"
+    },
+    {
+     "chf": 700,
+     "what": "example_rest",
+     "derived": "1200-500"
+    },
+    {
+     "chf": 70,
+     "what": "example_copay"
+    },
+    {
+     "chf": 570,
+     "what": "example_patient"
+    },
+    {
+     "chf": 630,
+     "what": "example_insurer"
+    }
+   ],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../sample_bills.json#bill-v1-anna.raw",
+     "url": "data/synthetic_leistungsabrechnung.pdf",
+     "label": "Synthetische Beispielabrechnung (Challenge)",
+     "quote": "Ihr Anteil in dieser Abrechnung: CHF 570.00 (Franchise CHF 500.00 + Selbstbehalt CHF 70.00)"
+    },
+    {
+     "file": "../sample_bills.json#bill-v1-anna.raw",
+     "url": "data/synthetic_leistungsabrechnung.pdf",
+     "label": "Synthetische Beispielabrechnung (Challenge)",
+     "quote": "Total 1'200.00 500.00 70.00 630.00"
+    }
+   ],
+   "visual": "cost_split",
+   "fixed": false,
+   "asks": [
+    "wie viel zahle ich bei franchise 500 und einer rechnung von 1200 franken",
+    "kannst du mir ein beispiel mit franchise 500 rechnen",
+    "meine rechnung ist 1200 franken und ich habe 500 franchise was zahle ich",
+    "wie viel übernimmt die versicherung bei einer rechnung von 1200",
+    "wie vill zahl i bi franchise 500 und eire rächnig vo 1200",
+    "chasch mer es bispiel mit 500 franke franchise rächne",
+    "combien je paie avec une franchise de 500 et une facture de 1200",
+    "peux-tu me donner un exemple de calcul avec franchise 500",
+    "quanto pago con franchigia 500 e una fattura da 1200",
+    "puoi farmi un esempio di calcolo con franchigia 500",
+    "how much do i pay with a 500 franc deductible and a 1200 franc bill"
+   ],
+   "aliases": [
+    "beispiel",
+    "beispielrechnung",
+    "beispiel anna",
+    "500 franken",
+    "1200 franken",
+    "570 franken",
+    "630 franken",
+    "exemple",
+    "esempio",
+    "example",
+    "franchise 500",
+    "rechenbeispiel"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "bill-v1-anna"
+   ]
+  },
+  {
+   "id": "beispiel-lea",
+   "kind": "example",
+   "pinned": false,
+   "title": "Beispielabrechnung Lea (synthetisch): Franchise 2500, Rechnung 1200",
+   "text": "Synthetisches Beispiel: Lea hat 2500 Franken Franchise und eine Rechnung über 1200 Franken. Die ganze Rechnung fällt in die Franchise, Lea zahlt also 1200 Franken selbst, die Versicherung nichts. Von der Franchise sind danach noch 1300 Franken offen; erst dann beginnt der Selbstbehalt von 10 Prozent.",
+   "limits": "",
+   "owns": [
+    "example_lea"
+   ],
+   "amounts": [
+    {
+     "chf": 2500,
+     "what": "example_franchise"
+    },
+    {
+     "chf": 1200,
+     "what": "example_bill"
+    },
+    {
+     "chf": 1300,
+     "what": "example_franchise_open"
+    }
+   ],
+   "valid": {
+    "from": null,
+    "to": null,
+    "basis": "treatment_date"
+   },
+   "sources": [
+    {
+     "file": "../sample_bills.json#bill-v2-lea.raw",
+     "url": "data/synthetic_leistungsabrechnung_v2.pdf",
+     "label": "Synthetische Beispielabrechnung (Challenge)",
+     "quote": "Ihr Anteil in dieser Abrechnung: CHF 1'200.00 (vollständig Franchise)"
+    },
+    {
+     "file": "../sample_bills.json#bill-v2-lea.raw",
+     "url": "data/synthetic_leistungsabrechnung_v2.pdf",
+     "label": "Synthetische Beispielabrechnung (Challenge)",
+     "quote": "Franchise im Kalenderjahr 2026: CHF 1'200.00 von CHF 2'500.00 ausgeschöpft, CHF 1'300.00 offen"
+    }
+   ],
+   "visual": "cost_split",
+   "fixed": false,
+   "asks": [
+    "wie viel zahle ich bei franchise 2500 und einer rechnung von 1200 franken",
+    "zahlt die versicherung etwas wenn die rechnung unter der franchise liegt",
+    "meine rechnung ist kleiner als die franchise was passiert",
+    "kannst du ein beispiel mit hoher franchise rechnen",
+    "wie vill zahl i bi franchise 2500 und rächnig 1200",
+    "wänn d rächnig chliner isch als d franchise zahlt d kasse denn öppis",
+    "combien je paie avec une franchise de 2500 et une facture de 1200",
+    "la caisse paie-t-elle si la facture est inférieure à la franchise",
+    "quanto pago con franchigia 2500 e una fattura da 1200",
+    "la cassa paga se la fattura è inferiore alla franchigia",
+    "what do i pay if my bill is lower than my 2500 deductible"
+   ],
+   "aliases": [
+    "beispiel",
+    "beispiel lea",
+    "franchise 2500",
+    "2500 franken",
+    "1200 franken",
+    "rechnung unter franchise",
+    "exemple",
+    "esempio",
+    "example",
+    "hohe franchise",
+    "1300 franken",
+    "rechenbeispiel"
+   ],
+   "checked": "2026-12-04",
+   "replaces": [
+    "bill-v2-lea"
+   ]
+  }
+ ]
+}

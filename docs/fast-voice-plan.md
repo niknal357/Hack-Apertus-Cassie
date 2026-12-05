@@ -1,6 +1,6 @@
 # Fast voice: build plan (integration branch `t3/fast-voice`)
 
-Implements the ranked changes in [`hackathon/ideation/realtime/synthesis.md`](../hackathon/ideation/realtime/synthesis.md) on one branch that already contains `main` (translator, UI, arch-bench checks), Samuel's `css-harness` and Sy101's newest demo-one (`t3/answer-fixes`). Each worker owns a set of files and builds on its own branch `t3/fast-voice-<letter>`; the integrator merges them.
+Implements the ranked changes in [`docs/hackathon/ideation/realtime/synthesis.md`](hackathon/ideation/realtime/synthesis.md) on one branch that already contains `main` (translator, UI, arch-bench checks), Samuel's `css-harness` and Sy101's newest demo-one (`t3/answer-fixes`). Each worker owns a set of files and builds on its own branch `t3/fast-voice-<letter>`; the integrator merges them.
 
 ## Goal
 
@@ -13,10 +13,10 @@ Implements the ranked changes in [`hackathon/ideation/realtime/synthesis.md`](..
 
 | Worker | Owns | Does |
 |---|---|---|
-| A, harness | `css_harness/`, `css_deps/`, `css_contract/` (additive only, bump the version) | stream writer sentences; fast check path; gateway warm-up/keep-alive; Standard German ack off; Infomaniak gateway |
-| B, audio | `demo-one/backend/main.py`, `demo-one/frontend/**`, `demo-one/docs/{protocol,audio}.md` | one-pass STT + warm-up + Mac backend; speculative snapshot, commit, adaptive hold; filler playback in the browser; WAV `say`; barge-in tweaks; engine switch `ENGINE=harness` |
-| C, bridge | `demo-one/backend/bridge.py`, `demo-one/backend/test_bridge.py`, `demo-one/backend/requirements-harness.txt` | `HarnessEngine`: demo-one protocol ⇄ `css_harness` session ⇄ dialect voice |
-| D, dialect assets | `translation/runtime/dialect_voice/prepared.py`, `translation/runtime/dialect_voice/prepared_data/`, `translation/runtime/dialect_voice/fillers.py`, tests under `translation/runtime/tests/` | every prepared harness sentence in 8 dialects; filler kinds |
+| A, harness | `src/css_harness/`, `src/css_deps/`, `src/css_contract/` (additive only, bump the version) | stream writer sentences; fast check path; gateway warm-up/keep-alive; Standard German ack off; Infomaniak gateway |
+| B, audio | `src/demo-one/backend/main.py`, `src/demo-one/frontend/**`, `src/demo-one/docs/{protocol,audio}.md` | one-pass STT + warm-up + Mac backend; speculative snapshot, commit, adaptive hold; filler playback in the browser; WAV `say`; barge-in tweaks; engine switch `ENGINE=harness` |
+| C, bridge | `src/demo-one/backend/bridge.py`, `src/demo-one/backend/test_bridge.py`, `src/demo-one/backend/requirements-harness.txt` | `HarnessEngine`: demo-one protocol ⇄ `src/css_harness` session ⇄ dialect voice |
+| D, dialect assets | `src/translation/runtime/dialect_voice/prepared.py`, `src/translation/runtime/dialect_voice/prepared_data/`, `src/translation/runtime/dialect_voice/fillers.py`, tests under `src/translation/runtime/tests/` | every prepared harness sentence in 8 dialects; filler kinds |
 
 Nobody edits files another worker owns. If you need a change there, write it in your final report.
 
@@ -80,5 +80,5 @@ Miss → live path: translator (LoRA adapter if present, else 70B few-shot over 
 - Work only in your own worktree; commit to `t3/fast-voice-<letter>` and push that branch. No PRs, no merges into other branches, never push to `main`.
 - Keys: the Infomaniak 70B key and product id are in `/Users/benajaheger/Documents/museum of failures/Apertus/.env` (`INFOMANIAK_API_KEY`, `INFOMANIAK_PRODUCT_ID`). OpenAI-compatible base: `https://api.infomaniak.com/2/ai/<product_id>/openai/v1`, model `swiss-ai/Apertus-v1.5-70B` (list `/models` for others). Load them into the process environment; never print, log or commit them.
 - The laptop is a shared 16 GB M4: no training, one STT model loaded at a time, keep runs short. Small downloads (an STT model) are fine.
-- Existing tests must keep passing (`css_harness/tests`, `harness_lab` tests, `demo-one/backend/test_*.py`, `translation/runtime/tests`). Add tests for what you change.
+- Existing tests must keep passing (`src/css_harness/tests`, `src/harness_lab` tests, `src/demo-one/backend/test_*.py`, `src/translation/runtime/tests`). Add tests for what you change.
 - Comment the code for teammates; plain English, no marketing words.
