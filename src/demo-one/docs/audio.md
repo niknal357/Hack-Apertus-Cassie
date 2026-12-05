@@ -38,7 +38,7 @@ With the harness engine the server sends a pack of short dialect clips per sessi
 
 | Rule | Value |
 | --- | --- |
-| Acknowledgement | one `ack` clip at the commit unless an answer sentence is already there |
+| Acknowledgement | one `ack` clip 250 ms after the commit unless an answer sentence is already there or the caller is speaking again |
 | More | only when the server sends `filler {kind}`, and only if nothing is playing and no answer sentence of the turn has arrived |
 | Variety | never the same clip within 3 fillers |
 | Caller speaks | a playing filler stops at once |
@@ -77,6 +77,8 @@ Without echo cancellation the microphone hears the assistant through the loudspe
 ### Echo guard
 
 A speech segment that starts while the assistant is audible is marked as suspect. It becomes a customer utterance only if clear speech (probability at least 0.6 for about 100 ms) goes on after the assistant has been silent for longer than the echo margin. The echo margin is the device's output delay plus 300 ms. Only the part from that point on is kept, plus about 190 ms before it. A suspect segment that never clears is dropped as the assistant's own voice.
+
+One case keeps everything: the caller only paused, the turn was committed, and they go on while the "Mhm" is audible and no answer sentence has arrived. Once the echo guard accepts that speech, the committed turn is interrupted and the whole utterance is sent again as one (both halves, the part under the "Mhm" included), as in call mode. If the second half ends before the "Mhm" has been silent for the echo margin, it is still dropped and the first half is answered alone.
 
 The same rule covers the intro: speech that begins while the AI notice is being read is kept from the moment the intro has died away.
 

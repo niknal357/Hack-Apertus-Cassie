@@ -90,10 +90,10 @@ If the caller goes on after a snapshot, the browser sends `resume`, and at the n
 | Snapshot | at 300 ms of silence, once the utterance has at least 280 ms of speech |
 | Commit hold | `endpoint.hold_ms` if it has arrived, else 550 ms; never below 300 or above 1000 ms |
 | Resume | about 100 ms of speech after a snapshot |
-| Ack filler | one `ack` clip at the commit unless a `say` is already there (`ACK_WAIT_MS` = 0: the answer comes >= 1 s after the commit, so waiting only adds silence); at most one per turn unless the server sends `filler` |
+| Ack filler | one `ack` clip 250 ms after the commit (`ACK_WAIT_MS`) unless a `say` is already there or the caller is speaking again; the answer comes >= 1 s after the commit, so waiting longer only adds silence. At most one per turn unless the server sends `filler` |
 | Filler variety | never the same clip id within 3 fillers |
 | Filler vs caller | a filler stops the moment the caller speaks; a `say` waits until a playing filler ends |
-| Caller goes on after a commit, before any `say` | the committed turn is interrupted and the caller's audio is sent again as one utterance (new turn) |
+| Caller goes on after a commit, before any `say` | the committed turn is interrupted (`heard` empty, `spoken_ms` 0) and the caller's audio is sent again as one utterance (new turn). Also in speaker mode while the ack filler is audible: there the echo guard first waits until the filler has been silent for the echo margin, then the whole utterance is sent, not only the part after that point |
 
 ## Pictures (cards)
 

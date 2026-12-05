@@ -582,6 +582,15 @@ test('two utterances merged keep the first 60 s, not the last', () => {
   assert.ok(all.full);
 });
 
+test('two utterances merged: frames both hold (the pre-roll of the later one) are taken once', () => {
+  const [a, b, c, d] = [0, 1, 2, 3].map(() => new Float32Array(512));
+  const merged = mergeFrames([a, b, c], [b, c, d]);
+  assert.deepEqual(merged.frames, [a, b, c, d]);
+  assert.equal(merged.full, false);
+  // equal sound in different frames is not the same frame: silence must not be cut out
+  assert.equal(mergeFrames([a], [new Float32Array(512)]).frames.length, 2);
+});
+
 test('config sends the model only when chosen here', () => {
   assert.deepEqual(configMessage({}), { type: 'config' });
   assert.deepEqual(configMessage({ engine: 'harness', dialect: 'zh' }), {
