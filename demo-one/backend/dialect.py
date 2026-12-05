@@ -12,7 +12,8 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / "translation" / "data_gen"
 CODES = tuple(sorted(p.stem for p in (HERE / "dialects").glob("*.json")))
 # css-tts voice per dialect (css-tts/voices/<name>): its accent is copied, so Bern needs a Bernese speaker.
-# Other dialects send no voice and get the service's default (css-lu). A service without the voice answers 404: callers retry without it.
+# Other dialects send no voice and get the service's default (css-lu): Basel and Zurich too speak with the Lucerne accent until
+# they have a speaker of their own (css-tts/README.md, "Basel and Zurich voices"). A service without the voice answers 404: callers retry without it.
 VOICE = {"be": "css-be"}
 NEG_DE = re.compile(r"\b(nicht|nichts|kein\w*|nie|niemals|niemand\w*|ohne|weder)\b", re.I)
 LESS = re.compile(r"\b(w[eäi]n[ie]g\w*|minder\w*)", re.I)  # weniger, wäniger, minder

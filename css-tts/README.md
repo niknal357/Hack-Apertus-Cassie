@@ -1,10 +1,26 @@
 # css-tts: Swiss German read-aloud service
 
-Reads the voicebot's answers aloud in Zurich German, English and French answers in their own language with the same voice, and Italian answers in Italian with an Italian voice. The prototype speaks through it (set `TTS_URL` if it runs on another machine): it is the only voice of the harness engine and the default of the legacy engine, see [`demo-one/README.md`](../demo-one/README.md#engines). The voicebot sends each call's sentences one at a time, in order; a sentence this service cannot voice (down, busy or too slow) is shown as a caption only. The open model [Qwen3-TTS-12Hz-1.7B-Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) copies voice and accent from an 8-second recording plus its exact transcript. `dialect_text.py` turns text into something safe to speak (numbers to words) and holds the fixed bot sentences.
+Reads the voicebot's answers aloud in Swiss German (with the accent of the voice's speaker, see below), English and French answers in their own language with the same voice, and Italian answers in Italian with an Italian voice. The prototype speaks through it (set `TTS_URL` if it runs on another machine): it is the only voice of the harness engine and the default of the legacy engine, see [`demo-one/README.md`](../demo-one/README.md#engines). The voicebot sends each call's sentences one at a time, in order; a sentence this service cannot voice (down, busy or too slow) is shown as a caption only. The open model [Qwen3-TTS-12Hz-1.7B-Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) copies voice and accent from an 8-second recording plus its exact transcript. `dialect_text.py` turns text into something safe to speak (numbers to words) and holds the fixed bot sentences.
 
 **Licence:** the model is Apache 2.0. The Italian voice `voices/it-synth` is no person's: the model's VoiceDesign variant made it from a written description (`voices/it-synth/NOTE.txt`), so it is in git.
 Two voices are made from CSS's challenge data (Apache 2.0): `voices/css-lu` (Lucerne, the default) and `voices/css-be` (Bern; demo-one asks for it for the dialect `be`). `css-be` is the same voice as `css-lu`: a Bernese speaker's recording converted to it with Chatterbox (MIT). The model copies the accent of the reference, so each dialect needs a speaker of that dialect. `css-be/ref.txt` is an unchecked draft: a Bernese speaker must correct it by ear (see its `NOTE.txt`).
+So today only Bern (`be`) has its own accent. The other seven dialects, Basel (`bs`) and Zurich (`zh`) included, are spoken by the Lucerne speaker of `css-lu`: the words and spelling are the dialect's (demo-one translates each sentence into it), the accent is Lucerne's.
 **`voices/dev-*` is an ETH research sample for local testing only. Never publish it or audio made with it.** `.gitignore` excludes everything in `voices/` (recorded teammates too), `.venv/` and `cache/`.
+
+## Basel and Zurich voices: what to supply
+
+Neither has a voice yet. For Basel, CSS's challenge data (github.com/HackApertus/basel-css) has a speaker ("B.", `data/01_basel_frage01.wav` and `02_basel_frage02.wav`, about 22 s each, 16 kHz mono, consent given): 6-10 s cut from it plus a Basel speaker's exact transcript would make `css-bs`, as `css-lu` was made. The challenge gives only a Standard German version of the words. It has no Zurich speaker. For each of `css-bs` and `css-zh`:
+
+- **Speaker:** a native speaker of the dialect (Basel city, Zurich), who agrees that the recording is cloned and published in git (Apache 2.0, like the challenge data). No `dev-*` voice, and no speaker of another dialect (converting the timbre of a real Basel or Zurich speaker, as `css-be` does for Bern, is fine).
+- **Audio:** one stretch of 6-10 s of natural speech in the dialect (`css-lu` has 6.95 s, `css-be` 7.64 s; the server accepts 3-15 s). Whole sentences, no cut words, no noise or music, at most 0.25 s of silence at either end. WAV, mono, 16-bit, 24 kHz (16 kHz works too), peak about 0.9.
+- **`ref.txt`:** the exact words as spoken, in dialect spelling, one line, UTF-8. A speaker of the dialect must check it by ear: the model copies a wrong word.
+- **`NOTE.txt`:** the source file and the seconds cut from it, the speaker's initial and dialect, the licence, and who checked `ref.txt` and when.
+
+Put them in `voices/css-bs/` and `voices/css-zh/` (`ref.wav`, `ref.txt`, `NOTE.txt`); `.gitignore` already lets `voices/css-*` into git. Uploading with `POST /voices` (name `css-bs`) also trims, levels and stores the recording at 24 kHz; then add `NOTE.txt` by hand. A new folder never becomes the default voice (that stays `css-lu`), so nothing changes until the voices are switched on:
+
+1. `demo-one/backend/dialect.py`: `VOICE = {"be": "css-be", "bs": "css-bs", "zh": "css-zh"}`. Only once both folders are on every css-tts in use: for a missing voice each sentence costs a second request.
+2. Tests: `demo-one/backend/test_bridge.py` (`test_css_tts_asks_for_the_bernese_voice_and_falls_back_without_it`: `zh` then sends `css-zh`) and `test_tts.py` (the stand-in's `voices`, and the check that `zh` sends no voice).
+3. This paragraph, the one above, and the voice row in [`technical_report.md`](../technical_report.md).
 
 ## Setup (Windows, NVIDIA GPU with about 6 GB free, Python 3.12, [uv](https://docs.astral.sh/uv/))
 
@@ -122,7 +138,7 @@ A Swiss German Whisper model heard the 5-sentence test answer correctly, word fo
 
 ## Limits
 
-- **Nobody has listened yet.** Whether it sounds like Zurich German is unknown. A native speaker must check every fixed sentence. Pin a good take with `seed`: the cache then keeps that take.
+- **Nobody has listened yet.** The fixed sentences are Zurich German words in the Lucerne speaker's accent; whether a Zurich listener accepts that is unknown. A native speaker must check every fixed sentence. Pin a good take with `seed`: the cache then keeps that take.
 - Needs an NVIDIA GPU. The fast library uses CUDA graphs and has no CPU mode.
 - Mid-sentence pronunciation varies from take to take unless you pin a `seed`.
 - No login for speaking. The service binds to 127.0.0.1 (`CSS_TTS_HOST` changes that), so keep it behind the Java backend. Adding and deleting voices needs `CSS_TTS_ADMIN_TOKEN`; the demo page sends no token, so it records only with `CSS_TTS_DEV=1`.
