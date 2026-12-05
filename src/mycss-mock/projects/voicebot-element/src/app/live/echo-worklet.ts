@@ -39,8 +39,11 @@ class CassieEchoProcessor extends AudioWorkletProcessor {
     const q = out ? out.length : 128;
     const b = this.ec.blockSize;
     for (let i = 0; i < q; i++) {
-      this.mic[this.fill] = micIn ? micIn[i] : 0;
-      this.ref[this.fill] = refIn ? refIn[i] : 0;
+      // a sample that is not a number (a broken driver) would spoil the filters for good: silence instead
+      const m = micIn ? micIn[i] : 0;
+      const r = refIn ? refIn[i] : 0;
+      this.mic[this.fill] = Number.isFinite(m) ? m : 0;
+      this.ref[this.fill] = Number.isFinite(r) ? r : 0;
       if (out) {
         out[i] = this.ready[this.fill];
       }

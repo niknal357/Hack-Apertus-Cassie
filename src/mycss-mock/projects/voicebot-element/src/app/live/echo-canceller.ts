@@ -428,7 +428,7 @@ export class EchoCanceller {
       let g = 1;
       if (ev > envFloor) {
         if (learn) {
-          const seen = Math.max(-60, 10 * Math.log10((ep + 1e-20) / ev));
+          const seen = Math.min(20, Math.max(-60, 10 * Math.log10((ep + 1e-20) / ev)));
           if (calibrating) {
             // fast at first (about the 80th percentile), from the first value seen
             this.coupling[k] = this.learnedBin[k] ? this.coupling[k] + (seen > this.coupling[k] ? 1 : -0.25) : seen;
@@ -538,12 +538,12 @@ export class EchoCanceller {
   private estimateDelay(): void {
     const len = this.refEnv.length;
     const w = this.window;
-    if (this.envCount < w + this.maxLag) {
-      if (this.envCount < Math.ceil(w / 2)) {
-        return;
-      }
+    if (this.envCount < Math.ceil(w / 2) + 1) {
+      return;
     }
-    const count = Math.min(w, this.envCount - this.maxLag > 0 ? w : this.envCount - 1);
+    // early in the call the window and the lags share the history there is: at least half a window to compare
+    const lagRoom = Math.min(this.maxLag, this.envCount - Math.ceil(w / 2));
+    const count = Math.min(w, this.envCount - lagRoom);
     const end = this.envCount - 1;
     // she must have been audible for a good part of the window
     let activeBlocks = 0;
@@ -560,9 +560,14 @@ export class EchoCanceller {
       mMean += this.micEnv[(end - i) % len];
     }
     mMean /= count;
+    let sxx = 0;
+    for (let i = 0; i < count; i++) {
+      const m = this.micEnv[(end - i) % len] - mMean;
+      sxx += m * m;
+    }
     let best = -1;
     let bestLag = 0;
-    const maxLag = Math.min(this.maxLag, this.envCount - count);
+    const maxLag = lagRoom;
     for (let lag = 0; lag <= maxLag; lag++) {
       let rMean = 0;
       for (let i = 0; i < count; i++) {
@@ -570,13 +575,11 @@ export class EchoCanceller {
       }
       rMean /= count;
       let sxy = 0;
-      let sxx = 0;
       let syy = 0;
       for (let i = 0; i < count; i++) {
         const m = this.micEnv[(end - i) % len] - mMean;
         const r = this.refEnv[(end - i - lag + 4 * len) % len] - rMean;
         sxy += m * r;
-        sxx += m * m;
         syy += r * r;
       }
       const c = sxy / Math.sqrt(sxx * syy + 1e-20);

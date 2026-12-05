@@ -231,6 +231,7 @@ export class EchoDetector {
     this.learnFrames = 0;
     this.coupling.fill(FLOOR_DB);
     this.suspicion = [];
+    this.penaltyDb = 0; // false alarms on the echo before the canceller settled say nothing about the echo now
   }
 
   /** Remember what the microphone showed at the moment of a suspicion (see falseAlarm). */
