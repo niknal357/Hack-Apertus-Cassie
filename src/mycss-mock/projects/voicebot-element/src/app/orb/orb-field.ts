@@ -13,7 +13,9 @@
  * figures/): `show` sends the blobs flying to the figure's dots, where they
  * flow together into solid shapes (see fluid.ts) that keep breathing like
  * water, and `show(null)` lets the shapes break up into blobs that return to
- * the ball. A blob stands for the same area all the way: what leaves a shape
+ * the ball. Blobs alone only come near a shape, so a figure brings its exact
+ * shapes along: a shape fills as its blobs land and thins out as they leave,
+ * and a settled figure is exactly what was drawn. A blob stands for the same area all the way: what leaves a shape
  * is as much as the drop that flies, and as much as what it adds where it
  * lands, so a picture never thins out while it changes. Drops of the ball
  * never touch; drops on their way between shapes may flow into one another.
@@ -26,7 +28,7 @@
 
 import type { OrbFigure } from './figures/figure';
 import { thinDots } from './figures/ink';
-import { Fluid } from './fluid';
+import { type Cast, Fluid, type Shift } from './fluid';
 
 /** Just enough of a 2D canvas context to draw the orb (a real canvas or a test double). */
 export interface OrbCanvas {
@@ -140,6 +142,8 @@ const LIFT = 0.25,
 const STILL_REACH = 0.25;
 /** A blob of a shape keeps a place in the next shape if there is one this near, in body radii. */
 const KEEP_REACH = 0.09;
+/** A ripple that passes moves the edge of an exact shape by this much for each share its ink swells, in body radii. */
+const SWELL_EDGE = 0.035;
 /** Colours a figure can use: the brand colour, the accent, and the brand colour made pale. */
 const TONES = 3;
 /** Strength of the pale colour. */
@@ -288,6 +292,21 @@ export class OrbField {
   private readonly toTone: Uint8Array;
   /** Per blob caught in flight: the share of its ink that was in the fluid. */
   private readonly fromWet: Float32Array;
+  // Exact shapes. Per blob: whether the place it leaves and the one it goes to are parts of
+  // one, and the ink it has in the shapes it leaves, with how far that spreads. That can be
+  // two shapes, each in a colour, for a blob that was caught on its way from one to another.
+  private readonly fromSolid: Uint8Array;
+  private readonly toSolid: Uint8Array;
+  private readonly leaving: Float32Array;
+  private readonly leavingWide: Float32Array;
+  private readonly leavingTone: Uint8Array;
+  // Per blob at the moment worked out: the ink it has in the shapes it leaves (two) and in
+  // the one it lands on, and the part of its mass that is loose fluid, with how far that spreads.
+  private readonly wets: Float32Array;
+  private readonly free: Float32Array;
+  private readonly freeWide: Float32Array;
+  /** The exact shapes of the figures shown so far, cast onto the fluid's grid. */
+  private readonly casts = new WeakMap<OrbFigure, Cast>();
   // Per blob, while a change is under way: the area it stands for, how much it is a drop on
   // its own (0 part of a shape .. 1 loose), the share of its ink in the fluid (which also
   // frees it from keeping clear of its neighbours), and how far its ink spreads in a shape.
@@ -336,6 +355,14 @@ export class OrbField {
     this.fromTone = new Uint8Array(count);
     this.toTone = new Uint8Array(count);
     this.fromWet = new Float32Array(count);
+    this.fromSolid = new Uint8Array(count);
+    this.toSolid = new Uint8Array(count);
+    this.leaving = new Float32Array(count * 2);
+    this.leavingWide = new Float32Array(count * 2);
+    this.leavingTone = new Uint8Array(count * 2);
+    this.wets = new Float32Array(count * 3);
+    this.free = new Float32Array(count);
+    this.freeWide = new Float32Array(count);
     this.ink = new Float32Array(count);
     this.loose = new Float32Array(count);
     this.wet = new Float32Array(count);
@@ -387,6 +414,17 @@ export class OrbField {
     }
   }
 
+  // A figure breathes: it sways a little as one body and swells as a ripple passes, more so
+  // while speaking. All three are told for a place in the picture at the last moment worked out.
+  private readonly swayX = (px: number, py: number) =>
+    0.011 * Math.sin(0.9 * this.lastTime + 1.7 * py + 0.6 * px);
+  private readonly swayY = (px: number) => 0.011 * Math.sin(0.75 * this.lastTime + 1.9 * px + 2);
+  private readonly swell = (px: number, py: number) =>
+    1 +
+    0.05 * Math.sin(1.6 * this.lastTime - 2.4 * px - 1.1 * py) +
+    0.09 * this.lastEnergy * Math.sin(5.2 * this.lastTime - 3.1 * px + 0.8 * py);
+  private readonly sway: Shift = { x: this.swayX, y: this.swayY };
+  private readonly swellEdge = (px: number, py: number) => SWELL_EDGE * (this.swell(px, py) - 1);
   /**
    * Works out every blob for the moment `time` (seconds).
    *
@@ -419,7 +457,7 @@ export class OrbField {
     this.lastTall = height;
     this.lastTaper = taper;
     this.flow();
-    if (!this.plain) this.pose(time, lively);
+    if (!this.plain) this.pose(time);
     this.separate();
   }
 
@@ -469,6 +507,7 @@ export class OrbField {
       fromTone,
       toTone,
     } = this;
+    const { fluid, fromSolid, toSolid, leaving, leavingWide, leavingTone, wets } = this;
     // The picture as it is at this moment.
     const since = time - this.lastTime;
     this.update(
@@ -485,6 +524,9 @@ export class OrbField {
       // be, at the speed it has, so that none of them stops dead.
       const step = this.lastTime - this.beforeTime;
       const told = step > 0 && step <= 0.1;
+      // The exact shapes as far as they show at this moment are what the new change leaves.
+      this.lay();
+      fluid.freeze();
       for (let i = 0; i < count; i++) {
         const was = fromRole[i];
         const settled = was === ROLE_FLOW || was === ROLE_REST;
@@ -494,6 +536,11 @@ export class OrbField {
           fromRole[i] = toRole[i];
           fromSpot.set(toSpot.subarray(i * 5, i * 5 + 5), i * 5);
           fromTone[i] = toTone[i];
+          fromSolid[i] = toSolid[i];
+          leaving[i * 2] = toSolid[i] ? toSpot[i * 5 + 3] : 0;
+          leaving[i * 2 + 1] = 0;
+          leavingWide[i * 2] = toSpot[i * 5 + 4];
+          leavingTone[i * 2] = toTone[i];
           continue;
         }
         if (local > 0) {
@@ -516,6 +563,20 @@ export class OrbField {
           fromSpot[i * 5 + 4] = this.wide[i];
           this.fromWet[i] = this.wet[i];
           fromTone[i] = tone[i];
+          // The ink it has in the shapes at this moment stays in them until it has come
+          // loose: what it had begun to add to the new one too.
+          const landing = wets[i * 3 + 2];
+          leaving[i * 2] = wets[i * 3];
+          leaving[i * 2 + 1] = wets[i * 3 + 1];
+          if (landing > 0) {
+            const slot = i * 2 + (leaving[i * 2] > 0 ? 1 : 0);
+            if (!(leaving[slot] > landing)) {
+              leaving[slot] = landing;
+              leavingWide[slot] = toSpot[i * 5 + 4];
+              leavingTone[slot] = toTone[i];
+            }
+          }
+          fromSolid[i] = leaving[i * 2] > 0 || leaving[i * 2 + 1] > 0 ? 1 : 0;
         }
         if (fromRole[i] === ROLE_CAUGHT || fromRole[i] === ROLE_RIDING) caught = true;
       }
@@ -523,7 +584,25 @@ export class OrbField {
       fromRole.set(toRole);
       fromSpot.set(toSpot);
       fromTone.set(toTone);
+      fromSolid.set(toSolid);
+      for (let i = 0; i < count; i++) {
+        leaving[i * 2] = toSolid[i] ? toSpot[i * 5 + 3] : 0;
+        leaving[i * 2 + 1] = 0;
+        leavingWide[i * 2] = toSpot[i * 5 + 4];
+        leavingTone[i * 2] = toTone[i];
+      }
+      fluid.leave();
     }
+
+    // The exact shapes of the new figure, cast onto the fluid's grid the first time it is shown.
+    let cast: Cast | null = null;
+    const forms = figure?.forms;
+    if (figure && forms?.length) {
+      cast = this.casts.get(figure) ?? null;
+      if (!cast) this.casts.set(figure, (cast = fluid.cast(forms)));
+    }
+    fluid.hold(cast);
+    toSolid.fill(0);
 
     if (!figure) {
       toRole.fill(ROLE_FLOW);
@@ -634,6 +713,10 @@ export class OrbField {
         toSpot[i * 5 + 3] = spare ? 0 : Math.max(0, dot.mass);
         toSpot[i * 5 + 4] = Math.max(0.02, dot.spread);
         toTone[i] = dot.tone === 1 || dot.tone === 2 ? dot.tone : 0;
+        // Part of an exact shape, if the dot names one of its own colour.
+        const form = dot.form === undefined ? undefined : forms?.[dot.form];
+        toSolid[i] = !spare && cast && form && form.tone === toTone[i] ? 1 : 0;
+        if (toSolid[i]) fluid.soak(toTone[i], dot.x, dot.y, toSpot[i * 5 + 3], toSpot[i * 5 + 4]);
         this.start[i] = Math.min(1, Math.max(0, dot.order));
       }
     }
@@ -732,7 +815,7 @@ export class OrbField {
         y[i] = flowing[i * 3 + 1];
         radius[i] = flowing[i * 3 + 2];
       }
-      this.fly(time, this.lastEnergy, k / PACE_SAMPLES);
+      this.fly(k / PACE_SAMPLES);
       // The picture now: `seen` holds the drops, `hills` what the blobs add to the shapes.
       const before = this.seen;
       const now = this.seenBefore;
@@ -867,6 +950,8 @@ export class OrbField {
     this.changing = false;
     this.along = 1;
     this.plain = this.target === null;
+    // What was left is gone.
+    this.fluid.forget();
     if (this.plain) {
       // Nothing is left of the figure: every blob is a drop of the orb's own colour again.
       this.tone.fill(0);
@@ -884,7 +969,7 @@ export class OrbField {
    * shape. On the way there it is a drop that melts into the shape as it lands,
    * and on the way back the shape lets it go again.
    */
-  private pose(time: number, energy: number): void {
+  private pose(time: number): void {
     let along = 1;
     if (this.changing) {
       const progress = (time - this.changeStart) / this.changeSeconds;
@@ -904,7 +989,7 @@ export class OrbField {
       this.wet.fill(0);
       return;
     }
-    this.fly(time, energy, along);
+    this.fly(along);
   }
 
   /**
@@ -915,18 +1000,16 @@ export class OrbField {
    * is a drop of that area; the drop flies, and where it lands its ink spreads out again.
    * So a shape is as large while its blobs come and go as the blobs it is made of, and a
    * blob that arrives next to others is solid with them at once.
+   *
+   * Where the place is part of an exact shape, the ink of a blob that belongs to it is not
+   * fluid of its own: it is in the shape, which is as high around the blob as the share of
+   * its ink that is there (see `lay` and fluid.ts).
    */
-  private fly(time: number, energy: number, progress: number): void {
+  private fly(progress: number): void {
     const { count, x, y, radius, tone, mass, spread, start, carried } = this;
     const { fromRole, toRole, fromSpot, toSpot, fromTone, toTone, fromWet } = this;
+    const { fromSolid, toSolid, leaving, wets, free, freeWide, swayX, swayY, swell } = this;
     const changing = this.changing;
-    // A figure breathes: it sways a little as one body and swells as a ripple passes, more so while speaking.
-    const swayX = (px: number, py: number) => 0.011 * Math.sin(0.9 * time + 1.7 * py + 0.6 * px);
-    const swayY = (px: number, py: number) => 0.011 * Math.sin(0.75 * time + 1.9 * px + 2);
-    const swell = (px: number, py: number) =>
-      1 +
-      0.05 * Math.sin(1.6 * time - 2.4 * px - 1.1 * py) +
-      0.09 * energy * Math.sin(5.2 * time - 3.1 * px + 0.8 * py);
 
     for (let i = 0; i < count; i++) {
       // The blob as a drop of the flowing orb: the area such a drop stands for.
@@ -944,7 +1027,7 @@ export class OrbField {
         const px = toSpot[i * 5],
           py = toSpot[i * 5 + 1];
         bx = px + swayX(px, py);
-        by = py + swayY(px, py);
+        by = py + swayY(px);
         bInk = toSpot[i * 5 + 3] * swell(px, py);
         bLoose = 0;
         bWet = 1;
@@ -960,6 +1043,10 @@ export class OrbField {
         spread[i] = toSpot[i * 5 + 4];
         tone[i] = toTone[i];
         this.wet[i] = 0;
+        // An exact shape that is settled shows whole: only blobs without one are fluid.
+        free[i] = toSolid[i] ? 0 : mass[i];
+        freeWide[i] = spread[i];
+        wets[i * 3] = wets[i * 3 + 1] = wets[i * 3 + 2] = 0;
         continue;
       }
       // The same for the old picture.
@@ -974,7 +1061,7 @@ export class OrbField {
         const px = fromSpot[i * 5],
           py = fromSpot[i * 5 + 1];
         ax = px + swayX(px, py);
-        ay = py + swayY(px, py);
+        ay = py + swayY(px);
         aInk = fromSpot[i * 5 + 3] * swell(px, py);
         aLoose = 0;
         aWet = 1;
@@ -1038,6 +1125,34 @@ export class OrbField {
       radius[i] = drop < LARGEST ? drop : LARGEST;
       mass[i] = nowInk * nowWet;
       spread[i] = nowWide > 0 ? nowWide + (Math.min(nowWide, drawn) - nowWide) * nowLoose : drawn;
+      // Exact shapes: as far as the blob is part of one, its ink is in the shape and it
+      // adds no fluid of its own. Between two shapes it hands over: its ink is in the new
+      // one before it is out of the old one, so that what stays the same stays whole.
+      const over = smooth(LIFT, 1 - LAND, eased);
+      const within = 1 - nowLoose;
+      let solid = 0,
+        old = 0,
+        older = 0,
+        next = 0;
+      if (fromSolid[i] && role === ROLE_PLACE) {
+        solid += within * (1 - over);
+        old = leaving[i * 2] * within * (1 - smooth(0.5, 1, over));
+      } else if (fromSolid[i] && role === ROLE_CAUGHT) {
+        solid += within * (1 - over);
+        old = leaving[i * 2] * (1 - lift);
+        older = leaving[i * 2 + 1] * (1 - lift);
+      }
+      if (toPlace && toSolid[i]) {
+        solid += within * over;
+        next = toSpot[i * 5 + 3] * within * smooth(0, 0.5, over);
+      }
+      wets[i * 3] = old;
+      wets[i * 3 + 1] = older;
+      wets[i * 3 + 2] = next;
+      free[i] = solid < 1 ? mass[i] * (1 - solid) : 0;
+      // Fluid next to a place that the blobs alone shape spreads as that place does.
+      const shaped = (role === ROLE_PLACE && !fromSolid[i]) || (toPlace && !toSolid[i]);
+      freeWide[i] = shaped ? spread[i] : drawn;
       // The colour changes half-way. A blob that comes out of nothing has its new colour
       // from the start, and one that ends as nothing keeps its old one.
       tone[i] = aInk <= 0 ? toTone[i] : bInk <= 0 || eased < 0.5 ? fromTone[i] : toTone[i];
@@ -1292,6 +1407,29 @@ export class OrbField {
   }
 
   /**
+   * Fills the fluid with the picture at the last moment worked out: the loose fluid of every
+   * blob, and the ink each blob has in the exact shapes. A figure sways as one body, which is
+   * done to its outline as a whole when it is drawn (`Fluid.sway`); so everything is laid
+   * where it is before that sway.
+   */
+  private lay(): void {
+    const { fluid, x, y, tone, free, freeWide, wets, changing } = this;
+    const { leavingWide, leavingTone, toSpot, toTone } = this;
+    fluid.clear();
+    for (let i = 0; i < this.count; i++) {
+      const within = changing && (wets[i * 3] > 0 || wets[i * 3 + 1] > 0 || wets[i * 3 + 2] > 0);
+      if (!(free[i] > 0) && !within) continue;
+      const px = x[i] - this.swayX(x[i], y[i]),
+        py = y[i] - this.swayY(x[i]);
+      if (free[i] > 0) fluid.add(tone[i], px, py, free[i], freeWide[i]);
+      if (!within) continue;
+      fluid.wet(0, leavingTone[i * 2], px, py, wets[i * 3], leavingWide[i * 2]);
+      fluid.wet(0, leavingTone[i * 2 + 1], px, py, wets[i * 3 + 1], leavingWide[i * 2 + 1]);
+      fluid.wet(1, toTone[i], px, py, wets[i * 3 + 2], toSpot[i * 5 + 4]);
+    }
+  }
+
+  /**
    * Draws the orb for the moment `time` (seconds). `centreX`, `centreY` and
    * `bodyRadius` are in the canvas's own units; the caller clears the canvas.
    * `build`, `energy`, `tall` and `taper` are as for `update`.
@@ -1308,11 +1446,11 @@ export class OrbField {
     taper = 0,
   ): void {
     this.update(time, build, energy, tall, taper);
-    const { x, y, radius, tone, mass, spread, lobes, corners, fluid } = this;
+    const { x, y, radius, tone, lobes, corners, fluid } = this;
     if (!this.plain) {
-      fluid.clear();
-      for (let i = 0; i < this.count; i++)
-        if (mass[i] > 0) fluid.add(tone[i], x[i], y[i], mass[i], spread[i]);
+      this.lay();
+      fluid.blend(this.changing, this.swellEdge, SWELL_EDGE * (0.05 + 0.09 * this.lastEnergy));
+      fluid.sway(this.sway);
     }
     // The orb is one flat colour, like the logo. A figure may use two more.
     const passes = this.plain ? 1 : TONES;
