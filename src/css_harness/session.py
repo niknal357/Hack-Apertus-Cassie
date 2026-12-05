@@ -197,6 +197,7 @@ def _times(q: str, v: float) -> int:
 _BILL_WORD = re.compile(r"rechnung|rächnig|kostet|gekostet|behandlung|facture|coûte|\bbill\b|invoice|costs?\b|fattura|costa", re.I)
 # A doctor named as someone to go to ("Hausärztin", "Dr. Müller"), not a bill or a model ("Arztrechnung", "Hausarztmodell"):
 # code says where to turn, in fixed words
+_FRANCHISE_WORD = re.compile(r"franchise|franchigia|deductible", re.I)
 _REFERRAL = re.compile(r"(?:ärzt(?:in|innen|e|en)|arzt(?:es|s)?)\b|\bdr\.\s|médecin|medico|\bdoctor|\b144\b", re.I)
 _LONG = re.compile(r"[^\W\d_]{6,}")
 # Fixed legal replies that send the caller to CSS: spoken, they open CSS's contact options on the screen
@@ -992,7 +993,8 @@ class HarnessSession:
         # ... and neither is a plain yes to an offer of Cassie's own
         gate = self._spawn(self._question_check(turn)) if self.guard is not None and not guards.meta(q) and not turn.ask else None
         limit = 2 if self.prefs.get("short") else 3 if self.prefs.get("simple") else None
-        task = " ".join(x for x in (_ID_NOTE if turn.had_id else "", turn.hint) if x)
+        both = len(checker.amounts(q)) >= 2 and _BILL_WORD.search(q) and _FRANCHISE_WORD.search(q)
+        task = " ".join(x for x in (_ID_NOTE if turn.had_id else "", turn.hint, prompt.CALC_HINT if both else "") if x)
         out = await self._speak(turn, self._messages(turn, src, task), src, gate=gate,
                                 skip=_ACCOUNT if turn.had_id else None, limit=limit, fresh=True)
         if out.flagged == "question":
@@ -1053,7 +1055,7 @@ class HarnessSession:
             self._fixed(turn, texts.fixed("no_source", lang), kind="handover", last=False)
             self._contact(turn)
             return self._handover(turn, "no_source")
-        cited = self._cited(src, out)
+        cited = self._cited(src, out, lang)
         if label.kind == prompt.NO_SOURCE and not cited and not out.snapped:
             self._contact(turn)
             return self._handover(turn, "no_source")  # with a source behind the answer the label was wrong: no handover
@@ -1957,7 +1959,7 @@ class HarnessSession:
 
     # ------------------------------------------------------------------ screen cards
 
-    def _cited(self, src: Sources, out: Outcome) -> list[Source]:
+    def _cited(self, src: Sources, out: Outcome, lang: str = "de") -> list[Source]:
         """The sources behind what was spoken: the marks Apertus set, else the cards that own the spoken amounts,
         else the one source that shares most of the answer's long words."""
         cited: list[Source] = [s for n in out.cites if (s := src.get(n)) is not None]
@@ -1966,6 +1968,8 @@ class HarnessSession:
                           if checker.numbers(said) & {f"{a['chf']:g}" for a in (s.card or {}).get("amounts") or []}]
         if cited or not src.items:
             return cited
+        if lang != "de":  # the cards are German: their words say nothing about an answer in another language
+            return [src.items[min(src.pinned, len(src.items) - 1)]]  # the best hit of the lookup
         words = set(_LONG.findall(said.lower()))
         shared, best = max(((len(words & set(_LONG.findall((s.card["text"] if s.card else s.text).lower()))), s)
                             for s in src.items), key=lambda x: x[0])

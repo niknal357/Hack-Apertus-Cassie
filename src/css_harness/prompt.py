@@ -139,6 +139,10 @@ WORDS = {
 # the only terms the after-call update may add to "already explained": insurance terms, never anything about the person
 TERMS = ("Franchise", "Selbstbehalt", "Reihenfolge von Franchise und Selbstbehalt", "Obergrenze", "Kalenderjahr",
          "Spitalbeitrag", "Prämie", "Grundversicherung", "Zusatzversicherung", "Versicherungsmodell", "Leistungsabrechnung")
+# The caller's own words hold a bill and a Franchise: code says so, Apertus still reads the figures.
+CALC_HINT = ("Hinweis des Systems: Die Person nennt einen Rechnungsbetrag und eine Franchise. Will sie wissen, was sie davon "
+             "zahlt oder wie sich die Rechnung aufteilt, auch als Beispiel, dann beginne mit der Steuerzeile @RECHNEN und "
+             "trage ihre Zahlen ein. Rechne nicht selbst.")
 NO_FIGURES = ("Hinweis des Systems: Die Person hat keinen Rechnungsbetrag genannt. Frag nicht danach. Beantworte ihre Frage "
               "allgemein aus den Quellen, in höchstens drei kurzen Sätzen, ohne zu rechnen. Beginne mit der Steuerzeile @ANTWORT.")
 NO_CALC = ("Hinweis des Systems: Für diese Rechnung gilt die normale Formel nicht sicher (zum Beispiel 40 Prozent "

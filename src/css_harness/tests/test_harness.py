@@ -1409,3 +1409,26 @@ async def test_the_caption_hides_a_number_that_was_announced_in_the_turn_before(
     s, _ = make(FakeLLM())
     await turn(s, 1, "meine versichertennummer lautet")
     assert "12345" not in s.caption("12345 und was zahle ich")
+
+
+async def test_a_bill_and_a_franchise_in_the_callers_words_point_apertus_to_the_calculator():
+    """Apertus reads "explain it with an example" as an explanation and does the arithmetic itself. Code says that the
+    figures are there; Apertus still chooses the label and reads them."""
+    reply = "@ANTWORT\nDie Franchise zahlen Sie zuerst selbst. [1]"
+    llm = FakeLLM(reply, reply)
+    s, _ = make(llm)
+    await turn(s, 1, "können sie das einfacher erklären wenn die rechnung 1000 ist und die franchise 300")
+    assert prompt.CALC_HINT in llm.prompts[-1]
+    await heard(s, 1)
+    await turn(s, 2, "was ist die franchise")
+    assert prompt.CALC_HINT not in llm.prompts[-1]
+
+
+async def test_an_answer_in_another_language_still_names_a_source():
+    """The cards are German, so their words cannot be matched with a French answer: the best hit of the lookup."""
+    import css_harness.session as sess  # noqa: PLC0415
+    s, _ = make(FakeLLM())
+    src = s.kb.lookup("quote-part franchise", 3)
+    out = sess.Outcome()
+    out.said = ["Vous payez d'abord la franchise, puis une part du reste."]
+    assert s._cited(src, out, "de") == [] and len(s._cited(src, out, "fr")) == 1
