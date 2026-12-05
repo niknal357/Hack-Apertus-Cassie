@@ -52,7 +52,8 @@ def default_voice(lang='de'):
     vs = engine.voices()
     if LANG_VOICE.get(lang) in vs: return LANG_VOICE[lang]
     if os.environ.get('CSS_TTS_VOICE') in vs: return os.environ['CSS_TTS_VOICE']
-    own = [v for v in vs if not v.startswith('dev-') and v not in LANG_VOICE.values()]  # a recorded teammate beats the dev sample
+    # a recorded teammate beats the dev sample; language voices and css-be (Bernese) are spoken only when asked for
+    own = [v for v in vs if not v.startswith('dev-') and v not in LANG_VOICE.values() and v != 'css-be']
     return (own or vs or [None])[0]
 
 

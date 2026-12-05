@@ -992,8 +992,12 @@ async def tts_css(text: str, lang: str, d: str) -> str | None:
             body = {"text": text, "lang": lang, "stream": False}
         else:  # "dialect" decides how css-tts says numbers
             spoken = await to_dialect(text, d)
-            body = {"text": dialect.for_voice(spoken) if spoken else text, "dialect": bool(spoken), "stream": False}
-        r = await http.post(f"{TTS_URL}/speak", json=body)  # no seed: it then writes no answer to its disk cache
+            body = {"text": dialect.for_voice(spoken, d) if spoken else text, "dialect": bool(spoken), "stream": False}
+        # also for the Standard German fallback: the caller keeps hearing one person; English keeps the default voice
+        voice = None if lang == "en" else dialect.VOICE.get(d)
+        r = await http.post(f"{TTS_URL}/speak", json={**body, "voice": voice} if voice else body)  # no seed: it then writes no answer to its disk cache
+        if r.status_code == 404 and voice:  # this css-tts does not have the voice: its default voice, as before
+            r = await http.post(f"{TTS_URL}/speak", json=body)
         r.raise_for_status()
         if lang != "de" and r.headers.get("content-language") != lang:
             raise RuntimeError(f"this css-tts is too old for {lang!r}, it would say German numbers")

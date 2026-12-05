@@ -1124,19 +1124,23 @@ class CssTTS:
     @staticmethod
     def spoken(text: str, dialect: str) -> str:
         import dialect as voice_spelling  # demo-one/backend/dialect.py
-        return voice_spelling.for_voice(voice_spelling.spell_numbers(text, dialect))
+        return voice_spelling.for_voice(voice_spelling.spell_numbers(text, dialect), dialect)
 
     def ask(self, text: str, dialect: str, seed: int | None = None) -> bytes:
         """One request to the service; raises when it does not answer with audio (`TtsBusy` for a 503, which
         does not count as a failure). A `seed` makes the take repeatable, and the service then keeps it in its
         disk cache (used for the fillers)."""
+        import dialect as voice_spelling  # demo-one/backend/dialect.py
         english = dialect in ("en", "it")  # languages css-tts reads as written; the rest are Swiss German dialects
         body: dict[str, Any] = ({"text": text, "lang": dialect, "stream": False} if english else
                                 {"text": self.spoken(text, dialect), "dialect": True, "stream": False})
         if seed is not None:
             body["seed"] = seed
+        voice = voice_spelling.VOICE.get(dialect)
         try:
-            r = self._http().post(self.url + "/speak", json=body)
+            r = self._http().post(self.url + "/speak", json={**body, "voice": voice} if voice else body)
+            if r.status_code == 404 and voice:  # this css-tts does not have the voice: its default voice, as before
+                r = self._http().post(self.url + "/speak", json=body)
         except httpx.ReadTimeout as exc:
             with self._lock:
                 self._slow += 1
