@@ -1,5 +1,8 @@
 """Load the CSS website knowledge (pages + PDF texts), clean it, and cut it into chunks.
 
+The pages and PDF texts are a local crawl of css.ch that is not in the repository; `load_docs` stops with
+`CrawlMissing` until it is built (knowledge/css-website/README.md).
+
 A chunk is a dict: id, doc (path relative to knowledge/css-website), title, url, head (heading path),
 text (clean text, original case), pos (index inside its document).
 """
@@ -10,6 +13,16 @@ import re
 from pathlib import Path
 
 KB = Path(__file__).resolve().parents[2] / "knowledge" / "css-website"
+
+
+class CrawlMissing(FileNotFoundError):
+    """The css.ch crawl (pages/, pdfs/) is not in the repository: it has to be built locally first."""
+
+
+def need_crawl() -> None:
+    if not any((KB / "pages").glob("*/*")):
+        raise CrawlMissing(f"This needs a local crawl of css.ch in {KB / 'pages'}, which is not in the repository. "
+                           "Build it first: see knowledge/css-website/README.md, 'Rebuilding the crawl'.")
 
 # Documents a customer voicebot should not answer from: annual / sustainability reports, magazines,
 # studies, chronicles, job pages. Kept out by the "core" scope.
@@ -69,6 +82,7 @@ def repair(text: str, vocab: collections.Counter) -> str:
 
 
 def load_docs(scope: str = "all") -> list[dict]:
+    need_crawl()
     docs = []
     for sub in ("pages", "pdfs"):
         for p in sorted((KB / sub).rglob("*.md")):

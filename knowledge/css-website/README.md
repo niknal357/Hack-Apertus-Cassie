@@ -1,7 +1,11 @@
 # CSS website knowledge
 
-Everything CSS says publicly on www.css.ch, fetched on 4 Dec 2026 and turned into Markdown, so the
-voicebot can use it inside our own product. Made during Hack Apertus Basel (4 Dec 2026).
+What CSS says publicly on www.css.ch, read on 4 Dec 2026 during Hack Apertus Basel and summarised for the
+voicebot. This folder holds our own work: the digests, the reference lists, the manifests and the scripts.
+The crawl itself (`pages/`, `pdfs/`: CSS's texts, copied in full) is not in the repository, because it is
+CSS's copyright. Anyone can rebuild it locally with the scripts in `_tools/` (see
+[Rebuilding the crawl](#rebuilding-the-crawl)). Only the optional neural search (`CASSIE_RAG=1`) and some
+experiments need it; the voicebot itself does not.
 
 The CSS content is kept in its original languages. The digests are written in German. Only this
 README and the inventory are in English, like the other project notes.
@@ -10,9 +14,8 @@ README and the inventory are in English, like the other project notes.
 
 | If you want to | Open |
 |---|---|
-| Look through everything quickly | `viewer.html` (double-click; works offline; for reading only, not part of the knowledge base) |
 | Read what CSS says about a topic | `topics/` (German digests) |
-| Find the original wording | `pages/de/…` (one file per web page) and `pdfs/de/…` |
+| Find the original wording | the source link on each line of a digest, or `pages/de/…` and `pdfs/de/…` after [rebuilding the crawl](#rebuilding-the-crawl) |
 | See what we had before today | `00_vorhandenes-material.md` |
 
 ## What is here
@@ -20,12 +23,12 @@ README and the inventory are in English, like the other project notes.
 | Folder / file | Content | Size |
 |---|---|---|
 | `topics/` | 14 German digests, one per topic. Each has: facts with a source link on every line, typical customer questions with answers, processes, guardrail notes for the bot, contradictions found on css.ch, list of sources | about 143,000 words, 407 customer questions |
-| `pages/` | The website: one Markdown file per page, same folders as the site. Front matter: `url`, `title`, `breadcrumb`, `description`, `lastmod`, `alternates` (other languages), `pdfs`, `words` | 7,217 pages (de 1,842 · fr 1,827 · it 1,814 · en 1,734), 4.17 million words |
-| `pdfs/` | Text of every PDF on www.css.ch that the pages link to: conditions (AVB, ZB), regulations, product sheets, fact sheets, forms, annual reports | 1,238 PDFs (de 353 · fr 333 · it 321 · en 227), 7,629 pages, 2.6 million words |
+| `pages/` (local only, git-ignored) | The website: one Markdown file per page, same folders as the site. Front matter: `url`, `title`, `breadcrumb`, `description`, `lastmod`, `alternates` (other languages), `pdfs`, `words` | 7,217 pages (de 1,842 · fr 1,827 · it 1,814 · en 1,734), 4.17 million words |
+| `pdfs/` (local only, git-ignored) | Text of every PDF on www.css.ch that the pages link to: conditions (AVB, ZB), regulations, product sheets, fact sheets, forms, annual reports | 1,238 PDFs (de 353 · fr 333 · it 321 · en 227), 7,629 pages, 2.6 million words |
 | `reference/` | Lists generated from the crawl: `agenturen.md` / `.json` (94 agencies: address, phone, hours), `seitenverzeichnis-de.md`, `sprachversionen.md` (same page in four languages), `aktualitaet.md` (how old the pages are), `pdf-verzeichnis.md`, `gesundheitsmagazin-index.md`, `externe-links.md`, `pruefung-02-kostenbeteiligung.md` (independent check of digest 02) | |
 | `manifest.jsonl`, `pdf_manifest.jsonl` | One JSON line per page / PDF, for loading into the product | |
-| `_tools/` | The scripts: `crawl.py`, `pdfs.py`, `build_reference.py`, `build_viewer.py`, and `digest-brief.md` (the instructions the digest writers got) | |
-| `_raw/` | Cache of the fetched HTML and PDFs (about 800 MB, git-ignored). Lets you rebuild the Markdown without fetching again | |
+| `_tools/` | The scripts: `crawl.py`, `pdfs.py`, `build_reference.py`, and `digest-brief.md` (the instructions the digest writers got) | |
+| `_raw/` (local only, git-ignored) | Cache of the fetched HTML and PDFs (about 800 MB). Lets you rebuild the Markdown without fetching again | |
 
 ### The digests
 
@@ -77,12 +80,12 @@ README and the inventory are in English, like the other project notes.
    bill, my refund, my policy, my address) to the CSS channel that handles it; `reference/agenturen.json`
    has the agencies.
 8. **About 1,150 German pages are health-magazine and lexicon articles** (illnesses, home remedies,
-   nutrition). They are in `pages/` because they are on the site, but the bot must not answer
+   nutrition). They are in the crawl because they are on the site, but the bot must not answer
    medical questions from them. Digest 11 says which CSS service to refer to instead.
 
 ## How to use it in the product
 
-- **Retrieval corpus.** A sensible first index is the German insurance and service pages plus the
+- **Retrieval corpus** (needs the local crawl). A sensible first index is the German insurance and service pages plus the
   health-services pages: `pages/de/privatkunden/richtig-versichert`, `…/schnell-erledigt` (without
   `agenturen/`), `…/meine-gesundheit/beratung`, `…/meine-gesundheit/gesundheit-foerdern`. That is
   355 pages and about 171,000 words. Add the same folders in `pages/fr` for French.
@@ -111,22 +114,44 @@ README and the inventory are in English, like the other project notes.
    one file per topic following `_tools/digest-brief.md`. Digest 02 was then checked claim by claim
    against the sources in a separate pass (185 claims, 45 findings) and corrected; the report is
    `reference/pruefung-02-kostenbeteiligung.md`.
-5. **Reference lists and viewer**: generated by script from the crawl.
+5. **Reference lists**: generated by script from the crawl.
 
 Models used (development only; none of this runs in the product): Claude Fable 5.2 (crawler,
-conversion, reference lists, viewer, this README) and DeepSeek (digests 01 through 14 and the check of digest 02). These belong in the model list of the technical report.
+conversion, reference lists, this README) and DeepSeek (digests 01 through 14 and the check of digest 02). These belong in the model list of the technical report.
 
-Where every file came from, in detail: `HANDOFF.md`.
+## Rebuilding the crawl
 
-To refresh: save the four sitemaps into `_raw/sitemaps/`, then `python _tools/crawl.py fetch`, `… extract`, `python _tools/pdfs.py fetch`, `… extract`,
-`python _tools/build_reference.py`, `python _tools/build_viewer.py` (Python 3.11, packages
-`requests beautifulsoup4 lxml markdownify pymupdf pymupdf4llm markdown`).
+Nothing fetches css.ch on its own: not the voicebot, not `start.sh`, not the tests. Run these steps by hand,
+from this folder, when you want the pages (Python 3.11 or newer; about an hour at three requests per second,
+and about 800 MB in `_raw/`):
+
+```sh
+pip install requests beautifulsoup4 lxml markdownify pymupdf pymupdf4llm
+mkdir -p _raw/sitemaps
+for l in de fr it en; do curl -sf -o _raw/sitemaps/$l.sitemap.xml https://www.css.ch/$l.sitemap.xml; done
+python _tools/crawl.py fetch      # sitemaps -> _raw/html (resumable)
+python _tools/crawl.py extract    # -> pages/ and manifest.jsonl, plus _raw/pdf_links.json and _raw/discovered_links.txt
+python _tools/crawl.py fetch --extra _raw/discovered_links.txt && python _tools/crawl.py extract   # pages linked but not in a sitemap (twice on 4 Dec)
+python _tools/pdfs.py fetch       # _raw/pdf_links.json -> _raw/pdf
+python _tools/pdfs.py extract     # -> pdfs/ and pdf_manifest.jsonl
+```
+
+`pages/`, `pdfs/` and `_raw/` are git-ignored, so the crawl cannot be committed by accident. The two extract
+steps rewrite `manifest.jsonl` and `pdf_manifest.jsonl`; `git checkout -- manifest.jsonl pdf_manifest.jsonl`
+puts back the committed snapshot of 4 Dec 2026. The site changes, so a new crawl will differ in places from the
+one the digests were written from. `python _tools/build_reference.py` regenerates `reference/` from it.
+
+What needs the crawl: the neural search in the harness (`CASSIE_RAG=1`, see
+[`css_harness/README.md`](../../css_harness/README.md)), `experiments/rag-bench/`, and the page-reading scripts of
+`experiments/context-selection/`. Without it they say so and stop, or, for the harness, fall back to BM25 over
+the rule cards, which is the default anyway.
 
 ## Limits
 
 - **The digests are summaries written by models.** Only digest 02 was checked against the sources by
   a second model. For anything the bot shows a customer, take the wording and the numbers from
-  `pages/` or `pdfs/`, not from a digest.
+  the CSS source (the link on each line), not from a digest. The voicebot takes them from the
+  checked rule cards in [`knowledge/cards`](../cards/README.md).
 - **Snapshot of 4 Dec 2026.** Amounts and deadlines change with the year; `lastmod` in each file
   says when CSS last touched the page.
 - **Not captured**, because it is not static page content: premiums (the calculator at
@@ -137,18 +162,12 @@ To refresh: save the four sitemaps into `_raw/sitemaps/`, then `python _tools/cr
 - **PDF text** loses some table layout; check the original PDF (link in each file) before quoting a
   table.
 
-## Before this goes into the public repository
+## Why the crawl is not in the repository
 
-The submission repository is public and licensed Apache-2.0 / CC-BY-4.0. `pages/` and `pdfs/` are
-CSS's texts, copied in full. The challenge allows using public CSS information, but publishing a
-full copy of the website under an open licence is a different thing. Suggested split, to be decided
-by you and the team (or asked at the CSS table):
-
-- commit: `topics/`, `reference/`, the manifests, `_tools/`, the README: our own work, with links
-  to the sources;
-- keep out of the public repo, or commit only the pages the bot really indexes: `pages/`, `pdfs/`;
-- never commit: `_raw/`.
-
-The crawl session itself committed nothing and created no branch. On 4 Dec 2026 (16:40) the
-finished folder was handed to the user-customization session, which takes it into the team
-repository.
+The submission repository is public and licensed Apache-2.0 / CC-BY-4.0. The challenge allows using
+public CSS information, but publishing a full copy of the website under an open licence is a different
+thing. So the repository holds only our own work: `topics/`, `reference/`, the manifests, `_tools/` and
+this README, with links to the sources. The digests summarise and cite; they quote CSS only in short,
+attributed passages (checked on 5 Dec 2026: at most 17 % of any digest's words are in a verbatim run of
+eight or more words from the crawl, mostly tables of amounts and the advice sentences quoted under
+"Hinweise für den Bot").

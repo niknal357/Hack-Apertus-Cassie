@@ -23,6 +23,7 @@ Try it:
 from __future__ import annotations
 
 import argparse
+import sys
 import json
 import re
 import time
@@ -34,6 +35,7 @@ import cards as C
 import selection as S
 import run_cards_eval as R
 from check_knowledge import norm_url, norm_text, numbers_of
+from crawl import has_crawl
 
 HERE = Path(__file__).parent
 REPO_KB = HERE.parents[1] / "knowledge" / "css-website"
@@ -60,7 +62,10 @@ class Knowledge:
         digest = R.entries_of(self.cards)
         cited = set().union(*(e["urls"] for e in digest))
         self.entries = list(digest)
-        if pages and (kb / "pages").exists():
+        if pages and not has_crawl(kb):
+            print(f"pipeline: no local css.ch crawl in {kb / 'pages'} (not in the repository, see "
+                  "knowledge/css-website/README.md): answering from the digests only", file=sys.stderr)
+        elif pages:
             self.entries += R.page_entries(kb, lambda r: norm_url(r["url"]) in cited
                                            or any(s in r["file"].replace("\\", "/") for s in R.SCOPE),
                                            max_words=section_words)

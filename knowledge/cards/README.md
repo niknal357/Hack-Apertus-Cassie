@@ -93,7 +93,8 @@ Changes from the schema proposed in the design round, and why:
 ## How to add or change a card
 
 1. Save the source as text: add it to `sources/fetch_sources.py` (Fedlex article list or web page) and run
-   `python knowledge/cards/sources/fetch_sources.py --only <key>`. CSS pages are already in `knowledge/css-website/`.
+   `python knowledge/cards/sources/fetch_sources.py --only <key>`. CSS pages come from the local css.ch crawl, which is not in the repository: build it first
+   (`knowledge/css-website/README.md`); without it `validate.py` checks every quote except those from css.ch.
 2. Write the card in `build/build_cards.py`, following the existing cards:
    - copy the quote from the saved text;
    - list every CHF amount in `amounts`;
@@ -116,7 +117,7 @@ Changes from the schema proposed in the design round, and why:
 | AS 2026 294 (maternity cost sharing) | Fedlex |
 | BAG: Kostenbeteiligung, Wahlfranchisen, Anpassung der Franchise, Impfungen; press release 25.11.2026 | retrieved 4.12.2026 |
 | ch.ch Prämien Krankenkasse; priminfo.admin.ch | retrieved 4.12.2026 |
-| css.ch pages (`knowledge/css-website/`, fetched 4.12.2026) | each page's `lastmod`, 2025-05-06 to 2026-11-30; one PDF (Multimed, valid from 2023) |
+| css.ch pages (local crawl of 4.12.2026, see `knowledge/css-website/`) | each page's `lastmod`, 2025-05-06 to 2026-11-30; one PDF (Multimed, valid from 2023) |
 | `hackathon/partners/css/legal-rules.md`, `data_description.md`; `knowledge/sample_bills.json` | challenge material, 4.12.2026 |
 
 Each file under `sources/` begins with its URL, version and retrieval date.

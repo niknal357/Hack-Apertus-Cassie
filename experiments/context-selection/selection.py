@@ -24,6 +24,8 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from crawl import need_crawl
+
 import numpy as np
 
 LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -101,6 +103,7 @@ def _chunks_of(page_idx: int, page: Page, max_words: int = 160) -> list:
 class Corpus:
     def __init__(self, kb_dir: str | Path, lang: str = "de"):
         kb = Path(kb_dir)
+        need_crawl(kb)
         self.pages: list[Page] = []
         for line in open(kb / "manifest.jsonl", encoding="utf-8"):
             # the crawl may be writing while we read: skip a half-written line or a page not on disk yet

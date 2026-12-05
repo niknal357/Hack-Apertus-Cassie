@@ -14,6 +14,8 @@ import json
 import re
 from pathlib import Path
 
+from crawl import need_crawl
+
 HERE = Path(__file__).parent
 
 
@@ -39,6 +41,7 @@ def main():
     ap.add_argument("results", nargs="+")
     args = ap.parse_args()
     kb = Path(args.kb)
+    need_crawl(kb)
     evidence = evidence_by_question()
     pages: dict = {}
 

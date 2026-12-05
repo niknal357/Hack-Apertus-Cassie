@@ -4,6 +4,10 @@
 prompts), fast enough for voice? 460 new test questions, 30+ retrieval variants, end-to-end check with
 Apertus 70B answering.
 
+**Needs a local crawl of css.ch.** The pages and PDF texts are not in the repository (CSS copyright).
+Build them first: [`knowledge/css-website/README.md`](../../knowledge/css-website/README.md#rebuilding-the-crawl).
+Without them `corpus.load_docs` stops with `CrawlMissing`, and the harness keeps BM25.
+
 ## Result
 
 **Use `rag.py`:**

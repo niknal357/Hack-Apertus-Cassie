@@ -7,7 +7,8 @@ retrieval design we ship, so it must look like what real callers say, not like t
 
 ## The knowledge
 
-`knowledge/css-website/` (paths in the test set are relative to this folder):
+`knowledge/css-website/` (paths in the test set are relative to this folder; `pages/` and `pdfs/` are a
+local crawl that is no longer in the repository, see its README):
 - `pages/de/...md`: 652 German css.ch pages, Markdown with a YAML header (url, title).
 - `pdfs/...md`: text of 354 PDFs (insurance conditions, product sheets, regulations, reports).
 - `topics/*.md`: 14 summaries written by models. **Do not use them as sources**; they are part of
