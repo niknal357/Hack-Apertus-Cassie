@@ -8,7 +8,9 @@ object itself (the shape the persona lab passes in); it is read the same way.
 
 from __future__ import annotations
 
+import asyncio
 import json
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
@@ -28,6 +30,9 @@ def profile_from_dict(entry: dict[str, Any]) -> Profile:
     return replace(profile, preferences={**profile.preferences, **learned}) if learned else profile
 
 
+_LEARNING_POOL = ThreadPoolExecutor(2, thread_name_prefix="learning")
+
+
 class JsonProfileStore:
     def __init__(self, path: str | Path = DEFAULT_PATH, learning: Any = None):
         self.path = Path(path)
@@ -43,7 +48,8 @@ class JsonProfileStore:
         profile = self._by_token.get(token)
         if profile is None or self.learning is None:
             return profile
-        learned = settings_of(self.learning.get(token))
+        # the learning file is read off the event loop, on a small pool of its own (not asyncio's default one)
+        learned = settings_of(await asyncio.get_running_loop().run_in_executor(_LEARNING_POOL, self.learning.get, token))
         return replace(profile, preferences={**profile.preferences, **learned}) if learned else profile
 
     def tokens(self) -> list[str]:
