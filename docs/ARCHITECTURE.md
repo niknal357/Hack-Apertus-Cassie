@@ -1,6 +1,6 @@
 # Architecture
 
-How Cassie, the CSS voicebot, turns a caller's Swiss German question into a spoken answer in the caller's own dialect. This is the team layout agreed on 4 Dec 2026 ([original whiteboard](docs/hackathon/ideation/realtime/whiteboard.jpg)). The parts run together as one prototype: `./start.sh` at the repo root ([README](../README.md#run-the-prototype) lists which file fills which box).
+How Cassie, the CSS voicebot, turns a caller's Swiss German question into a spoken answer in the caller's own dialect. This is the team layout agreed on 4 Dec 2026 ([original whiteboard](hackathon/ideation/realtime/whiteboard.jpg)). The parts run together as one prototype: `./start.sh` at the repo root ([README](../README.md#run-the-prototype) lists which file fills which box).
 
 ![Cassie voice pipeline](architecture.svg)
 
@@ -57,7 +57,7 @@ The one dialect of the call feeds both the translator (which dialect to write) a
 
 ## Speed
 
-Six independent proposals (Opus, Astra and Neon, two each) and their synthesis are in [`docs/hackathon/ideation/realtime/`](docs/hackathon/ideation/realtime/synthesis.md).
+Six independent proposals (Opus, Astra and Neon, two each) and their synthesis are in [`docs/hackathon/ideation/realtime/`](hackathon/ideation/realtime/synthesis.md).
 
 ![Latency, measured](latency.svg)
 

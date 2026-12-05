@@ -1,6 +1,6 @@
 # Fast voice: build plan (integration branch `t3/fast-voice`)
 
-Implements the ranked changes in [`docs/hackathon/ideation/realtime/synthesis.md`](docs/hackathon/ideation/realtime/synthesis.md) on one branch that already contains `main` (translator, UI, arch-bench checks), Samuel's `css-harness` and Sy101's newest demo-one (`t3/answer-fixes`). Each worker owns a set of files and builds on its own branch `t3/fast-voice-<letter>`; the integrator merges them.
+Implements the ranked changes in [`docs/hackathon/ideation/realtime/synthesis.md`](hackathon/ideation/realtime/synthesis.md) on one branch that already contains `main` (translator, UI, arch-bench checks), Samuel's `css-harness` and Sy101's newest demo-one (`t3/answer-fixes`). Each worker owns a set of files and builds on its own branch `t3/fast-voice-<letter>`; the integrator merges them.
 
 ## Goal
 
